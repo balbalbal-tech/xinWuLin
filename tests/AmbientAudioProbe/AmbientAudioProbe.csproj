@@ -1,0 +1,12 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NuGetAudit>false</NuGetAudit>
+    <DefaultItemExcludes>$(DefaultItemExcludes);.runs/**</DefaultItemExcludes>
+    <ProductionAudioSource Condition="'$(ProductionAudioSource)' == ''">$(MSBuildThisFileDirectory)../../client/World/MapAmbientAudio.cs</ProductionAudioSource>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="$(ProductionAudioSource)" Link="MapAmbientAudio.cs" /></ItemGroup>
+</Project>

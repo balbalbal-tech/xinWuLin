@@ -1,0 +1,8 @@
+config_version=5
+[application]
+config/name="FxValidation"
+run/main_scene="res://Harness.tscn"
+[dotnet]
+project/assembly_name="FxValidation"
+[rendering]
+renderer/rendering_method="gl_compatibility"

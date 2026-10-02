@@ -1,0 +1,4224 @@
+{
+  "suite": "jianxia2-rendered-map-tour-v1",
+  "passed": true,
+  "phases": {
+    "map-tour": true
+  },
+  "assertionsPassed": 585,
+  "assertionsFailed": 0,
+  "notRun": [],
+  "engineErrors": [],
+  "engineWarnings": [
+    "client-map-tour.log:24: WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+  ],
+  "sourceManifest": "source-before.sha256",
+  "binaryManifest": "binaries-before.sha256",
+  "method": "Real TCP server, real Godot client, synthetic in-engine UI/input events; not manual desktop CUA",
+  "persistence": "Not part of rendered map tour",
+  "checks": [
+    {
+      "phase": "map-tour",
+      "Name": "bootstrap",
+      "Status": "pass",
+      "Detail": "Login page visible; world hidden",
+      "ElapsedSeconds": 0.281
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-renderer-guard",
+      "Status": "pass",
+      "Detail": "Map tour requires actual rendered viewport; headless screenshots are not accepted",
+      "ElapsedSeconds": 0.294
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-disposable-ui-account",
+      "Status": "pass",
+      "Detail": "Map tour uses a fresh disposable local account",
+      "ElapsedSeconds": 0.617
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-catalog",
+      "Status": "pass",
+      "Detail": "Server catalog exposes exactly 29 unique available destinations",
+      "ElapsedSeconds": 4.751
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 5.515
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 5.515
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 5.524
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 5.524
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 5.525
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 5.533
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 5.595
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 5.595
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 5.595
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 5.598
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 5.608
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 5.608
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 5.608
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 5.608
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 5.609
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10001",
+      "ElapsedSeconds": 7.17
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10001",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10001",
+      "ElapsedSeconds": 7.17
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 7.175
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10002",
+      "ElapsedSeconds": 7.396
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 9.833
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 10.555
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 10.555
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 10.563
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 10.563
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 10.563
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 10.571
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 10.598
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 10.598
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 10.598
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 10.598
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 10.601
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 10.601
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 10.601
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 10.601
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 10.601
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10002",
+      "ElapsedSeconds": 12.142
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10002",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10002",
+      "ElapsedSeconds": 12.143
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 12.15
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10003",
+      "ElapsedSeconds": 12.368
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 14.124
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 14.865
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 14.865
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 14.875
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 14.876
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 14.876
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 14.878
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 14.889
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 14.889
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 14.889
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 14.889
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 14.892
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 14.892
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 14.892
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 14.892
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 14.892
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10003",
+      "ElapsedSeconds": 16.389
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10003",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10003",
+      "ElapsedSeconds": 16.39
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 16.395
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10004",
+      "ElapsedSeconds": 16.614
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 18.963
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 19.706
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 19.706
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 19.714
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 19.714
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 19.714
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 19.719
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 19.74
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 19.74
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 19.74
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 19.74
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 19.743
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 19.744
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 19.744
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 19.744
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 19.744
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10004",
+      "ElapsedSeconds": 21.245
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10004",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10004",
+      "ElapsedSeconds": 21.245
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 21.251
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10005",
+      "ElapsedSeconds": 21.472
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 23.707
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 24.469
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 24.469
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 24.475
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 24.475
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 24.475
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 24.479
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 24.497
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 24.497
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 24.497
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 24.497
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 24.5
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 24.5
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 24.5
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 24.5
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 24.5
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10005",
+      "ElapsedSeconds": 26.035
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10005",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10005",
+      "ElapsedSeconds": 26.035
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 26.044
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10007",
+      "ElapsedSeconds": 26.28
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 28.888
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 29.665
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 29.665
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 29.674
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 29.674
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 29.674
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 29.688
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 29.709
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 29.709
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 29.709
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 29.709
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 29.715
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 29.715
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 29.715
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 29.715
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 29.715
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10007",
+      "ElapsedSeconds": 31.182
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10007",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10007",
+      "ElapsedSeconds": 31.182
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 31.188
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10008",
+      "ElapsedSeconds": 31.421
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 32.954
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 33.713
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 33.713
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 33.718
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 33.718
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 33.718
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 33.721
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 33.732
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 33.732
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 33.732
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 33.732
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 33.736
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 33.736
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 33.736
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 33.736
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 33.736
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10008",
+      "ElapsedSeconds": 35.208
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10008",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10008",
+      "ElapsedSeconds": 35.209
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 35.215
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10009",
+      "ElapsedSeconds": 35.437
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 36.695
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 37.481
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 37.481
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 37.487
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 37.487
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 37.487
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 37.49
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 37.504
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 37.504
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 37.504
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 37.505
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Audited textureless source cell retains its explicit conversion warning",
+      "ElapsedSeconds": 37.505
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Source warning retains cell coordinates, original sprite GUID and texture-fileID-zero reason",
+      "ElapsedSeconds": 37.505
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 37.51
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 37.51
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 37.51
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 11",
+      "ElapsedSeconds": 37.513
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 37.513
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10009",
+      "ElapsedSeconds": 39.078
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10009",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10009",
+      "ElapsedSeconds": 39.079
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 39.086
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10012",
+      "ElapsedSeconds": 39.333
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 42.763
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 43.482
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 43.482
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 43.496
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 43.496
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 43.496
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 43.506
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 43.588
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 43.588
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 43.588
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 43.588
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 43.596
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 43.596
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 43.596
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 43.596
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 43.596
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10012",
+      "ElapsedSeconds": 45.132
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10012",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10012",
+      "ElapsedSeconds": 45.132
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 45.138
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10014",
+      "ElapsedSeconds": 45.367
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 48.215
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 48.955
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 48.955
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 48.965
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 48.965
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 48.965
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 48.974
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 49
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 49
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 49
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 49
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 49.006
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 49.006
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 49.006
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 49.006
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 49.006
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10014",
+      "ElapsedSeconds": 50.509
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10014",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10014",
+      "ElapsedSeconds": 50.509
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 50.518
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10022",
+      "ElapsedSeconds": 50.751
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 52.643
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 53.342
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 53.342
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 53.349
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 53.349
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 53.349
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 53.354
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 53.371
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 53.372
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 53.372
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 53.372
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 53.375
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 53.375
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 53.375
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 53.375
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 53.375
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10022",
+      "ElapsedSeconds": 54.896
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10022",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10022",
+      "ElapsedSeconds": 54.896
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 54.902
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10025",
+      "ElapsedSeconds": 55.135
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 57.905
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 58.632
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 58.632
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 58.641
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 58.641
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 58.641
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 58.648
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 58.681
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 58.681
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 58.681
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 58.681
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 58.687
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 58.687
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 58.687
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 58.687
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 58.688
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10025",
+      "ElapsedSeconds": 60.221
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10025",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10025",
+      "ElapsedSeconds": 60.221
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 60.227
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10027",
+      "ElapsedSeconds": 60.462
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 62.134
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 62.908
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 62.908
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 62.914
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 62.914
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 62.914
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 62.916
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 62.927
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 62.927
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 62.927
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 62.927
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 62.93
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 62.93
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 62.93
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 12",
+      "ElapsedSeconds": 62.932
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 62.932
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10027",
+      "ElapsedSeconds": 64.472
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10027",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10027",
+      "ElapsedSeconds": 64.473
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 64.479
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10029",
+      "ElapsedSeconds": 64.72
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 66.848
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 67.578
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 67.578
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 67.584
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 67.584
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 67.584
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 67.588
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 67.601
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 67.601
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 67.601
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 67.601
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 67.604
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 67.604
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 67.604
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 67.604
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 67.604
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10029",
+      "ElapsedSeconds": 69.132
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10029",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10029",
+      "ElapsedSeconds": 69.132
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 69.137
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10033",
+      "ElapsedSeconds": 69.354
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 71.305
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 72.028
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 72.028
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 72.038
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 72.038
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 72.038
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 72.046
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 72.071
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 72.071
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 72.071
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 72.071
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 72.075
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 72.075
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 72.075
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 72.076
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 72.076
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10033",
+      "ElapsedSeconds": 73.555
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10033",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10033",
+      "ElapsedSeconds": 73.555
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 73.562
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10034",
+      "ElapsedSeconds": 73.796
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 75.715
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 76.472
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 76.472
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 76.478
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 76.478
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 76.478
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 76.482
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 76.491
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 76.491
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 76.491
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 76.491
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 76.495
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 76.495
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 76.495
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 76.495
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 76.495
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10034",
+      "ElapsedSeconds": 78.05
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10034",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10034",
+      "ElapsedSeconds": 78.05
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 78.057
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10035",
+      "ElapsedSeconds": 78.277
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 81.64
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 82.371
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 82.371
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 82.384
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 82.384
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 82.384
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 82.395
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 82.471
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 82.471
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 82.471
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 82.471
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 82.482
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 82.482
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 82.482
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 82.483
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 82.483
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10035",
+      "ElapsedSeconds": 84.014
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10035",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10035",
+      "ElapsedSeconds": 84.014
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 84.019
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10036",
+      "ElapsedSeconds": 84.25
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 87.187
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 87.922
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 87.922
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 87.941
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 87.942
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 87.942
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 87.949
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 87.995
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 87.995
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 87.995
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 87.996
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 88.003
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 88.003
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 88.003
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 88.003
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 88.003
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10036",
+      "ElapsedSeconds": 89.524
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10036",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10036",
+      "ElapsedSeconds": 89.524
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 89.529
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10037",
+      "ElapsedSeconds": 89.775
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 92.686
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 93.44
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 93.44
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 93.45
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 93.45
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 93.45
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 93.458
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 93.495
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 93.495
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 93.495
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 93.495
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 93.504
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 93.504
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 93.504
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 93.504
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 93.505
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10037",
+      "ElapsedSeconds": 95.012
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10037",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10037",
+      "ElapsedSeconds": 95.012
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 95.018
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10038",
+      "ElapsedSeconds": 95.255
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 97.158
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 97.89
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 97.89
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 97.893
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 97.893
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 97.893
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 97.895
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 97.904
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 97.904
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 97.904
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 97.904
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 97.905
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 97.905
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 97.905
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 97.905
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 97.905
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10038",
+      "ElapsedSeconds": 99.466
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10038",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10038",
+      "ElapsedSeconds": 99.467
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 99.471
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10039",
+      "ElapsedSeconds": 99.7
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 102.114
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 102.873
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 102.873
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 102.879
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 102.879
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 102.879
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 102.883
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 102.899
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 102.899
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 102.899
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 102.899
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 102.902
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 102.902
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 102.902
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 15",
+      "ElapsedSeconds": 102.904
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 102.904
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10039",
+      "ElapsedSeconds": 104.412
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10039",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10039",
+      "ElapsedSeconds": 104.412
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 104.418
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10041",
+      "ElapsedSeconds": 104.647
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 107.467
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 108.238
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 108.239
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 108.247
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 108.248
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 108.248
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 108.253
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 108.277
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 108.277
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 108.277
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 108.277
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 108.279
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 108.279
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 108.279
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 17",
+      "ElapsedSeconds": 108.281
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 108.281
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10041",
+      "ElapsedSeconds": 109.796
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10041",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10041",
+      "ElapsedSeconds": 109.796
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 109.801
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10067",
+      "ElapsedSeconds": 110.03
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 111.3
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 112.021
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 112.021
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 112.024
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 112.024
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 112.024
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 112.026
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 112.032
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 112.032
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 112.032
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 112.032
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 112.032
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 112.032
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 112.033
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 112.033
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 112.033
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10067",
+      "ElapsedSeconds": 113.542
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10067",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10067",
+      "ElapsedSeconds": 113.542
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 113.546
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10071",
+      "ElapsedSeconds": 113.765
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 114.895
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 115.618
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 115.618
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 115.625
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 115.625
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 115.625
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 115.63
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 115.65
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 115.65
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 115.65
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 115.65
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 115.654
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 115.654
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 115.654
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 115.654
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 115.654
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10071",
+      "ElapsedSeconds": 117.153
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10071",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10071",
+      "ElapsedSeconds": 117.153
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 117.158
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10086",
+      "ElapsedSeconds": 117.383
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 118.494
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 119.264
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 119.264
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 119.27
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 119.27
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 119.27
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 119.272
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 119.281
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 119.282
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 119.282
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 119.282
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 119.285
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 119.285
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 119.285
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 20",
+      "ElapsedSeconds": 119.287
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 119.287
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10086",
+      "ElapsedSeconds": 120.824
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10086",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10086",
+      "ElapsedSeconds": 120.825
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 120.83
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10093",
+      "ElapsedSeconds": 121.054
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 122.831
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 123.545
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 123.545
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 123.553
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 123.553
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 123.553
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 123.56
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 123.578
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 123.578
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 123.578
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 123.578
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 123.584
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 123.584
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 123.584
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 123.584
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 123.584
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10093",
+      "ElapsedSeconds": 125.102
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10093",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10093",
+      "ElapsedSeconds": 125.102
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 125.108
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10105",
+      "ElapsedSeconds": 125.34
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 126.609
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 127.328
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 127.328
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 127.332
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 127.332
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 127.332
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 127.334
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 127.338
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 127.338
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 127.338
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 127.338
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 127.339
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 127.339
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 127.339
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 127.339
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 127.339
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10105",
+      "ElapsedSeconds": 128.852
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10105",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10105",
+      "ElapsedSeconds": 128.852
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 128.858
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10107",
+      "ElapsedSeconds": 129.072
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 130.505
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 131.277
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 131.277
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 131.283
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 131.283
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 131.283
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 131.286
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 131.302
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 131.302
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 131.302
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 131.302
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 131.305
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 131.305
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 131.305
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 131.305
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 131.305
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10107",
+      "ElapsedSeconds": 132.852
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10107",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10107",
+      "ElapsedSeconds": 132.852
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Tour starts normal travel from current safe camp",
+      "ElapsedSeconds": 132.857
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Fresh character can use catalog destination 10134",
+      "ElapsedSeconds": 133.098
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Server accepted normal UI travel",
+      "ElapsedSeconds": 135.179
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Server, self and MapLoader agree on destination",
+      "ElapsedSeconds": 135.884
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Current map is visibly attached beneath world root",
+      "ElapsedSeconds": 135.884
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Exactly one current SourceMap root remains after queued cleanup",
+      "ElapsedSeconds": 135.893
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Player actor is present and visible in destination",
+      "ElapsedSeconds": 135.893
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "All destination NPCs have presentation actors",
+      "ElapsedSeconds": 135.893
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Converted destination contains real mesh nodes",
+      "ElapsedSeconds": 135.901
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Corrected source payload includes active Tilemap floor layers/cells/batches",
+      "ElapsedSeconds": 135.924
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Every source Tilemap cell is accounted for as visible, null-sprite or inactive",
+      "ElapsedSeconds": 135.924
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Source-null-texture subset is exactly one audited cell on 10009 and zero elsewhere",
+      "ElapsedSeconds": 135.924
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Every textureless source cell retains explicit unresolved-cell metadata",
+      "ElapsedSeconds": 135.924
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Tilemap emitted batch metadata conserves visible cells and vertices",
+      "ElapsedSeconds": 135.93
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "All Tilemap floor batches exist as native meshes with exact expected vertices",
+      "ElapsedSeconds": 135.93
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "MapLoader runtime Tilemap counters match corrected source coverage",
+      "ElapsedSeconds": 135.93
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Source ambient voices match this map and previous map voices are released: 0",
+      "ElapsedSeconds": 135.93
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Each active source ambient emitter owns exactly one real Godot audio player",
+      "ElapsedSeconds": 135.93
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: map-10134",
+      "ElapsedSeconds": 137.492
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-10134",
+      "Status": "pass",
+      "Detail": "Actual viewport PNG saved for destination 10134",
+      "ElapsedSeconds": 137.492
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-completeness",
+      "Status": "pass",
+      "Detail": "All 29 destinations captured through successful authoritative UI travel with no engine errors",
+      "ElapsedSeconds": 137.5
+    },
+    {
+      "phase": "map-tour",
+      "Name": "map-tour-completeness",
+      "Status": "pass",
+      "Detail": "Returning to login releases all scene ambient audio",
+      "ElapsedSeconds": 137.614
+    }
+  ],
+  "mapTour": {
+    "expectedMaps": 29,
+    "visited": 29,
+    "attempted": 29,
+    "succeeded": 29,
+    "failed": 0,
+    "notRun": 0,
+    "videoAdapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "videoVendor": "Mesa",
+    "slowestLoads": [
+      {
+        "MapId": 10012,
+        "Name": "汴京",
+        "LoadMilliseconds": 3431.11,
+        "PayloadBytes": 50338541
+      },
+      {
+        "MapId": 10035,
+        "Name": "天波杨府",
+        "LoadMilliseconds": 3363.03,
+        "PayloadBytes": 69552168
+      },
+      {
+        "MapId": 10001,
+        "Name": "武林盟",
+        "LoadMilliseconds": 3242.44,
+        "PayloadBytes": 29065808
+      },
+      {
+        "MapId": 10036,
+        "Name": "武当",
+        "LoadMilliseconds": 2937.3,
+        "PayloadBytes": 36603503
+      },
+      {
+        "MapId": 10037,
+        "Name": "翠烟",
+        "LoadMilliseconds": 2912.03,
+        "PayloadBytes": 44196879
+      }
+    ],
+    "slowestFrames": [
+      {
+        "MapId": 10107,
+        "Name": "凤翔府",
+        "ObservedFps": 34,
+        "AverageFrameMs": 28.48,
+        "P95FrameMs": 38.8,
+        "FrameSamples": 42
+      },
+      {
+        "MapId": 10009,
+        "Name": "泉州府北",
+        "ObservedFps": 35,
+        "AverageFrameMs": 26.75,
+        "P95FrameMs": 34.44,
+        "FrameSamples": 44
+      },
+      {
+        "MapId": 10039,
+        "Name": "汴京府南",
+        "ObservedFps": 38,
+        "AverageFrameMs": 24.83,
+        "P95FrameMs": 32.35,
+        "FrameSamples": 48
+      },
+      {
+        "MapId": 10041,
+        "Name": "杏花村",
+        "ObservedFps": 37,
+        "AverageFrameMs": 25.88,
+        "P95FrameMs": 30.87,
+        "FrameSamples": 46
+      },
+      {
+        "MapId": 10037,
+        "Name": "翠烟",
+        "ObservedFps": 36,
+        "AverageFrameMs": 26.06,
+        "P95FrameMs": 30.61,
+        "FrameSamples": 46
+      }
+    ],
+    "sourceCoverageComplete": false,
+    "sourceNullTextureCells": 1,
+    "sourceWarnings": [
+      {
+        "MapId": 10009,
+        "Name": "泉州府北",
+        "SourceNullTextureCells": 1,
+        "SourceWarnings": [
+          "Source Tilemap has 1 active cell(s) whose Sprite has no source texture; cells retained as unresolved metadata without invented replacement"
+        ],
+        "SourceNullTextureMetadata": [
+          {
+            "asset": "0000000deadbeef15deadf00d0000000",
+            "cell": [
+              46,
+              55,
+              0
+            ],
+            "reason": "Source Sprite render data and atlas render data both have texture fileID 0; no replacement invented",
+            "sprite": "0876737202271e945934fbbd6aef4d02",
+            "spriteName": "Sprite"
+          }
+        ]
+      }
+    ]
+  }
+}

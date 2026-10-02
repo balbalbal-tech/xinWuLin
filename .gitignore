@@ -1,0 +1,27 @@
+.godot/
+**/bin/
+**/obj/
+**/saves/
+**/logs/
+*.log
+.env
+.env.*
+!*.example
+*.user
+*.suo
+.DS_Store
+secrets/
+auth/
+
+runtime/
+
+# Generated QA output and recordings
+client/QA/runs/
+*.avi
+*.mp4
+core
+core.*
+
+# Python conversion caches
+__pycache__/
+*.pyc

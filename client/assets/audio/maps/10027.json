@@ -1,0 +1,3358 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "mapId": 10027,
+  "sourceScene": "Assets/AssetUse/Scene/10027_wudujiao.unity",
+  "sourceSceneSha256": "b7910da38579a9b6ae7659c2eed8d98a57eeb58e615c4ff629c99fcfe196b1ad",
+  "coordinateSystem": {
+    "position": "(Unity X, Unity Y, -Unity Z)",
+    "runtimeDistance": "XZ player-ground distance; listener/render Y excluded"
+  },
+  "statistics": {
+    "sourceAudioSources": 12,
+    "verifiedClips": 12,
+    "activeEnabled": 12,
+    "eligibleOnLoad": 12,
+    "muted": 0,
+    "looping": 0,
+    "inactive": 0
+  },
+  "sources": [
+    {
+      "sourceId": 3329,
+      "gameObjectId": 1049,
+      "name": "2880-1 (27)",
+      "hierarchy": "Scene/modle/shu/2880-1 (27)",
+      "activeSelf": true,
+      "activeInHierarchy": true,
+      "enabled": true,
+      "playOnAwake": true,
+      "mute": false,
+      "loop": false,
+      "volume": 1.0,
+      "pitch": 1.0,
+      "unityWorldPosition": [
+        43.361,
+        0.0,
+        52.969
+      ],
+      "godotWorldPosition": [
+        43.361,
+        0.0,
+        -52.969
+      ],
+      "worldMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        43.361,
+        0.0,
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0,
+        0.0,
+        1.0000000000000002,
+        -2.220446049250313e-16,
+        52.969,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "clipStatus": "verified",
+      "clip": {
+        "guid": "d8a874a2b049cd34aa4fcac7d901f46c",
+        "source": "Assets/AssetUse/Audio/wa_ming.ogg",
+        "sourceSha256": "21bd54a3a7ed8c87f891adc0f085c392e64d4ae97f2deef6ebf324b0f5b461ad",
+        "path": "res://assets/audio/wa_ming.ogg",
+        "deliveredSha256": "21bd54a3a7ed8c87f891adc0f085c392e64d4ae97f2deef6ebf324b0f5b461ad",
+        "bytes": 23368,
+        "isAlias": true
+      },
+      "eligibleOnLoad": true,
+      "spatial": {
+        "minDistance": 1.0,
+        "maxDistance": 8.0,
+        "rolloffMode": 1,
+        "pan2D": 0.0,
+        "spatialize": false,
+        "spatializePostEffects": false,
+        "dopplerLevel": 1.0,
+        "priority": 128,
+        "rolloffCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spatialBlendCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      },
+      "sourceComponent": {
+        "serializedVersion": 4,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1049
+        },
+        "m_Enabled": 1,
+        "OutputAudioMixerGroup": {
+          "fileID": 0
+        },
+        "m_audioClip": {
+          "fileID": 8300000,
+          "guid": "d8a874a2b049cd34aa4fcac7d901f46c",
+          "type": 3
+        },
+        "m_PlayOnAwake": 1,
+        "m_Volume": 1,
+        "m_Pitch": 1,
+        "Loop": 0,
+        "Mute": 0,
+        "Spatialize": 0,
+        "SpatializePostEffects": 0,
+        "Priority": 128,
+        "DopplerLevel": 1,
+        "MinDistance": 1,
+        "MaxDistance": 8,
+        "Pan2D": 0,
+        "rolloffMode": 1,
+        "BypassEffects": 0,
+        "BypassListenerEffects": 0,
+        "BypassReverbZones": 0,
+        "rolloffCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "panLevelCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      }
+    },
+    {
+      "sourceId": 3330,
+      "gameObjectId": 788,
+      "name": "2881-1 (124)",
+      "hierarchy": "Scene/modle/shu/2881-1 (124)",
+      "activeSelf": true,
+      "activeInHierarchy": true,
+      "enabled": true,
+      "playOnAwake": true,
+      "mute": false,
+      "loop": false,
+      "volume": 1.0,
+      "pitch": 1.0,
+      "unityWorldPosition": [
+        20.259,
+        0.0,
+        35.672
+      ],
+      "godotWorldPosition": [
+        20.259,
+        0.0,
+        -35.672
+      ],
+      "worldMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        20.259,
+        0.0,
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0,
+        0.0,
+        1.0000000000000002,
+        -2.220446049250313e-16,
+        35.672,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "clipStatus": "verified",
+      "clip": {
+        "guid": "d8a874a2b049cd34aa4fcac7d901f46c",
+        "source": "Assets/AssetUse/Audio/wa_ming.ogg",
+        "sourceSha256": "21bd54a3a7ed8c87f891adc0f085c392e64d4ae97f2deef6ebf324b0f5b461ad",
+        "path": "res://assets/audio/wa_ming.ogg",
+        "deliveredSha256": "21bd54a3a7ed8c87f891adc0f085c392e64d4ae97f2deef6ebf324b0f5b461ad",
+        "bytes": 23368,
+        "isAlias": true
+      },
+      "eligibleOnLoad": true,
+      "spatial": {
+        "minDistance": 1.0,
+        "maxDistance": 8.0,
+        "rolloffMode": 1,
+        "pan2D": 0.0,
+        "spatialize": false,
+        "spatializePostEffects": false,
+        "dopplerLevel": 1.0,
+        "priority": 128,
+        "rolloffCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spatialBlendCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      },
+      "sourceComponent": {
+        "serializedVersion": 4,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 788
+        },
+        "m_Enabled": 1,
+        "OutputAudioMixerGroup": {
+          "fileID": 0
+        },
+        "m_audioClip": {
+          "fileID": 8300000,
+          "guid": "d8a874a2b049cd34aa4fcac7d901f46c",
+          "type": 3
+        },
+        "m_PlayOnAwake": 1,
+        "m_Volume": 1,
+        "m_Pitch": 1,
+        "Loop": 0,
+        "Mute": 0,
+        "Spatialize": 0,
+        "SpatializePostEffects": 0,
+        "Priority": 128,
+        "DopplerLevel": 1,
+        "MinDistance": 1,
+        "MaxDistance": 8,
+        "Pan2D": 0,
+        "rolloffMode": 1,
+        "BypassEffects": 0,
+        "BypassListenerEffects": 0,
+        "BypassReverbZones": 0,
+        "rolloffCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "panLevelCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      }
+    },
+    {
+      "sourceId": 3331,
+      "gameObjectId": 861,
+      "name": "2891-1 (1)",
+      "hierarchy": "Scene/modle/2891-1 (1)",
+      "activeSelf": true,
+      "activeInHierarchy": true,
+      "enabled": true,
+      "playOnAwake": true,
+      "mute": false,
+      "loop": false,
+      "volume": 1.0,
+      "pitch": 1.0,
+      "unityWorldPosition": [
+        70.598,
+        0.0,
+        38.479
+      ],
+      "godotWorldPosition": [
+        70.598,
+        0.0,
+        -38.479
+      ],
+      "worldMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        70.598,
+        0.0,
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0,
+        0.0,
+        1.0000000000000002,
+        -2.220446049250313e-16,
+        38.479,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "clipStatus": "verified",
+      "clip": {
+        "guid": "75a03a610575bbd4a9ee27c45b40d284",
+        "source": "Assets/AssetUse/Audio/xiao_huo.ogg",
+        "sourceSha256": "f05bbe10a5d36f744bb861faac1949792daededd106e7c12a959ba0f19405279",
+        "path": "res://assets/audio/xiao_huo.ogg",
+        "deliveredSha256": "f05bbe10a5d36f744bb861faac1949792daededd106e7c12a959ba0f19405279",
+        "bytes": 27151,
+        "isAlias": true
+      },
+      "eligibleOnLoad": true,
+      "spatial": {
+        "minDistance": 1.0,
+        "maxDistance": 3.0,
+        "rolloffMode": 1,
+        "pan2D": 0.0,
+        "spatialize": false,
+        "spatializePostEffects": false,
+        "dopplerLevel": 1.0,
+        "priority": 128,
+        "rolloffCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spatialBlendCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      },
+      "sourceComponent": {
+        "serializedVersion": 4,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 861
+        },
+        "m_Enabled": 1,
+        "OutputAudioMixerGroup": {
+          "fileID": 0
+        },
+        "m_audioClip": {
+          "fileID": 8300000,
+          "guid": "75a03a610575bbd4a9ee27c45b40d284",
+          "type": 3
+        },
+        "m_PlayOnAwake": 1,
+        "m_Volume": 1,
+        "m_Pitch": 1,
+        "Loop": 0,
+        "Mute": 0,
+        "Spatialize": 0,
+        "SpatializePostEffects": 0,
+        "Priority": 128,
+        "DopplerLevel": 1,
+        "MinDistance": 1,
+        "MaxDistance": 3,
+        "Pan2D": 0,
+        "rolloffMode": 1,
+        "BypassEffects": 0,
+        "BypassListenerEffects": 0,
+        "BypassReverbZones": 0,
+        "rolloffCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "panLevelCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      }
+    },
+    {
+      "sourceId": 3332,
+      "gameObjectId": 1067,
+      "name": "2880-1 (6)",
+      "hierarchy": "Scene/modle/shu/2880-1 (6)",
+      "activeSelf": true,
+      "activeInHierarchy": true,
+      "enabled": true,
+      "playOnAwake": true,
+      "mute": false,
+      "loop": false,
+      "volume": 1.0,
+      "pitch": 1.0,
+      "unityWorldPosition": [
+        86.888,
+        0.0,
+        14.392
+      ],
+      "godotWorldPosition": [
+        86.888,
+        0.0,
+        -14.392
+      ],
+      "worldMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        86.888,
+        0.0,
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0,
+        0.0,
+        1.0000000000000002,
+        -2.220446049250313e-16,
+        14.392,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "clipStatus": "verified",
+      "clip": {
+        "guid": "d8a874a2b049cd34aa4fcac7d901f46c",
+        "source": "Assets/AssetUse/Audio/wa_ming.ogg",
+        "sourceSha256": "21bd54a3a7ed8c87f891adc0f085c392e64d4ae97f2deef6ebf324b0f5b461ad",
+        "path": "res://assets/audio/wa_ming.ogg",
+        "deliveredSha256": "21bd54a3a7ed8c87f891adc0f085c392e64d4ae97f2deef6ebf324b0f5b461ad",
+        "bytes": 23368,
+        "isAlias": true
+      },
+      "eligibleOnLoad": true,
+      "spatial": {
+        "minDistance": 1.0,
+        "maxDistance": 8.0,
+        "rolloffMode": 1,
+        "pan2D": 0.0,
+        "spatialize": false,
+        "spatializePostEffects": false,
+        "dopplerLevel": 1.0,
+        "priority": 128,
+        "rolloffCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spatialBlendCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      },
+      "sourceComponent": {
+        "serializedVersion": 4,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1067
+        },
+        "m_Enabled": 1,
+        "OutputAudioMixerGroup": {
+          "fileID": 0
+        },
+        "m_audioClip": {
+          "fileID": 8300000,
+          "guid": "d8a874a2b049cd34aa4fcac7d901f46c",
+          "type": 3
+        },
+        "m_PlayOnAwake": 1,
+        "m_Volume": 1,
+        "m_Pitch": 1,
+        "Loop": 0,
+        "Mute": 0,
+        "Spatialize": 0,
+        "SpatializePostEffects": 0,
+        "Priority": 128,
+        "DopplerLevel": 1,
+        "MinDistance": 1,
+        "MaxDistance": 8,
+        "Pan2D": 0,
+        "rolloffMode": 1,
+        "BypassEffects": 0,
+        "BypassListenerEffects": 0,
+        "BypassReverbZones": 0,
+        "rolloffCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "panLevelCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      }
+    },
+    {
+      "sourceId": 3333,
+      "gameObjectId": 244,
+      "name": "2453-2 (18)",
+      "hierarchy": "Scene/modle/cao/2453-2 (18)",
+      "activeSelf": true,
+      "activeInHierarchy": true,
+      "enabled": true,
+      "playOnAwake": true,
+      "mute": false,
+      "loop": false,
+      "volume": 1.0,
+      "pitch": 1.0,
+      "unityWorldPosition": [
+        70.738,
+        0.0,
+        27.531
+      ],
+      "godotWorldPosition": [
+        70.738,
+        0.0,
+        -27.531
+      ],
+      "worldMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        70.738,
+        0.0,
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0,
+        0.0,
+        1.0000000000000002,
+        -2.220446049250313e-16,
+        27.531,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "clipStatus": "verified",
+      "clip": {
+        "guid": "d8a874a2b049cd34aa4fcac7d901f46c",
+        "source": "Assets/AssetUse/Audio/wa_ming.ogg",
+        "sourceSha256": "21bd54a3a7ed8c87f891adc0f085c392e64d4ae97f2deef6ebf324b0f5b461ad",
+        "path": "res://assets/audio/wa_ming.ogg",
+        "deliveredSha256": "21bd54a3a7ed8c87f891adc0f085c392e64d4ae97f2deef6ebf324b0f5b461ad",
+        "bytes": 23368,
+        "isAlias": true
+      },
+      "eligibleOnLoad": true,
+      "spatial": {
+        "minDistance": 1.0,
+        "maxDistance": 8.0,
+        "rolloffMode": 1,
+        "pan2D": 0.0,
+        "spatialize": false,
+        "spatializePostEffects": false,
+        "dopplerLevel": 1.0,
+        "priority": 128,
+        "rolloffCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spatialBlendCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      },
+      "sourceComponent": {
+        "serializedVersion": 4,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 244
+        },
+        "m_Enabled": 1,
+        "OutputAudioMixerGroup": {
+          "fileID": 0
+        },
+        "m_audioClip": {
+          "fileID": 8300000,
+          "guid": "d8a874a2b049cd34aa4fcac7d901f46c",
+          "type": 3
+        },
+        "m_PlayOnAwake": 1,
+        "m_Volume": 1,
+        "m_Pitch": 1,
+        "Loop": 0,
+        "Mute": 0,
+        "Spatialize": 0,
+        "SpatializePostEffects": 0,
+        "Priority": 128,
+        "DopplerLevel": 1,
+        "MinDistance": 1,
+        "MaxDistance": 8,
+        "Pan2D": 0,
+        "rolloffMode": 1,
+        "BypassEffects": 0,
+        "BypassListenerEffects": 0,
+        "BypassReverbZones": 0,
+        "rolloffCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "panLevelCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      }
+    },
+    {
+      "sourceId": 3334,
+      "gameObjectId": 1029,
+      "name": "pb1 (3)",
+      "hierarchy": "Scene/TX/pb1 (3)",
+      "activeSelf": true,
+      "activeInHierarchy": true,
+      "enabled": true,
+      "playOnAwake": true,
+      "mute": false,
+      "loop": false,
+      "volume": 1.0,
+      "pitch": 1.0,
+      "unityWorldPosition": [
+        77.99,
+        0.0,
+        39.3
+      ],
+      "godotWorldPosition": [
+        77.99,
+        0.0,
+        -39.3
+      ],
+      "worldMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        77.99,
+        0.0,
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0,
+        0.0,
+        1.0000000000000002,
+        -2.220446049250313e-16,
+        39.3,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "clipStatus": "verified",
+      "clip": {
+        "guid": "3853b168a7a2fe040a13bad8d0962f34",
+        "source": "Assets/AssetUse/Audio/pu_bu.ogg",
+        "sourceSha256": "aef0ee8e7fad30013eb82ebf7d50c4dfb41433b4b006e7be492ebfed0e7319f2",
+        "path": "res://assets/audio/pu_bu.ogg",
+        "deliveredSha256": "aef0ee8e7fad30013eb82ebf7d50c4dfb41433b4b006e7be492ebfed0e7319f2",
+        "bytes": 29564,
+        "isAlias": true
+      },
+      "eligibleOnLoad": true,
+      "spatial": {
+        "minDistance": 1.0,
+        "maxDistance": 6.0,
+        "rolloffMode": 1,
+        "pan2D": 0.0,
+        "spatialize": false,
+        "spatializePostEffects": false,
+        "dopplerLevel": 1.0,
+        "priority": 128,
+        "rolloffCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spatialBlendCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      },
+      "sourceComponent": {
+        "serializedVersion": 4,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1029
+        },
+        "m_Enabled": 1,
+        "OutputAudioMixerGroup": {
+          "fileID": 0
+        },
+        "m_audioClip": {
+          "fileID": 8300000,
+          "guid": "3853b168a7a2fe040a13bad8d0962f34",
+          "type": 3
+        },
+        "m_PlayOnAwake": 1,
+        "m_Volume": 1,
+        "m_Pitch": 1,
+        "Loop": 0,
+        "Mute": 0,
+        "Spatialize": 0,
+        "SpatializePostEffects": 0,
+        "Priority": 128,
+        "DopplerLevel": 1,
+        "MinDistance": 1,
+        "MaxDistance": 6,
+        "Pan2D": 0,
+        "rolloffMode": 1,
+        "BypassEffects": 0,
+        "BypassListenerEffects": 0,
+        "BypassReverbZones": 0,
+        "rolloffCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "panLevelCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      }
+    },
+    {
+      "sourceId": 3335,
+      "gameObjectId": 711,
+      "name": "2881-1 (51)",
+      "hierarchy": "Scene/modle/shu/2881-1 (51)",
+      "activeSelf": true,
+      "activeInHierarchy": true,
+      "enabled": true,
+      "playOnAwake": true,
+      "mute": false,
+      "loop": false,
+      "volume": 1.0,
+      "pitch": 1.0,
+      "unityWorldPosition": [
+        108.19,
+        0.0,
+        35.802
+      ],
+      "godotWorldPosition": [
+        108.19,
+        0.0,
+        -35.802
+      ],
+      "worldMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        108.19,
+        0.0,
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0,
+        0.0,
+        1.0000000000000002,
+        -2.220446049250313e-16,
+        35.802,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "clipStatus": "verified",
+      "clip": {
+        "guid": "d8a874a2b049cd34aa4fcac7d901f46c",
+        "source": "Assets/AssetUse/Audio/wa_ming.ogg",
+        "sourceSha256": "21bd54a3a7ed8c87f891adc0f085c392e64d4ae97f2deef6ebf324b0f5b461ad",
+        "path": "res://assets/audio/wa_ming.ogg",
+        "deliveredSha256": "21bd54a3a7ed8c87f891adc0f085c392e64d4ae97f2deef6ebf324b0f5b461ad",
+        "bytes": 23368,
+        "isAlias": true
+      },
+      "eligibleOnLoad": true,
+      "spatial": {
+        "minDistance": 1.0,
+        "maxDistance": 8.0,
+        "rolloffMode": 1,
+        "pan2D": 0.0,
+        "spatialize": false,
+        "spatializePostEffects": false,
+        "dopplerLevel": 1.0,
+        "priority": 128,
+        "rolloffCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spatialBlendCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      },
+      "sourceComponent": {
+        "serializedVersion": 4,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 711
+        },
+        "m_Enabled": 1,
+        "OutputAudioMixerGroup": {
+          "fileID": 0
+        },
+        "m_audioClip": {
+          "fileID": 8300000,
+          "guid": "d8a874a2b049cd34aa4fcac7d901f46c",
+          "type": 3
+        },
+        "m_PlayOnAwake": 1,
+        "m_Volume": 1,
+        "m_Pitch": 1,
+        "Loop": 0,
+        "Mute": 0,
+        "Spatialize": 0,
+        "SpatializePostEffects": 0,
+        "Priority": 128,
+        "DopplerLevel": 1,
+        "MinDistance": 1,
+        "MaxDistance": 8,
+        "Pan2D": 0,
+        "rolloffMode": 1,
+        "BypassEffects": 0,
+        "BypassListenerEffects": 0,
+        "BypassReverbZones": 0,
+        "rolloffCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "panLevelCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      }
+    },
+    {
+      "sourceId": 3336,
+      "gameObjectId": 485,
+      "name": "2890-1 (9)",
+      "hierarchy": "Scene/map0/yingzi/2890-1 (9)",
+      "activeSelf": true,
+      "activeInHierarchy": true,
+      "enabled": true,
+      "playOnAwake": true,
+      "mute": false,
+      "loop": false,
+      "volume": 1.0,
+      "pitch": 1.0,
+      "unityWorldPosition": [
+        54.694,
+        0.0,
+        40.296
+      ],
+      "godotWorldPosition": [
+        54.694,
+        0.0,
+        -40.296
+      ],
+      "worldMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        54.694,
+        0.0,
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0,
+        0.0,
+        1.0000000000000002,
+        -2.220446049250313e-16,
+        40.296,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "clipStatus": "verified",
+      "clip": {
+        "guid": "d8a874a2b049cd34aa4fcac7d901f46c",
+        "source": "Assets/AssetUse/Audio/wa_ming.ogg",
+        "sourceSha256": "21bd54a3a7ed8c87f891adc0f085c392e64d4ae97f2deef6ebf324b0f5b461ad",
+        "path": "res://assets/audio/wa_ming.ogg",
+        "deliveredSha256": "21bd54a3a7ed8c87f891adc0f085c392e64d4ae97f2deef6ebf324b0f5b461ad",
+        "bytes": 23368,
+        "isAlias": true
+      },
+      "eligibleOnLoad": true,
+      "spatial": {
+        "minDistance": 1.0,
+        "maxDistance": 8.0,
+        "rolloffMode": 1,
+        "pan2D": 0.0,
+        "spatialize": false,
+        "spatializePostEffects": false,
+        "dopplerLevel": 1.0,
+        "priority": 128,
+        "rolloffCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spatialBlendCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      },
+      "sourceComponent": {
+        "serializedVersion": 4,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 485
+        },
+        "m_Enabled": 1,
+        "OutputAudioMixerGroup": {
+          "fileID": 0
+        },
+        "m_audioClip": {
+          "fileID": 8300000,
+          "guid": "d8a874a2b049cd34aa4fcac7d901f46c",
+          "type": 3
+        },
+        "m_PlayOnAwake": 1,
+        "m_Volume": 1,
+        "m_Pitch": 1,
+        "Loop": 0,
+        "Mute": 0,
+        "Spatialize": 0,
+        "SpatializePostEffects": 0,
+        "Priority": 128,
+        "DopplerLevel": 1,
+        "MinDistance": 1,
+        "MaxDistance": 8,
+        "Pan2D": 0,
+        "rolloffMode": 1,
+        "BypassEffects": 0,
+        "BypassListenerEffects": 0,
+        "BypassReverbZones": 0,
+        "rolloffCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "panLevelCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      }
+    },
+    {
+      "sourceId": 3337,
+      "gameObjectId": 49,
+      "name": "2882-1 (7)",
+      "hierarchy": "Scene/modle/shu/2882-1 (7)",
+      "activeSelf": true,
+      "activeInHierarchy": true,
+      "enabled": true,
+      "playOnAwake": true,
+      "mute": false,
+      "loop": false,
+      "volume": 1.0,
+      "pitch": 1.0,
+      "unityWorldPosition": [
+        41.744,
+        0.0,
+        16.874
+      ],
+      "godotWorldPosition": [
+        41.744,
+        0.0,
+        -16.874
+      ],
+      "worldMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        41.744,
+        0.0,
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0,
+        0.0,
+        1.0000000000000002,
+        -2.220446049250313e-16,
+        16.874,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "clipStatus": "verified",
+      "clip": {
+        "guid": "d8a874a2b049cd34aa4fcac7d901f46c",
+        "source": "Assets/AssetUse/Audio/wa_ming.ogg",
+        "sourceSha256": "21bd54a3a7ed8c87f891adc0f085c392e64d4ae97f2deef6ebf324b0f5b461ad",
+        "path": "res://assets/audio/wa_ming.ogg",
+        "deliveredSha256": "21bd54a3a7ed8c87f891adc0f085c392e64d4ae97f2deef6ebf324b0f5b461ad",
+        "bytes": 23368,
+        "isAlias": true
+      },
+      "eligibleOnLoad": true,
+      "spatial": {
+        "minDistance": 1.0,
+        "maxDistance": 8.0,
+        "rolloffMode": 1,
+        "pan2D": 0.0,
+        "spatialize": false,
+        "spatializePostEffects": false,
+        "dopplerLevel": 1.0,
+        "priority": 128,
+        "rolloffCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spatialBlendCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      },
+      "sourceComponent": {
+        "serializedVersion": 4,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 49
+        },
+        "m_Enabled": 1,
+        "OutputAudioMixerGroup": {
+          "fileID": 0
+        },
+        "m_audioClip": {
+          "fileID": 8300000,
+          "guid": "d8a874a2b049cd34aa4fcac7d901f46c",
+          "type": 3
+        },
+        "m_PlayOnAwake": 1,
+        "m_Volume": 1,
+        "m_Pitch": 1,
+        "Loop": 0,
+        "Mute": 0,
+        "Spatialize": 0,
+        "SpatializePostEffects": 0,
+        "Priority": 128,
+        "DopplerLevel": 1,
+        "MinDistance": 1,
+        "MaxDistance": 8,
+        "Pan2D": 0,
+        "rolloffMode": 1,
+        "BypassEffects": 0,
+        "BypassListenerEffects": 0,
+        "BypassReverbZones": 0,
+        "rolloffCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "panLevelCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      }
+    },
+    {
+      "sourceId": 3338,
+      "gameObjectId": 1093,
+      "name": "2453-1 (18)",
+      "hierarchy": "Scene/modle/cao/2453-1 (18)",
+      "activeSelf": true,
+      "activeInHierarchy": true,
+      "enabled": true,
+      "playOnAwake": true,
+      "mute": false,
+      "loop": false,
+      "volume": 1.0,
+      "pitch": 1.0,
+      "unityWorldPosition": [
+        108.05,
+        0.0,
+        23.279
+      ],
+      "godotWorldPosition": [
+        108.05,
+        0.0,
+        -23.279
+      ],
+      "worldMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        108.05,
+        0.0,
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0,
+        0.0,
+        1.0000000000000002,
+        -2.220446049250313e-16,
+        23.279,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "clipStatus": "verified",
+      "clip": {
+        "guid": "cba0f7321a58eaa47922024b0a9144b2",
+        "source": "Assets/AssetUse/Audio/shui_di.ogg",
+        "sourceSha256": "b6b7d7de831e383311321d74f294be4de0ebcca1d7f8487779630ca2d68d1352",
+        "path": "res://assets/audio/shui_di.ogg",
+        "deliveredSha256": "b6b7d7de831e383311321d74f294be4de0ebcca1d7f8487779630ca2d68d1352",
+        "bytes": 35426,
+        "isAlias": true
+      },
+      "eligibleOnLoad": true,
+      "spatial": {
+        "minDistance": 0.5,
+        "maxDistance": 1.5,
+        "rolloffMode": 1,
+        "pan2D": 0.0,
+        "spatialize": false,
+        "spatializePostEffects": false,
+        "dopplerLevel": 1.0,
+        "priority": 128,
+        "rolloffCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spatialBlendCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      },
+      "sourceComponent": {
+        "serializedVersion": 4,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1093
+        },
+        "m_Enabled": 1,
+        "OutputAudioMixerGroup": {
+          "fileID": 0
+        },
+        "m_audioClip": {
+          "fileID": 8300000,
+          "guid": "cba0f7321a58eaa47922024b0a9144b2",
+          "type": 3
+        },
+        "m_PlayOnAwake": 1,
+        "m_Volume": 1,
+        "m_Pitch": 1,
+        "Loop": 0,
+        "Mute": 0,
+        "Spatialize": 0,
+        "SpatializePostEffects": 0,
+        "Priority": 128,
+        "DopplerLevel": 1,
+        "MinDistance": 0.5,
+        "MaxDistance": 1.5,
+        "Pan2D": 0,
+        "rolloffMode": 1,
+        "BypassEffects": 0,
+        "BypassListenerEffects": 0,
+        "BypassReverbZones": 0,
+        "rolloffCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "panLevelCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      }
+    },
+    {
+      "sourceId": 3339,
+      "gameObjectId": 1014,
+      "name": "2841-1",
+      "hierarchy": "Scene/modle/2841-1",
+      "activeSelf": true,
+      "activeInHierarchy": true,
+      "enabled": true,
+      "playOnAwake": true,
+      "mute": false,
+      "loop": false,
+      "volume": 1.0,
+      "pitch": 1.0,
+      "unityWorldPosition": [
+        25.222,
+        0.0,
+        50.562
+      ],
+      "godotWorldPosition": [
+        25.222,
+        0.0,
+        -50.562
+      ],
+      "worldMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        25.222,
+        0.0,
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0,
+        0.0,
+        1.0000000000000002,
+        -2.220446049250313e-16,
+        50.562,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "clipStatus": "verified",
+      "clip": {
+        "guid": "d8a874a2b049cd34aa4fcac7d901f46c",
+        "source": "Assets/AssetUse/Audio/wa_ming.ogg",
+        "sourceSha256": "21bd54a3a7ed8c87f891adc0f085c392e64d4ae97f2deef6ebf324b0f5b461ad",
+        "path": "res://assets/audio/wa_ming.ogg",
+        "deliveredSha256": "21bd54a3a7ed8c87f891adc0f085c392e64d4ae97f2deef6ebf324b0f5b461ad",
+        "bytes": 23368,
+        "isAlias": true
+      },
+      "eligibleOnLoad": true,
+      "spatial": {
+        "minDistance": 1.0,
+        "maxDistance": 6.0,
+        "rolloffMode": 1,
+        "pan2D": 0.0,
+        "spatialize": false,
+        "spatializePostEffects": false,
+        "dopplerLevel": 1.0,
+        "priority": 128,
+        "rolloffCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spatialBlendCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      },
+      "sourceComponent": {
+        "serializedVersion": 4,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 1014
+        },
+        "m_Enabled": 1,
+        "OutputAudioMixerGroup": {
+          "fileID": 0
+        },
+        "m_audioClip": {
+          "fileID": 8300000,
+          "guid": "d8a874a2b049cd34aa4fcac7d901f46c",
+          "type": 3
+        },
+        "m_PlayOnAwake": 1,
+        "m_Volume": 1,
+        "m_Pitch": 1,
+        "Loop": 0,
+        "Mute": 0,
+        "Spatialize": 0,
+        "SpatializePostEffects": 0,
+        "Priority": 128,
+        "DopplerLevel": 1,
+        "MinDistance": 1,
+        "MaxDistance": 6,
+        "Pan2D": 0,
+        "rolloffMode": 1,
+        "BypassEffects": 0,
+        "BypassListenerEffects": 0,
+        "BypassReverbZones": 0,
+        "rolloffCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "panLevelCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      }
+    },
+    {
+      "sourceId": 3340,
+      "gameObjectId": 514,
+      "name": "pb1",
+      "hierarchy": "Scene/TX/pb1",
+      "activeSelf": true,
+      "activeInHierarchy": true,
+      "enabled": true,
+      "playOnAwake": true,
+      "mute": false,
+      "loop": false,
+      "volume": 1.0,
+      "pitch": 1.0,
+      "unityWorldPosition": [
+        71.15,
+        0.0,
+        41.85
+      ],
+      "godotWorldPosition": [
+        71.15,
+        0.0,
+        -41.85
+      ],
+      "worldMatrix": [
+        1.0,
+        0.0,
+        0.0,
+        71.15,
+        0.0,
+        -2.220446049250313e-16,
+        -1.0000000000000002,
+        0.0,
+        0.0,
+        1.0000000000000002,
+        -2.220446049250313e-16,
+        41.85,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "clipStatus": "verified",
+      "clip": {
+        "guid": "3853b168a7a2fe040a13bad8d0962f34",
+        "source": "Assets/AssetUse/Audio/pu_bu.ogg",
+        "sourceSha256": "aef0ee8e7fad30013eb82ebf7d50c4dfb41433b4b006e7be492ebfed0e7319f2",
+        "path": "res://assets/audio/pu_bu.ogg",
+        "deliveredSha256": "aef0ee8e7fad30013eb82ebf7d50c4dfb41433b4b006e7be492ebfed0e7319f2",
+        "bytes": 29564,
+        "isAlias": true
+      },
+      "eligibleOnLoad": true,
+      "spatial": {
+        "minDistance": 1.0,
+        "maxDistance": 6.0,
+        "rolloffMode": 1,
+        "pan2D": 0.0,
+        "spatialize": false,
+        "spatializePostEffects": false,
+        "dopplerLevel": 1.0,
+        "priority": 128,
+        "rolloffCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spatialBlendCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      },
+      "sourceComponent": {
+        "serializedVersion": 4,
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 514
+        },
+        "m_Enabled": 1,
+        "OutputAudioMixerGroup": {
+          "fileID": 0
+        },
+        "m_audioClip": {
+          "fileID": 8300000,
+          "guid": "3853b168a7a2fe040a13bad8d0962f34",
+          "type": 3
+        },
+        "m_PlayOnAwake": 1,
+        "m_Volume": 1,
+        "m_Pitch": 1,
+        "Loop": 0,
+        "Mute": 0,
+        "Spatialize": 0,
+        "SpatializePostEffects": 0,
+        "Priority": 128,
+        "DopplerLevel": 1,
+        "MinDistance": 1,
+        "MaxDistance": 6,
+        "Pan2D": 0,
+        "rolloffMode": 1,
+        "BypassEffects": 0,
+        "BypassListenerEffects": 0,
+        "BypassReverbZones": 0,
+        "rolloffCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            },
+            {
+              "serializedVersion": 3,
+              "time": 1,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "panLevelCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "spreadCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 0,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        },
+        "reverbZoneMixCustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [
+            {
+              "serializedVersion": 3,
+              "time": 0,
+              "value": 1,
+              "inSlope": 0,
+              "outSlope": 0,
+              "tangentMode": 0,
+              "weightedMode": 0,
+              "inWeight": 0.33333334,
+              "outWeight": 0.33333334
+            }
+          ],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      }
+    }
+  ]
+}

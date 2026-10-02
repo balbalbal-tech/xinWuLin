@@ -1,0 +1,2040 @@
+{
+  "source_commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "scope": "14 bound PNGs from 7 source prefabs; 5 authored Godot compositions",
+  "compositions": {
+    "strike": [
+      "strike_flash",
+      "strike_arc"
+    ],
+    "power": [
+      "power_slash",
+      "power_ring",
+      "power_smoke"
+    ],
+    "heal": [
+      "heal_swirl",
+      "heal_glow",
+      "heal_stars"
+    ],
+    "levelup": [
+      "level_rays",
+      "level_ring",
+      "level_streak",
+      "level_stars"
+    ],
+    "loot": [
+      "loot_flash",
+      "loot_glow"
+    ]
+  },
+  "textures": [
+    {
+      "alias": "strike_flash",
+      "output": "strike_flash.png",
+      "source_object": "Particle System (1)",
+      "prefab": {
+        "path": "Assets/AssetUse/Effect/sfx_wd_skr1001_hit.prefab",
+        "sha256": "f3e9509d4bcf7322f9afe6b3d545b1ba804ac49fba3a39bebf20ec45c85a6aac",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/AssetUse/Effect/sfx_wd_skr1001_hit.prefab"
+      },
+      "material": {
+        "path": "Assets/Material/武当剑法_(闪光01)_1.mat",
+        "sha256": "7582855844398da401c68da63723f3f1181bf4b3beb82de2e9cd5d243d4aa957",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/武当剑法_(闪光01)_1.mat"
+      },
+      "shader": {
+        "path": "Assets/Shader/UnlitTransparent.shader",
+        "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Shader/UnlitTransparent.shader"
+      },
+      "texture": {
+        "path": "Assets/Texture2D/武当剑法_(闪光01)_1.png",
+        "sha256": "20b6243f4415c7d468685db65c267ced5ff807b202e63c57fe7af7e74d53e976",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/武当剑法_(闪光01)_1.png"
+      },
+      "output_sha256": "20b6243f4415c7d468685db65c267ced5ff807b202e63c57fe7af7e74d53e976",
+      "width": 256,
+      "height": 256,
+      "texture_property": "_MainTex",
+      "source_texture_transform": {
+        "m_Texture": {
+          "fileID": 2800000,
+          "guid": "679c5d891d7457946b675e800da355c6",
+          "type": 3
+        },
+        "m_Scale": {
+          "x": 1,
+          "y": 1
+        },
+        "m_Offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "blend": "alpha",
+      "depth_write": false,
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "reverse": false,
+        "source_uv_module": {
+          "serializedVersion": 2,
+          "enabled": 0,
+          "mode": 0,
+          "timeMode": 0,
+          "fps": 30,
+          "frameOverTime": {
+            "serializedVersion": 2,
+            "minMaxState": 1,
+            "scalar": 0.9999,
+            "minScalar": 0.9999,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [
+                {
+                  "serializedVersion": 3,
+                  "time": 0,
+                  "value": 0,
+                  "inSlope": 0,
+                  "outSlope": 1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                },
+                {
+                  "serializedVersion": 3,
+                  "time": 1,
+                  "value": 1,
+                  "inSlope": 1,
+                  "outSlope": 0,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                }
+              ],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "startFrame": {
+            "serializedVersion": 2,
+            "minMaxState": 0,
+            "scalar": 0,
+            "minScalar": 0,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "speedRange": {
+            "x": 0,
+            "y": 1
+          },
+          "tilesX": 1,
+          "tilesY": 1,
+          "animationType": 0,
+          "rowIndex": 0,
+          "cycles": 1,
+          "uvChannelMask": -1,
+          "rowMode": 1,
+          "sprites": [
+            {
+              "sprite": {
+                "fileID": 0
+              }
+            }
+          ],
+          "flipU": 0,
+          "flipV": 0
+        }
+      },
+      "source_start_lifetime": 0.12
+    },
+    {
+      "alias": "strike_arc",
+      "output": "strike_arc.png",
+      "source_object": "Particle System (2)",
+      "prefab": {
+        "path": "Assets/AssetUse/Effect/sfx_wd_skr1001_hit.prefab",
+        "sha256": "f3e9509d4bcf7322f9afe6b3d545b1ba804ac49fba3a39bebf20ec45c85a6aac",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/AssetUse/Effect/sfx_wd_skr1001_hit.prefab"
+      },
+      "material": {
+        "path": "Assets/Material/燃木刀法_(光线02)_0.mat",
+        "sha256": "8955359e0898541cbdb2a5bb965eb312418acad843d998f564a1ddd114210f42",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/燃木刀法_(光线02)_0.mat"
+      },
+      "shader": {
+        "path": "Assets/Shader/UnlitTransparent.shader",
+        "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Shader/UnlitTransparent.shader"
+      },
+      "texture": {
+        "path": "Assets/Texture2D/燃木刀法_(光线02)_1.png",
+        "sha256": "5c04b0799fcf31b25e93084cc79ac8b701932d49b77684ce0cbf0672e322254c",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/燃木刀法_(光线02)_1.png"
+      },
+      "output_sha256": "5c04b0799fcf31b25e93084cc79ac8b701932d49b77684ce0cbf0672e322254c",
+      "width": 64,
+      "height": 64,
+      "texture_property": "_MainTex",
+      "source_texture_transform": {
+        "m_Texture": {
+          "fileID": 2800000,
+          "guid": "10b38a5abf4cccd4ca1210e21fc5e4b0",
+          "type": 3
+        },
+        "m_Scale": {
+          "x": 1,
+          "y": 1
+        },
+        "m_Offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "blend": "alpha",
+      "depth_write": false,
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "reverse": false,
+        "source_uv_module": {
+          "serializedVersion": 2,
+          "enabled": 0,
+          "mode": 0,
+          "timeMode": 0,
+          "fps": 30,
+          "frameOverTime": {
+            "serializedVersion": 2,
+            "minMaxState": 1,
+            "scalar": 0.9999,
+            "minScalar": 0.9999,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [
+                {
+                  "serializedVersion": 3,
+                  "time": 0,
+                  "value": 0,
+                  "inSlope": 0,
+                  "outSlope": 1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                },
+                {
+                  "serializedVersion": 3,
+                  "time": 1,
+                  "value": 1,
+                  "inSlope": 1,
+                  "outSlope": 0,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                }
+              ],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "startFrame": {
+            "serializedVersion": 2,
+            "minMaxState": 0,
+            "scalar": 0,
+            "minScalar": 0,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "speedRange": {
+            "x": 0,
+            "y": 1
+          },
+          "tilesX": 1,
+          "tilesY": 1,
+          "animationType": 0,
+          "rowIndex": 0,
+          "cycles": 1,
+          "uvChannelMask": -1,
+          "rowMode": 1,
+          "sprites": [
+            {
+              "sprite": {
+                "fileID": 0
+              }
+            }
+          ],
+          "flipU": 0,
+          "flipV": 0
+        }
+      },
+      "source_start_lifetime": 0.12
+    },
+    {
+      "alias": "power_slash",
+      "output": "power_slash.png",
+      "source_object": "Particle System",
+      "prefab": {
+        "path": "Assets/AssetUse/Effect/sfx_j_hit.prefab",
+        "sha256": "406b0dbab2eea8dcacb0fe8463016f112464c55033a6d8017aa182fdc3548e95",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/AssetUse/Effect/sfx_j_hit.prefab"
+      },
+      "material": {
+        "path": "Assets/Material/flashd_03_add.mat",
+        "sha256": "0bb3961ac5e70c5aeb3efce27b405d681aa56953a47964264ffdad358995990c",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/flashd_03_add.mat"
+      },
+      "shader": {
+        "path": "Assets/Shader/UnlitTransparent.shader",
+        "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Shader/UnlitTransparent.shader"
+      },
+      "texture": {
+        "path": "Assets/Texture2D/flashd_03.png",
+        "sha256": "eea34b46d886b83d825a549b852ad08188f9cb7e38e1416a88bf9d02f7821ff4",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/flashd_03.png"
+      },
+      "output_sha256": "eea34b46d886b83d825a549b852ad08188f9cb7e38e1416a88bf9d02f7821ff4",
+      "width": 128,
+      "height": 128,
+      "texture_property": "_MainTex",
+      "source_texture_transform": {
+        "m_Texture": {
+          "fileID": 2800000,
+          "guid": "13031e418651c8747bf4d92a4931abd1",
+          "type": 3
+        },
+        "m_Scale": {
+          "x": 1,
+          "y": 1
+        },
+        "m_Offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "blend": "alpha",
+      "depth_write": false,
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "reverse": false,
+        "source_uv_module": {
+          "serializedVersion": 2,
+          "enabled": 0,
+          "mode": 0,
+          "timeMode": 0,
+          "fps": 30,
+          "frameOverTime": {
+            "serializedVersion": 2,
+            "minMaxState": 1,
+            "scalar": 0.9999,
+            "minScalar": 0.9999,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [
+                {
+                  "serializedVersion": 3,
+                  "time": 0,
+                  "value": 0,
+                  "inSlope": 0,
+                  "outSlope": 1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                },
+                {
+                  "serializedVersion": 3,
+                  "time": 1,
+                  "value": 1,
+                  "inSlope": 1,
+                  "outSlope": 0,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                }
+              ],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "startFrame": {
+            "serializedVersion": 2,
+            "minMaxState": 0,
+            "scalar": 0,
+            "minScalar": 0,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "speedRange": {
+            "x": 0,
+            "y": 1
+          },
+          "tilesX": 1,
+          "tilesY": 1,
+          "animationType": 0,
+          "rowIndex": 0,
+          "cycles": 1,
+          "uvChannelMask": -1,
+          "rowMode": 1,
+          "sprites": [
+            {
+              "sprite": {
+                "fileID": 0
+              }
+            }
+          ],
+          "flipU": 0,
+          "flipV": 0
+        }
+      },
+      "source_start_lifetime": 0.14
+    },
+    {
+      "alias": "power_ring",
+      "output": "power_ring.png",
+      "source_object": "quanquan",
+      "prefab": {
+        "path": "Assets/AssetUse/Effect/sfx_ty_sx.prefab",
+        "sha256": "44efbfd92f78fa49025c25b2939ca5f5f0f5eb73a308a66bfe2792149c08050f",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/AssetUse/Effect/sfx_ty_sx.prefab"
+      },
+      "material": {
+        "path": "Assets/Material/diver_02_add.mat",
+        "sha256": "ea3d022debf3a0c0ac6b58656893e520295308a14f8eb0fb64809202021826f6",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/diver_02_add.mat"
+      },
+      "shader": {
+        "path": "Assets/Shader/UnlitTransparent.shader",
+        "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Shader/UnlitTransparent.shader"
+      },
+      "texture": {
+        "path": "Assets/Texture2D/diver_02.png",
+        "sha256": "51717f7afca8ebe9bfd3c1c48f94dd5e40ea276985796d312518c58ef81526dc",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/diver_02.png"
+      },
+      "output_sha256": "51717f7afca8ebe9bfd3c1c48f94dd5e40ea276985796d312518c58ef81526dc",
+      "width": 512,
+      "height": 512,
+      "texture_property": "_MainTex",
+      "source_texture_transform": {
+        "m_Texture": {
+          "fileID": 2800000,
+          "guid": "ab59cae777478754ca592138238ff60c",
+          "type": 3
+        },
+        "m_Scale": {
+          "x": 1,
+          "y": 1
+        },
+        "m_Offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "blend": "alpha",
+      "depth_write": false,
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "reverse": true,
+        "source_uv_module": {
+          "serializedVersion": 2,
+          "enabled": 0,
+          "mode": 0,
+          "timeMode": 0,
+          "fps": 30,
+          "frameOverTime": {
+            "serializedVersion": 2,
+            "minMaxState": 1,
+            "scalar": 0.9999,
+            "minScalar": 0.9999,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [
+                {
+                  "serializedVersion": 3,
+                  "time": 0,
+                  "value": 1,
+                  "inSlope": -1,
+                  "outSlope": -1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                },
+                {
+                  "serializedVersion": 3,
+                  "time": 1,
+                  "value": 0,
+                  "inSlope": -1,
+                  "outSlope": -1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                }
+              ],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "startFrame": {
+            "serializedVersion": 2,
+            "minMaxState": 0,
+            "scalar": 0,
+            "minScalar": 0,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "speedRange": {
+            "x": 0,
+            "y": 1
+          },
+          "tilesX": 5,
+          "tilesY": 5,
+          "animationType": 0,
+          "rowIndex": 0,
+          "cycles": 1,
+          "uvChannelMask": -1,
+          "rowMode": 1,
+          "sprites": [
+            {
+              "sprite": {
+                "fileID": 0
+              }
+            }
+          ],
+          "flipU": 0,
+          "flipV": 0
+        }
+      },
+      "source_start_lifetime": 0.3
+    },
+    {
+      "alias": "power_smoke",
+      "output": "power_smoke.png",
+      "source_object": "xulie",
+      "prefab": {
+        "path": "Assets/AssetUse/Effect/sfx_ty_sx.prefab",
+        "sha256": "44efbfd92f78fa49025c25b2939ca5f5f0f5eb73a308a66bfe2792149c08050f",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/AssetUse/Effect/sfx_ty_sx.prefab"
+      },
+      "material": {
+        "path": "Assets/Material/yan_01_add_1.mat",
+        "sha256": "462bca5aaea60ed86ea2527dca17c383c345ab49e0b818e89e3b4eadee6f03a6",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/yan_01_add_1.mat"
+      },
+      "shader": {
+        "path": "Assets/Shader/UnlitTransparent.shader",
+        "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Shader/UnlitTransparent.shader"
+      },
+      "texture": {
+        "path": "Assets/Texture2D/yan_01_7.png",
+        "sha256": "1e007527279f8f57460713e7c31b14d9b7fdd07806a52a8be45399535e1999c3",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/yan_01_7.png"
+      },
+      "output_sha256": "1e007527279f8f57460713e7c31b14d9b7fdd07806a52a8be45399535e1999c3",
+      "width": 512,
+      "height": 512,
+      "texture_property": "_MainTex",
+      "source_texture_transform": {
+        "m_Texture": {
+          "fileID": 2800000,
+          "guid": "4e73a47bf8e201342a66f03f79bc77f4",
+          "type": 3
+        },
+        "m_Scale": {
+          "x": 1,
+          "y": 1
+        },
+        "m_Offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "blend": "alpha",
+      "depth_write": false,
+      "sheet": {
+        "columns": 4,
+        "rows": 3,
+        "frames": 12,
+        "reverse": true,
+        "source_uv_module": {
+          "serializedVersion": 2,
+          "enabled": 1,
+          "mode": 0,
+          "timeMode": 0,
+          "fps": 30,
+          "frameOverTime": {
+            "serializedVersion": 2,
+            "minMaxState": 1,
+            "scalar": 0.9999,
+            "minScalar": 0.9999,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [
+                {
+                  "serializedVersion": 3,
+                  "time": 0,
+                  "value": 1,
+                  "inSlope": -1,
+                  "outSlope": -1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                },
+                {
+                  "serializedVersion": 3,
+                  "time": 1,
+                  "value": 0,
+                  "inSlope": -1,
+                  "outSlope": -1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                }
+              ],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "startFrame": {
+            "serializedVersion": 2,
+            "minMaxState": 0,
+            "scalar": 0,
+            "minScalar": 0,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "speedRange": {
+            "x": 0,
+            "y": 1
+          },
+          "tilesX": 4,
+          "tilesY": 3,
+          "animationType": 0,
+          "rowIndex": 0,
+          "cycles": 1,
+          "uvChannelMask": -1,
+          "rowMode": 1,
+          "sprites": [
+            {
+              "sprite": {
+                "fileID": 0
+              }
+            }
+          ],
+          "flipU": 0,
+          "flipV": 0
+        }
+      },
+      "source_start_lifetime": 0.3
+    },
+    {
+      "alias": "heal_swirl",
+      "output": "heal_swirl.png",
+      "source_object": "yun2",
+      "prefab": {
+        "path": "Assets/AssetUse/Effect/sfx_em_skr1007_buff.prefab",
+        "sha256": "6942a48b60e96da1e9c3e82bf2b8dfd84fb6952d82dd01203656286874f43a6c",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/AssetUse/Effect/sfx_em_skr1007_buff.prefab"
+      },
+      "material": {
+        "path": "Assets/Material/流水决_(晕2)_9.mat",
+        "sha256": "25c4f2c381a80e5df13924d32d17e14bdec77c85dfb0c3d0e9f058a41e29c9e4",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/流水决_(晕2)_9.mat"
+      },
+      "shader": {
+        "path": "Assets/Shader/UnlitTransparent.shader",
+        "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Shader/UnlitTransparent.shader"
+      },
+      "texture": {
+        "path": "Assets/Texture2D/流水决_(晕2)_10.png",
+        "sha256": "d711bfda72920a61cf93a1f5189403214a0fc3fe49da923c3f85edd4b936d1fc",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/流水决_(晕2)_10.png"
+      },
+      "output_sha256": "d711bfda72920a61cf93a1f5189403214a0fc3fe49da923c3f85edd4b936d1fc",
+      "width": 128,
+      "height": 128,
+      "texture_property": "_MainTex",
+      "source_texture_transform": {
+        "m_Texture": {
+          "fileID": 2800000,
+          "guid": "647da3e6c90ab0a4dbb548d9dfe696e0",
+          "type": 3
+        },
+        "m_Scale": {
+          "x": 1,
+          "y": 1
+        },
+        "m_Offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "blend": "alpha",
+      "depth_write": false,
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "reverse": false,
+        "source_uv_module": {
+          "serializedVersion": 2,
+          "enabled": 0,
+          "mode": 0,
+          "timeMode": 0,
+          "fps": 30,
+          "frameOverTime": {
+            "serializedVersion": 2,
+            "minMaxState": 1,
+            "scalar": 0.9999,
+            "minScalar": 0.9999,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [
+                {
+                  "serializedVersion": 3,
+                  "time": 0,
+                  "value": 0,
+                  "inSlope": 0,
+                  "outSlope": 1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                },
+                {
+                  "serializedVersion": 3,
+                  "time": 1,
+                  "value": 1,
+                  "inSlope": 1,
+                  "outSlope": 0,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                }
+              ],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "startFrame": {
+            "serializedVersion": 2,
+            "minMaxState": 0,
+            "scalar": 0,
+            "minScalar": 0,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "speedRange": {
+            "x": 0,
+            "y": 1
+          },
+          "tilesX": 1,
+          "tilesY": 1,
+          "animationType": 0,
+          "rowIndex": 0,
+          "cycles": 1,
+          "uvChannelMask": -1,
+          "rowMode": 1,
+          "sprites": [
+            {
+              "sprite": {
+                "fileID": 0
+              }
+            }
+          ],
+          "flipU": 0,
+          "flipV": 0
+        }
+      },
+      "source_start_lifetime": 5
+    },
+    {
+      "alias": "heal_glow",
+      "output": "heal_glow.png",
+      "source_object": "ghuangyun2 (2)",
+      "prefab": {
+        "path": "Assets/AssetUse/Effect/sfx_em_skr1007_buff.prefab",
+        "sha256": "6942a48b60e96da1e9c3e82bf2b8dfd84fb6952d82dd01203656286874f43a6c",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/AssetUse/Effect/sfx_em_skr1007_buff.prefab"
+      },
+      "material": {
+        "path": "Assets/Material/普济众生_(晕)_10.mat",
+        "sha256": "893191c7279e0e2441d03fc0df6644f033fdbd2ba6371e05022c40b4bc6340ba",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/普济众生_(晕)_10.mat"
+      },
+      "shader": {
+        "path": "Assets/Shader/UnlitTransparent.shader",
+        "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Shader/UnlitTransparent.shader"
+      },
+      "texture": {
+        "path": "Assets/Texture2D/普济众生_(晕)_10.png",
+        "sha256": "f0cfd2cc09960958a862d658dea334d0b407c1f7906e351c86385f27df219e70",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/普济众生_(晕)_10.png"
+      },
+      "output_sha256": "f0cfd2cc09960958a862d658dea334d0b407c1f7906e351c86385f27df219e70",
+      "width": 128,
+      "height": 128,
+      "texture_property": "_MainTex",
+      "source_texture_transform": {
+        "m_Texture": {
+          "fileID": 2800000,
+          "guid": "0dd0d4062f27bac409dea6e1329a1ebd",
+          "type": 3
+        },
+        "m_Scale": {
+          "x": 1,
+          "y": 1
+        },
+        "m_Offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "blend": "alpha",
+      "depth_write": false,
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "reverse": false,
+        "source_uv_module": {
+          "serializedVersion": 2,
+          "enabled": 0,
+          "mode": 0,
+          "timeMode": 0,
+          "fps": 30,
+          "frameOverTime": {
+            "serializedVersion": 2,
+            "minMaxState": 1,
+            "scalar": 0.9999,
+            "minScalar": 0.9999,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [
+                {
+                  "serializedVersion": 3,
+                  "time": 0,
+                  "value": 0,
+                  "inSlope": 0,
+                  "outSlope": 1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                },
+                {
+                  "serializedVersion": 3,
+                  "time": 1,
+                  "value": 1,
+                  "inSlope": 1,
+                  "outSlope": 0,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                }
+              ],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "startFrame": {
+            "serializedVersion": 2,
+            "minMaxState": 0,
+            "scalar": 0,
+            "minScalar": 0,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "speedRange": {
+            "x": 0,
+            "y": 1
+          },
+          "tilesX": 1,
+          "tilesY": 1,
+          "animationType": 0,
+          "rowIndex": 0,
+          "cycles": 1,
+          "uvChannelMask": -1,
+          "rowMode": 1,
+          "sprites": [
+            {
+              "sprite": {
+                "fileID": 0
+              }
+            }
+          ],
+          "flipU": 0,
+          "flipV": 0
+        }
+      },
+      "source_start_lifetime": 5
+    },
+    {
+      "alias": "heal_stars",
+      "output": "heal_stars.png",
+      "source_object": "shang xingxing",
+      "prefab": {
+        "path": "Assets/AssetUse/Effect/sfx_em_skr1005_buff.prefab",
+        "sha256": "87919fc076ef4ba9bb276bc095c3ad1df9eb1c24bc778dc730ee8ad5d3270fb0",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/AssetUse/Effect/sfx_em_skr1005_buff.prefab"
+      },
+      "material": {
+        "path": "Assets/Material/观音诀_(星光)_9.mat",
+        "sha256": "3f18d399082213e8b4c11d2fd476a70295484a3bc2868d4772ba056b8fe1513b",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/观音诀_(星光)_9.mat"
+      },
+      "shader": {
+        "path": "Assets/Shader/UnlitTransparent.shader",
+        "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Shader/UnlitTransparent.shader"
+      },
+      "texture": {
+        "path": "Assets/Texture2D/观音诀_(星光)_10.png",
+        "sha256": "667c2e841240eb9cf7fb28647632aea0526427938add8689d8667e838170821b",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/观音诀_(星光)_10.png"
+      },
+      "output_sha256": "667c2e841240eb9cf7fb28647632aea0526427938add8689d8667e838170821b",
+      "width": 256,
+      "height": 512,
+      "texture_property": "_MainTex",
+      "source_texture_transform": {
+        "m_Texture": {
+          "fileID": 2800000,
+          "guid": "9a29994e2b7f8864f8c2b4100ec4d348",
+          "type": 3
+        },
+        "m_Scale": {
+          "x": 1,
+          "y": 1
+        },
+        "m_Offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "blend": "alpha",
+      "depth_write": false,
+      "sheet": {
+        "columns": 3,
+        "rows": 3,
+        "frames": 9,
+        "reverse": false,
+        "source_uv_module": {
+          "serializedVersion": 2,
+          "enabled": 1,
+          "mode": 0,
+          "timeMode": 0,
+          "fps": 30,
+          "frameOverTime": {
+            "serializedVersion": 2,
+            "minMaxState": 1,
+            "scalar": 0.7777778,
+            "minScalar": 0.9999,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [
+                {
+                  "serializedVersion": 3,
+                  "time": 0,
+                  "value": 0,
+                  "inSlope": 0,
+                  "outSlope": 1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                },
+                {
+                  "serializedVersion": 3,
+                  "time": 1,
+                  "value": 1,
+                  "inSlope": 1,
+                  "outSlope": 1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                }
+              ],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "startFrame": {
+            "serializedVersion": 2,
+            "minMaxState": 0,
+            "scalar": 0,
+            "minScalar": 0,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "speedRange": {
+            "x": 0,
+            "y": 1
+          },
+          "tilesX": 3,
+          "tilesY": 3,
+          "animationType": 0,
+          "rowIndex": 0,
+          "cycles": 1,
+          "uvChannelMask": -1,
+          "rowMode": 1,
+          "sprites": [
+            {
+              "sprite": {
+                "fileID": 0
+              }
+            }
+          ],
+          "flipU": 0,
+          "flipV": 0
+        }
+      },
+      "source_start_lifetime": 30
+    },
+    {
+      "alias": "level_rays",
+      "output": "level_rays.png",
+      "source_object": "dahuan",
+      "prefab": {
+        "path": "Assets/AssetUse/Effect/sfx_ty_sj.prefab",
+        "sha256": "f92f43441abf2f671b0c8303059501f71067b427c70cd50068d8f6a9a8edf3a9",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/AssetUse/Effect/sfx_ty_sj.prefab"
+      },
+      "material": {
+        "path": "Assets/Material/罗汉阵_(喷射光芒)_1.mat",
+        "sha256": "1ff0af98c01b79c78930d55452c8e6afa7efd2f206bf33d5950d0ea6b0301eae",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/罗汉阵_(喷射光芒)_1.mat"
+      },
+      "shader": {
+        "path": "Assets/Shader/UnlitTransparent.shader",
+        "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Shader/UnlitTransparent.shader"
+      },
+      "texture": {
+        "path": "Assets/Texture2D/罗汉阵_(喷射光芒)_2.png",
+        "sha256": "bdf9854f6ab09b6d402bdfd954f934562753a9dcb70c422ad5e3c27bb4dd4dad",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/罗汉阵_(喷射光芒)_2.png"
+      },
+      "output_sha256": "bdf9854f6ab09b6d402bdfd954f934562753a9dcb70c422ad5e3c27bb4dd4dad",
+      "width": 32,
+      "height": 64,
+      "texture_property": "_MainTex",
+      "source_texture_transform": {
+        "m_Texture": {
+          "fileID": 2800000,
+          "guid": "e9c1d121382a7c143b25d60b38b3d10e",
+          "type": 3
+        },
+        "m_Scale": {
+          "x": 1,
+          "y": 1
+        },
+        "m_Offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "blend": "alpha",
+      "depth_write": false,
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "reverse": false,
+        "source_uv_module": {
+          "serializedVersion": 2,
+          "enabled": 0,
+          "mode": 0,
+          "timeMode": 0,
+          "fps": 30,
+          "frameOverTime": {
+            "serializedVersion": 2,
+            "minMaxState": 1,
+            "scalar": 0.9999,
+            "minScalar": 0.9999,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [
+                {
+                  "serializedVersion": 3,
+                  "time": 0,
+                  "value": 0,
+                  "inSlope": 0,
+                  "outSlope": 1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                },
+                {
+                  "serializedVersion": 3,
+                  "time": 1,
+                  "value": 1,
+                  "inSlope": 1,
+                  "outSlope": 0,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                }
+              ],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "startFrame": {
+            "serializedVersion": 2,
+            "minMaxState": 0,
+            "scalar": 0,
+            "minScalar": 0,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "speedRange": {
+            "x": 0,
+            "y": 1
+          },
+          "tilesX": 1,
+          "tilesY": 1,
+          "animationType": 0,
+          "rowIndex": 0,
+          "cycles": 1,
+          "uvChannelMask": -1,
+          "rowMode": 1,
+          "sprites": [
+            {
+              "sprite": {
+                "fileID": 0
+              }
+            }
+          ],
+          "flipU": 0,
+          "flipV": 0
+        }
+      },
+      "source_start_lifetime": 0.3
+    },
+    {
+      "alias": "level_ring",
+      "output": "level_ring.png",
+      "source_object": "dihuan",
+      "prefab": {
+        "path": "Assets/AssetUse/Effect/sfx_ty_sj.prefab",
+        "sha256": "f92f43441abf2f671b0c8303059501f71067b427c70cd50068d8f6a9a8edf3a9",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/AssetUse/Effect/sfx_ty_sj.prefab"
+      },
+      "material": {
+        "path": "Assets/Material/佛光战气_(圆光02).mat",
+        "sha256": "ab99f9af395d505b60fca73bd02620de19779d87187a07bd8b1a84f8df0ffd91",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/佛光战气_(圆光02).mat"
+      },
+      "shader": {
+        "path": "Assets/Shader/UnlitTransparent.shader",
+        "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Shader/UnlitTransparent.shader"
+      },
+      "texture": {
+        "path": "Assets/Texture2D/佛光战气_(圆光02).png",
+        "sha256": "eafb821fac581a039e054c86bb3dda13017635064ee98f2ccc5d9c61d92b37b0",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/佛光战气_(圆光02).png"
+      },
+      "output_sha256": "eafb821fac581a039e054c86bb3dda13017635064ee98f2ccc5d9c61d92b37b0",
+      "width": 64,
+      "height": 64,
+      "texture_property": "_MainTex",
+      "source_texture_transform": {
+        "m_Texture": {
+          "fileID": 2800000,
+          "guid": "f593962f6e0f2a64e8dcc158b5a00123",
+          "type": 3
+        },
+        "m_Scale": {
+          "x": 1,
+          "y": 1
+        },
+        "m_Offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "blend": "alpha",
+      "depth_write": false,
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "reverse": false,
+        "source_uv_module": {
+          "serializedVersion": 2,
+          "enabled": 0,
+          "mode": 0,
+          "timeMode": 0,
+          "fps": 30,
+          "frameOverTime": {
+            "serializedVersion": 2,
+            "minMaxState": 1,
+            "scalar": 0.9999,
+            "minScalar": 0.9999,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [
+                {
+                  "serializedVersion": 3,
+                  "time": 0,
+                  "value": 0,
+                  "inSlope": 0,
+                  "outSlope": 1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                },
+                {
+                  "serializedVersion": 3,
+                  "time": 1,
+                  "value": 1,
+                  "inSlope": 1,
+                  "outSlope": 0,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                }
+              ],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "startFrame": {
+            "serializedVersion": 2,
+            "minMaxState": 0,
+            "scalar": 0,
+            "minScalar": 0,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "speedRange": {
+            "x": 0,
+            "y": 1
+          },
+          "tilesX": 1,
+          "tilesY": 1,
+          "animationType": 0,
+          "rowIndex": 0,
+          "cycles": 1,
+          "uvChannelMask": -1,
+          "rowMode": 1,
+          "sprites": [
+            {
+              "sprite": {
+                "fileID": 0
+              }
+            }
+          ],
+          "flipU": 0,
+          "flipV": 0
+        }
+      },
+      "source_start_lifetime": 0.9
+    },
+    {
+      "alias": "level_streak",
+      "output": "level_streak.png",
+      "source_object": "luoxuan",
+      "prefab": {
+        "path": "Assets/AssetUse/Effect/sfx_ty_sj.prefab",
+        "sha256": "f92f43441abf2f671b0c8303059501f71067b427c70cd50068d8f6a9a8edf3a9",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/AssetUse/Effect/sfx_ty_sj.prefab"
+      },
+      "material": {
+        "path": "Assets/Material/升级_(光条)_1.mat",
+        "sha256": "575218a505ad0c59c8c05b05ebddcaa958d2fab1bc471875d6bf6f414bed86a2",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/升级_(光条)_1.mat"
+      },
+      "shader": {
+        "path": "Assets/Shader/UnlitTransparent.shader",
+        "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Shader/UnlitTransparent.shader"
+      },
+      "texture": {
+        "path": "Assets/Texture2D/升级_(光条)_1.png",
+        "sha256": "a7c77d60440f983a6c0e4be0f35e37166f26dcfd664673f128902610b57e2954",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/升级_(光条)_1.png"
+      },
+      "output_sha256": "a7c77d60440f983a6c0e4be0f35e37166f26dcfd664673f128902610b57e2954",
+      "width": 32,
+      "height": 64,
+      "texture_property": "_MainTex",
+      "source_texture_transform": {
+        "m_Texture": {
+          "fileID": 2800000,
+          "guid": "b1a2cae046c5b044db96b13ba43f01c2",
+          "type": 3
+        },
+        "m_Scale": {
+          "x": 1,
+          "y": 1
+        },
+        "m_Offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "blend": "alpha",
+      "depth_write": false,
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "reverse": false,
+        "source_uv_module": {
+          "serializedVersion": 2,
+          "enabled": 0,
+          "mode": 0,
+          "timeMode": 0,
+          "fps": 30,
+          "frameOverTime": {
+            "serializedVersion": 2,
+            "minMaxState": 1,
+            "scalar": 0.9999,
+            "minScalar": 0.9999,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [
+                {
+                  "serializedVersion": 3,
+                  "time": 0,
+                  "value": 0,
+                  "inSlope": 0,
+                  "outSlope": 1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                },
+                {
+                  "serializedVersion": 3,
+                  "time": 1,
+                  "value": 1,
+                  "inSlope": 1,
+                  "outSlope": 0,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                }
+              ],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "startFrame": {
+            "serializedVersion": 2,
+            "minMaxState": 0,
+            "scalar": 0,
+            "minScalar": 0,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "speedRange": {
+            "x": 0,
+            "y": 1
+          },
+          "tilesX": 1,
+          "tilesY": 1,
+          "animationType": 0,
+          "rowIndex": 0,
+          "cycles": 1,
+          "uvChannelMask": -1,
+          "rowMode": 1,
+          "sprites": [
+            {
+              "sprite": {
+                "fileID": 0
+              }
+            }
+          ],
+          "flipU": 0,
+          "flipV": 0
+        }
+      },
+      "source_start_lifetime": 0.9
+    },
+    {
+      "alias": "level_stars",
+      "output": "level_stars.png",
+      "source_object": "xingxing",
+      "prefab": {
+        "path": "Assets/AssetUse/Effect/sfx_ty_sj.prefab",
+        "sha256": "f92f43441abf2f671b0c8303059501f71067b427c70cd50068d8f6a9a8edf3a9",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/AssetUse/Effect/sfx_ty_sj.prefab"
+      },
+      "material": {
+        "path": "Assets/Material/不灭心法_0.mat",
+        "sha256": "981df118932fd111b4215cb1b8023d380d2e2197f89d3d21dc18f04ccd252bd9",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/不灭心法_0.mat"
+      },
+      "shader": {
+        "path": "Assets/Shader/UnlitTransparent.shader",
+        "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Shader/UnlitTransparent.shader"
+      },
+      "texture": {
+        "path": "Assets/Texture2D/不灭心法_0.png",
+        "sha256": "686b55cdbb924e17e437c86f88895d719a3c754462fe8fd726c3305f0f64d2dd",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/不灭心法_0.png"
+      },
+      "output_sha256": "686b55cdbb924e17e437c86f88895d719a3c754462fe8fd726c3305f0f64d2dd",
+      "width": 512,
+      "height": 512,
+      "texture_property": "_MainTex",
+      "source_texture_transform": {
+        "m_Texture": {
+          "fileID": 2800000,
+          "guid": "be15118bc09166b4c9351d4283b67ea3",
+          "type": 3
+        },
+        "m_Scale": {
+          "x": 1,
+          "y": 1
+        },
+        "m_Offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "blend": "alpha",
+      "depth_write": false,
+      "sheet": {
+        "columns": 3,
+        "rows": 3,
+        "frames": 9,
+        "reverse": false,
+        "source_uv_module": {
+          "serializedVersion": 2,
+          "enabled": 1,
+          "mode": 0,
+          "timeMode": 2,
+          "fps": 20,
+          "frameOverTime": {
+            "serializedVersion": 2,
+            "minMaxState": 1,
+            "scalar": 0.9999,
+            "minScalar": 0.9999,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [
+                {
+                  "serializedVersion": 3,
+                  "time": 0,
+                  "value": 0,
+                  "inSlope": 0,
+                  "outSlope": 1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                },
+                {
+                  "serializedVersion": 3,
+                  "time": 1,
+                  "value": 1,
+                  "inSlope": 1,
+                  "outSlope": 0,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                }
+              ],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "startFrame": {
+            "serializedVersion": 2,
+            "minMaxState": 0,
+            "scalar": 0,
+            "minScalar": 0,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "speedRange": {
+            "x": 0,
+            "y": 1
+          },
+          "tilesX": 3,
+          "tilesY": 3,
+          "animationType": 0,
+          "rowIndex": 0,
+          "cycles": 1,
+          "uvChannelMask": -1,
+          "rowMode": 1,
+          "sprites": [
+            {
+              "sprite": {
+                "fileID": 0
+              }
+            }
+          ],
+          "flipU": 0,
+          "flipV": 0
+        }
+      },
+      "source_start_lifetime": 0.55
+    },
+    {
+      "alias": "loot_flash",
+      "output": "loot_flash.png",
+      "source_object": "shexian",
+      "prefab": {
+        "path": "Assets/AssetUse/Effect/sfx_ty_dl.prefab",
+        "sha256": "3164cef626d02aaa0fb05861e8fd6c5f1bf67b13858bf70f706488cedaa3de33",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/AssetUse/Effect/sfx_ty_dl.prefab"
+      },
+      "material": {
+        "path": "Assets/Material/flashd_02_add.mat",
+        "sha256": "e6b2b44a4185babb2924989672403440de36cd06bb852a8c83d15c58b659003d",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/flashd_02_add.mat"
+      },
+      "shader": {
+        "path": "Assets/Shader/UnlitTransparent.shader",
+        "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Shader/UnlitTransparent.shader"
+      },
+      "texture": {
+        "path": "Assets/Texture2D/flashd_02.png",
+        "sha256": "c081d75fe7b875c43c63c85de43c5484593cca9fcc72d4c512daa995bafc6849",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/flashd_02.png"
+      },
+      "output_sha256": "c081d75fe7b875c43c63c85de43c5484593cca9fcc72d4c512daa995bafc6849",
+      "width": 128,
+      "height": 128,
+      "texture_property": "_MainTex",
+      "source_texture_transform": {
+        "m_Texture": {
+          "fileID": 2800000,
+          "guid": "1cd03555b88e81a41abc3b8f86dbab40",
+          "type": 3
+        },
+        "m_Scale": {
+          "x": 1,
+          "y": 1
+        },
+        "m_Offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "blend": "alpha",
+      "depth_write": false,
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "reverse": false,
+        "source_uv_module": {
+          "serializedVersion": 2,
+          "enabled": 0,
+          "mode": 0,
+          "timeMode": 0,
+          "fps": 30,
+          "frameOverTime": {
+            "serializedVersion": 2,
+            "minMaxState": 1,
+            "scalar": 0.9999,
+            "minScalar": 0.9999,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [
+                {
+                  "serializedVersion": 3,
+                  "time": 0,
+                  "value": 0,
+                  "inSlope": 0,
+                  "outSlope": 1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                },
+                {
+                  "serializedVersion": 3,
+                  "time": 1,
+                  "value": 1,
+                  "inSlope": 1,
+                  "outSlope": 0,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                }
+              ],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "startFrame": {
+            "serializedVersion": 2,
+            "minMaxState": 0,
+            "scalar": 0,
+            "minScalar": 0,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "speedRange": {
+            "x": 0,
+            "y": 1
+          },
+          "tilesX": 1,
+          "tilesY": 1,
+          "animationType": 0,
+          "rowIndex": 0,
+          "cycles": 1,
+          "uvChannelMask": -1,
+          "rowMode": 1,
+          "sprites": [
+            {
+              "sprite": {
+                "fileID": 0
+              }
+            }
+          ],
+          "flipU": 0,
+          "flipV": 0
+        }
+      },
+      "source_start_lifetime": 1
+    },
+    {
+      "alias": "loot_glow",
+      "output": "loot_glow.png",
+      "source_object": "guangyun",
+      "prefab": {
+        "path": "Assets/AssetUse/Effect/sfx_ty_dl.prefab",
+        "sha256": "3164cef626d02aaa0fb05861e8fd6c5f1bf67b13858bf70f706488cedaa3de33",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/AssetUse/Effect/sfx_ty_dl.prefab"
+      },
+      "material": {
+        "path": "Assets/Material/lightd_01_add_0.mat",
+        "sha256": "87e59b4dd4c2bb7ef45053e3a0cad97a5ed0bfe6ac1bc3d6ae78600715ca888c",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/lightd_01_add_0.mat"
+      },
+      "shader": {
+        "path": "Assets/Shader/UnlitTransparent.shader",
+        "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Shader/UnlitTransparent.shader"
+      },
+      "texture": {
+        "path": "Assets/Texture2D/lightd_01_0.png",
+        "sha256": "f3e5d78ab91e31ee371a69d0963de878ccf357e769c11b89ec637bd67e838b46",
+        "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/lightd_01_0.png"
+      },
+      "output_sha256": "f3e5d78ab91e31ee371a69d0963de878ccf357e769c11b89ec637bd67e838b46",
+      "width": 128,
+      "height": 128,
+      "texture_property": "_MainTex",
+      "source_texture_transform": {
+        "m_Texture": {
+          "fileID": 2800000,
+          "guid": "80560f2eb717df64b82b2a759b110d58",
+          "type": 3
+        },
+        "m_Scale": {
+          "x": 1,
+          "y": 1
+        },
+        "m_Offset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "blend": "alpha",
+      "depth_write": false,
+      "sheet": {
+        "columns": 1,
+        "rows": 1,
+        "frames": 1,
+        "reverse": false,
+        "source_uv_module": {
+          "serializedVersion": 2,
+          "enabled": 0,
+          "mode": 0,
+          "timeMode": 0,
+          "fps": 30,
+          "frameOverTime": {
+            "serializedVersion": 2,
+            "minMaxState": 1,
+            "scalar": 0.9999,
+            "minScalar": 0.9999,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [
+                {
+                  "serializedVersion": 3,
+                  "time": 0,
+                  "value": 0,
+                  "inSlope": 0,
+                  "outSlope": 1,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                },
+                {
+                  "serializedVersion": 3,
+                  "time": 1,
+                  "value": 1,
+                  "inSlope": 1,
+                  "outSlope": 0,
+                  "tangentMode": 0,
+                  "weightedMode": 0,
+                  "inWeight": 0.33333334,
+                  "outWeight": 0.33333334
+                }
+              ],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "startFrame": {
+            "serializedVersion": 2,
+            "minMaxState": 0,
+            "scalar": 0,
+            "minScalar": 0,
+            "maxCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            },
+            "minCurve": {
+              "serializedVersion": 2,
+              "m_Curve": [],
+              "m_PreInfinity": 2,
+              "m_PostInfinity": 2,
+              "m_RotationOrder": 4
+            }
+          },
+          "speedRange": {
+            "x": 0,
+            "y": 1
+          },
+          "tilesX": 1,
+          "tilesY": 1,
+          "animationType": 0,
+          "rowIndex": 0,
+          "cycles": 1,
+          "uvChannelMask": -1,
+          "rowMode": 1,
+          "sprites": [
+            {
+              "sprite": {
+                "fileID": 0
+              }
+            }
+          ],
+          "flipU": 0,
+          "flipV": 0
+        }
+      },
+      "source_start_lifetime": 1
+    }
+  ],
+  "deviations": [
+    "Godot timing, scale, screen placement and finite lifetimes are authored for the new server rules.",
+    "Original particle emitters, mesh deformation, trails and complete prefab transform graphs are not translated.",
+    "PNG bytes and source alpha blend are preserved; native colors are kept white-tinted because the supplied Unlit/Transparent shader ignores particle vertex color.",
+    "Sprite-sheet frames follow source grid and direction; original random seeds and distribution are replaced with bounded deterministic layers."
+  ]
+}

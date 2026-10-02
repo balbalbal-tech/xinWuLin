@@ -1,0 +1,1485 @@
+{
+  "suite": "jianxia2-client-ui-v1",
+  "passed": true,
+  "phases": {
+    "exercise": true,
+    "verify": true
+  },
+  "assertionsPassed": 209,
+  "assertionsFailed": 0,
+  "notRun": [],
+  "engineErrors": [],
+  "engineWarnings": [
+    "client-exercise.log:24: WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.",
+    "client-verify.log:24: WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver."
+  ],
+  "sourceManifest": "source-before.sha256",
+  "binaryManifest": "binaries-before.sha256",
+  "method": "Real TCP server, real Godot client, synthetic in-engine UI/input events; not manual desktop CUA",
+  "persistence": "Server process terminated cleanly and restarted with the same isolated save",
+  "checks": [
+    {
+      "phase": "exercise",
+      "Name": "bootstrap",
+      "Status": "pass",
+      "Detail": "Login page visible; world hidden",
+      "ElapsedSeconds": 0.28
+    },
+    {
+      "phase": "exercise",
+      "Name": "bootstrap",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 01-login",
+      "ElapsedSeconds": 0.568
+    },
+    {
+      "phase": "exercise",
+      "Name": "login-form-validation",
+      "Status": "pass",
+      "Detail": "Invalid short credentials stay on login without a TCP session",
+      "ElapsedSeconds": 0.593
+    },
+    {
+      "phase": "exercise",
+      "Name": "register-through-ui",
+      "Status": "pass",
+      "Detail": "Fresh disposable account has no characters",
+      "ElapsedSeconds": 0.874
+    },
+    {
+      "phase": "exercise",
+      "Name": "create-male-character",
+      "Status": "pass",
+      "Detail": "Created character has a real select button",
+      "ElapsedSeconds": 1.012
+    },
+    {
+      "phase": "exercise",
+      "Name": "create-female-character",
+      "Status": "pass",
+      "Detail": "Character archetype and gender selectors exist",
+      "ElapsedSeconds": 1.013
+    },
+    {
+      "phase": "exercise",
+      "Name": "create-female-character",
+      "Status": "pass",
+      "Detail": "Selected female gender is authoritative",
+      "ElapsedSeconds": 5.292
+    },
+    {
+      "phase": "exercise",
+      "Name": "create-female-character",
+      "Status": "pass",
+      "Detail": "Female actor has imported mesh nodes",
+      "ElapsedSeconds": 5.293
+    },
+    {
+      "phase": "exercise",
+      "Name": "create-female-character",
+      "Status": "pass",
+      "Detail": "World hidden during character selection",
+      "ElapsedSeconds": 5.371
+    },
+    {
+      "phase": "exercise",
+      "Name": "create-female-character",
+      "Status": "pass",
+      "Detail": "Selected male gender is authoritative",
+      "ElapsedSeconds": 5.489
+    },
+    {
+      "phase": "exercise",
+      "Name": "four-body-appearance-bindings",
+      "Status": "pass",
+      "Detail": "Server accepted whitelisted body 1012",
+      "ElapsedSeconds": 5.739
+    },
+    {
+      "phase": "exercise",
+      "Name": "four-body-appearance-bindings",
+      "Status": "pass",
+      "Detail": "Body 1012 loads exact original model player_m1.gltf",
+      "ElapsedSeconds": 5.74
+    },
+    {
+      "phase": "exercise",
+      "Name": "four-body-appearance-bindings",
+      "Status": "pass",
+      "Detail": "Server accepted whitelisted body 2012",
+      "ElapsedSeconds": 5.99
+    },
+    {
+      "phase": "exercise",
+      "Name": "four-body-appearance-bindings",
+      "Status": "pass",
+      "Detail": "Body 2012 loads exact original model player_w2.gltf",
+      "ElapsedSeconds": 5.99
+    },
+    {
+      "phase": "exercise",
+      "Name": "character-archive-restore-confirmation",
+      "Status": "pass",
+      "Detail": "Archive confirmation requires explicit exact character name",
+      "ElapsedSeconds": 6.121
+    },
+    {
+      "phase": "exercise",
+      "Name": "character-archive-restore-confirmation",
+      "Status": "pass",
+      "Detail": "Wrong character name leaves archive disabled",
+      "ElapsedSeconds": 6.122
+    },
+    {
+      "phase": "exercise",
+      "Name": "character-archive-restore-confirmation",
+      "Status": "pass",
+      "Detail": "Cancelling archive preserves active character list",
+      "ElapsedSeconds": 6.142
+    },
+    {
+      "phase": "exercise",
+      "Name": "character-archive-restore-confirmation",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1015 succeeded",
+      "ElapsedSeconds": 6.273
+    },
+    {
+      "phase": "exercise",
+      "Name": "character-archive-restore-confirmation",
+      "Status": "pass",
+      "Detail": "Archived character cannot be selected from active roster",
+      "ElapsedSeconds": 6.273
+    },
+    {
+      "phase": "exercise",
+      "Name": "character-archive-restore-confirmation",
+      "Status": "pass",
+      "Detail": "Restore separately requires explicit name confirmation",
+      "ElapsedSeconds": 6.327
+    },
+    {
+      "phase": "exercise",
+      "Name": "character-archive-restore-confirmation",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1016 succeeded",
+      "ElapsedSeconds": 6.398
+    },
+    {
+      "phase": "exercise",
+      "Name": "character-archive-restore-confirmation",
+      "Status": "pass",
+      "Detail": "Restored character retains identity, appearance and initial inventory",
+      "ElapsedSeconds": 6.512
+    },
+    {
+      "phase": "exercise",
+      "Name": "character-archive-restore-confirmation",
+      "Status": "pass",
+      "Detail": "Roster covers all four whitelisted body/gender combinations",
+      "ElapsedSeconds": 6.689
+    },
+    {
+      "phase": "exercise",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "World/map visibility agrees with authoritative player map",
+      "ElapsedSeconds": 6.789
+    },
+    {
+      "phase": "exercise",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "Server entities materialize as actor nodes",
+      "ElapsedSeconds": 6.789
+    },
+    {
+      "phase": "exercise",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "Converted map has mesh nodes",
+      "ElapsedSeconds": 6.789
+    },
+    {
+      "phase": "exercise",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "Male actor has imported meshes",
+      "ElapsedSeconds": 6.79
+    },
+    {
+      "phase": "exercise",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "Actor has imported animation tracks",
+      "ElapsedSeconds": 6.79
+    },
+    {
+      "phase": "exercise",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "Starting equipped weapon is attached to source hand",
+      "ElapsedSeconds": 6.79
+    },
+    {
+      "phase": "exercise",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "Skill bar bound to live world",
+      "ElapsedSeconds": 6.79
+    },
+    {
+      "phase": "exercise",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "HP bar matches authoritative HP",
+      "ElapsedSeconds": 6.791
+    },
+    {
+      "phase": "exercise",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 02-world",
+      "ElapsedSeconds": 7.132
+    },
+    {
+      "phase": "exercise",
+      "Name": "wasd-input",
+      "Status": "pass",
+      "Detail": "D physical-key event moves authoritative x in expected direction",
+      "ElapsedSeconds": 7.905
+    },
+    {
+      "phase": "exercise",
+      "Name": "wasd-input",
+      "Status": "pass",
+      "Detail": "A physical-key event moves authoritative x in expected direction",
+      "ElapsedSeconds": 8.674
+    },
+    {
+      "phase": "exercise",
+      "Name": "wasd-input",
+      "Status": "pass",
+      "Detail": "W physical-key event moves authoritative z in expected direction",
+      "ElapsedSeconds": 9.452
+    },
+    {
+      "phase": "exercise",
+      "Name": "wasd-input",
+      "Status": "pass",
+      "Detail": "S physical-key event moves authoritative z in expected direction",
+      "ElapsedSeconds": 10.221
+    },
+    {
+      "phase": "exercise",
+      "Name": "click-movement-input",
+      "Status": "pass",
+      "Detail": "Right-click movement changed authoritative position",
+      "ElapsedSeconds": 10.385
+    },
+    {
+      "phase": "exercise",
+      "Name": "chat-input-binding",
+      "Status": "pass",
+      "Detail": "Enter focuses chat LineEdit",
+      "ElapsedSeconds": 10.523
+    },
+    {
+      "phase": "exercise",
+      "Name": "chat-input-binding",
+      "Status": "pass",
+      "Detail": "Chat log renders server-echoed message",
+      "ElapsedSeconds": 10.595
+    },
+    {
+      "phase": "exercise",
+      "Name": "chat-input-binding",
+      "Status": "pass",
+      "Detail": "Chat clears and releases keyboard focus after submit",
+      "ElapsedSeconds": 10.595
+    },
+    {
+      "phase": "exercise",
+      "Name": "inventory-equip-binding",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1250 succeeded",
+      "ElapsedSeconds": 10.912
+    },
+    {
+      "phase": "exercise",
+      "Name": "inventory-equip-binding",
+      "Status": "pass",
+      "Detail": "Equip UI swaps exactly one weapon",
+      "ElapsedSeconds": 10.912
+    },
+    {
+      "phase": "exercise",
+      "Name": "inventory-equip-binding",
+      "Status": "pass",
+      "Detail": "Equipped weapon has one presentation attachment",
+      "ElapsedSeconds": 10.913
+    },
+    {
+      "phase": "exercise",
+      "Name": "inventory-equip-binding",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 03-inventory",
+      "ElapsedSeconds": 11.112
+    },
+    {
+      "phase": "exercise",
+      "Name": "inventory-equip-binding",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1250 succeeded",
+      "ElapsedSeconds": 11.196
+    },
+    {
+      "phase": "exercise",
+      "Name": "inventory-equip-binding",
+      "Status": "pass",
+      "Detail": "Unequipping removes presentation attachment",
+      "ElapsedSeconds": 11.243
+    },
+    {
+      "phase": "exercise",
+      "Name": "inventory-equip-binding",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1250 succeeded",
+      "ElapsedSeconds": 11.329
+    },
+    {
+      "phase": "exercise",
+      "Name": "inventory-equip-binding",
+      "Status": "pass",
+      "Detail": "Escape closes inventory",
+      "ElapsedSeconds": 11.373
+    },
+    {
+      "phase": "exercise",
+      "Name": "mount-input-attachment",
+      "Status": "pass",
+      "Detail": "Mounted rider is parented under source horse $mount anchor",
+      "ElapsedSeconds": 11.5
+    },
+    {
+      "phase": "exercise",
+      "Name": "mount-input-attachment",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 04-mounted",
+      "ElapsedSeconds": 11.818
+    },
+    {
+      "phase": "exercise",
+      "Name": "mount-input-attachment",
+      "Status": "pass",
+      "Detail": "Dismount frees horse and restores rider parent",
+      "ElapsedSeconds": 11.921
+    },
+    {
+      "phase": "exercise",
+      "Name": "quest-accept-binding",
+      "Status": "pass",
+      "Detail": "Quest journal exposes a live accept action",
+      "ElapsedSeconds": 12.059
+    },
+    {
+      "phase": "exercise",
+      "Name": "quest-accept-binding",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1253 succeeded",
+      "ElapsedSeconds": 12.159
+    },
+    {
+      "phase": "exercise",
+      "Name": "local-map-quest-accept",
+      "Status": "pass",
+      "Detail": "Local map quest accepted via its own journal action",
+      "ElapsedSeconds": 12.422
+    },
+    {
+      "phase": "exercise",
+      "Name": "target-cast-combat",
+      "Status": "pass",
+      "Detail": "Tab locks a live server monster",
+      "ElapsedSeconds": 12.512
+    },
+    {
+      "phase": "exercise",
+      "Name": "target-cast-combat",
+      "Status": "pass",
+      "Detail": "Skill button receives authoritative successful cast result",
+      "ElapsedSeconds": 17.469
+    },
+    {
+      "phase": "exercise",
+      "Name": "target-cast-combat",
+      "Status": "pass",
+      "Detail": "Target death is authoritative",
+      "ElapsedSeconds": 17.469
+    },
+    {
+      "phase": "exercise",
+      "Name": "loot-pickup-binding",
+      "Status": "pass",
+      "Detail": "Server loot produces world loot label",
+      "ElapsedSeconds": 17.469
+    },
+    {
+      "phase": "exercise",
+      "Name": "loot-pickup-binding",
+      "Status": "pass",
+      "Detail": "Pickup increases authoritative currency",
+      "ElapsedSeconds": 17.595
+    },
+    {
+      "phase": "exercise",
+      "Name": "loot-pickup-binding",
+      "Status": "pass",
+      "Detail": "Claimed loot label removed from world",
+      "ElapsedSeconds": 17.642
+    },
+    {
+      "phase": "exercise",
+      "Name": "target-cast-combat",
+      "Status": "pass",
+      "Detail": "Tab locks a live server monster",
+      "ElapsedSeconds": 17.686
+    },
+    {
+      "phase": "exercise",
+      "Name": "target-cast-combat",
+      "Status": "pass",
+      "Detail": "Skill button receives authoritative successful cast result",
+      "ElapsedSeconds": 20.941
+    },
+    {
+      "phase": "exercise",
+      "Name": "target-cast-combat",
+      "Status": "pass",
+      "Detail": "Target death is authoritative",
+      "ElapsedSeconds": 20.941
+    },
+    {
+      "phase": "exercise",
+      "Name": "loot-pickup-binding",
+      "Status": "pass",
+      "Detail": "Server loot produces world loot label",
+      "ElapsedSeconds": 20.941
+    },
+    {
+      "phase": "exercise",
+      "Name": "loot-pickup-binding",
+      "Status": "pass",
+      "Detail": "Pickup increases authoritative currency",
+      "ElapsedSeconds": 21.079
+    },
+    {
+      "phase": "exercise",
+      "Name": "loot-pickup-binding",
+      "Status": "pass",
+      "Detail": "Claimed loot label removed from world",
+      "ElapsedSeconds": 21.111
+    },
+    {
+      "phase": "exercise",
+      "Name": "target-cast-combat",
+      "Status": "pass",
+      "Detail": "Tab locks a live server monster",
+      "ElapsedSeconds": 21.144
+    },
+    {
+      "phase": "exercise",
+      "Name": "target-cast-combat",
+      "Status": "pass",
+      "Detail": "Skill button receives authoritative successful cast result",
+      "ElapsedSeconds": 32.218
+    },
+    {
+      "phase": "exercise",
+      "Name": "target-cast-combat",
+      "Status": "pass",
+      "Detail": "Target death is authoritative",
+      "ElapsedSeconds": 32.218
+    },
+    {
+      "phase": "exercise",
+      "Name": "loot-pickup-binding",
+      "Status": "pass",
+      "Detail": "Server loot produces world loot label",
+      "ElapsedSeconds": 32.218
+    },
+    {
+      "phase": "exercise",
+      "Name": "loot-pickup-binding",
+      "Status": "pass",
+      "Detail": "Pickup increases authoritative currency",
+      "ElapsedSeconds": 32.295
+    },
+    {
+      "phase": "exercise",
+      "Name": "loot-pickup-binding",
+      "Status": "pass",
+      "Detail": "Claimed loot label removed from world",
+      "ElapsedSeconds": 32.333
+    },
+    {
+      "phase": "exercise",
+      "Name": "quest-claim-binding",
+      "Status": "pass",
+      "Detail": "Completed quest exposes claim button",
+      "ElapsedSeconds": 32.457
+    },
+    {
+      "phase": "exercise",
+      "Name": "quest-claim-binding",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1253 succeeded",
+      "ElapsedSeconds": 32.541
+    },
+    {
+      "phase": "exercise",
+      "Name": "quest-claim-binding",
+      "Status": "pass",
+      "Detail": "Quest claim increases authoritative currency",
+      "ElapsedSeconds": 32.541
+    },
+    {
+      "phase": "exercise",
+      "Name": "quest-claim-binding",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 05-quest-complete",
+      "ElapsedSeconds": 32.881
+    },
+    {
+      "phase": "exercise",
+      "Name": "consumable-use-binding",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1251 succeeded",
+      "ElapsedSeconds": 33.212
+    },
+    {
+      "phase": "exercise",
+      "Name": "death-revive-binding",
+      "Status": "pass",
+      "Detail": "Actor death animation state follows server",
+      "ElapsedSeconds": 46.797
+    },
+    {
+      "phase": "exercise",
+      "Name": "death-revive-binding",
+      "Status": "pass",
+      "Detail": "Dead player skill button is disabled",
+      "ElapsedSeconds": 46.797
+    },
+    {
+      "phase": "exercise",
+      "Name": "death-revive-binding",
+      "Status": "pass",
+      "Detail": "Death exposes revive button",
+      "ElapsedSeconds": 46.797
+    },
+    {
+      "phase": "exercise",
+      "Name": "death-revive-binding",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 06-death",
+      "ElapsedSeconds": 47.097
+    },
+    {
+      "phase": "exercise",
+      "Name": "death-revive-binding",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1201 succeeded",
+      "ElapsedSeconds": 47.133
+    },
+    {
+      "phase": "exercise",
+      "Name": "death-revive-binding",
+      "Status": "pass",
+      "Detail": "Revive clears dead actor and revive overlay",
+      "ElapsedSeconds": 47.167
+    },
+    {
+      "phase": "exercise",
+      "Name": "death-revive-binding",
+      "Status": "pass",
+      "Detail": "Revive returns player to safe camp",
+      "ElapsedSeconds": 47.168
+    },
+    {
+      "phase": "exercise",
+      "Name": "disconnect-reconnect-ui",
+      "Status": "pass",
+      "Detail": "Session resume preserves authoritative currency",
+      "ElapsedSeconds": 47.505
+    },
+    {
+      "phase": "exercise",
+      "Name": "logout-login-ui",
+      "Status": "pass",
+      "Detail": "Logout hides world and clears actor presentation",
+      "ElapsedSeconds": 47.553
+    },
+    {
+      "phase": "exercise",
+      "Name": "logout-login-ui",
+      "Status": "pass",
+      "Detail": "Logout/password login preserves currency",
+      "ElapsedSeconds": 47.801
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1502 succeeded",
+      "ElapsedSeconds": 50.699
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "Travel updates authoritative and presentation map to 10002",
+      "ElapsedSeconds": 50.775
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "Mounted state and horse attachment survive map travel",
+      "ElapsedSeconds": 50.775
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "Old-map monster actors removed on travel",
+      "ElapsedSeconds": 50.776
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "NPC role quest relocated to new authoritative map",
+      "ElapsedSeconds": 50.777
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "NPC role shop relocated to new authoritative map",
+      "ElapsedSeconds": 50.777
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "NPC role forge relocated to new authoritative map",
+      "ElapsedSeconds": 50.777
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "Camera follows new map spawn",
+      "ElapsedSeconds": 51.093
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: phase2-map-10002",
+      "ElapsedSeconds": 51.423
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1502 succeeded",
+      "ElapsedSeconds": 53.824
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "Travel updates authoritative and presentation map to 10001",
+      "ElapsedSeconds": 53.915
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "Mounted state and horse attachment survive map travel",
+      "ElapsedSeconds": 53.916
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "Old-map monster actors removed on travel",
+      "ElapsedSeconds": 53.916
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "NPC role quest relocated to new authoritative map",
+      "ElapsedSeconds": 53.916
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "NPC role shop relocated to new authoritative map",
+      "ElapsedSeconds": 53.916
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "NPC role forge relocated to new authoritative map",
+      "ElapsedSeconds": 53.916
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "Camera follows new map spawn",
+      "ElapsedSeconds": 54.226
+    },
+    {
+      "phase": "exercise",
+      "Name": "map-travel-roundtrip",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: phase2-map-10001",
+      "ElapsedSeconds": 54.565
+    },
+    {
+      "phase": "exercise",
+      "Name": "local-map-quest-progress",
+      "Status": "pass",
+      "Detail": "Mouse target binding selects authoritative enemy",
+      "ElapsedSeconds": 54.614
+    },
+    {
+      "phase": "exercise",
+      "Name": "local-map-quest-progress",
+      "Status": "pass",
+      "Detail": "Authoritative combat action sequence reaches client model",
+      "ElapsedSeconds": 57.532
+    },
+    {
+      "phase": "exercise",
+      "Name": "local-map-quest-progress",
+      "Status": "pass",
+      "Detail": "Movement returns player to safe camp",
+      "ElapsedSeconds": 61.295
+    },
+    {
+      "phase": "exercise",
+      "Name": "local-map-quest-progress",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1253 succeeded",
+      "ElapsedSeconds": 61.503
+    },
+    {
+      "phase": "exercise",
+      "Name": "local-map-quest-progress",
+      "Status": "pass",
+      "Detail": "Map quest awards exact declared gold and experience",
+      "ElapsedSeconds": 61.504
+    },
+    {
+      "phase": "exercise",
+      "Name": "local-map-quest-progress",
+      "Status": "pass",
+      "Detail": "Claimed map quest action disabled",
+      "ElapsedSeconds": 61.505
+    },
+    {
+      "phase": "exercise",
+      "Name": "shop-buy-sell-bindings",
+      "Status": "pass",
+      "Detail": "Movement returns player to safe camp",
+      "ElapsedSeconds": 61.557
+    },
+    {
+      "phase": "exercise",
+      "Name": "shop-buy-sell-bindings",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1602 succeeded",
+      "ElapsedSeconds": 62.607
+    },
+    {
+      "phase": "exercise",
+      "Name": "shop-buy-sell-bindings",
+      "Status": "pass",
+      "Detail": "Buy deducts exact catalog price",
+      "ElapsedSeconds": 62.607
+    },
+    {
+      "phase": "exercise",
+      "Name": "shop-buy-sell-bindings",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1603 succeeded",
+      "ElapsedSeconds": 62.959
+    },
+    {
+      "phase": "exercise",
+      "Name": "shop-buy-sell-bindings",
+      "Status": "pass",
+      "Detail": "Sell adds exact catalog sell price",
+      "ElapsedSeconds": 62.959
+    },
+    {
+      "phase": "exercise",
+      "Name": "shop-buy-sell-bindings",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1602 succeeded",
+      "ElapsedSeconds": 64.249
+    },
+    {
+      "phase": "exercise",
+      "Name": "shop-buy-sell-bindings",
+      "Status": "pass",
+      "Detail": "Equipment purchase exact debit: armor_t1",
+      "ElapsedSeconds": 64.249
+    },
+    {
+      "phase": "exercise",
+      "Name": "shop-buy-sell-bindings",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1602 succeeded",
+      "ElapsedSeconds": 65.678
+    },
+    {
+      "phase": "exercise",
+      "Name": "shop-buy-sell-bindings",
+      "Status": "pass",
+      "Detail": "Equipment purchase exact debit: charm_t1",
+      "ElapsedSeconds": 65.679
+    },
+    {
+      "phase": "exercise",
+      "Name": "three-slot-equipment-bindings",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1250 succeeded",
+      "ElapsedSeconds": 66.345
+    },
+    {
+      "phase": "exercise",
+      "Name": "three-slot-equipment-bindings",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1250 succeeded",
+      "ElapsedSeconds": 66.737
+    },
+    {
+      "phase": "exercise",
+      "Name": "three-slot-equipment-bindings",
+      "Status": "pass",
+      "Detail": "Weapon, armor and accessory equipped simultaneously",
+      "ElapsedSeconds": 66.786
+    },
+    {
+      "phase": "exercise",
+      "Name": "three-slot-equipment-bindings",
+      "Status": "pass",
+      "Detail": "Three-slot HP/defense bonuses reach authoritative HUD model",
+      "ElapsedSeconds": 66.786
+    },
+    {
+      "phase": "exercise",
+      "Name": "forge-material-cost-binding",
+      "Status": "pass",
+      "Detail": "Earned currency/materials satisfy forge option",
+      "ElapsedSeconds": 66.969
+    },
+    {
+      "phase": "exercise",
+      "Name": "forge-material-cost-binding",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1604 succeeded",
+      "ElapsedSeconds": 67.179
+    },
+    {
+      "phase": "exercise",
+      "Name": "forge-material-cost-binding",
+      "Status": "pass",
+      "Detail": "Forge exact gold/material cost and single upgrade",
+      "ElapsedSeconds": 67.18
+    },
+    {
+      "phase": "exercise",
+      "Name": "skill-upgrade-binding",
+      "Status": "pass",
+      "Detail": "Earned level and currency unlock strike upgrade",
+      "ElapsedSeconds": 67.286
+    },
+    {
+      "phase": "exercise",
+      "Name": "skill-upgrade-binding",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1605 succeeded",
+      "ElapsedSeconds": 67.625
+    },
+    {
+      "phase": "exercise",
+      "Name": "skill-upgrade-binding",
+      "Status": "pass",
+      "Detail": "Skill upgrade exact debit",
+      "ElapsedSeconds": 67.625
+    },
+    {
+      "phase": "exercise",
+      "Name": "private-dungeon-enter-reconnect",
+      "Status": "pass",
+      "Detail": "Movement returns player to safe camp",
+      "ElapsedSeconds": 67.669
+    },
+    {
+      "phase": "exercise",
+      "Name": "private-dungeon-enter-reconnect",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1700 succeeded",
+      "ElapsedSeconds": 69.394
+    },
+    {
+      "phase": "exercise",
+      "Name": "private-dungeon-enter-reconnect",
+      "Status": "pass",
+      "Detail": "Private instance identifier bound to authoritative snapshot",
+      "ElapsedSeconds": 69.394
+    },
+    {
+      "phase": "exercise",
+      "Name": "private-dungeon-enter-reconnect",
+      "Status": "pass",
+      "Detail": "Reconnect preserves active wave",
+      "ElapsedSeconds": 69.428
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-three-wave-boss-combat",
+      "Status": "pass",
+      "Detail": "Mouse target binding selects authoritative enemy",
+      "ElapsedSeconds": 69.428
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-three-wave-boss-combat",
+      "Status": "pass",
+      "Detail": "Authoritative combat action sequence reaches client model",
+      "ElapsedSeconds": 72.351
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-three-wave-boss-combat",
+      "Status": "pass",
+      "Detail": "Mouse target binding selects authoritative enemy",
+      "ElapsedSeconds": 72.508
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-three-wave-boss-combat",
+      "Status": "pass",
+      "Detail": "Authoritative combat action sequence reaches client model",
+      "ElapsedSeconds": 75.423
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-three-wave-boss-combat",
+      "Status": "pass",
+      "Detail": "Mouse target binding selects authoritative enemy",
+      "ElapsedSeconds": 75.494
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-three-wave-boss-combat",
+      "Status": "pass",
+      "Detail": "Authoritative combat action sequence reaches client model",
+      "ElapsedSeconds": 76.94
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-three-wave-boss-combat",
+      "Status": "pass",
+      "Detail": "Mouse target binding selects authoritative enemy",
+      "ElapsedSeconds": 77.105
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-three-wave-boss-combat",
+      "Status": "pass",
+      "Detail": "Authoritative combat action sequence reaches client model",
+      "ElapsedSeconds": 80.031
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-three-wave-boss-combat",
+      "Status": "pass",
+      "Detail": "Mouse target binding selects authoritative enemy",
+      "ElapsedSeconds": 80.102
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-three-wave-boss-combat",
+      "Status": "pass",
+      "Detail": "Authoritative combat action sequence reaches client model",
+      "ElapsedSeconds": 83.024
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-three-wave-boss-combat",
+      "Status": "pass",
+      "Detail": "Mouse target binding selects authoritative enemy",
+      "ElapsedSeconds": 83.082
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-three-wave-boss-combat",
+      "Status": "pass",
+      "Detail": "Authoritative combat action sequence reaches client model",
+      "ElapsedSeconds": 90.55
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-three-wave-boss-combat",
+      "Status": "pass",
+      "Detail": "Actual UI combat completed all three waves including final boss",
+      "ElapsedSeconds": 90.686
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-three-wave-boss-combat",
+      "Status": "pass",
+      "Detail": "Entire encounter remains in same private instance",
+      "ElapsedSeconds": 90.686
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-reward-exit",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1702 succeeded",
+      "ElapsedSeconds": 90.964
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-reward-exit",
+      "Status": "pass",
+      "Detail": "Dungeon reward exact gold and XP",
+      "ElapsedSeconds": 90.964
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-reward-exit",
+      "Status": "pass",
+      "Detail": "Claimed dungeon reward button disabled",
+      "ElapsedSeconds": 90.965
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-reward-exit",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1701 succeeded",
+      "ElapsedSeconds": 92.85
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-reward-exit",
+      "Status": "pass",
+      "Detail": "Dungeon exit returns to original safe camp",
+      "ElapsedSeconds": 92.85
+    },
+    {
+      "phase": "exercise",
+      "Name": "dungeon-reward-exit",
+      "Status": "pass",
+      "Detail": "Movement returns player to safe camp",
+      "ElapsedSeconds": 92.855
+    },
+    {
+      "phase": "exercise",
+      "Name": "protocol-counterpart-setup",
+      "Status": "pass",
+      "Detail": "Protocol-only counterpart connected to same isolated loopback server",
+      "ElapsedSeconds": 92.878
+    },
+    {
+      "phase": "exercise",
+      "Name": "protocol-counterpart-setup",
+      "Status": "pass",
+      "Detail": "Counterpart uses direct production TCP protocol; its frontend is not tested",
+      "ElapsedSeconds": 93.042
+    },
+    {
+      "phase": "exercise",
+      "Name": "friend-privatechat-ui",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1802 succeeded",
+      "ElapsedSeconds": 93.408
+    },
+    {
+      "phase": "exercise",
+      "Name": "friend-privatechat-ui",
+      "Status": "pass",
+      "Detail": "Friend row rendered from authoritative social state",
+      "ElapsedSeconds": 93.41
+    },
+    {
+      "phase": "exercise",
+      "Name": "friend-privatechat-ui",
+      "Status": "pass",
+      "Detail": "Private chat rendered in private log and absent from world history",
+      "ElapsedSeconds": 93.501
+    },
+    {
+      "phase": "exercise",
+      "Name": "party-invite-accept-chat-ui",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1810 succeeded",
+      "ElapsedSeconds": 93.812
+    },
+    {
+      "phase": "exercise",
+      "Name": "party-invite-accept-chat-ui",
+      "Status": "pass",
+      "Detail": "Invite alone does not enroll counterpart",
+      "ElapsedSeconds": 93.812
+    },
+    {
+      "phase": "exercise",
+      "Name": "party-invite-accept-chat-ui",
+      "Status": "pass",
+      "Detail": "Protocol-only counterpart action 1811 succeeded",
+      "ElapsedSeconds": 93.905
+    },
+    {
+      "phase": "exercise",
+      "Name": "party-invite-accept-chat-ui",
+      "Status": "pass",
+      "Detail": "Accepted party renders actionable roster",
+      "ElapsedSeconds": 93.906
+    },
+    {
+      "phase": "exercise",
+      "Name": "party-invite-accept-chat-ui",
+      "Status": "pass",
+      "Detail": "Party UI receives own authoritative echo",
+      "ElapsedSeconds": 94.809
+    },
+    {
+      "phase": "exercise",
+      "Name": "party-invite-accept-chat-ui",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1812 succeeded",
+      "ElapsedSeconds": 95.203
+    },
+    {
+      "phase": "exercise",
+      "Name": "party-invite-accept-chat-ui",
+      "Status": "pass",
+      "Detail": "Protocol-only counterpart action 1810 succeeded",
+      "ElapsedSeconds": 95.282
+    },
+    {
+      "phase": "exercise",
+      "Name": "party-invite-accept-chat-ui",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1811 succeeded",
+      "ElapsedSeconds": 95.418
+    },
+    {
+      "phase": "exercise",
+      "Name": "party-invite-accept-chat-ui",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1812 succeeded",
+      "ElapsedSeconds": 95.559
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-invitation-explicit-accept-ui",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1830 succeeded",
+      "ElapsedSeconds": 95.777
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-invitation-explicit-accept-ui",
+      "Status": "pass",
+      "Detail": "Trade invitation does not expose settlement confirmation before acceptance",
+      "ElapsedSeconds": 95.778
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-invitation-explicit-accept-ui",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1834 succeeded",
+      "ElapsedSeconds": 95.917
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-invitation-explicit-accept-ui",
+      "Status": "pass",
+      "Detail": "Protocol-only counterpart action 1830 succeeded",
+      "ElapsedSeconds": 97.124
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-invitation-explicit-accept-ui",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1831 succeeded",
+      "ElapsedSeconds": 97.323
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-offer-revision-confirm-ui",
+      "Status": "pass",
+      "Detail": "Primary bag contains an owned potion to offer",
+      "ElapsedSeconds": 97.325
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-offer-revision-confirm-ui",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1832 succeeded",
+      "ElapsedSeconds": 97.699
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-offer-revision-confirm-ui",
+      "Status": "pass",
+      "Detail": "Primary item picker/quantity/add/submit binds one owned potion into offer",
+      "ElapsedSeconds": 97.7
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-offer-revision-confirm-ui",
+      "Status": "pass",
+      "Detail": "Protocol-only counterpart action 1832 succeeded",
+      "ElapsedSeconds": 97.853
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-offer-revision-confirm-ui",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1833 succeeded",
+      "ElapsedSeconds": 98.114
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-offer-revision-confirm-ui",
+      "Status": "pass",
+      "Detail": "Protocol-only counterpart action 1832 succeeded",
+      "ElapsedSeconds": 98.27
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-offer-revision-confirm-ui",
+      "Status": "pass",
+      "Detail": "Offer revision revokes previous confirmation and reenables UI review",
+      "ElapsedSeconds": 98.271
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-offer-revision-confirm-ui",
+      "Status": "pass",
+      "Detail": "UI confirmation text names current authoritative revision",
+      "ElapsedSeconds": 98.271
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-offer-revision-confirm-ui",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1833 succeeded",
+      "ElapsedSeconds": 98.533
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-offer-revision-confirm-ui",
+      "Status": "pass",
+      "Detail": "Protocol-only counterpart action 1833 succeeded",
+      "ElapsedSeconds": 98.652
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-offer-revision-confirm-ui",
+      "Status": "pass",
+      "Detail": "Bilateral settlement conserves exact offered gold",
+      "ElapsedSeconds": 98.653
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-offer-revision-confirm-ui",
+      "Status": "pass",
+      "Detail": "Bilateral settlement conserves exact potion quantity",
+      "ElapsedSeconds": 98.653
+    },
+    {
+      "phase": "exercise",
+      "Name": "trade-offer-revision-confirm-ui",
+      "Status": "pass",
+      "Detail": "Completed trade clears confirmation controls",
+      "ElapsedSeconds": 98.654
+    },
+    {
+      "phase": "exercise",
+      "Name": "save-restart-checkpoint",
+      "Status": "pass",
+      "Detail": "Checkpoint written without password or session token; runner must restart the server and verify",
+      "ElapsedSeconds": 99.349
+    },
+    {
+      "phase": "verify",
+      "Name": "bootstrap",
+      "Status": "pass",
+      "Detail": "Login page visible; world hidden",
+      "ElapsedSeconds": 0.099
+    },
+    {
+      "phase": "verify",
+      "Name": "bootstrap",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 01-login",
+      "ElapsedSeconds": 0.387
+    },
+    {
+      "phase": "verify",
+      "Name": "persistence-login-after-server-restart",
+      "Status": "pass",
+      "Detail": "All four body/gender characters survive server restart",
+      "ElapsedSeconds": 0.675
+    },
+    {
+      "phase": "verify",
+      "Name": "persistence-login-after-server-restart",
+      "Status": "pass",
+      "Detail": "Character identity and map persisted",
+      "ElapsedSeconds": 3.666
+    },
+    {
+      "phase": "verify",
+      "Name": "persistence-login-after-server-restart",
+      "Status": "pass",
+      "Detail": "Level, XP and currency persisted exactly",
+      "ElapsedSeconds": 3.666
+    },
+    {
+      "phase": "verify",
+      "Name": "persistence-login-after-server-restart",
+      "Status": "pass",
+      "Detail": "Stopped position and mount state persisted",
+      "ElapsedSeconds": 3.667
+    },
+    {
+      "phase": "verify",
+      "Name": "persistence-login-after-server-restart",
+      "Status": "pass",
+      "Detail": "Inventory quantities/equipment/upgrade state persisted exactly",
+      "ElapsedSeconds": 3.669
+    },
+    {
+      "phase": "verify",
+      "Name": "persistence-login-after-server-restart",
+      "Status": "pass",
+      "Detail": "Quest progress and claim state persisted exactly",
+      "ElapsedSeconds": 3.67
+    },
+    {
+      "phase": "verify",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "World/map visibility agrees with authoritative player map",
+      "ElapsedSeconds": 3.783
+    },
+    {
+      "phase": "verify",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "Server entities materialize as actor nodes",
+      "ElapsedSeconds": 3.783
+    },
+    {
+      "phase": "verify",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "Converted map has mesh nodes",
+      "ElapsedSeconds": 3.784
+    },
+    {
+      "phase": "verify",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "Male actor has imported meshes",
+      "ElapsedSeconds": 3.784
+    },
+    {
+      "phase": "verify",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "Actor has imported animation tracks",
+      "ElapsedSeconds": 3.785
+    },
+    {
+      "phase": "verify",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "Starting equipped weapon is attached to source hand",
+      "ElapsedSeconds": 3.785
+    },
+    {
+      "phase": "verify",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "Skill bar bound to live world",
+      "ElapsedSeconds": 3.785
+    },
+    {
+      "phase": "verify",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "HP bar matches authoritative HP",
+      "ElapsedSeconds": 3.785
+    },
+    {
+      "phase": "verify",
+      "Name": "world-node-bindings",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 02-world",
+      "ElapsedSeconds": 4.106
+    },
+    {
+      "phase": "verify",
+      "Name": "phase2-persistence-after-restart",
+      "Status": "pass",
+      "Detail": "Upgraded skill rank persisted: strike",
+      "ElapsedSeconds": 4.108
+    },
+    {
+      "phase": "verify",
+      "Name": "phase2-persistence-after-restart",
+      "Status": "pass",
+      "Detail": "Upgraded skill rank persisted: power",
+      "ElapsedSeconds": 4.108
+    },
+    {
+      "phase": "verify",
+      "Name": "phase2-persistence-after-restart",
+      "Status": "pass",
+      "Detail": "Upgraded skill rank persisted: heal",
+      "ElapsedSeconds": 4.108
+    },
+    {
+      "phase": "verify",
+      "Name": "phase2-persistence-after-restart",
+      "Status": "pass",
+      "Detail": "Transient party/trade do not reappear after restart",
+      "ElapsedSeconds": 4.165
+    },
+    {
+      "phase": "verify",
+      "Name": "phase2-persistence-after-restart",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 07-restarted-world",
+      "ElapsedSeconds": 4.506
+    }
+  ]
+}

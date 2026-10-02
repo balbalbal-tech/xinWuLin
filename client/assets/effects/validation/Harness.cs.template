@@ -1,0 +1,56 @@
+using Godot;
+using Jianxia2.Client.World;
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using System.Text.Json;
+public partial class Harness : Node3D
+{
+ private static void Check(bool ok,string message) {if(!ok)throw new Exception(message);}
+ public override async void _Ready()
+ {
+  try
+  {
+   var fx=new CombatFx(); AddChild(fx);
+   var kinds=new[]{"strike","power","heal","levelup","loot"};
+   var frames=new List<object>();
+   foreach(var kind in kinds)
+   {
+    foreach(float time in new[]{.12f,.35f,.75f})
+    {
+     fx.Play(kind,Vector3.Zero);fx.SetProcess(false);fx._Process(time);
+     var root=fx.GetChildren().OfType<Node3D>().LastOrDefault(n=>n.Visible);
+     var layers=new List<object>();
+     if(root!=null)
+     {
+      Check(root.GlobalPosition.IsEqualApprox(new Vector3(0,.035f,0)),"world position");
+      foreach(var mesh in root.GetChildren().OfType<MeshInstance3D>())
+      {
+       var mat=(StandardMaterial3D)mesh.MaterialOverride;
+       Check(mat.AlbedoTexture!=null,"texture missing");
+       Check(mat.DepthDrawMode==BaseMaterial3D.DepthDrawModeEnum.Disabled&&!mat.NoDepthTest,"depth settings");
+       Check(mat.BlendMode==BaseMaterial3D.BlendModeEnum.Mix,"alpha blend");
+       Check(mat.BillboardMode==BaseMaterial3D.BillboardModeEnum.Enabled,"billboard");
+       if(!mesh.Visible)continue;
+       var size=((QuadMesh)mesh.Mesh).Size*mesh.Scale.X;
+       layers.Add(new{texture=mesh.GetMeta("source_texture").AsString(),size=new[]{size.X,size.Y},center=new[]{mesh.Position.X,-mesh.Position.Z},alpha=mat.AlbedoColor.A,uv_scale=new[]{mat.Uv1Scale.X,mat.Uv1Scale.Y},uv_offset=new[]{mat.Uv1Offset.X,mat.Uv1Offset.Y}});
+      }
+     }
+     frames.Add(new{kind,time,layers});fx.Clear();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+    }
+   }
+   foreach(var kind in kinds)fx.Play(kind,Vector3.Zero);
+   Check(fx.ActiveEffectCount==5&&fx.ActiveLayerCount==17,"all five compositions");
+   fx.SetProcess(false);fx._Process(2);
+   Check(fx.ActiveEffectCount==0&&fx.ActiveLayerCount==0,"expiry cleanup");
+   await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);Check(fx.GetChildCount()==0,"expiry frees nodes");
+   for(int i=0;i<250;i++)fx.Play(kinds[i%5],new Vector3(5,2,-3));
+   fx.SetProcess(false);Check(fx.ActiveEffectCount<=48&&fx.ActiveLayerCount<=192,"stress budget");
+   var active=fx.ActiveEffectCount;fx.Play("unknown",Vector3.Zero);fx.Play("heal",new Vector3(float.NaN,0,0));Check(fx.ActiveEffectCount==active,"invalid inputs ignored");
+   fx.Clear();await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);Check(fx.GetChildCount()==0&&fx.ActiveEffectCount==0,"explicit clear frees all nodes");
+   System.IO.File.WriteAllText(ProjectSettings.GlobalizePath("user://frames.json"),JsonSerializer.Serialize(frames,new JsonSerializerOptions{WriteIndented=true}));
+   GD.Print("FX_VALIDATION_OK 5 kinds; 14 textures; alpha/depth/billboard; expiry; 250-burst cap; invalid input; Clear");GetTree().Quit(0);
+  }
+  catch(Exception e){GD.PushError(e.ToString());GetTree().Quit(1);}
+ }
+}

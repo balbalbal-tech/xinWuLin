@@ -1,0 +1,76 @@
+{
+  "result": "pass",
+  "nativeSourcesVerified": 75,
+  "maps": [
+    {
+      "mapId": 10009,
+      "sources": 11
+    },
+    {
+      "mapId": 10027,
+      "sources": 12
+    },
+    {
+      "mapId": 10039,
+      "sources": 15
+    },
+    {
+      "mapId": 10041,
+      "sources": 17
+    },
+    {
+      "mapId": 10086,
+      "sources": 20
+    }
+  ],
+  "audioDriver": "Dummy",
+  "checks": [
+    "OGG decode and length",
+    "hierarchical positions retained",
+    "pitch and original loops",
+    "near/mid/far linear gain",
+    "ignored visual Y",
+    "mute timeline/unmute",
+    "mute survives map switch",
+    "player/stream cleanup",
+    "no-emitter map",
+    "repeated StopAudio",
+    "exit tree"
+  ],
+  "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "compile": {
+    "result": "pass",
+    "warnings": 0,
+    "errors": 0
+  },
+  "parserFixtures": "passed",
+  "implementationSha256": "6dfe994a1b88919fd2c4a85e389a69d5dc0d306bb778221d006181cfc0530f9f",
+  "converterSha256": "fe048fd996600efaaf18b1e4857dbb204e47107fd7b4004163f35004ff041ece",
+  "sourceClipHashes": "75/75 verified against source, delivered bytes and existing audio manifest",
+  "limitations": [
+    "Player-ground distance adaptation, not exact Unity listener acoustics",
+    "No real-device listening or production GUI test",
+    "No PCK export test"
+  ],
+  "edgeCases": {
+    "result": "pass",
+    "checks": [
+      "source mute",
+      "inactive hierarchy",
+      "disabled source",
+      "playOnAwake false",
+      "malformed partial-load cleanup"
+    ],
+    "shutdownFlushSeconds": 0.25,
+    "finalNativeWarnings": 0,
+    "finalNativeErrors": 0
+  },
+  "shutdownNote": "Quitting in the same frame as StopAudio can leave audio-thread playback references; final probe waited .25 seconds and exited cleanly.",
+  "mapPayloadSha256": {
+    "10009.json": "2f9fee809a1944e559a417651db9dfedd6c18015ad9361a639f493379fdf6c88",
+    "10027.json": "d43b0ddc87b60b569562fcdc16f1159f6508272f2ec5f20cce3ebb5a78f4f681",
+    "10039.json": "0d365bba1fc17e3ac02c17d0c8f62376f8c9e8a7ceddf31f3729db3b70ec3c7a",
+    "10041.json": "0b841e1a33d4eadc4d8b512a1edbb41b6b3c5934bf2d26a0a63ef7a6ff0b6c66",
+    "10086.json": "e3e2f9d8d08957b5a9febfb2ca7d8bc22b9673c84aeeb548e151e27c31e7d60d"
+  }
+}

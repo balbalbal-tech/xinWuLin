@@ -1,0 +1,850 @@
+[
+  {
+    "kind": "strike",
+    "time": 0.12,
+    "layers": [
+      {
+        "texture": "strike_flash",
+        "size": [
+          0.81194085,
+          0.81194085
+        ],
+        "center": [
+          0,
+          0.48
+        ],
+        "alpha": 0.5789584,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "strike_arc",
+        "size": [
+          0.98527706,
+          0.98527706
+        ],
+        "center": [
+          0,
+          0.46
+        ],
+        "alpha": 0.7381622,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "strike",
+    "time": 0.35,
+    "layers": [
+      {
+        "texture": "strike_arc",
+        "size": [
+          1.3155438,
+          1.3155438
+        ],
+        "center": [
+          0,
+          0.46
+        ],
+        "alpha": 0.13118075,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "strike",
+    "time": 0.75,
+    "layers": []
+  },
+  {
+    "kind": "power",
+    "time": 0.12,
+    "layers": [
+      {
+        "texture": "power_slash",
+        "size": [
+          1.4407525,
+          1.4407525
+        ],
+        "center": [
+          0,
+          0.45
+        ],
+        "alpha": 0.70591927,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "power_ring",
+        "size": [
+          0.9163754,
+          0.9163754
+        ],
+        "center": [
+          0,
+          0.15
+        ],
+        "alpha": 0.6613775,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "power_smoke",
+        "size": [
+          1.2524455,
+          1.2524455
+        ],
+        "center": [
+          0,
+          0.32580647
+        ],
+        "alpha": 0.5819893,
+        "uv_scale": [
+          0.24804688,
+          0.33138022
+        ],
+        "uv_offset": [
+          0.50097656,
+          0.66764325
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "power",
+    "time": 0.35,
+    "layers": [
+      {
+        "texture": "power_ring",
+        "size": [
+          2.1018524,
+          2.1018524
+        ],
+        "center": [
+          0,
+          0.15
+        ],
+        "alpha": 0.38631368,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "power_smoke",
+        "size": [
+          1.7,
+          1.7
+        ],
+        "center": [
+          0,
+          0.4
+        ],
+        "alpha": 0.37332696,
+        "uv_scale": [
+          0.24804688,
+          0.33138022
+        ],
+        "uv_offset": [
+          0.25097656,
+          0.3343099
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "power",
+    "time": 0.75,
+    "layers": []
+  },
+  {
+    "kind": "heal",
+    "time": 0.12,
+    "layers": [
+      {
+        "texture": "heal_glow",
+        "size": [
+          1.2402238,
+          1.2402238
+        ],
+        "center": [
+          0,
+          0.4
+        ],
+        "alpha": 0.5951478,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "heal_swirl",
+        "size": [
+          1.3239,
+          1.3239
+        ],
+        "center": [
+          0,
+          0.15
+        ],
+        "alpha": 0.9191661,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "heal_stars",
+        "size": [
+          0.95,
+          1.3
+        ],
+        "center": [
+          -0.2,
+          0.35
+        ],
+        "alpha": 0.15,
+        "uv_scale": [
+          0.3294271,
+          0.33138022
+        ],
+        "uv_offset": [
+          0.001953125,
+          0.0009765625
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "heal",
+    "time": 0.35,
+    "layers": [
+      {
+        "texture": "heal_glow",
+        "size": [
+          1.498015,
+          1.498015
+        ],
+        "center": [
+          0,
+          0.4
+        ],
+        "alpha": 0.48621356,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "heal_swirl",
+        "size": [
+          1.5735936,
+          1.5735936
+        ],
+        "center": [
+          0,
+          0.15
+        ],
+        "alpha": 0.7589098,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "heal_stars",
+        "size": [
+          0.95,
+          1.3
+        ],
+        "center": [
+          -0.2,
+          0.54933333
+        ],
+        "alpha": 0.7460255,
+        "uv_scale": [
+          0.3294271,
+          0.33138022
+        ],
+        "uv_offset": [
+          0.6686198,
+          0.0009765625
+        ]
+      },
+      {
+        "texture": "heal_stars",
+        "size": [
+          0.8,
+          1.1
+        ],
+        "center": [
+          0.25,
+          0.15
+        ],
+        "alpha": 0.15,
+        "uv_scale": [
+          0.3294271,
+          0.33138022
+        ],
+        "uv_offset": [
+          0.001953125,
+          0.0009765625
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "heal",
+    "time": 0.75,
+    "layers": [
+      {
+        "texture": "heal_glow",
+        "size": [
+          1.7920038,
+          1.7920038
+        ],
+        "center": [
+          0,
+          0.4
+        ],
+        "alpha": 0.27925634,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "heal_swirl",
+        "size": [
+          1.8660936,
+          1.8660936
+        ],
+        "center": [
+          0,
+          0.15
+        ],
+        "alpha": 0.45627326,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "heal_stars",
+        "size": [
+          0.95,
+          1.3
+        ],
+        "center": [
+          -0.2,
+          0.8959999
+        ],
+        "alpha": 0.23083201,
+        "uv_scale": [
+          0.3294271,
+          0.33138022
+        ],
+        "uv_offset": [
+          0.33528647,
+          0.66764325
+        ]
+      },
+      {
+        "texture": "heal_stars",
+        "size": [
+          0.8,
+          1.1
+        ],
+        "center": [
+          0.25,
+          0.5500001
+        ],
+        "alpha": 0.54350734,
+        "uv_scale": [
+          0.3294271,
+          0.33138022
+        ],
+        "uv_offset": [
+          0.33528647,
+          0.3343099
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "levelup",
+    "time": 0.12,
+    "layers": [
+      {
+        "texture": "level_ring",
+        "size": [
+          1.1815937,
+          1.1815937
+        ],
+        "center": [
+          0,
+          0.15
+        ],
+        "alpha": 0.9224328,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "level_rays",
+        "size": [
+          1.1986333,
+          1.6708221
+        ],
+        "center": [
+          0,
+          0.85
+        ],
+        "alpha": 0.92823315,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "level_streak",
+        "size": [
+          0.4,
+          1.7
+        ],
+        "center": [
+          -0.5,
+          0.37
+        ],
+        "alpha": 0.44097725,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "levelup",
+    "time": 0.35,
+    "layers": [
+      {
+        "texture": "level_ring",
+        "size": [
+          1.6746399,
+          1.6746399
+        ],
+        "center": [
+          0,
+          0.15
+        ],
+        "alpha": 0.7688932,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "level_rays",
+        "size": [
+          1.4075925,
+          1.9620987
+        ],
+        "center": [
+          0,
+          0.85
+        ],
+        "alpha": 0.7865621,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "level_streak",
+        "size": [
+          0.4,
+          1.7
+        ],
+        "center": [
+          -0.5,
+          0.6
+        ],
+        "alpha": 0.74099994,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "level_streak",
+        "size": [
+          0.4,
+          1.8
+        ],
+        "center": [
+          0.5,
+          0.4375
+        ],
+        "alpha": 0.8469518,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "level_stars",
+        "size": [
+          1.4,
+          1.4
+        ],
+        "center": [
+          0,
+          0.7076923
+        ],
+        "alpha": 0.8749021,
+        "uv_scale": [
+          0.33138022,
+          0.33138022
+        ],
+        "uv_offset": [
+          0.3343099,
+          0.0009765625
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "levelup",
+    "time": 0.75,
+    "layers": [
+      {
+        "texture": "level_ring",
+        "size": [
+          2.266,
+          2.266
+        ],
+        "center": [
+          0,
+          0.15
+        ],
+        "alpha": 0.48044974,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "level_rays",
+        "size": [
+          1.6683334,
+          2.3255556
+        ],
+        "center": [
+          0,
+          0.85
+        ],
+        "alpha": 0.5227018,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "level_streak",
+        "size": [
+          0.4,
+          1.7
+        ],
+        "center": [
+          -0.5,
+          1
+        ],
+        "alpha": 0.26206023,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "level_streak",
+        "size": [
+          0.4,
+          1.8
+        ],
+        "center": [
+          0.5,
+          0.9375
+        ],
+        "alpha": 0.39434832,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "level_stars",
+        "size": [
+          1.4,
+          1.4
+        ],
+        "center": [
+          0,
+          1.1384616
+        ],
+        "alpha": 0.30941567,
+        "uv_scale": [
+          0.33138022,
+          0.33138022
+        ],
+        "uv_offset": [
+          0.0009765625,
+          0.66764325
+        ]
+      },
+      {
+        "texture": "level_stars",
+        "size": [
+          1.1,
+          1.1
+        ],
+        "center": [
+          -0.2,
+          0.8
+        ],
+        "alpha": 0.87490207,
+        "uv_scale": [
+          0.33138022,
+          0.33138022
+        ],
+        "uv_offset": [
+          0.3343099,
+          0.0009765625
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "loot",
+    "time": 0.12,
+    "layers": [
+      {
+        "texture": "loot_glow",
+        "size": [
+          0.4527111,
+          0.4527111
+        ],
+        "center": [
+          0,
+          0.12
+        ],
+        "alpha": 0.71346337,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "loot_flash",
+        "size": [
+          0.40782642,
+          0.40782642
+        ],
+        "center": [
+          0,
+          0.22727273
+        ],
+        "alpha": 0.91173095,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "loot",
+    "time": 0.35,
+    "layers": [
+      {
+        "texture": "loot_glow",
+        "size": [
+          0.8058179,
+          0.8058179
+        ],
+        "center": [
+          0,
+          0.12
+        ],
+        "alpha": 0.5394934,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      },
+      {
+        "texture": "loot_flash",
+        "size": [
+          0.664438,
+          0.664438
+        ],
+        "center": [
+          0,
+          0.33181816
+        ],
+        "alpha": 0.5491469,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "loot",
+    "time": 0.75,
+    "layers": [
+      {
+        "texture": "loot_glow",
+        "size": [
+          1.1290278,
+          1.1290278
+        ],
+        "center": [
+          0,
+          0.12
+        ],
+        "alpha": 0.19079584,
+        "uv_scale": [
+          1,
+          1
+        ],
+        "uv_offset": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
+]

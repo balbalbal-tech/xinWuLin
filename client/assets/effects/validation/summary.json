@@ -1,0 +1,38 @@
+{
+  "source_commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "godot_version": "4.6.3.stable.mono.official.7d41c59c4",
+  "dotnet_sdk": "8.0.425",
+  "isolated_compile": {
+    "result": "pass",
+    "warnings": 0,
+    "errors": 0
+  },
+  "headless_runtime": {
+    "result": "pass",
+    "kinds": 5,
+    "source_textures": 14,
+    "checks": [
+      "texture loads",
+      "alpha blend",
+      "disabled depth writes",
+      "enabled depth testing",
+      "camera-facing billboards",
+      "natural expiry frees nodes",
+      "250-burst stress budget",
+      "unknown kind and nonfinite position ignored",
+      "Clear frees active nodes"
+    ]
+  },
+  "source_png_byte_equivalence": "14/14 SHA-256 identical",
+  "offline_previews": [
+    "source-texture-preview.png",
+    "combat-fx-preview.png",
+    "npc-role-preview.png"
+  ],
+  "gui_integration_visual_qa": "not performed by this worker; parent owns GUI",
+  "limitations": [
+    "Imported PCK texture fallback compiles but export-package runtime not tested.",
+    "Simplified selected source-art compositions, not full source particle simulation."
+  ],
+  "implementation_sha256": "dc7bcda2ae03ee5d4b6fda4f775d711ea26ae472162764db0d5bc20bfcb222e6"
+}
