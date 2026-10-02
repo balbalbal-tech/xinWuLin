@@ -161,4 +161,3 @@ The server binary's size and Git blob hash are verified. ELF class, CPU architec
 - Not run: executable, startup scripts, Lua VM, original server, PAK extractor, networking against a production service
 - Not established: exact game release, original packet compatibility, ELF details, full data consistency, legal redistribution rights
 - No files changed except this report; no reference binary downloaded; no full clone
-

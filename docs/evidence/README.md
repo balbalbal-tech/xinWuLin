@@ -9,3 +9,5 @@ These sanitized reports come from actual local tests. They contain no passwords,
 - Ambient source verification is client/assets/audio/maps/validation.json; the reproducible 694-assertion probe is tests/AmbientAudioProbe
 
 Runtime saves and full verbose logs remain ignored. The reports distinguish synthetic in-engine input, independently connected peer protocols, manual desktop checks and image review. None alone is substituted for all the others. Cloud software-renderer VSync warnings are disclosed. Native export installers, mobile and public hosting are not tested.
+
+A trailing-whitespace-only cleanup in the QA metadata line followed native captures. Native source hashes are retained separately; clean-checkout acceptance verifies the final tracked source.

@@ -361,7 +361,7 @@ public partial class Main
         if(_qaMapTour)QaTourFinish();
         bool ok=_qaChecks.All(c=>c.Status!="fail");
         var report=new{suite="jianxia2-client-ui-v1",phase=_qaPhase,passed=ok,checks=_qaChecks,elapsedSeconds=Math.Round(_qaClock.Elapsed.TotalSeconds,3),
-            inputMethod="Synthetic in-engine Button/LineEdit signals, Godot physical-key InputEvents, production _UnhandledInput mouse callback; not manual desktop CUA", 
+            inputMethod="Synthetic in-engine Button/LineEdit signals, Godot physical-key InputEvents, production _UnhandledInput mouse callback; not manual desktop CUA",
             display=DisplayServer.GetName(),screenshots=_qaScreenshots,authoritativeReplies=_qaReplySequence,
             limitations=new[]{"Headless runs do not establish rendered image quality","No original remote service contacted","Phase exercise alone does not establish restart persistence","Unlisted or not_run features are unverified"}};
         try{System.IO.File.WriteAllText(System.IO.Path.Combine(_qaOutput,"results-"+_qaPhase+".json"),JsonSerializer.Serialize(report,new JsonSerializerOptions{WriteIndented=true}));}
