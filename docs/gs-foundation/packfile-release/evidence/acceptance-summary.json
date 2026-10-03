@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "scope": "Exclusive source release/pool/holder mechanics with explicit NEW owned managed byte lifetime",
+  "nativeCodeExecuted": false,
+  "memberLoadingPendingUnchanged": true,
+  "sharedProductionFilesChanged": [],
+  "sourceSha256": "0a7975bfe5323929a7cba988014f74d4a9e62f575f4679b3850e2489a271b637",
+  "tests": {
+    "status": "PASS",
+    "scenarios": 18,
+    "checks": 30096,
+    "passed": [
+      "explicit fresh pool mode1 has four null identities",
+      "owned source copy and complete original fresh numerical constructor",
+      "actual private buffer ownership ends without zeroing external copies",
+      "close retains explicit opaque words and returns exact identity slot0",
+      "four cache entries then fifth uses concrete deleting destructor closure",
+      "acquisition takes first nonempty slot and preserves old words before adoption",
+      "holder positive release consumes real owned lease then clears holder",
+      "holder replacement releases old before storing new",
+      "failed explicit pool release preserves holder and readable old resource",
+      "foreign duplicate stale assignment all reject before releasing old",
+      "duplicate disposal rejects without duplicate cache identity",
+      "bounded range reads and wrong origin reject without pool mutation",
+      "per-member and aggregate owned byte budgets are independent",
+      "active lease count budget includes zero-byte resources",
+      "NEW generation bound rejects before exchange",
+      "5000 exclusive lifecycle operations against independent identity model",
+      "NEW serialized callers have no simultaneously shared live identity",
+      "actual original PAK member copy closes without changing immutable source"
+    ],
+    "nativeCodeExecuted": false,
+    "memberLoadingPendingUnchanged": true
+  },
+  "independentChecks": {
+    "status": "PASS",
+    "checks": 7581,
+    "originalElfChecks": 79,
+    "unchangedDependencyAndPendingChecks": 7,
+    "independentLifecycleEvents": 5000,
+    "nativeCodeExecuted": false
+  },
+  "releaseBuilds": {
+    "count": 2,
+    "warnings": 0,
+    "errors": 0
+  },
+  "defaultProjectReferences": {
+    "build": "PASS",
+    "tests": "PASS",
+    "projectPathOverrides": false,
+    "identicalResultFiles": [
+      "tests.json",
+      "identity-trace.json",
+      "source-input.json"
+    ]
+  },
+  "identityTraceSha256": "a6646de32fd1d9e6926474a5162edf93a8aaba180039f3b003097017dc9c6a60",
+  "runtimeOutput": "runtime/gs-foundation/packfile-release/acceptance"
+}

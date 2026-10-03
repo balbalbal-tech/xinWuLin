@@ -259,6 +259,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The player construction audit](player-construction/README.md) proves the real pool call, KPlayer vtable/RTTI and native array stride, inventories 90 normal direct calls / 100 stores, and separates 53 unwind calls. The independently implemented +35c leaf owns exactly 32 source-established bytes. Post-integration Release validation passes 601,896 assertions, the exact ELF verifier and eight mutation-rejection checks; seven dependencies and four shared files remain unchanged. This is a direct dependency inventory with one finite prerequisite, not a complete transitive Player footprint or constructed player. [Integration verification](player-construction-integration.json) is outside the strict frozen artifact directory.
 
+## Stage 51: owned package-file release and four-slot recycling
+
+[The concrete managed lifetime adapter](packfile-release/README.md) implements the proved exclusive normal close/recycle/holder sequence with real privately owned bytes, generation-safe leases and four actual cache slots. Independent post-integration Release validation passes eighteen scenarios / 30,096 assertions, 7,581 independent checks and three identical default-reference results. Full-pool retirement performs both source close passes; failed ownership validation retains the holder resource. NEW managed disposal and locking remain explicit, native allocators/hooks never run, and the unchanged region-member loader still stops before release until separately tested composition.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
