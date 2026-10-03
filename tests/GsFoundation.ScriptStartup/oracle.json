@@ -1,0 +1,1254 @@
+{
+  "schema": 1,
+  "meaning": "NEW own Python oracle and synthetic boundaries, not original GS execution",
+  "gsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "scriptContractCommit": "dca9231faf44f0b65d9763a42108ca30b4b10d34",
+  "referenceSha256": "b07c8b768615f6d22ed45d273975fd0d91ab8e716cf0472998f13a5d1909a9c1",
+  "profileEvidenceSha256": "5a4b05bf03cb3b980ed1edccb043433f5bfdf89c791f2199af686625525c8cca",
+  "namedIntegerWitness": {
+    "va": "0xf5ae5c",
+    "length": 190,
+    "sha256": "8324c5ffc67678fd92642752f3f5c354de9697118063cc6cb4162a7f9acc46d0"
+  },
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "cases": [
+    {
+      "id": "original-loose",
+      "kind": "script",
+      "profile": "loose",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650d0aa7aded6e672064c96e2066696c65095468f963206869d66e2068b56d20733f433f6869d675206b68ab6e67090d0a5c7363726970745c6d697373696f6e735c79705c706f705f65782e6c756109496e697409300d0a5c7363726970745c66756e6374696f6e5c7a6b5f7570646174655c7a6b5f6d61696e2e6c756109496e697409300d0a",
+      "sha256": "1451eca5343a5ec271ac054ebd0e9612361825c199685e177087b2d39859ee72",
+      "gitBlobSha1": "0850b8135836d26a8ae7d8907ce295dc7d352851",
+      "originalEvidence": {
+        "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "blobMeaning": "pinned loose Git blob",
+        "path": "settings/script_init.txt"
+      },
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 4,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 0,
+            "scriptStatus": 1,
+            "scriptHex": "5c7363726970745c6d697373696f6e735c79705c706f705f65782e6c7561",
+            "functionStatus": 1,
+            "functionHex": "496e6974",
+            "candidate": false
+          },
+          {
+            "row": 4,
+            "enableStatus": 1,
+            "enable": 0,
+            "scriptStatus": 1,
+            "scriptHex": "5c7363726970745c66756e6374696f6e5c7a6b5f7570646174655c7a6b5f6d61696e2e6c7561",
+            "functionStatus": 1,
+            "functionHex": "496e6974",
+            "candidate": false
+          }
+        ],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "original-settings-package",
+      "kind": "script",
+      "profile": "settings-package",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650d0aa7aded6e672064c96e2066696c65095468f963206869d66e2068b56d2073e80943e3206869d675206b68ab6e670d0a5c7363726970745c6d697373696f6e735c79705c706f705f65782e6c756109496e697409310d0a5c7363726970745c66756e6374696f6e5c7a6b5f7570646174655c7a6b5f6d61696e2e6c756109496e69740931",
+      "sha256": "5cff54e112ce8bd35648e7c003bb46f22a1c124b438d9a4d43b27496872e9bb8",
+      "gitBlobSha1": "4293807c948f80a9ffb9b4f0357b136245fadba7",
+      "originalEvidence": {
+        "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+        "blobMeaning": "computed Git-style member content identity, not asserted as loose Git object",
+        "path": "settings/script_init.txt"
+      },
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 4,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 1,
+            "scriptStatus": 1,
+            "scriptHex": "5c7363726970745c6d697373696f6e735c79705c706f705f65782e6c7561",
+            "functionStatus": 1,
+            "functionHex": "496e6974",
+            "candidate": true
+          },
+          {
+            "row": 4,
+            "enableStatus": 1,
+            "enable": 1,
+            "scriptStatus": 1,
+            "scriptHex": "5c7363726970745c66756e6374696f6e5c7a6b5f7570646174655c7a6b5f6d61696e2e6c7561",
+            "functionStatus": 1,
+            "functionHex": "496e6974",
+            "candidate": true
+          }
+        ],
+        "candidates": 2
+      }
+    },
+    {
+      "id": "empty",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected": {
+        "status": "EmptyTable",
+        "sourceRows": 0,
+        "sourceColumns": 0,
+        "rows": [],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "only-header",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c65",
+      "sha256": "30726b891287df5c81c2c7bc37dfe26ce03ca68e3b7669b661232d25d455d364",
+      "gitBlobSha1": "dd025600a0171daaf1257d2817c54d6bc6324af0",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 1,
+        "sourceColumns": 3,
+        "rows": [],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "second-row-never-consumed",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a7309660931",
+      "sha256": "70a2f78b22a86d61f4d6ee68f2611ce16079d4b619b3a23cfaabe16c5d0f4ea7",
+      "gitBlobSha1": "eab67a3b7b6f984ca98008f0c43c69d485840397",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 2,
+        "sourceColumns": 3,
+        "rows": [],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "missing-enable",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d650a636f6d6d656e740a730966",
+      "sha256": "bb93158848b83002be390db478106542eaeb97bcca20dac237897a3d6f19a957",
+      "gitBlobSha1": "ed638b3a9eef7e9c994ed91dcffe69df9416f113",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 2,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 0,
+            "enable": 0,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": false
+          }
+        ],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "missing-script",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "46756e634e616d6509456e61626c650a636f6d6d656e740a660931",
+      "sha256": "7811d7ca6c12028954341e36600e281db7476304c487c6bd6ce14b6410e67488",
+      "gitBlobSha1": "44d6f28199cfcabcd4b16b7af654cafa680b060a",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 2,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 1,
+            "scriptStatus": 0,
+            "scriptHex": "",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "missing-function",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "53637269707409456e61626c650a636f6d6d656e740a730931",
+      "sha256": "58853c7541d12f658122ff25ad6bde0812c7f4d88ca1a9574ef2b391069cd25c",
+      "gitBlobSha1": "10ce69e4f751d0a5222734e90e1f22f5dfc56ad3",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 2,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 1,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 0,
+            "functionHex": "",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "wrong-case",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "7363726970740966756e636e616d6509656e61626c650a636f6d6d656e740a7309660931",
+      "sha256": "1b0c15cf1d821a81f7e2fee666830ae9887cab665e3f8bf48ebfccbb3eaa306d",
+      "gitBlobSha1": "6deaaed209f2c81b0788071fbe15b26aa2daff30",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 0,
+            "enable": 0,
+            "scriptStatus": 0,
+            "scriptHex": "",
+            "functionStatus": 0,
+            "functionHex": "",
+            "candidate": false
+          }
+        ],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "first-duplicate-column",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "53637269707409456e61626c6509456e61626c650946756e634e616d650a636f6d6d656e740a73093009310966",
+      "sha256": "f8bc2545b365347096da6a58f7a212defa5793e4c379c96004f2e2e4388674c7",
+      "gitBlobSha1": "de5607f847c44ab7f85aceac6580a84119023c9c",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 4,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 0,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": false
+          }
+        ],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "reordered",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "456e61626c650946756e634e616d65095363726970740a636f6d6d656e740a2d3109660973",
+      "sha256": "3a1d8f1eb3a3292824f3f3e8f386e5125d82f6396cbb48df385c3fb3ae6792a8",
+      "gitBlobSha1": "6c620abb6579a99ef50771549db82f17098258c7",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": -1,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "enable-negative",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a730966092d31",
+      "sha256": "48d9a06db6494b34eb36a6b34e7a6bd665006ee788696917d1fe769dd156e2f0",
+      "gitBlobSha1": "66738aed4300ec063c3bac53c0fd71a6316115fa",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": -1,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "enable-positive-tail",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a7309660920202b32737566666978",
+      "sha256": "308ac60a62a2022999d0bd3a07aa814f3f0e68ffea42b62b66b37ad0e6541000",
+      "gitBlobSha1": "e52b0498f3dec4a5cac9f746f5a347f47da84c3b",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 2,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "enable-int-min",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a730966092d32313437343833363438",
+      "sha256": "9038cdda5f7aa330a977cc14c570bd3ae6a9b93f704ec5a404cd0024147bf39a",
+      "gitBlobSha1": "2d620a01f1e2bf81459b75c5f55adf196a05f691",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": -2147483648,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "enable-int-max",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a7309660932313437343833363437",
+      "sha256": "d7570b5e976d0b62789f338a2939f11e20e545238ab1749224495d988b998eed",
+      "gitBlobSha1": "76a88992e956a0499e00ba754327db4d37d56e89",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 2147483647,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "enable-no-digits",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a73096609666f6f",
+      "sha256": "21339ee9365f9a30d56578fdb817f91b0f815d1da7536b1a81f2a99ccc924120",
+      "gitBlobSha1": "c65034b309b72b2f4837266505d9e4d8160597d2",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 0,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": false
+          }
+        ],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "enable-sign-only",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a730966092d",
+      "sha256": "e757eed5fb4d96d6ddacb724742947f72111f1bd85578d6d4766727e5f1aa97d",
+      "gitBlobSha1": "661afec9e25d9836bf7aa182a6131a10af9486cd",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 0,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": false
+          }
+        ],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "enable-zero-tail",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a73096609307831",
+      "sha256": "e169b37b0f9284109f246cfd892cd4f1b69d4375567a82bcc6012ccf620464eb",
+      "gitBlobSha1": "83846260c47e58a13f36c5fb0feee247d8b3b6ea",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 0,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": false
+          }
+        ],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "enable-blank",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a73096609",
+      "sha256": "d587fee21466188b442811f3590233392d56f931998fc52e87df532cd1e1265f",
+      "gitBlobSha1": "4cbd4ae1e928b0708aadc5c8a9c3a52d35bcfcad",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": -1,
+            "enable": 0,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": false
+          }
+        ],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "enable-spaces",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a73096609202020",
+      "sha256": "72a9f7ca9cd2be3894ea6566b3f2baa25e866f4cd838ad6296e5b8baa332acbd",
+      "gitBlobSha1": "1818791c0c4ec376d0fcdc66ae25f215fa599f09",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 0,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": false
+          }
+        ],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "enable-vertical-space",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a730966090b0c202d33",
+      "sha256": "b51cfd36fc48e04914a73d8f38f565071dc8e76273ad0b8d72e7d02dfbbd99dd",
+      "gitBlobSha1": "74094d4e7c25aaa5d20d47b5f1899ffbe342dffa",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": -3,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "enable-positive-overflow",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a7309660932313437343833363438",
+      "sha256": "a84cad67e368da8616a6008415ac0ff713f3d4b5cc7d12850dcc31ed26932524",
+      "gitBlobSha1": "fc7042089e29777001b536e6e9f89438c3f8d7b2",
+      "expected": {
+        "error": "ArgumentException"
+      }
+    },
+    {
+      "id": "enable-negative-overflow",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a730966092d32313437343833363439",
+      "sha256": "6ad428a2c92a987a71c033fa7e9b84c50d69923a79e431c5963be054ab0f81a9",
+      "gitBlobSha1": "290de572818d8a69a65ac715bdc6f04870a97efd",
+      "expected": {
+        "error": "ArgumentException"
+      }
+    },
+    {
+      "id": "enable-atoi-truncated-zero",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a730966093030303030303030303030303030303030303030303030303030303030303031",
+      "sha256": "4c4be7bd2e3e3575d4a684545e1a9c5b636224a43cbf18fde40bb3aca02d730b",
+      "gitBlobSha1": "0a8b83a207beb0dd8452c96ee2e3a8bf6422b9e6",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 0,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": false
+          }
+        ],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "enable-atoi-truncated-one",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a730966093030303030303030303030303030303030303030303030303030303030303139393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939393939",
+      "sha256": "31660659a24b2a49451854a427e0b900b4eb9848c04859b2ec0ae3ef69bcc72f",
+      "gitBlobSha1": "38ca3aedd82356ae492e3e9c56620cc94e3f8987",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 1,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "empty-path-function",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a090931",
+      "sha256": "89f6780a6c430bcae83d572b1c4addfd9d44bcded3037f6184731e13666f3e4f",
+      "gitBlobSha1": "37e1d53c983e6c7532942d89be04aed4f8518759",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 1,
+            "scriptStatus": -1,
+            "scriptHex": "",
+            "functionStatus": -1,
+            "functionHex": "",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "ragged-enabled",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a636f6d6d656e740a730a6f7468657209660931",
+      "sha256": "aba870ff008cd8f3796c2786af989540a5aa5a03d6c0b05cba05dd6b215eba0d",
+      "gitBlobSha1": "55a1e4b56b88e2177da7c9b515b9636aaf99cb8b",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 4,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": -1,
+            "enable": 0,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": -1,
+            "functionHex": "",
+            "candidate": false
+          },
+          {
+            "row": 4,
+            "enableStatus": 1,
+            "enable": 1,
+            "scriptStatus": 1,
+            "scriptHex": "6f74686572",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "blank-lines-count-as-rows",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a0a73096609310a0a",
+      "sha256": "bbfe8e343afe67202c410a3bcbd18dcac39fa0e60988394a689d49a9b7985469",
+      "gitBlobSha1": "3ac183e370ae2a292a2a490a10c57b1c17a59eba",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 5,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": -1,
+            "enable": 0,
+            "scriptStatus": -1,
+            "scriptHex": "",
+            "functionStatus": -1,
+            "functionHex": "",
+            "candidate": false
+          },
+          {
+            "row": 4,
+            "enableStatus": 1,
+            "enable": 1,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": true
+          },
+          {
+            "row": 5,
+            "enableStatus": -1,
+            "enable": 0,
+            "scriptStatus": -1,
+            "scriptHex": "",
+            "functionStatus": -1,
+            "functionHex": "",
+            "candidate": false
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "eof-tab",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a73096609",
+      "sha256": "d587fee21466188b442811f3590233392d56f931998fc52e87df532cd1e1265f",
+      "gitBlobSha1": "4cbd4ae1e928b0708aadc5c8a9c3a52d35bcfcad",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": -1,
+            "enable": 0,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": false
+          }
+        ],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "crlf-and-lone-cr",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650d0a69676e6f726564206465736372697074697665206865616465720d0a61096209310d630964092d310d0a",
+      "sha256": "f08efb1ad213d7c466dbf2e1f9fb21cafffb87f87ff90da9e735ed224291e608",
+      "gitBlobSha1": "39057d5379ff26682e34d916a415adeaa9daf67e",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 4,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 1,
+            "scriptStatus": 1,
+            "scriptHex": "61",
+            "functionStatus": 1,
+            "functionHex": "62",
+            "candidate": true
+          },
+          {
+            "row": 4,
+            "enableStatus": 1,
+            "enable": -1,
+            "scriptStatus": 1,
+            "scriptHex": "63",
+            "functionStatus": 1,
+            "functionHex": "64",
+            "candidate": true
+          }
+        ],
+        "candidates": 2
+      }
+    },
+    {
+      "id": "truncation-raw-high-bytes",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720affffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff81406c6f6e6709fefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefe0931",
+      "sha256": "909df79fea9ff4bb6eed4cc987f0c84815c7fee645f7dfdb9b542e5d2a22dfdb",
+      "gitBlobSha1": "1c668a6a2f77fdd31fc5d5d7b357b46211391440",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 1,
+            "scriptStatus": 1,
+            "scriptHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff81",
+            "functionStatus": 1,
+            "functionHex": "fefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefe",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "duplicate-rows-preserved",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a73096609310a7309660931",
+      "sha256": "9306903d3f5eef47db7a82da945cb30e9e3b9b4768f98b8a7d106134284dc580",
+      "gitBlobSha1": "73bfaa6a9cb3f0de995880c4581f4d6d6bcc5219",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 4,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 1,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": true
+          },
+          {
+            "row": 4,
+            "enableStatus": 1,
+            "enable": 1,
+            "scriptStatus": 1,
+            "scriptHex": "73",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": true
+          }
+        ],
+        "candidates": 2
+      }
+    },
+    {
+      "id": "no-unicode-path-rewrite",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a2f5343524950542fff2e4c554109466e80092d32",
+      "sha256": "ca7abb68330516d44d97fc750d32df1da403dfb0217d174893fab10adeb83e4a",
+      "gitBlobSha1": "c9424d0dfcafec4e6a1d97bbb16d6e27ec26a20f",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": -2,
+            "scriptStatus": 1,
+            "scriptHex": "2f5343524950542fff2e4c5541",
+            "functionStatus": 1,
+            "functionHex": "466e80",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "embedded-NUL-unsupported",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "5363726970740946756e634e616d6509456e61626c650a69676e6f726564206465736372697074697665206865616465720a61006209660931",
+      "sha256": "200d16c78d54a5884ff45ec05886766966f714f14705c4efdca6d0bcfdf883cc",
+      "gitBlobSha1": "b78541ec2cd132397d905ec0d26730bd24abd840",
+      "expected": {
+        "error": "ArgumentException"
+      }
+    },
+    {
+      "id": "header-truncation-no-match",
+      "kind": "script",
+      "profile": "synthetic",
+      "rawHex": "536372697074787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878780946756e634e616d6509456e61626c650a636f6d6d656e740a7309660931",
+      "sha256": "ed014078a8712a2ab25861f04575bf2f55a7c91a3dbc78e808b28de5e492d92d",
+      "gitBlobSha1": "59ab74b92852f73b8d8369d429be34a4631231ce",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "enableStatus": 1,
+            "enable": 1,
+            "scriptStatus": 0,
+            "scriptHex": "",
+            "functionStatus": 1,
+            "functionHex": "66",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "manifest-exact-prefix",
+      "kind": "manifest",
+      "profile": "synthetic",
+      "rawHex": "610962096309640a69676e6f7265640a3109320933095c73657474696e67735c7374617469635f736372697074",
+      "sha256": "a20e4ddff195d93c9d86cfd348cdb73e5610f42f8d8dfc39054ff4e9697b5871",
+      "gitBlobSha1": "d5e4a17b646d4485ddf81c51d0875b31b94fb1c4",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 4,
+        "rows": [
+          {
+            "row": 3,
+            "cellStatus": 1,
+            "nameHex": "5c73657474696e67735c7374617469635f736372697074",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "manifest-no-extension",
+      "kind": "manifest",
+      "profile": "synthetic",
+      "rawHex": "610962096309640a69676e6f7265640a3109320933095c73657474696e67735c7374617469635f7363726970745c66696c65",
+      "sha256": "d2e67fc442d51c192fbdcc32ca1d197cdd8a26f1fa38e1b7fab2dd5107347981",
+      "gitBlobSha1": "8f48114ea287c885546f0bdbbf52e0aaf870e710",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 4,
+        "rows": [
+          {
+            "row": 3,
+            "cellStatus": 1,
+            "nameHex": "5c73657474696e67735c7374617469635f7363726970745c66696c65",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "manifest-txt",
+      "kind": "manifest",
+      "profile": "synthetic",
+      "rawHex": "610962096309640a69676e6f7265640a3109320933095c73657474696e67735c7374617469635f7363726970745c662e747874",
+      "sha256": "3f8c89230fa2bb69e5bf1824900e045b80f0bfed026551f15a1be7b8b1ff90f9",
+      "gitBlobSha1": "dc7ffb1699a3f1a330e4329187628b4235545367",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 4,
+        "rows": [
+          {
+            "row": 3,
+            "cellStatus": 1,
+            "nameHex": "5c73657474696e67735c7374617469635f7363726970745c662e747874",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "manifest-lua",
+      "kind": "manifest",
+      "profile": "synthetic",
+      "rawHex": "610962096309640a69676e6f7265640a3109320933095c73657474696e67735c7374617469635f7363726970745c662e6c7561",
+      "sha256": "9928dd0e04a2edf4a65953965ff2b1f15e7a4cc2b9c83e84518111010c7a92e8",
+      "gitBlobSha1": "da803573891eccefec152767d3b0af4db975b742",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 4,
+        "rows": [
+          {
+            "row": 3,
+            "cellStatus": 1,
+            "nameHex": "5c73657474696e67735c7374617469635f7363726970745c662e6c7561",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "manifest-segment-boundary-not-required",
+      "kind": "manifest",
+      "profile": "synthetic",
+      "rawHex": "610962096309640a69676e6f7265640a3109320933095c73657474696e67735c7374617469635f7363726970745f65787472615c662e62696e",
+      "sha256": "ded730ce028b88b5ff2953919877ed22904d5e8e1e3dbb04a06176193bcd1551",
+      "gitBlobSha1": "cd1080c40a821c5ba5fd0ebe50b4127b3fe2a133",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 4,
+        "rows": [
+          {
+            "row": 3,
+            "cellStatus": 1,
+            "nameHex": "5c73657474696e67735c7374617469635f7363726970745f65787472615c662e62696e",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "manifest-upper-case-reject",
+      "kind": "manifest",
+      "profile": "synthetic",
+      "rawHex": "610962096309640a69676e6f7265640a3109320933095c53455454494e47535c5354415449435f5343524950545c662e6c7561",
+      "sha256": "f031e88a43b3f0aa043a6fe9a08bdd95c6f040b7fd302b9549bc16745d93012c",
+      "gitBlobSha1": "92710671c30c12f9b018f132a704c10bce354571",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 4,
+        "rows": [
+          {
+            "row": 3,
+            "cellStatus": 1,
+            "nameHex": "5c53455454494e47535c5354415449435f5343524950545c662e6c7561",
+            "candidate": false
+          }
+        ],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "manifest-slash-reject",
+      "kind": "manifest",
+      "profile": "synthetic",
+      "rawHex": "610962096309640a69676e6f7265640a3109320933092f73657474696e67732f7374617469635f7363726970742f662e6c7561",
+      "sha256": "e0abbdca17bdf00087a7a8270726488a926beb1d17a80cbcb7eeae4ffdc9d15e",
+      "gitBlobSha1": "cd3cabf5406eb0bd91a6a796d165d6e2292d7349",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 4,
+        "rows": [
+          {
+            "row": 3,
+            "cellStatus": 1,
+            "nameHex": "2f73657474696e67732f7374617469635f7363726970742f662e6c7561",
+            "candidate": false
+          }
+        ],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "manifest-leading-space-reject",
+      "kind": "manifest",
+      "profile": "synthetic",
+      "rawHex": "610962096309640a69676e6f7265640a310932093309205c73657474696e67735c7374617469635f736372697074",
+      "sha256": "4f13a9d852b1313f1771ab6f32a3262c94b59305ef9ec4dcd1a3824bdebc3c1d",
+      "gitBlobSha1": "a477047f98858796453168787fda29871c721f46",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 4,
+        "rows": [
+          {
+            "row": 3,
+            "cellStatus": 1,
+            "nameHex": "205c73657474696e67735c7374617469635f736372697074",
+            "candidate": false
+          }
+        ],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "manifest-empty",
+      "kind": "manifest",
+      "profile": "synthetic",
+      "rawHex": "610962096309640a69676e6f7265640a310932093309",
+      "sha256": "aa193e51b71aad0ebba236ad73490cde9d316c8564eac834f54f8b61c301a774",
+      "gitBlobSha1": "6191f3e5272798c626ead3067c402903b3523561",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 4,
+        "rows": [
+          {
+            "row": 3,
+            "cellStatus": -1,
+            "nameHex": "",
+            "candidate": false
+          }
+        ],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "manifest-high-bytes",
+      "kind": "manifest",
+      "profile": "synthetic",
+      "rawHex": "610962096309640a69676e6f7265640a3109320933095c73657474696e67735c7374617469635f7363726970745c8140ff2e6c7561",
+      "sha256": "5a6c1b144eccf23a874201d3c57835997bf0f03af5af75c41732f7d905df8a04",
+      "gitBlobSha1": "972cfd0642ac89dd56cef61b108906b90db65601",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 4,
+        "rows": [
+          {
+            "row": 3,
+            "cellStatus": 1,
+            "nameHex": "5c73657474696e67735c7374617469635f7363726970745c8140ff2e6c7561",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "manifest-truncate",
+      "kind": "manifest",
+      "profile": "synthetic",
+      "rawHex": "610962096309640a69676e6f7265640a3109320933095c73657474696e67735c7374617469635f7363726970745c7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a",
+      "sha256": "007183d276eddafa219d1f1b78e7d19eb4434a187c5dab8647348eafb6596a9c",
+      "gitBlobSha1": "cd599e0d69246212bb3b87543442c0732b8f759f",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 4,
+        "rows": [
+          {
+            "row": 3,
+            "cellStatus": 1,
+            "nameHex": "5c73657474696e67735c7374617469635f7363726970745c7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "manifest-missing-fourth-column",
+      "kind": "manifest",
+      "profile": "synthetic",
+      "rawHex": "61096209630a636f6d6d656e740a3109320933",
+      "sha256": "9e69d78a0f04a3cd99f59730c5b0d7ffe0e54c8e7cbeaf9841d7717071193dfb",
+      "gitBlobSha1": "c631b06cb039c4be8b8773d259343f883b26aeab",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 3,
+        "sourceColumns": 3,
+        "rows": [
+          {
+            "row": 3,
+            "cellStatus": 0,
+            "nameHex": "",
+            "candidate": false
+          }
+        ],
+        "candidates": 0
+      }
+    },
+    {
+      "id": "manifest-ragged-empty-cell",
+      "kind": "manifest",
+      "profile": "synthetic",
+      "rawHex": "610962096309640a69676e6f7265640a31093209330a3109320933095c73657474696e67735c7374617469635f736372697074",
+      "sha256": "a3c9b5311de89051bc8c451b8495609c4da3a5fa3241c9924d4576f6247631f9",
+      "gitBlobSha1": "a2dcbcb83108dee87b22015381ffc2bc52a8658a",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 4,
+        "sourceColumns": 4,
+        "rows": [
+          {
+            "row": 3,
+            "cellStatus": -1,
+            "nameHex": "",
+            "candidate": false
+          },
+          {
+            "row": 4,
+            "cellStatus": 1,
+            "nameHex": "5c73657474696e67735c7374617469635f736372697074",
+            "candidate": true
+          }
+        ],
+        "candidates": 1
+      }
+    },
+    {
+      "id": "manifest-duplicates-and-order",
+      "kind": "manifest",
+      "profile": "synthetic",
+      "rawHex": "610962096309640a69676e6f7265640a3109320933095c73657474696e67735c7374617469635f7363726970745c620a3109320933095c73657474696e67735c7374617469635f7363726970745c610a3109320933095c73657474696e67735c7374617469635f7363726970745c62",
+      "sha256": "7764c48d74bd4b03e00f9eb4fefc56618bc4e8094eb14e11141b3f86ef8f09be",
+      "gitBlobSha1": "92d67b4ec2e1e17018814d5fe7f9a11e5fa040c4",
+      "expected": {
+        "status": "ParsedPlain",
+        "sourceRows": 5,
+        "sourceColumns": 4,
+        "rows": [
+          {
+            "row": 3,
+            "cellStatus": 1,
+            "nameHex": "5c73657474696e67735c7374617469635f7363726970745c62",
+            "candidate": true
+          },
+          {
+            "row": 4,
+            "cellStatus": 1,
+            "nameHex": "5c73657474696e67735c7374617469635f7363726970745c61",
+            "candidate": true
+          },
+          {
+            "row": 5,
+            "cellStatus": 1,
+            "nameHex": "5c73657474696e67735c7374617469635f7363726970745c62",
+            "candidate": true
+          }
+        ],
+        "candidates": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "meaning": "Bounded source evidence; no GS/Lua execution",
+  "gsPin": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "scriptContractCommit": "dca9231faf44f0b65d9763a42108ca30b4b10d34",
+  "previousSelectorCommit": "3ce58474483069af224bb4bc8097579e8e3eaf79",
+  "previousConfigurationCommit": "c775932",
+  "oldSourceFiles": [
+    {
+      "path": "docs/gs-server-authority/script-registry/README.md",
+      "sha256": "25f6c075ef16729ba65c66bb02bdf2afc79291b4f798b3bcea8d8cd558de4744"
+    },
+    {
+      "path": "docs/gs-server-authority/script-registry/evidence/elf-witness.json",
+      "sha256": "85a23456dc30448ae7ebccdefbc63f7cca8c3e5e50c9054f0be431bcc3e6b4d0"
+    },
+    {
+      "path": "docs/gs-server-authority/script-registry/evidence/script-init-profiles.json",
+      "sha256": "5a4b05bf03cb3b980ed1edccb043433f5bfdf89c791f2199af686625525c8cca"
+    },
+    {
+      "path": "docs/gs-server-authority/config-loading/config_reference.py",
+      "sha256": "b07c8b768615f6d22ed45d273975fd0d91ab8e716cf0472998f13a5d1909a9c1"
+    }
+  ],
+  "oldModuleSources": [
+    {
+      "path": "server/GS/Configuration/KIniFile.cs",
+      "sha256": "a3b3a16ab77b8c7f4176df2f348cc2a1ed5f94b97af87b54139686292ef24564",
+      "use": "module dependency, unchanged private staging copy"
+    },
+    {
+      "path": "server/GS/Configuration/KTabFile.cs",
+      "sha256": "c2b140fe53e443be6c1e07e7c9b216da4077ee3fd8a94fe07118b02364e150cf",
+      "use": "module dependency, unchanged private staging copy"
+    },
+    {
+      "path": "server/GS/Configuration/Recovered.GsConfiguration.csproj",
+      "sha256": "e642a7c23e84357c431a4b7ad47819227090f0591f9498315c4de48d032deb7d",
+      "use": "module dependency, unchanged private staging copy"
+    },
+    {
+      "path": "server/GS/Configuration/Recovered_ByteContract.cs",
+      "sha256": "16a1ac4e7cc88f8f8a7c4aa0cd19ee96337f0bc8a2e6e4998b5bebfd1dc5b3b0",
+      "use": "module dependency, unchanged private staging copy"
+    },
+    {
+      "path": "server/GS/ConfigurationSelector/Recovered.GsConfigurationSelector.csproj",
+      "sha256": "e337758a5f0432230517e225287e9ae002da6cf9492f58b55e2b89a4f8c6c4a8",
+      "use": "module dependency, unchanged private staging copy"
+    },
+    {
+      "path": "server/GS/ConfigurationSelector/Recovered_SelectorObservation.cs",
+      "sha256": "2236fd9dbeae183026625cfd7a6d285a30b9efb54e930bf7956a171a5d4e98a7",
+      "use": "module dependency, unchanged private staging copy"
+    },
+    {
+      "path": "server/GS/ConfigurationSelector/Recovered_TableSelector.cs",
+      "sha256": "a787a11553a64d94d5ddaaaa16af917cccdb877ec5a9712fb640fcccb2a0db20",
+      "use": "module dependency, unchanged private staging copy"
+    },
+    {
+      "path": "server/GS/Pak/Recovered.GsPak.csproj",
+      "sha256": "399d48fe23c85b9e4f6062d23ee8f41c6c0e322a8485fa9fc626da866a44d09c",
+      "use": "test-only original package extraction"
+    },
+    {
+      "path": "server/GS/Pak/Recovered_KapkArchive.cs",
+      "sha256": "30dcb26ceda531dab4d1dccefe6becfbdc24255ef0b4e56403b81c402c6d7170",
+      "use": "test-only original package extraction"
+    }
+  ],
+  "namedIntegerGetter": {
+    "va": "0xf5ae5c",
+    "length": 190,
+    "sha256": "8324c5ffc67678fd92642752f3f5c354de9697118063cc6cb4162a7f9acc46d0",
+    "hex": "554889e5534883ec6848897db88975b4488955a8894da44c89459844894d94c745ec00000000837d94007423488b45b8488b004883c018488b00488b4da8488b55b84889ce4889d7ffd08945e8eb16488b55a8488b45b84889d64889c7e8c8fcffff8945e88b45e88d70ff8b45b48d58ff488d55c0488b45b841b8200000004889d189f289de4889c7e8060800008945ec837dec017514488d45c04889c7e899034fff488b55988902eb09488b45988b55a489108b45ec4883c4685bc9c3",
+    "evidence": "capacity 32 at 0xf5aed5; status==1 test at 0xf5aeed; atoi call 0xf5aefa; default write 0xf5af07..0xf5af0e",
+    "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "profiles": [
+    {
+      "blobMeaning": "pinned loose Git blob",
+      "profile": "loose",
+      "path": "settings/script_init.txt",
+      "bytes": 156,
+      "sha256": "1451eca5343a5ec271ac054ebd0e9612361825c199685e177087b2d39859ee72",
+      "gitBlobSha1": "0850b8135836d26a8ae7d8907ce295dc7d352851",
+      "rows": [
+        {
+          "row": 3,
+          "scriptHex": "5c7363726970745c6d697373696f6e735c79705c706f705f65782e6c7561",
+          "functionHex": "496e6974",
+          "enable": 0
+        },
+        {
+          "row": 4,
+          "scriptHex": "5c7363726970745c66756e6374696f6e5c7a6b5f7570646174655c7a6b5f6d61696e2e6c7561",
+          "functionHex": "496e6974",
+          "enable": 0
+        }
+      ]
+    },
+    {
+      "blobMeaning": "computed Git-style member content identity, not asserted as loose Git object",
+      "profile": "settings-package",
+      "path": "settings/script_init.txt",
+      "bytes": 155,
+      "sha256": "5cff54e112ce8bd35648e7c003bb46f22a1c124b438d9a4d43b27496872e9bb8",
+      "gitBlobSha1": "4293807c948f80a9ffb9b4f0357b136245fadba7",
+      "rows": [
+        {
+          "row": 3,
+          "scriptHex": "5c7363726970745c6d697373696f6e735c79705c706f705f65782e6c7561",
+          "functionHex": "496e6974",
+          "enable": 1
+        },
+        {
+          "row": 4,
+          "scriptHex": "5c7363726970745c66756e6374696f6e5c7a6b5f7570646174655c7a6b5f6d61696e2e6c7561",
+          "functionHex": "496e6974",
+          "enable": 1
+        }
+      ]
+    }
+  ],
+  "selectorProjection": {
+    "path": "settings/xx_config.ini",
+    "sha256": "56c8078171fb3578f5d9aeae90b8382eaf51428d16a9a6414fa007ee27a495e5",
+    "allowedFieldsChecked": {
+      "Main/Switch": 0,
+      "FilePath_X/Count": 38
+    },
+    "fullConfigIncluded": false
+  },
+  "manifest": {
+    "path": "\\data\\settings_s.pak.txt",
+    "observation": "NotSupplied",
+    "realRowsInvented": false
+  },
+  "oracle": {
+    "path": "tests/GsFoundation.ScriptStartup/oracle.json",
+    "sha256": "adf9aabf620aef359fb91647afc42ffe475fa9e1bdffbfb16b715cc6ca8a0410",
+    "cases": 49,
+    "projectedRows": 53
+  },
+  "originalPackage": {
+    "path": "data/settings_s.pak",
+    "bytes": 3532496,
+    "gitBlobSha1": "a88deccfd26eadf9faa1763faf4c8dfa9e959aa5",
+    "sha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0",
+    "scriptInitMemberId": "0x61fe3dab"
+  }
+}

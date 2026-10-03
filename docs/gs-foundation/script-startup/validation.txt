@@ -1,0 +1,30 @@
+2026-10-03, official preinstalled .NET SDK 8.0.425, net8.0
+Independent staging: analysis-staging/gs-script-startup-catalog
+
+Final source after early row-budget preflight:
+Debug build: 0 warnings, 0 errors
+Release build: 0 warnings, 0 errors
+Debug original settings package + exact loose table: PASS 566 checks
+Release original settings package + exact loose table: PASS 566 checks
+Release portable embedded-profile mode: PASS 560 checks
+
+Actual profile outcomes:
+loose: 156 original bytes, 2 data rows, 0 call candidates
+settings-package: 155 original bytes, 2 data rows, 2 call candidates
+Actual original selector allowed projection: Switch=0, Count=38
+Manifest: NotSupplied; no actual manifest content invented
+No original GS registry, file-load or Lua execution success inferred
+
+Python oracle: 49 cases, 53 projected data rows
+Reference SHA256: b07c8b768615f6d22ed45d273975fd0d91ab8e716cf0472998f13a5d1909a9c1
+Oracle SHA256: adf9aabf620aef359fb91647afc42ffe475fa9e1bdffbfb16b715cc6ca8a0410
+Regeneration with and without exact original ELF: byte-identical to frozen oracle
+New named integer getter 0xf5ae5c, 190 bytes:
+SHA256 8324c5ffc67678fd92642752f3f5c354de9697118063cc6cb4162a7f9acc46d0
+Full prior script contract verification: PASS 366 static checks
+
+Nine private staging dependency source files matched unchanged target originals byte-for-byte
+Outputs only under staging runtime; BaseIntermediateOutputPath/BaseOutputPath declared before SDK imports
+Source files in target, frozen Configuration/ConfigurationSelector/PAK and prior static reports unchanged
+Independent read-only review: no blockers; suggested early row-budget guard implemented and tests rerun
+No original executable, original Lua, unknown library, server process, network listener, CLI integration or worlddb dependency

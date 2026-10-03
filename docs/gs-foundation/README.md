@@ -143,10 +143,14 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The script-registry audit](../gs-server-authority/script-registry/README.md) proves rooted loose-directory discovery, optional manifest filtering, name/hash registration and separate lazy source loading. Post-integration checks pass 224 portable / 366 full-input assertions against the original ELF, packages and raw source blobs. Pinned loose script_init disables its two Init rows; the package enables them. Datacenter has an independent C++ startup attempt and remains conditional on successful registration/loading and later event initialization. Missing script_s.pak therefore does not establish that no loose registration route exists. No Lua executor, live registry or dynamic NPC effect is claimed.
 
+## Stage 22: managed script-startup catalogue
+
+[The byte-only startup reader](script-startup/README.md) preserves original row order, nonzero Enable semantics, clipped raw script/function cells, optional manifest prefix rules and explicit selector observations. Post-integration Release validation passes 566 checks against the actual package/loose inputs; 49 independent Python cases regenerate byte-identically. The pinned loose profile produces zero table-call candidates, the package produces two, and the absent manifest stays NotSupplied. Candidates are distinct from registrations, source loading and execution; there is no filesystem scan or Lua host. Undefined integer overflow and allocation bounds have explicit NEW rejection policies.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
-- Extend the read-only configuration entry with proven table selection and explicit NPC-definition profiles
+- Compose the script-startup catalogue and source region Barrier/MapTrap queries in the maintained input entry
 - Concrete world/actor services beyond the tested scheduling boundaries, with original names and evidence
 
 See [overall plan](../gs-reconstruction/README.md) and [NPC/quest source audit](../gs-server-authority/npc-quest/README.md). Existing client-reference gameplay remains a historical fixture, not an input to these modules.

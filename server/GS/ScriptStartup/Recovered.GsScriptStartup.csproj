@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/script-startup/obj/module/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/script-startup/bin/module/</BaseOutputPath>
+    <GsConfigurationSelectorProjectPath Condition="'$(GsConfigurationSelectorProjectPath)' == ''">$(MSBuildThisFileDirectory)../ConfigurationSelector/Recovered.GsConfigurationSelector.csproj</GsConfigurationSelectorProjectPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(GsConfigurationSelectorProjectPath)" /></ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>
