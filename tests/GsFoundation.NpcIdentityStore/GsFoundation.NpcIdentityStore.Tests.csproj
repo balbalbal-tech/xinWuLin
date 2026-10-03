@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/npc-identity-store/obj/tests/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/npc-identity-store/bin/tests/</BaseOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <GsFoundationDependenciesRoot Condition="'$(GsFoundationDependenciesRoot)' == ''">$(MSBuildThisFileDirectory)../../server/GS</GsFoundationDependenciesRoot>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(GsFoundationDependenciesRoot)/NpcFreshConstruction/GsFoundation.NpcFreshConstruction.csproj" />
+    <ProjectReference Include="$(GsFoundationDependenciesRoot)/ActorPool/GsFoundation.ActorPool.csproj" />
+    <None Include="../../docs/gs-foundation/npc-identity-store/evidence/identity-contract.json" Link="identity-contract.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

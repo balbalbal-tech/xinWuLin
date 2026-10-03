@@ -1,0 +1,46 @@
+Frozen 2026-10-03, same-held-root identity store and seed/registry contract
+
+Published baseline: 56a278ec60153bc6a62106082d301bf93f4ee311
+Final observed target HEAD: f2b4c980d61e55893365e91b0eab0f4288167991
+All 69 pinned participating dependencies still match; unrelated publications did not
+change these inputs. Target read-only. No existing source, plan, test or partial edited.
+
+Debug:   13 scenarios / 76853 assertions, PASS
+Release: 13 scenarios / 76853 assertions, PASS
+Static:  18/18 PASS (4.717 seconds in the recorded run)
+Final direct verifier rerun: PASS, all 69 dependencies
+All explicit builds: zero warnings and zero errors.
+
+Unchanged public regressions compiled with the actual new partial:
+NpcFreshConstruction: 21 scenarios / 681631 assertions, PASS
+NpcIndexSetup:        14 scenarios / 898677 assertions, PASS
+NpcHeartbeatEntry:    17 scenarios / 48643 assertions, PASS
+The old root's prior 681628 becomes 681631 only because its unchanged reflection loop
+checks two additive public methods and the mandatory uint32 parameter. Existing test
+source hashes are pinned unchanged. No assertion weakened or removed.
+
+Managed coverage: exact source PC/width and little-endian four-byte write; all uint32
+boundaries including zero, 0x7ff, high-bit and maximum values; unknown prior identity;
+6700 other root byte facts unchanged; same held containers/owners/backing/accounting;
+constructor, child, index and heartbeat histories unchanged; duplicate raw identities
+across distinct roots; source counter arithmetic remains an explicit independent pure
+observation; 10000 random values; 10000 repeated stores with one bounded nullable
+observation; disposed-root rejection before mutation; no default seed or global host.
+
+Static coverage: 14 exact code spans; complete 23-byte scalar setter; bounded symbolic
+argument/address/write-set analysis; explicit seed=10000 at 4b0945; enclosing FDE
+[4affe1,4b0efb); all seven exact executable displacement matches; independent decoded
+full-section scan; all direct calls to 4b3b5e/4cbb32/4d4878; exact three direct counter
+writer sites; current counter step and wrapper; source creation-call order; unsigned
+mapping-key comparison, two-DWORD pair construction and outstanding search/insertion
+gates. This scan does not claim exhaustive alias/bulk/indirect-write exclusion.
+
+The global initializer and counter host remain unimplemented, with no fabricated current
+counter, default seed grant, registry publication or native callback result. Source seed
+is a code literal, not a runtime observation. Pool-local +14 and global +12ef0c stay
+separate. Original GS/native/Lua/emulators are never executed; no worlddb, credentials,
+player saves, real live globals or network ports are used.
+
+First managed/static runs passed. No development assertion failures or test weakening.
+Production file SHA256 remains the preannounced:
+c83caa5384296a474142548f1b81b2ad27389a1cf16f6aaa6ce9d8ec85b2e4be

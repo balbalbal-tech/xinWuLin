@@ -355,6 +355,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The cold-pool component](npc-pool-initialization/README.md) now starts from the proved explicit constructor writes, owns the same real registry/dense maps and first NPC block, and maintains one current +14 word through lazy creation, reserve and release. The unusual source rule is retained: first reservation after lazy creation does not perform the existing-empty-block decrement. Independent Debug/Release each pass ten scenarios / 43,497 assertions, 74 source checks, five unchanged regression entrypoints and an identical default-reference result. The clean full server builds without warnings/errors. Native ignored helper failures, allocator/metadata ordering differences, delayed managed exposure and NEW rollback remain explicit; this is not whole-server readiness or warm native cleanup.
 
+## Stage 75: source identity write on the same held NPC
+
+[The complete 4d4878 scalar operation](npc-identity-store/README.md) writes all uint32 identity patterns directly to the current owned root, preserving other bytes, resources and histories. Independent Debug/Release each pass thirteen scenarios / 76,853 assertions, eighteen static checks and four unchanged Release regressions. A [public cold-pool integration](../../tests/GsFoundation.NpcIdentityPrefixIntegration/README.md) adds 24 checks across index/identity/heartbeat prefix, duplicate identities, storage reuse and disposal; the clean full server builds without warnings/errors. The separately proved source seed is 10000, but its encompassing startup remains unclosed and no counter state or registry admission is manufactured. [Integration evidence](npc-identity-store-integration.json) records those boundaries.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

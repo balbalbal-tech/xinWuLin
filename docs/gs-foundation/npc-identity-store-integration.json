@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "a2aa071179011f49f2c42cd55b806eb5c5fcf113",
+  "payloadManifestSha256": "a6110f32ba6741ca22d8025a8907fbdba7e401ad090620f0bf6fee014ce70176",
+  "verifiedExistingDependencies": 69,
+  "validation": {
+    "DebugIdentity": {
+      "scenarios": 13,
+      "assertions": 76853
+    },
+    "ReleaseIdentity": {
+      "scenarios": 13,
+      "assertions": 76853
+    },
+    "staticNegativeAndEvidenceTests": 18,
+    "unchangedReleaseRegressions": {
+      "NpcFreshConstruction": 681631,
+      "NpcIndexSetup": 898677,
+      "NpcHeartbeatEntry": 48643,
+      "NpcEntityPrefixIntegration": 25
+    },
+    "publicColdPoolIdentityIntegration": 24,
+    "cleanPublishedProductionCandidate": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "logSha256": {
+    "build-NpcEntityPrefixIntegration.txt": "4910d18f489baaad78a4698907bb867da291865499f1797d39a28417c476849e",
+    "run-NpcEntityPrefixIntegration.txt": "74b29fa580876b2155bf153345129af951ecb55df1358f84567f2f23efce4a06",
+    "build-Debug.txt": "1b604f1b0effd7c7586933c8e108bf806be1c58e668320284933ffaa9780c09b",
+    "build-NpcHeartbeatEntry.txt": "009794a8f93aecf85b2db0afa1b96d8bc5bd9cf65c99528cc1ce72adebcadbb6",
+    "run-NpcIdentityPrefixIntegration.txt": "c7f8c25153b3e02ca399f74db6ac928a34b927c9d28a5d7252291cb6a7525b2d",
+    "build-NpcIndexSetup.txt": "12a4bac6fa66058d41642dc580d5885eefe825467394d35b3b194010caca2862",
+    "server-build.txt": "37283b4c30dcf78a7e375f0737e40ed689fbf9f6de186daa448f10196d6d7030",
+    "build-NpcFreshConstruction.txt": "efa72b92e31babb1ddf29eee328505e8dc0c2ae4c923623f04adda82dcde202a",
+    "build-NpcIdentityPrefixIntegration.txt": "52b3a38b2f5f4bddef5c50732f339f6bb0d49f39c6a959e4d1d1f9a0a79ae999",
+    "elf.json": "6e7117ce0ddaa57202dc81bf728d02c9547b4e2542f02a939415f98989642161",
+    "run-NpcIndexSetup.txt": "f62927ffe028ecafddce4f9f23892e2325fc032be1a17fb022fef402501a2e63",
+    "run-NpcFreshConstruction.txt": "6e97575636cb6655b33db8dce69ef4921e1cba8f30b47967b5e00754c1ba9d6d",
+    "build-Release.txt": "369a95fa885920a242607310ab8145846ac635620d857b902f2692f9718d212d",
+    "run-NpcHeartbeatEntry.txt": "656bb0246abe1a53cac45e2727c3edef9f02730e30a562355a0fe0974954fa51",
+    "static.txt": "765f01714b59ae08a7849e5db2083029c83d6a738a4019a0a53db8297b56edc3",
+    "run-Debug.txt": "28ac0f474dd79f885d618817bba669f0cd72362e6936616f2bab0fadd78c1e77",
+    "run-Release.txt": "28ac0f474dd79f885d618817bba669f0cd72362e6936616f2bab0fadd78c1e77"
+  },
+  "boundaries": [
+    "Raw uint32 store on same held root only; zero and duplicate identities remain accepted.",
+    "No global counter, startup seed, registry, template, world or full positive-index heartbeat body.",
+    "Original native/GS/Lua not executed; worlddb not used.",
+    "Historical client-reference worktree edits excluded from clean production candidate and commit."
+  ]
+}
