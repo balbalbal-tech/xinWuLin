@@ -1,0 +1,15 @@
+{
+  "retrievedDateUtc": "2026-10-03",
+  "authority": "PUBLIC_REFERENCE_ONLY_NOT_ORIGINAL_PROVIDER",
+  "sources": [
+    {"url": "https://gcc.gnu.org/onlinedocs/libstdc++/manual/abi.html", "supports": "Cumulative symbol versions and soname compatibility do not uniquely identify a provider build"},
+    {"url": "https://gcc.gnu.org/onlinedocs/libstdc++/manual/using_dual_abi.html", "supports": "Old and new string ABIs can coexist in one provider; compiler dialect is not determined by the ABI choice"},
+    {"url": "https://gcc.gnu.org/onlinedocs/gcc-4.8.1/libstdc++/api/a01053_source.html", "locator": "source lines 434-442; also 176-188 and 237-251", "supports": "Reference default constructor has empty semantics and configuration-dependent storage; reference implementation has shared-empty identity and refcount paths"},
+    {"url": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2005/n1905.pdf", "locator": "21.3.1 Table 40, printed page 459, PDF page 473 (one-based)", "supports": "Historical draft default-allocator string constructor postconditions: size zero, limited non-null data-pointer contract, unspecified capacity", "status": "Historical working draft, not original binary's dialect proof"}
+  ],
+  "blockedOptionalSource": {"url": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2001/n1316/", "result": "HTTP 401 Unauthorized", "retriedOrBypassed": false},
+  "externalSourceBodiesCopied": false,
+  "originalProviderRecovered": false,
+  "systemLibraryReadOrExecuted": false,
+  "adapterImplemented": false
+}

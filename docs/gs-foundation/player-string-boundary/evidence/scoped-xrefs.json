@@ -1,0 +1,236 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "emptyStorageGotReferences": [
+    [
+      {
+        "address": 20221088,
+        "bytes": "4c89f6",
+        "operation": "mov    rsi,r14"
+      },
+      {
+        "address": 20221091,
+        "bytes": "4889c2",
+        "operation": "mov    rdx,rax"
+      },
+      {
+        "address": 20221094,
+        "bytes": "4c89e7",
+        "operation": "mov    rdi,r12"
+      },
+      {
+        "address": 20221097,
+        "bytes": "e80a2a10ff",
+        "operation": "call   44b6b8"
+      },
+      {
+        "address": 20221102,
+        "bytes": "488b7c2450",
+        "operation": "mov    rdi,QWORD PTR [rsp+0x50]"
+      },
+      {
+        "address": 20221107,
+        "bytes": "4c8b3dbe13b400",
+        "operation": "mov    r15,QWORD PTR [rip+0xb413be]        # 1e8a078"
+      }
+    ],
+    [
+      {
+        "address": 20232009,
+        "bytes": "ba01000000",
+        "operation": "mov    edx,0x1"
+      },
+      {
+        "address": 20232014,
+        "bytes": "4889df",
+        "operation": "mov    rdi,rbx"
+      },
+      {
+        "address": 20232017,
+        "bytes": "e862ff0fff",
+        "operation": "call   44b6b8"
+      },
+      {
+        "address": 20232022,
+        "bytes": "488b7c2410",
+        "operation": "mov    rdi,QWORD PTR [rsp+0x10]"
+      },
+      {
+        "address": 20232027,
+        "bytes": "4883ef18",
+        "operation": "sub    rdi,0x18"
+      },
+      {
+        "address": 20232031,
+        "bytes": "483b3d12e9b300",
+        "operation": "cmp    rdi,QWORD PTR [rip+0xb3e912]        # 1e8a078"
+      }
+    ]
+  ],
+  "scoped350References": [
+    [
+      {
+        "address": 5083275,
+        "bytes": "488b45e8",
+        "operation": "mov    rax,QWORD PTR [rbp-0x18]"
+      },
+      {
+        "address": 5083279,
+        "bytes": "4805e0020000",
+        "operation": "add    rax,0x2e0"
+      },
+      {
+        "address": 5083285,
+        "bytes": "4889c7",
+        "operation": "mov    rdi,rax"
+      },
+      {
+        "address": 5083288,
+        "bytes": "e895af0100",
+        "operation": "call   4f4032"
+      },
+      {
+        "address": 5083293,
+        "bytes": "488b45e8",
+        "operation": "mov    rax,QWORD PTR [rbp-0x18]"
+      },
+      {
+        "address": 5083297,
+        "bytes": "480550030000",
+        "operation": "add    rax,0x350"
+      }
+    ],
+    [
+      {
+        "address": 5086043,
+        "bytes": "488b45e8",
+        "operation": "mov    rax,QWORD PTR [rbp-0x18]"
+      },
+      {
+        "address": 5086047,
+        "bytes": "4889c6",
+        "operation": "mov    rsi,rax"
+      },
+      {
+        "address": 5086050,
+        "bytes": "4889d7",
+        "operation": "mov    rdi,rdx"
+      },
+      {
+        "address": 5086053,
+        "bytes": "e8ec635900",
+        "operation": "call   a6ff56"
+      },
+      {
+        "address": 5086058,
+        "bytes": "488b45e8",
+        "operation": "mov    rax,QWORD PTR [rbp-0x18]"
+      },
+      {
+        "address": 5086062,
+        "bytes": "480550030000",
+        "operation": "add    rax,0x350"
+      }
+    ],
+    [
+      {
+        "address": 5087680,
+        "bytes": "4863d3",
+        "operation": "movsxd rdx,ebx"
+      },
+      {
+        "address": 5087683,
+        "bytes": "eb00",
+        "operation": "jmp    4da1c5"
+      },
+      {
+        "address": 5087685,
+        "bytes": "89d3",
+        "operation": "mov    ebx,edx"
+      },
+      {
+        "address": 5087687,
+        "bytes": "4989c4",
+        "operation": "mov    r12,rax"
+      },
+      {
+        "address": 5087690,
+        "bytes": "488b45e8",
+        "operation": "mov    rax,QWORD PTR [rbp-0x18]"
+      },
+      {
+        "address": 5087694,
+        "bytes": "480550030000",
+        "operation": "add    rax,0x350"
+      }
+    ],
+    [
+      {
+        "address": 5090157,
+        "bytes": "e8ea6c2800",
+        "operation": "call   76185c"
+      },
+      {
+        "address": 5090162,
+        "bytes": "eb1f",
+        "operation": "jmp    4dab93"
+      },
+      {
+        "address": 5090164,
+        "bytes": "89d3",
+        "operation": "mov    ebx,edx"
+      },
+      {
+        "address": 5090166,
+        "bytes": "4989c4",
+        "operation": "mov    r12,rax"
+      },
+      {
+        "address": 5090169,
+        "bytes": "488b45e8",
+        "operation": "mov    rax,QWORD PTR [rbp-0x18]"
+      },
+      {
+        "address": 5090173,
+        "bytes": "480550030000",
+        "operation": "add    rax,0x350"
+      }
+    ],
+    [
+      {
+        "address": 5090182,
+        "bytes": "e81d16f7ff",
+        "operation": "call   44c1a8"
+      },
+      {
+        "address": 5090187,
+        "bytes": "4c89e0",
+        "operation": "mov    rax,r12"
+      },
+      {
+        "address": 5090190,
+        "bytes": "4863d3",
+        "operation": "movsxd rdx,ebx"
+      },
+      {
+        "address": 5090193,
+        "bytes": "eb14",
+        "operation": "jmp    4daba7"
+      },
+      {
+        "address": 5090195,
+        "bytes": "488b45e8",
+        "operation": "mov    rax,QWORD PTR [rbp-0x18]"
+      },
+      {
+        "address": 5090199,
+        "bytes": "480550030000",
+        "operation": "add    rax,0x350"
+      }
+    ]
+  ],
+  "scope": [
+    5046272,
+    5193728
+  ],
+  "warning": "Literal operands only. Not an exhaustive Player field-use inventory, full CFG audit, or proof of enclosing source function names."
+}

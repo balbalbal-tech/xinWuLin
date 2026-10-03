@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "authority": "GS_STATIC_ELF_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "constructorCall": {
+    "site": 5083306,
+    "placement": 848,
+    "plt": 4501352,
+    "got": 32040536,
+    "normalContinuation": 5083311,
+    "nextChildCall": 5083324
+  },
+  "dynamic": {
+    "needed": [
+      "libdl.so.2",
+      "libpthread.so.0",
+      "librt.so.1",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ],
+    "versionNeeds": [
+      {
+        "provider": "librt.so.1",
+        "revision": 1,
+        "versions": [
+          {
+            "name": "GLIBC_2.2.5",
+            "index": 14,
+            "flags": 0,
+            "hash": 157882997
+          }
+        ]
+      },
+      {
+        "provider": "libgcc_s.so.1",
+        "revision": 1,
+        "versions": [
+          {
+            "name": "GCC_3.3",
+            "index": 15,
+            "flags": 0,
+            "hash": 192489043
+          },
+          {
+            "name": "GCC_3.0",
+            "index": 13,
+            "flags": 0,
+            "hash": 192489040
+          }
+        ]
+      },
+      {
+        "provider": "ld-linux-x86-64.so.2",
+        "revision": 1,
+        "versions": [
+          {
+            "name": "GLIBC_2.3",
+            "index": 12,
+            "flags": 0,
+            "hash": 225011987
+          }
+        ]
+      },
+      {
+        "provider": "libm.so.6",
+        "revision": 1,
+        "versions": [
+          {
+            "name": "GLIBC_2.2.5",
+            "index": 8,
+            "flags": 0,
+            "hash": 157882997
+          }
+        ]
+      },
+      {
+        "provider": "libc.so.6",
+        "revision": 1,
+        "versions": [
+          {
+            "name": "GLIBC_2.7",
+            "index": 10,
+            "flags": 0,
+            "hash": 225011991
+          },
+          {
+            "name": "GLIBC_2.3",
+            "index": 9,
+            "flags": 0,
+            "hash": 225011987
+          },
+          {
+            "name": "GLIBC_2.3.2",
+            "index": 6,
+            "flags": 0,
+            "hash": 157882738
+          },
+          {
+            "name": "GLIBC_2.2.5",
+            "index": 5,
+            "flags": 0,
+            "hash": 157882997
+          }
+        ]
+      },
+      {
+        "provider": "libpthread.so.0",
+        "revision": 1,
+        "versions": [
+          {
+            "name": "GLIBC_2.3.2",
+            "index": 11,
+            "flags": 0,
+            "hash": 157882738
+          },
+          {
+            "name": "GLIBC_2.2.5",
+            "index": 4,
+            "flags": 0,
+            "hash": 157882997
+          }
+        ]
+      },
+      {
+        "provider": "libdl.so.2",
+        "revision": 1,
+        "versions": [
+          {
+            "name": "GLIBC_2.2.5",
+            "index": 3,
+            "flags": 0,
+            "hash": 157882997
+          }
+        ]
+      },
+      {
+        "provider": "libstdc++.so.6",
+        "revision": 1,
+        "versions": [
+          {
+            "name": "CXXABI_1.3",
+            "index": 7,
+            "flags": 0,
+            "hash": 90943443
+          },
+          {
+            "name": "GLIBCXX_3.4",
+            "index": 2,
+            "flags": 0,
+            "hash": 143796596
+          }
+        ]
+      }
+    ],
+    "selectedSymbols": [
+      {
+        "index": 27,
+        "name": "_ZNSsC1Ev",
+        "info": 18,
+        "visibility": 0,
+        "sectionIndex": 0,
+        "address": 0,
+        "size": 0,
+        "versionIndex": 2,
+        "versionProvider": "libstdc++.so.6",
+        "versionName": "GLIBCXX_3.4"
+      },
+      {
+        "index": 179,
+        "name": "_ZNSsaSEPKc",
+        "info": 18,
+        "visibility": 0,
+        "sectionIndex": 0,
+        "address": 0,
+        "size": 0,
+        "versionIndex": 2,
+        "versionProvider": "libstdc++.so.6",
+        "versionName": "GLIBCXX_3.4"
+      },
+      {
+        "index": 1091,
+        "name": "_ZNSsD1Ev",
+        "info": 18,
+        "visibility": 0,
+        "sectionIndex": 0,
+        "address": 4506024,
+        "size": 0,
+        "versionIndex": 2,
+        "versionProvider": "libstdc++.so.6",
+        "versionName": "GLIBCXX_3.4"
+      },
+      {
+        "index": 2738,
+        "name": "_ZNSs4_Rep20_S_empty_rep_storageE",
+        "info": 17,
+        "visibility": 0,
+        "sectionIndex": 35,
+        "address": 32878400,
+        "size": 32,
+        "versionIndex": 2,
+        "versionProvider": "libstdc++.so.6",
+        "versionName": "GLIBCXX_3.4"
+      }
+    ],
+    "hasRpath": false,
+    "hasRunpath": false,
+    "commentStrings": [
+      "GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-23)",
+      "GCC: (GNU) 4.4.7 20120313 (Red Hat 4.4.7-16)",
+      "GCC: (GNU) 4.8.5 20150623 (Red Hat 4.8.5-39)"
+    ],
+    "emptyStorageSection": {
+      "type": 8,
+      "address": 32878400,
+      "size": 46397032
+    }
+  },
+  "relocations": [
+    {
+      "relocationAddress": 32040536,
+      "type": 7,
+      "addend": 0,
+      "symbol": "_ZNSsC1Ev",
+      "address": 0,
+      "size": 0,
+      "symbolType": 2
+    },
+    {
+      "relocationAddress": 32041672,
+      "type": 7,
+      "addend": 0,
+      "symbol": "_ZNSsaSEPKc",
+      "address": 0,
+      "size": 0,
+      "symbolType": 2
+    },
+    {
+      "relocationAddress": 32042872,
+      "type": 7,
+      "addend": 0,
+      "symbol": "_ZNSsD1Ev",
+      "address": 4506024,
+      "size": 0,
+      "symbolType": 2
+    },
+    {
+      "relocationAddress": 32022648,
+      "type": 6,
+      "addend": 0,
+      "symbol": "_ZNSs4_Rep20_S_empty_rep_storageE",
+      "address": 32878400,
+      "size": 32,
+      "symbolType": 1
+    },
+    {
+      "relocationAddress": 32878400,
+      "type": 5,
+      "addend": 0,
+      "symbol": "_ZNSs4_Rep20_S_empty_rep_storageE",
+      "address": 32878400,
+      "size": 32,
+      "symbolType": 1
+    }
+  ],
+  "byteWitnesses": [
+    {
+      "address": 5083293,
+      "bytes": "488b45e84805500300004889c7e8b91ef7ff488b45e848055c0300004889c7e8219c0100",
+      "sha256": "0924ef89fa137563dec49ab7122acc6e22b3e8e4de091e843a0103bbbd3a2cbe"
+    },
+    {
+      "address": 4501352,
+      "bytes": "ff25ea36a401681c000000e920feffff",
+      "sha256": "3d7f033b7674faa663cb38a80a86dc0bd55f78f848ef13144a7bf618c74d470d"
+    },
+    {
+      "address": 5086058,
+      "bytes": "488b45e8480550030000488d35a199e8004889c7e8c51cf7ff",
+      "sha256": "a221db018e67e22c3905de2fdfcbaf028712fee9cb85776544b2ab944a5ce962"
+    },
+    {
+      "address": 4503624,
+      "bytes": "ff257a32a40168aa000000e940f5ffff",
+      "sha256": "d8fa757ba3f2964a77acc67b82acf4ab7bf8318ebe1106f6254eea6a8c324270"
+    },
+    {
+      "address": 5087690,
+      "bytes": "488b45e84805500300004889c7e8cc1ff7ff",
+      "sha256": "540428dca0e5dd859606aefe3c6c43cf9fbedd0f4c8233f5e8ff8cd14214aa02"
+    },
+    {
+      "address": 4506024,
+      "bytes": "ff25ca2da4016840010000e9e0ebffff",
+      "sha256": "b56550126f8457e379c3c414eb688e6be35a56e65bf4d3e440b8ccba81031b73"
+    },
+    {
+      "address": 20329756,
+      "bytes": "00",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "address": 20221102,
+      "bytes": "488b7c24504c8b3dbe13b4004883ef184c39ff0f857b010000",
+      "sha256": "b30f38cb19b00d149c120e3675536034b2a2f8b7662236601c621673f6b73a2e"
+    },
+    {
+      "address": 20232022,
+      "bytes": "488b7c24104883ef18483b3d12e9b3007486",
+      "sha256": "15c4f56d436a4db1342ef6df7417667808b5c391c9a5dc5f9667599871b1173e"
+    },
+    {
+      "address": 20232053,
+      "bytes": "f00fc14710",
+      "sha256": "f1bb8385b550c0d641a167dcbbc7780cd6b0249833e49d99c98fd717ac16a56a"
+    },
+    {
+      "address": 20232071,
+      "bytes": "e82c0710ff",
+      "sha256": "3a68fe8a0c1f466bbf4499449cd41f8384ee4e2b0c78e65816ad1dadf0bc2ef9"
+    }
+  ],
+  "laterAssignment": {
+    "site": 5086078,
+    "placement": 848,
+    "plt": 4503624,
+    "source": 20329756,
+    "sourceFirstByte": 0,
+    "implemented": false
+  },
+  "constructorUnwindDestructor": {
+    "site": 5087703,
+    "placement": 848,
+    "plt": 4506024,
+    "implemented": false
+  },
+  "nativeConstructorBodyRecovered": false,
+  "nativeObjectSizeProved": false,
+  "nativeAllocationBehaviorProved": false,
+  "nativeGlobalEffectsProved": false,
+  "nativeUnwindBehaviorProved": false,
+  "providerRequirement": "ELF64 little-endian x86-64 compatible libstdc++.so.6 symbol/version ABI; exact original file/build and runtime resolution unknown",
+  "originalProviderPresentInThisElf": false,
+  "languageSemanticAdapterImplemented": false
+}

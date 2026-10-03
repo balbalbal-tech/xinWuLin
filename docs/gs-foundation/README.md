@@ -295,6 +295,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The five-function local closure](player-child-2e0/README.md) owns the exact three-null-pointer representation, establishing only its 24-byte source footprint. Independent serial Release validation passes 92 assertions, ten static rejection checks and four unchanged regression suites. One exact factory addition is the sole shared edit. The next +350 call is a proved undefined std::string constructor import and remains unimplemented; the earlier +35c result does not bypass it. [Integration evidence](player-child-2e0-integration.json) keeps those source-order limits explicit.
 
+## Stage 60: versioned external string boundary
+
+[The finite static investigation](player-string-boundary/README.md) proves the GLIBCXX_3.4 constructor/assignment/destructor bindings, provider requirement, COPY relocation and scoped caller-side representation uses. Post-integration verification passes seventeen mutation-rejection cases, exact ELF reproduction and metadata-only inspection of 195,695 archive entries. Original provider bytes remain unresolved; BSS zeros and the old ABI version do not supply their runtime contents. The later empty assignment stays distinct. This stage proposes but does not implement a NEW managed semantic adapter; [integration evidence](player-string-boundary-integration.json) records the boundary before that separate implementation.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

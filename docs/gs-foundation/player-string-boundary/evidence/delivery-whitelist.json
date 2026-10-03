@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "status": "FROZEN_STATIC_INVESTIGATION_ONLY",
+  "scopedDirectories": [
+    "docs/gs-foundation/player-string-boundary",
+    "tools/gs_player_string_boundary"
+  ],
+  "newFiles": [
+    {
+      "path": "docs/gs-foundation/player-string-boundary/README.md",
+      "sha256": "a158989c4a5362f7bbcc0ee73da8589cb57c9614769d9fe17dcdc209c89dd040"
+    },
+    {
+      "path": "docs/gs-foundation/player-string-boundary/evidence/elf-boundary.json",
+      "sha256": "1a6e680fe3727a6607585d8dd5f2615957e35f825b9c9af92b53fb788e9c6bd5"
+    },
+    {
+      "path": "docs/gs-foundation/player-string-boundary/evidence/input-inventory.json",
+      "sha256": "24ee896321ec3204ff275e24eb2cd7772da73d4d2d46961df90f32d8cde40b60"
+    },
+    {
+      "path": "docs/gs-foundation/player-string-boundary/evidence/official-sources.json",
+      "sha256": "8610c31e0d64fe775bf3a0df64a9e77be3031fee9821802050d9cf6f15e3c997"
+    },
+    {
+      "path": "docs/gs-foundation/player-string-boundary/evidence/scoped-xrefs.json",
+      "sha256": "0378e5f7af5ebca6ce4493b124645729bd8abd573715da8253cbd325c453b3c3"
+    },
+    {
+      "path": "docs/gs-foundation/player-string-boundary/evidence/validation.txt",
+      "sha256": "e6cbcb390eb4f057b42256391cb67651fccbe3a153fac4763c6741724e943907"
+    },
+    {
+      "path": "tools/gs_player_string_boundary/check_whitelist.py",
+      "sha256": "42bd8bf3308ccea738c5af26e2b80e62f4fd48d91b2276a3ee02ef635ebe8aaa"
+    },
+    {
+      "path": "tools/gs_player_string_boundary/inventory_inputs.py",
+      "sha256": "bd8b84ed923d294dcfaf5d3fb0e0a1003463ecbbac24cdca6606ba3ba8b04e02"
+    },
+    {
+      "path": "tools/gs_player_string_boundary/scan_caller_references.py",
+      "sha256": "3f0960c5dff33636c06055c54729bebd4da077bed73a815440c58cdd2321315a"
+    },
+    {
+      "path": "tools/gs_player_string_boundary/test_static_contract.py",
+      "sha256": "168a673b8993f3ccbe524e029780d40ec1ebaee2a0ed61d15dcad34324cf5cb5"
+    },
+    {
+      "path": "tools/gs_player_string_boundary/verify_elf.py",
+      "sha256": "b84b7fb0ac89d3640a04556b53064c619db8d8b81ff56741fcd09fa62e41554b"
+    }
+  ],
+  "changedFiles": [],
+  "dependencies": [
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    }
+  ],
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "nativeProviderUnresolved": true,
+  "adapterImplemented": false
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "authority": "SUPPLIED_INPUT_METADATA_ONLY",
+  "archiveMemberPayloadsRead": false,
+  "directories": [
+    {
+      "path": "inputs",
+      "depth": 1,
+      "entryCount": 11,
+      "libraryNameMatches": []
+    },
+    {
+      "path": "analysis-inputs",
+      "depth": 1,
+      "entryCount": 3,
+      "libraryNameMatches": []
+    },
+    {
+      "path": "inputs/gs-packages",
+      "depth": 1,
+      "entryCount": 5,
+      "libraryNameMatches": []
+    },
+    {
+      "path": "analysis-downloads",
+      "depth": 1,
+      "entryCount": 2,
+      "libraryNameMatches": []
+    }
+  ],
+  "archives": [
+    {
+      "path": "inputs/jianxia2-1099760.zip",
+      "archiveBytes": 1745616215,
+      "centralDirectoryOffset": 1725156156,
+      "centralDirectoryThroughEofSha256": "642120e1cea3404de4a51aaf8d92c2e2d80e53c5d0a8ceae566401fff3a8929d",
+      "entryCount": 146331,
+      "matches": [
+        {
+          "name": "jianxia2-10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Plugins/Android/libs/arm64-v8a/libxlua.so",
+          "uncompressedBytes": 993608,
+          "crc32": 802704962
+        },
+        {
+          "name": "jianxia2-10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Plugins/Android/libs/arm64-v8a/libxlua.so.meta",
+          "uncompressedBytes": 600,
+          "crc32": 3100267039
+        },
+        {
+          "name": "jianxia2-10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Plugins/Android/libs/armeabi-v7a/libxlua.so",
+          "uncompressedBytes": 546108,
+          "crc32": 2515130929
+        },
+        {
+          "name": "jianxia2-10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Plugins/Android/libs/armeabi-v7a/libxlua.so.meta",
+          "uncompressedBytes": 457,
+          "crc32": 351667521
+        },
+        {
+          "name": "jianxia2-10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Plugins/Android/libs/x86/libxlua.so",
+          "uncompressedBytes": 588904,
+          "crc32": 2926314944
+        },
+        {
+          "name": "jianxia2-10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Plugins/Android/libs/x86/libxlua.so.meta",
+          "uncompressedBytes": 455,
+          "crc32": 3776936803
+        },
+        {
+          "name": "jianxia2-10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Plugins/x86/libxlua.so",
+          "uncompressedBytes": 348987,
+          "crc32": 3855535586
+        },
+        {
+          "name": "jianxia2-10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Plugins/x86/libxlua.so.meta",
+          "uncompressedBytes": 1373,
+          "crc32": 2701510373
+        },
+        {
+          "name": "jianxia2-10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Plugins/x86_64/libxlua.so",
+          "uncompressedBytes": 440203,
+          "crc32": 1514383120
+        },
+        {
+          "name": "jianxia2-10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Plugins/x86_64/libxlua.so.meta",
+          "uncompressedBytes": 1382,
+          "crc32": 1505809707
+        }
+      ],
+      "providerNameMatches": []
+    },
+    {
+      "path": "inputs/xinWuLin-b6af484.zip",
+      "archiveBytes": 957722812,
+      "centralDirectoryOffset": 949443417,
+      "centralDirectoryThroughEofSha256": "5abc28daf7ecc9e84b657a198904191494eea9e2c4eddf4e87de237862101a5f",
+      "entryCount": 48999,
+      "matches": [],
+      "providerNameMatches": []
+    },
+    {
+      "path": "analysis-downloads/GS_Architecture_Static_Recovery.zip",
+      "archiveBytes": 14125604,
+      "centralDirectoryOffset": 14090901,
+      "centralDirectoryThroughEofSha256": "03f8c1cdbc2eaaa7c8e043e48dada7d5e9b6cf5c9a18e56caa616ecf4870d0eb",
+      "entryCount": 313,
+      "matches": [],
+      "providerNameMatches": []
+    },
+    {
+      "path": "analysis-downloads/GS_Combat_Static_Recovery.zip",
+      "archiveBytes": 135044,
+      "centralDirectoryOffset": 131160,
+      "centralDirectoryThroughEofSha256": "51361993176a1b50ca903ed9b4a43e1eb1cac2b321f405aeb910ddd8ca2f9eb7",
+      "entryCount": 52,
+      "matches": [],
+      "providerNameMatches": []
+    }
+  ],
+  "excluded": [
+    "inputs/db.zip",
+    "inputs/runtime-db/**",
+    "inputs/browser-state/**",
+    "auth/**",
+    "all system-library paths"
+  ],
+  "result": "No libstdc++ or libgcc filename in these four archive central directories or four depth-one directories. This does not prove absence elsewhere or inside opaque, renamed, encrypted or unscanned data.",
+  "nestedProviderArchiveCandidates": 0
+}

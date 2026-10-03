@@ -1,0 +1,21 @@
+PASS: exact versioned constructor, DT_NEEDED, COPY/GLOB_DAT/JUMP_SLOT, caller/inline witnesses; native provider remains unresolved
+PASS negative: constructor Player offset
+PASS negative: constructor call target
+PASS negative: constructor PLT GOT
+PASS negative: version index
+PASS negative: version name
+PASS negative: provider soname
+PASS negative: defined constructor body claim
+PASS negative: missing needed provider
+PASS negative: unrecorded runpath
+PASS negative: COPY replaced by NONE
+PASS negative: empty storage size
+PASS negative: empty storage file-backed claim
+PASS negative: later assignment source not empty
+PASS negative: later assignment skipped
+PASS negative: unwind destructor target
+PASS negative: inline representation delta
+PASS negative: inline atomic refcount
+PASS: 17 static negative cases; no adapter/native execution
+PASS: 2 executable-section empty-storage GOT references and 5 literal +0x350 operands in [0x4d0000,0x4f4000); bytes checked
+PASS: 195695 ZIP entries inventoried as metadata only; no libstdc++/libgcc provider filename in the stated scope
