@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "build": {
+    "configuration": "Release",
+    "warnings": 0,
+    "errors": 0
+  },
+  "managedTests": {
+    "status": "PASS",
+    "scenarios": 20,
+    "assertions": 930371,
+    "passed": [
+      "full fresh constructor byte knownness",
+      "six distinct owned list objects and twelve sentinel identities",
+      "constructor fields are independent per region",
+      "fresh static Barrier unknown and MapTrap independently known",
+      "query boundaries preserve source distinction",
+      "explicit storage observations preserve every unwritten byte",
+      "observed storage defensive copy",
+      "observed Barrier uses the published triangular query",
+      "separate reset preserves lists including members",
+      "separate reset exact byte and evidence partition",
+      "dirty observed reset projection exhaustive extent",
+      "reset preserves observed Barrier and unknown tail",
+      "malformed explicit storage rejects before publication",
+      "bounded observation offsets",
+      "explicit short-file decision uses fresh constructed MapTrap prior",
+      "full explicit grid decision and owned query snapshot",
+      "NEW unknown Retain projection admission is not source no-write claim",
+      "explicit reset retains loaded grid and activation",
+      "null decision rejects and no package/file API exists",
+      "no original execution scheduler or destructor dependencies"
+    ],
+    "originalGsExecuted": false
+  },
+  "independentVerification": {
+    "checks": 72,
+    "originalElfChecks": 44,
+    "frozenDependencyChecks": 10,
+    "independentVectors": 18,
+    "originalGsExecuted": false
+  },
+  "sourceSha256": "bf1739170dd2453691c17ad9137646e06870f741911f02142d797054205fe0fb",
+  "sourceExtent": 8072,
+  "constructorNumericBytesWritten": 5692,
+  "constructorTypedNodeSlotBytes": 288,
+  "constructorUntouchedBytes": 2092,
+  "separateResetBytesWritten": 3588,
+  "targetModified": false,
+  "originalGsExecuted": false,
+  "worldOrRegionLifecycleImplemented": false,
+  "generatedOutputs": "runtime/gs-foundation/region-construction/acceptance"
+}

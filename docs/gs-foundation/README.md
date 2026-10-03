@@ -199,6 +199,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The attribute constructor](attribute-construction/README.md) composes all 26 concrete children and final scalar/owner writes of source `0x60633c`. Post-integration Release validation passes fourteen scenarios / 713,693 assertions and eighteen static verifier tests. Eighty normal paths, 93 calls and 201 expanded writes establish disjoint child ranges and exact preservation; all 484 unwritten bytes in the bounded 3384-byte representation remain unknown. Published tree/list implementations are reused with ten dependency hashes unchanged. This closes normal construction, while attribute cleanup `0x606ee2`, complete NPC construction and pool materialization remain separate.
 
+## Stage 36: complete normal region construction and separate reset
+
+[The region state module](region-construction/README.md) holds six independent concrete lists and the complete source constructor/reset write sets. Post-integration Release validation passes twenty scenarios / 930,371 assertions and 72 independent checks; direct default-project dependency builds also pass. Construction establishes MapTrap zero while Barrier stays unknown, with 2,092 unwritten bytes preserved across the source's 8,072-byte extent. The separate 3,588-byte reset preserves lists, Barrier, MapTrap and activation. Explicit grid-decision composition is distinguished from a native loader or inferred file failure; no missing PAK member silently creates a region.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

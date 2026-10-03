@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/region-construction/obj/module/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/region-construction/bin/module/</BaseOutputPath>
+    <GsIntrusiveListsProjectPath Condition="'$(GsIntrusiveListsProjectPath)' == ''">$(MSBuildThisFileDirectory)../IntrusiveLists/GsFoundation.IntrusiveLists.csproj</GsIntrusiveListsProjectPath>
+    <GsRegionGridProjectPath Condition="'$(GsRegionGridProjectPath)' == ''">$(MSBuildThisFileDirectory)../RegionGrid/Recovered.GsRegionGrid.csproj</GsRegionGridProjectPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(GsIntrusiveListsProjectPath)" /><ProjectReference Include="$(GsRegionGridProjectPath)" /></ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>
