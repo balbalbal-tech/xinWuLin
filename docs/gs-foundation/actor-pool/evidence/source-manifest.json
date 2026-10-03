@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "module": "GS segmented actor index storage and raw identity arithmetic",
+  "source": {
+    "file": "SO2GameSvrD.decoder-verified.elf",
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "selection": "GS_ELF environment variable or --elf; original static bytes only"
+  },
+  "reader": {
+    "repoPath": "tools/gs_network/verify_elf.py",
+    "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+    "standaloneOverride": "GS_NETWORK_VERIFIER"
+  },
+  "relatedEvidence": [
+    "docs/gs-foundation/connections/README.md",
+    "docs/gs-foundation/session-routing/README.md",
+    "docs/gs-foundation/actor-heartbeat/README.md",
+    "docs/gs-foundation/actor-commands/README.md",
+    "docs/gs-static-recovery/reports/domains.md"
+  ],
+  "sourceNameRule": "Use original type names only from exact vtable/type symbols. All implemented APIs are Recovered_*; pool/accessor methods lack exact symbols.",
+  "nativePureSubset": [
+    "block-relative dense index permutation and bounded selection",
+    "uint32 identity advance, including zero and low11-bit7ff exclusion",
+    "delayed identity equality as a decision only"
+  ],
+  "explicitNew": [
+    "strict dimensions and memory budget",
+    "caller-observed materialization with stop/retry boundary",
+    "owned facts/results and managed arrays",
+    "separate local pool Guid/ulong generation with exhaustion rejection",
+    "single-owner API",
+    "null guard in identity decision"
+  ],
+  "unimplemented": [
+    "object constructors and destructors",
+    "native lazy construction callback and its broader bookkeeping",
+    "full actor/player cleanup and identity map",
+    "source identity initial seed or persistence",
+    "authentication/arbiter/network adapter",
+    "heartbeat and gameplay binding"
+  ],
+  "runtimeExecution": "Only self-written .NET and Python tests. No original ELF/library/Lua or actual session/credential/character data.",
+  "outputs": "runtime/gs-foundation/actor-pool/{bin,obj,static-tests,acceptance}; never server obj/bin",
+  "mergeLayout": [
+    "server/GS/ActorPool",
+    "tests/GsFoundation.ActorPool",
+    "tools/gs_actor_pool",
+    "docs/gs-foundation/actor-pool"
+  ],
+  "priorFrozenModulesModified": false,
+  "worlddbOrDerivedInputsUsed": false
+}

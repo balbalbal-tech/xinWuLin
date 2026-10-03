@@ -159,6 +159,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The optional script inspection entry](script-inspection/README.md) reads the real selected manifest/script_init sources in original order using one explicitly isolated cold selector model. Post-integration tests pass eight scenarios / 48 assertions and 31 CLI checks; Bootstrap, map and NPC old runners were each executed independently and remain green. The original package/loose result is 2/0 call candidates; changing an explicit Enable produces 1 with a changed hash. Cross-feature duplicate loose bindings are rejected before CLI reads. Missing manifest, source rejection, parser failure and cumulative-budget failure remain distinct; no registry, Lua or callbacks are executed.
 
+## Stage 26: segmented actor indices and raw identity steps
+
+[The actor-pool subset](actor-pool/README.md) implements proved per-block slot selection/reuse, separate storage/membership observations, the exact 32-bit identity step and delayed-delete equality decision. Post-integration Release validation passes twelve scenarios / 883,918 assertions plus nineteen static verifier tests. The original Player dimensions reserve six block-zero slots, giving 1,794 usable indices. Player and associated NPC share identity but keep distinct indices. Missing object-block construction consumes no slot or identity; constructors, native cleanup and live actor/heartbeat binding remain unrestored. New local generations are separate safety metadata, never authentication.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

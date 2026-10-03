@@ -1,0 +1,33 @@
+Validated 2026-10-03 (UTC), original ELF static only.
+SDK: .NET 8.0.425. GC heap ceiling 512 MiB, processor count 2, shared compilation disabled.
+
+Final .NET Debug: 12/12 scenarios, 883,918 assertions, PASS.
+Final .NET Release: 12/12 scenarios, 883,918 assertions, PASS.
+Final Python static verifier tests: 19/19, PASS.
+Read-only ELF regeneration comparison: PASS.
+Static checks: 26 bounded function hashes, 40 instruction spans, 46 direct calls, 5 global/type relocations.
+Exact dynamic function symbols at selected entries: none; implemented API names remain Recovered_*.
+
+Coverage:
+- Player actual total1800/stride300 fixture: 1794 reservations; six reserved indices; full unchanged;
+  release299/301/1799 and ascending-block reallocation; stale releases cannot affect new lifetimes.
+- Invalid, non-divisible, zero/negative/oversized dimensions fail before allocation under NEW guards.
+- Missing construction produces no reservation, observation or identity/generation advancement.
+- Constructed later block wins over an earlier missing block; explicit observation enables subsequent retry.
+- Dense swap removal, exact free-boundary reuse, repeated release, raw storage versus membership.
+- Copied inputs and owned outputs; no mutable aliases.
+- NEW foreign/default/stale handle guards and ulong generation exhaustion.
+- Raw identity arithmetic for 200,000 synthetic values, including uint32 wrap to zero and excluded low11bits7ff.
+- Delayed equality is a decision only, including equality at zero and NEW missing-object guard.
+- 100,000 operations against independent per-block active-list/free-stack oracle.
+- Negative static tests alter expected dimensions, pointer rules, allocation ordering, identity arithmetic,
+  association/cleanup witnesses, direct call target, function hash and wrong ELF input.
+
+Compile-item inspection: exactly Recovered_ActorIdentity.cs and Recovered_SegmentedActorIndexPool.cs.
+No server/** obj/bin or test Main; outputs remain under root runtime/gs-foundation/actor-pool.
+No parent runtime or protocol integration was compiled or executed as part of this test claim.
+No original executable, native library, Lua, socket, live session value, credentials, real player save,
+worlddb or derived client dataset was used.
+
+One initial test project copied an old evidence basename and failed its copy step. The basename was
+corrected before final Debug/Release runs. No behavioral assertion was removed or weakened.
