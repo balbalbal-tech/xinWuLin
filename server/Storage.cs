@@ -19,6 +19,8 @@ internal sealed class CharacterRecord
     public Dictionary<string,QuestProgressRecord> Quests {get;set;}=[];
     public Dictionary<string,int> SkillRanks {get;set;}=[];
     public Dictionary<string,EconomyReceipt> EconomyReceipts {get;set;}=[];
+    public long NativeActionUntil {get;set;} public string NativeLastAction {get;set;}=""; public long NativeLastActionSequence {get;set;}
+    public bool NativeCombatInitialized {get;set;} public uint NativeGeneration {get;set;}=1;
     public uint NativeRoleId {get;set;} public long NativeExperience {get;set;}
     public bool Archived {get;set;}
 }
@@ -31,6 +33,7 @@ internal sealed class SaveState
     public Dictionary<string,AccountRecord> Accounts {get;set;}=[];public Dictionary<uint,CharacterRecord> Characters {get;set;}=[];
     public Dictionary<string,JsonElement> SocialState {get;set;}=[];
     public Dictionary<string,DungeonRecord> Dungeons {get;set;}=[];
+    public Dictionary<uint,NativeMonsterRecord> NativeMonsters {get;set;}=[];
 }
 internal sealed class DungeonReturnRecord {public uint MapId {get;set;} public Vec3 Position {get;set;}}
 internal sealed class DungeonEnemyRecord
@@ -79,4 +82,10 @@ internal sealed class StateStore
         byte[] actual=Rfc2898DeriveBytes.Pbkdf2(password,Convert.FromBase64String(account.Salt),account.PasswordIterations,HashAlgorithmName.SHA256,32);
         return CryptographicOperations.FixedTimeEquals(expected,actual);
     }
+}
+
+internal sealed record NativeMonsterRecord
+{
+    public int Hp {get;set;} public uint Generation {get;set;}=1; public long DeadAt {get;set;} public long RespawnAt {get;set;} public long DisappearAt {get;set;}
+    public string LastAction {get;set;}=""; public long ActionSequence {get;set;} public long ActionUntil {get;set;}
 }

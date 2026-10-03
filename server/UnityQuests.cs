@@ -36,7 +36,7 @@ public sealed partial class GameServer
     private static string UnityQuestKey(uint id)=>"unity:"+id;
     private QuestProgressRecord UnityQuestProgress(CharacterRecord c,uint id)=>c.Quests.GetValueOrDefault(UnityQuestKey(id))??new();
     private static int ConditionRequired(JsonElement condition)=>checked((int)condition.GetProperty("conditionNum").GetUInt64());
-    private static string ConditionBlock(JsonElement condition)=>U(condition,"conditionType") switch{1=>"",2=>"native_combat_host_unavailable",8=>"native_condition_8_unresolved",_=>"native_condition_unresolved"};
+    private string ConditionBlock(JsonElement condition)=>U(condition,"conditionType") switch{1=>"",2=>_options.UnityCombat?"":"native_combat_host_unavailable",8=>"native_condition_8_unresolved",_=>"native_condition_unresolved"};
     private string UnityQuestRequirements(CharacterRecord c,JsonElement native)
     {
         if(c.NativeRoleId!=1011)return "native_role_not_enabled";
@@ -76,7 +76,7 @@ public sealed partial class GameServer
             Status=progress.Claimed?"claimed":block.Length>0?"blocked":ready?"ready":progress.Accepted?"active":"available",BlockedReason=progress.Claimed?"":block,
             CanAccept=!progress.Accepted&&!progress.Claimed&&requirements.Length==0&&U(condition,"conditionType") is 1 or 2&&UnityNpcInRange(c,publisher,out _)!=null,
             CanClaim=ready&&UnityNpcInRange(c,verifier,out _)!=null,
-            Conditions=[new(){Type=U(condition,"conditionType"),TargetIds=UInts(condition,"conditionIds"),Required=required,Progress=progress.Progress,Supported=U(condition,"conditionType")==1}]};
+            Conditions=[new(){Type=U(condition,"conditionType"),TargetIds=UInts(condition,"conditionIds"),Required=required,Progress=progress.Progress,Supported=U(condition,"conditionType")==1||(_options.UnityCombat&&U(condition,"conditionType")==2)}]};
     }
     private List<QuestState> UnityVisibleQuests(CharacterRecord c)=>_nativeQuests.Keys.OrderBy(id=>id).Select(id=>UnityQuestInfo(c,id)).ToList();
     private void SendUnityDialogue(Peer peer,RuntimePlayer player,NpcState npc,string requestId)

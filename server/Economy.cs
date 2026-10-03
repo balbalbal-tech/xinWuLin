@@ -31,7 +31,7 @@ public sealed partial class GameServer
     }
     private static bool IsEquipment(InventoryItem item)=>item.Kind is "weapon" or "armor" or "accessory";
     private static string EquipmentSlot(InventoryItem item)=>item.Slot.Length>0?item.Slot:item.Kind;
-    private int Defense(CharacterRecord c)=>_options.UnityRuntime?0:c.Inventory.Where(i=>i.Equipped).Sum(i=>i.DefenseBonus);
+    private int Defense(CharacterRecord c)=>_options.UnityRuntime?(_options.UnityCombat?_nativeCombatRules.PlayerDefense:0):c.Inventory.Where(i=>i.Equipped).Sum(i=>i.DefenseBonus);
     private Vec3 NpcPositionFor(uint id)=>SafeSpawn(ZoneRules.Spawn with{X=ZoneRules.Spawn.X+(id==900001?-2.5f:id==900002?0:2.5f),Z=ZoneRules.Spawn.Z+(id==900002?2.5f:0)});
     private bool NearNpc(CharacterRecord c,uint npcId)=>npcId is 900000 or 900001 or 900002&&Vec3.Distance(c.Position,NpcPositionFor(npcId))<=6;
     private List<NpcState> ZoneNpcs()=>_options.UnityRuntime?UnityZoneNpcs():[new(){Id=900000,Name="委托使",Role="quest",Position=NpcPositionFor(900000)},new(){Id=900001,Name="行脚商人",Role="shop",Position=NpcPositionFor(900001)},new(){Id=900002,Name="锻造师",Role="forge",Position=NpcPositionFor(900002)}];

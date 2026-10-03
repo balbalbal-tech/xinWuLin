@@ -24,6 +24,7 @@ public sealed partial class GameServer
     }
     private GameRules LoadUnityRuntime(GameRules transportRules)
     {
+        if(_options.UnityCombat){if(transportRules.TickSeconds>.1f)throw new InvalidDataException("native_combat_tick_must_not_exceed_100ms");LoadNativeCombatRules();}
         _unityRoles=ReadUnityData("unity_roles.json");_unityNpcs=ReadUnityData("unity_npcs.json");_unityItems=ReadUnityData("unity_items.json");
         foreach(var icon in ReadUnityData("unity_item_icons.json").GetProperty("records").EnumerateArray())
             _nativeIcons.TryAdd(U(icon,"itemIconId"),(S(icon.GetProperty("iconResource"),"strFile"),S(icon.GetProperty("iconAtlas"),"name")));
@@ -92,8 +93,13 @@ public sealed partial class GameServer
     }
     private bool BlockUnsupportedUnityOperation(Peer peer,ushort op,string requestId)
     {
+        if(_options.UnityCombat&&peer.CharacterId is uint id&&_players.TryGetValue(id,out var p)&&op is Op.Move or Op.Travel or Op.Equip)
+        {
+            if(p.Record.Hp<=0){Reply(peer,op,false,"dead",requestId);return true;}
+            if(p.NativeActionUntil>Now){Reply(peer,op,false,"action_locked",requestId);return true;}
+        }
         string? error=op switch{
-            Op.Cast or Op.Revive=>"native_combat_host_unavailable",
+            Op.Cast or Op.Revive when !_options.UnityCombat=>"native_combat_host_unavailable",
             Op.ShopCatalog or Op.ShopBuy or Op.ShopSell or Op.Forge=>"native_service_host_unavailable",
             Op.SkillUpgrade=>"native_learning_cost_unresolved",
             Op.DungeonEnter or Op.DungeonLeave or Op.DungeonClaim=>"native_dungeon_host_unavailable",
@@ -114,6 +120,7 @@ public sealed partial class GameServer
         if(_store.State.Characters.Values.Any(c=>c.Name.Equals(name,StringComparison.OrdinalIgnoreCase))){Reply(peer,Op.CharacterCreate,false,"name_taken",request.RequestId);return;}
         uint id=_store.State.NextCharacterId;
         var c=new CharacterRecord{Id=id,Name=name,Account=peer.Account!,NativeRoleId=1011,AppearanceId=1011,Archetype="sword",Gender="male",MapId=Rules.MapId,Position=ValidateUnityPosition(Rules.Spawn),Hp=1,Mp=0};
+        if(_options.UnityCombat)InitializeNativePlayerCombat(c);
         uint next=_store.State.NextItemId;
         foreach(var stack in _nativeRole.GetProperty("initialInventory").EnumerateArray())c.Inventory.Add(MakeUnityItem(U(stack,"itemTypeID"),next++,stack.GetProperty("count").GetInt32()));
         _store.State.NextCharacterId++;_store.State.NextItemId=next;_store.State.Characters.Add(id,c);account.CharacterIds.Add(id);
@@ -132,8 +139,8 @@ public sealed partial class GameServer
         var c=player.Record;var role=_nativeRole.GetProperty("native");
         return new(){Id=c.Id,Name=c.Name,AppearanceId=c.AppearanceId,NativeRoleId=c.NativeRoleId,CareerId=U(role,"genreId"),BodyType=U(role,"sizeId"),BodyModels=_nativeBody,
             MapId=c.MapId,Archetype=c.Archetype,Gender=c.Gender,Position=c.Position,Destination=player.Destination,Moving=Vec3.Distance(c.Position,player.Destination)>0.01f,MoveSpeed=MoveSpeed(c),
-            Hp=1,MaxHp=1,Mp=0,MaxMp=0,Level=c.Level,Attack=0,Defense=0,NextLevelExperience=0,NativeExperience=includePrivate?c.NativeExperience:0,
-            ProgressionStatus="native_exp_ledger_level_curve_unresolved",CombatStatus="native_combat_host_unavailable",InventoryCapacity=includePrivate?InventoryCapacity:0,
-            Inventory=includePrivate?c.Inventory.ToList():c.Inventory.Where(i=>i.Equipped).Select(i=>i with{InstanceId=0,Name="",Description="",Quantity=1}).ToList(),Quest=includePrivate?UnityQuestInfo(c,1201):new(){Id="",Name="",Required=0,RewardGold=0},Quests=includePrivate?UnityVisibleQuests(c):[],Skills=[]};
+            Hp=c.Hp,MaxHp=MaxHp(c),Mp=0,MaxMp=0,Dead=c.Hp<=0,Level=c.Level,Attack=Attack(c),Defense=Defense(c),NextLevelExperience=0,NativeGeneration=c.NativeGeneration,ActionUntilUnixMs=player.NativeActionUntil,LastAction=player.LastAction,LastActionSequence=player.LastActionSequence,CastReadyAtUnixMs=c.Cooldowns.GetValueOrDefault("11017"),NativeExperience=includePrivate?c.NativeExperience:0,
+            ProgressionStatus="native_exp_ledger_level_curve_unresolved",CombatStatus=_options.UnityCombat?"source-basic-with-new-host-rules":"native_combat_host_unavailable",InventoryCapacity=includePrivate?InventoryCapacity:0,
+            Inventory=includePrivate?c.Inventory.ToList():c.Inventory.Where(i=>i.Equipped).Select(i=>i with{InstanceId=0,Name="",Description="",Quantity=1}).ToList(),Quest=includePrivate?UnityQuestInfo(c,1201):new(){Id="",Name="",Required=0,RewardGold=0},Quests=includePrivate?UnityVisibleQuests(c):[],Skills=includePrivate&&_options.UnityCombat?[NativeBasicSkill(c)]:[]};
     }
 }

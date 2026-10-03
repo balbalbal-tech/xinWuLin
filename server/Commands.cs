@@ -70,19 +70,20 @@ public sealed partial class GameServer
         if(record.Archived){Reply(peer,Op.CharacterSelect,false,"character_archived",request.RequestId);return;}
         if(!_players.ContainsKey(record.Id)&&_players.Count>=Rules.MaxPlayers){Reply(peer,Op.CharacterSelect,false,"world_full",request.RequestId);return;}
         RemovePlayer(peer);
+        if(_options.UnityCombat)InitializeNativePlayerCombat(record);
         using var zoneScope=EnterZone(ZoneOf(record));
         record.MapId=ZoneRules.MapId;
         if(_players.TryGetValue(record.Id,out var previous)&&_peers.TryGetValue(previous.PeerId,out var previousPeer))
         {OnSocialDisconnect(previousPeer);previousPeer.CharacterId=null;Reply(previousPeer,Op.CharacterSelect,false,"session_replaced","");_players.Remove(record.Id);}
         record.Position=_options.UnityRuntime?ValidateUnityPosition(record.Position):SafeSpawn(record.Position);record.Hp=Math.Clamp(record.Hp,0,MaxHp(record));record.Mp=Math.Clamp(record.Mp,0,MaxMp(record));
         if(record.Hp<=0)record.Mounted=false;
-        peer.CharacterId=record.Id;_players[record.Id]=new(){Record=record,Destination=record.Position,PeerId=peer.Id};
+        peer.CharacterId=record.Id;_players[record.Id]=new(){Record=record,Destination=record.Position,PeerId=peer.Id,NativeActionUntil=record.NativeActionUntil,LastAction=record.NativeLastAction,LastActionSequence=record.NativeLastActionSequence};
         Reply(peer,Op.CharacterSelect,true,"",request.RequestId);SendSnapshot(peer);SavePersistentState();
     }
     private void RemovePlayer(Peer peer)
     {
         OnSocialDisconnect(peer);
-        if(peer.CharacterId is uint id&&_players.TryGetValue(id,out var player)&&player.PeerId==peer.Id)_players.Remove(id);
+        if(peer.CharacterId is uint id&&_players.TryGetValue(id,out var player)&&player.PeerId==peer.Id){if(_options.UnityCombat)CancelNativePlayerCombat(id);_players.Remove(id);}
         peer.CharacterId=null;
     }
     private void Move(Peer peer,RuntimePlayer player,MoveRequest request)
@@ -97,6 +98,7 @@ public sealed partial class GameServer
     }
     private void Cast(Peer peer,RuntimePlayer player,CastRequest request,long now)
     {
+        if(_options.UnityCombat){CastUnityBasic(peer,player,request,now);return;}
         var c=player.Record;var skill=Rules.Skills.FirstOrDefault(s=>s.Id==request.SkillId);
         if(c.Hp<=0){Reply(peer,Op.Cast,false,"dead",request.RequestId);return;}
         if(skill==null){Reply(peer,Op.Cast,false,"unknown_skill",request.RequestId);return;}
@@ -130,6 +132,7 @@ public sealed partial class GameServer
     }
     private void Revive(Peer peer,RuntimePlayer player,string requestId)
     {
+        if(_options.UnityCombat){ReviveUnityPlayer(peer,player,requestId);return;}
         var c=player.Record;if(c.Hp>0){Reply(peer,Op.Revive,false,"not_dead",requestId);return;}
         c.Position=SafeSpawn(ZoneRules.Spawn);c.Hp=MaxHp(c);c.Mp=MaxMp(c);c.Mounted=false;player.Destination=c.Position;player.Waypoints.Clear();player.ProtectedUntil=Now+ZoneRules.ReviveProtectionMs;
         SavePersistentState();Reply(peer,Op.Revive,true,"",requestId);SendSnapshot(peer);
@@ -212,9 +215,9 @@ public sealed partial class GameServer
         foreach(var p in _peers.Values.Where(p=>p.CharacterId!=null&&PeerZone(p).Id==_contextZone.Id))Send(p,Op.ChatBroadcast,line);
         Reply(peer,Op.ChatSend,true,"",request.RequestId);
     }
-    private int MaxHp(CharacterRecord c)=>_options.UnityRuntime?1:Math.Max(1,Rules.PlayerMaxHp+(c.Archetype=="blade"?20:c.Archetype=="spirit"?-20:0)+(c.Level-1)*10+c.Inventory.Where(i=>i.Equipped).Sum(i=>i.MaxHpBonus));
+    private int MaxHp(CharacterRecord c)=>_options.UnityRuntime?(_options.UnityCombat?_nativeCombatRules.PlayerMaxHp:1):Math.Max(1,Rules.PlayerMaxHp+(c.Archetype=="blade"?20:c.Archetype=="spirit"?-20:0)+(c.Level-1)*10+c.Inventory.Where(i=>i.Equipped).Sum(i=>i.MaxHpBonus));
     private int MaxMp(CharacterRecord c)=>_options.UnityRuntime?0:Math.Max(1,Rules.PlayerMaxMp+(c.Archetype=="blade"?-10:c.Archetype=="spirit"?30:0)+(c.Level-1)*5);
-    private int Attack(CharacterRecord c)=>_options.UnityRuntime?0:Math.Max(1,Rules.PlayerAttack+(c.Archetype=="blade"?3:c.Archetype=="spirit"?-3:0)+(c.Level-1)*2+c.Inventory.Where(i=>i.Equipped).Sum(i=>i.AttackBonus));
+    private int Attack(CharacterRecord c)=>_options.UnityRuntime?(_options.UnityCombat?NativePlayerAttack(c):0):Math.Max(1,Rules.PlayerAttack+(c.Archetype=="blade"?3:c.Archetype=="spirit"?-3:0)+(c.Level-1)*2+c.Inventory.Where(i=>i.Equipped).Sum(i=>i.AttackBonus));
     private float MoveSpeed(CharacterRecord c)=>Rules.MoveSpeed*(c.Mounted?Rules.MountSpeedMultiplier:1);
     private QuestState QuestInfo(CharacterRecord c)=>new(){Accepted=c.QuestAccepted,Progress=c.QuestProgress,Required=Rules.QuestKills,Claimed=c.QuestClaimed,RewardGold=Rules.QuestRewardGold};
 }

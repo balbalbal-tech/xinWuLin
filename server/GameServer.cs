@@ -10,6 +10,8 @@ namespace Jianxia2.Server;
 
 public sealed record ServerOptions
 {
+    public bool UnityCombat {get;init;}
+    public string? NativeCombatRulesPath {get;init;}
     public bool UnityRuntime {get;init;}
     public string? UnityDataDirectory {get;init;}
     public int Port {get;init;}=9001;
@@ -49,12 +51,14 @@ public sealed partial class GameServer : IAsyncDisposable
     public GameServer(ServerOptions options)
     {
         _options=options;
+        if(options.UnityCombat&&!options.UnityRuntime)throw new InvalidDataException("unity_combat_requires_unity_runtime");
         Rules=options.RulesPath is { } p&&File.Exists(p)?WireJson.Decode<GameRules>(File.ReadAllBytes(p)):new();
         if(options.UnityRuntime)Rules=LoadUnityRuntime(Rules);
         ValidateRules(Rules);
         var initialNavigation=options.NavigationPath is { } nav?NavigationSurface.Load(nav):null;
         _store=new(options.DataDirectory,options.UnityRuntime?"unity-source":"demo-fixture");
-        if(options.UnityRuntime)LoadUnityZones();
+        if(options.UnityRuntime&&!options.UnityCombat&&(_store.State.NativeMonsters.Count>0||_store.State.Characters.Values.Any(c=>c.NativeCombatInitialized)))throw new InvalidDataException("native_combat_save_requires_combat_mode");
+        if(options.UnityRuntime){LoadUnityZones();if(options.UnityCombat)LoadUnityCombatWorld();}
         else {LoadEconomyRules();LoadZones(initialNavigation);LoadDungeonRules();RestoreDungeons();}
     }
     public Task StartAsync(CancellationToken cancellationToken=default)
@@ -213,7 +217,7 @@ public sealed partial class GameServer : IAsyncDisposable
     }
     private static long Now=>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
     private sealed record Ticket(string Account,long ExpiresAt);
-    private sealed class RuntimePlayer {public UnityTalkChallenge? NativeTalk;public required CharacterRecord Record;public Vec3 Destination;public Queue<Vec3> Waypoints=new();public long PeerId;public long LastChat;public long LastPotion;public long ProtectedUntil;public long LastTravel;public string LastAction="";public long LastActionSequence;public string ZoneId=>Record.ZoneId.Length>0?Record.ZoneId:"world:"+Record.MapId;}
+    private sealed class RuntimePlayer {public UnityTalkChallenge? NativeTalk;public NativePendingCast? NativeCast;public long NativeActionUntil;public required CharacterRecord Record;public Vec3 Destination;public Queue<Vec3> Waypoints=new();public long PeerId;public long LastChat;public long LastPotion;public long ProtectedUntil;public long LastTravel;public string LastAction="";public long LastActionSequence;public string ZoneId=>Record.ZoneId.Length>0?Record.ZoneId:"world:"+Record.MapId;}
     private sealed class RuntimeMonster {public uint Id;public Vec3 Spawn,Position;public int Hp,MaxHp,Attack,Experience,Gold,Level=1;public bool Elite,Boss;public string Name="山野劫匪",ModelPath="";public long RespawnAt,AttackReadyAt;}
     private sealed class Peer
     {

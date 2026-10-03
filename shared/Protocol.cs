@@ -46,7 +46,7 @@ public sealed record MapSummary
     public int OnlinePlayers {get;init;} public bool Available {get;init;}=true;
 }
 public sealed record MapListResult : Versioned { public List<MapSummary> Maps {get;init;}=[]; public uint CurrentMapId {get;init;} }
-public sealed record CastRequest : Versioned { public uint TargetId {get;init;} public string SkillId {get;init;}="strike"; }
+public sealed record CastRequest : Versioned { public uint TargetGeneration {get;init;}  public uint TargetId {get;init;} public string SkillId {get;init;}="strike"; }
 public sealed record EquipRequest : Versioned { public uint InstanceId {get;init;} public bool Equip {get;init;}=true; }
 public sealed record MountRequest : Versioned { public bool Mounted {get;init;} }
 public sealed record UseItemRequest : Versioned { public uint InstanceId {get;init;} }
@@ -91,6 +91,7 @@ public sealed record QuestState { public uint NativeQuestId {get;init;} public u
 }
 public sealed record PlayerState
 {
+    public uint NativeGeneration {get;init;} public long ActionUntilUnixMs {get;init;}
     public uint NativeRoleId {get;init;} public uint CareerId {get;init;} public uint BodyType {get;init;} public List<NativeModelState> BodyModels {get;init;}=[];
     public long NativeExperience {get;init;} public string ProgressionStatus {get;init;}="demo-fixture"; public string CombatStatus {get;init;}="demo-fixture";
     public uint Id {get;init;} public string Name {get;init;}=""; public uint AppearanceId {get;init;}=1011; public uint MapId {get;init;}=10001;
@@ -104,12 +105,13 @@ public sealed record PlayerState
     public int Defense {get;init;} public int NextLevelExperience {get;init;} public int InventoryCapacity {get;init;}=100; public List<QuestState> Quests {get;init;}=[];
     public string LastAction {get;init;}="";public long LastActionSequence {get;init;}
 }
-public sealed record MonsterState { public uint Id {get;init;} public string Name {get;init;}=""; public Vec3 Position {get;init;} public int Hp {get;init;} public int MaxHp {get;init;} public bool Dead {get;init;} public long RespawnAtUnixMs {get;init;} public int Level {get;init;}=1; public bool Elite {get;init;} public bool Boss {get;init;} public string ModelPath {get;init;}=""; }
+public sealed record MonsterState { public uint ModelId {get;init;} public float ModelScale {get;init;}=1; public bool SourceRespawnEnabled {get;init;}  public uint SourceSpawnId {get;init;} public uint SourceEntryId {get;init;} public uint SourceMapId {get;init;} public uint MapId {get;init;} public string SourceKey {get;init;}=""; public float HeadingDegrees {get;init;} public uint Generation {get;init;} public string CombatStatus {get;init;}=""; public string LastAction {get;init;}=""; public long LastActionSequence {get;init;} public long ActionUntilUnixMs {get;init;} public int SourceRespawnMs {get;init;} public int SourceDeadDisappearMs {get;init;}  public uint Id {get;init;} public string Name {get;init;}=""; public Vec3 Position {get;init;} public int Hp {get;init;} public int MaxHp {get;init;} public bool Dead {get;init;} public long RespawnAtUnixMs {get;init;} public int Level {get;init;}=1; public bool Elite {get;init;} public bool Boss {get;init;} public string ModelPath {get;init;}=""; }
 public sealed record ItemStack { public string DefinitionId {get;init;}=""; public int Quantity {get;init;}=1; }
 public sealed record LootState { public uint Id {get;init;} public Vec3 Position {get;init;} public string Name {get;init;}=""; public int Gold {get;init;} public long ExpiresAtUnixMs {get;init;} public List<ItemStack> Items {get;init;}=[]; }
 public sealed record WorldSnapshot : Versioned
 {
     public string RuntimeMode {get;init;}="demo-fixture";
+    public NativeCombatInfo? NativeCombat {get;init;} public List<NativeCombatEvent> NativeCombatEvents {get;init;}=[];
     public long Tick {get;init;} public long ServerUnixMs {get;init;} public uint MapId {get;init;} public uint SelfId {get;init;}
     public List<PlayerState> Players {get;init;}=[]; public List<MonsterState> Monsters {get;init;}=[]; public List<LootState> Loot {get;init;}=[];
     public List<NpcState> Npcs {get;init;}=[];
