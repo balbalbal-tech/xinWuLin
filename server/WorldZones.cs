@@ -59,11 +59,13 @@ public sealed partial class GameServer
             if(!file.StartsWith(root+Path.DirectorySeparatorChar,StringComparison.Ordinal)||!File.Exists(file))throw new InvalidDataException("catalog_map_missing:"+mapId);
             var nav=entry.GetProperty("navigation");var bounds=nav.GetProperty("bounds").EnumerateArray().Select(x=>x.GetSingle()).ToArray();var spawn=nav.GetProperty("spawn").EnumerateArray().Select(x=>x.GetSingle()).ToArray();
             if(bounds.Length!=4||spawn.Length!=2)throw new InvalidDataException("invalid_map_metadata");
+            var surface=NavigationSurface.Load(file);
+            if(surface.ValidatedSpawn is { } nativeSpawn)spawn=[nativeSpawn.X,nativeSpawn.Z];
             var rule=config.Zones.FirstOrDefault(z=>z.MapId==mapId)??new ZoneRule{MapId=mapId,RecommendedLevel=index+1,MonsterLevel=index+1};index++;
             if(rule.MonsterCount<0||rule.MonsterCount>20||rule.MonsterLevel<1||rule.MonsterLevel>100||rule.MinimumLevel<1)throw new InvalidDataException("invalid_zone_rules");
             var zr=Rules with{MapId=mapId,Spawn=new(spawn[0],0,spawn[1]),MinX=bounds[0],MinZ=bounds[1],MaxX=bounds[2],MaxZ=bounds[3],MonsterHp=Rules.MonsterHp+(rule.MonsterLevel-1)*15,MonsterAttack=Rules.MonsterAttack+(rule.MonsterLevel-1)*2,KillExperience=Rules.KillExperience+(rule.MonsterLevel-1)*5,LootGold=Rules.LootGold+rule.MonsterLevel-1};
             ValidateRules(zr);
-            var zone=new WorldZone{Id="world:"+mapId,Summary=new(){MapId=mapId,Name=entry.GetProperty("displayName").GetString()??mapId.ToString(),AssetPath=asset,Spawn=zr.Spawn,RecommendedLevel=rule.RecommendedLevel,MinimumLevel=rule.MinimumLevel},Rules=zr,Navigation=NavigationSurface.Load(file),Configuration=rule};
+            var zone=new WorldZone{Id="world:"+mapId,Summary=new(){MapId=mapId,Name=entry.GetProperty("displayName").GetString()??mapId.ToString(),AssetPath=asset,Spawn=zr.Spawn,RecommendedLevel=rule.RecommendedLevel,MinimumLevel=rule.MinimumLevel},Rules=zr,Navigation=surface,Configuration=rule};
             if(!zone.Navigation.Contains(zr.Spawn.X,zr.Spawn.Z))throw new InvalidDataException("catalog_spawn_not_walkable:"+mapId);
             _worldZones[mapId]=zone;_zones[zone.Id]=zone;PopulateZone(zone,rule);
         }
