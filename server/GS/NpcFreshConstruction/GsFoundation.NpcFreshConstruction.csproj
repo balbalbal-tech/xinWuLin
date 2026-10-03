@@ -1,0 +1,22 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/npc-fresh-construction/obj/module/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/npc-fresh-construction/bin/module/</BaseOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup><OutputType>Library</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
+  <PropertyGroup><GsFoundationDependenciesRoot Condition="'$(GsFoundationDependenciesRoot)' == ''">$(MSBuildThisFileDirectory)..</GsFoundationDependenciesRoot></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(GsFoundationDependenciesRoot)/CharacterConstruction/GsFoundation.CharacterConstruction.csproj" />
+    <ProjectReference Include="$(GsFoundationDependenciesRoot)/AttributeConstruction/GsFoundation.AttributeConstruction.csproj" />
+    <ProjectReference Include="$(GsFoundationDependenciesRoot)/AttributeFreshReset/GsFoundation.AttributeFreshReset.csproj" />
+    <ProjectReference Include="$(GsFoundationDependenciesRoot)/Ef8ManagedStorage/GsFoundation.Ef8ManagedStorage.csproj" />
+    <ProjectReference Include="$(GsFoundationDependenciesRoot)/NpcConstructionPrerequisites/GsFoundation.NpcConstructionPrerequisites.csproj" />
+    <ProjectReference Include="$(GsFoundationDependenciesRoot)/NpcChild1240/GsFoundation.NpcChild1240.csproj" />
+    <ProjectReference Include="$(GsFoundationDependenciesRoot)/NpcChild1388/GsFoundation.NpcChild1388.csproj" />
+    <ProjectReference Include="$(GsFoundationDependenciesRoot)/NpcChild14d8/GsFoundation.NpcChild14d8.csproj" />
+    <ProjectReference Include="$(GsFoundationDependenciesRoot)/NpcLateChildren/GsFoundation.NpcLateChildren.csproj" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

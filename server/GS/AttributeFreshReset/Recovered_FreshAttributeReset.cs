@@ -3,9 +3,10 @@ using Jianxia2.Server.GS.IntrusiveLists;
 
 namespace Jianxia2.Server.GS.Actors;
 
-/// <summary>Owns the complete normal 60633c construction followed immediately by the proved
-/// fresh-only 606ee2 path. No external mutation window, imported freshness token, or general cleanup API.
-/// Other KNpc children and their preservation are still required before composing a full NPC constructor.</summary>
+/// <summary>The public factory owns 60633c construction immediately followed by the proved
+/// fresh-only 606ee2 path. The reviewed internal composition path instead retains the same
+/// unexposed constructed instance across other NPC siblings before reset. Neither path accepts
+/// a public freshness token or supplies arbitrary-state cleanup.</summary>
 public sealed class Recovered_FreshAttributeReset
 {
     public const int RepresentedExtent = Recovered_AttributeConstruction.RepresentedExtent;
@@ -21,14 +22,29 @@ public sealed class Recovered_FreshAttributeReset
     public bool OwnerAtA90IsKnown => constructed.OwnerAtA90IsKnown;
     public object? OwnerAtA90 => constructed.OwnerAtA90;
 
-    private Recovered_FreshAttributeReset()
+    private Recovered_FreshAttributeReset() : this(Recovered_AttributeConstruction.Recovered_ConstructAt60633c()) { }
+
+    private Recovered_FreshAttributeReset(Recovered_AttributeConstruction unexposedConstruction)
     {
-        constructed = Recovered_AttributeConstruction.Recovered_ConstructAt60633c();
+        constructed = unexposedConstruction;
         foreach (var x in constructed.Recovered_CopyScalarObservations())
         { uncontained[x.Offset] = true; scalarBytes[x.Offset] = x.Value; }
         ApplyUnexposedFreshPath();
     }
     public static Recovered_FreshAttributeReset Recovered_ConstructAt60633cThenResetAt606ee2() => new();
+
+    // Only the isolated full-constructor assembly is a friend. Its private builder creates
+    // and holds this instance through all intervening siblings before calling here. No
+    // public freshness token, arbitrary-state cleanup or external callback is introduced.
+    internal static Recovered_FreshAttributeReset Recovered_ResetUnpublishedSameInstanceAt606ee2(
+        Recovered_AttributeConstruction unexposedConstruction)
+    {
+        ArgumentNullException.ThrowIfNull(unexposedConstruction);
+        return new(unexposedConstruction);
+    }
+    internal bool Recovered_HoldsSameConstruction(Recovered_AttributeConstruction value) =>
+        ReferenceEquals(constructed, value);
+
 
     private static void Require(bool condition)
     { if (!condition) throw new InvalidOperationException("Published fresh-construction invariant changed."); }

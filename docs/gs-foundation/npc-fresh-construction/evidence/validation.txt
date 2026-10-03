@@ -1,0 +1,54 @@
+Frozen 2026-10-03T18:04Z; baseline published fa0ef995afbad1b8e9290b40225ffb608354a11e.
+Only own C# code and static source analysis ran. No original GS/native/Lua execution.
+
+Final Debug: 21 scenarios / 681621 assertions PASS
+Final Release: 21 scenarios / 681621 assertions PASS
+All explicit builds: 0 warnings, 0 errors
+Static verification: 30 tests PASS; final rerun 8.810 seconds
+Production compile inventory: Recovered_NpcFreshConstruction.cs,
+  Recovered_NpcInitializationPlan.g.cs only; tests/Main not included in server.
+
+Unchanged public regression suites:
+  AttributeFreshReset: 14/14, 697234 assertions PASS
+  AttributeConstruction: 14/14, 713693 assertions PASS
+  Ef8ManagedStorage: 16 scenarios, 272082 assertions PASS
+  CharacterConstruction: 12/12, 395186 assertions PASS
+All regression test sources/project files/resources retain the hashes in
+unchanged-regressions.json. FreshReset was rerun again after the final XML-comment
+normalization; its public factory and existing tests are unmodified in behavior.
+
+Shared production delta:
+  server/GS/AttributeFreshReset/Recovered_FreshAttributeReset.cs
+  before f73e3af48a5f9656a6f533d5f2b30f2cb3860f7d0b95c4aa42f10a32ac19b542
+  after  7cd0a9102d0a0ac5ec317971d675125465adc8a048e1b3306ebc955d16ab9230
+  New friend assembly: GsFoundation.NpcFreshConstruction only
+  No public arbitrary-state reset or imported freshness token was added.
+Current AttributeConstruction/Recovered_FreshAttributeParts.cs dependency:
+  01e3a7e73e0fa6ab6643de53eb6e7a338f528b0eaf06ae2efb06c75b8f2c9829
+Target remained read-only. Shared changes exist only in this staging whitelist.
+
+Root proof: complete normal endpoint 5a9102, not the earlier 5a998c reset return.
+86 locally decoded functions + 8 pinned summaries; 714 mixed writes/final facts
+(includes 20 explicitly labeled EF8 final header facts), 53 reads, 23 decisions,
+115 calls. 1353 source-unwritten bytes remain in bounded prefix [0,1a30).
+All 256 initial byte patterns preserve each source-unwritten byte.
+Only new global reads are source vtable metadata; no clock/auth/config input.
+
+Runtime coverage:
+Actual same attribute, trees and three list objects; EF8 held map/node identities;
+current owner ReferenceEquals(root) for both EF8 and 1240; history remains distinct;
+all 6704 current byte facts against independently derived proof; raw FIFO source
+slots remain unknown; all 64 index backing pairs survive reset; native nonempty
+callback/destruction paths rejected rather than faked; all 9 deterministic backing
+failure ordinals publish no root and leave 0 live logical bytes; count/cumulative/
+peak boundaries; independent parallel factories; owned output copies; bounds;
+NEW double-release/use-after-release guards and separate release trace.
+
+Normal logical backing totals: 9 requests, 2776 cumulative, 1696 peak, 1644 held.
+These exclude CLR metadata/diagnostic storage. Actual catastrophic CLR OOM was not
+induced. NEW failure cleanup is not claimed equivalent to original native unwind.
+No pool block, world registration, template, login or reused reset is implemented.
+
+SDK 8.0.425; DOTNET_GCHeapHardLimit=0x20000000, DOTNET_PROCESSOR_COUNT=2;
+UseSharedCompilation=false, dotnet build -m:1. Reproduction commands in README.
+FILES.sha256 is the exact integration whitelist; research/runtime are excluded.

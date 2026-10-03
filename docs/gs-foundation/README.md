@@ -315,6 +315,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The complete f86ce1 leaf](lua-context-selection/README.md) mutates two actually held observed DWORDs, preserving negative-first return, signed bounds, optional reads and both output-alias write orders. Independent serial Release validation passes fourteen scenarios / 417,538 checks plus 3,830 exact-byte/model checks over 1,870 vectors. Three deterministic outputs match, two evidence files regenerate and the prior 223 registry checks still pass. Missing observations remain unavailable at their exact read points; this component creates no VM, registry value or runtime-ready token.
 
+## Stage 65: complete fresh NPC local construction
+
+[The actual held NPC constructor](npc-fresh-construction/README.md) now closes the fresh normal path through 0x5a9102: all source-ordered children, same-instance Attribute reset before Character reset, and both post-reset owner bindings. Independent Release and Debug validation each pass 21 scenarios / 681,621 assertions, with thirty static tests and four unchanged public regression suites. A clean production candidate also builds without warnings/errors. The root owns real trees/lists/FIFO/backing, and both current owner references identify that same root. All nine injected backing failures release their resources before publication; 1,353 source-unwritten bytes remain unknown. This completes the local construction operation under explicit NEW managed allocation policy; pool materialization, index/identity assignment, templates and world registration remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

@@ -1,0 +1,50 @@
+{
+  "baseCommit": "ada7fdf0c8e0e6f5c0367fef85c3f26438acec27",
+  "timestampUtc": "2026-10-03T18:10:13.010270+00:00",
+  "releaseAndDebugScenariosEach": 21,
+  "releaseAndDebugAssertionsEach": 681621,
+  "staticTests": 30,
+  "generatedPlanComparedToOriginalProof": true,
+  "unchangedCsharpRegressions": {
+    "AttributeFreshReset": [
+      14,
+      697234
+    ],
+    "AttributeConstruction": [
+      14,
+      713693
+    ],
+    "Ef8ManagedStorage": [
+      16,
+      272082
+    ],
+    "CharacterConstruction": [
+      12,
+      395186
+    ]
+  },
+  "unchangedRegressionSourceHashes": 11,
+  "pinnedDependencyFiles": 42,
+  "reviewedSharedProductionChanges": 1,
+  "completeNormalEndpoint": "0x5a9102",
+  "localFunctions": 86,
+  "pinnedDependencySummaries": 8,
+  "mixedWritesAndFinalFacts": 714,
+  "explicitEf8SummaryFactsWithinThatCount": 20,
+  "sourceUnknownBytes": 1353,
+  "actualSameOwnerIdentityChecks": true,
+  "allNineBackingFailuresNoPublishedRoot": true,
+  "failedLiveLogicalBytes": 0,
+  "heldLogicalBytesAfterSuccess": 1644,
+  "poolMaterializationGranted": false,
+  "worldRegistrationPerformed": false,
+  "originalGsExecuted": false,
+  "nativeAllocatorExecuted": false,
+  "worlddbRead": false,
+  "serialFullServerCandidateBuild": {
+    "baseline": "committed server/shared plus exact frozen production delta",
+    "warnings": 0,
+    "errors": 0
+  },
+  "frozenPayloadAfterRun": "unchanged"
+}
