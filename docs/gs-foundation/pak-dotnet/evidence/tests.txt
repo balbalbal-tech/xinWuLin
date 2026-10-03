@@ -1,0 +1,29 @@
+PASS 01 CRC32 standard and empty vectors
+PASS 02 signed GBK byte hash, slash and ASCII case
+PASS 03 empty/NUL/oversized byte paths
+PASS 04 relative/empty/dot path component rejection
+PASS 05 literals and control-byte refills
+PASS 06 overlapping backreferences and previous offset reuse
+PASS 07 extended match length
+PASS 08 every compressed-stream truncation
+PASS 09 declared output bounds and exact size
+PASS 10 compressed trailing input
+PASS 11 backward-copy underflow
+PASS 12 malformed streams are bounded
+PASS 13 archive truncation/magic/count/index bounds
+PASS 14 directory CRC mismatch
+PASS 15 sorted/unique unsigned IDs and binary search
+PASS 16 entry offset/overlap/stored-length/output guards
+PASS 17 unsupported bit27/method flags
+PASS 18 aggregate output budget
+PASS 19 stored/compressed member extraction and ownership
+PASS 20 defensive byte ownership and repeat reads
+PASS 21 mixed stored/compressed fragments
+PASS 22 fragment header/directory/offset/method/output bounds
+PASS 23 fragment overlapping data ranges
+PASS 24 absolute path member query/missing result
+PASS 25 long-offset length threshold at 0xd00/0xd01
+PASS 26 oversized match-offset prefix
+PASS settings_s.pak: 1517 entries, 24863158 bytes, digest ae35a4e2b57fc017b92c223128ec014de0bc73deef5a166bcec3aa79e3bb5a8d
+PASS maps_s.pak: 56068 entries, 158820183 bytes, digest 2c1bba6c99e8fbc68d616b0afc47df1be36743a2212f1f666e6202fd99d246f5
+PASS 58025 assertions, 26 guard categories, both complete original archives

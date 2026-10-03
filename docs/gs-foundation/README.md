@@ -32,10 +32,19 @@ python3 -B tests/GsFoundation.Network/test_elf_verifier.py
 dotnet run --project tests/GsFoundation.Network/GsFoundation.Network.Tests.csproj
 ```
 
+## Stage 3: native managed package reader
+
+The maintained .NET reader now lives in `server/GS/Pak`, with [source-address mapping and byte ownership guarantees](pak-dotnet/README.md). It reads original bytes directly without spawning Python. The 26-category suite and full 57,585-member pass reproduced both frozen Python aggregate digests after integration; build has zero warnings/errors. Directory CRC and defensive bounds are explicit NEW hardening. The module does not yet mount packages or parse INI/Tab/Lua.
+
+```sh
+dotnet run --project tests/GsFoundation.Pak/Recovered.GsPak.Tests.csproj -- \
+  "$GS_PAK_INPUTS" runtime/gs-pak-validation.json
+```
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
 - `KSwordOnLineSever` / `KCoreServerShell` / world messages and heartbeat phases, with source names and deliberate safety changes distinguished
-- .NET package/configuration readers for the maintained server, then session/connection ownership and map/actor integration
+- Configuration byte parsers and loose/package mounting for the maintained server, then map/actor integration
 
 See [overall plan](../gs-reconstruction/README.md) and [NPC/quest source audit](../gs-server-authority/npc-quest/README.md). Existing client-reference gameplay remains a historical fixture, not an input to these modules.
