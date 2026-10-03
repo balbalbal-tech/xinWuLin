@@ -1,0 +1,329 @@
+{
+  "passed": true,
+  "scenarios": 9,
+  "assertions": 371,
+  "scenarioNames": [
+    "source arithmetic exact native6704 stride and no zero-slot object",
+    "actual same roots publish only after all constructors",
+    "local membership reuse never resets or disposes real storage",
+    "every independent NEW budget refuses exact whole block before construction",
+    "each real fresh backing failure reverses roots and preserves older block",
+    "fault immediately before first publication releases complete temporary array",
+    "owner release is actual reverse managed cleanup and strict lifetime",
+    "externally disposed borrowed root is detected without false owner release credit",
+    "no public materialization assertion factory callback or resumed session"
+  ],
+  "evidence": [
+    {
+      "kind": "publication",
+      "result": {
+        "Status": "PublishedActualRoots",
+        "BlockIndex": 1,
+        "SourceElementCount": 3,
+        "SourceArrayRequestBytes": 20120,
+        "CompletedConstructors": 3,
+        "PublishedSlots": 3,
+        "OriginalFunctionReturn": 1,
+        "NewFailure": null,
+        "Word14FunctionObservation": {
+          "ExplicitPrior": 4294967295,
+          "ProjectedAfter": 0,
+          "IncrementCount": 1,
+          "SourceStoreAddress": 4966710,
+          "RepresentsWholePoolCurrentValue": false
+        },
+        "Events": [
+          {
+            "Kind": "ActualFreshConstructorCompleted",
+            "ConstructorOrdinal": 1,
+            "RawIndex": null,
+            "CompletedConstructors": 1,
+            "ActualPublishedSlotsInBlock": 0,
+            "ChildLiveLogicalBytes": 1644,
+            "PublishedSameRootReference": null,
+            "ActualManagedReleaseEvents": null
+          },
+          {
+            "Kind": "ActualFreshConstructorCompleted",
+            "ConstructorOrdinal": 2,
+            "RawIndex": null,
+            "CompletedConstructors": 2,
+            "ActualPublishedSlotsInBlock": 0,
+            "ChildLiveLogicalBytes": 1644,
+            "PublishedSameRootReference": null,
+            "ActualManagedReleaseEvents": null
+          },
+          {
+            "Kind": "ActualFreshConstructorCompleted",
+            "ConstructorOrdinal": 3,
+            "RawIndex": null,
+            "CompletedConstructors": 3,
+            "ActualPublishedSlotsInBlock": 0,
+            "ChildLiveLogicalBytes": 1644,
+            "PublishedSameRootReference": null,
+            "ActualManagedReleaseEvents": null
+          },
+          {
+            "Kind": "PointerPublishedAt4bc903",
+            "ConstructorOrdinal": 1,
+            "RawIndex": 5,
+            "CompletedConstructors": 3,
+            "ActualPublishedSlotsInBlock": 1,
+            "ChildLiveLogicalBytes": 1644,
+            "PublishedSameRootReference": true,
+            "ActualManagedReleaseEvents": null
+          },
+          {
+            "Kind": "PointerPublishedAt4bc903",
+            "ConstructorOrdinal": 2,
+            "RawIndex": 6,
+            "CompletedConstructors": 3,
+            "ActualPublishedSlotsInBlock": 2,
+            "ChildLiveLogicalBytes": 1644,
+            "PublishedSameRootReference": true,
+            "ActualManagedReleaseEvents": null
+          },
+          {
+            "Kind": "PointerPublishedAt4bc903",
+            "ConstructorOrdinal": 3,
+            "RawIndex": 7,
+            "CompletedConstructors": 3,
+            "ActualPublishedSlotsInBlock": 3,
+            "ChildLiveLogicalBytes": 1644,
+            "PublishedSameRootReference": true,
+            "ActualManagedReleaseEvents": null
+          }
+        ],
+        "NativeUnwindExecuted": false,
+        "NpcDestructorExecuted": false,
+        "SourceIndexSetupPerformed": false,
+        "IdentityAssigned": false,
+        "ActorActivated": false,
+        "WorldRegistered": false
+      },
+      "accounting": {
+        "RegistrySlots": 12,
+        "PublishedBlocks": 1,
+        "ActualOwnedRootInstances": 3,
+        "NativeArrayLogicalBytes": 20120,
+        "ActualRetainedChildLogicalBytes": 4932,
+        "ActualObservedChildPeakLogicalBytes": 4984,
+        "ActualAttemptedChildRequests": 27,
+        "ActualSuccessfulChildRequests": 27,
+        "ActualCumulativeChildRequestBytes": 8328,
+        "ReservedLocalIndices": 0,
+        "NativeCodeExecuted": false
+      }
+    },
+    {
+      "kind": "constructor_failure",
+      "result": {
+        "Status": "NewConstructorFailedBeforePublication",
+        "BlockIndex": 0,
+        "SourceElementCount": 3,
+        "SourceArrayRequestBytes": 20120,
+        "CompletedConstructors": 2,
+        "PublishedSlots": 0,
+        "OriginalFunctionReturn": null,
+        "NewFailure": "14d8: InjectedFailure",
+        "Word14FunctionObservation": {
+          "ExplicitPrior": 71,
+          "ProjectedAfter": 71,
+          "IncrementCount": 0,
+          "SourceStoreAddress": null,
+          "RepresentsWholePoolCurrentValue": false
+        },
+        "Events": [
+          {
+            "Kind": "ActualFreshConstructorCompleted",
+            "ConstructorOrdinal": 1,
+            "RawIndex": null,
+            "CompletedConstructors": 1,
+            "ActualPublishedSlotsInBlock": 0,
+            "ChildLiveLogicalBytes": 1644,
+            "PublishedSameRootReference": null,
+            "ActualManagedReleaseEvents": null
+          },
+          {
+            "Kind": "ActualFreshConstructorCompleted",
+            "ConstructorOrdinal": 2,
+            "RawIndex": null,
+            "CompletedConstructors": 2,
+            "ActualPublishedSlotsInBlock": 0,
+            "ChildLiveLogicalBytes": 1644,
+            "PublishedSameRootReference": null,
+            "ActualManagedReleaseEvents": null
+          },
+          {
+            "Kind": "ActualFreshConstructorFailed",
+            "ConstructorOrdinal": 3,
+            "RawIndex": null,
+            "CompletedConstructors": 2,
+            "ActualPublishedSlotsInBlock": 0,
+            "ChildLiveLogicalBytes": 0,
+            "PublishedSameRootReference": null,
+            "ActualManagedReleaseEvents": null
+          },
+          {
+            "Kind": "ActualReverseDisposeBeforePublication",
+            "ConstructorOrdinal": 2,
+            "RawIndex": null,
+            "CompletedConstructors": 2,
+            "ActualPublishedSlotsInBlock": 0,
+            "ChildLiveLogicalBytes": 0,
+            "PublishedSameRootReference": null,
+            "ActualManagedReleaseEvents": [
+              "NEW release 14d8 backing",
+              "NEW release held EF8 owned regions"
+            ]
+          },
+          {
+            "Kind": "ActualReverseDisposeBeforePublication",
+            "ConstructorOrdinal": 1,
+            "RawIndex": null,
+            "CompletedConstructors": 2,
+            "ActualPublishedSlotsInBlock": 0,
+            "ChildLiveLogicalBytes": 0,
+            "PublishedSameRootReference": null,
+            "ActualManagedReleaseEvents": [
+              "NEW release 14d8 backing",
+              "NEW release held EF8 owned regions"
+            ]
+          }
+        ],
+        "NativeUnwindExecuted": false,
+        "NpcDestructorExecuted": false,
+        "SourceIndexSetupPerformed": false,
+        "IdentityAssigned": false,
+        "ActorActivated": false,
+        "WorldRegistered": false
+      }
+    },
+    {
+      "kind": "before_publication_failure",
+      "result": {
+        "Status": "NewInjectedFailureBeforePublication",
+        "BlockIndex": 0,
+        "SourceElementCount": 3,
+        "SourceArrayRequestBytes": 20120,
+        "CompletedConstructors": 3,
+        "PublishedSlots": 0,
+        "OriginalFunctionReturn": null,
+        "NewFailure": "NEW internal test failure before first pointer publication",
+        "Word14FunctionObservation": {
+          "ExplicitPrior": null,
+          "ProjectedAfter": null,
+          "IncrementCount": 0,
+          "SourceStoreAddress": null,
+          "RepresentsWholePoolCurrentValue": false
+        },
+        "Events": [
+          {
+            "Kind": "ActualFreshConstructorCompleted",
+            "ConstructorOrdinal": 1,
+            "RawIndex": null,
+            "CompletedConstructors": 1,
+            "ActualPublishedSlotsInBlock": 0,
+            "ChildLiveLogicalBytes": 1644,
+            "PublishedSameRootReference": null,
+            "ActualManagedReleaseEvents": null
+          },
+          {
+            "Kind": "ActualFreshConstructorCompleted",
+            "ConstructorOrdinal": 2,
+            "RawIndex": null,
+            "CompletedConstructors": 2,
+            "ActualPublishedSlotsInBlock": 0,
+            "ChildLiveLogicalBytes": 1644,
+            "PublishedSameRootReference": null,
+            "ActualManagedReleaseEvents": null
+          },
+          {
+            "Kind": "ActualFreshConstructorCompleted",
+            "ConstructorOrdinal": 3,
+            "RawIndex": null,
+            "CompletedConstructors": 3,
+            "ActualPublishedSlotsInBlock": 0,
+            "ChildLiveLogicalBytes": 1644,
+            "PublishedSameRootReference": null,
+            "ActualManagedReleaseEvents": null
+          },
+          {
+            "Kind": "ActualReverseDisposeBeforePublication",
+            "ConstructorOrdinal": 3,
+            "RawIndex": null,
+            "CompletedConstructors": 3,
+            "ActualPublishedSlotsInBlock": 0,
+            "ChildLiveLogicalBytes": 0,
+            "PublishedSameRootReference": null,
+            "ActualManagedReleaseEvents": [
+              "NEW release 14d8 backing",
+              "NEW release held EF8 owned regions"
+            ]
+          },
+          {
+            "Kind": "ActualReverseDisposeBeforePublication",
+            "ConstructorOrdinal": 2,
+            "RawIndex": null,
+            "CompletedConstructors": 3,
+            "ActualPublishedSlotsInBlock": 0,
+            "ChildLiveLogicalBytes": 0,
+            "PublishedSameRootReference": null,
+            "ActualManagedReleaseEvents": [
+              "NEW release 14d8 backing",
+              "NEW release held EF8 owned regions"
+            ]
+          },
+          {
+            "Kind": "ActualReverseDisposeBeforePublication",
+            "ConstructorOrdinal": 1,
+            "RawIndex": null,
+            "CompletedConstructors": 3,
+            "ActualPublishedSlotsInBlock": 0,
+            "ChildLiveLogicalBytes": 0,
+            "PublishedSameRootReference": null,
+            "ActualManagedReleaseEvents": [
+              "NEW release 14d8 backing",
+              "NEW release held EF8 owned regions"
+            ]
+          }
+        ],
+        "NativeUnwindExecuted": false,
+        "NpcDestructorExecuted": false,
+        "SourceIndexSetupPerformed": false,
+        "IdentityAssigned": false,
+        "ActorActivated": false,
+        "WorldRegistered": false
+      }
+    },
+    {
+      "kind": "external_ownership_violation",
+      "receipt": {
+        "ReleasedActualRoots": 3,
+        "UnlinkedRoots": 4,
+        "PreviouslyReleasedRoots": 1,
+        "ChildLiveBytesAfter": 0,
+        "ReverseOwnerReleaseRawIndices": [
+          5,
+          4,
+          1
+        ],
+        "ReverseOwnerUnlinkRawIndices": [
+          5,
+          4,
+          2,
+          1
+        ],
+        "PreviouslyReleasedRawIndices": [
+          2
+        ],
+        "OwnershipViolationObserved": true,
+        "OriginalNpcDestructorsExecuted": false,
+        "OriginalPoolCleanupExecuted": false
+      }
+    }
+  ],
+  "originalGsExecuted": false,
+  "sourceIndexSetupPerformed": false,
+  "worldRegistered": false
+}

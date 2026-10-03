@@ -335,6 +335,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The next source-ordered member](player-child-50f8/README.md) owns the independently matched tree representation and closes its fresh cleanup without inventing prefix/owner values. Independent serial Release validation passes 405 assertions, ten static negative cases, two prior-byte patterns and the unchanged Character regression; a fresh thirty-file snapshot repeats the results. No factory or shared source changed. The accompanying original-byte-verified ninety-call inventory identifies 48 remaining distinct initial member targets and 23 uncomposed later local call sites; these are explicit remaining work, not a whole-Player readiness claim. [Integration evidence](player-child-50f8-integration.json) records the test scope.
 
+## Stage 70: actual NPC blocks behind the local index pool
+
+[The bounded owned block component](npc-block-materialization/README.md) constructs stride-minus-one real independent NPC roots, then publishes their exact references only after every constructor completes. Local reserved-zero slots remain empty; reservation returns the same held root without assigning its source index or identity. Independent Debug/Release each pass nine scenarios / 371 assertions, 43 source/arithmetic checks and three unchanged regression suites; the default-reference result is identical and the clean full server builds without warnings/errors. Failures reverse-dispose actual temporary roots while retaining older blocks. Cleanup separately reports earlier external disposal instead of taking credit for it. Native pool initialization, whole-pool bookkeeping, activation and world registration remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

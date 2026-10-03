@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "checks": 43,
+  "assertions": [
+    "pinned ELF",
+    "block materialization complete function",
+    "reserve dense segmented NPC index",
+    "return same pointer from table after reserve",
+    "separate actual NPC index setup",
+    "original exact span 0x4bc7e4",
+    "original exact span 0x4bc815",
+    "original exact span 0x4bc81e",
+    "original exact span 0x4bc83b",
+    "original exact span 0x4bc848",
+    "original exact span 0x4bc859",
+    "original exact span 0x4bc8f2",
+    "original exact span 0x4bc903",
+    "original exact span 0x4bc917",
+    "original exact span 0x4bc928",
+    "original exact span 0x4bc940",
+    "original call 0x4bc830",
+    "original call 0x4bc854",
+    "original call 0x4bc89f",
+    "original call 0x4bc8b5",
+    "original call 0x4bc8c3",
+    "original call 0x4d607b",
+    "original call 0x5ae429",
+    "source allocation multiply agrees with actual constructor/publication ADD stride",
+    "no5ae3ee call inside materialization range",
+    "independent request math 2",
+    "independent request math 3",
+    "independent request math 4",
+    "independent request math 5",
+    "independent request math 9",
+    "independent request math 33",
+    "independent request math 300",
+    "independent request math 100000",
+    "independent request math 2147483647",
+    "Debug/Release deterministic complete evidence",
+    "all actual constructors before table publication",
+    "native pointer slots exclude local0",
+    "actual table snapshots after each real store",
+    "reverse actual cleanup order",
+    "actual cleanup zero backing no fabricated original return",
+    "reverse actual cleanup order",
+    "actual cleanup zero backing no fabricated original return",
+    "accurate owner versus earlier external disposal accounting"
+  ],
+  "sourceArithmeticVectors": [
+    {
+      "stride": 2,
+      "elements": 1,
+      "bytes": 6712
+    },
+    {
+      "stride": 3,
+      "elements": 2,
+      "bytes": 13416
+    },
+    {
+      "stride": 4,
+      "elements": 3,
+      "bytes": 20120
+    },
+    {
+      "stride": 5,
+      "elements": 4,
+      "bytes": 26824
+    },
+    {
+      "stride": 9,
+      "elements": 8,
+      "bytes": 53640
+    },
+    {
+      "stride": 33,
+      "elements": 32,
+      "bytes": 214536
+    },
+    {
+      "stride": 300,
+      "elements": 299,
+      "bytes": 2004504
+    },
+    {
+      "stride": 100000,
+      "elements": 99999,
+      "bytes": 670393304
+    },
+    {
+      "stride": 2147483647,
+      "elements": 2147483646,
+      "bytes": 14396730362792
+    }
+  ],
+  "originalGsExecuted": false
+}

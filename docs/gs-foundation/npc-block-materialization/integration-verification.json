@@ -1,0 +1,31 @@
+{
+  "baseCommit": "6599325519b2205d2cafbd65845f895328b1b018",
+  "timestampUtc": "2026-10-03T19:05:34.111236+00:00",
+  "debugAndReleaseScenariosEach": 9,
+  "debugAndReleaseAssertionsEach": 371,
+  "sourceByteArithmeticChecks": 43,
+  "defaultReferenceOutputIdentical": true,
+  "unchangedRegressionsBothConfigurations": {
+    "ActorPool": 883918,
+    "ActorSubobjects": 180842,
+    "NpcFreshConstruction": 681625
+  },
+  "unchangedDependencyFiles": 42,
+  "unchangedRegressionInputs": 9,
+  "actualRootsPerBlock": "stride minus one; local zero never constructed",
+  "publicationOnlyAfterAllConstructors": true,
+  "actualReverseFailureCleanup": true,
+  "externalOwnershipViolationAccounting": "this owner releases3; unlinks4; separately reports1 previously released",
+  "borrowedOperationsRequireExternalSerialization": true,
+  "sourceIndexOrIdentityAssigned": false,
+  "actorActivated": false,
+  "worldRegistered": false,
+  "nativeUnwindOrDestructorExecuted": false,
+  "originalGsExecuted": false,
+  "worlddbRead": false,
+  "serialFullServerCandidate": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "frozenPayloadAfterRun": "unchanged"
+}
