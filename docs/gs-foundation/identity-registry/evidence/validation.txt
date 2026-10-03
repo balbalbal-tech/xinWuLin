@@ -1,0 +1,87 @@
+Frozen 2026-10-03 21:02 UTC, actual owned identity-to-index registry
+Compact dependency published and parent remote-verified at
+fca61dc9694000e5a00328071b362426d9217fdd; all 50 Git blobs independently match.
+The final test runs used those identical after-bytes before publication; no source
+changed between those tests and this final freeze.
+
+Production is a new standalone module. No shared source modified. Target read-only.
+Base dependency commit 7211755de709346df99f14115cbbebd1faf22fa8 plus the exact compact
+root overlay manifest 911c0bc9c37e898bc590df6130ebf0822965883bff2ad25b3950ff1afbb68cde.
+Five overlay source hashes verified against both that frozen payload and target,
+then copied only to isolated runtime. All 50 current dependency hashes verified.
+The prior 49-file baseline was also verified directly against published Git blobs.
+
+Final NEW registry tests with actual compact-overlay assembly:
+Release: 18 scenarios / 2036487 assertions, PASS
+Debug:   18 scenarios / 2036600 assertions, PASS
+Static:  26/26, PASS (0.980 seconds)
+Every build: 0 warnings, 0 errors.
+
+Prior final registry tests on the published pre-compact assembly:
+Release 17/2036465, Debug 17/2036578, PASS.
+The additive eighteenth scenario uses the actual NEW compact root factory, with
+identical same-held-root identity/index/heartbeat mapping coverage. The 113-assertion
+Debug/Release difference is caused by inspecting different emitted IL lengths.
+No production registry change accompanied the compact dependency refresh.
+
+Unchanged node regression, rerun on the same updated dependency assembly:
+Release 17/100877, Debug 17/100884, PASS.
+Program.cs SHA256 343ba81bbeab78b8a5cd8a5f854a30ddedec233559461dba332b929042476831
+Tests.csproj SHA256 6d3d1619e9f0085855a10358d0d61f19db489e7ebb47c8f344f3f12ab1ec04b1
+Production node SHA256 b5120df7ef04d7a7e3d154f28a282f39b554c378b75abb4d617bc6e68cb85805
+Historical whole NPC/root suites are not claimed rerun here; parent owns their
+compact integration verification. Our two factory scenarios use actual root APIs.
+
+Managed coverage:
+- Same actual sentinel, nine ordered source stores and bounded 48-byte unknown set
+- Unsigned extremes and every int32 boundary; absent keys initially mapped zero
+- Exact duplicate entry reference retained, no allocation, then explicit index overwrite
+- Actual lower-bound node/end identity over boundary queries
+- All 720 permutations of six boundary keys; every step validates strict BST ordering,
+  unique reachability, parent links, black root, no red/red edges and equal black height
+- Ascending, descending and alternating 4096-entry maximum-capacity trees
+- Sixteen randomized 1000-operation sorted-map/reference-identity oracles
+- Every deterministic failure ordinal 1..12 retains existing values/tree/count;
+  remaining allowed requests continue successfully; failed mapped composition writes none
+- Live/cumulative byte boundaries 39/40 and exhausted/zero request limits
+- Actual original right/current/left destruction order and released backing accounting
+- Wrong owner, use after disposal, duplicate disposal, invalid limits and empty cleanup
+- Source storage prefix remains unknown; only pair bytes known; no raw storage exposed
+- Owned arrays and immutable constructor header/store history
+- Bounded latest milestones; 10000 duplicate writes do not grow history/allocation counts
+- Actual audit and compact roots both preserve current bytes/constructor facts while
+  caller-observed identities and indices are stored/reused/overwritten in the real registry
+- Linked entry lacks public key mutation, construction and independent disposal
+- Emitted balance/publication IL excludes required reference/array/boxing allocation;
+  result is value type and actual count store follows rebalance
+
+Static coverage:
+38 whole-function fingerprints with complete decode/byte continuity.
+Finite symbolic normal constructor address/value/write-set expansion, no external
+writes in the proved allocator/functor destructor leaves. Exact unsigned comparator,
+lower-bound branches/getters, operator[] zero mapped value and same-key skip insertion,
+hinted duplicate node return, actual count store after imported rebalance and source
+right-recursive/current/left cleanup. All three unresolved standard-library PLT/GOT
+boundaries remain imports; their bodies are not executed or claimed restored.
+Negative cases cover width/offset/value/sentinel/constructor-call changes, signed or
+QWORD comparator, reversed branches, left/right swap, duplicate reinsertion, nonzero
+initial mapped value, wrong count/cleanup target and wrong imported symbol.
+
+During development the new static checker first had a Python conditional-expression
+spacing typo, then an off-by-one spelling of two comparator instruction addresses.
+Both were corrected against actual disassembly; no ELF bytes or required assertions
+were changed to hide either error. A final target-dependency mismatch correctly
+caught the concurrent compact integration and was resolved only after the parent
+specified the exact frozen overlay. No managed test assertion failed or was relaxed.
+
+NEW adaptation boundaries:
+Owned allocation/release and bounds use the unchanged frozen node adapter. Canonical
+red-black insertion replaces native hinted-insert/import internals. Tree shape,
+libstdc++ ABI/body, native allocation hooks/unwind and all CLR overhead are unclaimed.
+No required success-result allocation occurs after publication; no empty callback or
+catch hides partial insertion. Real CLR OOM is not injected by these tests. Caller
+serialization is mandatory. Individual erase, disposed-tree reuse, global registry
+startup/counter seed, authentication and pool/entity authorization are absent.
+
+No original GS, native allocator/library, Lua, emulator, worlddb, credential, player
+save, socket or scheduler execution. No Git write, commit or push performed by worker.

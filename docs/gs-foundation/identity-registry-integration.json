@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "1d84c4d1e7580c29c3588ff8634458b043c385e3",
+  "payloadManifestSha256": "83b0247ec96b8ba1ac3866f35430da8b3173b95a2cd5b285074f7b2908eec43c",
+  "fixedDependencies": 50,
+  "productionSharedChanges": 0,
+  "validation": {
+    "Debug": {
+      "scenarios": 18,
+      "assertions": 2036600
+    },
+    "Release": {
+      "scenarios": 18,
+      "assertions": 2036487
+    },
+    "staticChecks": 26,
+    "unchangedNodeRegressions": {
+      "Debug": 100884,
+      "Release": 100877
+    },
+    "cleanFullServer": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "logSha256": {
+    "old-nodes-Release.txt": "8297113d36ec247812f816edf329b34114a21c440ca6453d9f155053378d6513",
+    "build-Debug.txt": "1c1017b171ae29d5260b9aa285b5002a886ec9aab38ef73e3b620cf17d69b96b",
+    "old-nodes-build-Release.txt": "a03e4b09a9f9419ab3287dfda5867fb56c03d83de6d1c823b0a3773249efa061",
+    "old-nodes-build-Debug.txt": "9b883c1bc4537135bb153996d4f676e6e0b74aa137bbac652cad00a464ae7423",
+    "old-nodes-Debug.txt": "a0c70418c4dc7d6a9582479db754126a637cc513b3eeb1b6f154ad5e8d4e5ff2",
+    "server-build.txt": "7d4a611f72e5f6082784e88953d16c6214adb601c4b8e8d07380cd014aab0dde",
+    "elf.json": "21c96bc072081bf073bd7927e834bf9d1c48ede5ceb11682e8f97cbfb4847dec",
+    "build-Release.txt": "295862e3a5a9be2e84edc1ea6f24cebbe106ca923c6f6faa6a25e279af89df92",
+    "static.txt": "12d402af640defbf5f66e33195d8298524ef8a6651a302b546bad47a57353d31",
+    "run-Debug.txt": "912773ee43cc46f9699c228e6269653ea6b5e57865c41732ed10b278291421c8",
+    "run-Release.txt": "881c3eb9a1ab135f30c8bf3c418ede7e1b8f10f284b2fe6bc378982ba36411e3"
+  },
+  "boundaries": [
+    "Actual unsigned lower_bound, real linked owned nodes and NEW managed red-black rebalance.",
+    "Existing key retains same node; the caller may separately overwrite mapped index.",
+    "Original libstdc++ body/ABI/shape/EH not claimed equivalent.",
+    "Same audit and compact NPC instances tested; no global seed, actor activation or authentication grant.",
+    "No native GS/Lua execution or worlddb."
+  ]
+}

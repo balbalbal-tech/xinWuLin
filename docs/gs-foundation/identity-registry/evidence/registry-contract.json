@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functionCount": 38,
+  "constructor": {
+    "orderedWrites": [
+      [
+        5074147,
+        8,
+        4,
+        0
+      ],
+      [
+        5074158,
+        16,
+        8,
+        0
+      ],
+      [
+        5074170,
+        24,
+        8,
+        0
+      ],
+      [
+        5074182,
+        32,
+        8,
+        0
+      ],
+      [
+        5074194,
+        40,
+        8,
+        0
+      ],
+      [
+        5078404,
+        8,
+        4,
+        0
+      ],
+      [
+        5078415,
+        16,
+        8,
+        0
+      ],
+      [
+        5078435,
+        24,
+        8,
+        [
+          "this",
+          8
+        ]
+      ],
+      [
+        5078451,
+        32,
+        8,
+        [
+          "this",
+          8
+        ]
+      ]
+    ],
+    "normalCalls": [
+      [
+        5066378,
+        5066397,
+        5069642
+      ],
+      [
+        5069642,
+        5069661,
+        5074116
+      ],
+      [
+        5074116,
+        5074138,
+        5078366
+      ],
+      [
+        5078366,
+        5078385,
+        5080498
+      ],
+      [
+        5074116,
+        5074209,
+        5078392
+      ]
+    ],
+    "boundedExtent": 48,
+    "sourceUnwrittenOffsets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "localContract": {
+    "exactInstructions": {
+      "0x45d3bc": "mov edx,DWORD PTR [rax]",
+      "0x45d3c2": "mov eax,DWORD PTR [rax]",
+      "0x45d3c4": "cmp edx,eax",
+      "0x45d3c6": "setb al",
+      "0x4d6b22": "add rax,0x8",
+      "0x4d5bf4": "mov rax,QWORD PTR [rax+0x10]",
+      "0x4d6d66": "mov rax,QWORD PTR [rax+0x18]",
+      "0x4d6d78": "mov rax,QWORD PTR [rax+0x10]",
+      "0x4d6b64": "xor eax,0x1",
+      "0x4d6b6f": "mov QWORD PTR [rbp-0x28],rax",
+      "0x4d6b95": "cmp QWORD PTR [rbp-0x20],0x0",
+      "0x4d6ba1": "mov rdx,QWORD PTR [rbp-0x28]",
+      "0x4d4cef": "mov DWORD PTR [rbp-0x14],0x0",
+      "0x4d4d34": "add rax,0x4",
+      "0x4d58fb": "add rax,0x20",
+      "0x4d79a5": "mov rax,QWORD PTR [rax+0x28]",
+      "0x4d79a9": "lea rdx,[rax+0x1]",
+      "0x4d79b1": "mov QWORD PTR [rax+0x28],rdx",
+      "0x4d5bba": "mov QWORD PTR [rbp-0x8],rax",
+      "0x4d5bd1": "mov rax,QWORD PTR [rbp-0x8]",
+      "0x4d6aed": "mov rax,QWORD PTR [rbp-0xa0]",
+      "0x4d6b06": "mov rax,QWORD PTR [rbp-0x20]"
+    },
+    "controlTargets": {
+      "0x4d4c77": "0x4d58ac",
+      "0x4d4c87": "0x4d4d66",
+      "0x4d4c9e": "0x4d4d80",
+      "0x4d4ca5": "0x4d4cdf",
+      "0x4d4cd6": "0x45d3a8",
+      "0x4d4cdd": "0x4d4ce6",
+      "0x4d4ced": "0x4d4d28",
+      "0x4d4d08": "0x4d5902",
+      "0x4d4d1f": "0x4d592e",
+      "0x4d6b5f": "0x45d3a8",
+      "0x4d6b69": "0x4d6b85",
+      "0x4d6b7a": "0x4d6d6c",
+      "0x4d6b8c": "0x4d6d5a",
+      "0x4d6b9f": "0x4d6b42",
+      "0x4d6baf": "0x4d6be6",
+      "0x4d797a": "0x4d8482",
+      "0x4d799c": "0x44c058",
+      "0x4d67cd": "0x4d6944",
+      "0x4d6986": "0x4d6aed",
+      "0x4d6b01": "0x4d6be6",
+      "0x4d5b97": "0x4d6d5a",
+      "0x4d5ba9": "0x4d5b7e",
+      "0x4d5bb5": "0x4d6d6c",
+      "0x4d5bcc": "0x4d6d7e",
+      "0x4d4ee6": "0x4d5b7e",
+      "0x4d4eeb": "0x4d4f0c",
+      "0x4d4f13": "0x4d4ea4"
+    },
+    "comparatorUnsigned": true,
+    "duplicateKey": "same node; current mapped value retained by operator[]; caller later overwrites",
+    "insertion": "allocate at4d797a, imported rebalance at4d799c, QWORD count store at4d79b1",
+    "cleanup": "right recursion; save left; release current; iterate left"
+  },
+  "imports": [
+    {
+      "plt": 4505688,
+      "got": 32042704,
+      "symbol": "_ZSt29_Rb_tree_insert_and_rebalancebPSt18_Rb_tree_node_baseS0_RS_",
+      "bodyProvided": false,
+      "nativeExecuted": false
+    },
+    {
+      "plt": 4505592,
+      "got": 32042656,
+      "symbol": "_ZSt18_Rb_tree_decrementPKSt18_Rb_tree_node_base",
+      "bodyProvided": false,
+      "nativeExecuted": false
+    },
+    {
+      "plt": 4504920,
+      "got": 32042320,
+      "symbol": "_ZSt18_Rb_tree_incrementPKSt18_Rb_tree_node_base",
+      "bodyProvided": false,
+      "nativeExecuted": false
+    }
+  ],
+  "managedAdaptation": "NEW canonical owned red-black insertion replaces hint/predecessor/successor/rebalance internals; no native ABI/body/shape/exception equivalence",
+  "logicalAllocation": "frozen actual owned40-byte node prerequisite; wrapper/link metadata excluded",
+  "mappedWrite": {
+    "site": 5024499,
+    "bytes": "8910",
+    "nodeOffset": 36,
+    "width": 4
+  },
+  "dependencyCount": 50,
+  "noNativeExecution": true,
+  "noWorlddb": true,
+  "noStartupOrPoolAuthority": true
+}

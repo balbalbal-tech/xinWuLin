@@ -395,6 +395,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The explicit compact entry](config-compact-npc-pool/README.md) now reads the full2000 override and constructs the real199-root first block, then supports all1990 valid slots through the same cold owner and source bookkeeping. Independent Debug/Release each pass305 boundary assertions and11,989 actual-capacity checks, plus eleven unchanged regression suites. Twenty-nine builds,146 source checks,205 composition checks and the clean full server pass. Old Config/Cold JSON exactly matches a genuine pre-change snapshot. Parent full-pool incremental managed retention is314,076,360 bytes, RSS382,099,456 bytes, with every root released and zero weak survivors. Original60000/default30000 are rejected without clamping, and audit behavior remains unchanged. [Integration evidence](config-compact-npc-pool-integration.json) records actual configuration, capacity and remaining startup/AI boundaries.
 
+## Stage 85: actual identity-to-index registry
+
+[The owned registry](identity-registry/README.md) now performs unsigned lower-bound queries, real node insertion and explicit NEW red-black balancing, preserving duplicate-key node identity and later caller index overwrites. Independent Debug/Release pass eighteen scenarios / 2,036,600 and2,036,487 assertions,26 static checks and unchanged node regressions. Tests cover permutations, full4096-node populations, random ordering, allocation failure, both actual NPC storage modes and source-ordered release. Emitted IL checks protect the nonallocating publication tail; the clean full server builds without warnings/errors. This is a standard-semantics managed adaptation of the unresolved imported rebalancer, not native ABI/tree-shape equivalence. [Integration evidence](identity-registry-integration.json) records the scope.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
