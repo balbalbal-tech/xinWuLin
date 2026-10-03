@@ -19,12 +19,14 @@ internal sealed class CharacterRecord
     public Dictionary<string,QuestProgressRecord> Quests {get;set;}=[];
     public Dictionary<string,int> SkillRanks {get;set;}=[];
     public Dictionary<string,EconomyReceipt> EconomyReceipts {get;set;}=[];
+    public uint NativeRoleId {get;set;} public long NativeExperience {get;set;}
     public bool Archived {get;set;}
 }
 internal sealed class QuestProgressRecord {public bool Accepted {get;set;} public int Progress {get;set;} public bool Claimed {get;set;}}
 internal sealed class EconomyReceipt {public ushort Opcode {get;set;} public string PayloadHash {get;set;}="";public ActionResult Result {get;set;}=new();}
 internal sealed class SaveState
 {
+    public string RuntimeMode {get;set;}="demo-fixture";
     public int Version {get;set;}=1;public uint NextCharacterId {get;set;}=10001;public uint NextItemId {get;set;}=1;public uint NextLootId {get;set;}=2000001;
     public Dictionary<string,AccountRecord> Accounts {get;set;}=[];public Dictionary<uint,CharacterRecord> Characters {get;set;}=[];
     public Dictionary<string,JsonElement> SocialState {get;set;}=[];
@@ -46,7 +48,7 @@ internal sealed class DungeonRecord
 internal sealed class StateStore
 {
     private readonly string _file;public SaveState State {get;}
-    public StateStore(string directory)
+    public StateStore(string directory,string runtimeMode="demo-fixture")
     {
         Directory.CreateDirectory(directory);_file=Path.Combine(directory,"state.json");
         if(File.Exists(_file))
@@ -55,7 +57,8 @@ internal sealed class StateStore
             State=JsonSerializer.Deserialize<SaveState>(File.ReadAllBytes(_file),WireJson.Options)??throw new InvalidDataException("empty_save");
             if(State.Version!=1)throw new InvalidDataException("unsupported_save_version");
         }
-        else State=new();
+        else State=new(){RuntimeMode=runtimeMode};
+        if(State.RuntimeMode!=runtimeMode)throw new InvalidDataException("save_runtime_mode_mismatch");
     }
     public void Save()
     {

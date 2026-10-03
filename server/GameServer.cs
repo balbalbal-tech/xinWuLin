@@ -10,6 +10,8 @@ namespace Jianxia2.Server;
 
 public sealed record ServerOptions
 {
+    public bool UnityRuntime {get;init;}
+    public string? UnityDataDirectory {get;init;}
     public int Port {get;init;}=9001;
     public string ListenAddress {get;init;}="127.0.0.1";
     public bool AllowInsecureNetwork {get;init;}=false;
@@ -48,12 +50,12 @@ public sealed partial class GameServer : IAsyncDisposable
     {
         _options=options;
         Rules=options.RulesPath is { } p&&File.Exists(p)?WireJson.Decode<GameRules>(File.ReadAllBytes(p)):new();
+        if(options.UnityRuntime)Rules=LoadUnityRuntime(Rules);
         ValidateRules(Rules);
         var initialNavigation=options.NavigationPath is { } nav?NavigationSurface.Load(nav):null;
-        _store=new(options.DataDirectory);
-        LoadEconomyRules();
-        LoadZones(initialNavigation);
-        LoadDungeonRules();RestoreDungeons();
+        _store=new(options.DataDirectory,options.UnityRuntime?"unity-source":"demo-fixture");
+        if(options.UnityRuntime)LoadUnityZones();
+        else {LoadEconomyRules();LoadZones(initialNavigation);LoadDungeonRules();RestoreDungeons();}
     }
     public Task StartAsync(CancellationToken cancellationToken=default)
     {
@@ -144,6 +146,7 @@ public sealed partial class GameServer : IAsyncDisposable
                 case Op.Ping: Send(peer,Op.Pong,new ActionResult{RequestOpcode=Op.Ping,Success=true,RequestId=requestId});return;
             }
             if(peer.Account==null){Reply(peer,packet.Opcode,false,"authentication_required",requestId);return;}
+            if(_options.UnityRuntime&&BlockUnsupportedUnityOperation(peer,packet.Opcode,requestId))return;
             if(HandleSocial(peer,packet,now,requestId))return;
             switch(packet.Opcode)
             {

@@ -7,32 +7,32 @@ public sealed partial class GameServer
     private void Authenticate(Peer peer,AuthRequest request,bool register,long now)
     {
         if(now-peer.AuthWindow>60000){peer.AuthWindow=now;peer.AuthAttempts=0;}
-        if(++peer.AuthAttempts>10){Send(peer,Op.AuthResult,new AuthResult{Error="auth_rate_limited",RequestId=request.RequestId});return;}
+        if(++peer.AuthAttempts>10){Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="auth_rate_limited",RequestId=request.RequestId});return;}
         string username=(request.Username??"").Trim().ToLowerInvariant();string password=request.Password??"";
         if(username.Length is <3 or >32||username.Any(c=>!char.IsAsciiLetterOrDigit(c)&&c!='_'&&c!='-'&&c!='.')||password.Length is <8 or >128)
-        {Send(peer,Op.AuthResult,new AuthResult{Error="invalid_credentials_format",RequestId=request.RequestId});return;}
+        {Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="invalid_credentials_format",RequestId=request.RequestId});return;}
         bool exists=_store.State.Accounts.TryGetValue(username,out var account);
         if(register)
         {
-            if(exists){Send(peer,Op.AuthResult,new AuthResult{Error="account_exists",RequestId=request.RequestId});return;}
-            if(_store.State.Accounts.Count>=1000){Send(peer,Op.AuthResult,new AuthResult{Error="account_limit",RequestId=request.RequestId});return;}
+            if(exists){Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="account_exists",RequestId=request.RequestId});return;}
+            if(_store.State.Accounts.Count>=1000){Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="account_limit",RequestId=request.RequestId});return;}
             account=StateStore.CreateAccount(username,password);_store.State.Accounts.Add(username,account);SavePersistentState();
         }
         else if(!exists||!StateStore.Verify(account!,password))
-        {Send(peer,Op.AuthResult,new AuthResult{Error="invalid_credentials",RequestId=request.RequestId});return;}
+        {Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="invalid_credentials",RequestId=request.RequestId});return;}
         RemovePlayer(peer);peer.Replies.Clear();peer.Account=username;
         string token=Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));string tokenHash=HashToken(token);
         if(peer.TokenHash!=null)_tickets.Remove(peer.TokenHash);
         _tickets[tokenHash]=new(username,now+2*60*60*1000);peer.TokenHash=tokenHash;
-        Send(peer,Op.AuthResult,new AuthResult{Success=true,Username=username,Token=token,Characters=Characters(username),ArchivedCharacters=Characters(username,true),RequestId=request.RequestId});
+        Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Success=true,Username=username,Token=token,Characters=Characters(username),ArchivedCharacters=Characters(username,true),RequestId=request.RequestId});
     }
     private void Resume(Peer peer,ResumeRequest request,long now)
     {
-        if(request.Token is not {Length:>=20 and <=128}){Send(peer,Op.AuthResult,new AuthResult{Error="invalid_session",RequestId=request.RequestId});return;}
+        if(request.Token is not {Length:>=20 and <=128}){Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="invalid_session",RequestId=request.RequestId});return;}
         string hash=HashToken(request.Token);
-        if(!_tickets.TryGetValue(hash,out var ticket)||ticket.ExpiresAt<=now){_tickets.Remove(hash);Send(peer,Op.AuthResult,new AuthResult{Error="invalid_session",RequestId=request.RequestId});return;}
+        if(!_tickets.TryGetValue(hash,out var ticket)||ticket.ExpiresAt<=now){_tickets.Remove(hash);Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="invalid_session",RequestId=request.RequestId});return;}
         RemovePlayer(peer);peer.Replies.Clear();peer.Account=ticket.Account;peer.TokenHash=hash;
-        Send(peer,Op.AuthResult,new AuthResult{Success=true,Username=ticket.Account,Token=request.Token,Characters=Characters(ticket.Account),ArchivedCharacters=Characters(ticket.Account,true),RequestId=request.RequestId});
+        Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Success=true,Username=ticket.Account,Token=request.Token,Characters=Characters(ticket.Account),ArchivedCharacters=Characters(ticket.Account,true),RequestId=request.RequestId});
     }
     private static string HashToken(string token)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
     private void Logout(Peer peer,string requestId)
@@ -44,6 +44,7 @@ public sealed partial class GameServer
     private void SendCharacters(Peer peer,string requestId)=>Send(peer,Op.CharacterListResult,new CharacterListResult{Characters=Characters(peer.Account!),ArchivedCharacters=Characters(peer.Account!,true),RequestId=requestId});
     private void CreateCharacter(Peer peer,CharacterCreateRequest request)
     {
+        if(_options.UnityRuntime){CreateUnityCharacter(peer,request);return;}
         using var zoneScope=EnterZone(HomeZone);
         string name=(request.Name??"").Trim();
         if(name.Length is <2 or >20||name.Any(char.IsControl)||request.Archetype is not ("sword" or "blade" or "spirit")||request.Gender is not ("male" or "female"))
@@ -73,7 +74,7 @@ public sealed partial class GameServer
         record.MapId=ZoneRules.MapId;
         if(_players.TryGetValue(record.Id,out var previous)&&_peers.TryGetValue(previous.PeerId,out var previousPeer))
         {OnSocialDisconnect(previousPeer);previousPeer.CharacterId=null;Reply(previousPeer,Op.CharacterSelect,false,"session_replaced","");_players.Remove(record.Id);}
-        record.Position=SafeSpawn(record.Position);record.Hp=Math.Clamp(record.Hp,0,MaxHp(record));record.Mp=Math.Clamp(record.Mp,0,MaxMp(record));
+        record.Position=_options.UnityRuntime?ValidateUnityPosition(record.Position):SafeSpawn(record.Position);record.Hp=Math.Clamp(record.Hp,0,MaxHp(record));record.Mp=Math.Clamp(record.Mp,0,MaxMp(record));
         if(record.Hp<=0)record.Mounted=false;
         peer.CharacterId=record.Id;_players[record.Id]=new(){Record=record,Destination=record.Position,PeerId=peer.Id};
         Reply(peer,Op.CharacterSelect,true,"",request.RequestId);SendSnapshot(peer);SavePersistentState();
@@ -190,6 +191,7 @@ public sealed partial class GameServer
     }
     private void Interact(Peer peer,RuntimePlayer player,InteractRequest request)
     {
+        if(_options.UnityRuntime){InteractUnityNpc(peer,player,request);return;}
         if(request.NpcId is not (900000 or 900001 or 900002)){Reply(peer,Op.Interact,false,"npc_missing",request.RequestId);return;}
         if(!NearNpc(player.Record,request.NpcId)){Reply(peer,Op.Interact,false,"out_of_range",request.RequestId);return;}
         if(request.NpcId is 900001 or 900002)
@@ -209,9 +211,9 @@ public sealed partial class GameServer
         foreach(var p in _peers.Values.Where(p=>p.CharacterId!=null&&PeerZone(p).Id==_contextZone.Id))Send(p,Op.ChatBroadcast,line);
         Reply(peer,Op.ChatSend,true,"",request.RequestId);
     }
-    private int MaxHp(CharacterRecord c)=>Math.Max(1,Rules.PlayerMaxHp+(c.Archetype=="blade"?20:c.Archetype=="spirit"?-20:0)+(c.Level-1)*10+c.Inventory.Where(i=>i.Equipped).Sum(i=>i.MaxHpBonus));
-    private int MaxMp(CharacterRecord c)=>Math.Max(1,Rules.PlayerMaxMp+(c.Archetype=="blade"?-10:c.Archetype=="spirit"?30:0)+(c.Level-1)*5);
-    private int Attack(CharacterRecord c)=>Math.Max(1,Rules.PlayerAttack+(c.Archetype=="blade"?3:c.Archetype=="spirit"?-3:0)+(c.Level-1)*2+c.Inventory.Where(i=>i.Equipped).Sum(i=>i.AttackBonus));
+    private int MaxHp(CharacterRecord c)=>_options.UnityRuntime?1:Math.Max(1,Rules.PlayerMaxHp+(c.Archetype=="blade"?20:c.Archetype=="spirit"?-20:0)+(c.Level-1)*10+c.Inventory.Where(i=>i.Equipped).Sum(i=>i.MaxHpBonus));
+    private int MaxMp(CharacterRecord c)=>_options.UnityRuntime?0:Math.Max(1,Rules.PlayerMaxMp+(c.Archetype=="blade"?-10:c.Archetype=="spirit"?30:0)+(c.Level-1)*5);
+    private int Attack(CharacterRecord c)=>_options.UnityRuntime?0:Math.Max(1,Rules.PlayerAttack+(c.Archetype=="blade"?3:c.Archetype=="spirit"?-3:0)+(c.Level-1)*2+c.Inventory.Where(i=>i.Equipped).Sum(i=>i.AttackBonus));
     private float MoveSpeed(CharacterRecord c)=>Rules.MoveSpeed*(c.Mounted?Rules.MountSpeedMultiplier:1);
     private QuestState QuestInfo(CharacterRecord c)=>new(){Accepted=c.QuestAccepted,Progress=c.QuestProgress,Required=Rules.QuestKills,Claimed=c.QuestClaimed,RewardGold=Rules.QuestRewardGold};
 }

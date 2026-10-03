@@ -30,7 +30,7 @@ public readonly record struct Vec3(float X=0,float Y=0,float Z=0)
 }
 public sealed record AuthRequest : Versioned { public string Username {get;init;}=""; public string Password {get;init;}=""; }
 public sealed record ResumeRequest : Versioned { public string Token {get;init;}=""; }
-public sealed record AuthResult : Versioned { public bool Success {get;init;} public string Error {get;init;}=""; public string Token {get;init;}=""; public string Username {get;init;}=""; public List<CharacterSummary> Characters {get;init;}=[];public List<CharacterSummary> ArchivedCharacters {get;init;}=[]; }
+public sealed record AuthResult : Versioned { public string RuntimeMode {get;init;}="demo-fixture"; public bool Success {get;init;} public string Error {get;init;}=""; public string Token {get;init;}=""; public string Username {get;init;}=""; public List<CharacterSummary> Characters {get;init;}=[];public List<CharacterSummary> ArchivedCharacters {get;init;}=[]; }
 public sealed record ActionResult : Versioned { public ushort RequestOpcode {get;init;} public bool Success {get;init;} public string Error {get;init;}=""; public string Message {get;init;}=""; }
 public sealed record CharacterCreateRequest : Versioned { public string Name {get;init;}=""; public uint AppearanceId {get;init;}=1011; public string Archetype {get;init;}="sword"; public string Gender {get;init;}="male"; }
 public sealed record CharacterSelectRequest : Versioned { public uint CharacterId {get;init;} }
@@ -54,15 +54,34 @@ public sealed record PickupRequest : Versioned { public uint LootId {get;init;} 
 public sealed record QuestRequest : Versioned { public string QuestId {get;init;}="training"; public string Action {get;init;}="accept"; }
 public sealed record InteractRequest : Versioned { public uint NpcId {get;init;}=900000; }
 public sealed record NpcDialogue : Versioned { public uint NpcId {get;init;} public string Title {get;init;}=""; public string Text {get;init;}=""; public QuestState Quest {get;init;}=new(); }
-public sealed record NpcState { public uint Id {get;init;}=900000; public string Name {get;init;}="试炼师"; public Vec3 Position {get;init;} public string Role {get;init;}="quest"; }
+public sealed record NativeModelState
+{
+    public uint ModelId {get;init;} public string ResourceName {get;init;}=""; public string ModelPath {get;init;}=""; public string DefaultAnimation {get;init;}="";
+}
+public sealed record NativeNpcFunction
+{
+    public uint Id {get;init;} public uint Type {get;init;} public uint Param1 {get;init;} public uint Param2 {get;init;} public List<uint> Params1 {get;init;}=[]; public List<uint> Params2 {get;init;}=[];
+    public bool Supported {get;init;}
+}
+public sealed record NpcState
+{
+    public uint Id {get;init;}=900000; public string Name {get;init;}="试炼师"; public Vec3 Position {get;init;} public string Role {get;init;}="quest";
+    public uint SourceSpawnId {get;init;} public uint SourceEntryId {get;init;} public uint SourceMapId {get;init;} public uint MapId {get;init;} public string SourceKey {get;init;}="";
+    public float HeadingDegrees {get;init;} public uint ModelId {get;init;} public string ModelResource {get;init;}=""; public string ModelPath {get;init;}=""; public string DefaultAnimation {get;init;}=""; public float ModelScale {get;init;}=1;
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public NativeModelState? LeftProp {get;init;}
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] public NativeModelState? RightProp {get;init;}
+    public bool HideName {get;init;} public bool Interactive {get;init;}=true; public float InteractionRadius {get;init;}=6; public List<NativeNpcFunction> Functions {get;init;}=[];
+}
 public sealed record SkillState { public string Id {get;init;}=""; public string Name {get;init;}=""; public int MpCost {get;init;} public float Range {get;init;} public long ReadyAtUnixMs {get;init;} public int Rank {get;init;}=1; public int UpgradeGoldCost {get;init;} public int RequiredLevelForNextRank {get;init;} public bool CanUpgrade {get;init;} }
 public sealed record SkillRule { public string Id {get;init;}="strike"; public string Name {get;init;}="普通攻击"; public int MpCost {get;init;} public float Range {get;init;}=4; public int CooldownMs {get;init;}=700; public float DamageMultiplier {get;init;}=1; public int HealAmount {get;init;} }
 public sealed record ChatRequest : Versioned { public string Text {get;init;}=""; }
 public sealed record ChatLine : Versioned { public long Sequence {get;init;} public long UnixMilliseconds {get;init;} public uint CharacterId {get;init;} public string Name {get;init;}=""; public string Text {get;init;}=""; }
-public sealed record InventoryItem { public uint InstanceId {get;init;} public string DefinitionId {get;init;}=""; public string Name {get;init;}=""; public int Quantity {get;init;}=1; public bool Equipped {get;init;} public string Kind {get;init;}=""; public int AttackBonus {get;init;} public int HealHp {get;init;} public string Slot {get;init;}=""; public int RequiredLevel {get;init;}=1; public int DefenseBonus {get;init;} public int MaxHpBonus {get;init;} public int UpgradeLevel {get;init;} public int SellPrice {get;init;} public string ModelPath {get;init;}=""; }
+public sealed record InventoryItem { public uint NativeItemId {get;init;} public uint IconId {get;init;} public string IconSprite {get;init;}=""; public string IconAtlas {get;init;}=""; public string Description {get;init;}=""; public uint ModelId {get;init;} public uint HandType {get;init;} public uint AttachType {get;init;}  public uint InstanceId {get;init;} public string DefinitionId {get;init;}=""; public string Name {get;init;}=""; public int Quantity {get;init;}=1; public bool Equipped {get;init;} public string Kind {get;init;}=""; public int AttackBonus {get;init;} public int HealHp {get;init;} public string Slot {get;init;}=""; public int RequiredLevel {get;init;}=1; public int DefenseBonus {get;init;} public int MaxHpBonus {get;init;} public int UpgradeLevel {get;init;} public int SellPrice {get;init;} public string ModelPath {get;init;}=""; }
 public sealed record QuestState { public string Id {get;init;}="training"; public string Name {get;init;}="山野试炼"; public bool Accepted {get;init;} public int Progress {get;init;} public int Required {get;init;}=3; public bool Claimed {get;init;} public int RewardGold {get;init;}=50; public string Description {get;init;}=""; public uint MapId {get;init;} public int RequiredLevel {get;init;}=1; public int RewardExperience {get;init;} }
 public sealed record PlayerState
 {
+    public uint NativeRoleId {get;init;} public uint CareerId {get;init;} public uint BodyType {get;init;} public List<NativeModelState> BodyModels {get;init;}=[];
+    public long NativeExperience {get;init;} public string ProgressionStatus {get;init;}="demo-fixture"; public string CombatStatus {get;init;}="demo-fixture";
     public uint Id {get;init;} public string Name {get;init;}=""; public uint AppearanceId {get;init;}=1011; public uint MapId {get;init;}=10001;
     public string Archetype {get;init;}="sword"; public string Gender {get;init;}="male"; public List<SkillState> Skills {get;init;}=[];
     public Vec3 Position {get;init;} public Vec3 Destination {get;init;} public bool Moving {get;init;} public float MoveSpeed {get;init;}
@@ -79,6 +98,7 @@ public sealed record ItemStack { public string DefinitionId {get;init;}=""; publ
 public sealed record LootState { public uint Id {get;init;} public Vec3 Position {get;init;} public string Name {get;init;}=""; public int Gold {get;init;} public long ExpiresAtUnixMs {get;init;} public List<ItemStack> Items {get;init;}=[]; }
 public sealed record WorldSnapshot : Versioned
 {
+    public string RuntimeMode {get;init;}="demo-fixture";
     public long Tick {get;init;} public long ServerUnixMs {get;init;} public uint MapId {get;init;} public uint SelfId {get;init;}
     public List<PlayerState> Players {get;init;}=[]; public List<MonsterState> Monsters {get;init;}=[]; public List<LootState> Loot {get;init;}=[];
     public List<NpcState> Npcs {get;init;}=[];
