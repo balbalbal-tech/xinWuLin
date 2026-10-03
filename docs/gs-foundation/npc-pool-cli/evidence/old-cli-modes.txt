@@ -1,0 +1,285 @@
+Historical baseline differs; exact old-output comparison explicitly skipped.
+PASS optional and same held layout with raw provenance
+PASS raw NPC/object header boundaries and explicit cancellation
+PASS selected loose/decode rejection and unsupported cleanup
+PASS all explicit gates and one-session budgets
+PASS actual original package profile and byte-edited package provenance
+GS_OWNED_MEMBER_INSPECTION PASS scenarios=5 assertions=81
+GS_OWNED_MEMBER_INSPECTION_CLI PASS checks=65
+GS_OWNED_MEMBER_ORACLE PASS checks=2236
+Exact historical CLI comparison SKIPPED: historical baseline unavailable
+GS_LAYOUT_HELD_ORACLE PASS checks=3
+PASS optional actual layout and bounded held-state summary
+PASS assignment descriptor and independent map gates
+PASS budget admission and exact bounds
+PASS explicit observation guards ownership and partial state
+PASS descriptor edits alter held state
+PASS actual original Map100 bytes and original wor edit
+GS_LAYOUT_INSPECTION PASS scenarios=6 assertions=52
+GS_LAYOUT_INSPECTION_CLI PASS checks=47
+PASS optional and actual metadata descriptor
+PASS assignment and metadata gates
+PASS outside unobserved short and unsafe have independent fields
+PASS bad selected source never falls back or destroys accepted metadata
+PASS source mutation changes results not cache identity
+PASS bounded immutable point inputs
+PASS actual Map100 points and source profile
+GS_POINT_INSPECTION PASS scenarios=7 assertions=46
+GS_POINT_INSPECTION_CLI PASS checks=25
+PASS optional and isolated selector order
+PASS manifest raw rules and state shared with init
+PASS plain empty and unsupported paths
+PASS unknown and rejected selector preserve source provenance
+PASS bounds and atomic row projection
+PASS selected package failures do not fall back
+PASS global loose-path collision and shared single binding
+PASS actual two source profiles
+GS_SCRIPT_INSPECTION PASS scenarios=8 assertions=48
+GS_SCRIPT_INSPECTION_CLI PASS checks=31
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Recovered.GsPak -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/pak/bin/module/Debug/net8.0/Recovered.GsPak.dll
+  Recovered.GsConfiguration -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/config/bin/module/Debug/net8.0/Recovered.GsConfiguration.dll
+  Recovered.GsFiles -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/files/bin/module/Debug/net8.0/Recovered.GsFiles.dll
+  GsFoundation.Lifecycle -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/lifecycle/bin/module/Debug/net8.0/GsFoundation.Lifecycle.dll
+  Recovered.GsMaps -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/maps/bin/module/Debug/net8.0/Recovered.GsMaps.dll
+  Recovered.GsConfigurationSelector -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/config-selector/bin/module/Debug/net8.0/Recovered.GsConfigurationSelector.dll
+  Recovered.GsNpcs -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/npcs/bin/module/Debug/net8.0/Recovered.GsNpcs.dll
+  Recovered.GsScriptStartup -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/script-startup/bin/module/Debug/net8.0/Recovered.GsScriptStartup.dll
+  Recovered.GsRegionGrid -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-grid/bin/module/Debug/net8.0/Recovered.GsRegionGrid.dll
+  Recovered.GsWorldMap -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/world-map/bin/module/Debug/net8.0/Recovered.GsWorldMap.dll
+  GsFoundation.IntrusiveLists -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/intrusive-lists/bin/module/Debug/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.RegionConstruction -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-construction/bin/module/Debug/net8.0/GsFoundation.RegionConstruction.dll
+  GsFoundation.PathContext -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/path-context/bin/module/Debug/net8.0/GsFoundation.PathContext.dll
+  GsFoundation.RegionArrayLayout -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-array-layout/bin/module/Debug/net8.0/GsFoundation.RegionArrayLayout.dll
+  GsFoundation.RegionMemberLoading -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-member-loading/bin/module/Debug/net8.0/GsFoundation.RegionMemberLoading.dll
+  GsFoundation.PackFileRelease -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/packfile-release/bin/module/Debug/net8.0/GsFoundation.PackFileRelease.dll
+  GsFoundation.OwnedRegionMember -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/owned-region-member/bin/module/Debug/net8.0/GsFoundation.OwnedRegionMember.dll
+  Recovered.GsBootstrap -> <repo>/runtime/gs-foundation/bootstrap/bin/module/Debug/net8.0/Recovered.GsBootstrap.dll
+  GsConfig.OwnedMemberInspection.Tests -> <repo>/runtime/gs-config/owned-member-inspection/bin/tests/Debug/net8.0/GsConfig.OwnedMemberInspection.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:27.42
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Recovered.GsPak -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/pak/bin/module/Debug/net8.0/Recovered.GsPak.dll
+  Recovered.GsConfiguration -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/config/bin/module/Debug/net8.0/Recovered.GsConfiguration.dll
+  Recovered.GsFiles -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/files/bin/module/Debug/net8.0/Recovered.GsFiles.dll
+  GsFoundation.Lifecycle -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/lifecycle/bin/module/Debug/net8.0/GsFoundation.Lifecycle.dll
+  Recovered.GsMaps -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/maps/bin/module/Debug/net8.0/Recovered.GsMaps.dll
+  Recovered.GsConfigurationSelector -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/config-selector/bin/module/Debug/net8.0/Recovered.GsConfigurationSelector.dll
+  Recovered.GsNpcs -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/npcs/bin/module/Debug/net8.0/Recovered.GsNpcs.dll
+  Recovered.GsScriptStartup -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/script-startup/bin/module/Debug/net8.0/Recovered.GsScriptStartup.dll
+  Recovered.GsRegionGrid -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-grid/bin/module/Debug/net8.0/Recovered.GsRegionGrid.dll
+  Recovered.GsWorldMap -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/world-map/bin/module/Debug/net8.0/Recovered.GsWorldMap.dll
+  GsFoundation.IntrusiveLists -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/intrusive-lists/bin/module/Debug/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.RegionConstruction -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-construction/bin/module/Debug/net8.0/GsFoundation.RegionConstruction.dll
+  GsFoundation.PathContext -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/path-context/bin/module/Debug/net8.0/GsFoundation.PathContext.dll
+  GsFoundation.RegionArrayLayout -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-array-layout/bin/module/Debug/net8.0/GsFoundation.RegionArrayLayout.dll
+  GsFoundation.RegionMemberLoading -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-member-loading/bin/module/Debug/net8.0/GsFoundation.RegionMemberLoading.dll
+  GsFoundation.PackFileRelease -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/packfile-release/bin/module/Debug/net8.0/GsFoundation.PackFileRelease.dll
+  GsFoundation.OwnedRegionMember -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/owned-region-member/bin/module/Debug/net8.0/GsFoundation.OwnedRegionMember.dll
+  Recovered.GsBootstrap -> <repo>/runtime/gs-foundation/bootstrap/bin/module/Debug/net8.0/Recovered.GsBootstrap.dll
+  GsConfigInspect -> <repo>/runtime/gs-foundation/bootstrap/bin/cli/Debug/net8.0/GsConfigInspect.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.25
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Recovered.GsPak -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/pak/bin/module/Debug/net8.0/Recovered.GsPak.dll
+  Recovered.GsConfiguration -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/config/bin/module/Debug/net8.0/Recovered.GsConfiguration.dll
+  Recovered.GsFiles -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/files/bin/module/Debug/net8.0/Recovered.GsFiles.dll
+  GsFoundation.Lifecycle -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/lifecycle/bin/module/Debug/net8.0/GsFoundation.Lifecycle.dll
+  Recovered.GsMaps -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/maps/bin/module/Debug/net8.0/Recovered.GsMaps.dll
+  Recovered.GsConfigurationSelector -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/config-selector/bin/module/Debug/net8.0/Recovered.GsConfigurationSelector.dll
+  Recovered.GsNpcs -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/npcs/bin/module/Debug/net8.0/Recovered.GsNpcs.dll
+  Recovered.GsScriptStartup -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/script-startup/bin/module/Debug/net8.0/Recovered.GsScriptStartup.dll
+  Recovered.GsRegionGrid -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-grid/bin/module/Debug/net8.0/Recovered.GsRegionGrid.dll
+  Recovered.GsWorldMap -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/world-map/bin/module/Debug/net8.0/Recovered.GsWorldMap.dll
+  GsFoundation.IntrusiveLists -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/intrusive-lists/bin/module/Debug/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.RegionConstruction -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-construction/bin/module/Debug/net8.0/GsFoundation.RegionConstruction.dll
+  GsFoundation.PathContext -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/path-context/bin/module/Debug/net8.0/GsFoundation.PathContext.dll
+  GsFoundation.RegionArrayLayout -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-array-layout/bin/module/Debug/net8.0/GsFoundation.RegionArrayLayout.dll
+  GsFoundation.RegionMemberLoading -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-member-loading/bin/module/Debug/net8.0/GsFoundation.RegionMemberLoading.dll
+  GsFoundation.PackFileRelease -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/packfile-release/bin/module/Debug/net8.0/GsFoundation.PackFileRelease.dll
+  GsFoundation.OwnedRegionMember -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/owned-region-member/bin/module/Debug/net8.0/GsFoundation.OwnedRegionMember.dll
+  Recovered.GsBootstrap -> <repo>/runtime/gs-foundation/bootstrap/bin/module/Debug/net8.0/Recovered.GsBootstrap.dll
+  BootstrapRegression -> <repo>/runtime/gs-config/owned-member-inspection/regression-Bootstrap/bin/Debug/net8.0/BootstrapRegression.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.82
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Recovered.GsPak -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/pak/bin/module/Debug/net8.0/Recovered.GsPak.dll
+  Recovered.GsConfiguration -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/config/bin/module/Debug/net8.0/Recovered.GsConfiguration.dll
+  Recovered.GsFiles -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/files/bin/module/Debug/net8.0/Recovered.GsFiles.dll
+  GsFoundation.Lifecycle -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/lifecycle/bin/module/Debug/net8.0/GsFoundation.Lifecycle.dll
+  Recovered.GsMaps -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/maps/bin/module/Debug/net8.0/Recovered.GsMaps.dll
+  Recovered.GsConfigurationSelector -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/config-selector/bin/module/Debug/net8.0/Recovered.GsConfigurationSelector.dll
+  Recovered.GsNpcs -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/npcs/bin/module/Debug/net8.0/Recovered.GsNpcs.dll
+  Recovered.GsScriptStartup -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/script-startup/bin/module/Debug/net8.0/Recovered.GsScriptStartup.dll
+  Recovered.GsRegionGrid -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-grid/bin/module/Debug/net8.0/Recovered.GsRegionGrid.dll
+  Recovered.GsWorldMap -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/world-map/bin/module/Debug/net8.0/Recovered.GsWorldMap.dll
+  GsFoundation.IntrusiveLists -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/intrusive-lists/bin/module/Debug/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.RegionConstruction -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-construction/bin/module/Debug/net8.0/GsFoundation.RegionConstruction.dll
+  GsFoundation.PathContext -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/path-context/bin/module/Debug/net8.0/GsFoundation.PathContext.dll
+  GsFoundation.RegionArrayLayout -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-array-layout/bin/module/Debug/net8.0/GsFoundation.RegionArrayLayout.dll
+  GsFoundation.RegionMemberLoading -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-member-loading/bin/module/Debug/net8.0/GsFoundation.RegionMemberLoading.dll
+  GsFoundation.PackFileRelease -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/packfile-release/bin/module/Debug/net8.0/GsFoundation.PackFileRelease.dll
+  GsFoundation.OwnedRegionMember -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/owned-region-member/bin/module/Debug/net8.0/GsFoundation.OwnedRegionMember.dll
+  Recovered.GsBootstrap -> <repo>/runtime/gs-foundation/bootstrap/bin/module/Debug/net8.0/Recovered.GsBootstrap.dll
+  MapRegression -> <repo>/runtime/gs-config/owned-member-inspection/regression-Map/bin/Debug/net8.0/MapRegression.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.89
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Recovered.GsPak -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/pak/bin/module/Debug/net8.0/Recovered.GsPak.dll
+  Recovered.GsConfiguration -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/config/bin/module/Debug/net8.0/Recovered.GsConfiguration.dll
+  Recovered.GsFiles -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/files/bin/module/Debug/net8.0/Recovered.GsFiles.dll
+  GsFoundation.Lifecycle -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/lifecycle/bin/module/Debug/net8.0/GsFoundation.Lifecycle.dll
+  Recovered.GsMaps -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/maps/bin/module/Debug/net8.0/Recovered.GsMaps.dll
+  Recovered.GsConfigurationSelector -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/config-selector/bin/module/Debug/net8.0/Recovered.GsConfigurationSelector.dll
+  Recovered.GsNpcs -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/npcs/bin/module/Debug/net8.0/Recovered.GsNpcs.dll
+  Recovered.GsScriptStartup -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/script-startup/bin/module/Debug/net8.0/Recovered.GsScriptStartup.dll
+  Recovered.GsRegionGrid -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-grid/bin/module/Debug/net8.0/Recovered.GsRegionGrid.dll
+  Recovered.GsWorldMap -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/world-map/bin/module/Debug/net8.0/Recovered.GsWorldMap.dll
+  GsFoundation.IntrusiveLists -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/intrusive-lists/bin/module/Debug/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.RegionConstruction -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-construction/bin/module/Debug/net8.0/GsFoundation.RegionConstruction.dll
+  GsFoundation.PathContext -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/path-context/bin/module/Debug/net8.0/GsFoundation.PathContext.dll
+  GsFoundation.RegionArrayLayout -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-array-layout/bin/module/Debug/net8.0/GsFoundation.RegionArrayLayout.dll
+  GsFoundation.RegionMemberLoading -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-member-loading/bin/module/Debug/net8.0/GsFoundation.RegionMemberLoading.dll
+  GsFoundation.PackFileRelease -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/packfile-release/bin/module/Debug/net8.0/GsFoundation.PackFileRelease.dll
+  GsFoundation.OwnedRegionMember -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/owned-region-member/bin/module/Debug/net8.0/GsFoundation.OwnedRegionMember.dll
+  Recovered.GsBootstrap -> <repo>/runtime/gs-foundation/bootstrap/bin/module/Debug/net8.0/Recovered.GsBootstrap.dll
+  NpcRegression -> <repo>/runtime/gs-config/owned-member-inspection/regression-Npc/bin/Debug/net8.0/NpcRegression.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.70
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Recovered.GsPak -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/pak/bin/module/Debug/net8.0/Recovered.GsPak.dll
+  Recovered.GsConfiguration -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/config/bin/module/Debug/net8.0/Recovered.GsConfiguration.dll
+  Recovered.GsFiles -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/files/bin/module/Debug/net8.0/Recovered.GsFiles.dll
+  GsFoundation.Lifecycle -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/lifecycle/bin/module/Debug/net8.0/GsFoundation.Lifecycle.dll
+  Recovered.GsMaps -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/maps/bin/module/Debug/net8.0/Recovered.GsMaps.dll
+  Recovered.GsConfigurationSelector -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/config-selector/bin/module/Debug/net8.0/Recovered.GsConfigurationSelector.dll
+  Recovered.GsNpcs -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/npcs/bin/module/Debug/net8.0/Recovered.GsNpcs.dll
+  Recovered.GsScriptStartup -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/script-startup/bin/module/Debug/net8.0/Recovered.GsScriptStartup.dll
+  Recovered.GsRegionGrid -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-grid/bin/module/Debug/net8.0/Recovered.GsRegionGrid.dll
+  Recovered.GsWorldMap -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/world-map/bin/module/Debug/net8.0/Recovered.GsWorldMap.dll
+  GsFoundation.IntrusiveLists -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/intrusive-lists/bin/module/Debug/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.RegionConstruction -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-construction/bin/module/Debug/net8.0/GsFoundation.RegionConstruction.dll
+  GsFoundation.PathContext -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/path-context/bin/module/Debug/net8.0/GsFoundation.PathContext.dll
+  GsFoundation.RegionArrayLayout -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-array-layout/bin/module/Debug/net8.0/GsFoundation.RegionArrayLayout.dll
+  GsFoundation.RegionMemberLoading -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-member-loading/bin/module/Debug/net8.0/GsFoundation.RegionMemberLoading.dll
+  GsFoundation.PackFileRelease -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/packfile-release/bin/module/Debug/net8.0/GsFoundation.PackFileRelease.dll
+  GsFoundation.OwnedRegionMember -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/owned-region-member/bin/module/Debug/net8.0/GsFoundation.OwnedRegionMember.dll
+  Recovered.GsBootstrap -> <repo>/runtime/gs-foundation/bootstrap/bin/module/Debug/net8.0/Recovered.GsBootstrap.dll
+  ScriptRegression -> <repo>/runtime/gs-config/owned-member-inspection/regression-Script/bin/Debug/net8.0/ScriptRegression.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.81
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Recovered.GsPak -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/pak/bin/module/Debug/net8.0/Recovered.GsPak.dll
+  Recovered.GsConfiguration -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/config/bin/module/Debug/net8.0/Recovered.GsConfiguration.dll
+  Recovered.GsFiles -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/files/bin/module/Debug/net8.0/Recovered.GsFiles.dll
+  GsFoundation.Lifecycle -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/lifecycle/bin/module/Debug/net8.0/GsFoundation.Lifecycle.dll
+  Recovered.GsMaps -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/maps/bin/module/Debug/net8.0/Recovered.GsMaps.dll
+  Recovered.GsConfigurationSelector -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/config-selector/bin/module/Debug/net8.0/Recovered.GsConfigurationSelector.dll
+  Recovered.GsNpcs -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/npcs/bin/module/Debug/net8.0/Recovered.GsNpcs.dll
+  Recovered.GsScriptStartup -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/script-startup/bin/module/Debug/net8.0/Recovered.GsScriptStartup.dll
+  Recovered.GsRegionGrid -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-grid/bin/module/Debug/net8.0/Recovered.GsRegionGrid.dll
+  Recovered.GsWorldMap -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/world-map/bin/module/Debug/net8.0/Recovered.GsWorldMap.dll
+  GsFoundation.IntrusiveLists -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/intrusive-lists/bin/module/Debug/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.RegionConstruction -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-construction/bin/module/Debug/net8.0/GsFoundation.RegionConstruction.dll
+  GsFoundation.PathContext -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/path-context/bin/module/Debug/net8.0/GsFoundation.PathContext.dll
+  GsFoundation.RegionArrayLayout -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-array-layout/bin/module/Debug/net8.0/GsFoundation.RegionArrayLayout.dll
+  GsFoundation.RegionMemberLoading -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-member-loading/bin/module/Debug/net8.0/GsFoundation.RegionMemberLoading.dll
+  GsFoundation.PackFileRelease -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/packfile-release/bin/module/Debug/net8.0/GsFoundation.PackFileRelease.dll
+  GsFoundation.OwnedRegionMember -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/owned-region-member/bin/module/Debug/net8.0/GsFoundation.OwnedRegionMember.dll
+  Recovered.GsBootstrap -> <repo>/runtime/gs-foundation/bootstrap/bin/module/Debug/net8.0/Recovered.GsBootstrap.dll
+  PointRegression -> <repo>/runtime/gs-config/owned-member-inspection/regression-Point/bin/Debug/net8.0/PointRegression.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.95
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Recovered.GsPak -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/pak/bin/module/Debug/net8.0/Recovered.GsPak.dll
+  Recovered.GsConfiguration -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/config/bin/module/Debug/net8.0/Recovered.GsConfiguration.dll
+  Recovered.GsFiles -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/files/bin/module/Debug/net8.0/Recovered.GsFiles.dll
+  GsFoundation.Lifecycle -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/lifecycle/bin/module/Debug/net8.0/GsFoundation.Lifecycle.dll
+  Recovered.GsMaps -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/maps/bin/module/Debug/net8.0/Recovered.GsMaps.dll
+  Recovered.GsConfigurationSelector -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/config-selector/bin/module/Debug/net8.0/Recovered.GsConfigurationSelector.dll
+  Recovered.GsNpcs -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/npcs/bin/module/Debug/net8.0/Recovered.GsNpcs.dll
+  Recovered.GsScriptStartup -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/script-startup/bin/module/Debug/net8.0/Recovered.GsScriptStartup.dll
+  Recovered.GsRegionGrid -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-grid/bin/module/Debug/net8.0/Recovered.GsRegionGrid.dll
+  Recovered.GsWorldMap -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/world-map/bin/module/Debug/net8.0/Recovered.GsWorldMap.dll
+  GsFoundation.IntrusiveLists -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/intrusive-lists/bin/module/Debug/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.RegionConstruction -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-construction/bin/module/Debug/net8.0/GsFoundation.RegionConstruction.dll
+  GsFoundation.PathContext -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/path-context/bin/module/Debug/net8.0/GsFoundation.PathContext.dll
+  GsFoundation.RegionArrayLayout -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-array-layout/bin/module/Debug/net8.0/GsFoundation.RegionArrayLayout.dll
+  GsFoundation.RegionMemberLoading -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/region-member-loading/bin/module/Debug/net8.0/GsFoundation.RegionMemberLoading.dll
+  GsFoundation.PackFileRelease -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/packfile-release/bin/module/Debug/net8.0/GsFoundation.PackFileRelease.dll
+  GsFoundation.OwnedRegionMember -> <repo>/runtime/gs-config/owned-member-inspection/dependencies/runtime/gs-foundation/owned-region-member/bin/module/Debug/net8.0/GsFoundation.OwnedRegionMember.dll
+  Recovered.GsBootstrap -> <repo>/runtime/gs-foundation/bootstrap/bin/module/Debug/net8.0/Recovered.GsBootstrap.dll
+  LayoutRegression -> <repo>/runtime/gs-config/owned-member-inspection/regression-Layout/bin/Debug/net8.0/LayoutRegression.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.80
+PASS required version success is not ServerReady
+PASS missing required config and version zero
+PASS mount missing/rejected continue and do not alone fail reads
+PASS package enumeration stops at gap/blank and caps at32
+PASS caller labels never determine archive identity
+PASS original getter truncation uses63 data bytes
+PASS parse/decode failure never silently falls back
+PASS source edits change actual value and hash
+PASS bounded virtual paths and immutable catalog
+PASS original explicit package/config inputs
+GS_BOOTSTRAP PASS scenarios=10 checks=54 original_gs_executed=false worlddb_read=false
+GS_BOOTSTRAP_CLI PASS checks=17
+PASS optional map inspection and explicit selection
+PASS present absent and raw records remain distinct
+PASS malformed present and legacy short never become absent
+PASS same FileSource loose and package first-match no fallback
+PASS metadata and virtual-source guards
+PASS bounded candidate and fixed-record reports
+PASS aggregate region byte budget
+PASS actual explicit catalogue Map100 inspection
+GS_MAP_INSPECTION PASS scenarios=8 checks=97
+GS_MAP_INSPECTION_CLI PASS checks=17
+PASS selector gate and paired raw lookup
+PASS unsupported transform exact path and empty table
+PASS unknown missing malformed and hash-mismatched selector
+PASS ambiguous and missing references do not invent winners
+PASS catalog and report resource limits
+PASS budget failure preserves only completed group/record prefix
+PASS two actual source profiles with runtime Map100 records
+GS_NPC_INSPECTION PASS scenarios=7 checks=52; two actual profiles38 records/20 keys
+GS_NPC_INSPECTION_CLI PASS checks=32

@@ -1,0 +1,9 @@
+PASS optional map inspection and explicit selection
+PASS present absent and raw records remain distinct
+PASS malformed present and legacy short never become absent
+PASS same FileSource loose and package first-match no fallback
+PASS metadata and virtual-source guards
+PASS bounded candidate and fixed-record reports
+PASS aggregate region byte budget
+PASS actual explicit catalogue Map100 inspection
+GS_MAP_INSPECTION PASS scenarios=8 checks=97

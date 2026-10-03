@@ -403,6 +403,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [This four-member cohort](player-cohort-5f00/README.md) owns the source-proved null-vector/reset states and reuses the exact KIndexNode/dual-sentinel factories. Independent Release validation passes14,861 assertions, twelve failure boundaries repeated sixteen times, fifteen static rejection cases, eight prior-byte patterns and eight compiled behavioral mutants. A fresh36-file snapshot, both unchanged Character/IntrusiveLists suites and the clean full server pass. The +5f28 destructor remains unproved: its NEW disposal deliberately does not run the separately recovered reset. Current symbolic vptr cleanup is tested on held wrapper state while constructor snapshots remain historical. [Integration evidence](player-cohort-5f00-integration.json) records the distinctions; whole Player and its capacity remain separate.
 
+## Stage 87: executable configuration and actual pool-lifetime probe
+
+[The separate GsNpcPoolInspect CLI](npc-pool-cli/README.md) reads explicitly supplied original settings and the complete 2000 profile, then constructs the actual 199-root first block or explicitly reserves all 1990 usable roots. Independent Debug/Release each pass 38 subprocess cases / 304 assertions and nineteen exception/lifetime checks, including partial-budget refusal and cleanup before broken output. Seven unchanged old inspection modes and their independent oracles pass; 320 dependency/provenance checks, the default-reference tool and clean unchanged server build pass. All actual roots are released before bounded JSON output. This executable probe does not complete server startup, template initialization or world registration. [Integration evidence](npc-pool-cli-integration.json) records the result and remaining boundaries.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

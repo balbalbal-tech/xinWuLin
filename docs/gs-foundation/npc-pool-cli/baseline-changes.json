@@ -1,0 +1,202 @@
+{
+  "baselineCommit": "59719caa0e9584ee439d7db9d340ced2a9628460",
+  "existingFileChanges": [],
+  "unchangedOldCliAndAssertions": [
+    {
+      "path": "tools/GsConfigInspect/GsConfigInspect.csproj",
+      "sha256": "559b47a9aebc9ec4d2dd76545a40fce1e5703560d0bb9343d04887ef99be7bcb"
+    },
+    {
+      "path": "tools/GsConfigInspect/Program.cs",
+      "sha256": "9353b668ba279c0cb7469169d2f419ea67b1406dc0ea8839d73b37667d479569"
+    },
+    {
+      "path": "tests/GsFoundation.Bootstrap/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/GsFoundation.Bootstrap/Program.cs",
+      "sha256": "cd195af4c5e5d08096c335cad06d46fa16c341ac18d1a870fae75e860d65d963"
+    },
+    {
+      "path": "tests/GsFoundation.Bootstrap/Recovered.GsBootstrap.Tests.csproj",
+      "sha256": "7f73f29131a21d149145cc1735a78c5bd5a7869024ba170b8b83af05040fb6ce"
+    },
+    {
+      "path": "tests/GsFoundation.Bootstrap/run-tests.sh",
+      "sha256": "a6605c4bb4e60f038b34dbc42c4217ad1089337449321037d9d2ac6b7044df1d"
+    },
+    {
+      "path": "tests/GsFoundation.Bootstrap/test-cli.py",
+      "sha256": "87a54a8e13a0bec9baa89d8d90f4c6d6e6e087768177c856d9de0a7b8a2ce110"
+    },
+    {
+      "path": "tests/GsFoundation.Bootstrap/verify-elf.py",
+      "sha256": "07845e3f30e00532ccfd375a62177e4ed67e6c84f7145a758ddb1e7ce40fa4a0"
+    },
+    {
+      "path": "tests/GsConfig.MapInspection/GsConfig.MapInspection.Tests.csproj",
+      "sha256": "56542b685a63ea08c5a8c4fa7a521227cf0299cbafa06c8ce5a1e61f5b90a984"
+    },
+    {
+      "path": "tests/GsConfig.MapInspection/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/GsConfig.MapInspection/Program.cs",
+      "sha256": "b3d5f53a1ed2d1c2b59e514473c3beb3403dfd6c090b7cf11ecf5b9dc4a61ab4"
+    },
+    {
+      "path": "tests/GsConfig.MapInspection/run-tests.sh",
+      "sha256": "ae2d2ceace5f6aa2a179d236317f7c4fd1818200851e4a5c8bc00937fbefba02"
+    },
+    {
+      "path": "tests/GsConfig.MapInspection/test-cli.py",
+      "sha256": "27ded43d8df8c63bdd22b679d1f8ce097ff807263b0021af6b8b8d188823978f"
+    },
+    {
+      "path": "tests/GsConfig.NpcInspection/GsConfig.NpcInspection.Tests.csproj",
+      "sha256": "1f16a83685ae96489c514f0dcc149ebe42284fea59624dfb58411580b20396fc"
+    },
+    {
+      "path": "tests/GsConfig.NpcInspection/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/GsConfig.NpcInspection/Program.cs",
+      "sha256": "0eb6101415721e02f0328f83bff027f41066c1807d694826265f8beea283b15c"
+    },
+    {
+      "path": "tests/GsConfig.NpcInspection/run-tests.sh",
+      "sha256": "0e201b1a550029d2c450968f6d2a0c5bbc95587135525323cbfdbacebe1859b4"
+    },
+    {
+      "path": "tests/GsConfig.NpcInspection/test-cli.py",
+      "sha256": "a14ec4c7cf9d64ffa85bea778b8b9e52f10cd17bae65a1b081e19b37d21dc8b1"
+    },
+    {
+      "path": "tests/GsConfig.ScriptInspection/GsConfig.ScriptInspection.Tests.csproj",
+      "sha256": "d01a79cc4dfd995b9d72b2ee657daeb25821f877bb134a1256616350ddd45373"
+    },
+    {
+      "path": "tests/GsConfig.ScriptInspection/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/GsConfig.ScriptInspection/Program.cs",
+      "sha256": "5fe44e8773472894cb7373360472322ff96a0504845015d072d2a6f0d687805e"
+    },
+    {
+      "path": "tests/GsConfig.ScriptInspection/run-tests.sh",
+      "sha256": "16bb7a69be580d38a5c5b2c47869463b231614784c7d899c6e857d58308db922"
+    },
+    {
+      "path": "tests/GsConfig.ScriptInspection/test-cli.py",
+      "sha256": "efab9d009ca537d2a2b67786094f90fd5d55ff7c4ca771f48237fc24d7ed0cb1"
+    },
+    {
+      "path": "tests/GsConfig.PointInspection/GsConfig.PointInspection.Tests.csproj",
+      "sha256": "1b5958b98ba3aac8a1f2365e31ae239418ed4c82f4072d6fa16c69a2143f6668"
+    },
+    {
+      "path": "tests/GsConfig.PointInspection/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/GsConfig.PointInspection/Program.cs",
+      "sha256": "84ff59cc757d45c109b10b599e961b3c906d544476fec3fc44d09cea9b0c6e7f"
+    },
+    {
+      "path": "tests/GsConfig.PointInspection/run-tests.sh",
+      "sha256": "8af52b698d3497f26d7329e926406b6f04b407011513c15ef9568927356ec213"
+    },
+    {
+      "path": "tests/GsConfig.PointInspection/test-cli.py",
+      "sha256": "51df8d556b0851cac7881e1b41094ecee7e78dad38e426e43482893691e22700"
+    },
+    {
+      "path": "tests/GsConfig.LayoutInspection/GsConfig.LayoutInspection.Tests.csproj",
+      "sha256": "28f1cb63af29cbfb81ca45bb979bb92978688ac281c8791cfa898a7e96e6b37b"
+    },
+    {
+      "path": "tests/GsConfig.LayoutInspection/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/GsConfig.LayoutInspection/Program.cs",
+      "sha256": "d23337bb812b11bcd9b7b3ee7d02c74da04b76aeb98d6171cbcf955a2972af9e"
+    },
+    {
+      "path": "tests/GsConfig.LayoutInspection/baseline-cli.sha256.json",
+      "sha256": "b4c4619189078ab1c8e5074562b15acc207efdcfee4898dcfd97c982c673b205"
+    },
+    {
+      "path": "tests/GsConfig.LayoutInspection/prepare-baseline.py",
+      "sha256": "5901301c0c97bc4d06eefab5d362eefdadb053568d9367d3b76d5d004b3d8ad7"
+    },
+    {
+      "path": "tests/GsConfig.LayoutInspection/run-tests.sh",
+      "sha256": "7e6271867a22698b948878c26e2f696110cc03b5e940588bfa36ff12fd6ed5d7"
+    },
+    {
+      "path": "tests/GsConfig.LayoutInspection/test-cli.py",
+      "sha256": "a3877cd4a36ad6d3a6842aba0969402a68f9e0c1eb7d85ff742d3ed5b44c0473"
+    },
+    {
+      "path": "tests/GsConfig.LayoutInspection/verify-default-cli.py",
+      "sha256": "f2ebf70b2f83bf2d025acf4d53e703a66905e890d3791f1cbdecd3fc0b02d42e"
+    },
+    {
+      "path": "tests/GsConfig.LayoutInspection/verify-held-summary.py",
+      "sha256": "2d460be3e2e88a416512f665696ee4be4daa31d8ced7a35c7df1f5d99640bb47"
+    },
+    {
+      "path": "tests/GsConfig.OwnedMemberInspection/GsConfig.OwnedMemberInspection.Tests.csproj",
+      "sha256": "e58a3d84ab55c74181a03505be362cd27910d03f01db57bc4d5c1b99cebc1606"
+    },
+    {
+      "path": "tests/GsConfig.OwnedMemberInspection/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c"
+    },
+    {
+      "path": "tests/GsConfig.OwnedMemberInspection/Program.cs",
+      "sha256": "08dc1d3082dd5adc4d66ecbac1a0d2e8dc83177e07a959c4c1a5b2272f5f7267"
+    },
+    {
+      "path": "tests/GsConfig.OwnedMemberInspection/baseline-cli.sha256.json",
+      "sha256": "49a6b969326a14a5e20e44e2bfaf219556e992533bbe60f4486dadd4a8493b81"
+    },
+    {
+      "path": "tests/GsConfig.OwnedMemberInspection/prepare-baseline.py",
+      "sha256": "49fad983f554f33fd2b306a8a9325bff40c5403904198d44bb78c776b9281fb7"
+    },
+    {
+      "path": "tests/GsConfig.OwnedMemberInspection/run-tests.sh",
+      "sha256": "3abc1e0492cd67d4079f714e944a34367d4c7de64dda5114fd105dcb0bd7a53b"
+    },
+    {
+      "path": "tests/GsConfig.OwnedMemberInspection/test-cli.py",
+      "sha256": "c17f1cfc381b9db4c6d5957ff31aba99233a8ae32c84685c758c7ebdd2cf814a"
+    },
+    {
+      "path": "tests/GsConfig.OwnedMemberInspection/verify-default-cli.py",
+      "sha256": "d8bcbd3ec43612fdc3e7eb39b6e0a5c9a5dd8d7a8ab54d8124b98f463a762c84"
+    },
+    {
+      "path": "tests/GsConfig.OwnedMemberInspection/verify-grids.py",
+      "sha256": "958acf57220af1ab27f6982455e77fc83a87f3f65ae2ca4fd12d87afc184291b"
+    },
+    {
+      "path": "server/config/gs-npc-capacity-2000/settings/game_setting.ini",
+      "sha256": "1eca4abab64e1807227cb9affee0115f5ea140b5075deab78d6cdd3667069fa8"
+    },
+    {
+      "path": "server/config/gs-npc-capacity-2000/profile.json",
+      "sha256": "959f31a6bb9c2c87387590ee9cde5aca3346b0068b9b16dd6d4be1f12b0d4641"
+    },
+    {
+      "path": "docs/gs-foundation/pak/gs_pak.py",
+      "sha256": "56ffb28fcc285402518cc9c696f62b8746bfd1085ee699efd34e21faf2c8eca3"
+    }
+  ]
+}

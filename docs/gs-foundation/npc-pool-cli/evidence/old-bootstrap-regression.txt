@@ -1,0 +1,11 @@
+PASS required version success is not ServerReady
+PASS missing required config and version zero
+PASS mount missing/rejected continue and do not alone fail reads
+PASS package enumeration stops at gap/blank and caps at32
+PASS caller labels never determine archive identity
+PASS original getter truncation uses63 data bytes
+PASS parse/decode failure never silently falls back
+PASS source edits change actual value and hash
+PASS bounded virtual paths and immutable catalog
+PASS original explicit package/config inputs
+GS_BOOTSTRAP PASS scenarios=10 checks=54 original_gs_executed=false worlddb_read=false

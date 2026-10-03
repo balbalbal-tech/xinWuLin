@@ -1,0 +1,53 @@
+{
+  "baselineCommit": "59719caa0e9584ee439d7db9d340ced2a9628460",
+  "allPayloadFilesNew": true,
+  "existingProductionOrTestFilesChanged": false,
+  "configurations": [
+    "Debug",
+    "Release"
+  ],
+  "newCliCasesEach": 38,
+  "newCliAssertionsEach": 304,
+  "newFailureAndLifetimeAssertionsEach": 19,
+  "builds": 11,
+  "warnings": 0,
+  "errors": 0,
+  "defaultProjectGraphEquivalent": true,
+  "deterministicDebugReleaseReportsEqual": true,
+  "legacyCliModes": [
+    "Bootstrap",
+    "Map",
+    "Npc",
+    "Script",
+    "Point",
+    "Layout",
+    "OwnedMember"
+  ],
+  "legacyModesAndOraclesPassed": true,
+  "historicalPreLayoutCliComparisonPerformed": false,
+  "currentOldCliAndAssertionSourcesUnchanged": true,
+  "dependencyFiles": 100,
+  "unchangedOldSourceTestAndInputPins": 49,
+  "verificationChecks": 320,
+  "originalPackageSha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0",
+  "profileSha256": "1eca4abab64e1807227cb9affee0115f5ea140b5075deab78d6cdd3667069fa8",
+  "firstBlockActualRoots": 199,
+  "fullActualRoots": 1990,
+  "fullActualReservations": 1990,
+  "observedFull": true,
+  "actualCleanup": {
+    "ReleasedActualRoots": 1990,
+    "UnlinkedRoots": 1990,
+    "PreviouslyReleasedRoots": 0,
+    "ChildLiveBytesAfter": 0,
+    "OwnershipViolationObserved": false,
+    "ReleaseOrderCount": 1990,
+    "ReleaseOrderSha256": "be3accb4f24820904713fc7d76c567d72f5652cc0890d73f216d5fc14a396dc8",
+    "OriginalNpcDestructorsExecuted": false,
+    "OriginalPoolCleanupExecuted": false
+  },
+  "inputsUnchanged": true,
+  "ServerReady": false,
+  "FullServerReady": false,
+  "ActorActivated": false
+}

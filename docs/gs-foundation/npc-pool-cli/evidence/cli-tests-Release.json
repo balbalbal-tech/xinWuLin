@@ -1,0 +1,313 @@
+{
+  "cases": 38,
+  "assertions": 304,
+  "rows": [
+    {
+      "name": "empty",
+      "exit": 64,
+      "stage": "Arguments",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "missing_profile",
+      "exit": 64,
+      "stage": "Arguments",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "missing_value",
+      "exit": 64,
+      "stage": "Arguments",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "relative_pak",
+      "exit": 64,
+      "stage": "Arguments",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "relative_profile",
+      "exit": 64,
+      "stage": "Arguments",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "both_package_groups",
+      "exit": 64,
+      "stage": "Arguments",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "duplicate_profile",
+      "exit": 64,
+      "stage": "Arguments",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "unknown",
+      "exit": 64,
+      "stage": "Arguments",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "duplicate_full",
+      "exit": 64,
+      "stage": "Arguments",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "wrong_filename",
+      "exit": 64,
+      "stage": "Arguments",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "negative_budget",
+      "exit": 64,
+      "stage": "Arguments",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "oversized_budget",
+      "exit": 64,
+      "stage": "Arguments",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "signed_budget",
+      "exit": 64,
+      "stage": "Arguments",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "bad_before_read",
+      "exit": 64,
+      "stage": "Arguments",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "missing_package",
+      "exit": 66,
+      "stage": "ExplicitHostRead",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "missing_profile",
+      "exit": 66,
+      "stage": "ExplicitHostRead",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "source60000",
+      "exit": 2,
+      "stage": "CompleteProfileRejected",
+      "sourceMaximum": 60000,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "source_default30000",
+      "exit": 2,
+      "stage": "CompleteProfileRejected",
+      "sourceMaximum": 30000,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "two_line2000",
+      "exit": 2,
+      "stage": "CompleteProfileRejected",
+      "sourceMaximum": 2000,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "changed_player",
+      "exit": 2,
+      "stage": "CompleteProfileRejected",
+      "sourceMaximum": 2000,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "invalid_ini",
+      "exit": 2,
+      "stage": "OverrideConfigRejected",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "getter_before",
+      "exit": 2,
+      "stage": "OverrideConfigRejected",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "getter_after",
+      "exit": 2,
+      "stage": "OverrideConfigRejected",
+      "sourceMaximum": 2000,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "bad_magic",
+      "exit": 2,
+      "stage": "PackageMount",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "missing_member",
+      "exit": 2,
+      "stage": "OriginalConfigRejected",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "selected_decode_error",
+      "exit": 2,
+      "stage": "OriginalConfigRejected",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "directory_input",
+      "exit": 64,
+      "stage": "ExplicitHostRead",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "symlink_input",
+      "exit": 64,
+      "stage": "ExplicitHostRead",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "parent_symlink",
+      "exit": 64,
+      "stage": "ExplicitHostRead",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "oversized_profile",
+      "exit": 64,
+      "stage": "ExplicitHostRead",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "oversized_package",
+      "exit": 64,
+      "stage": "ExplicitHostRead",
+      "sourceMaximum": null,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "private_trailing_not_exported",
+      "exit": 2,
+      "stage": "CompleteProfileRejected",
+      "sourceMaximum": 2000,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "first_block_budget_0",
+      "exit": 2,
+      "stage": "PoolInitializationRejected",
+      "sourceMaximum": 2000,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "first_block_budget_198",
+      "exit": 2,
+      "stage": "PoolInitializationRejected",
+      "sourceMaximum": 2000,
+      "released": null,
+      "cleanupVerified": false
+    },
+    {
+      "name": "first_block",
+      "exit": 0,
+      "stage": "ActualOwnershipReleased",
+      "sourceMaximum": 2000,
+      "released": 199,
+      "cleanupVerified": true
+    },
+    {
+      "name": "explicit_directory_ignores_cwd",
+      "exit": 0,
+      "stage": "ActualOwnershipReleased",
+      "sourceMaximum": 2000,
+      "released": 199,
+      "cleanupVerified": true
+    },
+    {
+      "name": "full_lower_budget",
+      "exit": 2,
+      "stage": "CapacityReservationStopped",
+      "sourceMaximum": 2000,
+      "released": 199,
+      "cleanupVerified": true
+    },
+    {
+      "name": "full_capacity",
+      "exit": 0,
+      "stage": "ActualOwnershipReleased",
+      "sourceMaximum": 2000,
+      "released": 1990,
+      "cleanupVerified": true
+    }
+  ],
+  "originalPackageSha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0",
+  "profileSha256": "1eca4abab64e1807227cb9affee0115f5ea140b5075deab78d6cdd3667069fa8",
+  "inputsUnchanged": true
+}

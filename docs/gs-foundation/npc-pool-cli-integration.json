@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "59719caa0e9584ee439d7db9d340ced2a9628460",
+  "payloadManifestSha256": "b291df7da01c2dd8c9e5cb717400f9eb7f26674c8b43c236a61f08c0b1f7f266",
+  "newPayloadFiles": 53,
+  "validation": {
+    "baselineCommit": "59719caa0e9584ee439d7db9d340ced2a9628460",
+    "allPayloadFilesNew": true,
+    "existingProductionOrTestFilesChanged": false,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newCliCasesEach": 38,
+    "newCliAssertionsEach": 304,
+    "newFailureAndLifetimeAssertionsEach": 19,
+    "builds": 11,
+    "warnings": 0,
+    "errors": 0,
+    "defaultProjectGraphEquivalent": true,
+    "deterministicDebugReleaseReportsEqual": true,
+    "legacyCliModes": [
+      "Bootstrap",
+      "Map",
+      "Npc",
+      "Script",
+      "Point",
+      "Layout",
+      "OwnedMember"
+    ],
+    "legacyModesAndOraclesPassed": true,
+    "historicalPreLayoutCliComparisonPerformed": false,
+    "currentOldCliAndAssertionSourcesUnchanged": true,
+    "dependencyFiles": 100,
+    "unchangedOldSourceTestAndInputPins": 49,
+    "verificationChecks": 320,
+    "originalPackageSha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0",
+    "profileSha256": "1eca4abab64e1807227cb9affee0115f5ea140b5075deab78d6cdd3667069fa8",
+    "firstBlockActualRoots": 199,
+    "fullActualRoots": 1990,
+    "fullActualReservations": 1990,
+    "observedFull": true,
+    "actualCleanup": {
+      "ReleasedActualRoots": 1990,
+      "UnlinkedRoots": 1990,
+      "PreviouslyReleasedRoots": 0,
+      "ChildLiveBytesAfter": 0,
+      "OwnershipViolationObserved": false,
+      "ReleaseOrderCount": 1990,
+      "ReleaseOrderSha256": "be3accb4f24820904713fc7d76c567d72f5652cc0890d73f216d5fc14a396dc8",
+      "OriginalNpcDestructorsExecuted": false,
+      "OriginalPoolCleanupExecuted": false
+    },
+    "inputsUnchanged": true,
+    "ServerReady": false,
+    "FullServerReady": false,
+    "ActorActivated": false
+  },
+  "parentIndependentVerification": true,
+  "cleanUnchangedServerCandidate": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "logSha256": {
+    "preparation.txt": "9fc7df3216bcc2395d95df55ef57e82e5dfd3956837eeabc85049ac6b3427743",
+    "old-cli-modes.txt": "b3239f057a0c389b4afdd3c4eef42a22d1fc50334ac7832282d32d8a60842cce",
+    "unit-Release.txt": "3c8d8277e9d67790395ee5ae68cdcd2c4ebe25c0f6a0a51887140e14ec1fa893",
+    "default-preparation.txt": "e2179826671cbffea290af48131debcd524d7ddd639a55273b1eb8b2b9eebab9",
+    "build.txt": "af50c7e2fa6bac1123d15653dadbca3e0e69a32501ba00676503be6a32f0fd2a",
+    "cli-Debug.txt": "d7616dedf98569554811fd326a616dd97e4b041568b0d1f37772c96f11b8edc6",
+    "cli-Release.txt": "d7616dedf98569554811fd326a616dd97e4b041568b0d1f37772c96f11b8edc6",
+    "verification.txt": "b0942eb0bb00862a7552e217c60e5eac5945cd99778abd5dd35bc86407427087",
+    "old-bootstrap-static.txt": "792dbd4551c89b0b1c7c27c07e02a463285b9b6b6bdd0f5e512e113206d27183",
+    "unit-Debug.txt": "3c8d8277e9d67790395ee5ae68cdcd2c4ebe25c0f6a0a51887140e14ec1fa893",
+    "npc-cli-server-build.txt": "40087e299bafd72e5d94535ef17911a5f7da2b0e0c2f6697fbaa59b3af74889f"
+  },
+  "boundaries": [
+    "Standalone actual configuration and pool-lifetime CLI; no server, template, world, AI or authenticated connection readiness.",
+    "All roots are released before serialization; broken output is independently tested after cleanup.",
+    "Ordinary seekable explicit inputs only, sequential guards are not an atomic hostile-filesystem sandbox.",
+    "Original programs and scripts remain unexecuted; no worlddb or derived authority."
+  ]
+}

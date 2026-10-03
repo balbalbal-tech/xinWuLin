@@ -1,0 +1,8 @@
+PASS selector gate and paired raw lookup
+PASS unsupported transform exact path and empty table
+PASS unknown missing malformed and hash-mismatched selector
+PASS ambiguous and missing references do not invent winners
+PASS catalog and report resource limits
+PASS budget failure preserves only completed group/record prefix
+PASS two actual source profiles with runtime Map100 records
+GS_NPC_INSPECTION PASS scenarios=7 checks=52; two actual profiles38 records/20 keys

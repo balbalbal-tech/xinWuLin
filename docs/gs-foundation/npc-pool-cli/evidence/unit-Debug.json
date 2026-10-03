@@ -1,0 +1,22 @@
+{
+  "assertions": 19,
+  "rows": [
+    {
+      "fault": "AfterConstruction",
+      "ExitCode": 70,
+      "ActualReservations": 0,
+      "released": 199,
+      "CleanupVerified": true
+    },
+    {
+      "fault": "AfterFirstReservation",
+      "ExitCode": 70,
+      "ActualReservations": 1,
+      "released": 199,
+      "CleanupVerified": true
+    }
+  ],
+  "normalReleased": 199,
+  "firstBlockDigest": "bc500cd42357b9097068a233cdd5042d3fda9d742d5519e041b1fe1f77f5b558",
+  "inputUnchanged": true
+}

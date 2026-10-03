@@ -1,0 +1,9 @@
+PASS optional and isolated selector order
+PASS manifest raw rules and state shared with init
+PASS plain empty and unsupported paths
+PASS unknown and rejected selector preserve source provenance
+PASS bounds and atomic row projection
+PASS selected package failures do not fall back
+PASS global loose-path collision and shared single binding
+PASS actual two source profiles
+GS_SCRIPT_INSPECTION PASS scenarios=8 assertions=48

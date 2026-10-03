@@ -1,6 +1,6 @@
 # GS static reconstruction: current plan and acceptance boundaries
 
-Reviewed after commit `5a56344837bc1ee79d8ea3c805a48bef86c5e4b1`, 2026-10-03. Reference: `balbalbal-tech/gs@5988037fa7f800370581c30c23d3b12a37655a9c`.
+Foundation status reviewed against commit `59719caa0e9584ee439d7db9d340ced2a9628460`, 2026-10-03; the explicit pool CLI is documented in the accompanying stage. Reference: `balbalbal-tech/gs@5988037fa7f800370581c30c23d3b12a37655a9c`.
 
 The current direction is static reconstruction of GS configuration formats, scripts and host semantics, followed by adapters in our own server. Do not execute the supplied GS binary. Do not use `worlddb.bin` or its derived JSON/CSV/cached associations as server authority. Unity UI/art/geometry can be retained with independent provenance; cross-version IDs, coordinates, model names and wire messages require explicit evidence.
 
@@ -32,18 +32,20 @@ The [foundation index](../gs-foundation/README.md) links each independently test
 | Input and startup | KAPK decoding, INI/Tab byte readers, exact source priority, cold table selector, required version read | Full original Init, external services, deployment credentials or ServerReady |
 | Actual source inspection | CLI uses mounted original files, 540 actual held regions / 4,320 neighbor stores; 301 members read, 265 complete NEW managed release, 36 stop at NPC records and are explicitly cancelled; 239 remain unobserved | Original positive member completion, fixed-record creation loop, random/script spawns and world registration |
 | NPC definition inputs | Independent package and explicit-loose profiles each resolve 38 fixed records to 20 template/resource keys | Runtime profile selection without supplied-source observations, models/Unity identity, numeric gameplay rules |
-| Actor storage | Complete fresh local KNpc constructor, same-instance reset and post-reset owner bindings; concrete independent backing; several complete Player members and explicit NEW empty-string adapter | Actual NPC pool blocks, index/identity assignment, complete Player construction, template initialization, reused/nonempty reset and original destruction |
-| Scripts | Original startup candidate catalog, real registry-production static contract, exact held context-selection leaf | VM creation, context/table allocation, real KLua registration/loading, host execution and quests |
+| Actor storage | Complete fresh local KNpc constructor, same-instance reset and bindings; actual owned compact/cold pool blocks, independent index/identity stores and actual identity registry; complete 2000-slot deployment profile with 1990 usable roots; several Player members and explicit NEW managed adapters | Whole NPC creation composition, complete Player construction, template initialization, reused/nonempty reset, original destruction and world activation |
+| Scripts | Original startup candidate catalog, registry-production static contract, exact held context selection, actual fresh tables/context arrays/tag rows on shared accounting | Complete VM creation, stack initialization, real KLua registration/loading, host execution and quests |
 | Network | Application-frame checks and 71 handler names, local index pool, bounded raw transport envelopes | Payload verification/decoding, authenticated sessions, handler execution and client compatibility |
 | Simulation | Proven normal 18 FPS gate, whole-world message then update passes, region stage order, player/NPC composition | Concrete entity heartbeat bodies, AI/combat, persistence, full clock behavior and services |
 
 The supplied decode wrapper contains argument setup and NOPs without a nested transformation call. That is a documented [compatibility blocker](../gs-foundation/transport-callback-contract/README.md), not permission to treat unverified payloads as trusted. The original KPlayer/NPC association and raw state predicates also cannot be replaced by a default logged-in player.
 
-Next bounded work is actual privately owned NPC block construction, source-ordered index setup on the same NPC, the Player item-container constructor and the Lua fresh-table allocation/state boundary. The existing heartbeat gate is tested as a projection; applying it to held entities and closing the body are later, separately tested operations. Each completed function is committed and pushed independently. There is no return to client-database authority and no original GS execution.
+Next bounded work is composition of the actual NPC reservation/index/identity/registry prefix, the remaining concrete Player constructor prerequisites, and Lua stack initialization. The existing heartbeat entry already updates the same held NPC and closes three early-return paths; its positive body remains unclosed. These are separate operations, not a ready game actor or complete VM. Each completed function is committed and pushed independently. There is no return to client-database authority and no original GS execution.
 
 ### Which entry is executable today
 
 [GsConfigInspect](../../tools/GsConfigInspect/Program.cs) is the executable .NET foundation inspection entry. Its explicit options exercise the tested source readers, held layouts and bounded member ownership. Inspection output keeps pending operations and `ServerReady=false` visible. It is not an authenticated game service.
+
+[GsNpcPoolInspect](../gs-foundation/npc-pool-cli/README.md) adds a separate executable configuration and pool-lifetime probe. It requires explicitly supplied original settings and the complete 2000 deployment profile. It constructs the actual 199-root first block or, when explicitly selected, reserves all 1990 usable roots, verifies Full, then releases ownership before writing bounded output. It does not create a template-initialized or world-registered actor and does not accept network connections.
 
 The existing [server/Program.cs](../../server/Program.cs) is the historical gameplay/regression entry. Building that project verifies source integration only; it does not launch the recovered GS architecture or establish GS protocol compatibility. No historical Unity-runtime option or derived client data is used by the foundation inspection. The original GS program and scripts remain unexecuted.
 

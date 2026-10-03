@@ -1,0 +1,192 @@
+{
+  "Cli": "GsNpcPoolInspect: NEW explicit owned-pool lifecycle probe",
+  "ServerReady": false,
+  "FullServerReady": false,
+  "Success": false,
+  "ExitCode": 2,
+  "Stage": "CapacityReservationStopped",
+  "ErrorType": null,
+  "Error": "NEW exact block request exceeds object/native-logical/child payload budget; source stride not reduced",
+  "Usage": "--settings-pak ABS_SETTINGS_S_PAK | --package-directory ABS_DIRECTORY; --profile ABS_GAME_SETTING_INI [--capacity-check-full] [--max-owned-roots 0..1990]",
+  "OriginalPackage": {
+    "Bytes": 3532496,
+    "Sha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0"
+  },
+  "OverrideFile": {
+    "Bytes": 140,
+    "Sha256": "1eca4abab64e1807227cb9affee0115f5ea140b5075deab78d6cdd3667069fa8"
+  },
+  "OriginalConfiguration": {
+    "MaximumOrigin": "FixedPathIniGetter",
+    "FixedRequestedPathHex": "5C73657474696E67735C67616D655F73657474696E672E696E69",
+    "OriginalFileOrigin": {
+      "Kind": "Package",
+      "SourceId": "cli-original-settings-pak",
+      "RequestedPathHex": "5C73657474696E67735C67616D655F73657474696E672E696E69",
+      "OpenedPathHex": "2F73657474696E67732F67616D655F73657474696E672E696E69",
+      "UsedAsciiLowercaseRetry": false,
+      "MountIndex": 0,
+      "ConfigurationKey": 2,
+      "PackageFileId": 1774631137
+    },
+    "OpenedByteLength": 141,
+    "OpenedBytesSha256": "d23ccd853b3b1f3372d82257155a7208414f827c5b438f5a9087824b6589d264",
+    "IntegerGetterStatus": 1,
+    "SourceMaximum": 60000,
+    "SignedDivisionStride": 6000,
+    "RequestedFirstBlockRoots": 5999,
+    "GetterCallsCompleted": 7,
+    "OriginalGlobalConfigLoaderReturn": 1,
+    "CallerObservedLoaderNullCause": null,
+    "CallerObservationSourceId": null,
+    "CompleteOriginalStartupExecuted": false,
+    "OriginalGlobalPublicationExecuted": false
+  },
+  "EffectiveConfiguration": {
+    "MaximumOrigin": "FixedPathIniGetter",
+    "FixedRequestedPathHex": "5C73657474696E67735C67616D655F73657474696E672E696E69",
+    "OriginalFileOrigin": {
+      "Kind": "LooseMemory",
+      "SourceId": "cli-complete-2000-deployment-profile",
+      "RequestedPathHex": "5C73657474696E67735C67616D655F73657474696E672E696E69",
+      "OpenedPathHex": "2F73657474696E67732F67616D655F73657474696E672E696E69",
+      "UsedAsciiLowercaseRetry": false,
+      "MountIndex": null,
+      "ConfigurationKey": null,
+      "PackageFileId": null
+    },
+    "OpenedByteLength": 140,
+    "OpenedBytesSha256": "1eca4abab64e1807227cb9affee0115f5ea140b5075deab78d6cdd3667069fa8",
+    "IntegerGetterStatus": 1,
+    "SourceMaximum": 2000,
+    "SignedDivisionStride": 200,
+    "RequestedFirstBlockRoots": 199,
+    "GetterCallsCompleted": 7,
+    "OriginalGlobalConfigLoaderReturn": 1,
+    "CallerObservedLoaderNullCause": null,
+    "CallerObservationSourceId": null,
+    "CompleteOriginalStartupExecuted": false,
+    "OriginalGlobalPublicationExecuted": false
+  },
+  "PreflightPolicy": "NEW compact reader with MaximumOwnedRoots=0; no roots may be constructed",
+  "OriginalPreflight": {
+    "Status": "NewRejectedBeforeConstruction",
+    "OriginalInitializerReturn": null,
+    "NewFailure": "NEW complete-block positive dimensions/registry budget rejected before cold construction",
+    "CompletedConstructors": 0,
+    "PublishedSlots": 0
+  },
+  "EffectivePreflight": {
+    "Status": "NewRejectedBeforeConstruction",
+    "OriginalInitializerReturn": null,
+    "NewFailure": "NEW exact first-block root/native-logical/child budget rejected before cold construction",
+    "CompletedConstructors": 0,
+    "PublishedSlots": 0
+  },
+  "Complete2000ProfileVerified": true,
+  "SelectedStorageProfile": "NEW compact runtime",
+  "SelectedLimits": {
+    "BlockLimits": {
+      "MaximumOwnedRoots": 199,
+      "MaximumRegistrySlots": 2000,
+      "MaximumNativeArrayLogicalBytes": 13356880,
+      "MaximumHeldChildLogicalBytes": 3271560,
+      "MaximumChildRequestBytesPerBlock": 5524240,
+      "MaximumChildPeakLogicalBytes": 3271612,
+      "MaximumChildRequestsPerBlock": 17910
+    },
+    "MaximumDenseHelpers": 64,
+    "MaximumSourceMetadataLogicalBytes": 65536
+  },
+  "Initialization": {
+    "Status": "ReadyNormalColdPath",
+    "OriginalInitializerReturn": 1,
+    "NewFailure": null,
+    "CompletedConstructors": 199,
+    "PublishedSlots": 199
+  },
+  "FirstBlock": {
+    "State": {
+      "TotalAt08": 2000,
+      "StrideAt0c": 200,
+      "BlockCountAt10": 10,
+      "WordAt14": 1,
+      "WordAt20": 0,
+      "ActualOwnedRoots": 199,
+      "ReservedLocalIndices": 0,
+      "SourceMetadataLogicalBytes": 32208,
+      "ColdConstructorKnownPrefixBytes": 36,
+      "ColdAllocationUnknownTailBytes": 4
+    },
+    "Accounting": {
+      "RegistrySlots": 2000,
+      "PublishedBlocks": 1,
+      "ActualOwnedRootInstances": 199,
+      "NativeArrayLogicalBytes": 1334104,
+      "ActualRetainedChildLogicalBytes": 327156,
+      "ActualObservedChildPeakLogicalBytes": 327208,
+      "ActualAttemptedChildRequests": 1791,
+      "ActualSuccessfulChildRequests": 1791,
+      "ActualCumulativeChildRequestBytes": 552424,
+      "ReservedLocalIndices": 0,
+      "NativeCodeExecuted": false
+    },
+    "ActualStorageDigest": "bc500cd42357b9097068a233cdd5042d3fda9d742d5519e041b1fe1f77f5b558",
+    "HeldSlots": 199,
+    "ReservedZeroSlots": 10,
+    "UnmaterializedSlots": 1791
+  },
+  "FinalHeldState": {
+    "State": {
+      "TotalAt08": 2000,
+      "StrideAt0c": 200,
+      "BlockCountAt10": 10,
+      "WordAt14": 0,
+      "WordAt20": 0,
+      "ActualOwnedRoots": 199,
+      "ReservedLocalIndices": 199,
+      "SourceMetadataLogicalBytes": 32208,
+      "ColdConstructorKnownPrefixBytes": 36,
+      "ColdAllocationUnknownTailBytes": 4
+    },
+    "Accounting": {
+      "RegistrySlots": 2000,
+      "PublishedBlocks": 1,
+      "ActualOwnedRootInstances": 199,
+      "NativeArrayLogicalBytes": 1334104,
+      "ActualRetainedChildLogicalBytes": 327156,
+      "ActualObservedChildPeakLogicalBytes": 327208,
+      "ActualAttemptedChildRequests": 1791,
+      "ActualSuccessfulChildRequests": 1791,
+      "ActualCumulativeChildRequestBytes": 552424,
+      "ReservedLocalIndices": 199,
+      "NativeCodeExecuted": false
+    },
+    "ActualStorageDigest": "f495e5f941c63e355423791a3524297e3995c8fce7f31ae502c52492bdd65f90",
+    "HeldSlots": 199,
+    "ReservedZeroSlots": 10,
+    "UnmaterializedSlots": 1791
+  },
+  "FullCapacityRequested": true,
+  "ActualReservations": 199,
+  "ObservedFull": false,
+  "CleanupAttempted": true,
+  "Cleanup": {
+    "ReleasedActualRoots": 199,
+    "UnlinkedRoots": 199,
+    "PreviouslyReleasedRoots": 0,
+    "ChildLiveBytesAfter": 0,
+    "OwnershipViolationObserved": false,
+    "ReleaseOrderCount": 199,
+    "ReleaseOrderSha256": "f73cd17e9dc848a2ecc6909a205fb49aee1b293a637bb4b5e224e5e7b2e51b9a",
+    "OriginalNpcDestructorsExecuted": false,
+    "OriginalPoolCleanupExecuted": false
+  },
+  "CleanupVerified": true,
+  "LiveOwnerReturned": false,
+  "SourceIndexSetupPerformed": false,
+  "SourceIdentityAssigned": false,
+  "ActorActivated": false,
+  "AiBodyExecuted": false,
+  "WorldRegistered": false
+}
