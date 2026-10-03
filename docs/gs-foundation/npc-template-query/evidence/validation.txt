@@ -1,0 +1,24 @@
+2026-10-03 UTC, isolated gs-npc-template-query
+Published dependency baseline: ea594bb43518241f8c7d57d54102551237be00f5
+No shared edits. All 13 dependency files checked against their SHA-256 and published Git blob.
+
+Release build: 0 warnings / 0 errors
+Release: PASS 18 scenarios / 26141 assertions
+Debug build: 0 warnings / 0 errors
+Debug: PASS 18 scenarios / 26141 assertions
+Static: PASS 29 tests, 31 complete FDE-body fingerprints + decoded instruction/control-flow witnesses
+
+Loose input SHA-256 914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47
+4953 parsed rows including header; 4672 distinct keys; 273 duplicate rows; 7 empty names; 0 overlong.
+Complete input rejected at explicit 4096-key supported boundary.
+No owner published. 4096 index nodes and 4097 values including fallback released by normal NEW cleanup.
+
+Pack table SHA-256 2d61bb7a0cddbacbc56c52c9dc8982565e6442e7535e544da6412a59b5f2196a
+3863 parsed rows including header; 3811 held keys; 44 duplicate rows; 7 empty names; 0 overlong.
+Complete input succeeds within supported domain. Every retained key/row/name and unknown numeric-field boundary checked.
+Read-only extraction independently rechecked settings package and extracted member SHA-256.
+
+First development run passed synthetic tests then failed a proposed full loose-success assertion because its actual key count exceeds the existing 4096 backend bound.
+The final scope explicitly tests full loose rejection/no half-publication, as requested; no shared limit or old assertion was changed.
+No original executable/native library/Lua execution. No worlddb-derived authority. No main runtime/pool/world binding.
+Old public dependency source remains byte-identical; no broad old suite or full server build claimed by this isolated slice.

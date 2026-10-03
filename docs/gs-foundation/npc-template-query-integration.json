@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "7754e924cf1921ab90dada5387034b37e97a66b5",
+  "payloadManifestSha256": "ad35f482864bc55956c74c95f437997ae2292aa1151799214bdd313ac5d828fb",
+  "newPayloadFiles": 15,
+  "unchangedDependencies": 13,
+  "validation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "scenariosEach": 18,
+    "assertionsEach": 26141,
+    "staticTests": 29,
+    "wholeFunctionPins": 31,
+    "realPackHeldFragments": 3811,
+    "realPackDuplicateRows": 44,
+    "realPackEmptyRows": 7,
+    "realLooseParseableRows": 4953,
+    "realLooseDistinctKeys": 4672,
+    "realLooseDuplicateRows": 273,
+    "currentSupportedUniqueKeys": 4096,
+    "realLooseResult": "Explicit bounded refusal with no published owner and all actual owned values/private nodes normally released",
+    "cleanFullServer": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "logSha256": {
+    "build-Debug.txt": "d00bd52773e02538435336aa79d6c1b406f9a356d7d6a1da3488325022e6e377",
+    "input.txt": "3745cb1e2e490f66d950892353eb91a0c9fea144a24fff5fa47f06ad6b33afb3",
+    "static-tests.txt": "82bd293886c57c4d46ca51e394a99c229f9b5f59c08f8c2f8298b239095fe41f",
+    "source-proof.txt": "f2784ba24ba40dcc91b8f1f768c4de4a4cc5b47b696339812789e7eb7c05674f",
+    "server-build.txt": "1b020ca5dbbb6333fc1cb6d5bc691c26a400872274ea83188419173a6a93f4b2",
+    "tests-Debug.txt": "6c9f002a284789221833874a738f8a283115fb1cc4da986e2dde082bb318afe4",
+    "build-Release.txt": "fb9186ffaab3364cb597498432bcd8193787b2925d1b1b31631c25451fed8f02",
+    "tests-Release.txt": "6c9f002a284789221833874a738f8a283115fb1cc4da986e2dde082bb318afe4"
+  },
+  "boundaries": [
+    "Concrete partial key/name/row fragments, actual unique-key first-value retention and held zero fallback.",
+    "The remaining296 numeric bytes are unknown; required numeric reads refuse instead of supplying zeros.",
+    "Private NEW RB ordinal index is not the original template node layout. No shared registry limits changed.",
+    "Complete4672-key loose capacity and numeric loader fields remain separate next functions.",
+    "No whole template loader, resumed NPC initialization, GS/native/Lua execution or worlddb authority."
+  ]
+}

@@ -419,6 +419,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The +5fa0/+5fd0/+6028/+6058 cohort](player-cohort-5fa0/README.md) owns the actual event-node/scalar/sentinel/payload states with source-ordered repeated data clearing. Parent review fixed retained views keeping cleared backing arrays; the delivered NEW cleanup now clears and drops their private references. Independent Release validation passes227,158 assertions,33 failure boundaries repeated eight times, nineteen static negatives, eight incoming patterns, nine compiled mutants, a fresh36-file snapshot and both unchanged old suites. The clean full server builds without warnings/errors. The +5fd0 original destructor remains unproved and is not substituted with a reset. [Integration evidence](player-cohort-5fa0-integration.json) records the corrected lifetime and remaining whole-Player boundary.
 
+## Stage 91: concrete template name/row values and queries
+
+[The actual held template fragment](npc-template-query/README.md) imports exact raw GS names/row identifiers, preserves unique-key first-value retention, deep-copies actual values and returns one owned zero fallback on misses. Independent Debug/Release each pass eighteen scenarios / 26,141 assertions, 29 static checks and a clean full-server build. The full Pack profile creates3811 real held values; the full loose profile has4672 keys and truthfully refuses the current4096-key domain, releasing all private allocations without publishing a partial owner. Numeric bytes remain unknown and cannot silently read as zero. [Integration evidence](npc-template-query-integration.json) records the tested query subset; complete loose capacity and the numeric loader follow separately.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

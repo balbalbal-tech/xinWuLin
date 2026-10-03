@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "wholeFunctions": 31,
+  "proof": {
+    "exactInstructions": {
+      "0x45d3bc": "mov edx,DWORD PTR [rax]",
+      "0x45d3c2": "mov eax,DWORD PTR [rax]",
+      "0x45d3c6": "setb al",
+      "0x5d938e": "add rax,0x8",
+      "0x5d93d0": "xor eax,0x1",
+      "0x5d93db": "mov QWORD PTR [rbp-0x28],rax",
+      "0x5d7e99": "setne al",
+      "0x5d946f": "sete al",
+      "0x5fe55b": "add rax,0x20",
+      "0x5f81cf": "add rax,0x4",
+      "0x5f81d9": "add rax,0x60",
+      "0x5f6f3e": "add rax,0x60",
+      "0x5f6f42": "mov edx,0x16c",
+      "0x5f6f47": "mov esi,0x0",
+      "0x5f6fba": "mov DWORD PTR [rbp-0x20],0x2",
+      "0x5f7002": "mov r9d,0x80",
+      "0x5f7012": "mov edx,0x1",
+      "0x5f7040": "cmp eax,0x3f",
+      "0x5f7095": "lea rcx,[rdx+0x4]",
+      "0x5f7099": "mov edx,0x40",
+      "0x5f70a9": "mov BYTE PTR [rbp-0x57d],0x0",
+      "0x5f70bb": "mov edx,0x0",
+      "0x5f70d2": "mov DWORD PTR [rbp-0x324],eax",
+      "0x5f70db": "mov DWORD PTR [rbp-0x5c0],eax",
+      "0x5fe257": "mov DWORD PTR [rax],edx",
+      "0x5fe261": "add rax,0x4",
+      "0x5fe268": "mov r8d,0x16c",
+      "0x5fe26e": "mov rdx,rax",
+      "0x5fe271": "and edx,0x4",
+      "0x5fe285": "sub r8d,0x4",
+      "0x5fe29a": "rep movs QWORD PTR es:[rdi],QWORD PTR ds:[rsi]",
+      "0x5fe2fb": "mov DWORD PTR [rax],edx",
+      "0x5fe305": "add rax,0x4",
+      "0x5fe309": "lea rbx,[rdx+0x4]",
+      "0x5fe30d": "mov r8d,0x16c",
+      "0x5fe33f": "rep movs QWORD PTR es:[rdi],QWORD PTR ds:[rsi]",
+      "0x5fe87f": "mov BYTE PTR [rbp-0x29],0x0",
+      "0x5fe887": "lea rcx,[rbp-0xd0]",
+      "0x5fed95": "mov rax,QWORD PTR [rbp-0x48]",
+      "0x5fed99": "mov QWORD PTR [rax+0x28],rdx",
+      "0x5f7d4b": "add DWORD PTR [rbp-0x20],0x1",
+      "0x5f7d52": "cmp eax,DWORD PTR [rbp-0x1c]",
+      "0xf5b00d": "mov r8d,0x20",
+      "0xf5b025": "cmp DWORD PTR [rbp-0x14],0x1"
+    },
+    "calls": {
+      "0x5d7a7c": "0x5d7e62",
+      "0x5d7a93": "0x5d7e3c",
+      "0x5d7aaa": "0x5d7e7c",
+      "0x5d7e5a": "0x5d8830",
+      "0x5d7e75": "0x5d88e6",
+      "0x5d8875": "0x5d9394",
+      "0x5d88c2": "0x45d3a8",
+      "0x5d93cb": "0x45d3a8",
+      "0x5d93e6": "0x4d7ce6",
+      "0x5d93f8": "0x4d7cf8",
+      "0x5f814e": "0x4b306a",
+      "0x5f8162": "0x5f816a",
+      "0x5f8193": "0x5d7e3c",
+      "0x5f81a3": "0x5d7e62",
+      "0x5f81ba": "0x5d7e7c",
+      "0x5f81ca": "0x5fe54c",
+      "0x5f6f4f": "0x44b268",
+      "0x5f70a4": "0x44b008",
+      "0x5f70cd": "0x4b306a",
+      "0x5f7ce4": "0x5fe23c",
+      "0x5f7cfd": "0x5fe2e4",
+      "0x5f7d16": "0x5fe38a",
+      "0x5fe3a8": "0x5fe658",
+      "0x5fe6e1": "0x45d3a8",
+      "0x5fe81f": "0x45d3a8",
+      "0x5fe898": "0x5fedbc",
+      "0x5fed62": "0x5ff0f8",
+      "0x5fed84": "0x44c058",
+      "0xf5b032": "0x44b298"
+    },
+    "branches": {
+      "0x5d93d5": [
+        "je",
+        "0x5d93f1"
+      ],
+      "0x5d88a3": [
+        "jne",
+        "0x5d88cb"
+      ],
+      "0x5d88c9": [
+        "je",
+        "0x5d88d9"
+      ],
+      "0x5f81c1": [
+        "je",
+        "0x5f81d5"
+      ],
+      "0x5fe826": [
+        "je",
+        "0x5fe87f"
+      ],
+      "0x5f7025": [
+        "je",
+        "0x5f7d4a"
+      ],
+      "0x5f7043": [
+        "jbe",
+        "0x5f7087"
+      ],
+      "0x5f7d5a": [
+        "jne",
+        "0x5f6fc6"
+      ]
+    },
+    "keyComparison": "uint32 unsigned less",
+    "duplicateBehavior": "same prior node; inserted=false; no value overwrite in container or this loader caller",
+    "valueOffsetFromNode": 36,
+    "valueBytes": 364,
+    "pairBytes": 368,
+    "fallbackOffsetFromManager": 96,
+    "fragmentKnownOffsets": [
+      0,
+      68
+    ],
+    "fragmentUnknownOffsets": [
+      68,
+      364
+    ],
+    "copyExtentCases": [
+      {
+        "prefix": 0,
+        "qwords": 45,
+        "tail": 4,
+        "total": 364
+      },
+      {
+        "prefix": 4,
+        "qwords": 45,
+        "tail": 0,
+        "total": 364
+      }
+    ]
+  },
+  "dependencyCount": 13,
+  "representation": "NEW private published RB index + independent owned 0x16c value/knownness; not native template-node layout",
+  "importScope": "Only original name/row fragment; NEW private import composes filtering/hash/copy/unique insert. Complete loader skipped fields remain unknown.",
+  "absentFallback": "Same owned 0x16c all-zero value from explicit 5f6f4f fragment; absence is not successful NPC initialization",
+  "nextBoundaries": {
+    "numericGetter": 16101336,
+    "entityTemplateEntry": 5952502,
+    "attributePreparation": 6319476
+  },
+  "originalLoaderCompleted": false,
+  "originalStartupCompleted": false,
+  "nativeExecution": false
+}
