@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/owned-region-member/obj/module/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/owned-region-member/bin/module/</BaseOutputPath>
+    <GsRegionMemberLoadingProjectPath Condition="'$(GsRegionMemberLoadingProjectPath)' == ''">$(MSBuildThisFileDirectory)../RegionMemberLoading/GsFoundation.RegionMemberLoading.csproj</GsRegionMemberLoadingProjectPath>
+    <GsPackFileReleaseProjectPath Condition="'$(GsPackFileReleaseProjectPath)' == ''">$(MSBuildThisFileDirectory)../PackFileRelease/GsFoundation.PackFileRelease.csproj</GsPackFileReleaseProjectPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(GsRegionMemberLoadingProjectPath)" /><ProjectReference Include="$(GsPackFileReleaseProjectPath)" /></ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

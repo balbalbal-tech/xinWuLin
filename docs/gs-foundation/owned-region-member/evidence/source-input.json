@@ -1,0 +1,38 @@
+{
+  "baselineCommit": "a85984728565479361167c40afc27259ca33941b",
+  "sourceAuthority": "original GS package observations plus independently published static ELF closures",
+  "elf": {
+    "path": "<input>/SO2GameSvrD.decoder-verified.elf",
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "executed": false
+  },
+  "package": {
+    "path": "<input>/gs-packages/maps_s.pak",
+    "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585"
+  },
+  "inputRules": {
+    "worldField08Explicit": true,
+    "mapIdToWorldField08Assumed": false,
+    "missingPackageMemberMeansWholeOpenFailure": false,
+    "looseOriginAccepted": false,
+    "originalNativeStreamExecuted": false,
+    "worlddbUsed": false
+  },
+  "reusedWitnesses": [
+    "docs/gs-foundation/region-member-loading/evidence/elf-witness.json",
+    "docs/gs-foundation/packfile-release/evidence/elf-witness.json"
+  ],
+  "compositionBoundaries": {
+    "positiveSourceReleasePending": "0x6ce270",
+    "sourceOuterReturnStore": "0x6ce2a9",
+    "npcRecordPending": "0x6ce51e",
+    "objectRecordPending": "0x7b2fe4",
+    "holderRelease": "0x6d8722",
+    "holderVirtualCall": "0x6d8755",
+    "holderClearAfterReturn": "0x6d875b",
+    "concreteKPackFileRelease": "0xf59ba0",
+    "concreteClose": "0xf59b3e",
+    "recyclePut": "0xf59e02"
+  },
+  "sourceModulesModified": []
+}

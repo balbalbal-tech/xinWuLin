@@ -1,0 +1,37 @@
+{
+  "baseCommit": "5925a6fa1efcda6e062161e47e2d0a98e19b7711",
+  "timestampUtc": "2026-10-03T16:51:13.855308+00:00",
+  "serialReleaseBuilds": 4,
+  "warnings": 0,
+  "errors": 0,
+  "newScenarios": 16,
+  "newAssertions": 1204226,
+  "independentChecks": 4285,
+  "elfByteRanges": 24,
+  "unchangedDependencies": 32,
+  "originalMembersReextracted": 301,
+  "unchangedCsharpRegressions": {
+    "RegionMemberLoading": [
+      17,
+      936111
+    ],
+    "PackFileRelease": [
+      18,
+      30096
+    ]
+  },
+  "defaultProjectReferences": "two deterministic outputs byte-identical",
+  "actualMap100": {
+    "candidates": 540,
+    "adaptedReleaseCompletion": 265,
+    "pendingNpcUntilExplicitCancel": 36,
+    "unobserved": 239
+  },
+  "positiveOriginalOuterReturn": "null even after adapted completion",
+  "steadyPayloadCopies": 2,
+  "admissionPeakCopies": 3,
+  "sourceRegionWritesRetainedOnCancel": true,
+  "originalGsExecuted": false,
+  "worldReady": false,
+  "frozenFilesAfterRun": "unchanged"
+}

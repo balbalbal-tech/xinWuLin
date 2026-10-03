@@ -1,0 +1,168 @@
+{
+  "status": "FROZEN_PASS",
+  "newSuite": {
+    "status": "PASS",
+    "scenarios": 16,
+    "checks": 1204226,
+    "passed": [
+      "positive prefix requires explicit real release and keeps source result separate",
+      "two copies are distinct consistent owned snapshots and both references end",
+      "NPC boundary cancellation releases only after preserving source-earlier writes",
+      "object unsigned positive boundary keeps resources including high bit",
+      "signed empty NPC and zero objects are explicitly adapted without entities",
+      "all0..51 short positive files preserve trap and require lease release",
+      "unobserved and known whole-open failure have distinct terminal source results",
+      "unsupported reads retain partial writes and both resources until cancel",
+      "foreign owner and actual holder wrong-pool release are nonmutating failures",
+      "stale sessions and recycled lease identities never gain later byte access",
+      "all five releases use actual four slots and full-pool double close",
+      "path origin and dual-copy limits reject before leases or held writes",
+      "pool acquisition failure drops prospective observation and has no region effects",
+      "cancel during source phase or no-input phase does not fabricate later effects",
+      "actual Map100301 package members and239 unobserved requests on actual layout",
+      "modified actual package observation changes held grid hash and completion boundary"
+    ],
+    "originalGsExecuted": false,
+    "sourceModulesModified": false,
+    "managedReleaseIsOriginalOuterReturn": false
+  },
+  "independentEvidence": {
+    "status": "PASS",
+    "checks": 4285,
+    "unchangedDependencies": 32,
+    "elfByteChecks": 24,
+    "originalMembersReextracted": 301,
+    "pendingNpc": 36,
+    "adapted": 265,
+    "originalGsExecuted": false
+  },
+  "unchangedRegressions": {
+    "region-member-loading": {
+      "status": "PASS",
+      "scenarios": 17,
+      "checks": 936111,
+      "passed": [
+        "exact filename composition preserves warm prefix and printf width",
+        "supplied absence is not whole open failure and makes no writes",
+        "observed complete open failure orders two clears and outer1 separately",
+        "all0..51 positive lengths retain old trap and pend release",
+        "52-byte empty directory calls all four section helpers without entities",
+        "nonempty NPC blocks object stage while keeping both grids",
+        "NPC signed nonpositive count and object unsigned count differ",
+        "late malformed NPC header preserves earlier grid writes",
+        "bad section1 seek preserves barrier and prior trap",
+        "short MapTrap header clears before NEW refusal",
+        "MapTrap later short run preserves earlier completed run",
+        "barrier short read refuses without fabricating partial field bytes",
+        "directory admission and unused directory entries are distinct",
+        "map trap invalid records overlapping0 and size mismatch exact effects",
+        "observations own bytes origins and terminal calls preserve state",
+        "actual Map100540 requests compare descriptor bytes and loaded held grids",
+        "modified original member changes actual held barrier and loose origin"
+      ],
+      "originalGsExecuted": false,
+      "outerReturnClaimedForOpenedMembers": false
+    },
+    "packfile-release": {
+      "status": "PASS",
+      "scenarios": 18,
+      "checks": 30096,
+      "passed": [
+        "explicit fresh pool mode1 has four null identities",
+        "owned source copy and complete original fresh numerical constructor",
+        "actual private buffer ownership ends without zeroing external copies",
+        "close retains explicit opaque words and returns exact identity slot0",
+        "four cache entries then fifth uses concrete deleting destructor closure",
+        "acquisition takes first nonempty slot and preserves old words before adoption",
+        "holder positive release consumes real owned lease then clears holder",
+        "holder replacement releases old before storing new",
+        "failed explicit pool release preserves holder and readable old resource",
+        "foreign duplicate stale assignment all reject before releasing old",
+        "duplicate disposal rejects without duplicate cache identity",
+        "bounded range reads and wrong origin reject without pool mutation",
+        "per-member and aggregate owned byte budgets are independent",
+        "active lease count budget includes zero-byte resources",
+        "NEW generation bound rejects before exchange",
+        "5000 exclusive lifecycle operations against independent identity model",
+        "NEW serialized callers have no simultaneously shared live identity",
+        "actual original PAK member copy closes without changing immutable source"
+      ],
+      "nativeCodeExecuted": false,
+      "memberLoadingPendingUnchanged": true
+    }
+  },
+  "builds": {
+    "releaseBuilds": 4,
+    "warnings": 0,
+    "errors": 0,
+    "defaultReferencesOutputIdentical": [
+      "tests.json",
+      "map100-owned-members.json"
+    ]
+  },
+  "actualMap100": {
+    "present": 301,
+    "absent": 239,
+    "adapted": 265,
+    "pendingNpc": 36,
+    "explicitCancelled": 36,
+    "finalActiveSessions": 0,
+    "finalOwnedInputBytes": 0,
+    "editResult": {
+      "x": 90,
+      "y": 85,
+      "originalSha256": "12e266b9610bce61e101c3cbee1c61832a1a4d93218afb6a7203318dc3a96c02",
+      "editedSha256": "858831ecb7dcfbd3240cab4b68e4ef35417931d18674680b7d15a56560f4d264",
+      "byteOffset": 52,
+      "barrierWord0": 305419896,
+      "explicitEditedObservation": true,
+      "originalArchiveClaimed": false
+    }
+  },
+  "outputs": [
+    {
+      "runtimeRelativePath": "tests.json",
+      "size": 1508,
+      "sha256": "1a2f40899dc5c408211f4996a0cccef6b54db9ec40c653533a91c6b5c347e006"
+    },
+    {
+      "runtimeRelativePath": "map100-owned-members.json",
+      "size": 208670,
+      "sha256": "1d1692e085de3cbe6cacfbd39cb577632b21c4c8f03b2eff093500e757d01788"
+    },
+    {
+      "runtimeRelativePath": "composition-evidence.json",
+      "size": 201,
+      "sha256": "1846124816b584684cfb70407524e65391246c83dfc017e0dd769f65e3e8e52a"
+    },
+    {
+      "runtimeRelativePath": "region-member-loading/tests.json",
+      "size": 1345,
+      "sha256": "8e75d34531df6d07284792948360cd016d0688e42ab81af122aade4d6359691a"
+    },
+    {
+      "runtimeRelativePath": "packfile-release/tests.json",
+      "size": 1440,
+      "sha256": "3479f690c6b95f31fb3c44854bacac575801ce704707e8a366222c8b9181bff6"
+    },
+    {
+      "runtimeRelativePath": "build.txt",
+      "size": 5864,
+      "sha256": "8a6a15f16cac01967a3fcfe6d0fe94e87bdeb17196821fa7e8f9fc79000ed684"
+    },
+    {
+      "runtimeRelativePath": "default-build.txt",
+      "size": 4473,
+      "sha256": "00cb8fb1eab672e762c9a5210d579b865e532bcfad4429a0a4b70c89247077d8"
+    }
+  ],
+  "existingFilesModified": false,
+  "nativeCodeExecuted": false,
+  "unrun": [
+    "process OOM and CLR-fatal fault injection",
+    "original GS/native stream execution",
+    "native concurrent recycle races",
+    "NPC/object/script callbacks",
+    "full world scheduler or registration"
+  ]
+}

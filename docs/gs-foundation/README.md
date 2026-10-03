@@ -271,6 +271,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The source-closed child](player-child-c0/README.md) owns two independently proved vector headers, preserves four prior-write read preconditions and performs all fifteen source writes with the same child identities. Independent serial Release validation passes 831 assertions, fifteen static rejection checks and three unchanged Attribute/FreshReset/NPC-child C# suites. The bounded state has 100 known bytes and eight unknown prefix bytes; two exact additive factories are the only shared edit. Bare parallel Restore also fails in the integrated tree with exit one and no diagnostic error; the verified build uses ordinary references with `-m:1`. [Integration details](player-child-c0-integration.json) retain that unresolved limitation. No complete Player or pool readiness is claimed.
 
+## Stage 54: concrete region-member session ownership
+
+[The NEW owned-session composition](owned-region-member/README.md) couples actual region writes to actual package leases, with separate source-boundary and adapted-release results. Independent serial Release validation passes sixteen scenarios / 1,204,226 assertions, 4,285 cross-checks, two unchanged module suites and identical default-reference results. For original Map100, 265 members complete managed release, 36 retain resources at NPC processing until explicit cancellation, and 239 remain unobserved. Both steady byte owners and the three-copy admission peak are accounted for; cancellation preserves prior region writes. Positive original outer results remain null, and no NPC/world readiness is invented.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
