@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "module": "Complete independent Character reset fragment and bounded actor initialization contract",
+  "source": {
+    "file": "SO2GameSvrD.decoder-verified.elf",
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "parameter": "GS_ELF or --elf",
+    "originalCodeExecuted": false
+  },
+  "reader": {
+    "repoPath": "tools/gs_network/verify_elf.py",
+    "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+    "standaloneOverride": "GS_NETWORK_VERIFIER"
+  },
+  "relatedEvidence": [
+    "docs/gs-foundation/actor-pool/LIFECYCLE.md",
+    "docs/gs-foundation/actor-heartbeat/README.md",
+    "docs/gs-foundation/actor-commands/README.md",
+    "docs/gs-foundation/npc-definition/README.md"
+  ],
+  "implementation": {
+    "function": "0x5ffada..0x5ffb93",
+    "scalarFields": 10,
+    "locationBlockBytes": 60,
+    "locationLastByte": "0xab",
+    "postClearByteOverwrite": {
+      "offset": "0x94",
+      "value": 32
+    },
+    "unknownCallsInsideImplementedHelper": []
+  },
+  "untouchedObservations": [
+    "identity+8",
+    "NPC kind+15c",
+    "NPC heartbeat stamp+18e8",
+    "queue slots/count/head"
+  ],
+  "newPolicies": [
+    "nullable unknown-observation representation",
+    "owned input/output arrays",
+    "exact extent/read bounds",
+    "replacement array allocation before commit",
+    "single-owner before/after mutation"
+  ],
+  "unimplemented": [
+    "Core/Character/NPC constructors",
+    "whole NPC reset and attribute dependencies",
+    "NPC index setup with opaque subobject operation",
+    "template business and original table execution",
+    "Player init/cleanup",
+    "world placement and entity publication",
+    "heartbeat/network/authentication integration"
+  ],
+  "sourceNameRule": "Exact type/vtable names retained in docs; functions unnamed except descriptive address labels; managed APIs Recovered_*",
+  "inputsNotUsed": [
+    "worlddb or derived data",
+    "real Player save",
+    "credentials or session values",
+    "original Lua/native execution"
+  ],
+  "outputs": "runtime/gs-foundation/actor-initialization/{bin,obj,static-tests,acceptance}",
+  "mergeLayout": [
+    "server/GS/ActorInitialization",
+    "tests/GsFoundation.ActorInitialization",
+    "tools/gs_actor_initialization",
+    "docs/gs-foundation/actor-initialization"
+  ],
+  "targetAndPreviousFrozenSourcesModified": false
+}

@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "authority": "GS_STATIC_ELF_ONLY_WITH_EXPLICIT_NEW_MANAGED_KNOWNNESS",
+  "functions": [
+    {
+      "entry": 5090518,
+      "endExclusive": 5092829,
+      "sha256": "1c220a8a2d57e9a6743e446e8fe4af2dfe8395b0b90636f3a341416911c5f593",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5092830,
+      "endExclusive": 5095260,
+      "sha256": "2f8dcf85a2af59f416734236318e6ad72914de1ea9a591ecda308e2259bb8323",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5190518,
+      "endExclusive": 5190566,
+      "sha256": "c6e2c444ef9fd686205eb53bb2b4df43afd0e5d9d8a19a29ff447cd02402a72c",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5935004,
+      "endExclusive": 5935611,
+      "sha256": "493f45e21023377264ea01364f64ed3577dfdf14890abf6eb5b9d8cda66e6b9d",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5937220,
+      "endExclusive": 5937548,
+      "sha256": "235c27707688805383d7bb32a47207ea8b3c9a795e52541da99ea56f337c7ff3",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5937548,
+      "endExclusive": 5939347,
+      "sha256": "d3944011a0708e609b4d17dae548906e91e9b21902136faeec6f7432e8840e80",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5952502,
+      "endExclusive": 5956589,
+      "sha256": "71eb395a150cd678a7a3f65fbb1aef6506eb96c49368830cab7e91020e730767",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5956590,
+      "endExclusive": 5956669,
+      "sha256": "567257d41ac2d621a197503d9862144f74f2c54e28e9cecfc8ccfedbd0114e9b",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6289912,
+      "endExclusive": 6290076,
+      "sha256": "574df4353224351430ad3bf9d93f9631c23f52b52e72bf58bf56c53b51903974",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6290138,
+      "endExclusive": 6290324,
+      "sha256": "538ed73359689c0601737852c3b17dacb5bbee084c871f6226cc989fbb4574c7",
+      "exactDynamicSymbols": []
+    }
+  ],
+  "instructionChecks": [
+    {
+      "address": 5024652,
+      "bytes": "837d2010740d488b45d88b552089905c010000",
+      "meaning": "outer kind override unless sentinel10"
+    },
+    {
+      "address": 5024773,
+      "bytes": "488b45d88b55c0895074837dc0007e25488b45d8488b1548339c01488b0a8b55c04863d24869d2700c0000488d14118b520c895070488b45d88b55bc89507c488b45d88b55b8899080000000488b45d88b55b4899084000000488b45d88b551089908c000000488b45d88b5518899090000000",
+      "meaning": "outer explicit world/region/coordinate writes after template calls"
+    },
+    {
+      "address": 5090531,
+      "bytes": "488b45d8480580680000ba48000000be000000004889c7e86905f7ff488b45d8488d90285f0000488b45d84889c64889d7e82ff50500",
+      "meaning": "Player init starts separate block memset then opaque child setup"
+    },
+    {
+      "address": 5091582,
+      "bytes": "488b45d8c680bc00000001",
+      "meaning": "Player init heartbeat latchbc=1"
+    },
+    {
+      "address": 5093200,
+      "bytes": "488b45e8c680bc00000001",
+      "meaning": "Player cleanup heartbeat latchbc=1"
+    },
+    {
+      "address": 5093642,
+      "bytes": "488b45e8c7807801000000000000488b45e848c7808001000000000000",
+      "meaning": "Player cleanup clears associated NPC index and pointer"
+    },
+    {
+      "address": 5093927,
+      "bytes": "488b45e8c7400c00000000",
+      "meaning": "Player cleanup indexc=0"
+    },
+    {
+      "address": 5094097,
+      "bytes": "488b45e8be000000004889c7e8968dffff",
+      "meaning": "Player cleanup identity0 through store helper"
+    },
+    {
+      "address": 5094676,
+      "bytes": "488b45e8c780fc020000ffffffff",
+      "meaning": "Player cleanup link2fc=-1"
+    },
+    {
+      "address": 5937232,
+      "bytes": "488b45f8c7806001000000000000488b45f8c6802519000000488b45f8488d90c0010000488b45f84889c64889d7e8f1d40500",
+      "meaning": "template preparation stores before opaque attribute setup"
+    },
+    {
+      "address": 5937308,
+      "bytes": "488b45f8c78040180000ffffffff488b05174c8e018b501c488b45f88990d8180000488b05034c8e018b401c89c2488b45f88990e4180000",
+      "meaning": "template prep1840=-1,18d8/18e4=current global frame"
+    },
+    {
+      "address": 5937548,
+      "bytes": "554889e5534883ec2848897dd8488b45d84805c00100004889c7e837d50500488b45d84889c7e823610500",
+      "meaning": "NPC reset begins opaque attribute cleanup then Character reset"
+    },
+    {
+      "address": 5937591,
+      "bytes": "488b45d8c7804001000000000000488b45d848c7804801000000000000488b45d848c7805001000000000000488b45d848054c1400004889c7e835110300488b45d8c7805c01000000000000488b45d8c7806001000000000000488b45d8c7804814000000000000",
+      "meaning": "action0, two qwords0, queue cursors clear, kind0, flags0"
+    },
+    {
+      "address": 5937887,
+      "bytes": "488b45d8c7400800000000",
+      "meaning": "NPC identity8=0 after earlier reset steps"
+    },
+    {
+      "address": 5938521,
+      "bytes": "488b45d8c780ac18000000000000488b45d8c780b018000000000000",
+      "meaning": "NPC frame counter18b0=0"
+    },
+    {
+      "address": 5938641,
+      "bytes": "488b45d8c780e418000000000000488b45d8c780d818000000000000488b45d8c780d018000000000000488b45d8c780d418000002000000488b45d8c780e018000000000000488b45d8c780e818000000000000",
+      "meaning": "NPC18e4 and18e8 zero among other raw stores"
+    },
+    {
+      "address": 5939364,
+      "bytes": "488b45a88b90e8180000488b0513448e018b401c39c20f84df0d0000488b0501448e018b501c488b45a88990e8180000488b45a88b805c01000083f80b0f84bb0d0000",
+      "meaning": "existing heartbeat stamp equality then write before kind11"
+    },
+    {
+      "address": 5952532,
+      "bytes": "837da80075498b45b489c6488b058afb8d014889c7e838a6020085c00f94c084c0742c8b45b489c1488d155965de00488d352ea2dd00bf04000000b800000000e8432e9b00b800000000e97f0f0000",
+      "meaning": "ordinary template existence check and early failure"
+    },
+    {
+      "address": 5952611,
+      "bytes": "488b45b88b55b48990801300008b45b489c6488b0534fb8d014889c7e8e6ac0400488945c0",
+      "meaning": "template key stored before record lookup"
+    },
+    {
+      "address": 5952875,
+      "bytes": "488b45b88b804018000085c07915488b45c00fb640440fb6d0488b45b889905c010000",
+      "meaning": "conditional kind byte44 copied to NPC15c"
+    },
+    {
+      "address": 5956605,
+      "bytes": "488b45f88b55f489500c488b45f88b55f4899008010000",
+      "meaning": "NPC index setup writes c and108 before opaque callback"
+    },
+    {
+      "address": 5956654,
+      "bytes": "488b45f88b55f48990d8140000c9c3",
+      "meaning": "NPC index14d8 only after callback"
+    },
+    {
+      "address": 6254832,
+      "bytes": "488b104883c250488b1a488d95d8fcffff8b75e04989d0b900000000ba020000004889c7ffd38b85d8fcffff888584faffff",
+      "meaning": "table virtual50 reads numeric column2 default0 then low8 store"
+    },
+    {
+      "address": 6290150,
+      "bytes": "488b45f8c680ac00000000488b45f8c780cc00000000000000488b45f866c780d60000000000488b45f8c7400c00000000488b45f8c7803801000000000000",
+      "meaning": "character scalar clears before region memset"
+    },
+    {
+      "address": 6290213,
+      "bytes": "488b45f84883c070ba3c000000be000000004889c7e829b7e4ff",
+      "meaning": "memset60bytes at70"
+    },
+    {
+      "address": 6290239,
+      "bytes": "488b45f8c6809400000020488b45f8c7803c01000000000000488b45f8c780e800000000000000488b45f8c780ec00000000000000488b45f848c780d800000000000000488b45f848c780e000000000000000c9c3",
+      "meaning": "byte94=20 then remaining clears"
+    }
+  ],
+  "directCalls": [
+    {
+      "site": 5090580,
+      "target": 5481032
+    },
+    {
+      "site": 5094109,
+      "target": 5064824
+    },
+    {
+      "site": 5935026,
+      "target": 6289912
+    },
+    {
+      "site": 5935170,
+      "target": 6138344
+    },
+    {
+      "site": 5935233,
+      "target": 5937548
+    },
+    {
+      "site": 5937278,
+      "target": 6319476
+    },
+    {
+      "site": 5937574,
+      "target": 6319842
+    },
+    {
+      "site": 5937586,
+      "target": 6290138
+    },
+    {
+      "site": 5937648,
+      "target": 6138666
+    },
+    {
+      "site": 5937957,
+      "target": 5812668
+    },
+    {
+      "site": 5937974,
+      "target": 6123016
+    },
+    {
+      "site": 5938062,
+      "target": 7023990
+    },
+    {
+      "site": 5938287,
+      "target": 6124968
+    },
+    {
+      "site": 5938894,
+      "target": 5197876
+    },
+    {
+      "site": 5952553,
+      "target": 6126182
+    },
+    {
+      "site": 5952639,
+      "target": 6259050
+    },
+    {
+      "site": 5952870,
+      "target": 5937220
+    },
+    {
+      "site": 5956649,
+      "target": 6200904
+    },
+    {
+      "site": 6289934,
+      "target": 5190518
+    },
+    {
+      "site": 6290000,
+      "target": 6290138
+    },
+    {
+      "site": 6290234,
+      "target": 4502120
+    }
+  ],
+  "firstLayerInventory": {
+    "path": "first-layer-calls.json",
+    "sha256": "15aafe24fb315663c0f80d74e7952a5204dddb58799ff04efdb486b8fad56a78",
+    "entries": 10,
+    "calls": 248,
+    "notExecutionOrder": true
+  },
+  "characterReset": {
+    "entry": 6290138,
+    "endExclusive": 6290324,
+    "completePureDirectHelperImplemented": true,
+    "orderedWrites": [
+      {
+        "offset": 172,
+        "width": 1,
+        "value": 0
+      },
+      {
+        "offset": 204,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 214,
+        "width": 2,
+        "value": 0
+      },
+      {
+        "offset": 12,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 312,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 112,
+        "width": 60,
+        "value": "zero-fill"
+      },
+      {
+        "offset": 148,
+        "width": 1,
+        "value": 32
+      },
+      {
+        "offset": 316,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 232,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 236,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 216,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "offset": 224,
+        "width": 8,
+        "value": 0
+      }
+    ],
+    "locationLastByteInclusive": 171,
+    "locationDword74AfterThisHelper": 0,
+    "locationDword7cAfterThisHelper": 0,
+    "doesNotWrite": [
+      "identity+8",
+      "NPC kind+15c",
+      "NPC heartbeat stamp+18e8",
+      "NPC queue+144c"
+    ],
+    "finalWorldStateEstablished": false
+  },
+  "npcReset": {
+    "entry": 5937548,
+    "implemented": false,
+    "firstBlockingCall": {
+      "site": 5937574,
+      "target": 6319842
+    },
+    "directWritesAtProgramPoints": {
+      "queueClearCall": 5937648,
+      "kindZero": 5937657,
+      "identityZero": 5937891,
+      "frameCounterZero": 5938539,
+      "commandFrameZero": 5938645,
+      "heartbeatStampZero": 5938715
+    },
+    "opaqueCallsCanChangeLaterState": true
+  },
+  "templateInit": {
+    "entry": 5952502,
+    "implemented": false,
+    "templateCheck": 6126182,
+    "recordLookup": 6259050,
+    "preparation": 5937220,
+    "preparationFirstBlockingCall": 6319476,
+    "preparationFrameStores": [
+      6360,
+      6372
+    ],
+    "preparationDirectHeartbeat18e8Write": false,
+    "kindCopy": {
+      "templateOffset": 68,
+      "npcOffset": 348,
+      "widthRead": 1,
+      "zeroExtended": true,
+      "condition": "NPC+1840 signed negative after preparation call"
+    },
+    "kindLoader": {
+      "column": 2,
+      "numericDefault": 0,
+      "storedBits": 8,
+      "callSite": 6254868,
+      "priorEvidence": "docs/gs-foundation/npc-definition"
+    },
+    "outerKindOverrideSentinel": 16,
+    "outerWorldRegionAssignmentSites": [
+      5024780,
+      5024833
+    ],
+    "worldRegionMinusOneIsCallerInputNotResetDefault": true
+  },
+  "indexSetup": {
+    "entry": 5956590,
+    "implemented": false,
+    "writesBeforeBlocker": [
+      12,
+      264
+    ],
+    "blockingCall": 6200904,
+    "writesAfterReturn": [
+      5336
+    ]
+  },
+  "player": {
+    "initEntry": 5090518,
+    "cleanupEntry": 5092830,
+    "implemented": false,
+    "initFirstBlockingCall": 5481032,
+    "cleanupFirstBlockingCall": 4957140,
+    "directLatchSetOneSites": [
+      5091586,
+      5093204
+    ],
+    "cleanupAssociationClearSites": [
+      5093646,
+      5093660
+    ],
+    "cleanupIndexClearSite": 5093931,
+    "cleanupIdentityZeroStoreCall": 5094109,
+    "cleanupLinkMinusOneSite": 5094680,
+    "noDefaultPlayerOrSourceSaveImported": true
+  },
+  "managedNewPolicies": [
+    "nullable observations represent unknown, not native defaults",
+    "owned location/queue snapshots",
+    "allocate replacement location bytes before commit",
+    "single-owner operation, no intermediate native-write visibility promised",
+    "exact input extent and read bounds",
+    "no caller-supplied completed-callback token and no ready/authentication result"
+  ],
+  "boundaries": {
+    "npcConstructorComplete": false,
+    "npcResetComplete": false,
+    "playerInitializationComplete": false,
+    "templateBusinessExecuted": false,
+    "heartbeatOrNetworkBinding": false,
+    "worlddbUsed": false,
+    "nativeOrLuaExecuted": false,
+    "realCredentialsOrPlayerSaveRead": false
+  }
+}

@@ -1,0 +1,31 @@
+Validated 2026-10-03 UTC. SDK .NET8.0.425, GC ceiling512MiB, processor count2, shared compilation disabled.
+
+.NET Debug: 9/9 scenarios, 130,444 assertions, PASS.
+.NET Release: 9/9 scenarios, 130,444 assertions, PASS.
+Python static tests: 20/20, PASS.
+Read-only static evidence comparison: PASS.
+Static scope: 10 full function hashes, 26 instruction spans, 21 selected direct calls,
+memset PLT import, and 248 exact first-layer call instructions across those same10 bounded functions.
+The call inventory is lexical and includes conditional/exception paths; it is not normal-path order.
+
+Executable coverage:
+- Unknown before state remains unknown until explicitly written; preserved fields never acquire invented zeros.
+- All ten scalar writes match their original byte/word/dword/qword widths.
+- Exact 60-byte location fill, final byte+0xab, separate+0xac store, and overlapping byte+0x94=0x20 after fill.
+- Identity/kind/heartbeat stamp and all supplied queue observations remain unchanged, including unknownness.
+- Queue slot residue and arbitrary signed cursor bytes are inert observations, never executable commands.
+- Input/output array ownership, exact extent and read-bound validation, repeat/reset idempotence.
+- Reset-stage world/region zero is not interpreted as final placement or registration.
+- 10,000 synthetic byte-store oracle cases independently apply the verified ordered write set.
+
+Negative static tests cover wrong ELF, scalar widths, memset extent/overlap, opaque dependency entry,
+queue/kind ordering, distinct heartbeat/command stamps, template column/default/narrowing,
+outer placement inputs, NPC index pre-callback writes, Player latch/association/link writes,
+changed direct call, full helper fingerprint and call-inventory fingerprint.
+
+Compile-item isolation: exactly Recovered_CharacterResetFragment.cs in the library.
+No server obj/bin or test Main. Build/static-test outputs only under root runtime/gs-foundation/actor-initialization.
+No original GS/native library/Lua execution, no socket/login/heartbeat integration, no real credentials,
+session state or Player save, and no worlddb-derived data used.
+
+No full NPC constructor/reset, template behavior, Player initialization/cleanup or live-world acceptance is claimed.

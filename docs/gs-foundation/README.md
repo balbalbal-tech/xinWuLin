@@ -167,6 +167,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The world-map query API](world-map/README.md) binds one immutable descriptor/source pair and returns static Barrier codes, MapTrap IDs and independent known/unknown/rejected field states at original GS integer coordinates. Post-integration Release validation passes 27 categories / 925,292 assertions; 1,498 independent package/dependency checks reproduce 462,336 original point results. Private bounded caching never stores caller prior state or crosses source profiles. Missing regions stay unobserved, short files require explicit prior for retained traps, and code 0 never implies movement admission. The full-map fixture explicitly raises the entry cap to 540; default remains 512.
 
+## Stage 28: complete independent Character reset fragment
+
+[The Character reset implementation](actor-initialization/README.md) now performs the complete direct write set of source helper `0x5ffada`: ten scalar fields, a 60-byte clear and the subsequent one-byte `0x20` overwrite. Post-integration Release tests pass nine scenarios / 130,444 assertions plus twenty static verifier tests. Identity, kind, heartbeat stamp and command-queue observations remain unchanged or explicitly unknown. Ordered constructor/template/Player evidence records later writes and unresolved prerequisites; this fragment does not announce a ready NPC or bypass attribute/subobject initialization.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
