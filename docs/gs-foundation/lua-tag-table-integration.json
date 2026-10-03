@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "fca61dc9694000e5a00328071b362426d9217fdd",
+  "payloadManifestSha256": "c125ba24e54bf3a2cbdc6295a3009e2dc7942b701ecea69ca5ec4ecf497d25be",
+  "existingProductionChange": "Only partial modifier on Recovered_TableOwner; original method bodies unchanged",
+  "newScenarios": 14,
+  "newAssertions": 138376,
+  "sourceModelChecks": 1430,
+  "growBoundaryVectors": 1200,
+  "actualTagVectors": 30,
+  "historicalByteProofSuites": 4,
+  "integratedOldCsSuites": 4,
+  "historicalIntegratedResultFilesIdentical": 9,
+  "exactCompatibilityCases": 10,
+  "unchangedStrictOldScriptsRejectAfterVariant": 4,
+  "defaultReferenceOutputsIdentical": 4,
+  "regeneratedEvidenceFilesIdentical": 2,
+  "ReleaseBuildsZeroWarningsErrors": 10,
+  "cleanFullServer": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "parentAggregateLogSha256": "5195c0fe3597933f46fd374ffd1794103df9aa4ff57c78580fd8c08d556e740e",
+  "cleanProductionBuildLogSha256": "8147d9806f50decb0fe9248aab2056e0a941bf18c5df577fcf00ba5018fb2e2d",
+  "boundaries": [
+    "Actual tag rows share the same TableOwner counter; pending fresh-table mutation excludes tag operations.",
+    "Six initialized rows request eight physical rows but charge source counter768; growth tail unknownness preserved.",
+    "NEW moving realloc/limits/lifetime adaptation; no original VM, registry, callback or native execution.",
+    "Historical exact-hash scripts run the reconstructed exact baseline; current integrated behavior is tested separately.",
+    "No worlddb or derived authority."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "modifiedExisting": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_FreshTable.cs",
+      "beforeSha256": "2a9ee60cc693fec1e9a28eb40a1a516bd6e962bd7dff1bef3b0ce7e08ccde2ad",
+      "afterSha256": "862139b36cd0dab5bb2d18cf22a1dd72022a7da05be71df9abbdae73468c91ad",
+      "change": "exactly one class declaration gains partial; inverse restores complete before hash"
+    }
+  ],
+  "requiredNewPartial": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TagTable.cs",
+      "sha256": "bc8007485f7e1c500c4d81b9fd05839a879d1bf9b1be43b51ebc0fce0ff88b6e"
+    }
+  ],
+  "historicalCheckersUnchanged": [
+    {
+      "path": "tests/GsFoundation.LuaContextArray/verify-original.py",
+      "sha256": "58198f4b0e5d84bca46afa167406ffbb0cbc1499b5c38285a9afd7c50f841d75"
+    },
+    {
+      "path": "tests/GsFoundation.LuaContextArray/prepare-dependencies.py",
+      "sha256": "ca7d9c9048ad7f0173809a97d1d4cdc5b697d0193047d9ab2ea907de1d163cdb"
+    },
+    {
+      "path": "tests/GsFoundation.LuaContextArrayOwned/verify-original.py",
+      "sha256": "fa34b663c573dc9f167ed71ebab0b4dc7914b4262f4c4beb384360070300e6d6"
+    },
+    {
+      "path": "tests/GsFoundation.LuaContextArrayOwned/prepare-dependencies.py",
+      "sha256": "f5bbba11ef5d923c320b32732c607b732d8d266f64bbd35499658b724209179a"
+    }
+  ],
+  "historicalManifestsModified": false,
+  "compatibilityMode": "historical exact snapshot for original-byte proofs; reviewed integrated source for all old C# behavior; no old checker relaxation"
+}

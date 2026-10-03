@@ -1,0 +1,146 @@
+{
+  "status": "FROZEN",
+  "newTagBehavior": {
+    "scenarios": 14,
+    "checks": 138376,
+    "tagVectors": 30,
+    "growVectors": 1200,
+    "vmReady": false,
+    "nativeExecution": false
+  },
+  "sourceAndModel": {
+    "status": "TAG_SOURCE_AND_MODEL_PASS",
+    "checks": 1430,
+    "ranges": 7,
+    "originalBytes": 1831,
+    "directCalls": 26,
+    "instructions": 44,
+    "exactDependencies": 74,
+    "growVectors": 1200,
+    "tagVectors": 30,
+    "historicalBodiesPreserved": true,
+    "nativeOrLuaExecuted": false,
+    "vmReady": false
+  },
+  "historicalProof": [
+    {
+      "status": "ORIGINAL_AND_DIFFERENTIAL_PASS",
+      "checks": 3830,
+      "originalRanges": 9,
+      "originalBytes": 1732,
+      "directCallTargets": 16,
+      "exactLeafInstructions": 25,
+      "instructionModelVectors": 1870,
+      "dependencyHashes": 8,
+      "nativeOrLuaExecuted": false,
+      "runtimeVmOrRegistryCreated": false
+    },
+    {
+      "status": "STATIC_AND_NORMAL_STATE_PASS",
+      "checks": 1396,
+      "originalRanges": 10,
+      "originalBytes": 1893,
+      "directCallTargets": 24,
+      "exactInstructions": 50,
+      "normalVectors": 110,
+      "dependencyHashes": 8,
+      "errorPathsExecuted": false,
+      "nativeOrLuaExecuted": false,
+      "originalVmOrRegistryCreated": false
+    },
+    {
+      "status": "PRODUCER_WORD_PREREQUISITE_PASS",
+      "checks": 1681,
+      "ranges": 6,
+      "originalBytes": 1406,
+      "directCalls": 9,
+      "exactInstructions": 43,
+      "vectors": 780,
+      "oldSelectMethodAndEarlierEnumValuesPreserved": true,
+      "contextArrayImplemented": false,
+      "nativeOrLuaExecuted": false
+    },
+    {
+      "status": "OWNED_CONTEXT_ARRAY_PASS",
+      "checks": 1132,
+      "ranges": 6,
+      "originalBytes": 1406,
+      "directCalls": 9,
+      "exactInstructions": 48,
+      "dependencies": 58,
+      "normalVectors": 120,
+      "failureVectors": 2,
+      "sharedSourceChanges": 0,
+      "fullVmReady": false,
+      "nativeOrLuaExecuted": false
+    }
+  ],
+  "integratedBehavior": {
+    "unchangedOldCSharpSuites": [
+      {
+        "name": "ContextSelection",
+        "scenarios": 14,
+        "checks": 417538
+      },
+      {
+        "name": "FreshTable",
+        "scenarios": 14,
+        "checks": 67867
+      },
+      {
+        "name": "ProducerWords",
+        "scenarios": 14,
+        "checks": 193209
+      },
+      {
+        "name": "ContextArrayOwned",
+        "scenarios": 18,
+        "checks": 129038
+      }
+    ],
+    "identicalHistoricalVsIntegratedResultFiles": 9
+  },
+  "releaseBuilds": 10,
+  "warnings": 0,
+  "errors": 0,
+  "compatibilityCases": 10,
+  "unchangedHistoricalScriptRejections": 4,
+  "exactAfterFoundationReconstructionFiles": 74,
+  "defaultReferenceIdenticalOutputs": 4,
+  "deterministicRegeneratedEvidenceFiles": 2,
+  "sourceFoundationDependenciesUnchanged": 74,
+  "existingSourceRevision": {
+    "path": "server/GS/LuaFreshTable/Recovered_FreshTable.cs",
+    "beforeSha256": "2a9ee60cc693fec1e9a28eb40a1a516bd6e962bd7dff1bef3b0ce7e08ccde2ad",
+    "afterSha256": "862139b36cd0dab5bb2d18cf22a1dd72022a7da05be71df9abbdae73468c91ad"
+  },
+  "newTagSourceSha256": "bc8007485f7e1c500c4d81b9fd05839a879d1bf9b1be43b51ebc0fce0ff88b6e",
+  "runtimeResults": [
+    {
+      "path": "results.json",
+      "sha256": "0d0cace0508bdbb6ae5acfcadc4f631ce5ad8c064af8f59fa010b6f5158d43b5"
+    },
+    {
+      "path": "tag-vectors.json",
+      "sha256": "fbfb41a969908870aad46d37ec17c674d3b72834dfaa4606f1b981a77d71faf4"
+    },
+    {
+      "path": "grow-vectors.json",
+      "sha256": "fd71a112024a8d722473b7f7c243bff971b3aa1a2299ac855242013a132f9c3c"
+    },
+    {
+      "path": "original-evidence.json",
+      "sha256": "82bd57a8b87e28c1e7fae83edac16481145575311877a09cdc9eb33a499774a8"
+    },
+    {
+      "path": "historical-command-rejections.json",
+      "sha256": "b06e570c5f63df726b233858211f483d3ffd13b54faedd80344893915ac58766"
+    },
+    {
+      "path": "build.txt",
+      "sha256": "6970929054bf1d53aea87f01944bd0f6fe6e7a4cfbad2104ffac791c332a69eb"
+    }
+  ],
+  "nativeOrLuaExecuted": false,
+  "vmReady": false
+}

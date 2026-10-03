@@ -155,7 +155,7 @@ public sealed class New_FreshTableOperation
 /// explicit observations. Nonempty roots arise only from tables actually allocated by this owner.
 /// Exclusive single-caller access is required. Original GC and error transfer are not implemented.
 /// </summary>
-public sealed class Recovered_TableOwner : IDisposable
+public sealed partial class Recovered_TableOwner : IDisposable
 {
     private readonly New_FreshTableLimits _limits;
     private Recovered_TableAtF8f6e8? _root;

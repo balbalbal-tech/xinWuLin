@@ -387,6 +387,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The explicit compact representation](npc-compact-runtime/README.md) preserves the same root type, real children, source plan, typed identities, unknown bytes and histories while materializing rich snapshots only on request. Independent Debug/Release each pass nine new scenarios / 396,511 assertions and thirteen unchanged regression suites; thirty historical static tests and a clean full-server build also pass. Parent tests actually construct199 and1990 roots under a512MiB managed cap, exercise all valid slots and Full/reuse boundaries, then release every root with zero weak survivors. Full-pool active retained memory is315,455,536 bytes and process RSS373,186,560 bytes in this local run. The old audit8/32 limits remain unchanged; compact selection and logical budgets are explicit. [Integration evidence](npc-compact-runtime-integration.json) keeps historical proof, current behavior and local memory samples distinct. Config/cold-pool composition follows separately.
 
+## Stage 83: actual Lua tag rows on shared accounting
+
+[The bounded tag component](lua-tag-table/README.md) initializes and grows real128-byte rows while mutating the same TableOwner accounting state. Independent validation passes fourteen scenarios / 138,376 assertions and1,430 source/model checks. Four unchanged old C# suites pass against the new assembly with nine outputs identical to the exact historical tree; ten strict compatibility cases, four default outputs and two regenerated files also pass. Ten Release builds and the clean full server have zero warnings/errors. Six initial rows occupy eight allocated slots but charge768 source bytes; unknown spare rows remain unknown. The legacy strict scripts intentionally reject changed hashes and require this aggregate cross-version workflow. [Integration evidence](lua-tag-table-integration.json) separates those proofs; no VM or script-registry readiness is implied.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

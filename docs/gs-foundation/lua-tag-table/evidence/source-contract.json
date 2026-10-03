@@ -1,0 +1,106 @@
+{
+  "source": "static decoded ELF",
+  "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "kluaCallOrder": [
+    "f650be -> f86a67",
+    "f650ca -> f8fef3",
+    "f650d3 store returned eax at KLua+10c",
+    "f650ea -> f86ce1 saved selection restore"
+  ],
+  "tagFields": {
+    "pointer": "+88",
+    "signedLastIndex": "+90",
+    "sameReceiverSourceAccounting": "+b0"
+  },
+  "rowBytes": 128,
+  "clearRow": "15 QWORD stores at offsets0..112 followed by QWORD at120; all128 bytes are explicitly cleared",
+  "sourcePrior": [
+    "f8e660 pointer88=null",
+    "f8e66f last90=-1",
+    "f8e6a8 source accounting b0=f0"
+  ],
+  "initialHelper": {
+    "entry": "f8fe40",
+    "growArguments": {
+      "oldCount": 0,
+      "increment": 6,
+      "elementSize": 128,
+      "limit": 2147483645
+    },
+    "actualRoundedRows": 8,
+    "sourceCounterCharge": 768,
+    "lastIndex": 5,
+    "clearedRows": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "unknownSpareRows": [
+      6,
+      7
+    ]
+  },
+  "appendHelper": {
+    "entry": "f8fef3",
+    "oldCount": "signed last DWORD sign-extended then treated as uint64",
+    "increment": 1,
+    "sourceCounterCharge": 128,
+    "order": [
+      "growvector",
+      "pointer publication",
+      "counter add128",
+      "last DWORD increment",
+      "clear selected row",
+      "return last DWORD"
+    ]
+  },
+  "growHelper": {
+    "entry": "f8af60",
+    "sum": "uint64 wrapping old+increment",
+    "errorBoundary": "unsigned old >= wrapping(limit-increment), before further work; f89a38 unimplemented and not assumed no-return",
+    "retain": "(old XOR new) <= old OR (old != 0 AND new < 4)",
+    "allocate": "strict next power-of-two from minimum4, then multiply element size modulo2^64",
+    "sourceAllocator": "f8b008; normal memory semantics adapted to real owned CLR buffers",
+    "negativeLast": "sign extension sends it to the original unsigned error-call boundary"
+  },
+  "receiverInitializationStillUnclosed": [
+    "f8e737 protected f89b9d invocation",
+    "f88c20 (unclosed helper)",
+    "f8e994",
+    "f9d5c4",
+    "f861af",
+    "f86477",
+    "f85b35 with function address f8e328",
+    "f86223",
+    "failure close f8e773"
+  ],
+  "kluaConstructionStillUnclosed": [
+    "4ba7b6 child construction normal path",
+    "full receiver producer/protected initialization",
+    "null receiver diagnostic f67830",
+    "exception cleanup 4ba1ba and unwind",
+    "later reference registration and actual VM calls"
+  ],
+  "newAdapter": {
+    "borrowed": "same TableOwner only, including one actual b0 field",
+    "owned": "tag bytes and evidence arrays",
+    "operations": "synchronous; successful normal allocation precedes source counter stores; no later allocation/callback to omit",
+    "allocationFailure": "NEW prepublication result with no source return claimed",
+    "dispose": "release tag arrays only; retain historical counter and borrowed table chain; no source VM/GC destructor claim",
+    "runtimeReady": false
+  },
+  "upstreamStructuralReferences": [
+    {
+      "url": "https://www.lua.org/source/4.0/ltm.c.html",
+      "label": "Lua4.0.1 official source, structural init/append/clear correspondence only"
+    },
+    {
+      "url": "https://www.lua.org/source/4.0/lmem.c.html",
+      "label": "Lua4.0.1 official source, growvector structure only; ELF widths and calls remain authoritative"
+    }
+  ],
+  "nativeOrLuaExecuted": false
+}
