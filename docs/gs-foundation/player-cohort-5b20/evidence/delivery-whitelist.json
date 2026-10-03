@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "scopedDirectories": [
+    "server/GS/PlayerCohort5b20",
+    "tests/GsFoundation.PlayerCohort5b20",
+    "tools/gs_player_cohort_5b20",
+    "docs/gs-foundation/player-cohort-5b20"
+  ],
+  "newFiles": [
+    {
+      "path": "docs/gs-foundation/player-cohort-5b20/README.md",
+      "sha256": "924dc502bdd1ce7107ded545ab6dfab6c8f59ebf7f214c9f3e2b7b2df3b6a745"
+    },
+    {
+      "path": "docs/gs-foundation/player-cohort-5b20/evidence/construction-contract.json",
+      "sha256": "c434e55e3dcd56ae7c353f68cfdbe8a639912c18898c8644371a623dd8928af6"
+    },
+    {
+      "path": "docs/gs-foundation/player-cohort-5b20/evidence/validation.txt",
+      "sha256": "0bd614a43d9de25fb645b141c916a4edad8a6da4dff1a4572427c22f95ee6d79"
+    },
+    {
+      "path": "server/GS/PlayerCohort5b20/GsFoundation.PlayerCohort5b20.csproj",
+      "sha256": "e73cb30328b57a174ab8113b0d3980eb903ae521edce76f070732125a6d3466e"
+    },
+    {
+      "path": "server/GS/PlayerCohort5b20/Player5b20Facts.cs",
+      "sha256": "669b675b1a0c3a425db817549ecab77bb1ae5a3584f91b2c45e839aa7792e544"
+    },
+    {
+      "path": "server/GS/PlayerCohort5b20/Recovered_Player5b20Members.cs",
+      "sha256": "19a2feca352ce41c8ec5689b0cc091f42de171c509605149c19abf4a43145b5f"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort5b20/GsFoundation.PlayerCohort5b20.Tests.csproj",
+      "sha256": "19b6bc6f8bdbdb9ac7d46ea2db9f9212112d7a2a37d16e36f3b39d78b443fcba"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort5b20/Program.cs",
+      "sha256": "26e60851982b66ab6edc91ec78c5f2352564f768e60b4fbaadd372703d1510b2"
+    },
+    {
+      "path": "tools/gs_player_cohort_5b20/bounded.py",
+      "sha256": "e82a92c977a044a391e8e3ba2b67ddf326bbc307c0182bfbb23680b512b149e5"
+    },
+    {
+      "path": "tools/gs_player_cohort_5b20/check_whitelist.py",
+      "sha256": "99220133d0dd7bc86b8c7e34f9ead365e7df6cc33eec05533aff9be7497eed91"
+    },
+    {
+      "path": "tools/gs_player_cohort_5b20/prepare_isolated_validation.py",
+      "sha256": "ddce8f3e528cf2106a30dbbf2dca5faf5611276e11f3611a48c28efc9329eb05"
+    },
+    {
+      "path": "tools/gs_player_cohort_5b20/test_compiled_mutants.py",
+      "sha256": "bf93beac2109edc7733cefa27103d77a4f3efa39bababc69c8ba6681730f108f"
+    },
+    {
+      "path": "tools/gs_player_cohort_5b20/test_static_contract.py",
+      "sha256": "fbc2c379b0eb453e3cc82d898566308b4cb6342b0e360ead37e26a3435d123a7"
+    },
+    {
+      "path": "tools/gs_player_cohort_5b20/verify_elf.py",
+      "sha256": "6596b1f7644a5ec34e1ed5eee02761faade224a15b622691e0f52daef3bc972e"
+    }
+  ],
+  "changedFiles": [],
+  "dependencies": [
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+      "oldSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+      "newSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    },
+    {
+      "path": "tools/gs_player_child_3a8/verify_elf.py",
+      "sha256": "f89c30fdf6525a225e1d41d510d4f42a4f15445bdad500b0ee31d222b1eae489",
+      "oldSha256": "f89c30fdf6525a225e1d41d510d4f42a4f15445bdad500b0ee31d222b1eae489",
+      "newSha256": "f89c30fdf6525a225e1d41d510d4f42a4f15445bdad500b0ee31d222b1eae489"
+    },
+    {
+      "path": "docs/gs-foundation/player-construction/evidence/player-construction-contract.json",
+      "sha256": "1f74e24314a3a6214fa9979bd5d691c63d09d960f6a03262348ac9b6dfe5314c",
+      "oldSha256": "1f74e24314a3a6214fa9979bd5d691c63d09d960f6a03262348ac9b6dfe5314c",
+      "newSha256": "1f74e24314a3a6214fa9979bd5d691c63d09d960f6a03262348ac9b6dfe5314c"
+    }
+  ],
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "wholePlayerConstructed": false,
+  "serialDefaultReferenceBuildPassed": true,
+  "bareParallelBuildClaimed": false
+}

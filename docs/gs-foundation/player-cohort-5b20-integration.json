@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "b976cd89a71ce861dac27ed39e23e595cc4d807a",
+  "deliveryWhitelistSha256": "fd9312eccd09f2cbc87ed3c4315587e29696c9f119075f985bc16b9243ed2a31",
+  "newPayloadFiles": 14,
+  "unchangedStaticDependencies": 3,
+  "validation": {
+    "releaseAssertions": 139713,
+    "failureCheckpoints": 115,
+    "failureLoopRepeats": 3,
+    "staticNegativeCases": 17,
+    "priorBytePatterns": 8,
+    "compiledMutantsRejected": 8,
+    "freshSnapshotFiles": 18,
+    "freshSnapshotAssertions": 139713,
+    "measuredNewCohortAllocationBytes": 1424,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "logSha256": {
+    "tests.txt": "40b7546667fe799fa8b0adc085afd8caef433047cc25b8412850f9d97d0aff37",
+    "snapshot-build.txt": "f4424091861240817dfe5c3866be27fb15b858134fb1fabd3f8b3fd8db18e8bf",
+    "static-proof.txt": "eed87ba2f0dcbdd36b6fe0c920807bf1ebf1b549e499cb03561a24ef67ec6c4e",
+    "static-tests.txt": "09d87bc5d89770c0970447766b368ec1aa0aaa2f1b74fb09e8d9ca9117696484",
+    "build.txt": "f614ba76e29f91adc5136d73841c9f51405952c7175f57cf17f6dde5b494c5b0",
+    "snapshot.txt": "fe1b27fd9afd87251e42330e3c2942bf2f7c930caf34f6e52776cf6460566ab1",
+    "snapshot-tests.txt": "40b7546667fe799fa8b0adc085afd8caef433047cc25b8412850f9d97d0aff37",
+    "server-build.txt": "9b3207dc04dc9ef766f3c6023d6b205a476f24abb93913358a4ee726417fb100",
+    "whitelist.txt": "4644dc2205cb48f33434080fc03ef35b64eaf04fbcc36aa0e622ce4bcfa318d5",
+    "snapshot-static.txt": "09d87bc5d89770c0970447766b368ec1aa0aaa2f1b74fb09e8d9ca9117696484",
+    "mutants.txt": "bc7e3ecbdaa58563b9ce3f07c3d1ff5253540bc9c1fcf147c42cb9ac1d507056"
+  },
+  "boundaries": [
+    "Four actual owned members only; complete Player and later phases not composed.",
+    "Original symbols are immutable descriptive identities, never executable callbacks.",
+    "Unknown bytes remain unknown; typed null vector cleanup is fresh-only.",
+    "Managed allocation measurement is a local serial test, not Player retained/peak or production capacity benchmark.",
+    "No native GS/Lua execution or worlddb; no shared source edits."
+  ]
+}

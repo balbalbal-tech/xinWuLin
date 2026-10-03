@@ -1,0 +1,90 @@
+Official .NET8 SDK, Release -m:1, default project references.
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.PlayerCohort5b20 -> <staging>/runtime/gs-foundation/player-cohort-5b20/bin/module/Release/net8.0/GsFoundation.PlayerCohort5b20.dll
+  GsFoundation.PlayerCohort5b20.Tests -> <staging>/runtime/gs-foundation/player-cohort-5b20/bin/tests/Release/net8.0/GsFoundation.PlayerCohort5b20.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.65
+
+PASS: 139713 assertions; four owned source-order members; 1424 NEW allocated bytes/cohort in measured serial loop; no full Player/pool allocation
+
+PASS: 17 static rejection cases; 8 independent-member incoming patterns
+reject: 5b20 owner argument
+reject: 5b20 unknown padding written
+reject: 5b20 required one lost
+reject: 5b20 cleanup leaves nonnull owner
+reject: 5cd8 root constant
+reject: 5cd8 cleanup differs
+reject: 5cf0 vector misplaced
+reject: 5cf0 nonnull vector
+reject: 5cf0 fresh-reset unknown read
+reject: 5cf0 reset does not write end null
+reject: 5cf0 wrong memset count
+reject: 5cf0 GOT slot substituted
+reject: 5cf0 callback placed in scalar half
+reject: 5cf0 cleanup reads unknown
+reject: 5eb0 fill too long
+reject: 5eb0 prefix memset moved
+reject: 5eb0 cleanup constant mismatch
+
+Compiled behavioral mutants, each in a fresh independent source/output directory:
+[
+  {
+    "name": "CLR zeros reported known",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: unknown byte f"
+  },
+  {
+    "name": "skip distinct vector reset",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: three construction plus distinct reset vector writes"
+  },
+  {
+    "name": "wrong function identity slot",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: symbolic function identity"
+  },
+  {
+    "name": "skip actual scalar write",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: scalar byte"
+  },
+  {
+    "name": "cleanup only claims stores",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: scalar byte"
+  },
+  {
+    "name": "wrong completed-member release order",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: reverse completed source member cleanup"
+  },
+  {
+    "name": "missing retained-view lifetime",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: expected ObjectDisposedException, got NullReferenceException"
+  },
+  {
+    "name": "borrowed child disposes itself",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: expected InvalidOperationException, got Exception"
+  }
+]
+
+115 member-boundary failure points, each repeated three times; source prefix knownness and reversed completed-member cleanup checked.
+Measured serial warm allocation loop: 1424 NEW CLR allocated bytes per four-member cohort; this is not a full Player retained/peak budget.
+No shared C# changes/dependencies; no old C# regression run is claimed.
+Fresh whitelist-only validation is recorded separately outside delivery scope.
+Bare parallel and full-server integration build success are not inferred from this module pass.

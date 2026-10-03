@@ -371,6 +371,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The source configuration projection](config-npc-pool/README.md) reads the exact game_setting.ini path and seven original integer getters, then passes the actual NPC maximum to the real cold pool. Independent Debug/Release each pass nine scenarios / 225 assertions, 72 source checks and eight unchanged regression suites; nineteen builds and the clean full server pass without warnings/errors. The original PAK value60000 and default30000 remain distinct, unobserved files do not become fake open failures, and selected decode/parse failures never fall back. Edits to the real member drive actual one/two-root small pools. The deployment target is now2000; its explicit full-file override and real199-root capacity validation are separate following work, not claimed by those small fixtures. [Integration evidence](config-npc-pool-integration.json) records the scope.
 
+## Stage 79: four consecutive Player member prerequisites
+
+[The +5b20/+5cd8/+5cf0/+5eb0 cohort](player-cohort-5b20/README.md) owns compact scalar/knownness state, a real typed null-vector child and descriptive function identities. Independent Release validation passes 139,713 assertions, 115 failure checkpoints repeated three times, seventeen static rejection cases, eight prior-byte patterns and eight compiled behavioral mutants. An eighteen-file fresh snapshot repeats the results and the clean full server builds without warnings/errors. Tests verify actual cleanup rewrites, preflight rejection and borrowed lifetime. No shared source changed; whole Player and the remaining later phases are separate. [Integration evidence](player-cohort-5b20-integration.json) records the measured local allocation scope and proof boundaries.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
