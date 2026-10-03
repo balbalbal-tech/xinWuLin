@@ -1,0 +1,55 @@
+{
+  "sdkVersion": "8.0.425",
+  "gameCodeUsed": false,
+  "originalGsExecuted": false,
+  "systemSettingsChanged": false,
+  "results": [
+    {
+      "graph": "two",
+      "projects": 2,
+      "mode": "parallel",
+      "exitCode": 0,
+      "buildSucceeded": true,
+      "zeroWarningSummary": true,
+      "zeroErrorSummary": true
+    },
+    {
+      "graph": "two",
+      "projects": 2,
+      "mode": "serial",
+      "exitCode": 0,
+      "buildSucceeded": true,
+      "zeroWarningSummary": true,
+      "zeroErrorSummary": true
+    },
+    {
+      "graph": "seven",
+      "projects": 7,
+      "mode": "parallel",
+      "exitCode": 1,
+      "buildSucceeded": false,
+      "zeroWarningSummary": true,
+      "zeroErrorSummary": true
+    },
+    {
+      "graph": "seven",
+      "projects": 7,
+      "mode": "serial",
+      "exitCode": 0,
+      "buildSucceeded": true,
+      "zeroWarningSummary": true,
+      "zeroErrorSummary": true
+    },
+    {
+      "graph": "seven",
+      "projects": 7,
+      "mode": "restore_serial_only",
+      "exitCode": 1,
+      "buildSucceeded": false,
+      "zeroWarningSummary": true,
+      "zeroErrorSummary": true
+    }
+  ],
+  "parallelOutcomeIsEnvironmentSpecific": true,
+  "verifiedAtSourceCommit": "5af04d57e84b51289f4acad36c831183039c5491"
+}
