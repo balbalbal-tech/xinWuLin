@@ -1,0 +1,60 @@
+GS actor-command raw FIFO verification
+Date: 2026-10-03 UTC
+Scope: managed local storage tests and pinned static ELF evidence; no native, Lua, auth or network execution
+
+SDK: 8.0.425
+
+$ python tools/gs_actor_commands/verify_elf.py
+PASS pinned ELF: 11 bounded functions, 42 instruction spans, 22 direct calls, 2 original handler symbols and selected sizes; static only
+
+$ python tests/GsFoundation.ActorCommands/test_elf_verifier.py
+test_clear_retains_slots (__main__.EvidenceTests.test_clear_retains_slots) ... ok
+test_constructor_only_resets (__main__.EvidenceTests.test_constructor_only_resets) ... ok
+test_consumer_pops_before_later_validation (__main__.EvidenceTests.test_consumer_pops_before_later_validation) ... ok
+test_deterministic_report (__main__.EvidenceTests.test_deterministic_report) ... ok
+test_head_wrap (__main__.EvidenceTests.test_head_wrap) ... ok
+test_later_consumer_failure (__main__.EvidenceTests.test_later_consumer_failure) ... ok
+test_original_handler_symbol (__main__.EvidenceTests.test_original_handler_symbol) ... ok
+test_pop_clears_kind_only (__main__.EvidenceTests.test_pop_clears_kind_only) ... ok
+test_queued_packet_extra_fields (__main__.EvidenceTests.test_queued_packet_extra_fields) ... ok
+test_runtime_boundary (__main__.EvidenceTests.test_runtime_boundary) ... ok
+test_signed_capacity (__main__.EvidenceTests.test_signed_capacity) ... ok
+test_six_word_stores (__main__.EvidenceTests.test_six_word_stores) ... ok
+test_slot_stride (__main__.EvidenceTests.test_slot_stride) ... ok
+test_tail_modulo (__main__.EvidenceTests.test_tail_modulo) ... ok
+test_wrong_elf (__main__.EvidenceTests.test_wrong_elf) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.397s
+
+OK
+
+$ DOTNET_GCHeapHardLimit=0x20000000 DOTNET_PROCESSOR_COUNT=2 dotnet run --project tests/GsFoundation.ActorCommands/GsFoundation.ActorCommands.Tests.csproj -p:UseSharedCompilation=false -m:1
+PASS ELF-backed layout and explicit unimplemented upper boundaries: 19 assertions
+PASS instruction-derived modulo for every valid cursor combination: 30 assertions
+PASS fresh empty queue and zero-kind is not an empty sentinel: 36 assertions
+PASS fixed capacity, full rejection and no overwrite/expansion: 33 assertions
+PASS wraparound FIFO and pop clears only kind word: 37 assertions
+PASS Clear resets cursors only; stale slots never become pending: 15 assertions
+PASS owned snapshots and returned values never alias mutable queue storage: 11 assertions
+PASS all six fields preserve cartesian int32 boundary values: 46,876 assertions
+PASS raw storage does not apply game-kind clear/reject/execute policies: 6 assertions
+PASS 100,000 random operations versus independent native-arithmetic/list oracle: 416,941 assertions
+PASS NEW corrupt cursors reject without importing/emulating unsafe native state: 63 assertions
+PASS 11/11 scenarios; 464,067 assertions. Pure raw local storage only; pop/store are not admission or execution. No GS/native/Lua/network/runtime integration.
+
+$ DOTNET_GCHeapHardLimit=0x20000000 DOTNET_PROCESSOR_COUNT=2 dotnet run --configuration Release --project tests/GsFoundation.ActorCommands/GsFoundation.ActorCommands.Tests.csproj -p:UseSharedCompilation=false -m:1
+PASS ELF-backed layout and explicit unimplemented upper boundaries: 19 assertions
+PASS instruction-derived modulo for every valid cursor combination: 30 assertions
+PASS fresh empty queue and zero-kind is not an empty sentinel: 36 assertions
+PASS fixed capacity, full rejection and no overwrite/expansion: 33 assertions
+PASS wraparound FIFO and pop clears only kind word: 37 assertions
+PASS Clear resets cursors only; stale slots never become pending: 15 assertions
+PASS owned snapshots and returned values never alias mutable queue storage: 11 assertions
+PASS all six fields preserve cartesian int32 boundary values: 46,876 assertions
+PASS raw storage does not apply game-kind clear/reject/execute policies: 6 assertions
+PASS 100,000 random operations versus independent native-arithmetic/list oracle: 416,941 assertions
+PASS NEW corrupt cursors reject without importing/emulating unsafe native state: 63 assertions
+PASS 11/11 scenarios; 464,067 assertions. Pure raw local storage only; pop/store are not admission or execution. No GS/native/Lua/network/runtime integration.
+
+Compile isolation: exactly2 intended library sources, no test Main or generated obj/bin under server.

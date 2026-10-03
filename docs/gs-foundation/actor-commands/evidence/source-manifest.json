@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "slice": "gs-actor-command-contract",
+  "authority": "GS_STATIC_ELF_ONLY_WITH_DECLARED_NEW_SAFETY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceReferences": [
+    {
+      "path": "docs/gs-static-recovery/reports/network.md",
+      "sha256": "d5110633fa5ad0385c0543061ae325f77da869cc4b2f48a00cc2a4ed2f2e0b78"
+    },
+    {
+      "path": "docs/gs-foundation/actor-heartbeat/README.md",
+      "sha256": "405bd7a660ecaaf735673b0fdafe18f3fbb73a6eee9337ca09f7dc08bcef7d0a"
+    },
+    {
+      "path": "docs/gs-foundation/session-routing/README.md",
+      "sha256": "ad58cf79dd6c0e05617465eaf271a963669466303f1db1de8a8524bc46ea37f7"
+    },
+    {
+      "path": "docs/gs-foundation/transport-callback-contract/README.md",
+      "sha256": "5d95d40fd6f55f054e64088553e305a4d612b50c2a84a5f50bdfdd3499efef3b"
+    },
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    }
+  ],
+  "mergeRoots": [
+    "server/GS/ActorCommands",
+    "tests/GsFoundation.ActorCommands",
+    "docs/gs-foundation/actor-commands",
+    "tools/gs_actor_commands"
+  ],
+  "buildOutputRoot": "runtime/gs-foundation/actor-commands",
+  "implemented": "fixed-five-slot local raw FIFO only",
+  "upperAdmissionImplemented": false,
+  "consumerOrImmediateExecutorImplemented": false,
+  "sourceClassOrAccessorNamesInvented": false,
+  "nativeOrLuaExecuted": false,
+  "networkOrAuthenticationBinding": false,
+  "originalInputsAndTargetUnmodified": true,
+  "newPolicies": [
+    "zero-initialized managed slots",
+    "whole-value copy before count commit without escaped pointers",
+    "private checked cursor domain",
+    "owned snapshots and value outputs",
+    "caller-serialized access"
+  ],
+  "migration": "Copy only FILES.sha256 paths to corresponding repo-relative locations. No parent project, runtime, heartbeat or handler hook changes required."
+}

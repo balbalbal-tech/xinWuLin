@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "authority": "GS_STATIC_ELF_ONLY_WITH_EXPLICIT_NEW_MANAGED_SAFETY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": 6138344,
+      "endExclusive": 6138370,
+      "sha256": "2b40fcc83b5fcc71fb5502b74d3502f520e665041e98c364a921ef72beeeab2e",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6138380,
+      "endExclusive": 6138510,
+      "sha256": "8a0922ce805da48fd0e31e6a8804d88b78ee172f2cf5eb7bf506275ed1daa6af",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6138510,
+      "endExclusive": 6138572,
+      "sha256": "eb474d33615540af85f9862c3e433057ef4b5224bc32c51bec6dbf64f78eef87",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6138572,
+      "endExclusive": 6138666,
+      "sha256": "e2738f7d192e5990c976635eaa80e2e05941798b314250ae40e3a3769d371574",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6138666,
+      "endExclusive": 6138692,
+      "sha256": "ca3ce7063a33796698057a5a3c6a6df7c2b26d5c3f35c90fdfafd1121ef3a9c8",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6138692,
+      "endExclusive": 6138770,
+      "sha256": "e5d9c74731c22cb1a28248fda536fb1c55831f5da187f9db56c3b6d61d644dd5",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6123226,
+      "endExclusive": 6123247,
+      "sha256": "7d65a1a53beea05ea164897f142c7733a0ff9d6fa250a171a2e2fd5231514f50",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5950034,
+      "endExclusive": 5950690,
+      "sha256": "721a7fa1430049e125f537f71ff8f7c25deeec5f7974210da06d29e6de0d4858",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5950690,
+      "endExclusive": 5952502,
+      "sha256": "75b30480248760e5354485427a6b24c4e6ee8f55225339adb2db61f2f5028208",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6699988,
+      "endExclusive": 6700295,
+      "sha256": "709343ac20e834977bfdfd335ca9967a5e226e6ab44810b569eb8c456f6defb9",
+      "exactDynamicSymbols": [
+        "_ZN16KProtocolProcess18C2S_NpcCommandSyncEiPhi"
+      ]
+    },
+    {
+      "entry": 6700296,
+      "endExclusive": 6700494,
+      "sha256": "a3e6f5e00873ad9118a93a3d537f87d21f820a4d6f0987cd7cd06774505b26af",
+      "exactDynamicSymbols": [
+        "_ZN16KProtocolProcess23C2S_NpcImmedCommandSyncEiPhi"
+      ]
+    }
+  ],
+  "instructionChecks": [
+    {
+      "address": 6138356,
+      "bytes": "488b45f84889c7e82a010000c9c3",
+      "meaning": "constructor-like helper calls cursor-only reset"
+    },
+    {
+      "address": 6138392,
+      "bytes": "0fb640783c047f67",
+      "meaning": "signed byte count greater than4 returns null"
+    },
+    {
+      "address": 6138404,
+      "bytes": "0fb640790fbed0488b45e80fb640780fbec08d0c02ba6766666689c8f7ead1fa89c8c1f81f29c289d0c1e00201d089ca29c28855ff",
+      "meaning": "signed head+count modulo5 tail calculation"
+    },
+    {
+      "address": 6138461,
+      "bytes": "0fb640788d5001488b45e8885078",
+      "meaning": "count increments before returning writable slot"
+    },
+    {
+      "address": 6138479,
+      "bytes": "480fbe55ff4889d04801c04801d048c1e003488d0401eb05b800000000c9c3",
+      "meaning": "slot index times24 and full null return"
+    },
+    {
+      "address": 6138522,
+      "bytes": "0fb6407884c07e23488b4df8488b45f80fb64079480fbed04889d04801c04801d048c1e003488d0401eb05b800000000c9c3",
+      "meaning": "peek: signed count positive, head times24, otherwise null"
+    },
+    {
+      "address": 6138588,
+      "bytes": "0fb6407884c07e44488b45f80fb640790fbec0488b4df84863d04889d04801c04801d048c1e003c7040800000000",
+      "meaning": "pop: positive count, only clear first DWORD of old head"
+    },
+    {
+      "address": 6138646,
+      "bytes": "488b45f80fb640788d50ff488b45f8885078c9c3",
+      "meaning": "pop count decrement"
+    },
+    {
+      "address": 6138674,
+      "bytes": "488b45f8c6407800488b45f8c6407900c9c3",
+      "meaning": "clear count and head only"
+    },
+    {
+      "address": 6138704,
+      "bytes": "0fb640798d5001488b45f8885079488b45f80fb64879ba6700000089c8f6ea66c1e80889c2d0fa89c8c0f80728c289d0c1e00201d089ca28c2488b45f8885079c9c3",
+      "meaning": "head byte increments and modulo5 wraps"
+    },
+    {
+      "address": 6123238,
+      "bytes": "0fb640780fbec0c9c3",
+      "meaning": "signed byte count accessor"
+    },
+    {
+      "address": 6700114,
+      "bytes": "0fb640053c1a0f84a1000000",
+      "meaning": "queued packet handler rejects kind0x1a"
+    },
+    {
+      "address": 6700130,
+      "bytes": "8b400e8945e4c745e800000000c745ec00000000488b45c80fb640053c037516488b45c88b40128945e8488b45c88b40168945eceb1b488b45c80fb640053c02750f488b45c88b400e25ffff00008945e4",
+      "meaning": "queued operands: extra fields for3, mask low16 for2"
+    },
+    {
+      "address": 6700211,
+      "bytes": "488b45c88b480a488b45c88b5006488b45c80fb640050fb6d8448b45e88b7de4488b45d8c744241000000000c7442408000000008b75ec8934244589c14189f889de4889c7e8558df4ff",
+      "meaning": "queued handler six word argument mapping and false optional flags"
+    },
+    {
+      "address": 6700410,
+      "bytes": "488b45d88b400e48984889c6488b45d88b400a48984889c1488b45d88b400648984889c2488b45d80fb640050fb6d8488b45e8c704240000000041b9000000004989f089de4889c7e8e973f4ff",
+      "meaning": "immediate three packet DWORDs signextended and direct call"
+    },
+    {
+      "address": 5950080,
+      "bytes": "8b8048140000250000100085c00f8541020000",
+      "meaning": "queued admission raw flag0x100000 suppresses"
+    },
+    {
+      "address": 5950134,
+      "bytes": "85c00f94c084c00f8514020000",
+      "meaning": "failed validation suppresses before slot reserve"
+    },
+    {
+      "address": 5950217,
+      "bytes": "837dc408740d837dc4097407b801000000eb05b80000000084c00f85b1010000",
+      "meaning": "owner flag40000 skips all except kinds8/9"
+    },
+    {
+      "address": 5950396,
+      "bytes": "488b45c88b80001300008945b4837dc4087406837dc4097512488b45c848054c1400004889c7e843df0200",
+      "meaning": "conditional operand rewrite then kinds8/9 clear queue"
+    },
+    {
+      "address": 5950498,
+      "bytes": "48054c1400004889c7e8dcdd0200488945e048837de0000f849c000000",
+      "meaning": "reserve at NPC+144c and full early exit"
+    },
+    {
+      "address": 5950527,
+      "bytes": "488b45e08b55c48910488b45e08b55c0895004488b45e08b55bc895008488b45e08b55b889500c488b45e08b55b4895010488b45e08b5510895014",
+      "meaning": "six complete DWORD stores in slot offsets0..14"
+    },
+    {
+      "address": 5950611,
+      "bytes": "8b804814000089c281e2fffff7ff488b45c8899048140000",
+      "meaning": "successful enqueue conditional clear of raw bit0x80000"
+    },
+    {
+      "address": 5950664,
+      "bytes": "488b45c88990e4180000",
+      "meaning": "successful enqueue stores frame to NPC+18e4"
+    },
+    {
+      "address": 5950727,
+      "bytes": "8b804001000083f8057506837d9409750f488b45988b804001000083f806750ab800000000e9bb060000837d94087406837d9409750ab801000000e9a5060000",
+      "meaning": "validation initial state5/6 rules and kind8/9 short circuit"
+    },
+    {
+      "address": 5950812,
+      "bytes": "8b459483f81c77764898ba010000004889d389c148d3e34889d82500c002144885c0745a",
+      "meaning": "conditional unsignedkind<=28 and command mask1402c000"
+    },
+    {
+      "address": 5951041,
+      "bytes": "c1f80683f8020f94c084c07422837d9412741c837d94057416837d940b7410837d940a740ab800000000e97c050000",
+      "meaning": "shifted attr a8 equals2 exception command IDs"
+    },
+    {
+      "address": 5951111,
+      "bytes": "83e00885c00f95c084c0742e837d94127428837d94187422837d9419741c837d94057416837d940b7410837d940a740ab800000000e92b050000",
+      "meaning": "attr c1 bit8 exception command IDs"
+    },
+    {
+      "address": 5951223,
+      "bytes": "c1f80683f8037507b801000000eb05b80000000084c0740ab800000000e9d3040000",
+      "meaning": "shifted attr a8 classification rejection branch"
+    },
+    {
+      "address": 5951336,
+      "bytes": "837d94027406837d9417750ab801000000e96e040000b800000000e964040000",
+      "meaning": "query17 permits only kind2 or17 after preceding checks"
+    },
+    {
+      "address": 5951371,
+      "bytes": "83f803746183f8037f0e83f8020f842d030000e94404000083e80683f8010f8738040000488b4598",
+      "meaning": "command branch selection for2/3/6/7"
+    },
+    {
+      "address": 5951439,
+      "bytes": "85c07e07b801000000eb05b80000000084c00f84fc030000b800000000e9fb030000",
+      "meaning": "commands6/7 require empty queue and state0"
+    },
+    {
+      "address": 5952207,
+      "bytes": "8b805c01000083f803750ab800000000e908010000",
+      "meaning": "kind2 raw actorKind3 rejection"
+    },
+    {
+      "address": 5952487,
+      "bytes": "b8010000004881c4880000005bc9c3",
+      "meaning": "validator final numeric1 is a local validation result only"
+    },
+    {
+      "address": 5943792,
+      "bytes": "8b8048140000250000000485c0740ab800000000e93b180000",
+      "meaning": "immediate raw flag4000000 rejection differs from queued flag"
+    },
+    {
+      "address": 5943863,
+      "bytes": "8b804001000083f8057412488b8578feffff8b804001000083f806751c83bd74feffff0d750983bd54feffff00750ab800000000e9d4170000",
+      "meaning": "immediate state5/6 conditional kind13 path with extra flag"
+    },
+    {
+      "address": 5943937,
+      "bytes": "488b8578feffff8990e4180000488b8578feffff4889c7e8c52c0200",
+      "meaning": "immediate timestamp and sideeffect precede command switch"
+    },
+    {
+      "address": 5960687,
+      "bytes": "48837db800741e488b55b8488b45a84889d64889c7e8e5f5ffff85c07407b801000000eb05b80000000084c00f84e7060000",
+      "meaning": "consumer first opaque predicate may retain head without pop"
+    },
+    {
+      "address": 5960741,
+      "bytes": "488b55b8488b0a488988f0120000488b4a08488988f8120000488b521048899000130000488b45a848054c1400004889c7e871b60200",
+      "meaning": "consumer copies24bytes into active fields then pops before later checks"
+    },
+    {
+      "address": 5960857,
+      "bytes": "85c00f95c084c00f8465060000",
+      "meaning": "later consumer predicate can fail after pop"
+    },
+    {
+      "address": 4955898,
+      "bytes": "8b80380100002500020000c9c3",
+      "meaning": "NPC classification raw flags at138 mask200"
+    },
+    {
+      "address": 4955924,
+      "bytes": "8b803c010000c9c3",
+      "meaning": "associated player numeric reference at13c"
+    },
+    {
+      "address": 5065362,
+      "bytes": "488b052f9a9b018b401cc9c3",
+      "meaning": "stamp helper reads global logical frame+1c"
+    }
+  ],
+  "directCalls": [
+    {
+      "address": 6138363,
+      "target": 6138666
+    },
+    {
+      "address": 6138641,
+      "target": 6138692
+    },
+    {
+      "address": 6700280,
+      "target": 5950034
+    },
+    {
+      "address": 6700482,
+      "target": 5943728
+    },
+    {
+      "address": 5950129,
+      "target": 5950690
+    },
+    {
+      "address": 5950180,
+      "target": 5066556
+    },
+    {
+      "address": 5950208,
+      "target": 5065144
+    },
+    {
+      "address": 5950434,
+      "target": 6138666
+    },
+    {
+      "address": 5950489,
+      "target": 6011200
+    },
+    {
+      "address": 5950507,
+      "target": 6138380
+    },
+    {
+      "address": 5950642,
+      "target": 6086498
+    },
+    {
+      "address": 5950657,
+      "target": 5065354
+    },
+    {
+      "address": 5951434,
+      "target": 6123226
+    },
+    {
+      "address": 5943832,
+      "target": 5064966
+    },
+    {
+      "address": 5943930,
+      "target": 5065354
+    },
+    {
+      "address": 5943960,
+      "target": 6086498
+    },
+    {
+      "address": 5960678,
+      "target": 6138510
+    },
+    {
+      "address": 5960708,
+      "target": 5958126
+    },
+    {
+      "address": 5960790,
+      "target": 6138572
+    },
+    {
+      "address": 5960852,
+      "target": 5956670
+    },
+    {
+      "address": 5962392,
+      "target": 6591322
+    },
+    {
+      "address": 5962497,
+      "target": 6591322
+    }
+  ],
+  "queue": {
+    "npcOffset": 5196,
+    "capacity": 5,
+    "slotStride": 24,
+    "wordOffsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+    ],
+    "countByteOffset": 120,
+    "headByteOffset": 121,
+    "nativeCountAndHeadReadAsSignedByte": true,
+    "reserveEntry": 6138380,
+    "peekEntry": 6138510,
+    "popEntry": 6138572,
+    "clearEntry": 6138666,
+    "advanceEntry": 6138692,
+    "fullRule": "signed count >4 returns null; valid initialized domain0..5",
+    "tailRule": "(signed head + signed count) %5, then count++ before pointer return",
+    "slotAddressRule": "queue +24*tail",
+    "expandOrOverwriteWhenFull": false,
+    "popRule": "if signed count>0: clear only old head word0; head=(head+1)%5; count--",
+    "clearRule": "count=0,head=0; no slot write",
+    "unknownOriginalTypeOrMethodNames": true
+  },
+  "packetMapping": {
+    "queued": {
+      "originalSymbol": "_ZN16KProtocolProcess18C2S_NpcCommandSyncEiPhi",
+      "opcode": 35,
+      "applicationLengthRule": "variable; handler does not recheck length",
+      "kindByteOffset": 5,
+      "rejectedKind": 26,
+      "word0": "zero-extended kind byte",
+      "word1": "int32 packet+6",
+      "word2": "int32 packet+10",
+      "word3": "int32 packet+14, except kind2 masks low16",
+      "word4": "kind3 int32 packet+18; otherwise0; upper admission may overwrite under opaque condition",
+      "word5": "kind3 int32 packet+22; otherwise0",
+      "minimumReadBytesNonRejectedKind": 18,
+      "minimumReadBytesKind3": 26
+    },
+    "immediate": {
+      "originalSymbol": "_ZN16KProtocolProcess23C2S_NpcImmedCommandSyncEiPhi",
+      "opcode": 36,
+      "fixedApplicationBytes": 18,
+      "entry": 5943728,
+      "packetOperandsSignExtendedTo64": true,
+      "usesThisQueueAdmissionPath": false
+    }
+  },
+  "upperAdmission": {
+    "entry": 5950034,
+    "implemented": false,
+    "initialNpcFlagsOffset": 5192,
+    "initialForbiddenMask": 1048576,
+    "validationEntry": 5950690,
+    "notPureBecauseOpaqueSideEffects": true,
+    "associatedPlayerReferenceOffset": 316,
+    "associatedPlayerMask": 262144,
+    "maskExceptionKinds": [
+      8,
+      9
+    ],
+    "queueClearKindsAfterAdmission": [
+      8,
+      9
+    ],
+    "postEnqueueFrameStampOffset": 6372,
+    "stampSource": "g_GlobalVariable+0x1c via0x4d4a8a",
+    "preFullCheckMayHaveOpaqueEffects": true,
+    "validationCommandMaskKinds": [
+      14,
+      15,
+      17,
+      26,
+      28
+    ]
+  },
+  "consumer": {
+    "entry": 5960652,
+    "firstOpaquePredicate": 5958126,
+    "firstFalseRetainsHead": true,
+    "activeCommandCopyOffset": 4848,
+    "bytesCopied": 24,
+    "popBeforeSecondOpaquePredicate": true,
+    "secondOpaquePredicate": 5956670,
+    "laterFalseCanOccurAfterPop": true,
+    "popDoesNotProveExecution": true,
+    "schedulingAndBusinessExecutionImplemented": false
+  },
+  "managedNewPolicies": [
+    "CLR initializes slots to zero; native reset only cursors",
+    "whole immutable value copied before count commit; no writable reservation escapes",
+    "single-owner serialized use; no cross-thread atomicity promised",
+    "private cursor domain0..5/0..4 checked on methods; corrupt raw state cannot be imported",
+    "peek/pop return value copies and inspection returns owned arrays",
+    "physical stale slots remain explicitly inspectable but absent from pending snapshots",
+    "all command kinds and operands are opaque int32 storage; no admission or execution authority"
+  ],
+  "boundaries": {
+    "nativeCodeOrLuaExecuted": false,
+    "networkPortOrRawPacketAdapter": false,
+    "authenticationOrArbiterBypassed": false,
+    "liveActorOrRuntimeBinding": false,
+    "worlddbUsed": false,
+    "queueBehaviorImplemented": true,
+    "unknownBusinessCommandsExecuted": false
+  }
+}

@@ -147,6 +147,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The byte-only startup reader](script-startup/README.md) preserves original row order, nonzero Enable semantics, clipped raw script/function cells, optional manifest prefix rules and explicit selector observations. Post-integration Release validation passes 566 checks against the actual package/loose inputs; 49 independent Python cases regenerate byte-identically. The pinned loose profile produces zero table-call candidates, the package produces two, and the absent manifest stays NotSupplied. Candidates are distinct from registrations, source loading and execution; there is no filesystem scan or Lua host. Undefined integer overflow and allocation bounds have explicit NEW rejection policies.
 
+## Stage 23: fixed raw NPC command FIFO
+
+[The five-slot actor command queue](actor-commands/README.md) implements six-int32 storage, full rejection, native wrap order, cursor-only Clear and kind-only Pop. Post-integration Release tests pass eleven scenarios / 464,067 assertions plus fifteen static verifier tests. Input/output copies and valid-cursor guards are explicit NEW managed policies. Source consumption pops before a later opaque validator, so removal never means execution. Admission, immediate commands, skills, movement, authentication and tick execution remain outside this storage module.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
