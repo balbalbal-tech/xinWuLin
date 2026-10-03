@@ -1,0 +1,67 @@
+{
+  "entry": 5839865,
+  "endExclusive": 5839906,
+  "sha256": "d49d04a32e61033f0f15757d4b9a25f74f332e6696323feb48aa1409b93ce5b9",
+  "instructions": [
+    [
+      5839865,
+      "55",
+      "push   rbp"
+    ],
+    [
+      5839866,
+      "4889e5",
+      "mov    rbp,rsp"
+    ],
+    [
+      5839869,
+      "48897df8",
+      "mov    QWORD PTR [rbp-0x8],rdi"
+    ],
+    [
+      5839873,
+      "48817df8ff010000",
+      "cmp    QWORD PTR [rbp-0x8],0x1ff"
+    ],
+    [
+      5839881,
+      "7710",
+      "ja     591c1b <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x6034d>"
+    ],
+    [
+      5839883,
+      "b800020000",
+      "mov    eax,0x200"
+    ],
+    [
+      5839888,
+      "ba00000000",
+      "mov    edx,0x0"
+    ],
+    [
+      5839893,
+      "48f775f8",
+      "div    QWORD PTR [rbp-0x8]"
+    ],
+    [
+      5839897,
+      "eb05",
+      "jmp    591c20 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x60352>"
+    ],
+    [
+      5839899,
+      "b801000000",
+      "mov    eax,0x1"
+    ],
+    [
+      5839904,
+      "c9",
+      "leave"
+    ],
+    [
+      5839905,
+      "c3",
+      "ret"
+    ]
+  ]
+}

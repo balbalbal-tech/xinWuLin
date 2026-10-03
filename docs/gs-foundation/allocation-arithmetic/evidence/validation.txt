@@ -1,0 +1,44 @@
+Debug
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.05
+PASS Exact 64-bit unsigned source contract
+PASS Source zero fault represented explicitly
+PASS Every small-branch divisor
+PASS 511/512 branch edge and fixture widths
+PASS Every bit-width boundary
+PASS Deterministic uint64 oracle
+PASS Pure static surface without storage grant
+PASS 7/7; 166266 assertions
+Release
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.16
+PASS Exact 64-bit unsigned source contract
+PASS Source zero fault represented explicitly
+PASS Every small-branch divisor
+PASS 511/512 branch edge and fixture widths
+PASS Every bit-width boundary
+PASS Deterministic uint64 oracle
+PASS Pure static surface without storage grant
+PASS 7/7; 166266 assertions
+test_exact_width_and_zero_boundary (__main__.Tests.test_exact_width_and_zero_boundary) ... ok
+test_frozen_determinism (__main__.Tests.test_frozen_determinism) ... ok
+test_no_allocation_or_name_fabrication (__main__.Tests.test_no_allocation_or_name_fabrication) ... ok
+test_operand_text_tamper (__main__.Tests.test_operand_text_tamper) ... ok
+test_whole_body_tamper (__main__.Tests.test_whole_body_tamper) ... ok
+test_wrong_elf (__main__.Tests.test_wrong_elf) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.270s
+
+OK
+
+Compile items: Recovered_BufferElementCount.cs only
+No target writes or native execution

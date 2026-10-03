@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceEntry": 5839865,
+  "sourceBodyBytes": 41,
+  "sourceBodySha256": "d49d04a32e61033f0f15757d4b9a25f74f332e6696323feb48aa1409b93ce5b9",
+  "exactEntrySymbols": [],
+  "argumentWidthBits": 64,
+  "unsignedComparison": true,
+  "threshold": 511,
+  "smallBranchNumerator": 512,
+  "largeBranchResult": 1,
+  "zeroSourceBehavior": "x86 unsigned DIV by zero reaches #DE; no source guard",
+  "managedZeroBehavior": "NEW managed DivideByZeroException; native fault/signal/ABI not reproduced",
+  "sourceEffects": {
+    "objectWrites": false,
+    "globalReadsOrWrites": false,
+    "nativeCalls": false,
+    "allocation": false
+  },
+  "provenCallFixtures": [
+    {
+      "elementWidth": 12,
+      "result": 42
+    },
+    {
+      "elementWidth": 20,
+      "result": 25
+    }
+  ],
+  "boundaries": {
+    "storageConstructed": false,
+    "allocatorHooksExecuted": false,
+    "npcComplete": false,
+    "poolReady": false,
+    "nativeOrLuaExecuted": false,
+    "worlddbOrCredentialsRead": false
+  }
+}

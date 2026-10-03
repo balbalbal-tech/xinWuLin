@@ -223,6 +223,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The owned path context](path-context/README.md) closes prefix mutation, the parent/dot reduction order and distinct loose/package byte builders. Post-integration Release validation passes 24 scenarios / 202 assertions and 326 independent checks, including 244 complete-buffer vectors that preserve post-NUL bytes. Default-project builds also pass. Required prior storage, null/empty/lookahead differences and NEW bounds remain explicit. Existing FileSource/Pak bytes are unchanged, broader raw outputs are not silently admitted into their canonical subset, and no host CWD change, file opening or world setup occurs.
 
+## Stage 42: complete allocation-size arithmetic
+
+[The source element-count helper](allocation-arithmetic/README.md) preserves the full 64-bit unsigned `0x591bf9` branch: inputs above 511 return one, smaller nonzero inputs divide 512 by width. Post-integration Release validation passes seven scenarios / 166,266 assertions and six static tests. Zero explicitly reports a managed division exception rather than a fabricated count or native process fault. This finite arithmetic performs no allocation and grants no container readiness; the managed storage/lifetime adapter remains separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

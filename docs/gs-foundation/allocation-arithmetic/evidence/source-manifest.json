@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "slice": "Complete unsigned 64-bit arithmetic at 591bf9, no allocation adapter yet",
+  "source": {
+    "logicalPath": "analysis-inputs/SO2GameSvrD.decoder-verified.elf",
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "entry": 5839865,
+    "bodyBytes": 41
+  },
+  "readOnlyTargetHead": "3ae584b051b76f836410c97ef107bcea637df988",
+  "proofDependency": {
+    "repositoryPath": "tools/gs_network/verify_elf.py",
+    "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+  },
+  "verification": {
+    "debug": {
+      "scenarios": 7,
+      "assertions": 166266
+    },
+    "release": {
+      "scenarios": 7,
+      "assertions": 166266
+    },
+    "staticTests": 6,
+    "compilerWarnings": 0,
+    "compilerErrors": 0,
+    "compileItems": [
+      "Recovered_BufferElementCount.cs"
+    ]
+  },
+  "managedDifference": "Zero source DIV reaches x86 #DE; managed API explicitly throws DivideByZeroException without claiming signal/unwind equivalence",
+  "boundaries": [
+    "No heap allocation, hook execution, storage state, temporary lifetime or readiness grants",
+    "No original GS/native/Lua execution, worlddb or credentials",
+    "Other allocation/copy/destruction contract work is separate and excluded from this frozen whitelist"
+  ],
+  "integrationFiles": [
+    "docs/gs-foundation/allocation-arithmetic/README.md",
+    "docs/gs-foundation/allocation-arithmetic/evidence/allocation-arithmetic-contract.json",
+    "docs/gs-foundation/allocation-arithmetic/evidence/function.json",
+    "docs/gs-foundation/allocation-arithmetic/evidence/source-manifest.json",
+    "docs/gs-foundation/allocation-arithmetic/evidence/validation.txt",
+    "server/GS/AllocationArithmetic/GsFoundation.AllocationArithmetic.csproj",
+    "server/GS/AllocationArithmetic/Recovered_BufferElementCount.cs",
+    "tests/GsFoundation.AllocationArithmetic/GsFoundation.AllocationArithmetic.Tests.csproj",
+    "tests/GsFoundation.AllocationArithmetic/Program.cs",
+    "tests/GsFoundation.AllocationArithmetic/test_elf_verifier.py",
+    "tools/gs_allocation_arithmetic/verify_elf.py"
+  ]
+}
