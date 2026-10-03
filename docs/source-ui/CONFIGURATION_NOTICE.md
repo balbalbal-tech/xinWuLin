@@ -1,3 +1,5 @@
+> 来源范围纠正（2026-10-03）：最新要求不依赖 worlddb.bin 及其导出JSON/CSV/缓存映射。本文涉及角色、NPC、物品、技能、任务数值/规则的结果仅为历史 client-ref 重建 fixture，不是 GS 权威或 GS 玩法恢复；相关复现命令现暂停。原 Unity UI/美术及独立交互框架可保留。详见 [UI_DATA_AUTHORITY_CORRECTION.md](UI_DATA_AUTHORITY_CORRECTION.md)。
+
 # 原控件中的配置来源声明
 
 绑定已提交的 `RuntimeConfigurationProvenance` 契约：AuthResult 和 WorldSnapshot 中的 ValueAuthority/Notice 等字段来自经过校验的服务端。`RuntimeMode=unity-source` 不被当作所有数值仍是原始值的证据。

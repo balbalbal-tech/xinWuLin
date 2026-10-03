@@ -1,3 +1,5 @@
+> 来源范围纠正（2026-10-03）：最新要求不依赖 worlddb.bin 及其导出JSON/CSV/缓存映射。本文涉及角色、NPC、物品、技能、任务数值/规则的结果仅为历史 client-ref 重建 fixture，不是 GS 权威或 GS 玩法恢复；相关复现命令现暂停。原 Unity UI/美术及独立交互框架可保留。详见 [UI_DATA_AUTHORITY_CORRECTION.md](UI_DATA_AUTHORITY_CORRECTION.md)。
+
 # 原技能窗与图标静态索引
 
 固定来源为 Unity commit `10997606fbcb870f23762487239e6a5fa9f7db72`。此阶段只有资源保留和静态索引，不代表技能业务/画面已经验收；实时学习、持有、可执行状态只由服务器确定。

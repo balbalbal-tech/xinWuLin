@@ -1,0 +1,296 @@
+{
+  "status": "SUSPENDED_NOT_GS_AUTHORITY_NOT_FULLY_VALIDATED",
+  "baseCommit": "980eb41008df43ce4c60f96f51528f9bc0432b92",
+  "patchSha256": "8bd5e7d86c6430de9bb8cb1df8141a8f9352f8812afc6c82e57d9c98827bb547",
+  "files": [
+    {
+      "path": "client/Main.cs",
+      "sha256": "56312779fcea4e9c88efedefc6f1344d1b5a72b60b60538a68cc2342d446d35b",
+      "bytes": 32997,
+      "status": "modified"
+    },
+    {
+      "path": "client/QA/Main.Qa.Native.cs",
+      "sha256": "dd481611e0fa324b2ac7e6edb413a28013f3af35f60a8ff611338f62cf1b94d9",
+      "bytes": 17131,
+      "status": "modified"
+    },
+    {
+      "path": "client/QA/SourceUiSkillProbe.cs",
+      "sha256": "56e05c4e2711fd2471559c55ccc14b6adedbc9b1c269e53f0d8e6339f5c13364",
+      "bytes": 9779,
+      "status": "untracked"
+    },
+    {
+      "path": "client/QA/SourceUiSkillProbe.tscn",
+      "sha256": "4de11849b47d9125d6e534dedeabc3e6545c241082fbcefbb0e915fdd56f91da",
+      "bytes": 178,
+      "status": "untracked"
+    },
+    {
+      "path": "client/QA/encode_native_idle_video.py",
+      "sha256": "8adfcc49669af8ce826b5dc3a73a9910985ba6d0ef31bcbc5b1cddadc79483c7",
+      "bytes": 2452,
+      "status": "modified"
+    },
+    {
+      "path": "client/UI/GameUi.SourceGuards.cs",
+      "sha256": "d597b7ceec8255c1b171e3a7ff8d07ba64c6fe2406c7daffedecc459e8ac44c5",
+      "bytes": 954,
+      "status": "untracked"
+    },
+    {
+      "path": "client/UI/GameUi.SourceSkills.cs",
+      "sha256": "5948c549079bf29140fa796b34b3af70cc5e89da3abd0a2a87939a71732b999f",
+      "bytes": 12673,
+      "status": "untracked"
+    },
+    {
+      "path": "client/UI/SourceSkillCatalog.cs",
+      "sha256": "b564ecfbd5d7846186036f368af8971898d03be9df8a1d51002d933357aff507",
+      "bytes": 4192,
+      "status": "untracked"
+    },
+    {
+      "path": "client/World/ActorView.cs",
+      "sha256": "dc24fdf7f991fe310219b968c399378bc0d6ef311b79ba79d3ca2bf54e585dd3",
+      "bytes": 17418,
+      "status": "modified"
+    },
+    {
+      "path": "client/World/NativeCombatInput.cs",
+      "sha256": "a0d278f1beceffe2b661250571019cb3d29657babc2bd8621c10f4d178362746",
+      "bytes": 1958,
+      "status": "untracked"
+    },
+    {
+      "path": "client/World/NativeCombatPresentation.cs",
+      "sha256": "a018a6505fae8929c8a3638ae9fc51da78e5412350e6d8fb399a793c2f29fff0",
+      "bytes": 14205,
+      "status": "untracked"
+    },
+    {
+      "path": "client/World/NativeCombatPresentationSink.cs",
+      "sha256": "cd51bde297b6d15b4cd15b09cc63ce02f6812fb2f9f77276911c9776500755ff",
+      "bytes": 3621,
+      "status": "untracked"
+    },
+    {
+      "path": "client/World/SourceSpellEffects.cs",
+      "sha256": "5405bd2484870b60d60883a2ac1fda1373a3a9a247df41c8f520bbdb6574e20f",
+      "bytes": 15801,
+      "status": "modified"
+    },
+    {
+      "path": "docs/native-runtime/STAGE_E_SKILL_STATE.md",
+      "sha256": "55401fce0cf95a71bbf959a53cac3d3dce409f8c256739279b358cf99d3e9b51",
+      "bytes": 4881,
+      "status": "untracked"
+    },
+    {
+      "path": "docs/native-runtime/stage-e-combat-regression-tests.txt",
+      "sha256": "1f8fd0121b9bf456a6711f7e68b81dab492a34ca307bd3c96a0a9f2cd22d4ed0",
+      "bytes": 440,
+      "status": "untracked"
+    },
+    {
+      "path": "docs/native-runtime/stage-e-config-regression-tests.txt",
+      "sha256": "9990ea398b8c5a310d9b3bfdaf7b2d961cc9e9c7168e774674358e9fe1a5992c",
+      "bytes": 216,
+      "status": "untracked"
+    },
+    {
+      "path": "docs/native-runtime/stage-e-demo-regression-tests.txt",
+      "sha256": "1f88183fbe480896e809a8691d4e5ff9db6c674a5ad8d66e4e9b66e036cd6097",
+      "bytes": 1933,
+      "status": "untracked"
+    },
+    {
+      "path": "docs/native-runtime/stage-e-native-regression-tests.txt",
+      "sha256": "3cedf94ec971f5c1544b429d489b94ef2d33c854651dfd1f7583a5ddcd13c0c1",
+      "bytes": 385,
+      "status": "untracked"
+    },
+    {
+      "path": "docs/native-runtime/stage-e-skill-state-tests.txt",
+      "sha256": "33418eaea71591b3514e4fb495792bbcfa3c786069728d1f597b3635cd0b1b8f",
+      "bytes": 213,
+      "status": "untracked"
+    },
+    {
+      "path": "docs/source-audit/NATIVE_COMBAT_PRESENTATION.md",
+      "sha256": "9096072ba7685542248bd4217ddebbf37ea217b5e120572a1bb70b83a85e4e30",
+      "bytes": 5828,
+      "status": "untracked"
+    },
+    {
+      "path": "docs/source-audit/SFX_KS_HIT_SHAPE_AUDIT.json",
+      "sha256": "a3e9cd24e7782da91cc180b8dabd627f25ecfc09138f5c0557444ea4b0446beb",
+      "bytes": 4106,
+      "status": "untracked"
+    },
+    {
+      "path": "docs/source-audit/SFX_KS_HIT_SHAPE_AUDIT.md",
+      "sha256": "33c5249d0acc0f036ab2e7c95b756f8c2a05528e2fd2277778b0861b126e97a4",
+      "bytes": 3242,
+      "status": "untracked"
+    },
+    {
+      "path": "server/Commands.cs",
+      "sha256": "0df0768595d2386332ee016e3e80e380fb803e82c5d8bea608bfed1586126396",
+      "bytes": 20212,
+      "status": "modified"
+    },
+    {
+      "path": "server/GameServer.cs",
+      "sha256": "af47c613d3b7af6e9ddce5739054905c8a5ac332f19c4cb0a54fd049bc7eca0d",
+      "bytes": 16506,
+      "status": "modified"
+    },
+    {
+      "path": "server/Program.cs",
+      "sha256": "ea42f4be75f2b1eadf07db87563fdf1ea353a527f5c0163ab19264765869267c",
+      "bytes": 2532,
+      "status": "modified"
+    },
+    {
+      "path": "server/Storage.cs",
+      "sha256": "b3c7e2b34b02e993895ebb24c3da3bd42d3736fe4669de9d74f2f8857d27805a",
+      "bytes": 6518,
+      "status": "modified"
+    },
+    {
+      "path": "server/UnityCombat.cs",
+      "sha256": "1a84a08f8500ffe01eacd672bdcf03998787192b9e7216492016a7abba21797b",
+      "bytes": 25074,
+      "status": "modified"
+    },
+    {
+      "path": "server/UnityRuntime.cs",
+      "sha256": "2b205df81fe390b7f4ff4151812ce23f5625eb7efa4df2deb5b194e886e1f845",
+      "bytes": 14378,
+      "status": "modified"
+    },
+    {
+      "path": "server/UnitySkills.cs",
+      "sha256": "257d15954bd0dec948a3267ffeb483417ca03f32f913881a2cae1c4f64eb76e5",
+      "bytes": 5895,
+      "status": "untracked"
+    },
+    {
+      "path": "shared/Protocol.cs",
+      "sha256": "92334351ea6f4cb9d090a7cd768b46c82b6b26357c5307caf70766a4a7d32965",
+      "bytes": 18921,
+      "status": "modified"
+    },
+    {
+      "path": "tests/NativeActorProbe/Harness.cs",
+      "sha256": "f3c40dd058a5b144ed0854e48be2a30332cf380b81db89a03175dcaadca5011e",
+      "bytes": 9674,
+      "status": "modified"
+    },
+    {
+      "path": "tests/NativeCombatActorProbe/.gitignore",
+      "sha256": "e29516994193e5efdfbd4ae5c880261ee92186228f8afd62c8ffec5bc8b56a39",
+      "bytes": 15,
+      "status": "untracked"
+    },
+    {
+      "path": "tests/NativeCombatActorProbe/Harness.cs",
+      "sha256": "71b032481e787290a6b4f3c2286ea87d496eddbcf0f2f4c6d2dc9a5d9f1886ea",
+      "bytes": 13189,
+      "status": "untracked"
+    },
+    {
+      "path": "tests/NativeCombatActorProbe/Harness.tscn",
+      "sha256": "b286c190c631b5fbc6435de86a15273e1ce4123cbeecbecd9dcc70dcfed789d4",
+      "bytes": 153,
+      "status": "untracked"
+    },
+    {
+      "path": "tests/NativeCombatActorProbe/NativeCombatActorProbe.csproj",
+      "sha256": "a0265b4b0b7ddc7393631b3990de83f604cc38b6ddbf73a3421476ef094351c9",
+      "bytes": 1559,
+      "status": "untracked"
+    },
+    {
+      "path": "tests/NativeCombatActorProbe/project.godot",
+      "sha256": "cdf20e6c4940d0b89c004859cdeae344645d8e6774e8a33ca250322173a176eb",
+      "bytes": 224,
+      "status": "untracked"
+    },
+    {
+      "path": "tests/NativeCombatActorProbe/run.py",
+      "sha256": "103c8ff30fd014fe851cb2b2b93051883a955fe5e1afc76dc86cc306535ea178",
+      "bytes": 4221,
+      "status": "untracked"
+    },
+    {
+      "path": "tests/NativeCombatPresentation/.gitignore",
+      "sha256": "416c368351d655294bc29cfb669584917dfdbdc1f6166378117900ce07135c08",
+      "bytes": 7,
+      "status": "untracked"
+    },
+    {
+      "path": "tests/NativeCombatPresentation/NativeCombatPresentation.csproj",
+      "sha256": "e256315a71b611d14b03460a2911a1d8f34b7ecee3581d3c03fef783bb750575",
+      "bytes": 668,
+      "status": "untracked"
+    },
+    {
+      "path": "tests/NativeCombatPresentation/NuGet.Config",
+      "sha256": "9508cae5f76364f56e80eb97cb16493977243cf38e5cca6284e3d74f83b20a2c",
+      "bytes": 74,
+      "status": "untracked"
+    },
+    {
+      "path": "tests/NativeCombatPresentation/Program.cs",
+      "sha256": "442b94532564d7695dc51307b48c51bcb1d00de180b39c9e7b63ff18fd1fd911",
+      "bytes": 19416,
+      "status": "untracked"
+    },
+    {
+      "path": "tests/NativeCombatPresentation/frozen-slice-sha256.json",
+      "sha256": "d45d4f37052d502757475baab1485e42aef9a8edac873f4f2a9aa988e1d29e96",
+      "bytes": 1556,
+      "status": "untracked"
+    },
+    {
+      "path": "tests/NativeCombatPresentation/run.py",
+      "sha256": "825e67f6e682819ce5329e0c7f9d67332c00731f23501c8ff0dedb0b1726d09a",
+      "bytes": 2834,
+      "status": "untracked"
+    },
+    {
+      "path": "tests/NativeCombatPresentation/verified-build.txt",
+      "sha256": "80d7f9d312d79d339c874c8fcf4db5f46698526663cc6463dd7e8a3e67c85b39",
+      "bytes": 60,
+      "status": "untracked"
+    },
+    {
+      "path": "tests/NativeCombatPresentation/verified-result.json",
+      "sha256": "12bab2aab4c8bedc23593a29ee6f6fb024f277451927c06a75d163293f9de363",
+      "bytes": 16155,
+      "status": "untracked"
+    },
+    {
+      "path": "tests/NativeSkillState/NativeSkillState.csproj",
+      "sha256": "c8b42aeb21862fbbb4e97e4fbdab3799d8eb2b4f89fd1b3ba1f5fbf403e0eaf2",
+      "bytes": 385,
+      "status": "untracked"
+    },
+    {
+      "path": "tests/NativeSkillState/Program.cs",
+      "sha256": "bc98805c572d3c12e418a3d54b708fb1d1bbdd0f6494d1c00e39f97fd66d8947",
+      "bytes": 7736,
+      "status": "untracked"
+    },
+    {
+      "path": "tools/audit_source_sprite_shapes.py",
+      "sha256": "717bffab0530364ae1181eb53e97fcb95b60f940abb7ffa85c99c532a1be9cc3",
+      "bytes": 3661,
+      "status": "untracked"
+    }
+  ],
+  "note": "Inert preservation only; applying this patch is not authorized by its presence. Do not execute the client-reference fixtures under the current GS-only direction. SHA verifies snapshot bytes, not behavior."
+}

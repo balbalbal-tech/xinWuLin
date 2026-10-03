@@ -1,3 +1,5 @@
+> 来源范围纠正（2026-10-03）：最新要求不依赖 worlddb.bin 及其导出JSON/CSV/缓存映射。本文涉及角色、NPC、物品、技能、任务数值/规则的结果仅为历史 client-ref 重建 fixture，不是 GS 权威或 GS 玩法恢复；相关复现命令现暂停。原 Unity UI/美术及独立交互框架可保留。详见 [UI_DATA_AUTHORITY_CORRECTION.md](UI_DATA_AUTHORITY_CORRECTION.md)。
+
 # Slice 2：原角色窗、确认与原数据展示
 
 本批在已提交的第一 UI slice 上继续实现，仍不改动 Unity 源工程。不是把之前丢失的文件假称找回。

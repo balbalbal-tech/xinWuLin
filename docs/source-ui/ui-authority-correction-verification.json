@@ -1,0 +1,61 @@
+{
+  "scope": "documentation/source-authority correction only; no runtime tests or exports after policy change",
+  "dataAuthority": "worlddb and derivatives suspended; GS adapter required",
+  "documentationFiles": [
+    {
+      "path": "docs/source-ui/README.md",
+      "sha256": "4df498e37e24c28439191df9234fe61a8b8caa94fef5ecb75df8323cbc756559"
+    },
+    {
+      "path": "docs/source-ui/SLICE_2_CHARACTERS_NATIVE_ITEMS.md",
+      "sha256": "ea725cab71c7016645ccce8914fea46e38fc0396f46969f89a3d24a451348e6d"
+    },
+    {
+      "path": "docs/source-ui/SLICE_3_NPC_QUESTS.md",
+      "sha256": "20f202774b0888afcd7f1f8d93a78311e6803c6a6a8578df083c6eef173cdbc4"
+    },
+    {
+      "path": "docs/source-ui/SKILL_SOURCE_INDEX.md",
+      "sha256": "f82dccb6716ff5e852fb1d3dc0a6fe7b6436c8887469d9ec0950c36bf7f23dec"
+    },
+    {
+      "path": "docs/source-ui/CONFIGURATION_NOTICE.md",
+      "sha256": "3c7be151ae3282fc7e1b1b67bd49a9f7006adec0657bd1c7a82484b4e945cef2"
+    },
+    {
+      "path": "docs/source-ui/QUEST_SCROLL_RESET.md",
+      "sha256": "456e12970d12bea8232b9bfd28b7158bc81fe37ebd58453d403a4a33a64d6392"
+    },
+    {
+      "path": "docs/source-ui/REMAINING_UI_RESOURCE_AUDIT.md",
+      "sha256": "6e66ded0f722fa7bad2986d28dfdd86273b47558658f59a99cb30c5fb9f9589b"
+    },
+    {
+      "path": "docs/source-ui/UI_DATA_AUTHORITY_CORRECTION.md",
+      "sha256": "cbc0f1b8ba770ec7195781685cd6611b0ec691bcd031778b5c9f69c3046df314"
+    }
+  ],
+  "frozenUiCandidates": [
+    {
+      "path": "client/UI/SourceSkillCatalog.cs",
+      "sha256": "b564ecfbd5d7846186036f368af8971898d03be9df8a1d51002d933357aff507"
+    },
+    {
+      "path": "client/UI/GameUi.SourceSkills.cs",
+      "sha256": "5948c549079bf29140fa796b34b3af70cc5e89da3abd0a2a87939a71732b999f"
+    },
+    {
+      "path": "client/UI/GameUi.SourceGuards.cs",
+      "sha256": "d597b7ceec8255c1b171e3a7ff8d07ba64c6fe2406c7daffedecc459e8ac44c5"
+    },
+    {
+      "path": "client/QA/SourceUiSkillProbe.cs",
+      "sha256": "56e05c4e2711fd2471559c55ccc14b6adedbc9b1c269e53f0d8e6339f5c13364"
+    },
+    {
+      "path": "client/QA/SourceUiSkillProbe.tscn",
+      "sha256": "4de11849b47d9125d6e534dedeabc3e6545c241082fbcefbb0e915fdd56f91da"
+    }
+  ],
+  "frozenUiCandidateStatus": "Not routed; full skill probe not passed; no worlddb-derived execution or new grants authorized"
+}

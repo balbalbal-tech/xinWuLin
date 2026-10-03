@@ -1,3 +1,5 @@
+> 来源范围纠正（2026-10-03）：最新要求不依赖 worlddb.bin 及其导出JSON/CSV/缓存映射。本文涉及角色、NPC、物品、技能、任务数值/规则的结果仅为历史 client-ref 重建 fixture，不是 GS 权威或 GS 玩法恢复；相关复现命令现暂停。原 Unity UI/美术及独立交互框架可保留。详见 [UI_DATA_AUTHORITY_CORRECTION.md](UI_DATA_AUTHORITY_CORRECTION.md)。
+
 # 原 NPC / 对白 / 任务窗恢复
 
 本切片固定 Unity 来源 `10997606fbcb870f23762487239e6a5fa9f7db72`。原 GameObject、Transform、组件序列化字段、图集与字体来源均保留在 JSON 和 manifest 中；没有创建替代面板、卡片、按钮画稿。

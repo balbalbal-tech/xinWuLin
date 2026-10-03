@@ -1,3 +1,5 @@
+> 来源范围纠正（2026-10-03）：最新要求不依赖 worlddb.bin 及其导出JSON/CSV/缓存映射。本文涉及角色、NPC、物品、技能、任务数值/规则的结果仅为历史 client-ref 重建 fixture，不是 GS 权威或 GS 玩法恢复；相关复现命令现暂停。原 Unity UI/美术及独立交互框架可保留。详见 [UI_DATA_AUTHORITY_CORRECTION.md](UI_DATA_AUTHORITY_CORRECTION.md)。
+
 # 原任务滚动初态绑定
 
 实际截图显示原 QuestListForm 左侧首行下方约 306 源像素的空白。来源为原 UIPanel 的 `mClipOffset.y=306`，但恢复界面没有执行内容重置。
