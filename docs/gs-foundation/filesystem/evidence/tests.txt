@@ -1,0 +1,26 @@
+PASS 01 first mounted matching hash wins
+PASS 02 explicit mount ordering, not filename sorting
+PASS 03 first absent hash continues to later successful mount
+PASS 04 loose open success shadows every package
+PASS 05 empty opened loose file does not trigger fallback
+PASS 06 malformed text is returned unchanged without parse fallback
+PASS 07 failed supplied loose open falls back to packages
+PASS 08 exact case succeeds before lowercase retry
+PASS 09 lowercase retry after exact miss
+PASS 10 lowercase retry after explicit exact open failure
+PASS 11 no reverse case-insensitive search
+PASS 12 first package decode error never tries later package
+PASS 13 complete miss and throwing read
+PASS 14 package query retains original byte hash
+PASS 15 loose high bytes preserved during ASCII lowercase retry
+PASS 16 source bytes/path/output ownership
+PASS 17 input mount list mutation does not change precedence
+PASS 18 invalid/duplicate/out-of-order mount keys
+PASS 19 duplicate slash-normalized loose paths
+PASS 20 virtual path traversal/NUL/relative guards
+PASS 21 source identifiers and unavailable content guards
+PASS 22 source snapshots have no cross-package cache history
+PASS 23 exactly 32 successful mounts accepted
+PASS 24 original settings/maps subset yields traced package origin
+PASS 25 complete pinned input inventory includes rejected PACK variant
+PASS 49 assertions in 25 categories

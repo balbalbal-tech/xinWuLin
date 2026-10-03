@@ -75,10 +75,20 @@ dotnet run --project tests/GsFoundation.Configuration/Recovered.GsConfiguration.
   tests/GsFoundation.Configuration/reference-vectors.json
 ```
 
+## Stage 8: explicit file-source precedence
+
+[Mount and cold-lookup rules](filesystem/README.md) now have an immutable in-memory C# adapter with origin metadata. Twenty-five categories / 49 assertions and fifteen code-range witnesses pass after integration. Exact/lowercase loose-open observations precede the first matching successful package; empty or malformed opened content is not silently replaced. The pinned input inventory distinguishes two mounted KAPK files, one rejected PACK file and two absent configured packages. Host-disk root/symlink handling and the original warmed global ID cache are not implemented by this layer.
+
+```sh
+dotnet run --project tests/GsFoundation.Files/Recovered.GsFiles.Tests.csproj -- \
+  "$GS_PAK_INPUTS" runtime/gs-files-validation.json
+python3 -B docs/gs-foundation/filesystem/verify_evidence.py "$GS_ELF"
+```
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
 - Wire framing, configuration boot integration and concrete world/actor services beyond the tested scheduling boundaries
-- Configuration byte parsers and loose/package mounting for the maintained server, then map/actor integration
+- Compose verified readers in a bounded GS configuration-loading entry, then concrete map/actor services
 
 See [overall plan](../gs-reconstruction/README.md) and [NPC/quest source audit](../gs-server-authority/npc-quest/README.md). Existing client-reference gameplay remains a historical fixture, not an input to these modules.

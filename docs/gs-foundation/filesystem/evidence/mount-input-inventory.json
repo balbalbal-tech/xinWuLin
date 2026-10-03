@@ -1,0 +1,49 @@
+{
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "present": 3,
+  "signature_rejected": 1,
+  "supported_mounted": 2,
+  "missing": 2,
+  "runtime_loose_files_observed": false,
+  "configuration": [
+    {
+      "configuration_key": 0,
+      "name": "serverlist.pak",
+      "bytes": 4673,
+      "git_blob_sha1": "c51b3b7c8752449ccce96001720ff4adf8198770",
+      "sha256": "a71eee3d221b7213da36b4755352789d3c7f0fe960b0cd790299e64faa8f760d",
+      "header_magic_hex": "5041434b",
+      "status": "signature_rejected_by_observed_loader"
+    },
+    {
+      "configuration_key": 1,
+      "name": "update_s.pak",
+      "status": "missing_from_pinned_repository"
+    },
+    {
+      "configuration_key": 2,
+      "name": "settings_s.pak",
+      "bytes": 3532496,
+      "git_blob_sha1": "a88deccfd26eadf9faa1763faf4c8dfa9e959aa5",
+      "sha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0",
+      "header_magic_hex": "4b41504b",
+      "status": "supported_kapk",
+      "successful_mount_index": 0
+    },
+    {
+      "configuration_key": 3,
+      "name": "maps_s.pak",
+      "bytes": 27162910,
+      "git_blob_sha1": "ef81bca6a2989c585b2456036b11f3bec0ad2337",
+      "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+      "header_magic_hex": "4b41504b",
+      "status": "supported_kapk",
+      "successful_mount_index": 1
+    },
+    {
+      "configuration_key": 4,
+      "name": "script_s.pak",
+      "status": "missing_from_pinned_repository"
+    }
+  ]
+}
