@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "sourceElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "scope": "Exact direct-call inventory and bounded code anchors, not complete +14d8 transitive closure",
+  "codeSpans": [
+    {
+      "label": "child14d8_normal_root",
+      "start": 7023192,
+      "end": 7023493,
+      "bytes": "554889e54154534883ec1048897de8488b45e84805380200004889c7e833fddeff488b45e84805480200004889c7e83314e4ff488b45e84805780200004889c7e8df8ffeff488b45e84805a80200004889c7e8038d0000488b45e84805e00200004889c7e83f25e4ff488b45e84805100300004889c7e8778d0000488b45e84883c034ba00020000be000000004889c7e87b87d9ff488b45e84883c014ba20000000be000000004889c7e86187d9ff488b45e84883c004ba10000000be000000004889c7e84787d9ff488b45e8480538020000be400000004889c7e88ae48a00488b45e84805480200004889c7e8dc0ee4ff488b45e84805780200004889c7e8b88ffeff488b45e84805a80200004889c7e8648d0000488b45e8c780d8020000000000004883c4105b415cc9c3"
+    },
+    {
+      "label": "index_header_constructor",
+      "start": 4859820,
+      "end": 4859863,
+      "bytes": "554889e548897df8488b45f848c70000000000488b45f8c7400800000000488b45f8c7400c00000000c9c3"
+    },
+    {
+      "label": "index_initialize",
+      "start": 16125890,
+      "end": 16126093,
+      "bytes": "554889e54883ec2048897de88975e4488b45e88b40083b45e47511488b45e84889c7e82f030000e990000000488b45e84889c7e87effffff8b45e4489848c1e0034889c7e8f53a3f004889c2488b45e8488910488b45e8488b004885c0745d488b45e88b55e4895008c745fc00000000eb39488b45e8488b008b55fc4863d248c1e203488d14108b45fc8902488b45e8488b008b55fc4863d248c1e203488d14108b45fc8942048345fc01488b45e88b40083b45fc0f9fc084c075b6488b45e8488b004885c00f95c0c9c3"
+    },
+    {
+      "label": "index_release",
+      "start": 16125816,
+      "end": 16125890,
+      "bytes": "554889e54883ec1048897df8488b45f8488b004885c07430488b45f8488b004889c7e821343f00488b45f848c70000000000488b45f8c7400800000000488b45f8c7400c00000000c9c3"
+    },
+    {
+      "label": "late_root_order",
+      "start": 5935175,
+      "end": 5935238,
+      "bytes": "488b45e84805d81400004889c7e8ff991000488b45e84805281900004889c7e88d8d7100488b45e848c780281a000000000000488b45e84889c7e806090000"
+    },
+    {
+      "label": "reset_first_calls",
+      "start": 5937548,
+      "end": 5937591,
+      "bytes": "554889e5534883ec2848897dd8488b45d84805c00100004889c7e837d50500488b45d84889c7e823610500"
+    },
+    {
+      "label": "native_malloc_prefix_only",
+      "start": 20269824,
+      "end": 20269860,
+      "bytes": "488b0579febc004885c00f85a600000048c7c0c0ffffff644c8b004d85c00f8492000000"
+    }
+  ],
+  "child14d8": {
+    "entry": 7023192,
+    "npcOffset": 5336,
+    "normalDirectChildConstructors": [
+      {
+        "site": 7023220,
+        "entry": 4859820,
+        "thisOffset": 568
+      },
+      {
+        "site": 7023238,
+        "entry": 5193406,
+        "thisOffset": 584
+      },
+      {
+        "site": 7023256,
+        "entry": 6929020,
+        "thisOffset": 632
+      },
+      {
+        "site": 7023274,
+        "entry": 7059378,
+        "thisOffset": 680
+      },
+      {
+        "site": 7023292,
+        "entry": 5197824,
+        "thisOffset": 736
+      },
+      {
+        "site": 7023310,
+        "entry": 7059530,
+        "thisOffset": 784
+      }
+    ],
+    "rootMemsets": [
+      {
+        "site": 7023336,
+        "offset": 52,
+        "length": 512
+      },
+      {
+        "site": 7023362,
+        "offset": 20,
+        "length": 32
+      },
+      {
+        "site": 7023388,
+        "offset": 4,
+        "length": 16
+      }
+    ],
+    "indexInitialization": {
+      "site": 7023411,
+      "entry": 16125890,
+      "thisOffset": 568,
+      "requestedEntries": 64,
+      "bytesIfAllocationBranchTaken": 512,
+      "calleeAllocationSite": 16125958,
+      "nativeBoundary": 20269824,
+      "resultIgnoredAtRoot": true,
+      "sourceNullResultBranch": 16125983
+    },
+    "postIndexCalls": [
+      {
+        "site": 7023429,
+        "entry": 5192230,
+        "thisOffset": 584
+      },
+      {
+        "site": 7023447,
+        "entry": 6929172,
+        "thisOffset": 632
+      },
+      {
+        "site": 7023465,
+        "entry": 7059666,
+        "thisOffset": 680
+      }
+    ],
+    "lastDirectStore": {
+      "site": 7023474,
+      "offset": 728,
+      "width": 4,
+      "value": 0
+    },
+    "transitiveClosureComplete": false,
+    "ownedFootprintProven": false,
+    "earlierSiblingPreservationProven": false,
+    "managedImplementationPresent": false
+  },
+  "nativeBoundary": {
+    "exactAliases": [
+      {
+        "symbol": "__libc_malloc",
+        "address": 20269824,
+        "size": 217,
+        "symbolType": 2
+      },
+      {
+        "symbol": "malloc",
+        "address": 20269824,
+        "size": 217,
+        "symbolType": 2
+      }
+    ],
+    "prefixGlobalAndTlsBookkeepingVisible": true,
+    "runtimeGlobalContentsRead": false,
+    "nativeCallsExecuted": false,
+    "hookSuccessAssumed": false,
+    "completeMallocSemanticsClaimed": false
+  },
+  "rootTransition": {
+    "order": [
+      {
+        "site": 5935188,
+        "entry": 7023192,
+        "thisOffset": 5336
+      },
+      {
+        "site": 5935206,
+        "entry": 13377016,
+        "thisOffset": 6440
+      },
+      {
+        "site": 5935215,
+        "storeOffset": 6696,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "site": 5935233,
+        "entry": 5937548,
+        "thisOffset": 0
+      }
+    ],
+    "resetFirstCalls": [
+      {
+        "site": 5937574,
+        "entry": 6319842,
+        "thisOffset": 448
+      },
+      {
+        "site": 5937586,
+        "entry": 6290138,
+        "thisOffset": 0
+      }
+    ],
+    "rootStoreApplied": false,
+    "resetApplied": false
+  },
+  "neutralIndexReuseReview": {
+    "sameOriginalInitializer": "0xf60fc2 also documented in Connections and ActorPool",
+    "commonInitialization": "64 entries of 8 bytes; two int32 values per entry initialized to its own index",
+    "sourceEntryCountNotUsableCapacity": true,
+    "existingLinkPoolApiNotReused": "adds capacity+1 allocation, connection slots, clocks and NEW handles",
+    "existingActorPoolApiNotReused": "adds segmented block/materialization and NEW entity-handle policies",
+    "candidateNextStep": "neutral fresh 64-entry storage with exact initialization and explicit NEW owned allocation/failure behavior, after remaining local closure is proved"
+  }
+}

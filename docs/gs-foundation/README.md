@@ -263,6 +263,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The concrete managed lifetime adapter](packfile-release/README.md) implements the proved exclusive normal close/recycle/holder sequence with real privately owned bytes, generation-safe leases and four actual cache slots. Independent post-integration Release validation passes eighteen scenarios / 30,096 assertions, 7,581 independent checks and three identical default-reference results. Full-pool retirement performs both source close passes; failed ownership validation retains the holder resource. NEW managed disposal and locking remain explicit, native allocators/hooks never run, and the unchanged region-member loader still stops before release until separately tested composition.
 
+## Stage 52: complete fresh NPC +1928 child
+
+[The late-child component](npc-late-children/README.md) constructs three actual independent tree headers, then clears the same instances in the two source-proved three-iteration loops. Independent Release validation passes eight scenarios / 204,214 assertions, twenty static tests and the unchanged Character suite of twelve scenarios / 395,186 assertions. All 39 ordered writes and 52 bounded unknown bytes are retained. The preceding +14d8 allocation/container chain and following root/reset operations are documented only as pending evidence, without moving them or granting full NPC readiness.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

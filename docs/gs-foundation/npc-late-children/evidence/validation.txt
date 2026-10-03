@@ -1,0 +1,93 @@
+NPC late-child checkpoint final verification
+
+=== debug-build.txt ===
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.43
+
+=== debug-tests.txt ===
+PASS all 39 ordered writes match independent source proof
+PASS three constructions precede all ascending fresh clears
+PASS same three distinct header/sentinel identities survive clears
+PASS all first 16 bytes stay unknown; bounded total is 52
+PASS owned outputs cannot mutate held construction or unknown bytes
+PASS unrelated prior fresh representations remain independent
+PASS no arbitrary clear/owner/root-store/reset or pool facade
+PASS repeated construction retains exact knownness and separate identities
+PASS 8 scenarios / 204214 assertions
+
+=== release-build.txt ===
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.37
+
+=== release-tests.txt ===
+PASS all 39 ordered writes match independent source proof
+PASS three constructions precede all ascending fresh clears
+PASS same three distinct header/sentinel identities survive clears
+PASS all first 16 bytes stay unknown; bounded total is 52
+PASS owned outputs cannot mutate held construction or unknown bytes
+PASS unrelated prior fresh representations remain independent
+PASS no arbitrary clear/owner/root-store/reset or pool facade
+PASS repeated construction retains exact knownness and separate identities
+PASS 8 scenarios / 204214 assertions
+
+=== static-tests.txt ===
+test_01_deterministic_report (__main__.Tests.test_01_deterministic_report) ... ok
+test_02_wrong_elf (__main__.Tests.test_02_wrong_elf) ... ok
+test_03_catalog_pin (__main__.Tests.test_03_catalog_pin) ... ok
+test_04_bytes_not_only_annotations (__main__.Tests.test_04_bytes_not_only_annotations) ... ok
+test_05_annotations_not_trusted (__main__.Tests.test_05_annotations_not_trusted) ... ok
+test_06_null_fact_is_required (__main__.Tests.test_06_null_fact_is_required) ... ok
+test_07_actual_constructor_loop_count (__main__.Tests.test_07_actual_constructor_loop_count) ... ok
+test_08_no_fourth_clear (__main__.Tests.test_08_no_fourth_clear) ... ok
+test_09_known_loop_outcomes (__main__.Tests.test_09_known_loop_outcomes) ... ok
+test_10_exact_root_null_provenance (__main__.Tests.test_10_exact_root_null_provenance) ... ok
+test_11_all_52_unwritten_bytes_preserved (__main__.Tests.test_11_all_52_unwritten_bytes_preserved) ... ok
+test_12_first16_never_written (__main__.Tests.test_12_first16_never_written) ... ok
+test_13_missing_callee (__main__.Tests.test_13_missing_callee) ... ok
+test_14_no_fabricated_original_names (__main__.Tests.test_14_no_fabricated_original_names) ... ok
+test_15_no_native_alloc_or_destructor_reached (__main__.Tests.test_15_no_native_alloc_or_destructor_reached) ... ok
+test_16_inventory_remains_incomplete (__main__.Tests.test_16_inventory_remains_incomplete) ... ok
+test_17_root_transition_is_not_executed (__main__.Tests.test_17_root_transition_is_not_executed) ... ok
+test_18_dependencies_unchanged (__main__.Tests.test_18_dependencies_unchanged) ... ok
+test_19_bounded_scope (__main__.Tests.test_19_bounded_scope) ... ok
+test_20_inventory_pin (__main__.Tests.test_20_inventory_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.346s
+
+OK
+
+=== character-build.txt ===
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.68
+
+=== character-tests.txt ===
+PASS Static normal closure
+PASS First source tree constructor
+PASS Second source tree constructor
+PASS Distinct owned sentinels and unknown bytes
+PASS Core child pair order and independence
+PASS KNode base before KIndexNode virtual type
+PASS Core does not initialize index or identity
+PASS Character composed normal construction
+PASS Explicit identity observations are only preserved
+PASS Location extent, overlap and owned snapshots
+PASS No constructor path materializes pool or NPC
+PASS Seeded normal-state oracle
+PASS 12/12; 395186 assertions
+
+Compile item: Recovered_NpcChild1928.cs only. All declared dependency hashes unchanged.
+No shared source or existing test modifications. +14d8, root +1a28 store, full reset and NPC/pool readiness remain unapplied.
+Original GS/native/Lua/worlddb execution: none.

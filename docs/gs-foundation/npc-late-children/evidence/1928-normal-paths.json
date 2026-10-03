@@ -1,0 +1,1540 @@
+[
+  {
+    "entry": 13377016,
+    "path": [
+      [
+        13377016,
+        "55",
+        "push   rbp"
+      ],
+      [
+        13377017,
+        "4889e5",
+        "mov    rbp,rsp"
+      ],
+      [
+        13377020,
+        "4156",
+        "push   r14"
+      ],
+      [
+        13377022,
+        "4155",
+        "push   r13"
+      ],
+      [
+        13377024,
+        "4154",
+        "push   r12"
+      ],
+      [
+        13377026,
+        "53",
+        "push   rbx"
+      ],
+      [
+        13377027,
+        "4883ec20",
+        "sub    rsp,0x20"
+      ],
+      [
+        13377031,
+        "48897dc8",
+        "mov    QWORD PTR [rbp-0x38],rdi"
+      ],
+      [
+        13377035,
+        "488b45c8",
+        "mov    rax,QWORD PTR [rbp-0x38]"
+      ],
+      [
+        13377039,
+        "488d5810",
+        "lea    rbx,[rax+0x10]"
+      ],
+      [
+        13377043,
+        "4989dd",
+        "mov    r13,rbx"
+      ],
+      [
+        13377046,
+        "41bc02000000",
+        "mov    r12d,0x2"
+      ],
+      [
+        13377052,
+        "eb10",
+        "jmp    cc1e2e <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x21f40>"
+      ],
+      [
+        13377070,
+        "4983fcff",
+        "cmp    r12,0xffffffffffffffff"
+      ],
+      [
+        13377074,
+        "0f95c0",
+        "setne  al"
+      ],
+      [
+        13377077,
+        "84c0",
+        "test   al,al"
+      ],
+      [
+        13377079,
+        "75e5",
+        "jne    cc1e1e <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x21f30>"
+      ],
+      [
+        13377054,
+        "4c89ef",
+        "mov    rdi,r13"
+      ],
+      [
+        13377057,
+        "e8186b0000",
+        "call   cc893e <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x28a50>"
+      ],
+      [
+        13377062,
+        "4983c530",
+        "add    r13,0x30"
+      ],
+      [
+        13377066,
+        "4983ec01",
+        "sub    r12,0x1"
+      ],
+      [
+        13377070,
+        "4983fcff",
+        "cmp    r12,0xffffffffffffffff"
+      ],
+      [
+        13377074,
+        "0f95c0",
+        "setne  al"
+      ],
+      [
+        13377077,
+        "84c0",
+        "test   al,al"
+      ],
+      [
+        13377079,
+        "75e5",
+        "jne    cc1e1e <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x21f30>"
+      ],
+      [
+        13377054,
+        "4c89ef",
+        "mov    rdi,r13"
+      ],
+      [
+        13377057,
+        "e8186b0000",
+        "call   cc893e <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x28a50>"
+      ],
+      [
+        13377062,
+        "4983c530",
+        "add    r13,0x30"
+      ],
+      [
+        13377066,
+        "4983ec01",
+        "sub    r12,0x1"
+      ],
+      [
+        13377070,
+        "4983fcff",
+        "cmp    r12,0xffffffffffffffff"
+      ],
+      [
+        13377074,
+        "0f95c0",
+        "setne  al"
+      ],
+      [
+        13377077,
+        "84c0",
+        "test   al,al"
+      ],
+      [
+        13377079,
+        "75e5",
+        "jne    cc1e1e <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x21f30>"
+      ],
+      [
+        13377054,
+        "4c89ef",
+        "mov    rdi,r13"
+      ],
+      [
+        13377057,
+        "e8186b0000",
+        "call   cc893e <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x28a50>"
+      ],
+      [
+        13377062,
+        "4983c530",
+        "add    r13,0x30"
+      ],
+      [
+        13377066,
+        "4983ec01",
+        "sub    r12,0x1"
+      ],
+      [
+        13377070,
+        "4983fcff",
+        "cmp    r12,0xffffffffffffffff"
+      ],
+      [
+        13377074,
+        "0f95c0",
+        "setne  al"
+      ],
+      [
+        13377077,
+        "84c0",
+        "test   al,al"
+      ],
+      [
+        13377079,
+        "75e5",
+        "jne    cc1e1e <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x21f30>"
+      ],
+      [
+        13377081,
+        "eb48",
+        "jmp    cc1e83 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x21f95>"
+      ],
+      [
+        13377155,
+        "c745dc00000000",
+        "mov    DWORD PTR [rbp-0x24],0x0"
+      ],
+      [
+        13377162,
+        "eb27",
+        "jmp    cc1eb3 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x21fc5>"
+      ],
+      [
+        13377203,
+        "837ddc02",
+        "cmp    DWORD PTR [rbp-0x24],0x2"
+      ],
+      [
+        13377207,
+        "0f9ec0",
+        "setle  al"
+      ],
+      [
+        13377210,
+        "84c0",
+        "test   al,al"
+      ],
+      [
+        13377212,
+        "75ce",
+        "jne    cc1e8c <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x21f9e>"
+      ],
+      [
+        13377164,
+        "8b45dc",
+        "mov    eax,DWORD PTR [rbp-0x24]"
+      ],
+      [
+        13377167,
+        "4863d0",
+        "movsxd rdx,eax"
+      ],
+      [
+        13377170,
+        "4889d0",
+        "mov    rax,rdx"
+      ],
+      [
+        13377173,
+        "4801c0",
+        "add    rax,rax"
+      ],
+      [
+        13377176,
+        "4801d0",
+        "add    rax,rdx"
+      ],
+      [
+        13377179,
+        "4883c001",
+        "add    rax,0x1"
+      ],
+      [
+        13377183,
+        "48c1e004",
+        "shl    rax,0x4"
+      ],
+      [
+        13377187,
+        "480345c8",
+        "add    rax,QWORD PTR [rbp-0x38]"
+      ],
+      [
+        13377191,
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      [
+        13377194,
+        "e8276b0000",
+        "call   cc89d6 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x28ae8>"
+      ],
+      [
+        13377199,
+        "8345dc01",
+        "add    DWORD PTR [rbp-0x24],0x1"
+      ],
+      [
+        13377203,
+        "837ddc02",
+        "cmp    DWORD PTR [rbp-0x24],0x2"
+      ],
+      [
+        13377207,
+        "0f9ec0",
+        "setle  al"
+      ],
+      [
+        13377210,
+        "84c0",
+        "test   al,al"
+      ],
+      [
+        13377212,
+        "75ce",
+        "jne    cc1e8c <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x21f9e>"
+      ],
+      [
+        13377164,
+        "8b45dc",
+        "mov    eax,DWORD PTR [rbp-0x24]"
+      ],
+      [
+        13377167,
+        "4863d0",
+        "movsxd rdx,eax"
+      ],
+      [
+        13377170,
+        "4889d0",
+        "mov    rax,rdx"
+      ],
+      [
+        13377173,
+        "4801c0",
+        "add    rax,rax"
+      ],
+      [
+        13377176,
+        "4801d0",
+        "add    rax,rdx"
+      ],
+      [
+        13377179,
+        "4883c001",
+        "add    rax,0x1"
+      ],
+      [
+        13377183,
+        "48c1e004",
+        "shl    rax,0x4"
+      ],
+      [
+        13377187,
+        "480345c8",
+        "add    rax,QWORD PTR [rbp-0x38]"
+      ],
+      [
+        13377191,
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      [
+        13377194,
+        "e8276b0000",
+        "call   cc89d6 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x28ae8>"
+      ],
+      [
+        13377199,
+        "8345dc01",
+        "add    DWORD PTR [rbp-0x24],0x1"
+      ],
+      [
+        13377203,
+        "837ddc02",
+        "cmp    DWORD PTR [rbp-0x24],0x2"
+      ],
+      [
+        13377207,
+        "0f9ec0",
+        "setle  al"
+      ],
+      [
+        13377210,
+        "84c0",
+        "test   al,al"
+      ],
+      [
+        13377212,
+        "75ce",
+        "jne    cc1e8c <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x21f9e>"
+      ],
+      [
+        13377164,
+        "8b45dc",
+        "mov    eax,DWORD PTR [rbp-0x24]"
+      ],
+      [
+        13377167,
+        "4863d0",
+        "movsxd rdx,eax"
+      ],
+      [
+        13377170,
+        "4889d0",
+        "mov    rax,rdx"
+      ],
+      [
+        13377173,
+        "4801c0",
+        "add    rax,rax"
+      ],
+      [
+        13377176,
+        "4801d0",
+        "add    rax,rdx"
+      ],
+      [
+        13377179,
+        "4883c001",
+        "add    rax,0x1"
+      ],
+      [
+        13377183,
+        "48c1e004",
+        "shl    rax,0x4"
+      ],
+      [
+        13377187,
+        "480345c8",
+        "add    rax,QWORD PTR [rbp-0x38]"
+      ],
+      [
+        13377191,
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      [
+        13377194,
+        "e8276b0000",
+        "call   cc89d6 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x28ae8>"
+      ],
+      [
+        13377199,
+        "8345dc01",
+        "add    DWORD PTR [rbp-0x24],0x1"
+      ],
+      [
+        13377203,
+        "837ddc02",
+        "cmp    DWORD PTR [rbp-0x24],0x2"
+      ],
+      [
+        13377207,
+        "0f9ec0",
+        "setle  al"
+      ],
+      [
+        13377210,
+        "84c0",
+        "test   al,al"
+      ],
+      [
+        13377212,
+        "75ce",
+        "jne    cc1e8c <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x21f9e>"
+      ],
+      [
+        13377214,
+        "eb4b",
+        "jmp    cc1f0b <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x2201d>"
+      ],
+      [
+        13377291,
+        "4883c420",
+        "add    rsp,0x20"
+      ],
+      [
+        13377295,
+        "5b",
+        "pop    rbx"
+      ],
+      [
+        13377296,
+        "415c",
+        "pop    r12"
+      ],
+      [
+        13377298,
+        "415d",
+        "pop    r13"
+      ],
+      [
+        13377300,
+        "415e",
+        "pop    r14"
+      ],
+      [
+        13377302,
+        "c9",
+        "leave"
+      ],
+      [
+        13377303,
+        "c3",
+        "ret"
+      ]
+    ],
+    "calls": [
+      [
+        13377057,
+        13404478
+      ],
+      [
+        13377057,
+        13404478
+      ],
+      [
+        13377057,
+        13404478
+      ],
+      [
+        13377194,
+        13404630
+      ],
+      [
+        13377194,
+        13404630
+      ],
+      [
+        13377194,
+        13404630
+      ]
+    ]
+  },
+  {
+    "entry": 13404478,
+    "path": [
+      [
+        13404478,
+        "55",
+        "push   rbp"
+      ],
+      [
+        13404479,
+        "4889e5",
+        "mov    rbp,rsp"
+      ],
+      [
+        13404482,
+        "4883ec10",
+        "sub    rsp,0x10"
+      ],
+      [
+        13404486,
+        "48897df8",
+        "mov    QWORD PTR [rbp-0x8],rdi"
+      ],
+      [
+        13404490,
+        "488b45f8",
+        "mov    rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        13404494,
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      [
+        13404497,
+        "e8b6050000",
+        "call   cc8f0c <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x2901e>"
+      ],
+      [
+        13404502,
+        "c9",
+        "leave"
+      ],
+      [
+        13404503,
+        "c3",
+        "ret"
+      ]
+    ],
+    "calls": [
+      [
+        13404497,
+        13405964
+      ]
+    ]
+  },
+  {
+    "entry": 13404630,
+    "path": [
+      [
+        13404630,
+        "55",
+        "push   rbp"
+      ],
+      [
+        13404631,
+        "4889e5",
+        "mov    rbp,rsp"
+      ],
+      [
+        13404634,
+        "4883ec10",
+        "sub    rsp,0x10"
+      ],
+      [
+        13404638,
+        "48897df8",
+        "mov    QWORD PTR [rbp-0x8],rdi"
+      ],
+      [
+        13404642,
+        "488b45f8",
+        "mov    rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        13404646,
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      [
+        13404649,
+        "e8ce050000",
+        "call   cc8fbc <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x290ce>"
+      ],
+      [
+        13404654,
+        "c9",
+        "leave"
+      ],
+      [
+        13404655,
+        "c3",
+        "ret"
+      ]
+    ],
+    "calls": [
+      [
+        13404649,
+        13406140
+      ]
+    ]
+  },
+  {
+    "entry": 13405964,
+    "path": [
+      [
+        13405964,
+        "55",
+        "push   rbp"
+      ],
+      [
+        13405965,
+        "4889e5",
+        "mov    rbp,rsp"
+      ],
+      [
+        13405968,
+        "4883ec10",
+        "sub    rsp,0x10"
+      ],
+      [
+        13405972,
+        "48897df8",
+        "mov    QWORD PTR [rbp-0x8],rdi"
+      ],
+      [
+        13405976,
+        "488b45f8",
+        "mov    rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        13405980,
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      [
+        13405983,
+        "e8a2070000",
+        "call   cc96c6 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x297d8>"
+      ],
+      [
+        13405988,
+        "c9",
+        "leave"
+      ],
+      [
+        13405989,
+        "c3",
+        "ret"
+      ]
+    ],
+    "calls": [
+      [
+        13405983,
+        13407942
+      ]
+    ]
+  },
+  {
+    "entry": 13406016,
+    "path": [
+      [
+        13406016,
+        "55",
+        "push   rbp"
+      ],
+      [
+        13406017,
+        "4889e5",
+        "mov    rbp,rsp"
+      ],
+      [
+        13406020,
+        "4883ec20",
+        "sub    rsp,0x20"
+      ],
+      [
+        13406024,
+        "48897de8",
+        "mov    QWORD PTR [rbp-0x18],rdi"
+      ],
+      [
+        13406028,
+        "488975e0",
+        "mov    QWORD PTR [rbp-0x20],rsi"
+      ],
+      [
+        13406032,
+        "eb49",
+        "jmp    cc8f9b <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x290ad>"
+      ],
+      [
+        13406107,
+        "48837de000",
+        "cmp    QWORD PTR [rbp-0x20],0x0"
+      ],
+      [
+        13406112,
+        "0f95c0",
+        "setne  al"
+      ],
+      [
+        13406115,
+        "84c0",
+        "test   al,al"
+      ],
+      [
+        13406117,
+        "75ab",
+        "jne    cc8f52 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x29064>"
+      ],
+      [
+        13406119,
+        "c9",
+        "leave"
+      ],
+      [
+        13406120,
+        "c3",
+        "ret"
+      ]
+    ],
+    "calls": []
+  },
+  {
+    "entry": 13406122,
+    "path": [
+      [
+        13406122,
+        "55",
+        "push   rbp"
+      ],
+      [
+        13406123,
+        "4889e5",
+        "mov    rbp,rsp"
+      ],
+      [
+        13406126,
+        "48897df8",
+        "mov    QWORD PTR [rbp-0x8],rdi"
+      ],
+      [
+        13406130,
+        "488b45f8",
+        "mov    rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        13406134,
+        "488b4010",
+        "mov    rax,QWORD PTR [rax+0x10]"
+      ],
+      [
+        13406138,
+        "c9",
+        "leave"
+      ],
+      [
+        13406139,
+        "c3",
+        "ret"
+      ]
+    ],
+    "calls": []
+  },
+  {
+    "entry": 13406140,
+    "path": [
+      [
+        13406140,
+        "55",
+        "push   rbp"
+      ],
+      [
+        13406141,
+        "4889e5",
+        "mov    rbp,rsp"
+      ],
+      [
+        13406144,
+        "53",
+        "push   rbx"
+      ],
+      [
+        13406145,
+        "4883ec18",
+        "sub    rsp,0x18"
+      ],
+      [
+        13406149,
+        "48897de8",
+        "mov    QWORD PTR [rbp-0x18],rdi"
+      ],
+      [
+        13406153,
+        "488b45e8",
+        "mov    rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        13406157,
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      [
+        13406160,
+        "e8d5ffffff",
+        "call   cc8faa <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x290bc>"
+      ],
+      [
+        13406165,
+        "4889c2",
+        "mov    rdx,rax"
+      ],
+      [
+        13406168,
+        "488b45e8",
+        "mov    rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        13406172,
+        "4889d6",
+        "mov    rsi,rdx"
+      ],
+      [
+        13406175,
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      [
+        13406178,
+        "e859ffffff",
+        "call   cc8f40 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x29052>"
+      ],
+      [
+        13406183,
+        "488b45e8",
+        "mov    rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        13406187,
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      [
+        13406190,
+        "e825080000",
+        "call   cc9818 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x2992a>"
+      ],
+      [
+        13406195,
+        "4889c3",
+        "mov    rbx,rax"
+      ],
+      [
+        13406198,
+        "488b45e8",
+        "mov    rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        13406202,
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      [
+        13406205,
+        "e804080000",
+        "call   cc9806 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x29918>"
+      ],
+      [
+        13406210,
+        "488903",
+        "mov    QWORD PTR [rbx],rax"
+      ],
+      [
+        13406213,
+        "488b45e8",
+        "mov    rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        13406217,
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      [
+        13406220,
+        "e819080000",
+        "call   cc982a <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x2993c>"
+      ],
+      [
+        13406225,
+        "48c70000000000",
+        "mov    QWORD PTR [rax],0x0"
+      ],
+      [
+        13406232,
+        "488b45e8",
+        "mov    rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        13406236,
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      [
+        13406239,
+        "e818080000",
+        "call   cc983c <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x2994e>"
+      ],
+      [
+        13406244,
+        "4889c3",
+        "mov    rbx,rax"
+      ],
+      [
+        13406247,
+        "488b45e8",
+        "mov    rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        13406251,
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      [
+        13406254,
+        "e8d3070000",
+        "call   cc9806 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x29918>"
+      ],
+      [
+        13406259,
+        "488903",
+        "mov    QWORD PTR [rbx],rax"
+      ],
+      [
+        13406262,
+        "488b45e8",
+        "mov    rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        13406266,
+        "48c7402800000000",
+        "mov    QWORD PTR [rax+0x28],0x0"
+      ],
+      [
+        13406274,
+        "4883c418",
+        "add    rsp,0x18"
+      ],
+      [
+        13406278,
+        "5b",
+        "pop    rbx"
+      ],
+      [
+        13406279,
+        "c9",
+        "leave"
+      ],
+      [
+        13406280,
+        "c3",
+        "ret"
+      ]
+    ],
+    "calls": [
+      [
+        13406160,
+        13406122
+      ],
+      [
+        13406178,
+        13406016
+      ],
+      [
+        13406190,
+        13408280
+      ],
+      [
+        13406205,
+        13408262
+      ],
+      [
+        13406220,
+        13408298
+      ],
+      [
+        13406239,
+        13408316
+      ],
+      [
+        13406254,
+        13408262
+      ]
+    ]
+  },
+  {
+    "entry": 13407942,
+    "path": [
+      [
+        13407942,
+        "55",
+        "push   rbp"
+      ],
+      [
+        13407943,
+        "4889e5",
+        "mov    rbp,rsp"
+      ],
+      [
+        13407946,
+        "4154",
+        "push   r12"
+      ],
+      [
+        13407948,
+        "53",
+        "push   rbx"
+      ],
+      [
+        13407949,
+        "4883ec10",
+        "sub    rsp,0x10"
+      ],
+      [
+        13407953,
+        "48897de8",
+        "mov    QWORD PTR [rbp-0x18],rdi"
+      ],
+      [
+        13407957,
+        "488b45e8",
+        "mov    rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        13407961,
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      [
+        13407964,
+        "e89f100000",
+        "call   cca780 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x2a892>"
+      ],
+      [
+        13407969,
+        "488b45e8",
+        "mov    rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        13407973,
+        "c7400800000000",
+        "mov    DWORD PTR [rax+0x8],0x0"
+      ],
+      [
+        13407980,
+        "488b45e8",
+        "mov    rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        13407984,
+        "48c7401000000000",
+        "mov    QWORD PTR [rax+0x10],0x0"
+      ],
+      [
+        13407992,
+        "488b45e8",
+        "mov    rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        13407996,
+        "48c7401800000000",
+        "mov    QWORD PTR [rax+0x18],0x0"
+      ],
+      [
+        13408004,
+        "488b45e8",
+        "mov    rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        13408008,
+        "48c7402000000000",
+        "mov    QWORD PTR [rax+0x20],0x0"
+      ],
+      [
+        13408016,
+        "488b45e8",
+        "mov    rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        13408020,
+        "48c7402800000000",
+        "mov    QWORD PTR [rax+0x28],0x0"
+      ],
+      [
+        13408028,
+        "488b45e8",
+        "mov    rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        13408032,
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      [
+        13408035,
+        "e872100000",
+        "call   cca79a <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x2a8ac>"
+      ],
+      [
+        13408040,
+        "eb1f",
+        "jmp    cc9749 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x2985b>"
+      ],
+      [
+        13408073,
+        "4883c410",
+        "add    rsp,0x10"
+      ],
+      [
+        13408077,
+        "5b",
+        "pop    rbx"
+      ],
+      [
+        13408078,
+        "415c",
+        "pop    r12"
+      ],
+      [
+        13408080,
+        "c9",
+        "leave"
+      ],
+      [
+        13408081,
+        "c3",
+        "ret"
+      ]
+    ],
+    "calls": [
+      [
+        13407964,
+        13412224
+      ],
+      [
+        13408035,
+        13412250
+      ]
+    ]
+  },
+  {
+    "entry": 13408262,
+    "path": [
+      [
+        13408262,
+        "55",
+        "push   rbp"
+      ],
+      [
+        13408263,
+        "4889e5",
+        "mov    rbp,rsp"
+      ],
+      [
+        13408266,
+        "48897df8",
+        "mov    QWORD PTR [rbp-0x8],rdi"
+      ],
+      [
+        13408270,
+        "488b45f8",
+        "mov    rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        13408274,
+        "4883c008",
+        "add    rax,0x8"
+      ],
+      [
+        13408278,
+        "c9",
+        "leave"
+      ],
+      [
+        13408279,
+        "c3",
+        "ret"
+      ]
+    ],
+    "calls": []
+  },
+  {
+    "entry": 13408280,
+    "path": [
+      [
+        13408280,
+        "55",
+        "push   rbp"
+      ],
+      [
+        13408281,
+        "4889e5",
+        "mov    rbp,rsp"
+      ],
+      [
+        13408284,
+        "48897df8",
+        "mov    QWORD PTR [rbp-0x8],rdi"
+      ],
+      [
+        13408288,
+        "488b45f8",
+        "mov    rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        13408292,
+        "4883c018",
+        "add    rax,0x18"
+      ],
+      [
+        13408296,
+        "c9",
+        "leave"
+      ],
+      [
+        13408297,
+        "c3",
+        "ret"
+      ]
+    ],
+    "calls": []
+  },
+  {
+    "entry": 13408298,
+    "path": [
+      [
+        13408298,
+        "55",
+        "push   rbp"
+      ],
+      [
+        13408299,
+        "4889e5",
+        "mov    rbp,rsp"
+      ],
+      [
+        13408302,
+        "48897df8",
+        "mov    QWORD PTR [rbp-0x8],rdi"
+      ],
+      [
+        13408306,
+        "488b45f8",
+        "mov    rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        13408310,
+        "4883c010",
+        "add    rax,0x10"
+      ],
+      [
+        13408314,
+        "c9",
+        "leave"
+      ],
+      [
+        13408315,
+        "c3",
+        "ret"
+      ]
+    ],
+    "calls": []
+  },
+  {
+    "entry": 13408316,
+    "path": [
+      [
+        13408316,
+        "55",
+        "push   rbp"
+      ],
+      [
+        13408317,
+        "4889e5",
+        "mov    rbp,rsp"
+      ],
+      [
+        13408320,
+        "48897df8",
+        "mov    QWORD PTR [rbp-0x8],rdi"
+      ],
+      [
+        13408324,
+        "488b45f8",
+        "mov    rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        13408328,
+        "4883c020",
+        "add    rax,0x20"
+      ],
+      [
+        13408332,
+        "c9",
+        "leave"
+      ],
+      [
+        13408333,
+        "c3",
+        "ret"
+      ]
+    ],
+    "calls": []
+  },
+  {
+    "entry": 13412224,
+    "path": [
+      [
+        13412224,
+        "55",
+        "push   rbp"
+      ],
+      [
+        13412225,
+        "4889e5",
+        "mov    rbp,rsp"
+      ],
+      [
+        13412228,
+        "4883ec10",
+        "sub    rsp,0x10"
+      ],
+      [
+        13412232,
+        "48897df8",
+        "mov    QWORD PTR [rbp-0x8],rdi"
+      ],
+      [
+        13412236,
+        "488b45f8",
+        "mov    rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        13412240,
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      [
+        13412243,
+        "e8de0b0000",
+        "call   ccb376 <_ZN17KFightTeamManager24On_eTEAM_OPER_SYNC_SCOREEyPhj@@Base+0x2b488>"
+      ],
+      [
+        13412248,
+        "c9",
+        "leave"
+      ],
+      [
+        13412249,
+        "c3",
+        "ret"
+      ]
+    ],
+    "calls": [
+      [
+        13412243,
+        13415286
+      ]
+    ]
+  },
+  {
+    "entry": 13412250,
+    "path": [
+      [
+        13412250,
+        "55",
+        "push   rbp"
+      ],
+      [
+        13412251,
+        "4889e5",
+        "mov    rbp,rsp"
+      ],
+      [
+        13412254,
+        "48897df8",
+        "mov    QWORD PTR [rbp-0x8],rdi"
+      ],
+      [
+        13412258,
+        "488b45f8",
+        "mov    rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        13412262,
+        "c7400800000000",
+        "mov    DWORD PTR [rax+0x8],0x0"
+      ],
+      [
+        13412269,
+        "488b45f8",
+        "mov    rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        13412273,
+        "48c7401000000000",
+        "mov    QWORD PTR [rax+0x10],0x0"
+      ],
+      [
+        13412281,
+        "488b45f8",
+        "mov    rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        13412285,
+        "488d5008",
+        "lea    rdx,[rax+0x8]"
+      ],
+      [
+        13412289,
+        "488b45f8",
+        "mov    rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        13412293,
+        "48895018",
+        "mov    QWORD PTR [rax+0x18],rdx"
+      ],
+      [
+        13412297,
+        "488b45f8",
+        "mov    rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        13412301,
+        "488d5008",
+        "lea    rdx,[rax+0x8]"
+      ],
+      [
+        13412305,
+        "488b45f8",
+        "mov    rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        13412309,
+        "48895020",
+        "mov    QWORD PTR [rax+0x20],rdx"
+      ],
+      [
+        13412313,
+        "c9",
+        "leave"
+      ],
+      [
+        13412314,
+        "c3",
+        "ret"
+      ]
+    ],
+    "calls": []
+  },
+  {
+    "entry": 13415286,
+    "path": [
+      [
+        13415286,
+        "55",
+        "push   rbp"
+      ],
+      [
+        13415287,
+        "4889e5",
+        "mov    rbp,rsp"
+      ],
+      [
+        13415290,
+        "48897df8",
+        "mov    QWORD PTR [rbp-0x8],rdi"
+      ],
+      [
+        13415294,
+        "c9",
+        "leave"
+      ],
+      [
+        13415295,
+        "c3",
+        "ret"
+      ]
+    ],
+    "calls": []
+  }
+]
