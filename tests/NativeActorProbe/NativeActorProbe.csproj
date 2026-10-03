@@ -1,0 +1,11 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><EnableDynamicLoading>true</EnableDynamicLoading><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><NuGetAudit>false</NuGetAudit><DefaultItemExcludes>$(DefaultItemExcludes);.runs/**</DefaultItemExcludes><ProductionRoot Condition="'$(ProductionRoot)' == ''">$(MSBuildThisFileDirectory)../..</ProductionRoot></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ProductionRoot)/client/World/ActorView.cs" Link="ActorView.cs" />
+    <Compile Include="$(ProductionRoot)/client/World/SourceActorBindings.cs" Link="SourceActorBindings.cs" />
+    <Compile Include="$(ProductionRoot)/client/World/SourceModelLoader.cs" Link="SourceModelLoader.cs" />
+    <Compile Include="$(ProductionRoot)/client/World/SourceMaterials.cs" Link="SourceMaterials.cs" />
+    <Compile Include="$(ProductionRoot)/client/World/SourceRenderOrder.cs" Link="SourceRenderOrder.cs" />
+    <ProjectReference Include="$(ProductionRoot)/shared/Jianxia2.Shared.csproj" />
+  </ItemGroup>
+</Project>

@@ -43,6 +43,7 @@ public partial class Main : Node
     private readonly SourceClickGesture _clickGesture=new();
     private WorldSnapshot? _pendingMapSnapshot;
     private int _presentationGeneration;
+    private bool NativePresentation=>_snapshot is not null&&SourceActorBindings.IsNative(_snapshot);
     public override void _Ready()
     {
         foreach(var arg in OS.GetCmdlineUserArgs())
@@ -83,13 +84,14 @@ public partial class Main : Node
         _authPending=false;_connection.Disconnect(false);_token="";_selfId=0;_selectedTarget=0;_pendingSkill=null;_snapshot=null;
         _world.Visible=false;_audio.StopAmbient();_ui.ShowLogin();
         foreach(var a in _actors.Values)a.QueueFree();_actors.Clear();foreach(var l in _loot.Values)l.QueueFree();_loot.Clear();_hp.Clear();_castTimes.Clear();_levels.Clear();_actionSequences.Clear();_castEffects.Clear();_fx.Clear();
+        SourceModelLoader.Clear();
     }
     public override void _Notification(int what)
     {if(what==NotificationWMCloseRequest)_=QuitCleanlyAsync();else if(what==NotificationWMWindowFocusOut)_clickGesture.Cancel();}
     public async Task QuitCleanlyAsync(int exitCode=0)
     {
         if(_quitting)return;_quitting=true;
-        _connection.Dispose();_audio.StopAudio();
+        _connection.Dispose();_audio.StopAudio();SourceModelLoader.Clear();
         // Audio playback releases on the mixer thread; flush before destroying the tree.
         await ToSignal(GetTree().CreateTimer(.25),SceneTreeTimer.SignalName.Timeout);
         GetTree().Quit(exitCode);
@@ -100,7 +102,7 @@ public partial class Main : Node
         if(!_mapLoading)QaProcess(delta);
         while(_connection.Notices.TryDequeue(out var notice))
         {
-            _authPending=false;_clickGesture.Cancel();
+            _authPending=false;_clickGesture.Cancel();SourceModelLoader.Clear();
             if(_mapLoading){++_presentationGeneration;_mapLoading=false;_pendingMapSnapshot=null;_map?.UnloadMap();_ui.HideSourceLoading();}
             _ui.Disconnected(notice,_token!="");
         }
@@ -108,7 +110,7 @@ public partial class Main : Node
         int count=0;
         while(count++<80&&_connection.Incoming.TryDequeue(out var packet))
         {
-            try{QaObservePacket(packet);HandlePacket(packet);}catch(Exception e) when(e is JsonException or IOException or ArgumentException or InvalidOperationException){_ui.SetStatus("收到无效服务器数据，已关闭连接",true);_connection.Disconnect(false);GD.PushWarning("Server packet rejected: "+e.GetType().Name);}
+            try{QaObservePacket(packet);HandlePacket(packet);}catch(Exception e) when(e is JsonException or IOException or InvalidDataException or ArgumentException or InvalidOperationException){_ui.SetStatus("收到无效服务器数据，已关闭连接",true);_connection.Disconnect(false);GD.PushWarning("Server packet rejected: "+e.GetType().Name);}
         }
         if(_mapLoading||_token.Length==0||_ui.Page!="world"||_snapshot is null)return;
         if(_actors.TryGetValue(_selfId,out var actor))
@@ -160,7 +162,7 @@ public partial class Main : Node
                 var result=p.Json<ActionResult>();
                 if(!result.Success)_ui.SetStatus(Translate(result.Error),true);
                 else if(!string.IsNullOrEmpty(result.Message))_ui.SetStatus(result.Message);
-                if(result.RequestOpcode==Op.Cast&&_castEffects.Remove(result.RequestId,out var effect)&&result.Success){_fx.Play(effect.Kind,effect.Position);if(_actors.TryGetValue(_selfId,out var caster))caster.Action("attack");if(effect.Kind!="heal")_audio.Combat();}
+                if(result.RequestOpcode==Op.Cast&&_castEffects.Remove(result.RequestId,out var effect)&&result.Success&&!NativePresentation){_fx.Play(effect.Kind,effect.Position);if(_actors.TryGetValue(_selfId,out var caster))caster.Action("attack");if(effect.Kind!="heal")_audio.Combat();}
                 break;
             case Op.NpcDialogue:
                 var dialogue=p.Json<NpcDialogue>();_ui.SetStatus(dialogue.Title+"："+dialogue.Text);break;
@@ -170,6 +172,7 @@ public partial class Main : Node
     {
         if(_quitting||string.IsNullOrEmpty(_token))return;
         if(snapshot.Version!=1)throw new InvalidDataException("Unsupported protocol version");
+        SourceActorBindings.ValidateIds(snapshot);
         if(snapshot.Tick<(_snapshot?.Tick??-1)&&snapshot.ServerUnixMs<=_lastServerMs)return;
         if(_pendingMapSnapshot is { } pending && snapshot.Tick<pending.Tick && snapshot.ServerUnixMs<=pending.ServerUnixMs)return;
         if(_mapLoading||_map is null||_map.MapId!=snapshot.MapId)
@@ -178,9 +181,10 @@ public partial class Main : Node
             if(!_mapLoading)_=LoadPendingMapAsync();
             return;
         }
-        bool entered=_forceWorldEnter||_ui.Page!="world"||_map is null||_map.MapId!=snapshot.MapId||_zoneId!=snapshot.ZoneId;
+        bool entered=_forceWorldEnter||_ui.Page!="world"||_map is null||_map.MapId!=snapshot.MapId||_zoneId!=snapshot.ZoneId||_snapshot?.RuntimeMode!=snapshot.RuntimeMode;
         _forceWorldEnter=false;
         if(entered){_pendingSkill=null;_autoAttack=false;foreach(var a in _actors.Values)a.QueueFree();_actors.Clear();foreach(var l in _loot.Values)l.QueueFree();_loot.Clear();_hp.Clear();_castTimes.Clear();_levels.Clear();_actionSequences.Clear();_castEffects.Clear();_fx.Clear();}
+        if(entered)SourceModelLoader.Clear();
         _zoneId=snapshot.ZoneId;
         _snapshot=snapshot;_selfId=snapshot.SelfId;_lastServerMs=snapshot.ServerUnixMs;
         if(entered)
@@ -193,31 +197,39 @@ public partial class Main : Node
         var alive=new HashSet<uint>();
         foreach(var player in snapshot.Players)
         {
-            alive.Add(player.Id);var path=player.Gender=="female"?(player.AppearanceId==2012?"player_w2.gltf":"player_w1.gltf"):(player.AppearanceId==1012?"player_m1.gltf":"player_m2.gltf");
+            alive.Add(player.Id);var path=NativePresentation?SourceActorBindings.PlayerPath(player):player.Gender=="female"?(player.AppearanceId==2012?"player_w2.gltf":"player_w1.gltf"):(player.AppearanceId==1012?"player_m1.gltf":"player_m2.gltf");
             var actor=GetActor(player.Id,player.Name,path,player.Id==_selfId?Ui.Gold:Ui.Jade);
-            actor.UpdateState(RenderPosition(player.Position),player.Moving,player.Dead,entered);
+            actor.UpdateState(RenderActorPosition(player.Position),player.Moving,player.Dead,entered);
             actor.SetMounted(player.Mounted);
-            var weapon=player.Inventory.FirstOrDefault(i=>i.Equipped&&i.Kind=="weapon");actor.SetWeapon(weapon?.DefinitionId??"",weapon?.ModelPath??"");
-            if(_actionSequences.TryGetValue(player.Id,out long actionSeq)&&player.LastActionSequence>actionSeq&&player.Id!=_selfId)
+            var weapon=player.Inventory.FirstOrDefault(i=>i.Equipped&&i.Kind=="weapon");
+            if(NativePresentation)actor.SetNativeEquippedWeapon(weapon);else actor.SetWeapon(weapon?.DefinitionId??"",weapon?.ModelPath??"");
+            if(!NativePresentation&&_actionSequences.TryGetValue(player.Id,out long actionSeq)&&player.LastActionSequence>actionSeq&&player.Id!=_selfId)
             {actor.Action("attack");_fx.Play(player.LastAction is "heal" or "power"?player.LastAction:"strike",actor.Position);}
             _actionSequences[player.Id]=player.LastActionSequence;
-            if(player.LastActionSequence==0&&_castTimes.TryGetValue(player.Id,out var oldCast)&&player.CastReadyAtUnixMs>oldCast&&player.CastReadyAtUnixMs>snapshot.ServerUnixMs)actor.Action("attack");
-            if(_levels.TryGetValue(player.Id,out int oldLevel)&&player.Level>oldLevel)_fx.Play("levelup",actor.Position);_levels[player.Id]=player.Level;
+            if(!NativePresentation&&player.LastActionSequence==0&&_castTimes.TryGetValue(player.Id,out var oldCast)&&player.CastReadyAtUnixMs>oldCast&&player.CastReadyAtUnixMs>snapshot.ServerUnixMs)actor.Action("attack");
+            if(!NativePresentation&&_levels.TryGetValue(player.Id,out int oldLevel)&&player.Level>oldLevel)_fx.Play("levelup",actor.Position);_levels[player.Id]=player.Level;
             _castTimes[player.Id]=player.CastReadyAtUnixMs;ShowDamage(player.Id,player.Hp,actor);
         }
         foreach(var monster in snapshot.Monsters)
         {
-            alive.Add(monster.Id);var model=SafeModelFilename(monster.ModelPath,monster.Id%2==0?"monster_10001.gltf":"monster_10005.gltf");
+            alive.Add(monster.Id);var model=NativePresentation?monster.ModelPath:SafeModelFilename(monster.ModelPath,monster.Id%2==0?"monster_10001.gltf":"monster_10005.gltf");
+            if(NativePresentation&&string.IsNullOrEmpty(model))throw new InvalidDataException("Native monster model binding missing");
             var actor=GetActor(monster.Id,monster.Name+(monster.Boss?" · 首领":monster.Elite?" · 精英":""),model,new Color("eca884"));
-            bool moving=actor.DesiredPosition.DistanceSquaredTo(RenderPosition(monster.Position))>.0001f;
-            actor.UpdateState(RenderPosition(monster.Position),moving,monster.Dead,entered);actor.SetSelected(monster.Id==_selectedTarget);
+            bool moving=actor.DesiredPosition.DistanceSquaredTo(RenderActorPosition(monster.Position))>.0001f;
+            actor.UpdateState(RenderActorPosition(monster.Position),moving,monster.Dead,entered);actor.SetSelected(monster.Id==_selectedTarget);
             ShowDamage(monster.Id,monster.Hp,actor);
             if(monster.Dead&&monster.Id==_selectedTarget){_selectedTarget=0;_pendingSkill=null;}
         }
         foreach(var npc in snapshot.Npcs)
-        {alive.Add(npc.Id);var npcModel=npc.Role switch{"shop"=>"npc_10030.gltf","forge"=>"npc_10050.gltf",_=>"npc_10006.gltf"};var actor=GetActor(npc.Id,npc.Name+" [F]",npcModel,new Color("88d4be"));actor.UpdateState(RenderPosition(npc.Position),false,false,entered);}
+        {
+            alive.Add(npc.Id);var npcModel=NativePresentation?SourceActorBindings.NpcPath(npc):npc.Role switch{"shop"=>"npc_10030.gltf","forge"=>"npc_10050.gltf",_=>"npc_10006.gltf"};
+            var actor=GetActor(npc.Id,NativePresentation?npc.Name:npc.Name+" [F]",npcModel,new Color("88d4be"));actor.UpdateState(RenderActorPosition(npc.Position),false,false,entered);
+            if(NativePresentation){actor.SetSourceHeading(npc.HeadingDegrees);actor.SetSourceScale(npc.ModelScale);actor.SetSourceProps(npc.LeftProp,npc.RightProp);}
+            // Source AnimationComponent chooses stand. The converted exact idle
+            // binding handles stand/sole relax; saved default walk/die is not idle.
+        }
         foreach(var id in _actors.Keys.Where(id=>!alive.Contains(id)).ToList()){_actors[id].QueueFree();_actors.Remove(id);_hp.Remove(id);_castTimes.Remove(id);}
-        UpdateLoot(snapshot.Loot);
+        if(!NativePresentation)UpdateLoot(snapshot.Loot);
         _ui.UpdateWorld(snapshot,_selectedTarget);
     }
     private async Task LoadPendingMapAsync()
@@ -236,6 +248,7 @@ public partial class Main : Node
                 foreach(var actor in _actors.Values)actor.QueueFree();_actors.Clear();
                 foreach(var loot in _loot.Values)loot.QueueFree();_loot.Clear();
                 _hp.Clear();_castTimes.Clear();_levels.Clear();_actionSequences.Clear();_castEffects.Clear();_fx.Clear();
+                SourceModelLoader.Clear();
                 _map?.UnloadMap();
                 // Let the engine retire the previous frame's rendering resources
                 // before allocating the next map's textures and native meshes.
@@ -270,13 +283,22 @@ public partial class Main : Node
         return fallback;
     }
     private static Vector3 RenderPosition(Vec3 p)=>new(p.X,p.Y,-p.Z);
+    private Vector3 RenderActorPosition(Vec3 p)=>_map?.RenderActorPosition(p)??RenderPosition(p);
     private ActorView GetActor(uint id,string name,string filename,Color color)
     {
-        if(_actors.TryGetValue(id,out var existing))return existing;
-        var actor=new ActorView();_actorsRoot.AddChild(actor);actor.Initialize(id,name,"res://assets/characters/"+filename,color);_actors[id]=actor;return actor;
+        string path=filename.StartsWith("res://",StringComparison.Ordinal)?filename:"res://assets/characters/"+filename;
+        if(_actors.TryGetValue(id,out var existing))
+        {
+            if(existing.MatchesPresentation(id,path,NativePresentation))return existing;
+            _actors.Remove(id);existing.GetParent().RemoveChild(existing);existing.QueueFree();
+        }
+        var actor=new ActorView();_actorsRoot.AddChild(actor);
+        try{actor.Initialize(id,name,path,color,NativePresentation);_actors[id]=actor;return actor;}
+        catch{actor.QueueFree();throw;}
     }
     private void ShowDamage(uint id,int hp,ActorView actor)
     {
+        if(NativePresentation){_hp[id]=hp;return;} // No invented label, hurt action or generic FX from HP deltas.
         if(_hp.TryGetValue(id,out var prev)&&hp!=prev)
         {
             var label=new Label3D{Text=(hp>prev?"+":"")+Math.Abs(prev-hp).ToString(),Font=GD.Load<Font>("res://assets/fonts/simhei.ttf"),FontSize=44,PixelSize=.012f,OutlineSize=8,
