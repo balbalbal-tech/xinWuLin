@@ -30,7 +30,7 @@ public readonly record struct Vec3(float X=0,float Y=0,float Z=0)
 }
 public sealed record AuthRequest : Versioned { public string Username {get;init;}=""; public string Password {get;init;}=""; }
 public sealed record ResumeRequest : Versioned { public string Token {get;init;}=""; }
-public sealed record AuthResult : Versioned { public string RuntimeMode {get;init;}="demo-fixture"; public bool Success {get;init;} public string Error {get;init;}=""; public string Token {get;init;}=""; public string Username {get;init;}=""; public List<CharacterSummary> Characters {get;init;}=[];public List<CharacterSummary> ArchivedCharacters {get;init;}=[]; }
+public sealed record AuthResult : Versioned { public RuntimeConfigurationProvenance? Configuration {get;init;}  public string RuntimeMode {get;init;}="demo-fixture"; public bool Success {get;init;} public string Error {get;init;}=""; public string Token {get;init;}=""; public string Username {get;init;}=""; public List<CharacterSummary> Characters {get;init;}=[];public List<CharacterSummary> ArchivedCharacters {get;init;}=[]; }
 public sealed record ActionResult : Versioned { public ushort RequestOpcode {get;init;} public bool Success {get;init;} public string Error {get;init;}=""; public string Message {get;init;}=""; }
 public sealed record CharacterCreateRequest : Versioned { public string Name {get;init;}=""; public uint AppearanceId {get;init;}=1011; public string Archetype {get;init;}="sword"; public string Gender {get;init;}="male"; }
 public sealed record CharacterSelectRequest : Versioned { public uint CharacterId {get;init;} }
@@ -110,6 +110,7 @@ public sealed record ItemStack { public string DefinitionId {get;init;}=""; publ
 public sealed record LootState { public uint Id {get;init;} public Vec3 Position {get;init;} public string Name {get;init;}=""; public int Gold {get;init;} public long ExpiresAtUnixMs {get;init;} public List<ItemStack> Items {get;init;}=[]; }
 public sealed record WorldSnapshot : Versioned
 {
+    public RuntimeConfigurationProvenance? Configuration {get;init;}
     public string RuntimeMode {get;init;}="demo-fixture";
     public NativeCombatInfo? NativeCombat {get;init;} public List<NativeCombatEvent> NativeCombatEvents {get;init;}=[];
     public long Tick {get;init;} public long ServerUnixMs {get;init;} public uint MapId {get;init;} public uint SelfId {get;init;}

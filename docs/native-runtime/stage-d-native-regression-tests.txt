@@ -1,0 +1,7 @@
+PASS native source population, creation, authority and restart
+PASS native strict configuration and save separation
+PASS native quest source dialogue, authority and durable claims
+Native periodic save unavailable; durable commands will fail until storage recovers.
+PASS native quest storage failure rollback
+PASS native quest Exp overflow rollback
+RESULT 5/5 scenarios, 738 assertions

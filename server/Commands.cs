@@ -7,32 +7,32 @@ public sealed partial class GameServer
     private void Authenticate(Peer peer,AuthRequest request,bool register,long now)
     {
         if(now-peer.AuthWindow>60000){peer.AuthWindow=now;peer.AuthAttempts=0;}
-        if(++peer.AuthAttempts>10){Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="auth_rate_limited",RequestId=request.RequestId});return;}
+        if(++peer.AuthAttempts>10){Send(peer,Op.AuthResult,new AuthResult{Configuration=_options.UnityRuntime?_runtimeConfiguration:null,RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="auth_rate_limited",RequestId=request.RequestId});return;}
         string username=(request.Username??"").Trim().ToLowerInvariant();string password=request.Password??"";
         if(username.Length is <3 or >32||username.Any(c=>!char.IsAsciiLetterOrDigit(c)&&c!='_'&&c!='-'&&c!='.')||password.Length is <8 or >128)
-        {Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="invalid_credentials_format",RequestId=request.RequestId});return;}
+        {Send(peer,Op.AuthResult,new AuthResult{Configuration=_options.UnityRuntime?_runtimeConfiguration:null,RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="invalid_credentials_format",RequestId=request.RequestId});return;}
         bool exists=_store.State.Accounts.TryGetValue(username,out var account);
         if(register)
         {
-            if(exists){Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="account_exists",RequestId=request.RequestId});return;}
-            if(_store.State.Accounts.Count>=1000){Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="account_limit",RequestId=request.RequestId});return;}
+            if(exists){Send(peer,Op.AuthResult,new AuthResult{Configuration=_options.UnityRuntime?_runtimeConfiguration:null,RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="account_exists",RequestId=request.RequestId});return;}
+            if(_store.State.Accounts.Count>=1000){Send(peer,Op.AuthResult,new AuthResult{Configuration=_options.UnityRuntime?_runtimeConfiguration:null,RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="account_limit",RequestId=request.RequestId});return;}
             account=StateStore.CreateAccount(username,password);_store.State.Accounts.Add(username,account);SavePersistentState();
         }
         else if(!exists||!StateStore.Verify(account!,password))
-        {Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="invalid_credentials",RequestId=request.RequestId});return;}
+        {Send(peer,Op.AuthResult,new AuthResult{Configuration=_options.UnityRuntime?_runtimeConfiguration:null,RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="invalid_credentials",RequestId=request.RequestId});return;}
         RemovePlayer(peer);peer.Replies.Clear();peer.Account=username;
         string token=Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));string tokenHash=HashToken(token);
         if(peer.TokenHash!=null)_tickets.Remove(peer.TokenHash);
         _tickets[tokenHash]=new(username,now+2*60*60*1000);peer.TokenHash=tokenHash;
-        Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Success=true,Username=username,Token=token,Characters=Characters(username),ArchivedCharacters=Characters(username,true),RequestId=request.RequestId});
+        Send(peer,Op.AuthResult,new AuthResult{Configuration=_options.UnityRuntime?_runtimeConfiguration:null,RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Success=true,Username=username,Token=token,Characters=Characters(username),ArchivedCharacters=Characters(username,true),RequestId=request.RequestId});
     }
     private void Resume(Peer peer,ResumeRequest request,long now)
     {
-        if(request.Token is not {Length:>=20 and <=128}){Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="invalid_session",RequestId=request.RequestId});return;}
+        if(request.Token is not {Length:>=20 and <=128}){Send(peer,Op.AuthResult,new AuthResult{Configuration=_options.UnityRuntime?_runtimeConfiguration:null,RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="invalid_session",RequestId=request.RequestId});return;}
         string hash=HashToken(request.Token);
-        if(!_tickets.TryGetValue(hash,out var ticket)||ticket.ExpiresAt<=now){_tickets.Remove(hash);Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="invalid_session",RequestId=request.RequestId});return;}
+        if(!_tickets.TryGetValue(hash,out var ticket)||ticket.ExpiresAt<=now){_tickets.Remove(hash);Send(peer,Op.AuthResult,new AuthResult{Configuration=_options.UnityRuntime?_runtimeConfiguration:null,RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Error="invalid_session",RequestId=request.RequestId});return;}
         RemovePlayer(peer);peer.Replies.Clear();peer.Account=ticket.Account;peer.TokenHash=hash;
-        Send(peer,Op.AuthResult,new AuthResult{RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Success=true,Username=ticket.Account,Token=request.Token,Characters=Characters(ticket.Account),ArchivedCharacters=Characters(ticket.Account,true),RequestId=request.RequestId});
+        Send(peer,Op.AuthResult,new AuthResult{Configuration=_options.UnityRuntime?_runtimeConfiguration:null,RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Success=true,Username=ticket.Account,Token=request.Token,Characters=Characters(ticket.Account),ArchivedCharacters=Characters(ticket.Account,true),RequestId=request.RequestId});
     }
     private static string HashToken(string token)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
     private void Logout(Peer peer,string requestId)

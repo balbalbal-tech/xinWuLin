@@ -79,7 +79,7 @@ public sealed partial class GameServer
         var visible=present.Where(p=>p.Record.Id==self||ZoneRules.AoiRadius<=0||Vec3.Distance(p.Record.Position,own.Record.Position)<=ZoneRules.AoiRadius).OrderBy(p=>p.Record.Id==self?0:1).ThenBy(p=>Vec3.Distance(p.Record.Position,own.Record.Position)).ThenBy(p=>p.Record.Id).Take(ZoneRules.VisiblePlayerLimit).ToList();
         var snapshot=new WorldSnapshot
         {
-            RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Tick=_tick,ServerUnixMs=Now,SelfId=self,MapId=ZoneRules.MapId,Rules=ZoneRules,ZoneId=_contextZone.Id,MapName=_contextZone.Summary.Name,MapAssetPath=_contextZone.Summary.AssetPath,
+            Configuration=_options.UnityRuntime?_runtimeConfiguration:null,RuntimeMode=_options.UnityRuntime?"unity-source":"demo-fixture",Tick=_tick,ServerUnixMs=Now,SelfId=self,MapId=ZoneRules.MapId,Rules=ZoneRules,ZoneId=_contextZone.Id,MapName=_contextZone.Summary.Name,MapAssetPath=_contextZone.Summary.AssetPath,
             Players=visible.Select(p=>PlayerInfo(p,p.Record.Id==self)).ToList(),OnlinePlayerCount=present.Count,VisibilityLimited=visible.Count<present.Count,
             NativeCombat=_options.UnityCombat?NativeCombatDiagnostics():null,NativeCombatEvents=_options.UnityCombat?NativeEventsForZone(Now):[],
             Monsters=_options.UnityCombat?NativeMonsterSnapshot(Now):_monsters.Select(m=>new MonsterState{Id=m.Id,Name=m.Name,Position=m.Position,Hp=m.Hp,MaxHp=m.MaxHp,Level=m.Level,Elite=m.Elite,Boss=m.Boss,ModelPath=m.ModelPath,Dead=m.Hp<=0,RespawnAtUnixMs=m.RespawnAt}).ToList(),

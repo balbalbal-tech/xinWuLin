@@ -17,13 +17,16 @@ public sealed partial class GameServer
     {
         string path=Path.Combine(UnityDataDirectory,name);
         if(!File.Exists(path))throw new InvalidDataException("unity_data_missing:"+name);
-        using var doc=JsonDocument.Parse(File.ReadAllBytes(path));var root=doc.RootElement;
+        byte[] bytes=File.ReadAllBytes(path);
+        if(!_unityExpectedHashes.TryGetValue(name,out var hash)||Sha256(bytes)!=hash)throw new InvalidDataException("configuration_output_hash_mismatch:"+name);
+        using var doc=JsonDocument.Parse(bytes);var root=doc.RootElement;
         if(root.GetProperty("formatVersion").GetInt32()!=1||root.GetProperty("provenance").GetProperty("sourceCommit").GetString()!=UnitySourceCommit)
             throw new InvalidDataException("unity_data_provenance:"+name);
         return root.Clone();
     }
     private GameRules LoadUnityRuntime(GameRules transportRules)
     {
+        LoadUnityConfiguration();
         if(_options.UnityCombat){if(transportRules.TickSeconds>.1f)throw new InvalidDataException("native_combat_tick_must_not_exceed_100ms");LoadNativeCombatRules();}
         _unityRoles=ReadUnityData("unity_roles.json");_unityNpcs=ReadUnityData("unity_npcs.json");_unityItems=ReadUnityData("unity_items.json");
         foreach(var icon in ReadUnityData("unity_item_icons.json").GetProperty("records").EnumerateArray())
