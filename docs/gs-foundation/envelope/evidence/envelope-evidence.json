@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "authority": "GS_STATIC_ELF_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalClassSymbol": "_ZTV20KG_AsyncSocketStream",
+  "vtableAddress": 29493120,
+  "recv": {
+    "entry": 4893572,
+    "diagnostic": "Recv",
+    "virtualOffset": 56,
+    "exactDynamicMethodSymbols": [],
+    "codeEndExclusive": 4895279,
+    "codeSha256": "8c6f3a1a4f074aa3b6024807f5332bb2676b3c1b5073c474e917fec431a81b0d"
+  },
+  "instructionChecks": [
+    {
+      "address": 4893616,
+      "bytes": "4883f804",
+      "meaning": "width equals 4"
+    },
+    {
+      "address": 4893643,
+      "bytes": "4883f802",
+      "meaning": "width equals 2"
+    },
+    {
+      "address": 4893663,
+      "bytes": "488b40104885c0",
+      "meaning": "receive identify callback presence"
+    },
+    {
+      "address": 4893678,
+      "bytes": "b805000000",
+      "meaning": "4-byte length plus identify header is 5"
+    },
+    {
+      "address": 4893685,
+      "bytes": "b803000000",
+      "meaning": "2-byte length plus identify header is 3"
+    },
+    {
+      "address": 4893699,
+      "bytes": "488b8090000000",
+      "meaning": "without identify, header equals width"
+    },
+    {
+      "address": 4893863,
+      "bytes": "8b4070",
+      "meaning": "read consumed offset"
+    },
+    {
+      "address": 4893866,
+      "bytes": "89d129c189c88945c0",
+      "meaning": "available = received minus consumed"
+    },
+    {
+      "address": 4893875,
+      "bytes": "8b45b43b45c00f872f010000",
+      "meaning": "wait for entire header before length read"
+    },
+    {
+      "address": 4893919,
+      "bytes": "488d0402",
+      "meaning": "length address is storage plus consumed"
+    },
+    {
+      "address": 4893931,
+      "bytes": "8b00",
+      "meaning": "unsigned 32-bit native little-endian load"
+    },
+    {
+      "address": 4893982,
+      "bytes": "0fb7000fb7c0",
+      "meaning": "unsigned 16-bit native little-endian load"
+    },
+    {
+      "address": 4894047,
+      "bytes": "8b45b43b45c47236",
+      "meaning": "require unsigned total strictly greater than header"
+    },
+    {
+      "address": 4894116,
+      "bytes": "8b40603b45c47336",
+      "meaning": "require unsigned total at most capacity"
+    },
+    {
+      "address": 4894178,
+      "bytes": "8b45c43b45c00f8643010000",
+      "meaning": "require complete total before extracting"
+    },
+    {
+      "address": 4894210,
+      "bytes": "39c2757a",
+      "meaning": "native compacts only when received equals capacity"
+    },
+    {
+      "address": 4894301,
+      "bytes": "c7407000000000",
+      "meaning": "compaction resets consumed"
+    },
+    {
+      "address": 4894315,
+      "bytes": "8b407089c20355c0",
+      "meaning": "compaction computes received from remaining bytes"
+    },
+    {
+      "address": 4894330,
+      "bytes": "895074",
+      "meaning": "store compacted received"
+    },
+    {
+      "address": 4894505,
+      "bytes": "895074e965fdffff",
+      "meaning": "store received then recheck availability"
+    },
+    {
+      "address": 4894549,
+      "bytes": "488945d0",
+      "meaning": "save 32-bit-prefix frame start before cursor advancement"
+    },
+    {
+      "address": 4894595,
+      "bytes": "488945d8",
+      "meaning": "save 16-bit-prefix frame start before cursor advancement"
+    },
+    {
+      "address": 4894599,
+      "bytes": "8b45b42945c4",
+      "meaning": "payload length = total minus complete header"
+    },
+    {
+      "address": 4894612,
+      "bytes": "8b50708b45b401c2",
+      "meaning": "advance consumed by header"
+    },
+    {
+      "address": 4894627,
+      "bytes": "895070",
+      "meaning": "commit header cursor before native allocation"
+    },
+    {
+      "address": 4894669,
+      "bytes": "8b5dc4",
+      "meaning": "copy count uses payload length"
+    },
+    {
+      "address": 4894690,
+      "bytes": "8b407089c04c8d2402",
+      "meaning": "copy source begins after complete header"
+    },
+    {
+      "address": 4894755,
+      "bytes": "8b407089c20355c4",
+      "meaning": "advance consumed by payload"
+    },
+    {
+      "address": 4894770,
+      "bytes": "895070",
+      "meaning": "commit payload cursor before callbacks"
+    },
+    {
+      "address": 4894821,
+      "bytes": "488b45d04883c004",
+      "meaning": "identify address = saved 32-bit frame start + 4"
+    },
+    {
+      "address": 4894831,
+      "bytes": "488b45d84883c002",
+      "meaning": "identify address = saved 16-bit frame start + 2"
+    },
+    {
+      "address": 4894839,
+      "bytes": "4889ce4889c7ffd2",
+      "meaning": "pass identify byte address, then call verification"
+    },
+    {
+      "address": 4894876,
+      "bytes": "0fb64004",
+      "meaning": "diagnostic reads one identify byte at offset 4"
+    },
+    {
+      "address": 4894889,
+      "bytes": "0fb64002",
+      "meaning": "diagnostic reads one identify byte at offset 2"
+    },
+    {
+      "address": 4894936,
+      "bytes": "c745b8fdffffff",
+      "meaning": "native identify failure result -3"
+    },
+    {
+      "address": 4895129,
+      "bytes": "ffd3",
+      "meaning": "decoder call occurs after cursor commit and identify"
+    },
+    {
+      "address": 4895236,
+      "bytes": "488b8558ffffff8b55cc89501c488b8558ffffff8b55c889507c",
+      "meaning": "native failure restores opaque callback state, not consumed cursor"
+    }
+  ],
+  "directCalls": [
+    {
+      "address": 4894289,
+      "target": 4501544
+    },
+    {
+      "address": 4894414,
+      "target": 4505144
+    },
+    {
+      "address": 4894635,
+      "target": 4861512
+    },
+    {
+      "address": 4894743,
+      "target": 4505544
+    }
+  ],
+  "diagnostics": [
+    {
+      "address": 20305108,
+      "text": "Recv"
+    },
+    {
+      "address": 20304896,
+      "text": "uPackSize > (unsigned int)(PackHeaderLen)"
+    },
+    {
+      "address": 20304944,
+      "text": "uPackSize <= m_uRecvBufferSize"
+    }
+  ],
+  "envelopeRules": {
+    "lengthFieldBytes": [
+      2,
+      4
+    ],
+    "identifyOffsetsByWidth": [
+      2,
+      4
+    ],
+    "byteOrder": "little-endian",
+    "lengthIncludesFullHeader": true,
+    "optionalIdentifyByteCount": 1,
+    "requiresCompleteHeaderBeforeLengthCheck": true,
+    "minimumTotal": "headerBytes + 1",
+    "maximumTotal": "actual receive capacity",
+    "payloadOffset": "headerBytes",
+    "consumedIncrement": "headerBytes + payloadLength = total",
+    "nativeCallbackFailureRollsBackConsumedCursor": false
+  },
+  "managedNewPolicies": [
+    "explicit caller mode, no negotiation",
+    "16 MiB capacity budget",
+    "single-owner serialized use",
+    "partial append reports copied count",
+    "early compaction when contiguous tail space is insufficient",
+    "sticky invalid-length fault until explicit reset",
+    "empty and unfaulted buffer required for mode change",
+    "allocate owned raw-envelope output before cursor commit",
+    "reset discards bytes; no cryptographic or session state exists"
+  ],
+  "boundaries": {
+    "rawUnverifiedOutputOnly": true,
+    "nativeCodeExecuted": false,
+    "portsOpened": false,
+    "decoderImplemented": false,
+    "identifyVerificationImplemented": false,
+    "applicationValidationOrDispatchImplemented": false,
+    "authenticationImplemented": false,
+    "keysPasswordsTokensExtracted": false,
+    "fullNativeRecvEquivalenceClaimed": false
+  }
+}

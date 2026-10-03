@@ -1,0 +1,59 @@
+GS foundation raw envelope verification
+Date: 2026-10-03 UTC
+Scope: self-written managed code and read-only pinned ELF checks; no ports/native execution
+
+SDK: 8.0.425
+
+$ python tools/gs_envelope/verify_elf.py
+PASS pinned ELF: 37 instruction sites, 4 direct calls, original async receive vtable, identify position and cursor rules; static only
+
+$ python tests/GsFoundation.Transport/test_elf_verifier.py
+test_copy_call (__main__.EvidenceTests.test_copy_call) ... ok
+test_deterministic_report (__main__.EvidenceTests.test_deterministic_report) ... ok
+test_header_availability_branch (__main__.EvidenceTests.test_header_availability_branch) ... ok
+test_header_cursor_commit (__main__.EvidenceTests.test_header_cursor_commit) ... ok
+test_identify_position_width2 (__main__.EvidenceTests.test_identify_position_width2) ... ok
+test_identify_position_width4 (__main__.EvidenceTests.test_identify_position_width4) ... ok
+test_payload_cursor_commit (__main__.EvidenceTests.test_payload_cursor_commit) ... ok
+test_recv_slot (__main__.EvidenceTests.test_recv_slot) ... ok
+test_unsigned_capacity_check (__main__.EvidenceTests.test_unsigned_capacity_check) ... ok
+test_wrong_input_hash (__main__.EvidenceTests.test_wrong_input_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.275s
+
+OK
+
+$ DOTNET_GCHeapHardLimit=0x20000000 DOTNET_PROCESSOR_COUNT=2 dotnet run --project tests/GsFoundation.Transport/GsFoundation.Transport.Tests.csproj -p:UseSharedCompilation=false -m:1
+PASS ELF evidence, exact identify positions and raw-only boundary: 11 assertions
+PASS explicit mode and NEW bounded allocation guards: 69 assertions
+PASS every header truncation, including a complete prefix without identify: 350 assertions
+PASS all 65,536 u16 lengths and u32 unsigned/overflow boundaries: 262,284 assertions
+PASS every split point and every three-way split for all four shapes: 36,286 assertions
+PASS multiple frames, tail half-frame and exact cursor progression: 1,218 assertions
+PASS bounded append backpressure, compaction and caller retry: 41 assertions
+PASS NEW sticky fault, no resynchronization, explicit discard/reset: 187 assertions
+PASS NEW mode switching only while empty/unfaulted and capacity permits: 273 assertions
+PASS input/output ownership and retained spans survive all parser mutations: 36 assertions
+PASS all 256 identify/payload first-byte values remain unverified: 6,144 assertions
+PASS 100,000 mixed random operations against independent list oracle: 326,249 assertions
+PASS 5,000 randomly fragmented valid streams with independent expected envelopes: 71,468 assertions
+PASS 13/13 scenarios; 704,616 assertions. Raw envelope boundaries only; no socket, transform, identify verification, application dispatch, authentication or original GS execution.
+
+$ DOTNET_GCHeapHardLimit=0x20000000 DOTNET_PROCESSOR_COUNT=2 dotnet run --configuration Release --project tests/GsFoundation.Transport/GsFoundation.Transport.Tests.csproj -p:UseSharedCompilation=false -m:1
+PASS ELF evidence, exact identify positions and raw-only boundary: 11 assertions
+PASS explicit mode and NEW bounded allocation guards: 69 assertions
+PASS every header truncation, including a complete prefix without identify: 350 assertions
+PASS all 65,536 u16 lengths and u32 unsigned/overflow boundaries: 262,284 assertions
+PASS every split point and every three-way split for all four shapes: 36,286 assertions
+PASS multiple frames, tail half-frame and exact cursor progression: 1,218 assertions
+PASS bounded append backpressure, compaction and caller retry: 41 assertions
+PASS NEW sticky fault, no resynchronization, explicit discard/reset: 187 assertions
+PASS NEW mode switching only while empty/unfaulted and capacity permits: 273 assertions
+PASS input/output ownership and retained spans survive all parser mutations: 36 assertions
+PASS all 256 identify/payload first-byte values remain unverified: 6,144 assertions
+PASS 100,000 mixed random operations against independent list oracle: 326,249 assertions
+PASS 5,000 randomly fragmented valid streams with independent expected envelopes: 71,468 assertions
+PASS 13/13 scenarios; 704,616 assertions. Raw envelope boundaries only; no socket, transform, identify verification, application dispatch, authentication or original GS execution.
+
+Compile-item isolation: PASS exactly 3 intended library sources; no tests, generated Main or obj/bin sources under server.

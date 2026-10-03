@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "slice": "gs-foundation-envelope",
+  "authority": "GS_STATIC_ELF_ONLY_WITH_EXPLICIT_NEW_SAFETY_POLICIES",
+  "originalInput": {
+    "filename": "SO2GameSvrD.decoder-verified.elf",
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "sourceReferences": [
+    {
+      "path": "docs/gs-foundation/transport/README.md",
+      "sha256": "2ce28a4aebb90d7162eee330eed49dcc196aac087e213d4a25360060aaef10c2"
+    },
+    {
+      "path": "docs/gs-foundation/transport/evidence/transport-evidence.json",
+      "sha256": "cd750dbf353bbf2f70423fc009ac448f4c4131d82ca9d72b6029ab6419ce9c91"
+    },
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    }
+  ],
+  "managedSourcesAreNew": true,
+  "originalNativeCodeExecuted": false,
+  "mergeRoots": [
+    "server/GS/Transport",
+    "tests/GsFoundation.Transport",
+    "docs/gs-foundation/envelope",
+    "tools/gs_envelope"
+  ],
+  "sourceFiles": [
+    "server/GS/Transport/Recovered_EnvelopeMode.cs",
+    "server/GS/Transport/Recovered_UnverifiedRawEnvelope.cs",
+    "server/GS/Transport/Recovered_EnvelopeBuffer.cs"
+  ],
+  "runtimeIntegration": "none",
+  "buildOutputRoot": "runtime/gs-foundation/envelope",
+  "unchangedPriorSlices": [
+    "GS/Network",
+    "GS/Connections",
+    "transport-static-audit",
+    "frozen E/F"
+  ],
+  "migration": "Copy the files in the external FILES.sha256 whitelist to matching repository-relative paths; no old file relocation or deletion required."
+}

@@ -99,6 +99,10 @@ python3 -B docs/gs-foundation/filesystem/verify_evidence.py "$GS_ELF"
 
 See the module README for exact input bindings and repeatable CLI examples; tests write only under ignored `runtime`.
 
+## Stage 12: unverified raw-envelope buffer
+
+[The bounded in-memory transport splitter](envelope/README.md) handles explicit 2/4-byte length modes, optional identify-byte location, fragmentation, concatenated frames and retained partial tails. Post-integration Release validation passes thirteen scenarios / 704,616 assertions and ten ELF verifier tests. Every result remains `Recovered_UnverifiedRawEnvelope`: no identify verification, payload decoding, application dispatch, authentication or socket is provided. Sticky faults, safe mode changes, owned copies and allocation-before-cursor-commit are documented NEW policies.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
