@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "d9023b30cfdbc9108a45176a3befd49d8fd23ed6",
+  "deliveryWhitelistSha256": "0d37a349aa8e7c6daf55861b314dfcb648ee2c508381565f1978937d2a7cd8dc",
+  "newPayloadFiles": 14,
+  "unchangedStaticDependencies": 2,
+  "validation": {
+    "releaseAssertions": 122012,
+    "failureCheckpoints": 87,
+    "staticNegativeCases": 15,
+    "priorBytePatternsAcrossSuccessAndNull": 4,
+    "compiledMutantsRejected": 8,
+    "freshSnapshotFiles": 17,
+    "freshSnapshotAssertions": 122012,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "logs": {
+    "tests.txt": "1a989c47de6f90d0b3fcf7bb8b64e88d7ab8b50297ee97f176bb004772eaf58a",
+    "snapshot-build.txt": "8f43cc2f0badaec2345ad942499236041a89027c63fb081754789ca5e74cdd21",
+    "static-proof.txt": "c4ebef255b7be639f2759a558631b36cd1af4f1c3cfed0e3cc2d9ee3670a6021",
+    "static-tests.txt": "1136c300661ff36d33c3e12133640561238472c3482a36d2421a0b63c3ef02b1",
+    "build.txt": "9fcc781e26878b198206feacfeacf80ee9e0f0440839452288fea954be055042",
+    "snapshot.txt": "52ec542eff8847d81b18787064f4ed8d4b6e93730f6437811e63c01c57b108e5",
+    "snapshot-tests.txt": "1a989c47de6f90d0b3fcf7bb8b64e88d7ab8b50297ee97f176bb004772eaf58a",
+    "server-build.txt": "768978198eb2e6a10957263b6ebf2441a03eaba5fb50f07508d4988807e16c4f",
+    "whitelist.txt": "de7f864b3c5099bf5594bf75f22d330457facc1e4522c3fa03c390ac1984b2dc",
+    "snapshot-static.txt": "1136c300661ff36d33c3e12133640561238472c3482a36d2421a0b63c3ef02b1",
+    "mutants.txt": "22c5e8ca48d5bccf729dd4f8a7d1bd16406fe46b787a2ff7f4c58c769b978a4a"
+  },
+  "boundaries": [
+    "NEW managed 320-byte allocation and exception policy, not native malloc or native EH equivalence.",
+    "Actual ordered writes and clear/drop ownership; unwritten source bytes stay unknown.",
+    "No whole Player, live world, native GS execution, Lua execution or worlddb.",
+    "No shared production source edits; frozen historical gameplay excluded."
+  ]
+}

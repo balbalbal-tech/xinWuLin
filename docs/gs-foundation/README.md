@@ -359,6 +359,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The complete 4d4878 scalar operation](npc-identity-store/README.md) writes all uint32 identity patterns directly to the current owned root, preserving other bytes, resources and histories. Independent Debug/Release each pass thirteen scenarios / 76,853 assertions, eighteen static checks and four unchanged Release regressions. A [public cold-pool integration](../../tests/GsFoundation.NpcIdentityPrefixIntegration/README.md) adds 24 checks across index/identity/heartbeat prefix, duplicate identities, storage reuse and disposal; the clean full server builds without warnings/errors. The separately proved source seed is 10000, but its encompassing startup remains unclosed and no counter state or registry admission is manufactured. [Integration evidence](npc-identity-store-integration.json) records those boundaries.
 
+## Stage 76: actual Player +52d8 managed backing prerequisite
+
+[The explicitly NEW managed member](player-child-52d8/README.md) owns 320 real bytes and initializes forty ordered record pairs before the final source root-null write. Independent Release validation passes 122,012 assertions, all 87 failure checkpoints, fifteen static rejection cases, four prior-byte patterns and eight compiled behavioral mutants. A fresh seventeen-file snapshot repeats the checks; the clean full server builds without warnings/errors. Actual clear/drop lifetime and field provenance are tested. Native malloc-null continuation is separately evidenced rather than conflated with managed failure; allocator/EH equivalence and whole Player remain unproved. [Integration evidence](player-child-52d8-integration.json) records the exact scope.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

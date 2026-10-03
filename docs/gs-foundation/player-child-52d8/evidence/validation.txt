@@ -1,0 +1,87 @@
+Official .NET8 SDK, Release, serial -m:1, default project reference.
+  Determining projects to restore...
+  Restored <staging>/server/GS/PlayerChild52d8/GsFoundation.PlayerChild52d8.csproj (in 86 ms).
+  Restored <staging>/tests/GsFoundation.PlayerChild52d8/GsFoundation.PlayerChild52d8.Tests.csproj (in 95 ms).
+  GsFoundation.PlayerChild52d8 -> <staging>/runtime/gs-foundation/player-child-52d8/bin/module/Release/net8.0/GsFoundation.PlayerChild52d8.dll
+  GsFoundation.PlayerChild52d8.Tests -> <staging>/runtime/gs-foundation/player-child-52d8/bin/tests/Release/net8.0/GsFoundation.PlayerChild52d8.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.13
+
+PASS: 122012 assertions; owned 40x8B NEW backing, source-order initialization, current provenance, 87 failure boundaries and actual clear/drop lifetime
+
+PASS: 15 static rejection cases; 4 source-success/null incoming-tail patterns
+reject: wrong child placement
+reject: wrong requested record count
+reject: unknown initial capacity read
+reject: wrong allocation byte multiplier
+reject: capacity written elsewhere
+reject: wrong index initial value
+reject: second DWORD alias first
+reject: write past backing
+reject: wrong index stride
+reject: wrong root null value
+reject: skip null allocation branch
+reject: fresh release unknown pointer read
+reject: release does not zero pointer
+reject: release does not zero capacity
+reject: null release enters native boundary
+
+Compiled mutants (each built in a fresh independent source/output tree):
+[
+  {
+    "name": "wrong second DWORD value",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: both index DWORDs"
+  },
+  {
+    "name": "skip actual backing store",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: both index DWORDs"
+  },
+  {
+    "name": "CLR physical bytes treated as known",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: physical allocation does not imply source-known bytes"
+  },
+  {
+    "name": "skip physical clear",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: actual retired backing cleared"
+  },
+  {
+    "name": "skip owned backing drop",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: actual backing reference dropped"
+  },
+  {
+    "name": "failure returns empty object",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: missing New_Player52d8InjectedFailure"
+  },
+  {
+    "name": "early root knownness",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: late root null remains unknown until source store"
+  },
+  {
+    "name": "wrong capacity provenance",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: source field origins"
+  }
+]
+
+No old C# dependency or shared source changed; no old C# regression run is claimed.
+Fresh whitelist-only validation is recorded independently outside the delivery scope.
+No claim of bare parallel or full-server integration build success. Prior bare-parallel Restore exit1/zero warning-error remains unexplained.
