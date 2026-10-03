@@ -175,6 +175,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The bounded point-inspection CLI](point-inspection/README.md) now accepts up to 64 explicit original GS coordinate pairs and uses the same byte-derived map descriptor/source. Post-integration tests pass seven scenarios / 46 assertions and 25 CLI checks; all four prior runners were independently rerun with unchanged assertions. Original triangle 1/0, cross-region trap IDs, outside 255, unknown regions, short-file prior requirements and a deliberate loose-grid edit are verified. Assignment/metadata gates remain; an unrelated bad region never changes the requested point's own evidence. Results retain Movement=NotPerformed and independent field knowledge.
 
+## Stage 30: closed owner and NPC index initialization operations
+
+[The actor-subobject implementation](actor-subobjects/README.md) closes the actual sole callee of NPC index setup: owner assignment plus six zeroed dwords, its null-owner wrapper, and the ordered three-index/self-association writes. Post-integration Release tests pass ten scenarios / 180,842 assertions and twenty-two static verifier tests. Managed reference identity is preserved without pretending to be a native pointer or registered KNpc. Attribute cleanup/preparation still includes unlinking, virtual cleanup and conditional event-owner attachment; those prerequisites are recorded rather than replaced by memset or success callbacks.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

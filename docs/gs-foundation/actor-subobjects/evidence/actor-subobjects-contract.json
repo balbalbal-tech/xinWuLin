@@ -1,0 +1,1052 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "authority": "GS_STATIC_ELF_ONLY_WITH_EXPLICIT_NEW_MANAGED_REFERENCES",
+  "functions": [
+    {
+      "entry": 6200872,
+      "endExclusive": 6200903,
+      "sha256": "eaa357e70661314913de8f4fc65608e77c929ae10654ff3d593fd0b3385599d8",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6200904,
+      "endExclusive": 6200995,
+      "sha256": "518c8901a64d65f0cb6312960bc9e7bc959f3650ef73a54f6acc59e868a836ac",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5956590,
+      "endExclusive": 5956669,
+      "sha256": "567257d41ac2d621a197503d9862144f74f2c54e28e9cecfc8ccfedbd0114e9b",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6319476,
+      "endExclusive": 6319842,
+      "sha256": "f764c4485d5e6310f2588cf3878ac9e947f1b7484aad1633705dd087040e4d42",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6319842,
+      "endExclusive": 6320924,
+      "sha256": "0ddde5e17b99db68301001aa7cb7629ad00046958b59114b18ebc8e7c5dc0d71",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6348632,
+      "endExclusive": 6348964,
+      "sha256": "27cf7a96ed060def642757274b2fd8d789095f74526dca32f85b42cdabbc00d3",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5186316,
+      "endExclusive": 5186371,
+      "sha256": "92669cb43cfa4e098a90922c0d44abe6ad78df07dc189e86e0359002b89dacaa",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5186372,
+      "endExclusive": 5186472,
+      "sha256": "f15b98d23bcd1fd52557140fca89a419c46a42f4d51e72e3bc427807f2b74771",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5186472,
+      "endExclusive": 5186498,
+      "sha256": "87b7a142968746b6e172d0738c2b26b39952f66c6384c5c63d89a4e5520a523d",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 11629116,
+      "endExclusive": 11629178,
+      "sha256": "a0a5c8f22b81cc0564794a737c86694e381fe99912317ab6014c797e8b6c6390",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 11629178,
+      "endExclusive": 11629405,
+      "sha256": "ee8a8078c673eaaca9ffdc4462406a25b7f134709177f0662c35da660583ed1b",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6385190,
+      "endExclusive": 6385216,
+      "sha256": "9880332022c8ffa9da8bdfe748f5bacddf7df0b9175845dcae3395882acfa596",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6389254,
+      "endExclusive": 6389395,
+      "sha256": "af75c57ca28f32ad1fd9987f785dc864992fdc729c6500ca963853f26002ed08",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6388444,
+      "endExclusive": 6388549,
+      "sha256": "053fd9a3ac537912dbc458e85b259bc7d7130d1665b24dc6a284dbd717d55ccf",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6386344,
+      "endExclusive": 6386409,
+      "sha256": "9a645c7cc32d08db7ff26fc822b2b5a733f1e268952662ea7ca4703bf0d247ec",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6386410,
+      "endExclusive": 6386448,
+      "sha256": "9f9cc8b95eba4b862d594368dca35140a9196fc123617b254742e137d9c98a78",
+      "exactDynamicSymbols": []
+    }
+  ],
+  "instructionChecks": [
+    {
+      "address": 6200884,
+      "bytes": "488b45f8be000000004889c7e803000000c9c3",
+      "meaning": "null-owner constructor wrapper passes zero"
+    },
+    {
+      "address": 6200916,
+      "bytes": "488b45f8488b55f0488910488b45f8c7400800000000488b45f8c7400c00000000488b45f8c7401000000000488b45f8c7401400000000488b45f8c7401800000000488b45f8c7401c00000000c9c3",
+      "meaning": "owner store and six DWORD zero stores; no other writes/calls"
+    },
+    {
+      "address": 5956605,
+      "bytes": "488b45f88b55f489500c488b45f88b55f4899008010000",
+      "meaning": "two indices before owner helper"
+    },
+    {
+      "address": 5956628,
+      "bytes": "488b45f8488b55f84881c2180100004889c64889d7e81aba0300488b45f88b55f48990d8140000c9c3",
+      "meaning": "self owner and third index after helper"
+    },
+    {
+      "address": 5937548,
+      "bytes": "554889e5534883ec2848897dd8488b45d84805c00100004889c7e837d50500488b45d84889c7e823610500",
+      "meaning": "NPC reset invokes attribute cleanup before Character reset"
+    },
+    {
+      "address": 5937257,
+      "bytes": "488b45f8488d90c0010000488b45f84889c64889d7e8f1d40500",
+      "meaning": "template preparation invokes attribute owner initialization"
+    },
+    {
+      "address": 6319492,
+      "bytes": "488b45f8488b55f0488990900a0000488b45f8bacc070000be000000004889c7e8bf44e4ff",
+      "meaning": "attribute owner first, then zero-fill 0..7cb"
+    },
+    {
+      "address": 6319697,
+      "bytes": "488b45f8c780500b000000000000488b45f8c780540b0000f6ffffff488b45f84805d00900004889c7e8a7ff0000488b45f84805000a00004889c7e895ff0000",
+      "meaning": "attribute b50=0, b54=-10 then two nontrivial tree clears"
+    },
+    {
+      "address": 6319761,
+      "bytes": "488b45f8c680d40c000001488b45f8c780600a0000ffffffff488b45f8c780640a000000000000488b45f8c780680a000000000000488b45f8488d90700a0000488b45f04889c64889d7e85c035100c9c3",
+      "meaning": "attribute flags and event owner registration"
+    },
+    {
+      "address": 6319855,
+      "bytes": "488b45d8be010000004889c7e858700000",
+      "meaning": "cleanup first calls 60df58 with flag1"
+    },
+    {
+      "address": 6319885,
+      "bytes": "488b45e80fb6403684c0746c488b45e8c6403600488b45e88b7038488b45e88b401889c1488b45e80fb640340fbed0488b45e8488d583c",
+      "meaning": "conditional node flag36 cleared before effect callback; signed byte34"
+    },
+    {
+      "address": 6319940,
+      "bytes": "488b45d8488b80900a0000c74424100000000048c744240800000000c70424010000004189f14189c889d14889da4889c6488b056c5a8801488d7838e8799c1000488b45e84889c7e8b3b3eeff48837de8007417488b45e8488b004883c008488b00488b55e84889d7ffd0488b45d84805c80a00004889c7e8e7b3eeff",
+      "meaning": "owner/callback args then unlink then virtual slot8 then list head query"
+    },
+    {
+      "address": 6320252,
+      "bytes": "488b45d84805580b00004889c7e81ab3eeff488945e848837de8000f95c084c00f8538ffffff488b45d8bacc070000be000000004889c7e8b041e4ff488b45d8c780f80200000a000000",
+      "meaning": "second list and later zero-fill then attribute2f8=10"
+    },
+    {
+      "address": 6320792,
+      "bytes": "488b45d84805300a00004889c7e8eefb0000488b45d84805d00900004889c7e86afb0000488b45d84805000a00004889c7e858fb0000488b45d8c680d40c000001488b45d8c780600a0000ffffffff488b45d8c780640a000000000000488b45d8c780680a000000000000488b45d84805700a00004889c7e865ff50004883c4485bc9c3",
+      "meaning": "more container clearing and event cleanup; not plain zero-fill"
+    },
+    {
+      "address": 6348661,
+      "bytes": "837dd4007578488b45e80fb6403684c0746c488b45e8c6403600",
+      "meaning": "flag1 skips only conditional callback branch in first list"
+    },
+    {
+      "address": 6348829,
+      "bytes": "488b45d84805980a00004889c7e87943eeff488945e848837de8000f95c084c00f8532ffffff488b45d84805e80b00004889c7e81d910000488b45d84805880b00004889c7e8bf59eeff488b45d84805b80b00004889c7e8ad59eeff488b45d84805000900004889c7e8d98d0000488b45d84805d80c00004889c7e8ef9000004883c4485bc9c3",
+      "meaning": "first list then other container cleanup always follows"
+    },
+    {
+      "address": 11629128,
+      "bytes": "488b45f8488b40104885c07407b800000000eb1c488b45f8488b55f048895010488b45f8c7401800000000b801000000c9c3",
+      "meaning": "event owner already present returns0; otherwise assign owner clear counter return1"
+    },
+    {
+      "address": 11629191,
+      "bytes": "488b45c8488b40104885c00f84be000000488b45c8c7401800000000488b45c848c7401000000000",
+      "meaning": "event cleanup skips if owner null; clears owner before factory iteration"
+    },
+    {
+      "address": 11629301,
+      "bytes": "488b000fb740220fb7c04889da89c6488b05f54137014889c7e88d120000",
+      "meaning": "event node type16 and factory callback"
+    },
+    {
+      "address": 6386356,
+      "bytes": "488b45f8488b15c15a8701488d5210488910488b45f84889c7e89829eaff",
+      "meaning": "custom node vtable assignment then base cleanup"
+    },
+    {
+      "address": 6386422,
+      "bytes": "488b45f84889c7e8a6ffffff488b45f84889c7e8b2d0d300c9c3",
+      "meaning": "custom node deleting destructor then deallocation"
+    }
+  ],
+  "boundedCallInventory": [
+    {
+      "functionEntry": 6200872,
+      "site": 6200896,
+      "bytes": "e803000000",
+      "target": 6200904
+    },
+    {
+      "functionEntry": 5956590,
+      "site": 5956649,
+      "bytes": "e81aba0300",
+      "target": 6200904
+    },
+    {
+      "functionEntry": 6319476,
+      "site": 6319524,
+      "bytes": "e8bf44e4ff",
+      "target": 4502120
+    },
+    {
+      "functionEntry": 6319476,
+      "site": 6319580,
+      "bytes": "e88744e4ff",
+      "target": 4502120
+    },
+    {
+      "functionEntry": 6319476,
+      "site": 6319608,
+      "bytes": "e86b44e4ff",
+      "target": 4502120
+    },
+    {
+      "functionEntry": 6319476,
+      "site": 6319636,
+      "bytes": "e84f44e4ff",
+      "target": 4502120
+    },
+    {
+      "functionEntry": 6319476,
+      "site": 6319664,
+      "bytes": "e83344e4ff",
+      "target": 4502120
+    },
+    {
+      "functionEntry": 6319476,
+      "site": 6319692,
+      "bytes": "e81744e4ff",
+      "target": 4502120
+    },
+    {
+      "functionEntry": 6319476,
+      "site": 6319738,
+      "bytes": "e8a7ff0000",
+      "target": 6385190
+    },
+    {
+      "functionEntry": 6319476,
+      "site": 6319756,
+      "bytes": "e895ff0000",
+      "target": 6385190
+    },
+    {
+      "functionEntry": 6319476,
+      "site": 6319835,
+      "bytes": "e85c035100",
+      "target": 11629116
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6319867,
+      "bytes": "e858700000",
+      "target": 6348632
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320000,
+      "bytes": "e8799c1000",
+      "target": 7408638
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320012,
+      "bytes": "e8b3b3eeff",
+      "target": 5186372
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320045,
+      "bytes": "ffd0",
+      "target": null
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320060,
+      "bytes": "e8e7b3eeff",
+      "target": 5186472
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320205,
+      "bytes": "e8ac9b1000",
+      "target": 7408638
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320217,
+      "bytes": "e8e6b2eeff",
+      "target": 5186372
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320250,
+      "bytes": "ffd0",
+      "target": null
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320265,
+      "bytes": "e81ab3eeff",
+      "target": 5186472
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320307,
+      "bytes": "e8b041e4ff",
+      "target": 4502120
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320339,
+      "bytes": "e84ec9eeff",
+      "target": 5192230
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320357,
+      "bytes": "e83cc9eeff",
+      "target": 5192230
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320375,
+      "bytes": "e82ac9eeff",
+      "target": 5192230
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320393,
+      "bytes": "e818c9eeff",
+      "target": 5192230
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320411,
+      "bytes": "e806c9eeff",
+      "target": 5192230
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320429,
+      "bytes": "e8f4c8eeff",
+      "target": 5192230
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320447,
+      "bytes": "e88ad9eeff",
+      "target": 5196494
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320465,
+      "bytes": "e8dedeeeff",
+      "target": 5197876
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320483,
+      "bytes": "e8ccdeeeff",
+      "target": 5197876
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320501,
+      "bytes": "e8badeeeff",
+      "target": 5197876
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320519,
+      "bytes": "e8b4fc0000",
+      "target": 6385216
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320537,
+      "bytes": "e8c6fc0000",
+      "target": 6385252
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320555,
+      "bytes": "e8cefc0000",
+      "target": 6385278
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320573,
+      "bytes": "e8bcfc0000",
+      "target": 6385278
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320591,
+      "bytes": "e8aafc0000",
+      "target": 6385278
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320647,
+      "bytes": "e85c40e4ff",
+      "target": 4502120
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320675,
+      "bytes": "e84040e4ff",
+      "target": 4502120
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320703,
+      "bytes": "e82440e4ff",
+      "target": 4502120
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320731,
+      "bytes": "e80840e4ff",
+      "target": 4502120
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320759,
+      "bytes": "e8ec3fe4ff",
+      "target": 4502120
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320805,
+      "bytes": "e8eefb0000",
+      "target": 6385304
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320823,
+      "bytes": "e86afb0000",
+      "target": 6385190
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320841,
+      "bytes": "e858fb0000",
+      "target": 6385190
+    },
+    {
+      "functionEntry": 6319842,
+      "site": 6320912,
+      "bytes": "e865ff5000",
+      "target": 11629178
+    },
+    {
+      "functionEntry": 6348632,
+      "site": 6348782,
+      "bytes": "e80b2c1000",
+      "target": 7408638
+    },
+    {
+      "functionEntry": 6348632,
+      "site": 6348794,
+      "bytes": "e84543eeff",
+      "target": 5186372
+    },
+    {
+      "functionEntry": 6348632,
+      "site": 6348827,
+      "bytes": "ffd0",
+      "target": null
+    },
+    {
+      "functionEntry": 6348632,
+      "site": 6348842,
+      "bytes": "e87943eeff",
+      "target": 5186472
+    },
+    {
+      "functionEntry": 6348632,
+      "site": 6348880,
+      "bytes": "e81d910000",
+      "target": 6386034
+    },
+    {
+      "functionEntry": 6348632,
+      "site": 6348898,
+      "bytes": "e8bf59eeff",
+      "target": 5192230
+    },
+    {
+      "functionEntry": 6348632,
+      "site": 6348916,
+      "bytes": "e8ad59eeff",
+      "target": 5192230
+    },
+    {
+      "functionEntry": 6348632,
+      "site": 6348934,
+      "bytes": "e8d98d0000",
+      "target": 6385252
+    },
+    {
+      "functionEntry": 6348632,
+      "site": 6348952,
+      "bytes": "e8ef900000",
+      "target": 6386060
+    },
+    {
+      "functionEntry": 5186472,
+      "site": 5186491,
+      "bytes": "e84cffffff",
+      "target": 5186316
+    },
+    {
+      "functionEntry": 11629178,
+      "site": 11629238,
+      "bytes": "e81b770000",
+      "target": 11659734
+    },
+    {
+      "functionEntry": 11629178,
+      "site": 11629256,
+      "bytes": "e899770000",
+      "target": 11659878
+    },
+    {
+      "functionEntry": 11629178,
+      "site": 11629281,
+      "bytes": "e880770000",
+      "target": 11659878
+    },
+    {
+      "functionEntry": 11629178,
+      "site": 11629296,
+      "bytes": "e871770000",
+      "target": 11659878
+    },
+    {
+      "functionEntry": 11629178,
+      "site": 11629326,
+      "bytes": "e88d120000",
+      "target": 11634080
+    },
+    {
+      "functionEntry": 11629178,
+      "site": 11629338,
+      "bytes": "e827770000",
+      "target": 11659846
+    },
+    {
+      "functionEntry": 11629178,
+      "site": 11629350,
+      "bytes": "e8d3760000",
+      "target": 11659774
+    },
+    {
+      "functionEntry": 11629178,
+      "site": 11629373,
+      "bytes": "e8e2760000",
+      "target": 11659812
+    },
+    {
+      "functionEntry": 11629178,
+      "site": 11629393,
+      "bytes": "e826770000",
+      "target": 11659900
+    },
+    {
+      "functionEntry": 6385190,
+      "site": 6385209,
+      "bytes": "e8c80f0000",
+      "target": 6389254
+    },
+    {
+      "functionEntry": 6389254,
+      "site": 6389274,
+      "bytes": "e86f16fcff",
+      "target": 6132878
+    },
+    {
+      "functionEntry": 6389254,
+      "site": 6389292,
+      "bytes": "e8abfcffff",
+      "target": 6388444
+    },
+    {
+      "functionEntry": 6389254,
+      "site": 6389304,
+      "bytes": "e8631e0000",
+      "target": 6397088
+    },
+    {
+      "functionEntry": 6389254,
+      "site": 6389319,
+      "bytes": "e85416fcff",
+      "target": 6132896
+    },
+    {
+      "functionEntry": 6389254,
+      "site": 6389334,
+      "bytes": "e8571e0000",
+      "target": 6397106
+    },
+    {
+      "functionEntry": 6389254,
+      "site": 6389353,
+      "bytes": "e8561e0000",
+      "target": 6397124
+    },
+    {
+      "functionEntry": 6389254,
+      "site": 6389368,
+      "bytes": "e82316fcff",
+      "target": 6132896
+    },
+    {
+      "functionEntry": 6388444,
+      "site": 6388469,
+      "bytes": "e84826fcff",
+      "target": 6136130
+    },
+    {
+      "functionEntry": 6388444,
+      "site": 6388487,
+      "bytes": "e8d0ffffff",
+      "target": 6388444
+    },
+    {
+      "functionEntry": 6388444,
+      "site": 6388499,
+      "bytes": "e81826fcff",
+      "target": 6136112
+    },
+    {
+      "functionEntry": 6388444,
+      "site": 6388522,
+      "bytes": "e8eb1b0000",
+      "target": 6395674
+    },
+    {
+      "functionEntry": 6386344,
+      "site": 6386381,
+      "bytes": "e89829eaff",
+      "target": 4955242
+    },
+    {
+      "functionEntry": 6386344,
+      "site": 6386402,
+      "bytes": "e8d9d0d300",
+      "target": 20267968
+    },
+    {
+      "functionEntry": 6386410,
+      "site": 6386429,
+      "bytes": "e8a6ffffff",
+      "target": 6386344
+    },
+    {
+      "functionEntry": 6386410,
+      "site": 6386441,
+      "bytes": "e8b2d0d300",
+      "target": 20267968
+    }
+  ],
+  "inventoryIsLexicalNotUnconditionalExecutionOrder": true,
+  "ownerHelper": {
+    "entry": 6200904,
+    "endExclusive": 6200995,
+    "implementedCompletely": true,
+    "ownerParameter": "rsi",
+    "thisParameter": "rdi",
+    "parentOffset": 280,
+    "orderedWrites": [
+      {
+        "offset": 0,
+        "width": 8,
+        "value": "owner argument"
+      },
+      {
+        "offset": 8,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 12,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 16,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 20,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 24,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 28,
+        "width": 4,
+        "value": 0
+      }
+    ],
+    "readsOldState": false,
+    "dereferencesOwner": false,
+    "calls": [],
+    "lastByteWrittenInclusive": 31,
+    "typeNameEstablished": false,
+    "actualMethodNameEstablished": false
+  },
+  "nullOwnerWrapper": {
+    "entry": 6200872,
+    "implementedCompletely": true,
+    "onlyCallSite": 6200896,
+    "callee": 6200904,
+    "ownerValue": 0
+  },
+  "indexSetup": {
+    "entry": 5956590,
+    "implementedCompletely": true,
+    "indexWidthBits": 32,
+    "indexAdmissionChecks": false,
+    "orderedOperations": [
+      {
+        "offset": 12,
+        "value": "index"
+      },
+      {
+        "offset": 264,
+        "value": "index"
+      },
+      {
+        "call": 6200904,
+        "thisOffset": 280,
+        "owner": "same NPC this"
+      },
+      {
+        "offset": 5336,
+        "value": "index"
+      }
+    ],
+    "sourceIdentityOrGenerationWritten": false,
+    "poolMembershipEstablished": false
+  },
+  "attributePrepare": {
+    "entry": 6319476,
+    "implemented": false,
+    "parentOffset": 448,
+    "orderedOperations": [
+      {
+        "offset": 2704,
+        "width": 8,
+        "value": "owner argument"
+      },
+      {
+        "offset": 0,
+        "width": 1996,
+        "value": "zero-fill"
+      },
+      {
+        "offset": 2496,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 2500,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 2504,
+        "width": 4,
+        "value": "zero-fill"
+      },
+      {
+        "offset": 3096,
+        "width": 64,
+        "value": "zero-fill"
+      },
+      {
+        "offset": 3160,
+        "width": 80,
+        "value": "zero-fill"
+      },
+      {
+        "offset": 3240,
+        "width": 44,
+        "value": "zero-fill"
+      },
+      {
+        "offset": 2856,
+        "width": 40,
+        "value": "zero-fill"
+      },
+      {
+        "offset": 2896,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 2900,
+        "width": 4,
+        "value": -10
+      },
+      {
+        "call": 6385190,
+        "offset": 2512
+      },
+      {
+        "call": 6385190,
+        "offset": 2560
+      },
+      {
+        "offset": 3284,
+        "width": 1,
+        "value": 1
+      },
+      {
+        "offset": 2656,
+        "width": 4,
+        "value": -1
+      },
+      {
+        "offset": 2660,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 2664,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "call": 11629116,
+        "offset": 2672,
+        "owner": "same owner argument",
+        "returnValueIgnored": true
+      }
+    ],
+    "treeClearChain": [
+      6385190,
+      6389254,
+      6388444,
+      6395674
+    ],
+    "treeNodeDestructionAndAllocatorNotRestored": true,
+    "eventOwnerAttach": {
+      "entry": 11629116,
+      "oldOwnerOffset": 16,
+      "ifNonNull": "return0 with no writes",
+      "ifNull": "write argument at+10, clear DWORD+18, return1",
+      "nullArgumentAccepted": true
+    },
+    "attributeAndEventOwnersCanDifferBecauseAttachReturnIgnored": true,
+    "cannotInferAllContainersEmptyOrConstructed": true
+  },
+  "attributeReset": {
+    "entry": 6319842,
+    "implemented": false,
+    "firstCall": {
+      "site": 6319867,
+      "target": 6348632,
+      "flag": 1
+    },
+    "firstCallListOffset": 2712,
+    "firstCallFlag1SkipsFlagClearAndEffectBranchOnly": true,
+    "otherListOffsets": [
+      2760,
+      2904
+    ],
+    "listIteration": {
+      "getFirst": 5186472,
+      "getFirstCallee": 5186316,
+      "sentinelTest": "this+8 nonnull AND (this+8)+8 nonnull",
+      "nodeNonzeroFlagOffset": 54,
+      "flagClearBeforeCallback": true,
+      "effectCall": 7408638,
+      "effectCallArguments": [
+        "g_GlobalFunction+0x38",
+        "owner at attribute+a90",
+        "node+0x3c",
+        "sign-extended int8 node+0x34",
+        "int32 node+0x18",
+        "int32 node+0x38",
+        1,
+        0,
+        0
+      ],
+      "unlink": 5186372,
+      "unlinkNeighborOffsets": [
+        8,
+        16
+      ],
+      "unlinkClearsBothNodeLinks": true,
+      "afterUnlink": "node virtual slot+8 call",
+      "deletionCanHaveExternalEffects": true
+    },
+    "afterListsZeroFill": {
+      "offset": 0,
+      "width": 1996,
+      "thenDwordOffset": 760,
+      "thenValue": 10
+    },
+    "containerOperationsAfterLists": [
+      [
+        2952,
+        5192230
+      ],
+      [
+        3000,
+        5192230
+      ],
+      [
+        2000,
+        5192230
+      ],
+      [
+        2048,
+        5192230
+      ],
+      [
+        2096,
+        5192230
+      ],
+      [
+        2144,
+        5192230
+      ],
+      [
+        2192,
+        5196494
+      ],
+      [
+        2208,
+        5197876
+      ],
+      [
+        2232,
+        5197876
+      ],
+      [
+        2256,
+        5197876
+      ],
+      [
+        2280,
+        6385216
+      ],
+      [
+        2304,
+        6385252
+      ],
+      [
+        2352,
+        6385278
+      ],
+      [
+        2400,
+        6385278
+      ],
+      [
+        2448,
+        6385278
+      ],
+      [
+        2608,
+        6385304
+      ],
+      [
+        2512,
+        6385190
+      ],
+      [
+        2560,
+        6385190
+      ]
+    ],
+    "finalEventCleanup": {
+      "entry": 11629178,
+      "offset": 2672,
+      "nullOwnerEarlyReturn": true,
+      "beforeIteration": "clear DWORD+18 then owner QWORD+10",
+      "perNonNullValue": "read uint16 at value+22; call b185a0 with KNpcEvent2Magic::ms_sMagicValueSetFactory",
+      "finalContainerClear": 11659900,
+      "factoryReleaseOrCleanupNotRestored": true
+    },
+    "attributeOwnerAtA90DirectlyCleared": false,
+    "noFullReadWriteClosureClaimAcrossOpaqueCalls": true
+  },
+  "nameEvidence": {
+    "customNodeVtable": "_ZTVN13KNpcAttribute16KCustomStateNodeE",
+    "vtableAddress": 29501408,
+    "destructorEntries": [
+      6386344,
+      6386410
+    ],
+    "doesNotProveEveryRuntimeNodeHasThisType": true,
+    "noExactDynamicMethodNamesForThreeImplementedEntries": true
+  },
+  "managedNewPolicies": [
+    "unknown observations distinct from explicit null/zero",
+    "managed reference identity, never native pointer emulation",
+    "immutable snapshots, reference target intentionally not cloned or mutated",
+    "single-owner usage; no thread-safety claim",
+    "fragment self-reference identifies finite local state only",
+    "all int32 index bit patterns accepted here, no pool admission claim"
+  ],
+  "boundaries": {
+    "npcConstructorComplete": false,
+    "npcResetComplete": false,
+    "attributeCleanupComplete": false,
+    "templatePreparationComplete": false,
+    "authenticationOrWorldRegistration": false,
+    "heartbeatBinding": false,
+    "nativeOrLuaExecuted": false,
+    "worlddbUsed": false,
+    "credentialsOrPlayerSaveRead": false
+  }
+}

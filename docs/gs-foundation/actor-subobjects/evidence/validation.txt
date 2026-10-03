@@ -1,0 +1,54 @@
+GS actor-subobject validation; 2026-10-03 UTC
+Only self-written managed/static tests executed; target source read-only
+PASS 16 whole functions, 21 spans, 80 exact call instructions, imports and node vtable; static only
+test_attribute_ten_after_fill (__main__.Tests.test_attribute_ten_after_fill) ... ok
+test_attribute_zero_fill_extent (__main__.Tests.test_attribute_zero_fill_extent) ... ok
+test_changed_call_target (__main__.Tests.test_changed_call_target) ... ok
+test_contract_limits (__main__.Tests.test_contract_limits) ... ok
+test_determinism (__main__.Tests.test_determinism) ... ok
+test_event_attach_already_bound (__main__.Tests.test_event_attach_already_bound) ... ok
+test_event_cleanup_null_branch (__main__.Tests.test_event_cleanup_null_branch) ... ok
+test_event_factory_not_bypassed (__main__.Tests.test_event_factory_not_bypassed) ... ok
+test_flag_clear_before_callback (__main__.Tests.test_flag_clear_before_callback) ... ok
+test_flag_one_is_not_noop (__main__.Tests.test_flag_one_is_not_noop) ... ok
+test_full_pure_function_hash (__main__.Tests.test_full_pure_function_hash) ... ok
+test_missing_call_row_rejected (__main__.Tests.test_missing_call_row_rejected) ... ok
+test_null_owner_wrapper (__main__.Tests.test_null_owner_wrapper) ... ok
+test_owner_exact_seven_stores (__main__.Tests.test_owner_exact_seven_stores) ... ok
+test_prepare_clears_nontrivial_containers (__main__.Tests.test_prepare_clears_nontrivial_containers) ... ok
+test_prepare_exact_owner_callee (__main__.Tests.test_prepare_exact_owner_callee) ... ok
+test_reset_cannot_skip_attributes (__main__.Tests.test_reset_cannot_skip_attributes) ... ok
+test_reset_flag_one (__main__.Tests.test_reset_flag_one) ... ok
+test_self_and_third_index_after_owner (__main__.Tests.test_self_and_third_index_after_owner) ... ok
+test_two_indices_before_owner (__main__.Tests.test_two_indices_before_owner) ... ok
+test_unlink_and_virtual_cleanup (__main__.Tests.test_unlink_and_virtual_cleanup) ... ok
+test_wrong_elf (__main__.Tests.test_wrong_elf) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.622s
+
+OK
+DEBUG; .NET8; GCHeapHardLimit=0x20000000; processor count 2; shared compilation disabled
+PASS Static contract and bounded completion
+PASS Unknown differs from witnessed null and zero
+PASS Owner helper writes exactly six int32 values
+PASS Null-owner constructor wrapper is repeatable
+PASS Managed reference identity and no owner mutation
+PASS Index setup closes original callee sequence
+PASS All int32 boundary indices retain raw bits
+PASS Owned snapshots retain prior state
+PASS Multiple fragments cannot share mutable child state
+PASS Seeded field/byte-store oracle
+PASS 10/10; 180842 assertions
+RELEASE; same resource settings
+PASS Static contract and bounded completion
+PASS Unknown differs from witnessed null and zero
+PASS Owner helper writes exactly six int32 values
+PASS Null-owner constructor wrapper is repeatable
+PASS Managed reference identity and no owner mutation
+PASS Index setup closes original callee sequence
+PASS All int32 boundary indices retain raw bits
+PASS Owned snapshots retain prior state
+PASS Multiple fragments cannot share mutable child state
+PASS Seeded field/byte-store oracle
+PASS 10/10; 180842 assertions

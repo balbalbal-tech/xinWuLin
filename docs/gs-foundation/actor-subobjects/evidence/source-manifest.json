@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "slice": "GS actor owner-subobject initialization and full index setup",
+  "source": {
+    "logicalPath": "analysis-inputs/SO2GameSvrD.decoder-verified.elf",
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "size": 26589960,
+    "mode": "static reads only"
+  },
+  "priorIntegration": {
+    "actorInitializationCommit": "ec293bbe1000ad2972a3cad02f1faedde44300c6",
+    "reader": "tools/gs_network/verify_elf.py",
+    "upgrades": "0x5e9e48 dependency is now completely implemented; full index setup 0x5ae3ee is closed; previous attribute blockers remain"
+  },
+  "implementedEntries": [
+    "0x5e9e28",
+    "0x5e9e48",
+    "0x5ae3ee"
+  ],
+  "unimplementedAttributeEntries": [
+    "0x606ee2",
+    "0x606d74"
+  ],
+  "naming": "Recovered address-based names; child at KCharacter+0x118 has no established original type/method symbol",
+  "managedPolicies": [
+    "explicit unknown/null distinction",
+    "managed reference identity only, no native pointers",
+    "immutable snapshots and private child state",
+    "single-owner usage",
+    "index bit-copy is not pool admission or actor readiness"
+  ],
+  "verification": {
+    "dotnetDebug": {
+      "scenariosPassed": 10,
+      "assertions": 180842
+    },
+    "dotnetRelease": {
+      "scenariosPassed": 10,
+      "assertions": 180842
+    },
+    "pythonStaticTestsPassed": 22,
+    "wholeFunctions": 16,
+    "instructionSpans": 21,
+    "callInstructions": 80,
+    "compilerItems": [
+      "Recovered_NpcIndexSetupFragment.cs",
+      "Recovered_OwnerSubobject.cs"
+    ],
+    "binObjLocation": "runtime/gs-foundation/actor-subobjects"
+  },
+  "boundaries": [
+    "no full actor constructor/reset/template completion",
+    "no fake callback result",
+    "no full attribute cleanup or containers assumed empty",
+    "no authentication, network, world or heartbeat binding",
+    "no worlddb or derived client data",
+    "no native GS/native library/Lua execution",
+    "no real credentials, player saves or session values"
+  ],
+  "integrationFiles": [
+    "docs/gs-foundation/actor-subobjects/ATTRIBUTE_CONTRACT.md",
+    "docs/gs-foundation/actor-subobjects/README.md",
+    "docs/gs-foundation/actor-subobjects/evidence/actor-subobjects-contract.json",
+    "docs/gs-foundation/actor-subobjects/evidence/source-manifest.json",
+    "docs/gs-foundation/actor-subobjects/evidence/validation.txt",
+    "server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj",
+    "server/GS/ActorSubobjects/Recovered_NpcIndexSetupFragment.cs",
+    "server/GS/ActorSubobjects/Recovered_OwnerSubobject.cs",
+    "tests/GsFoundation.ActorSubobjects/GsFoundation.ActorSubobjects.Tests.csproj",
+    "tests/GsFoundation.ActorSubobjects/Program.cs",
+    "tests/GsFoundation.ActorSubobjects/test_elf_verifier.py",
+    "tools/gs_actor_subobjects/verify_elf.py"
+  ]
+}
