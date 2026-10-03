@@ -18,6 +18,8 @@ public partial class ActorView : Node3D
     private bool _mounted;
     private Transform3D _originalModelTransform;
     private bool _moving,_initializedPosition;
+    private readonly List<Material> _sourceMaterials = new();
+    private readonly HashSet<ulong> _sourceMeshes = new();
     private double _actionTime;
     private float _heading;
     private float _desiredHeading;
@@ -33,6 +35,7 @@ public partial class ActorView : Node3D
             if(_anim is not null)foreach(var animName in _anim.GetAnimationList())if(animName=="idle"||animName=="run"||animName=="ride_idle"||animName=="ride_run"||animName.EndsWith("/idle")||animName.EndsWith("/run"))_anim.GetAnimation(animName).LoopMode=Animation.LoopModeEnum.Linear;
         }
         else GD.PushError("Missing converted source character: "+path);
+        if (_model is not null) RegisterSourceModel(_model);
         _name=new Label3D{Text=title,Font=GD.Load<Font>("res://assets/fonts/simhei.ttf"),FontSize=36,PixelSize=.007f,Modulate=nameColor,
           Billboard=BaseMaterial3D.BillboardModeEnum.Enabled,NoDepthTest=true,RenderPriority=110,OutlineRenderPriority=109,OutlineSize=8,Position=new Vector3(0,.08f,-1.12f)};AddChild(_name);
         var mesh=new TorusMesh{InnerRadius=.25f,OuterRadius=.28f,Rings=24,RingSegments=6};
@@ -63,6 +66,7 @@ public partial class ActorView : Node3D
         var path="res://assets/characters/"+filename;if(!ResourceLoader.Exists(path))return;
         _weaponAttachment=new Node3D{Name="ServerEquippedWeapon"};hand.AddChild(_weaponAttachment);
         _weaponAttachment.AddChild(GD.Load<PackedScene>(path).Instantiate<Node3D>());
+        RegisterSourceModel(_weaponAttachment);
     }
     public void SetMounted(bool mounted)
     {
@@ -72,6 +76,7 @@ public partial class ActorView : Node3D
             var path="res://assets/characters/pet_mod001.gltf";
             if(!ResourceLoader.Exists(path)){_mounted=false;return;}
             _mountModel=GD.Load<PackedScene>(path).Instantiate<Node3D>();_facing.AddChild(_mountModel);_mountAnim=FindAnimation(_mountModel);
+            RegisterSourceModel(_mountModel);
             var anchor=_mountModel.FindChild("$mount",true,false) as Node3D;
             if(anchor is null){GD.PushError("Source horse has no mount attachment");_mounted=false;_mountModel.QueueFree();_mountModel=null;return;}
             if(_mountAnim is not null)foreach(var n in _mountAnim.GetAnimationList())if(n=="idle"||n=="run")_mountAnim.GetAnimation(n).LoopMode=Animation.LoopModeEnum.Linear;
@@ -82,6 +87,30 @@ public partial class ActorView : Node3D
             _model.Reparent(_facing,false);_model.Transform=_originalModelTransform;_mountModel?.QueueFree();_mountModel=null;_mountAnim=null;
         }
         Play(_moving?"run":"idle");
+    }
+    private void RegisterSourceModel(Node node)
+    {
+        if (node is MeshInstance3D mesh && _sourceMeshes.Add(mesh.GetInstanceId()))
+        {
+            // LocatableController assigns every loaded body/weapon renderer the
+            // model layer. The approved correction uses one feet-root Z order.
+            // Source Unlit/AlphaShader clips alpha at .5, blends straight alpha,
+            // uses transparent queue 3000 and writes depth; no depth prepass.
+            if (mesh.Mesh is { } geometry)
+                for (int surface = 0; surface < geometry.GetSurfaceCount(); surface++)
+                    if (mesh.GetActiveMaterial(surface) is StandardMaterial3D source && source.AlbedoTexture is { } texture)
+                    {
+                        var material = SourceMaterials.Create(texture, "alpha", true, source.AlphaScissorThreshold, source.AlbedoColor, false);
+                        _sourceMaterials.Add(material); mesh.SetSurfaceOverrideMaterial(surface, material);
+                    }
+            SourceRenderOrder.Track(mesh, 8, 0, 3000, -GlobalPosition.Z, this);
+        }
+        foreach (Node child in node.GetChildren()) RegisterSourceModel(child);
+    }
+    public override void _ExitTree()
+    {
+        foreach (var material in _sourceMaterials) material.Dispose();
+        _sourceMaterials.Clear(); _sourceMeshes.Clear();
     }
     private static Skeleton3D? FindSkeleton(Node n)
     {if(n is Skeleton3D s)return s;foreach(var c in n.GetChildren()){var found=FindSkeleton(c);if(found is not null)return found;}return null;}

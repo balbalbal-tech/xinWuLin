@@ -3,12 +3,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
+using System.IO.Compression;
 
 namespace Jianxia2.Client.World;
 
 /// <summary>Loads deterministic source-art map payloads into native Godot ArrayMeshes.
-/// Authoritative coordinates are Unity X/Z. Godot position is (X, visual Y, -Z).
-/// Render depth is exclusively visual and is never used as collision height.</summary>
+/// Authoritative coordinates are Unity X/Z. Source geometry is reflected to (X,Y,-Z).
+/// Source sorting keys never alter geometry or authoritative collision height.</summary>
 public partial class MapLoader : Node3D
 {
     public Vector2 SourceSpawn { get; private set; }
@@ -23,37 +24,24 @@ public partial class MapLoader : Node3D
     public int VisibleTileCellCount { get; private set; }
     public int TilemapCount { get; private set; }
     public int LoadedTilemapBatchCount { get; private set; }
-    public static float RenderHeightForActor(float sourceZ) => -sourceZ * 0.0001f;
+    private Jianxia2.Shared.NavigationMesh? _navigation;
     private Vector2[] _navVertices = Array.Empty<Vector2>();
     private int[] _navIndices = Array.Empty<int>();
     private readonly Dictionary<string, Texture2D> _textures = new();
     private readonly List<ArrayMesh> _meshes = new();
     private readonly List<Material> _materials = new();
-    private sealed class SceneryAnimation
-    {
-        public MultiMesh Mesh = null!;
-        public ArrayMesh[] Frames = Array.Empty<ArrayMesh>();
-        public float[] Times = Array.Empty<float>();
-        public float Duration, Speed = 1;
-        public bool Loop;
-        public int Current = -1;
-    }
-    private readonly List<SceneryAnimation> _animations = new();
     private double _animationTime;
-    private float _sortingOrderScale = 0.3f;
 
     /// <summary>Caller owns this node and the camera. Accepts a res:// map.json path.
     /// Throws on missing/malformed data rather than substituting a fake map.</summary>
     public void LoadMap(string mapPath)
     {
         if (!Godot.FileAccess.FileExists(mapPath)) throw new System.IO.FileNotFoundException("Converted map is missing", mapPath);
-        foreach (Node child in GetChildren()) { RemoveChild(child); child.Free(); }
-        ReleaseManagedResources();
+        UnloadMap();
         using var doc = JsonDocument.Parse(Godot.FileAccess.GetFileAsString(mapPath));
         var root = doc.RootElement;
         if (root.GetProperty("schemaVersion").GetInt32() != 1) throw new InvalidOperationException("Unsupported converted-map schema");
         MapId = root.GetProperty("id").GetInt32();
-        _sortingOrderScale = root.GetProperty("coordinateSystem").TryGetProperty("orderScale", out var orderScale) ? orderScale.GetSingle() : 0.3f;
         MapName = root.GetProperty("name").GetString() ?? "";
         DisplayName = root.TryGetProperty("displayName", out var displayName) ? displayName.GetString() ?? MapName : MapName;
         Name = "SourceMap_" + MapId;
@@ -63,7 +51,14 @@ public partial class MapLoader : Node3D
         SourceTileCellCount = statistics.TryGetProperty("sourceTileCells", out var sourceCells) ? sourceCells.GetInt32() : 0;
         VisibleTileCellCount = statistics.TryGetProperty("visibleTileCells", out var visibleCells) ? visibleCells.GetInt32() : 0;
         TilemapCount = statistics.TryGetProperty("sourceTilemaps", out var tilemaps) ? tilemaps.GetInt32() : 0;
-        var nav = root.GetProperty("navigation");
+        string nativePath = mapPath.GetBaseDir() + "/navigation.json.gz";
+        if (!Godot.FileAccess.FileExists(nativePath)) throw new FileNotFoundException("Source-native navigation is missing",nativePath);
+        using var nativeDocument = JsonDocument.Parse(Jianxia2.Shared.NavigationMesh.DecodePayload(Godot.FileAccess.GetFileAsBytes(nativePath),true));
+        var nav = nativeDocument.RootElement.GetProperty("navigation");
+        _navigation = Jianxia2.Shared.NavigationMesh.FromJson(nav);
+        if (!_navigation.IsNative) throw new InvalidDataException("Expected native navigation sidecar");
+        string renderingPath = mapPath.GetBaseDir() + "/rendering.json.gz";
+        if (!Godot.FileAccess.FileExists(renderingPath)) throw new FileNotFoundException("Unflattened source renderer geometry is missing",renderingPath);
         var spawn = nav.GetProperty("spawn");
         SourceSpawn = new Vector2(spawn[0].GetSingle(), spawn[1].GetSingle());
         var bounds = nav.GetProperty("bounds");
@@ -94,149 +89,114 @@ public partial class MapLoader : Node3D
                 _textures.Add(texture.Name, imported);
             }
         }
-        var materials = new Dictionary<string, StandardMaterial3D>();
-        BatchCount = 0; LoadedTilemapBatchCount = 0;
-        foreach (var b in root.GetProperty("batches").EnumerateArray())
+        if (Godot.FileAccess.FileExists(renderingPath))
         {
-            string textureKey = b.GetProperty("texture").GetString()!;
-            if (!materials.TryGetValue(textureKey, out var material))
-            {
-                material = new StandardMaterial3D
-                {
-                    AlbedoTexture = _textures[textureKey],
-                    ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-                    CullMode = BaseMaterial3D.CullModeEnum.Disabled,
-                    Transparency = BaseMaterial3D.TransparencyEnum.AlphaDepthPrePass,
-                    TextureFilter = BaseMaterial3D.TextureFilterEnum.Linear,
-                    VertexColorUseAsAlbedo = true,
-                    DisableReceiveShadows = true,
-                };
-                materials.Add(textureKey, material);
-                _materials.Add(material);
-            }
-            var v = Floats(b.GetProperty("vertices")); var u = Floats(b.GetProperty("uv"));
-            var c = Floats(b.GetProperty("colors")); var ix = Ints(b.GetProperty("indices"));
-            var vertices = new Vector3[v.Length / 3]; var uv = new Vector2[u.Length / 2]; var colors = new Color[c.Length / 4];
-            for (int i = 0; i < vertices.Length; i++) vertices[i] = new Vector3(v[i * 3], v[i * 3 + 1], v[i * 3 + 2]);
-            for (int i = 0; i < uv.Length; i++) uv[i] = new Vector2(u[i * 2], u[i * 2 + 1]);
-            for (int i = 0; i < colors.Length; i++) colors[i] = new Color(c[i * 4], c[i * 4 + 1], c[i * 4 + 2], c[i * 4 + 3]);
-            var arrays = new Godot.Collections.Array(); arrays.Resize((int)Mesh.ArrayType.Max);
-            arrays[(int)Mesh.ArrayType.Vertex] = vertices; arrays[(int)Mesh.ArrayType.TexUV] = uv;
-            arrays[(int)Mesh.ArrayType.Color] = colors; arrays[(int)Mesh.ArrayType.Index] = ix;
-            var mesh = new ArrayMesh(); mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays); mesh.SurfaceSetMaterial(0, material);
-            _meshes.Add(mesh);
-            var instance = new MeshInstance3D { Name = "Batch_" + BatchCount++, Mesh = mesh, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
-            AddChild(instance);
-            if (b.TryGetProperty("sourceKind", out var sourceKind) && sourceKind.GetString() == "tilemap") LoadedTilemapBatchCount++;
+            using var compressed = new MemoryStream(Godot.FileAccess.GetFileAsBytes(renderingPath));
+            using var decoded = new GZipStream(compressed, CompressionMode.Decompress);
+            using var rendering = JsonDocument.Parse(decoded);
+            AddSourceRenderers(rendering.RootElement);
+            AddNativeNavigationCollision();
+            GD.Print($"MAP_LOADED id={MapId} sprites={SourceSpriteCount} batches={BatchCount} textures={_textures.Count} native_polygons={_navigation.PolygonCount} exact_source_geometry=true");
+            return;
         }
-        GD.Print($"MAP_TILEMAP_LOADED tilemaps={TilemapCount} source_cells={SourceTileCellCount} visible_cells={VisibleTileCellCount} batches={LoadedTilemapBatchCount}");
-        AddSceneryAnimations(root);
-        AddSourceRoadCollision();
-        GD.Print($"MAP_LOADED id={MapId} sprites={SourceSpriteCount} batches={BatchCount} textures={_textures.Count} nav_triangles={_navIndices.Length / 3}");
+    }
+
+    public void UnloadMap()
+    {
+        foreach (Node child in GetChildren()) { RemoveChild(child); child.Free(); }
+        ReleaseManagedResources();
+        _navigation = null; _navVertices = Array.Empty<Vector2>(); _navIndices = Array.Empty<int>();
+        _sourceAnimations.Clear(); MapId = 0; BatchCount = 0; LoadedTilemapBatchCount = 0;
     }
 
     public override void _ExitTree() => ReleaseManagedResources();
 
     private void ReleaseManagedResources()
     {
-        foreach (var animation in _animations) animation.Mesh.Dispose();
         foreach (var mesh in _meshes) mesh.Dispose();
         foreach (var material in _materials) material.Dispose();
         foreach (var texture in _textures.Values) texture.Dispose();
-        _textures.Clear(); _meshes.Clear(); _materials.Clear(); _animations.Clear(); _animationTime = 0;
+        _textures.Clear(); _meshes.Clear(); _materials.Clear(); _sourceAnimations.Clear(); _animationTime = 0;
     }
 
     public override void _Process(double delta)
     {
         _animationTime += delta;
-        foreach (var animation in _animations)
+        foreach (var sequence in _sourceAnimations)
         {
-            double time = _animationTime * animation.Speed;
-            if (animation.Duration > 0) time = animation.Loop ? time % animation.Duration : Math.Min(time, animation.Duration);
+            double time = _animationTime * sequence.Speed;
+            if (sequence.Duration > 0) time = sequence.Loop ? time % sequence.Duration : Math.Min(time, sequence.Duration);
             int frame = 0;
-            for (int i = 1; i < animation.Times.Length && animation.Times[i] <= time; i++) frame = i;
-            if (frame != animation.Current) { animation.Mesh.Mesh = animation.Frames[frame]; animation.Current = frame; }
+            for (int i = 1; i < sequence.Times.Length && sequence.Times[i] <= time; i++) frame = i;
+            if (frame != sequence.Current) { sequence.Instance.Mesh = sequence.Frames[frame]; sequence.Current = frame; }
         }
     }
 
-    private void AddSceneryAnimations(JsonElement root)
+    public bool IsWalkable(Vector2 point) => _navigation?.Contains(point.X, point.Y) ?? false;
+    public bool IsWalkableSegment(Vector2 from, Vector2 to) => _navigation?.ContainsSegment(new(from.X,0,from.Y),new(to.X,0,to.Y)) ?? false;
+
+    private sealed class SourceAnimation
     {
-        if (!root.TryGetProperty("animationInstances", out var instances)) return;
-        var frameData = root.GetProperty("spriteFrames");
-        var meshCache = new Dictionary<string, ArrayMesh>();
-        ArrayMesh FrameMesh(string guid, string blend)
+        public MeshInstance3D Instance = null!;
+        public ArrayMesh[] Frames = Array.Empty<ArrayMesh>();
+        public float[] Times = Array.Empty<float>();
+        public float Duration, Speed = 1;
+        public bool Loop;
+        public int Current = -1;
+    }
+    private readonly List<SourceAnimation> _sourceAnimations = new();
+    private void AddSourceRenderers(JsonElement root)
+    {
+        if(root.GetProperty("schemaVersion").GetInt32()!=1)throw new InvalidDataException("Unsupported source rendering schema");
+        var meshData=root.GetProperty("meshes");var sourceMaterials=root.GetProperty("materials");
+        var meshCache=new Dictionary<string,ArrayMesh>();var materialCache=new Dictionary<string,ShaderMaterial>();
+        ArrayMesh MakeMesh(string id,string materialId)
         {
-            string key = guid + ":" + blend;
-            if (meshCache.TryGetValue(key, out var existing)) return existing;
-            var frame = frameData.GetProperty(guid);
-            var v = Floats(frame.GetProperty("vertices")); var u = Floats(frame.GetProperty("uv"));
-            var verts = new Vector3[v.Length / 3]; var uv = new Vector2[u.Length / 2];
-            for (int i = 0; i < verts.Length; i++) verts[i] = new Vector3(v[i * 3], v[i * 3 + 1], v[i * 3 + 2]);
-            for (int i = 0; i < uv.Length; i++) uv[i] = new Vector2(u[i * 2], u[i * 2 + 1]);
-            var arrays = new Godot.Collections.Array(); arrays.Resize((int)Mesh.ArrayType.Max);
-            arrays[(int)Mesh.ArrayType.Vertex] = verts; arrays[(int)Mesh.ArrayType.TexUV] = uv;
-            arrays[(int)Mesh.ArrayType.Index] = Ints(frame.GetProperty("indices"));
-            var material = new StandardMaterial3D
+            string key=id+"|"+materialId;if(meshCache.TryGetValue(key,out var ready))return ready;
+            var data=meshData.GetProperty(id);string texture=data.GetProperty("texture").GetString()!;string mk=texture+"|"+materialId;
+            if(!materialCache.TryGetValue(mk,out var material))
             {
-                AlbedoTexture = _textures[frame.GetProperty("texture").GetString()!],
-                ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-                CullMode = BaseMaterial3D.CullModeEnum.Disabled,
-                Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
-                BlendMode = blend == "additive" ? BaseMaterial3D.BlendModeEnum.Add : BaseMaterial3D.BlendModeEnum.Mix,
-                TextureFilter = BaseMaterial3D.TextureFilterEnum.Linear,
-                VertexColorUseAsAlbedo = true,
-                DisableReceiveShadows = true,
-            };
-            _materials.Add(material);
-            var mesh = new ArrayMesh(); mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays); mesh.SurfaceSetMaterial(0, material);
-            _meshes.Add(mesh); meshCache[key] = mesh; return mesh;
-        }
-        foreach (var group in instances.EnumerateArray().GroupBy(x => (Clip: x.GetProperty("animation").GetString()!, Blend: x.TryGetProperty("blend", out var blend) ? blend.GetString()! : "alpha")))
-        {
-            var clip = root.GetProperty("animations").GetProperty(group.Key.Clip);
-            var frames = clip.GetProperty("frames").EnumerateArray().ToArray();
-            var multimesh = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, InstanceCount = group.Count() };
-            int i = 0;
-            foreach (var instance in group)
-            {
-                var matrix = instance.GetProperty("matrix"); var flips = instance.GetProperty("flip");
-                float fx = flips[0].GetInt32() == 0 ? 1 : -1, fy = flips[1].GetInt32() == 0 ? 1 : -1;
-                var x = new Vector3(matrix[0].GetSingle() * fx, 0, -matrix[8].GetSingle() * fx);
-                var y = new Vector3(matrix[1].GetSingle() * fy, 0, -matrix[9].GetSingle() * fy);
-                float sourceZ = matrix[11].GetSingle();
-                float height = (instance.GetProperty("layer").GetInt32() - 8) * 4 + instance.GetProperty("order").GetInt32() * _sortingOrderScale + RenderHeightForActor(sourceZ);
-                var basis = new Basis(x, y, x.Cross(y).Normalized());
-                multimesh.SetInstanceTransform(i, new Transform3D(basis, new Vector3(matrix[3].GetSingle(), height, -sourceZ)));
-                var color = instance.GetProperty("color"); multimesh.SetInstanceColor(i, new Color(color[0].GetSingle(), color[1].GetSingle(), color[2].GetSingle(), color[3].GetSingle())); i++;
+                material=SourceMaterials.Create(_textures[texture],sourceMaterials.GetProperty(materialId));
+                materialCache[mk]=material;_materials.Add(material);
             }
-            var sequence = new SceneryAnimation { Mesh = multimesh, Frames = frames.Select(f => FrameMesh(f.GetProperty("sprite").GetString()!, group.Key.Blend)).ToArray(), Times = frames.Select(f => f.GetProperty("time").GetSingle()).ToArray(), Duration = clip.GetProperty("duration").GetSingle(), Speed = clip.GetProperty("speed").GetSingle(), Loop = clip.GetProperty("loop").GetBoolean() };
-            multimesh.Mesh = sequence.Frames[0];
-            AddChild(new MultiMeshInstance3D { Name = "SceneryAnimation_" + _animations.Count, Multimesh = multimesh, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
-            _animations.Add(sequence);
+            var v=Floats(data.GetProperty("vertices"));var u=Floats(data.GetProperty("uv"));var vertices=new Vector3[v.Length/3];var uv=new Vector2[u.Length/2];
+            // Pure coordinate reflection. Original Y is retained at full float32 precision.
+            for(int i=0;i<vertices.Length;i++)vertices[i]=new(v[i*3],v[i*3+1],-v[i*3+2]);
+            for(int i=0;i<uv.Length;i++)uv[i]=new(u[i*2],u[i*2+1]);
+            var arrays=new Godot.Collections.Array();arrays.Resize((int)Mesh.ArrayType.Max);arrays[(int)Mesh.ArrayType.Vertex]=vertices;arrays[(int)Mesh.ArrayType.TexUV]=uv;arrays[(int)Mesh.ArrayType.Index]=Ints(data.GetProperty("indices"));
+            if(data.TryGetProperty("colors",out var colorsData))
+            {
+                var c=Floats(colorsData);var colors=new Color[c.Length/4];for(int i=0;i<colors.Length;i++)colors[i]=new(c[i*4],c[i*4+1],c[i*4+2],c[i*4+3]);arrays[(int)Mesh.ArrayType.Color]=colors;
+            }
+            var mesh=new ArrayMesh();mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles,arrays);mesh.SurfaceSetMaterial(0,material);meshCache[key]=mesh;_meshes.Add(mesh);return mesh;
         }
-        GD.Print($"MAP_SCENERY_ANIMATION clips={_animations.Count} frames={meshCache.Count} instances={instances.GetArrayLength()}");
-    }
-
-    public bool IsWalkable(Vector2 point)
-    {
-        const float eps = 0.00001f;
-        for (int i = 0; i + 2 < _navIndices.Length; i += 3)
+        BatchCount=0;LoadedTilemapBatchCount=0;
+        foreach(var draw in root.GetProperty("draws").EnumerateArray())
         {
-            var a = _navVertices[_navIndices[i]]; var b = _navVertices[_navIndices[i + 1]]; var c = _navVertices[_navIndices[i + 2]];
-            if (Mathf.Abs((b - a).Cross(c - a)) <= eps) continue;
-            float d1 = (b - a).Cross(point - a), d2 = (c - b).Cross(point - b), d3 = (a - c).Cross(point - c);
-            if (!((d1 < -eps || d2 < -eps || d3 < -eps) && (d1 > eps || d2 > eps || d3 > eps))) return true;
+            string materialId=draw.GetProperty("material").GetString()!;var m=draw.GetProperty("matrix");var flip=draw.GetProperty("flip");float fx=flip[0].GetInt32()==0?1:-1,fy=flip[1].GetInt32()==0?1:-1;
+            // C * sourceMatrix * C, with C=(1,1,-1), because local mesh Z is reflected too.
+            var basis=new Basis(new Vector3(m[0].GetSingle()*fx,m[4].GetSingle()*fx,-m[8].GetSingle()*fx),new Vector3(m[1].GetSingle()*fy,m[5].GetSingle()*fy,-m[9].GetSingle()*fy),new Vector3(-m[2].GetSingle(),-m[6].GetSingle(),m[10].GetSingle()));
+            var instance=new MeshInstance3D{Name="Source_"+draw.GetProperty("id").GetInt64()+"_"+BatchCount,Mesh=MakeMesh(draw.GetProperty("mesh").GetString()!,materialId),Transform=new Transform3D(basis,new Vector3(m[3].GetSingle(),m[7].GetSingle(),-m[11].GetSingle())),CastShadow=GeometryInstance3D.ShadowCastingSetting.Off};
+            var c=draw.GetProperty("color");instance.SetInstanceShaderParameter("source_tint",new Color(c[0].GetSingle(),c[1].GetSingle(),c[2].GetSingle(),c[3].GetSingle()));AddChild(instance);
+            SourceRenderOrder.Track(instance,draw.GetProperty("layer").GetInt32(),draw.GetProperty("order").GetInt32(),sourceMaterials.GetProperty(materialId).GetProperty("queue").GetInt32(),draw.GetProperty("worldZ").GetSingle(),null,draw.TryGetProperty("sortPoint",out var sortPoint)&&sortPoint.GetInt32()==0);
+            if(draw.TryGetProperty("animation",out var animation))
+            {
+                var clip=root.GetProperty("animations").GetProperty(animation.GetString()!);var frames=clip.GetProperty("frames").EnumerateArray().ToArray();
+                _sourceAnimations.Add(new SourceAnimation{Instance=instance,Frames=frames.Select(f=>MakeMesh(f.GetProperty("sprite").GetString()!,materialId)).ToArray(),Times=frames.Select(f=>f.GetProperty("time").GetSingle()).ToArray(),Duration=clip.GetProperty("duration").GetSingle(),Speed=clip.GetProperty("speed").GetSingle(),Loop=clip.GetProperty("loop").GetBoolean()});
+            }
+            if(draw.GetProperty("kind").GetString()=="tilemap")LoadedTilemapBatchCount++;BatchCount++;
         }
-        return false;
+        AddChild(new SourceRenderOrder{Name="SourceRendererOrdering"});
+        GD.Print($"MAP_SOURCE_RENDERERS draws={BatchCount} tiles={LoadedTilemapBatchCount} frames={meshCache.Count} animations={_sourceAnimations.Count}");
     }
 
-    private void AddSourceRoadCollision()
+    private void AddNativeNavigationCollision()
     {
         if (_navIndices.Length == 0) return;
         var faces = new Vector3[_navIndices.Length];
         for (int i = 0; i < faces.Length; i++) { var p = _navVertices[_navIndices[i]]; faces[i] = new Vector3(p.X, 0, -p.Y); }
         var shape = new ConcavePolygonShape3D { BackfaceCollision = true }; shape.SetFaces(faces);
-        var ground = new StaticBody3D { Name = "OriginalRoadCollider", CollisionLayer = 1, CollisionMask = 0 };
+        var ground = new StaticBody3D { Name = "SourceNativeNavigationCollider", CollisionLayer = 1, CollisionMask = 0 };
         ground.AddChild(new CollisionShape3D { Shape = shape }); AddChild(ground);
     }
     private static float[] Floats(JsonElement element)

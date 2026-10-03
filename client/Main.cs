@@ -33,9 +33,16 @@ public partial class Main : Node
     private bool _autoAttack,_quitting;
     private bool _wasMoving,_awaitingResume,_authPending;
     private double _authTimeout;
-    private float _cameraSize=8.8f;
+    // Camera2DController: half-height3.5, feet offset4, near-10/far10.
+    // Shift the orthographic camera/slab to represent negative Unity near in Godot.
+    private const float SourceCameraOffset=14.001f;
+    private float _cameraSize=7f;
     private string? _pendingSkill;
     private long _lastServerMs;
+    private bool _mapLoading,_forceWorldEnter;
+    private readonly SourceClickGesture _clickGesture=new();
+    private WorldSnapshot? _pendingMapSnapshot;
+    private int _presentationGeneration;
     public override void _Ready()
     {
         foreach(var arg in OS.GetCmdlineUserArgs())
@@ -45,7 +52,7 @@ public partial class Main : Node
         var env=new WorldEnvironment{Environment=new Godot.Environment{BackgroundMode=Godot.Environment.BGMode.Color,BackgroundColor=new Color("203c3c"),AmbientLightSource=Godot.Environment.AmbientSource.Color,AmbientLightColor=Colors.White,AmbientLightEnergy=1}};_world.AddChild(env);
         _actorsRoot=new Node3D{Name="ServerEntities"};_world.AddChild(_actorsRoot);
         _fx=new CombatFx{Name="OriginalCombatEffects"};_world.AddChild(_fx);
-        _camera=new Camera3D{Name="SourceOrthographicCamera",Projection=Camera3D.ProjectionType.Orthogonal,Size=_cameraSize,Near=.01f,Far=150,Position=new Vector3(0,10,0),RotationDegrees=new Vector3(-90,0,0),Current=true};_world.AddChild(_camera);
+        _camera=new Camera3D{Name="SourceOrthographicCamera",Projection=Camera3D.ProjectionType.Orthogonal,Size=_cameraSize,Near=.001f,Far=20.001f,Position=new Vector3(0,SourceCameraOffset,0),RotationDegrees=new Vector3(-90,0,0),Current=true};_world.AddChild(_camera);
         var canvas=new CanvasLayer{Name="Interface"};AddChild(canvas);_ui=new GameUi{Name="GameUi"};canvas.AddChild(_ui);
         _ui.Authenticate+=Authenticate;
         _ui.Request+=(op,value)=>{_ = _connection.SendAsync(op,value);};
@@ -70,13 +77,15 @@ public partial class Main : Node
     }
     private async void Logout()
     {
+        ++_presentationGeneration;_pendingMapSnapshot=null;_mapLoading=false;_forceWorldEnter=false;_clickGesture.Cancel();_token="";_selfId=0;
+        _ui.HideSourceLoading();_map?.UnloadMap();
         if(_connection.Connected)await _connection.SendAsync(Op.Logout,new EmptyRequest());
         _authPending=false;_connection.Disconnect(false);_token="";_selfId=0;_selectedTarget=0;_pendingSkill=null;_snapshot=null;
         _world.Visible=false;_audio.StopAmbient();_ui.ShowLogin();
         foreach(var a in _actors.Values)a.QueueFree();_actors.Clear();foreach(var l in _loot.Values)l.QueueFree();_loot.Clear();_hp.Clear();_castTimes.Clear();_levels.Clear();_actionSequences.Clear();_castEffects.Clear();_fx.Clear();
     }
     public override void _Notification(int what)
-    {if(what==NotificationWMCloseRequest)_=QuitCleanlyAsync();}
+    {if(what==NotificationWMCloseRequest)_=QuitCleanlyAsync();else if(what==NotificationWMWindowFocusOut)_clickGesture.Cancel();}
     public async Task QuitCleanlyAsync(int exitCode=0)
     {
         if(_quitting)return;_quitting=true;
@@ -88,19 +97,24 @@ public partial class Main : Node
     public override void _Process(double delta)
     {
         if(_quitting)return;
-        QaProcess(delta);
-        while(_connection.Notices.TryDequeue(out var notice)){_authPending=false;_ui.Disconnected(notice,_token!="");}
+        if(!_mapLoading)QaProcess(delta);
+        while(_connection.Notices.TryDequeue(out var notice))
+        {
+            _authPending=false;_clickGesture.Cancel();
+            if(_mapLoading){++_presentationGeneration;_mapLoading=false;_pendingMapSnapshot=null;_map?.UnloadMap();_ui.HideSourceLoading();}
+            _ui.Disconnected(notice,_token!="");
+        }
         if(_authPending&&(_authTimeout-=delta)<=0){_authPending=false;_connection.Disconnect(false);_ui.SetStatus("登录响应超时，请检查服务端后重试",true);}
         int count=0;
         while(count++<80&&_connection.Incoming.TryDequeue(out var packet))
         {
             try{QaObservePacket(packet);HandlePacket(packet);}catch(Exception e) when(e is JsonException or IOException or ArgumentException or InvalidOperationException){_ui.SetStatus("收到无效服务器数据，已关闭连接",true);_connection.Disconnect(false);GD.PushWarning("Server packet rejected: "+e.GetType().Name);}
         }
-        if(_ui.Page!="world"||_snapshot is null)return;
+        if(_mapLoading||_token.Length==0||_ui.Page!="world"||_snapshot is null)return;
         if(_actors.TryGetValue(_selfId,out var actor))
         {
             _audio.UpdateListener(actor.Position);
-            var desired=new Vector3(actor.Position.X,10,actor.Position.Z);_camera.Position=_camera.Position.Lerp(desired,Mathf.Min(1,(float)delta*7));
+            var desired=new Vector3(actor.Position.X,actor.Position.Y+SourceCameraOffset,actor.Position.Z);_camera.Position=_camera.Position.Lerp(desired,Mathf.Min(1,(float)delta*7));
         }
         _moveTick+=delta;_pingTick+=delta;
         if(_connection.Connected&&_pingTick>5){_pingTick=0;_=_connection.SendAsync(Op.Ping,new EmptyRequest());}
@@ -154,18 +168,27 @@ public partial class Main : Node
     }
     private void ApplySnapshot(WorldSnapshot snapshot)
     {
+        if(_quitting||string.IsNullOrEmpty(_token))return;
         if(snapshot.Version!=1)throw new InvalidDataException("Unsupported protocol version");
         if(snapshot.Tick<(_snapshot?.Tick??-1)&&snapshot.ServerUnixMs<=_lastServerMs)return;
-        bool entered=_ui.Page!="world"||_map is null||_map.MapId!=snapshot.MapId||_zoneId!=snapshot.ZoneId;
+        if(_pendingMapSnapshot is { } pending && snapshot.Tick<pending.Tick && snapshot.ServerUnixMs<=pending.ServerUnixMs)return;
+        if(_mapLoading||_map is null||_map.MapId!=snapshot.MapId)
+        {
+            _pendingMapSnapshot=snapshot;
+            if(!_mapLoading)_=LoadPendingMapAsync();
+            return;
+        }
+        bool entered=_forceWorldEnter||_ui.Page!="world"||_map is null||_map.MapId!=snapshot.MapId||_zoneId!=snapshot.ZoneId;
+        _forceWorldEnter=false;
         if(entered){_pendingSkill=null;_autoAttack=false;foreach(var a in _actors.Values)a.QueueFree();_actors.Clear();foreach(var l in _loot.Values)l.QueueFree();_loot.Clear();_hp.Clear();_castTimes.Clear();_levels.Clear();_actionSequences.Clear();_castEffects.Clear();_fx.Clear();}
         _zoneId=snapshot.ZoneId;
         _snapshot=snapshot;_selfId=snapshot.SelfId;_lastServerMs=snapshot.ServerUnixMs;
         if(entered)
         {
-            EnsureMap(snapshot.MapId);_world.Visible=true;_ui.ShowWorld();
+            _world.Visible=true;_ui.ShowWorld();
             var self=snapshot.Players.FirstOrDefault(x=>x.Id==_selfId);
             _audio.EnterMap(snapshot.MapId,self is null?Vector3.Zero:RenderPosition(self.Position));
-            if(self is not null)_camera.Position=new Vector3(self.Position.X,10,-self.Position.Z);
+            if(self is not null)_camera.Position=new Vector3(self.Position.X,self.Position.Y+SourceCameraOffset,-self.Position.Z);
         }
         var alive=new HashSet<uint>();
         foreach(var player in snapshot.Players)
@@ -197,15 +220,48 @@ public partial class Main : Node
         UpdateLoot(snapshot.Loot);
         _ui.UpdateWorld(snapshot,_selectedTarget);
     }
-    private void EnsureMap(uint id)
+    private async Task LoadPendingMapAsync()
     {
-        if(_map is not null&&_map.MapId==id)return;
-        if(_map is null){_map=new MapLoader{Name="OriginalSourceMap"};_world.AddChild(_map);}
-        string? mapFolder=DirAccess.GetDirectoriesAt("res://assets/maps").FirstOrDefault(name=>name.StartsWith(id+"_",StringComparison.Ordinal));
-        if(mapFolder is null)throw new InvalidDataException("Server selected a map without complete converted source assets");
-        string path="res://assets/maps/"+mapFolder+"/map.json";
-        if(!Godot.FileAccess.FileExists(path)){GD.PushError("Converted map is not present: "+path);return;}
-        _map.LoadMap(path);_camera.Size=_cameraSize;
+        _mapLoading=true;int generation=_presentationGeneration;
+        try
+        {
+            while(_pendingMapSnapshot is { } next)
+            {
+                _pendingMapSnapshot=null;
+                string? folder=DirAccess.GetDirectoriesAt("res://assets/maps").FirstOrDefault(n=>n.StartsWith(next.MapId+"_",StringComparison.Ordinal));
+                if(folder is null)throw new InvalidDataException("Server selected a map without source assets");
+                string path="res://assets/maps/"+folder+"/map.json";
+                _clickGesture.Cancel();_pendingSkill=null;_autoAttack=false;_wasMoving=false;
+                _world.Visible=false;_audio.StopAmbient();_ui.CloseModal();_ui.ShowSourceLoading(0,"正在释放上一场景");
+                foreach(var actor in _actors.Values)actor.QueueFree();_actors.Clear();
+                foreach(var loot in _loot.Values)loot.QueueFree();_loot.Clear();
+                _hp.Clear();_castTimes.Clear();_levels.Clear();_actionSequences.Clear();_castEffects.Clear();_fx.Clear();
+                _map?.UnloadMap();
+                // Let the engine retire the previous frame's rendering resources
+                // before allocating the next map's textures and native meshes.
+                await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+                if(_quitting||generation!=_presentationGeneration||!_connection.Connected)return;
+                _ui.UpdateSourceLoading(.25f,"正在载入原场景");
+                if(_map is null){_map=new MapLoader{Name="OriginalSourceMap"};_world.AddChild(_map);}
+                _map.LoadMap(path);_camera.Size=_cameraSize;
+                _ui.UpdateSourceLoading(1,"场景载入完成");
+                await ToSignal(GetTree(),SceneTree.SignalName.ProcessFrame);
+                if(_quitting||generation!=_presentationGeneration||!_connection.Connected)return;
+                if(_pendingMapSnapshot is { } newer)
+                {
+                    if(newer.MapId!=next.MapId)continue;
+                    next=newer;_pendingMapSnapshot=null;
+                }
+                _mapLoading=false;_forceWorldEnter=true;_ui.HideSourceLoading();ApplySnapshot(next);
+            }
+        }
+        catch(Exception e)
+        {
+            _pendingMapSnapshot=null;_world.Visible=false;_map?.UnloadMap();_ui.HideSourceLoading();
+            _ui.SetStatus("原场景加载失败，请重新连接",true);_connection.Disconnect(false);
+            GD.PushError("Source map load failed: "+e);
+        }
+        finally {if(generation==_presentationGeneration)_mapLoading=false;}
     }
     private static string SafeModelFilename(string path,string fallback)
     {
@@ -213,7 +269,7 @@ public partial class Main : Node
         if(name.EndsWith(".gltf",StringComparison.Ordinal)&&name.All(c=>char.IsLetterOrDigit(c)||c is '_' or '.' or '-')&&Godot.FileAccess.FileExists("res://assets/characters/"+name))return name;
         return fallback;
     }
-    private static Vector3 RenderPosition(Vec3 p)=>new(p.X,MapLoader.RenderHeightForActor(p.Z)+.29f,-p.Z);
+    private static Vector3 RenderPosition(Vec3 p)=>new(p.X,p.Y,-p.Z);
     private ActorView GetActor(uint id,string name,string filename,Color color)
     {
         if(_actors.TryGetValue(id,out var existing))return existing;
@@ -240,10 +296,11 @@ public partial class Main : Node
         }
         var ids=loot.Select(l=>l.Id).ToHashSet();foreach(var id in _loot.Keys.Where(id=>!ids.Contains(id)).ToList()){_loot[id].QueueFree();_loot.Remove(id);}
     }
+    public override void _Input(InputEvent e)=>_clickGesture.Observe(e);
     public override void _UnhandledInput(InputEvent e)
     {
         if(e is InputEventKey capture&&capture.Pressed&&!capture.Echo&&capture.PhysicalKeycode==Key.F12){CaptureEvidence();return;}
-        if(_ui.Page!="world"||_snapshot is null)return;
+        if(_mapLoading||_token.Length==0||_ui.Page!="world"||_snapshot is null)return;
         if(e is InputEventKey key&&key.Pressed&&!key.Echo)
         {
             if(key.Keycode==Key.Escape){_ui.CloseModal();GetViewport().SetInputAsHandled();return;}
@@ -256,9 +313,12 @@ public partial class Main : Node
                 case Key.Enter:_ui.FocusChat();break;case Key.Tab:SelectNearestTarget();break;
             }
         }
-        if(e is not InputEventMouseButton mouse||!mouse.Pressed||_ui.ModalOpen)return;
-        if(mouse.ButtonIndex is MouseButton.WheelUp or MouseButton.WheelDown){_cameraSize=Mathf.Clamp(_cameraSize+(mouse.ButtonIndex==MouseButton.WheelUp?-.5f:.5f),5,16);_camera.Size=_cameraSize;return;}
+        if(e is not InputEventMouseButton mouse||_ui.ModalOpen)return;
+        if(mouse.Pressed&&mouse.ButtonIndex is MouseButton.WheelUp or MouseButton.WheelDown){_cameraSize=Mathf.Clamp(_cameraSize+(mouse.ButtonIndex==MouseButton.WheelUp?-.2f:.2f),2,8.4f);_camera.Size=_cameraSize;return;}
         if(mouse.ButtonIndex!=MouseButton.Left&&mouse.ButtonIndex!=MouseButton.Right)return;
+        if(SourceClickGesture.IsPointerOverGui(GetViewport(),mouse.Position)){_clickGesture.Cancel();return;}
+        if(mouse.Pressed){_clickGesture.Begin(mouse);return;}
+        if(!_clickGesture.TryRelease(mouse))return;
         if(mouse.ButtonIndex==MouseButton.Left)
         {
             var target=_snapshot.Monsters.Where(m=>!m.Dead&&_actors.ContainsKey(m.Id)).Select(m=>(Monster:m,Distance:_camera.UnprojectPosition(_actors[m.Id].Position).DistanceTo(mouse.Position))).OrderBy(x=>x.Distance).FirstOrDefault();
@@ -291,7 +351,7 @@ public partial class Main : Node
     private void WorldAction(string action)
     {
         if(action=="toggle_music"){_audio.ToggleMute();_ui.SetStatus(_audio.Muted?"音乐与音效已静音":"音乐与音效已开启");return;}
-        if(_snapshot is null)return;var self=_snapshot.Players.FirstOrDefault(p=>p.Id==_selfId);if(self is null)return;
+        if(_mapLoading||_token.Length==0||_snapshot is null)return;var self=_snapshot.Players.FirstOrDefault(p=>p.Id==_selfId);if(self is null)return;
         if(action=="mount"){_=_connection.SendAsync(Op.Mount,new MountRequest{Mounted=!self.Mounted});return;}
         if(action=="auto"){_autoAttack=!_autoAttack;_ui.SetStatus(_autoAttack?"自动普攻已开启，按4关闭":"自动普攻已关闭");return;}
         if(action=="characters"){_autoAttack=false;_=_connection.SendAsync(Op.CharacterLeave,new EmptyRequest());_world.Visible=false;return;}

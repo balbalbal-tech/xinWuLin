@@ -1,0 +1,42 @@
+{
+  "checks": [
+    "press emits no path intent",
+    "release emits one path intent",
+    "15px release is a click",
+    "16px boundary is drag",
+    "drag out and back is not a click",
+    "subthreshold release over actual GUI is consumed",
+    "press over actual GUI cannot begin world gesture",
+    "orphan release after GUI emits nothing",
+    "source scene and sprite count",
+    "all source tile cells loaded",
+    "individually sortable source draws",
+    "native shared client navigation",
+    "client rejects nonfinite navigation",
+    "source world Y retained rather than flattened",
+    "south actor body and distant weapon use feet-root front order",
+    "north actor body and weapon both behind scenery",
+    "sorting does not move weapon geometry",
+    "source center sort point uses unflattened mesh bounds while pivot mode uses transform",
+    "map unload clears native nodes before next allocation",
+    "repeat load after frame release keeps geometry and collision"
+  ],
+  "engine": "Godot 4.6.3 .NET",
+  "inputs": {
+    "client/QA/SourceRenderingProbe.cs": "5fe0cef12ccc6c17abe04b849faec9d95845c9ae6050e01986364424d28b8530",
+    "client/QA/run_source_rendering_probe.sh": "1b022735c2daa4235abbac45fe306b36853f67c07ff2f7ed4ffed01ab7c4ee6c",
+    "client/World/ActorView.cs": "3a97ad940520699f18cfb45fd75ec1154ae5648bcc8eb411d3a37d8238b61d27",
+    "client/World/MapLoader.cs": "a6770073860a6d7b0d2cefa7705ba67b4f4606f3eeaee67cc7b392f7ffa63f55",
+    "client/World/SourceClickGesture.cs": "25898e93e0130f845ce969d54239bfc586d6a08da2c2b85a4bb19904f420999d",
+    "client/World/SourceMaterials.cs": "d1e888dd644eb5acb6d3445cb6492159160a3a4f5af795e401362162f4d27db2",
+    "client/World/SourceRenderOrder.cs": "e489cfe83386a9968d8fe3f50f38b337c342f0d5706c2ecb56181413114abc53",
+    "client/assets/maps/10001_wulingmeng/navigation.json.gz": "2fa6981158e7da0b214ba1f52a2a83866c1bf249503507ae23f5001ea6a46e89",
+    "client/assets/maps/10001_wulingmeng/rendering.json.gz": "3d0bb150441f2d49eaec96c5f538dbb5a3197a03b29fc4b47c37974813e36c13",
+    "shared/NavigationMesh.cs": "8506abeb6502efbcabdcded26d31907b8ec48b9d44234a4ef27bf0d417a7b576"
+  },
+  "pixelVisualValidation": false,
+  "probe": "real source map resource lifecycle and actual viewport pointer routing",
+  "renderer": "headless",
+  "result": "SOURCE_RENDERING_PROBE PASS checks=20 source_map=10001 pointer_events=real renderer=headless visual_pixels=not_verified TCP=false",
+  "tcp": false
+}
