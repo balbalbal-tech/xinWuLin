@@ -25,6 +25,7 @@ public partial class MapLoader : Node3D
     public int TilemapCount { get; private set; }
     public int LoadedTilemapBatchCount { get; private set; }
     private Jianxia2.Shared.NavigationMesh? _navigation;
+    private SourceGroundSampler? _sourceGround;
     private Vector2[] _navVertices = Array.Empty<Vector2>();
     private int[] _navIndices = Array.Empty<int>();
     private readonly Dictionary<string, Texture2D> _textures = new();
@@ -55,6 +56,10 @@ public partial class MapLoader : Node3D
         if (!Godot.FileAccess.FileExists(nativePath)) throw new FileNotFoundException("Source-native navigation is missing",nativePath);
         using var nativeDocument = JsonDocument.Parse(Jianxia2.Shared.NavigationMesh.DecodePayload(Godot.FileAccess.GetFileAsBytes(nativePath),true));
         var nav = nativeDocument.RootElement.GetProperty("navigation");
+        string groundPath=mapPath.GetBaseDir()+"/ground.json.gz";
+        if(!Godot.FileAccess.FileExists(groundPath))throw new FileNotFoundException("Source ground colliders are missing",groundPath);
+        using var groundDocument=JsonDocument.Parse(Jianxia2.Shared.NavigationMesh.DecodePayload(Godot.FileAccess.GetFileAsBytes(groundPath),true));
+        _sourceGround=SourceGroundSampler.FromJson(groundDocument.RootElement);
         _navigation = Jianxia2.Shared.NavigationMesh.FromJson(nav);
         if (!_navigation.IsNative) throw new InvalidDataException("Expected native navigation sidecar");
         string renderingPath = mapPath.GetBaseDir() + "/rendering.json.gz";
@@ -105,7 +110,7 @@ public partial class MapLoader : Node3D
     {
         foreach (Node child in GetChildren()) { RemoveChild(child); child.Free(); }
         ReleaseManagedResources();
-        _navigation = null; _navVertices = Array.Empty<Vector2>(); _navIndices = Array.Empty<int>();
+        _navigation = null; _sourceGround = null; _navVertices = Array.Empty<Vector2>(); _navIndices = Array.Empty<int>();
         _sourceAnimations.Clear(); MapId = 0; BatchCount = 0; LoadedTilemapBatchCount = 0;
     }
 
@@ -131,6 +136,11 @@ public partial class MapLoader : Node3D
             if (frame != sequence.Current) { sequence.Instance.Mesh = sequence.Frames[frame]; sequence.Current = frame; }
         }
     }
+
+    public bool TrySampleActorGround(Jianxia2.Shared.Vec3 networkPosition,out float sourceY)
+    {sourceY=networkPosition.Y;return _sourceGround?.TrySampleActorGround(networkPosition,out sourceY)??false;}
+    public Vector3 RenderActorPosition(Jianxia2.Shared.Vec3 networkPosition)
+    {var p=_sourceGround?.ResolveActorPosition(networkPosition)??networkPosition;return new(p.X,p.Y,-p.Z);}
 
     public bool IsWalkable(Vector2 point) => _navigation?.Contains(point.X, point.Y) ?? false;
     public bool IsWalkableSegment(Vector2 from, Vector2 to) => _navigation?.ContainsSegment(new(from.X,0,from.Y),new(to.X,0,to.Y)) ?? false;

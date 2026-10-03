@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "checks": 12,
+  "maps": [
+    10001,
+    10134
+  ],
+  "renderer": "headless",
+  "visualPixelsVerified": false,
+  "actualTCP": false,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "inputSha256": {
+    "client/World/MapLoader.cs": "79c7e40862ebb18c22006a5529f94839df2e3b69e450165e46634a3f3cf980eb",
+    "client/World/SourceGroundSampler.cs": "be4247f7c41c80ebc0a8240db7bdffd084a498d575818864e150675c3134f01f",
+    "client/QA/SourceGroundProbe.cs": "f23a470105e710bc8e9b1f7edc5f8243e6c5a5679e58c6f89493af9fde7a7be2",
+    "client/QA/SourceGroundProbe.tscn": "54b947ccd322a9e56e3d1fa81fdbc38318e188a6e3efb8f41ec82fca89235553",
+    "client/QA/run_source_ground_probe.sh": "7624c1085c1e29267999408a4ad9c2061f39e294cd28991db232f35320f17b4b",
+    "tools/convert_source_ground.py": "98d7b06ffdf7f4e35f3f8022ccea9ac4da699d5776dacdd866e64a31a4bfa149",
+    "tests/SourceGround/Program.cs": "fa9a4c067d3c36088425d7763a1d6d46459f52ea0f4321b57ffcbe6604a03133",
+    "tests/SourceGround/test_source_ground.py": "641b00fdcf5290a312e878e6f1f1d23617168483468c0ad53d107040e25ebadf",
+    "client/assets/maps/source-ground-manifest.json": "2f9189447368ce005876da7e233603cab2b2689b8e74542d252ba8736385f75e"
+  }
+}

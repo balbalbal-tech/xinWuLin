@@ -1,0 +1,22 @@
+using System.Text.Json;
+using Jianxia2.Client.World;
+using Jianxia2.Shared;
+int checks=0;void Check(bool ok,string why){if(!ok)throw new Exception(why);checks++;}
+object Mesh(double y,bool down=false)=>new {id=1,kind="mesh",layer=28,trigger=false,vertices=new double[]{-2,y,-2, 2,y,2, 2,y,-2, -2,y,2},indices=down?new[]{0,2,1,0,1,3}:new[]{0,1,2,0,3,1}};
+object Box(double bottom,double top)=>new {id=2,kind="box",layer=0,trigger=true,bounds=new[]{-1d,bottom,-1d,1d,top,1d},planes=new[]{new[]{1d,0,0,-1},new[]{-1d,0,0,-1},new[]{0,1d,0,-top},new[]{0,-1d,0,bottom},new[]{0,0,1d,-1},new[]{0,0,-1d,-1}}};
+SourceGroundSampler Parse(params object[] shapes){using var d=JsonDocument.Parse(JsonSerializer.Serialize(new{schemaVersion=1,mask=SourceGroundSampler.GroundMask,queriesHitTriggers=true,queriesHitBackfaces=false,shapes}));return SourceGroundSampler.FromJson(d.RootElement);}
+var road=Parse(Mesh(0));Check(road.TrySampleActorGround(new(0,0,0),out var y)&&y==0,"source road hit");Check(Math.Abs(road.ResolveActorPosition(new(0,0,0)).Y-.29)<1e-6,"hit offset once");Check(road.ResolveActorPosition(new(10,4,10))==new Vec3(10,4,10),"miss keeps full network position");Check(!road.TrySampleActorGround(new(float.NaN,0,0),out _),"nonfinite rejected");Check(!road.TrySampleActorGround(new(0,-2,0),out _),"surface above ray missed");Check(!road.TrySampleActorGround(new(0,10,0),out _),"more than ten units missed");Check(road.TrySampleActorGround(new(0,9,0),out _),"ten-unit endpoint retained");Check(!Parse(Mesh(0,true)).TrySampleActorGround(new(),out _),"backfaces excluded");Check(Parse(Mesh(.8),Mesh(0)).TrySampleActorGround(new(),out y)&&Math.Abs(y-.8)<1e-6,"highest hit selected");Check(Parse(Mesh(0),Box(.2,.7)).TrySampleActorGround(new(),out y)&&Math.Abs(y-.7)<1e-6,"source triggers included");Check(Parse(Mesh(0),Box(.2,2)).TrySampleActorGround(new(),out y)&&y==0,"origin inside convex trigger ignored");Check(Parse(Mesh(1)).TrySampleActorGround(new(),out y)&&y==1,"surface at ray origin supported");Check(Parse(Mesh(-8.5)).TrySampleActorGround(new(),out y)&&y== -8.5,"downward finite query");
+var slope=new {id=3,kind="mesh",layer=28,trigger=false,vertices=new double[]{-2,-.5,-2,2,1.5,2,2,1.5,-2,-2,-.5,2},indices=new[]{0,1,2,0,3,1}};
+Check(Parse(slope).TrySampleActorGround(new(),out y)&&Math.Abs(y-.5)<1e-6,"sloped source triangle interpolates height");
+double cosine=Math.Cos(Math.PI/6),sine=.5;
+var tilted=new {id=4,kind="box",layer=0,trigger=true,bounds=new[]{-2d,-2d,-2d,2d,2d,2d},planes=new[]{new[]{cosine,sine,0,-1d},new[]{-cosine,-sine,0,-1d},new[]{-sine,cosine,0,-.2},new[]{sine,-cosine,0,-.2},new[]{0,0,1d,-1},new[]{0,0,-1d,-1}}};
+Check(Parse(tilted).TrySampleActorGround(new(),out y)&&Math.Abs(y-.2/cosine)<1e-6,"rotated source OBB uses local planes");
+var badMesh=new {id=5,kind="mesh",layer=28,trigger=false,vertices=new[]{0d,0d,0d},indices=new[]{0,1,2}};
+bool rejected=false;try{Parse(badMesh);}catch(InvalidDataException){rejected=true;}Check(rejected,"invalid source triangle indices rejected");
+var maps=Path.GetFullPath(args.Length>0?args[0]:"client/assets/maps");int count=0,shapes=0,surfaces=0;var rows=new List<object>();
+foreach(var path in Directory.GetFiles(maps,"ground.json.gz",SearchOption.AllDirectories).Order())
+{
+ using var d=JsonDocument.Parse(NavigationMesh.ReadPayload(path));var s=SourceGroundSampler.FromJson(d.RootElement);using var nav=JsonDocument.Parse(NavigationMesh.ReadPayload(Path.Combine(Path.GetDirectoryName(path)!,"navigation.json.gz")));var spawn=nav.RootElement.GetProperty("navigation").GetProperty("spawn");var pos=new Vec3(spawn[0].GetSingle(),0,spawn[1].GetSingle());
+ Check(s.TrySampleActorGround(pos,out y),"source spawn ground hit: "+path);float expected=Path.GetDirectoryName(path)!.EndsWith("10134_wulingmeng")?1:0;Check(Math.Abs(y-expected)<1e-5,"source spawn road height: "+path+" "+y);Check(Math.Abs(s.ResolveActorPosition(pos).Y-(expected+.29f))<1e-5,"actor spawn compensation");Check(s.ResolveActorPosition(new(99999,7,99999)).Y==7,"real map miss retains Y");count++;shapes+=s.ShapeCount;surfaces+=s.SurfaceCount;rows.Add(new{map=Path.GetFileName(Path.GetDirectoryName(path)),groundY=y,actorY=s.ResolveActorPosition(pos).Y,s.ShapeCount,s.SurfaceCount});
+}
+Check(count==29,"all 29 supported source maps");Console.WriteLine(JsonSerializer.Serialize(new{passed=true,checks,maps=count,shapes,surfaces,rows}));Console.WriteLine($"SOURCE_GROUND PASS checks={checks} maps={count} shapes={shapes} surfaces={surfaces} visual_pixels=not_verified");

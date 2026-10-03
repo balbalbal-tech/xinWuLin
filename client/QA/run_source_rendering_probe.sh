@@ -6,7 +6,7 @@ if [[ -n "${GAME_DEV_ENV:-}" ]]; then source "$GAME_DEV_ENV"; fi
 : "${DOTNET:?Source shared game-dev env first}"; : "${GODOT_BIN:?Source shared game-dev env first}"
 root="$(cd "$(dirname "$0")/../.." && pwd)";probe="$root/runtime/source-rendering-probe";evidence="$root/docs/reverse-engineering/probe-results"
 mkdir -p "$probe"/{World,QA} "$evidence"
-cp "$root"/client/World/{MapLoader,ActorView,SourceMaterials,SourceRenderOrder,SourceClickGesture}.cs "$probe/World/"
+cp "$root"/client/World/{MapLoader,SourceGroundSampler,SourceMaterials,SourceRenderOrder,SourceClickGesture}.cs "$probe/World/"
 cp "$root"/client/QA/SourceRenderingProbe.{cs,tscn} "$probe/QA/"
 # Remove only this probe's asset symlink before a repeated tiny editor import.
 if [[ -L "$probe/assets" ]]; then unlink "$probe/assets"; fi
