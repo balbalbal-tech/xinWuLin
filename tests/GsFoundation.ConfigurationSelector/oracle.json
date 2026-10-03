@@ -1,0 +1,996 @@
+{
+  "schema": 1,
+  "oracle": "NEW pinned Python references; synthetic config bytes only; not original GS execution",
+  "referenceCommit": "dbdf1043f79fb050ec18a28dabc86796e448d967",
+  "referenceSha256": {
+    "selector": "5b334e47af6fa79a1c9b4e879f03660e32be4aedaacf4c727df089798dc50917",
+    "ini": "b07c8b768615f6d22ed45d273975fd0d91ab8e716cf0472998f13a5d1909a9c1"
+  },
+  "cases": [
+    {
+      "id": "cold-default",
+      "steps": []
+    },
+    {
+      "id": "pinned-Switch0-control-projection",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d300a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "176498500b1c01b2e6a874d5e73c999edfa8d8985a2bf133bef8a30f44b60aa5"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": false,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "exact-enabled",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "0ac5b7236b45d93ef032d976d4f58f2b0535b6a0e1f0372c2d4b1c418253b014"
+            }
+          ],
+          "result": {
+            "selected_transform": true,
+            "route": "unsupported-transform"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-extension-guess",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c616e6f746865722e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "0ac5b7236b45d93ef032d976d4f58f2b0535b6a0e1f0372c2d4b1c418253b014"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "listed-bin",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6c69737465642e62696e",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6c69737465642e62696e0a",
+              "sha256": "ceef2c94982ed286842a5068ad9e4fa88c914723b83e79a3484408ab23dab333"
+            }
+          ],
+          "result": {
+            "selected_transform": true,
+            "route": "unsupported-transform"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "exact-bytes-0",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c53455454494e47535c4e5043532e545854",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "0ac5b7236b45d93ef032d976d4f58f2b0535b6a0e1f0372c2d4b1c418253b014"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "exact-bytes-1",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "2f73657474696e67732f6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "0ac5b7236b45d93ef032d976d4f58f2b0535b6a0e1f0372c2d4b1c418253b014"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "exact-bytes-2",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "0ac5b7236b45d93ef032d976d4f58f2b0535b6a0e1f0372c2d4b1c418253b014"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "exact-bytes-3",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "205c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "0ac5b7236b45d93ef032d976d4f58f2b0535b6a0e1f0372c2d4b1c418253b014"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "exact-bytes-4",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e74787420",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "0ac5b7236b45d93ef032d976d4f58f2b0535b6a0e1f0372c2d4b1c418253b014"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "exact-bytes-5",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e7478742e6578747261",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "0ac5b7236b45d93ef032d976d4f58f2b0535b6a0e1f0372c2d4b1c418253b014"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-config-repeated",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "missing"
+            },
+            {
+              "kind": "missing"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": false,
+            "decodeMode": false,
+            "pathCount": 0,
+            "attempts": 2
+          }
+        },
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "missing"
+            },
+            {
+              "kind": "missing"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": false,
+            "decodeMode": false,
+            "pathCount": 0,
+            "attempts": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-switch",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "fc5790b68895a8f35e86b6dd706267d8bb32c34584720ff18eaf36949aabce68"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": false,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "switch-0",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d300a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "176498500b1c01b2e6a874d5e73c999edfa8d8985a2bf133bef8a30f44b60aa5"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": false,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "switch--1",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d2d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "05162c1309d1ab48395c3b3bcb8d0472e340928be066f2c5d48bacba5a0f3a21"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": false,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "switch-2",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d320a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "fa6863d30cd3c5766e13bc6e7a5f6988009aa97f4aa10c3803f66617afa0dd83"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": false,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "switch-2147483647",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d323134373438333634370a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "565cf7639a2993de3c9af374a6c470d365ebf8a4dd1dc740d6303e2ea8779cfd"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": false,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "count-0",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d300a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "8b539628a245f3f6acd09cf515663efec3f43eaf3a09d6a74266589d27cda70c"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 0,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "count--1",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d2d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "afa9ab0ab4b1b539825657dc873e1af5bd53ad2ce4efe7f416ed419f950d098a"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 0,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "count--2147483648",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d2d323134373438333634380a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "ed38523bbfef5739e18f1e83c253b5ce7667749a34dfb074596a08fb34af36df"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 0,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "skip-empty-and-missing",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d330a585f323d0a585f333d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "70c39a56d5b148050b3df5a52ae868ca11ec560dd5c2d45810188fe2343b2bd9"
+            }
+          ],
+          "result": {
+            "selected_transform": true,
+            "route": "unsupported-transform"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "truncate-miss",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878780a",
+              "sha256": "230a8732a2d299ab25adae860dabdb3e00e015544c7bb9a5caf5fa2e802449ab"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "truncate-match",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878780a",
+              "sha256": "230a8732a2d299ab25adae860dabdb3e00e015544c7bb9a5caf5fa2e802449ab"
+            }
+          ],
+          "result": {
+            "selected_transform": true,
+            "route": "unsupported-transform"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "cached-no-refresh",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d300a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "176498500b1c01b2e6a874d5e73c999edfa8d8985a2bf133bef8a30f44b60aa5"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": false,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        },
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "0ac5b7236b45d93ef032d976d4f58f2b0535b6a0e1f0372c2d4b1c418253b014"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": false,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "stream-retry-flag-frozen",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "missing"
+            },
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "0ac5b7236b45d93ef032d976d4f58f2b0535b6a0e1f0372c2d4b1c418253b014"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 2
+          }
+        },
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [],
+          "result": {
+            "selected_transform": true,
+            "route": "unsupported-transform"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "table-open-failed",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "0ac5b7236b45d93ef032d976d4f58f2b0535b6a0e1f0372c2d4b1c418253b014"
+            }
+          ],
+          "table_open": false,
+          "result": {
+            "selected_transform": false,
+            "route": "table-open-failed"
+          },
+          "state": {
+            "inited": false,
+            "decodeMode": false,
+            "pathCount": 0,
+            "attempts": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "empty-missing",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "missing"
+            },
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "0ac5b7236b45d93ef032d976d4f58f2b0535b6a0e1f0372c2d4b1c418253b014"
+            }
+          ],
+          "byte_count": 0,
+          "result": {
+            "selected_transform": false,
+            "route": "empty-table-success"
+          },
+          "state": {
+            "inited": false,
+            "decodeMode": false,
+            "pathCount": 0,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "empty-selected",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "0ac5b7236b45d93ef032d976d4f58f2b0535b6a0e1f0372c2d4b1c418253b014"
+            }
+          ],
+          "byte_count": 0,
+          "result": {
+            "selected_transform": true,
+            "route": "empty-table-success"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "short-read",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "missing"
+            },
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "0ac5b7236b45d93ef032d976d4f58f2b0535b6a0e1f0372c2d4b1c418253b014"
+            }
+          ],
+          "read_success": false,
+          "result": {
+            "selected_transform": false,
+            "route": "stream-read-failed"
+          },
+          "state": {
+            "inited": false,
+            "decodeMode": false,
+            "pathCount": 0,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "writable",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+              "sha256": "0ac5b7236b45d93ef032d976d4f58f2b0535b6a0e1f0372c2d4b1c418253b014"
+            }
+          ],
+          "writable": true,
+          "result": {
+            "selected_transform": false,
+            "route": "writable-outside-scope"
+          },
+          "state": {
+            "inited": false,
+            "decodeMode": false,
+            "pathCount": 0,
+            "attempts": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "direct-null",
+      "steps": [
+        {
+          "op": "select-null",
+          "result": false,
+          "state": {
+            "inited": false,
+            "decodeMode": false,
+            "pathCount": 0,
+            "attempts": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "direct-repeat-missing-switch",
+      "steps": [
+        {
+          "op": "initialize",
+          "observation": {
+            "kind": "opened",
+            "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+            "sha256": "0ac5b7236b45d93ef032d976d4f58f2b0535b6a0e1f0372c2d4b1c418253b014"
+          },
+          "result": true,
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        },
+        {
+          "op": "initialize",
+          "observation": {
+            "kind": "opened",
+            "rawHex": "5b4d61696e5d0a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e7478740a",
+            "sha256": "fc5790b68895a8f35e86b6dd706267d8bb32c34584720ff18eaf36949aabce68"
+          },
+          "result": true,
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 2,
+            "attempts": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "blank-switch",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d0a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e747874",
+              "sha256": "3a35db8d2ea5d8dbe6360ed74274dc96d68f53210ce367ab9f67aa0f242f84f3"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": false,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrong-section-case",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d41494e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735c6e7063732e747874",
+              "sha256": "a9bdad545f591d407469a3480c5e5620a75cb2689b9025463c090443008db56e"
+            }
+          ],
+          "result": {
+            "selected_transform": false,
+            "route": "plain-parser"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": false,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "numeric-prefix",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735c6e7063732e747874",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d317461696c0a5b46696c65506174685f585d0a436f756e743d31676172626167650a585f313d5c73657474696e67735c6e7063732e747874",
+              "sha256": "a61145896b02fa085d25db559440ce492eb564b75686ca8b618087c81a0f364e"
+            }
+          ],
+          "result": {
+            "selected_transform": true,
+            "route": "unsupported-transform"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "non-ascii-path",
+      "steps": [
+        {
+          "op": "load",
+          "pathHex": "5c73657474696e67735cff2e62696e",
+          "observations": [
+            {
+              "kind": "opened",
+              "rawHex": "5b4d61696e5d0a5377697463683d310a5b46696c65506174685f585d0a436f756e743d310a585f313d5c73657474696e67735cff2e62696e0a",
+              "sha256": "93964877bca52bd17ef92e402c5c729867ee3213dba429db8905322c492e697e"
+            }
+          ],
+          "result": {
+            "selected_transform": true,
+            "route": "unsupported-transform"
+          },
+          "state": {
+            "inited": true,
+            "decodeMode": true,
+            "pathCount": 1,
+            "attempts": 1
+          }
+        }
+      ]
+    }
+  ]
+}

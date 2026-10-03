@@ -115,6 +115,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The byte-preserving NPC catalogue](npc-definition/README.md) resolves all 38 Quanzhou fixed records through paired name replacement, template-name hashes and 20 resource keys in each of two separately labelled original-source profiles. Post-integration Release validation passes 22 categories / 1,654 assertions, seventeen ELF ranges and five literal strings; independent raw-package scans reproduce both full reference chains. Loose and package tables differ and are not mixed. Unused record words +72/+74/+76 remain unnamed, table row numbers are not template IDs, and script-file existence does not establish registration. No NPC creation, script execution or Unity model binding occurs.
 
+## Stage 16: managed table selection state machine
+
+[The explicit C# selector](config-selector-dotnet/README.md) classifies proven cold plaintext inputs and preserves cached initialization, failed-open retry, factory/stream ordering and exact path matching. Post-integration Release build passes 285 checks against 36 fixed Python cases / 39 steps plus the original package member and forty allowed configuration fields. Oracle regeneration is byte-identical. Unknown source/state and insufficient observations stay Unsupported; transformation and writable modes remain unavailable. The module retains only permitted field projections and fingerprints, with no full configuration export or automatic reload.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
