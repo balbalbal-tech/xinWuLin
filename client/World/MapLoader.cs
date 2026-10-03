@@ -159,14 +159,15 @@ public partial class MapLoader : Node3D
     {
         if(root.GetProperty("schemaVersion").GetInt32()!=1)throw new InvalidDataException("Unsupported source rendering schema");
         var meshData=root.GetProperty("meshes");var sourceMaterials=root.GetProperty("materials");
-        var meshCache=new Dictionary<string,ArrayMesh>();var materialCache=new Dictionary<string,ShaderMaterial>();
-        ArrayMesh MakeMesh(string id,string materialId)
+        var meshCache=new Dictionary<(string Mesh,string Material,Color Tint),ArrayMesh>();
+        var materialCache=new Dictionary<(string Texture,string Material,Color Tint),ShaderMaterial>();
+        ArrayMesh MakeMesh(string id,string materialId,Color rendererTint)
         {
-            string key=id+"|"+materialId;if(meshCache.TryGetValue(key,out var ready))return ready;
-            var data=meshData.GetProperty(id);string texture=data.GetProperty("texture").GetString()!;string mk=texture+"|"+materialId;
+            var key=(id,materialId,rendererTint);if(meshCache.TryGetValue(key,out var ready))return ready;
+            var data=meshData.GetProperty(id);string texture=data.GetProperty("texture").GetString()!;var mk=(texture,materialId,rendererTint);
             if(!materialCache.TryGetValue(mk,out var material))
             {
-                material=SourceMaterials.Create(_textures[texture],sourceMaterials.GetProperty(materialId));
+                material=SourceMaterials.Create(_textures[texture],sourceMaterials.GetProperty(materialId),rendererTint);
                 materialCache[mk]=material;_materials.Add(material);
             }
             var v=Floats(data.GetProperty("vertices"));var u=Floats(data.GetProperty("uv"));var vertices=new Vector3[v.Length/3];var uv=new Vector2[u.Length/2];
@@ -184,20 +185,21 @@ public partial class MapLoader : Node3D
         foreach(var draw in root.GetProperty("draws").EnumerateArray())
         {
             string materialId=draw.GetProperty("material").GetString()!;var m=draw.GetProperty("matrix");var flip=draw.GetProperty("flip");float fx=flip[0].GetInt32()==0?1:-1,fy=flip[1].GetInt32()==0?1:-1;
+            var color=draw.GetProperty("color");var rendererTint=new Color(color[0].GetSingle(),color[1].GetSingle(),color[2].GetSingle(),color[3].GetSingle());
             // C * sourceMatrix * C, with C=(1,1,-1), because local mesh Z is reflected too.
             var basis=new Basis(new Vector3(m[0].GetSingle()*fx,m[4].GetSingle()*fx,-m[8].GetSingle()*fx),new Vector3(m[1].GetSingle()*fy,m[5].GetSingle()*fy,-m[9].GetSingle()*fy),new Vector3(-m[2].GetSingle(),-m[6].GetSingle(),m[10].GetSingle()));
-            var instance=new MeshInstance3D{Name="Source_"+draw.GetProperty("id").GetInt64()+"_"+BatchCount,Mesh=MakeMesh(draw.GetProperty("mesh").GetString()!,materialId),Transform=new Transform3D(basis,new Vector3(m[3].GetSingle(),m[7].GetSingle(),-m[11].GetSingle())),CastShadow=GeometryInstance3D.ShadowCastingSetting.Off};
-            var c=draw.GetProperty("color");instance.SetInstanceShaderParameter("source_tint",new Color(c[0].GetSingle(),c[1].GetSingle(),c[2].GetSingle(),c[3].GetSingle()));AddChild(instance);
+            var instance=new MeshInstance3D{Name="Source_"+draw.GetProperty("id").GetInt64()+"_"+BatchCount,Mesh=MakeMesh(draw.GetProperty("mesh").GetString()!,materialId,rendererTint),Transform=new Transform3D(basis,new Vector3(m[3].GetSingle(),m[7].GetSingle(),-m[11].GetSingle())),CastShadow=GeometryInstance3D.ShadowCastingSetting.Off};
+            AddChild(instance);
             SourceRenderOrder.Track(instance,draw.GetProperty("layer").GetInt32(),draw.GetProperty("order").GetInt32(),sourceMaterials.GetProperty(materialId).GetProperty("queue").GetInt32(),draw.GetProperty("worldZ").GetSingle(),null,draw.TryGetProperty("sortPoint",out var sortPoint)&&sortPoint.GetInt32()==0);
             if(draw.TryGetProperty("animation",out var animation))
             {
                 var clip=root.GetProperty("animations").GetProperty(animation.GetString()!);var frames=clip.GetProperty("frames").EnumerateArray().ToArray();
-                _sourceAnimations.Add(new SourceAnimation{Instance=instance,Frames=frames.Select(f=>MakeMesh(f.GetProperty("sprite").GetString()!,materialId)).ToArray(),Times=frames.Select(f=>f.GetProperty("time").GetSingle()).ToArray(),Duration=clip.GetProperty("duration").GetSingle(),Speed=clip.GetProperty("speed").GetSingle(),Loop=clip.GetProperty("loop").GetBoolean()});
+                _sourceAnimations.Add(new SourceAnimation{Instance=instance,Frames=frames.Select(f=>MakeMesh(f.GetProperty("sprite").GetString()!,materialId,rendererTint)).ToArray(),Times=frames.Select(f=>f.GetProperty("time").GetSingle()).ToArray(),Duration=clip.GetProperty("duration").GetSingle(),Speed=clip.GetProperty("speed").GetSingle(),Loop=clip.GetProperty("loop").GetBoolean()});
             }
             if(draw.GetProperty("kind").GetString()=="tilemap")LoadedTilemapBatchCount++;BatchCount++;
         }
         AddChild(new SourceRenderOrder{Name="SourceRendererOrdering"});
-        GD.Print($"MAP_SOURCE_RENDERERS draws={BatchCount} tiles={LoadedTilemapBatchCount} frames={meshCache.Count} animations={_sourceAnimations.Count}");
+        GD.Print($"MAP_SOURCE_RENDERERS draws={BatchCount} tiles={LoadedTilemapBatchCount} frames={meshCache.Count} materials={materialCache.Count} animations={_sourceAnimations.Count} instance_uniforms=0");
     }
 
     private void AddNativeNavigationCollision()
