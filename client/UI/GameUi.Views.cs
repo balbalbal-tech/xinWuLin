@@ -52,7 +52,7 @@ public partial class GameUi
         }
     }
     public void ToggleInventory()
-    {if(Page!="world")return;if(_modal.Visible&&_section=="inventory"){CloseModal();return;}OpenNotebook("inventory");}
+    {if(Page!="world")return;if(_modal.Visible&&_section=="source-inventory"){CloseModal();return;}OpenSourceInventory();}
     public void OpenTravel(){if(Page!="world")return;OpenNotebook("maps");RequestMaps();}
     public void OpenJournal(){if(Page=="world")OpenNotebook("quests");}
     public void OpenSkills(){if(Page=="world")OpenNotebook("skills");}
@@ -62,6 +62,7 @@ public partial class GameUi
     private void OpenNotebook(string section)
     {
         if(Page!="world")return;
+        if(section=="inventory"){OpenSourceInventory();return;}
         if(_section!=""&&_view is not null&&_modal.Visible){_section=section;RenderSection();return;}
         CloseModal();_section=section;_modal.Visible=true;
         var veil=new ColorRect{Color=new Color(.015f,.025f,.027f,.76f),MouseFilter=MouseFilterEnum.Stop};_modal.AddChild(veil);Ui.Fill(veil);
@@ -70,7 +71,7 @@ public partial class GameUi
         var body=Ui.Row(outer);body.SizeFlagsVertical=SizeFlags.ExpandFill;var nav=new VBoxContainer{CustomMinimumSize=new Vector2(164,0)};body.AddChild(nav);_tabs.Clear();
         foreach(var item in new[]{("inventory","行囊装备","icon_ChuWuXiang_a-001"),("maps","山河驿路","icon_chuansong"),("quests","江湖任务","icon_renWu"),("skills","门派武学","icon_jiNeng"),("craft","锻造强化","icon_xiuLi"),("shop","商铺买卖","icon_maiRu"),("social","侠友往来","icon_haoYou")})
         {
-            var id=item.Item1;var b=Ui.IconButton(item.Item2,item.Item3,()=>{_section=id;RenderSection();if(id=="maps")RequestMaps();if(id is "shop" or "craft")RequestShop();},new Vector2(164,52));b.Name="Tab_"+id;nav.AddChild(b);_tabs[id]=b;
+            var id=item.Item1;var b=Ui.IconButton(item.Item2,item.Item3,()=>{if(id=="inventory"){OpenSourceInventory();return;}_section=id;RenderSection();if(id=="maps")RequestMaps();if(id is "shop" or "craft")RequestShop();},new Vector2(164,52));b.Name="Tab_"+id;nav.AddChild(b);_tabs[id]=b;
         }
         Ui.Spacer(nav);nav.AddChild(Ui.Wrap("仗剑行千里\n且记此间事",17,Ui.Muted));
         var scroll=new ScrollContainer{SizeFlagsHorizontal=SizeFlags.ExpandFill,SizeFlagsVertical=SizeFlags.ExpandFill,HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled};scroll.Name="NotebookScroll";body.AddChild(scroll);
@@ -82,22 +83,23 @@ public partial class GameUi
         if(_view is null)return;Ui.Clear(_view);_viewSignature="";
         foreach(var (id,b) in _tabs){b.Modulate=id==_section?Ui.Gold:Colors.White;b.AddThemeStyleboxOverride("normal",Ui.Box(id==_section?new Color("33473a"):new Color("192e36"),id==_section?Ui.Gold:new Color("405951"),1,4));}
         if(_wallet is not null)_wallet.Text=$"银两 {_self?.Gold??0:N0}";
-        switch(_section){case "inventory":RenderInventory();break;case "maps":RenderMaps();break;case "quests":RenderQuests();break;case "skills":RenderSkills();break;case "shop":RenderShop();break;case "craft":RenderCrafting();break;case "social":RenderSocial();break;}
+        switch(_section){case "inventory":OpenSourceInventory();break;case "maps":RenderMaps();break;case "quests":RenderQuests();break;case "skills":RenderSkills();break;case "shop":RenderShop();break;case "craft":RenderCrafting();break;case "social":RenderSocial();break;}
         _viewSignature=ViewSignature();
     }
     private void Heading(string title,string description)
     {if(_view is null)return;_view.AddChild(Ui.Label(title,25,Ui.Gold));_view.AddChild(Ui.Wrap(description,16,Ui.Muted));}
     private void RefreshOpenView()
     {
+        RefreshSourcePanel();
         if(_view is null||!_modal.Visible||_self is null||TextFocused)return;
         if(_wallet is not null)_wallet.Text=$"银两 {_self.Gold:N0}";
         var signature=ViewSignature();
         if(signature!=_viewSignature){RenderSection();_viewSignature=signature;}
     }
-    private string ViewSignature()=>_self is null?"":$"{_self.MapId}:{_self.Gold}:{_self.Level}:{_self.Attack}:{(_section=="inventory"?_self.Hp:0)}:{_socialRevision}:"+string.Join('|',_self.Inventory.Select(i=>$"{i.InstanceId}:{i.Quantity}:{i.Equipped}:"+ItemSignature(i)))+QuestSignature()+SkillSignature();
+    private string ViewSignature()=>_self is null?"":$"{_self.MapId}:{_self.Gold}:{_self.Level}:{_self.Attack}:{(_section is "inventory" or "source-inventory"?_self.Hp:0)}:{_socialRevision}:"+string.Join('|',_self.Inventory.Select(i=>$"{i.InstanceId}:{i.Quantity}:{i.Equipped}:"+ItemSignature(i)))+QuestSignature()+SkillSignature();
     public void CloseModal()
     {
-        if(_modal is null)return;_modal.Visible=false;_view=null;_modalStatus=null;_wallet=null;_lifecycleConfirm=null;_lifecycleName=null;_lifecycleExpectedName="";_section="";_viewSignature="";_tabs.Clear();Ui.Clear(_modal);
+        if(_modal is null)return;_sourcePanel=null;_sourceItemTip=null;_sourcePanelSignature="";_modal.Visible=false;_view=null;_modalStatus=null;_wallet=null;_lifecycleConfirm=null;_lifecycleName=null;_lifecycleExpectedName="";_section="";_viewSignature="";_tabs.Clear();Ui.Clear(_modal);
     }
     private void RenderInventory()
     {

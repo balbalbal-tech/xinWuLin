@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "checks": 2698,
+  "forms": [
+    {
+      "form": "MainWindow",
+      "nodes": 117,
+      "components": 202,
+      "sha256": "52463f1999cfbb3591ac009a8ea029c6597cf0c1056cb0a18c9d1364cc128516"
+    },
+    {
+      "form": "LoginForm",
+      "nodes": 112,
+      "components": 202,
+      "sha256": "7d79193b49a6546ec0d2a8e259a026b7a22902ae15f091cb32a61c5fcfc758b2"
+    },
+    {
+      "form": "LoadingForm",
+      "nodes": 23,
+      "components": 29,
+      "sha256": "c66430987f7924812590182167471e18a752c0da494421c7a4663f5c42fa3638"
+    },
+    {
+      "form": "LegacyRoleBagForm",
+      "nodes": 273,
+      "components": 443,
+      "sha256": "6f0f50557c1d592336e8f1d82942e260faf6a6a6baca62d234641083a75f49ee"
+    },
+    {
+      "form": "LegacyItemTips",
+      "nodes": 44,
+      "components": 55,
+      "sha256": "350bb331eb967931dbe2f87ff6310f6b67a5b7eec42161c3e33ffeec63a961d5"
+    },
+    {
+      "form": "LegacyPromptBubblingBox",
+      "nodes": 7,
+      "components": 8,
+      "sha256": "ee04cf1add1698c4650c8b40f929abf72b833023b5dedd678bd97fa07e79768f"
+    }
+  ],
+  "dependencyCount": 17,
+  "warnings": [
+    "missing NGUI sprite 148a32e1a2a1c014e842682d0cac9170:equip_001 (name absent from source atlas)",
+    "missing NGUI sprite 738524c2f845560468a90bbc61fec735:item_lock (name absent from source atlas)",
+    "missing NGUI sprite 908261dd59bd87b4fb388716d3f1df6f:_fm-01 (name absent from source atlas)"
+  ],
+  "scope": "static serialized fields, source dependency bytes and routes; no GUI or TCP claim"
+}

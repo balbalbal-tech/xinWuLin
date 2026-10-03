@@ -35,7 +35,7 @@ public partial class GameUi : Control
     public override void _Process(double delta)
     {
         _sinceSnapshot+=delta;
-        if(_noticeTime>0){_noticeTime-=delta;if(_noticeTime<=0&&Page=="world")_status.Text="";}
+        if(_noticeTime>0){_noticeTime-=delta;if(_noticeTime<=0&&Page=="world"){_status.Text="";if(_sourceNotice!=null&&GodotObject.IsInstanceValid(_sourceNotice))_sourceNotice.Visible=false;}}
         if(Page=="world")UpdateSkillButtons();
     }
     private void Background(float darkness=.18f)
@@ -48,23 +48,7 @@ public partial class GameUi : Control
     {
         box.AddChild(Ui.Label(title,32,Ui.Gold));var s=Ui.Wrap(subtitle,17,Ui.Muted);box.AddChild(s);return s;
     }
-    public void ShowLogin(string message="")
-    {
-        Page="login";CloseModal();_self=null;_snapshot=null;_knownMap=0;ResetCatalogs();Ui.Clear(_page);Background();
-        var badge=Ui.Panel(_page,new Vector2(38,32),new Vector2(302,90));var br=Ui.Column(badge,2);
-        br.AddChild(Ui.Label("新 武 林",34,Ui.Gold));br.AddChild(Ui.Label("仗剑千山  ·  共赴江湖",16,Ui.Muted));
-        var p=Ui.Panel(_page,Vector2.Zero,new Vector2(422,542));Ui.Anchor(p,LayoutPreset.CenterRight,new Vector2(-478,-271),new Vector2(422,542));
-        var c=Ui.Column(p,15);Title(c,"重返江湖","独立联机世界 · 新版江湖规则");
-        c.AddChild(Ui.Label("账号",17,Ui.Muted));_username=Ui.Input("输入本地账号（3–24位）");_username.Name="Username";c.AddChild(_username);
-        c.AddChild(Ui.Label("密码",17,Ui.Muted));_password=Ui.Input("本地测试密码（至少8位）",true);_password.Name="Password";c.AddChild(_password);
-        _password.TextSubmitted+=_=>DoAuth(false);
-        var enter=Ui.Button("进 入 江 湖",()=>DoAuth(false),new Vector2(0,54));enter.Name="LoginButton";c.AddChild(enter);
-        var register=Ui.Button("创建本地账号",()=>DoAuth(true));register.Name="RegisterButton";c.AddChild(register);
-        _status=Ui.Wrap(message,17,Ui.Gold);c.AddChild(_status);
-        c.AddChild(Ui.Wrap("仅用于自己的开发服务器，请勿复用真实账号密码。角色、装备与进度由服务端保存",15,Ui.Muted));
-        var foot=Ui.Label("原始场景与角色资源  ·  Godot 联机版  ·  本地开发服",16,Ui.TextColor);_page.AddChild(foot);Ui.Anchor(foot,LayoutPreset.BottomLeft,new Vector2(38,-42),new Vector2(720,26));
-        _username.GrabFocus();
-    }
+    public void ShowLogin(string message="")=>BuildSourceLogin(message);
     private void DoAuth(bool register)
     {
         if(_username is null||_password is null)return;
@@ -108,47 +92,7 @@ public partial class GameUi : Control
         },new Vector2(0,52));cb.Name="CreateCharacterButton";cb.Disabled=characters.Count>=4;cc.AddChild(cb);
         if(characters.Count>=4)cc.AddChild(Ui.Wrap("活动角色名额已满，可先封存一位离线侠客。封存不会删除存档",15,Ui.Muted));
     }
-    public void ShowWorld()
-    {
-        Page="world";CloseModal();Ui.Clear(_page);
-        var head=Ui.Panel(_page,new Vector2(24,22),new Vector2(372,150));var h=Ui.Column(head,0);
-        var hr=Ui.Row(h);hr.AddChild(SourceIcons.View("icon_zhuJieMianM2JueSeAnNiu",45));_hero=Ui.Label("侠客",23,Ui.Gold);_hero.ClipText=true;_hero.SizeFlagsHorizontal=SizeFlags.ExpandFill;hr.AddChild(_hero);
-        _hp=Ui.Bar(new Color("b95547"),15);h.AddChild(_hp);_mp=Ui.Bar(new Color("4c92a8"),11);h.AddChild(_mp);
-        _stats=Ui.Label("",15,Ui.Muted);h.AddChild(_stats);
-        var top=Ui.Panel(_page,Vector2.Zero,new Vector2(314,312));Ui.Anchor(top,LayoutPreset.TopRight,new Vector2(-338,22),new Vector2(314,312));var tc=Ui.Column(top,0);
-        _mapTitle=Ui.Label("武林盟",25,Ui.Gold);tc.AddChild(_mapTitle);_location=Ui.Label("",16,Ui.Muted);tc.AddChild(_location);_network=Ui.Label("连接中",15,Ui.Jade);tc.AddChild(_network);Ui.Divider(tc);
-        var menus=new GridContainer{Columns=2};menus.AddThemeConstantOverride("h_separation",8);menus.AddThemeConstantOverride("v_separation",7);tc.AddChild(menus);
-        AddMenu(menus,"山河图","icon_chuansong",OpenTravel,"OpenTravel");AddMenu(menus,"任务录","icon_renWu",OpenJournal,"OpenJournal");
-        AddMenu(menus,"武 学","icon_jiNeng",OpenSkills,"OpenSkills");AddMenu(menus,"锻造坊","icon_xiuLi",OpenCrafting,"OpenCrafting");
-        AddMenu(menus,"行 囊","icon_ChuWuXiang_a-001",ToggleInventory,"OpenInventory");AddMenu(menus,"商 铺","icon_maiRu",OpenShop,"OpenShop");
-        AddMenu(menus,"侠 友","icon_haoYou",OpenSocial,"OpenSocial");AddMenu(menus,"交 易","icon_jiaoYiHang",()=>{_socialTab="trade";OpenSocial();},"OpenTrade");
-        var q=Ui.Panel(_page,new Vector2(24,200),new Vector2(302,232));var qc=Ui.Column(q,0);qc.AddChild(Ui.Label("江湖历练",22,Ui.Gold));_quest=Ui.Wrap("",17);qc.AddChild(_quest);
-        _questButton=Ui.Button("查看任务",OpenJournal,new Vector2(0,40));qc.AddChild(_questButton);
-        _target=Ui.Label("点击附近敌人锁定目标",19,Ui.Gold);_target.HorizontalAlignment=HorizontalAlignment.Center;_page.AddChild(_target);Ui.Anchor(_target,LayoutPreset.CenterTop,new Vector2(-250,30),new Vector2(500,30));Outline(_target);
-        var bottom=Ui.Panel(_page,Vector2.Zero,new Vector2(672,164));Ui.Anchor(bottom,LayoutPreset.BottomRight,new Vector2(-696,-190),new Vector2(672,164));
-        var bc=Ui.Column(bottom,0);var sr=Ui.Row(bc);_skills.Clear();
-        foreach(var skill in new[]{("1  普攻","strike","icon_gongJiGuaiWu"),("2  破势","power","icon_jiNeng"),("3  回春","heal","icon_sit")})
-        {var id=skill.Item2;var b=Ui.IconButton(skill.Item1,skill.Item3,()=>WorldAction?.Invoke(id),new Vector2(205,64));b.Name="Skill_"+id;b.AddThemeConstantOverride("icon_max_width",36);sr.AddChild(b);_skills.Add(b);}
-        var row=Ui.Row(bc);row.AddThemeConstantOverride("separation",7);
-        _mountButton=Ui.Button("骑乘 R",()=>WorldAction?.Invoke("mount"),new Vector2(84,40));_mountButton.Name="MountButton";row.AddChild(_mountButton);
-        var auto=Ui.Button("自动 4",()=>WorldAction?.Invoke("auto"),new Vector2(84,40));auto.Name="AutoButton";row.AddChild(auto);
-        var interact=Ui.Button("交谈 F",()=>WorldAction?.Invoke("interact"),new Vector2(84,40));interact.Name="InteractButton";row.AddChild(interact);
-        var pickup=Ui.Button("拾取 E",()=>WorldAction?.Invoke("pickup"),new Vector2(84,40));pickup.Name="PickupButton";row.AddChild(pickup);
-        var characters=Ui.Button("选角",()=>WorldAction?.Invoke("characters"),new Vector2(66,40));characters.Name="CharacterLeaveButton";row.AddChild(characters);
-        var quit=Ui.Button("退出",()=>Logout?.Invoke(),new Vector2(66,40));quit.Name="LogoutButton";row.AddChild(quit);
-        var music=Ui.Button(_musicMuted?"静音":"音乐",()=>{},new Vector2(66,40));music.Name="MusicButton";music.Pressed+=()=>{_musicMuted=!_musicMuted;music.Text=_musicMuted?"静音":"音乐";WorldAction?.Invoke("toggle_music");};row.AddChild(music);
-        var chat=Ui.Panel(_page,Vector2.Zero,new Vector2(446,196));Ui.Anchor(chat,LayoutPreset.BottomLeft,new Vector2(24,-222),new Vector2(446,196));var chatc=Ui.Column(chat,0);
-        var ch=Ui.Row(chatc);ch.AddChild(Ui.Label("世界频道",16,Ui.Gold));Ui.Spacer(ch);ch.AddChild(Ui.Label("ENTER 发言",13,Ui.Muted));
-        _chatLog=Ui.Wrap("世界频道已连接",15,Ui.Muted);_chatLog.CustomMinimumSize=new Vector2(0,78);_chatLog.MaxLinesVisible=4;chatc.AddChild(_chatLog);
-        var cr=Ui.Row(chatc);cr.AddThemeConstantOverride("separation",6);_chatChannel=new OptionButton{CustomMinimumSize=new Vector2(78,36)};_chatChannel.Name="ChatChannel";_chatChannel.AddItem("世界");_chatChannel.AddItem("队伍");_chatChannel.AddItem("私聊");_chatChannel.AddThemeFontSizeOverride("font_size",15);cr.AddChild(_chatChannel);_chatChannel.ItemSelected+=_=>UpdateChatLog();
-        _chatInput=Ui.Input("说点什么…");_chatInput.Name="ChatInput";_chatInput.MaxLength=200;_chatInput.CustomMinimumSize=new Vector2(190,36);_chatInput.AddThemeFontSizeOverride("font_size",15);cr.AddChild(_chatInput);var send=Ui.Button("发送",SendChat,new Vector2(62,36));send.Name="ChatSendButton";cr.AddChild(send);_chatInput.TextSubmitted+=_=>SendChat();
-        _xp=Ui.Bar(new Color("b59750"),5);_page.AddChild(_xp);_xp.SetAnchorsAndOffsetsPreset(LayoutPreset.BottomWide);_xp.OffsetTop=-8;_xp.OffsetBottom=-3;
-        var statusPanel=Ui.Panel(_page,Vector2.Zero,new Vector2(672,54));
-        Ui.Anchor(statusPanel,LayoutPreset.BottomRight,new Vector2(-696,-250),new Vector2(672,54));statusPanel.MouseFilter=MouseFilterEnum.Ignore;
-        _status=Ui.Label("WASD / 点击移动 · 1/2/3施技 · F交谈 · I行囊 · 滚轮缩放",16,Ui.TextColor);statusPanel.AddChild(_status);
-        _status.HorizontalAlignment=HorizontalAlignment.Center;_status.AutowrapMode=TextServer.AutowrapMode.WordSmart;_status.MaxLinesVisible=2;
-        _revive=Ui.Button("在营地复活",()=>Request?.Invoke(Op.Revive,new EmptyRequest()),new Vector2(220,60));_revive.Name="ReviveButton";_page.AddChild(_revive);Ui.Anchor(_revive,LayoutPreset.Center,new Vector2(-110,20),new Vector2(220,60));_revive.Visible=false;
-    }
+    public void ShowWorld()=>BuildSourceWorld();
     private static void AddMenu(Node parent,string text,string icon,Action action,string name)
     {var b=Ui.IconButton(text,icon,action,new Vector2(138,38));b.Name=name;b.AddThemeFontSizeOverride("font_size",17);parent.AddChild(b);}
     private static void Outline(Label label){label.AddThemeColorOverride("font_outline_color",new Color("172326"));label.AddThemeConstantOverride("outline_size",6);}
@@ -172,10 +116,10 @@ public partial class GameUi : Control
         _hero.Text=$"{_self.Name}  ·  Lv.{_self.Level}";_hp.MaxValue=_self.MaxHp;_hp.Value=_self.Hp;_mp.MaxValue=_self.MaxMp;_mp.Value=_self.Mp;
         _stats.Text=$"气血 {_self.Hp}/{_self.MaxHp}  内力 {_self.Mp}/{_self.MaxMp}  银两 {_self.Gold}";
         _mapTitle.Text=MapName(snapshot.MapId);_location.Text=$"坐标 {_self.Position.X:F1}, {_self.Position.Z:F1}";_network.Text=$"同图 {(snapshot.OnlinePlayerCount>0?snapshot.OnlinePlayerCount:snapshot.Players.Count)} 人  ·  "+(_self.InSafeZone?"营地安全区":_self.ProtectedUntilUnixMs>snapshot.ServerUnixMs?"复活保护中":"江湖历练中");
-        UpdateQuestTracker();_mountButton.Text=_self.Mounted?"下马 R":"骑乘 R";
+        UpdateQuestTracker();_mountButton.TooltipText=_self.Mounted?"下马 R":"骑乘 R";
         _xp.MaxValue=_self.NextLevelExperience>0?_self.NextLevelExperience:Math.Max(10,_self.Level*30);_xp.Value=_self.Experience;_revive.Visible=_self.Dead;
         var target=snapshot.Monsters.FirstOrDefault(m=>m.Id==targetId&&!m.Dead);_target.Text=target is null?(_socialTargetId!=0?$"侠友：{_socialTargetName}":"点击附近敌人锁定目标"):$"{target.Name}    {target.Hp} / {target.MaxHp}";
-        UpdateChatLog();
+        UpdateChatLog();SyncSourceHud();
         if(_knownMap!=snapshot.MapId){_knownMap=snapshot.MapId;MapChanged();}
         RefreshOpenView();
     }
@@ -192,7 +136,7 @@ public partial class GameUi : Control
     public void SetStatus(string message,bool error=false)
     {
         if(_status is null)return;if(_modal.Visible&&_modalStatus is not null){_modalStatus.Text=message;_modalStatus.AddThemeColorOverride("font_color",error?new Color("ef9780"):Ui.Gold);}
-        _noticeTime=8;_status.Text=message;_status.AddThemeColorOverride("font_color",error?new Color("ef9780"):Ui.Gold);
+        _noticeTime=8;_status.Text=message;if(Page=="world")ShowSourceNotice(message);_status.AddThemeColorOverride("font_color",error?new Color("ef9780"):Ui.Gold);
     }
     public void Disconnected(string reason,bool canResume)
     {

@@ -1,0 +1,177 @@
+{
+  "status": "PASS",
+  "slice": "original-UGUI-login-HUD-loading-and-retained-bag",
+  "staticChecks": 2698,
+  "headlessUiPointerChecks": 31,
+  "clientBuildWarnings": 0,
+  "clientBuildErrors": 0,
+  "fullMapImported": false,
+  "realTcpTested": false,
+  "renderedScreenshotReviewed": false,
+  "files": [
+    {
+      "path": "client/UI/GameUi.cs",
+      "sha256": "63e4d67c8be5b52b20c7155338cd33b684f3b47e96773ac26503cb03a1034a36"
+    },
+    {
+      "path": "client/UI/GameUi.Views.cs",
+      "sha256": "202bd98a14ff4c984be81882b0a3d25b9e4166ae9b2ea1f2317518e71c0438e4"
+    },
+    {
+      "path": "client/UI/GameUi.Source.cs",
+      "sha256": "73d3a4cc7b1186bca09557e44af00b741dc129834a26d61585cc43edc56b2b08"
+    },
+    {
+      "path": "client/UI/GameUi.SourcePanels.cs",
+      "sha256": "a7d6eeea7360da7791f60aaaacdde5799f6c89ac7b69ff935736434fc712437f"
+    },
+    {
+      "path": "client/UI/SourcePrefabView.cs",
+      "sha256": "f0bf380b3489a27bf3d4fb29758af8a4a03906f93e559c58ee4f8e56954225f8"
+    },
+    {
+      "path": "client/QA/SourceUiSlice1Probe.cs",
+      "sha256": "9fb5fe2b1d87f5e8fd009819b98f7da0769b410fa86699237ab1ff567a5482ee"
+    },
+    {
+      "path": "client/QA/SourceUiSlice1Probe.tscn",
+      "sha256": "8448a24d3b448af62165e866f051a150a6774fd6fcf5808c1752c963031965e4"
+    },
+    {
+      "path": "client/QA/run_source_ui_slice1_probe.sh",
+      "sha256": "047be81c41614093ba63b6549eb85882db46bcab1ec85909c6e9b6f99e84e457"
+    },
+    {
+      "path": "tools/convert_source_ui.py",
+      "sha256": "4803bc68e850d555b78a0861bd58a8441aac15163703ff6218184cf6e22d8099"
+    },
+    {
+      "path": "tools/verify_source_ui.py",
+      "sha256": "8a45ec857fd6c6758684456bd8a61640142593077b3efb37a2b5b968d5671c45"
+    },
+    {
+      "path": "client/assets/ui/source/LegacyItemTips.json",
+      "sha256": "f6d720ac0279dac434599090fa335b825348c487184c3d0f58e9cc9b7ccc67ce"
+    },
+    {
+      "path": "client/assets/ui/source/LegacyPromptBubblingBox.json",
+      "sha256": "4d2c6be7117aa433c65271b1c1c43a01e05979a7bd375bb6e1987a9ea50ef110"
+    },
+    {
+      "path": "client/assets/ui/source/LegacyRoleBagForm.json",
+      "sha256": "55fabf67593ef58d8f487d18b857870dacd0aac893428c5ec01b74b42f5fd795"
+    },
+    {
+      "path": "client/assets/ui/source/LoadingForm.json",
+      "sha256": "d542ec03f3e8132a17ba43be684a3bdfcf8753732bee7b04ba4a380ebcd06e97"
+    },
+    {
+      "path": "client/assets/ui/source/LoginForm.json",
+      "sha256": "56f6e3e58798cc914eb712f96bce4c19a94465ed8cee7d574778b41218ff21c0"
+    },
+    {
+      "path": "client/assets/ui/source/MainWindow.json",
+      "sha256": "67cbeab7c693046de47eb08d4f896038bc4723b7e340a430aae8d6959bfff8a8"
+    },
+    {
+      "path": "client/assets/ui/source/UI_BG_1_389440ff29.png",
+      "sha256": "389440ff29add23342494cb3dddca0d53343b608327def6a1c40bb89e4707d89"
+    },
+    {
+      "path": "client/assets/ui/source/UI_BG_2_75b384c0e0.png",
+      "sha256": "75b384c0e03de4768326c1387ee1d6d6792f3be92d677dbaaf5af9ee43c3855e"
+    },
+    {
+      "path": "client/assets/ui/source/UI_BG_5_18edb99587.png",
+      "sha256": "18edb99587929c89019428409606e5e447f51daa7f9cad90d3360016ebfc8673"
+    },
+    {
+      "path": "client/assets/ui/source/UI_BG_9edae7ec1a.png",
+      "sha256": "9edae7ec1a956039676080ebdb6fc1c44f60b7df4c1ec7500682267c270751ec"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Button_f88be553bf.png",
+      "sha256": "f88be553bf1d7ea72a38559e8f26c27bba15bc17a3c28da92e579f8c9d25cc5e"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Common_ad1d1c5a29.png",
+      "sha256": "ad1d1c5a295a4ca98dc79ea9110f48e15374949edb34cdd8c5d113da79a5cbb4"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Icon_0329f7e3ca.png",
+      "sha256": "0329f7e3ca3e45a7586e6105ede2308e1d1627cad6df9e97ae6bad7db72c26aa"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Item_d6c2b728b1.png",
+      "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Login_73fd9578ab.png",
+      "sha256": "73fd9578ab97707c3baefbdf78b7205131729707ed2ad98b620af99989906030"
+    },
+    {
+      "path": "client/assets/ui/source/UI_PKMode_0c4358206c.png",
+      "sha256": "0c4358206c15d8a8b76281378b69959d5a723149ffdbf82a9e8ade2f240531fc"
+    },
+    {
+      "path": "client/assets/ui/source/UTM CAFETA_107_04d2424978.ttf",
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+    },
+    {
+      "path": "client/assets/ui/source/UTM CAFETA_73_04d2424978.ttf",
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+    },
+    {
+      "path": "client/assets/ui/source/UTM CAFETA_79_04d2424978.ttf",
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+    },
+    {
+      "path": "client/assets/ui/source/loading_001_c0ebe362ae.png",
+      "sha256": "c0ebe362ae97a56254c7e5715bbb2239552a2c8afa01e0a1f611595b268a4b6e"
+    },
+    {
+      "path": "client/assets/ui/source/loading_bg001_699c834860.png",
+      "sha256": "699c834860544daa5663f3e55a7a71880a6cb1343c534b115ef475c72784742c"
+    },
+    {
+      "path": "client/assets/ui/source/loginbg_56e1d41520.png",
+      "sha256": "56e1d41520a448a5e55c72d8d450de63c21162df2f646986db2ed98592613920"
+    },
+    {
+      "path": "client/assets/ui/source/manifest.json",
+      "sha256": "ad606244f4f691a211d35cbcc818f1d1361745847a0d021043496b01d22bb755"
+    },
+    {
+      "path": "client/assets/ui/source/simhei_aa4560dd8f.ttf",
+      "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8"
+    },
+    {
+      "path": "docs/source-ui/README.md",
+      "sha256": "dccbe98c48ce8ca858fbf07afa856d6cfa33d6d1385ab0a9ac2056b48d02a83c"
+    },
+    {
+      "path": "docs/source-ui/slice1-build.txt",
+      "sha256": "3bb58d3ea9c8984b612f6139b46bc25f105b29c6fc5e5e71f88e7997a9805c5a"
+    },
+    {
+      "path": "docs/source-ui/slice1-conversion.json",
+      "sha256": "69d6feffb8528320d7b898147592fef8ac8192138edb2ea69b28a3b18171d2b0"
+    },
+    {
+      "path": "docs/source-ui/slice1-determinism.json",
+      "sha256": "779b7427cb89d798e2d849ddd85608994dc370cfc654c11ef6464a404d82b514"
+    },
+    {
+      "path": "docs/source-ui/slice1-probe-import.txt",
+      "sha256": "0194fdabd9cea47c1ca06eb061a56b3e6164d9036d04f454405f2780acab3631"
+    },
+    {
+      "path": "docs/source-ui/slice1-probe.txt",
+      "sha256": "862caa20715d02bf321acfc4e0307bd5463009b4ca394394f07f352fa9417372"
+    },
+    {
+      "path": "docs/source-ui/slice1-static-audit.json",
+      "sha256": "45419289e2620e4f7844def35144c4fdbc79bc09982c5c1c1d47c954109f1e9b"
+    }
+  ]
+}
