@@ -1,0 +1,1260 @@
+{
+  "suite": "jianxia2-client-ui-v1",
+  "phase": "native-world",
+  "passed": true,
+  "checks": [
+    {
+      "Name": "bootstrap",
+      "Status": "pass",
+      "Detail": "Login page visible; world hidden",
+      "ElapsedSeconds": 0.205
+    },
+    {
+      "Name": "native-renderer-guard",
+      "Status": "pass",
+      "Detail": "Native visual acceptance requires an actual rendered viewport",
+      "ElapsedSeconds": 0.221
+    },
+    {
+      "Name": "native-renderer-guard",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 01-original-login",
+      "ElapsedSeconds": 0.503
+    },
+    {
+      "Name": "native-original-login-pointer",
+      "Status": "pass",
+      "Detail": "Source button enabled: RegisterButton",
+      "ElapsedSeconds": 0.506
+    },
+    {
+      "Name": "native-original-login-pointer",
+      "Status": "pass",
+      "Detail": "Source button enabled: RegisterConfirmButton",
+      "ElapsedSeconds": 0.66
+    },
+    {
+      "Name": "native-original-login-pointer",
+      "Status": "pass",
+      "Detail": "Native mode arrives before character creation; fresh account empty",
+      "ElapsedSeconds": 1.048
+    },
+    {
+      "Name": "native-original-login-pointer",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 02-original-role-create",
+      "ElapsedSeconds": 1.133
+    },
+    {
+      "Name": "native-original-login-pointer",
+      "Status": "pass",
+      "Detail": "Source button enabled: CreateCharacterButton",
+      "ElapsedSeconds": 1.135
+    },
+    {
+      "Name": "native-original-login-pointer",
+      "Status": "pass",
+      "Detail": "Source button enabled: SelectCharacter_10001",
+      "ElapsedSeconds": 1.343
+    },
+    {
+      "Name": "native-original-login-pointer",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 03-original-role-selector",
+      "ElapsedSeconds": 1.423
+    },
+    {
+      "Name": "native-original-login-pointer",
+      "Status": "pass",
+      "Detail": "Source button enabled: EnterSelectedCharacter",
+      "ElapsedSeconds": 1.423
+    },
+    {
+      "Name": "native-original-player-and-birth",
+      "Status": "pass",
+      "Detail": "Server supplied original role1011/map1",
+      "ElapsedSeconds": 4.809
+    },
+    {
+      "Name": "native-original-player-and-birth",
+      "Status": "pass",
+      "Detail": "Original player birth retained",
+      "ElapsedSeconds": 4.809
+    },
+    {
+      "Name": "native-original-player-and-birth",
+      "Status": "pass",
+      "Detail": "Four original body-part IDs retained",
+      "ElapsedSeconds": 4.81
+    },
+    {
+      "Name": "native-original-player-and-birth",
+      "Status": "pass",
+      "Detail": "Actual original four-part player mesh instantiated",
+      "ElapsedSeconds": 4.811
+    },
+    {
+      "Name": "native-original-player-and-birth",
+      "Status": "pass",
+      "Detail": "Native actor contains no invented floating label",
+      "ElapsedSeconds": 4.811
+    },
+    {
+      "Name": "native-original-player-and-birth",
+      "Status": "pass",
+      "Detail": "All three native starter NPCs instantiated",
+      "ElapsedSeconds": 4.811
+    },
+    {
+      "Name": "native-original-player-and-birth",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 04-original-starter-world",
+      "ElapsedSeconds": 6.177
+    },
+    {
+      "Name": "native-release-click-path",
+      "Status": "pass",
+      "Detail": "A nearby native nav click target exists",
+      "ElapsedSeconds": 6.181
+    },
+    {
+      "Name": "native-release-click-path",
+      "Status": "pass",
+      "Detail": "Mouse press alone does not start movement",
+      "ElapsedSeconds": 6.484
+    },
+    {
+      "Name": "native-release-click-path",
+      "Status": "pass",
+      "Detail": "17-physical-pixel drag is not a click destination",
+      "ElapsedSeconds": 7.474
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1101 succeeded",
+      "ElapsedSeconds": 7.522
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Original publisher dialogue has all four source lines",
+      "ElapsedSeconds": 8.867
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 05-original-quest-dialogue",
+      "ElapsedSeconds": 9.227
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Source button enabled: DialogueNext",
+      "ElapsedSeconds": 9.229
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Source button enabled: DialogueNext",
+      "ElapsedSeconds": 9.318
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Source button enabled: DialogueNext",
+      "ElapsedSeconds": 9.428
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Source button enabled: DialogueNext",
+      "ElapsedSeconds": 9.536
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Source button enabled: NpcQuest_1201",
+      "ElapsedSeconds": 9.759
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 06-original-task-accept",
+      "ElapsedSeconds": 10.339
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Source button enabled: TaskAccept_1201",
+      "ElapsedSeconds": 10.34
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Accepting does not grant source reward early",
+      "ElapsedSeconds": 10.452
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1101 succeeded",
+      "ElapsedSeconds": 10.493
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Actual verifier dialogue binds source TalkNPC1201",
+      "ElapsedSeconds": 11.974
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Source button enabled: CloseDialogue",
+      "ElapsedSeconds": 11.975
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Closing original dialogue does not consume its completion challenge",
+      "ElapsedSeconds": 12.308
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Source button enabled: DialogueNext",
+      "ElapsedSeconds": 12.618
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Finished talk still requires separate claim",
+      "ElapsedSeconds": 12.918
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Source button enabled: NpcQuest_1201",
+      "ElapsedSeconds": 12.919
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 07-original-task-claim",
+      "ElapsedSeconds": 13.538
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Source button enabled: TaskClaim_1201",
+      "ElapsedSeconds": 13.539
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Exact original Exp70, no fabricated gold",
+      "ElapsedSeconds": 13.663
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Source button enabled: OpenJournal",
+      "ElapsedSeconds": 13.663
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Source button enabled: QuestRow_1201",
+      "ElapsedSeconds": 14.043
+    },
+    {
+      "Name": "native-original-quest1201-ui",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: 08-original-quest-completed",
+      "ElapsedSeconds": 14.919
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1101 succeeded",
+      "ElapsedSeconds": 15.014
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1502 succeeded",
+      "ElapsedSeconds": 17.021
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "All65 original Quanzhou spawns received through TCP",
+      "ElapsedSeconds": 19.822
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "No duplicate native spawn ID/source key",
+      "ElapsedSeconds": 19.823
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 22611",
+      "ElapsedSeconds": 19.823
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 22611",
+      "ElapsedSeconds": 19.823
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24830",
+      "ElapsedSeconds": 19.824
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24830",
+      "ElapsedSeconds": 19.824
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24831",
+      "ElapsedSeconds": 19.824
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24831",
+      "ElapsedSeconds": 19.824
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24832",
+      "ElapsedSeconds": 19.824
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24832",
+      "ElapsedSeconds": 19.824
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24833",
+      "ElapsedSeconds": 19.824
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24833",
+      "ElapsedSeconds": 19.824
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24834",
+      "ElapsedSeconds": 19.824
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24834",
+      "ElapsedSeconds": 19.824
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24835",
+      "ElapsedSeconds": 19.824
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24835",
+      "ElapsedSeconds": 19.824
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24836",
+      "ElapsedSeconds": 19.824
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24836",
+      "ElapsedSeconds": 19.824
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24837",
+      "ElapsedSeconds": 19.824
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24837",
+      "ElapsedSeconds": 19.824
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24838",
+      "ElapsedSeconds": 19.825
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24838",
+      "ElapsedSeconds": 19.825
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24839",
+      "ElapsedSeconds": 19.825
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24839",
+      "ElapsedSeconds": 19.825
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24840",
+      "ElapsedSeconds": 19.825
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24840",
+      "ElapsedSeconds": 19.825
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24841",
+      "ElapsedSeconds": 19.825
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24841",
+      "ElapsedSeconds": 19.825
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24842",
+      "ElapsedSeconds": 19.825
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24842",
+      "ElapsedSeconds": 19.825
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24843",
+      "ElapsedSeconds": 19.825
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24843",
+      "ElapsedSeconds": 19.825
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24844",
+      "ElapsedSeconds": 19.825
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24844",
+      "ElapsedSeconds": 19.825
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24845",
+      "ElapsedSeconds": 19.825
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24845",
+      "ElapsedSeconds": 19.825
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24846",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24846",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24847",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24847",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24848",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24848",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24849",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24849",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24850",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24850",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24851",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24851",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24852",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24852",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24853",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24853",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24854",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24854",
+      "ElapsedSeconds": 19.826
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24855",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24855",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24856",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24856",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24857",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24857",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24858",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24858",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24859",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24859",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24860",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24860",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24861",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24861",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24862",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24862",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24863",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24863",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24864",
+      "ElapsedSeconds": 19.827
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24864",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24865",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24865",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24866",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24866",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24867",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24867",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24868",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24868",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24869",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24869",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24870",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24870",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24871",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24871",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24872",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24872",
+      "ElapsedSeconds": 19.828
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24873",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24873",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24874",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24874",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24875",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24875",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24876",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24876",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24878",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24878",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24879",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24879",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24880",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24880",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24881",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24881",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24882",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24882",
+      "ElapsedSeconds": 19.829
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24883",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24883",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24884",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24884",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24885",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24885",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24886",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24886",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24887",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24887",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24888",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24888",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24889",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24889",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24890",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24890",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24891",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24891",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24921",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24921",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24922",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24922",
+      "ElapsedSeconds": 19.83
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has original mesh: 24923",
+      "ElapsedSeconds": 19.831
+    },
+    {
+      "Name": "native-inspection-travel",
+      "Status": "pass",
+      "Detail": "Native spawn has no invented label: 24923",
+      "ElapsedSeconds": 19.831
+    },
+    {
+      "Name": "native-npc-24849",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1254 rejected: out_of_range",
+      "ElapsedSeconds": 19.888
+    },
+    {
+      "Name": "native-npc-24849",
+      "Status": "pass",
+      "Detail": "Server rejects distant original NPC interaction",
+      "ElapsedSeconds": 19.888
+    },
+    {
+      "Name": "native-npc-24849",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1101 succeeded",
+      "ElapsedSeconds": 19.94
+    },
+    {
+      "Name": "native-npc-24849",
+      "Status": "pass",
+      "Detail": "NPC original idle is actually playing",
+      "ElapsedSeconds": 30.381
+    },
+    {
+      "Name": "native-npc-24849",
+      "Status": "pass",
+      "Detail": "NPC idle changes actual skeleton pose over time",
+      "ElapsedSeconds": 30.776
+    },
+    {
+      "Name": "native-npc-24849",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: npc-24849-npc_10045",
+      "ElapsedSeconds": 31.13
+    },
+    {
+      "Name": "native-npc-24849",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1101 succeeded",
+      "ElapsedSeconds": 43.524
+    },
+    {
+      "Name": "native-npc-24849",
+      "Status": "pass",
+      "Detail": "NPC dialogue source identity matches rendered spawn",
+      "ElapsedSeconds": 44.417
+    },
+    {
+      "Name": "native-npc-24834",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1254 rejected: out_of_range",
+      "ElapsedSeconds": 44.474
+    },
+    {
+      "Name": "native-npc-24834",
+      "Status": "pass",
+      "Detail": "Server rejects distant original NPC interaction",
+      "ElapsedSeconds": 44.474
+    },
+    {
+      "Name": "native-npc-24834",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1101 succeeded",
+      "ElapsedSeconds": 44.527
+    },
+    {
+      "Name": "native-npc-24834",
+      "Status": "pass",
+      "Detail": "NPC original idle is actually playing",
+      "ElapsedSeconds": 55.589
+    },
+    {
+      "Name": "native-npc-24834",
+      "Status": "pass",
+      "Detail": "NPC idle changes actual skeleton pose over time",
+      "ElapsedSeconds": 55.972
+    },
+    {
+      "Name": "native-npc-24834",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: npc-24834-npc_10069",
+      "ElapsedSeconds": 56.318
+    },
+    {
+      "Name": "native-npc-24834",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1101 succeeded",
+      "ElapsedSeconds": 68.053
+    },
+    {
+      "Name": "native-npc-24834",
+      "Status": "pass",
+      "Detail": "NPC dialogue source identity matches rendered spawn",
+      "ElapsedSeconds": 68.91
+    },
+    {
+      "Name": "native-npc-24883",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1254 rejected: out_of_range",
+      "ElapsedSeconds": 68.967
+    },
+    {
+      "Name": "native-npc-24883",
+      "Status": "pass",
+      "Detail": "Server rejects distant original NPC interaction",
+      "ElapsedSeconds": 68.967
+    },
+    {
+      "Name": "native-npc-24883",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1101 succeeded",
+      "ElapsedSeconds": 69.027
+    },
+    {
+      "Name": "native-npc-24883",
+      "Status": "pass",
+      "Detail": "NPC original idle is actually playing",
+      "ElapsedSeconds": 75.573
+    },
+    {
+      "Name": "native-npc-24883",
+      "Status": "pass",
+      "Detail": "NPC idle changes actual skeleton pose over time",
+      "ElapsedSeconds": 75.956
+    },
+    {
+      "Name": "native-npc-24883",
+      "Status": "pass",
+      "Detail": "Engine viewport screenshot saved: npc-24883-npc_10084",
+      "ElapsedSeconds": 76.289
+    },
+    {
+      "Name": "native-npc-24883",
+      "Status": "pass",
+      "Detail": "Server result for UI opcode 1101 succeeded",
+      "ElapsedSeconds": 87.881
+    },
+    {
+      "Name": "native-npc-24883",
+      "Status": "pass",
+      "Detail": "NPC dialogue source identity matches rendered spawn",
+      "ElapsedSeconds": 88.8
+    },
+    {
+      "Name": "native-active-combat-vfx",
+      "Status": "not_run",
+      "Detail": "Not part of this NPC/1201/UI rendered checkpoint; separate authoritative combat and lifecycle acceptance required",
+      "ElapsedSeconds": 88.814
+    },
+    {
+      "Name": "native-engine-errors",
+      "Status": "pass",
+      "Detail": "No engine errors during native visual scenario",
+      "ElapsedSeconds": 88.816
+    }
+  ],
+  "elapsedSeconds": 88.819,
+  "inputMethod": "Real Godot Input.ParseInputEvent mouse press/release through source UI and world; setup travel/walk use ordinary authoritative TCP requests; local test LineEdit text assignment; not manual desktop CUA",
+  "display": "X11",
+  "screenshots": [
+    "native-world-01-original-login.png",
+    "native-world-02-original-role-create.png",
+    "native-world-03-original-role-selector.png",
+    "native-world-04-original-starter-world.png",
+    "native-world-05-original-quest-dialogue.png",
+    "native-world-06-original-task-accept.png",
+    "native-world-07-original-task-claim.png",
+    "native-world-08-original-quest-completed.png",
+    "native-world-npc-24849-npc_10045.png",
+    "native-world-npc-24834-npc_10069.png",
+    "native-world-npc-24883-npc_10084.png"
+  ],
+  "authoritativeReplies": 28,
+  "limitations": [
+    "Headless runs do not establish rendered image quality",
+    "No original remote service contacted",
+    "Phase exercise alone does not establish restart persistence",
+    "Unlisted or not_run features are unverified"
+  ]
+}

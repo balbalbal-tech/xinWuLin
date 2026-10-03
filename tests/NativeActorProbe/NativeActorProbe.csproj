@@ -6,6 +6,7 @@
     <Compile Include="$(ProductionRoot)/client/World/SourceModelLoader.cs" Link="SourceModelLoader.cs" />
     <Compile Include="$(ProductionRoot)/client/World/SourceMaterials.cs" Link="SourceMaterials.cs" />
     <Compile Include="$(ProductionRoot)/client/World/SourceRenderOrder.cs" Link="SourceRenderOrder.cs" />
+    <Compile Include="$(ProductionRoot)/client/UI/SourceFonts.cs" Link="SourceFonts.cs" />
     <ProjectReference Include="$(ProductionRoot)/shared/Jianxia2.Shared.csproj" />
   </ItemGroup>
 </Project>

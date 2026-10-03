@@ -1,0 +1,80 @@
+{
+  "automatedTest": true,
+  "serverMode": "unity-source",
+  "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "npcs": [
+    {
+      "Id": 24849,
+      "SourceEntryId": 1116,
+      "SourceKey": "unity:25:24849",
+      "Name": "\u91CE\u53DF\uFF08\u6E38\u620F\u6307\u5F15\uFF09",
+      "ModelId": 4075,
+      "ModelPath": "res://assets/characters/npc_10045.gltf",
+      "DefaultAnimation": "stand_176",
+      "HeadingDegrees": 270,
+      "Position": {
+        "X": 74.416,
+        "Y": 0,
+        "Z": 79.4823
+      },
+      "LeftProp": null,
+      "RightProp": {
+        "ModelId": 3035,
+        "ResourceName": "wea_npc_10040_spear",
+        "ModelPath": "res://assets/characters/wea_npc_10040_spear.gltf",
+        "DefaultAnimation": ""
+      },
+      "clip": {
+        "IsEmpty": false
+      },
+      "idlePoseChanged": true
+    },
+    {
+      "Id": 24834,
+      "SourceEntryId": 1438,
+      "SourceKey": "unity:25:24834",
+      "Name": "\u6B66\u5668\u5E97\u8001\u677F",
+      "ModelId": 4115,
+      "ModelPath": "res://assets/characters/npc_10069.gltf",
+      "DefaultAnimation": "stand_157",
+      "HeadingDegrees": 180,
+      "Position": {
+        "X": 54.6073,
+        "Y": 0,
+        "Z": 47.7477
+      },
+      "LeftProp": null,
+      "RightProp": null,
+      "clip": {
+        "IsEmpty": false
+      },
+      "idlePoseChanged": true
+    },
+    {
+      "Id": 24883,
+      "SourceEntryId": 1455,
+      "SourceKey": "unity:25:24883",
+      "Name": "\u884C\u811A\u5546\u4EBA",
+      "ModelId": 4130,
+      "ModelPath": "res://assets/characters/npc_10084.gltf",
+      "DefaultAnimation": "stand_141",
+      "HeadingDegrees": 180,
+      "Position": {
+        "X": 80.328,
+        "Y": 0,
+        "Z": 60.5017
+      },
+      "LeftProp": null,
+      "RightProp": {
+        "ModelId": 3064,
+        "ResourceName": "wea_npc_10084_box",
+        "ModelPath": "res://assets/characters/wea_npc_10084_box.gltf",
+        "DefaultAnimation": ""
+      },
+      "clip": {
+        "IsEmpty": false
+      },
+      "idlePoseChanged": true
+    }
+  ]
+}

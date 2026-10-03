@@ -32,7 +32,8 @@ public partial class Main
     {
         var args=OS.GetCmdlineUserArgs();
         _qaMapTour=args.Contains("--qa-map-tour");
-        if(!args.Contains("--qa-suite")&&!_qaMapTour)return;
+        _qaNative=args.Contains("--qa-native");
+        if(!args.Contains("--qa-suite")&&!_qaMapTour&&!_qaNative)return;
         _qaEnabled=true;_qaClock.Start();
         _qaOutput=ProjectSettings.GlobalizePath("user://qa");
         foreach(var arg in args)
@@ -41,6 +42,7 @@ public partial class Main
             if(arg.StartsWith("--qa-phase="))_qaPhase=arg[11..];
         }
         if(_qaMapTour)_qaPhase="map-tour";
+        if(_qaNative)_qaPhase="native-world";
         System.IO.Directory.CreateDirectory(_qaOutput);
         if(_qaMapTour)QaTourInstallLogger();
         if(_host is not ("127.0.0.1" or "localhost" or "::1"))
@@ -62,6 +64,7 @@ public partial class Main
     partial void QaObservePacket(Packet packet)
     {
         if(!_qaEnabled||_qaFinished)return;
+        QaNativeObserve(packet);
         if(packet.Opcode==Op.Result)
         {var r=packet.Json<ActionResult>();_qaReplies.Add(new(++_qaReplySequence,r.RequestOpcode,r.Success,r.Error));}
         else if(packet.Opcode==Op.AuthResult)
@@ -80,6 +83,7 @@ public partial class Main
             await QaFrames(3);
             QaAssert(_ui.Page=="login"&&!_world.Visible,"Login page visible; world hidden");
             if(_qaMapTour){await QaRunMapTour();return;}
+            if(_qaNative){await QaRunNative();return;}
             await QaCapture("01-login");
             if(_qaPhase=="verify")await QaVerifyRestart();
             else
@@ -359,9 +363,10 @@ public partial class Main
         if(_qaFinished)return;_qaFinished=true;
         foreach(var key in new[]{Key.W,Key.A,Key.S,Key.D})QaInputKey(key,false);
         if(_qaMapTour)QaTourFinish();
+        if(_qaNative)QaNativeFinish();
         bool ok=_qaChecks.All(c=>c.Status!="fail");
         var report=new{suite="jianxia2-client-ui-v1",phase=_qaPhase,passed=ok,checks=_qaChecks,elapsedSeconds=Math.Round(_qaClock.Elapsed.TotalSeconds,3),
-            inputMethod="Synthetic in-engine Button/LineEdit signals, Godot physical-key InputEvents, production _UnhandledInput mouse callback; not manual desktop CUA",
+            inputMethod=_qaNative?"Real Godot Input.ParseInputEvent mouse press/release through source UI and world; setup travel/walk use ordinary authoritative TCP requests; local test LineEdit text assignment; not manual desktop CUA":"Synthetic in-engine Button/LineEdit signals, Godot physical-key InputEvents, production _UnhandledInput mouse callback; not manual desktop CUA",
             display=DisplayServer.GetName(),screenshots=_qaScreenshots,authoritativeReplies=_qaReplySequence,
             limitations=new[]{"Headless runs do not establish rendered image quality","No original remote service contacted","Phase exercise alone does not establish restart persistence","Unlisted or not_run features are unverified"}};
         try{System.IO.File.WriteAllText(System.IO.Path.Combine(_qaOutput,"results-"+_qaPhase+".json"),JsonSerializer.Serialize(report,new JsonSerializerOptions{WriteIndented=true}));}

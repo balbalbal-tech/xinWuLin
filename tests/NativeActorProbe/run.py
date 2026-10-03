@@ -16,7 +16,7 @@ def main():
         for source in paths:
             inputs[str(source.relative_to(TARGET))]=sha(source);target=assets/source.relative_to(original);target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
     shutil.copyfile(original/'manifest.json',assets/'manifest.json')
-    production=['client/World/'+n+'.cs' for n in ['ActorView','SourceActorBindings','SourceModelLoader','SourceMaterials','SourceRenderOrder']]+['shared/Protocol.cs']
+    production=['client/World/'+n+'.cs' for n in ['ActorView','SourceActorBindings','SourceModelLoader','SourceMaterials','SourceRenderOrder']]+['client/UI/SourceFonts.cs','shared/Protocol.cs']
     for relative in production:inputs[relative]=sha(TARGET/relative)
     npcs=json.loads((TARGET/'server/data/unity_npcs.json').read_text())['npcs'];roles=json.loads((TARGET/'server/data/unity_roles.json').read_text())['roles'];items=json.loads((TARGET/'server/data/unity_items.json').read_text())['items']
     def native_model(m):return {'modelId':m['native']['Id'],'resourceName':m['native']['strFile'],'modelPath':'res://assets/characters/'+m['native']['strFile']+'.gltf','defaultAnimation':m['defaultAnimation']['name'] if m['defaultAnimation'] else ''}
