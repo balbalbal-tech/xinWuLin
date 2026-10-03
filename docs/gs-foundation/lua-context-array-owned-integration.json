@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "448e4e74b8304ed6b09b2b25dab65d230d73e3bc",
+  "payloadManifestSha256": "543cab682b9c3939153aa96c0a50e99355f1c5f7630eb43a65e66661cac35954",
+  "newPayloadFiles": 14,
+  "unchangedPinnedDependencies": 58,
+  "validation": {
+    "scenarios": 18,
+    "assertions": 129038,
+    "sourceAndModelChecks": 1132,
+    "oldSelectionAssertions": 417538,
+    "oldSelectionSourceChecks": 3830,
+    "oldFreshTableAssertions": 67867,
+    "oldFreshTableSourceChecks": 1396,
+    "oldProducerWordsAssertions": 193209,
+    "oldProducerWordsSourceChecks": 1681,
+    "defaultReferenceOutputsIdentical": 4,
+    "regeneratedEvidenceFilesIdentical": 2,
+    "ReleaseBuildsWithZeroWarningsAndErrors": 5,
+    "cleanFullServer": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "resultHashes": {
+    "results.json": "98108380a0309fae4b13a1d753d0ea773c5f7565f1acb1f19e520f8077339f6e",
+    "array-vectors.json": "d84e86a7b5d02533e4cea193105d783ce6cf78a685feb1222fd522c366ee9654",
+    "failure-vectors.json": "08cfac58eaeebb3424a626e0eaead8d5c006ff96cd9928468dc12c8353dd491e",
+    "original-evidence.json": "2d9cc799cc261ada07ba1c8565db834daf3541b6c9c1f09dba4b38df10d5ff5e"
+  },
+  "productionBuildLogSha256": "78a535bce041edbb92733f62014808418099d603729f2336bf03c2efc4edc0c7",
+  "boundaries": [
+    "Same held selection words and borrowed table owner; actual owned array growth and new table.",
+    "NEW exclusive borrowed lifetime and bounded allocation profile; source errors not fabricated from managed failures.",
+    "Completed tables survive array disposal; incomplete cancellation retains array/count/current prefix.",
+    "Borrowed owner premature disposal is a tested unsupported lifetime violation; cancellation fails and does not claim release.",
+    "No receiver constructor, VM, registry readiness, Lua/native GS execution or worlddb."
+  ]
+}

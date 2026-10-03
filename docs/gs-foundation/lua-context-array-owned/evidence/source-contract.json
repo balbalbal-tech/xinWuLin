@@ -1,0 +1,93 @@
+{
+  "entry": "0xf86a67",
+  "endExclusive": "0xf86ccd",
+  "symbolName": "unproved; address-qualified",
+  "receiverFields": {
+    "count": "int32 +d4",
+    "current": "int32 +d8",
+    "capacity": "int32 +dc",
+    "array": "pointer +e0",
+    "sharedTableRoot": "pointer +50",
+    "sharedCounter": "uint64 +b0"
+  },
+  "entryStride": 24,
+  "initializationStores": [
+    {
+      "address": "0xf8e437",
+      "offset": 20,
+      "size": 4,
+      "value": 0
+    },
+    {
+      "address": "0xf8e460",
+      "offset": 16,
+      "size": 4,
+      "value": 0
+    },
+    {
+      "address": "0xf8e489",
+      "offset": 8,
+      "size": 8,
+      "value": 0
+    },
+    {
+      "address": "0xf8e4b3",
+      "offset": 0,
+      "size": 8,
+      "value": 0
+    }
+  ],
+  "initializationAfterLoop": [
+    "f8e4e8 fresh table(16)",
+    "f8e4ed entry0 table pointer",
+    "f8e4f4 count1",
+    "f8e502 current0"
+  ],
+  "initializerExecutedByThisModule": false,
+  "normalOrder": [
+    "count==capacity only: signed DWORD capacity+trunc(capacity/2)+1",
+    "allocate through f8b008",
+    "copy count entries as three QWORDs",
+    "free old through f8b008(old,0)",
+    "publish e0 then dc",
+    "optional old-current output",
+    "reread count; current=count; count++",
+    "capture slot +0 destination",
+    "same TableOwner fresh table(16)",
+    "publish actual returned table to captured slot",
+    "zero +14 DWORD",
+    "zero +10 DWORD",
+    "zero +8 QWORD",
+    "optional new-index output",
+    "modeled literal return0"
+  ],
+  "outputDomain": "NEW independent external locations only; old/new may be the same external location; old scalar leaves retain receiver alias support",
+  "growthTailKnownness": "unknown for all 24 bytes and table reference until written; actual CLR default bytes never become evidence",
+  "arrayCounterCharge": 0,
+  "normalTableCounterDelta": 1320,
+  "allocationAdaptation": "NEW actual private CLR arrays with typed table references and evidence arrays; no native allocation or address encoding",
+  "failureStates": {
+    "preflight": "NEW rejection before producer stores",
+    "oldCurrentUnknownAfterGrowth": "grown array retained, old buffer released, count/current unchanged, no table allocated",
+    "tableAdmission": "array and count/current stores retained, no source return fabricated",
+    "nodeUnavailable": "array/count/current and actual fresh header/root/+b0+40 retained; no slot publication",
+    "cancel": "only corresponding pending fresh-table resources rollback through same owner; array/count/current retained; wrapper terminal",
+    "dependencyDrift": "NEW reject before advancing; cancellation may fail if caller disposed shared owner, retaining own state truthfully"
+  },
+  "ownership": {
+    "array": "owned",
+    "selection": "same borrowed fragment",
+    "tableOwner": "same borrowed owner; own Dispose leaves completed tables alive",
+    "sourcePointerBytes": "never manufactured"
+  },
+  "unclosed": [
+    "native allocator failure and f89a75/error-transfer path",
+    "full receiver initialization",
+    "GC",
+    "tag table producer",
+    "KLua/library initialization and script registry"
+  ],
+  "sharedProductionEdits": [],
+  "nativeOrLuaExecuted": false,
+  "vmOrRegistryReady": false
+}

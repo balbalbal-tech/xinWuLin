@@ -363,6 +363,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The explicitly NEW managed member](player-child-52d8/README.md) owns 320 real bytes and initializes forty ordered record pairs before the final source root-null write. Independent Release validation passes 122,012 assertions, all 87 failure checkpoints, fifteen static rejection cases, four prior-byte patterns and eight compiled behavioral mutants. A fresh seventeen-file snapshot repeats the checks; the clean full server builds without warnings/errors. Actual clear/drop lifetime and field provenance are tested. Native malloc-null continuation is separately evidenced rather than conflated with managed failure; allocator/EH equivalence and whole Player remain unproved. [Integration evidence](player-child-52d8-integration.json) records the exact scope.
 
+## Stage 77: actual owned context-array producer composition
+
+[The bounded normal producer](lua-context-array-owned/README.md) grows real array storage and creates actual tables through the same borrowed selection/table state, preserving source write order and partial failure effects. Independent Release validation passes eighteen scenarios / 129,038 assertions plus 1,132 byte/model checks. Three unchanged older suites pass; four default-reference outputs and two regenerated evidence files match exactly, all 58 dependencies remain unchanged, and the clean full server builds without warnings/errors. Cancellation releases only its pending table while retaining the array/count/current prefix. Exclusive lifetime, allocation budgets and error handling remain explicit NEW boundaries; no VM or script-registry readiness is claimed. [Integration evidence](lua-context-array-owned-integration.json) records the results.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

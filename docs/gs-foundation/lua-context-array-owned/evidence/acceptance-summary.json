@@ -1,0 +1,77 @@
+{
+  "status": "FROZEN_AFTER_INDEPENDENT_MODULE_REGRESSIONS",
+  "newSuite": {
+    "scenarios": 18,
+    "checks": 129038,
+    "portableVectors": 120,
+    "fullVmReady": false,
+    "nativeExecution": false
+  },
+  "sourceAndModel": {
+    "status": "OWNED_CONTEXT_ARRAY_PASS",
+    "checks": 1132,
+    "ranges": 6,
+    "originalBytes": 1406,
+    "directCalls": 9,
+    "exactInstructions": 48,
+    "dependencies": 58,
+    "normalVectors": 120,
+    "failureVectors": 2,
+    "sharedSourceChanges": 0,
+    "fullVmReady": false,
+    "nativeOrLuaExecuted": false
+  },
+  "priorSuites": [
+    {
+      "name": "LuaContextSelection",
+      "scenarios": 14,
+      "checks": 417538,
+      "originalChecks": 3830
+    },
+    {
+      "name": "LuaFreshTable",
+      "scenarios": 14,
+      "checks": 67867,
+      "originalChecks": 1396
+    },
+    {
+      "name": "ProducerWords",
+      "scenarios": 14,
+      "checks": 193209,
+      "originalChecks": 1681
+    }
+  ],
+  "releaseBuilds": 5,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "defaultProjectIdenticalOutputs": 4,
+  "regeneratedEvidenceIdenticalFiles": 2,
+  "pinnedDependenciesUnchanged": 58,
+  "sharedSourceChanges": 0,
+  "productionSourceSha256": "2829a984343cc2deab7e79a9fa69d8d734fb51f8eab5f4edcec578593f799bca",
+  "runtimeResults": [
+    {
+      "path": "results.json",
+      "sha256": "98108380a0309fae4b13a1d753d0ea773c5f7565f1acb1f19e520f8077339f6e"
+    },
+    {
+      "path": "array-vectors.json",
+      "sha256": "d84e86a7b5d02533e4cea193105d783ce6cf78a685feb1222fd522c366ee9654"
+    },
+    {
+      "path": "failure-vectors.json",
+      "sha256": "08cfac58eaeebb3424a626e0eaead8d5c006ff96cd9928468dc12c8353dd491e"
+    },
+    {
+      "path": "original-evidence.json",
+      "sha256": "2d9cc799cc261ada07ba1c8565db834daf3541b6c9c1f09dba4b38df10d5ff5e"
+    },
+    {
+      "path": "build.txt",
+      "sha256": "1c7daa49a6b5a7204f006c57368515e27d7130384cf030325d70586d390abc83"
+    }
+  ],
+  "executedOriginalCode": false,
+  "vmOrRegistryReady": false,
+  "scopeNote": "Normal owned context-array producer with explicit prior observations and NEW bounded exclusive lifetime; no VM initialization or native allocator/error path"
+}

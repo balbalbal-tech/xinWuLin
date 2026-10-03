@@ -1,0 +1,15 @@
+<Project>
+ <PropertyGroup>
+  <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/lua-context-array-owned/obj/module/</BaseIntermediateOutputPath>
+  <BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/lua-context-array-owned/bin/module/</BaseOutputPath>
+ </PropertyGroup>
+ <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+ <PropertyGroup>
+  <TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+  <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  <GsContextSelectionProjectPath Condition="'$(GsContextSelectionProjectPath)'==''">../LuaContextSelection/GsFoundation.LuaContextSelection.csproj</GsContextSelectionProjectPath>
+  <GsFreshTableProjectPath Condition="'$(GsFreshTableProjectPath)'==''">../LuaFreshTable/GsFoundation.LuaFreshTable.csproj</GsFreshTableProjectPath>
+ </PropertyGroup>
+ <ItemGroup><ProjectReference Include="$(GsContextSelectionProjectPath)" /><ProjectReference Include="$(GsFreshTableProjectPath)" /></ItemGroup>
+ <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>
