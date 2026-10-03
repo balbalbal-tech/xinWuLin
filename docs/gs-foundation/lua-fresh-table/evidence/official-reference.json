@@ -1,0 +1,29 @@
+{
+  "checkedDateUtc": "2026-10-03",
+  "readOnly": true,
+  "downloadedOrExecutedRuntime": false,
+  "referenceVersionCaveat": "Official /source/4.0/ pages identify4.0.1; ELF embeds4.0. Source correspondence below is not exported naming or full fork/ABI equivalence.",
+  "sources": [
+    {
+      "url": "https://www.lua.org/source/4.0/ltable.c.html",
+      "finding": "luaH_new and setnodevector have the same normal header publication, mark, accounting, type-only node initialization and firstfree sequence as these bounded ELF functions."
+    },
+    {
+      "url": "https://www.lua.org/source/4.0/lobject.h.html",
+      "finding": "Hash/Node/TObject field ordering corresponds to the observed 64-bit header/node widths. Mark self denotes an unmarked table; payload unions and padding are not initialized by type-only stores."
+    },
+    {
+      "url": "https://www.lua.org/source/4.0/lmem.c.html",
+      "finding": "Normal realloc and nil-state failure concepts correspond. ELF unprotected error transfer has an additional logging/return path; upstream assumptions do not replace ELF control flow."
+    },
+    {
+      "url": "https://www.lua.org/source/4.0/lobject.c.html",
+      "finding": "Power helper uses strict p>n with minimum4. ELF determines actual unsigned64 loop width and signed32 input extension."
+    },
+    {
+      "url": "https://www.lua.org/source/4.0/lstate.h.html",
+      "finding": "roottable and nblocks concepts support semantic aliases for the directly proved +50/+b0 state fields; complete state ABI remains outside this module."
+    }
+  ],
+  "offlineByteProofOfUpstreamSource": false
+}

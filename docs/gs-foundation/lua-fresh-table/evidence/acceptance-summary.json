@@ -1,0 +1,106 @@
+{
+  "status": "FROZEN_BOUNDED_NORMAL_FRESH_TABLE_PASS",
+  "csharp": {
+    "scenarios": 14,
+    "checks": 67867,
+    "normalVectors": 110,
+    "originalNativeOrLuaExecuted": false,
+    "vmOrRegistryCreated": false,
+    "realClrOomForced": false
+  },
+  "original": {
+    "status": "STATIC_AND_NORMAL_STATE_PASS",
+    "checks": 1396,
+    "originalRanges": 10,
+    "originalBytes": 1893,
+    "directCallTargets": 24,
+    "exactInstructions": 50,
+    "normalVectors": 110,
+    "dependencyHashes": 8,
+    "errorPathsExecuted": false,
+    "nativeOrLuaExecuted": false,
+    "originalVmOrRegistryCreated": false
+  },
+  "releaseBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "integratedLikeDefaultProjectReference": {
+    "warnings": 0,
+    "errors": 0,
+    "identicalDeterministicOutputs": [
+      {
+        "runtimeRelativePath": "results.json",
+        "size": 166,
+        "sha256": "bf7c2d4733612eb4b3eb43e583f11ac7337754752f4200dd9807103aff4f6749"
+      },
+      {
+        "runtimeRelativePath": "table-vectors.json",
+        "size": 2455882,
+        "sha256": "8aca5792b3e922f9ab891bc25f6317edf0fb74a82b5c8d8d5754ef367d2a6681"
+      },
+      {
+        "runtimeRelativePath": "original-evidence.json",
+        "size": 320,
+        "sha256": "e846f05adaf3351f0610e170e6c70a38fe1278d0abf53e26b5f772f2a81b1463"
+      }
+    ]
+  },
+  "originalEvidenceRegeneration": {
+    "identicalFiles": [
+      "elf-witness.json",
+      "selected-instructions.asm"
+    ]
+  },
+  "newFilesOnly": true,
+  "sharedProductionFilesModified": false,
+  "newManagedAllocationAdapter": true,
+  "originalNativeReturnObserved": false,
+  "normalDefaultSourceOperand": {
+    "requestedSize": 16,
+    "roundedNodes": 32,
+    "logicalHeaderBytes": 40,
+    "logicalNodeBytes": 1280,
+    "logicalTotalBytes": 1320,
+    "ownedDataAndEvidenceArrayBytes": 2640
+  },
+  "knownness": {
+    "headerFirstFreeBeforeNodeSetup": "explicit IsKnown=false",
+    "nodeKnownBytes": 16,
+    "nodeUnknownBytes": 24,
+    "nonNullPointers": "actual managed reference identity, never fabricated native address bytes"
+  },
+  "failureCoverage": {
+    "realPostHeaderBudgetFault": true,
+    "oldTwoTableChainAndNodesPreservedOnCancel": true,
+    "terminalFailureRetryRejected": true,
+    "foreignRepeatedStaleCancelRejected": true,
+    "ownedHeaderAndNodeStorageInvalidated": true,
+    "actualClrOutOfMemoryForced": false,
+    "originalErrorOrLongjmpExecuted": false
+  },
+  "newBudgets": {
+    "defaultMaxNodes": 65536,
+    "defaultMaxHeldTables": 256,
+    "defaultOwnedBackingBytes": 8388608,
+    "hardMaxNodes": 1048576,
+    "hardMaxHeldTables": 4096,
+    "hardOwnedBackingBytes": 67108864,
+    "clrOrProcessHeapBudgetClaimed": false
+  },
+  "unclosedOriginalCallees": [
+    "f8997e error message path",
+    "f89a75 error transfer including recovery block/longjmp and unprotected logging return",
+    "native allocator internals/failure",
+    "broader GC traversal/marking and table free"
+  ],
+  "nativeOrLuaExecuted": false,
+  "notImplemented": [
+    "full Lua runtime initialization",
+    "existing-table resize/rehash/insertion",
+    "original GC/destruction/exception cleanup",
+    "registry or KLua object production",
+    "scripts or NPC creation",
+    "world scheduling"
+  ]
+}

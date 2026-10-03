@@ -323,6 +323,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The bounded Player member](player-child-3a8/README.md) owns a real tree, 25 small objects, 950 partially known records and the final null-resource child. Its normal constructor and fresh cleanup preserve the full source ordering; the first sixteen bytes of every partial record remain unknown. Independent serial Release validation passes 94,760 assertions, sixteen static negative cases, two prior-byte patterns and the unchanged 395,186-assertion Character regression. All 978 NEW failure checkpoints and a fresh 25-file snapshot pass. No shared file changed; the later 76193c owner/resource initializer and whole Player remain separate. [Integration evidence](player-child-3a8-integration.json) records the exact boundaries.
 
+## Stage 67: actual owned Lua fresh-table state
+
+[The bounded f8f6e8 table component](lua-fresh-table/README.md) owns headers, node arrays and the real linked identities while preserving source header publication before node allocation. Independent serial Release validation passes fourteen scenarios / 67,867 checks plus 1,396 original-byte/state checks over 110 vectors. Three deterministic results match and the earlier context-selection suite still passes. Node payloads and the initial first-free field retain explicit unknownness; actual budget failure keeps the published prefix until explicit NEW cancellation preserves the older tables. Normal managed completion remains separate from any native return, VM, GC or registry claim.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

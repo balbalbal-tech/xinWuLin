@@ -1,0 +1,29 @@
+{
+  "baseCommit": "8e0cb641ee77f47477a919001846c62968de8f9e",
+  "timestampUtc": "2026-10-03T18:31:44.789960+00:00",
+  "serialReleaseWarnings": 0,
+  "serialReleaseErrors": 0,
+  "scenarios": 14,
+  "managedChecks": 67867,
+  "sourceModelChecks": 1396,
+  "normalVectors": 110,
+  "originalRanges": 10,
+  "originalBytes": 1893,
+  "callTargets": 24,
+  "unchangedDependencies": 8,
+  "identicalDeterministicOutputs": 3,
+  "regeneratedEvidenceFiles": 2,
+  "unchangedContextSelectionRegression": {
+    "scenarios": 14,
+    "checks": 417538,
+    "sourceModelChecks": 3830
+  },
+  "sourceFirstFreeInitiallyUnknown": true,
+  "actualMaximumDefaultNodesTested": 65536,
+  "budgetFaultRetainsPublishedHeader": true,
+  "newCancelPreservesTwoOldTablesAndStorage": true,
+  "originalReturnAddressObserved": false,
+  "nativeErrorOrGcExecuted": false,
+  "vmOrRegistryCreated": false,
+  "worlddbRead": false
+}
