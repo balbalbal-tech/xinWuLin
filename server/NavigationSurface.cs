@@ -15,6 +15,9 @@ internal sealed class NavigationSurface
         bool native=File.Exists(sidecar);string selected=native?sidecar:path;
         if(new FileInfo(selected).Length>64*1024*1024)throw new InvalidDataException("navigation_payload_too_large");
         using var doc=JsonDocument.Parse(NavigationMesh.ReadPayload(selected));var nav=doc.RootElement.GetProperty("navigation");
+        // Published source maps must never silently become road-collider maps.
+        // Explicit/synthetic triangle fixtures have no sourceCommit provenance.
+        if(!native&&doc.RootElement.TryGetProperty("sourceCommit",out _))throw new InvalidDataException("native_navigation_sidecar_missing");
         var mesh=NavigationMesh.FromJson(nav);Vec3? spawn=null;
         if(native)
         {
