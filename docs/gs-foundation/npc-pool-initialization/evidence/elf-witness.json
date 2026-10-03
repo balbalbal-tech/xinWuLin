@@ -1,0 +1,291 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "start": 4959826,
+      "endExclusive": 4959914,
+      "meaning": "NPC pool cold ctor",
+      "sha256": "81bc5c555daac36a071e7d0181eebcfd62e3159f8b464de916c49e7a21e6caca"
+    },
+    {
+      "start": 4959914,
+      "endExclusive": 4960079,
+      "meaning": "NPC pool initializer",
+      "sha256": "a9a0e990a581fe8c335802c1ca5b8532267fce9c4b1a967ae223f71acc35b5c2"
+    },
+    {
+      "start": 4966068,
+      "endExclusive": 4966344,
+      "meaning": "pool cleanup incl cold branches",
+      "sha256": "110fd8fa347bc509877c3110037c156147b7c2f9b6814d982ce3fdc005a5254a"
+    },
+    {
+      "start": 4966344,
+      "endExclusive": 4966740,
+      "meaning": "actual root block construction",
+      "sha256": "66bb6998edba93622a7598c6e7b72f6521ddb6db279e6039b2292ef8f1af8e31"
+    },
+    {
+      "start": 4966740,
+      "endExclusive": 4966966,
+      "meaning": "helper shells and backing initialization",
+      "sha256": "68ff80ba24b1a097073051abe1a987000ceca2a25a38582e7b62a6ea450f15ad"
+    },
+    {
+      "start": 4966966,
+      "endExclusive": 4967072,
+      "meaning": "registry malloc and memset",
+      "sha256": "f57c69ab5b78a8521708a9738f26aead94c62e389b94a9df6387288a24b51af0"
+    },
+    {
+      "start": 4859820,
+      "endExclusive": 4859863,
+      "meaning": "dense helper cold ctor",
+      "sha256": "087d04e10597c3abe514b125d64521f3310c444b7dd7596c189f12c2168ed6b2"
+    },
+    {
+      "start": 4859864,
+      "endExclusive": 4859890,
+      "meaning": "dense helper destructor bridge",
+      "sha256": "c74d53ddad1d8521d54c55df3ae398e60d8afbca5d36d89ebcdd4b331a5cbd28"
+    },
+    {
+      "start": 16125816,
+      "endExclusive": 16125890,
+      "meaning": "helper backing cleanup",
+      "sha256": "8eb754b964e95a4d32651c55c584e412026d719271fc1a152756cb7d010c89db"
+    },
+    {
+      "start": 16125890,
+      "endExclusive": 16126093,
+      "meaning": "helper backing initializer",
+      "sha256": "1d78d0fec7e53198f8f723d4eb754f254019486a5415ec77a49305c3eb5b2ced"
+    },
+    {
+      "start": 5070720,
+      "endExclusive": 5071049,
+      "meaning": "NPC local reserve",
+      "sha256": "f492e94c0d16c51bfd9f3a06fddc3c74906b0acd7d5a096ef70b11eb9f6f44d1"
+    },
+    {
+      "start": 5066752,
+      "endExclusive": 5066985,
+      "meaning": "NPC local release",
+      "sha256": "04a4d3ba10313f0fd7f039e0a81d9bdb8f3206dff6ace9818c6ee2571a944743"
+    },
+    {
+      "start": 4971868,
+      "endExclusive": 4972223,
+      "meaning": "block cleanup unsupported nonnull actor branch",
+      "sha256": "84dd712df8fe5aa8e9cce2e8edb938b45bbda1ac19a348050a7e1ccff971c03b"
+    },
+    {
+      "start": 4917321,
+      "endExclusive": 4917452,
+      "meaning": "bounded original caller allocation cold ctor global publish init",
+      "sha256": "ed2ba2f1a96f148c8b967500b0e7ffeaa5d7f43c28006504c2df288b42317ff3"
+    }
+  ],
+  "instructions": [
+    {
+      "address": 4917321,
+      "bytes": "bf28000000",
+      "meaning": "native pool allocation request40"
+    },
+    {
+      "address": 4959838,
+      "bytes": "48c70000000000",
+      "meaning": "registry null"
+    },
+    {
+      "address": 4959849,
+      "bytes": "c7400800000000",
+      "meaning": "total zero"
+    },
+    {
+      "address": 4959860,
+      "bytes": "c7400c00000000",
+      "meaning": "stride zero"
+    },
+    {
+      "address": 4959871,
+      "bytes": "c7401000000000",
+      "meaning": "block count zero"
+    },
+    {
+      "address": 4959882,
+      "bytes": "c7401400000000",
+      "meaning": "word14 zero"
+    },
+    {
+      "address": 4959893,
+      "bytes": "48c7401800000000",
+      "meaning": "helper array null"
+    },
+    {
+      "address": 4959905,
+      "bytes": "c7402000000000",
+      "meaning": "word20 zero"
+    },
+    {
+      "address": 4966085,
+      "bytes": "488b40184885c07467",
+      "meaning": "cold helper null skips destructor arm"
+    },
+    {
+      "address": 4966201,
+      "bytes": "488b004885c07449",
+      "meaning": "cold registry null skips block cleanup arm"
+    },
+    {
+      "address": 4966319,
+      "bytes": "c7401400000000",
+      "meaning": "cleanup explicitword14 zero"
+    },
+    {
+      "address": 4959951,
+      "bytes": "895008",
+      "meaning": "store total"
+    },
+    {
+      "address": 4959961,
+      "bytes": "89500c",
+      "meaning": "store stride"
+    },
+    {
+      "address": 4959981,
+      "bytes": "895010",
+      "meaning": "store signed quotient"
+    },
+    {
+      "address": 4966767,
+      "bytes": "488d041b4883c00148c1e003",
+      "meaning": "helper array16B per block plus8 cookie"
+    },
+    {
+      "address": 4966853,
+      "bytes": "48895018",
+      "meaning": "helper shell array publishes before backings"
+    },
+    {
+      "address": 4966912,
+      "bytes": "e8bd45aa008345dc01",
+      "meaning": "helper backing return ignored"
+    },
+    {
+      "address": 4966942,
+      "bytes": "488b40184885c00f95c0",
+      "meaning": "helper result only checks shell pointer"
+    },
+    {
+      "address": 4967006,
+      "bytes": "488910",
+      "meaning": "registry publish before memset"
+    },
+    {
+      "address": 16125955,
+      "bytes": "4889c7e8f53a3f00",
+      "meaning": "helper backing request8*stride malloc"
+    },
+    {
+      "address": 16125980,
+      "bytes": "4885c0745d",
+      "meaning": "null backing returns false"
+    },
+    {
+      "address": 5070858,
+      "bytes": "895014",
+      "meaning": "existing empty reserve word14 decrement store"
+    },
+    {
+      "address": 5066968,
+      "bytes": "895014",
+      "meaning": "release empty word14 increment store"
+    },
+    {
+      "address": 4966710,
+      "bytes": "895014",
+      "meaning": "block creation word14 increment store"
+    },
+    {
+      "address": 4917382,
+      "bytes": "488990e8a91200",
+      "meaning": "native caller global pool publishes before init"
+    },
+    {
+      "address": 4917396,
+      "bytes": "8b4808ba6766666689c8f7eac1fa0289c8c1f81f29c2",
+      "meaning": "configured NPC max signed division10"
+    }
+  ],
+  "calls": [
+    {
+      "address": 4917326,
+      "target": 20271104
+    },
+    {
+      "address": 4917340,
+      "target": 4959826
+    },
+    {
+      "address": 4917447,
+      "target": 4959914
+    },
+    {
+      "address": 4959939,
+      "target": 4966068
+    },
+    {
+      "address": 4959991,
+      "target": 4966966
+    },
+    {
+      "address": 4960007,
+      "target": 4966740
+    },
+    {
+      "address": 4960028,
+      "target": 4966344
+    },
+    {
+      "address": 4960067,
+      "target": 4966068
+    },
+    {
+      "address": 4966818,
+      "target": 4859820
+    },
+    {
+      "address": 4966912,
+      "target": 16125890
+    },
+    {
+      "address": 4859883,
+      "target": 16125816
+    },
+    {
+      "address": 4966158,
+      "target": 4859864
+    },
+    {
+      "address": 4966230,
+      "target": 4971868
+    },
+    {
+      "address": 4966484,
+      "target": 5935004
+    },
+    {
+      "address": 5070971,
+      "target": 4966344
+    },
+    {
+      "address": 5070890,
+      "target": 16126854
+    },
+    {
+      "address": 5071027,
+      "target": 16126854
+    }
+  ]
+}

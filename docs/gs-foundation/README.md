@@ -351,6 +351,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The two finite producer blocks](lua-context-array/README.md) preserve optional old-output writes, the subsequent actual count reread, current/count updates and final optional output, including whole-word aliases and unknown-state partial effects. Independent Release validation passes fourteen scenarios / 193,209 checks plus 1,681 source/model checks; both older context/table suites and eight strict compatibility cases pass. The original selection body and existing enum values remain unchanged. The old verifier accepts only the exact reversible reviewed addition while rejecting altered or missing evidence; historical manifests remain intact. Actual context-array construction, the VM and registry are still separate. The clean full server also builds without warnings/errors.
 
+## Stage 74: cold NPC pool and authoritative source bookkeeping
+
+[The cold-pool component](npc-pool-initialization/README.md) now starts from the proved explicit constructor writes, owns the same real registry/dense maps and first NPC block, and maintains one current +14 word through lazy creation, reserve and release. The unusual source rule is retained: first reservation after lazy creation does not perform the existing-empty-block decrement. Independent Debug/Release each pass ten scenarios / 43,497 assertions, 74 source checks, five unchanged regression entrypoints and an identical default-reference result. The clean full server builds without warnings/errors. Native ignored helper failures, allocator/metadata ordering differences, delayed managed exposure and NEW rollback remain explicit; this is not whole-server readiness or warm native cleanup.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

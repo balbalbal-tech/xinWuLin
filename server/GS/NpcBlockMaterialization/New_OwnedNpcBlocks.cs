@@ -43,7 +43,7 @@ public sealed record New_NpcOwnerDisposal(int ReleasedActualRoots,int UnlinkedRo
 /// serialize all borrowed reads and independent source field operations with pool disposal; the pool's
 /// internal lock does not guarantee borrowed-object thread safety across calls. This slice does not
 /// automatically perform those source operations or start actor lifecycle.</summary>
-public sealed class New_OwnedNpcBlockPool : IDisposable
+public sealed partial class New_OwnedNpcBlockPool : IDisposable
 {
     public const int SourceElementStride=0x1a30;
     public const int HardMaximumRoots=32;

@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup><BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/npc-pool-initialization/obj/module/</BaseIntermediateOutputPath><BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/npc-pool-initialization/bin/module/</BaseOutputPath><GsFoundationDependenciesRoot Condition="'$(GsFoundationDependenciesRoot)' == ''">$(MSBuildThisFileDirectory)..</GsFoundationDependenciesRoot></PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../NpcBlockMaterialization/GsFoundation.NpcBlockMaterialization.csproj" /></ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

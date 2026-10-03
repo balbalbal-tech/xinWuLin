@@ -1,0 +1,46 @@
+{
+  "scenarios": 10,
+  "assertions": 43497,
+  "results": [
+    {
+      "name": "cold constructor closure and actual first block",
+      "assertions": 29
+    },
+    {
+      "name": "configured raw maximum uses signed division without hidden default",
+      "assertions": 12
+    },
+    {
+      "name": "existing empty decrement and lazy creation no decrement remain distinct",
+      "assertions": 19
+    },
+    {
+      "name": "later constructed block preference and duplicate materialization",
+      "assertions": 11
+    },
+    {
+      "name": "all new budgets reject before cold root construction and preserve lazy state",
+      "assertions": 27
+    },
+    {
+      "name": "initialization NEW failure cleanup and native helper failure distinction",
+      "assertions": 28
+    },
+    {
+      "name": "lazy actual child failures preserve published roots and retry",
+      "assertions": 59
+    },
+    {
+      "name": "single authority matches independent dense model across 10000 operations",
+      "assertions": 43252
+    },
+    {
+      "name": "borrowed real root permits separate source operation while lifetime remains owned",
+      "assertions": 22
+    },
+    {
+      "name": "no caller import mutation callback or public bridge",
+      "assertions": 38
+    }
+  ]
+}

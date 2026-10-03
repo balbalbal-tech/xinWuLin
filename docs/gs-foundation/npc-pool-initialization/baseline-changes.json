@@ -1,0 +1,69 @@
+{
+  "baselineCommit": "56a278ec60153bc6a62106082d301bf93f4ee311",
+  "existingFileChanges": [
+    {
+      "path": "server/GS/NpcBlockMaterialization/New_OwnedNpcBlocks.cs",
+      "beforeSha256": "ef3847ad3951d5e373e2e53ffccfd4b8fbf701fba72d9096d52e717967c9c6da",
+      "afterSha256": "a22c447bec2edf41d973e20da7e692eccc589b48ae0d38d18b937c745d780113",
+      "change": "one partial modifier; public signatures and behavior unchanged"
+    }
+  ],
+  "unchangedExistingAssertionFiles": [
+    {
+      "path": "tests/GsFoundation.ActorPool/GsFoundation.ActorPool.Tests.csproj",
+      "sha256": "ea4e6f862a1b0a070461977ec7e729b370144eefe504b8ef44e8cb43dfdcd539"
+    },
+    {
+      "path": "tests/GsFoundation.ActorPool/Program.cs",
+      "sha256": "8855d46f1b751f1d3148245646d882f382f70fea3edb956dd8b130e96558c5ea"
+    },
+    {
+      "path": "docs/gs-foundation/actor-pool/evidence/actor-pool-contract.json",
+      "sha256": "9199db8a656d1fadbda129e8d7f1b7072a999dbaf377e4fba1c9d3e3df800e5b"
+    },
+    {
+      "path": "tests/GsFoundation.ActorSubobjects/GsFoundation.ActorSubobjects.Tests.csproj",
+      "sha256": "73c756ee134fc7c866d354cda97207847687cd2bed3994c0d6b50240ac10f1d3"
+    },
+    {
+      "path": "tests/GsFoundation.ActorSubobjects/Program.cs",
+      "sha256": "df079bf9d7340f676ec4394016ab97d678efba69feef216851cd376de83616de"
+    },
+    {
+      "path": "docs/gs-foundation/actor-subobjects/evidence/actor-subobjects-contract.json",
+      "sha256": "5ba45b8624a4f8db549f0be848dd82d199bf4c2f41be9e421bc5a81c4d855a82"
+    },
+    {
+      "path": "tests/GsFoundation.NpcFreshConstruction/GsFoundation.NpcFreshConstruction.Tests.csproj",
+      "sha256": "f760cc1d183f3298bc6173a0428af6bb67ddabfb12faffe8ef6c55a9b4ce07c2"
+    },
+    {
+      "path": "tests/GsFoundation.NpcFreshConstruction/Program.cs",
+      "sha256": "63520752b5c158cd60d16288b60a38be29a44c226265d2fe472a975290c4250c"
+    },
+    {
+      "path": "docs/gs-foundation/npc-fresh-construction/evidence/root-contract.json",
+      "sha256": "37598493c0b33646bedb653e66d6d2df0964caf200646dee7e8398b8429db724"
+    },
+    {
+      "path": "tests/GsFoundation.NpcBlockMaterialization/GsFoundation.NpcBlockMaterialization.Tests.csproj",
+      "sha256": "f7852964ec50f04cb2e74247afedc0048123ab368ef8ca1fab48f4a5a4efafb7"
+    },
+    {
+      "path": "tests/GsFoundation.NpcBlockMaterialization/Program.cs",
+      "sha256": "2581a1457fe8674d5747288f6f816a87a84d9a0bb869446a5040ff6416f689e9"
+    },
+    {
+      "path": "tests/GsFoundation.NpcEntityPrefixIntegration/GsFoundation.NpcEntityPrefixIntegration.Tests.csproj",
+      "sha256": "0c8dadb529bdec1f414de47ee0623feb5124ef195689ae0355b8881f4902bfda"
+    },
+    {
+      "path": "tests/GsFoundation.NpcEntityPrefixIntegration/Program.cs",
+      "sha256": "9094f7ef26df61b096d090d4f96bcec0ada8228f8d1490fea71df6d0cac570eb"
+    }
+  ],
+  "unmodifiedActorPoolSource": {
+    "path": "server/GS/ActorPool/Recovered_SegmentedActorIndexPool.cs",
+    "sha256": "af3752a773d5b0cc99567f41fc9e326519ba6d1d6374b3d3c0d1838a2b761d5d"
+  }
+}

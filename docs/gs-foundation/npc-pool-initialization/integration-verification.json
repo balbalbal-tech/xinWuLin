@@ -1,0 +1,36 @@
+{
+  "baseCommit": "82b7a95fb0a8d69fe33ef53a1c40c57ed6b8659d",
+  "timestampUtc": "2026-10-03T19:49:20.837383+00:00",
+  "debugAndReleaseScenariosEach": 10,
+  "debugAndReleaseAssertionsEach": 43497,
+  "staticSourceChecks": 74,
+  "defaultProjectOutputIdentical": true,
+  "unchangedRegressionChecksBothConfigurations": {
+    "actor-pool": 883918,
+    "actor-subobjects": 180842,
+    "npc-fresh": 681628,
+    "npc-block": 371,
+    "npc-prefix": 25
+  },
+  "unchangedRegressionInputFiles": 13,
+  "dependencyFiles": 45,
+  "sourceColdKnownBytes": 36,
+  "sourceColdUnknownTailBytes": 4,
+  "actualFirstBlockConstructed": true,
+  "singleActualRegistryAndDenseState": true,
+  "singleCurrentWord14Authority": true,
+  "newLazyBranchPreservesOriginalNoDecrement": true,
+  "sourceHelperBackingFailureReturnIgnored": true,
+  "managedMetadataIntermediateOrderClaimedNativeEquivalent": false,
+  "sourceIntermediateGlobalPublicationEmulated": false,
+  "sourceIndexOrIdentityAutomaticallyAssigned": false,
+  "warmReinitializationImplemented": false,
+  "originalGsExecuted": false,
+  "worlddbRead": false,
+  "serverReady": false,
+  "serialFullServerCandidate": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "frozenPayloadAfterRun": "unchanged"
+}
