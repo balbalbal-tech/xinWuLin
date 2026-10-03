@@ -1,0 +1,247 @@
+{
+  "status": "PASS focused UI tests and slice1/2 regressions; real TCP/window integration pending",
+  "probeChecks": 41,
+  "staticChecks": 4503,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "tcpTested": false,
+  "screenshotsTested": false,
+  "files": [
+    {
+      "path": "client/QA/SourceUiSlice3Probe.cs",
+      "sha256": "587387669f7718ebd4c6e950128cd2e9792f1f220943857273d901b8e4dfa751"
+    },
+    {
+      "path": "client/QA/SourceUiSlice3Probe.tscn",
+      "sha256": "493d19da6d3c7893e9d75c83f3e941eae2a63508a73d5aa375066dbd343d88a9"
+    },
+    {
+      "path": "client/QA/run_source_ui_slice1_probe.sh",
+      "sha256": "07cf539cee772e0f4ae416d0e1b77f13b67e323b138e9010f693547e4f37415f"
+    },
+    {
+      "path": "client/UI/GameUi.Progression.cs",
+      "sha256": "e43eb7661984f6bb417516e4dc2f52ce4b3e4520f3598a3d082d6eab932e5514"
+    },
+    {
+      "path": "client/UI/GameUi.SourcePanels.cs",
+      "sha256": "874e439a7207b5bef8e2627253e7671607e9a0921736f838cbf1d15842a5bfce"
+    },
+    {
+      "path": "client/UI/GameUi.SourceQuests.cs",
+      "sha256": "650ce7081a6c8764ce79491da6198d811c5f751f8a5a274e46b7f12f9f8a76c3"
+    },
+    {
+      "path": "client/UI/GameUi.Views.cs",
+      "sha256": "a52246e30af7381c27c1b3efccf866f728a3c00c325a9434dcdbe9d110311ed4"
+    },
+    {
+      "path": "client/UI/SourcePrefabView.Layout.cs",
+      "sha256": "8805e51b42f5eaefef89ab139b15bdc14c08ff00d327bcd606b662911a7fbc19"
+    },
+    {
+      "path": "client/UI/SourcePrefabView.cs",
+      "sha256": "f5fc196fe5058971e4e01553fe84a3c5cff1f9bbdebee0600f334875c95355e6"
+    },
+    {
+      "path": "client/assets/ui/source/LegacyDialogueForm.json",
+      "sha256": "5b2b7e78301639bc203cf478f1450c552f927e57a3f6f4a311df9107248b5e11"
+    },
+    {
+      "path": "client/assets/ui/source/LegacyNpcMainWindow.json",
+      "sha256": "9c1d56efce1af9751a255bec3fe368ba67c8d1a6a44005b445759cf78ee91f83"
+    },
+    {
+      "path": "client/assets/ui/source/LegacyQuestListForm.json",
+      "sha256": "d6e8a67fceec878767239e52c746f8f6aee26057e87be00f14d2fc5db5242fa0"
+    },
+    {
+      "path": "client/assets/ui/source/LegacyRoleBagForm.json",
+      "sha256": "ba11b856835d336ea154c713ab1ec99b2457acc345dc4f0beb4282e2d909f5ce"
+    },
+    {
+      "path": "client/assets/ui/source/LegacyRoleCreatorForm.json",
+      "sha256": "502ea97500b680d99bf92be7132ada16359e739b1364ee9c82b03a4de52246c7"
+    },
+    {
+      "path": "client/assets/ui/source/LegacyRoleSelectorForm.json",
+      "sha256": "b7043889002574142088c9f13db7f13e2c9d40e7aecc2f7cac51774eaebdf7fd"
+    },
+    {
+      "path": "client/assets/ui/source/LegacyTaskForm.json",
+      "sha256": "5f9de0d814ba29b93001746efd3b60a35a0ef635ea13e39576651b90bd09e097"
+    },
+    {
+      "path": "client/assets/ui/source/NPCduihua_bg02_f7a14d2dce.png",
+      "sha256": "f7a14d2dce131c14eac519a012fb919dac7988703128851a46d2a7ca853bb828"
+    },
+    {
+      "path": "client/assets/ui/source/UTM CAFETA_115_04d2424978.ttf",
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+    },
+    {
+      "path": "client/assets/ui/source/UTM CAFETA_63_04d2424978.ttf",
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+    },
+    {
+      "path": "client/assets/ui/source/UTM CAFETA_85_04d2424978.ttf",
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+    },
+    {
+      "path": "client/assets/ui/source/UTM CAFETA_9_04d2424978.ttf",
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+    },
+    {
+      "path": "client/assets/ui/source/beibaogezi_bg001_fbad40f8eb.png",
+      "sha256": "fbad40f8eb2294f2ce9fb2d01bae030f6c183d26e89b76c2339b7315b0e12dbc"
+    },
+    {
+      "path": "client/assets/ui/source/bgcuiyan_5399afd2f2.png",
+      "sha256": "5399afd2f23d32df637038afb286a739a5d8d0b0992b9db36dcc26651716b9bf"
+    },
+    {
+      "path": "client/assets/ui/source/bgcuiyan_xj_4402ecb596.png",
+      "sha256": "4402ecb5968cb84cb49be21a3f01f8fb000c3749e6f8a861efa06bddc06ebae2"
+    },
+    {
+      "path": "client/assets/ui/source/bgemei_89a4d94e94.png",
+      "sha256": "89a4d94e94b65e40009abab9204c95cf18d2a2dcb79d308648f6955b89baf3a1"
+    },
+    {
+      "path": "client/assets/ui/source/bgemei_xj_676f6f244b.png",
+      "sha256": "676f6f244b5341a5cf5aa51326d55f53aeab02ec2dcc22a9d7166a2a71c1e57d"
+    },
+    {
+      "path": "client/assets/ui/source/bggaibang_0101c6207a.png",
+      "sha256": "0101c6207a7bce085e850ba505ac40e8dbb7a7d59dce70e2f01007e25d53769c"
+    },
+    {
+      "path": "client/assets/ui/source/bggaibang_xj_466e9de0fb.png",
+      "sha256": "466e9de0fb4d71d6fe8db54cc23925c2f6dd953c4df667126839793fdf19d71f"
+    },
+    {
+      "path": "client/assets/ui/source/bgkunlun_fc4070f69e.png",
+      "sha256": "fc4070f69e0541cabb9cc842ffc525b052eb725692685e3a1926b4c471b979bf"
+    },
+    {
+      "path": "client/assets/ui/source/bgkunlun_xj_83940f88c7.png",
+      "sha256": "83940f88c73529f7e1b83deb22a0c72e98ece5e2d14f01bd1350b52c10ff2568"
+    },
+    {
+      "path": "client/assets/ui/source/bgmingjiao_e6e9ddc775.png",
+      "sha256": "e6e9ddc775f0c4d83a8961f079174f02d0a87f171070f8398f263010fbfb97a1"
+    },
+    {
+      "path": "client/assets/ui/source/bgmingjiao_xj_6bf9f955b9.png",
+      "sha256": "6bf9f955b9c80aac8758f83146eca8b4cedf8d39c3b34a6ace6dc24f00d6677b"
+    },
+    {
+      "path": "client/assets/ui/source/bgshaolin_3d32fa0808.png",
+      "sha256": "3d32fa0808e32bcc984315ffdec2304443e88bef09b4c9942fd132ff46fda112"
+    },
+    {
+      "path": "client/assets/ui/source/bgshaolin_xj_5f923a73f8.png",
+      "sha256": "5f923a73f8e124e4824287841722a2301a774dde0c932ba2b0a80fc95635006e"
+    },
+    {
+      "path": "client/assets/ui/source/bgtangmen_0ac1f5d72b.png",
+      "sha256": "0ac1f5d72bd4674361869653a5ef30af40f8dbb775cb5a47e0256f0db70d3bc4"
+    },
+    {
+      "path": "client/assets/ui/source/bgtangmen_xj_9201611b63.png",
+      "sha256": "9201611b63784a1b7e89e14c48aa6d8f420c3858d734cd8a75320b8a7bb7bb43"
+    },
+    {
+      "path": "client/assets/ui/source/bgwudang_37ec7c9523.png",
+      "sha256": "37ec7c9523de4bcd9858ca68facf9acdff4a27e4bfc3e95366cd5174fd9ef5eb"
+    },
+    {
+      "path": "client/assets/ui/source/bgwudang_xj_1c34d597ab.png",
+      "sha256": "1c34d597ab5cbd6f55ddd7e16438cf2432d0e854bfbee7b2d633eb3448a03deb"
+    },
+    {
+      "path": "client/assets/ui/source/bgwudu_d46c6b3e1e.png",
+      "sha256": "d46c6b3e1eac0974ecccc44be47985eab2fd6d9985c38553ae676dc1b84f4a1e"
+    },
+    {
+      "path": "client/assets/ui/source/bgwudu_xj_04254e9d60.png",
+      "sha256": "04254e9d60b443ccc45d98b2062fa62fd96f48817df27654bdd08a56c7080be0"
+    },
+    {
+      "path": "client/assets/ui/source/bgyangmen_e1717d670d.png",
+      "sha256": "e1717d670d6f5c0b809fe256ace7eff3d8bcc2bd1e1d8d0736dba384dbe9070e"
+    },
+    {
+      "path": "client/assets/ui/source/bgyangmen_xj_20eac84bd8.png",
+      "sha256": "20eac84bd8a133baf4cb0b79cbd955235933288c38f1a01873f24d3271e0fb4d"
+    },
+    {
+      "path": "client/assets/ui/source/chuangjue_bg01_88b95cac89.png",
+      "sha256": "88b95cac89cefa529d048d1095509b008705188f746c35b71d029da15a867179"
+    },
+    {
+      "path": "client/assets/ui/source/chuangjue_bg02_a81b7a3bf3.png",
+      "sha256": "a81b7a3bf3264e20d29845a766b4069a5f2072c7400202531e1372df7bcda600"
+    },
+    {
+      "path": "client/assets/ui/source/chuangjue_bg03_1e66d9e34e.png",
+      "sha256": "1e66d9e34e29d76d98bad8c4ff91a5d8c80c1b88f8eb7696f2d4f3a2c8994ff5"
+    },
+    {
+      "path": "client/assets/ui/source/form_tbg2_d44e3159f7.png",
+      "sha256": "d44e3159f7edd748e73c9cb7575d8b6f8bc47e6d82655341d5d688734bb042b5"
+    },
+    {
+      "path": "client/assets/ui/source/form_tbg_33bc8db3e7.png",
+      "sha256": "33bc8db3e7bffd0d02ba88c4bc84e936ad5b8676031b42e3817f3669e86ac58d"
+    },
+    {
+      "path": "client/assets/ui/source/manifest.json",
+      "sha256": "c6c746760dc719628467f16caec4659be1863ff840b7f776cc8da937963cb4ab"
+    },
+    {
+      "path": "docs/source-ui/SLICE_3_NPC_QUESTS.md",
+      "sha256": "ef8476763750cc27cac16896f7ce0515ab430b2b78333bf94d1681a872fa3656"
+    },
+    {
+      "path": "docs/source-ui/slice3-determinism.json",
+      "sha256": "1702b2b7f9259f79cfcd7efa4c80a10331be283195e527912a52197c4a9cd965"
+    },
+    {
+      "path": "docs/source-ui/slice3-probe-build.txt",
+      "sha256": "5390e0d0ae97aa98e91ab942934a79837cca01788b0726290733f190ddfa7a13"
+    },
+    {
+      "path": "docs/source-ui/slice3-probe.txt",
+      "sha256": "3932e8a130819cccbaca084829a84d8811170d66c612baf9391b7c604b0bb258"
+    },
+    {
+      "path": "docs/source-ui/slice3-regression-slice1-build.txt",
+      "sha256": "bda83b5e9c448211fba406f22cf9f689da1d0ae42eb061323c6bc1d4ddb33a5a"
+    },
+    {
+      "path": "docs/source-ui/slice3-regression-slice1.txt",
+      "sha256": "613e31d385188538292cccc93f413d4683913a57e12a1a6ef75ee6710f003428"
+    },
+    {
+      "path": "docs/source-ui/slice3-regression-slice2-build.txt",
+      "sha256": "f92f8a8dfb418d344395e443505ed0a2cf0d3664d0af28920e1878a94868a70b"
+    },
+    {
+      "path": "docs/source-ui/slice3-regression-slice2.txt",
+      "sha256": "b151f48d354e20ea02ae71977a7b38018a6d05a2faa0ffb22e9ef867725b44ec"
+    },
+    {
+      "path": "docs/source-ui/slice3-static-audit.json",
+      "sha256": "e2840a05957ae02a4d21af66739d992b0d4e0521a6e6804b4b634924b9f4d3f7"
+    },
+    {
+      "path": "tools/convert_source_ui.py",
+      "sha256": "882bb2e0d71844cacd596d8ca5d346ce8b28d1bdf309be4e84cf6f9075f5f467"
+    }
+  ],
+  "regressionChecks": {
+    "slice1": 32,
+    "slice2": 49
+  }
+}

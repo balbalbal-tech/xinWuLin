@@ -15,12 +15,13 @@ public partial class SourcePrefabView : Control
     private readonly Dictionary<string,JsonElement> _data=[],_byTransform=[];
     private readonly Dictionary<string,Texture2D> _textures=[];
     private readonly Dictionary<int,ButtonGroup> _toggleGroups=[];
+    internal readonly List<SourceDepthButton> HitButtons=[];
     public string SourcePath {get;private set;}="";
     public int SourceNodeCount=>_objects.Count;
     public static SourcePrefabView Create(Node parent,string form)
     {var view=new SourcePrefabView{Name="Unity"+form};parent.AddChild(view);Ui.Fill(view);view.Load(form);return view;}
     public override void _Ready(){MouseFilter=MouseFilterEnum.Ignore;Resized+=ResizeCanvas;}
-    public override void _ExitTree(){_document?.Dispose();_document=null;}
+    public override void _ExitTree(){foreach(var button in HitButtons)if(GodotObject.IsInstanceValid(button))button.SourceView=null;HitButtons.Clear();_document?.Dispose();_document=null;}
     private static float F(JsonElement e,string k,float d=0)=>e.ValueKind==JsonValueKind.Object&&e.TryGetProperty(k,out var v)&&v.ValueKind==JsonValueKind.Number?v.GetSingle():d;
     private static int I(JsonElement e,string k,int d=0)=>(int)F(e,k,d);
     private static string S(JsonElement e,string k,string d="")=>e.ValueKind==JsonValueKind.Object&&e.TryGetProperty(k,out var v)?v.ValueKind==JsonValueKind.String?v.GetString()??d:v.ToString():d;
@@ -75,7 +76,13 @@ public partial class SourcePrefabView : Control
             var panel=SerializedNode(p).GetProperty("components").EnumerateArray().Select(x=>x.GetProperty("serialized")).FirstOrDefault(x=>x.TryGetProperty("mClipping",out _));
             if(panel.ValueKind!=JsonValueKind.Undefined){depth=I(panel,"mDepth");break;}
         }
-        int z=Math.Clamp(Math.Clamp(depth,-30,30)*100+I(e,"depth",30),-4000,4000);c.SetMeta("unity_widget_z",z);c.ZIndex=Math.Clamp(z+_legacyLayerOffset,-4000,4000);c.ZAsRelative=false;
+        // Source collider hit depth follows the widget on its GameObject. A
+        // full-window close collider must not cover authored foreground buttons.
+        int widgetDepth=I(e,"depth",30);
+        if(!e.TryGetProperty("depth",out _)&&c.GetParent()is Control owner&&owner.HasMeta("unity_file_id"))
+            foreach(var component in SerializedNode(owner).GetProperty("components").EnumerateArray())
+                if(component.TryGetProperty("depth",out var sourceDepth)){widgetDepth=sourceDepth.GetInt32();break;}
+        int z=Math.Clamp(Math.Clamp(depth,-30,30)*100+widgetDepth,-4000,4000);c.SetMeta("unity_widget_z",z);c.ZIndex=Math.Clamp(z+_legacyLayerOffset,-4000,4000);c.ZAsRelative=false;
     }
     private Texture2D? Texture(string path)
     {
@@ -127,7 +134,7 @@ public partial class SourcePrefabView : Control
         if(kind is "button" or "toggle")
         {
             var button=_legacy?parent.GetChildren().OfType<Button>().FirstOrDefault():null;
-            if(button==null){button=new Button{Name="Button",Flat=true,MouseFilter=_legacy?MouseFilterEnum.Ignore:MouseFilterEnum.Stop,FocusMode=FocusModeEnum.None,MouseDefaultCursorShape=CursorShape.PointingHand,Disabled=!B(e,"interactable",true)};EmptyStyle(button);parent.AddChild(button);if(_legacy)ApplyLegacyWidget(button,e);else Ui.Fill(button);}
+            if(button==null){button=new SourceDepthButton{SourceView=_legacy?this:null,Name="Button",Flat=true,MouseFilter=_legacy?MouseFilterEnum.Ignore:MouseFilterEnum.Stop,FocusMode=FocusModeEnum.None,MouseDefaultCursorShape=CursorShape.PointingHand,Disabled=!B(e,"interactable",true)};EmptyStyle(button);parent.AddChild(button);if(button is SourceDepthButton hit&&_legacy)HitButtons.Add(hit);if(_legacy)ApplyLegacyWidget(button,e);else Ui.Fill(button);}
             _components[S(e,"id")]=button;
             if(kind=="toggle")
             {

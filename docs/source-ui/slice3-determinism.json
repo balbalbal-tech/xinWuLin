@@ -1,0 +1,139 @@
+{
+  "forms": [
+    {
+      "form": "MainWindow",
+      "source": "Assets/Resources/UI/Forms/MainWindow.prefab",
+      "nodes": 117,
+      "components": 202,
+      "live": true
+    },
+    {
+      "form": "LoginForm",
+      "source": "Assets/Resources/UI/Forms/LoginForm.prefab",
+      "nodes": 112,
+      "components": 202,
+      "live": true
+    },
+    {
+      "form": "LoadingForm",
+      "source": "Assets/Resources/UI/Forms/LoadingForm.prefab",
+      "nodes": 23,
+      "components": 29,
+      "live": true
+    },
+    {
+      "form": "LegacyRoleBagForm",
+      "source": "Assets/Resources/RoleBagForm.prefab",
+      "nodes": 273,
+      "components": 443,
+      "live": false
+    },
+    {
+      "form": "LegacyItemTips",
+      "source": "Assets/Resources/ItemTips.prefab",
+      "nodes": 44,
+      "components": 55,
+      "live": false
+    },
+    {
+      "form": "LegacyPromptBubblingBox",
+      "source": "Assets/Resources/PromptBubblingBox.prefab",
+      "nodes": 7,
+      "components": 8,
+      "live": false
+    },
+    {
+      "form": "LegacyRoleSelectorForm",
+      "source": "Assets/Resources/RoleSelectorForm.prefab",
+      "nodes": 102,
+      "components": 148,
+      "live": false
+    },
+    {
+      "form": "LegacyRoleCreatorForm",
+      "source": "Assets/Resources/RoleCreatorForm.prefab",
+      "nodes": 118,
+      "components": 203,
+      "live": false
+    },
+    {
+      "form": "LegacyInputForm",
+      "source": "Assets/Resources/InputForm.prefab",
+      "nodes": 18,
+      "components": 28,
+      "live": false
+    },
+    {
+      "form": "LegacyMessageBox",
+      "source": "Assets/Resources/MessageBox.prefab",
+      "nodes": 13,
+      "components": 22,
+      "live": false
+    },
+    {
+      "form": "LegacyNpcMainWindow",
+      "source": "Assets/Resources/NpcMainWindow.prefab",
+      "nodes": 16,
+      "components": 31,
+      "live": false
+    },
+    {
+      "form": "LegacyDialogueForm",
+      "source": "Assets/Resources/DialogueForm.prefab",
+      "nodes": 11,
+      "components": 16,
+      "live": false
+    },
+    {
+      "form": "LegacyQuestListForm",
+      "source": "Assets/Resources/QuestListForm.prefab",
+      "nodes": 70,
+      "components": 114,
+      "live": false
+    },
+    {
+      "form": "LegacyTaskForm",
+      "source": "Assets/Resources/TaskForm.prefab",
+      "nodes": 29,
+      "components": 61,
+      "live": false
+    }
+  ],
+  "dependencies": 52,
+  "warnings": [
+    "missing NGUI sprite 148a32e1a2a1c014e842682d0cac9170:bg_0057 (name absent from source atlas)",
+    "missing NGUI sprite 148a32e1a2a1c014e842682d0cac9170:equip_001 (name absent from source atlas)",
+    "missing NGUI sprite 738524c2f845560468a90bbc61fec735:item_lock (name absent from source atlas)",
+    "missing NGUI sprite 8087ac4a43186bb41ac4f77f0263eb4b:bg_0157 (name absent from source atlas)",
+    "missing NGUI sprite 908261dd59bd87b4fb388716d3f1df6f:_fm-01 (name absent from source atlas)",
+    "missing NGUI sprite 908261dd59bd87b4fb388716d3f1df6f:_fm10 (name absent from source atlas)",
+    "retained dynamic UIItemTexture NPCduihua_bg02 (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture beibaogezi_bg001 (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgcuiyan (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgcuiyan_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgemei (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgemei_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bggaibang (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bggaibang_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgkunlun (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgkunlun_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgmingjiao (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgmingjiao_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgshaolin (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgshaolin_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgtangmen (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgtangmen_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgwudang (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgwudang_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgwudu (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgwudu_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgyangmen (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgyangmen_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture chuangjue_bg01 (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture chuangjue_bg02 (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture chuangjue_bg03 (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture form_tbg (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture form_tbg2 (NGUI sizing/pivot consumer unavailable; no invented layout)"
+  ],
+  "check": true
+}

@@ -44,6 +44,7 @@ def verify_atlas_texture(atlas,texture):
 FORM_SOURCES={n:'Assets/Resources/UI/Forms/'+n+'.prefab'for n in ['MainWindow','LoginForm','LoadingForm']}
 FORM_SOURCES.update({'Legacy'+n:'Assets/Resources/'+n+'.prefab'for n in ['RoleBagForm','ItemTips','PromptBubblingBox']})
 FORM_SOURCES.update({'Legacy'+n:'Assets/Resources/'+n+'.prefab'for n in ['RoleSelectorForm','RoleCreatorForm','InputForm','MessageBox']})
+FORM_SOURCES.update({'Legacy'+n:'Assets/Resources/'+n+'.prefab'for n in ['NpcMainWindow','DialogueForm','QuestListForm','TaskForm']})
 
 def main():
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',type=Path,required=True);parser.add_argument('--target',type=Path,default=Path(__file__).resolve().parents[1]);parser.add_argument('--check',action='store_true');a=parser.parse_args();source=a.source.resolve();target=a.target.resolve();out=target/'client/assets/ui/source';out.mkdir(parents=True,exist_ok=True)
@@ -138,6 +139,15 @@ def main():
      if 'mSpriteName'in c:item.update(kind='image',sprite=ngui_sprite(c),color=color(c.get('mColor',{})),imageType=c.get('mType',0),fill=c.get('mFillAmount',1),fillMethod=c.get('mFillDirection',0),fillOrigin=1 if c.get('mInvert')else 0,preserveAspect=False)
      elif 'mTexture'in c:item.update(kind='rawImage',texture=copy_texture(asset(c['mTexture'].get('guid',''))),color=color(c.get('mColor',{})))
      elif 'mText'in c:item.update(kind='text',text=str(c.get('mText')or ''),font=font(c.get('mTrueTypeFont',{})),fontSize=c.get('mFontSize',30),color=color(c.get('mColor',{})),align={0:1,1:2,2:4}.get(c.get('mAlignment',0),1),vertical=512,wrap=c.get('mOverflow')!=2,overflow=c.get('mOverflow',0),outline=c.get('mEffectStyle',0),outlineColor=color(c.get('mEffectColor',{})))
+     elif 'm_path'in c and 'm_width'in c:
+      # Preserve dynamic UIItemTexture dependencies even where the original
+      # retained NGUI consumer (default size/pivot) is missing in this port.
+      named=str(c.get('m_path')or '');matches=list((source/'Assets/OtherAssets/Texture/uitexture').glob(named+'.*'))if named else [];matches=[p for p in matches if p.suffix.lower()in ('.png','.jpg','.tga')]
+      if len(matches)==1:
+       with Image.open(matches[0])as image:natural=list(image.size)
+       item.update(dynamicTexture=copy_texture(matches[0]),dynamicTextureNaturalSize=natural,dynamicTextureDeclaredSize=[c.get('m_width',0),c.get('m_height',0)])
+       warnings.append('retained dynamic UIItemTexture '+named+' (NGUI sizing/pivot consumer unavailable; no invented layout)')
+      elif named:warnings.append('unresolved dynamic UIItemTexture '+named)
      elif 'inputType'in c and 'label'in c and 'onSubmit'in c:
       label=docs.get(ref(c['label']),{}).get('data',{});piv=label.get('mPivot',4);w=label.get('mWidth',0);h=label.get('mHeight',0);item.update(kind='input',placeholder=str(label.get('mText')or ''),secret=c.get('inputType')==2,font=font(label.get('mTrueTypeFont',{})),fontSize=label.get('mFontSize',30),color=color(c.get('activeTextColor',{})),textComponent=str(ref(c['label'])),maxLength=c.get('characterLimit',0),rect=[-w*(piv%3)*.5,-h*(piv//3)*.5,w,h],depth=label.get('mDepth',0))
      elif 'onClick'in c or ('startsActive'in c and 'activeSprite'in c):

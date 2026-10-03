@@ -53,11 +53,12 @@ public partial class GameUi
         if(item.Kind=="material")lines.Add("可用于铁匠铺强化装备");if(item.SellPrice>0)lines.Add($"出售单价 {item.SellPrice} 银两");return string.Join("\n",lines);
     }
     private string SkillSignature()=>_self is null?"":string.Join('|',_self.Skills.Select(s=>$"{s.Id}:{s.Rank}:{s.CanUpgrade}:{s.UpgradeGoldCost}"));
-    private string QuestSignature()=>_self is null?"":string.Join('|',PlayerQuests().Select(q=>$"{q.Id}:{q.Accepted}:{q.Progress}:{q.Claimed}"))+(_snapshot?.Dungeon is { } d?$"{d.InstanceId}:{d.Wave}:{d.Completed}:{d.RewardClaimed}":"");
+    private string QuestSignature()=>_self is null?"":string.Join('|',PlayerQuests().Select(q=>$"{q.Id}:{q.Accepted}:{q.Progress}:{q.Claimed}:{q.CanAccept}:{q.CanClaim}:{q.BlockedReason}"))+(_snapshot?.Dungeon is { } d?$"{d.InstanceId}:{d.Wave}:{d.Completed}:{d.RewardClaimed}":"");
     private IEnumerable<QuestState> PlayerQuests()=>_self is null?[]:_self.Quests.Count>0?_self.Quests:[_self.Quest];
     private void UpdateQuestTracker()
     {
         if(_self is null)return;
+        if(UnityRuntimeEnabled){var current=PlayerQuests().FirstOrDefault(q=>q.Accepted&&!q.Claimed)??PlayerQuests().FirstOrDefault(q=>!q.Claimed);_quest.Text=current==null?"暂无任务":current.Name+"\n"+SourceQuestGoal(current);return;}
         if(_snapshot?.Dungeon is { } d){_quest.Text=$"{d.Name}\n第 {d.Wave}/{d.TotalWaves} 波"+(d.Completed?" · 已通关":"\n消灭所有敌人继续试炼");_questButton.Text=d.Completed&&!d.RewardClaimed?"领取试炼奖励":"查看试炼";_questButton.Disabled=false;return;}
         var q=PlayerQuests().FirstOrDefault(x=>x.Accepted&&!x.Claimed&&x.MapId==_self.MapId)??PlayerQuests().FirstOrDefault(x=>x.Accepted&&!x.Claimed)??PlayerQuests().FirstOrDefault(x=>!x.Claimed&&x.RequiredLevel<=_self.Level);
         _quest.Text=q is null?"此地历练已成\n去山河图探索新的天地":$"{q.Name}\n"+(q.Accepted?$"击败敌人 {q.Progress}/{q.Required}":"可接受历练")+$"\n报酬 {q.RewardGold} 银两";
@@ -151,16 +152,5 @@ public partial class GameUi
         if(_shop.ForgeOptions.Count==0)_view.AddChild(Ui.Wrap("行囊中暂时没有可强化的装备",18,Ui.Muted));
     }
     private static string Reason(string value)=>value switch{"insufficient_gold"=>"银两不足","insufficient_material" or "insufficient_materials"=>"矿石不足","max_upgrade" or "upgrade_max"=>"已经达到强化上限","level_required"=>"角色等级不足",_=>value};
-    private void ShowDialogue(NpcDialogue dialogue)
-    {
-        if(Page!="world")return;CloseModal();_modal.Visible=true;
-        var veil=new ColorRect{Color=new Color(0,0,0,.48f),MouseFilter=MouseFilterEnum.Stop};_modal.AddChild(veil);Ui.Fill(veil);
-        var p=Ui.Panel(_modal,Vector2.Zero,new Vector2(720,420));p.Name="NpcDialogue";Ui.Anchor(p,LayoutPreset.Center,new Vector2(-360,-210),new Vector2(720,420));var c=Ui.Column(p,14);
-        var top=Ui.Row(c);top.AddChild(SourceIcons.View("icon_npcChat",52));top.AddChild(Ui.Label(dialogue.Title,28,Ui.Gold));Ui.Spacer(top);var close=Ui.Button("告 辞",CloseModal,new Vector2(96,40));close.Name="CloseDialogue";top.AddChild(close);Ui.Divider(c);
-        c.AddChild(Ui.Wrap(dialogue.Text,21));Ui.Spacer(c);var actions=Ui.Row(c);var npc=_snapshot?.Npcs.FirstOrDefault(n=>n.Id==dialogue.NpcId);
-        if(npc?.Role=="shop"){var b=Ui.Button("看看货品",OpenShop,new Vector2(168,46));b.Name="DialogueShop";actions.AddChild(b);}
-        else if(npc?.Role=="forge"){var b=Ui.Button("锻造兵刃",OpenCrafting,new Vector2(168,46));b.Name="DialogueForge";actions.AddChild(b);}
-        else {var b=Ui.Button("查看江湖任务",OpenJournal,new Vector2(184,46));b.Name="DialogueQuests";actions.AddChild(b);}
-        actions.AddChild(Ui.Button("查看山河驿路",OpenTravel,new Vector2(184,46)));_modalStatus=Ui.Wrap("",16,Ui.Gold);c.AddChild(_modalStatus);
-    }
+    private void ShowDialogue(NpcDialogue dialogue)=>ShowSourceDialogue(dialogue);
 }

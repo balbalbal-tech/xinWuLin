@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "checks": 4503,
+  "forms": [
+    {
+      "form": "MainWindow",
+      "nodes": 117,
+      "components": 202,
+      "sha256": "52463f1999cfbb3591ac009a8ea029c6597cf0c1056cb0a18c9d1364cc128516"
+    },
+    {
+      "form": "LoginForm",
+      "nodes": 112,
+      "components": 202,
+      "sha256": "7d79193b49a6546ec0d2a8e259a026b7a22902ae15f091cb32a61c5fcfc758b2"
+    },
+    {
+      "form": "LoadingForm",
+      "nodes": 23,
+      "components": 29,
+      "sha256": "c66430987f7924812590182167471e18a752c0da494421c7a4663f5c42fa3638"
+    },
+    {
+      "form": "LegacyRoleBagForm",
+      "nodes": 273,
+      "components": 443,
+      "sha256": "6f0f50557c1d592336e8f1d82942e260faf6a6a6baca62d234641083a75f49ee"
+    },
+    {
+      "form": "LegacyItemTips",
+      "nodes": 44,
+      "components": 55,
+      "sha256": "350bb331eb967931dbe2f87ff6310f6b67a5b7eec42161c3e33ffeec63a961d5"
+    },
+    {
+      "form": "LegacyPromptBubblingBox",
+      "nodes": 7,
+      "components": 8,
+      "sha256": "ee04cf1add1698c4650c8b40f929abf72b833023b5dedd678bd97fa07e79768f"
+    },
+    {
+      "form": "LegacyRoleSelectorForm",
+      "nodes": 102,
+      "components": 148,
+      "sha256": "f10c9cf9e17d25959c69c9d2fdca8cbd6ca88eeedfb4b31f91d80f47950782a7"
+    },
+    {
+      "form": "LegacyRoleCreatorForm",
+      "nodes": 118,
+      "components": 203,
+      "sha256": "19a35165dc420f01b7f8880a9e790defa10033358ce7ad2bc57bee7700e55540"
+    },
+    {
+      "form": "LegacyInputForm",
+      "nodes": 18,
+      "components": 28,
+      "sha256": "d694a321f009a958947bf162ace628fd718d9b775e17e5f8d29df43df929d7f1"
+    },
+    {
+      "form": "LegacyMessageBox",
+      "nodes": 13,
+      "components": 22,
+      "sha256": "f6537714a5a8e58d50380f894f86dcae0255a05a7ee84335b72d320652882deb"
+    },
+    {
+      "form": "LegacyNpcMainWindow",
+      "nodes": 16,
+      "components": 31,
+      "sha256": "fd896f16602a92ecede9f972b2d77ccca77388fd0803ecd4e06d6e7a888b9b86"
+    },
+    {
+      "form": "LegacyDialogueForm",
+      "nodes": 11,
+      "components": 16,
+      "sha256": "017a1eed85ceb1b0193e09ac90bf06ed02d8b437dd9c9883f87c3213eb78a93c"
+    },
+    {
+      "form": "LegacyQuestListForm",
+      "nodes": 70,
+      "components": 114,
+      "sha256": "db436833e3da965b7c1e6c85b57a12c20675ac879b9a37bfd4454d89f7859e5a"
+    },
+    {
+      "form": "LegacyTaskForm",
+      "nodes": 29,
+      "components": 61,
+      "sha256": "f8c9a6e42a5b8d8256962952b09b472b405f9c7c3179ec17bde6daccead744f1"
+    }
+  ],
+  "dependencyCount": 52,
+  "warnings": [
+    "missing NGUI sprite 148a32e1a2a1c014e842682d0cac9170:bg_0057 (name absent from source atlas)",
+    "missing NGUI sprite 148a32e1a2a1c014e842682d0cac9170:equip_001 (name absent from source atlas)",
+    "missing NGUI sprite 738524c2f845560468a90bbc61fec735:item_lock (name absent from source atlas)",
+    "missing NGUI sprite 8087ac4a43186bb41ac4f77f0263eb4b:bg_0157 (name absent from source atlas)",
+    "missing NGUI sprite 908261dd59bd87b4fb388716d3f1df6f:_fm-01 (name absent from source atlas)",
+    "missing NGUI sprite 908261dd59bd87b4fb388716d3f1df6f:_fm10 (name absent from source atlas)",
+    "retained dynamic UIItemTexture NPCduihua_bg02 (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture beibaogezi_bg001 (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgcuiyan (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgcuiyan_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgemei (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgemei_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bggaibang (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bggaibang_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgkunlun (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgkunlun_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgmingjiao (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgmingjiao_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgshaolin (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgshaolin_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgtangmen (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgtangmen_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgwudang (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgwudang_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgwudu (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgwudu_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgyangmen (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture bgyangmen_xj (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture chuangjue_bg01 (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture chuangjue_bg02 (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture chuangjue_bg03 (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture form_tbg (NGUI sizing/pivot consumer unavailable; no invented layout)",
+    "retained dynamic UIItemTexture form_tbg2 (NGUI sizing/pivot consumer unavailable; no invented layout)"
+  ],
+  "scope": "static serialized fields, source dependency bytes and routes; no GUI or TCP claim"
+}
