@@ -1,0 +1,198 @@
+{
+  "passed": true,
+  "checks": 17,
+  "assertions": [
+    "explicit-only read success/readiness separation",
+    "reports exactly configured CLI input set",
+    "no disk auto-discovery for configured missing package",
+    "empty CLI returns explicit missing-input result",
+    "validates every option before any file read",
+    "servercfg filename rejected before file access",
+    "normalized servercfg dot suffix rejected before access",
+    "virtual traversal rejected before explicit file read",
+    "33rd package rejected before reading first input",
+    "explicit symlink input rejected",
+    "input bytes unchanged server_package.ini",
+    "input bytes unchanged gs_version.ini",
+    "oversized INI rejected before allocating contents",
+    "aggregate remaining budget rejects before second content allocation",
+    "real CLI reads version309 from supplied original settings package",
+    "real CLI reports five configured/two mounted",
+    "real CLI has four explicit inputs/no server startup"
+  ],
+  "original": {
+    "ConfigurationReadSuccess": true,
+    "ServerReady": false,
+    "ReadSuccessDefinition": "NEW inspection result: package INI parsed and required GS version read nonzero; not original Init success",
+    "ConfiguredInputs": [
+      {
+        "Kind": "LooseIni",
+        "SourceId": "cli-input-0",
+        "VirtualPathHex": "2F7365727665725F7061636B6167652E696E69",
+        "ByteCount": 105,
+        "Sha256": "7b698beadf13a51bd1e78b2e165e9cc7efb72532a703d974960d74a08ab79b01"
+      },
+      {
+        "Kind": "Package",
+        "SourceId": "cli-input-1",
+        "VirtualPathHex": "2F646174612F73657474696E67735F732E70616B",
+        "ByteCount": 3532496,
+        "Sha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0"
+      },
+      {
+        "Kind": "Package",
+        "SourceId": "cli-input-2",
+        "VirtualPathHex": "2F646174612F6D6170735F732E70616B",
+        "ByteCount": 27162910,
+        "Sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585"
+      },
+      {
+        "Kind": "Package",
+        "SourceId": "cli-input-3",
+        "VirtualPathHex": "2F646174612F7365727665726C6973742E70616B",
+        "ByteCount": 4673,
+        "Sha256": "a71eee3d221b7213da36b4755352789d3c7f0fe960b0cd790299e64faa8f760d"
+      }
+    ],
+    "InputCoverage": "Only caller-supplied byte catalog; no directory scan, file discovery or complete deployment claim",
+    "PackageConfiguration": {
+      "QueryPathHex": "5C7365727665725F7061636B6167652E696E69",
+      "Status": "loaded_ini",
+      "Sha256": "7b698beadf13a51bd1e78b2e165e9cc7efb72532a703d974960d74a08ab79b01",
+      "ByteCount": 105,
+      "Origin": {
+        "Kind": "LooseMemory",
+        "SourceId": "cli-input-0",
+        "RequestedPathHex": "5C7365727665725F7061636B6167652E696E69",
+        "OpenedPathHex": "2F7365727665725F7061636B6167652E696E69",
+        "UsedAsciiLowercaseRetry": false,
+        "MountIndex": null,
+        "ConfigurationKey": null,
+        "PackageFileId": null
+      },
+      "Error": null
+    },
+    "PackagePathHex": "5C64617461",
+    "Mounts": [
+      {
+        "ConfigurationKey": 0,
+        "ConfiguredNameHex": "7365727665726C6973742E70616B",
+        "VirtualPathHex": "5C646174612F7365727665726C6973742E70616B",
+        "Status": "rejected_original_kapk_signature",
+        "SourceId": "cli-input-3",
+        "Sha256": "a71eee3d221b7213da36b4755352789d3c7f0fe960b0cd790299e64faa8f760d",
+        "ByteCount": 4673,
+        "MountIndex": null,
+        "UsedAsciiLowercaseRetry": false,
+        "Error": "invalid KAPK signature"
+      },
+      {
+        "ConfigurationKey": 1,
+        "ConfiguredNameHex": "7570646174655F732E70616B",
+        "VirtualPathHex": "5C646174612F7570646174655F732E70616B",
+        "Status": "not_supplied_in_explicit_catalog",
+        "SourceId": null,
+        "Sha256": null,
+        "ByteCount": null,
+        "MountIndex": null,
+        "UsedAsciiLowercaseRetry": false,
+        "Error": null
+      },
+      {
+        "ConfigurationKey": 2,
+        "ConfiguredNameHex": "73657474696E67735F732E70616B",
+        "VirtualPathHex": "5C646174612F73657474696E67735F732E70616B",
+        "Status": "mounted",
+        "SourceId": "cli-input-1",
+        "Sha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0",
+        "ByteCount": 3532496,
+        "MountIndex": 0,
+        "UsedAsciiLowercaseRetry": false,
+        "Error": null
+      },
+      {
+        "ConfigurationKey": 3,
+        "ConfiguredNameHex": "6D6170735F732E70616B",
+        "VirtualPathHex": "5C646174612F6D6170735F732E70616B",
+        "Status": "mounted",
+        "SourceId": "cli-input-2",
+        "Sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+        "ByteCount": 27162910,
+        "MountIndex": 1,
+        "UsedAsciiLowercaseRetry": false,
+        "Error": null
+      },
+      {
+        "ConfigurationKey": 4,
+        "ConfiguredNameHex": "7363726970745F732E70616B",
+        "VirtualPathHex": "5C646174612F7363726970745F732E70616B",
+        "Status": "not_supplied_in_explicit_catalog",
+        "SourceId": null,
+        "Sha256": null,
+        "ByteCount": null,
+        "MountIndex": null,
+        "UsedAsciiLowercaseRetry": false,
+        "Error": null
+      }
+    ],
+    "EnumerationStoppedAtKey": 5,
+    "EnumerationStopReason": "first_missing_key",
+    "AllNamedPackagesMounted": false,
+    "UniqueMountedArchiveCount": 2,
+    "RepeatedMountStoragePolicy": "NEW immutable archive reuse for repeated catalog sources; mounted-key precedence unchanged",
+    "RequiredGsVersion": {
+      "File": {
+        "QueryPathHex": "5C73657474696E67735C67735F76657273696F6E2E696E69",
+        "Status": "loaded_nonzero_version",
+        "Sha256": "9eafb14d3875150aecca7bc03277d8f0c33a87e2de46d2d3c930bac4ed88e586",
+        "ByteCount": 30,
+        "Origin": {
+          "Kind": "Package",
+          "SourceId": "cli-input-1",
+          "RequestedPathHex": "5C73657474696E67735C67735F76657273696F6E2E696E69",
+          "OpenedPathHex": "2F73657474696E67732F67735F76657273696F6E2E696E69",
+          "UsedAsciiLowercaseRetry": false,
+          "MountIndex": 0,
+          "ConfigurationKey": 2,
+          "PackageFileId": 3175281110
+        },
+        "Error": null
+      },
+      "Section": "version",
+      "Key": "GameSvrVerion",
+      "GetterStatus": 1,
+      "Value": 309,
+      "RawValueHex": "333039"
+    },
+    "Unsupported": [
+      "original_relative_version.ini_cwd_resolution_not_implemented; optional Version/Upper not read",
+      "package_Path_missing_cwd_fallback_empty_or_trailing_separator_unsupported",
+      "servercfg_connections_credentials_not_read",
+      "original_Init_and_external_services_not_implemented",
+      "lifecycle_not_started",
+      "original_mutable_pack_cache_not_emulated",
+      "TAB_KAes_selector_and_Lua_execution_not_implemented",
+      "missing_catalog_entry_is_not_proof_of_disk_absence"
+    ],
+    "LifecycleFidelity": {
+      "Timing": "ObservedGsGate_NewMonotonicClock_CheckedRange",
+      "StartupCoverage": "Injected ordering boundaries only; original dependencies not implemented",
+      "OriginalGettimeofdayBaselineBugImplemented": false,
+      "CpuClockForcedAdvanceImplemented": false,
+      "OriginalInt32OverflowEmulated": false,
+      "Automatic64799FrameBaselineResetImplemented": false,
+      "ExternalServiceProtocolsImplemented": false,
+      "NpcExpiryResourceCleanupImplemented": false,
+      "WorldRetirementImplemented": false,
+      "ActivationExpiryMissleFiltersImplemented": false,
+      "RotatingEntitySynchronizationImplemented": false,
+      "SaveQueueImplemented": false,
+      "EntityUpdateInterface": "NEW Recovered_Update callbacks; original entity method names not proven",
+      "CallbackFailurePolicy": "NEW exceptions propagate; no transactional rollback or retry of host callbacks",
+      "IdentityPolicy": "NEW checked per-slot generation; original identity generation unknown",
+      "EntityIterationPolicy": "NEW snapshot with membership and generation recheck; no source ABI claim"
+    },
+    "MapInspection": null
+  },
+  "originalGsExecuted": false
+}

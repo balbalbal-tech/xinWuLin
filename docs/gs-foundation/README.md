@@ -119,10 +119,14 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The explicit C# selector](config-selector-dotnet/README.md) classifies proven cold plaintext inputs and preserves cached initialization, failed-open retry, factory/stream ordering and exact path matching. Post-integration Release build passes 285 checks against 36 fixed Python cases / 39 steps plus the original package member and forty allowed configuration fields. Oracle regeneration is byte-identical. Unknown source/state and insufficient observations stay Unsupported; transformation and writable modes remain unavailable. The module retains only permitted field projections and fingerprints, with no full configuration export or automatic reload.
 
+## Stage 17: original map queries through the inspection entry
+
+[The optional Map100 CLI integration](map-inspection/README.md) reads original map-list/worldset/wor/region bytes through the same mounted-source selector. Post-integration tests pass 97 map assertions and seventeen new CLI checks; the prior 54 bootstrap assertions and seventeen CLI checks also remain green. The real input produces 540 candidates, 301 readable / 239 absent members and 38 fixed raw records, with both independent reference digests reproduced. An explicit loose wor edit changes computed bounds, hash and source; malformed present input is rejected without fallback. NEW cumulative budgets and first-decode-failure termination avoid partial scans being called complete. World/NPC creation, scripts and ServerReady remain false.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
-- Wire framing, configuration boot integration and concrete world/actor services beyond the tested scheduling boundaries
-- Compose verified readers in a bounded GS configuration-loading entry, then concrete map/actor services
+- Extend the read-only configuration entry with proven table selection and explicit NPC-definition profiles
+- Concrete world/actor services beyond the tested scheduling boundaries, with original names and evidence
 
 See [overall plan](../gs-reconstruction/README.md) and [NPC/quest source audit](../gs-server-authority/npc-quest/README.md). Existing client-reference gameplay remains a historical fixture, not an input to these modules.

@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Jianxia2.GS;
@@ -11,7 +12,7 @@ internal static class Program
     {
         try
         {
-            var bindings = Parse(args); // Validate the complete option set before any file read.
+            var bindings = Parse(args, out var mapRequest); // Validate the complete option set before any file read.
             var inputs = new List<SuppliedInput>(); long totalBytes = 0;
             foreach (var b in bindings)
             {
@@ -19,30 +20,46 @@ internal static class Program
                 totalBytes += bytes.Length;
                 inputs.Add(new(b.Kind, b.VirtualPath, bytes, b.SourceId));
             }
-            var report = Recovered_ConfigBootstrap.Inspect(inputs);
+            var report = Recovered_ConfigBootstrap.Inspect(inputs.Where(i => i.Kind != SuppliedInputKind.MapLooseBytes), mapRequest,
+                mapRequest is null ? null : inputs.Where(i => i.Kind == SuppliedInputKind.MapLooseBytes));
             Console.WriteLine(JsonSerializer.Serialize(new {
                 Cli = "GsConfigInspect: NEW read-only catalog adapter",
                 ExplicitBindings = bindings.Select(b => new { b.SourceId, b.Kind, VirtualPathHex = Convert.ToHexString(b.VirtualPath), b.ExplicitHostPath }),
                 Report = report
             }, Json));
-            return report.ConfigurationReadSuccess ? 0 : 2;
+            return report.ConfigurationReadSuccess && (report.MapInspection?.MapInspectionSucceeded ?? true) ? 0 : 2;
         }
         catch (Exception e) when (e is ArgumentException or FormatException or IOException or UnauthorizedAccessException)
         {
             Console.WriteLine(JsonSerializer.Serialize(new { ServerReady = false, ConfigurationReadSuccess = false,
-                ErrorType = e.GetType().Name, Error = e.Message, Usage = "--package-config FILE [--gs-version FILE] [--pak VIRTUAL_PATH_HEX FILE]...; no directory scan" }, Json));
+                ErrorType = e.GetType().Name, Error = e.Message, Usage = "--package-config FILE [--gs-version FILE] [--pak VIRTUAL_PATH_HEX FILE]... [--map-id 100 --server-count N --effective-server-indices I[,I...] [--map-loose VIRTUAL_PATH_HEX FILE]...]; no directory scan" }, Json));
             return 64;
         }
     }
-    private static List<Binding> Parse(string[] args)
+    private static List<Binding> Parse(string[] args, out MapInspectionRequest? mapRequest)
     {
         var bindings = new List<Binding>();
-        var seen = new HashSet<string>(StringComparer.Ordinal); int packageCount = 0;
+        var seen = new HashSet<string>(StringComparer.Ordinal); int packageCount = 0, mapFileCount = 0, baseFileCount = 0;
+        int? mapId = null, serverCount = null; int[]? effectiveIndices = null;
         for (int i = 0; i < args.Length;)
         {
             string option = args[i++]; byte[] path; SuppliedInputKind kind;
+            if (option is "--map-id" or "--server-count" or "--effective-server-indices")
+            {
+                if (i >= args.Length) throw new ArgumentException("Missing explicit map selection value");
+                string value = args[i++];
+                if (option == "--effective-server-indices")
+                {
+                    if (effectiveIndices is not null || value.Length > 256) throw new ArgumentException("Duplicate/oversized effective server index input");
+                    effectiveIndices = value.Split(',', 17).Select(ParseInteger).ToArray();
+                }
+                else if (option == "--map-id") { if (mapId is not null) throw new ArgumentException("Duplicate MapId"); mapId = ParseInteger(value); }
+                else { if (serverCount is not null) throw new ArgumentException("Duplicate ServerCount"); serverCount = ParseInteger(value); }
+                continue;
+            }
             if (option == "--package-config") { path = "\\server_package.ini"u8.ToArray(); kind = SuppliedInputKind.LooseIni; }
             else if (option == "--gs-version") { path = "\\settings\\gs_version.ini"u8.ToArray(); kind = SuppliedInputKind.LooseIni; }
+            else if (option == "--map-loose" && i < args.Length) { path = Convert.FromHexString(args[i++]); kind = SuppliedInputKind.MapLooseBytes; }
             else if (option == "--pak" && i < args.Length) { path = Convert.FromHexString(args[i++]); kind = SuppliedInputKind.Package; }
             else throw new ArgumentException("Unknown or incomplete option");
             if (i >= args.Length) throw new ArgumentException("Missing explicit host filename");
@@ -52,14 +69,25 @@ internal static class Program
             // Validate virtual names and duplicates before observing any disk data.
             var validated = new SuppliedInput(kind, path, [], "validate");
             if (!seen.Add(kind + ":" + validated.VirtualPathHex)) throw new ArgumentException("Duplicate virtual input binding");
-            if (bindings.Count >= 34) throw new ArgumentException("Too many explicit inputs");
+            if (kind == SuppliedInputKind.MapLooseBytes) { if (++mapFileCount > 32) throw new ArgumentException("At most32 map loose bindings"); }
+            else if (++baseFileCount > 34) throw new ArgumentException("Too many explicit bootstrap inputs");
             if (kind == SuppliedInputKind.Package && ++packageCount > 32) throw new ArgumentException("At most 32 explicit package bindings");
             // Prevent accidental credential-file selection in this CLI's bounded contract.
             if (string.Equals(Path.GetFileName(Path.TrimEndingDirectorySeparator(Path.GetFullPath(host))), "servercfg.ini", StringComparison.OrdinalIgnoreCase))
                 throw new ArgumentException("servercfg.ini and connection credentials are outside this inspection scope");
             bindings.Add(new(kind, path, host, "cli-input-" + bindings.Count));
         }
+        bool anyMapOption = mapId is not null || serverCount is not null || effectiveIndices is not null || mapFileCount > 0;
+        if (anyMapOption && (mapId is null || serverCount is null || effectiveIndices is null))
+            throw new ArgumentException("Map inspection requires explicit MapId, ServerCount and effective ServerIndex values together");
+        mapRequest = anyMapOption ? new MapInspectionRequest(mapId!.Value, serverCount!.Value, effectiveIndices!) : null;
         return bindings; // No package-config option is a valid missing-input report, never auto-discovery.
+    }
+    private static int ParseInteger(string text)
+    {
+        if (!int.TryParse(text, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int value))
+            throw new ArgumentException("Expected an explicit signed decimal integer");
+        return value;
     }
     private static byte[] ReadExplicitNonSecretFile(Binding binding, long remainingBytes)
     {

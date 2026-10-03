@@ -12,6 +12,7 @@
     <ProjectReference Include="$(GsFoundationRoot)/Configuration/Recovered.GsConfiguration.csproj" />
     <ProjectReference Include="$(GsFoundationRoot)/Files/Recovered.GsFiles.csproj" />
     <ProjectReference Include="$(GsFoundationRoot)/Lifecycle/GsFoundation.Lifecycle.csproj" />
+    <ProjectReference Include="$(GsFoundationRoot)/Maps/Recovered.GsMaps.csproj" />
     <Compile Include="*.cs" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
