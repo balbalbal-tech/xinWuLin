@@ -1,0 +1,8 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><EnableDynamicLoading>true</EnableDynamicLoading><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><NuGetAudit>false</NuGetAudit><DefaultItemExcludes>$(DefaultItemExcludes);.runs/**</DefaultItemExcludes><ProductionRoot Condition="'$(ProductionRoot)' == ''">$(MSBuildThisFileDirectory)../..</ProductionRoot></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ProductionRoot)/client/World/SourceSpellEffects.cs" Link="SourceSpellEffects.cs" />
+    <Compile Include="$(ProductionRoot)/client/World/SourceModelLoader.cs" Link="SourceModelLoader.cs" />
+    <Compile Include="$(ProductionRoot)/client/World/SourceRenderOrder.cs" Link="SourceRenderOrder.cs" />
+  </ItemGroup>
+</Project>
