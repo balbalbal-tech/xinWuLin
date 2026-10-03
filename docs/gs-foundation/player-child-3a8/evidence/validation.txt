@@ -1,0 +1,59 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.ActorInitialization -> <staging>/runtime/gs-foundation/actor-initialization/bin/module/Release/net8.0/GsFoundation.ActorInitialization.dll
+  GsFoundation.ActorSubobjects -> <staging>/runtime/gs-foundation/actor-subobjects/bin/module/Release/net8.0/GsFoundation.ActorSubobjects.dll
+  GsFoundation.CharacterConstruction -> <staging>/runtime/gs-foundation/character-construction/bin/module/Release/net8.0/GsFoundation.CharacterConstruction.dll
+  GsFoundation.PlayerChild3a8 -> <staging>/runtime/gs-foundation/player-child-3a8/bin/module/Release/net8.0/GsFoundation.PlayerChild3a8.dll
+  GsFoundation.PlayerChild3a8.Tests -> <staging>/runtime/gs-foundation/player-child-3a8/bin/tests/Release/net8.0/GsFoundation.PlayerChild3a8.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.29
+PASS: 94760 assertions; actual 25 small/950 partial objects, full knownness/source mapping, fresh cleanup, guarded lifetimes and every bounded NEW construction failure stage
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.ActorInitialization -> <staging>/runtime/gs-foundation/actor-initialization/bin/module/Release/net8.0/GsFoundation.ActorInitialization.dll
+  GsFoundation.ActorSubobjects -> <staging>/runtime/gs-foundation/actor-subobjects/bin/module/Release/net8.0/GsFoundation.ActorSubobjects.dll
+  GsFoundation.CharacterConstruction -> <staging>/runtime/gs-foundation/character-construction/bin/module/Release/net8.0/GsFoundation.CharacterConstruction.dll
+  GsFoundation.CharacterConstruction.Tests -> <staging>/runtime/gs-foundation/character-construction/bin/tests/Release/net8.0/GsFoundation.CharacterConstruction.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.17
+PASS Static normal closure
+PASS First source tree constructor
+PASS Second source tree constructor
+PASS Distinct owned sentinels and unknown bytes
+PASS Core child pair order and independence
+PASS KNode base before KIndexNode virtual type
+PASS Core does not initialize index or identity
+PASS Character composed normal construction
+PASS Explicit identity observations are only preserved
+PASS Location extent, overlap and owned snapshots
+PASS No constructor path materializes pool or NPC
+PASS Seeded normal-state oracle
+PASS 12/12; 395186 assertions
+PASS: 10-function constructor, 982 calls/1092 writes; fresh-only 12-function cleanup, 59 calls/125 writes/27 proved reads; 15316 bytes remain unknown
+PASS negative model: small_count
+PASS negative model: record_count
+PASS negative model: small_stride
+PASS negative model: record_stride
+PASS negative model: write_unknown_record_prefix
+PASS negative model: record_sentinel_zero
+PASS negative model: skip_tail_constructor
+PASS negative model: neighbor_root_write
+PASS negative model: tree_self_target
+PASS negative model: cleanup_stride
+PASS negative fresh precondition: tail_nonnull
+PASS negative fresh precondition: small_nonnull
+PASS negative fresh precondition: tree_nonnull
+PASS negative fresh precondition: tail_unknown
+PASS negative fresh precondition: small_unknown
+PASS negative fresh precondition: tree_unknown
+PASS: arbitrary incoming pattern preserves every unwritten byte, seed 37
+PASS: arbitrary incoming pattern preserves every unwritten byte, seed 211
+PASS: 16 static negative cases and 2 incoming-byte preservation checks; original code never executed

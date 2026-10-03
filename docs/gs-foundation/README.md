@@ -319,6 +319,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The actual held NPC constructor](npc-fresh-construction/README.md) now closes the fresh normal path through 0x5a9102: all source-ordered children, same-instance Attribute reset before Character reset, and both post-reset owner bindings. Independent Release and Debug validation each pass 21 scenarios / 681,621 assertions, with thirty static tests and four unchanged public regression suites. A clean production candidate also builds without warnings/errors. The root owns real trees/lists/FIFO/backing, and both current owner references identify that same root. All nine injected backing failures release their resources before publication; 1,353 source-unwritten bytes remain unknown. This completes the local construction operation under explicit NEW managed allocation policy; pool materialization, index/identity assignment, templates and world registration remain separate.
 
+## Stage 66: Player +3a8 actual members and fresh cleanup
+
+[The bounded Player member](player-child-3a8/README.md) owns a real tree, 25 small objects, 950 partially known records and the final null-resource child. Its normal constructor and fresh cleanup preserve the full source ordering; the first sixteen bytes of every partial record remain unknown. Independent serial Release validation passes 94,760 assertions, sixteen static negative cases, two prior-byte patterns and the unchanged 395,186-assertion Character regression. All 978 NEW failure checkpoints and a fresh 25-file snapshot pass. No shared file changed; the later 76193c owner/resource initializer and whole Player remain separate. [Integration evidence](player-child-3a8-integration.json) records the exact boundaries.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
