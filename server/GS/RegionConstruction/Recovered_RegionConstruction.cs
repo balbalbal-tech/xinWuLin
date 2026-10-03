@@ -4,10 +4,17 @@ using Jianxia2.Server.GS.Maps;
 
 namespace Jianxia2.Server.GS.RegionConstruction;
 
+// BEGIN region-member-loading additive source operations
+public sealed class Recovered_RegionObservedReadException(int sourceReadAddress, string message) : InvalidOperationException(message)
+{
+    public int SourceReadAddress { get; } = sourceReadAddress;
+}
+// END region-member-loading exception
+
 public enum Recovered_RegionByteEvidence
 {
     Unknown, ExplicitPreconstructorObservation, ConstructorWrite,
-    TypedNodeSlot, ResetWrite, ExplicitGridLoadDecision, CoordinateAssignmentWrite, ArrayIndexAssignmentWrite, NeighborIndexAssignmentWrite
+    TypedNodeSlot, ResetWrite, ExplicitGridLoadDecision, CoordinateAssignmentWrite, ArrayIndexAssignmentWrite, NeighborIndexAssignmentWrite, MemberLoaderWrite
 }
 public readonly record struct Recovered_RegionByteObservation(byte? Value, Recovered_RegionByteEvidence Evidence);
 public enum Recovered_RegionGridApplyStatus { Applied, NewUnsupportedUnknownRetainedBarrier, NewUnsupportedUnknownRetainedMapTrap }
@@ -240,6 +247,55 @@ public sealed class Recovered_RegionConstructionState
         if (x < 0 || x >= 16 || y < 0 || y >= 32) return 0;
         return TryReadUInt32(0x970 + (x * 32 + y) * 4, out var value) ? value : null;
     }
+
+    // BEGIN region-member-loading additive source operations
+    /// <summary>Exact short-positive-member memset at6ce05c; MapTrap and other knowledge stay unchanged.</summary>
+    public void Recovered_ClearShortMemberBarrierAt6ce05c()
+        => Clear(0x170, 0x800, Recovered_RegionByteEvidence.MemberLoaderWrite);
+
+    /// <summary>Complete6ce2e8 over an explicit complete-read observation. Native short reads
+    /// are not reconstructed: a short observed payload is NEW unsupported before this copy.</summary>
+    public int Recovered_LoadObservedBarrierAt6ce2e8(bool streamPresent, uint declaredSize, ReadOnlySpan<byte> observedBytesAtStreamPosition)
+    {
+        if (!streamPresent || declaredSize != 2048)
+        {
+            Clear(0x170, 0x800, Recovered_RegionByteEvidence.MemberLoaderWrite);
+            return 0;
+        }
+        if (observedBytesAtStreamPosition.Length < 2048)
+            throw new Recovered_RegionObservedReadException(0x6ce353, "NEW unsupported: full2048-byte Barrier read was not observed.");
+        observedBytesAtStreamPosition[..2048].CopyTo(storage.AsSpan(0x170, 2048));
+        Array.Fill(evidence, Recovered_RegionByteEvidence.MemberLoaderWrite, 0x170, 2048);
+        return 1;
+    }
+
+    /// <summary>Complete6ce362 over explicit complete reads. Source clear precedes all tests.
+    /// NEW refusal at a missing header/run preserves that clear and all earlier completed runs.</summary>
+    public int Recovered_LoadObservedMapTrapAt6ce362(bool streamPresent, uint declaredSize, ReadOnlySpan<byte> observedBytesAtStreamPosition)
+    {
+        Clear(0x970, 0x800, Recovered_RegionByteEvidence.MemberLoaderWrite);
+        if (!streamPresent || declaredSize <= 11) return 0;
+        if (observedBytesAtStreamPosition.Length < 12)
+            throw new Recovered_RegionObservedReadException(0x6ce3c6, "NEW unsupported: complete MapTrap header read was not observed.");
+        uint count = BinaryPrimitives.ReadUInt32LittleEndian(observedBytesAtStreamPosition);
+        if (12UL + (ulong)count * 8 != declaredSize) return 0;
+        if (count > Recovered_RegionGrid.MaxTrapRuns)
+            throw new Recovered_RegionObservedReadException(0x6ce3e7, "NEW unsupported: MapTrap run budget exceeded after source clear.");
+        for (int i = 0; i < (int)count; i++)
+        {
+            int at = checked(12 + i * 8);
+            if (at > observedBytesAtStreamPosition.Length - 8)
+                throw new Recovered_RegionObservedReadException(0x6ce410, "NEW unsupported: complete MapTrap run read was not observed.");
+            var run = new Recovered_MapTrapRun(observedBytesAtStreamPosition[at], observedBytesAtStreamPosition[at + 1],
+                observedBytesAtStreamPosition[at + 2], observedBytesAtStreamPosition[at + 3],
+                BinaryPrimitives.ReadUInt32LittleEndian(observedBytesAtStreamPosition[(at + 4)..]));
+            if (!run.PassesOriginalBounds) continue;
+            for (int dx = 0; dx < run.LengthX; dx++)
+                WriteDword(0x970 + ((run.StartX + dx) * 32 + run.Y) * 4, run.ScriptId, Recovered_RegionByteEvidence.MemberLoaderWrite);
+        }
+        return 1;
+    }
+    // END region-member-loading additive source operations
 
     private bool TryCopyField(int offset, out uint[] result)
     {

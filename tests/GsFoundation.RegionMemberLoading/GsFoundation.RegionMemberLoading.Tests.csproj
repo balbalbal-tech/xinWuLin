@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/region-member-loading/obj/tests/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/region-member-loading/bin/tests/</BaseOutputPath>
+    <GsRegionArrayLayoutProjectPath Condition="'$(GsRegionArrayLayoutProjectPath)' == ''">$(MSBuildThisFileDirectory)../../server/GS/RegionArrayLayout/GsFoundation.RegionArrayLayout.csproj</GsRegionArrayLayoutProjectPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../server/GS/RegionMemberLoading/GsFoundation.RegionMemberLoading.csproj" /><ProjectReference Include="$(GsRegionArrayLayoutProjectPath)" /></ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

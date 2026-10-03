@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/region-member-loading/obj/module/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/region-member-loading/bin/module/</BaseOutputPath>
+    <GsRegionConstructionProjectPath Condition="'$(GsRegionConstructionProjectPath)' == ''">$(MSBuildThisFileDirectory)../RegionConstruction/GsFoundation.RegionConstruction.csproj</GsRegionConstructionProjectPath>
+    <GsPathContextProjectPath Condition="'$(GsPathContextProjectPath)' == ''">$(MSBuildThisFileDirectory)../PathContext/GsFoundation.PathContext.csproj</GsPathContextProjectPath>
+    <GsFilesProjectPath Condition="'$(GsFilesProjectPath)' == ''">$(MSBuildThisFileDirectory)../Files/Recovered.GsFiles.csproj</GsFilesProjectPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(GsRegionConstructionProjectPath)" /><ProjectReference Include="$(GsPathContextProjectPath)" /><ProjectReference Include="$(GsFilesProjectPath)" /></ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

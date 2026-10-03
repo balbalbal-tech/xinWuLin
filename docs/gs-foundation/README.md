@@ -239,6 +239,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The explicit NEW managed adaptation](ef8-managed-storage/README.md) now creates real map/node backing arrays, independent held copies and the exact normal temporary-release sequence. Post-integration Release validation passes sixteen scenarios / 272,082 assertions, eighteen observation/dependency tests and the twenty original contract tests. All eight injected failures clean up without publishing a child. The twelve storage events stay distinct from two late scalar stores and later NEW owner disposal. Unknown map slots, node payloads and 176 scalar bytes remain unknown; TCMalloc, native hooks and complete NPC readiness are not claimed.
 
+## Stage 46: source-ordered held region-member effects
+
+[The bounded member loader](region-member-loading/README.md) applies original Barrier and MapTrap effects directly to existing regions, retaining earlier writes when later reads fail. Independent post-integration validation passes seventeen scenarios / 936,111 assertions, 1,910 checks, five unchanged regression suites and ordinary default-project builds. All 301 supplied Map100 members agree with the independent original-PAK projection; 36 stop before NPC processing and 265 before virtual file release. The 239 unobserved candidates receive no loading writes. Only the explicitly observed whole-open-failure branch closes through outer return one; positive member completion and world readiness remain unclaimed.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

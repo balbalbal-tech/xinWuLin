@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "scope": "Explicit observed region-member prefix through first unresolved NPC/object/read/release boundary",
+  "originalGsExecuted": false,
+  "targetChangedByThisSlice": false,
+  "newProductionSha256": "36ab54d8a2db62ca6758780be07e800d923c5426a4f92fb6a379135529d61228",
+  "heldRegionAfterSha256": "113c23d79a294835301ebbe74759ba34a6b438f49b665eea7e559a5b3e8ead29",
+  "newTests": {
+    "status": "PASS",
+    "scenarios": 17,
+    "checks": 936111,
+    "passed": [
+      "exact filename composition preserves warm prefix and printf width",
+      "supplied absence is not whole open failure and makes no writes",
+      "observed complete open failure orders two clears and outer1 separately",
+      "all0..51 positive lengths retain old trap and pend release",
+      "52-byte empty directory calls all four section helpers without entities",
+      "nonempty NPC blocks object stage while keeping both grids",
+      "NPC signed nonpositive count and object unsigned count differ",
+      "late malformed NPC header preserves earlier grid writes",
+      "bad section1 seek preserves barrier and prior trap",
+      "short MapTrap header clears before NEW refusal",
+      "MapTrap later short run preserves earlier completed run",
+      "barrier short read refuses without fabricating partial field bytes",
+      "directory admission and unused directory entries are distinct",
+      "map trap invalid records overlapping0 and size mismatch exact effects",
+      "observations own bytes origins and terminal calls preserve state",
+      "actual Map100540 requests compare descriptor bytes and loaded held grids",
+      "modified original member changes actual held barrier and loose origin"
+    ],
+    "originalGsExecuted": false,
+    "outerReturnClaimedForOpenedMembers": false
+  },
+  "independentChecks": {
+    "status": "PASS",
+    "checks": 1910,
+    "originalElfChecks": 87,
+    "dependencyChecks": 44,
+    "additivePreservationChecks": 4,
+    "originalMembersCompared": 301,
+    "originalGsExecuted": false
+  },
+  "unchangedRegressionTests": {
+    "region-construction": {
+      "status": "PASS",
+      "scenarios": 20,
+      "assertions": 930471,
+      "originalGsExecuted": false
+    },
+    "region-placement": {
+      "status": "PASS",
+      "scenarios": 14,
+      "assertions": 178724,
+      "originalGsExecuted": false
+    },
+    "region-neighbors": {
+      "status": "PASS",
+      "scenarios": 15,
+      "assertions": 459878,
+      "originalGsExecuted": false
+    },
+    "path-context": {
+      "status": "PASS",
+      "scenarios": 24,
+      "assertions": 202,
+      "originalGsExecuted": false
+    },
+    "region-array-layout": {
+      "status": "PASS",
+      "scenarios": 11,
+      "checks": 1772231,
+      "originalGsExecuted": false,
+      "worldReadyClaimed": false
+    }
+  },
+  "unchangedApplicableOriginalEvidenceChecks": {
+    "region-construction": {
+      "status": "PASS",
+      "checks": 72,
+      "originalElfChecks": 44,
+      "frozenDependencyChecks": 10,
+      "independentVectors": 18,
+      "originalGsExecuted": false
+    },
+    "path-context": {
+      "status": "PASS",
+      "checks": 326,
+      "originalElfChecks": 78,
+      "unchangedDependencyChecks": 4,
+      "independentFullBufferVectors": 244,
+      "originalGsExecuted": false
+    }
+  },
+  "releaseBuilds": {
+    "count": 7,
+    "warnings": 0,
+    "errors": 0
+  },
+  "defaultProjectReferences": {
+    "build": "PASS",
+    "tests": "PASS",
+    "projectPathOverrides": false,
+    "identicalResultFiles": [
+      "tests.json",
+      "map100-members.json"
+    ]
+  },
+  "runtimeOutput": "runtime/gs-foundation/region-member-loading/acceptance"
+}
