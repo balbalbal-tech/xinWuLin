@@ -1,0 +1,11 @@
+PASS cold constructor closure and actual first block
+PASS configured raw maximum uses signed division without hidden default
+PASS existing empty decrement and lazy creation no decrement remain distinct
+PASS later constructed block preference and duplicate materialization
+PASS all new budgets reject before cold root construction and preserve lazy state
+PASS initialization NEW failure cleanup and native helper failure distinction
+PASS lazy actual child failures preserve published roots and retry
+PASS single authority matches independent dense model across 10000 operations
+PASS borrowed real root permits separate source operation while lifetime remains owned
+PASS no caller import mutation callback or public bridge
+NPC_COLD_POOL_PASS scenarios=10 assertions=43497

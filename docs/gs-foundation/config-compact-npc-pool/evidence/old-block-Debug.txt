@@ -1,0 +1,10 @@
+PASS source arithmetic exact native6704 stride and no zero-slot object
+PASS actual same roots publish only after all constructors
+PASS local membership reuse never resets or disposes real storage
+PASS every independent NEW budget refuses exact whole block before construction
+PASS each real fresh backing failure reverses roots and preserves older block
+PASS fault immediately before first publication releases complete temporary array
+PASS owner release is actual reverse managed cleanup and strict lifetime
+PASS externally disposed borrowed root is detected without false owner release credit
+PASS no public materialization assertion factory callback or resumed session
+NPC_BLOCK_MATERIALIZATION_PASS scenarios=9 assertions=371

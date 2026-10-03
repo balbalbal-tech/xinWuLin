@@ -1,0 +1,105 @@
+{
+  "passed": true,
+  "assertions": 49,
+  "categories": [
+    "01 first mounted matching hash wins",
+    "02 explicit mount ordering, not filename sorting",
+    "03 first absent hash continues to later successful mount",
+    "04 loose open success shadows every package",
+    "05 empty opened loose file does not trigger fallback",
+    "06 malformed text is returned unchanged without parse fallback",
+    "07 failed supplied loose open falls back to packages",
+    "08 exact case succeeds before lowercase retry",
+    "09 lowercase retry after exact miss",
+    "10 lowercase retry after explicit exact open failure",
+    "11 no reverse case-insensitive search",
+    "12 first package decode error never tries later package",
+    "13 complete miss and throwing read",
+    "14 package query retains original byte hash",
+    "15 loose high bytes preserved during ASCII lowercase retry",
+    "16 source bytes/path/output ownership",
+    "17 input mount list mutation does not change precedence",
+    "18 invalid/duplicate/out-of-order mount keys",
+    "19 duplicate slash-normalized loose paths",
+    "20 virtual path traversal/NUL/relative guards",
+    "21 source identifiers and unavailable content guards",
+    "22 source snapshots have no cross-package cache history",
+    "23 exactly 32 successful mounts accepted",
+    "24 original settings/maps subset yields traced package origin",
+    "25 complete pinned input inventory includes rejected PACK variant"
+  ],
+  "originalPackages": [
+    {
+      "name": "serverlist.pak",
+      "sha256": "a71eee3d221b7213da36b4755352789d3c7f0fe960b0cd790299e64faa8f760d"
+    },
+    {
+      "name": "settings_s.pak",
+      "sha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0"
+    },
+    {
+      "name": "maps_s.pak",
+      "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585"
+    }
+  ],
+  "sample": {
+    "wor": {
+      "bytes": 113,
+      "sha256": "565cd4b73513dd9c9f60a1b069072d42768c375b9da65906031576445cde53a3",
+      "origin": {
+        "Kind": 1,
+        "SourceId": "maps_s.pak",
+        "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+        "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2E776F72",
+        "UsedAsciiLowercaseRetry": false,
+        "MountIndex": 1,
+        "ConfigurationKey": 3,
+        "PackageFileId": 4015120828
+      }
+    },
+    "mapList": {
+      "bytes": 46414,
+      "sha256": "53ff19c4d9e53b53772abd77a3536a19e7301f09ee50d46457ca71ab202e0495",
+      "origin": {
+        "Kind": 1,
+        "SourceId": "maps_s.pak",
+        "RequestedPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+        "OpenedPathHex": "2F6D6170732F6D61705F6C6973742E696E69",
+        "UsedAsciiLowercaseRetry": false,
+        "MountIndex": 1,
+        "ConfigurationKey": 3,
+        "PackageFileId": 669386892
+      }
+    }
+  },
+  "availablePackagesSample": {
+    "bytes": 113,
+    "sha256": "565cd4b73513dd9c9f60a1b069072d42768c375b9da65906031576445cde53a3",
+    "origin": {
+      "Kind": 1,
+      "SourceId": "maps_s.pak",
+      "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+      "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2E776F72",
+      "UsedAsciiLowercaseRetry": false,
+      "MountIndex": 1,
+      "ConfigurationKey": 3,
+      "PackageFileId": 4015120828
+    },
+    "rejectedConfiguredInputs": [
+      {
+        "name": "serverlist.pak",
+        "reason": "PACK signature rejected by observed original mode0/mode1 KAPK checks",
+        "headerHex": "5041434B"
+      }
+    ],
+    "missingConfiguredInputs": [
+      "update_s.pak",
+      "script_s.pak"
+    ],
+    "missingScope": "absent from pinned repository data directory; not assumed empty or universally absent from deployments",
+    "looseObservationCoverage": "none; this does not determine effective runtime content if a loose file exists"
+  },
+  "originalGsExecuted": false,
+  "hostFilesystemAdapterImplemented": false,
+  "mutableOriginalCacheImplemented": false
+}

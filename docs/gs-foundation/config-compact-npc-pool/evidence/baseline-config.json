@@ -1,0 +1,92 @@
+{
+  "scenarios": 9,
+  "assertions": 225,
+  "results": [
+    {
+      "name": "fixed path bytes and exact integer flow reaches actual owned roots",
+      "assertions": 18
+    },
+    {
+      "name": "missing key default blank nonnumeric and exact case are distinct",
+      "assertions": 32
+    },
+    {
+      "name": "numeric prefix signed division truncation and 31 byte getter boundary",
+      "assertions": 54
+    },
+    {
+      "name": "all seven source getters run in order and preserve Missle spelling",
+      "assertions": 17
+    },
+    {
+      "name": "unobserved catalog never becomes source open failure or cold default",
+      "assertions": 18
+    },
+    {
+      "name": "loose precedence preserves origin and selected errors never fall back",
+      "assertions": 31
+    },
+    {
+      "name": "input ownership bounded bytes and explicit pool budget remain independent",
+      "assertions": 7
+    },
+    {
+      "name": "real package member and edited original bytes drive actual root counts",
+      "assertions": 42
+    },
+    {
+      "name": "small composition has no arbitrary maximum import or startup side effects",
+      "assertions": 6
+    }
+  ],
+  "realEvidence": {
+    "packageSha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0",
+    "member": {
+      "MaximumOrigin": 1,
+      "FixedRequestedPathHex": "5C73657474696E67735C67616D655F73657474696E672E696E69",
+      "OriginalFileOrigin": {
+        "Kind": 1,
+        "SourceId": "original-settings_s.pak",
+        "RequestedPathHex": "5C73657474696E67735C67616D655F73657474696E672E696E69",
+        "OpenedPathHex": "2F73657474696E67732F67616D655F73657474696E672E696E69",
+        "UsedAsciiLowercaseRetry": false,
+        "MountIndex": 0,
+        "ConfigurationKey": 2,
+        "PackageFileId": 1774631137
+      },
+      "OpenedByteLength": 141,
+      "OpenedBytesSha256": "d23ccd853b3b1f3372d82257155a7208414f827c5b438f5a9087824b6589d264",
+      "IntegerGetterStatus": 1,
+      "SourceMaximum": 60000,
+      "SignedDivisionStride": 6000,
+      "RequestedFirstBlockRoots": 5999,
+      "GetterCallsCompleted": 7,
+      "OriginalGlobalConfigLoaderReturn": 1,
+      "CallerObservedLoaderNullCause": null,
+      "CallerObservationSourceId": null,
+      "CompleteOriginalStartupExecuted": false,
+      "OriginalGlobalPublicationExecuted": false
+    },
+    "capacityStatus": "NewRejectedBeforeConstruction",
+    "edits": [
+      {
+        "maximum": 20,
+        "byteLength": 138,
+        "sha256": "cf435d8f416304a6766dc92b731c9ec0933dd456da5d9c8fc84b39173adda17b",
+        "heldRoots": 1,
+        "total": 20,
+        "stride": 2,
+        "released": 1
+      },
+      {
+        "maximum": 30,
+        "byteLength": 138,
+        "sha256": "ed9fddcea8a6832bbf21fd5d122d864f8eaa1a34f3357ee4a2f7cbc2c9a78881",
+        "heldRoots": 2,
+        "total": 30,
+        "stride": 3,
+        "released": 2
+      }
+    ]
+  }
+}

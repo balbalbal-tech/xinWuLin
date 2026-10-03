@@ -1,0 +1,43 @@
+{
+  "mode": "full",
+  "assertions": 11989,
+  "scenarios": 0,
+  "cases": [],
+  "capacity": {
+    "measurements": {
+      "sourceMaximum": 2000,
+      "stride": 200,
+      "firstBlockRoots": 199,
+      "allRoots": 1990,
+      "usableIndices": 1990,
+      "reservedZeroSlots": 10,
+      "lazyBlocks": 9,
+      "word14AtFull": 9,
+      "word14AfterReleaseAll": 19,
+      "word14AfterReuseAll": 9,
+      "managedHeapHardLimit": "0x20000000",
+      "beforeManagedBytes": 7191632,
+      "firstBlockManagedBytes": 38676456,
+      "firstBlockDelta": 31484824,
+      "fullManagedBytes": 321267992,
+      "fullDelta": 314076360,
+      "residentBytes": 382529536,
+      "logicalAccounting": {
+        "RegistrySlots": 2000,
+        "PublishedBlocks": 10,
+        "ActualOwnedRootInstances": 1990,
+        "NativeArrayLogicalBytes": 13341040,
+        "ActualRetainedChildLogicalBytes": 3271560,
+        "ActualObservedChildPeakLogicalBytes": 3271612,
+        "ActualAttemptedChildRequests": 17910,
+        "ActualSuccessfulChildRequests": 17910,
+        "ActualCumulativeChildRequestBytes": 5524240,
+        "ReservedLocalIndices": 1990,
+        "NativeCodeExecuted": false
+      },
+      "releasedRoots": 1990,
+      "ServerReady": false
+    },
+    "weakSurvivors": 0
+  }
+}

@@ -37,6 +37,9 @@ public static class Recovered_ConfigNpcPool
 
     public static New_ConfigNpcPoolResult Recovered_InitializeFromFileSource(Recovered_GsFileSource source,
         New_NpcColdPoolLimits? newLimits=null)
+        =>InitializeFromFileSource(source,newLimits,false);
+    internal static New_ConfigNpcPoolResult InitializeFromFileSource(Recovered_GsFileSource source,
+        New_NpcColdPoolLimits? newLimits,bool compactRuntime)
     {
         ArgumentNullException.ThrowIfNull(source);Recovered_FileRead? selected;
         try
@@ -84,7 +87,7 @@ public static class Recovered_ConfigNpcPool
             return new(New_ConfigNpcPoolStatus.NewSelectedIniUnsupported,observation,null,
                 "Selected bytes exceed the existing safe INI/atoi subset; no fallback or claimed original failure");
         }
-        return Compose(observation,newLimits);
+        return Compose(observation,newLimits,compactRuntime);
     }
 
     /// <summary>Explicit external observation, not proved by a missing input catalog or a decode
@@ -92,6 +95,9 @@ public static class Recovered_ConfigNpcPool
     /// The observation label is caller provenance only, not verified filesystem evidence.</summary>
     public static New_ConfigNpcPoolResult Recovered_InitializeAfterExplicitLoaderNull(
         Recovered_KnownIniLoaderNullCause cause,string callerObservationSourceId,New_NpcColdPoolLimits? newLimits=null)
+        =>InitializeAfterExplicitLoaderNull(cause,callerObservationSourceId,newLimits,false);
+    internal static New_ConfigNpcPoolResult InitializeAfterExplicitLoaderNull(
+        Recovered_KnownIniLoaderNullCause cause,string callerObservationSourceId,New_NpcColdPoolLimits? newLimits,bool compactRuntime)
     {
         if(!Enum.IsDefined(cause))throw new ArgumentOutOfRangeException(nameof(cause));
         if(string.IsNullOrWhiteSpace(callerObservationSourceId)||callerObservationSourceId.Length>256||callerObservationSourceId.Contains('\0'))
@@ -99,14 +105,49 @@ public static class Recovered_ConfigNpcPool
         var observation=new Recovered_NpcMaximumObservation(Recovered_NpcMaximumOrigin.SourceColdDefaultAfterExplicitLoaderNull,
             PathHex,null,null,null,null,SourceColdNpcMaximum,SourceColdNpcMaximum/10,SourceColdNpcMaximum/10-1,
             0,0,cause,callerObservationSourceId);
-        return Compose(observation,newLimits);
+        return Compose(observation,newLimits,compactRuntime);
     }
-    private static New_ConfigNpcPoolResult Compose(Recovered_NpcMaximumObservation observation,New_NpcColdPoolLimits? limits)
+    private static New_ConfigNpcPoolResult Compose(Recovered_NpcMaximumObservation observation,New_NpcColdPoolLimits? limits,bool compactRuntime)
     {
         // Actual scalar value flows directly to the actual cold factory, never through report JSON.
-        var pool=Recovered_ColdNpcPool.Recovered_InitializeConfiguredAt4b08c7(observation.SourceMaximum!.Value,limits);
+        var pool=compactRuntime?
+            New_CompactRuntimeColdNpcPool.New_InitializeCompactRuntimeConfiguredAt4b08c7(observation.SourceMaximum!.Value,limits):
+            Recovered_ColdNpcPool.Recovered_InitializeConfiguredAt4b08c7(observation.SourceMaximum!.Value,limits);
         // Value result means no diagnostic heap allocation after the actual pool becomes owned.
         return new(pool.State is null?New_ConfigNpcPoolStatus.NewColdPoolStopped:New_ConfigNpcPoolStatus.ActualOwnedColdPoolReady,
             observation,pool,pool.NewFailure);
+    }
+}
+
+/// <summary>Explicit NEW compact storage selection and resolved resource budgets are separate
+/// from the unmodified source maximum and the actual initialization result. The selected profile
+/// is a policy choice, never evidence of construction or actor activation.</summary>
+public readonly record struct New_CompactRuntimeConfigNpcPoolResult(New_ConfigNpcPoolResult Result,
+    New_NpcColdPoolLimits SelectedLimits)
+{
+    public string SelectedStorageProfile=>"NEW compact runtime";
+    public Recovered_ColdNpcPool? OwnedPool=>Result.OwnedPool;
+}
+
+/// <summary>Opt-in compact composition. Uses the same fixed-path parser and source maximum as
+/// the audit entry, with a fixed actual compact-owner factory and no caller factory callback.</summary>
+public static class New_CompactRuntimeConfigNpcPool
+{
+    private static New_NpcColdPoolLimits Resolve(New_NpcColdPoolLimits? requested)
+    {
+        var defaults=New_CompactRuntimeColdNpcPool.New_CompactRuntimeDefaultLimits();
+        return requested is null?defaults:requested.BlockLimits is null?requested with{BlockLimits=defaults.BlockLimits}:requested;
+    }
+    public static New_CompactRuntimeConfigNpcPoolResult New_InitializeFromFileSource(
+        Recovered_GsFileSource source,New_NpcColdPoolLimits? newLimits=null)
+    {
+        var limits=Resolve(newLimits);
+        return new(Recovered_ConfigNpcPool.InitializeFromFileSource(source,limits,true),limits);
+    }
+    public static New_CompactRuntimeConfigNpcPoolResult New_InitializeAfterExplicitLoaderNull(
+        Recovered_KnownIniLoaderNullCause cause,string callerObservationSourceId,New_NpcColdPoolLimits? newLimits=null)
+    {
+        var limits=Resolve(newLimits);
+        return new(Recovered_ConfigNpcPool.InitializeAfterExplicitLoaderNull(cause,callerObservationSourceId,limits,true),limits);
     }
 }

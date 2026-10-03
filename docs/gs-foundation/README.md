@@ -391,6 +391,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The bounded tag component](lua-tag-table/README.md) initializes and grows real128-byte rows while mutating the same TableOwner accounting state. Independent validation passes fourteen scenarios / 138,376 assertions and1,430 source/model checks. Four unchanged old C# suites pass against the new assembly with nine outputs identical to the exact historical tree; ten strict compatibility cases, four default outputs and two regenerated files also pass. Ten Release builds and the clean full server have zero warnings/errors. Six initial rows occupy eight allocated slots but charge768 source bytes; unknown spare rows remain unknown. The legacy strict scripts intentionally reject changed hashes and require this aggregate cross-version workflow. [Integration evidence](lua-tag-table-integration.json) separates those proofs; no VM or script-registry readiness is implied.
 
+## Stage 84: complete2000 configuration-to-compact-pool composition
+
+[The explicit compact entry](config-compact-npc-pool/README.md) now reads the full2000 override and constructs the real199-root first block, then supports all1990 valid slots through the same cold owner and source bookkeeping. Independent Debug/Release each pass305 boundary assertions and11,989 actual-capacity checks, plus eleven unchanged regression suites. Twenty-nine builds,146 source checks,205 composition checks and the clean full server pass. Old Config/Cold JSON exactly matches a genuine pre-change snapshot. Parent full-pool incremental managed retention is314,076,360 bytes, RSS382,099,456 bytes, with every root released and zero weak survivors. Original60000/default30000 are rejected without clamping, and audit behavior remains unchanged. [Integration evidence](config-compact-npc-pool-integration.json) records actual configuration, capacity and remaining startup/AI boundaries.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

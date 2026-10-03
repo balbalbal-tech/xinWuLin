@@ -1,0 +1,28 @@
+{
+  "mode": "small",
+  "assertions": 305,
+  "scenarios": 5,
+  "cases": [
+    {
+      "name": "actual original/default capacities retain source values and reject",
+      "assertions": 36
+    },
+    {
+      "name": "profile selection budgets and source maximum remain separate",
+      "assertions": 48
+    },
+    {
+      "name": "same seven-getter errors and selected origin survive compact choice",
+      "assertions": 11
+    },
+    {
+      "name": "explicit compact small edit and null block budget use actual default policy",
+      "assertions": 4
+    },
+    {
+      "name": "first block budget succeeds lazy second block refusal retains ownership and word14",
+      "assertions": 204
+    }
+  ],
+  "capacity": null
+}

@@ -40,14 +40,17 @@ public sealed class Recovered_ColdNpcPool : IDisposable
 
     public static New_NpcColdInitializationResult Recovered_InitializeColdAt4baeaa(int totalIndexLimit,
         int blockStride,New_NpcColdPoolLimits? newLimits=null)
-        =>Initialize(totalIndexLimit,blockStride,newLimits,null);
+        =>Initialize(totalIndexLimit,blockStride,newLimits,null,false);
     public static New_NpcColdInitializationResult Recovered_InitializeConfiguredAt4b08c7(int configuredMaximum,
         New_NpcColdPoolLimits? newLimits=null)
-        =>Initialize(configuredMaximum,configuredMaximum/10,newLimits,null);
+        =>Initialize(configuredMaximum,configuredMaximum/10,newLimits,null,false);
     internal sealed record Fault(bool BeforeMetadata=false,bool AfterMetadata=false,bool BeforeReturn=false,
         int FailConstructorOrdinal=0,int FailBackingRequest=1,bool BeforeBlockPublication=false);
     internal static New_NpcColdInitializationResult InitializeForTest(int total,int stride,
-        New_NpcColdPoolLimits? limits,Fault fault)=>Initialize(total,stride,limits,fault);
+        New_NpcColdPoolLimits? limits,Fault fault)=>Initialize(total,stride,limits,fault,false);
+
+    internal static New_NpcColdInitializationResult InitializeCompactRuntime(int maximum,New_NpcColdPoolLimits? limits)
+        =>Initialize(maximum,maximum/10,limits,null,true);
 
     public static long Recovered_SourceMetadataLogicalBytes(int totalIndexLimit,int blockStride)
     {
@@ -56,11 +59,13 @@ public sealed class Recovered_ColdNpcPool : IDisposable
         //40 pool bytes, registry8*total, helper array16*blocks+8 cookie, backing8*stride each.
         return checked(40L+8L*totalIndexLimit+16L*(totalIndexLimit/blockStride)+8+8L*totalIndexLimit);
     }
-    private static New_NpcColdInitializationResult Initialize(int n,int s,New_NpcColdPoolLimits? requested,Fault? fault)
+    private static New_NpcColdInitializationResult Initialize(int n,int s,New_NpcColdPoolLimits? requested,Fault? fault,bool compactRuntime)
     {
-        var limits=requested??new();var blockLimits=limits.BlockLimits??new();
+        var limits=requested??new();
+        var blockLimits=limits.BlockLimits??(compactRuntime?New_OwnedNpcBlockPool.New_CompactRuntimeDefaultLimits():new());
+        int registryCeiling=compactRuntime?New_OwnedNpcBlockPool.New_CompactHardMaximumRegistrySlots:New_OwnedNpcBlockPool.HardMaximumRegistrySlots;
         New_NpcColdInitializationResult Reject(string reason)=>new(null,New_NpcColdInitializationStatus.NewRejectedBeforeConstruction,null,reason,null,null);
-        if(s<2||n<s||n%s!=0||n>blockLimits.MaximumRegistrySlots||n>New_OwnedNpcBlockPool.HardMaximumRegistrySlots)
+        if(s<2||n<s||n%s!=0||n>blockLimits.MaximumRegistrySlots||n>registryCeiling)
             return Reject("NEW complete-block positive dimensions/registry budget rejected before cold construction");
         if(limits.MaximumDenseHelpers is <1 or >1024||limits.MaximumSourceMetadataLogicalBytes is <0 or >2097152||
             n/s>limits.MaximumDenseHelpers||Recovered_SourceMetadataLogicalBytes(n,s)>limits.MaximumSourceMetadataLogicalBytes)
@@ -81,7 +86,7 @@ public sealed class Recovered_ColdNpcPool : IDisposable
             // Managed metadata is one combined constructor: NOT a trace of native intermediate
             // malloc/shell publication/backing steps. The existing actual table and dense maps
             // are used unchanged for normal complete state; no duplicate index authority exists.
-            pool.held=new(n,s,blockLimits);
+            pool.held=compactRuntime?New_OwnedNpcBlockPool.New_CreateCompactRuntimeOwner(n,s,blockLimits):new(n,s,blockLimits);
             pool.metadataLogical=Recovered_SourceMetadataLogicalBytes(n,s);
             if(fault?.AfterMetadata==true)throw new InvalidOperationException("NEW after actual metadata creation");
             first=pool.Materialize(0,fault);
@@ -169,4 +174,15 @@ public sealed class Recovered_ColdNpcPool : IDisposable
         return receipt;
     }
     public void Dispose()=>New_DisposeOwnedRoots();
+}
+
+/// <summary>Explicit NEW compact-runtime cold initialization. Source maximum is passed unchanged
+/// and divided by ten with signed truncation. The ordinary audit API and its limits are unchanged.</summary>
+public static class New_CompactRuntimeColdNpcPool
+{
+    public static New_NpcColdPoolLimits New_CompactRuntimeDefaultLimits()
+        =>new(New_OwnedNpcBlockPool.New_CompactRuntimeDefaultLimits());
+    public static New_NpcColdInitializationResult New_InitializeCompactRuntimeConfiguredAt4b08c7(
+        int configuredMaximum,New_NpcColdPoolLimits? newLimits=null)
+        =>Recovered_ColdNpcPool.InitializeCompactRuntime(configuredMaximum,newLimits);
 }

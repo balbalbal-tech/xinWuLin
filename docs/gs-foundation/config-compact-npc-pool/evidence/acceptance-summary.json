@@ -1,0 +1,60 @@
+{
+  "baselineCommit": "fca61dc9694000e5a00328071b362426d9217fdd",
+  "compactFrozenManifestSha256": "911c0bc9c37e898bc590df6130ebf0822965883bff2ad25b3950ff1afbb68cde",
+  "configurations": [
+    "Debug",
+    "Release"
+  ],
+  "newBoundaryScenarios": 5,
+  "newBoundaryAssertionsEach": 305,
+  "newCapacityAssertionsEach": 11989,
+  "sourceChecks": 146,
+  "compositionChecks": 205,
+  "builds": 29,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "oldIndependentSuitesEachConfiguration": 11,
+  "oldConfigAndColdJsonByteIdenticalToBaseline": true,
+  "defaultGraphByteIdentical": true,
+  "dependencyFiles": 61,
+  "unchangedRegressionPins": 33,
+  "existingProductionFilesChanged": 2,
+  "capacity": {
+    "measurements": {
+      "sourceMaximum": 2000,
+      "stride": 200,
+      "firstBlockRoots": 199,
+      "allRoots": 1990,
+      "usableIndices": 1990,
+      "reservedZeroSlots": 10,
+      "lazyBlocks": 9,
+      "word14AtFull": 9,
+      "word14AfterReleaseAll": 19,
+      "word14AfterReuseAll": 9,
+      "managedHeapHardLimit": "0x20000000",
+      "beforeManagedBytes": 7191632,
+      "firstBlockManagedBytes": 38676456,
+      "firstBlockDelta": 31484824,
+      "fullManagedBytes": 321267992,
+      "fullDelta": 314076360,
+      "residentBytes": 382529536,
+      "logicalAccounting": {
+        "RegistrySlots": 2000,
+        "PublishedBlocks": 10,
+        "ActualOwnedRootInstances": 1990,
+        "NativeArrayLogicalBytes": 13341040,
+        "ActualRetainedChildLogicalBytes": 3271560,
+        "ActualObservedChildPeakLogicalBytes": 3271612,
+        "ActualAttemptedChildRequests": 17910,
+        "ActualSuccessfulChildRequests": 17910,
+        "ActualCumulativeChildRequestBytes": 5524240,
+        "ReservedLocalIndices": 1990,
+        "NativeCodeExecuted": false
+      },
+      "releasedRoots": 1990,
+      "ServerReady": false
+    },
+    "weakSurvivors": 0
+  },
+  "ServerReady": false
+}
