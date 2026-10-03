@@ -16,7 +16,7 @@
 
 `server/GS/` 是当前逐项恢复的独立 .NET 基础模块；`tools/GsConfigInspect/` 是可运行的原配置查询入口。它可读取显式提供的原 PAK/INI、泉州 region、NPC 定义及脚本启动表，显示来源、哈希与未恢复边界。修改显式 loose 配置会改变实际查询结果。
 
-这是只读输入与状态查询，尚不启动登录、世界实体或 Lua，`ServerReady` 始终为 false。原文件绑定、运行命令和完整回归见 [配置入口](docs/gs-foundation/bootstrap/README.md)、[NPC 查询](docs/gs-foundation/npc-inspection/README.md) 和 [脚本配置查询](docs/gs-foundation/script-inspection/README.md)。包、原 GS 可执行文件及凭据不在这些新模块的提交中。
+这是只读输入与状态查询，尚不启动登录、世界实体或 Lua，`ServerReady` 始终为 false。原文件绑定、运行命令和完整回归见 [配置入口](docs/gs-foundation/bootstrap/README.md)、[NPC 查询](docs/gs-foundation/npc-inspection/README.md) 、[脚本配置查询](docs/gs-foundation/script-inspection/README.md) 和 [原坐标点查询](docs/gs-foundation/point-inspection/README.md)。包、原 GS 可执行文件及凭据不在这些新模块的提交中。
 
 ## 历史 Godot 联机基线
 

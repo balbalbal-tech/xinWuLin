@@ -1,0 +1,8 @@
+PASS optional and actual metadata descriptor
+PASS assignment and metadata gates
+PASS outside unobserved short and unsafe have independent fields
+PASS bad selected source never falls back or destroys accepted metadata
+PASS source mutation changes results not cache identity
+PASS bounded immutable point inputs
+PASS actual Map100 points and source profile
+GS_POINT_INSPECTION PASS scenarios=7 assertions=46

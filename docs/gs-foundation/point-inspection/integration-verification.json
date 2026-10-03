@@ -1,0 +1,37 @@
+{
+  "baseCommit": "ec293bbe1000ad2972a3cad02f1faedde44300c6",
+  "pointScenarios": 7,
+  "pointAssertions": 46,
+  "pointCliChecks": 25,
+  "oldRunnerEntriesExecutedIndependently": [
+    "GsFoundation.Bootstrap",
+    "GsConfig.MapInspection",
+    "GsConfig.NpcInspection",
+    "GsConfig.ScriptInspection"
+  ],
+  "oldChecks": {
+    "bootstrapAssertions": 54,
+    "bootstrapCli": 17,
+    "bootstrapElf": 23,
+    "mapAssertions": 97,
+    "mapCli": 17,
+    "npcAssertions": 52,
+    "npcCli": 32,
+    "scriptAssertions": 48,
+    "scriptCli": 31
+  },
+  "warnings": 0,
+  "errors": 0,
+  "eightOldAssertionSources": "byte-identical",
+  "recordedPointAndDependencyJson": "matches actual output",
+  "frozenFilesAfterAllRuns": "unchanged",
+  "extraPublishedBaselineRootServerCompile": {
+    "commit": "ec293bbe1000ad2972a3cad02f1faedde44300c6",
+    "warnings": 0,
+    "errors": 0,
+    "executed": false
+  },
+  "movementPerformed": false,
+  "originalGsExecuted": false,
+  "timestampUtc": "2026-10-03T12:40:35.924101+00:00"
+}

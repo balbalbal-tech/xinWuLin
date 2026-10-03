@@ -61,7 +61,11 @@ public static class Recovered_MapInspection
         return lower.AsSpan().EndsWith(".wor"u8) || lower.AsSpan().EndsWith("_region_s.dat"u8);
     }
     public static MapInspectionReport Inspect(Recovered_GsFileSource source, MapInspectionRequest request)
+    => Inspect(source, request, out _);
+
+    internal static MapInspectionReport Inspect(Recovered_GsFileSource source, MapInspectionRequest request, out Recovered_MapDescriptor? selectedDescriptor)
     {
+        selectedDescriptor = null;
         ArgumentNullException.ThrowIfNull(source); ArgumentNullException.ThrowIfNull(request);
         var resources = new List<MapResourceObservation>(); var regions = new List<RegionInspectionObservation>(); var records = new List<FixedNpcInspectionRecord>();
         int[] assignments = [], matches = []; byte[]? stem = null; Recovered_RegionRect? rectangle = null;
@@ -107,6 +111,7 @@ public static class Recovered_MapInspection
                 request.ServerCount, request.EffectiveServerIndices.ToArray());
             rectangle = descriptor.Rect; total = rectangle.Value.Count;
             if (total > MaxInspectionRegions) return Report(false, false, "NEW_region_candidate_budget_rejected");
+            selectedDescriptor = descriptor; // Same actual metadata bytes and accepted explicit assignment; never reconstructed from a report.
             using var candidatesHash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
             using var recordsHash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
             var tuple = new byte[13];

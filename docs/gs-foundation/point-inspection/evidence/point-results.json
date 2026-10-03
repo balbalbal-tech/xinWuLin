@@ -1,0 +1,837 @@
+{
+  "passed": true,
+  "scenarios": 7,
+  "assertions": 46,
+  "assertionNames": [
+    "point inspection not automatic",
+    "descriptor handed from actual metadata parsing",
+    "source triangle sum32/sum33 integer results without scaling",
+    "GS inputs and full uint32 trap retained",
+    "point hash and selected origin from actual bytes",
+    "same request shares bounded region cache",
+    "zero code and inspection success do not perform movement",
+    "unselected map does not construct query or read region",
+    "missing wor prevents descriptor/query",
+    "malformed present metadata not reconstructed from report fields",
+    "existing Map100 candidate cap rejects descriptor before point reads",
+    "explicit map selection required",
+    "catalog miss does not imply source open-failure clearing",
+    "unobserved source cached as observation without grids",
+    "outside source return255 with no trap/region provenance invented",
+    "unsafe signed cell remains unsupported",
+    "short present file needs trap prior; adapter does not supply one 0",
+    "cached short file never absorbs invented prior 0",
+    "short present file needs trap prior; adapter does not supply one 51",
+    "cached short file never absorbs invented prior 51",
+    "accepted actual descriptor survives bad-region full-map rejection",
+    "bad loose selected origin/hash retained without package replacement",
+    "first package decode failure does not invent origin/hash or try later package",
+    "repeated rejected query does not decode repeatedly",
+    "earlier unrelated decode rejection cannot suppress later healthy requested point",
+    "original field-loader return0 distinct from known cleared data",
+    "explicit byte edits alter code, trap and source hash",
+    "cache lifetime is request/source instance not caller label",
+    "zero points rejected",
+    "65 points rejected",
+    "infinite sequence bounded",
+    "input enumeration stops on65th point",
+    "input point array copied",
+    "64 distinct unavailable points fit bounded cache with no invented grids",
+    "signed32 extremes handled by recovered coordinate rules without scaling overflow",
+    "actual source package/config hashes pinned",
+    "actual combined map/point inspection is readonly success",
+    "actual46320 triangle boundary original codes/hash",
+    "cross-region raw MapTrap ID preserved",
+    "outside no-read and repeated point cache counts exact",
+    "actual runtime-observed missing member stays NotObserved",
+    "actual edit member resolved through live raw query path",
+    "actual explicit loose cell edit changes raw code and hash",
+    "original input unchanged server_package.ini",
+    "original input unchanged settings_s.pak",
+    "original input unchanged maps_s.pak"
+  ],
+  "actual": {
+    "points": {
+      "Requested": true,
+      "PointInspectionSucceeded": true,
+      "Complete": true,
+      "Status": "requested_static_query_results_available; movement_not_performed",
+      "MapId": 100,
+      "AssignmentMatched": true,
+      "DescriptorAvailable": true,
+      "MetadataSources": [
+        {
+          "Role": "map_list",
+          "File": {
+            "QueryPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+            "Status": "selected_bytes_read",
+            "Sha256": "53ff19c4d9e53b53772abd77a3536a19e7301f09ee50d46457ca71ab202e0495",
+            "ByteCount": 46414,
+            "Origin": {
+              "Kind": 1,
+              "SourceId": "original-maps",
+              "RequestedPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+              "OpenedPathHex": "2F6D6170732F6D61705F6C6973742E696E69",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 1,
+              "ConfigurationKey": 3,
+              "PackageFileId": 669386892
+            },
+            "Error": null
+          }
+        },
+        {
+          "Role": "worldset_by_ServerCount",
+          "File": {
+            "QueryPathHex": "5C6D6170735C776F726C647365745F312E696E69",
+            "Status": "selected_bytes_read",
+            "Sha256": "908f55002b3912370c8e4d942ce46443bd94a957942e8fdfbfda756297a3d552",
+            "ByteCount": 1853,
+            "Origin": {
+              "Kind": 1,
+              "SourceId": "original-maps",
+              "RequestedPathHex": "5C6D6170735C776F726C647365745F312E696E69",
+              "OpenedPathHex": "2F6D6170732F776F726C647365745F312E696E69",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 1,
+              "ConfigurationKey": 3,
+              "PackageFileId": 1129775702
+            },
+            "Error": null
+          }
+        },
+        {
+          "Role": "wor",
+          "File": {
+            "QueryPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+            "Status": "selected_bytes_read",
+            "Sha256": "565cd4b73513dd9c9f60a1b069072d42768c375b9da65906031576445cde53a3",
+            "ByteCount": 113,
+            "Origin": {
+              "Kind": 1,
+              "SourceId": "original-maps",
+              "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+              "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2E776F72",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 1,
+              "ConfigurationKey": 3,
+              "PackageFileId": 4015120828
+            },
+            "Error": null
+          }
+        }
+      ],
+      "RequestedPoints": [
+        {
+          "GsX": 46320,
+          "GsY": 88048
+        },
+        {
+          "GsX": 46320,
+          "GsY": 88049
+        },
+        {
+          "GsX": 41983,
+          "GsY": 89760
+        },
+        {
+          "GsX": 41984,
+          "GsY": 89760
+        },
+        {
+          "GsX": 0,
+          "GsY": 0
+        },
+        {
+          "GsX": 46320,
+          "GsY": 88048
+        }
+      ],
+      "Results": [
+        {
+          "MapId": 100,
+          "GsX": 46320,
+          "GsY": 88048,
+          "Status": 0,
+          "Location": {
+            "Status": 0,
+            "Region": {
+              "X": 90,
+              "Y": 85,
+              "GsOriginX": 46080,
+              "GsOriginY": 87040
+            },
+            "RegionArrayIndex": 14,
+            "CellX": 7,
+            "CellY": 31,
+            "WithinCellX": 16,
+            "WithinCellY": 16,
+            "StaticBarrierReturnBeforeRegionRead": null
+          },
+          "StaticBarrier": {
+            "Status": 0,
+            "Value": 1,
+            "IsKnown": true
+          },
+          "MapTrapScriptId": {
+            "Status": 0,
+            "Value": 0,
+            "IsKnown": true
+          },
+          "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038355C3039305F526567696F6E5F532E646174",
+          "RequestedMemberId": 3878722144,
+          "Origin": {
+            "Kind": 1,
+            "SourceId": "original-maps",
+            "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038355C3039305F526567696F6E5F532E646174",
+            "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2F765F3038352F3039305F526567696F6E5F532E646174",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 3878722144
+          },
+          "ContentBytes": 2100,
+          "ContentSha256": "12e266b9610bce61e101c3cbee1c61832a1a4d93218afb6a7203318dc3a96c02",
+          "Load": {
+            "Origin": 2,
+            "BarrierWrite": 1,
+            "TrapWrite": 0,
+            "BarrierLoaderReturn": 1,
+            "TrapLoaderReturn": 0,
+            "TrapSectionStatus": 1
+          },
+          "UsedExplicitPrior": false,
+          "UsedIrrelevantManagedPlaceholder": true,
+          "CacheHit": false,
+          "Rejection": null,
+          "DynamicBarrier": 0,
+          "PathPlanning": 0,
+          "Movement": 0,
+          "ScriptExecuted": false
+        },
+        {
+          "MapId": 100,
+          "GsX": 46320,
+          "GsY": 88049,
+          "Status": 0,
+          "Location": {
+            "Status": 0,
+            "Region": {
+              "X": 90,
+              "Y": 85,
+              "GsOriginX": 46080,
+              "GsOriginY": 87040
+            },
+            "RegionArrayIndex": 14,
+            "CellX": 7,
+            "CellY": 31,
+            "WithinCellX": 16,
+            "WithinCellY": 17,
+            "StaticBarrierReturnBeforeRegionRead": null
+          },
+          "StaticBarrier": {
+            "Status": 0,
+            "Value": 0,
+            "IsKnown": true
+          },
+          "MapTrapScriptId": {
+            "Status": 0,
+            "Value": 0,
+            "IsKnown": true
+          },
+          "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038355C3039305F526567696F6E5F532E646174",
+          "RequestedMemberId": 3878722144,
+          "Origin": {
+            "Kind": 1,
+            "SourceId": "original-maps",
+            "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038355C3039305F526567696F6E5F532E646174",
+            "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2F765F3038352F3039305F526567696F6E5F532E646174",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 3878722144
+          },
+          "ContentBytes": 2100,
+          "ContentSha256": "12e266b9610bce61e101c3cbee1c61832a1a4d93218afb6a7203318dc3a96c02",
+          "Load": {
+            "Origin": 2,
+            "BarrierWrite": 1,
+            "TrapWrite": 0,
+            "BarrierLoaderReturn": 1,
+            "TrapLoaderReturn": 0,
+            "TrapSectionStatus": 1
+          },
+          "UsedExplicitPrior": false,
+          "UsedIrrelevantManagedPlaceholder": true,
+          "CacheHit": true,
+          "Rejection": null,
+          "DynamicBarrier": 0,
+          "PathPlanning": 0,
+          "Movement": 0,
+          "ScriptExecuted": false
+        },
+        {
+          "MapId": 100,
+          "GsX": 41983,
+          "GsY": 89760,
+          "Status": 0,
+          "Location": {
+            "Status": 0,
+            "Region": {
+              "X": 81,
+              "Y": 87,
+              "GsOriginX": 41472,
+              "GsOriginY": 89088
+            },
+            "RegionArrayIndex": 65,
+            "CellX": 15,
+            "CellY": 21,
+            "WithinCellX": 31,
+            "WithinCellY": 0,
+            "StaticBarrierReturnBeforeRegionRead": null
+          },
+          "StaticBarrier": {
+            "Status": 0,
+            "Value": 0,
+            "IsKnown": true
+          },
+          "MapTrapScriptId": {
+            "Status": 0,
+            "Value": 1030932133,
+            "IsKnown": true
+          },
+          "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038375C3038315F526567696F6E5F532E646174",
+          "RequestedMemberId": 527876376,
+          "Origin": {
+            "Kind": 1,
+            "SourceId": "original-maps",
+            "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038375C3038315F526567696F6E5F532E646174",
+            "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2F765F3038372F3038315F526567696F6E5F532E646174",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 527876376
+          },
+          "ContentBytes": 2128,
+          "ContentSha256": "2d4b20dbf6752ec7dfaec1d3299dfdaa4532c3d135be88d5629fb6c08d550e5a",
+          "Load": {
+            "Origin": 2,
+            "BarrierWrite": 1,
+            "TrapWrite": 1,
+            "BarrierLoaderReturn": 1,
+            "TrapLoaderReturn": 1,
+            "TrapSectionStatus": 3
+          },
+          "UsedExplicitPrior": false,
+          "UsedIrrelevantManagedPlaceholder": true,
+          "CacheHit": false,
+          "Rejection": null,
+          "DynamicBarrier": 0,
+          "PathPlanning": 0,
+          "Movement": 0,
+          "ScriptExecuted": false
+        },
+        {
+          "MapId": 100,
+          "GsX": 41984,
+          "GsY": 89760,
+          "Status": 0,
+          "Location": {
+            "Status": 0,
+            "Region": {
+              "X": 82,
+              "Y": 87,
+              "GsOriginX": 41984,
+              "GsOriginY": 89088
+            },
+            "RegionArrayIndex": 66,
+            "CellX": 0,
+            "CellY": 21,
+            "WithinCellX": 0,
+            "WithinCellY": 0,
+            "StaticBarrierReturnBeforeRegionRead": null
+          },
+          "StaticBarrier": {
+            "Status": 0,
+            "Value": 0,
+            "IsKnown": true
+          },
+          "MapTrapScriptId": {
+            "Status": 0,
+            "Value": 1030932133,
+            "IsKnown": true
+          },
+          "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038375C3038325F526567696F6E5F532E646174",
+          "RequestedMemberId": 2240429764,
+          "Origin": {
+            "Kind": 1,
+            "SourceId": "original-maps",
+            "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038375C3038325F526567696F6E5F532E646174",
+            "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2F765F3038372F3038325F526567696F6E5F532E646174",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 2240429764
+          },
+          "ContentBytes": 2144,
+          "ContentSha256": "94a1a745b3e3adff6ae85eede48ea3cca4ab682e187809a28a8bb2b12469033d",
+          "Load": {
+            "Origin": 2,
+            "BarrierWrite": 1,
+            "TrapWrite": 1,
+            "BarrierLoaderReturn": 1,
+            "TrapLoaderReturn": 1,
+            "TrapSectionStatus": 3
+          },
+          "UsedExplicitPrior": false,
+          "UsedIrrelevantManagedPlaceholder": true,
+          "CacheHit": false,
+          "Rejection": null,
+          "DynamicBarrier": 0,
+          "PathPlanning": 0,
+          "Movement": 0,
+          "ScriptExecuted": false
+        },
+        {
+          "MapId": 100,
+          "GsX": 0,
+          "GsY": 0,
+          "Status": 1,
+          "Location": {
+            "Status": 1,
+            "Region": {
+              "X": 0,
+              "Y": 0,
+              "GsOriginX": 0,
+              "GsOriginY": 0
+            },
+            "RegionArrayIndex": null,
+            "CellX": 0,
+            "CellY": 0,
+            "WithinCellX": 0,
+            "WithinCellY": 0,
+            "StaticBarrierReturnBeforeRegionRead": 255
+          },
+          "StaticBarrier": {
+            "Status": 0,
+            "Value": 255,
+            "IsKnown": true
+          },
+          "MapTrapScriptId": {
+            "Status": 1,
+            "Value": null,
+            "IsKnown": false
+          },
+          "RequestedPathHex": null,
+          "RequestedMemberId": null,
+          "Origin": null,
+          "ContentBytes": null,
+          "ContentSha256": null,
+          "Load": null,
+          "UsedExplicitPrior": false,
+          "UsedIrrelevantManagedPlaceholder": false,
+          "CacheHit": false,
+          "Rejection": null,
+          "DynamicBarrier": 0,
+          "PathPlanning": 0,
+          "Movement": 0,
+          "ScriptExecuted": false
+        },
+        {
+          "MapId": 100,
+          "GsX": 46320,
+          "GsY": 88048,
+          "Status": 0,
+          "Location": {
+            "Status": 0,
+            "Region": {
+              "X": 90,
+              "Y": 85,
+              "GsOriginX": 46080,
+              "GsOriginY": 87040
+            },
+            "RegionArrayIndex": 14,
+            "CellX": 7,
+            "CellY": 31,
+            "WithinCellX": 16,
+            "WithinCellY": 16,
+            "StaticBarrierReturnBeforeRegionRead": null
+          },
+          "StaticBarrier": {
+            "Status": 0,
+            "Value": 1,
+            "IsKnown": true
+          },
+          "MapTrapScriptId": {
+            "Status": 0,
+            "Value": 0,
+            "IsKnown": true
+          },
+          "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038355C3039305F526567696F6E5F532E646174",
+          "RequestedMemberId": 3878722144,
+          "Origin": {
+            "Kind": 1,
+            "SourceId": "original-maps",
+            "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038355C3039305F526567696F6E5F532E646174",
+            "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2F765F3038352F3039305F526567696F6E5F532E646174",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 3878722144
+          },
+          "ContentBytes": 2100,
+          "ContentSha256": "12e266b9610bce61e101c3cbee1c61832a1a4d93218afb6a7203318dc3a96c02",
+          "Load": {
+            "Origin": 2,
+            "BarrierWrite": 1,
+            "TrapWrite": 0,
+            "BarrierLoaderReturn": 1,
+            "TrapLoaderReturn": 0,
+            "TrapSectionStatus": 1
+          },
+          "UsedExplicitPrior": false,
+          "UsedIrrelevantManagedPlaceholder": true,
+          "CacheHit": true,
+          "Rejection": null,
+          "DynamicBarrier": 0,
+          "PathPlanning": 0,
+          "Movement": 0,
+          "ScriptExecuted": false
+        }
+      ],
+      "Cache": {
+        "Entries": 3,
+        "OwnedGridBytes": 12288,
+        "SourceReadAttempts": 3,
+        "Hits": 2
+      },
+      "Movement": 0,
+      "WorldCreated": false,
+      "ScriptExecuted": false,
+      "Boundaries": [
+        "original GS signed32 integer coordinates supplied directly; no Lua\u003C\u003C5 or Unity conversion",
+        "descriptor from same actual map_list/worldset/wor byte reads and explicit accepted assignment; no report JSON input",
+        "Barrier and MapTrap knowledge remain independent; code0 is an original return code, not movement permission",
+        "no explicit prior import; short present file preserves Known barrier0 and MissingPrior MapTrap",
+        "catalog member miss means NotObserved, not original OS open failure or invented cleared grids",
+        "NEW request cap64; per-request cache64 entries/262144 owned grid bytes; cache never persists across requests",
+        "existing member acceptance8MiB is post bounded PAK decode32MiB; at most64 point source reads, not a total allocation/work cap",
+        "existing Map100 integration metadata gate includes2048-region candidate cap; over-limit descriptor is not published",
+        "metadata/full-map inspection has separate existing budgets and results; valid descriptor survives unrelated region rejection",
+        "no movement, entities, callbacks, script execution, network or path planning"
+      ]
+    },
+    "unobserved": {
+      "Requested": true,
+      "PointInspectionSucceeded": false,
+      "Complete": true,
+      "Status": "query_results_include_unknown_rejected_or_unsupported_fields",
+      "MapId": 100,
+      "AssignmentMatched": true,
+      "DescriptorAvailable": true,
+      "MetadataSources": [
+        {
+          "Role": "map_list",
+          "File": {
+            "QueryPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+            "Status": "selected_bytes_read",
+            "Sha256": "53ff19c4d9e53b53772abd77a3536a19e7301f09ee50d46457ca71ab202e0495",
+            "ByteCount": 46414,
+            "Origin": {
+              "Kind": 1,
+              "SourceId": "original-maps",
+              "RequestedPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+              "OpenedPathHex": "2F6D6170732F6D61705F6C6973742E696E69",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 1,
+              "ConfigurationKey": 3,
+              "PackageFileId": 669386892
+            },
+            "Error": null
+          }
+        },
+        {
+          "Role": "worldset_by_ServerCount",
+          "File": {
+            "QueryPathHex": "5C6D6170735C776F726C647365745F312E696E69",
+            "Status": "selected_bytes_read",
+            "Sha256": "908f55002b3912370c8e4d942ce46443bd94a957942e8fdfbfda756297a3d552",
+            "ByteCount": 1853,
+            "Origin": {
+              "Kind": 1,
+              "SourceId": "original-maps",
+              "RequestedPathHex": "5C6D6170735C776F726C647365745F312E696E69",
+              "OpenedPathHex": "2F6D6170732F776F726C647365745F312E696E69",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 1,
+              "ConfigurationKey": 3,
+              "PackageFileId": 1129775702
+            },
+            "Error": null
+          }
+        },
+        {
+          "Role": "wor",
+          "File": {
+            "QueryPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+            "Status": "selected_bytes_read",
+            "Sha256": "565cd4b73513dd9c9f60a1b069072d42768c375b9da65906031576445cde53a3",
+            "ByteCount": 113,
+            "Origin": {
+              "Kind": 1,
+              "SourceId": "original-maps",
+              "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+              "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2E776F72",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 1,
+              "ConfigurationKey": 3,
+              "PackageFileId": 4015120828
+            },
+            "Error": null
+          }
+        }
+      ],
+      "RequestedPoints": [
+        {
+          "GsX": 38912,
+          "GsY": 87040
+        }
+      ],
+      "Results": [
+        {
+          "MapId": 100,
+          "GsX": 38912,
+          "GsY": 87040,
+          "Status": 3,
+          "Location": {
+            "Status": 0,
+            "Region": {
+              "X": 76,
+              "Y": 85,
+              "GsOriginX": 38912,
+              "GsOriginY": 87040
+            },
+            "RegionArrayIndex": 0,
+            "CellX": 0,
+            "CellY": 0,
+            "WithinCellX": 0,
+            "WithinCellY": 0,
+            "StaticBarrierReturnBeforeRegionRead": null
+          },
+          "StaticBarrier": {
+            "Status": 2,
+            "Value": null,
+            "IsKnown": false
+          },
+          "MapTrapScriptId": {
+            "Status": 2,
+            "Value": null,
+            "IsKnown": false
+          },
+          "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038355C3037365F526567696F6E5F532E646174",
+          "RequestedMemberId": 1570942465,
+          "Origin": null,
+          "ContentBytes": null,
+          "ContentSha256": null,
+          "Load": null,
+          "UsedExplicitPrior": false,
+          "UsedIrrelevantManagedPlaceholder": false,
+          "CacheHit": false,
+          "Rejection": null,
+          "DynamicBarrier": 0,
+          "PathPlanning": 0,
+          "Movement": 0,
+          "ScriptExecuted": false
+        }
+      ],
+      "Cache": {
+        "Entries": 1,
+        "OwnedGridBytes": 0,
+        "SourceReadAttempts": 1,
+        "Hits": 0
+      },
+      "Movement": 0,
+      "WorldCreated": false,
+      "ScriptExecuted": false,
+      "Boundaries": [
+        "original GS signed32 integer coordinates supplied directly; no Lua\u003C\u003C5 or Unity conversion",
+        "descriptor from same actual map_list/worldset/wor byte reads and explicit accepted assignment; no report JSON input",
+        "Barrier and MapTrap knowledge remain independent; code0 is an original return code, not movement permission",
+        "no explicit prior import; short present file preserves Known barrier0 and MissingPrior MapTrap",
+        "catalog member miss means NotObserved, not original OS open failure or invented cleared grids",
+        "NEW request cap64; per-request cache64 entries/262144 owned grid bytes; cache never persists across requests",
+        "existing member acceptance8MiB is post bounded PAK decode32MiB; at most64 point source reads, not a total allocation/work cap",
+        "existing Map100 integration metadata gate includes2048-region candidate cap; over-limit descriptor is not published",
+        "metadata/full-map inspection has separate existing budgets and results; valid descriptor survives unrelated region rejection",
+        "no movement, entities, callbacks, script execution, network or path planning"
+      ]
+    },
+    "looseEdit": {
+      "Requested": true,
+      "PointInspectionSucceeded": true,
+      "Complete": true,
+      "Status": "requested_static_query_results_available; movement_not_performed",
+      "MapId": 100,
+      "AssignmentMatched": true,
+      "DescriptorAvailable": true,
+      "MetadataSources": [
+        {
+          "Role": "map_list",
+          "File": {
+            "QueryPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+            "Status": "selected_bytes_read",
+            "Sha256": "53ff19c4d9e53b53772abd77a3536a19e7301f09ee50d46457ca71ab202e0495",
+            "ByteCount": 46414,
+            "Origin": {
+              "Kind": 1,
+              "SourceId": "original-maps",
+              "RequestedPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+              "OpenedPathHex": "2F6D6170732F6D61705F6C6973742E696E69",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 1,
+              "ConfigurationKey": 3,
+              "PackageFileId": 669386892
+            },
+            "Error": null
+          }
+        },
+        {
+          "Role": "worldset_by_ServerCount",
+          "File": {
+            "QueryPathHex": "5C6D6170735C776F726C647365745F312E696E69",
+            "Status": "selected_bytes_read",
+            "Sha256": "908f55002b3912370c8e4d942ce46443bd94a957942e8fdfbfda756297a3d552",
+            "ByteCount": 1853,
+            "Origin": {
+              "Kind": 1,
+              "SourceId": "original-maps",
+              "RequestedPathHex": "5C6D6170735C776F726C647365745F312E696E69",
+              "OpenedPathHex": "2F6D6170732F776F726C647365745F312E696E69",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 1,
+              "ConfigurationKey": 3,
+              "PackageFileId": 1129775702
+            },
+            "Error": null
+          }
+        },
+        {
+          "Role": "wor",
+          "File": {
+            "QueryPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+            "Status": "selected_bytes_read",
+            "Sha256": "565cd4b73513dd9c9f60a1b069072d42768c375b9da65906031576445cde53a3",
+            "ByteCount": 113,
+            "Origin": {
+              "Kind": 1,
+              "SourceId": "original-maps",
+              "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+              "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2E776F72",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 1,
+              "ConfigurationKey": 3,
+              "PackageFileId": 4015120828
+            },
+            "Error": null
+          }
+        }
+      ],
+      "RequestedPoints": [
+        {
+          "GsX": 46320,
+          "GsY": 88048
+        }
+      ],
+      "Results": [
+        {
+          "MapId": 100,
+          "GsX": 46320,
+          "GsY": 88048,
+          "Status": 0,
+          "Location": {
+            "Status": 0,
+            "Region": {
+              "X": 90,
+              "Y": 85,
+              "GsOriginX": 46080,
+              "GsOriginY": 87040
+            },
+            "RegionArrayIndex": 14,
+            "CellX": 7,
+            "CellY": 31,
+            "WithinCellX": 16,
+            "WithinCellY": 16,
+            "StaticBarrierReturnBeforeRegionRead": null
+          },
+          "StaticBarrier": {
+            "Status": 0,
+            "Value": 2,
+            "IsKnown": true
+          },
+          "MapTrapScriptId": {
+            "Status": 0,
+            "Value": 0,
+            "IsKnown": true
+          },
+          "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038355C3039305F526567696F6E5F532E646174",
+          "RequestedMemberId": 3878722144,
+          "Origin": {
+            "Kind": 0,
+            "SourceId": "explicit-NEW-cell-edit",
+            "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038355C3039305F526567696F6E5F532E646174",
+            "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2F765F3038352F3039305F526567696F6E5F532E646174",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": null,
+            "ConfigurationKey": null,
+            "PackageFileId": null
+          },
+          "ContentBytes": 2100,
+          "ContentSha256": "e40742e47b836f2e8225d82b339d040ec558c4c4f75e92cf37aaeb1fb361c143",
+          "Load": {
+            "Origin": 2,
+            "BarrierWrite": 1,
+            "TrapWrite": 0,
+            "BarrierLoaderReturn": 1,
+            "TrapLoaderReturn": 0,
+            "TrapSectionStatus": 1
+          },
+          "UsedExplicitPrior": false,
+          "UsedIrrelevantManagedPlaceholder": true,
+          "CacheHit": false,
+          "Rejection": null,
+          "DynamicBarrier": 0,
+          "PathPlanning": 0,
+          "Movement": 0,
+          "ScriptExecuted": false
+        }
+      ],
+      "Cache": {
+        "Entries": 1,
+        "OwnedGridBytes": 4096,
+        "SourceReadAttempts": 1,
+        "Hits": 0
+      },
+      "Movement": 0,
+      "WorldCreated": false,
+      "ScriptExecuted": false,
+      "Boundaries": [
+        "original GS signed32 integer coordinates supplied directly; no Lua\u003C\u003C5 or Unity conversion",
+        "descriptor from same actual map_list/worldset/wor byte reads and explicit accepted assignment; no report JSON input",
+        "Barrier and MapTrap knowledge remain independent; code0 is an original return code, not movement permission",
+        "no explicit prior import; short present file preserves Known barrier0 and MissingPrior MapTrap",
+        "catalog member miss means NotObserved, not original OS open failure or invented cleared grids",
+        "NEW request cap64; per-request cache64 entries/262144 owned grid bytes; cache never persists across requests",
+        "existing member acceptance8MiB is post bounded PAK decode32MiB; at most64 point source reads, not a total allocation/work cap",
+        "existing Map100 integration metadata gate includes2048-region candidate cap; over-limit descriptor is not published",
+        "metadata/full-map inspection has separate existing budgets and results; valid descriptor survives unrelated region rejection",
+        "no movement, entities, callbacks, script execution, network or path planning"
+      ]
+    },
+    "fullMapCounts": {
+      "CandidateCount": 540,
+      "ReadableRegionMembers": 301,
+      "AbsentRegionMembers": 239
+    }
+  },
+  "originalGsExecuted": false
+}

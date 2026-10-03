@@ -171,6 +171,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The Character reset implementation](actor-initialization/README.md) now performs the complete direct write set of source helper `0x5ffada`: ten scalar fields, a 60-byte clear and the subsequent one-byte `0x20` overwrite. Post-integration Release tests pass nine scenarios / 130,444 assertions plus twenty static verifier tests. Identity, kind, heartbeat stamp and command-queue observations remain unchanged or explicitly unknown. Ordered constructor/template/Player evidence records later writes and unresolved prerequisites; this fragment does not announce a ready NPC or bypass attribute/subobject initialization.
 
+## Stage 29: original-coordinate point query entry
+
+[The bounded point-inspection CLI](point-inspection/README.md) now accepts up to 64 explicit original GS coordinate pairs and uses the same byte-derived map descriptor/source. Post-integration tests pass seven scenarios / 46 assertions and 25 CLI checks; all four prior runners were independently rerun with unchanged assertions. Original triangle 1/0, cross-region trap IDs, outside 255, unknown regions, short-file prior requirements and a deliberate loose-grid edit are verified. Assignment/metadata gates remain; an unrelated bad region never changes the requested point's own evidence. Results retain Movement=NotPerformed and independent field knowledge.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

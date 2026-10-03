@@ -12,7 +12,7 @@ internal static class Program
     {
         try
         {
-            var bindings = Parse(args, out var mapRequest, out var npcRequest, out var scriptRequest); // Validate the complete option set before any file read.
+            var bindings = Parse(args, out var mapRequest, out var npcRequest, out var scriptRequest, out var pointRequest); // Validate the complete option set before any file read.
             var inputs = new List<SuppliedInput>(); long totalBytes = 0;
             foreach (var b in bindings)
             {
@@ -23,30 +23,36 @@ internal static class Program
             var report = Recovered_ConfigBootstrap.Inspect(inputs.Where(i => i.Kind is SuppliedInputKind.LooseIni or SuppliedInputKind.Package), mapRequest,
                 mapRequest is null ? null : inputs.Where(i => i.Kind == SuppliedInputKind.MapLooseBytes), npcRequest,
                 npcRequest is null ? null : inputs.Where(i => i.Kind == SuppliedInputKind.NpcLooseBytes), scriptRequest,
-                scriptRequest is null ? null : inputs.Where(i => i.Kind == SuppliedInputKind.ScriptLooseBytes));
+                scriptRequest is null ? null : inputs.Where(i => i.Kind == SuppliedInputKind.ScriptLooseBytes), pointRequest);
             Console.WriteLine(JsonSerializer.Serialize(new {
                 Cli = "GsConfigInspect: NEW read-only catalog adapter",
                 ExplicitBindings = bindings.Select(b => new { b.SourceId, b.Kind, VirtualPathHex = Convert.ToHexString(b.VirtualPath), b.ExplicitHostPath }),
                 Report = report
             }, Json));
-            return report.ConfigurationReadSuccess && (report.MapInspection?.MapInspectionSucceeded ?? true) && (report.NpcDefinitionInspection?.NpcInspectionSucceeded ?? true) && (report.ScriptStartupInspection?.ScriptInspectionSucceeded ?? true) ? 0 : 2;
+            return report.ConfigurationReadSuccess && (report.MapInspection?.MapInspectionSucceeded ?? true) && (report.NpcDefinitionInspection?.NpcInspectionSucceeded ?? true) && (report.ScriptStartupInspection?.ScriptInspectionSucceeded ?? true) && (report.PointInspection?.PointInspectionSucceeded ?? true) ? 0 : 2;
         }
         catch (Exception e) when (e is ArgumentException or FormatException or IOException or UnauthorizedAccessException)
         {
             Console.WriteLine(JsonSerializer.Serialize(new { ServerReady = false, ConfigurationReadSuccess = false,
-                ErrorType = e.GetType().Name, Error = e.Message, Usage = "--package-config FILE [--gs-version FILE] [--pak VIRTUAL_PATH_HEX FILE]... [--map-id 100 --server-count N --effective-server-indices I[,I...] [--map-loose VIRTUAL_PATH_HEX FILE]...] [--npc-definitions [--npc-selector-sha256 HEX] [--npc-loose VIRTUAL_PATH_HEX FILE]...] [--script-startup [--script-selector-sha256 HEX] [--script-loose VIRTUAL_PATH_HEX FILE]...]; no directory scan" }, Json));
+                ErrorType = e.GetType().Name, Error = e.Message, Usage = "--package-config FILE [--gs-version FILE] [--pak VIRTUAL_PATH_HEX FILE]... [--map-id 100 --server-count N --effective-server-indices I[,I...] [--map-loose VIRTUAL_PATH_HEX FILE]...] [--npc-definitions [--npc-selector-sha256 HEX] [--npc-loose VIRTUAL_PATH_HEX FILE]...] [--script-startup [--script-selector-sha256 HEX] [--script-loose VIRTUAL_PATH_HEX FILE]...] [--gs-point GS_X GS_Y]...; no directory scan" }, Json));
             return 64;
         }
     }
-    private static List<Binding> Parse(string[] args, out MapInspectionRequest? mapRequest, out NpcDefinitionInspectionRequest? npcRequest, out ScriptStartupInspectionRequest? scriptRequest)
+    private static List<Binding> Parse(string[] args, out MapInspectionRequest? mapRequest, out NpcDefinitionInspectionRequest? npcRequest, out ScriptStartupInspectionRequest? scriptRequest, out GsPointInspectionRequest? pointRequest)
     {
         var bindings = new List<Binding>();
+        var points = new List<GsInspectionPoint>();
         var seen = new HashSet<string>(StringComparer.Ordinal); int packageCount = 0, mapFileCount = 0, baseFileCount = 0, npcFileCount = 0, scriptFileCount = 0;
         bool npcRequested = false, scriptRequested = false; string? selectorHash = null, scriptSelectorHash = null;
         int? mapId = null, serverCount = null; int[]? effectiveIndices = null;
         for (int i = 0; i < args.Length;)
         {
             string option = args[i++]; byte[] path; SuppliedInputKind kind;
+            if (option == "--gs-point")
+            {
+                if (points.Count == GsPointInspectionRequest.MaxPoints || i + 1 >= args.Length) throw new ArgumentException("Supply1..64 explicit GS integer point pairs");
+                points.Add(new(ParseInteger(args[i++]), ParseInteger(args[i++]))); continue;
+            }
             if (option == "--script-startup") { if (scriptRequested) throw new ArgumentException("Duplicate script inspection option"); scriptRequested = true; continue; }
             if (option == "--script-selector-sha256")
             { if (scriptSelectorHash is not null || i >= args.Length) throw new ArgumentException("Duplicate/missing script selector hash"); scriptSelectorHash = args[i++]; continue; }
@@ -99,6 +105,8 @@ internal static class Program
         npcRequest = npcRequested ? new NpcDefinitionInspectionRequest(selectorHash ?? NpcDefinitionInspectionRequest.PinnedOriginalSelectorSha256) : null;
         if (!scriptRequested && (scriptSelectorHash is not null || scriptFileCount > 0)) throw new ArgumentException("Script bindings/selector hash require explicit --script-startup");
         scriptRequest = scriptRequested ? new ScriptStartupInspectionRequest(scriptSelectorHash ?? ScriptStartupInspectionRequest.PinnedOriginalSelectorSha256) : null;
+        if (points.Count > 0 && mapRequest is null) throw new ArgumentException("GS point inspection requires explicit MapId/ServerCount/effective indices");
+        pointRequest = points.Count > 0 ? new GsPointInspectionRequest(points) : null;
         return bindings; // No package-config option is a valid missing-input report, never auto-discovery.
     }
     private static int ParseInteger(string text)

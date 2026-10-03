@@ -1,0 +1,80 @@
+{
+  "baselineCommit": "7b9a921a27ea47634bff5301d73597dd6c28b906",
+  "modifiedExistingFiles": [
+    {
+      "path": "server/GS/Bootstrap/Recovered_ConfigBootstrap.cs",
+      "baselineSha256": "f8a0343d09a3a7a0b2deb6e88c8cc9f7a6602dde64fcdcd13999ef8e7975ed97",
+      "newSha256": "7d8304ef880249c8585198b6b946e03ff09f168385b31e7ac8cf942eebe3ce77"
+    },
+    {
+      "path": "server/GS/Bootstrap/Recovered_MapInspection.cs",
+      "baselineSha256": "35accb0d9260f7f26734cfa4cef6a82773d4296873d04b5c49c975cec8482865",
+      "newSha256": "5cc0d6fe920380766bcd72fe23991d56a4467527d65fd5e4817f01c383f93062"
+    },
+    {
+      "path": "server/GS/Bootstrap/Recovered.GsBootstrap.csproj",
+      "baselineSha256": "754705fedc7da45d97e07ca089766fafd18b27dd274a2b31f0a44b67a42b6e7a",
+      "newSha256": "bdd1ffda27de642627303fd30e323aa53d772ef8e91462ef90f6885b4c42f628"
+    },
+    {
+      "path": "tools/GsConfigInspect/Program.cs",
+      "baselineSha256": "3f25b2cfa01db41ab724f71f914295a85f3aa8258155816fd25155799955983e",
+      "newSha256": "63ca448a62de086731cfe8ff315679f644078de229dd05ad933575aac2d84ef9"
+    },
+    {
+      "path": "tests/GsFoundation.Bootstrap/run-tests.sh",
+      "baselineSha256": "c407856533857343293ccbfa995346f53639211d45995c79d4e11f289cd53cac",
+      "newSha256": "eb5db028ea66bdc9e456bcbf880960510ac4e4f1664b95b5c23ad805151586cf"
+    },
+    {
+      "path": "tests/GsConfig.MapInspection/run-tests.sh",
+      "baselineSha256": "dd179cade3461cad61bcd3e8ff02a6a4e3562fd5bd3011d5b49d8855b24ca3f9",
+      "newSha256": "b88655aa2702899a6f2b79b631b1cf26ea98e753b84d6076b4f008171416f4ef"
+    },
+    {
+      "path": "tests/GsConfig.NpcInspection/run-tests.sh",
+      "baselineSha256": "7c54effc3c455bf756656aa114eef9ce39985ee7b34fccb58dd80d0a111eb13a",
+      "newSha256": "97921fa8b7eafee20119f87c47fb81c9f78cf89d13f8b54b3fc4341a7538788e"
+    },
+    {
+      "path": "tests/GsConfig.ScriptInspection/run-tests.sh",
+      "baselineSha256": "07e8a999346ecc9c1b473388116a7b816b076dbd7d109acb3b711a9b11657dbc",
+      "newSha256": "3136312f9c908bc1a2f7ea150c0694c3035657e2461af82de685a353a790570c"
+    }
+  ],
+  "unchangedRegressionAssertions": [
+    {
+      "path": "tests/GsFoundation.Bootstrap/Program.cs",
+      "sha256": "cd195af4c5e5d08096c335cad06d46fa16c341ac18d1a870fae75e860d65d963"
+    },
+    {
+      "path": "tests/GsFoundation.Bootstrap/test-cli.py",
+      "sha256": "87a54a8e13a0bec9baa89d8d90f4c6d6e6e087768177c856d9de0a7b8a2ce110"
+    },
+    {
+      "path": "tests/GsConfig.MapInspection/Program.cs",
+      "sha256": "b3d5f53a1ed2d1c2b59e514473c3beb3403dfd6c090b7cf11ecf5b9dc4a61ab4"
+    },
+    {
+      "path": "tests/GsConfig.MapInspection/test-cli.py",
+      "sha256": "27ded43d8df8c63bdd22b679d1f8ce097ff807263b0021af6b8b8d188823978f"
+    },
+    {
+      "path": "tests/GsConfig.NpcInspection/Program.cs",
+      "sha256": "0eb6101415721e02f0328f83bff027f41066c1807d694826265f8beea283b15c"
+    },
+    {
+      "path": "tests/GsConfig.NpcInspection/test-cli.py",
+      "sha256": "a14ec4c7cf9d64ffa85bea778b8b9e52f10cd17bae65a1b081e19b37d21dc8b1"
+    },
+    {
+      "path": "tests/GsConfig.ScriptInspection/Program.cs",
+      "sha256": "5fe44e8773472894cb7373360472322ff96a0504845015d072d2a6f0d687805e"
+    },
+    {
+      "path": "tests/GsConfig.ScriptInspection/test-cli.py",
+      "sha256": "efab9d009ca537d2a2b67786094f90fd5d55ff7c4ca771f48237fc24d7ed0cb1"
+    }
+  ],
+  "historicalManifests": "untouched; each belongs to its own stage commit"
+}
