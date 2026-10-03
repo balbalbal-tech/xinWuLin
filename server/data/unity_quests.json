@@ -1,0 +1,1033 @@
+{
+  "formatVersion": 1,
+  "provenance": {
+    "sourceRepository": "balbalbal-tech/jianxia2",
+    "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "scriptSha256": "ececaca03d542ecc22567c10d0bbfa2f3489487cfa1593a25ac63ed18b9ca1e3",
+    "schemaCatalogue": "docs/runtime-data/worlddb-catalogue.json"
+  },
+  "coordinateSystem": "Original Unity XYZ coordinates and heading degrees; no projection in data export",
+  "quests": [
+    {
+      "native": {
+        "questTypeID": 1201,
+        "questFlags": {
+          "isWatchStatus": true,
+          "isAutoAccept": false,
+          "isAutoSubmit": false,
+          "isStoryMode": false,
+          "isEnterSceneAeap": false,
+          "isLeaveSceneAeap": false,
+          "isCantArchive": false,
+          "isCantCancel": false,
+          "isPendReqQuest": false,
+          "isAnyReqQuest": false,
+          "isAnyCondition": false,
+          "isCancelFailed": false,
+          "isRemoveFailed": false,
+          "isDescForever": false,
+          "isShowSubmit": false,
+          "isHideTracker": false,
+          "isCantSfxHint": false,
+          "isNeedJoinGuild": false,
+          "isSkippable": false,
+          "isHeadless": false,
+          "isCheckOnlyActvtJoinable": false,
+          "isReferActvtWhenSubmit": false,
+          "isCantAcceptFullable": true,
+          "isCantSubmitFullable": true,
+          "isCantAcceptChequeFullable": false,
+          "isMapLimitHave": false,
+          "isCycleRemove": false,
+          "isPrivate": false
+        },
+        "questShow": 0,
+        "questClass": 2,
+        "questSubClass": 0,
+        "questPublisher": {
+          "objType": 2,
+          "objID": 13154
+        },
+        "questVerifier": {
+          "objType": 2,
+          "objID": 13420
+        },
+        "questGuider": {
+          "objType": 0,
+          "objID": 0
+        },
+        "questReferActvt": 0,
+        "questTimeMax": 0,
+        "questSameAsID": 0,
+        "questRepeatType": 0,
+        "questRepeatMax": 0,
+        "questLimitMapType": 0,
+        "questLimitMapID": 0,
+        "questReqMinLv": 1,
+        "questReqMaxLv": 0,
+        "questReqSect": 0,
+        "questReqCareer": 2,
+        "questReqGender": 0,
+        "questReqCamp": 0,
+        "questReqQuests": null,
+        "questReqCheques": null,
+        "questReqItems": null,
+        "questReqQuestion": {
+          "questionId": 0,
+          "optionId": 1
+        },
+        "questReqExtra": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questInitCheques": null,
+        "questInitItems": null,
+        "questInitExtra": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questRewardCheques": [
+          {
+            "chequeType": 1,
+            "chequeValue": 70,
+            "isExtra": false,
+            "chance": 0.0
+          }
+        ],
+        "questRewardItems": null,
+        "questRewardExtra": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questSubmitTest": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questSubmitRevise": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questWatchPlay": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questConditions": [
+          {
+            "conditionType": 1,
+            "conditionIds": [
+              1002
+            ],
+            "conditionNum": 1,
+            "conditionArgs": [
+              4,
+              1201200
+            ],
+            "conditionFlags": [
+              false,
+              false
+            ],
+            "forNavInfo": {
+              "objType": 0,
+              "objID": 0
+            }
+          }
+        ],
+        "questScripts": [
+          {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          {
+            "scriptIDs": null,
+            "scriptArgs": null
+          }
+        ],
+        "questBeforeDialogues": [
+          1201100,
+          0,
+          0,
+          0,
+          0
+        ],
+        "questAfterDialogues": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "questSkipCostID": 0,
+        "questSkipCost": 0,
+        "questCancelCostID": 0,
+        "questCancelCost": 10,
+        "questSortOrder": 0,
+        "questLeftId": 3
+      },
+      "name": "不平静的江湖",
+      "texts": {
+        "QUEST_NAME": {
+          "stringID": 64424510641,
+          "stringEN": null,
+          "stringCN": "不平静的江湖",
+          "stringVN": "Giang hồ phân tranh "
+        },
+        "QUEST_DESC": {
+          "stringID": 68719477937,
+          "stringEN": null,
+          "stringCN": null,
+          "stringVN": null
+        },
+        "QUEST_INTRO": {
+          "stringID": 73014445233,
+          "stringEN": null,
+          "stringCN": null,
+          "stringVN": null
+        },
+        "QUEST_PROMPT": {
+          "stringID": 77309412529,
+          "stringEN": null,
+          "stringCN": null,
+          "stringVN": null
+        },
+        "QUEST_DONE": {
+          "stringID": 85899347121,
+          "stringEN": null,
+          "stringCN": null,
+          "stringVN": null
+        },
+        "QUEST_NOT_DONE": {
+          "stringID": 90194314417,
+          "stringEN": null,
+          "stringCN": null,
+          "stringVN": null
+        }
+      },
+      "dialogues": [
+        {
+          "native": {
+            "dialogueId": 1201100,
+            "groupId": 1201100,
+            "title": "1",
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440154572,
+            "stringEN": null,
+            "stringCN": "[00fc00]NpcName[-]：又来了一位生力军，我们现在正急需你这样的帮手。",
+            "stringVN": "[00fc00]NpcName[-]: Lại một lực lượng mới đến, chúng ta cũng đang cần sự giúp đỡ gấp như các ngươi."
+          }
+        },
+        {
+          "native": {
+            "dialogueId": 1201101,
+            "groupId": 1201100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440154573,
+            "stringEN": null,
+            "stringCN": "[00fc00]NpcName[-]：现在[ffff00]天阴教主欧阳红印[-]正在武林盟中作孽，你也赶紧行动起来，为中原武林出一份力吧。",
+            "stringVN": "[00fc00]NpcName[-]: Bây giờ [ffff00]Thiên Âm Giáo Chủ[-] đang làm điều ác trong Võ Lâm Minh, ngươi nên hành động nhanh chóng và đóng góp cho võ lâm của Trung Nguyên."
+          }
+        },
+        {
+          "native": {
+            "dialogueId": 1201102,
+            "groupId": 1201100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440154574,
+            "stringEN": null,
+            "stringCN": "[00fc00]PlayerName[-]：我该怎么做呢？",
+            "stringVN": "[00fc00]PlayerName[-]: Ta nên làm gì?"
+          }
+        },
+        {
+          "native": {
+            "dialogueId": 1201103,
+            "groupId": 1201100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440154575,
+            "stringEN": null,
+            "stringCN": "[00fc00]NpcName[-]：现在形势紧急，你先全副武装，穿上背包里的武器和门派外装，做好战斗的准备吧！",
+            "stringVN": "[00fc00]NpcName[-]: Tình thế cấp bách, ngươi trước tiên chuẩn bị đầy đủ Vũ khí, trang bị Vũ khí trong hành trang cùng ngoại trang của môn phái, chuẩn bị chiến đấu!"
+          }
+        },
+        {
+          "native": {
+            "dialogueId": 1201200,
+            "groupId": 1201200,
+            "title": "1",
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440154672,
+            "stringEN": null,
+            "stringCN": "[00fc00]PlayerName[-]：师傅，我已准备妥当了。",
+            "stringVN": "[00fc00]PlayerName[-]: Sư phụ, ta đã sẵn sàng."
+          }
+        }
+      ],
+      "runtimeSupport": "candidate_talk_or_kill_only",
+      "unsupportedConditionTypes": []
+    },
+    {
+      "native": {
+        "questTypeID": 1202,
+        "questFlags": {
+          "isWatchStatus": true,
+          "isAutoAccept": false,
+          "isAutoSubmit": false,
+          "isStoryMode": false,
+          "isEnterSceneAeap": false,
+          "isLeaveSceneAeap": false,
+          "isCantArchive": false,
+          "isCantCancel": false,
+          "isPendReqQuest": false,
+          "isAnyReqQuest": false,
+          "isAnyCondition": false,
+          "isCancelFailed": false,
+          "isRemoveFailed": false,
+          "isDescForever": false,
+          "isShowSubmit": false,
+          "isHideTracker": false,
+          "isCantSfxHint": false,
+          "isNeedJoinGuild": false,
+          "isSkippable": false,
+          "isHeadless": false,
+          "isCheckOnlyActvtJoinable": false,
+          "isReferActvtWhenSubmit": false,
+          "isCantAcceptFullable": true,
+          "isCantSubmitFullable": true,
+          "isCantAcceptChequeFullable": false,
+          "isMapLimitHave": false,
+          "isCycleRemove": false,
+          "isPrivate": false
+        },
+        "questShow": 0,
+        "questClass": 2,
+        "questSubClass": 0,
+        "questPublisher": {
+          "objType": 2,
+          "objID": 13420
+        },
+        "questVerifier": {
+          "objType": 2,
+          "objID": 13420
+        },
+        "questGuider": {
+          "objType": 0,
+          "objID": 0
+        },
+        "questReferActvt": 0,
+        "questTimeMax": 0,
+        "questSameAsID": 0,
+        "questRepeatType": 0,
+        "questRepeatMax": 0,
+        "questLimitMapType": 0,
+        "questLimitMapID": 0,
+        "questReqMinLv": 1,
+        "questReqMaxLv": 0,
+        "questReqSect": 0,
+        "questReqCareer": 2,
+        "questReqGender": 0,
+        "questReqCamp": 0,
+        "questReqQuests": [
+          1201
+        ],
+        "questReqCheques": null,
+        "questReqItems": null,
+        "questReqQuestion": {
+          "questionId": 0,
+          "optionId": 1
+        },
+        "questReqExtra": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questInitCheques": null,
+        "questInitItems": null,
+        "questInitExtra": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questRewardCheques": [
+          {
+            "chequeType": 1,
+            "chequeValue": 200,
+            "isExtra": false,
+            "chance": 0.0
+          }
+        ],
+        "questRewardItems": null,
+        "questRewardExtra": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questSubmitTest": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questSubmitRevise": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questWatchPlay": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questConditions": [
+          {
+            "conditionType": 2,
+            "conditionIds": [
+              1087
+            ],
+            "conditionNum": 3,
+            "conditionArgs": [
+              4
+            ],
+            "conditionFlags": [
+              false,
+              false
+            ],
+            "forNavInfo": {
+              "objType": 0,
+              "objID": 0
+            }
+          }
+        ],
+        "questScripts": [
+          {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          {
+            "scriptIDs": null,
+            "scriptArgs": null
+          }
+        ],
+        "questBeforeDialogues": [
+          1202100,
+          0,
+          0,
+          0,
+          0
+        ],
+        "questAfterDialogues": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "questSkipCostID": 0,
+        "questSkipCost": 0,
+        "questCancelCostID": 0,
+        "questCancelCost": 10,
+        "questSortOrder": 0,
+        "questLeftId": 3
+      },
+      "name": "血战天阴教",
+      "texts": {
+        "QUEST_NAME": {
+          "stringID": 64424510642,
+          "stringEN": null,
+          "stringCN": "血战天阴教",
+          "stringVN": "Huyết Chiến Thiên Âm Giáo "
+        },
+        "QUEST_DESC": {
+          "stringID": 68719477938,
+          "stringEN": null,
+          "stringCN": null,
+          "stringVN": null
+        },
+        "QUEST_INTRO": {
+          "stringID": 73014445234,
+          "stringEN": null,
+          "stringCN": null,
+          "stringVN": null
+        },
+        "QUEST_PROMPT": {
+          "stringID": 77309412530,
+          "stringEN": null,
+          "stringCN": null,
+          "stringVN": null
+        },
+        "QUEST_DONE": {
+          "stringID": 85899347122,
+          "stringEN": null,
+          "stringCN": null,
+          "stringVN": null
+        },
+        "QUEST_NOT_DONE": {
+          "stringID": 90194314418,
+          "stringEN": null,
+          "stringCN": null,
+          "stringVN": null
+        }
+      },
+      "dialogues": [
+        {
+          "native": {
+            "dialogueId": 1202100,
+            "groupId": 1202100,
+            "title": "1",
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440155572,
+            "stringEN": null,
+            "stringCN": "[00fc00]PlayerName[-]：师傅，我已准备妥当了。",
+            "stringVN": "[00fc00]PlayerName[-]: Sư phụ, ta đã sẵn sàng."
+          }
+        },
+        {
+          "native": {
+            "dialogueId": 1202101,
+            "groupId": 1202100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440155573,
+            "stringEN": null,
+            "stringCN": "[00fc00]NpcName[-]：不错不错，我现在就教你使用本门派的武功。",
+            "stringVN": "[00fc00]NpcName[-]: Không tệ, hiện tại ta sẽ dạy ngươi sử dụng võ công của môn phái này."
+          }
+        },
+        {
+          "native": {
+            "dialogueId": 1202102,
+            "groupId": 1202100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440155574,
+            "stringEN": null,
+            "stringCN": "[00fc00]NpcName[-]：[ffff00]长按技能按钮[-]会跳出技能面板，把对应技能拖动到想更换的技能按钮上则可以[ffff00]更换技能[-]。",
+            "stringVN": "[00fc00]NpcName[-]:[ffff00]Nhấn và giữ nút kỹ năng[-] để hiện bảng kỹ năng, kéo kỹ năng tương ứng vào nút kỹ năng ngươi muốn thay đổi và ngươi có thể [ffff00]thay đổi kỹ năng[-]."
+          }
+        },
+        {
+          "native": {
+            "dialogueId": 1202103,
+            "groupId": 1202100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440155575,
+            "stringEN": null,
+            "stringCN": "[00fc00]PlayerName[-]：原来更换技能还有这么多讲究，我都还不知道呢！",
+            "stringVN": "[00fc00]PlayerName[-]: Vậy là có rất nhiều điều cần chú ý khi thay đổi kỹ năng, ta thậm chí còn không biết điều đó!"
+          }
+        },
+        {
+          "native": {
+            "dialogueId": 1202104,
+            "groupId": 1202100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440155576,
+            "stringEN": null,
+            "stringCN": "[00fc00]NpcName[-]：现在我来教你如何施放技能[FFED25]点击右下角的技能按钮[-]，可以直接对选中目标施放技能。",
+            "stringVN": "[00fc00]NpcName[-]: Bây giờ ta sẽ hướng dẫn ngươi cách sử dụng kỹ năng [FFED25] Nhấp vào nút kỹ năng [-]ở góc dưới bên phải để sử dụng kỹ năng trực tiếp lên mục tiêu đã chọn."
+          }
+        },
+        {
+          "native": {
+            "dialogueId": 1202105,
+            "groupId": 1202100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440155577,
+            "stringEN": null,
+            "stringCN": "[00fc00]PlayerName[-]：这战斗还真是高深莫测啊。",
+            "stringVN": "[00fc00]PlayerName[-]: Trận chiến này thực sự khó lường."
+          }
+        },
+        {
+          "native": {
+            "dialogueId": 1202106,
+            "groupId": 1202100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440155578,
+            "stringEN": null,
+            "stringCN": "[00fc00]NpcName[-]：没时间让你琢磨了，现在情况紧急，利用你现在所学，去周边协助武林盟的卫士杀死3个天阴教的恶徒吧。",
+            "stringVN": "[00fc00]NpcName[-]: Ta không có thời gian cho ngươi suy nghĩ, tình thế hiện tại rất cấp bách, hãy dùng những gì ngươi học được để giúp các vệ binh của Võ Lâm Minh tiêu diệt 3 tên giáo đồ của Thiên Âm phái."
+          }
+        }
+      ],
+      "runtimeSupport": "candidate_talk_or_kill_only",
+      "unsupportedConditionTypes": []
+    },
+    {
+      "native": {
+        "questTypeID": 1203,
+        "questFlags": {
+          "isWatchStatus": true,
+          "isAutoAccept": false,
+          "isAutoSubmit": false,
+          "isStoryMode": false,
+          "isEnterSceneAeap": false,
+          "isLeaveSceneAeap": false,
+          "isCantArchive": false,
+          "isCantCancel": false,
+          "isPendReqQuest": false,
+          "isAnyReqQuest": false,
+          "isAnyCondition": false,
+          "isCancelFailed": false,
+          "isRemoveFailed": false,
+          "isDescForever": false,
+          "isShowSubmit": false,
+          "isHideTracker": false,
+          "isCantSfxHint": false,
+          "isNeedJoinGuild": false,
+          "isSkippable": false,
+          "isHeadless": false,
+          "isCheckOnlyActvtJoinable": false,
+          "isReferActvtWhenSubmit": false,
+          "isCantAcceptFullable": true,
+          "isCantSubmitFullable": true,
+          "isCantAcceptChequeFullable": false,
+          "isMapLimitHave": false,
+          "isCycleRemove": false,
+          "isPrivate": false
+        },
+        "questShow": 0,
+        "questClass": 2,
+        "questSubClass": 0,
+        "questPublisher": {
+          "objType": 2,
+          "objID": 13420
+        },
+        "questVerifier": {
+          "objType": 2,
+          "objID": 13548
+        },
+        "questGuider": {
+          "objType": 0,
+          "objID": 0
+        },
+        "questReferActvt": 0,
+        "questTimeMax": 0,
+        "questSameAsID": 0,
+        "questRepeatType": 0,
+        "questRepeatMax": 0,
+        "questLimitMapType": 0,
+        "questLimitMapID": 0,
+        "questReqMinLv": 1,
+        "questReqMaxLv": 0,
+        "questReqSect": 0,
+        "questReqCareer": 2,
+        "questReqGender": 0,
+        "questReqCamp": 0,
+        "questReqQuests": [
+          1202
+        ],
+        "questReqCheques": null,
+        "questReqItems": null,
+        "questReqQuestion": {
+          "questionId": 0,
+          "optionId": 1
+        },
+        "questReqExtra": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questInitCheques": null,
+        "questInitItems": null,
+        "questInitExtra": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questRewardCheques": [
+          {
+            "chequeType": 1,
+            "chequeValue": 650,
+            "isExtra": false,
+            "chance": 0.0
+          }
+        ],
+        "questRewardItems": null,
+        "questRewardExtra": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questSubmitTest": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questSubmitRevise": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questWatchPlay": {
+          "scriptIDs": null,
+          "scriptArgs": null
+        },
+        "questConditions": [
+          {
+            "conditionType": 8,
+            "conditionIds": [
+              2
+            ],
+            "conditionNum": 1,
+            "conditionArgs": [
+              1
+            ],
+            "conditionFlags": [
+              true,
+              false
+            ],
+            "forNavInfo": {
+              "objType": 1,
+              "objID": 2
+            }
+          }
+        ],
+        "questScripts": [
+          {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          {
+            "scriptIDs": null,
+            "scriptArgs": null
+          },
+          {
+            "scriptIDs": null,
+            "scriptArgs": null
+          }
+        ],
+        "questBeforeDialogues": [
+          1203100,
+          0,
+          0,
+          0,
+          0
+        ],
+        "questAfterDialogues": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "questSkipCostID": 0,
+        "questSkipCost": 0,
+        "questCancelCostID": 0,
+        "questCancelCost": 10,
+        "questSortOrder": 0,
+        "questLeftId": 3
+      },
+      "name": "大破辽援",
+      "texts": {
+        "QUEST_NAME": {
+          "stringID": 64424510643,
+          "stringEN": null,
+          "stringCN": "大破辽援",
+          "stringVN": "Đại phá Liêu viện binh "
+        },
+        "QUEST_DESC": {
+          "stringID": 68719477939,
+          "stringEN": null,
+          "stringCN": null,
+          "stringVN": null
+        },
+        "QUEST_INTRO": {
+          "stringID": 73014445235,
+          "stringEN": null,
+          "stringCN": null,
+          "stringVN": null
+        },
+        "QUEST_PROMPT": {
+          "stringID": 77309412531,
+          "stringEN": null,
+          "stringCN": null,
+          "stringVN": null
+        },
+        "QUEST_DONE": {
+          "stringID": 85899347123,
+          "stringEN": null,
+          "stringCN": null,
+          "stringVN": null
+        },
+        "QUEST_NOT_DONE": {
+          "stringID": 90194314419,
+          "stringEN": null,
+          "stringCN": null,
+          "stringVN": null
+        }
+      },
+      "dialogues": [
+        {
+          "native": {
+            "dialogueId": 1203100,
+            "groupId": 1203100,
+            "title": "1",
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440156572,
+            "stringEN": null,
+            "stringCN": "[00fc00]NpcName[-]：很好，附近的天阴教的杂鱼们少了很多，我们赶紧上山去，阻止[ffff00]天阴教主欧阳红印[-]！",
+            "stringVN": "[00fc00]NpcName[-]: Tốt lắm, phụ cận Thiên Âm Giáo đã ít hơn rất nhiều, mau lên núi ngăn cản [ffff00]Thiên Âm môn chủ Âu Dương Hồng Ấn[-]!"
+          }
+        },
+        {
+          "native": {
+            "dialogueId": 1203101,
+            "groupId": 1203100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440156573,
+            "stringEN": null,
+            "stringCN": "[00fc00]PlayerName[-]：这个欧阳红印到底是谁？师傅把我叫到这里来究竟又是为什么？",
+            "stringVN": "[00fc00]PlayerName[-]: Âu Dương Hồng Ấn này là ai? Tại sao Sư phụ lại gọi ta đến đây?"
+          }
+        },
+        {
+          "native": {
+            "dialogueId": 1203102,
+            "groupId": 1203100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440156574,
+            "stringEN": null,
+            "stringCN": "[00fc00]NpcName[-]：我明白你一头雾水。但是现在实在是没工夫向你解释太多。我长话短说吧，这个欧阳红印是天阴教的教主，这个教是旨在收集散落在天下的[ffff00]山河社稷图碎片[-]而创立的。",
+            "stringVN": "[00fc00]NpcName[-]: Ta hiểu rằng ngươi đang bối rối. Nhưng bây giờ ta thực sự không có thời gian để giải thích quá nhiều với ngươi. Hãy để ta kể một câu chuyện ngắn, Âu Dương Hồng Ấn này là thủ lĩnh của Thiên Âm Giáo, được thành lập để thu thập[ffff00] Sơn Hà Xã Tắc Đồ [-]rải rác khắp thế giới."
+          }
+        },
+        {
+          "native": {
+            "dialogueId": 1203103,
+            "groupId": 1203100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440156575,
+            "stringEN": null,
+            "stringCN": "[00fc00]PlayerName[-]：[ffff00]山河社稷图碎片[-]？我听说过这个东西。据说得到了完整的山河社稷图，就能控制整个中原江山的归属。这个东西真的有那么神奇吗？",
+            "stringVN": "[00fc00]PlayerName[-]: [ffff00]Mảnh vỡ của Sơn Hà Xã Tắc Đồ[-]? Ta đã nghe nói về những thứ này. Người ta nói rằng người ta có thể kiểm soát toàn bộ Trung Nguyên với nó. Thứ này có thực sự kỳ diệu như vậy không?"
+          }
+        },
+        {
+          "native": {
+            "dialogueId": 1203104,
+            "groupId": 1203100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440156576,
+            "stringEN": null,
+            "stringCN": "[00fc00]NpcName[-]：没错，不但如此，这十几年间，天阴教已经[ffff00]收集了10个碎片中的9个[-]，而这[ffff00]最后一个碎片[-]，现在就在武林盟的[ffff00]风云二使[-]手中！如果让天阴教获得了这个碎片，那后果真是不堪设想！",
+            "stringVN": "[00fc00]NpcName[-]: Đúng vậy, không chỉ vậy, trong mười năm qua, Thiên Âm Giáo[ffff00] đã thu thập được 9 trên 10 mảnh[-], và mảnh cuối cùng[ffff00] này[-], hiện tại bàn tay của[ffff00] Phong Vân Nhị Sứ[-] của Võ Lâm Minh! Nếu để cho Thiên Âm Giáo lấy được mảnh này, hậu quả khó có thể tưởng tượng!"
+          }
+        },
+        {
+          "native": {
+            "dialogueId": 1203105,
+            "groupId": 1203100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440156577,
+            "stringEN": null,
+            "stringCN": "[00fc00]NpcName[-]：天阴教此次为了获得这个碎片，还以中原江山为饵，引诱[ffff00]辽国[-]出兵支援，现在形势紧急，大宋江山命悬一线！",
+            "stringVN": "[00fc00]NpcName[-]: Để có được mảnh này, Thiên Âm Giáo đã sử dụng Trung Nguyên làm mồi nhử để dụ [ffff00]Liêu Quốc[-] gửi quân đến hỗ trợ."
+          }
+        },
+        {
+          "native": {
+            "dialogueId": 1203106,
+            "groupId": 1203100,
+            "title": null,
+            "type": 0,
+            "who": 0,
+            "keep": 0,
+            "param": 0
+          },
+          "text": {
+            "stringID": 137440156578,
+            "stringEN": null,
+            "stringCN": "[00fc00]NpcName[-]：现在十大门派都出动了，一起来保卫这块山河社稷图碎片，事不宜迟，我们出发吧！",
+            "stringVN": "[00fc00]NpcName[-]: Hiện tại mười môn phái đứng đầu đã được phái đi, chúng ta cùng nhau bảo vệ mảnh này của Sơn Hà Xã Tắc Đồ, không chậm trễ nữa, đi thôi!"
+          }
+        }
+      ],
+      "runtimeSupport": "blocked_unknown_condition",
+      "unsupportedConditionTypes": [
+        8
+      ]
+    }
+  ],
+  "chequeTypeEnum": {
+    "None": 0,
+    "Exp": 1,
+    "VipExp": 2,
+    "Liveness": 3,
+    "ExpModulus": 4,
+    "GoldModulus": 5,
+    "BindGoldModulus": 6,
+    "Gold": 11,
+    "BindGold": 12,
+    "Diamond": 13,
+    "BindDiamond": 14,
+    "PotentialPoint": 15,
+    "SlaughterValue": 16,
+    "Prestige": 17,
+    "YouXiaValue": 18,
+    "XiaoYaoCoin": 19,
+    "XiaoYaoJade": 20,
+    "BattleExp": 21,
+    "TianMenValue": 22,
+    "ZiGuanGgeValue": 23,
+    "GuildContrib": 24,
+    "JingLi": 25,
+    "QiLi": 26,
+    "BankGold": 27,
+    "SchoolContribution": 28,
+    "xiuwei": 29,
+    "yueli": 30,
+    "StudyPoint": 31,
+    "Exploit": 32,
+    "Energy": 33,
+    "ShuMiYuan": 34,
+    "LiuShanMen": 35,
+    "BiaoJuLianMeng": 36,
+    "ShangHuiLianMeng": 37,
+    "WuLinMeng": 38,
+    "ZheChongShe": 39,
+    "DaMingFu": 40,
+    "ZiLuoShan": 41,
+    "WuXiangZong": 42,
+    "HuiNingFu": 43,
+    "QiLinZhai": 44,
+    "JianMeng": 45,
+    "BingBu": 46,
+    "DaLiSi": 47,
+    "ShenXianFu": 48,
+    "GuYiHui": 49,
+    "HouShu": 50,
+    "ZhanZhongYuan": 51,
+    "GuildProsperity": 52,
+    "PvpPoint": 53,
+    "MilitaryExploit": 54,
+    "OfficialCareerScore": 55,
+    "DouPoPoint": 56,
+    "TaiXuPoint": 57,
+    "Max": 58
+  },
+  "gaps": [
+    "Quest 1203 condition type 8 is preserved and blocked; no authored completion or reward bypass"
+  ]
+}

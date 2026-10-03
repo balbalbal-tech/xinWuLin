@@ -1,0 +1,77 @@
+{
+  "formatVersion": 1,
+  "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "neutralNpcCount": 65,
+  "starterNpcCount": 3,
+  "npcCount": 68,
+  "roleCount": 70,
+  "initialItemCount": 23,
+  "questCount": 3,
+  "initialSkillCount": 65,
+  "exportedSkillCount": 473,
+  "medicineSpellCount": 58,
+  "sourceStudySkillCount": 374,
+  "sourceRoleActionSkillCount": 41,
+  "scriptCount": 907,
+  "literalFunctionCount": 2868,
+  "unsupportedFunctionCount": 2,
+  "monsterSpawnCount": 210,
+  "monsterRespawnCount": 201,
+  "opaqueBlocks": [
+    "auto_shitu_quest"
+  ],
+  "missingScriptReferences": [
+    {
+      "spellID": 12434,
+      "path": "skills/yaopin/DouHun.lua"
+    },
+    {
+      "spellID": 12875,
+      "path": "skills/yaopin/NiLin.lua"
+    }
+  ],
+  "scriptExecuted": false,
+  "outputs": [
+    {
+      "name": "unity_bootstrap_text.json",
+      "bytes": 7790,
+      "sha256": "e9ad047c21b65db42556c9fa2aa2b7cc76d0be5589c11cf87d6cf87ddf2debae"
+    },
+    {
+      "name": "unity_items.json",
+      "bytes": 72056,
+      "sha256": "b34f19aa91fa0684c32154ec4a1ac7cffdd7645491767cf98c696dfa8d6519f4"
+    },
+    {
+      "name": "unity_monsters.json",
+      "bytes": 104656,
+      "sha256": "d75647684c7df1cd078e4d53b46b257692153d0e372847b66f52020ba9d6dbbc"
+    },
+    {
+      "name": "unity_npcs.json",
+      "bytes": 283415,
+      "sha256": "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686"
+    },
+    {
+      "name": "unity_quests.json",
+      "bytes": 31362,
+      "sha256": "f1452d64e685a8e2916f7e46810862b2dad6fc0588d7428531cceb79be3b231d"
+    },
+    {
+      "name": "unity_roles.json",
+      "bytes": 1286064,
+      "sha256": "66a9e2789762039a8880b47afb049220214576959c8492ebdb0a0b2af5d89168"
+    },
+    {
+      "name": "unity_script_literals.json",
+      "bytes": 1650429,
+      "sha256": "49c4a55735b452fcd9771bcdaff403e20ab4606f67f8df9b07301f6800d1c283"
+    },
+    {
+      "name": "unity_skills.json",
+      "bytes": 4165000,
+      "sha256": "a155c0c712e12da40d23957fc6f25ee34e043792e04702dcb2302c3a9f905d9e"
+    }
+  ]
+}

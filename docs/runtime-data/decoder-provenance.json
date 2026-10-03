@@ -1,0 +1,75 @@
+{
+  "sourceRepository": "balbalbal-tech/jianxia2",
+  "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "baselineTargetCommit": "b6af484bace072ce50a344b9c1fd4b0ab90ca575",
+  "inputs": [
+    {
+      "name": "hotfix.txt",
+      "bytes": 615,
+      "sha256": "4ff5637a1d0893c44ef9bd9c28010886be75d901feecb0b7ffa17d2ad1f94238"
+    },
+    {
+      "name": "script.bin",
+      "bytes": 60611,
+      "sha256": "ececaca03d542ecc22567c10d0bbfa2f3489487cfa1593a25ac63ed18b9ca1e3"
+    },
+    {
+      "name": "text.bin",
+      "bytes": 1708,
+      "sha256": "215c83a1cbce91ddfb702a83a57527281068db48cc95c6745fceee0442d55563"
+    },
+    {
+      "name": "worlddb.bin",
+      "bytes": 3607550,
+      "sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7"
+    }
+  ],
+  "readerSources": [
+    {
+      "source": "Assets/Scripts/Assembly-CSharp/Data/DBMgr.cs",
+      "sha256": "ddd2c36e2ad4dc41995f0cbb1ee18ef1e9f2850fbb365deb9674e536b5a2d4ee",
+      "bytes": 26941
+    },
+    {
+      "source": "Assets/Scripts/Assembly-CSharp/Data/CTableCache.cs",
+      "sha256": "25bd166426e7a2c25f911bab3eba8aa8fc1e1e059a6ceb56a279231a5b1a7d9f",
+      "bytes": 3979
+    },
+    {
+      "source": "Assets/Scripts/Assembly-CSharp/Data/DBTableIndex.cs",
+      "sha256": "fa9db7589380224d1066dffe04e4dc57da4bab5e9a7b474966b0e9a02a228443",
+      "bytes": 126
+    },
+    {
+      "source": "Assets/Scripts/Assembly-CSharp/Core/BinaryHelper.cs",
+      "sha256": "61e16e5bb891474be639b144ca173944dea76fab2db6de37edd1b036d6fa55bc",
+      "bytes": 9321
+    },
+    {
+      "source": "Assets/Scripts/Assembly-CSharp/Core/Utils.cs",
+      "sha256": "841c27da51df5f4282c7ad70f63175349659af66d7edaa64e7d03870bbd2b461",
+      "bytes": 6624
+    },
+    {
+      "source": "Assets/Scripts/Assembly-CSharp/Core/Utils0.cs",
+      "sha256": "e5beb862c66c1b076c13297f22bafd1ff1b3ccc1444a703a21a5481c719e428b",
+      "bytes": 2039
+    },
+    {
+      "source": "Assets/Scripts/Assembly-CSharp/Network/NetBuffer.cs",
+      "sha256": "0019b5cf8ef6772f553c9675e71ab9d1a6c7392c0dd13659d7141033aa4f9f4c",
+      "bytes": 7863
+    },
+    {
+      "source": "Assets/Scripts/Assembly-CSharp/Data/string_text_list.cs",
+      "sha256": "0b2fb23a43c88a96892df40377077fccbf9e377dde58506a15312db42cf172c9",
+      "bytes": 911
+    },
+    {
+      "source": "Assets/Scripts/Assembly-CSharp/Data/XBinaryHelper.cs",
+      "sha256": "87b7ca6235371548e90a040bd543561bcbcc345ac09fae64e67dc18b5647e2b9",
+      "bytes": 2554
+    }
+  ],
+  "executionPolicy": "Uploaded programs and extracted Lua were never executed. Only Python standard-library data decoders were run."
+}

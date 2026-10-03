@@ -1,0 +1,4341 @@
+{
+  "formatVersion": 1,
+  "provenance": {
+    "sourceRepository": "balbalbal-tech/jianxia2",
+    "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "scriptSha256": "ececaca03d542ecc22567c10d0bbfa2f3489487cfa1593a25ac63ed18b9ca1e3",
+    "schemaCatalogue": "docs/runtime-data/worlddb-catalogue.json"
+  },
+  "coordinateSystem": "Original Unity XYZ coordinates and heading degrees; no projection in data export",
+  "monsters": [
+    {
+      "prototype": {
+        "charTypeId": 1087,
+        "charFlags": {
+          "isUndead": false,
+          "isLossless": false,
+          "isJoinCombat": true,
+          "isFastTurn": true,
+          "isKeepDir": false,
+          "isActivity": false,
+          "isDeadEffect": false,
+          "isClientInvisible": false,
+          "isIgnoreInvisible": false,
+          "isOutCombatRevive": true,
+          "isShowUIAlways": true,
+          "isShowMinimap": false,
+          "isSenseCreature": false,
+          "isSensePlayer": true,
+          "isTeamLoot": false,
+          "isNoLootExp": false,
+          "is2DModel": true,
+          "isHideName": false,
+          "isHideHPBar": false,
+          "isTransfer": false,
+          "isSuperArmor": false,
+          "isGanJinShaJue": false
+        },
+        "charRace": 2,
+        "charCamp": 0,
+        "charElite": 6,
+        "charForce": 1087,
+        "charLoot": 0,
+        "charSpecial": 0,
+        "level": 1,
+        "elemType": 0,
+        "idleType": 2,
+        "favorType": 0,
+        "modelId": 4000,
+        "weaponLModelId": 0,
+        "weaponRModelId": 0,
+        "modelSfx": null,
+        "modelScale": 1.0,
+        "iconId": 0,
+        "minimapIconId": 0,
+        "minimapFontSize": 0,
+        "titleColor": 0,
+        "speedWalk": 0.5,
+        "speedRun": 1.0,
+        "speedWalkTurn": 360.0,
+        "speedRunTurn": 360.0,
+        "patrolRange": 2.0,
+        "boundRadius": 0.0,
+        "senseRadius": 0.0,
+        "combatRadius": 12.0,
+        "interactiveBestDist": 1.0,
+        "combatBestDist": 0.800000011920929,
+        "combatRangeMin": 0.10000000149011612,
+        "combatRangeMax": 1.0,
+        "minPatrolTime": 500,
+        "maxPatrolTime": 3000,
+        "minRespawnTime": 6000,
+        "maxRespawnTime": 6000,
+        "deadDisappearTime": 24000,
+        "lootSetIDs": null,
+        "defeatFactor": 0.0,
+        "aiScriptId": 448,
+        "spawnScriptIds": null,
+        "spawnScriptArgs": null,
+        "deadScriptIds": null,
+        "deadScriptArgs": null,
+        "playScriptIds": null,
+        "playScriptArgs": null,
+        "charRemark": null,
+        "spellElemType": 5,
+        "NameOffsetVar": 0.0
+      },
+      "name": "天阴死卫",
+      "nameText": {
+        "stringID": 38654706751,
+        "stringEN": null,
+        "stringCN": "天阴死卫",
+        "stringVN": "Thiên Âm tử vệ"
+      },
+      "model": {
+        "native": {
+          "Id": 4000,
+          "strFile": "monster_10001",
+          "funcParam": 0,
+          "defaultSfx": null,
+          "defaultScale": 1.0,
+          "deviation": null,
+          "frames": null,
+          "combination": null,
+          "modelColour": 0
+        },
+        "prefab": {
+          "source": "Assets/AssetUse/Monster/monster_10001.prefab",
+          "sha256": "bd12196ff25aab78b27cdb8ddafa468cb8d4506d679013933e82f82130218bf4"
+        },
+        "defaultAnimation": {
+          "source": "Assets/Resources/stand_532.anim",
+          "guid": "9644f5a757eef5248943652fdc1f1c02",
+          "name": "stand_532",
+          "sha256": "50807e97e855bf8b0a7a9e0cbdd7cb6688b1bcd0f2d849d75347f7c9bb90f7ed"
+        }
+      },
+      "spawns": [
+        {
+          "spawnId": 13155,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -38.242801666259766,
+          "y": 0.0,
+          "z": -20.400699615478516,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13156,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -43.227298736572266,
+          "y": 0.0,
+          "z": -20.400699615478516,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13157,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -40.55699920654297,
+          "y": 0.0,
+          "z": -19.871299743652344,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13158,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 38.20000076293945,
+          "y": 0.0,
+          "z": -19.871299743652344,
+          "o": 90.0000991821289,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13159,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -43.745399475097656,
+          "y": 0.0,
+          "z": -19.182300567626953,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13160,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -60.02519989013672,
+          "y": 0.0,
+          "z": -23.83370018005371,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13161,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -61.80099868774414,
+          "y": 0.0,
+          "z": -24.064599990844727,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13162,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -60.472999572753906,
+          "y": 0.0,
+          "z": -22.844499588012695,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13163,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -60.85710144042969,
+          "y": 0.0,
+          "z": -23.608299255371094,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13164,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -56.37889862060547,
+          "y": 0.0,
+          "z": -23.582599639892578,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13165,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -54.65140151977539,
+          "y": 0.0,
+          "z": -21.89699935913086,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13166,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -52.892398834228516,
+          "y": 0.0,
+          "z": -22.846799850463867,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13167,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -54.739200592041016,
+          "y": 0.0,
+          "z": -22.846799850463867,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13168,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -48.192100524902344,
+          "y": 0.0,
+          "z": -12.884200096130371,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13169,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -49.704898834228516,
+          "y": 0.0,
+          "z": -12.884200096130371,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13170,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -56.317901611328125,
+          "y": 0.0,
+          "z": -18.188400268554688,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13171,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -55.080501556396484,
+          "y": 0.0,
+          "z": -18.188400268554688,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13172,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -51.6411018371582,
+          "y": 0.0,
+          "z": -16.12070083618164,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13173,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -54.06700134277344,
+          "y": 0.0,
+          "z": -15.041099548339844,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13174,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -56.80699920654297,
+          "y": 0.0,
+          "z": -13.062199592590332,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13175,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -49.52909851074219,
+          "y": 0.0,
+          "z": -6.719379901885986,
+          "o": 89.9999008178711,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13176,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -50.65650177001953,
+          "y": 0.0,
+          "z": -8.290949821472168,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13177,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -45.405799865722656,
+          "y": 0.0,
+          "z": -5.635809898376465,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13178,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -47.248600006103516,
+          "y": 0.0,
+          "z": -6.859010219573975,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13179,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -46.40359878540039,
+          "y": 0.0,
+          "z": -8.42455005645752,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13185,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 48.2234992980957,
+          "y": 0.0,
+          "z": -18.40690040588379,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13186,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 60.6067008972168,
+          "y": 0.0,
+          "z": -25.093700408935547,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13187,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 56.05759811401367,
+          "y": 0.0,
+          "z": -24.5575008392334,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13188,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 52.43470001220703,
+          "y": 0.0,
+          "z": -22.13050079345703,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13189,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 49.817501068115234,
+          "y": 0.0,
+          "z": -16.91200065612793,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13190,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 44.765098571777344,
+          "y": 0.0,
+          "z": -16.104400634765625,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13192,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 39.391998291015625,
+          "y": 0.0,
+          "z": -15.90470027923584,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13193,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 39.806800842285156,
+          "y": 0.0,
+          "z": -12.404600143432617,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13194,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 41.777400970458984,
+          "y": 0.0,
+          "z": -14.074999809265137,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13195,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 28.587299346923828,
+          "y": 0.0,
+          "z": -14.58549976348877,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13196,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 28.3705997467041,
+          "y": 0.0,
+          "z": -15.696599960327148,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13197,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 25.9950008392334,
+          "y": 0.0,
+          "z": -15.19159984588623,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13198,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 27.51689910888672,
+          "y": 0.0,
+          "z": -14.239399909973145,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13199,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 21.106300354003906,
+          "y": 0.0,
+          "z": -13.22130012512207,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13200,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 22.86750030517578,
+          "y": 0.0,
+          "z": -10.515600204467773,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13201,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 21.257099151611328,
+          "y": 0.0,
+          "z": -10.663399696350098,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13202,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 19.699800491333008,
+          "y": 0.0,
+          "z": -10.663399696350098,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13203,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 17.385499954223633,
+          "y": 0.0,
+          "z": -8.073280334472656,
+          "o": 90.0000991821289,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13204,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 13.1697998046875,
+          "y": 0.0,
+          "z": -5.979599952697754,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13205,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 15.517000198364258,
+          "y": 0.0,
+          "z": -5.557449817657471,
+          "o": 89.9999008178711,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13206,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 0.4502809941768646,
+          "y": 0.0,
+          "z": -31.865699768066406,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13207,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -1.484570026397705,
+          "y": 0.0,
+          "z": -29.783100128173828,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13208,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 1.097540020942688,
+          "y": 0.0,
+          "z": -29.783100128173828,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13209,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 1.3487099409103394,
+          "y": 0.0,
+          "z": -22.411399841308594,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13210,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -1.6324800252914429,
+          "y": 0.0,
+          "z": -23.212099075317383,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13211,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 0.7842469811439514,
+          "y": 0.0,
+          "z": -24.459400177001953,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13212,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 17.939300537109375,
+          "y": 0.0,
+          "z": -33.847198486328125,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13213,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 17.09440040588379,
+          "y": 0.0,
+          "z": -32.7578010559082,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13214,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 19.155799865722656,
+          "y": 0.0,
+          "z": -32.7578010559082,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13215,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 25.422500610351562,
+          "y": 0.0,
+          "z": -23.284299850463867,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13216,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 21.111099243164062,
+          "y": 0.0,
+          "z": -23.284299850463867,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13217,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 22.041799545288086,
+          "y": 0.0,
+          "z": -25.686399459838867,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13219,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 38.10559844970703,
+          "y": 0.0,
+          "z": -26.47879981994629,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13220,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 40.874000549316406,
+          "y": 0.0,
+          "z": -26.47879981994629,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13221,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -20.71150016784668,
+          "y": 0.0,
+          "z": 29.192399978637695,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13222,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -20.579500198364258,
+          "y": 0.0,
+          "z": 30.44610023498535,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13223,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -18.93400001525879,
+          "y": 0.0,
+          "z": 30.44610023498535,
+          "o": 269.9989929199219,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13224,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -19.49839973449707,
+          "y": 0.0,
+          "z": 29.937400817871094,
+          "o": 89.9999008178711,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13225,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -29.454299926757812,
+          "y": 0.0,
+          "z": 31.49209976196289,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13226,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -29.454299926757812,
+          "y": 0.0,
+          "z": 30.01460075378418,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13227,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -28.4414005279541,
+          "y": 0.0,
+          "z": 30.01460075378418,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13228,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -27.417999267578125,
+          "y": 0.0,
+          "z": 30.292999267578125,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13229,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -22.635900497436523,
+          "y": 0.0,
+          "z": 34.897499084472656,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13230,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -24.034400939941406,
+          "y": 0.0,
+          "z": 33.4015007019043,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13231,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -22.11050033569336,
+          "y": 0.0,
+          "z": 32.143798828125,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13234,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 22.006099700927734,
+          "y": 0.0,
+          "z": 39.82109832763672,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13235,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 14.659500122070312,
+          "y": 0.0,
+          "z": 38.548301696777344,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13236,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 14.659500122070312,
+          "y": 0.0,
+          "z": 39.71200180053711,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13237,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 17.44849967956543,
+          "y": 0.0,
+          "z": 41.76639938354492,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13238,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 18.976999282836914,
+          "y": 0.0,
+          "z": 41.76639938354492,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13239,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 19.450199127197266,
+          "y": 0.0,
+          "z": 43.12009811401367,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13240,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 21.957000732421875,
+          "y": 0.0,
+          "z": 42.18040084838867,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13241,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 26.550899505615234,
+          "y": 0.0,
+          "z": 38.41630172729492,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13243,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 41.00640106201172,
+          "y": 0.0,
+          "z": 35.11410140991211,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13244,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 37.685699462890625,
+          "y": 0.0,
+          "z": 37.441200256347656,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13245,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 36.756099700927734,
+          "y": 0.0,
+          "z": 35.88629913330078,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13246,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 37.79930114746094,
+          "y": 0.0,
+          "z": 35.88629913330078,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13249,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 43.52429962158203,
+          "y": 0.0,
+          "z": 41.76250076293945,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13250,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 43.52429962158203,
+          "y": 0.0,
+          "z": 42.29750061035156,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13251,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 44.112701416015625,
+          "y": 0.0,
+          "z": 43.715599060058594,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13253,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 51.321800231933594,
+          "y": 0.0,
+          "z": 35.774898529052734,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13254,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 48.799800872802734,
+          "y": 0.0,
+          "z": 37.740299224853516,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13255,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 50.766998291015625,
+          "y": 0.0,
+          "z": 37.48830032348633,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13256,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 50.892601013183594,
+          "y": 0.0,
+          "z": 38.464900970458984,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13257,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 50.118499755859375,
+          "y": 0.0,
+          "z": 37.8317985534668,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13258,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 48.35609817504883,
+          "y": 0.0,
+          "z": 35.89789962768555,
+          "o": 89.9999008178711,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13259,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 45.60020065307617,
+          "y": 0.0,
+          "z": 35.29249954223633,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13260,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 44.89849853515625,
+          "y": 0.0,
+          "z": 34.79059982299805,
+          "o": 269.9989929199219,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13261,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 44.92399978637695,
+          "y": 0.0,
+          "z": 32.46780014038086,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13262,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 44.11940002441406,
+          "y": 0.0,
+          "z": 34.01219940185547,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13266,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 47.3916015625,
+          "y": 0.0,
+          "z": 17.391700744628906,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13270,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 44.765201568603516,
+          "y": 0.0,
+          "z": 0.9219790101051331,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13271,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 46.950801849365234,
+          "y": 0.0,
+          "z": 1.151379942893982,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13272,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 48.6702995300293,
+          "y": 0.0,
+          "z": 3.9654700756073,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13273,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 48.6702995300293,
+          "y": 0.0,
+          "z": 10.566900253295898,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13274,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 50.94380187988281,
+          "y": 0.0,
+          "z": 10.566900253295898,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13275,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 50.47669982910156,
+          "y": 0.0,
+          "z": 12.60890007019043,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13277,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 55.42290115356445,
+          "y": 0.0,
+          "z": 11.325300216674805,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13280,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 50.840301513671875,
+          "y": 0.0,
+          "z": -0.4609859883785248,
+          "o": 89.9999008178711,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13286,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 27.054000854492188,
+          "y": 0.0,
+          "z": 0.990522027015686,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13293,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 54.13710021972656,
+          "y": 0.0,
+          "z": -5.859920024871826,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13294,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 53.583099365234375,
+          "y": 0.0,
+          "z": -7.864530086517334,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13295,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 54.66859817504883,
+          "y": 0.0,
+          "z": -15.950599670410156,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13296,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 55.265098571777344,
+          "y": 0.0,
+          "z": -11.798199653625488,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13297,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 53.076698303222656,
+          "y": 0.0,
+          "z": -11.798199653625488,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13298,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 44.75680160522461,
+          "y": 0.0,
+          "z": -7.16910982131958,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13299,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 47.729400634765625,
+          "y": 0.0,
+          "z": -9.690360069274902,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13300,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 11.673600196838379,
+          "y": 0.0,
+          "z": -26.337200164794922,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13301,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 13.080900192260742,
+          "y": 0.0,
+          "z": -26.337200164794922,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13302,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 14.490099906921387,
+          "y": 0.0,
+          "z": -27.01129913330078,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13303,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 16.552000045776367,
+          "y": 0.0,
+          "z": -26.715900421142578,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13304,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 17.618799209594727,
+          "y": 0.0,
+          "z": -25.890300750732422,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13305,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 10.632100105285645,
+          "y": 0.0,
+          "z": -20.95159912109375,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13306,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 10.9483003616333,
+          "y": 0.0,
+          "z": -20.144500732421875,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13307,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 11.772100448608398,
+          "y": 0.0,
+          "z": -21.011699676513672,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13308,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 27.454700469970703,
+          "y": 0.0,
+          "z": -36.04650115966797,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13309,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 26.33049964904785,
+          "y": 0.0,
+          "z": -34.039398193359375,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13310,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 24.459999084472656,
+          "y": 0.0,
+          "z": -34.039398193359375,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13311,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 21.922199249267578,
+          "y": 0.0,
+          "z": -34.039398193359375,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13312,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 22.077899932861328,
+          "y": 0.0,
+          "z": -32.724700927734375,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13313,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 23.189599990844727,
+          "y": 0.0,
+          "z": -32.724700927734375,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13314,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 21.01609992980957,
+          "y": 0.0,
+          "z": -38.7224006652832,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13315,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 27.476499557495117,
+          "y": 0.0,
+          "z": -38.88050079345703,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13316,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 24.08370018005371,
+          "y": 0.0,
+          "z": -39.10770034790039,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13317,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 24.08370018005371,
+          "y": 0.0,
+          "z": -38.2406005859375,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13318,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 23.15880012512207,
+          "y": 0.0,
+          "z": -36.911800384521484,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13319,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 26.49489974975586,
+          "y": 0.0,
+          "z": -39.7317008972168,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13320,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 25.701200485229492,
+          "y": 0.0,
+          "z": -38.855201721191406,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13321,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 23.35810089111328,
+          "y": 0.0,
+          "z": -38.855201721191406,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13322,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 7.493239879608154,
+          "y": 0.0,
+          "z": -32.41859817504883,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13323,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 5.758910179138184,
+          "y": 0.0,
+          "z": -33.55390167236328,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13324,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 7.228179931640625,
+          "y": 0.0,
+          "z": -35.211700439453125,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13325,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 8.553520202636719,
+          "y": 0.0,
+          "z": -35.211700439453125,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13326,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 14.757599830627441,
+          "y": 0.0,
+          "z": -39.40530014038086,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13327,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 15.764300346374512,
+          "y": 0.0,
+          "z": -38.12879943847656,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13328,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 14.676899909973145,
+          "y": 0.0,
+          "z": -38.12879943847656,
+          "o": 89.9999008178711,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13329,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 13.903900146484375,
+          "y": 0.0,
+          "z": -39.02080154418945,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13330,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 9.59589958190918,
+          "y": 0.0,
+          "z": -39.64970016479492,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13331,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 10.627099990844727,
+          "y": 0.0,
+          "z": -40.81639862060547,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13332,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 9.498310089111328,
+          "y": 0.0,
+          "z": -40.96480178833008,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13333,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 1.1372499465942383,
+          "y": 0.0,
+          "z": -39.31779861450195,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13334,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -4.230400085449219,
+          "y": 0.0,
+          "z": -42.70859909057617,
+          "o": 90.0000991821289,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13335,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -6.009079933166504,
+          "y": 0.0,
+          "z": -40.73590087890625,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13336,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -7.4217400550842285,
+          "y": 0.0,
+          "z": -39.22249984741211,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13337,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -7.4217400550842285,
+          "y": 0.0,
+          "z": -39.83679962158203,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13338,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -6.672840118408203,
+          "y": 0.0,
+          "z": -39.83679962158203,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13339,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -8.727560043334961,
+          "y": 0.0,
+          "z": -33.44029998779297,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13340,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -7.035920143127441,
+          "y": 0.0,
+          "z": -33.44029998779297,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13341,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -5.976210117340088,
+          "y": 0.0,
+          "z": -34.359798431396484,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13342,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -7.142930030822754,
+          "y": 0.0,
+          "z": -34.359798431396484,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13343,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -8.999360084533691,
+          "y": 0.0,
+          "z": -34.47710037231445,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13344,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -9.663310050964355,
+          "y": 0.0,
+          "z": -34.47710037231445,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13345,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -19.73550033569336,
+          "y": 0.0,
+          "z": -41.614498138427734,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13346,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -18.707000732421875,
+          "y": 0.0,
+          "z": -41.614498138427734,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13347,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -18.707000732421875,
+          "y": 0.0,
+          "z": -42.329898834228516,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13348,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -17.96380043029785,
+          "y": 0.0,
+          "z": -42.329898834228516,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13349,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -19.37470054626465,
+          "y": 0.0,
+          "z": -29.304800033569336,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13353,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -18.97089958190918,
+          "y": 0.0,
+          "z": -37.26729965209961,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13354,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -20.956199645996094,
+          "y": 0.0,
+          "z": -34.6609001159668,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13355,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -25.00160026550293,
+          "y": 0.0,
+          "z": -35.99039840698242,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13356,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -27.805599212646484,
+          "y": 0.0,
+          "z": -38.530799865722656,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13357,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -26.00480079650879,
+          "y": 0.0,
+          "z": -40.336700439453125,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13358,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -27.35140037536621,
+          "y": 0.0,
+          "z": -41.665000915527344,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13359,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -33.977500915527344,
+          "y": 0.0,
+          "z": -31.59819984436035,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13361,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -38.61920166015625,
+          "y": 0.0,
+          "z": -38.69919967651367,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13371,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -37.422401428222656,
+          "y": 0.0,
+          "z": 17.27739906311035,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13373,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -41.05929946899414,
+          "y": 0.0,
+          "z": 15.436699867248535,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13379,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -57.77399826049805,
+          "y": 0.0,
+          "z": 30.10930061340332,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13380,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -53.700199127197266,
+          "y": 0.0,
+          "z": 28.24720001220703,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13381,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -51.190399169921875,
+          "y": 0.0,
+          "z": 34.52439880371094,
+          "o": 89.9999008178711,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13382,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -58.588600158691406,
+          "y": 0.0,
+          "z": 30.60890007019043,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13383,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -59.589900970458984,
+          "y": 0.0,
+          "z": 29.74679946899414,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13384,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -59.21820068359375,
+          "y": 0.0,
+          "z": 25.561399459838867,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13385,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -59.175201416015625,
+          "y": 0.0,
+          "z": 23.300500869750977,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13386,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -58.309200286865234,
+          "y": 0.0,
+          "z": 24.108600616455078,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13387,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -56.43730163574219,
+          "y": 0.0,
+          "z": 25.283300399780273,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13388,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -54.61800003051758,
+          "y": 0.0,
+          "z": 27.58370018005371,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13389,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -49.67679977416992,
+          "y": 0.0,
+          "z": 27.58370018005371,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13390,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -28.52790069580078,
+          "y": 0.0,
+          "z": 27.010700225830078,
+          "o": 90.0000991821289,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13391,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -30.072900772094727,
+          "y": 0.0,
+          "z": 24.188899993896484,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13392,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -31.77519989013672,
+          "y": 0.0,
+          "z": 22.305700302124023,
+          "o": 269.9989929199219,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 13393,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -15.949799537658691,
+          "y": 0.0,
+          "z": 31.681299209594727,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 15349,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 36.39189910888672,
+          "y": 0.0,
+          "z": 28.162900924682617,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 15350,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 31.783199310302734,
+          "y": 0.0,
+          "z": 41.84510040283203,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 15351,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -23.825199127197266,
+          "y": 0.0,
+          "z": 40.61539840698242,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 15352,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -34.732601165771484,
+          "y": 0.0,
+          "z": 40.00149917602539,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 15354,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -39.170501708984375,
+          "y": 0.0,
+          "z": 30.059999465942383,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 15355,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -44.55270004272461,
+          "y": 0.0,
+          "z": 25.412799835205078,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 15357,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 43.10369873046875,
+          "y": 0.0,
+          "z": 31.340900421142578,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 15358,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -41.359901428222656,
+          "y": 0.0,
+          "z": -23.914400100708008,
+          "o": 90.02870178222656,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 15359,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -38.770198822021484,
+          "y": 0.0,
+          "z": -25.496999740600586,
+          "o": 270.0090026855469,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 15361,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -15.607399940490723,
+          "y": 0.0,
+          "z": -30.585500717163086,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 15362,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -9.216190338134766,
+          "y": 0.0,
+          "z": -29.69179916381836,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 15364,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 23.97480010986328,
+          "y": 0.0,
+          "z": -22.834400177001953,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 15365,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 18.939599990844727,
+          "y": 0.0,
+          "z": -20.743600845336914,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 15366,
+          "flags": {
+            "isRespawn": true,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 22.2052001953125,
+          "y": 0.0,
+          "z": -18.300899505615234,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 46383,
+          "flags": {
+            "isRespawn": false,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 53.63779830932617,
+          "y": 0.0,
+          "z": 2.491569995880127,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 46387,
+          "flags": {
+            "isRespawn": false,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -49.447200775146484,
+          "y": 0.0,
+          "z": 29.7460994720459,
+          "o": 0.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 46389,
+          "flags": {
+            "isRespawn": false,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -50.6870002746582,
+          "y": 0.0,
+          "z": 33.125701904296875,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 46391,
+          "flags": {
+            "isRespawn": false,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -45.71179962158203,
+          "y": 0.0,
+          "z": 30.612499237060547,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 46399,
+          "flags": {
+            "isRespawn": false,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 30.668100357055664,
+          "y": 0.0,
+          "z": 36.174400329589844,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 46409,
+          "flags": {
+            "isRespawn": false,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": 38.3286018371582,
+          "y": 0.0,
+          "z": -25.237499237060547,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 46413,
+          "flags": {
+            "isRespawn": false,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -18.007299423217773,
+          "y": 0.0,
+          "z": -28.900400161743164,
+          "o": 180.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 46417,
+          "flags": {
+            "isRespawn": false,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -32.540199279785156,
+          "y": 0.0,
+          "z": -27.368099212646484,
+          "o": 270.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        },
+        {
+          "spawnId": 46423,
+          "flags": {
+            "isRespawn": false,
+            "isPlaceholder": false
+          },
+          "entry": 1087,
+          "level": 0,
+          "round": 0,
+          "map_id": 1,
+          "map_type": 1,
+          "x": -26.53510093688965,
+          "y": 0.0,
+          "z": -29.996299743652344,
+          "o": 90.0,
+          "idleType": 0,
+          "wayPointId": 0,
+          "stageIndex": 0,
+          "trait": 0
+        }
+      ],
+      "respawningSpawnCount": 201,
+      "aiStatus": "blocked_missing_scriptable_mapping_and_AI_448",
+      "spellCovers": [
+        {
+          "Id": 4668629462723,
+          "monsterID": 1087,
+          "spellID": 11971,
+          "animIdGo": "act",
+          "spellStageTime": [
+            0,
+            767,
+            333,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "Raw speed/range/respawn data is available; missing AI is not replaced with invented original behavior"
+  ]
+}

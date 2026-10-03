@@ -1,0 +1,241 @@
+{
+  "formatVersion": 1,
+  "provenance": {
+    "sourceRepository": "balbalbal-tech/jianxia2",
+    "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "scriptSha256": "ececaca03d542ecc22567c10d0bbfa2f3489487cfa1593a25ac63ed18b9ca1e3",
+    "schemaCatalogue": "docs/runtime-data/worlddb-catalogue.json"
+  },
+  "coordinateSystem": "Original Unity XYZ coordinates and heading degrees; no projection in data export",
+  "texts": [
+    {
+      "stringID": 1000,
+      "stringEN": null,
+      "stringCN": "正在连接服务器...",
+      "stringVN": "Kết nối tới máy chủ..."
+    },
+    {
+      "stringID": 1001,
+      "stringEN": null,
+      "stringCN": "正在初始化安装包...",
+      "stringVN": "Đang khởi tạo gói cài đặt..."
+    },
+    {
+      "stringID": 1002,
+      "stringEN": null,
+      "stringCN": "正在检查版本...",
+      "stringVN": "Đang kiểm tra phiên bản..."
+    },
+    {
+      "stringID": 1003,
+      "stringEN": null,
+      "stringCN": "正在下载资源",
+      "stringVN": "Tải tài nguyên"
+    },
+    {
+      "stringID": 1004,
+      "stringEN": null,
+      "stringCN": "版本已经升级，快快更新版本体验吧！\n新的安装包, 大小{0}M",
+      "stringVN": "Phiên bản đã được nâng cấp, hãy nhanh chóng cập nhật phiên bản để trải nghiệm nhé! \\n Gói cài đặt mới, kích thước {0}M"
+    },
+    {
+      "stringID": 1005,
+      "stringEN": null,
+      "stringCN": "下载安装",
+      "stringVN": "Tải xuống và cài đặt"
+    },
+    {
+      "stringID": 1006,
+      "stringEN": null,
+      "stringCN": "正在下载更新内容，请耐心等待......",
+      "stringVN": "Đang tải xuống nội dung cập nhật, vui lòng kiên nhẫn..."
+    },
+    {
+      "stringID": 1007,
+      "stringEN": null,
+      "stringCN": "下载更新内容完成...",
+      "stringVN": "Đã hoàn tất tải xuống các bản cập nhật..."
+    },
+    {
+      "stringID": 1008,
+      "stringEN": null,
+      "stringCN": "更新完毕，游戏即将重启",
+      "stringVN": "Cập nhật hoàn tất, trò chơi sẽ sớm khởi động lại"
+    },
+    {
+      "stringID": 1009,
+      "stringEN": null,
+      "stringCN": "更新完毕，游戏将在{0}秒后重启......",
+      "stringVN": "Cập nhật hoàn tất, trò chơi sẽ khởi động lại sau {0} giây..."
+    },
+    {
+      "stringID": 1010,
+      "stringEN": null,
+      "stringCN": "下载文件校验失败",
+      "stringVN": "Xác minh tệp tải xuống không thành công"
+    },
+    {
+      "stringID": 1011,
+      "stringEN": null,
+      "stringCN": "重试",
+      "stringVN": "Thử lại"
+    },
+    {
+      "stringID": 1012,
+      "stringEN": null,
+      "stringCN": "连接更新服务器失败",
+      "stringVN": "Kết nối với máy chủ cập nhật không thành công"
+    },
+    {
+      "stringID": 1013,
+      "stringEN": null,
+      "stringCN": "需要更新下载{0}，建议您在wifi环境下载，请点击确认是否继续下载",
+      "stringVN": "Cần phải cập nhật và tải xuống {0}. Bạn nên tải xuống trong môi trường có wifi. Vui lòng nhấp để xác nhận có tiếp tục tải xuống hay không"
+    },
+    {
+      "stringID": 1014,
+      "stringEN": null,
+      "stringCN": "检查版本完成",
+      "stringVN": "Kiểm tra phiên bản xong"
+    },
+    {
+      "stringID": 1015,
+      "stringEN": null,
+      "stringCN": "当前非WIFI网络，是否开启后台下载!!!!",
+      "stringVN": "Hiện tại không có WIFI, có mở tải xuống không!!!!"
+    },
+    {
+      "stringID": 1016,
+      "stringEN": null,
+      "stringCN": "需要更新资源,即将切换到更新界面",
+      "stringVN": "Tài nguyên cần được cập nhật và giao diện cập nhật sẽ sớm được chuyển đổi"
+    },
+    {
+      "stringID": 1017,
+      "stringEN": null,
+      "stringCN": "连接更新服务器失败,正在重试 [75E25B]{0}[-]",
+      "stringVN": "Không kết nối được với máy chủ cập nhật, đang thử lại[75E25B]{0}[-]"
+    },
+    {
+      "stringID": 1018,
+      "stringEN": null,
+      "stringCN": "与服务器断开链接",
+      "stringVN": "Ngắt kết nối khỏi máy chủ"
+    },
+    {
+      "stringID": 1019,
+      "stringEN": null,
+      "stringCN": "下载文件{0}校验失败,正在重试 [75E25B]{1}[-]",
+      "stringVN": "Không thể xác minh tệp {0} tải xuống, đang thử lại[75E25B]{1}[-]"
+    },
+    {
+      "stringID": 1020,
+      "stringEN": null,
+      "stringCN": "确认",
+      "stringVN": "Xác nhận"
+    },
+    {
+      "stringID": 1021,
+      "stringEN": null,
+      "stringCN": "取消",
+      "stringVN": "Hủy bỏ"
+    },
+    {
+      "stringID": 1022,
+      "stringEN": null,
+      "stringCN": "当前版本过低，请下载游戏最新版本",
+      "stringVN": "Phiên bản hiện tại quá thấp, vui lòng tải xuống phiên bản mới nhất của trò chơi"
+    },
+    {
+      "stringID": 1023,
+      "stringEN": null,
+      "stringCN": "网络错误,是否重试?",
+      "stringVN": "Lỗi mạng, bạn có muốn thử lại không?"
+    },
+    {
+      "stringID": 1024,
+      "stringEN": null,
+      "stringCN": "正在检查版本,请稍等…",
+      "stringVN": "Đang kiểm tra phiên bản, vui lòng đợi..."
+    },
+    {
+      "stringID": 1025,
+      "stringEN": null,
+      "stringCN": "更新",
+      "stringVN": "Thay mới"
+    },
+    {
+      "stringID": 1026,
+      "stringEN": null,
+      "stringCN": "检查到新的版本,建议在Wifi环境下下载\n本次下载大小[00FF00]{0}M[-]",
+      "stringVN": "Một phiên bản mới đã được phát hiện và bạn nên tải xuống phiên bản này trong môi trường Wi-Fi.  Kích thước tải xuống [00FF00]{0}[-] M"
+    },
+    {
+      "stringID": 1027,
+      "stringEN": null,
+      "stringCN": "下载进度 {0}%",
+      "stringVN": "Tiến trình tải xuống {0}%"
+    },
+    {
+      "stringID": 1028,
+      "stringEN": null,
+      "stringCN": "游戏版本更新,需要重新下载安装包",
+      "stringVN": "Phiên bản trò chơi được cập nhật, bạn cần tải lại gói cài đặt"
+    },
+    {
+      "stringID": 1029,
+      "stringEN": null,
+      "stringCN": "是否重新连接?",
+      "stringVN": "Bạn có muốn kết nối lại không?"
+    },
+    {
+      "stringID": 1030,
+      "stringEN": null,
+      "stringCN": "退出",
+      "stringVN": "Từ bỏ"
+    },
+    {
+      "stringID": 1031,
+      "stringEN": null,
+      "stringCN": "重连",
+      "stringVN": "Kết nối lại"
+    },
+    {
+      "stringID": 1032,
+      "stringEN": null,
+      "stringCN": "连接中…",
+      "stringVN": "Đang kết nối…"
+    },
+    {
+      "stringID": 1033,
+      "stringEN": null,
+      "stringCN": "资源加载中…",
+      "stringVN": "Đang tải tài nguyên..."
+    },
+    {
+      "stringID": 1040,
+      "stringEN": null,
+      "stringCN": "正在获取版本信息…",
+      "stringVN": "Đang tìm thông tin phiên bản..."
+    },
+    {
+      "stringID": 1041,
+      "stringEN": null,
+      "stringCN": "正在检查版本…",
+      "stringVN": "Đang kiểm tra phiên bản..."
+    },
+    {
+      "stringID": 1042,
+      "stringEN": null,
+      "stringCN": "下载中…",
+      "stringVN": "Đang tải xuống..."
+    },
+    {
+      "stringID": 1043,
+      "stringEN": null,
+      "stringCN": "更新下载完成，需要重启游戏以生效",
+      "stringVN": "Quá trình tải bản cập nhật hoàn tất, bạn cần khởi động lại trò chơi để có hiệu lực"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+test_compressed_tail_rejected (test_unity_decoders.FramingTests.test_compressed_tail_rejected) ... ok
+test_deflate_and_gzip (test_unity_decoders.FramingTests.test_deflate_and_gzip) ... ok
+test_duplicate_row_key (test_unity_decoders.FramingTests.test_duplicate_row_key) ... ok
+test_index_duplicate (test_unity_decoders.FramingTests.test_index_duplicate) ... ok
+test_index_offsets (test_unity_decoders.FramingTests.test_index_offsets) ... ok
+test_index_too_short_and_tail (test_unity_decoders.FramingTests.test_index_too_short_and_tail) ... ok
+test_opaque_requires_named_opt_in (test_unity_decoders.FramingTests.test_opaque_requires_named_opt_in) ... ok
+test_table_count_and_key (test_unity_decoders.FramingTests.test_table_count_and_key) ... ok
+test_table_count_mismatch (test_unity_decoders.FramingTests.test_table_count_mismatch) ... ok
+test_deterministic (test_unity_decoders.OriginalInputTests.test_deterministic) ... ok
+test_exact_provenance (test_unity_decoders.OriginalInputTests.test_exact_provenance) ... ok
+test_script_and_text (test_unity_decoders.OriginalInputTests.test_script_and_text) ... ok
+test_bad_utf8 (test_unity_decoders.ReaderTests.test_bad_utf8) ... ok
+test_nonfinite_rejected (test_unity_decoders.ReaderTests.test_nonfinite_rejected) ... ok
+test_nulls_and_utf8 (test_unity_decoders.ReaderTests.test_nulls_and_utf8) ... ok
+test_short_buffer (test_unity_decoders.ReaderTests.test_short_buffer) ... ok
+test_signed_and_float (test_unity_decoders.ReaderTests.test_signed_and_float) ... ok
+test_uint7_boundaries (test_unity_decoders.ReaderTests.test_uint7_boundaries) ... ok
+test_uint7_invalid (test_unity_decoders.ReaderTests.test_uint7_invalid) ... ok
+test_hotfix_checksum (test_unity_decoders.RuntimeTextTests.test_hotfix_checksum) ... ok
+test_script_path_traversal (test_unity_decoders.RuntimeTextTests.test_script_path_traversal) ... ok
+test_scripts_are_data (test_unity_decoders.RuntimeTextTests.test_scripts_are_data) ... ok
+test_mask_comments_strings (test_unity_decoders.SchemaTests.test_mask_comments_strings) ... ok
+test_nested_block_and_array (test_unity_decoders.SchemaTests.test_nested_block_and_array) ... ok
+test_sequence_null_not_empty (test_unity_decoders.SchemaTests.test_sequence_null_not_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 6.903s
+
+OK

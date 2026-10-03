@@ -1,0 +1,5554 @@
+{
+  "formatVersion": 1,
+  "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "script": {
+    "input": {
+      "name": "script.bin",
+      "bytes": 60611,
+      "sha256": "ececaca03d542ecc22567c10d0bbfa2f3489487cfa1593a25ac63ed18b9ca1e3"
+    },
+    "compression": "deflate",
+    "decodedBytes": 640739,
+    "decodedSha256": "9106aa90fd77469907d24bd9578d664b7f21c1fb04a86d9c6e0dc70374400c1a",
+    "fileCount": 907,
+    "duplicateNames": 0,
+    "unreadBytes": 0,
+    "loaderSourceStatus": "missing; index framing independently matches DBMgr and all bytes",
+    "executed": false,
+    "files": [
+      {
+        "name": "skills/BaWangXiangFengJian.lua",
+        "offset": 33552,
+        "bytes": 994,
+        "sha256": "3b0c37bd649c24241c5e8da3772b43107f83c4b8d25828929848593a499cae99"
+      },
+      {
+        "name": "skills/BaoLeiJianGang--LingJian.lua",
+        "offset": 34546,
+        "bytes": 190,
+        "sha256": "2fc6144e6d3e605599b7f96835be8777684d07fd78b6b9c9cd33d8b3491bf2ba"
+      },
+      {
+        "name": "skills/BiQiuJianFa.lua",
+        "offset": 34736,
+        "bytes": 252,
+        "sha256": "6e78b08cf8a332369351d9f9db98fbb0cbfe91a9f2627d7c40acd15976b44064"
+      },
+      {
+        "name": "skills/BiYueFeiXinQiang.lua",
+        "offset": 34988,
+        "bytes": 1678,
+        "sha256": "8f00e67e7f5ec3130c05d48777ce695560489d1ff1eb32c3a6bf5ec559fa2499"
+      },
+      {
+        "name": "skills/ChengJiangSiLian.lua",
+        "offset": 36666,
+        "bytes": 250,
+        "sha256": "f4b5aeb54774812532d075c9ef13c590d899773e6b806c6b218761b7d3037ddc"
+      },
+      {
+        "name": "skills/ChuanXinZheng.lua",
+        "offset": 36916,
+        "bytes": 260,
+        "sha256": "46dcc006fe7f368d6ed5df0e974bd77a45b0f4c84ec8287a119c97eb59c2a007"
+      },
+      {
+        "name": "skills/DaXuMiZhang.lua",
+        "offset": 37176,
+        "bytes": 747,
+        "sha256": "bc410aa2e3900140ec5b961878119b269a267cea0b991f68a825fd16b48615a6"
+      },
+      {
+        "name": "skills/FeiHuangZhen.lua",
+        "offset": 37923,
+        "bytes": 260,
+        "sha256": "7d955b4504d2b67b7f9f18417c4232c6c23fde29ac9f5f002fe92c2d4420ee7a"
+      },
+      {
+        "name": "skills/GM.lua",
+        "offset": 38183,
+        "bytes": 1003,
+        "sha256": "85f83050183bda00a1d727d8d481e402d44adec82289c8844907a43d41fca21b"
+      },
+      {
+        "name": "skills/GM01.lua",
+        "offset": 39186,
+        "bytes": 363,
+        "sha256": "78cd54351e71d8a6cfa7fcd349fd285c08842eaefaf987671fe4583c94e7729a"
+      },
+      {
+        "name": "skills/GM02.lua",
+        "offset": 39549,
+        "bytes": 565,
+        "sha256": "c0888c5572c9de960435021fb20c8ca79084a9f00f6b19d434bf62531eb21e91"
+      },
+      {
+        "name": "skills/GM03.lua",
+        "offset": 40114,
+        "bytes": 460,
+        "sha256": "7a93a3abaf1da43220ebfc8c5181f08e220557633f8179cc8c7d64c6e151ab89"
+      },
+      {
+        "name": "skills/GM04.lua",
+        "offset": 40574,
+        "bytes": 202,
+        "sha256": "f6d5d2c9e313cfff4356f28f7bb1d7ed4452bb053ba835ccae3cd54836d0d3c0"
+      },
+      {
+        "name": "skills/GongPuGong1.lua",
+        "offset": 40776,
+        "bytes": 273,
+        "sha256": "065420bfa5991121ac6d9c3e11418ac3e04b977d815b7b8b2311a35070b8aaf7"
+      },
+      {
+        "name": "skills/HuiFengJianGang--LingJian.lua",
+        "offset": 41049,
+        "bytes": 186,
+        "sha256": "a26c85190a105828201a5312e37dbf31d17ac91cdff8340e4a04daa6d95a0ac7"
+      },
+      {
+        "name": "skills/JinDouYun.lua",
+        "offset": 41235,
+        "bytes": 227,
+        "sha256": "e031b44c76318c0e25ea80430a6e7b8a7915395e56be2b098dc11539fb5d7bea"
+      },
+      {
+        "name": "skills/JinGangNuMu.lua",
+        "offset": 41462,
+        "bytes": 826,
+        "sha256": "4fc8a1283ec898e723ec9345ddd2dcb82ecb708a89bfd2f34962300a8616731e"
+      },
+      {
+        "name": "skills/JinTianYiJi.lua",
+        "offset": 42288,
+        "bytes": 154,
+        "sha256": "61e94053f627aafe48e9fb1e04527a3c80d64b351852deb3677a17da1bc22fd2"
+      },
+      {
+        "name": "skills/KongShouPuGong1.lua",
+        "offset": 42442,
+        "bytes": 165,
+        "sha256": "e7dfa5993ef0130b673640d5cdf7ed4268df0ef4338ac0a8310841fb929bc426"
+      },
+      {
+        "name": "skills/KongShouPuGong2.lua",
+        "offset": 42607,
+        "bytes": 165,
+        "sha256": "e7dfa5993ef0130b673640d5cdf7ed4268df0ef4338ac0a8310841fb929bc426"
+      },
+      {
+        "name": "skills/KongShouPuGong3.lua",
+        "offset": 42772,
+        "bytes": 165,
+        "sha256": "e7dfa5993ef0130b673640d5cdf7ed4268df0ef4338ac0a8310841fb929bc426"
+      },
+      {
+        "name": "skills/LieYangZhan.lua",
+        "offset": 42937,
+        "bytes": 163,
+        "sha256": "e86f2aa798311d02ff6160f90873d9671e6cdfd404ea57f82ea20e65c69ccc1d"
+      },
+      {
+        "name": "skills/LuoLei--GuangHuan.lua",
+        "offset": 43100,
+        "bytes": 260,
+        "sha256": "7f83e5d8c03a1fa54d074da569dbd09fbed9c667c22c5dd03f30e0afd3aba47d"
+      },
+      {
+        "name": "skills/NPC/BOSSBeiDongMianYi.lua",
+        "offset": 43360,
+        "bytes": 205,
+        "sha256": "215c1c7b545e2779a8e685330c4dbd0264c3b30ac81a9761ca141cc5de41c610"
+      },
+      {
+        "name": "skills/NPC/BOSSDaFanWeiDingShen.lua",
+        "offset": 43565,
+        "bytes": 343,
+        "sha256": "4e40b27a6ff2eaab86f00a462dd9ddb4e855a08d8d0a449faeec0ea642b2d1b0"
+      },
+      {
+        "name": "skills/NPC/BOSSDaFanWeiJiDao.lua",
+        "offset": 43908,
+        "bytes": 358,
+        "sha256": "fc4a873b2cc092f4e38602d5b1d7212703d3b99078bdf1c1d63c74fb1f42c4b5"
+      },
+      {
+        "name": "skills/NPC/BOSSDaFanWeiJiTui.lua",
+        "offset": 44266,
+        "bytes": 345,
+        "sha256": "101ae701431e765936a2e62a547af0e193136807ee26a2782763364d28ed6b08"
+      },
+      {
+        "name": "skills/NPC/BOSSDaFanWeiMaBi.lua",
+        "offset": 44611,
+        "bytes": 346,
+        "sha256": "f38680c1c13d4199d25aac5d20a9c06a0a8658b99df75e07d72b5d0c69b4240d"
+      },
+      {
+        "name": "skills/NPC/BOSSDaFanWeiXuanYun.lua",
+        "offset": 44957,
+        "bytes": 347,
+        "sha256": "c122448e40c8520fc736a09af086677ef2f710907a143d339100d3ba62c7be20"
+      },
+      {
+        "name": "skills/NPC/BOSSLuanSheJianQi.lua",
+        "offset": 45304,
+        "bytes": 471,
+        "sha256": "056cf4f31e96b05ed662fc676654206de2cfd00ca9b1214f124987033d40b80c"
+      },
+      {
+        "name": "skills/NPC/BOSSPuGong.lua",
+        "offset": 45775,
+        "bytes": 154,
+        "sha256": "d7dc860b8fc2aaf49fb9352c17d313ebc30942a4cc8ab87febdd3c76400a7fed"
+      },
+      {
+        "name": "skills/NPC/BOSSShanXinGongJi.lua",
+        "offset": 45929,
+        "bytes": 470,
+        "sha256": "34324ca50f3f2f94b12df2ff6a858c91685df003424b8387b483bb5190ad90da"
+      },
+      {
+        "name": "skills/NPC/LuZhiShengMingWangZhou.lua",
+        "offset": 46399,
+        "bytes": 207,
+        "sha256": "256e5921cf09eabd3ec0f4096a45dd2bcc951d4427b105e8817baa1cab9e3e53"
+      },
+      {
+        "name": "skills/NPC/LuZhiShengMingWangZhou_zi.lua",
+        "offset": 46606,
+        "bytes": 162,
+        "sha256": "b3b13cce603787bd56a49c47d040a3a6bc44e147eb3b64f7fb4f462d73b8a408"
+      },
+      {
+        "name": "skills/NPC/MiShiXueQiuFengBao.lua",
+        "offset": 46768,
+        "bytes": 207,
+        "sha256": "b3c229a770807413945b825d8300f14ea4b7d0ceee452bbfa13cb2ead676c363"
+      },
+      {
+        "name": "skills/NPC/NPCChiHuanGongJi.lua",
+        "offset": 46975,
+        "bytes": 373,
+        "sha256": "57f427ced204c788f96b71bee0055e8808cce0dfbdc5ad9d1dd297c4bb80ce19"
+      },
+      {
+        "name": "skills/NPC/NPCDaFanWeiHunLuanGongJi.lua",
+        "offset": 47348,
+        "bytes": 314,
+        "sha256": "7a618177c1b98f9205f21fe099a076eb0db9999fc4d135cbba3d2906eb8f0beb"
+      },
+      {
+        "name": "skills/NPC/NPCDaFanWeiJiTuiGongJi.lua",
+        "offset": 47662,
+        "bytes": 310,
+        "sha256": "7cc504c30d75ae7b8eaaaa1767c0717cba17fc07a681287c3cf40ac4df97f7eb"
+      },
+      {
+        "name": "skills/NPC/NPCDaFanWeiShuiMian.lua",
+        "offset": 47972,
+        "bytes": 193,
+        "sha256": "960d54e7254df0f26cdb9ec7822d3859116a8b850761fccd468d90e3feffb012"
+      },
+      {
+        "name": "skills/NPC/NPCDaFanWeiXuanYun.lua",
+        "offset": 48165,
+        "bytes": 181,
+        "sha256": "04f44fc9138328909a45cfd434429ae420518d094134ef8aa2ea661a727afc3b"
+      },
+      {
+        "name": "skills/NPC/NPCDaFanWeiXuanYunGongJi.lua",
+        "offset": 48346,
+        "bytes": 304,
+        "sha256": "e1527c32fc78cfc18eb7d810c6d95a3463f97958b181c655b31fc87f25defe99"
+      },
+      {
+        "name": "skills/NPC/NPCDinShen.lua",
+        "offset": 48650,
+        "bytes": 178,
+        "sha256": "b110df6f199336b890e3b1695e21aa893ec0c07af0f94d4504505013a2e8b389"
+      },
+      {
+        "name": "skills/NPC/NPCFengzhao.lua",
+        "offset": 48828,
+        "bytes": 202,
+        "sha256": "d36aae6896053c8b3a319db665a36bff51ba46a250fd6a5262e6409fd108a5b1"
+      },
+      {
+        "name": "skills/NPC/NPCHunLuan.lua",
+        "offset": 49030,
+        "bytes": 226,
+        "sha256": "5ab4a2693f08a69c5346d5dd7e61039e690ea237f19760cef759212723ccc366"
+      },
+      {
+        "name": "skills/NPC/NPCJianSuGongJi.lua",
+        "offset": 49256,
+        "bytes": 361,
+        "sha256": "044b569abd9cdda6517d1cab11e307960ebe8e0f8411c5727215826831424535"
+      },
+      {
+        "name": "skills/NPC/NPCNeiShangGongJi.lua",
+        "offset": 49617,
+        "bytes": 395,
+        "sha256": "9b18f1c160ce45f34a7846c87b59a9aebbe4771a65baa83c58139cb5af633bb1"
+      },
+      {
+        "name": "skills/NPC/NPCPoFangGongJi.lua",
+        "offset": 50012,
+        "bytes": 345,
+        "sha256": "c074dcb9b69c962bbad272f53e42ca6544eb45144773ba9c8d33fc4a647776cf"
+      },
+      {
+        "name": "skills/NPC/NPCShiDu.lua",
+        "offset": 50357,
+        "bytes": 328,
+        "sha256": "757796db728a67a52b56dc0ef801d754a9bd40929e64084b2b88bff5eed44670"
+      },
+      {
+        "name": "skills/NPC/NPCXuanYun.lua",
+        "offset": 50685,
+        "bytes": 181,
+        "sha256": "04f44fc9138328909a45cfd434429ae420518d094134ef8aa2ea661a727afc3b"
+      },
+      {
+        "name": "skills/NPC/NPCXuanYunGongJi.lua",
+        "offset": 50866,
+        "bytes": 304,
+        "sha256": "e1527c32fc78cfc18eb7d810c6d95a3463f97958b181c655b31fc87f25defe99"
+      },
+      {
+        "name": "skills/NPC/NPCYuanChengJianSuGongJi.lua",
+        "offset": 51170,
+        "bytes": 361,
+        "sha256": "044b569abd9cdda6517d1cab11e307960ebe8e0f8411c5727215826831424535"
+      },
+      {
+        "name": "skills/NPC/NpcPuGong2.lua",
+        "offset": 51531,
+        "bytes": 154,
+        "sha256": "d7dc860b8fc2aaf49fb9352c17d313ebc30942a4cc8ab87febdd3c76400a7fed"
+      },
+      {
+        "name": "skills/NPC/QiTongSanJie.lua",
+        "offset": 51685,
+        "bytes": 450,
+        "sha256": "23000c07ea6417ee8f5e815468764d9012290a2ac5a0e10ec135012b7f3f3b85"
+      },
+      {
+        "name": "skills/NPC/QinMinPiLiHuo.lua",
+        "offset": 52135,
+        "bytes": 309,
+        "sha256": "e4000631737faf1bc2e71da551b6ff918f5165f38f102438f60d62ff6eceee7f"
+      },
+      {
+        "name": "skills/NPC/SongJiangYun.lua",
+        "offset": 52444,
+        "bytes": 282,
+        "sha256": "f2b8164b73f624e44d2574df6bc5ad48f8a9f493e0166928a119bd7de8c8e68c"
+      },
+      {
+        "name": "skills/NPC/TaiXuNPCTianMing.lua",
+        "offset": 52726,
+        "bytes": 221,
+        "sha256": "84dffa82f5416947836793b23c02b715ee0a48af7694fb97c8a95455a12ceb31"
+      },
+      {
+        "name": "skills/NPC/TaiXuNPCTianMing1.lua",
+        "offset": 52947,
+        "bytes": 221,
+        "sha256": "11789a912a902b26e9269f58c55d1c4c97948e556d6e66c2ee0462d0f35d94fa"
+      },
+      {
+        "name": "skills/NPC/TaiXuNPCTianMing2.lua",
+        "offset": 53168,
+        "bytes": 221,
+        "sha256": "ebd15a78bbadcdd2c9aeedb16413a99c85f1d8ce3233dc1ca03c0c4ea46983b0"
+      },
+      {
+        "name": "skills/NPC/TaiXuNPCTianMing3.lua",
+        "offset": 53389,
+        "bytes": 221,
+        "sha256": "dcc6a1809b92699e9abeb6f04334c3c5b3065ac7c6b6dc78d3d7cf157248b858"
+      },
+      {
+        "name": "skills/NPC/TaiXuNPCTianMing4.lua",
+        "offset": 53610,
+        "bytes": 221,
+        "sha256": "ebaf5cf528b06c41852fdef1c622dd3732419609c814e81df86dd458242dca85"
+      },
+      {
+        "name": "skills/NPC/WaiZhuanNPCZhaoHuanZiDan2.lua",
+        "offset": 53831,
+        "bytes": 155,
+        "sha256": "6c8ee6d68fcb86fcc82d8e19b9d235ae68f0791070e508dabb0afde21b3fa377"
+      },
+      {
+        "name": "skills/NPC/WuPangZiBaoLei.lua",
+        "offset": 53986,
+        "bytes": 291,
+        "sha256": "481acd8e8cdab4eb4b2e99861cd132e3fc6cf9a123bbe5540765e6491f322b60"
+      },
+      {
+        "name": "skills/NPC/WuPangZiBaoZou.lua",
+        "offset": 54277,
+        "bytes": 422,
+        "sha256": "dd8384755c18da0fedc31d7eb9cfd42c98dc6da5464716349096b9df5b1ddabe"
+      },
+      {
+        "name": "skills/NPC/WuPangZiBengHuo.lua",
+        "offset": 54699,
+        "bytes": 407,
+        "sha256": "0da0ef455ffad619459ae57854d62aadb300e32b6163ef6b7041cd8be44b8122"
+      },
+      {
+        "name": "skills/NPC/WuPangZiDuTan.lua",
+        "offset": 55106,
+        "bytes": 201,
+        "sha256": "2b1e35c4175b5a07dc65a76952c49cce5f977b8c3d5bfb6a6ec4dffa3130f284"
+      },
+      {
+        "name": "skills/NPC/WuPangZiDuTan_zi.lua",
+        "offset": 55307,
+        "bytes": 203,
+        "sha256": "b5e227fdaaeb337bc9f457de3463d77b9809cf437fb47ba106cb937a2f16b8f8"
+      },
+      {
+        "name": "skills/NPC/WuPangZiFengBao.lua",
+        "offset": 55510,
+        "bytes": 314,
+        "sha256": "3c530b7bc57e4d80efa04e4dd23978fde55517709e748980e0b42f4edcd8ecaf"
+      },
+      {
+        "name": "skills/NPC/WuPangZiJingGu.lua",
+        "offset": 55824,
+        "bytes": 300,
+        "sha256": "940398c7723900d3f93bcbcb89dc2cdb6de0854884168f51464acb554e99295a"
+      },
+      {
+        "name": "skills/NPC/WuPangZiLeiQiang.lua",
+        "offset": 56124,
+        "bytes": 382,
+        "sha256": "bdd1c1bc05b646a17f44b3c40a9c50133f2ba4c308e953fda4866e74fe8baa86"
+      },
+      {
+        "name": "skills/NPC/WuPangZiXingLuo.lua",
+        "offset": 56506,
+        "bytes": 315,
+        "sha256": "f3faf425ae4f4f2cc30d76f676dab9537f0615812a5f496fc87249f2ffc2c5a3"
+      },
+      {
+        "name": "skills/NPC/WuPangZiXuanWo.lua",
+        "offset": 56821,
+        "bytes": 217,
+        "sha256": "a00057b5dce911931b2f9806895070b9ee9ead0dbf70d2dc7e2ac94eab0b9433"
+      },
+      {
+        "name": "skills/NPC/WuPangZiXuanWo_zi.lua",
+        "offset": 57038,
+        "bytes": 323,
+        "sha256": "eabaf16ca6ad69166d9652d00cbe871b7cabd9c33f64fa64a1152694807ff1c2"
+      },
+      {
+        "name": "skills/NPC/WuPangziHuDun.lua",
+        "offset": 57361,
+        "bytes": 353,
+        "sha256": "f585fdef65fca4f5a01ec7225c257b7d75d7908a545afc22e33700acb7b3aef6"
+      },
+      {
+        "name": "skills/NPC/WuSongPuGong.lua",
+        "offset": 57714,
+        "bytes": 286,
+        "sha256": "e6735ca44cf76af2cb1961d97e39591a5e1f1d2a8b93ae31dfd17ab082a4b953"
+      },
+      {
+        "name": "skills/NPC/WuSongSuoHou.lua",
+        "offset": 58000,
+        "bytes": 283,
+        "sha256": "faf5d74b7acfeed158054f818dd750750de4a044fde23c228c3ec9459909638c"
+      },
+      {
+        "name": "skills/NPC/WuXinTongHui.lua",
+        "offset": 58283,
+        "bytes": 284,
+        "sha256": "36e5f34cec06dbe96e8f40660219ce8a2bf2e3c288143c1583403722f9e83723"
+      },
+      {
+        "name": "skills/NPC/WuYongYun.lua",
+        "offset": 58567,
+        "bytes": 281,
+        "sha256": "5a4b5d4ba3a7a1d4928bb1fc6d596b1ca43666eca05e755e2abfab6af2e9128f"
+      },
+      {
+        "name": "skills/NPC/XinChuanRiYuan.lua",
+        "offset": 58848,
+        "bytes": 316,
+        "sha256": "a6bc306a3467b550dc1b44a61efac6582bcbd1c8d9dadbf355eabf4bbf8e91ab"
+      },
+      {
+        "name": "skills/NPC/XinGuanLingXiao.lua",
+        "offset": 59164,
+        "bytes": 329,
+        "sha256": "4b74634af6f0f4d340e128d41b5754efb7118994168516ed0ff1ae11cd6b4d91"
+      },
+      {
+        "name": "skills/NPC/bossLianXuShanXingGongJi(nei)1.lua",
+        "offset": 59493,
+        "bytes": 282,
+        "sha256": "844d337517dbbf225c91bd53bc991259178ba75021ca62a165c232422cf2d937"
+      },
+      {
+        "name": "skills/NPC/bossLianXuShanXingGongJi(nei)2.lua",
+        "offset": 59775,
+        "bytes": 282,
+        "sha256": "844d337517dbbf225c91bd53bc991259178ba75021ca62a165c232422cf2d937"
+      },
+      {
+        "name": "skills/NPC/bossPuTongGongJi.lua",
+        "offset": 60057,
+        "bytes": 327,
+        "sha256": "7aba7b916ffa39095f9f31484a183ab66b8f17e4ba4de7e49363835213ce8b9a"
+      },
+      {
+        "name": "skills/NiChangYuYiWu.lua",
+        "offset": 60384,
+        "bytes": 250,
+        "sha256": "3598c4367d6c13bbfd14906814ea4b36c21422c9b7a880575d67792862893a8d"
+      },
+      {
+        "name": "skills/NpcBaGuaJianQi1.lua",
+        "offset": 60634,
+        "bytes": 156,
+        "sha256": "c405d7e4fe296e31bce9976c29a89858aebcf618f39ca7df99b2dd0a8b2f7678"
+      },
+      {
+        "name": "skills/NpcBaGuaJianQi2.lua",
+        "offset": 60790,
+        "bytes": 156,
+        "sha256": "b3051f361bea92ae174ffdcfbe9110eee59924a035bb796862f402ed23c127fc"
+      },
+      {
+        "name": "skills/NpcBaiDieYingXiangJue.lua",
+        "offset": 60946,
+        "bytes": 156,
+        "sha256": "66f33914fe616a74a5e68e4764daa155c6c70a8c0efe45e0689c7d4655f29d0d"
+      },
+      {
+        "name": "skills/NpcBaoLeiFu.lua",
+        "offset": 61102,
+        "bytes": 180,
+        "sha256": "88e1ce7c8a3b780cd7fe72140993906ac74dd6c7d9f977edb577e2b5bd57daac"
+      },
+      {
+        "name": "skills/NpcBaoLeiJianGang1.lua",
+        "offset": 61282,
+        "bytes": 154,
+        "sha256": "0df75b9fc580f669c48d3c6262323d1c2fefb49aeec8c44a845fc63ee6c27286"
+      },
+      {
+        "name": "skills/NpcBaoYuLiHuaZhen1.lua",
+        "offset": 61436,
+        "bytes": 155,
+        "sha256": "1237cb079cd32432098e3e473d0b724204c4c01c11b6c222e9138a1ab96fad9c"
+      },
+      {
+        "name": "skills/NpcBaoYuLiHuaZhen2.lua",
+        "offset": 61591,
+        "bytes": 155,
+        "sha256": "f49b1fcd28c38fede4166c22e109c57b225eced20f37226fbfdae8d13f5b2452"
+      },
+      {
+        "name": "skills/NpcBaoYuLiHuaZhen3.lua",
+        "offset": 61746,
+        "bytes": 156,
+        "sha256": "40f1ae2b0a0b48530d2bb91cf3be84cf0a53ec412daf34f00d3ca2998378f536"
+      },
+      {
+        "name": "skills/NpcDaJinDao.lua",
+        "offset": 61902,
+        "bytes": 160,
+        "sha256": "b2fc487f555027c88fccc4b9d6d9f18032a7aeaa7df6fbe32e08eeca066c0281"
+      },
+      {
+        "name": "skills/NpcDuanGuZhua1.lua",
+        "offset": 62062,
+        "bytes": 178,
+        "sha256": "08088960bae855e6b32868adfd25e4ffe27fbac4f6c9ba08347a3ff4f90bd1b5"
+      },
+      {
+        "name": "skills/NpcDuanGuZhua2.lua",
+        "offset": 62240,
+        "bytes": 180,
+        "sha256": "6a730f994cb3ec7ded1f73b124e3844a8302d73010ca6cdbb2d84a4b0b8c146b"
+      },
+      {
+        "name": "skills/NpcFuHuQiGong.lua",
+        "offset": 62420,
+        "bytes": 210,
+        "sha256": "412092471b5129ff526d0ef06304176ae8ac1b82fd473b27557fc9cb183eeaec"
+      },
+      {
+        "name": "skills/NpcHunDunDouPo.lua",
+        "offset": 62630,
+        "bytes": 177,
+        "sha256": "85670ab320ff8e39603774bd7893eb549fbc3859005a82fdd9fd134a17438ec3"
+      },
+      {
+        "name": "skills/NpcJiXieShou1.lua",
+        "offset": 62807,
+        "bytes": 164,
+        "sha256": "104f8f12cc0137d769ccf560d1246a056d17558a45e754eb4fd95152a85b0210"
+      },
+      {
+        "name": "skills/NpcJiXieShou2.lua",
+        "offset": 62971,
+        "bytes": 159,
+        "sha256": "df7034bfd4c9c8ab5b51da6026a71a5ad1ce8dd04d51b02ee4519f550623e91f"
+      },
+      {
+        "name": "skills/NpcJinLei1.lua",
+        "offset": 63130,
+        "bytes": 160,
+        "sha256": "96ab96e1b9d4ea35d32408612b1693b4ca0d21c1297843aefb8301fbea49cae8"
+      },
+      {
+        "name": "skills/NpcJinZhongZhao.lua",
+        "offset": 63290,
+        "bytes": 160,
+        "sha256": "a82d04b214ef8f50f11a6f4a7f205cd7483999fe4dedec63228f8f3a60bfcbc5"
+      },
+      {
+        "name": "skills/NpcKongShouPuGong1.lua",
+        "offset": 63450,
+        "bytes": 180,
+        "sha256": "9c6da4acbf9c1d91de1ac5dcbffcd6c10dcf93a00924de10a2a36dd6b23aeeb6"
+      },
+      {
+        "name": "skills/NpcKuangFengZhua1.lua",
+        "offset": 63630,
+        "bytes": 177,
+        "sha256": "85670ab320ff8e39603774bd7893eb549fbc3859005a82fdd9fd134a17438ec3"
+      },
+      {
+        "name": "skills/NpcKuangFengZhua2.lua",
+        "offset": 63807,
+        "bytes": 178,
+        "sha256": "41924b0492bab46d6ae3d1829140d4f1176a9eaab92f29a787becf23a1db75c7"
+      },
+      {
+        "name": "skills/NpcLieYangZhan1.lua",
+        "offset": 63985,
+        "bytes": 156,
+        "sha256": "0e631b7b3c8b24d56382e7fd10458ce6be319c03e203ca0686e9ee573026e447"
+      },
+      {
+        "name": "skills/NpcLieYangZhan2.lua",
+        "offset": 64141,
+        "bytes": 156,
+        "sha256": "1f22b51d39f3a4cf16d9f17a6a5021f7552377f820921fea29e5efa796992442"
+      },
+      {
+        "name": "skills/NpcLinMaoYun.lua",
+        "offset": 64297,
+        "bytes": 156,
+        "sha256": "99a44c30b0297e87eab305c250045da573579785c0330a026c14234a6ba50057"
+      },
+      {
+        "name": "skills/NpcLingLongCi.lua",
+        "offset": 64453,
+        "bytes": 156,
+        "sha256": "7072b181be1ce742386d5878e7416dcdfede547bcba96dd09317c2517a606441"
+      },
+      {
+        "name": "skills/NpcLiuGuangJueYingJian.lua",
+        "offset": 64609,
+        "bytes": 155,
+        "sha256": "1237cb079cd32432098e3e473d0b724204c4c01c11b6c222e9138a1ab96fad9c"
+      },
+      {
+        "name": "skills/NpcPuGong1.lua",
+        "offset": 64764,
+        "bytes": 156,
+        "sha256": "544bfe85ab6dd0343b37d52d1dc0d332626250a0a9276f5e260a165fabe7f0d3"
+      },
+      {
+        "name": "skills/NpcPuGong2.lua",
+        "offset": 64920,
+        "bytes": 154,
+        "sha256": "d7dc860b8fc2aaf49fb9352c17d313ebc30942a4cc8ab87febdd3c76400a7fed"
+      },
+      {
+        "name": "skills/NpcQuSheGunFa.lua",
+        "offset": 65074,
+        "bytes": 428,
+        "sha256": "abc8f5a09ec2aef6b268257e25232009f141f7e627553d6d8b9b2e21a0ab3b73"
+      },
+      {
+        "name": "skills/NpcShaoYangJue.lua",
+        "offset": 65502,
+        "bytes": 200,
+        "sha256": "f60e9eaa0bb79c973420f0ecfd3e891cbcd25e37c9feda773bae6164bf80b250"
+      },
+      {
+        "name": "skills/NpcShenMiLaiKe1.lua",
+        "offset": 65702,
+        "bytes": 160,
+        "sha256": "96ab96e1b9d4ea35d32408612b1693b4ca0d21c1297843aefb8301fbea49cae8"
+      },
+      {
+        "name": "skills/NpcShenMiLaiKe2.lua",
+        "offset": 65862,
+        "bytes": 160,
+        "sha256": "7d58a80d7fdbb51da959df738fad548780c2dfd03594845424a699d13e7c4e94"
+      },
+      {
+        "name": "skills/NpcShenMiLaiKe3.lua",
+        "offset": 66022,
+        "bytes": 160,
+        "sha256": "b4043884034f034ced9d3cc688101e9d41c685fd7307eab3a8c41ef30fe4e868"
+      },
+      {
+        "name": "skills/NpcSuiYiQu.lua",
+        "offset": 66182,
+        "bytes": 154,
+        "sha256": "bcd64fb971ef189735c9098d6b2ddd8f7334e0389645ee044b3bf7281d5316a0"
+      },
+      {
+        "name": "skills/NpcTianLeiFu.lua",
+        "offset": 66336,
+        "bytes": 178,
+        "sha256": "a5b607d0733f5a48aaf678f4e9f20a001018a365e285a2ffc1f514fbb2042823"
+      },
+      {
+        "name": "skills/NpcWanDuDuoMingDao1.lua",
+        "offset": 66514,
+        "bytes": 184,
+        "sha256": "52c984b7cc6e0576ee5590f9dba487c9dd5fcf37f609a959213e97262405a206"
+      },
+      {
+        "name": "skills/NpcWanDuDuoMingDao2.lua",
+        "offset": 66698,
+        "bytes": 178,
+        "sha256": "1c5e55d60cc4badcbbdcab0f55758335305b1605f9e52e721551b0f00f19fab6"
+      },
+      {
+        "name": "skills/NpcWanQinEr.lua",
+        "offset": 66876,
+        "bytes": 186,
+        "sha256": "f910f2f335ad77c5ea046c0f9b6f4c3d3fc50dd1236f854e51a2413074f1dec0"
+      },
+      {
+        "name": "skills/NpcWuJiFengLeiJue.lua",
+        "offset": 67062,
+        "bytes": 178,
+        "sha256": "4f80152d9942c9f50ed6bc83f61cd4f1082db39d2d4c7e2a3ba23ab6dae9b50e"
+      },
+      {
+        "name": "skills/NpcWuLingSanYuan--GuangHuan.lua",
+        "offset": 67240,
+        "bytes": 204,
+        "sha256": "4e2e4ea8f4d11c521b159c5cffa3d273b165fadeb431a762a463d0cb543af5ca"
+      },
+      {
+        "name": "skills/NpcWuLingSanYuan.lua",
+        "offset": 67444,
+        "bytes": 180,
+        "sha256": "409a2025e61263e57b7172df77550f02743389a43a261881423b69bfd1c964c7"
+      },
+      {
+        "name": "skills/NpcWuYinJiao.lua",
+        "offset": 67624,
+        "bytes": 314,
+        "sha256": "43443fa012da4fd50b1a9fddde0c4da20733e58520f13e404196d8894cf2509c"
+      },
+      {
+        "name": "skills/NpcXiSuiJin.lua",
+        "offset": 67938,
+        "bytes": 158,
+        "sha256": "c3a5493d76f11de93405ec17b59eb7e82f1fd8a2bc769be6accd99f051edbe75"
+      },
+      {
+        "name": "skills/NpcYeLvFeiHong1.lua",
+        "offset": 68096,
+        "bytes": 160,
+        "sha256": "0ee2bd5b7887bcf8b7ec424d3c9cc638d089ddd62df2778b20b07257326f3b9d"
+      },
+      {
+        "name": "skills/NpcYeLvFeiHong2.lua",
+        "offset": 68256,
+        "bytes": 159,
+        "sha256": "0fc0f63b8dbda00d1a9a25e22c87241c2e910bf45d63501f429358eaa2108973"
+      },
+      {
+        "name": "skills/NpcYeLvFeiHong3.lua",
+        "offset": 68415,
+        "bytes": 187,
+        "sha256": "ca247c674fb15af93effdb5e03b35043c70c5e0216f77d6626b2c67e06e28aff"
+      },
+      {
+        "name": "skills/NpcYuNvJianFa.lua",
+        "offset": 68602,
+        "bytes": 211,
+        "sha256": "1a62c78238a2a050aa7b17bf352c5f46c8d2d4a44c1829c453f3a93498c3db14"
+      },
+      {
+        "name": "skills/NpcZhiYangJianQi.lua",
+        "offset": 68813,
+        "bytes": 180,
+        "sha256": "06c50614beb8c2ace4bae381d7bdc84247b341d646c734b2bd97244230b4c205"
+      },
+      {
+        "name": "skills/NpcZhuiHunYin.lua",
+        "offset": 68993,
+        "bytes": 156,
+        "sha256": "7072b181be1ce742386d5878e7416dcdfede547bcba96dd09317c2517a606441"
+      },
+      {
+        "name": "skills/PuGong1.lua",
+        "offset": 69149,
+        "bytes": 158,
+        "sha256": "4e33c11ff1b71446a44cc178a9ad43b6679e5e4320d98868b344ee72e17064fb"
+      },
+      {
+        "name": "skills/PuGong2.lua",
+        "offset": 69307,
+        "bytes": 402,
+        "sha256": "18e52a8ec89ce482d851ecfea3be2c04e66376bbe2455060ee129021188a7df4"
+      },
+      {
+        "name": "skills/PuGong3.lua",
+        "offset": 69709,
+        "bytes": 282,
+        "sha256": "0df7519acfc942fc1222f4f4500adccd3cf51f506d623922cfb798ce4475590c"
+      },
+      {
+        "name": "skills/PuTiZhenGuoJian.lua",
+        "offset": 69991,
+        "bytes": 250,
+        "sha256": "e4ca4ae54f0b0b7b95f74aaab3ad50ecbcf6281c4f6a634a578901679e6d63bc"
+      },
+      {
+        "name": "skills/QingGong.lua",
+        "offset": 70241,
+        "bytes": 255,
+        "sha256": "dd515633ab223db4764d8d168dd6915dce348d8ce14845994346ee2063edc8a3"
+      },
+      {
+        "name": "skills/RanMuDaoFa.lua",
+        "offset": 70496,
+        "bytes": 1416,
+        "sha256": "8d79fd58292c505afec91e4e0caa74cc5f65d7083c3586a9430357e1130e0a9c"
+      },
+      {
+        "name": "skills/ShanBeng.lua",
+        "offset": 71912,
+        "bytes": 260,
+        "sha256": "20c3f6639816bc97df822bbd3b0e788a40b98b3a33240b90563b557606511893"
+      },
+      {
+        "name": "skills/ShaoLinLuoHanGong.lua",
+        "offset": 72172,
+        "bytes": 927,
+        "sha256": "2e56446194fed12a93537e1eb9e85a4a139cc4de7ab4cf82be1303975b205659"
+      },
+      {
+        "name": "skills/ShiDuReng.lua",
+        "offset": 73099,
+        "bytes": 252,
+        "sha256": "cc7c595e623ed4e446c1cabed79674a2c6d3adef8789eb4c4de9c8f18791e9a8"
+      },
+      {
+        "name": "skills/TianLangJianYu.lua",
+        "offset": 73351,
+        "bytes": 356,
+        "sha256": "93b450d1dea29cbc9ca3dff3853e40bf9bd1731dcb4d4f21883e643fcf432364"
+      },
+      {
+        "name": "skills/WuDangJianFa.lua",
+        "offset": 73707,
+        "bytes": 242,
+        "sha256": "d3bbc727568eaf2fc6dcd0e9ec46ea23bec6b55656972df692b41a26af86e6b8"
+      },
+      {
+        "name": "skills/WuLingSanYuan--GuangHuan.lua",
+        "offset": 73949,
+        "bytes": 231,
+        "sha256": "55bd754f5d60a301fa6aeb581c5efb8b660a985f0f1729c91b5a397023de54a2"
+      },
+      {
+        "name": "skills/WuLingSanYuan.lua",
+        "offset": 74180,
+        "bytes": 198,
+        "sha256": "e873dbacb564fb450fcc04221ce186de30862209fe3593a912c735662bbed4ce"
+      },
+      {
+        "name": "skills/XuanFeng.lua",
+        "offset": 74378,
+        "bytes": 260,
+        "sha256": "1112887134d6b63221b8e290de3d54e5c74b60e19301cc7b4f27e226bbb875cf"
+      },
+      {
+        "name": "skills/YangYanDao.lua",
+        "offset": 74638,
+        "bytes": 260,
+        "sha256": "d5678c71b72a8cddc3543395ebf8697f47813530cd22c9ef29eb3553eadcc895"
+      },
+      {
+        "name": "skills/YiQiSan.lua",
+        "offset": 74898,
+        "bytes": 191,
+        "sha256": "54f0127913326f7c49e06af15abb98225e1df59c8686a1f9f066e94aa4c1b17b"
+      },
+      {
+        "name": "skills/YuLongZhangFa.lua",
+        "offset": 75089,
+        "bytes": 263,
+        "sha256": "f18e0e536f3672eb0586462c554048f5930fae4bfd339f252d04c60b65d0e9fc"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/BaiDieYinXiangQu.lua",
+        "offset": 75352,
+        "bytes": 835,
+        "sha256": "3e09623c3adb5b02df280e12ff54dd92434cc1d0ccfeacb31fadd9af6a9e0763"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/BaiDieYinXiangQu_zi.lua",
+        "offset": 76187,
+        "bytes": 679,
+        "sha256": "42f4bedb2f95e8f19499dea65829fc367c59c46b29db7a3df67532f30a69c437"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/BaiHuaXinJin.lua",
+        "offset": 76866,
+        "bytes": 430,
+        "sha256": "139b92f21bd313db231e02b9958493bc51e3b9aee626413c733f470aa949970a"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/BaiHuaXinJin_dingfu.lua",
+        "offset": 77296,
+        "bytes": 350,
+        "sha256": "2b844f99789180ba3ee89c356fe4e94f64689b7d6ff033bda08d637fb1187221"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/BaiHuaXinJin_siyao.lua",
+        "offset": 77646,
+        "bytes": 528,
+        "sha256": "c5045b414ef2c107fee02848f6ddf15cfb201e5f3a12e89a035698578ede9f4c"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/BaiHuaXinJin_weishe.lua",
+        "offset": 78174,
+        "bytes": 379,
+        "sha256": "ec173746f823a8b48f45e590b5c3ed8daaeadc5c791aada16cfb631f4b86a74e"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/BaiHuaYuLuGong.lua",
+        "offset": 78553,
+        "bytes": 655,
+        "sha256": "dfda888f6cbf35df9cb677f0c6ec277bf40ad2681a7318712efcb267fc8c258f"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/DieLianHua.lua",
+        "offset": 79208,
+        "bytes": 239,
+        "sha256": "c6d758c54c6fccc2d297b55aeddca73e50a3445211c4c468d98965c26ea9921d"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/HuanShengShu.lua",
+        "offset": 79447,
+        "bytes": 704,
+        "sha256": "0bbb1625a4a0aa2ac7901855d02cac3ee5ce070a13ca7f2e27044c0cc0e15628"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/JiuWeiHuaXianJue.lua",
+        "offset": 80151,
+        "bytes": 543,
+        "sha256": "28788aea3c3bc2dfee7b9347eced4402a713f4f58b3c9af6885a3e1fbbd7ebd5"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/JiuWeiHuaXianJue_zi.lua",
+        "offset": 80694,
+        "bytes": 201,
+        "sha256": "87c89ea9d094263e89cd930dab8dcb0364754facd3d8245b39f730b6ebbf17b4"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/JiuWeiHuaXianJue_zizi.lua",
+        "offset": 80895,
+        "bytes": 427,
+        "sha256": "c60b384f69be2e9d3e0c5574a9327c724891704bddcb9b2908c856e8e484cf14"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/LingDongJue.lua",
+        "offset": 81322,
+        "bytes": 386,
+        "sha256": "876900b5b1e1ee5fb939d3fa954fea30463ee57d1037fb2ef161c585688cd7a9"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/LingLongSiFan.lua",
+        "offset": 81708,
+        "bytes": 513,
+        "sha256": "adaebd3854090f935bfd0dac1ca013040b0b600b634a52091ebb91b70208ed26"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/LingLongSiFan_zi.lua",
+        "offset": 82221,
+        "bytes": 711,
+        "sha256": "d39b987d2f868f2dc83620813534e17d48d82c5e5dc0399c7dd1251ad91c3545"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/LuoHuaJue.lua",
+        "offset": 82932,
+        "bytes": 853,
+        "sha256": "64761f4ed4516c4fc63a837534fe016b6928d09afb5b93bb657e0dc4ce8e1cfa"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/LuoHuaJue_zi.lua",
+        "offset": 83785,
+        "bytes": 1529,
+        "sha256": "f9780fb9bf567e7b64784a55b94933d8c0b62ee6032e9355e2bd46d4c94ec43e"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/MiQiaoJue.lua",
+        "offset": 85314,
+        "bytes": 224,
+        "sha256": "7032c11e2c40f64d19af077f06050c5bf82a5c55df79cf8d82608528042fdb91"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/SuoXinJue.lua",
+        "offset": 85538,
+        "bytes": 1099,
+        "sha256": "711bb23238a4b4c5647376807c78afae5fe85d44620c7a340499b62d8bb5355f"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/SuoXinJue_zi.lua",
+        "offset": 86637,
+        "bytes": 243,
+        "sha256": "3e61378145c7369670547a7a7e17c8bde48f08979f2a9d06ba0fa96ce8b01abf"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/TaoHuaZhang.lua",
+        "offset": 86880,
+        "bytes": 566,
+        "sha256": "62258b33627b4478199f803f486e418b2f0b320b850d21dfa060646fa667939f"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/TaoHuaZhang_zi.lua",
+        "offset": 87446,
+        "bytes": 1025,
+        "sha256": "0cc9895e754288afea02260f10e5a3ba643bf663d88f998fdfc95fdd875788c1"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/XianLuXiang.lua",
+        "offset": 88471,
+        "bytes": 1147,
+        "sha256": "0370df94b50fef8c154da4d113bce24d875a51d43fb7caf24193168e0fc6617f"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/YuLingLing.lua",
+        "offset": 89618,
+        "bytes": 515,
+        "sha256": "03b44157e1a83f153b62c0039f3f005018acfe47015323305af19e36ebeb3b86"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/YuLingLing_zi.lua",
+        "offset": 90133,
+        "bytes": 911,
+        "sha256": "42345e8052644d6191f4944f11b4aea9ed2ed57d26d1ec54d340eacc5515a97a"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/YuLongChuanYueJue.lua",
+        "offset": 91044,
+        "bytes": 563,
+        "sha256": "0e73a3d066d7dbe0af25f8a82d40220123b28069bfca86745f49956ae937e952"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/YuLongChuanYueJue_zi.lua",
+        "offset": 91607,
+        "bytes": 1527,
+        "sha256": "ded68dc28f771121360607fcbb71348d93c180352ca7f93eb892729a595b0c6b"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/ZheHuaLing.lua",
+        "offset": 93134,
+        "bytes": 510,
+        "sha256": "58b13737a8cb979c84378245fc41f5a4514208caf8db35cc718e22a34f5a46ff"
+      },
+      {
+        "name": "skills/cuiyan_lingnv/ZheHuaLing_zi.lua",
+        "offset": 93644,
+        "bytes": 711,
+        "sha256": "f14b6a4e403c7fbd4fd0806995e86856e547e1f06585d3dae1dd21df4519caca"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/BoMeiZhaiBian.lua",
+        "offset": 94355,
+        "bytes": 973,
+        "sha256": "933dff58958c508da5741fc938683c155229554d78eb6355abfeff0b365e6244"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/ChenJiangSiLian.lua",
+        "offset": 95328,
+        "bytes": 1343,
+        "sha256": "35aa27ea3a10b57ce3bfdf8ab866e2c9efdd5a55c9a707c54ba0e8134a32cbc6"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/DieYuan.lua",
+        "offset": 96671,
+        "bytes": 1087,
+        "sha256": "5ce2f9ccdf3af40c255ce439fbba9eefe050f04f5a9cb58fe8b0194af9c83efe"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/DieYuan_zi.lua",
+        "offset": 97758,
+        "bytes": 616,
+        "sha256": "56045943d7f3fd9834bae6c4be8dfb64c7cf476ae97d350e03cc763f6f75ebb4"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/DuanYunJue.lua",
+        "offset": 98374,
+        "bytes": 1584,
+        "sha256": "9ccc540ba4773b9403598b9ed9895e445d6ec797d6c8020d5e3d7c43c4bb1771"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/FengWuXinFa.lua",
+        "offset": 99958,
+        "bytes": 659,
+        "sha256": "fd3f0127e28089bf19083acf79e0e986d9b7b7c24277395402dc61f409c775a5"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/LingMaoYun.lua",
+        "offset": 100617,
+        "bytes": 1520,
+        "sha256": "c8ef266816739d2779b571826d2dd71faea8c7ffd9dcf0dcf025e5736f39b1f6"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/LingMaoYun_zi.lua",
+        "offset": 102137,
+        "bytes": 311,
+        "sha256": "e38ad1482c69ca83b4c283ed5554252cdf9ce1d9bd67911f57f471c45307bbdc"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/LuanFengJiuTian.lua",
+        "offset": 102448,
+        "bytes": 685,
+        "sha256": "41025736ad7ddfa9355959d9671cb7334805c09bf2268406b0bc81fdca75d8df"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/LuanFengJiuTian_zi.lua",
+        "offset": 103133,
+        "bytes": 423,
+        "sha256": "23fa6c62209e317228f74e06f274d7cc427febb166d46e69185508f69defbe14"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/MeiHua.lua",
+        "offset": 103556,
+        "bytes": 917,
+        "sha256": "811612657ea2dd67cefd451bc21bdf61b238998dc2fe342e67eb927c5a623091"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/MeiHua_zi.lua",
+        "offset": 104473,
+        "bytes": 872,
+        "sha256": "2fc9b0e8775960f8f8edd8532252793bf2c747ffa3776b47e94ef43e746ae6d7"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/MengShe.lua",
+        "offset": 105345,
+        "bytes": 3057,
+        "sha256": "3563903770684d3f6bc65a8f42dfc6959f1d0ee6a34ada1e902f7ba9c3518f20"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/MengShe_zi.lua",
+        "offset": 108402,
+        "bytes": 193,
+        "sha256": "76c5bdbdd34ddd4697c6c113a38c9cb77588e64a3ab79a1be4939c87373d11d9"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/NiChangYuYiWu.lua",
+        "offset": 108595,
+        "bytes": 821,
+        "sha256": "435adbeb92b609d36f50570eee352325329d584b39c10bb0ecdf984c9373c92c"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/NiChangYuYiWu_zi.lua",
+        "offset": 109416,
+        "bytes": 709,
+        "sha256": "5d5afe9675f6dc6e0a08eb4038ed58d79332dd3953beb895b82d16781eb9a4e0"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/QiWu.lua",
+        "offset": 110125,
+        "bytes": 1035,
+        "sha256": "1dc570a534f10312f737e7d898f53e6aaa8937c2e529052b2b9cd0d683b35cfe"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/QiuYueFu.lua",
+        "offset": 111160,
+        "bytes": 1692,
+        "sha256": "288d2e556f76df9b3f092cb4a5c78beb24b1005a71c36547f84a22bf9e2b2b3f"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/QiuYueFu_zi.lua",
+        "offset": 112852,
+        "bytes": 615,
+        "sha256": "105f9c05e61ea944454390f2ec8abdce08e438183f0f7f944339cd378c1a6cf6"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/TaYunQiaoBu.lua",
+        "offset": 113467,
+        "bytes": 641,
+        "sha256": "ba6e84921a13b2f8914909cbc3cd10f041e53ef209a5d95a8897e25632b25cf3"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/TianHuoYanYang.lua",
+        "offset": 114108,
+        "bytes": 2650,
+        "sha256": "7a9568b357da21fa0d0d4073f2eee86c91732308b161cd932688a977e7ff9f30"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/TianLaiXinJin.lua",
+        "offset": 116758,
+        "bytes": 448,
+        "sha256": "3ccf02a8a7b6787fb34829b882358f4da0c22dcee321a41758b6b953952f03b5"
+      },
+      {
+        "name": "skills/cuiyan_wuxian/WuYunXinFa.lua",
+        "offset": 117206,
+        "bytes": 368,
+        "sha256": "104ae7554fe0f92fc86b3b01064e63726a14600e02e816431d1fc2097971ecc5"
+      },
+      {
+        "name": "skills/emei_fojia/BiQiuJianFa.lua",
+        "offset": 117574,
+        "bytes": 985,
+        "sha256": "638ec14c2a40edc506beb2537f3943ffa5243490cbde4d614678450b040c0ad8"
+      },
+      {
+        "name": "skills/emei_fojia/BuMieXinFa.lua",
+        "offset": 118559,
+        "bytes": 2360,
+        "sha256": "47b98051444e8c796de2616644b1941ca705af94c4f81e64fad9d134cff26f1b"
+      },
+      {
+        "name": "skills/emei_fojia/DaCiDaBeiZhou.lua",
+        "offset": 120919,
+        "bytes": 2798,
+        "sha256": "f0a68a122e4d6b6e99427abf22e7fefcb56c4e7c7b42dc47de810a4f86a0b565"
+      },
+      {
+        "name": "skills/emei_fojia/DuYuanJue.lua",
+        "offset": 123717,
+        "bytes": 1969,
+        "sha256": "072181ba41c645acce3a5aecbc87bebc94ace9d9be16f7132cf11a2b07b04651"
+      },
+      {
+        "name": "skills/emei_fojia/EMeiFoYi.lua",
+        "offset": 125686,
+        "bytes": 220,
+        "sha256": "d0b9f00d082e60a99b5c0b355470c014f0858416d23c81f789dc5781bc39a6c6"
+      },
+      {
+        "name": "skills/emei_fojia/FoGuangPuZhao.lua",
+        "offset": 125906,
+        "bytes": 158,
+        "sha256": "bdf46f927afa6c28d4ff485c2af8b6b409cb7b7ec6fa37ee9d4777884d896142"
+      },
+      {
+        "name": "skills/emei_fojia/FoGuangPuZhao_zi.lua",
+        "offset": 126064,
+        "bytes": 313,
+        "sha256": "9ad55e54588c3b12686c832c9bc9a6600cc0dd95fa4e49619f6df0b7a8a1af73"
+      },
+      {
+        "name": "skills/emei_fojia/FoGuangZhanQi.lua",
+        "offset": 126377,
+        "bytes": 1836,
+        "sha256": "3ac4eaeba65da1a3f3c058cbef4bbd459c7b746e1d35485f80c1427d9106686a"
+      },
+      {
+        "name": "skills/emei_fojia/FoYinZhanYi.lua",
+        "offset": 128213,
+        "bytes": 1834,
+        "sha256": "55d5a2a824f36a277f5977c90cac238d6edcfd501879d32d461e62e6953fee44"
+      },
+      {
+        "name": "skills/emei_fojia/GuanYinJue.lua",
+        "offset": 130047,
+        "bytes": 1588,
+        "sha256": "a9976478032ee1eeed2ea47595e2afd7ee2b375e97e9b04fe1c839940112db26"
+      },
+      {
+        "name": "skills/emei_fojia/LianHuaXinJin.lua",
+        "offset": 131635,
+        "bytes": 2072,
+        "sha256": "68b21d16d1bc81b04267757eb4c0f95ac4512edacced12c4efbd5ec3ff5b89f1"
+      },
+      {
+        "name": "skills/emei_fojia/LiuShuiJue.lua",
+        "offset": 133707,
+        "bytes": 1511,
+        "sha256": "9d8d3485647ca6cd686e831a84b7ba181519b8bd1efd429b47f67bc3dd006e3d"
+      },
+      {
+        "name": "skills/emei_fojia/PuJiZhongShen.lua",
+        "offset": 135218,
+        "bytes": 1394,
+        "sha256": "9c59c2de6a0271283f6705782b85fda6361570d3d85d37bf0e9210c5fed854db"
+      },
+      {
+        "name": "skills/emei_fojia/PuTiZhengGuoJian.lua",
+        "offset": 136612,
+        "bytes": 995,
+        "sha256": "5287de6c677fcfb13fa581920e66c9a089d564624528ce229da84252f161d3fe"
+      },
+      {
+        "name": "skills/emei_fojia/QinYinFanChang.lua",
+        "offset": 137607,
+        "bytes": 1335,
+        "sha256": "c7cc0b0564730b69e9c7eef2e44a65a226bf5a0221403a7a0dce57744dc7aa2b"
+      },
+      {
+        "name": "skills/emei_fojia/WanXiangShenGong.lua",
+        "offset": 138942,
+        "bytes": 1443,
+        "sha256": "bc6d47ea8682b60ea626474c06845086beb854250b0db3652a4804fd1e3201af"
+      },
+      {
+        "name": "skills/emei_fojia/WanXiangShenGong_zi.lua",
+        "offset": 140385,
+        "bytes": 415,
+        "sha256": "8f34b52ed6e0afb65e15f10ed3303345158d02a78048a17cb13c16290f74a3b3"
+      },
+      {
+        "name": "skills/emei_fojia/WanXiangShenGong_zizi.lua",
+        "offset": 140800,
+        "bytes": 160,
+        "sha256": "dca6588f659b1f4d8d9abe5ed74574e3c814e00a761e88a0733f803708328d35"
+      },
+      {
+        "name": "skills/emei_fojia/YuNvJianFa.lua",
+        "offset": 140960,
+        "bytes": 1077,
+        "sha256": "4fd856bf8cece2663963105a1a86df9d72b48fa15904b3f1a0c0655fe2791dbb"
+      },
+      {
+        "name": "skills/emei_fojia/YuNvXinJin.lua",
+        "offset": 142037,
+        "bytes": 894,
+        "sha256": "409e164c1953d7decfbb983cc2061a59c5b37be9102620bf453504bdc32f8d26"
+      },
+      {
+        "name": "skills/emei_sujia/AnXiangShuYin.lua",
+        "offset": 142931,
+        "bytes": 866,
+        "sha256": "e495393381b92c2c85fcd01ab0a1e2eadbb04a453306290eb5a5027e2fe6d331"
+      },
+      {
+        "name": "skills/emei_sujia/AnXiangShuYin_zi.lua",
+        "offset": 143797,
+        "bytes": 723,
+        "sha256": "c1527b2ae0affe21f47d495d239a90854403b96d35725be5edb039a092e8896b"
+      },
+      {
+        "name": "skills/emei_sujia/DuanShuiXinFa.lua",
+        "offset": 144520,
+        "bytes": 1440,
+        "sha256": "8552e6bef47ca386f9d65f062758d0a18cbb633c615f40ea83f1b39bb4e0d72d"
+      },
+      {
+        "name": "skills/emei_sujia/FenQinZhuHeQu.lua",
+        "offset": 145960,
+        "bytes": 1687,
+        "sha256": "9167e2021e4c9edbccef93c92e458b0adf8c62d5f338a437f9cfa349b23537f2"
+      },
+      {
+        "name": "skills/emei_sujia/FuShuiXinFa.lua",
+        "offset": 147647,
+        "bytes": 1475,
+        "sha256": "ad4aa4e76f42f4dd79c31533cc1dca292dab9c4787d48fbcc8f49a593257d01c"
+      },
+      {
+        "name": "skills/emei_sujia/JingYeSi.lua",
+        "offset": 149122,
+        "bytes": 749,
+        "sha256": "92612c067422a588fdf6e90082a065b904680322a5ddced1bd43ddc2d4f9689a"
+      },
+      {
+        "name": "skills/emei_sujia/JingYeSi_zi.lua",
+        "offset": 149871,
+        "bytes": 1665,
+        "sha256": "188b93f6b0dbae58ccce099bf6eaf11621a402a3adf5a3fc1b8d28d0288727f8"
+      },
+      {
+        "name": "skills/emei_sujia/MiXinPiaoXiangQu.lua",
+        "offset": 151536,
+        "bytes": 1066,
+        "sha256": "9e86aa8d8304c922520cacd3569724a7d4f0ffb981d120e5a5788fe803a059d7"
+      },
+      {
+        "name": "skills/emei_sujia/MiXinPiaoXiangQu_zi.lua",
+        "offset": 152602,
+        "bytes": 1526,
+        "sha256": "337368f561e87c2293f50b2d1ccd9e1182aab199e80a635abdf2f369383add5f"
+      },
+      {
+        "name": "skills/emei_sujia/QuYiJingTong.lua",
+        "offset": 154128,
+        "bytes": 236,
+        "sha256": "f6bb3be2d5c0cef05f03b6b278219c8ee14e4d292eeafb218eb4bf0a949533da"
+      },
+      {
+        "name": "skills/emei_sujia/SuiYiQu.lua",
+        "offset": 154364,
+        "bytes": 1302,
+        "sha256": "c105d5e4b10cc73abe49283bb400eebb26bd614a83d9fb62999741855845056d"
+      },
+      {
+        "name": "skills/emei_sujia/TianYinZhenHunQu.lua",
+        "offset": 155666,
+        "bytes": 1242,
+        "sha256": "3864d7f30f9847c8a329a8e59dfd530171a165a24e2dc1d52ecda15c2094e0d4"
+      },
+      {
+        "name": "skills/emei_sujia/TianYinZhenHunQu_zi.lua",
+        "offset": 156908,
+        "bytes": 654,
+        "sha256": "0bdc6ea8815e43cbbbd76b9594a45c9eaa2527842f33e3b98ba5ea17e6dedc80"
+      },
+      {
+        "name": "skills/emei_sujia/WangYueXinFa.lua",
+        "offset": 157562,
+        "bytes": 815,
+        "sha256": "0d2f42a46ddddfeca8353ad0048f6f25dfde64294f2e660e5e6f7e411cce7af8"
+      },
+      {
+        "name": "skills/emei_sujia/WuYeTi.lua",
+        "offset": 158377,
+        "bytes": 858,
+        "sha256": "6a9c30ea2f9fe98ebe3abf2bdd39e46647e007912b74abf8f9de14e677590a7f"
+      },
+      {
+        "name": "skills/emei_sujia/WuYeTi_zi.lua",
+        "offset": 159235,
+        "bytes": 2113,
+        "sha256": "54344d294506a55ffc94fa95d7ac56b168480dcef2d5c980e06252a0ba905de0"
+      },
+      {
+        "name": "skills/emei_sujia/YangGuanSanDie.lua",
+        "offset": 161348,
+        "bytes": 748,
+        "sha256": "c6ccf1aec0a75b30f780a82a1b4135e02e3a6fd3303281d360898f6b121c732e"
+      },
+      {
+        "name": "skills/emei_sujia/YangGuanSanDie_zi.lua",
+        "offset": 162096,
+        "bytes": 1046,
+        "sha256": "d995ec75ee00c7a9d707605eadbce1f8b0922cd057d95ffcbf28df527fc93ed2"
+      },
+      {
+        "name": "skills/emei_sujia/YiJianMei.lua",
+        "offset": 163142,
+        "bytes": 1314,
+        "sha256": "768eb1b07a49663275e623e59e1d96ad84709953b1ea1dbd1034c884fca13a8a"
+      },
+      {
+        "name": "skills/emei_sujia/YingXiangQu.lua",
+        "offset": 164456,
+        "bytes": 493,
+        "sha256": "a638d38b1acb59ff76f31fc5c0f82c2f5012fd95f520e24f88c7f96ca6abc023"
+      },
+      {
+        "name": "skills/emei_sujia/YuYinRaoLiangGong.lua",
+        "offset": 164949,
+        "bytes": 222,
+        "sha256": "110597c7fb98f7b964d92b212c0fea6dc5d8ea6ed62b1a9ce54da4a034e16517"
+      },
+      {
+        "name": "skills/emei_sujia/YueShiQu.lua",
+        "offset": 165171,
+        "bytes": 717,
+        "sha256": "09ccbfc0c5a71f1a05119f517650753bea505f4287ef7ebb4379b8d1136c676a"
+      },
+      {
+        "name": "skills/emei_sujia/YueShiQu_zi.lua",
+        "offset": 165888,
+        "bytes": 1048,
+        "sha256": "4074cc752847fb2404e4a3ba1e5699670f0fe3df67140932d79435c9a1d662c0"
+      },
+      {
+        "name": "skills/fuben_xueshanmengjin/BaiFenBiShangHai1.lua",
+        "offset": 166936,
+        "bytes": 281,
+        "sha256": "1330dd9eb510d757df7a42f9608279a9592acba1221708c0320b5e14ddbf0378"
+      },
+      {
+        "name": "skills/fuben_xueshanmengjin/BaiFenBiShangHai2.lua",
+        "offset": 167217,
+        "bytes": 281,
+        "sha256": "db5981fd678a6c44a1fac18e3d2087674aa9a20fbbec1b74b7080874e309968b"
+      },
+      {
+        "name": "skills/fuben_xueshanmengjin/BaiFenBiShangHai3.lua",
+        "offset": 167498,
+        "bytes": 281,
+        "sha256": "1ff57a220248a3c27fd80e969a1b0c1c6f34c598cffb8acbeaf3a92d52f569e2"
+      },
+      {
+        "name": "skills/fuben_xueshanmengjin/BaiFenBiShangHai4.lua",
+        "offset": 167779,
+        "bytes": 281,
+        "sha256": "8374c812314b87da6b601104facad814240f23d4f245f01c6afca6591a52d74d"
+      },
+      {
+        "name": "skills/fuben_xueshanmengjin/BaiFenBiShangHai5.lua",
+        "offset": 168060,
+        "bytes": 281,
+        "sha256": "21f08d565b38c57a527399f2b89cd8758ca2561588d6580cf65b3fbb68af1c79"
+      },
+      {
+        "name": "skills/fuben_xueshanmengjin/BaiFenBiShangHai6.lua",
+        "offset": 168341,
+        "bytes": 281,
+        "sha256": "a7452a91269c5748898a4e5714f262676959e1bc30bef59822185e28f8cff70b"
+      },
+      {
+        "name": "skills/fuben_xueshanmengjin/BaiFenBiShangHai7.lua",
+        "offset": 168622,
+        "bytes": 281,
+        "sha256": "572eddcd807112c902750b7c4c8664ac146694ba86dfe099b8f54dec126341ef"
+      },
+      {
+        "name": "skills/fuben_xueshanmengjin/BaiFenBiShangHai8.lua",
+        "offset": 168903,
+        "bytes": 281,
+        "sha256": "6db6019477e1b58132eede6ae513d094645155bb1e3df66d06beedb63fe2db38"
+      },
+      {
+        "name": "skills/fuben_xueshanmengjin/BaiFenBiShangHai9.lua",
+        "offset": 169184,
+        "bytes": 281,
+        "sha256": "f0e3daa9b448fb4f8fcf6736ae3fa6c989cf49090737032ff2429cdf107563b0"
+      },
+      {
+        "name": "skills/fuben_ziguangge/DiXuan.lua",
+        "offset": 169465,
+        "bytes": 157,
+        "sha256": "721f1616d4be2521ed571a70a8c9cea3592618eb870f6b1466deb25bacdb8167"
+      },
+      {
+        "name": "skills/fuben_ziguangge/DouZhuanXinYi.lua",
+        "offset": 169622,
+        "bytes": 297,
+        "sha256": "82e617c260177292ef3a9db479d26e1d1c26979f0faa106aaf659aa24ac30399"
+      },
+      {
+        "name": "skills/fuben_ziguangge/HuoYu.lua",
+        "offset": 169919,
+        "bytes": 265,
+        "sha256": "7d53d049a0ee89b60a3ac18de330b55cc35fd8708182d3b5933c54d62f1744e8"
+      },
+      {
+        "name": "skills/fuben_ziguangge/LiuGuang.lua",
+        "offset": 170184,
+        "bytes": 260,
+        "sha256": "08cf6efa4bce717992530759555c77b39f0683cd866702a1322496fc49fec809"
+      },
+      {
+        "name": "skills/fuben_ziguangge/ZuoYouKaiGong.lua",
+        "offset": 170444,
+        "bytes": 261,
+        "sha256": "20a1c75b39cac904486f0e1722a072dd8ecd0e52b8723edc1391043c656a72f8"
+      },
+      {
+        "name": "skills/gaibang_jinyi/BaWangQuan.lua",
+        "offset": 170705,
+        "bytes": 1303,
+        "sha256": "20639b2367a86bd4cb6c55d7fe66d20ae7b92364319e2c9ba56a86e57f9ad698"
+      },
+      {
+        "name": "skills/gaibang_jinyi/GaiBangZhangFa.lua",
+        "offset": 172008,
+        "bytes": 361,
+        "sha256": "892db49fbfa2182281be4c9d29b8b4302ddf37462c8f8709b46ce40af6e8e125"
+      },
+      {
+        "name": "skills/gaibang_jinyi/HunTianQiGong.lua",
+        "offset": 172369,
+        "bytes": 783,
+        "sha256": "cdc372da86ba78086e033a626bc01c9974fc5449ff0cc6f002b40c83172cad93"
+      },
+      {
+        "name": "skills/gaibang_jinyi/LiuHeQuanFa.lua",
+        "offset": 173152,
+        "bytes": 1315,
+        "sha256": "60aabb067116755773b9654a19a2211a1562ddd284b176c648e888ce20fcbe6b"
+      },
+      {
+        "name": "skills/gaibang_jinyi/QianJinZha.lua",
+        "offset": 174467,
+        "bytes": 389,
+        "sha256": "efc099541db10463228214fe1cc851238e33c5c0afa30be51fc874a617bdcb31"
+      },
+      {
+        "name": "skills/gaibang_jinyi/ShanBeng.lua",
+        "offset": 174856,
+        "bytes": 949,
+        "sha256": "ec38b8053a2a3eed5a45ba3ca6edaa54d2626088e84ce73eddefbf7e8479b56e"
+      },
+      {
+        "name": "skills/gaibang_jinyi/SuoHouQinNaShou.lua",
+        "offset": 175805,
+        "bytes": 1306,
+        "sha256": "11ac1dd66da1cf318bef270dfd83a941e31627dbb26cdf2cdc87de36fd795ea2"
+      },
+      {
+        "name": "skills/gaibang_jinyi/TongBiQuan.lua",
+        "offset": 177111,
+        "bytes": 973,
+        "sha256": "dae8b178a0ee4e9e21c4135ff36ed7c138f5c98f0383a7ec52ecc8a1132c74e1"
+      },
+      {
+        "name": "skills/gaibang_jinyi/TongBiQuan_zi.lua",
+        "offset": 178084,
+        "bytes": 616,
+        "sha256": "608e520e7d292f4595905a0753f5cddb6b7bd334dbea337664a62e5f4cd305a8"
+      },
+      {
+        "name": "skills/gaibang_jinyi/XiangLongShiBaZhang.lua",
+        "offset": 178700,
+        "bytes": 1144,
+        "sha256": "65aa019f38b3cdd8c28dd211e9f971d263a3b0430c443f021406de490a973141"
+      },
+      {
+        "name": "skills/gaibang_jinyi/XiaoYaoYou.lua",
+        "offset": 179844,
+        "bytes": 448,
+        "sha256": "ec6a7a2013419170d18eea68efb12a447a255c17a5a1e83131acc824b56f4b34"
+      },
+      {
+        "name": "skills/gaibang_jinyi/YuLongZhangFa.lua",
+        "offset": 180292,
+        "bytes": 941,
+        "sha256": "a48475f77535c66620424017b40d854ba6916412f102186f27d5dd8ff345a520"
+      },
+      {
+        "name": "skills/gaibang_jinyi/ZuiBaXian.lua",
+        "offset": 181233,
+        "bytes": 469,
+        "sha256": "4e3956862e493fed309c620794a721e8112b4850c24691476ca4b328d7b5c87d"
+      },
+      {
+        "name": "skills/gaibang_jinyi/ZuiDie.lua",
+        "offset": 181702,
+        "bytes": 2293,
+        "sha256": "f9c0ee41e9723bda8501768b22a27a1e672c54c55eb141bd6ce4c4da15930c07"
+      },
+      {
+        "name": "skills/gaibang_jinyi/ZuiQuan.lua",
+        "offset": 183995,
+        "bytes": 2515,
+        "sha256": "be7f378f738703c3a658e269e29b958c28356f2c25e805f52fe03f2508cbd764"
+      },
+      {
+        "name": "skills/gaibang_wuyi/BaWangXieJia.lua",
+        "offset": 186510,
+        "bytes": 2218,
+        "sha256": "abc009e6682a7422acd54bfac84bdeadb68ad72198f15acde13d6da1e12476c9"
+      },
+      {
+        "name": "skills/gaibang_wuyi/DaGouGunFa.lua",
+        "offset": 188728,
+        "bytes": 3360,
+        "sha256": "36ab7a431db51a699d356b921bd6cf363ba6c3946f1446aa5a7fb3882bfc1f57"
+      },
+      {
+        "name": "skills/gaibang_wuyi/DaGouGunZhen.lua",
+        "offset": 192088,
+        "bytes": 1336,
+        "sha256": "97cf8635ed82eecec1a94b286374f8aab3a7c670c73a5495ffb77093c987c916"
+      },
+      {
+        "name": "skills/gaibang_wuyi/GaiBangGunFa.lua",
+        "offset": 193424,
+        "bytes": 275,
+        "sha256": "f9b9ed41bd53b7cd58b7de4df7a97c57e04d3d8502aaa3625a1950b78a7ecc65"
+      },
+      {
+        "name": "skills/gaibang_wuyi/GunSaoLiuHe.lua",
+        "offset": 193699,
+        "bytes": 834,
+        "sha256": "0d68c303cabd9e645653dcec7913ac5f9ff3361f478fc87f328f5e08ccad4d0d"
+      },
+      {
+        "name": "skills/gaibang_wuyi/LianHuaZheng.lua",
+        "offset": 194533,
+        "bytes": 660,
+        "sha256": "9fe7f9899efb2824b49f66bc531f1bf33d9631e1d8f86e84b0d946fd82a62e78"
+      },
+      {
+        "name": "skills/gaibang_wuyi/MiaoShouJue.lua",
+        "offset": 195193,
+        "bytes": 853,
+        "sha256": "1c21bd62cead456e3f48699f27c18f4e11ab0ed22c9a5372a8a4d33794dd5909"
+      },
+      {
+        "name": "skills/gaibang_wuyi/NiQiuGong.lua",
+        "offset": 196046,
+        "bytes": 1630,
+        "sha256": "f5d7329aebe8f887eec5539a0e61199c48785f1dc1e8b6110b7240f2c3767c54"
+      },
+      {
+        "name": "skills/gaibang_wuyi/QiTianTaoDi.lua",
+        "offset": 197676,
+        "bytes": 702,
+        "sha256": "41555b96116bc36e14cc900747c22c9d104af0921e14bdf9748e587d91b6a125"
+      },
+      {
+        "name": "skills/gaibang_wuyi/QiongTuGunFa.lua",
+        "offset": 198378,
+        "bytes": 834,
+        "sha256": "58e9ee6c5ec378289c54a7556a81904e27a352f850344c8baf49c09eedd0675e"
+      },
+      {
+        "name": "skills/gaibang_wuyi/QuSheGunFa.lua",
+        "offset": 199212,
+        "bytes": 2097,
+        "sha256": "452a975e58afab3ad5324723d73b0c6813f3dd3f01518523e2f5db176c380479"
+      },
+      {
+        "name": "skills/gaibang_wuyi/TianXinQiGong.lua",
+        "offset": 201309,
+        "bytes": 851,
+        "sha256": "ce0907b9a46a94f078d0b5fcd3a904912b2efe3230bd8198cad12c9938726828"
+      },
+      {
+        "name": "skills/gaibang_wuyi/TouLongZhuanFeng.lua",
+        "offset": 202160,
+        "bytes": 997,
+        "sha256": "50a0d9d3d7f65db9fe127f885e1993fa753955323552dd1bdb65050ac83bda6a"
+      },
+      {
+        "name": "skills/gaibang_wuyi/TouTianHuanRi.lua",
+        "offset": 203157,
+        "bytes": 1306,
+        "sha256": "b16b9ebaf621d972550877837e60d118ab2d2487272e5a09a11a25b65c84dcbb"
+      },
+      {
+        "name": "skills/gongneng/MeiMiaoKouXue.lua",
+        "offset": 204463,
+        "bytes": 181,
+        "sha256": "570157c789ad478f9caf7ce3dd87287dc2cbe76e496c87bfff843712edd1f5a9"
+      },
+      {
+        "name": "skills/gongneng/WuXin_DuShangHai.lua",
+        "offset": 204644,
+        "bytes": 395,
+        "sha256": "a96f82fc9f62e7296e01d8725312accc791c73667193d76994750be4fa8c900b"
+      },
+      {
+        "name": "skills/gongneng/WuXin_TiGaoQuanShuXin.lua",
+        "offset": 205039,
+        "bytes": 416,
+        "sha256": "db7cd539894f4eb088f8bb594fd5f31e7d17471bcae3f14e91257a9a3da219c4"
+      },
+      {
+        "name": "skills/gongneng/WuXin_TiGaoShangHai.lua",
+        "offset": 205455,
+        "bytes": 398,
+        "sha256": "c957d33d24222379067a81044421ae13241beb0023952853ff687b86c73bbf80"
+      },
+      {
+        "name": "skills/gongneng/WuXin_TiGaoXiaCiShangHai.lua",
+        "offset": 205853,
+        "bytes": 398,
+        "sha256": "c957d33d24222379067a81044421ae13241beb0023952853ff687b86c73bbf80"
+      },
+      {
+        "name": "skills/gongneng/ZiSha.lua",
+        "offset": 206251,
+        "bytes": 196,
+        "sha256": "d6edc54e13e6a10f6853f84ff5468394205a1c772d52546d4f38b155c6dc92c5"
+      },
+      {
+        "name": "skills/gongneng/ZiShaHalf.lua",
+        "offset": 206447,
+        "bytes": 195,
+        "sha256": "db30ea922b4949e03f2b9df83980235fa7fb45da0d20ee213ccb3d35759c7c49"
+      },
+      {
+        "name": "skills/jueyao/AnQiZhiZuoShu.lua",
+        "offset": 206642,
+        "bytes": 211,
+        "sha256": "b639618378e4b3ec538a0e2f75f89bd47f4d661c762c33ff5a8b0595f6288bcc"
+      },
+      {
+        "name": "skills/jueyao/BaiHuaXinJing.lua",
+        "offset": 206853,
+        "bytes": 217,
+        "sha256": "00b75985699d3f25ef93a650a13d3332a706573a73c3f3304b5cd7debff42480"
+      },
+      {
+        "name": "skills/jueyao/BaoLeiJianGang.lua",
+        "offset": 207070,
+        "bytes": 277,
+        "sha256": "5dcfdce3c272a48014f6c8d5df3c911abaf7c6e013ff25719f9c9f54f61113ed"
+      },
+      {
+        "name": "skills/jueyao/BeiDouQiXinZhen.lua",
+        "offset": 207347,
+        "bytes": 294,
+        "sha256": "ae3a5323582c2d23f61be07e00b38140cd4dadbd41a5eaf11edd0dd2335c3c22"
+      },
+      {
+        "name": "skills/jueyao/CanYinJue.lua",
+        "offset": 207641,
+        "bytes": 217,
+        "sha256": "00b75985699d3f25ef93a650a13d3332a706573a73c3f3304b5cd7debff42480"
+      },
+      {
+        "name": "skills/jueyao/CaoShiShu.lua",
+        "offset": 207858,
+        "bytes": 205,
+        "sha256": "41569479ea6ccc1dad1b60bc8412d16cc4ede4a2b23232f6ed4ef77acf3355ce"
+      },
+      {
+        "name": "skills/jueyao/ChanMengJianYi.lua",
+        "offset": 208063,
+        "bytes": 284,
+        "sha256": "a4eb07b4d362926e031993faefa83a3b263229ca2d20a49eb9d81eff286ab896"
+      },
+      {
+        "name": "skills/jueyao/CuiDuMiShu.lua",
+        "offset": 208347,
+        "bytes": 395,
+        "sha256": "39897f4d7c63a5d83bd9ae8cc967ddf0e4383a28fe5bb429a899520b7696cbd3"
+      },
+      {
+        "name": "skills/jueyao/DaChengRuLaiXinFa.lua",
+        "offset": 208742,
+        "bytes": 204,
+        "sha256": "6fe76aa12fa555b6ded94f4ab52179b5108fc8d4062fc44067de33ae3a9ef2ca"
+      },
+      {
+        "name": "skills/jueyao/DaXuMiZhang.lua",
+        "offset": 208946,
+        "bytes": 264,
+        "sha256": "05bdb785b8f35743851eeab63cc22704664a772c79cdc96363220339fdb00a33"
+      },
+      {
+        "name": "skills/jueyao/DieYuan.lua",
+        "offset": 209210,
+        "bytes": 264,
+        "sha256": "05bdb785b8f35743851eeab63cc22704664a772c79cdc96363220339fdb00a33"
+      },
+      {
+        "name": "skills/jueyao/DuCiGu.lua",
+        "offset": 209474,
+        "bytes": 206,
+        "sha256": "4892ddcad25cfecee869d3aed3d2fce581bf925c69b6c2b598171a84351f1d86"
+      },
+      {
+        "name": "skills/jueyao/DuGu.lua",
+        "offset": 209680,
+        "bytes": 381,
+        "sha256": "b448decb06f0a5776e819f166a9ce3bf20f7c38798cf17a9f1fe5ffbf93ae88e"
+      },
+      {
+        "name": "skills/jueyao/DuanShuiJianGang.lua",
+        "offset": 210061,
+        "bytes": 219,
+        "sha256": "d68e50473f350419f0c37284751285e22e9214bd42cc77c3fbf88b73cd993e81"
+      },
+      {
+        "name": "skills/jueyao/DuanShuiXinFa.lua",
+        "offset": 210280,
+        "bytes": 217,
+        "sha256": "c6b00560c2907bfedaa3faaac06af6a990cc12f9f77894549d7088322e44b888"
+      },
+      {
+        "name": "skills/jueyao/DuanYunJue.lua",
+        "offset": 210497,
+        "bytes": 217,
+        "sha256": "c6b00560c2907bfedaa3faaac06af6a990cc12f9f77894549d7088322e44b888"
+      },
+      {
+        "name": "skills/jueyao/FengGu.lua",
+        "offset": 210714,
+        "bytes": 408,
+        "sha256": "9e4d6f0623a7c839f1a1f92602c1069cd6d02f5adf12de282fed35f77685a9dc"
+      },
+      {
+        "name": "skills/jueyao/HuaXueYin.lua",
+        "offset": 211122,
+        "bytes": 204,
+        "sha256": "6fe76aa12fa555b6ded94f4ab52179b5108fc8d4062fc44067de33ae3a9ef2ca"
+      },
+      {
+        "name": "skills/jueyao/HuanShengShu.lua",
+        "offset": 211326,
+        "bytes": 237,
+        "sha256": "e03afb9f41c91664db73a43f7431570532f399b2229bbed40cabd86669d782b5"
+      },
+      {
+        "name": "skills/jueyao/HuiFengJianGang.lua",
+        "offset": 211563,
+        "bytes": 218,
+        "sha256": "c68f16e1eb3eaf7d5639bad761eff257764aa1dfc7ba34e38999e2c69cec5982"
+      },
+      {
+        "name": "skills/jueyao/HunDunDouPo.lua",
+        "offset": 211781,
+        "bytes": 218,
+        "sha256": "c68f16e1eb3eaf7d5639bad761eff257764aa1dfc7ba34e38999e2c69cec5982"
+      },
+      {
+        "name": "skills/jueyao/JiaShaPoMoGong.lua",
+        "offset": 211999,
+        "bytes": 216,
+        "sha256": "f5364cf64d1aacea809eb90c091a4b77b521b60d19997d0831ab5aaa86685345"
+      },
+      {
+        "name": "skills/jueyao/JiaYeTui.lua",
+        "offset": 212215,
+        "bytes": 266,
+        "sha256": "10c29de2dd64132189c40b67bf553a1e869d446afcc189bc9364afbf9156eead"
+      },
+      {
+        "name": "skills/jueyao/JianShouKongMing.lua",
+        "offset": 212481,
+        "bytes": 223,
+        "sha256": "aae951d2c7c0fc348b12984dd6f4d3421e28abccb0f692a82c72776dd81f0a64"
+      },
+      {
+        "name": "skills/jueyao/JianYiFanShe.lua",
+        "offset": 212704,
+        "bytes": 218,
+        "sha256": "b562b812808f959a20626e7a6365ae580adf05bfa559365ceac405cde43982f8"
+      },
+      {
+        "name": "skills/jueyao/JieDuMiShu.lua",
+        "offset": 212922,
+        "bytes": 310,
+        "sha256": "66f7ae6cf6d693f8ff8c2fee3fdd173757e4833655092ef0d2e63634ff151315"
+      },
+      {
+        "name": "skills/jueyao/JinGangBuHuai.lua",
+        "offset": 213232,
+        "bytes": 394,
+        "sha256": "3e8d2db2ceb02cd6b21d0d89da731082595677735c0b5629e762eb8e74f8c697"
+      },
+      {
+        "name": "skills/jueyao/JinHongDuan.lua",
+        "offset": 213626,
+        "bytes": 217,
+        "sha256": "00b75985699d3f25ef93a650a13d3332a706573a73c3f3304b5cd7debff42480"
+      },
+      {
+        "name": "skills/jueyao/JinLuHuTi.lua",
+        "offset": 213843,
+        "bytes": 207,
+        "sha256": "9ac9edba47cb5266aa385229c50c41193eaf32201bdd6978018db1e34dc6f9d4"
+      },
+      {
+        "name": "skills/jueyao/JinZhongZhao.lua",
+        "offset": 214050,
+        "bytes": 227,
+        "sha256": "b1a8b93c368108fb8c5b829828d68b1ae1880997855c60426a1d3182736c8823"
+      },
+      {
+        "name": "skills/jueyao/KuangYanBen.lua",
+        "offset": 214277,
+        "bytes": 254,
+        "sha256": "0060859cc9e7994be759e855041365aaac8e0a408064d46ccae315da8a242d61"
+      },
+      {
+        "name": "skills/jueyao/LinDongJue.lua",
+        "offset": 214531,
+        "bytes": 260,
+        "sha256": "f86c13e15f9d8014a64484e174a801450deb66b2c7d6a6dab627e6ab40cd5bca"
+      },
+      {
+        "name": "skills/jueyao/LuoHanZhen.lua",
+        "offset": 214791,
+        "bytes": 294,
+        "sha256": "ae3a5323582c2d23f61be07e00b38140cd4dadbd41a5eaf11edd0dd2335c3c22"
+      },
+      {
+        "name": "skills/jueyao/MeiHua.lua",
+        "offset": 215085,
+        "bytes": 217,
+        "sha256": "00b75985699d3f25ef93a650a13d3332a706573a73c3f3304b5cd7debff42480"
+      },
+      {
+        "name": "skills/jueyao/MiQiaoJue.lua",
+        "offset": 215302,
+        "bytes": 204,
+        "sha256": "6fe76aa12fa555b6ded94f4ab52179b5108fc8d4062fc44067de33ae3a9ef2ca"
+      },
+      {
+        "name": "skills/jueyao/MiaoShouJue.lua",
+        "offset": 215506,
+        "bytes": 267,
+        "sha256": "0e9f5beeec26ce76bfae7bf79cc913fd2363df7acbdb49ecd25b15e87fa6047d"
+      },
+      {
+        "name": "skills/jueyao/NiQiuGong.lua",
+        "offset": 215773,
+        "bytes": 303,
+        "sha256": "6701ca6aa485ddc5bb9702638cc0b372ea6548b3a28c1426461ed9a08ce79782"
+      },
+      {
+        "name": "skills/jueyao/NingHuoBi.lua",
+        "offset": 216076,
+        "bytes": 218,
+        "sha256": "5d5f5c955f39cbd2ab0433455606b14e88ea0e0910e4b2c6de15a18755cf424d"
+      },
+      {
+        "name": "skills/jueyao/PoMoZhou.lua",
+        "offset": 216294,
+        "bytes": 189,
+        "sha256": "d2f16ed8b79215df6b9d7c424b93c1b588c9d4fef42c187a450fe8b2a56849b4"
+      },
+      {
+        "name": "skills/jueyao/QiBaoShengZhaoXinFa.lua",
+        "offset": 216483,
+        "bytes": 197,
+        "sha256": "4b8295f5b25af183a3b7ba4c8944f2fd1ced78e1e8351403700be3a0dbbbbe4c"
+      },
+      {
+        "name": "skills/jueyao/QiHuaYouLong.lua",
+        "offset": 216680,
+        "bytes": 204,
+        "sha256": "a858a5069443ca6bdb45a1248f073c6c12a58007265a4701fcbbac58d8f4073b"
+      },
+      {
+        "name": "skills/jueyao/QianJinZha.lua",
+        "offset": 216884,
+        "bytes": 509,
+        "sha256": "6dce8f19b734c4d56a104934820929b9480d8bd195b3a0c9c9a805ef692c5e08"
+      },
+      {
+        "name": "skills/jueyao/QianKunJue.lua",
+        "offset": 217393,
+        "bytes": 388,
+        "sha256": "b8c8f86822f076d73d1029e298ced01eed1754e61ff6ecb82de68e7836a4cfbb"
+      },
+      {
+        "name": "skills/jueyao/QianKunNiZhuan.lua",
+        "offset": 217781,
+        "bytes": 232,
+        "sha256": "f3f41de07c976c0525245ebe1cad7aee790cd4b46801aeafafd958e508c3ea4f"
+      },
+      {
+        "name": "skills/jueyao/QinYiBuFa.lua",
+        "offset": 218013,
+        "bytes": 329,
+        "sha256": "15be15ce1f628583b7f7ddce076145eccf558050862cef36a04d7b40aca90bdd"
+      },
+      {
+        "name": "skills/jueyao/QinYinFanChang.lua",
+        "offset": 218342,
+        "bytes": 218,
+        "sha256": "c68f16e1eb3eaf7d5639bad761eff257764aa1dfc7ba34e38999e2c69cec5982"
+      },
+      {
+        "name": "skills/jueyao/RenJianHeYi.lua",
+        "offset": 218560,
+        "bytes": 204,
+        "sha256": "4c9e05e3233d6df6a6f19c52592037b0588bb32cf61c30db6730431725ada63d"
+      },
+      {
+        "name": "skills/jueyao/RouYunJianFa.lua",
+        "offset": 218764,
+        "bytes": 165,
+        "sha256": "80b1da495ff92a7dde89a749ef5a872714c9483663ba8a765740460e554938f4"
+      },
+      {
+        "name": "skills/jueyao/ShaoLinXiuXinFa.lua",
+        "offset": 218929,
+        "bytes": 207,
+        "sha256": "3d704d5f7f29ce3fbfd68a2148a830e5187a5d6440ddb850e8d937a5dd00ffd2"
+      },
+      {
+        "name": "skills/jueyao/SheShengJue.lua",
+        "offset": 219136,
+        "bytes": 217,
+        "sha256": "4d07a9220d61c67bbd3a1087122f2929549cc73eea6a59178fbc8e1dd35ad213"
+      },
+      {
+        "name": "skills/jueyao/ShiBaoDaFa.lua",
+        "offset": 219353,
+        "bytes": 218,
+        "sha256": "053fb9053520f110e276b96f42c7b86840b502bdde6c9ed911b5a6f5c30ac44f"
+      },
+      {
+        "name": "skills/jueyao/ShiGu.lua",
+        "offset": 219571,
+        "bytes": 382,
+        "sha256": "ba89c9298f06edbdd180891732cc34c201d52fbe1501fc9f1220df901d86de1b"
+      },
+      {
+        "name": "skills/jueyao/ShiZiHou.lua",
+        "offset": 219953,
+        "bytes": 217,
+        "sha256": "00b75985699d3f25ef93a650a13d3332a706573a73c3f3304b5cd7debff42480"
+      },
+      {
+        "name": "skills/jueyao/SuiYiQu.lua",
+        "offset": 220170,
+        "bytes": 276,
+        "sha256": "ae85ca44d0621fd18666f741557233292e07dda5d8b32b88b7bc9c8ae971ced5"
+      },
+      {
+        "name": "skills/jueyao/SuoHouQinNaShou.lua",
+        "offset": 220446,
+        "bytes": 218,
+        "sha256": "c68f16e1eb3eaf7d5639bad761eff257764aa1dfc7ba34e38999e2c69cec5982"
+      },
+      {
+        "name": "skills/jueyao/TaYunQiaoBu.lua",
+        "offset": 220664,
+        "bytes": 331,
+        "sha256": "40fc51ed4ec68fe3fd2aa9f6c1a8601522a243cf793c005fd8c5851ab1bcdc65"
+      },
+      {
+        "name": "skills/jueyao/TaiQinJianQi.lua",
+        "offset": 220995,
+        "bytes": 217,
+        "sha256": "00b75985699d3f25ef93a650a13d3332a706573a73c3f3304b5cd7debff42480"
+      },
+      {
+        "name": "skills/jueyao/TaiYiXiaoYaoGong.lua",
+        "offset": 221212,
+        "bytes": 214,
+        "sha256": "468234895def9df366970dcb7c6c84d178fb027339e19a4859ad7fb98c65a64f"
+      },
+      {
+        "name": "skills/jueyao/TaoHuaZhang.lua",
+        "offset": 221426,
+        "bytes": 217,
+        "sha256": "00b75985699d3f25ef93a650a13d3332a706573a73c3f3304b5cd7debff42480"
+      },
+      {
+        "name": "skills/jueyao/TianJianHeYi.lua",
+        "offset": 221643,
+        "bytes": 206,
+        "sha256": "4892ddcad25cfecee869d3aed3d2fce581bf925c69b6c2b598171a84351f1d86"
+      },
+      {
+        "name": "skills/jueyao/TianJieFen.lua",
+        "offset": 221849,
+        "bytes": 204,
+        "sha256": "4c9e05e3233d6df6a6f19c52592037b0588bb32cf61c30db6730431725ada63d"
+      },
+      {
+        "name": "skills/jueyao/TianLaiXinJin.lua",
+        "offset": 222053,
+        "bytes": 313,
+        "sha256": "be78db27a194375a2b150c0336f80a7f973dc2aaa7945fdcc5d0e8d6d1384d09"
+      },
+      {
+        "name": "skills/jueyao/WeiTuoQuan.lua",
+        "offset": 222366,
+        "bytes": 219,
+        "sha256": "6ee192c3b94166c0b3485a7884910e238ce34d63cb7abb24fc5c838722e74e4f"
+      },
+      {
+        "name": "skills/jueyao/WeiYangJianFa.lua",
+        "offset": 222585,
+        "bytes": 165,
+        "sha256": "80b1da495ff92a7dde89a749ef5a872714c9483663ba8a765740460e554938f4"
+      },
+      {
+        "name": "skills/jueyao/WuChangDaoFa.lua",
+        "offset": 222750,
+        "bytes": 329,
+        "sha256": "15be15ce1f628583b7f7ddce076145eccf558050862cef36a04d7b40aca90bdd"
+      },
+      {
+        "name": "skills/jueyao/WuDuDaoFa.lua",
+        "offset": 223079,
+        "bytes": 389,
+        "sha256": "12b963f739cb73653b78c839656b32cd962b2734c05ac61a45bfd28bb5f2401f"
+      },
+      {
+        "name": "skills/jueyao/WuXiangShengGong.lua",
+        "offset": 223468,
+        "bytes": 218,
+        "sha256": "c43629ac1b6433dfed606c6f4fbdb9aba79138ee9f7293da2a2a379c7dc75d9c"
+      },
+      {
+        "name": "skills/jueyao/XianFengLiuSanJue.lua",
+        "offset": 223686,
+        "bytes": 213,
+        "sha256": "1f53cc23e974ff91a371b85258a9a84ad5fd2c0e68213a230def38f9f74332cc"
+      },
+      {
+        "name": "skills/jueyao/XianLuXiang.lua",
+        "offset": 223899,
+        "bytes": 218,
+        "sha256": "c43629ac1b6433dfed606c6f4fbdb9aba79138ee9f7293da2a2a379c7dc75d9c"
+      },
+      {
+        "name": "skills/jueyao/XiangGu.lua",
+        "offset": 224117,
+        "bytes": 394,
+        "sha256": "f90f05dab56dcdd795b7dbfdb598ca8ef2407394939311d56e5afa82256601ce"
+      },
+      {
+        "name": "skills/jueyao/XinGu.lua",
+        "offset": 224511,
+        "bytes": 379,
+        "sha256": "e25e43bf3808453e53c33ae1ef405ab994614c70850c68ea81078e05e56d2ef2"
+      },
+      {
+        "name": "skills/jueyao/XueGu.lua",
+        "offset": 224890,
+        "bytes": 381,
+        "sha256": "63cf94c1b60f00800556c8ebf136a338d22e17f7e264237ba1995276a79f86b6"
+      },
+      {
+        "name": "skills/jueyao/XunYinLing.lua",
+        "offset": 225271,
+        "bytes": 218,
+        "sha256": "c43629ac1b6433dfed606c6f4fbdb9aba79138ee9f7293da2a2a379c7dc75d9c"
+      },
+      {
+        "name": "skills/jueyao/YanQiLing.lua",
+        "offset": 225489,
+        "bytes": 217,
+        "sha256": "00b75985699d3f25ef93a650a13d3332a706573a73c3f3304b5cd7debff42480"
+      },
+      {
+        "name": "skills/jueyao/YangJiaCeMaShu.lua",
+        "offset": 225706,
+        "bytes": 427,
+        "sha256": "984429076320d02c54d429837785b2e726043d27679a423bed6107e9e45db9de"
+      },
+      {
+        "name": "skills/jueyao/YangJiaDaoHaiQiang.lua",
+        "offset": 226133,
+        "bytes": 267,
+        "sha256": "a779feddd5f0e8b4bd2125e4c617cf278b74ecb9558f980a46945bd2d197b69d"
+      },
+      {
+        "name": "skills/jueyao/YangJiaHuanShengJue.lua",
+        "offset": 226400,
+        "bytes": 388,
+        "sha256": "34a1a57c998ef5550e4c541bd65c797130484184a1afb13377821b6ab337cb13"
+      },
+      {
+        "name": "skills/jueyao/YangJiaQiMenDun.lua",
+        "offset": 226788,
+        "bytes": 302,
+        "sha256": "9155b43ca767848a8044fa0d7a0ca9a4ec0acbdd6c1910d26e26772f216e7d7d"
+      },
+      {
+        "name": "skills/jueyao/YangJiaQiaoZhanJue.lua",
+        "offset": 227090,
+        "bytes": 218,
+        "sha256": "053fb9053520f110e276b96f42c7b86840b502bdde6c9ed911b5a6f5c30ac44f"
+      },
+      {
+        "name": "skills/jueyao/YangJiaSuiJinJian.lua",
+        "offset": 227308,
+        "bytes": 426,
+        "sha256": "2abff3944174d9337e537a58a08911ea57f81525d29b89229b87e57a41c8d498"
+      },
+      {
+        "name": "skills/jueyao/YangJiaYuMaShu.lua",
+        "offset": 227734,
+        "bytes": 211,
+        "sha256": "b639618378e4b3ec538a0e2f75f89bd47f4d661c762c33ff5a8b0595f6288bcc"
+      },
+      {
+        "name": "skills/jueyao/YangYanBao.lua",
+        "offset": 227945,
+        "bytes": 203,
+        "sha256": "95aa500cdb8bd9ef9fd38bb0cdc4bd388ecf972d4b7c787808a8dd33ffa88691"
+      },
+      {
+        "name": "skills/jueyao/YuFengJue.lua",
+        "offset": 228148,
+        "bytes": 382,
+        "sha256": "65f459100c49f135dcf1d8217f9527a649aa1206a79d59ff504992eaa20a747c"
+      },
+      {
+        "name": "skills/jueyao/YuJianJue.lua",
+        "offset": 228530,
+        "bytes": 218,
+        "sha256": "5710ba46391a54a0d3ee938fa7a819abd9976b5e033d50489710cd9c2a1c9bb1"
+      },
+      {
+        "name": "skills/jueyao/YuNvJianFa.lua",
+        "offset": 228748,
+        "bytes": 276,
+        "sha256": "ae85ca44d0621fd18666f741557233292e07dda5d8b32b88b7bc9c8ae971ced5"
+      },
+      {
+        "name": "skills/jueyao/YuShiShu.lua",
+        "offset": 229024,
+        "bytes": 213,
+        "sha256": "ac58a98c7b90935178f632ed3b61136e05ed467a938ef31df1f6d4b0ee381c9f"
+      },
+      {
+        "name": "skills/kunlun_jianzun/BaoLeiJianGang.lua",
+        "offset": 229237,
+        "bytes": 681,
+        "sha256": "6283958ca54e34fdd012e302d0849f9dd6a2803e4127797c16f60a13cd070d78"
+      },
+      {
+        "name": "skills/kunlun_jianzun/BaoLeiJianGang_zi.lua",
+        "offset": 229918,
+        "bytes": 787,
+        "sha256": "092694f7cd7e646023529374ffe185245214668c0ae6d79c4f6491b6e5638768"
+      },
+      {
+        "name": "skills/kunlun_jianzun/CanYunJianGang.lua",
+        "offset": 230705,
+        "bytes": 1496,
+        "sha256": "c4fad65914ccb188436914e36aa49009e7d12a25f9a7c4f2cbd17019469ac8dd"
+      },
+      {
+        "name": "skills/kunlun_jianzun/CanYunJianGang_zi.lua",
+        "offset": 232201,
+        "bytes": 211,
+        "sha256": "5378a19d38cc124febe4b290f060f6a605d3234d5b6ab72d73c44674ced12459"
+      },
+      {
+        "name": "skills/kunlun_jianzun/DuanShuiJianGang.lua",
+        "offset": 232412,
+        "bytes": 656,
+        "sha256": "a05de18bcd477218dc462260f850ea91edb0f17ac07f776b1cb507344d4b5445"
+      },
+      {
+        "name": "skills/kunlun_jianzun/DuanShuiJianGang_jian.lua",
+        "offset": 233068,
+        "bytes": 218,
+        "sha256": "8c0d8c91296d8ed54aeb9ee3ac1e8e658650c47d7d59a873008cb40e4c3ca14e"
+      },
+      {
+        "name": "skills/kunlun_jianzun/DuanShuiJianGang_jianzi.lua",
+        "offset": 233286,
+        "bytes": 775,
+        "sha256": "3cb2d4d1c21aa2635a1badab29f22885de6e52391cab57225b3af09d8e3e73b6"
+      },
+      {
+        "name": "skills/kunlun_jianzun/DuanShuiJianGang_zi.lua",
+        "offset": 234061,
+        "bytes": 186,
+        "sha256": "1bae8fcb2f2dca23dd38b6b66e85b6aaa5623edd310d0f696c0e6eb2d09ed509"
+      },
+      {
+        "name": "skills/kunlun_jianzun/HuiFengJianGang.lua",
+        "offset": 234247,
+        "bytes": 703,
+        "sha256": "f13896407fa2a8d544427c990408c15cb214d617518ce71a24a52d88a45ec486"
+      },
+      {
+        "name": "skills/kunlun_jianzun/HuiFengJianGang_jian.lua",
+        "offset": 234950,
+        "bytes": 200,
+        "sha256": "7fd098b4e43b1d367c43d4f9e70af07c6376d095c0614790bcc04d29a4c6e486"
+      },
+      {
+        "name": "skills/kunlun_jianzun/HuiFengJianGang_jianzi.lua",
+        "offset": 235150,
+        "bytes": 1165,
+        "sha256": "a23e8e5c00012a7b24fc80d683fda391432933e0b38a76c37302724c45f188e2"
+      },
+      {
+        "name": "skills/kunlun_jianzun/JianShouKongMing.lua",
+        "offset": 236315,
+        "bytes": 454,
+        "sha256": "4db94b92fb3369c0e9f3f283ba36921c833e2a5d5c7d2fc4ea3d03460e9a218e"
+      },
+      {
+        "name": "skills/kunlun_jianzun/JianShouKongMing_jian.lua",
+        "offset": 236769,
+        "bytes": 645,
+        "sha256": "c4752a25da907e4ba896458d0cb8a0a234a0b4de1c17136a84705c0fc54cf889"
+      },
+      {
+        "name": "skills/kunlun_jianzun/JianYiFanShe.lua",
+        "offset": 237414,
+        "bytes": 391,
+        "sha256": "4ff21d8fe5d14bed9deae0a8ec44c03a6cf9ae951979df676b65fb47c9d3294c"
+      },
+      {
+        "name": "skills/kunlun_jianzun/JinZheJianGang.lua",
+        "offset": 237805,
+        "bytes": 934,
+        "sha256": "711d77dc530d362e15067f9293832460bf88027875ce2f8ddbaf08318cf82b6e"
+      },
+      {
+        "name": "skills/kunlun_jianzun/JinZheJianGang_jian.lua",
+        "offset": 238739,
+        "bytes": 724,
+        "sha256": "3f646118e715c441b9f05e814ff8892efa54de57f749f73bf6162d60cc54d644"
+      },
+      {
+        "name": "skills/kunlun_jianzun/KunXuJianJue.lua",
+        "offset": 239463,
+        "bytes": 869,
+        "sha256": "5d7fc11fecd456869ac0d1b331ba6dd8b8364156adcebf1aac54f3cfc77dba95"
+      },
+      {
+        "name": "skills/kunlun_jianzun/LianJian-Fengjin.lua",
+        "offset": 240332,
+        "bytes": 1084,
+        "sha256": "d01bb5850268c938d10126ae62af17f7755b7144f24919cabaaca455d9ffe4a2"
+      },
+      {
+        "name": "skills/kunlun_jianzun/LianJian-Fengjin_zi.lua",
+        "offset": 241416,
+        "bytes": 345,
+        "sha256": "a839dcf19ec9cb2e01f40a92264c227182cbff905cfa7bf26d56de8807aaf37c"
+      },
+      {
+        "name": "skills/kunlun_jianzun/LianJian-MuXiao.lua",
+        "offset": 241761,
+        "bytes": 419,
+        "sha256": "09ae5984404679ae6a8418b73c30f8a556c57e112aae9ef3769bbfa0a44f9b46"
+      },
+      {
+        "name": "skills/kunlun_jianzun/LianJian-TianMing.lua",
+        "offset": 242180,
+        "bytes": 1051,
+        "sha256": "28735f644f41d1fd79ad23274ae4973dd05a667d1a439b4c47772cf904610c4a"
+      },
+      {
+        "name": "skills/kunlun_jianzun/LianJian-TianMing_jian.lua",
+        "offset": 243231,
+        "bytes": 283,
+        "sha256": "81a8f60fdc346cce064f507be2a618f90d0d204f4100dcedd85cc1c28a4ecfca"
+      },
+      {
+        "name": "skills/kunlun_jianzun/LianJian-TianMing_zi.lua",
+        "offset": 243514,
+        "bytes": 319,
+        "sha256": "4a3b7e7ec965873d468c532ba7019fcc62f120d63fe0ee899fd42370695c47e7"
+      },
+      {
+        "name": "skills/kunlun_jianzun/LianJian-ZhiHan.lua",
+        "offset": 243833,
+        "bytes": 1066,
+        "sha256": "47986f1bc148606182af7b9aa38f8fb771c6d458c4f11d66a0c1e354d76fe3a9"
+      },
+      {
+        "name": "skills/kunlun_jianzun/LianJian-ZhiHan_zi.lua",
+        "offset": 244899,
+        "bytes": 404,
+        "sha256": "ec2d13fe909a359084a7b41443549283a101183afd3d8c2c488da24a67ba1bc2"
+      },
+      {
+        "name": "skills/kunlun_jianzun/LinJianPuTongGongJi.lua",
+        "offset": 245303,
+        "bytes": 159,
+        "sha256": "bb7a9c713500b99b438f9da9e5835e52350089e01cfbacefffe9e5553de70818"
+      },
+      {
+        "name": "skills/kunlun_jianzun/LinJianZhaoHui.lua",
+        "offset": 245462,
+        "bytes": 253,
+        "sha256": "03f42a12e931e8b115d147a874cbcd69408339fabb330cbf40a3903ff6607272"
+      },
+      {
+        "name": "skills/kunlun_jianzun/LinShuangJianQi.lua",
+        "offset": 245715,
+        "bytes": 638,
+        "sha256": "adbcab4b4f7d007e94a46c9d18a7149de9efc37d5fa42e0769de5ef16a8e4823"
+      },
+      {
+        "name": "skills/kunlun_jianzun/LinShuangJianQi_jian.lua",
+        "offset": 246353,
+        "bytes": 255,
+        "sha256": "cbaf74e2400499a55615c76d2ad80de9243d4dbf5364f005387f86bda81a6b8f"
+      },
+      {
+        "name": "skills/kunlun_jianzun/RenJianHeYi.lua",
+        "offset": 246608,
+        "bytes": 214,
+        "sha256": "692b80d5547b51069ea31f25fe127cd4b681f9e56ef6b0779721526cb4c99881"
+      },
+      {
+        "name": "skills/kunlun_jianzun/WanJianHuaYuJian.lua",
+        "offset": 246822,
+        "bytes": 902,
+        "sha256": "780ae9d674ed40e4907be4bb478779cb991f113265497b9083a701e98cbbd4e6"
+      },
+      {
+        "name": "skills/kunlun_jianzun/WanJianHuaYuJian_jian.lua",
+        "offset": 247724,
+        "bytes": 422,
+        "sha256": "2db27729d58d9370def77c844ef06fa255228198f42a9dc66ae9839938377590"
+      },
+      {
+        "name": "skills/kunlun_jianzun/WuJiFengLeiJue_zi.lua",
+        "offset": 248146,
+        "bytes": 439,
+        "sha256": "fbe0dd530c8a42a8382e71b9287a757b8e2ed15d9b76b6bc49ef41a1694b17a4"
+      },
+      {
+        "name": "skills/kunlun_tianshi/BaoLeiFu.lua",
+        "offset": 248585,
+        "bytes": 1131,
+        "sha256": "4f7f626334f9e120d6712c725ebabe2f3fdffc390f9aa6448562cf1cb470e0e2"
+      },
+      {
+        "name": "skills/kunlun_tianshi/BaoLeiFu_zi.lua",
+        "offset": 249716,
+        "bytes": 191,
+        "sha256": "da65d53a73ae8ee5e1a57c1b5909f8e15ef760554f562924a37c29ddbe8a9354"
+      },
+      {
+        "name": "skills/kunlun_tianshi/BingFengJue.lua",
+        "offset": 249907,
+        "bytes": 1347,
+        "sha256": "20f043808aa675c92ad60b07b1818e6d45d69840e1bb5a8ef94757df79fe0a0d"
+      },
+      {
+        "name": "skills/kunlun_tianshi/FengJi.lua",
+        "offset": 251254,
+        "bytes": 444,
+        "sha256": "015706c4c5ad96839c823f0c1902ef2d3e9ce09a325cce2b020803ab557b328d"
+      },
+      {
+        "name": "skills/kunlun_tianshi/FengLeiZhou.lua",
+        "offset": 251698,
+        "bytes": 477,
+        "sha256": "0815b056bb9cefff861fa3d3151251bf7910292be77e32bd40537c6b94b2aa59"
+      },
+      {
+        "name": "skills/kunlun_tianshi/GangFengJue.lua",
+        "offset": 252175,
+        "bytes": 1140,
+        "sha256": "7294b9994188a68b7000f0792b816dd7513f1ac45fcd1b3804451192fb99993b"
+      },
+      {
+        "name": "skills/kunlun_tianshi/HongLeiFu.lua",
+        "offset": 253315,
+        "bytes": 1279,
+        "sha256": "9f86ed9a6a0964af057e2d091bc239c6d8b2544dc4e0cbf69c35bd644ca9f84f"
+      },
+      {
+        "name": "skills/kunlun_tianshi/KuangLeiFu.lua",
+        "offset": 254594,
+        "bytes": 1507,
+        "sha256": "6f4b1fbb8dda14734765f37373da3c9d68fe469dc35c0a14f7e61268ab613cbf"
+      },
+      {
+        "name": "skills/kunlun_tianshi/KuangLeiFu_zi.lua",
+        "offset": 256101,
+        "bytes": 1139,
+        "sha256": "2f805a0a72900de85b351b42c100cccf30f4627f964e5726082b3151e34f655c"
+      },
+      {
+        "name": "skills/kunlun_tianshi/LeiJi.lua",
+        "offset": 257240,
+        "bytes": 444,
+        "sha256": "015706c4c5ad96839c823f0c1902ef2d3e9ce09a325cce2b020803ab557b328d"
+      },
+      {
+        "name": "skills/kunlun_tianshi/LuoLei.lua",
+        "offset": 257684,
+        "bytes": 868,
+        "sha256": "0b9c59d01a9471bba7c06152238c9b13985abc6e4eb907e2fe8e888ca899f13e"
+      },
+      {
+        "name": "skills/kunlun_tianshi/TaiYiXinFa.lua",
+        "offset": 258552,
+        "bytes": 975,
+        "sha256": "fd9de9ab22682d108f0f1c8ec11691fe8405024aea16579fe296456d80beca3a"
+      },
+      {
+        "name": "skills/kunlun_tianshi/TianLeiFu.lua",
+        "offset": 259527,
+        "bytes": 1010,
+        "sha256": "6579049275f39aeadbd6b6673898eee77cc787f96e498c5cc509da280bd42888"
+      },
+      {
+        "name": "skills/kunlun_tianshi/WanLeiSuiXinFu.lua",
+        "offset": 260537,
+        "bytes": 1133,
+        "sha256": "ae663c6136a5609525be6dc0f78653a3852b06a2f442c4c8f0e07127f51618e7"
+      },
+      {
+        "name": "skills/kunlun_tianshi/WanLeiSuiXinFu_zi.lua",
+        "offset": 261670,
+        "bytes": 226,
+        "sha256": "6f63573ffd949f63efd847071b2c8aad277849be7ef3f5d6a36f95db162a1f1a"
+      },
+      {
+        "name": "skills/kunlun_tianshi/WanLeiSuiXinFu_zizi.lua",
+        "offset": 261896,
+        "bytes": 193,
+        "sha256": "7f89a9ddb89d586d8340156af2dcf40cad754d596ed5a58ae7ac0db1d578a12d"
+      },
+      {
+        "name": "skills/kunlun_tianshi/WuJiFengLeiJue.lua",
+        "offset": 262089,
+        "bytes": 711,
+        "sha256": "e445b1c43ab27d3afa34989bc1f68de70eb856e06bbff99d8ade828ed84f2086"
+      },
+      {
+        "name": "skills/kunlun_tianshi/WuJiFengLeiJue_zi.lua",
+        "offset": 262800,
+        "bytes": 439,
+        "sha256": "fbe0dd530c8a42a8382e71b9287a757b8e2ed15d9b76b6bc49ef41a1694b17a4"
+      },
+      {
+        "name": "skills/kunlun_tianshi/WuLeiZhenFaFu.lua",
+        "offset": 263239,
+        "bytes": 714,
+        "sha256": "9581ee7d11131c6bdcf745d0952a320430eee9624451c0f2ce3ecc33e87730af"
+      },
+      {
+        "name": "skills/kunlun_tianshi/WuLeiZhenFaFu_zi.lua",
+        "offset": 263953,
+        "bytes": 1980,
+        "sha256": "f3bfe99620a6aedcc39d51fd1d1dc88efe59e95edb039881548a070c9b50ddc8"
+      },
+      {
+        "name": "skills/kunlun_tianshi/XianFengLiuSanJue.lua",
+        "offset": 265933,
+        "bytes": 1329,
+        "sha256": "6e696741e72d9c087995304c2278f5c31a3c2a0b8c4e9d0d062766b11bc24b0d"
+      },
+      {
+        "name": "skills/kunlun_tianshi/XuanFeng.lua",
+        "offset": 267262,
+        "bytes": 868,
+        "sha256": "e653680119db61550622491057dd518515aace62c8602497ba49beb1fe3aac9b"
+      },
+      {
+        "name": "skills/kunlun_tianshi/XuanFengChanYiJue.lua",
+        "offset": 268130,
+        "bytes": 1793,
+        "sha256": "8e374c8175dc65487391cbe397fbbeff73b6a014f3ea102048cbdb0bb204f01e"
+      },
+      {
+        "name": "skills/kunlun_tianshi/YangShaJue.lua",
+        "offset": 269923,
+        "bytes": 393,
+        "sha256": "66b8ec75e0e1bcdc831ff9e7dc66b13fdfecf24c4f2fbb0949a21f1ec5ff191b"
+      },
+      {
+        "name": "skills/kunlun_tianshi/YuFengJue.lua",
+        "offset": 270316,
+        "bytes": 1254,
+        "sha256": "f7eeadaac68241bb6635a5e26ee5173a8c80eab7e3f9292a1963a13b6e73b867"
+      },
+      {
+        "name": "skills/liangshan/FengShi.lua",
+        "offset": 271570,
+        "bytes": 610,
+        "sha256": "9c78f0456e8f77ca2e42dc087a9ee96d47a09ec49e0efac7e1708fc4dddb55a2"
+      },
+      {
+        "name": "skills/liangshan/HongLei.lua",
+        "offset": 272180,
+        "bytes": 612,
+        "sha256": "6c33f8eaa98dcb2a53605986fc4f2306b5ccfe73a07c4d301390813da06686ff"
+      },
+      {
+        "name": "skills/liangshan/HuWang.lua",
+        "offset": 272792,
+        "bytes": 451,
+        "sha256": "b9cba5f68a528c80b0bc941910e17ddeae2fa7cc0b5af4922b5107869e362992"
+      },
+      {
+        "name": "skills/liangshan/JinXiang.lua",
+        "offset": 273243,
+        "bytes": 315,
+        "sha256": "c097beca04c8ea1255f504fe75571cb385e9750642369bd813eb52003281a561"
+      },
+      {
+        "name": "skills/liangshan/LengShuang.lua",
+        "offset": 273558,
+        "bytes": 635,
+        "sha256": "e458aa3b9b6efae2fe312d0b245e925760495d9cf02a6fae918b8f97c652f390"
+      },
+      {
+        "name": "skills/liangshan/QiXuanShenGong.lua",
+        "offset": 274193,
+        "bytes": 291,
+        "sha256": "796d36efa81b56fbab6721cdbe89d9bff2c06b4103a2aa65ad0952b592a61fff"
+      },
+      {
+        "name": "skills/liangshan/ShiMo.lua",
+        "offset": 274484,
+        "bytes": 314,
+        "sha256": "23d8f7f19ed1091c286dee89e7adae4c2a710f7105f9473f24915ec3825332ec"
+      },
+      {
+        "name": "skills/liangshan/ShiWang.lua",
+        "offset": 274798,
+        "bytes": 450,
+        "sha256": "abf3b3f02cee8d74d1d3a843d24cf87d97eee930e50c9dee9fbc114d1e877d24"
+      },
+      {
+        "name": "skills/liangshan/TianShenXiaFan.lua",
+        "offset": 275248,
+        "bytes": 474,
+        "sha256": "852bb4ef5693247442b7233cffa5f04c2a25c61250d01f6f52b96117f6f97c77"
+      },
+      {
+        "name": "skills/liangshan/TianShengXiaFanFuHuo.lua",
+        "offset": 275722,
+        "bytes": 281,
+        "sha256": "d44ee3fbd6522b7d4946cd401a59975dd65f42684f6b92c984fb283a575777d3"
+      },
+      {
+        "name": "skills/liangshan/TieXiang.lua",
+        "offset": 276003,
+        "bytes": 324,
+        "sha256": "7963e6fc3afd41c4ba8ca5845cea1bf92f0db8c5435fb58415809ebd95813382"
+      },
+      {
+        "name": "skills/liangshan/TongXiang.lua",
+        "offset": 276327,
+        "bytes": 227,
+        "sha256": "3ac9a7c8625965cbd674129fb61a244094a50a2366491ad3e881b89e7da41e50"
+      },
+      {
+        "name": "skills/liangshan/XianNv.lua",
+        "offset": 276554,
+        "bytes": 326,
+        "sha256": "40d5b065bf1393ff00ff8de27338bb33a685357ea15ab4f36077edbd91b22ae0"
+      },
+      {
+        "name": "skills/liangshan/YinXiang.lua",
+        "offset": 276880,
+        "bytes": 242,
+        "sha256": "dfe25e4cf8bfc25dd588c0238be4e50918cd5747153e065647adfc1bb67fcd89"
+      },
+      {
+        "name": "skills/liangshan/ZiYang.lua",
+        "offset": 277122,
+        "bytes": 758,
+        "sha256": "a5d7a1071701631481be2a90fa5aa19c5118642b65d5f71702360889b9c2f088"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/BaHuangDuan.lua",
+        "offset": 277880,
+        "bytes": 1040,
+        "sha256": "5785cacdc4801469865eea5a766ad42b7b4355f5ba7bfd75269107a623f54e93"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/BaoShaJin.lua",
+        "offset": 278920,
+        "bytes": 1452,
+        "sha256": "b9322323c6989ab1322a1535701707f6a3e908232d6be8d59d4045db19991ba9"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/FenShengJue.lua",
+        "offset": 280372,
+        "bytes": 676,
+        "sha256": "53040e369f6ae082440c4a310b649edcfcfee2949ada9a55ffa3ed2249edfa8f"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/JinLuHuTi.lua",
+        "offset": 281048,
+        "bytes": 1050,
+        "sha256": "b1242fa0846d2ab9cdfe9370a3397c8eac8c750be82cdbf2138bc89d51e6246b"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/KuangYanBen.lua",
+        "offset": 282098,
+        "bytes": 1318,
+        "sha256": "655a2dd0d3b5cfcbdfd4e5cc0545040dd6c8310903a577c520d37c1a79acd1ca"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/LieYangZhan.lua",
+        "offset": 283416,
+        "bytes": 1200,
+        "sha256": "b10ba6b9ed42afce9114878b4e70cc84aa83266bc3b330eee6806e13af36ce59"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/NinHuoBi.lua",
+        "offset": 284616,
+        "bytes": 320,
+        "sha256": "073847bf5407b439b47eba780bc8c72d13c0a005ddf935de04047e2e307783e8"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/QiHuaYouLong.lua",
+        "offset": 284936,
+        "bytes": 249,
+        "sha256": "43b939d67f8c7a217f4e87fc06909cf8bf712bbb4f9d880597bba4a4ace48b83"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/QianKuiDaNuoYi.lua",
+        "offset": 285185,
+        "bytes": 529,
+        "sha256": "432378936eb9fe260795f6637ff200fdf9924374b3e56713ea63b625e0d287d3"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/QianKuiDaNuoYi_zi.lua",
+        "offset": 285714,
+        "bytes": 634,
+        "sha256": "61eaea0e20eb14923c7866c7023a3313ca1062d47b7bb2ecaf822e78407894f6"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/ShengHuoDaoFa.lua",
+        "offset": 286348,
+        "bytes": 272,
+        "sha256": "545245db41626283e16d8655fdc75f8fa4514b12c20103c087ce90349b1e77f7"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/ShengHuoDaoFa_zi.lua",
+        "offset": 286620,
+        "bytes": 166,
+        "sha256": "8ac7ab017fbeb90c9946e3d316729d601d899b10707c82ea9d166c3851f342c5"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/ShengHuoJinLuGong.lua",
+        "offset": 286786,
+        "bytes": 631,
+        "sha256": "d603a16c1668dd73453c8a2f59065791db27fd23717fe13e686465ace249b8f8"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/TianJieFeng.lua",
+        "offset": 287417,
+        "bytes": 1048,
+        "sha256": "9baee603f667b386e0e1c0739219de0baf17388dc583ebf4303214e1a6191569"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/YanFeng.lua",
+        "offset": 288465,
+        "bytes": 390,
+        "sha256": "445896cba02dee0ec7442c0c0eb764b0b81251883533f73aed861b61d8e33ede"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/YangYanBao.lua",
+        "offset": 288855,
+        "bytes": 1151,
+        "sha256": "902fc1ff833298a966a15e7d5555145f1403fe972e976bfa2b51e5a6af0c96a1"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/YangYanDao.lua",
+        "offset": 290006,
+        "bytes": 963,
+        "sha256": "d0249e3504472a0ae213a946943bf2bebc5ac0f66aaa78919c6f85ebf7e5da85"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/ZhiFengXuan.lua",
+        "offset": 290969,
+        "bytes": 1610,
+        "sha256": "46514cac8ea6c8a717814e1dd3dca6b5628d85191a068d1dc8ad316a9969fdb9"
+      },
+      {
+        "name": "skills/mingjiao_shengzhan/ZhiYanJi.lua",
+        "offset": 292579,
+        "bytes": 313,
+        "sha256": "83593966c75086174eee493cd4dda68967314b3759a9dd271c06d22ca514dfaf"
+      },
+      {
+        "name": "skills/mingjiao_xueren/BengXueYin.lua",
+        "offset": 292892,
+        "bytes": 970,
+        "sha256": "952cc21b7f417acd4a9475fcf008821a82012fe43d88ae8c87838c4b203ea3c5"
+      },
+      {
+        "name": "skills/mingjiao_xueren/BengXueYin_zi.lua",
+        "offset": 293862,
+        "bytes": 237,
+        "sha256": "0d467a4a9b3be924813f9050d21f59020cca27467fbc4a1d00eb5373a8c1b531"
+      },
+      {
+        "name": "skills/mingjiao_xueren/CiGuYin.lua",
+        "offset": 294099,
+        "bytes": 265,
+        "sha256": "ad52abd710b8e2e8aa81004afdff111263bf5f0f4bf74e9240c96333e4db9704"
+      },
+      {
+        "name": "skills/mingjiao_xueren/DuanGuZhua.lua",
+        "offset": 294364,
+        "bytes": 1323,
+        "sha256": "27cd6a5c71b9d47766804ed5505f104a89d6d0d68b73e9216ec93d3e5e36f238"
+      },
+      {
+        "name": "skills/mingjiao_xueren/FuShangYin.lua",
+        "offset": 295687,
+        "bytes": 1296,
+        "sha256": "82c7271955fc20286b122ff3e849ec2df140de9f61b6c0ad3cf8d604245e45f4"
+      },
+      {
+        "name": "skills/mingjiao_xueren/FuShangYin_zi.lua",
+        "offset": 296983,
+        "bytes": 287,
+        "sha256": "94970e8a3e9d35328034bc40626a00731c150f605202d055872b63f51096c77f"
+      },
+      {
+        "name": "skills/mingjiao_xueren/FuShangYin_zizi.lua",
+        "offset": 297270,
+        "bytes": 287,
+        "sha256": "664c13780940bd700f29f4d3a011e20a6cea32a4e287748f04dc05c8ee9b7289"
+      },
+      {
+        "name": "skills/mingjiao_xueren/HanBinMianZhang.lua",
+        "offset": 297557,
+        "bytes": 1176,
+        "sha256": "802d169c5b6b04b63048e3c9e32240fb69c6028535caaabd500ea2e78f6df336"
+      },
+      {
+        "name": "skills/mingjiao_xueren/HanBinXinFa.lua",
+        "offset": 298733,
+        "bytes": 808,
+        "sha256": "97f12d2536abdc5adb2b3492b637e04a4218f83fe30fca5cfbc66f5345ffcf20"
+      },
+      {
+        "name": "skills/mingjiao_xueren/HanBinXueZhang.lua",
+        "offset": 299541,
+        "bytes": 1294,
+        "sha256": "2405d6f2f6f257a4cc540d23fdc2750e5a3c01f9d7395c35d4099fb3330c51a4"
+      },
+      {
+        "name": "skills/mingjiao_xueren/HanXueYin.lua",
+        "offset": 300835,
+        "bytes": 1263,
+        "sha256": "a7bdca819e262bfa982010c5427a4c3db278931e7c1218fa613638b3e8c4914b"
+      },
+      {
+        "name": "skills/mingjiao_xueren/HuaXueYin.lua",
+        "offset": 302098,
+        "bytes": 264,
+        "sha256": "3c95bc4d45d0b6dcaffc48df4a035e5be46d22070cf6fe79274df986a85cce43"
+      },
+      {
+        "name": "skills/mingjiao_xueren/MieHunYin.lua",
+        "offset": 302362,
+        "bytes": 1007,
+        "sha256": "a7f9a8f016cf1b8ecfc87b47ba494394ec1c629a5ab06b1ae003c2a78ad4b29f"
+      },
+      {
+        "name": "skills/mingjiao_xueren/QinYiBuFa.lua",
+        "offset": 303369,
+        "bytes": 1043,
+        "sha256": "c1b009db6572b611c75c505222bfa4e6618613746284e7b541e1170dab4e306d"
+      },
+      {
+        "name": "skills/mingjiao_xueren/ShiJinZhua.lua",
+        "offset": 304412,
+        "bytes": 1328,
+        "sha256": "47990cef3a5c0b94cbfda4b8776a1194a4befbe2c6a48c108d8c5e3167acdcb7"
+      },
+      {
+        "name": "skills/mingjiao_xueren/ShiXue.lua",
+        "offset": 305740,
+        "bytes": 1015,
+        "sha256": "20eaba0d630833c6b22a0aed4f3688d2fdbcb6df1c5d6977ad74596e41e5da11"
+      },
+      {
+        "name": "skills/mingjiao_xueren/XiXueYin.lua",
+        "offset": 306755,
+        "bytes": 202,
+        "sha256": "8b438265376b0a0a21c844e594e52e49a89f732242728639cb17875ccfbb0c1c"
+      },
+      {
+        "name": "skills/mingjiao_xueren/YiXueZhua.lua",
+        "offset": 306957,
+        "bytes": 1163,
+        "sha256": "3cb40f23ef158c0934fa278aa9289eaf5e876351f8c235335ea6f3eeae376321"
+      },
+      {
+        "name": "skills/mingjiao_xueren/YunShangYin.lua",
+        "offset": 308120,
+        "bytes": 1392,
+        "sha256": "8096a5f7c288955595d68e973d0cd0d51eb46c5ee4db16158831e0ba2e867c5b"
+      },
+      {
+        "name": "skills/mingjiao_xueren/YunShangYin_zi.lua",
+        "offset": 309512,
+        "bytes": 456,
+        "sha256": "787f352452527b48c9a37348f892f47a7a1e2b843a0fc909afc58de5e700d5ec"
+      },
+      {
+        "name": "skills/mingjiao_xueren/ZhuiHunYin.lua",
+        "offset": 309968,
+        "bytes": 1135,
+        "sha256": "d571313bdbe5bb97eb48d59a5e28a683c603cdd022c27cf5e66cdf2abed08f57"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/BuZhen.lua",
+        "offset": 311103,
+        "bytes": 294,
+        "sha256": "1b238fe29b59a72fb950c0f263559addc5080496e06811d66684469fb62b9ea7"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/BuZhen_qi.lua",
+        "offset": 311397,
+        "bytes": 311,
+        "sha256": "bdfc55edaa974e4d1a040821dc0aa65e17b715e4f64c142a5eb3db7bfc4b3186"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/BuZhen_qizi.lua",
+        "offset": 311708,
+        "bytes": 262,
+        "sha256": "e3646330adba487c91eb3c4f8f7adea608623d0b6ff9bb2422b90c9db865496c"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/FengBingLing.lua",
+        "offset": 311970,
+        "bytes": 900,
+        "sha256": "9b6be05182e79687633675c0385dd57d8832e722ac80334e12eb5096d8eeb689"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/FuQiLing_JinSuoZhen.lua",
+        "offset": 312870,
+        "bytes": 379,
+        "sha256": "df67bc311596669a5021f50643c3017792d9c592ce8c0441067ab3617cf5a71f"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/FuQiLing_PanMuZhen.lua",
+        "offset": 313249,
+        "bytes": 270,
+        "sha256": "25d2096e75140ae2b1eaaab176c09fd3e9547b7238b56f603aa7afe21e353647"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/FuQiLing_TuLaoZhen.lua",
+        "offset": 313519,
+        "bytes": 253,
+        "sha256": "82057584895bf2548b8a2855d655f4bff5250a6a85d0a285639dd30364d19dd1"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/FuQiLing_XuanShuiZhen.lua",
+        "offset": 313772,
+        "bytes": 186,
+        "sha256": "8b8c933c8ec82a73a1064999b2c08e9c2f35bdd3500885c3835ba5be352f2d4d"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/FuQiLing_YeHuoZhen.lua",
+        "offset": 313958,
+        "bytes": 355,
+        "sha256": "a0349091a94242b57c7165a7572ef5c5587885fe8a0b4fa54a1920b5f2573c89"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/GuangMinXiaoYaoGong.lua",
+        "offset": 314313,
+        "bytes": 897,
+        "sha256": "50ede8a59f2edae1febda88cd4583c5de8e736a0301a562c73fe09291d7d0517"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/GuangMingBiFa.lua",
+        "offset": 315210,
+        "bytes": 426,
+        "sha256": "04bf491372a4245dbd24e835e0285fbfc402d5ca1282db390cbdcac69bcae4e3"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/GuangMingBiFa_zi.lua",
+        "offset": 315636,
+        "bytes": 198,
+        "sha256": "e2a12dcbf58111ddd023d01db7bd5a405a79bfa83fdda1d17e2d8c7fa84e3c5a"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/GuangMingWuXinZhen.lua",
+        "offset": 315834,
+        "bytes": 664,
+        "sha256": "c02cca132bfe21e7cf0a754c4fd44529dd13f14a997426af1821dabe54171341"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/GuangMingWuXinZhen_zi.lua",
+        "offset": 316498,
+        "bytes": 426,
+        "sha256": "25520f26469144389cc571de6a6b36cacdb13f27c1afb5024f77755e55eee1af"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/HuoShe.lua",
+        "offset": 316924,
+        "bytes": 1303,
+        "sha256": "441a91d59798b8ec3924494e8832f558a5b0345885b64eccef00617caf899343"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/JinSuoZhen.lua",
+        "offset": 318227,
+        "bytes": 641,
+        "sha256": "2e2d0ebf05ffcf727cf83bff89a24655023d697290070f9c6f57e17ab1b627ba"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/JinSuoZhen_qi.lua",
+        "offset": 318868,
+        "bytes": 761,
+        "sha256": "50bbd29d654e42213ecc0d4858e0f253c257dfc73b3cbaea2b7217bb4cef11ff"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/PanMuZhen.lua",
+        "offset": 319629,
+        "bytes": 517,
+        "sha256": "645795afc8bf475a2683b6b1bd037d5e35fe72c5024c5ba732dd0ae109f6aed7"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/PanMuZhen_qi.lua",
+        "offset": 320146,
+        "bytes": 1194,
+        "sha256": "4db03af95761bb5453303ca3234f36b92ee0defbf7b4759726b4f6d44bedb6cc"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/QinKunNiZhuan.lua",
+        "offset": 321340,
+        "bytes": 1368,
+        "sha256": "7ee6c224ff50e28caff7c58510a3247442af673554bba5fac4fdda7e99acab6a"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/ShengHuoBiFa.lua",
+        "offset": 322708,
+        "bytes": 451,
+        "sha256": "a7174603fea1b4f18a57b7ac0f5aabec987877fbe30bffd9d77436b4179158ae"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/TuLaoZhen.lua",
+        "offset": 323159,
+        "bytes": 517,
+        "sha256": "645795afc8bf475a2683b6b1bd037d5e35fe72c5024c5ba732dd0ae109f6aed7"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/TuLaoZhen_qi.lua",
+        "offset": 323676,
+        "bytes": 1050,
+        "sha256": "8cdf1dd818ceff0a7581bb60c3c8d3836dedd371a9e4ea924c6366295c3ba2fb"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/WuLingGuiYuan.lua",
+        "offset": 324726,
+        "bytes": 1088,
+        "sha256": "9606059527edb179558032ef564e7b55e9a4f4a20363e3d85e8c5711b924b7d0"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/WuLingSanYuan.lua",
+        "offset": 325814,
+        "bytes": 2476,
+        "sha256": "ac070c04d3e058d4172fde120aeb035ecc353273cba0565a8362b2f348e79703"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/XuanShuiZhen.lua",
+        "offset": 328290,
+        "bytes": 517,
+        "sha256": "cafbadfe88e2a333f82a1707418cab908a75b8697e6d0d0bee2e97b8831b7035"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/XuanShuiZhen_qi.lua",
+        "offset": 328807,
+        "bytes": 1110,
+        "sha256": "bd59484132be6f162653c697c293c94cb2abe5ac5d24b7c57ff559d26be54d58"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/XunYinLing.lua",
+        "offset": 329917,
+        "bytes": 1202,
+        "sha256": "a380fa6485b6604f102a68c94327b577046cdcbea7384829d4b18f0441cccaa6"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/YanQiLin.lua",
+        "offset": 331119,
+        "bytes": 282,
+        "sha256": "cdd6640c5ae7e7f4238e40c3d795256e710bbda8bd312158df4d8ce785d6e5eb"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/YanQiLin_JinSuoZhen.lua",
+        "offset": 331401,
+        "bytes": 1396,
+        "sha256": "992070c252214466f03de4a5e061c66a7002a7e8ac452050e09de8792c390bb4"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/YanQiLin_PanMuZhen.lua",
+        "offset": 332797,
+        "bytes": 1396,
+        "sha256": "992070c252214466f03de4a5e061c66a7002a7e8ac452050e09de8792c390bb4"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/YanQiLin_TuLaoZhen.lua",
+        "offset": 334193,
+        "bytes": 1396,
+        "sha256": "992070c252214466f03de4a5e061c66a7002a7e8ac452050e09de8792c390bb4"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/YanQiLin_XuanShuiZhen.lua",
+        "offset": 335589,
+        "bytes": 1396,
+        "sha256": "992070c252214466f03de4a5e061c66a7002a7e8ac452050e09de8792c390bb4"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/YanQiLin_YeHuoZhen.lua",
+        "offset": 336985,
+        "bytes": 1396,
+        "sha256": "992070c252214466f03de4a5e061c66a7002a7e8ac452050e09de8792c390bb4"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/YeHuoZhen.lua",
+        "offset": 338381,
+        "bytes": 517,
+        "sha256": "645795afc8bf475a2683b6b1bd037d5e35fe72c5024c5ba732dd0ae109f6aed7"
+      },
+      {
+        "name": "skills/mingjiao_zhenbing/YeHuoZhen_qi.lua",
+        "offset": 338898,
+        "bytes": 719,
+        "sha256": "05293d0b77c6313d5495a455698c4db2012f4d5582d0e962ff70dee6d86ea50d"
+      },
+      {
+        "name": "skills/shaolin_chanzong/BuDongMingWangZhou.lua",
+        "offset": 339617,
+        "bytes": 892,
+        "sha256": "2d557e6917b004759bcda7e00135a6709d854d91a100013327de1f6f180b48e8"
+      },
+      {
+        "name": "skills/shaolin_chanzong/BuDongMingWangZhou_zi.lua",
+        "offset": 340509,
+        "bytes": 1141,
+        "sha256": "59d47d3eb294caccf4a0bf4158a4268ab11f21c90b8e63a1330cfe4fb6dac928"
+      },
+      {
+        "name": "skills/shaolin_chanzong/DaBeiZhou.lua",
+        "offset": 341650,
+        "bytes": 811,
+        "sha256": "2d36bfde375ba0efc5ec17a1239535ce0ff18d75c9fa11c89cb556f9265b5735"
+      },
+      {
+        "name": "skills/shaolin_chanzong/DaLiJinGangZhi.lua",
+        "offset": 342461,
+        "bytes": 1882,
+        "sha256": "b5bce23e52092c8c52a76a16a3140fe332af9daad8995458c8c8768f7ba294f4"
+      },
+      {
+        "name": "skills/shaolin_chanzong/DangMoGangQi.lua",
+        "offset": 344343,
+        "bytes": 820,
+        "sha256": "8dcd49cc1ab38dfe6041325b54213b22a750778f720e34ae4f390148f2360942"
+      },
+      {
+        "name": "skills/shaolin_chanzong/FuHuQiGong.lua",
+        "offset": 345163,
+        "bytes": 1218,
+        "sha256": "6c380d7f148a9023cd1b93711ed3f9e05f292eae7e928552573cc80494b8cf5a"
+      },
+      {
+        "name": "skills/shaolin_chanzong/JiaShaFuMoShenTong.lua",
+        "offset": 346381,
+        "bytes": 1628,
+        "sha256": "debf11adae17999fde9644da31770e5c7001a32d7d5f59a2e872ddc0d4479f80"
+      },
+      {
+        "name": "skills/shaolin_chanzong/JinGangBuHuai.lua",
+        "offset": 348009,
+        "bytes": 1549,
+        "sha256": "19192c3e69e665a7f3e59eecce2549e6330cc4a284414193411dbcf38c207476"
+      },
+      {
+        "name": "skills/shaolin_chanzong/MingJingFeiTai.lua",
+        "offset": 349558,
+        "bytes": 820,
+        "sha256": "73648299ec4094889cb7550cba925060acbf791df61c89a95a6c2ee31f3b974c"
+      },
+      {
+        "name": "skills/shaolin_chanzong/PoMoZhou.lua",
+        "offset": 350378,
+        "bytes": 1055,
+        "sha256": "d13d7f9f3a6059491297eec586fe730431d2251baff76f2e8830f5b7f84e88a8"
+      },
+      {
+        "name": "skills/shaolin_chanzong/ShaoLinChanYuanGong.lua",
+        "offset": 351433,
+        "bytes": 1040,
+        "sha256": "76b8565e7c4de1c80a5f90b8f9196379703a152585b881db6dce3ea59542f75d"
+      },
+      {
+        "name": "skills/shaolin_chanzong/ShaoLinXiuXingGong.lua",
+        "offset": 352473,
+        "bytes": 760,
+        "sha256": "d770f210a5ab585d02ff1bab9218833775c19ad403a08f86f854ca74436600f9"
+      },
+      {
+        "name": "skills/shaolin_chanzong/ShiZiHou.lua",
+        "offset": 353233,
+        "bytes": 1767,
+        "sha256": "48d0f853a58f810783fc6556c55505fb6d9f27f5c73557fc589aeddbb535c507"
+      },
+      {
+        "name": "skills/shaolin_chanzong/WuXiangShenGong.lua",
+        "offset": 355000,
+        "bytes": 1662,
+        "sha256": "3ce3b7fc28116fdceab0282d13eb401110934b981ace649d6a6923b1613a504f"
+      },
+      {
+        "name": "skills/shaolin_chanzong/WuZhuanZhi.lua",
+        "offset": 356662,
+        "bytes": 926,
+        "sha256": "a66a5470d2dbdebefb5d7e90d5af9dc0fc1c583bea5b55e126cd71db22e58fca"
+      },
+      {
+        "name": "skills/shaolin_chanzong/XiSuiJing.lua",
+        "offset": 357588,
+        "bytes": 1849,
+        "sha256": "09a94d7b39d203fd30f59ddfa147518b0900fc55978f4d3a0fc68aed4c2e9e13"
+      },
+      {
+        "name": "skills/shaolin_chanzong/XiSuiJing_zi.lua",
+        "offset": 359437,
+        "bytes": 1326,
+        "sha256": "c56be777baca973f40253943a6adbf3bac43d87db8280fe0456e9c68f1da8d5e"
+      },
+      {
+        "name": "skills/shaolin_chanzong/YinTuoLuoLeiYingPo.lua",
+        "offset": 360763,
+        "bytes": 818,
+        "sha256": "2d6b9937439e647b39f46610114d83f3b20e7aa931e6f25fc09093aded8efe82"
+      },
+      {
+        "name": "skills/shaolin_sujia/DaChengRuLaiXinFa.lua",
+        "offset": 361581,
+        "bytes": 539,
+        "sha256": "0a8ff1a4fb5e21b276f45936e430782fa1277376c5d67516d8027254468f28be"
+      },
+      {
+        "name": "skills/shaolin_sujia/DaMoWuJing.lua",
+        "offset": 362120,
+        "bytes": 2382,
+        "sha256": "e22aa730480d231d32d698576e6a82f76e0370eb7e34b67fe5434b5c7d2c4b3b"
+      },
+      {
+        "name": "skills/shaolin_sujia/DouFoZhanFa.lua",
+        "offset": 364502,
+        "bytes": 631,
+        "sha256": "975a6ceb153582c1846361d04ae3234d690c6c762140b24b3d8941077754b455"
+      },
+      {
+        "name": "skills/shaolin_sujia/FengMoDaoFa.lua",
+        "offset": 365133,
+        "bytes": 844,
+        "sha256": "33eb81d00391438c0d4e88a10d6d5fa865d9e3ab241fbfc9c2630c85ae89ff74"
+      },
+      {
+        "name": "skills/shaolin_sujia/HunYuanYiQiGong.lua",
+        "offset": 365977,
+        "bytes": 985,
+        "sha256": "a236c72cba4241463decd246a5abf960e46ddf0ddcbb779131406e3074b1a070"
+      },
+      {
+        "name": "skills/shaolin_sujia/JinZhongZhao.lua",
+        "offset": 366962,
+        "bytes": 1616,
+        "sha256": "61bf3a8e788d54f8db7aa8834370b5313f8d5579717952975ee617aeb848ccc5"
+      },
+      {
+        "name": "skills/shaolin_sujia/RanMuDaoFa.lua",
+        "offset": 368578,
+        "bytes": 1140,
+        "sha256": "a432dadcc6b18c12415472e953c7a8f8adf1b1c863df759e67c38dd590418b41"
+      },
+      {
+        "name": "skills/shaolin_sujia/ShaoLinDaoFa.lua",
+        "offset": 369718,
+        "bytes": 382,
+        "sha256": "070030ca26dfb46265e7e2e9dc768ffe09f47e933af5c723303a4f7df9893354"
+      },
+      {
+        "name": "skills/shaolin_sujia/SheShenJue.lua",
+        "offset": 370100,
+        "bytes": 1874,
+        "sha256": "2d7a3d1be57369518884c6c8ebe141ded4417a90e0e4cef5c1dea2218ea8fb73"
+      },
+      {
+        "name": "skills/shaolin_sujia/TuMoDaoFa.lua",
+        "offset": 371974,
+        "bytes": 836,
+        "sha256": "3df9bb9467285e0412e4981ab09105e79350724e22452e1f790e1e4f649dd065"
+      },
+      {
+        "name": "skills/shaolin_sujia/WuBuDaoFa.lua",
+        "offset": 372810,
+        "bytes": 836,
+        "sha256": "cd14cd96c23195d9956b23556336ef2ad3cd64cd5c584a0a751e3f5b29d3e9bb"
+      },
+      {
+        "name": "skills/shaolin_sujia/WuChangDaoFa.lua",
+        "offset": 373646,
+        "bytes": 1004,
+        "sha256": "27da386db3d3840b100edb954b31f80601f41840414611b6b8d648168adf51ff"
+      },
+      {
+        "name": "skills/shaolin_sujia/WuChangDaoFa_zi.lua",
+        "offset": 374650,
+        "bytes": 537,
+        "sha256": "2c399e64dbc9a38c6d2b0c2362d67e5b03d8fdb0c59303522a28d96f95398d42"
+      },
+      {
+        "name": "skills/shaolin_sujia/YiJingJing.lua",
+        "offset": 375187,
+        "bytes": 1751,
+        "sha256": "ad8e8fe7ff2be1f9e4301e400e49d6c1ec02a906bc7d13acc767a68c45353f0a"
+      },
+      {
+        "name": "skills/shaolin_sujia/YiJingJing_zi.lua",
+        "offset": 376938,
+        "bytes": 1099,
+        "sha256": "bc3aca873a8b4d7b0a92f4f81a4a1ac47c2ab376cfd54c3a372a07ebce3ad04c"
+      },
+      {
+        "name": "skills/shaolin_sujia/ZhanMoDaoFa.lua",
+        "offset": 378037,
+        "bytes": 925,
+        "sha256": "2e601d7c606d215a33520e1a34ace86a194898c4dfe784299771399e977f44ca"
+      },
+      {
+        "name": "skills/shaolin_sujia/ZhuFaKongXiang.lua",
+        "offset": 378962,
+        "bytes": 473,
+        "sha256": "e83111f32a9126544b1649fae746c5b014884de5c3bc1b5b5c70857fbd1f69c7"
+      },
+      {
+        "name": "skills/shaolin_wuseng/DaXuMiZhang.lua",
+        "offset": 379435,
+        "bytes": 1373,
+        "sha256": "d0b82d2ecba1612abe14b8eaba6cb927f0303694c027b3a07ace1273daf131ec"
+      },
+      {
+        "name": "skills/shaolin_wuseng/HuiYanZhou.lua",
+        "offset": 380808,
+        "bytes": 1558,
+        "sha256": "76025168d2b1277d6ff97da532607935d6655ae7099a0d13a8efa9943cdd0633"
+      },
+      {
+        "name": "skills/shaolin_wuseng/JiaYeTui.lua",
+        "offset": 382366,
+        "bytes": 1327,
+        "sha256": "73ffdd0dcc16a0d5f93a2218e5dcb726bb86fd0fe4b0f61cd42e2aa61fd5e3dd"
+      },
+      {
+        "name": "skills/shaolin_wuseng/JinGangNuMu.lua",
+        "offset": 383693,
+        "bytes": 826,
+        "sha256": "762edcba44a9cd05dad038143e253f39111867ebdc9cd3111354dcc13e116f64"
+      },
+      {
+        "name": "skills/shaolin_wuseng/LuoHanQuan.lua",
+        "offset": 384519,
+        "bytes": 1326,
+        "sha256": "2ab09f8dc4de4977f6491b4660f7b00893f25d1f0d7c69f86c60a62054435ce3"
+      },
+      {
+        "name": "skills/shaolin_wuseng/LuoHanZhen.lua",
+        "offset": 385845,
+        "bytes": 786,
+        "sha256": "cbe2747010437b30e8e79980ca569044689f8f3db9d59a26981cebf027432619"
+      },
+      {
+        "name": "skills/shaolin_wuseng/MeiHuaQuanFa.lua",
+        "offset": 386631,
+        "bytes": 481,
+        "sha256": "a14a7ef41d2abe8c8137d352a73d2a621a42d145d7f1db637df17c6fb87062f4"
+      },
+      {
+        "name": "skills/shaolin_wuseng/QiBaoShengZhaoGong.lua",
+        "offset": 387112,
+        "bytes": 1185,
+        "sha256": "b8e6917f360193f17d26a3a3ee418c83e22b06c5660b577f698250bdc09dba22"
+      },
+      {
+        "name": "skills/shaolin_wuseng/QiBaoShengZhaoGong_zi.lua",
+        "offset": 388297,
+        "bytes": 284,
+        "sha256": "27cf942fe87b162e561dcf053e167c9a55e0f91b19ac689dbdccd9c205ea77d6"
+      },
+      {
+        "name": "skills/shaolin_wuseng/RuLaiShenZhang.lua",
+        "offset": 388581,
+        "bytes": 1143,
+        "sha256": "048e2125a2e99c2ebb97bc3bebb36af7a9e6605e0c0cf381d499f56e8f3159c2"
+      },
+      {
+        "name": "skills/shaolin_wuseng/ShaoLinLongZhaoShou.lua",
+        "offset": 389724,
+        "bytes": 1354,
+        "sha256": "5510231bf61e0188d6ee92de531790c0e3e8736705b98c47596906b38409959d"
+      },
+      {
+        "name": "skills/shaolin_wuseng/ShaoLinLongZhaoShou_zi.lua",
+        "offset": 391078,
+        "bytes": 1769,
+        "sha256": "4c5b9c01f5354715bf30870cdc112ffdea4fb906fadb24037342bc69523422d7"
+      },
+      {
+        "name": "skills/shaolin_wuseng/ShaoLinLuoHanGong.lua",
+        "offset": 392847,
+        "bytes": 915,
+        "sha256": "f2b2097c47677a39e9c8f73d155a6fc5e0dc55bcff08e2b5e910a5f25cb2934e"
+      },
+      {
+        "name": "skills/shaolin_wuseng/WeiTuoQuan.lua",
+        "offset": 393762,
+        "bytes": 1324,
+        "sha256": "f8e67ced023660c5cdcaeb93765efa1a1a0a78aa027f993709925f8f9a8e717e"
+      },
+      {
+        "name": "skills/shaolin_wuseng/WenShuChuYunTui.lua",
+        "offset": 395086,
+        "bytes": 1344,
+        "sha256": "d5e0891059bbfec9278b365f89e65000bc16ecf0af808e9261f2c01c4403cde4"
+      },
+      {
+        "name": "skills/shaolin_wuseng/WuYingJiao.lua",
+        "offset": 396430,
+        "bytes": 1622,
+        "sha256": "923ff5d229272a72a9c97dbeb13d481e65677f7dd1800c987658b03d62f00a61"
+      },
+      {
+        "name": "skills/shaolin_wuseng/YouLongFeiBu.lua",
+        "offset": 398052,
+        "bytes": 828,
+        "sha256": "1694b95433d848b4f7ebef8a1fbde036a62b8255960e5a349557dee34782537e"
+      },
+      {
+        "name": "skills/shiwu/BaDou.lua",
+        "offset": 398880,
+        "bytes": 180,
+        "sha256": "b77532f3f2aca29c7f108878f0c36bbc18cef53890ebd9aa755baba4bbb290fe"
+      },
+      {
+        "name": "skills/shiwu/BaiHuaShiJinYue.lua",
+        "offset": 399060,
+        "bytes": 227,
+        "sha256": "34a829c7a9b24a2262284401caf0857f7a635d8f8248e0f4aff0daf09d398d76"
+      },
+      {
+        "name": "skills/shiwu/BengDai.lua",
+        "offset": 399287,
+        "bytes": 182,
+        "sha256": "dc9eee654df771f39d8267183cbea108109907971c624c9e4876947487110149"
+      },
+      {
+        "name": "skills/shiwu/ChanTui.lua",
+        "offset": 399469,
+        "bytes": 182,
+        "sha256": "dc9eee654df771f39d8267183cbea108109907971c624c9e4876947487110149"
+      },
+      {
+        "name": "skills/shiwu/ChaoWanDouJiao.lua",
+        "offset": 399651,
+        "bytes": 370,
+        "sha256": "27e4e846ba63c2269f1d4784bfb792910aa95ead5abca419d9b18d4b32ce0931"
+      },
+      {
+        "name": "skills/shiwu/ChenNianXinHuaCun.lua",
+        "offset": 400021,
+        "bytes": 290,
+        "sha256": "883f764d00528ce7e5ed880581b344c29afad88f5aa73ebdda17a0ac33bf333a"
+      },
+      {
+        "name": "skills/shiwu/ChuanShanJia.lua",
+        "offset": 400311,
+        "bytes": 182,
+        "sha256": "a49764003784b5e80f100aa4594f37925178e725a4f0ceecc1dec578c5b00f50"
+      },
+      {
+        "name": "skills/shiwu/ChuiHeMai.lua",
+        "offset": 400493,
+        "bytes": 182,
+        "sha256": "9ef27e70a464f15919600ef142cda0fb2e4830c4168b5b47938671a6e07ea71a"
+      },
+      {
+        "name": "skills/shiwu/DanChaoFan.lua",
+        "offset": 400675,
+        "bytes": 374,
+        "sha256": "be9a576f28bb752361d9e73d8e89e9440b8e65b2d1bee48ae39d927c24403626"
+      },
+      {
+        "name": "skills/shiwu/DaoHuaXiang.lua",
+        "offset": 401049,
+        "bytes": 289,
+        "sha256": "4f3e05407324678cf651a16b2efc98110f9e20bd81c74f2da27a0f8c023f4cb1"
+      },
+      {
+        "name": "skills/shiwu/DongGuRouBao.lua",
+        "offset": 401338,
+        "bytes": 374,
+        "sha256": "7424fe3313f482fb6664916aa3190d4fa286ce34763842bc61b4cb7385fa8764"
+      },
+      {
+        "name": "skills/shiwu/ErShiSiQiaoMinYueYe.lua",
+        "offset": 401712,
+        "bytes": 374,
+        "sha256": "3d05ea7a65590b92d68a60d1d0d774f7c9e46b564903c560e916dbc046859581"
+      },
+      {
+        "name": "skills/shiwu/FanTuan.lua",
+        "offset": 402086,
+        "bytes": 373,
+        "sha256": "e1e4cfc344443f9db23b78de9a3ff1c0db20f1ebb88fc2d8f77b0adde84a6361"
+      },
+      {
+        "name": "skills/shiwu/FengGuanLi.lua",
+        "offset": 402459,
+        "bytes": 182,
+        "sha256": "0226800a69906fcd17a40e0cd7d3d1aa645e20757fa12b011453d5c3bfa493ac"
+      },
+      {
+        "name": "skills/shiwu/GanZhe.lua",
+        "offset": 402641,
+        "bytes": 182,
+        "sha256": "dc9eee654df771f39d8267183cbea108109907971c624c9e4876947487110149"
+      },
+      {
+        "name": "skills/shiwu/GuangTongMa.lua",
+        "offset": 402823,
+        "bytes": 181,
+        "sha256": "e27b782defadcda78784713547cd2e623d150ab84c8e0c804bc4165456fa6a29"
+      },
+      {
+        "name": "skills/shiwu/HeXiangJiRouBao.lua",
+        "offset": 403004,
+        "bytes": 374,
+        "sha256": "be9a576f28bb752361d9e73d8e89e9440b8e65b2d1bee48ae39d927c24403626"
+      },
+      {
+        "name": "skills/shiwu/HongGaoLiang.lua",
+        "offset": 403378,
+        "bytes": 181,
+        "sha256": "e27b782defadcda78784713547cd2e623d150ab84c8e0c804bc4165456fa6a29"
+      },
+      {
+        "name": "skills/shiwu/HongShaoYuWan.lua",
+        "offset": 403559,
+        "bytes": 376,
+        "sha256": "8f624a7b310188505610b08d5a4923e6231f93a190048800e1f1308879ac045c"
+      },
+      {
+        "name": "skills/shiwu/HuJiao.lua",
+        "offset": 403935,
+        "bytes": 182,
+        "sha256": "0226800a69906fcd17a40e0cd7d3d1aa645e20757fa12b011453d5c3bfa493ac"
+      },
+      {
+        "name": "skills/shiwu/HuaJuan.lua",
+        "offset": 404117,
+        "bytes": 374,
+        "sha256": "9ff82c7a2c1d4765fd727bb0fc6a846f41ee754d9ffb0d4649d1c98eff1adcd0"
+      },
+      {
+        "name": "skills/shiwu/HuangJinGao.lua",
+        "offset": 404491,
+        "bytes": 374,
+        "sha256": "3d05ea7a65590b92d68a60d1d0d774f7c9e46b564903c560e916dbc046859581"
+      },
+      {
+        "name": "skills/shiwu/HuangJinShaoMai.lua",
+        "offset": 404865,
+        "bytes": 376,
+        "sha256": "a044529e584000fd1e6a51dc5516f0c927653039fe20f6b89d8a3b81a9df0c5b"
+      },
+      {
+        "name": "skills/shiwu/HuangLian.lua",
+        "offset": 405241,
+        "bytes": 182,
+        "sha256": "9ef27e70a464f15919600ef142cda0fb2e4830c4168b5b47938671a6e07ea71a"
+      },
+      {
+        "name": "skills/shiwu/HuiWuYan.lua",
+        "offset": 405423,
+        "bytes": 437,
+        "sha256": "4897c5a299c6044994c4c0dcd9ff77902474fdc32170a8664c69ef9a9024fed3"
+      },
+      {
+        "name": "skills/shiwu/JiRou.lua",
+        "offset": 405860,
+        "bytes": 182,
+        "sha256": "dc9eee654df771f39d8267183cbea108109907971c624c9e4876947487110149"
+      },
+      {
+        "name": "skills/shiwu/JiaChangSiJiDou.lua",
+        "offset": 406042,
+        "bytes": 370,
+        "sha256": "ee35d2919001bf5dbca68d17b8735673f919dfa24b4b7f976d104b03c5785f88"
+      },
+      {
+        "name": "skills/shiwu/JieGeng.lua",
+        "offset": 406412,
+        "bytes": 180,
+        "sha256": "b77532f3f2aca29c7f108878f0c36bbc18cef53890ebd9aa755baba4bbb290fe"
+      },
+      {
+        "name": "skills/shiwu/JinShiDao.lua",
+        "offset": 406592,
+        "bytes": 181,
+        "sha256": "e27b782defadcda78784713547cd2e623d150ab84c8e0c804bc4165456fa6a29"
+      },
+      {
+        "name": "skills/shiwu/JinZhuQuanXi.lua",
+        "offset": 406773,
+        "bytes": 456,
+        "sha256": "05c77d21305b855f8cd393cff768d7914845a8a4029a65387bb92d88af905832"
+      },
+      {
+        "name": "skills/shiwu/JiuQu.lua",
+        "offset": 407229,
+        "bytes": 181,
+        "sha256": "e27b782defadcda78784713547cd2e623d150ab84c8e0c804bc4165456fa6a29"
+      },
+      {
+        "name": "skills/shiwu/JuePinZongZi.lua",
+        "offset": 407410,
+        "bytes": 432,
+        "sha256": "9b3c95299ac514de5d94f5ff4debaadf92f3e42f13e4c78a7f20bb8a88923e56"
+      },
+      {
+        "name": "skills/shiwu/KongFuJiaYan.lua",
+        "offset": 407842,
+        "bytes": 457,
+        "sha256": "55bf760b4fd63f47464e0323b61a8902f5c5ad890d832bbb3820211a8f4b0cd1"
+      },
+      {
+        "name": "skills/shiwu/LuMingYan.lua",
+        "offset": 408299,
+        "bytes": 292,
+        "sha256": "faa02cf52cf6311f121bd69044fc1ba570edce361c05fbb3001c6c288821616b"
+      },
+      {
+        "name": "skills/shiwu/LuYu.lua",
+        "offset": 408591,
+        "bytes": 182,
+        "sha256": "9ef27e70a464f15919600ef142cda0fb2e4830c4168b5b47938671a6e07ea71a"
+      },
+      {
+        "name": "skills/shiwu/ManTou.lua",
+        "offset": 408773,
+        "bytes": 374,
+        "sha256": "6a0af5ad27ffbfd9dd0459a70e58e88677f80435b63208303527ca145664ca70"
+      },
+      {
+        "name": "skills/shiwu/MuEr.lua",
+        "offset": 409147,
+        "bytes": 181,
+        "sha256": "e27b782defadcda78784713547cd2e623d150ab84c8e0c804bc4165456fa6a29"
+      },
+      {
+        "name": "skills/shiwu/MuLanChun.lua",
+        "offset": 409328,
+        "bytes": 289,
+        "sha256": "96e71a242d422beb740884237bda6b8d3683402713d766390cbe0eb8067ccfd2"
+      },
+      {
+        "name": "skills/shiwu/NvErHong.lua",
+        "offset": 409617,
+        "bytes": 289,
+        "sha256": "efcf71c5d43a3690060ea7e706f01c4461005459b0cec10f8f2abb708dbb8dc3"
+      },
+      {
+        "name": "skills/shiwu/QinLiDou.lua",
+        "offset": 409906,
+        "bytes": 181,
+        "sha256": "e27b782defadcda78784713547cd2e623d150ab84c8e0c804bc4165456fa6a29"
+      },
+      {
+        "name": "skills/shiwu/QiongLinYan.lua",
+        "offset": 410087,
+        "bytes": 372,
+        "sha256": "8aabb18acb9362889b87b769f05a3940ccdca210d6b4e90209c347028e123172"
+      },
+      {
+        "name": "skills/shiwu/QuJiangYan.lua",
+        "offset": 410459,
+        "bytes": 431,
+        "sha256": "960bcd37d4ecd6807cdcf51052d8ae9a3f8a3219eef12da7a571b15eb4e69d1b"
+      },
+      {
+        "name": "skills/shiwu/RaoMingDou.lua",
+        "offset": 410890,
+        "bytes": 181,
+        "sha256": "e27b782defadcda78784713547cd2e623d150ab84c8e0c804bc4165456fa6a29"
+      },
+      {
+        "name": "skills/shiwu/RenShen.lua",
+        "offset": 411071,
+        "bytes": 180,
+        "sha256": "2616e0a7963939e47eef74469eb3bd54d4f6bf796a9fad1beacb00b77b166afe"
+      },
+      {
+        "name": "skills/shiwu/RongEnYan.lua",
+        "offset": 411251,
+        "bytes": 292,
+        "sha256": "f5f008f239153b22b862c0d0e67be9796803a59b56b3a0d13da274b695f9c991"
+      },
+      {
+        "name": "skills/shiwu/RongZeGu.lua",
+        "offset": 411543,
+        "bytes": 182,
+        "sha256": "dc9eee654df771f39d8267183cbea108109907971c624c9e4876947487110149"
+      },
+      {
+        "name": "skills/shiwu/RouBao.lua",
+        "offset": 411725,
+        "bytes": 374,
+        "sha256": "aaee004f68bd9d38811ce9b1f80ffbdeea763d6b790317e0a541f77cc5922a20"
+      },
+      {
+        "name": "skills/shiwu/ShaoDaoZi.lua",
+        "offset": 412099,
+        "bytes": 289,
+        "sha256": "897248e66298aeb296ddcc7d3635992ba801a1847d7e2b3c1efc2981247cd8eb"
+      },
+      {
+        "name": "skills/shiwu/ShaoWeiYan.lua",
+        "offset": 412388,
+        "bytes": 343,
+        "sha256": "917df6b348a2a6f7802d890cf38c6c21e7295c7523cc89d5eb5a14728541fe15"
+      },
+      {
+        "name": "skills/shiwu/SheXiang.lua",
+        "offset": 412731,
+        "bytes": 182,
+        "sha256": "0226800a69906fcd17a40e0cd7d3d1aa645e20757fa12b011453d5c3bfa493ac"
+      },
+      {
+        "name": "skills/shiwu/ShiJinDouFu.lua",
+        "offset": 412913,
+        "bytes": 372,
+        "sha256": "8aabb18acb9362889b87b769f05a3940ccdca210d6b4e90209c347028e123172"
+      },
+      {
+        "name": "skills/shiwu/ShiJun.lua",
+        "offset": 413285,
+        "bytes": 182,
+        "sha256": "dc9eee654df771f39d8267183cbea108109907971c624c9e4876947487110149"
+      },
+      {
+        "name": "skills/shiwu/SuChaoZhuRou.lua",
+        "offset": 413467,
+        "bytes": 370,
+        "sha256": "026c916b14fa3d4f7d16e13cd7e96162c60ca888f11d61a9f0345262789ae955"
+      },
+      {
+        "name": "skills/shiwu/SuanErShengCai.lua",
+        "offset": 413837,
+        "bytes": 370,
+        "sha256": "979f2c0eba353d0eff6a657e7a032bac74e2cbf5e44682f4002e94443b12c778"
+      },
+      {
+        "name": "skills/shiwu/TianQi.lua",
+        "offset": 414207,
+        "bytes": 180,
+        "sha256": "2616e0a7963939e47eef74469eb3bd54d4f6bf796a9fad1beacb00b77b166afe"
+      },
+      {
+        "name": "skills/shiwu/TiaoLiao.lua",
+        "offset": 414387,
+        "bytes": 181,
+        "sha256": "e27b782defadcda78784713547cd2e623d150ab84c8e0c804bc4165456fa6a29"
+      },
+      {
+        "name": "skills/shiwu/TuRou.lua",
+        "offset": 414568,
+        "bytes": 181,
+        "sha256": "e27b782defadcda78784713547cd2e623d150ab84c8e0c804bc4165456fa6a29"
+      },
+      {
+        "name": "skills/shiwu/WenXiYan.lua",
+        "offset": 414749,
+        "bytes": 492,
+        "sha256": "6bd67cec7bfda4bd8195f3c4fbf5b6685b5b4444b18906920bca8a55e8dbc475"
+      },
+      {
+        "name": "skills/shiwu/WoTou.lua",
+        "offset": 415241,
+        "bytes": 182,
+        "sha256": "b5c2fa9df0feb9cc43c6152110ef6c7f8c99dde5e472b1683f62e333944b6550"
+      },
+      {
+        "name": "skills/shiwu/WuGong.lua",
+        "offset": 415423,
+        "bytes": 182,
+        "sha256": "dc9eee654df771f39d8267183cbea108109907971c624c9e4876947487110149"
+      },
+      {
+        "name": "skills/shiwu/XiBeiWang.lua",
+        "offset": 415605,
+        "bytes": 290,
+        "sha256": "65e08fe3287633e96d1809b90885bb138488fddc049d4120645208b7880bf442"
+      },
+      {
+        "name": "skills/shiwu/XingYuanYan.lua",
+        "offset": 415895,
+        "bytes": 292,
+        "sha256": "d398b67b3d1179c15104ce324a11546916321b620c487d9caa576a395842158f"
+      },
+      {
+        "name": "skills/shiwu/XiongDan.lua",
+        "offset": 416187,
+        "bytes": 180,
+        "sha256": "7b4b055789f7f3dda784b60e5f02eb35fb0069831a16f3e013a833795ca4e475"
+      },
+      {
+        "name": "skills/shiwu/XiongZhang.lua",
+        "offset": 416367,
+        "bytes": 182,
+        "sha256": "0226800a69906fcd17a40e0cd7d3d1aa645e20757fa12b011453d5c3bfa493ac"
+      },
+      {
+        "name": "skills/shiwu/XiongZhangDouFu.lua",
+        "offset": 416549,
+        "bytes": 372,
+        "sha256": "078345925180c9b088218a6a1e24ad715ca789d4b6a326ff3fd43e755ef8c215"
+      },
+      {
+        "name": "skills/shiwu/XueLianZi.lua",
+        "offset": 416921,
+        "bytes": 181,
+        "sha256": "8054c605d53d9c20f7e6f41be9fb9c16f6762ab0d8f931a255212f3460869ab3"
+      },
+      {
+        "name": "skills/shiwu/YanJingMai.lua",
+        "offset": 417102,
+        "bytes": 182,
+        "sha256": "9ef27e70a464f15919600ef142cda0fb2e4830c4168b5b47938671a6e07ea71a"
+      },
+      {
+        "name": "skills/shiwu/YaoZhiLi.lua",
+        "offset": 417284,
+        "bytes": 182,
+        "sha256": "0226800a69906fcd17a40e0cd7d3d1aa645e20757fa12b011453d5c3bfa493ac"
+      },
+      {
+        "name": "skills/shiwu/YinBinYan.lua",
+        "offset": 417466,
+        "bytes": 456,
+        "sha256": "e88f807008dc7c87d26ed37c3c2a3a3334f80ecb32a7b1390019b2eec1a09025"
+      },
+      {
+        "name": "skills/shiwu/YingYangYan.lua",
+        "offset": 417922,
+        "bytes": 376,
+        "sha256": "8f624a7b310188505610b08d5a4923e6231f93a190048800e1f1308879ac045c"
+      },
+      {
+        "name": "skills/shiwu/YouLongMai.lua",
+        "offset": 418298,
+        "bytes": 182,
+        "sha256": "0226800a69906fcd17a40e0cd7d3d1aa645e20757fa12b011453d5c3bfa493ac"
+      },
+      {
+        "name": "skills/shiwu/YuDiShuiJiaTinLuoMei.lua",
+        "offset": 418480,
+        "bytes": 372,
+        "sha256": "51ab54a711564b7347538dedba896e4f1e5776fabda221926f74d4e39ceff39d"
+      },
+      {
+        "name": "skills/shiwu/YuLingZhi.lua",
+        "offset": 418852,
+        "bytes": 182,
+        "sha256": "fe36691aa13efd6371ce1dbd9dbd6bd5623d1dc6279b70aadb1910d635494872"
+      },
+      {
+        "name": "skills/shiwu/ZangHongHua.lua",
+        "offset": 419034,
+        "bytes": 181,
+        "sha256": "e27b782defadcda78784713547cd2e623d150ab84c8e0c804bc4165456fa6a29"
+      },
+      {
+        "name": "skills/shiwu/ZhenPinYueBing.lua",
+        "offset": 419215,
+        "bytes": 227,
+        "sha256": "946b554d3c44b3e58e1577282efae751af3a89e1f5c59e6f45a458907fea96c4"
+      },
+      {
+        "name": "skills/shiwu/ZhenPinZongZi.lua",
+        "offset": 419442,
+        "bytes": 650,
+        "sha256": "b78b2813cfd42a28657afbca2996b9af919811918755996ccf89afd411e06a0a"
+      },
+      {
+        "name": "skills/shiwu/ZhuRou.lua",
+        "offset": 420092,
+        "bytes": 182,
+        "sha256": "9ef27e70a464f15919600ef142cda0fb2e4830c4168b5b47938671a6e07ea71a"
+      },
+      {
+        "name": "skills/shiwu/ZuiShenMengSi.lua",
+        "offset": 420274,
+        "bytes": 289,
+        "sha256": "0e0df7ec80932c7b97134a4e46ffca042177f17c13de1acdf69fb0bd1c076975"
+      },
+      {
+        "name": "skills/tangmen/AnQiZhiZuoShu.lua",
+        "offset": 420563,
+        "bytes": 335,
+        "sha256": "8dddb596a138679b62742cdc6cdc046d2124328294f5d38d847af4c0cad1b012"
+      },
+      {
+        "name": "skills/tangmen/AnQiZhiZuoShu_baozha.lua",
+        "offset": 420898,
+        "bytes": 161,
+        "sha256": "55243514e599b795f73e335fb921092f6e2deec8abdf7484306537388459c358"
+      },
+      {
+        "name": "skills/tangmen/AnQiZhiZuoShu_zi.lua",
+        "offset": 421059,
+        "bytes": 1436,
+        "sha256": "615f720376aa1549516b6c7c654c6a93fa93a82bf0442069133228b4531ba969"
+      },
+      {
+        "name": "skills/tangmen/BaoYuLiHuaZhen.lua",
+        "offset": 422495,
+        "bytes": 3276,
+        "sha256": "a83c5c7377e6cfccd95e6c4284fa25b6b11e27688aff0808bae4404c07c4ca64"
+      },
+      {
+        "name": "skills/tangmen/ChuanXinCi.lua",
+        "offset": 425771,
+        "bytes": 423,
+        "sha256": "33553681cadb7bfcd4a44c2a4eeb1b72e88d9a1c4fae2115268ca90c17935886"
+      },
+      {
+        "name": "skills/tangmen/ChuanXinCi_zi.lua",
+        "offset": 426194,
+        "bytes": 443,
+        "sha256": "251c2b09d20778dc6e03744513a054681f04f4820d07b50d1dafc9fb4a51da16"
+      },
+      {
+        "name": "skills/tangmen/ChuanXinZhen.lua",
+        "offset": 426637,
+        "bytes": 1005,
+        "sha256": "48903870f52a9c4a217aae6c31405d6e615168a30e2ecdb8a4937946138c6db8"
+      },
+      {
+        "name": "skills/tangmen/CuiDuMiShu.lua",
+        "offset": 427642,
+        "bytes": 619,
+        "sha256": "daa946518cf17058204b4478ffe9f4db8acb8b30248452654d409dff6964423e"
+      },
+      {
+        "name": "skills/tangmen/CuiDuMiShu_zi.lua",
+        "offset": 428261,
+        "bytes": 415,
+        "sha256": "e7e9fa44980a6e5f7fb9f17eb1b476a41fdd794aef21e1f66af1e926956fd85b"
+      },
+      {
+        "name": "skills/tangmen/DuCiGu.lua",
+        "offset": 428676,
+        "bytes": 558,
+        "sha256": "9465ccdb5b24db90e11dde85e63718f4deb632dd9564d1ee1712b1f6c69eee55"
+      },
+      {
+        "name": "skills/tangmen/DuCiGu_zi.lua",
+        "offset": 429234,
+        "bytes": 279,
+        "sha256": "29e4f3bb15f26c7b3c1aa198777216441d002eac642eb949790b3245f2daff48"
+      },
+      {
+        "name": "skills/tangmen/DuoPoFan.lua",
+        "offset": 429513,
+        "bytes": 431,
+        "sha256": "f6cced4e715f516ebbe76fb9ac13b603ddb71c204fcc00d280905d3979a90250"
+      },
+      {
+        "name": "skills/tangmen/DuoPoFan_zi.lua",
+        "offset": 429944,
+        "bytes": 529,
+        "sha256": "18bb60e84d024fc90bd89470540658c499c0b5d1308c6033f8fdd973e6cdf717"
+      },
+      {
+        "name": "skills/tangmen/FeiHuangZhen.lua",
+        "offset": 430473,
+        "bytes": 1001,
+        "sha256": "893b7c3aeb9f6748cf0ab261dff74c34076ea1f9c9a15afddb3c720765305d6c"
+      },
+      {
+        "name": "skills/tangmen/GouHunJin.lua",
+        "offset": 431474,
+        "bytes": 434,
+        "sha256": "e62a2a14ff1e8ebf325403bac9c2699219795676fb358295f6f69c5f31c76e77"
+      },
+      {
+        "name": "skills/tangmen/GouHunJin_zi.lua",
+        "offset": 431908,
+        "bytes": 740,
+        "sha256": "afc53e7c44c645a6c83395ba07455723197fca07af2748de7474579db5b54306"
+      },
+      {
+        "name": "skills/tangmen/HanShaSheYing.lua",
+        "offset": 432648,
+        "bytes": 2569,
+        "sha256": "727df3b68fd022b7d3d9f98fb1eae09302382213a8df35f5bdea31ec8d5fe279"
+      },
+      {
+        "name": "skills/tangmen/JiGuanPoJieShu.lua",
+        "offset": 435217,
+        "bytes": 461,
+        "sha256": "31f3d2c60a54e225ec0333e51f5facc69eee3a64aae39df8d11b3fd21ef892e3"
+      },
+      {
+        "name": "skills/tangmen/JieDuMiShu.lua",
+        "offset": 435678,
+        "bytes": 848,
+        "sha256": "076797f85fddb9ad72a1cf692548bab9895ad11d1f3175e46b86e4fe747d53c1"
+      },
+      {
+        "name": "skills/tangmen/ManTianHuaYu.lua",
+        "offset": 436526,
+        "bytes": 2273,
+        "sha256": "0e6b7d915eea60cad0b43dffeab9f2b7c1811119f9761abcb43b380de2bdafc5"
+      },
+      {
+        "name": "skills/tangmen/QiuHaoMingCha.lua",
+        "offset": 438799,
+        "bytes": 837,
+        "sha256": "335248e034c8ab18c00e1eb4aa4716308dc84a8706fc53dabd06c0e3d8077689"
+      },
+      {
+        "name": "skills/tangmen/SuoMingZhen.lua",
+        "offset": 439636,
+        "bytes": 621,
+        "sha256": "117e40c6e92e1a9a517769f1f5a67898b8a28270017bd50c4580492c2e22eeed"
+      },
+      {
+        "name": "skills/tangmen/SuoMingZhen_zi.lua",
+        "offset": 440257,
+        "bytes": 457,
+        "sha256": "fba976bf4e97785a927f973c1237b0a1740f2b82ea381c8bf005f7426fe94ae9"
+      },
+      {
+        "name": "skills/tangmen/TangMenAnQi.lua",
+        "offset": 440714,
+        "bytes": 662,
+        "sha256": "30ee9f72a9da10394658bfa4ab3f314d707abc226decbce0d27b2d3d99d0eac4"
+      },
+      {
+        "name": "skills/tangmen/XiXinZhen.lua",
+        "offset": 441376,
+        "bytes": 681,
+        "sha256": "becc5190a5018d851a0ad07f601146169cd68066a4a12c4b231adc12acbb31a8"
+      },
+      {
+        "name": "skills/tangmen/XiXinZhen_zi.lua",
+        "offset": 442057,
+        "bytes": 749,
+        "sha256": "4c3723d4930b6c5039ad1333405c1a87741204bc46007b451503376805d4d391"
+      },
+      {
+        "name": "skills/tangmen/XinYan.lua",
+        "offset": 442806,
+        "bytes": 1619,
+        "sha256": "10bdf8046a835ec8bc568cdab4de5a12b84865ce94b25422d152a64137918426"
+      },
+      {
+        "name": "skills/tangmen/YingDuSha.lua",
+        "offset": 444425,
+        "bytes": 459,
+        "sha256": "ea2046a52ae770dd386b0ecba5dc876c0889711ecd22d9639c003b47e67c9bc8"
+      },
+      {
+        "name": "skills/tangmen/YingHunJin.lua",
+        "offset": 444884,
+        "bytes": 434,
+        "sha256": "e62a2a14ff1e8ebf325403bac9c2699219795676fb358295f6f69c5f31c76e77"
+      },
+      {
+        "name": "skills/tangmen/ZhuiXinJian.lua",
+        "offset": 445318,
+        "bytes": 1661,
+        "sha256": "a8acfd2c7b39c175b049ca5356076e59f128c7918400c1faab78732ad0a05078"
+      },
+      {
+        "name": "skills/tangmen_renxia/BiLuoRen.lua",
+        "offset": 446979,
+        "bytes": 1087,
+        "sha256": "428800cc07738b8d6d8dd1dbba90ac68262ef69a0a3f366aa4be16e05e396220"
+      },
+      {
+        "name": "skills/tangmen_renxia/BiLuoRen_zi.lua",
+        "offset": 448066,
+        "bytes": 1225,
+        "sha256": "f193fc93ba42d873a440dc051c21c6beefd59ac517fbe456cdf4648f6396c115"
+      },
+      {
+        "name": "skills/tangmen_renxia/HuanShaZhen.lua",
+        "offset": 449291,
+        "bytes": 442,
+        "sha256": "09bf68e1a22589c82298981591edef85e197847f71131b42ebbc362848cd3808"
+      },
+      {
+        "name": "skills/tangmen_renxia/HuanShaZhen_zi.lua",
+        "offset": 449733,
+        "bytes": 1371,
+        "sha256": "1e8d0d0309255730f0f4af7ee76d066d2266ffb9b6bd6f2658470a38b4e5e288"
+      },
+      {
+        "name": "skills/tangmen_renxia/HuiDunDouPo.lua",
+        "offset": 451104,
+        "bytes": 836,
+        "sha256": "4834d4fa6acbe8ce455c67416ec9bd249184d099501fdd6dbcacf70e3477495e"
+      },
+      {
+        "name": "skills/tangmen_renxia/HuiFeng.lua",
+        "offset": 451940,
+        "bytes": 995,
+        "sha256": "e4764c7a1c806251fa2673ea7016dcb9ab646c62df395ec1d76083f594743a93"
+      },
+      {
+        "name": "skills/tangmen_renxia/JinHongDuan.lua",
+        "offset": 452935,
+        "bytes": 995,
+        "sha256": "e4764c7a1c806251fa2673ea7016dcb9ab646c62df395ec1d76083f594743a93"
+      },
+      {
+        "name": "skills/tangmen_renxia/JinHongDuan_zi.lua",
+        "offset": 453930,
+        "bytes": 662,
+        "sha256": "77457a19bef8e7262c95ac2aba06addb543dc268e16ef9fdda7665a363c3d279"
+      },
+      {
+        "name": "skills/tangmen_renxia/LinLongCi.lua",
+        "offset": 454592,
+        "bytes": 1182,
+        "sha256": "87073690c1f253b1a43ad5adb9811e523b411afda7b958bbbb1ba000deaddea7"
+      },
+      {
+        "name": "skills/tangmen_renxia/LinXiZhuiMing.lua",
+        "offset": 455774,
+        "bytes": 1067,
+        "sha256": "ee0e4bb5a10a0cac2db2e9faa1ea948c4d01967ea2a801bea16b82b9f38d0d67"
+      },
+      {
+        "name": "skills/tangmen_renxia/LiuXinGanYue.lua",
+        "offset": 456841,
+        "bytes": 1385,
+        "sha256": "ddcb4fe3f5f8999e28942a2fb80d2d9580e8bdc8425284769c067f954bdde73e"
+      },
+      {
+        "name": "skills/tangmen_renxia/LiuXinGanYue_zi.lua",
+        "offset": 458226,
+        "bytes": 169,
+        "sha256": "cc4de1e7770c22fd8fdd70148d8e5f78e42a9564087a185c4b4d4df193e71d48"
+      },
+      {
+        "name": "skills/tangmen_renxia/MeiYinXinFa.lua",
+        "offset": 458395,
+        "bytes": 724,
+        "sha256": "5ba169854f166982b9d0346f9e41e46f1ff5f0a6be182004ce1f6d65df5132e9"
+      },
+      {
+        "name": "skills/tangmen_renxia/QiFengDuo.lua",
+        "offset": 459119,
+        "bytes": 1182,
+        "sha256": "f9adffefdc96e9a7ddfe04ca13739b0c57dfa842e893485d9fc4ff27a6f6b7da"
+      },
+      {
+        "name": "skills/tangmen_renxia/QianYinJueSha.lua",
+        "offset": 460301,
+        "bytes": 653,
+        "sha256": "73dd6d4e2f58652c35478ba84226f6b3bb0ff48b3a23bdd419670f6751458e53"
+      },
+      {
+        "name": "skills/tangmen_renxia/QianYinJueSha_zi.lua",
+        "offset": 460954,
+        "bytes": 421,
+        "sha256": "e9c0584f9bd666864ff2c3e0cb6a1e793a0aa46a555a1199221ff9672c93bbe3"
+      },
+      {
+        "name": "skills/tangmen_renxia/ShaYi.lua",
+        "offset": 461375,
+        "bytes": 991,
+        "sha256": "86d4c55259d595965b8be3bf568a7ac72c45e20cfb61417cecd57d91ba42553b"
+      },
+      {
+        "name": "skills/tangmen_renxia/SuiMengBeng.lua",
+        "offset": 462366,
+        "bytes": 1488,
+        "sha256": "39e8797ba74ef3cd4073d4780b8580258ba321a3b0341894d91df34c5599efce"
+      },
+      {
+        "name": "skills/tangmen_renxia/SuiMengBeng_zi.lua",
+        "offset": 463854,
+        "bytes": 168,
+        "sha256": "5232d3d9978c313817d23d33efb0f49f2f2fe73f73fbe5cf473bc15a5031b061"
+      },
+      {
+        "name": "skills/tangmen_renxia/YanYuMiLi.lua",
+        "offset": 464022,
+        "bytes": 627,
+        "sha256": "06ffb7f006c469455f8f1c4956595fb6765e33983926a2da915e6b95814cb43d"
+      },
+      {
+        "name": "skills/tangmen_renxia/YanYuMiLi_zi.lua",
+        "offset": 464649,
+        "bytes": 1371,
+        "sha256": "1e8d0d0309255730f0f4af7ee76d066d2266ffb9b6bd6f2658470a38b4e5e288"
+      },
+      {
+        "name": "skills/tangmen_renxia/YanYuMiLi_zizi.lua",
+        "offset": 466020,
+        "bytes": 156,
+        "sha256": "7674d8e79cf945e08fc90f5df604c7e7bddcd2278de6527d1e23d44041f346bd"
+      },
+      {
+        "name": "skills/tangmen_renxia/ZhouYu.lua",
+        "offset": 466176,
+        "bytes": 1005,
+        "sha256": "48903870f52a9c4a217aae6c31405d6e615168a30e2ecdb8a4937946138c6db8"
+      },
+      {
+        "name": "skills/wudang_daojia/BaGuaJianQi.lua",
+        "offset": 467181,
+        "bytes": 1474,
+        "sha256": "464e3677956f3b5f62bdf2cc2f9bae4bc1b150551fcb1784afb8cd54d4f0cbac"
+      },
+      {
+        "name": "skills/wudang_daojia/BenLeiJianJue.lua",
+        "offset": 468655,
+        "bytes": 1226,
+        "sha256": "da37da1e3e022d8e00b0a1c35128fc28deac04cbab5479a60ce1ff802608fee2"
+      },
+      {
+        "name": "skills/wudang_daojia/ChanMengJianYi.lua",
+        "offset": 469881,
+        "bytes": 1226,
+        "sha256": "6e63fa6d1257e3dd5282bbcd079227624451fe0e3ba222f0871a09a3a4b1e44f"
+      },
+      {
+        "name": "skills/wudang_daojia/DiNinXuanYinGong.lua",
+        "offset": 471107,
+        "bytes": 1831,
+        "sha256": "9c245e9dc569810ff38535a04b995e1b636475cdfb6dc1d0d163acb654341855"
+      },
+      {
+        "name": "skills/wudang_daojia/LiangYiNeiLi.lua",
+        "offset": 472938,
+        "bytes": 466,
+        "sha256": "336384de99f08ba0d4e82bcc1f34c663bafd00243586f037c81ec36d042d7e80"
+      },
+      {
+        "name": "skills/wudang_daojia/LieYanJianFa.lua",
+        "offset": 473404,
+        "bytes": 1705,
+        "sha256": "9730efe70526613dcdc62340bc9cd49b3a51c078e8b93ecc918dcfbddae0d094"
+      },
+      {
+        "name": "skills/wudang_daojia/LiuGuangJianFa.lua",
+        "offset": 475109,
+        "bytes": 1649,
+        "sha256": "44cd4a2f893776367868969201ac35a87b7d77446f5235ca765708b3e29b0506"
+      },
+      {
+        "name": "skills/wudang_daojia/LuoShuangJianYi.lua",
+        "offset": 476758,
+        "bytes": 1551,
+        "sha256": "7f804217348ce4bdb2d35eb4f53a65cd1eca728cbef328277fef5ac2cedc2212"
+      },
+      {
+        "name": "skills/wudang_daojia/RouYunJianFa.lua",
+        "offset": 478309,
+        "bytes": 1898,
+        "sha256": "b6302ced956054c76fd11ead89909a3f13420c22b6fe53c3a515fa1ab6b7ff79"
+      },
+      {
+        "name": "skills/wudang_daojia/ShenMenShiSanJian.lua",
+        "offset": 480207,
+        "bytes": 2272,
+        "sha256": "369900c8715a0ec7b051addac3b26a49dab7bfb9b9b22f9387da2bc3318472fb"
+      },
+      {
+        "name": "skills/wudang_daojia/TaiQinJianQi.lua",
+        "offset": 482479,
+        "bytes": 1012,
+        "sha256": "bba5d388ed3ab79cf58a179e4cd6d2fde62c2f4090de5b455dcbdc520205111c"
+      },
+      {
+        "name": "skills/wudang_daojia/TaiYiSanQinJian.lua",
+        "offset": 483491,
+        "bytes": 1543,
+        "sha256": "7330ef429d33972aad2a9ef2a5ed020ba6aefef2afd67b0e6565266ec44a0c83"
+      },
+      {
+        "name": "skills/wudang_daojia/TianQinChunYangJian.lua",
+        "offset": 485034,
+        "bytes": 2056,
+        "sha256": "1d67014943cede686b63b32c5eb2509bc77f612f67a0fde72b0ce837d4e4d169"
+      },
+      {
+        "name": "skills/wudang_daojia/WeiYangJianFa.lua",
+        "offset": 487090,
+        "bytes": 1891,
+        "sha256": "80da536ac0d578a395d367ec70c9aa104930664be809e198c0eb4d7dd4d987a6"
+      },
+      {
+        "name": "skills/wudang_daojia/WuDangJianFa.lua",
+        "offset": 488981,
+        "bytes": 1877,
+        "sha256": "4dff86d450dece27ea746db8b4ca57b0f0d0ca8df22dde25648d8d569de08f42"
+      },
+      {
+        "name": "skills/wudang_daojia/WuDangJianJin.lua",
+        "offset": 490858,
+        "bytes": 1337,
+        "sha256": "b73b3b33716d36efb1ef514e43fa02dc94325989c0d9683feefa9985ea6b2913"
+      },
+      {
+        "name": "skills/wudang_daojia/WuShangTaiJiJian.lua",
+        "offset": 492195,
+        "bytes": 1293,
+        "sha256": "311d000fd80a3da8bb74f9791ad8066ac2c5da986ca5252dee52a0e1be215396"
+      },
+      {
+        "name": "skills/wudang_daojia/WuWoXinFa.lua",
+        "offset": 493488,
+        "bytes": 1324,
+        "sha256": "bc23e82179e8146c559616928f738e4e7673966edd6250a39b88e4f1adb6f8c8"
+      },
+      {
+        "name": "skills/wudang_daojia/XuanWuJianZhen.lua",
+        "offset": 494812,
+        "bytes": 1038,
+        "sha256": "c8cbbcad19ffde28f6c1bd76b4ca8681417ac6693d706da3f1ebd0dbe1c4d2fc"
+      },
+      {
+        "name": "skills/wudang_daojia/XuanYinJianQi.lua",
+        "offset": 495850,
+        "bytes": 1210,
+        "sha256": "9232e08bc4ee9a32c987d22e56a68169b310ac2091c09e9fb6c7ac22502fcdab"
+      },
+      {
+        "name": "skills/wudang_daojia/YuJianJue.lua",
+        "offset": 497060,
+        "bytes": 1617,
+        "sha256": "fa7ad0cbc02747bbad6930258197886ed2238ada1d3a69b1d253865be88e122c"
+      },
+      {
+        "name": "skills/wudang_daojia/ZhenLiangYiJianFa.lua",
+        "offset": 498677,
+        "bytes": 1512,
+        "sha256": "b34b37d5e8e28bef5868e9c73d6369b96e8dbfb7813d6a6120b6a86fb93a4001"
+      },
+      {
+        "name": "skills/wudang_daojia/ZhenWuQiJieJian.lua",
+        "offset": 500189,
+        "bytes": 2570,
+        "sha256": "971d6ee6725992fb5e504dfd4f52837bb58c8a8fd4f6237d358e42b10bcb30e7"
+      },
+      {
+        "name": "skills/wudang_daojia/ZhenYangJianQi.lua",
+        "offset": 502759,
+        "bytes": 1210,
+        "sha256": "9232e08bc4ee9a32c987d22e56a68169b310ac2091c09e9fb6c7ac22502fcdab"
+      },
+      {
+        "name": "skills/wudang_daojia/ZhiYangJianQi.lua",
+        "offset": 503969,
+        "bytes": 893,
+        "sha256": "9b432843393df811e86afe3412a1fd9b9d9f9b321081f8b44ebf5e6374a0045a"
+      },
+      {
+        "name": "skills/wudang_sujia/BeiDouQiXinZhen.lua",
+        "offset": 504862,
+        "bytes": 292,
+        "sha256": "6fe9c427215c36e6e387b15cee083a50db0a3a38b12130297446dc32ce8e7980"
+      },
+      {
+        "name": "skills/wudang_sujia/BeiDouQiXinZhen_zi.lua",
+        "offset": 505154,
+        "bytes": 564,
+        "sha256": "38cd943cec919253532e9b88a61c235627d7ff62431a1ebab91e1a9df73c213e"
+      },
+      {
+        "name": "skills/wudang_sujia/CanYinJue.lua",
+        "offset": 505718,
+        "bytes": 461,
+        "sha256": "3c6d6b46f03dd9ab4e808f16a660052625edd0ebba911906a4f46e65398ca35f"
+      },
+      {
+        "name": "skills/wudang_sujia/ChenZuiYin.lua",
+        "offset": 506179,
+        "bytes": 497,
+        "sha256": "bce7b9d7e2fcafd78396476cb9561191342c8559c4ec8488f02a213a0856c4dd"
+      },
+      {
+        "name": "skills/wudang_sujia/LiuQiHuaYuGong.lua",
+        "offset": 506676,
+        "bytes": 1101,
+        "sha256": "dbe1a40710091f771f02836328a0a865815ce931ffa3fafe19f264ef711f588f"
+      },
+      {
+        "name": "skills/wudang_sujia/QiXinJue.lua",
+        "offset": 507777,
+        "bytes": 2819,
+        "sha256": "6948e983274a6f510ca2d8d1b928938fdbbeb16b5254603e14bc6ea00142584c"
+      },
+      {
+        "name": "skills/wudang_sujia/QianKunJue.lua",
+        "offset": 510596,
+        "bytes": 2579,
+        "sha256": "005db353a532c45f056ae21eb2af466f790c02381ba7c5cd9c05b29acbe4150e"
+      },
+      {
+        "name": "skills/wudang_sujia/ShangQinWuJiGong.lua",
+        "offset": 513175,
+        "bytes": 2401,
+        "sha256": "d455443b4bdb04b0e567d1f1d0c2868b2fe07f9ab17adc4d112581b2995c354a"
+      },
+      {
+        "name": "skills/wudang_sujia/ShaoYangJue.lua",
+        "offset": 515576,
+        "bytes": 1211,
+        "sha256": "ae0b2c6eedf37bc58070cd1cac26c799c5d87bdc4f2a03d0ab4ee4064c6ab612"
+      },
+      {
+        "name": "skills/wudang_sujia/ShaoYinJue.lua",
+        "offset": 516787,
+        "bytes": 1923,
+        "sha256": "fd1863127832781bb87c32a1982d798b71470cb82ca8469b960d955911921da1"
+      },
+      {
+        "name": "skills/wudang_sujia/TaiJiShenGong.lua",
+        "offset": 518710,
+        "bytes": 753,
+        "sha256": "944957cbeedff9cb48f43840d823fb431a3300964576c5f00b44a68ff9ece9aa"
+      },
+      {
+        "name": "skills/wudang_sujia/TaiJiShenGong_zi.lua",
+        "offset": 519463,
+        "bytes": 421,
+        "sha256": "fa116b9f1d082410ea4048e9beecd885fb65ab93be93c649320c0e9f2a528af9"
+      },
+      {
+        "name": "skills/wudang_sujia/TaiJiShenGong_zizi.lua",
+        "offset": 519884,
+        "bytes": 419,
+        "sha256": "338a19bc9866180b1781b52b4563b358bd3db57c6d962c1f43ddfe3a473d5e96"
+      },
+      {
+        "name": "skills/wudang_sujia/TaiYiXiaoYaoGong.lua",
+        "offset": 520303,
+        "bytes": 1123,
+        "sha256": "01d53a3190abc1d3dbc3db7a6646726f391f3132494f5a0f73247f1e70925487"
+      },
+      {
+        "name": "skills/wudang_sujia/TaiYiXiaoYaoGong_zi.lua",
+        "offset": 521426,
+        "bytes": 641,
+        "sha256": "018c53c274826da42ce8898258957aa3c6f70846f3625b3928dbbe46a10e79da"
+      },
+      {
+        "name": "skills/wudang_sujia/WuDangBiFa.lua",
+        "offset": 522067,
+        "bytes": 712,
+        "sha256": "8e749d67a95acd5c41840b7b6914bfd0078c4354358fa73e9a9e48fec8e82cbc"
+      },
+      {
+        "name": "skills/wudang_sujia/WuDangQiJin.lua",
+        "offset": 522779,
+        "bytes": 1130,
+        "sha256": "8e1c047b2a70bf46fb29acdcc418f043e2048de244232e14fb237d882afe4b4a"
+      },
+      {
+        "name": "skills/wudang_sujia/XiaoYaoBiFa.lua",
+        "offset": 523909,
+        "bytes": 801,
+        "sha256": "e87423f03978bb028bab5c2a7424aa21e4d8e3c6795c081d5b2edb3fda1929c9"
+      },
+      {
+        "name": "skills/wudang_sujia/XieYiPian.lua",
+        "offset": 524710,
+        "bytes": 801,
+        "sha256": "8eda95c2432cec6d97866732536d7ca364c9efab21f3542d6817896c052bc458"
+      },
+      {
+        "name": "skills/wudang_sujia/ZongYunTi.lua",
+        "offset": 525511,
+        "bytes": 484,
+        "sha256": "385ebbc5cadf3a1816776f47f65cd917164a5ba9eac2b3e33234f62093025642"
+      },
+      {
+        "name": "skills/wudu_gushi/BaiGuXinJin.lua",
+        "offset": 525995,
+        "bytes": 1371,
+        "sha256": "0fdd950a6024654fc810eea37c23213b3fecabda7fc1bc8274a514eb3e0d2f07"
+      },
+      {
+        "name": "skills/wudu_gushi/CanGu.lua",
+        "offset": 527366,
+        "bytes": 2163,
+        "sha256": "f27f5933285d2bd9a131408fcbcc7f9dc7a754265e1b779b3a6e119d81bd4ae5"
+      },
+      {
+        "name": "skills/wudu_gushi/CanGu_bao.lua",
+        "offset": 529529,
+        "bytes": 196,
+        "sha256": "189166c781c2b429f8fccdff454cb6fdd5824fc94bac4dfd63a2055eb6c683c1"
+      },
+      {
+        "name": "skills/wudu_gushi/CanGu_zi.lua",
+        "offset": 529725,
+        "bytes": 1861,
+        "sha256": "c0b72d7b84d7f318e13216368f19d01a9ad48bc15d982f72f1594e60a09c415d"
+      },
+      {
+        "name": "skills/wudu_gushi/ChanGu.lua",
+        "offset": 531586,
+        "bytes": 712,
+        "sha256": "a5381fd68bdac58ad213b8a0d38307fa317e1ac8ef67a8fb4ddaec684d505d6c"
+      },
+      {
+        "name": "skills/wudu_gushi/DuGu.lua",
+        "offset": 532298,
+        "bytes": 860,
+        "sha256": "dc9e1a75469e4db76dae62690b8615eb32450d322974b11f95bfb515e96b15d3"
+      },
+      {
+        "name": "skills/wudu_gushi/DuGu2.lua",
+        "offset": 533158,
+        "bytes": 510,
+        "sha256": "ab49c42b11b528a10970701df8b490f1569de6d53e8a182ba315bda24ea60182"
+      },
+      {
+        "name": "skills/wudu_gushi/FengGu.lua",
+        "offset": 533668,
+        "bytes": 549,
+        "sha256": "2cfcd48cee0c623f5ef54ed5f1d3f70cd67d77d2028bdb7c99ea788adef57222"
+      },
+      {
+        "name": "skills/wudu_gushi/FengGu_zi.lua",
+        "offset": 534217,
+        "bytes": 774,
+        "sha256": "fb17bea00b26bae0fb0d11f5c7f9d37b0e1dc6a36cc0bf469c5e59d0b72bd412"
+      },
+      {
+        "name": "skills/wudu_gushi/HuanGu.lua",
+        "offset": 534991,
+        "bytes": 694,
+        "sha256": "8c3ba19c64a4bb190b4c891dfa68d21db79b0068252ebe5eb7b4a17d23eeda47"
+      },
+      {
+        "name": "skills/wudu_gushi/HuanGu_zi.lua",
+        "offset": 535685,
+        "bytes": 862,
+        "sha256": "6fcdf548b605a03604e66c56d93758db306dcc4c1ed92c69020a5fb6b4a022d5"
+      },
+      {
+        "name": "skills/wudu_gushi/KuangFengZhua.lua",
+        "offset": 536547,
+        "bytes": 1345,
+        "sha256": "2f532faf4167209071fc6d18acf33848df7039a98cc7f952abb3b086817a6ddf"
+      },
+      {
+        "name": "skills/wudu_gushi/QiLinGu.lua",
+        "offset": 537892,
+        "bytes": 545,
+        "sha256": "ae67b7bd64602e98ab3e19ae4df168f1559ae1978500e3346cc473a245beace1"
+      },
+      {
+        "name": "skills/wudu_gushi/ShiGu.lua",
+        "offset": 538437,
+        "bytes": 815,
+        "sha256": "220b329a04bad5f1b0882194db87b43a958485b2bb1a63f9eacd84bb46e269dc"
+      },
+      {
+        "name": "skills/wudu_gushi/ShiGu2.lua",
+        "offset": 539252,
+        "bytes": 506,
+        "sha256": "7147b03e713dc0ddbe444f836ffa9a1060e13107621921d357ce8be91dc3fc64"
+      },
+      {
+        "name": "skills/wudu_gushi/TaYinGu.lua",
+        "offset": 539758,
+        "bytes": 721,
+        "sha256": "e0625715b1905e3f739df4729fe87bc2667dfef14d196607a3ed00d15f160df1"
+      },
+      {
+        "name": "skills/wudu_gushi/WanGuShiTian.lua",
+        "offset": 540479,
+        "bytes": 527,
+        "sha256": "61b518627f9b1c8a0ad1a2f0297347d52dd8a076e35fa2520278f0926a9311ce"
+      },
+      {
+        "name": "skills/wudu_gushi/WanGuShiTian_zi.lua",
+        "offset": 541006,
+        "bytes": 699,
+        "sha256": "6c74ee43df86baa4539be5ec8cb98e75c9de7bb4e8d12923a8d3b19efd583f6c"
+      },
+      {
+        "name": "skills/wudu_gushi/WanGuShiTian_zizi.lua",
+        "offset": 541705,
+        "bytes": 613,
+        "sha256": "1bf08805f3f9a77e77add75196e0a0e84c50381b1a174580103415dafc21f2cd"
+      },
+      {
+        "name": "skills/wudu_gushi/WeiYangGuMu.lua",
+        "offset": 542318,
+        "bytes": 698,
+        "sha256": "fcfbe312aa70ce38e673d26415bd4411302760e6a64300c56bdaeb480e873008"
+      },
+      {
+        "name": "skills/wudu_gushi/WuYinMoGu.lua",
+        "offset": 543016,
+        "bytes": 758,
+        "sha256": "d22d8079cfd87888fecda7923310486ce93f9e5e7299c222d8633fa443a3613a"
+      },
+      {
+        "name": "skills/wudu_gushi/WuYinMoGu_zi.lua",
+        "offset": 543774,
+        "bytes": 460,
+        "sha256": "e378e175bc315cc7e67a49bf157f77e8d895f6bf4b9c64334a5442722deb93c8"
+      },
+      {
+        "name": "skills/wudu_gushi/XiaGuMiFang.lua",
+        "offset": 544234,
+        "bytes": 305,
+        "sha256": "939eb11a462a1a8f4c77b4cad50298e201b1cccaa99800d189e01be97a0d7745"
+      },
+      {
+        "name": "skills/wudu_gushi/XiangGu.lua",
+        "offset": 544539,
+        "bytes": 1235,
+        "sha256": "93221ca42f1a2d745893aa4ae8bfbd881e357098f664d8fa859716930e8bb5e5"
+      },
+      {
+        "name": "skills/wudu_gushi/XinGu.lua",
+        "offset": 545774,
+        "bytes": 729,
+        "sha256": "18da27aee8e652921d23a6f29bb330aabde7639c02719a597b3bd608fcea1fab"
+      },
+      {
+        "name": "skills/wudu_gushi/XinGu_zi.lua",
+        "offset": 546503,
+        "bytes": 1786,
+        "sha256": "b7327c757b55e27bd2e7741b2fbce8450905a7826db1905bff6f89966cc6eae1"
+      },
+      {
+        "name": "skills/wudu_gushi/XueDinGong.lua",
+        "offset": 548289,
+        "bytes": 359,
+        "sha256": "a079c9ac9e4fda266ab6c59345a3536c5cc6a216adbf8724276b2dfd63faef8c"
+      },
+      {
+        "name": "skills/wudu_gushi/XueGu.lua",
+        "offset": 548648,
+        "bytes": 863,
+        "sha256": "335664bfd3de26ecdcfe7a7744ae95da9cafa7c9d7634f94752386d614fe0291"
+      },
+      {
+        "name": "skills/wudu_gushi/XueGu2.lua",
+        "offset": 549511,
+        "bytes": 512,
+        "sha256": "e9d4d493e7ab820238b469d320b1244560454d414718d18c5e40f7e513487e89"
+      },
+      {
+        "name": "skills/wudu_gushi/YanGu.lua",
+        "offset": 550023,
+        "bytes": 812,
+        "sha256": "f108be86087ccb35016a7e35dbc0e50d24d6ad29eadba273c1ecf4dbde38ccd1"
+      },
+      {
+        "name": "skills/wudu_gushi/YaoGu.lua",
+        "offset": 550835,
+        "bytes": 832,
+        "sha256": "1189e02de552154bf5821b8d7478abdf06e2c5a3a545f69c5873eace9f0a05fd"
+      },
+      {
+        "name": "skills/wudu_xiexia/CaoShiShu.lua",
+        "offset": 551667,
+        "bytes": 1327,
+        "sha256": "58acf17d89011513400e96776c5d9a451d3dde7a39742c9b9c0dbff940e7fdc7"
+      },
+      {
+        "name": "skills/wudu_xiexia/CuiShiXieQi.lua",
+        "offset": 552994,
+        "bytes": 3109,
+        "sha256": "7f53bf97da7edac54725763ecd5ea34060676648bb1b27aac7c27a13b4d82920"
+      },
+      {
+        "name": "skills/wudu_xiexia/JiShiQi.lua",
+        "offset": 556103,
+        "bytes": 610,
+        "sha256": "bb4c195fcd0bdb3f6fca50d1e3acaa87557e35c862d2f909f76fad027c9f8ef2"
+      },
+      {
+        "name": "skills/wudu_xiexia/JiShiXieQi.lua",
+        "offset": 556713,
+        "bytes": 306,
+        "sha256": "04087710f2a5ecef4be63527fd02d9c0381dce82f0ce15d932d1fc111b4f6e76"
+      },
+      {
+        "name": "skills/wudu_xiexia/ShiBaoDaFa.lua",
+        "offset": 557019,
+        "bytes": 665,
+        "sha256": "1e64d3786c9f6fec83a71a818113c45c92a5caf7e225e77eafce9bbb4f152006"
+      },
+      {
+        "name": "skills/wudu_xiexia/ShiBaoDaFa_zi.lua",
+        "offset": 557684,
+        "bytes": 769,
+        "sha256": "a8bb24d11aecfdca03dca9263c42c4b8ac5302fadd49e23f411d374e4cb11a06"
+      },
+      {
+        "name": "skills/wudu_xiexia/ShiDuRen.lua",
+        "offset": 558453,
+        "bytes": 985,
+        "sha256": "17b990bfd9f8459be2e10be55248194be2dc6dd061971e12f47a19e951343904"
+      },
+      {
+        "name": "skills/wudu_xiexia/ShiDuRen_dushe.lua",
+        "offset": 559438,
+        "bytes": 533,
+        "sha256": "d7dad521164e98bfe04f7c1b42e32a5002fdd05b229de60f14b7bfa40b9f8a73"
+      },
+      {
+        "name": "skills/wudu_xiexia/ShiDuRen_hama.lua",
+        "offset": 559971,
+        "bytes": 756,
+        "sha256": "11ab8f75f080bdbfa58900438c3dfc4e7061a74f0861bf126a93398292d7fb7a"
+      },
+      {
+        "name": "skills/wudu_xiexia/ShiDuRen_wugong.lua",
+        "offset": 560727,
+        "bytes": 533,
+        "sha256": "d7dad521164e98bfe04f7c1b42e32a5002fdd05b229de60f14b7bfa40b9f8a73"
+      },
+      {
+        "name": "skills/wudu_xiexia/ShiDuRen_xiezi.lua",
+        "offset": 561260,
+        "bytes": 756,
+        "sha256": "11ab8f75f080bdbfa58900438c3dfc4e7061a74f0861bf126a93398292d7fb7a"
+      },
+      {
+        "name": "skills/wudu_xiexia/ShiDuRen_zhizhu.lua",
+        "offset": 562016,
+        "bytes": 962,
+        "sha256": "8128aaa66cc484a5b95a71d6fce068c4d5c8181ba2dbedf178b1806579deb8c0"
+      },
+      {
+        "name": "skills/wudu_xiexia/ShiDuReng.lua",
+        "offset": 562978,
+        "bytes": 252,
+        "sha256": "cc7c595e623ed4e446c1cabed79674a2c6d3adef8789eb4c4de9c8f18791e9a8"
+      },
+      {
+        "name": "skills/wudu_xiexia/ShiDuShu.lua",
+        "offset": 563230,
+        "bytes": 510,
+        "sha256": "e1836d95ec25f23e4aba96fd42804108e06407365d92c2cfc5a7594db0e1d65f"
+      },
+      {
+        "name": "skills/wudu_xiexia/ShiDuShu_zi.lua",
+        "offset": 563740,
+        "bytes": 403,
+        "sha256": "ca1108bfb2424a64c4610845d283de3771574ae6295d87cce2d07a22d4e947a4"
+      },
+      {
+        "name": "skills/wudu_xiexia/ShiLiuMoGong.lua",
+        "offset": 564143,
+        "bytes": 3645,
+        "sha256": "736c5863a667582a38ee68a019df772c53e396902a1617e7bb8ce0c933b41816"
+      },
+      {
+        "name": "skills/wudu_xiexia/WanDuDuoMinDao.lua",
+        "offset": 567788,
+        "bytes": 1547,
+        "sha256": "72e64ad6a0c834903ec444101ae7ba33a4afb250f9c12b948680535016ea4791"
+      },
+      {
+        "name": "skills/wudu_xiexia/WanDuXinFa.lua",
+        "offset": 569335,
+        "bytes": 1317,
+        "sha256": "5780c687f0c85b6928358f48af91fee3acfd90bacbf4e19a8a8a4b18c4c51bce"
+      },
+      {
+        "name": "skills/wudu_xiexia/WuDuDaoFa.lua",
+        "offset": 570652,
+        "bytes": 456,
+        "sha256": "e35fe666923c7235a6fe494f20e6eb6c5905c8d317e0b4048619bcaefa3bae9b"
+      },
+      {
+        "name": "skills/wudu_xiexia/WuDuJi.lua",
+        "offset": 571108,
+        "bytes": 448,
+        "sha256": "b32703eb65c731694f7caa006bfd3b46e2b541f52255ec2514f273c97c738e6c"
+      },
+      {
+        "name": "skills/wudu_xiexia/WuTianMoGong.lua",
+        "offset": 571556,
+        "bytes": 1083,
+        "sha256": "1b7a6e3decf1a034715d4cce42f916040d44789844dd9b24ae166dbfa3432aa5"
+      },
+      {
+        "name": "skills/wudu_xiexia/WuTianMoGong_zi.lua",
+        "offset": 572639,
+        "bytes": 800,
+        "sha256": "fc4ea14cc96168c20415a54ee0a7999e7693d9f5975b5c0359fd3f9bf9852d04"
+      },
+      {
+        "name": "skills/wudu_xiexia/WuTianMoGong_zizi.lua",
+        "offset": 573439,
+        "bytes": 343,
+        "sha256": "79fbf4e3b4dc58a2b1c182368d3e4487f215382d7f6198b89f1beaacbc5086f4"
+      },
+      {
+        "name": "skills/wudu_xiexia/XieDuGong.lua",
+        "offset": 573782,
+        "bytes": 1966,
+        "sha256": "c801f201afc8651e3ee0b0f647d9288d5f375b2dd0ce14b27ab0757023a1fc43"
+      },
+      {
+        "name": "skills/wudu_xiexia/XieDuGong_zi.lua",
+        "offset": 575748,
+        "bytes": 235,
+        "sha256": "7480fc3d0b6231e4310e5d3df8b3f5a2e0b974cd650ac0c56d8e244d56c3775f"
+      },
+      {
+        "name": "skills/wudu_xiexia/XieLinDaFa.lua",
+        "offset": 575983,
+        "bytes": 1317,
+        "sha256": "e53ea522a7663ade63772b2b15e4ec792070ecddaf014cd7e5da6fa18d101c62"
+      },
+      {
+        "name": "skills/wudu_xiexia/YinHunZhou.lua",
+        "offset": 577300,
+        "bytes": 430,
+        "sha256": "a5b727670f2fc9c2d2bccfcaeb8ab4ffe839add69fbd28f77dc313bdf8456a3c"
+      },
+      {
+        "name": "skills/wudu_xiexia/YinXieXiHunQi.lua",
+        "offset": 577730,
+        "bytes": 650,
+        "sha256": "9b726ccd86918352e6a717716665fa9ffdc0a123f648a0c268fef61b9cc68ebf"
+      },
+      {
+        "name": "skills/wudu_xiexia/YuShiShu.lua",
+        "offset": 578380,
+        "bytes": 1285,
+        "sha256": "a03aa793b29acc434ebffe8c0d84c434166357f9a591cde0b8678a4f85e9f947"
+      },
+      {
+        "name": "skills/yangmen_gong/BaWangXiangFengJian.lua",
+        "offset": 579665,
+        "bytes": 1015,
+        "sha256": "62710182a8b52b0177cd8728c6f0398fed39d5fe4f5f6754eb9c636a46782243"
+      },
+      {
+        "name": "skills/yangmen_gong/LiuGuangJueYingJian.lua",
+        "offset": 580680,
+        "bytes": 1396,
+        "sha256": "84750982571868a7d249c3aaa3bbf0351a298839c4fabf92aa6ec37b99ad96be"
+      },
+      {
+        "name": "skills/yangmen_gong/TianLangJianYu.lua",
+        "offset": 582076,
+        "bytes": 1026,
+        "sha256": "13e1a324762861795d864b591b3dfc4f944435206bd9031c92046a7be9ef637f"
+      },
+      {
+        "name": "skills/yangmen_gong/WanYueTianLangZhen.lua",
+        "offset": 583102,
+        "bytes": 463,
+        "sha256": "96d18d681a72ac78eb0c20fdf82fd758e9b48356c07aa98111706da435d269c7"
+      },
+      {
+        "name": "skills/yangmen_gong/YangJiaCeMaShu.lua",
+        "offset": 583565,
+        "bytes": 1182,
+        "sha256": "5b492200095ff1bb0f8206df9a01eaee3952aab1c3e92f9fea53556c7187d168"
+      },
+      {
+        "name": "skills/yangmen_gong/YangJiaChanYunJian.lua",
+        "offset": 584747,
+        "bytes": 2146,
+        "sha256": "34157020c1421bb80b530c4fb123fdbf6d91b604a187923720e65d1567e622b5"
+      },
+      {
+        "name": "skills/yangmen_gong/YangJiaGongFaZongJue.lua",
+        "offset": 586893,
+        "bytes": 550,
+        "sha256": "bcd4a37d84aabf63d6e3ed0f9836602c795473534e5069ca88ca3fbb43cd8ab8"
+      },
+      {
+        "name": "skills/yangmen_gong/YangJiaGongXinFa.lua",
+        "offset": 587443,
+        "bytes": 1386,
+        "sha256": "d58d5e4f0cdded6799fd306721ee09b6c212ccf651aa9da609690dadcc89a4d3"
+      },
+      {
+        "name": "skills/yangmen_gong/YangJiaHuanShenJue.lua",
+        "offset": 588829,
+        "bytes": 2888,
+        "sha256": "6ee2bb82069e47131325a69898029106390ea0ed38af1c8df14244152d077759"
+      },
+      {
+        "name": "skills/yangmen_gong/YangJiaHuiLongJian.lua",
+        "offset": 591717,
+        "bytes": 1628,
+        "sha256": "3fefb82861b8c63110553745a16a9cf797044e0f5c055811ed4fe92996b1e8a6"
+      },
+      {
+        "name": "skills/yangmen_gong/YangJiaKuangLeiQiang.lua",
+        "offset": 593345,
+        "bytes": 852,
+        "sha256": "42dc3305c099dc4a3ba2a24fafc1e7eb4dd7eafea912f878a4cb4ea2010be654"
+      },
+      {
+        "name": "skills/yangmen_gong/YangJiaLianSheShu.lua",
+        "offset": 594197,
+        "bytes": 950,
+        "sha256": "67bf89ab0b2cebdd3ac11eae620379ca154111bf9946d423eb15c674e1fa50f1"
+      },
+      {
+        "name": "skills/yangmen_gong/YangJiaLuoRiJian.lua",
+        "offset": 595147,
+        "bytes": 1006,
+        "sha256": "dd5a06e4d18dbb1ae88cb5e70ac3d0155103b4a40e845a9c7453c17448834a6a"
+      },
+      {
+        "name": "skills/yangmen_gong/YangJiaQiMenDun.lua",
+        "offset": 596153,
+        "bytes": 1161,
+        "sha256": "89c3c02724a52cc0b71e8799317695f5c483962e1613439ff1a38fdd6da2c248"
+      },
+      {
+        "name": "skills/yangmen_gong/YangJiaSuiJinJian.lua",
+        "offset": 597314,
+        "bytes": 1094,
+        "sha256": "748a877d586b46bf3388808e661f4e22ac96c5d91afdae9947de5531bee8a2f7"
+      },
+      {
+        "name": "skills/yangmen_gong/YangJiaXunFaShi.lua",
+        "offset": 598408,
+        "bytes": 964,
+        "sha256": "d5747d568711dcf2ee0eef2664fd1b34434b51385c348e526254ec62f0b9fbee"
+      },
+      {
+        "name": "skills/yangmen_gong/YangJiaZhenLiaoShu.lua",
+        "offset": 599372,
+        "bytes": 442,
+        "sha256": "6f29c8ff4328266a25302452e367a61a7bf9558fa57a78ec22337edc9482ed44"
+      },
+      {
+        "name": "skills/yangmen_gong/YangJiaZhengQiJian.lua",
+        "offset": 599814,
+        "bytes": 1709,
+        "sha256": "550457fd9b478c532a3bfa9b6cb55019be767da25d828ec56f7aa47db341c84d"
+      },
+      {
+        "name": "skills/yangmen_qiang/BaFangPoMieQiang.lua",
+        "offset": 601523,
+        "bytes": 2214,
+        "sha256": "04a114ebe456a5bd9197a85968481c7fa5f2818cfddf78f6fe548ba222725c5f"
+      },
+      {
+        "name": "skills/yangmen_qiang/BiYueFeiXingQiang.lua",
+        "offset": 603737,
+        "bytes": 964,
+        "sha256": "e3174a44ecd8a91fad58f078a8a4c79cd040b929f7ce358f7189c5e50b186bd7"
+      },
+      {
+        "name": "skills/yangmen_qiang/BiYueFeiXingQiang_zi.lua",
+        "offset": 604701,
+        "bytes": 1865,
+        "sha256": "4311b1ddf5822b8e23999fb5d4c698246c5d3ffe479513117a454e29bdc1d033"
+      },
+      {
+        "name": "skills/yangmen_qiang/DanXinJue.lua",
+        "offset": 606566,
+        "bytes": 443,
+        "sha256": "b4b4e502f58f16269f3e644208d6e2afeddece238b88cac1d69e1707a01b45ca"
+      },
+      {
+        "name": "skills/yangmen_qiang/LianHuanZuanLongQiang.lua",
+        "offset": 607009,
+        "bytes": 1116,
+        "sha256": "79d0f377715a205c63f09de642ca185b87a71d051a6d9358a38418fe1a93b508"
+      },
+      {
+        "name": "skills/yangmen_qiang/YangJiaBenLangQiang.lua",
+        "offset": 608125,
+        "bytes": 1222,
+        "sha256": "69cc874fc3799084ba502998e643eab55706a2428d0c594990b751b59200397e"
+      },
+      {
+        "name": "skills/yangmen_qiang/YangJiaDaoHaiQiang.lua",
+        "offset": 609347,
+        "bytes": 2324,
+        "sha256": "ca0513d3d604598da366c9a4bc26da769acc66b104ab4e4a9614fcf26c36de1d"
+      },
+      {
+        "name": "skills/yangmen_qiang/YangJiaKuangLeiQiang.lua",
+        "offset": 611671,
+        "bytes": 862,
+        "sha256": "120c9abfebd7a36fcb0860acb9de1d874632183133706ba351a0e8d376d8e9f4"
+      },
+      {
+        "name": "skills/yangmen_qiang/YangJiaLianSheShu.lua",
+        "offset": 612533,
+        "bytes": 950,
+        "sha256": "67bf89ab0b2cebdd3ac11eae620379ca154111bf9946d423eb15c674e1fa50f1"
+      },
+      {
+        "name": "skills/yangmen_qiang/YangJiaNuMaShu.lua",
+        "offset": 613483,
+        "bytes": 416,
+        "sha256": "269ecddf72d1e25327d95267aa8f3765b4dd7bbbcd3c4359d6b81755586cf698"
+      },
+      {
+        "name": "skills/yangmen_qiang/YangJiaPoFengQiang.lua",
+        "offset": 613899,
+        "bytes": 1890,
+        "sha256": "08f41dbe1621145115444e06a1df7164b489b9a260b595b8b6aca9d837c5ac2f"
+      },
+      {
+        "name": "skills/yangmen_qiang/YangJiaQiangFaZongJue.lua",
+        "offset": 615789,
+        "bytes": 382,
+        "sha256": "dec18838b57cf264918e32c71f171e85db1186fde43d2100c98295bc91a62a52"
+      },
+      {
+        "name": "skills/yangmen_qiang/YangJiaQiangXinFa.lua",
+        "offset": 616171,
+        "bytes": 1510,
+        "sha256": "d298e5fcd9c43edeaa8da857e5ddad774c3bac66b06cec2e224de6e0fc38209a"
+      },
+      {
+        "name": "skills/yangmen_qiang/YangJiaQiaoZhanJue .lua",
+        "offset": 617681,
+        "bytes": 1334,
+        "sha256": "1e2af0d91cef9c62eb0c2ff879c1fd8172511f35ca71f0ff55096d9f9d8fb2a6"
+      },
+      {
+        "name": "skills/yangmen_qiang/YangJiaTianHengQiang.lua",
+        "offset": 619015,
+        "bytes": 1728,
+        "sha256": "49afbd6eee642048ade144bbd1c394a1aeb05d9d7a41d1a43b5ced6e5a316420"
+      },
+      {
+        "name": "skills/yangmen_qiang/YangJiaYingXiongQi.lua",
+        "offset": 620743,
+        "bytes": 845,
+        "sha256": "9150227457dbfb0b1b6e33907b085491ca61194ccd14a8dbc68129c36577fb36"
+      },
+      {
+        "name": "skills/yangmen_qiang/YangJiaYuMaShu.lua",
+        "offset": 621588,
+        "bytes": 2128,
+        "sha256": "ab14ad2c624d7fe7f1d0d81f2b236a983096447bfacf9110ab9c194b9d8c367a"
+      },
+      {
+        "name": "skills/yangmen_qiang/YangJiaZhanDingJue.lua",
+        "offset": 623716,
+        "bytes": 1855,
+        "sha256": "698ac2d2ab6a5c4d1089e2369fbb46fd4c53cb3324660a8a6585bc8a580aa10e"
+      },
+      {
+        "name": "skills/yangmen_qiang/YangMenPoFengQiang1.lua",
+        "offset": 625571,
+        "bytes": 169,
+        "sha256": "f6c1825011ad3446e64d775a406a3ac9a384363eeef8af78cf348751e4646ebc"
+      },
+      {
+        "name": "skills/yangmen_qiang/YangMenPoFengQiang2.lua",
+        "offset": 625740,
+        "bytes": 165,
+        "sha256": "577aaa18288bc472ff74acc083c89686b65c428db1e6f683f51f6e8b68843ac1"
+      },
+      {
+        "name": "skills/yaopin/BaBaoZongZi.lua",
+        "offset": 625905,
+        "bytes": 231,
+        "sha256": "199ea7fced8a0d13e0b9ea067d0af3bd943dd05aa6ebe802ac92b36366cdd03d"
+      },
+      {
+        "name": "skills/yaopin/BaiYunSan.lua",
+        "offset": 626136,
+        "bytes": 300,
+        "sha256": "84868b8e558c522fd230d4c0e89ac3c27e0a62e0a2a0bd7593fbec24fd209887"
+      },
+      {
+        "name": "skills/yaopin/DaHuanDan.lua",
+        "offset": 626436,
+        "bytes": 301,
+        "sha256": "7d2e1666abe3a5c168f880a85e7d151ab36214a0ff51d913be070a64072a8a1c"
+      },
+      {
+        "name": "skills/yaopin/FeiCuiZongZi.lua",
+        "offset": 626737,
+        "bytes": 228,
+        "sha256": "d7446a454a00c54839689ea81fa7a88a91b6f59559681f5efd6739c56d0ea7eb"
+      },
+      {
+        "name": "skills/yaopin/GongMiZongZi.lua",
+        "offset": 626965,
+        "bytes": 301,
+        "sha256": "e885ab262cf4632e62789373e97ae6933cab4ef27a555920334668df12bc407e"
+      },
+      {
+        "name": "skills/yaopin/HeiYuDuanXuGao.lua",
+        "offset": 627266,
+        "bytes": 302,
+        "sha256": "8cb44e6f7b3119c5f406e108ee4e5d14ba77529843f144727f552d5bf1606f52"
+      },
+      {
+        "name": "skills/yaopin/HuShengDan.lua",
+        "offset": 627568,
+        "bytes": 345,
+        "sha256": "7ccbf586ecaf2a77995603b2531e14d25953cedf4b825957a756d0d5c3409b7f"
+      },
+      {
+        "name": "skills/yaopin/HuTiDan.lua",
+        "offset": 627913,
+        "bytes": 348,
+        "sha256": "a90bb22c6f9b926d346f961d2f80c8c5527244eea0f7dbeef7b1ab4cb50e4d44"
+      },
+      {
+        "name": "skills/yaopin/HuXinDan.lua",
+        "offset": 628261,
+        "bytes": 304,
+        "sha256": "7aff71c32e61baba705daf862ec0c7fbc538dde067a4fdc539b572c3b8e22cd8"
+      },
+      {
+        "name": "skills/yaopin/HuanYangDan.lua",
+        "offset": 628565,
+        "bytes": 181,
+        "sha256": "9fb6d9eb0cba8bdc6e3d4680a1d3fe7ee71302713bb9b4465082941d93db9c28"
+      },
+      {
+        "name": "skills/yaopin/JinChuangSan.lua",
+        "offset": 628746,
+        "bytes": 182,
+        "sha256": "29a8e48aceea4f40d8e363e70c86dd83038f2f34d43f5f2c0efe4fcfb3fe6900"
+      },
+      {
+        "name": "skills/yaopin/JiuZhuanHuiHunDan.lua",
+        "offset": 628928,
+        "bytes": 285,
+        "sha256": "507cf42d2cd35c2c3365a062432b43de594bdee0385d29e2336e2bc5edcc9a7e"
+      },
+      {
+        "name": "skills/yaopin/JiuZhuanXiaoYaoDan(donggen).lua",
+        "offset": 629213,
+        "bytes": 282,
+        "sha256": "8d96e79d85151a29e35b9d5cc0f35208f1cdfbec2c724f6a316bb23772afe3e1"
+      },
+      {
+        "name": "skills/yaopin/JiuZhuanXiaoYaoDan(lidong).lua",
+        "offset": 629495,
+        "bytes": 282,
+        "sha256": "b5473799efdc3a1ec689ed7f29ecb2ed7637460f063c5de87c7406f46ac0e20d"
+      },
+      {
+        "name": "skills/yaopin/JiuZhuanXiaoYaoDan(ligen).lua",
+        "offset": 629777,
+        "bytes": 283,
+        "sha256": "612017aca2640d52c1307daa6d62bab651dda51a35a91ebfb5a37254e3969e09"
+      },
+      {
+        "name": "skills/yaopin/JiuZhuanXiaoYaoDan(linei).lua",
+        "offset": 630060,
+        "bytes": 281,
+        "sha256": "555f15e433e455eec4b669c4051bc10611a8b40c2c4650668e0caa9885d3ad03"
+      },
+      {
+        "name": "skills/yaopin/JiuZhuanXiaoYaoDan(lishen).lua",
+        "offset": 630341,
+        "bytes": 284,
+        "sha256": "029d567509e0e979fd536203164f808583cd77a7412c44ba863b476d05ab4d2f"
+      },
+      {
+        "name": "skills/yaopin/JiuZhuanXiaoYaoDan(neidong).lua",
+        "offset": 630625,
+        "bytes": 280,
+        "sha256": "9f1b95f4faab7741e566f6c02690c76fbccb395268070dc547dd8798a93890f1"
+      },
+      {
+        "name": "skills/yaopin/JiuZhuanXiaoYaoDan(neigen).lua",
+        "offset": 630905,
+        "bytes": 281,
+        "sha256": "2ff09cb812330665d7f1d5ee4cdeee48971d6e1221cd880e32de6a3fed82b8da"
+      },
+      {
+        "name": "skills/yaopin/JiuZhuanXiaoYaoDan(neishen).lua",
+        "offset": 631186,
+        "bytes": 282,
+        "sha256": "9b2adccf1ad0c4061d5095a40c8b8d9fbf9112ae881fd066007c659c01623943"
+      },
+      {
+        "name": "skills/yaopin/JiuZhuanXiaoYaoDan(shendong).lua",
+        "offset": 631468,
+        "bytes": 283,
+        "sha256": "9b83fd646550038fabafbff0a9069b5eaeb5a5d446b6d7da0c8be0e66c5ba48a"
+      },
+      {
+        "name": "skills/yaopin/JiuZhuanXiaoYaoDan(shengen).lua",
+        "offset": 631751,
+        "bytes": 284,
+        "sha256": "b62019f58f319470c45ff9c3237a54f1da35c0edb9388ab24ab41c5c90cab66b"
+      },
+      {
+        "name": "skills/yaopin/PengLaiXianDan.lua",
+        "offset": 632035,
+        "bytes": 267,
+        "sha256": "42a98b93db6e393e2c5c322b1847aa5e99802011301c2d7198596582832d8f67"
+      },
+      {
+        "name": "skills/yaopin/PengLaiXianLu.lua",
+        "offset": 632302,
+        "bytes": 267,
+        "sha256": "31b25618d37df3cce1ad2b215eff931ed04ab09467b6c8778dc16350fdd7c1d2"
+      },
+      {
+        "name": "skills/yaopin/PengLaiXianShui.lua",
+        "offset": 632569,
+        "bytes": 266,
+        "sha256": "6cf7f2cf8c3a3c7e012c43c004939e6cf1f4bb787d4650cde3bfd087c0919ee8"
+      },
+      {
+        "name": "skills/yaopin/QiHuaJuYuanSan(donggen).lua",
+        "offset": 632835,
+        "bytes": 281,
+        "sha256": "1deddbdf936f27b9eaf8fe96be45c4623eaa3bfd67c4070c8c475ec26636c33c"
+      },
+      {
+        "name": "skills/yaopin/QiHuaJuYuanSan(lidong).lua",
+        "offset": 633116,
+        "bytes": 281,
+        "sha256": "9fd2e2d95cb6c028cf4644b908c2821e846c576bf53eb05321a13c8d83e647dc"
+      },
+      {
+        "name": "skills/yaopin/QiHuaJuYuanSan(ligen).lua",
+        "offset": 633397,
+        "bytes": 282,
+        "sha256": "6dd1e0f5ce3e892e7a24d50cab7ade69980563c4cc231afc109d4d35354247cb"
+      },
+      {
+        "name": "skills/yaopin/QiHuaJuYuanSan(linei).lua",
+        "offset": 633679,
+        "bytes": 280,
+        "sha256": "38f481f18dddc4aa39c4187616ddb98b3bea53f3fa2487a51e9d937b43c79c96"
+      },
+      {
+        "name": "skills/yaopin/QiHuaJuYuanSan(lishen).lua",
+        "offset": 633959,
+        "bytes": 283,
+        "sha256": "40d3e62357caff0cc2e0795883dee117b6b13cb608cdae91c1399eda48d852ff"
+      },
+      {
+        "name": "skills/yaopin/QiHuaJuYuanSan(neidong).lua",
+        "offset": 634242,
+        "bytes": 279,
+        "sha256": "c2b3e4749273093d3bd24ad4e2ce0e7bf3f4795fc621504fc15a2ae23f34a5ef"
+      },
+      {
+        "name": "skills/yaopin/QiHuaJuYuanSan(neigen).lua",
+        "offset": 634521,
+        "bytes": 280,
+        "sha256": "53a150fd238b8f0f0ecadbd55e0afb57112a5f4893159f345db7bb46b64fe560"
+      },
+      {
+        "name": "skills/yaopin/QiHuaJuYuanSan(neishen).lua",
+        "offset": 634801,
+        "bytes": 281,
+        "sha256": "9e646ac91cf699efb3b68b8a5d49058b7012533473caf1c3e3343789ae5b9d54"
+      },
+      {
+        "name": "skills/yaopin/QiHuaJuYuanSan(shendong).lua",
+        "offset": 635082,
+        "bytes": 282,
+        "sha256": "9ad294359b8360398b88816921b5240d583604d3f657ecb53e1d54011bfd699d"
+      },
+      {
+        "name": "skills/yaopin/QiHuaJuYuanSan(shengen).lua",
+        "offset": 635364,
+        "bytes": 283,
+        "sha256": "16e16675f77620b057ee793c1d86e180a336b7b484b9b81d481f1810a4aec7e4"
+      },
+      {
+        "name": "skills/yaopin/QingXinSan.lua",
+        "offset": 635647,
+        "bytes": 191,
+        "sha256": "53bdefd4da0d60407e94c08e6c62401725b535339f384bc42e328cdd3e4100c1"
+      },
+      {
+        "name": "skills/yaopin/ShengShengZaoHuaSan.lua",
+        "offset": 635838,
+        "bytes": 314,
+        "sha256": "135feed669207d93ef164b767af0e811b7b0e1f539a1b27dbfd8c29d21ab3aeb"
+      },
+      {
+        "name": "skills/yaopin/TianXiangYunJinXu.lua",
+        "offset": 636152,
+        "bytes": 304,
+        "sha256": "e7b5c830bf5f2fdac15cee8fb6dd12cd302b8844b589c30eb19f847890e1b47f"
+      },
+      {
+        "name": "skills/yaopin/WanWuGuiYuanDan.lua",
+        "offset": 636456,
+        "bytes": 301,
+        "sha256": "531cf13768fe1937b1b802fe676057a0a9d1295fc3ed18898f17310ab8b15ba4"
+      },
+      {
+        "name": "skills/yaopin/WuHuaJuYuanSan(dongcha).lua",
+        "offset": 636757,
+        "bytes": 335,
+        "sha256": "d7878f61f6f182e0fbd60d9321844ed73e2e87c67baf7656fd9e8114746f8048"
+      },
+      {
+        "name": "skills/yaopin/WuHuaJuYuanSan(gengu).lua",
+        "offset": 637092,
+        "bytes": 336,
+        "sha256": "ee010883b06c6c1307e3cc768cb1082c17ab0638cbbd9ff4b7eb82dc60ec1a3f"
+      },
+      {
+        "name": "skills/yaopin/WuHuaJuYuanSan(liliang).lua",
+        "offset": 637428,
+        "bytes": 336,
+        "sha256": "4353dfc2a0035eb0e2e3aa65257b9219d46b4cf2d71eec5d5cf218f1c738aa8a"
+      },
+      {
+        "name": "skills/yaopin/WuHuaJuYuanSan(neigong).lua",
+        "offset": 637764,
+        "bytes": 334,
+        "sha256": "1c11dcf2229470512c688625fb60b278b50d979aff15eb161bb6fa4fdbc0d835"
+      },
+      {
+        "name": "skills/yaopin/WuHuaJuYuanSan(shenfa).lua",
+        "offset": 638098,
+        "bytes": 336,
+        "sha256": "ee010883b06c6c1307e3cc768cb1082c17ab0638cbbd9ff4b7eb82dc60ec1a3f"
+      },
+      {
+        "name": "skills/yaopin/WuHuaYuLuWan.lua",
+        "offset": 638434,
+        "bytes": 314,
+        "sha256": "135feed669207d93ef164b767af0e811b7b0e1f539a1b27dbfd8c29d21ab3aeb"
+      },
+      {
+        "name": "skills/yaopin/XiangMiZongZi.lua",
+        "offset": 638748,
+        "bytes": 362,
+        "sha256": "e9d98ee1844f0f5fb15f8c0c4caa9f52766a28cef093e272b9618c1b49f46fd1"
+      },
+      {
+        "name": "skills/yaopin/XiaoHuanDan.lua",
+        "offset": 639110,
+        "bytes": 181,
+        "sha256": "8054c605d53d9c20f7e6f41be9fb9c16f6762ab0d8f931a255212f3460869ab3"
+      },
+      {
+        "name": "skills/yaopin/XingQiSan.lua",
+        "offset": 639291,
+        "bytes": 303,
+        "sha256": "e0fc6d87ee60ed89c12e615e4a9315769c54199142fcb55da59cb5cc5f8e1614"
+      },
+      {
+        "name": "skills/yaopin/YiQiSan.lua",
+        "offset": 639594,
+        "bytes": 191,
+        "sha256": "54f0127913326f7c49e06af15abb98225e1df59c8686a1f9f066e94aa4c1b17b"
+      },
+      {
+        "name": "skills/yaopin/YiYuanFuShiDan.lua",
+        "offset": 639785,
+        "bytes": 301,
+        "sha256": "531cf13768fe1937b1b802fe676057a0a9d1295fc3ed18898f17310ab8b15ba4"
+      },
+      {
+        "name": "skills/yaopin/YuLingSan.lua",
+        "offset": 640086,
+        "bytes": 314,
+        "sha256": "2315db94bca3bcebad3d1c270517f277a70a69e0941ce3207d05c391e9d81367"
+      },
+      {
+        "name": "skills/yaopin/ZhiXueSan.lua",
+        "offset": 640400,
+        "bytes": 184,
+        "sha256": "9e7a7d477b3c1c39279e4c660d698b73325891096d8757e11dc81a6b10ff6a77"
+      },
+      {
+        "name": "skills/yelvfeihong.lua",
+        "offset": 640584,
+        "bytes": 155,
+        "sha256": "260eb4721050828900bb83825cd5cee1294b41052889b6a9022f65d6641e712d"
+      }
+    ]
+  },
+  "text": {
+    "input": {
+      "name": "text.bin",
+      "bytes": 1708,
+      "sha256": "215c83a1cbce91ddfb702a83a57527281068db48cc95c6745fceee0442d55563"
+    },
+    "sourceClass": "string_text_list",
+    "compression": "deflate",
+    "decodedBytes": 3728,
+    "decodedSha256": "884dbde2c3dc0033b68b9ecfa05074aa0e1ad5406dd40f6e38bb028b2fc0afd1",
+    "declaredRows": 38,
+    "decodedRows": 38,
+    "duplicateKeys": 0,
+    "unreadBytes": 0
+  },
+  "hotfix": {
+    "bytes": 615,
+    "sha256": "4ff5637a1d0893c44ef9bd9c28010886be75d901feecb0b7ffa17d2ad1f94238",
+    "entries": [
+      {
+        "name": "text.bin",
+        "md5": "d77f345c311cc9b17ec5e5712ffe0cc3",
+        "bytes": 1708,
+        "version": "111",
+        "status": "verified"
+      },
+      {
+        "name": "worlddb.bin",
+        "md5": "b86be9fdad7eb3632fe971b3ce6df160",
+        "bytes": 3607550,
+        "version": "111",
+        "status": "verified"
+      },
+      {
+        "name": "script.bin",
+        "md5": "2008b84d4815a167ceef5cbadc6353b1",
+        "bytes": 60611,
+        "version": "111",
+        "status": "verified"
+      },
+      {
+        "name": "resource.bytes",
+        "md5": "b6ec8e2da0f92e4a9b2d43d3200ae74d",
+        "bytes": 157333,
+        "version": "111",
+        "status": "not_supplied"
+      },
+      {
+        "name": "Assembly-CSharp.dll.bytes",
+        "md5": "2d745ed48b7d4eccee99e85b8025116a",
+        "bytes": 3040768,
+        "version": "111",
+        "status": "not_supplied"
+      },
+      {
+        "name": "System.Core.dll.bytes",
+        "md5": "f2bf57442a7b5e4b138b40336e3b14ef",
+        "bytes": 114688,
+        "version": "111",
+        "status": "not_supplied"
+      },
+      {
+        "name": "System.dll.bytes",
+        "md5": "5f303f9f34fe05e5f1389f3dde6e0466",
+        "bytes": 294912,
+        "version": "111",
+        "status": "not_supplied"
+      },
+      {
+        "name": "mscorlib.dll.bytes",
+        "md5": "30f0067e917c8aeb0b3b398ddbb54479",
+        "bytes": 2266112,
+        "version": "111",
+        "status": "not_supplied"
+      },
+      {
+        "name": "startgame.bundle",
+        "md5": "88261a856c9b4d48e09a6895fbb7a37a",
+        "bytes": 6557,
+        "version": "111",
+        "status": "not_supplied"
+      },
+      {
+        "name": "updateform.bundle",
+        "md5": "783e8aa0d5fde28b059745fcd08c8def",
+        "bytes": 6026896,
+        "version": "111",
+        "status": "not_supplied"
+      }
+    ]
+  }
+}
