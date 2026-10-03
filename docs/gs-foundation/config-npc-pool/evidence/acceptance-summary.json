@@ -1,0 +1,38 @@
+{
+  "baselineCommit": "0c14bb921eac1005aef2e479de6c749c24334f70",
+  "newDebugAndRelease": {
+    "scenarios": 9,
+    "assertions": 225
+  },
+  "sourceChecks": 72,
+  "defaultGraphResultByteIdentical": true,
+  "unchangedRegressionsEachConfiguration": {
+    "ActorPool": "12 / 883918",
+    "NpcFreshConstruction": "21 / 681631",
+    "NpcBlockMaterialization": "9 / 371",
+    "NpcPoolInitialization": "10 / 43497",
+    "NpcEntityPrefixIntegration": "25 public API checks",
+    "NpcIdentityStore": "13 / 76853",
+    "Configuration": "953",
+    "Files": "25 categories / 49"
+  },
+  "dependencyPins": 57,
+  "unchangedRegressionFilePins": 20,
+  "existingSourceChanged": false,
+  "actualOriginalMaximum": 60000,
+  "originalStride": 6000,
+  "originalRequestedFirstBlockRoots": 5999,
+  "originalFixtureActualRootsConstructed": 0,
+  "sourceMissingKeyOrColdLoaderNullDefault": 30000,
+  "editedOriginalMemberActualRootCounts": {
+    "20": 1,
+    "30": 2
+  },
+  "runtimeLimitsChanged": false,
+  "nativeCodeExecuted": false,
+  "worlddbUsed": false,
+  "serverReady": false,
+  "wholeStartupExecuted": false,
+  "originalGlobalPublicationExecuted": false,
+  "identityCounterSeedOrRegistryImplemented": false
+}

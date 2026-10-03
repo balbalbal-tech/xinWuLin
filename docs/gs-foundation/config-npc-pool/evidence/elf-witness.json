@@ -1,0 +1,292 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "ranges": [
+    {
+      "start": 9032872,
+      "endExclusive": 9032978,
+      "meaning": "global value constructor including NPC maximum30000",
+      "sha256": "203f22a0febf795dc758309e5c17335de700eaa2f831c846ab8f51f82f499328"
+    },
+    {
+      "start": 9032978,
+      "endExclusive": 9033555,
+      "meaning": "global config load and seven getters",
+      "sha256": "8f4f155fd9dd10e9aec215ee7643e5aff1996ddd5c7c3013947aeee1a1205282"
+    },
+    {
+      "start": 4920103,
+      "endExclusive": 4920139,
+      "meaning": "global receiver wrapper",
+      "sha256": "599a7ed22f0dc866762eb81f00147caec86ba8ab259d67a5cca68043b84f263a"
+    },
+    {
+      "start": 4916443,
+      "endExclusive": 4917452,
+      "meaning": "bounded startup config call to NPC pool init; unrelated calls not implemented",
+      "sha256": "625aa9a3d93202a9d61ce3285130ecee246a9deda6d4ea1d471e1d642a563902"
+    },
+    {
+      "start": 16083752,
+      "endExclusive": 16083943,
+      "meaning": "INI factory load parse and null handling",
+      "sha256": "3aa0687358a09303516e02fc40e1640ff6bab8d0739c5ae960c10cc1dba3560e"
+    },
+    {
+      "start": 16084408,
+      "endExclusive": 16084594,
+      "meaning": "complete stream read before plain parse",
+      "sha256": "c8a1fc3575cf0f21cd6b5339dd34a6d0f6b7adb95ab292726419dbf676c7ef9f"
+    },
+    {
+      "start": 16088594,
+      "endExclusive": 16088710,
+      "meaning": "32byte integer getter and atoi",
+      "sha256": "1ca9e0883fe042e315dadae4aa563b6d53a9789c2fec4df0506dc8e43c88e283"
+    },
+    {
+      "start": 4569298,
+      "endExclusive": 4569319,
+      "meaning": "smart pointer cold constructor",
+      "sha256": "09ce3bc93c59f96ced04a21447b735918252b8bf7507badbf54fb589f5a25eb6"
+    },
+    {
+      "start": 4569346,
+      "endExclusive": 4569394,
+      "meaning": "smart pointer assignment",
+      "sha256": "cb0993eb7a67ea82634e6fda37b62d8bf7362720795db952befb146e07d30584"
+    },
+    {
+      "start": 4569394,
+      "endExclusive": 4569417,
+      "meaning": "smart pointer nonnull test",
+      "sha256": "6d15ed0f12a4f731d5d675efbd67ec1ad6ee1c0c9d83abc1032df135945e91ac"
+    },
+    {
+      "start": 9057378,
+      "endExclusive": 9057393,
+      "meaning": "static global ctor receiver and call",
+      "sha256": "810a9fa990a688e1651545e731492fb689cc88bc7475cd50c55522067cee97b4"
+    },
+    {
+      "start": 9057503,
+      "endExclusive": 9057524,
+      "meaning": "ctors wrapper with1ffff arguments",
+      "sha256": "66f423d7adbea4369d61aafe97c1ce778c89048d095596e896f271c3b0616d61"
+    }
+  ],
+  "instructions": [
+    {
+      "address": 9032925,
+      "bytes": "c7400830750000",
+      "meaning": "cold NPC maximum30000"
+    },
+    {
+      "address": 9033268,
+      "bytes": "4883c2084989d0b930750000",
+      "meaning": "getter output global+8 and30000 default"
+    },
+    {
+      "address": 9033297,
+      "bytes": "ffd3",
+      "meaning": "third getter call"
+    },
+    {
+      "address": 9033299,
+      "bytes": "488b45e84883c020",
+      "meaning": "integer getter result ignored"
+    },
+    {
+      "address": 4916450,
+      "bytes": "e8400e0000488d45a8",
+      "meaning": "config result ignored by startup"
+    },
+    {
+      "address": 9032995,
+      "bytes": "48837de000",
+      "meaning": "reject null filename"
+    },
+    {
+      "address": 9033009,
+      "bytes": "84c0750a",
+      "meaning": "reject empty filename"
+    },
+    {
+      "address": 9033110,
+      "bytes": "b800000000e9ac010000",
+      "meaning": "loader null returns0 without getter"
+    },
+    {
+      "address": 9033050,
+      "bytes": "ba00000000be000000004889c7",
+      "meaning": "ordinary open mode0/create0"
+    },
+    {
+      "address": 16083844,
+      "bytes": "85c00f94c084c0741f",
+      "meaning": "INI load false releases and nulls"
+    },
+    {
+      "address": 16083876,
+      "bytes": "48c745f000000000",
+      "meaning": "loader output null after unsuccessful stream load"
+    },
+    {
+      "address": 16084545,
+      "bytes": "3b45e40f94c084c0741d",
+      "meaning": "short read does not reach parser"
+    },
+    {
+      "address": 16084577,
+      "bytes": "c745e001000000",
+      "meaning": "complete read reaches success"
+    },
+    {
+      "address": 16088638,
+      "bytes": "41b820000000",
+      "meaning": "32-byte integer getter buffer"
+    },
+    {
+      "address": 16088680,
+      "bytes": "8902b801000000",
+      "meaning": "atoi output and found1"
+    },
+    {
+      "address": 16088689,
+      "bytes": "488b45a88b55b48910b800000000",
+      "meaning": "missing writes explicit default and returns0"
+    },
+    {
+      "address": 4917382,
+      "bytes": "488990e8a91200",
+      "meaning": "source global pool publication before init"
+    },
+    {
+      "address": 4917396,
+      "bytes": "8b4808ba6766666689c8f7eac1fa0289c8c1f81f29c2",
+      "meaning": "read NPC maximum and signed divide10"
+    },
+    {
+      "address": 4917425,
+      "bytes": "8b4808",
+      "meaning": "same maximum is total argument"
+    },
+    {
+      "address": 4917442,
+      "bytes": "89ce4889c7e8dea50000",
+      "meaning": "total inesi and invoke actual pool init"
+    },
+    {
+      "address": 9033543,
+      "bytes": "b801000000",
+      "meaning": "normal global config loader return1"
+    }
+  ],
+  "calls": [
+    {
+      "address": 4916450,
+      "target": 4920103
+    },
+    {
+      "address": 4920132,
+      "target": 9032978
+    },
+    {
+      "address": 9032895,
+      "target": 4569298
+    },
+    {
+      "address": 9033063,
+      "target": 16083752
+    },
+    {
+      "address": 9033082,
+      "target": 4569346
+    },
+    {
+      "address": 9033098,
+      "target": 4569394
+    },
+    {
+      "address": 16083793,
+      "target": 16079495
+    },
+    {
+      "address": 16083809,
+      "target": 16084386
+    },
+    {
+      "address": 16083839,
+      "target": 16084408
+    },
+    {
+      "address": 16084572,
+      "target": 16085394
+    },
+    {
+      "address": 16088650,
+      "target": 16088082
+    },
+    {
+      "address": 16088671,
+      "target": 4502168
+    },
+    {
+      "address": 4917326,
+      "target": 20271104
+    },
+    {
+      "address": 4917340,
+      "target": 4959826
+    },
+    {
+      "address": 4917447,
+      "target": 4959914
+    },
+    {
+      "address": 9057388,
+      "target": 9032872
+    },
+    {
+      "address": 9057517,
+      "target": 9033608
+    }
+  ],
+  "strings": [
+    {
+      "address": 20307004,
+      "ascii": "\\settings\\game_setting.ini"
+    },
+    {
+      "address": 21130001,
+      "ascii": "ServerConfig"
+    },
+    {
+      "address": 21129984,
+      "ascii": "MaxSubWorldCount"
+    },
+    {
+      "address": 21130014,
+      "ascii": "MaxPlayerCount"
+    },
+    {
+      "address": 21130029,
+      "ascii": "MaxNpcCount"
+    },
+    {
+      "address": 21130041,
+      "ascii": "MaxItemCount"
+    },
+    {
+      "address": 21130054,
+      "ascii": "MaxObjCount"
+    },
+    {
+      "address": 21130066,
+      "ascii": "MaxMissleCount"
+    },
+    {
+      "address": 21130081,
+      "ascii": "MaxWeaponEffectCount"
+    }
+  ]
+}

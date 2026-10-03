@@ -367,6 +367,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The bounded normal producer](lua-context-array-owned/README.md) grows real array storage and creates actual tables through the same borrowed selection/table state, preserving source write order and partial failure effects. Independent Release validation passes eighteen scenarios / 129,038 assertions plus 1,132 byte/model checks. Three unchanged older suites pass; four default-reference outputs and two regenerated evidence files match exactly, all 58 dependencies remain unchanged, and the clean full server builds without warnings/errors. Cancellation releases only its pending table while retaining the array/count/current prefix. Exclusive lifetime, allocation budgets and error handling remain explicit NEW boundaries; no VM or script-registry readiness is claimed. [Integration evidence](lua-context-array-owned-integration.json) records the results.
 
+## Stage 78: fixed GS configuration flows into an actual NPC pool
+
+[The source configuration projection](config-npc-pool/README.md) reads the exact game_setting.ini path and seven original integer getters, then passes the actual NPC maximum to the real cold pool. Independent Debug/Release each pass nine scenarios / 225 assertions, 72 source checks and eight unchanged regression suites; nineteen builds and the clean full server pass without warnings/errors. The original PAK value60000 and default30000 remain distinct, unobserved files do not become fake open failures, and selected decode/parse failures never fall back. Edits to the real member drive actual one/two-root small pools. The deployment target is now2000; its explicit full-file override and real199-root capacity validation are separate following work, not claimed by those small fixtures. [Integration evidence](config-npc-pool-integration.json) records the scope.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
