@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "4a7c72535151b3af39839dc3a3fb6669403faecf",
+  "payloadManifestSha256": "63fd604206f58807dfd3d1099c7d4f70260b8a2f4c346b5d135db5d1d00830fa",
+  "newPayloadFiles": 14,
+  "validation": {
+    "ReleaseScenarios": 11,
+    "ReleaseAssertions": 1319,
+    "sourceAndModelChecks": 2372,
+    "actualInputVectors": 201,
+    "actualIndexPerturbations": 512,
+    "completeSourceHashBytes": 107,
+    "regeneratedEvidenceFiles": 2,
+    "cleanFullServer": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "logSha256": {
+    "aggregate": "065d7b6d9be602f374fe4a32407d33cc50efe2a40b487b4a61f13adf4f703f54",
+    "server": "fc91c69fb91c1d14396eb2918f05a6f20b1de95f58c7ac092cae1b41317d45b2"
+  },
+  "boundaries": [
+    "Complete finite hash only: actual input length and bytes come from one ReadOnlySpan.",
+    "Unsigned byte reads,64-bit wrapping arithmetic, and pointer increment1 are independently validated; remaining length decrements by a different step.",
+    "No external length claim, string object, interning, bucket growth, VM or GS/native/Lua execution."
+  ]
+}

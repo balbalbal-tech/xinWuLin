@@ -1,0 +1,57 @@
+{
+  "entry": "0xf8eacf",
+  "endExclusive": "0xf8eb3a",
+  "bytes": 107,
+  "sha256": "c65f2da89d51953f41ae930a083c0e539fe3cf701fd20ec2544ca8ae147196b6",
+  "exactExportedName": null,
+  "inputs": [
+    "RDI original byte pointer",
+    "RSI unsigned64 length"
+  ],
+  "initialHash": "length",
+  "step": "(length >> 5) | 1",
+  "condition": "remaining >= step, unsigned",
+  "round": "hash ^= (hash << 5) + (hash >> 2) + zero_extended_byte; all modulo2^64",
+  "pointerIncrement": 1,
+  "remainingDecrement": "step",
+  "callees": [],
+  "sourceStateWrites": [],
+  "newRepresentation": "single actual ReadOnlySpan<byte>; length cannot be supplied independently",
+  "noFabricatedLargeBufferResults": true,
+  "discriminator": {
+    "bytes": "1..64 inclusive",
+    "sourceReadIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "sourceHash": 16090651366219546974,
+    "incorrectStrideHash": 12877032758376450721
+  },
+  "notImplemented": [
+    "C-string strlen wrapper",
+    "string object allocation",
+    "lookup/insertion/resize",
+    "VM/registry creation",
+    "Lua execution"
+  ],
+  "existingSourceChanges": []
+}

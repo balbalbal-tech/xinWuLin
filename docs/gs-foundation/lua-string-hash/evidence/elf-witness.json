@@ -1,0 +1,26 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "ranges": [
+    {
+      "label": "complete hash function",
+      "address": "0xf8eacf",
+      "endExclusive": "0xf8eb3a",
+      "sha256": "c65f2da89d51953f41ae930a083c0e539fe3cf701fd20ec2544ca8ae147196b6",
+      "hex": "554889e548897de8488975e0488b45e0488945f0488b45e048c1e8054883c801488945f8eb35488b45f04889c248c1e205488b45f048c1e8024801c2488b45e80fb6000fb6c0488d0402483145f0488345e801488b45f8482945e0488b45e0483b45f873c1488b45f0c9c3"
+    },
+    {
+      "label": "actual intern call uses supplied pointer and length",
+      "address": "0xf8ed61",
+      "endExclusive": "0xf8eda2",
+      "sha256": "f674a77a15bae90e26572ed2261c8fc2b57b89f1691b47a949bcd76958132ef4",
+      "hex": "554889e5534883ec4848897dc8488975c0488955b8488b55b8488b45c04889d64889c7e846fdffff488945d8488b45d889c2488b45c88b405883e80121d08945e4"
+    },
+    {
+      "label": "separate C-string wrapper computes length before intern",
+      "address": "0xf8f065",
+      "endExclusive": "0xf8f099",
+      "sha256": "799905e095122ee66dfb10a6e3757ca89dc20f67cf115789af8ed68fabcee2a0",
+      "hex": "554889e54883ec1048897df8488975f0488b45f04889c7e857c34bff4889c2488b4df0488b45f84889ce4889c7e8cafcffffc9c3"
+    }
+  ]
+}

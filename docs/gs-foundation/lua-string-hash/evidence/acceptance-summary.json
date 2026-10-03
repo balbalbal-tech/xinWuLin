@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "behavior": {
+    "scenarios": 11,
+    "checks": 1319,
+    "vectors": 201,
+    "indexPerturbations": 512,
+    "largestActuallyAllocatedInput": 1048576,
+    "nativeOrLuaExecution": false,
+    "vmReady": false
+  },
+  "originalSourceAndIndependentModel": {
+    "status": "STRING_HASH_SOURCE_AND_MODEL_PASS",
+    "checks": 2372,
+    "ranges": 3,
+    "originalBytes": 224,
+    "completeHashBytes": 107,
+    "instructions": 16,
+    "callerCalls": 3,
+    "vectors": 201,
+    "actualInputIndexPerturbations": 512,
+    "nativeOrLuaExecuted": false,
+    "sharedSourceEdits": 0,
+    "stringInterningImplemented": false
+  },
+  "releaseBuilds": 1,
+  "warnings": 0,
+  "errors": 0,
+  "defaultProjectReferenceExercised": true,
+  "evidenceRegenerationsIdentical": 2,
+  "oldAssemblySourcesRehashedUnchanged": 4,
+  "sharedSourceEdits": 0,
+  "nativeOrLuaExecuted": false,
+  "originalBuffersOutsideActualSpanDomainTested": false,
+  "stringInterningImplemented": false
+}
