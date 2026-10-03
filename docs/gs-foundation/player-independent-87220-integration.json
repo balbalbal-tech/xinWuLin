@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "9795ee3b41864092c7e092f2642bf3a705c2cfde",
+  "payloadManifestSha256": "eb6b55016ba5191063070d1690b7647fb992fef657059097dbc98c0adcc43787",
+  "newPayloadFiles": 20,
+  "unchangedDependencies": 17,
+  "validation": {
+    "ReleaseAssertions": 28285,
+    "failureBoundaries": 18,
+    "failureLoopRepeats": 16,
+    "staticNegativeCases": 18,
+    "incomingBytePatterns": 6,
+    "compiledMutantsRejected": 10,
+    "freshSnapshotFiles": 37,
+    "oldCharacterAssertions": 395186,
+    "originalIniProbeExactMatch": true,
+    "warmConstructionAndDisposalClrAllocatedBytesPerSet": 752,
+    "cleanFullServer": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "verifiedMomentumInput": {
+    "IniAccepted": true,
+    "GeneralKeyStatus": 1,
+    "IniError": null,
+    "PathHex": "5C73657474696E67735C706C617965725C6D6F6D656E74756D2E696E69",
+    "ArchiveSha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0",
+    "Found": true,
+    "FileId": 2465771569,
+    "Offset": 2233757,
+    "DecodedSize": 10824,
+    "SizeFlags": 536871525,
+    "Method": 536870912,
+    "Readable": true,
+    "Bytes": 10824,
+    "Sha256": "9d1979ed76068258772b3281fd8a074772365bbb533a24775219a6e5fb60b72e",
+    "Error": null
+  },
+  "logSha256": {
+    "tests.txt": "815eae49d2cfa26bc4cccadebdc1c313be2fa4e03de7e8ec645a34a648ade20b",
+    "snapshot-build.txt": "c53239af67af9404fb1e11fac6eda979df43c91d1ad53fadc84895f108e8e09c",
+    "static-tests.txt": "38de68cd318068b2c747ac540c846a77796f7c23284d174685068c1df93848cc",
+    "source-proof.txt": "f0f49e77ae4fd4719a1a7147006d451eacb606e5ea501250e3d0d7451a44441e",
+    "build.txt": "943b0e1a4f15a213875873b5247972e054b743fcd009d7a129fc64caaaeb2959",
+    "old-character-tests.txt": "f22a826180c584be6e3b72c444b334ec76ccdc81e43f0db8eb795b177977eaca",
+    "snapshot-probe.json": "106e847568971750aab745eb08998401bc2a443a8237d5b852731d21ec42f32d",
+    "snapshot.txt": "7b8c092618bae45bdb5957635ecc0741b512349554ffbf87f60e6878f560c6bb",
+    "snapshot-tests.txt": "815eae49d2cfa26bc4cccadebdc1c313be2fa4e03de7e8ec645a34a648ade20b",
+    "snapshot-probe-build.txt": "4e86180f6e2760525410fafd220c77d0e6216975965e476ddaea5f335cc7c79d",
+    "server-build.txt": "9b57c7c5cae956486008bd8bd7cf44b4502c40981239419f472cf7158c230808",
+    "probe-build.txt": "c2fe5e10e636ba45533294cee13b2317c50523afe4f80abd5cfd18b415752fce",
+    "whitelist.txt": "54a438f3062a7fa5c4f6cc02f6d3b700ab812825dc20e33d1d99520b0a865c0f",
+    "old-character-build.txt": "ab738a995173c1c222473d28d1ca2ae65e24aaf413f2b661226addcb2d550679",
+    "snapshot-static.txt": "38de68cd318068b2c747ac540c846a77796f7c23284d174685068c1df93848cc",
+    "probe.json": "106e847568971750aab745eb08998401bc2a443a8237d5b852731d21ec42f32d",
+    "blocker-proof.txt": "a6da9c8066a12185b655b61a0d9ec7cf17788ceeab65b319aac6e2287aceefc5",
+    "mutants.txt": "22ecc6562e9b95737256e669a87a00bdecd1e3c8c03625939892e4ab2ac1f198"
+  },
+  "boundaries": [
+    "Only three independent later members; preceding Player+871a8 config boundary is neither executed nor bypassed.",
+    "Source global byte is set1 after returned loader attempts including open failure; no successful-load meaning is inferred.",
+    "The actual10824-byte momentum.ini member is readable and accepted by unchanged INI reader, not a completed rule-loader result.",
+    "Source symbolic function identities are not callable delegates; actual fresh header identity and backing cleanup are tested.",
+    "Initial unclosed positions decrease32 to29; whole Player, pools, rule loading and original GS/native/Lua execution remain separate."
+  ]
+}

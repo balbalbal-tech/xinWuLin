@@ -1,0 +1,195 @@
+Accepted final serial default-reference validation
+8.0.425
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.ActorInitialization -> <staging>/runtime/gs-foundation/actor-initialization/bin/module/Release/net8.0/GsFoundation.ActorInitialization.dll
+  GsFoundation.ActorSubobjects -> <staging>/runtime/gs-foundation/actor-subobjects/bin/module/Release/net8.0/GsFoundation.ActorSubobjects.dll
+  GsFoundation.CharacterConstruction -> <staging>/runtime/gs-foundation/character-construction/bin/module/Release/net8.0/GsFoundation.CharacterConstruction.dll
+  GsFoundation.PlayerIndependent87220 -> <staging>/runtime/gs-foundation/player-independent-87220/bin/module/Release/net8.0/GsFoundation.PlayerIndependent87220.dll
+  GsFoundation.PlayerIndependent87220.Tests -> <staging>/runtime/gs-foundation/player-independent-87220/bin/tests/Release/net8.0/GsFoundation.PlayerIndependent87220.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.32
+PASS: 28285 assertions; 18 failure boundaries x16; independent later prerequisites only; warm CLR construction+disposal bytes/set=752
+PASS: three independent constructors and fresh cleanups; preceding +871a8 remains blocked; symbolic functions never executed
+PASS: original +871a8 config path/getters/global boundaries pinned; not implemented, flag1 is not load success
+PASS: 18 static negatives and 6 incoming patterns; no preceding config boundary bypass
+reject: owner null missing
+reject: memset exceeds exact interval
+reject: memset skipped
+reject: function identity missing
+reject: function GOT provenance changed
+reject: repeated scalar zero omitted
+reject: empty destructor given object store
+reject: first tree prefix invented
+reject: first tree nonnull root
+reject: first tree wrong self link
+reject: first tree cleanup reads unknown
+reject: first tree cleanup enters nonfresh branch
+reject: second tree padding invented
+reject: second tree count changed
+reject: second tree wrong self link
+reject: last DWORD missing
+reject: last DWORD expands footprint
+reject: second tree cleanup reads unknown
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.ActorInitialization -> <staging>/runtime/gs-foundation/actor-initialization/bin/module/Release/net8.0/GsFoundation.ActorInitialization.dll
+  GsFoundation.ActorSubobjects -> <staging>/runtime/gs-foundation/actor-subobjects/bin/module/Release/net8.0/GsFoundation.ActorSubobjects.dll
+  GsFoundation.CharacterConstruction -> <staging>/runtime/gs-foundation/character-construction/bin/module/Release/net8.0/GsFoundation.CharacterConstruction.dll
+  GsFoundation.CharacterConstruction.Tests -> <staging>/runtime/gs-foundation/character-construction/bin/tests/Release/net8.0/GsFoundation.CharacterConstruction.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.30
+PASS Static normal closure
+PASS First source tree constructor
+PASS Second source tree constructor
+PASS Distinct owned sentinels and unknown bytes
+PASS Core child pair order and independence
+PASS KNode base before KIndexNode virtual type
+PASS Core does not initialize index or identity
+PASS Character composed normal construction
+PASS Explicit identity observations are only preserved
+PASS Location extent, overlap and owned snapshots
+PASS No constructor path materializes pool or NPC
+PASS Seeded normal-state oracle
+PASS 12/12; 395186 assertions
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Recovered.GsPak -> <staging>/runtime/gs-foundation/pak/bin/module/Release/net8.0/Recovered.GsPak.dll
+  GsFoundation.Player87220InputProbe -> <staging>/runtime/gs-foundation/player87220-input-probe/bin/Release/net8.0/GsFoundation.Player87220InputProbe.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.95
+{"IniAccepted":true,"GeneralKeyStatus":1,"IniError":null,"PathHex":"5C73657474696E67735C706C617965725C6D6F6D656E74756D2E696E69","ArchiveSha256":"3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0","Found":true,"FileId":2465771569,"Offset":2233757,"DecodedSize":10824,"SizeFlags":536871525,"Method":536870912,"Readable":true,"Bytes":10824,"Sha256":"9d1979ed76068258772b3281fd8a074772365bbb533a24775219a6e5fb60b72e","Error":null}
+
+All accepted commands above exited 0. Input probe establishes package readability and existing plaintext parser only; no original a8d3d4 success/flag/global mutation.
+Bounded loose filename check: no momentum.ini under inputs/gs-authority-source-texts or analysis-inputs.
+Compiled mutants: all default-reference serial Release builds exited 0, all behavioral tests failed by expected assertion:
+[
+  {
+    "name": "source function assignment missing",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: actual known/scalar/symbol/self/unknown state"
+  },
+  {
+    "name": "scalar zeros replaced by knownness only",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: actual known/scalar/symbol/self/unknown state"
+  },
+  {
+    "name": "tree padding invented",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: actual known/scalar/symbol/self/unknown state"
+  },
+  {
+    "name": "function identity becomes callable",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: symbolic identity only"
+  },
+  {
+    "name": "cohort pretends preceding config closed",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: no config success token"
+  },
+  {
+    "name": "backing clear skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: actual scalar and symbolic-reference arrays cleared"
+  },
+  {
+    "name": "owner retains backing",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: owner drops backing references"
+  },
+  {
+    "name": "symbolic references retained",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: actual scalar and symbolic-reference arrays cleared"
+  },
+  {
+    "name": "failure returns partial member",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: expected New_Player87220InjectedFailure, got ObjectDisposedException"
+  },
+  {
+    "name": "borrowed member destroys set",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: expected InvalidOperationException, got Exception"
+  }
+]
+
+Target/shared sources and old slices untouched. No KTabFile dependency. No native GS/library/Lua execution or worlddb access. Whole Player and +871a8 remain unclosed. Parallel Restore limitation is unchanged; only serial -m:1 build claimed. Full-server result belongs to parent integration.
+
+Fresh whitelist-only candidate: 37 files; serial default-reference module build/tests, static member proof, blocker proof, negative tests, linked-source input-probe build/read and whitelist all exited 0.
+  Determining projects to restore...
+  Restored <staging>/runtime/isolated-candidate/server/GS/PlayerIndependent87220/GsFoundation.PlayerIndependent87220.csproj (in 100 ms).
+  Restored <staging>/runtime/isolated-candidate/server/GS/ActorInitialization/GsFoundation.ActorInitialization.csproj (in 94 ms).
+  Restored <staging>/runtime/isolated-candidate/server/GS/CharacterConstruction/GsFoundation.CharacterConstruction.csproj (in 100 ms).
+  Restored <staging>/runtime/isolated-candidate/tests/GsFoundation.PlayerIndependent87220/GsFoundation.PlayerIndependent87220.Tests.csproj (in 100 ms).
+  Restored <staging>/runtime/isolated-candidate/server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj (in 94 ms).
+  GsFoundation.ActorInitialization -> <staging>/runtime/isolated-candidate/runtime/gs-foundation/actor-initialization/bin/module/Release/net8.0/GsFoundation.ActorInitialization.dll
+  GsFoundation.ActorSubobjects -> <staging>/runtime/isolated-candidate/runtime/gs-foundation/actor-subobjects/bin/module/Release/net8.0/GsFoundation.ActorSubobjects.dll
+  GsFoundation.CharacterConstruction -> <staging>/runtime/isolated-candidate/runtime/gs-foundation/character-construction/bin/module/Release/net8.0/GsFoundation.CharacterConstruction.dll
+  GsFoundation.PlayerIndependent87220 -> <staging>/runtime/isolated-candidate/runtime/gs-foundation/player-independent-87220/bin/module/Release/net8.0/GsFoundation.PlayerIndependent87220.dll
+  GsFoundation.PlayerIndependent87220.Tests -> <staging>/runtime/isolated-candidate/runtime/gs-foundation/player-independent-87220/bin/tests/Release/net8.0/GsFoundation.PlayerIndependent87220.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.01
+PASS: 28285 assertions; 18 failure boundaries x16; independent later prerequisites only; warm CLR construction+disposal bytes/set=752
+PASS: three independent constructors and fresh cleanups; preceding +871a8 remains blocked; symbolic functions never executed
+PASS: original +871a8 config path/getters/global boundaries pinned; not implemented, flag1 is not load success
+PASS: 18 static negatives and 6 incoming patterns; no preceding config boundary bypass
+reject: owner null missing
+reject: memset exceeds exact interval
+reject: memset skipped
+reject: function identity missing
+reject: function GOT provenance changed
+reject: repeated scalar zero omitted
+reject: empty destructor given object store
+reject: first tree prefix invented
+reject: first tree nonnull root
+reject: first tree wrong self link
+reject: first tree cleanup reads unknown
+reject: first tree cleanup enters nonfresh branch
+reject: second tree padding invented
+reject: second tree count changed
+reject: second tree wrong self link
+reject: last DWORD missing
+reject: last DWORD expands footprint
+reject: second tree cleanup reads unknown
+  Determining projects to restore...
+  Restored <staging>/runtime/isolated-candidate/server/GS/Pak/Recovered.GsPak.csproj (in 79 ms).
+  Restored <staging>/runtime/isolated-candidate/tests/GsFoundation.Player87220InputProbe/GsFoundation.Player87220InputProbe.csproj (in 87 ms).
+  Recovered.GsPak -> <staging>/runtime/isolated-candidate/runtime/gs-foundation/pak/bin/module/Release/net8.0/Recovered.GsPak.dll
+  GsFoundation.Player87220InputProbe -> <staging>/runtime/isolated-candidate/runtime/gs-foundation/player87220-input-probe/bin/Release/net8.0/GsFoundation.Player87220InputProbe.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.03
+{"IniAccepted":true,"GeneralKeyStatus":1,"IniError":null,"PathHex":"5C73657474696E67735C706C617965725C6D6F6D656E74756D2E696E69","ArchiveSha256":"3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0","Found":true,"FileId":2465771569,"Offset":2233757,"DecodedSize":10824,"SizeFlags":536871525,"Method":536870912,"Readable":true,"Bytes":10824,"Sha256":"9d1979ed76068258772b3281fd8a074772365bbb533a24775219a6e5fb60b72e","Error":null}
+PASS: 19 new files, no shared edits, 17 unchanged dependencies

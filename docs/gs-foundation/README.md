@@ -439,6 +439,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The explicit NEW8192 profile](template-query-capacity/README.md) now holds and queries all4672 original loose-template keys using the same actual single-tree algorithms. Independent Debug/Release each pass eleven scenarios / 4,063,518 assertions, all four unchanged old C# suites,102 historical static tests and ten exact-delta checks; the clean full server passes. The prior4096 APIs remain unchanged in behavior, and8193-key refusal releases actual state without publishing a partial owner. Parent full-loose held increment is4,883,840 managed bytes in this isolated sample. [Integration evidence](template-query-capacity-integration.json) records exact three-file changes and memory scope; numeric template fields and complete loading remain later work.
 
+## Stage 96: independent later Player members and a real config boundary
+
+[The +87220/+87260/+872b0 members](player-independent-87220/README.md) now own actual scalar/function-identity state and distinct fresh tree headers. Independent validation passes28,285 assertions, eighteen failure boundaries repeated sixteen times, eighteen static negatives, six incoming patterns, ten compiled mutants, old Character regression, a fresh37-file snapshot and the clean full server. The original momentum.ini member is verifiably readable, but preceding +871a8 still requires its real rule loader; flag1 also follows an open-failure return and cannot mean successful load. [Integration evidence](player-independent-87220-integration.json) records these three independent components without claiming to cross the earlier whole-Player order gap.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

@@ -1,0 +1,7 @@
+<Project>
+ <PropertyGroup><BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/player87220-input-probe/obj/</BaseIntermediateOutputPath><BaseOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/player87220-input-probe/bin/</BaseOutputPath></PropertyGroup>
+ <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+ <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors></PropertyGroup>
+ <ItemGroup><ProjectReference Include="../../server/GS/Pak/Recovered.GsPak.csproj" /><Compile Include="../../server/GS/Configuration/KIniFile.cs" Link="KIniFile.cs" /><Compile Include="../../server/GS/Configuration/Recovered_ByteContract.cs" Link="Recovered_ByteContract.cs" /></ItemGroup>
+ <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>
