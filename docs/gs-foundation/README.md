@@ -56,10 +56,20 @@ python3 -B tests/GsFoundation.Connections/test_elf_verifier.py
 dotnet run --project tests/GsFoundation.Connections/GsFoundation.Connections.Tests.csproj
 ```
 
+## Stage 6: injected lifecycle and world heartbeat phases
+
+[Original names, source addresses and machine-visible limits](lifecycle/README.md). `KSwordOnLineSever`, `KCoreServerShell`, world message/update passes, active-region stages and player-to-NPC composition are represented in a separately tested scheduler. Twelve scenarios / 87 checks and 37 original-byte checks pass after integration. Entity callbacks and generation policy are explicitly NEW adapters. Full startup dependencies, original clock defects/CPU fallback, live game services and persistence are not implemented. Ordinary verification writes only under `runtime`, leaving frozen evidence unchanged.
+
+```sh
+export GS_ELF=/path/to/SO2GameSvrD.decoder-verified.elf
+export DOTNET=/path/to/dotnet
+bash tests/GsFoundation.Lifecycle/run-tests.sh
+```
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
-- `KSwordOnLineSever` / `KCoreServerShell` / world messages and heartbeat phases, with source names and deliberate safety changes distinguished
+- Wire framing, configuration boot integration and concrete world/actor services beyond the tested scheduling boundaries
 - Configuration byte parsers and loose/package mounting for the maintained server, then map/actor integration
 
 See [overall plan](../gs-reconstruction/README.md) and [NPC/quest source audit](../gs-server-authority/npc-quest/README.md). Existing client-reference gameplay remains a historical fixture, not an input to these modules.

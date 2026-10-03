@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "scenarios": 12,
+  "checks": 87,
+  "scenarioNames": [
+    "injected-startup-and-cleanup-boundaries",
+    "18fps-zero-equality-and-single-step",
+    "outer-polling-idle-and-frame-maintenance",
+    "all-world-messages-before-any-updates-single-pass",
+    "region-stage-order-activation-and-wall-clock",
+    "npc2-per-region-budget-and-expiry",
+    "generation-identity-stale-delete-and-player-association",
+    "safe-mutation-and-next-frame-deletion",
+    "reentrant-boundary-rejection",
+    "unknown-primary-expiry-bit-is-not-a-named-business-flag",
+    "independent-time-and-region-edge-boundaries",
+    "direct-public-loop-cleanup-reentry-is-rejected"
+  ],
+  "fidelity": {
+    "Timing": "ObservedGsGate_NewMonotonicClock_CheckedRange",
+    "StartupCoverage": "Injected ordering boundaries only; original dependencies not implemented",
+    "OriginalGettimeofdayBaselineBugImplemented": false,
+    "CpuClockForcedAdvanceImplemented": false,
+    "OriginalInt32OverflowEmulated": false,
+    "Automatic64799FrameBaselineResetImplemented": false,
+    "ExternalServiceProtocolsImplemented": false,
+    "NpcExpiryResourceCleanupImplemented": false,
+    "WorldRetirementImplemented": false,
+    "ActivationExpiryMissleFiltersImplemented": false,
+    "RotatingEntitySynchronizationImplemented": false,
+    "SaveQueueImplemented": false,
+    "EntityUpdateInterface": "NEW Recovered_Update callbacks; original entity method names not proven",
+    "CallbackFailurePolicy": "NEW exceptions propagate; no transactional rollback or retry of host callbacks",
+    "IdentityPolicy": "NEW checked per-slot generation; original identity generation unknown",
+    "EntityIterationPolicy": "NEW snapshot with membership and generation recheck; no source ABI claim"
+  },
+  "originalGsExecuted": false,
+  "worlddbRead": false,
+  "portsOpened": false,
+  "standaloneOnly": true
+}

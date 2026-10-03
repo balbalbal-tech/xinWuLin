@@ -1,0 +1,178 @@
+{
+  "sample": {
+    "parameter": "GS_ELF",
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "execution": "never executed; static bytes only"
+  },
+  "namespace": "Jianxia2.Server.GS.Lifecycle",
+  "boundaries": [
+    {
+      "managed": "KSwordOnLineSever.Init",
+      "entry": "0x45220e",
+      "mainCall": "0x44c432",
+      "coverage": "injected ordering only, no external dependencies implemented"
+    },
+    {
+      "managed": "KSwordOnLineSever.Breathe",
+      "entry": "0x45318a",
+      "nameEvidence": "in-function diagnostic; exact Sever spelling"
+    },
+    {
+      "managed": "KSwordOnLineSever.MsgLoop",
+      "entry": "0x4536e0",
+      "pollTargets": [
+        "0x47f38e",
+        "0x48ed1e",
+        "0x46c2d6",
+        "0x465bbc",
+        "0x4789cc",
+        "0x48645e"
+      ],
+      "coverage": "addresses only; no protocol names guessed"
+    },
+    {
+      "managed": "KSwordOnLineSever.MainLoop",
+      "entry": "0x453868",
+      "frameMaintenanceCall": "0x453907",
+      "coverage": "callback boundary only; saving not implemented"
+    },
+    {
+      "managed": "KSwordOnLineSever.Cleanup",
+      "entry": "0x452fda",
+      "noOpCall": "0x452feb -> 0x4862f2",
+      "clientCleanupCall": "0x453042 -> 0x4862fc",
+      "connectionCleanupTarget": "0x49563c",
+      "connectionObjectsInOrder": [
+        "0x1f64f80",
+        "0x1f64700",
+        "0x1f5d5a0",
+        "0x1f5de20",
+        "0x1f66120"
+      ]
+    },
+    {
+      "managed": "KCoreServerShell.Breathe",
+      "entry": "0x67b442",
+      "gate": "0x67b2e5",
+      "frameIncrement": "0x67b4c9 / 0x67b4d3",
+      "default18Write": "0x4b000c",
+      "worldMessagesCall": "0x67b668",
+      "worldUpdatesCall": "0x67b698"
+    },
+    {
+      "managed": "KCoreServerShell.ResetFrameBaseline",
+      "entry": "0x67df64",
+      "coverage": "explicit NEW clock adapter; automatic64799 branch absent"
+    },
+    {
+      "managed": "KSubWorldSet.MsgLoop",
+      "entry": "0x6e8744",
+      "worldDrain": "0x6dced2",
+      "coverage": "single world pass; each queue drains, no global fixed point"
+    },
+    {
+      "managed": "KSubWorldSet.MainLoop",
+      "entry": "0x6e7f4e",
+      "worldUpdate": "0x6d9762",
+      "coverage": "world retirement and global services absent"
+    },
+    {
+      "managed": "RegionLoop.Update",
+      "entry": "0x6ce6a4",
+      "nameEvidence": "analytical class/method name, not original API",
+      "activationField": "+0x1f80",
+      "activeTest": "!=0",
+      "countdownRange": "signed1..18"
+    },
+    {
+      "managed": "KWorldMsgNode / generation removal",
+      "enqueue": "0x6d85f4",
+      "dequeue": "0x6ef994",
+      "dispatch": "0x6dcf58",
+      "identityGetter": "0x4b9eca reads NPC+0x8",
+      "identityCompare": "0x6dcfec",
+      "deleteCall": "0x6dd00b -> 0x4ca324",
+      "coverage": "current-identity check proved; generation assignment and missing-handle safety NEW"
+    },
+    {
+      "managed": "KPlayer.AssociateNpc / ResolveNpc",
+      "entry": "0x4e3452",
+      "associationField": "+0x178",
+      "coverage": "positive NPC index association proved; managed handle/generation safeguard NEW"
+    }
+  ],
+  "regionStages": [
+    {
+      "name": "NpcPrimaryAt08",
+      "offset": "+0x08",
+      "update": "0x5aa094",
+      "call": "0x6ce992",
+      "expiryBypass": "0x6ce72c -> 0x4b9eee; NPC+0x138 & 0x200; bit meaning unknown"
+    },
+    {
+      "name": "UnknownCategoryNpcAt38",
+      "offset": "+0x38",
+      "update": "0x5aa094",
+      "call": "0x6ceaf0",
+      "limit": "100 actual updates per region",
+      "countdown": "+0x1340 <=0 eligibility; set18 then decrement17"
+    },
+    {
+      "name": "ObjectAt68",
+      "offset": "+0x68",
+      "update": "0x7aae08",
+      "call": "0x6cec4e"
+    },
+    {
+      "name": "MissleAt98",
+      "offset": "+0x98",
+      "update": "0xe236ae",
+      "call": "0x6ced7c"
+    },
+    {
+      "name": "PlayerAtC8",
+      "offset": "+0xc8",
+      "update": "0x4dc0c2",
+      "call": "0x6cedf8",
+      "wallClockSample": "0x6ced9e"
+    },
+    {
+      "name": "UnknownCategoryAtF8",
+      "offset": "+0xf8",
+      "update": "0xdef9fc",
+      "call": "0x6cee5b",
+      "coverage": "category identity unknown"
+    }
+  ],
+  "rtti": [
+    {
+      "type": "KCoreObject",
+      "typeinfo": "0x1c20c70",
+      "base": null
+    },
+    {
+      "type": "KCharacter",
+      "typeinfo": "0x1c20c50",
+      "base": "KCoreObject"
+    },
+    {
+      "type": "KNpc",
+      "typeinfo": "0x1c22590",
+      "base": "KCharacter"
+    },
+    {
+      "type": "KPlayer",
+      "typeinfo": "0x1c20e00",
+      "base": "KCoreObject"
+    }
+  ],
+  "entityCallbackNaming": "Recovered_Update is NEW managed interface, no original entity Breathe method-name claim",
+  "sourceTimingNotImplemented": {
+    "timerStart": "0xf6295a",
+    "timerRead": "0xf6299e",
+    "startMicrosecondsOmission": "not emulated",
+    "forcedClockBranch": "0x67b33d..0x67b437; not emulated",
+    "originalArithmetic": "32bit multiply/subtract and signed compare; wrapping not emulated"
+  },
+  "evidenceLevel": "direct ELF calls/bytes/RTTI and diagnostic naming; no runtime GS validation"
+}

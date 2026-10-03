@@ -1,0 +1,88 @@
+PASS uninitialized server cannot breathe
+PASS explicit injected startup succeeds
+PASS verified startup boundary order :: PackagesAndLogging,RequiredGsVersion,VersionAndServerConfiguration,ServiceConfiguration,ClientConnections,UnknownCategoryAt10C8290,CoreInitialize,AcquireCoreShell,ShellSetupAt673D52,ShellSetupAt674F96,DatabaseConnection,RelayHostConnection,RelayChatConnection,RelayTongConnection,GatewayConnection,TimerAndVersionRequests
+PASS mechanical state does not claim full original Init
+PASS stopped outer loop returns stop
+PASS cleanup order and NEW idempotence :: NoOpBoundaryAt4862F2,StopServerUnderLock,ReleaseCoreShell,CoreUninitialize,ClientCleanupAt4862FC,ReleaseConnectionAt1F64F80,ReleaseConnectionAt1F64700,ReleaseConnectionAt1F5D5A0,ReleaseConnectionAt1F5DE20,ReleaseConnectionAt1F66120,DestroyServerContainer
+PASS cleaned core rejects tick
+PASS NEW instance cannot reinitialize
+PASS failure at RequiredGsVersion is not fabricated success
+PASS initialization stops at failed boundary
+PASS failed init cannot enter the world
+PASS cleanup releases a shell only if acquisition boundary succeeded
+PASS failure at GatewayConnection is not fabricated success
+PASS initialization stops at failed boundary
+PASS failed init cannot enter the world
+PASS cleanup releases a shell only if acquisition boundary succeeded
+PASS elapsed0 equality accepts first frame
+PASS second elapsed0 probe does not advance
+PASS 55ms cannot advance second frame
+PASS 56ms accepts second frame
+PASS 111ms is below next exact 18FPS boundary
+PASS 112ms reaches next boundary
+PASS large elapsed jump advances only one frame
+PASS repeated calls catch up individually, including elapsed0 initial frame
+PASS each result exposes NEW timing adapter mode
+PASS explicit baseline reset preserves equality behavior
+PASS NEW adapter rejects backward clock
+PASS timer bug, CPU fallback, and overflow noncoverage are machine-visible
+PASS out-of-established ordinary gate range is rejected, not wrapped
+PASS MsgLoop's six exact poll addresses precede core :: 0x47f38e,0x48ed1e,0x46c2d6,0x465bbc,0x4789cc,0x48645e
+PASS accepted frame returns continue and source zero-sleep hint
+PASS frame maintenance follows core/world boundary
+PASS idle still polls all six external boundaries :: 0x47f38e,0x48ed1e,0x46c2d6,0x465bbc,0x4789cc,0x48645e
+PASS idle continues without claiming a frame and requests 1ms
+PASS per-world FIFO/drain and whole message pass before updates :: A:10,A:12,A:13,B:20,B:11,update-A,update-B
+PASS late-world to earlier-world message stays queued, no global fixed point
+PASS deferred earlier-world message appears next frame :: A:21,update-A,update-B
+PASS invalid worlds still drain messages but skip world updates :: A:99
+PASS NPC receives no invented player wallclock argument
+PASS source six-stage order, expiry tail, then supplemental NPC :: stage:NpcPrimaryAt08,npc,stage:UnknownCategoryNpcAt38,npc2,stage:ObjectAt68,object,stage:MissleAt98,missle,stage:PlayerAtC8,player,stage:UnknownCategoryAtF8,unknown,expiry-boundary,supplemental-npc
+PASS NPC2 reset18 immediately decrements17
+PASS one wall clock read per active region player stage
+PASS active count includes region before 1-to0 countdown
+PASS activation0 skips all region stages, not supplemental world NPC :: supplemental-npc
+PASS active count resets each world pass
+PASS NPC receives no invented player wallclock argument
+PASS activation !=0 and signed countdown range for -1
+PASS NPC receives no invented player wallclock argument
+PASS activation !=0 and signed countdown range for 18
+PASS NPC receives no invented player wallclock argument
+PASS activation !=0 and signed countdown range for 19
+PASS exactly100 due NPC2 updates per region
+PASS all accepted NPC2 counters finish at17
+PASS 101st due counter still decrements after budget denial
+PASS over-budget NPC gets next eligible region visit
+PASS positive countdown decrements without update
+PASS budget is per region, not global
+PASS expired NPC removal skips countdown branch
+PASS player resolves associated NPC handle
+PASS remove first slot generation
+PASS NEW generation changes on slot reuse
+PASS late queued removal cannot delete replacement NPC
+PASS NEW stale association cannot silently attach to replacement
+PASS explicit association can choose replacement
+PASS matching delete once and safe repeated/missing rejection :: MissingOrStaleNpcRejected,NpcRemoved,MissingOrStaleNpcRejected
+PASS unknown relocation semantics are not implemented by guessed args
+PASS RTTI inheritance preserved without Player-is-NPC mistake
+PASS source Player association rejects index0
+PASS NPC index-table bounds reject negative and capacity indices
+PASS update enqueues deletion but queue phase is already over
+PASS next frame command removes before update, stale list skipped
+PASS NEW iteration rechecks removed membership without deleting pool entity
+PASS NEW guard rejects callback reentry without extra frames
+PASS primary expiration applies when unknown bit0x200 is clear
+PASS source unknown bit0x200 bypasses primary expiration and permits update
+PASS secondary expiration does not inherit the primary unknown-bit gate
+PASS independent literal119304647 remains inside normal nonoverflowing operand range
+PASS independent literal119304648 is outside normal gate range
+PASS range rejection causes no frame increment or world callback
+PASS negative activation really executes six stages and contributes to active count
+PASS NPC2 countdown1 becomes0 without update and expiry==frame survives
+PASS NPC2 reaches update on the next eligible visit
+PASS direct public MsgLoop callback cannot partly clean up lifecycle
+PASS normal cleanup remains available after rejected reentry
+PASS rejected cleanup leaves the complete polling phase intact
+PASS direct public MainLoop callback cannot partly clean up lifecycle
+PASS normal cleanup remains available after rejected reentry
+GS_FOUNDATION_LIFECYCLE PASS scenarios=12 checks=87 original_gs_executed=false worlddb_read=false
