@@ -111,6 +111,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The static callback audit](transport-callback-contract/README.md) now proves original parameter order, marker state arithmetic, opposite identify/decode success conventions, and failure rollback of state but not the consumed cursor. Twelve independent verifier tests, three full function hashes, twenty-six instruction witnesses, six call targets and two callback relocations pass after integration. The pinned `KSG_DecodeBuf` contains argument preparation followed by five NOPs; a functioning transformation is not established. No substitute decoder, valid-state generator, handshake, authentication or dispatch is implemented. Raw envelopes remain unverified.
 
+## Stage 15: original fixed-NPC definition references
+
+[The byte-preserving NPC catalogue](npc-definition/README.md) resolves all 38 Quanzhou fixed records through paired name replacement, template-name hashes and 20 resource keys in each of two separately labelled original-source profiles. Post-integration Release validation passes 22 categories / 1,654 assertions, seventeen ELF ranges and five literal strings; independent raw-package scans reproduce both full reference chains. Loose and package tables differ and are not mixed. Unused record words +72/+74/+76 remain unnamed, table row numbers are not template IDs, and script-file existence does not establish registration. No NPC creation, script execution or Unity model binding occurs.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
