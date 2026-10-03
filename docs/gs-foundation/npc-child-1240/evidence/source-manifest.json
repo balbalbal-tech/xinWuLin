@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "609ba8e84c283ce8564dc7f2399f748d6dc900c9",
+  "sourceElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "publishedDependencies": [
+    {
+      "path": "server/GS/ActorInitialization/GsFoundation.ActorInitialization.csproj",
+      "sha256": "64f93460a2a11e5bc300fbcc48d9b4681c4f76b8039f31e8f7b7617a926e57da"
+    },
+    {
+      "path": "server/GS/ActorInitialization/Recovered_CharacterResetFragment.cs",
+      "sha256": "efd3014785d8c36bfa9ca0eed55b35b1e220b2b8c392036fa3202b4704f1710a"
+    },
+    {
+      "path": "server/GS/ActorSubobjects/Recovered_NpcIndexSetupFragment.cs",
+      "sha256": "58ce159ca3270a1f50235b78dff24ba838c9b4b96bda0fd4307f2e21cd2d8800"
+    },
+    {
+      "path": "server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj",
+      "sha256": "82c53cafe721a7a6333adab3ee7360f8b4cc59314ddd42ff0800b2c5b1460f05"
+    },
+    {
+      "path": "server/GS/ActorSubobjects/Recovered_OwnerSubobject.cs",
+      "sha256": "0cfabec20671e41b94ac290f1d3c9e999f84975d0cce0f12de242d6a6e013a07"
+    },
+    {
+      "path": "server/GS/CharacterConstruction/Recovered_CoreCharacterConstruction.cs",
+      "sha256": "a9149ead6755c62057e2c63a5028a71cd0b8da43cc2ba91fbda1659466f43bbf"
+    },
+    {
+      "path": "server/GS/CharacterConstruction/GsFoundation.CharacterConstruction.csproj",
+      "sha256": "60d1f90f10f72b639ea6fb9d718246c17aae440ed0dbc405fd5a82aad3bbbfbb"
+    },
+    {
+      "path": "server/GS/CharacterConstruction/Recovered_FreshConstructionParts.cs",
+      "sha256": "de6b9af15931c02bb34ee51ae6b71c3a424580689294bd0ff41376c146e41f7a"
+    },
+    {
+      "path": "server/GS/AttributeConstruction/Recovered_AttributeConstruction.cs",
+      "sha256": "7ee257a8bf963e673f455f26600cfb61c0f8c8506279ab031cf799f6fcb528de"
+    },
+    {
+      "path": "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs",
+      "sha256": "d4d7c6b4d34cf9ea3f1fe71f76dad17a9a6c585beefdaf44874f880d250aaa69"
+    },
+    {
+      "path": "server/GS/AttributeConstruction/GsFoundation.AttributeConstruction.csproj",
+      "sha256": "58cfa56daade1b422ba1380b8e1d3208ab042489915e2f94dd8fb4b4c3f6157d"
+    },
+    {
+      "path": "server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj",
+      "sha256": "35a7563697db28f08dd4c0fe55d74020ec23099f442fbe6afd6aee0094add187"
+    },
+    {
+      "path": "server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+      "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5"
+    },
+    {
+      "path": "server/GS/AttributeFreshReset/GsFoundation.AttributeFreshReset.csproj",
+      "sha256": "a15ff9db7b4370b6d88933fc2cdc2583235078c6569490ac7e8499d56bc12bad"
+    },
+    {
+      "path": "server/GS/AttributeFreshReset/Recovered_FreshAttributeReset.cs",
+      "sha256": "f73e3af48a5f9656a6f533d5f2b30f2cb3860f7d0b95c4aa42f10a32ac19b542"
+    },
+    {
+      "path": "tests/GsFoundation.CharacterConstruction/GsFoundation.CharacterConstruction.Tests.csproj",
+      "sha256": "7ed0ea442e12f250bb1f7af0e50d1fec3040dc7ce5b0533736a77a354b72a39f"
+    },
+    {
+      "path": "tests/GsFoundation.CharacterConstruction/Program.cs",
+      "sha256": "c930ffc822230200a4c6d461cf198b526ee3ded91a8f20fe6038fa27ac452ea0"
+    },
+    {
+      "path": "docs/gs-foundation/character-construction/evidence/character-construction-contract.json",
+      "sha256": "e2bc2d58f42611c9314ce996b91a7d492e3d6c8bcdb01778cdd38f94251dbd6b"
+    },
+    {
+      "path": "docs/gs-foundation/character-construction/evidence/source-manifest.json",
+      "sha256": "8144de7552e4c39982fc79995b73cf66dbd84b4ad3b96b64f33bb917f3f1f68d"
+    },
+    {
+      "path": "tests/GsFoundation.AttributeConstruction/GsFoundation.AttributeConstruction.Tests.csproj",
+      "sha256": "f655f853658cfd9c4a828ff25205b202d0f808be690c1bb28a57a0da7043249e"
+    },
+    {
+      "path": "tests/GsFoundation.AttributeConstruction/Program.cs",
+      "sha256": "e531d047f7f62bbd3ddbac1387af2ba8cb4b0c34757ce1c68484ace285a434b4"
+    },
+    {
+      "path": "docs/gs-foundation/attribute-construction/evidence/source-manifest.json",
+      "sha256": "54e6f6f89411f40ff32eeecfdb5b6d4526c0af41380f40bd1a1a371b778f0957"
+    },
+    {
+      "path": "docs/gs-foundation/attribute-construction/evidence/attribute-construction-contract.json",
+      "sha256": "f317cdec9e0928d0c24ce6f366a4837da41dd1341f994a9be9f742227e07d3de"
+    },
+    {
+      "path": "docs/gs-foundation/attribute-construction/evidence/normal-paths.json",
+      "sha256": "b1ebfcfcdee9e1f4f53e97840f64eb5bd84fc0fd7b8c79c4ddc4847b5b5037ed"
+    },
+    {
+      "path": "tests/GsFoundation.AttributeFreshReset/GsFoundation.AttributeFreshReset.Tests.csproj",
+      "sha256": "b6e820e6aaaff3174e8c85779db2194c13b507e7a3b64fd0c79827a0171d2c41"
+    },
+    {
+      "path": "tests/GsFoundation.AttributeFreshReset/Program.cs",
+      "sha256": "77f93c2d083dca52571cff08cc3292e8a78788fd982572b75e0ba0fa2559303b"
+    },
+    {
+      "path": "docs/gs-foundation/attribute-fresh-reset/evidence/fresh-paths.json",
+      "sha256": "bbefeb0ef756517adf812b1a73e3e4b5d3500e0b769f232aa1382c6a04104786"
+    },
+    {
+      "path": "docs/gs-foundation/attribute-fresh-reset/evidence/source-manifest.json",
+      "sha256": "6078ba253ef7c4d624e891b6d19c1ca094417a3a7f4f86e4698e5b2d62e0a526"
+    },
+    {
+      "path": "docs/gs-foundation/attribute-fresh-reset/evidence/attribute-fresh-reset-contract.json",
+      "sha256": "84464e018e36f2f92c82d6acd27d8711d0c2d7a574eadd8d10674ed6da31be95"
+    }
+  ],
+  "changedSharedFiles": [
+    {
+      "path": "server/GS/CharacterConstruction/Recovered_FreshConstructionParts.cs",
+      "oldSha256": "de6b9af15931c02bb34ee51ae6b71c3a424580689294bd0ff41376c146e41f7a",
+      "newSha256": "24269f9fe7f708308547f7a2cb1f9443e27701400badcf7349aa6eb07e5916bb",
+      "scope": "One additive public address-qualified fresh factory; existing members unchanged"
+    },
+    {
+      "path": "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs",
+      "oldSha256": "d4d7c6b4d34cf9ea3f1fe71f76dad17a9a6c585beefdaf44874f880d250aaa69",
+      "newSha256": "6c0aaf0813bbb61c9401fbfed29acfd0945882332450125809b9560d80278aa0",
+      "scope": "One additive public address-qualified fresh factory; existing members unchanged"
+    }
+  ]
+}

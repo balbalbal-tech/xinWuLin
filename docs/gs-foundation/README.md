@@ -243,6 +243,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The bounded member loader](region-member-loading/README.md) applies original Barrier and MapTrap effects directly to existing regions, retaining earlier writes when later reads fail. Independent post-integration validation passes seventeen scenarios / 936,111 assertions, 1,910 checks, five unchanged regression suites and ordinary default-project builds. All 301 supplied Map100 members agree with the independent original-PAK projection; 36 stop before NPC processing and 265 before virtual file release. The 239 unobserved candidates receive no loading writes. Only the explicitly observed whole-open-failure branch closes through outer return one; positive member completion and world readiness remain unclaimed.
 
+## Stage 47: consecutive NPC +1228/+1240 fresh children
+
+[The two-child construction component](npc-child-1240/README.md) creates the original fresh vector and two owned tree headers, applies scalar writes, then clears the same proved-null headers in source order. Independent post-integration Release validation passes twelve scenarios / 150,482 assertions and eighteen static tests, plus all three unchanged Character/Attribute/FreshReset suites. Twenty-one normal paths close without node allocation or callbacks; 31 bytes remain unknown in the bounded prefix. Two public factory additions are verified against complete before/after source hashes. Complete NPC construction, reused cleanup and pool readiness remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

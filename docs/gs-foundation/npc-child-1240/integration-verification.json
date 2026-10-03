@@ -1,0 +1,32 @@
+{
+  "baseCommit": "4b0b010cad7720df5294489c3321ee567c4ccba1",
+  "timestampUtc": "2026-10-03T15:59:24.202931+00:00",
+  "releaseBuilds": 4,
+  "warnings": 0,
+  "errors": 0,
+  "newScenarios": 12,
+  "newAssertions": 150482,
+  "staticTests": 18,
+  "normalPaths": 21,
+  "orderedWrites": 38,
+  "provedNullRootReads": 2,
+  "unknownBytesInBoundedPrefix": 31,
+  "unchangedCsharpRegressions": {
+    "CharacterConstruction": [
+      12,
+      395186
+    ],
+    "AttributeConstruction": [
+      14,
+      713693
+    ],
+    "AttributeFreshReset": [
+      14,
+      697234
+    ]
+  },
+  "sharedFactoryEdits": "two additive factories verified against original complete file hashes",
+  "frozenFilesAfterRun": "unchanged",
+  "originalGsExecuted": false,
+  "fullNpcReady": false
+}

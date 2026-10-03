@@ -29,6 +29,8 @@ public sealed class Recovered_FreshVectorHeader
     public object? PointerAt00 { get; }
     public object? PointerAt08 { get; }
     public object? PointerAt10 { get; }
+    /// <summary>Actual standalone 0x4f501a closure; creates a new header, not an attribute-owned child.</summary>
+    public static Recovered_FreshVectorHeader Recovered_ConstructAt4f501a() => new(0x4f501a);
     internal Recovered_FreshVectorHeader(int provenSourceEntry)
     {
         SourceConstructorEntry = provenSourceEntry;

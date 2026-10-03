@@ -1,0 +1,149 @@
+NPC +1228/+1240 final verification
+
+=== debug-build.txt ===
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:12.59
+
+=== debug-tests.txt ===
+PASS all 35 child writes equal independently decoded source
+PASS source phases: both constructors, scalar helper, reverse header clears
+PASS two independent preserved header/sentinel identities
+PASS 31 source-unwritten bytes in bounded a2 prefix
+PASS bounded memsets cover exactly 12,12,12,6 bytes
+PASS typed fields and out-of-range raw reads rejected
+PASS owned write/step/unknown/scalar outputs cannot mutate held state
+PASS independent vector factory invokes no fabricated attribute ownership
+PASS source-order group owns fresh siblings
+PASS existing tree factories remain unchanged and independent
+PASS no public reset/destructor/nonempty or broader actor readiness
+PASS repeat construction preserves every scalar unknown and distinct sentinels
+PASS 12 scenarios / 150482 assertions
+
+=== release-build.txt ===
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:12.49
+
+=== release-tests.txt ===
+PASS all 35 child writes equal independently decoded source
+PASS source phases: both constructors, scalar helper, reverse header clears
+PASS two independent preserved header/sentinel identities
+PASS 31 source-unwritten bytes in bounded a2 prefix
+PASS bounded memsets cover exactly 12,12,12,6 bytes
+PASS typed fields and out-of-range raw reads rejected
+PASS owned write/step/unknown/scalar outputs cannot mutate held state
+PASS independent vector factory invokes no fabricated attribute ownership
+PASS source-order group owns fresh siblings
+PASS existing tree factories remain unchanged and independent
+PASS no public reset/destructor/nonempty or broader actor readiness
+PASS repeat construction preserves every scalar unknown and distinct sentinels
+PASS 12 scenarios / 150482 assertions
+
+=== static-tests.txt ===
+test_01_deterministic_contract (__main__.Tests.test_01_deterministic_contract) ... ok
+test_02_wrong_elf (__main__.Tests.test_02_wrong_elf) ... ok
+test_03_catalog_pin (__main__.Tests.test_03_catalog_pin) ... ok
+test_04_byte_mutation (__main__.Tests.test_04_byte_mutation) ... ok
+test_05_operand_annotation_not_trusted (__main__.Tests.test_05_operand_annotation_not_trusted) ... ok
+test_06_missing_callee_rejected (__main__.Tests.test_06_missing_callee_rejected) ... ok
+test_07_root_knownness_is_required (__main__.Tests.test_07_root_knownness_is_required) ... ok
+test_08_both_root_reads_from_prior_constructor (__main__.Tests.test_08_both_root_reads_from_prior_constructor) ... ok
+test_09_every_unknown_observation_preserved (__main__.Tests.test_09_every_unknown_observation_preserved) ... ok
+test_10_local_write_bounds (__main__.Tests.test_10_local_write_bounds) ... ok
+test_11_unknown_count_is_bounded_not_sizeof (__main__.Tests.test_11_unknown_count_is_bounded_not_sizeof) ... ok
+test_12_no_exact_method_symbols_invented (__main__.Tests.test_12_no_exact_method_symbols_invented) ... ok
+test_13_no_allocator_or_unwind_normal_calls (__main__.Tests.test_13_no_allocator_or_unwind_normal_calls) ... ok
+test_14_exact_scalar_store_then_clear_order (__main__.Tests.test_14_exact_scalar_store_then_clear_order) ... ok
+test_15_shared_factories_additive_only (__main__.Tests.test_15_shared_factories_additive_only) ... ok
+test_16_dependency_manifest_verified (__main__.Tests.test_16_dependency_manifest_verified) ... ok
+test_17_unmodified_regression_test_hashes (__main__.Tests.test_17_unmodified_regression_test_hashes) ... ok
+test_18_no_completion_facade (__main__.Tests.test_18_no_completion_facade) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.057s
+
+OK
+
+=== CharacterConstruction-build.txt ===
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.20
+
+=== CharacterConstruction-tests.txt ===
+PASS Static normal closure
+PASS First source tree constructor
+PASS Second source tree constructor
+PASS Distinct owned sentinels and unknown bytes
+PASS Core child pair order and independence
+PASS KNode base before KIndexNode virtual type
+PASS Core does not initialize index or identity
+PASS Character composed normal construction
+PASS Explicit identity observations are only preserved
+PASS Location extent, overlap and owned snapshots
+PASS No constructor path materializes pool or NPC
+PASS Seeded normal-state oracle
+PASS 12/12; 395186 assertions
+
+=== AttributeConstruction-build.txt ===
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.32
+
+=== AttributeConstruction-tests.txt ===
+PASS Closed normal ELF contract
+PASS 26 child construction order
+PASS 17 independent tree headers
+PASS Four exact null vector headers
+PASS Distinct circular header identities
+PASS Separate event and attribute owners
+PASS Same frozen dual-sentinel implementation
+PASS Root fill bounds and unknown scalar gaps
+PASS All 484 unwritten bytes in bounded prefix
+PASS Owned snapshots and read-only member maps
+PASS Scalar and typed-child access guards
+PASS Concrete child mutation stays local
+PASS No cleanup or pool completion facade
+PASS Repeated fresh-state oracle
+PASS 14/14; 713693 assertions
+
+=== AttributeFreshReset-build.txt ===
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.80
+
+=== AttributeFreshReset-tests.txt ===
+PASS Closed fresh-path ELF evidence
+PASS Exact constructor then reset source order
+PASS All scalar bytes against independent ELF write oracle
+PASS Fill endpoints and override order
+PASS 223 unknown bytes within bounded represented prefix
+PASS Original 26 child instances retained
+PASS Tree header clears preserve same sentinels and padding
+PASS Vector capacity and three sentinel lists preserved
+PASS Two separate known-null owners and event early return
+PASS Owned output arrays and guarded scalar reads
+PASS No arbitrary-state reset or freshness-token API
+PASS Existing constructor boundary remains truthful
+PASS Post-publication list mutation cannot enable cleanup
+PASS Repeated isolated complete state oracle
+PASS 14/14; 697234 assertions
+
+One production compile item: Recovered_NpcChild1240.cs
+29 published dependency/evidence/test files hash-verified; the two shared factories have separately pinned old/new hashes.
+Original test source and assertions unchanged. Original GS/native/Lua not executed.

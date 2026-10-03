@@ -37,6 +37,8 @@ public sealed class Recovered_FreshTreeHeader
     }
     public static Recovered_FreshTreeHeader Recovered_ConstructAtD8cd74() => new();
     public static Recovered_FreshTreeHeader Recovered_ConstructAt4f3ebe() => new();
+    /// <summary>Independently matched fresh write sequence for 0x5e8802; no clear/reset API.</summary>
+    public static Recovered_FreshTreeHeader Recovered_ConstructAt5e8802() => new();
 
     /// <summary>These bytes are not written anywhere in either normal ctor closure.
     /// Nullable observations avoid pretending managed zero-filled allocation proves native zeros.</summary>

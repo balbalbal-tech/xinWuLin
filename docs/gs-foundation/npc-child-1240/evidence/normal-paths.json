@@ -1,0 +1,1706 @@
+{
+  "functions": [
+    {
+      "entry": 4974594,
+      "path": [
+        [
+          4974594,
+          "55",
+          "push   rbp"
+        ],
+        [
+          4974595,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          4974598,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          4974602,
+          "c9",
+          "leave"
+        ],
+        [
+          4974603,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "entry": 5197850,
+      "path": [
+        [
+          5197850,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5197851,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5197854,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          5197858,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5197862,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5197866,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5197869,
+          "e88a2d0000",
+          "call   4f7dbc <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x4a16>"
+        ],
+        [
+          5197874,
+          "c9",
+          "leave"
+        ],
+        [
+          5197875,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": [
+        [
+          5197869,
+          5209532
+        ]
+      ]
+    },
+    {
+      "entry": 5209532,
+      "path": [
+        [
+          5209532,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5209533,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5209536,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          5209540,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5209544,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5209548,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5209551,
+          "e8de390000",
+          "call   4fb7b2 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0x840c>"
+        ],
+        [
+          5209556,
+          "c9",
+          "leave"
+        ],
+        [
+          5209557,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": [
+        [
+          5209551,
+          5224370
+        ]
+      ]
+    },
+    {
+      "entry": 5224370,
+      "path": [
+        [
+          5224370,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5224371,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5224374,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          5224378,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5224382,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5224386,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5224389,
+          "e820260000",
+          "call   4fddea <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xaa44>"
+        ],
+        [
+          5224394,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5224398,
+          "48c70000000000",
+          "mov    QWORD PTR [rax],0x0"
+        ],
+        [
+          5224405,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5224409,
+          "48c7400800000000",
+          "mov    QWORD PTR [rax+0x8],0x0"
+        ],
+        [
+          5224417,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5224421,
+          "48c7401000000000",
+          "mov    QWORD PTR [rax+0x10],0x0"
+        ],
+        [
+          5224429,
+          "c9",
+          "leave"
+        ],
+        [
+          5224430,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": [
+        [
+          5224389,
+          5234154
+        ]
+      ]
+    },
+    {
+      "entry": 5234154,
+      "path": [
+        [
+          5234154,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5234155,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5234158,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          5234162,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5234166,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5234170,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5234173,
+          "e8000afcff",
+          "call   4be802 <_ZNSt6vectorIiSaIiEED1Ev@@Base+0x3396>"
+        ],
+        [
+          5234178,
+          "c9",
+          "leave"
+        ],
+        [
+          5234179,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": [
+        [
+          5234173,
+          4974594
+        ]
+      ]
+    },
+    {
+      "entry": 6162692,
+      "path": [
+        [
+          6162692,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6162693,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6162696,
+          "4154",
+          "push   r12"
+        ],
+        [
+          6162698,
+          "53",
+          "push   rbx"
+        ],
+        [
+          6162699,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          6162703,
+          "48897de8",
+          "mov    QWORD PTR [rbp-0x18],rdi"
+        ],
+        [
+          6162707,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6162711,
+          "4883c018",
+          "add    rax,0x18"
+        ],
+        [
+          6162715,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6162718,
+          "e8df7e0000",
+          "call   5e8802 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb6f34>"
+        ],
+        [
+          6162723,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6162727,
+          "4883c048",
+          "add    rax,0x48"
+        ],
+        [
+          6162731,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6162734,
+          "e8cf7e0000",
+          "call   5e8802 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb6f34>"
+        ],
+        [
+          6162739,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6162743,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6162746,
+          "e8e3160000",
+          "call   5e2022 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb0754>"
+        ],
+        [
+          6162751,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6162755,
+          "4883c048",
+          "add    rax,0x48"
+        ],
+        [
+          6162759,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6162762,
+          "e84b7f0000",
+          "call   5e889a <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb6fcc>"
+        ],
+        [
+          6162767,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6162771,
+          "4883c018",
+          "add    rax,0x18"
+        ],
+        [
+          6162775,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6162778,
+          "e83b7f0000",
+          "call   5e889a <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb6fcc>"
+        ],
+        [
+          6162783,
+          "eb40",
+          "jmp    5e09a1 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xaf0d3>"
+        ],
+        [
+          6162849,
+          "4883c410",
+          "add    rsp,0x10"
+        ],
+        [
+          6162853,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          6162854,
+          "415c",
+          "pop    r12"
+        ],
+        [
+          6162856,
+          "c9",
+          "leave"
+        ],
+        [
+          6162857,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": [
+        [
+          6162718,
+          6195202
+        ],
+        [
+          6162734,
+          6195202
+        ],
+        [
+          6162746,
+          6168610
+        ],
+        [
+          6162762,
+          6195354
+        ],
+        [
+          6162778,
+          6195354
+        ]
+      ]
+    },
+    {
+      "entry": 6168610,
+      "path": [
+        [
+          6168610,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6168611,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6168614,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          6168618,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          6168622,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6168626,
+          "c7400800000000",
+          "mov    DWORD PTR [rax+0x8],0x0"
+        ],
+        [
+          6168633,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6168637,
+          "c7400c00000000",
+          "mov    DWORD PTR [rax+0xc],0x0"
+        ],
+        [
+          6168644,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6168648,
+          "c6401000",
+          "mov    BYTE PTR [rax+0x10],0x0"
+        ],
+        [
+          6168652,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6168656,
+          "c70000000000",
+          "mov    DWORD PTR [rax],0x0"
+        ],
+        [
+          6168662,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6168666,
+          "c7400400000000",
+          "mov    DWORD PTR [rax+0x4],0x0"
+        ],
+        [
+          6168673,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6168677,
+          "4883c078",
+          "add    rax,0x78"
+        ],
+        [
+          6168681,
+          "ba0c000000",
+          "mov    edx,0xc"
+        ],
+        [
+          6168686,
+          "be00000000",
+          "mov    esi,0x0"
+        ],
+        [
+          6168691,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6168694,
+          "e8ed91e6ff",
+          "call   44b268 <memset@plt>"
+        ],
+        [
+          6168699,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6168703,
+          "480584000000",
+          "add    rax,0x84"
+        ],
+        [
+          6168709,
+          "ba0c000000",
+          "mov    edx,0xc"
+        ],
+        [
+          6168714,
+          "be00000000",
+          "mov    esi,0x0"
+        ],
+        [
+          6168719,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6168722,
+          "e8d191e6ff",
+          "call   44b268 <memset@plt>"
+        ],
+        [
+          6168727,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6168731,
+          "480590000000",
+          "add    rax,0x90"
+        ],
+        [
+          6168737,
+          "ba0c000000",
+          "mov    edx,0xc"
+        ],
+        [
+          6168742,
+          "be00000000",
+          "mov    esi,0x0"
+        ],
+        [
+          6168747,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6168750,
+          "e8b591e6ff",
+          "call   44b268 <memset@plt>"
+        ],
+        [
+          6168755,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6168759,
+          "48059c000000",
+          "add    rax,0x9c"
+        ],
+        [
+          6168765,
+          "ba06000000",
+          "mov    edx,0x6"
+        ],
+        [
+          6168770,
+          "be00000000",
+          "mov    esi,0x0"
+        ],
+        [
+          6168775,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6168778,
+          "e89991e6ff",
+          "call   44b268 <memset@plt>"
+        ],
+        [
+          6168783,
+          "c9",
+          "leave"
+        ],
+        [
+          6168784,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": [
+        [
+          6168694,
+          4502120
+        ],
+        [
+          6168722,
+          4502120
+        ],
+        [
+          6168750,
+          4502120
+        ],
+        [
+          6168778,
+          4502120
+        ]
+      ]
+    },
+    {
+      "entry": 6195202,
+      "path": [
+        [
+          6195202,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6195203,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6195206,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          6195210,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          6195214,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6195218,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6195221,
+          "e85e030000",
+          "call   5e8b78 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb72aa>"
+        ],
+        [
+          6195226,
+          "c9",
+          "leave"
+        ],
+        [
+          6195227,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": [
+        [
+          6195221,
+          6196088
+        ]
+      ]
+    },
+    {
+      "entry": 6195354,
+      "path": [
+        [
+          6195354,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6195355,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6195358,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          6195362,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          6195366,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6195370,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6195373,
+          "e876030000",
+          "call   5e8c28 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb735a>"
+        ],
+        [
+          6195378,
+          "c9",
+          "leave"
+        ],
+        [
+          6195379,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": [
+        [
+          6195373,
+          6196264
+        ]
+      ]
+    },
+    {
+      "entry": 6196088,
+      "path": [
+        [
+          6196088,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6196089,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6196092,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          6196096,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          6196100,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6196104,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6196107,
+          "e8a2050000",
+          "call   5e9132 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb7864>"
+        ],
+        [
+          6196112,
+          "c9",
+          "leave"
+        ],
+        [
+          6196113,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": [
+        [
+          6196107,
+          6197554
+        ]
+      ]
+    },
+    {
+      "entry": 6196140,
+      "path": [
+        [
+          6196140,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6196141,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6196144,
+          "4883ec20",
+          "sub    rsp,0x20"
+        ],
+        [
+          6196148,
+          "48897de8",
+          "mov    QWORD PTR [rbp-0x18],rdi"
+        ],
+        [
+          6196152,
+          "488975e0",
+          "mov    QWORD PTR [rbp-0x20],rsi"
+        ],
+        [
+          6196156,
+          "eb49",
+          "jmp    5e8c07 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb7339>"
+        ],
+        [
+          6196231,
+          "48837de000",
+          "cmp    QWORD PTR [rbp-0x20],0x0"
+        ],
+        [
+          6196236,
+          "0f95c0",
+          "setne  al"
+        ],
+        [
+          6196239,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          6196241,
+          "75ab",
+          "jne    5e8bbe <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb72f0>"
+        ],
+        [
+          6196243,
+          "c9",
+          "leave"
+        ],
+        [
+          6196244,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "entry": 6196246,
+      "path": [
+        [
+          6196246,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6196247,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6196250,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          6196254,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6196258,
+          "488b4010",
+          "mov    rax,QWORD PTR [rax+0x10]"
+        ],
+        [
+          6196262,
+          "c9",
+          "leave"
+        ],
+        [
+          6196263,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "entry": 6196264,
+      "path": [
+        [
+          6196264,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6196265,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6196268,
+          "53",
+          "push   rbx"
+        ],
+        [
+          6196269,
+          "4883ec18",
+          "sub    rsp,0x18"
+        ],
+        [
+          6196273,
+          "48897de8",
+          "mov    QWORD PTR [rbp-0x18],rdi"
+        ],
+        [
+          6196277,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6196281,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6196284,
+          "e8d5ffffff",
+          "call   5e8c16 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb7348>"
+        ],
+        [
+          6196289,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          6196292,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6196296,
+          "4889d6",
+          "mov    rsi,rdx"
+        ],
+        [
+          6196299,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6196302,
+          "e859ffffff",
+          "call   5e8bac <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb72de>"
+        ],
+        [
+          6196307,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6196311,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6196314,
+          "e825060000",
+          "call   5e9284 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb79b6>"
+        ],
+        [
+          6196319,
+          "4889c3",
+          "mov    rbx,rax"
+        ],
+        [
+          6196322,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6196326,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6196329,
+          "e804060000",
+          "call   5e9272 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb79a4>"
+        ],
+        [
+          6196334,
+          "488903",
+          "mov    QWORD PTR [rbx],rax"
+        ],
+        [
+          6196337,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6196341,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6196344,
+          "e819060000",
+          "call   5e9296 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb79c8>"
+        ],
+        [
+          6196349,
+          "48c70000000000",
+          "mov    QWORD PTR [rax],0x0"
+        ],
+        [
+          6196356,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6196360,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6196363,
+          "e818060000",
+          "call   5e92a8 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb79da>"
+        ],
+        [
+          6196368,
+          "4889c3",
+          "mov    rbx,rax"
+        ],
+        [
+          6196371,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6196375,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6196378,
+          "e8d3050000",
+          "call   5e9272 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb79a4>"
+        ],
+        [
+          6196383,
+          "488903",
+          "mov    QWORD PTR [rbx],rax"
+        ],
+        [
+          6196386,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6196390,
+          "48c7402800000000",
+          "mov    QWORD PTR [rax+0x28],0x0"
+        ],
+        [
+          6196398,
+          "4883c418",
+          "add    rsp,0x18"
+        ],
+        [
+          6196402,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          6196403,
+          "c9",
+          "leave"
+        ],
+        [
+          6196404,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": [
+        [
+          6196284,
+          6196246
+        ],
+        [
+          6196302,
+          6196140
+        ],
+        [
+          6196314,
+          6197892
+        ],
+        [
+          6196329,
+          6197874
+        ],
+        [
+          6196344,
+          6197910
+        ],
+        [
+          6196363,
+          6197928
+        ],
+        [
+          6196378,
+          6197874
+        ]
+      ]
+    },
+    {
+      "entry": 6197554,
+      "path": [
+        [
+          6197554,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6197555,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6197558,
+          "4154",
+          "push   r12"
+        ],
+        [
+          6197560,
+          "53",
+          "push   rbx"
+        ],
+        [
+          6197561,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          6197565,
+          "48897de8",
+          "mov    QWORD PTR [rbp-0x18],rdi"
+        ],
+        [
+          6197569,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6197573,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6197576,
+          "e8f7080000",
+          "call   5e9a44 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb8176>"
+        ],
+        [
+          6197581,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6197585,
+          "c7400800000000",
+          "mov    DWORD PTR [rax+0x8],0x0"
+        ],
+        [
+          6197592,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6197596,
+          "48c7401000000000",
+          "mov    QWORD PTR [rax+0x10],0x0"
+        ],
+        [
+          6197604,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6197608,
+          "48c7401800000000",
+          "mov    QWORD PTR [rax+0x18],0x0"
+        ],
+        [
+          6197616,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6197620,
+          "48c7402000000000",
+          "mov    QWORD PTR [rax+0x20],0x0"
+        ],
+        [
+          6197628,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6197632,
+          "48c7402800000000",
+          "mov    QWORD PTR [rax+0x28],0x0"
+        ],
+        [
+          6197640,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          6197644,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6197647,
+          "e8ca080000",
+          "call   5e9a5e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb8190>"
+        ],
+        [
+          6197652,
+          "eb1f",
+          "jmp    5e91b5 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb78e7>"
+        ],
+        [
+          6197685,
+          "4883c410",
+          "add    rsp,0x10"
+        ],
+        [
+          6197689,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          6197690,
+          "415c",
+          "pop    r12"
+        ],
+        [
+          6197692,
+          "c9",
+          "leave"
+        ],
+        [
+          6197693,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": [
+        [
+          6197576,
+          6199876
+        ],
+        [
+          6197647,
+          6199902
+        ]
+      ]
+    },
+    {
+      "entry": 6197874,
+      "path": [
+        [
+          6197874,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6197875,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6197878,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          6197882,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6197886,
+          "4883c008",
+          "add    rax,0x8"
+        ],
+        [
+          6197890,
+          "c9",
+          "leave"
+        ],
+        [
+          6197891,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "entry": 6197892,
+      "path": [
+        [
+          6197892,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6197893,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6197896,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          6197900,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6197904,
+          "4883c018",
+          "add    rax,0x18"
+        ],
+        [
+          6197908,
+          "c9",
+          "leave"
+        ],
+        [
+          6197909,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "entry": 6197910,
+      "path": [
+        [
+          6197910,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6197911,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6197914,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          6197918,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6197922,
+          "4883c010",
+          "add    rax,0x10"
+        ],
+        [
+          6197926,
+          "c9",
+          "leave"
+        ],
+        [
+          6197927,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "entry": 6197928,
+      "path": [
+        [
+          6197928,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6197929,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6197932,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          6197936,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6197940,
+          "4883c020",
+          "add    rax,0x20"
+        ],
+        [
+          6197944,
+          "c9",
+          "leave"
+        ],
+        [
+          6197945,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "entry": 6199876,
+      "path": [
+        [
+          6199876,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6199877,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6199880,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          6199884,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          6199888,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6199892,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          6199895,
+          "e826020000",
+          "call   5e9c82 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb83b4>"
+        ],
+        [
+          6199900,
+          "c9",
+          "leave"
+        ],
+        [
+          6199901,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": [
+        [
+          6199895,
+          6200450
+        ]
+      ]
+    },
+    {
+      "entry": 6199902,
+      "path": [
+        [
+          6199902,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6199903,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6199906,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          6199910,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6199914,
+          "c7400800000000",
+          "mov    DWORD PTR [rax+0x8],0x0"
+        ],
+        [
+          6199921,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6199925,
+          "48c7401000000000",
+          "mov    QWORD PTR [rax+0x10],0x0"
+        ],
+        [
+          6199933,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6199937,
+          "488d5008",
+          "lea    rdx,[rax+0x8]"
+        ],
+        [
+          6199941,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6199945,
+          "48895018",
+          "mov    QWORD PTR [rax+0x18],rdx"
+        ],
+        [
+          6199949,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6199953,
+          "488d5008",
+          "lea    rdx,[rax+0x8]"
+        ],
+        [
+          6199957,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6199961,
+          "48895020",
+          "mov    QWORD PTR [rax+0x20],rdx"
+        ],
+        [
+          6199965,
+          "c9",
+          "leave"
+        ],
+        [
+          6199966,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "entry": 6200450,
+      "path": [
+        [
+          6200450,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6200451,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6200454,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          6200458,
+          "c9",
+          "leave"
+        ],
+        [
+          6200459,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": []
+    }
+  ],
+  "roots": [
+    5197850,
+    6162692
+  ],
+  "conditionalSites": [
+    6196241
+  ],
+  "externalImports": [
+    4502120
+  ]
+}
