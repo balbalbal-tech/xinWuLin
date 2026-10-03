@@ -8,16 +8,16 @@ namespace Jianxia2.Client.World;
 public static class SourceMaterials
 {
     private static readonly Dictionary<string,Shader> Shaders=new();
-    public static ShaderMaterial Create(Texture2D texture,string blend="alpha",bool zwrite=false,float alphaCut=0,Color? tint=null,bool vertexColor=true,Vector4? uvTransform=null,Color? rendererTint=null)
+    public static ShaderMaterial Create(Texture2D texture,string blend="alpha",bool zwrite=false,float alphaCut=0,Color? tint=null,bool vertexColor=true,Vector4? uvTransform=null,Color? rendererTint=null,bool textureRepeat=false)
     {
         string mode=blend switch {"alpha" or "opaque"=>"blend_mix","additive" or "additive-one"=>"blend_add","premultiplied"=>"blend_premul_alpha",_=>throw new InvalidDataException("Unsupported source blend: "+blend)};
-        string key=mode+":"+zwrite;
+        string key=mode+":"+zwrite+":"+textureRepeat;
         if(!Shaders.TryGetValue(key,out var shader))
         {
             shader=new Shader{Code=$$"""
                 shader_type spatial;
                 render_mode unshaded, cull_disabled, {{mode}}, {{(zwrite?"depth_draw_always":"depth_draw_never")}}, fog_disabled;
-                uniform sampler2D source_texture : source_color, filter_linear, repeat_disable;
+                uniform sampler2D source_texture : source_color, filter_linear, {{(textureRepeat?"repeat_enable":"repeat_disable")}};
                 uniform vec4 material_tint : source_color = vec4(1.0);
                 uniform float alpha_cut = 0.0;
                 uniform bool use_vertex_color = true;

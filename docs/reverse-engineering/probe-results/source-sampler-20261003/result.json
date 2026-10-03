@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "checks": 36,
+  "renderer": "gl_compatibility",
+  "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "api": "4.5 (Core Profile) Mesa 25.0.7-2\u002Bdeb13u1",
+  "pixelCases": 12,
+  "models": [
+    {
+      "name": "npc_10045",
+      "surfaces": 1,
+      "textureRepeat": true
+    },
+    {
+      "name": "npc_10069",
+      "surfaces": 1,
+      "textureRepeat": true
+    },
+    {
+      "name": "npc_10084",
+      "surfaces": 1,
+      "textureRepeat": true
+    }
+  ],
+  "scope": "actual wrap sampler pixels and original glTF importer flags; full NPC actor screenshot acceptance is separate"
+}

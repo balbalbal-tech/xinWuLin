@@ -172,7 +172,7 @@ public partial class ActorView : Node3D
                 for (int surface = 0; surface < geometry.GetSurfaceCount(); surface++)
                     if (mesh.GetActiveMaterial(surface) is StandardMaterial3D source && source.AlbedoTexture is { } texture)
                     {
-                        var material = SourceMaterials.Create(texture, "alpha", true, source.AlphaScissorThreshold, source.AlbedoColor, false);
+                        var material = SourceMaterials.Create(texture, "alpha", true, source.AlphaScissorThreshold, source.AlbedoColor, false, textureRepeat:source.TextureRepeat);
                         materials.Add(material); mesh.SetSurfaceOverrideMaterial(surface, material);
                     }
             SourceRenderOrder.Track(mesh, 8, 0, 3000, -GlobalPosition.Z, this);
