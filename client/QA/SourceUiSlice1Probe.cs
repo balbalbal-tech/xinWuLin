@@ -11,7 +11,9 @@ public partial class SourceUiSlice1Probe : Node
     {
         try
         {
+            GetTree().Root.Size=new Vector2I(1440,900);GetTree().Root.ContentScaleSize=new Vector2I(1440,900);GetTree().Root.ContentScaleMode=Window.ContentScaleModeEnum.CanvasItems;await Frames();
             var canvas=new CanvasLayer();AddChild(canvas);_ui=new GameUi();canvas.AddChild(_ui);_ui.Request+=(op,body)=>_requests.Add((op,body));_ui.Authenticate+=(user,password,register)=>_auth.Add((user,password,register));await Frames();
+            Check(_ui.Size==new Vector2(1440,900),"explicit reference viewport size");
             Check(Find<SourcePrefabView>("UnityLoginForm")?.SourceNodeCount==112,"original 112-node UGUI login");
             Find<LineEdit>("Username")!.Text="source_probe";Find<LineEdit>("Password")!.Text="SourceProbeOnly123!";await Click(Button("LoginButton"));Check(_auth.Count==1&&!_auth[0].Register,"source login pointer submits exact form");
             await Click(Button("RegisterButton"));Check(Find<LineEdit>("RegistrationUsername")!.IsVisibleInTree(),"original register panel opens");await Click(Button("RegisterConfirmButton"));Check(_auth.Count==2&&_auth[1].Register,"original register confirm pointer");await Click(Button("RegistrationBackButton"));Check(Find<LineEdit>("Username")!.IsVisibleInTree(),"original registration back returns to login");

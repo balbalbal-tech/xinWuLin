@@ -103,6 +103,12 @@ public partial class SourcePrefabView : Control
         if(_legacy&&visual is Label legacyLabel)
         {
             legacyLabel.ClipText=I(e,"overflow") is not (2 or 3);
+            if(I(e,"overflow")==2)
+            {
+                int pivot=I(J(e,"serialized"),"mPivot",4);var fraction=new Vector2(pivot%3*.5f,pivot/3*.5f);var anchor=legacyLabel.Position+legacyLabel.Size*fraction;bool resizing=false;
+                void ResizeText(){if(resizing||!GodotObject.IsInstanceValid(legacyLabel)||legacyLabel.IsQueuedForDeletion())return;resizing=true;var font=legacyLabel.GetThemeFont("font");var size=font.GetMultilineStringSize(legacyLabel.Text,HorizontalAlignment.Left,-1,legacyLabel.GetThemeFontSize("font_size"));size=new Vector2(Math.Max(1,size.X),Math.Max(1,size.Y));if(legacyLabel.Size!=size)legacyLabel.Size=size;legacyLabel.Position=anchor-size*fraction;resizing=false;}
+                legacyLabel.MinimumSizeChanged+=ResizeText;ResizeText();
+            }
             if(I(e,"overflow")==3){legacyLabel.SetMeta("unity_resize_height",true);legacyLabel.SetMeta("unity_minimum_source_height",legacyLabel.Size.Y);legacyLabel.VerticalAlignment=VerticalAlignment.Top;}
             if(I(e,"outline")>0){legacyLabel.AddThemeConstantOverride("outline_size",2);legacyLabel.AddThemeColorOverride("font_outline_color",ColorOf(J(e,"outlineColor")));}
             if(I(e,"overflow")==0)

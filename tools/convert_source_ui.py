@@ -43,6 +43,7 @@ def verify_atlas_texture(atlas,texture):
 
 FORM_SOURCES={n:'Assets/Resources/UI/Forms/'+n+'.prefab'for n in ['MainWindow','LoginForm','LoadingForm']}
 FORM_SOURCES.update({'Legacy'+n:'Assets/Resources/'+n+'.prefab'for n in ['RoleBagForm','ItemTips','PromptBubblingBox']})
+FORM_SOURCES.update({'Legacy'+n:'Assets/Resources/'+n+'.prefab'for n in ['RoleSelectorForm','RoleCreatorForm','InputForm','MessageBox']})
 
 def main():
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',type=Path,required=True);parser.add_argument('--target',type=Path,default=Path(__file__).resolve().parents[1]);parser.add_argument('--check',action='store_true');a=parser.parse_args();source=a.source.resolve();target=a.target.resolve();out=target/'client/assets/ui/source';out.mkdir(parents=True,exist_ok=True)

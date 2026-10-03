@@ -42,10 +42,11 @@ public partial class GameUi
         }
     }
     private string EquipmentSummary()=>_self is null?"":$"防御 {_self.Defense} · 行囊 {_self.Inventory.Count}/{_self.InventoryCapacity}";
-    private static string ItemSignature(InventoryItem item)=>$"{item.UpgradeLevel}:{item.AttackBonus}:{item.DefenseBonus}:{item.MaxHpBonus}";
+    private static string ItemSignature(InventoryItem item)=>$"{item.UpgradeLevel}:{item.AttackBonus}:{item.DefenseBonus}:{item.MaxHpBonus}:{item.NativeItemId}:{item.IconId}:{item.IconAtlas}:{item.IconSprite}:{item.Description}";
     private static string ItemStats(InventoryItem item)
     {
         var lines=new List<string>();
+        if(item.NativeItemId>0){lines.Add($"原物品 ID {item.NativeItemId}");if(item.Description.Length>0)lines.Add(item.Description);}
         if(item.UpgradeLevel>0)lines.Add($"强化 +{item.UpgradeLevel}");
         if(item.AttackBonus>0)lines.Add($"攻击 +{item.AttackBonus}");if(item.DefenseBonus>0)lines.Add($"防御 +{item.DefenseBonus}");if(item.MaxHpBonus>0)lines.Add($"气血上限 +{item.MaxHpBonus}");
         if(item.HealHp>0)lines.Add($"恢复气血 {item.HealHp}");if(IsEquipment(item))lines.Add($"需要等级 {item.RequiredLevel}");

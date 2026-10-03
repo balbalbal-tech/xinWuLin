@@ -23,7 +23,7 @@ public partial class GameUi
     private void OpenSourceInventory()
     {
         var panel=OpenRetainedPanel("LegacyRoleBagForm","source-inventory");if(_self==null)return;
-        panel.SetText("$dollarTxt",_self.Gold.ToString());foreach(string name in new[]{"$glodTxt","$silverTxt","$copperTxt","$bindGoldTxt"})panel.SetText(name,"—");panel.SetText("$NeedExpLabel",_self.NextLevelExperience.ToString());panel.SetText("$PresentExpLabel",_self.Experience.ToString());
+        panel.SetText("$dollarTxt",UnityRuntimeEnabled?"—":_self.Gold.ToString());foreach(string name in new[]{"$glodTxt","$silverTxt","$copperTxt","$bindGoldTxt"})panel.SetText(name,"—");panel.SetText("$NeedExpLabel",UnityRuntimeEnabled?"待恢复":_self.NextLevelExperience.ToString());panel.SetText("$PresentExpLabel",UnityRuntimeEnabled?_self.NativeExperience.ToString():_self.Experience.ToString());
         foreach(string name in new[]{"$MaIntensify","$ma","$hideFashion?","$ManuallevelupBtn"})panel.SetVisible(name,false);
         foreach(var grid in panel.Objects("$bagGrid?"))
         {

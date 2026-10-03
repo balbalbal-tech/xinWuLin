@@ -38,6 +38,7 @@ public partial class GameUi
     {
         switch(packet.Opcode)
         {
+            case Op.AuthResult:UnityRuntimeEnabled=packet.Json<AuthResult>().RuntimeMode=="unity-source";return false;
             case Op.MapListResult:
                 var maps=packet.Json<MapListResult>();_maps=maps.Maps.Where(m=>m.Available).ToList();_mapRequested=false;
                 foreach(var m in _maps)_mapNames[m.MapId]=m.Name;
@@ -96,7 +97,7 @@ public partial class GameUi
         var signature=ViewSignature();
         if(signature!=_viewSignature){RenderSection();_viewSignature=signature;}
     }
-    private string ViewSignature()=>_self is null?"":$"{_self.MapId}:{_self.Gold}:{_self.Level}:{_self.Attack}:{(_section is "inventory" or "source-inventory"?_self.Hp:0)}:{_socialRevision}:"+string.Join('|',_self.Inventory.Select(i=>$"{i.InstanceId}:{i.Quantity}:{i.Equipped}:"+ItemSignature(i)))+QuestSignature()+SkillSignature();
+    private string ViewSignature()=>_self is null?"":$"{_self.MapId}:{_self.Gold}:{_self.Level}:{_self.Attack}:{_self.NativeExperience}:{_self.ProgressionStatus}:{(_section is "inventory" or "source-inventory"?_self.Hp:0)}:{_socialRevision}:"+string.Join('|',_self.Inventory.Select(i=>$"{i.InstanceId}:{i.Quantity}:{i.Equipped}:"+ItemSignature(i)))+QuestSignature()+SkillSignature();
     public void CloseModal()
     {
         if(_modal is null)return;_sourcePanel=null;_sourceItemTip=null;_sourcePanelSignature="";_modal.Visible=false;_view=null;_modalStatus=null;_wallet=null;_lifecycleConfirm=null;_lifecycleName=null;_lifecycleExpectedName="";_section="";_viewSignature="";_tabs.Clear();Ui.Clear(_modal);
@@ -131,7 +132,7 @@ public partial class GameUi
     }
     private static bool IsEquipment(InventoryItem i)=>i.Kind is "weapon" or "armor" or "accessory";
     private static string KindName(string kind)=>kind switch{"weapon"=>"兵器","armor"=>"衣甲","accessory"=>"饰品","material"=>"锻造材料","consumable" or "potion"=>"药品",_=>"物品"};
-    private static string ItemIcon(InventoryItem item)=>item.Kind switch{"weapon"=>"icon_gongJiGuaiWu","armor"=>"icon_zhuangBeiSuoDingAnNiu","accessory"=>"icon_jianDingTuBiao","material"=>"icon_xiuLi",_=>"icon_sit"};
+    private static string ItemIcon(InventoryItem item)=>item.NativeItemId>0?item.IconAtlas+":"+item.IconSprite:item.Kind switch{"weapon"=>"icon_gongJiGuaiWu","armor"=>"icon_zhuangBeiSuoDingAnNiu","accessory"=>"icon_jianDingTuBiao","material"=>"icon_xiuLi",_=>"icon_sit"};
     private void RenderMaps()
     {
         if(_view is null||_self is null)return;Heading("山河驿路","回到营地安全区后可使用驿路；只开放原始资源完整迁移的地图");

@@ -59,8 +59,9 @@ public partial class GameUi
     {var root=_sourceHud?.Object("$BootomBtn");if(root!=null&&SourcePrefabView.ChildNamed(root,"btn")is {} row)row.Visible=expanded;_sourceHud?.SetVisible("$BootomBtnClose",expanded);_sourceHud?.SetVisible("$BootomBtnOpen",!expanded);}
     private void SyncSourceHud()
     {
-        if(_sourceHud==null||_self==null)return;_sourceHud.SetText("$playerName",_self.Name);_sourceHud.SetText("$HeroLevel",_self.Level.ToString());_sourceHud.SetText("$hpLbl",$"{_self.Hp}/{_self.MaxHp}");_sourceHud.SetText("$mpLbl",$"{_self.Mp}/{_self.MaxMp}");_sourceHud.SetText("$lblexp",$"{_self.Experience}/{_self.NextLevelExperience}");
-        _sourceHud.SetFill("$myHpSlider/fg",_self.Hp/(double)Math.Max(1,_self.MaxHp));_sourceHud.SetFill("$myMpSlider/fg",_self.Mp/(double)Math.Max(1,_self.MaxMp));_sourceHud.SetFill("$expSlider/Foreground",_self.Experience/(double)Math.Max(1,_self.NextLevelExperience));
+        if(_sourceHud==null||_self==null)return;_sourceHud.SetText("$playerName",_self.Name);_sourceHud.SetText("$HeroLevel",_self.Level.ToString());_sourceHud.SetText("$hpLbl",$"{_self.Hp}/{_self.MaxHp}");_sourceHud.SetText("$mpLbl",$"{_self.Mp}/{_self.MaxMp}");_sourceHud.SetText("$lblexp",UnityRuntimeEnabled?$"原经验 {_self.NativeExperience} · 升级待恢复":$"{_self.Experience}/{_self.NextLevelExperience}");
+        _sourceHud.SetFill("$myHpSlider/fg",_self.Hp/(double)Math.Max(1,_self.MaxHp));_sourceHud.SetFill("$myMpSlider/fg",_self.Mp/(double)Math.Max(1,_self.MaxMp));_sourceHud.SetFill("$expSlider/Foreground",UnityRuntimeEnabled?0:_self.Experience/(double)Math.Max(1,_self.NextLevelExperience));
+        if(UnityRuntimeEnabled&&_self.CombatStatus=="native_combat_host_unavailable"){_sourceHud.SetText("$hpLbl","战斗属性待恢复");_sourceHud.SetText("$mpLbl","战斗属性待恢复");_sourceHud.SetFill("$myHpSlider/fg",0);_sourceHud.SetFill("$myMpSlider/fg",0);}
         _sourceHud.SetText("$JlLbl","—");_sourceHud.SetText("$WorldLevel","—");_sourceHud.SetText("$timeLabel",MapName(_self.MapId));if(_sourceHud.Object("$taskBtn")is {} quest)quest.TooltipText=_quest.Text;if(_sourceHud.Object("$TargetBtn")is {} target)target.TooltipText=_target.Text;
         if(_sourceHud.Object("$mountBtn")is {} mount){if(SourcePrefabView.ChildNamed(mount,"on")is {} on)on.Visible=_self.Mounted;if(SourcePrefabView.ChildNamed(mount,"off")is {} off)off.Visible=!_self.Mounted;}
     }
@@ -70,7 +71,7 @@ public partial class GameUi
         _sourceNotice.ShowRoot();_sourceNotice.Visible=true;_sourceNotice.SetText("Label",text);
     }
     public void ShowSourceLoading(float progress=0,string message="正在载入原场景")
-    {HideSourceLoading();_sourceLoading=SourcePrefabView.Create(this,"LoadingForm");_sourceLoading.ShowRoot();_sourceLoading.MouseFilter=MouseFilterEnum.Stop;UpdateSourceLoading(progress,message);}
+    {HideSourceLoading();if(_sourceNotice!=null&&GodotObject.IsInstanceValid(_sourceNotice))_sourceNotice.Visible=false;_sourceLoading=SourcePrefabView.Create(this,"LoadingForm");_sourceLoading.ZIndex=4000;_sourceLoading.ZAsRelative=false;_sourceLoading.ShowRoot();_sourceLoading.MouseFilter=MouseFilterEnum.Stop;UpdateSourceLoading(progress,message);}
     public void UpdateSourceLoading(float progress,string message="正在载入原场景")
     {if(_sourceLoading==null)return;_sourceLoading.SetText("$tip",message);_sourceLoading.SetFill("Progress Bar/Foreground",progress);_sourceLoading.SetFill("$barSprite",progress);}
     public void HideSourceLoading(){if(_sourceLoading!=null&&GodotObject.IsInstanceValid(_sourceLoading))_sourceLoading.QueueFree();_sourceLoading=null;}

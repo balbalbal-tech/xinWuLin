@@ -55,43 +55,7 @@ public partial class GameUi : Control
         if(_username.Text.Trim().Length<3||_password.Text.Length<8){SetStatus("账号至少3位，测试密码至少8位",true);return;}
         SetStatus(register?"正在创建账号…":"正在连接服务器…");Authenticate?.Invoke(_username.Text.Trim(),_password.Text,register);
     }
-    public void ShowCharacters(IReadOnlyList<CharacterSummary> characters,string username,IReadOnlyList<CharacterSummary>? archived=null)
-    {
-        Page="characters";CloseModal();_self=null;_snapshot=null;_knownMap=0;ResetCatalogs();Ui.Clear(_page);Background(.43f);
-        var p=Ui.Panel(_page,new Vector2(46,58),new Vector2(585,756));var c=Ui.Column(p,15);
-        Title(c,"择一位侠客",$"账号 {username}  ·  活动角色 {characters.Count}/4");
-        var sc=new ScrollContainer{SizeFlagsVertical=SizeFlags.ExpandFill,HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled};c.AddChild(sc);var roster=new VBoxContainer{SizeFlagsHorizontal=SizeFlags.ExpandFill};sc.AddChild(roster);
-        foreach(var ch in characters)
-        {
-            var row=Ui.Row(roster);
-            var card=Ui.IconButton($"{ch.Name}    Lv.{ch.Level}\n{ClassName(ch.Archetype)} · {MapName(ch.MapId)}",ch.Gender=="female"?"icon_zhuJieMianW1JueSeAnNiu":"icon_zhuJieMianM2JueSeAnNiu",()=>{SetStatus("正在进入地图…");Request?.Invoke(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=ch.Id});},new Vector2(0,90));
-            card.AddThemeConstantOverride("icon_max_width",64);card.Name="SelectCharacter_"+ch.Id;card.SizeFlagsHorizontal=SizeFlags.ExpandFill;card.ClipText=true;row.AddChild(card);
-            var archive=Ui.Button("封存",()=>ShowCharacterLifecycle(ch,false),new Vector2(78,42));archive.Name="ArchiveCharacter_"+ch.Id;row.AddChild(archive);
-        }
-        if(characters.Count==0)roster.AddChild(Ui.Wrap("尚无侠客。右侧创建新角色，即可踏入江湖",20,Ui.Muted));
-        if(archived is {Count:>0})
-        {
-            Ui.Divider(roster);roster.AddChild(Ui.Label($"封存的侠客 · {archived.Count}",21,Ui.Gold));roster.AddChild(Ui.Wrap("封存保留全部存档，不占活动角色名额。恢复需有空余名额",15,Ui.Muted));
-            foreach(var ch in archived)
-            {
-                var row=Ui.Row(roster);row.AddChild(Ui.Wrap($"{ch.Name}  ·  Lv.{ch.Level}\n{ClassName(ch.Archetype)} · {MapName(ch.MapId)}",18,Ui.Muted));
-                var restore=Ui.Button(characters.Count>=4?"名额已满":"恢复",()=>ShowCharacterLifecycle(ch,true),new Vector2(110,42));restore.Name="RestoreCharacter_"+ch.Id;restore.Disabled=characters.Count>=4;row.AddChild(restore);
-            }
-        }
-        _status=Ui.Wrap("",18,Ui.Gold);c.AddChild(_status);c.AddChild(Ui.Button("返回登录",()=>Logout?.Invoke()));
-        var create=Ui.Panel(_page,Vector2.Zero,new Vector2(444,568));Ui.Anchor(create,LayoutPreset.CenterRight,new Vector2(-490,-238),new Vector2(444,568));
-        var cc=Ui.Column(create,14);Title(cc,"初入江湖","择一门武学，走自己的路");
-        var name=Ui.Input("侠客姓名（2–16字）");name.Name="CharacterName";cc.AddChild(name);
-        var archetype=new OptionButton{CustomMinimumSize=new Vector2(0,46)};archetype.AddItem("剑客 · 均衡剑术",0);archetype.AddItem("刀客 · 强攻近战",1);archetype.AddItem("灵师 · 灵息疗愈",2);cc.AddChild(archetype);
-        var body=new OptionButton{CustomMinimumSize=new Vector2(0,46)};body.Name="CharacterAppearance";body.AddItem("身形一 · 江湖侠客",0);body.AddItem("身形二 · 另一种风采",1);cc.AddChild(body);
-        var gender=new OptionButton{CustomMinimumSize=new Vector2(0,46)};gender.AddItem("男侠",0);gender.AddItem("女侠",1);cc.AddChild(gender);
-        cc.AddChild(Ui.Wrap("提剑历练，游历名山大川\n结识江湖人物，锻造趁手兵刃",17,Ui.Muted));
-        var cb=Ui.Button("创 建 侠 客",()=>{
-            if(name.Text.Trim().Length<2){SetStatus("侠客姓名至少2字",true);return;}
-            Request?.Invoke(Op.CharacterCreate,new CharacterCreateRequest{Name=name.Text.Trim(),AppearanceId=gender.Selected==0?(body.Selected==0?1011u:1012u):(body.Selected==0?2011u:2012u),Gender=gender.Selected==0?"male":"female",Archetype=new[]{"sword","blade","spirit"}[archetype.Selected]});
-        },new Vector2(0,52));cb.Name="CreateCharacterButton";cb.Disabled=characters.Count>=4;cc.AddChild(cb);
-        if(characters.Count>=4)cc.AddChild(Ui.Wrap("活动角色名额已满，可先封存一位离线侠客。封存不会删除存档",15,Ui.Muted));
-    }
+    public void ShowCharacters(IReadOnlyList<CharacterSummary> characters,string username,IReadOnlyList<CharacterSummary>? archived=null)=>ShowSourceCharacters(characters,username,archived);
     public void ShowWorld()=>BuildSourceWorld();
     private static void AddMenu(Node parent,string text,string icon,Action action,string name)
     {var b=Ui.IconButton(text,icon,action,new Vector2(138,38));b.Name=name;b.AddThemeFontSizeOverride("font_size",17);parent.AddChild(b);}
@@ -111,7 +75,7 @@ public partial class GameUi : Control
     }
     public void UpdateWorld(WorldSnapshot snapshot,uint targetId)
     {
-        _snapshot=snapshot;_self=snapshot.Players.FirstOrDefault(p=>p.Id==snapshot.SelfId);TargetId=targetId;_sinceSnapshot=0;
+        _snapshot=snapshot;UnityRuntimeEnabled=snapshot.RuntimeMode=="unity-source";_self=snapshot.Players.FirstOrDefault(p=>p.Id==snapshot.SelfId);TargetId=targetId;_sinceSnapshot=0;
         if(Page!="world"||_self is null)return;
         _hero.Text=$"{_self.Name}  ·  Lv.{_self.Level}";_hp.MaxValue=_self.MaxHp;_hp.Value=_self.Hp;_mp.MaxValue=_self.MaxMp;_mp.Value=_self.Mp;
         _stats.Text=$"气血 {_self.Hp}/{_self.MaxHp}  内力 {_self.Mp}/{_self.MaxMp}  银两 {_self.Gold}";
@@ -136,7 +100,7 @@ public partial class GameUi : Control
     public void SetStatus(string message,bool error=false)
     {
         if(_status is null)return;if(_modal.Visible&&_modalStatus is not null){_modalStatus.Text=message;_modalStatus.AddThemeColorOverride("font_color",error?new Color("ef9780"):Ui.Gold);}
-        _noticeTime=8;_status.Text=message;if(Page=="world")ShowSourceNotice(message);_status.AddThemeColorOverride("font_color",error?new Color("ef9780"):Ui.Gold);
+        _noticeTime=8;_status.Text=message;if(Page is "world" or "characters")ShowSourceNotice(message);_status.AddThemeColorOverride("font_color",error?new Color("ef9780"):Ui.Gold);
     }
     public void Disconnected(string reason,bool canResume)
     {

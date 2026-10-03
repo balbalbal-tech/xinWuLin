@@ -1,0 +1,172 @@
+{
+  "status": "PASS",
+  "slice": "original-characters-confirmation-native-ledger-and-item-icons",
+  "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "headlessViewport": [
+    1440,
+    900
+  ],
+  "checks": {
+    "slice2": 49,
+    "slice1Regression": 32,
+    "static": 3864
+  },
+  "isolatedBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "fullClientBuild": "parent verification separately",
+  "TCP": false,
+  "screenshots": false,
+  "originalDataExporterUnchanged": true,
+  "files": [
+    {
+      "path": "client/QA/SourceUiSlice1Probe.cs",
+      "sha256": "75e05684fd9b41a4cb4409562428d458aa684f75860906e8faf2e7dec33632d8"
+    },
+    {
+      "path": "client/QA/SourceUiSlice2Probe.cs",
+      "sha256": "5b29c908feee6a5762b9ddd365693269847c3903057ed47bd1ddbc23dd07d96c"
+    },
+    {
+      "path": "client/QA/SourceUiSlice2Probe.tscn",
+      "sha256": "8761dbba9730a803ae93a84a3054c1868dfb1aeec184c4552b25f76d9af76821"
+    },
+    {
+      "path": "client/QA/run_source_ui_slice1_probe.sh",
+      "sha256": "5ec041bdcb980b37a3a01fcf6891133ac92ee836da0be0a293e9b74a280340ff"
+    },
+    {
+      "path": "client/UI/GameUi.Characters.cs",
+      "sha256": "cd9b80d7ceb9702631a94040c724896649d60fd5a4e5ed34d8262e6609c5fa1c"
+    },
+    {
+      "path": "client/UI/GameUi.Progression.cs",
+      "sha256": "54b6dfca6a8444c31e020cf73065f1a957435514a2f6f9f974cae964ead6225e"
+    },
+    {
+      "path": "client/UI/GameUi.Source.cs",
+      "sha256": "b6cdfefdb39cf05d7502b2041e917c71415c704f158079011e1c2355cf0892d1"
+    },
+    {
+      "path": "client/UI/GameUi.SourceCharacters.cs",
+      "sha256": "a804cbdf4b0615b78bfe791b4399388b2784289a3d1e1d527638f9d40009ca81"
+    },
+    {
+      "path": "client/UI/GameUi.SourcePanels.cs",
+      "sha256": "efc003e1bd9d805b3cbe3c35bf3485898259599a7f76fabb6642606cb1bb86f4"
+    },
+    {
+      "path": "client/UI/GameUi.Views.cs",
+      "sha256": "47a82b17741483c3801bf2f4cd5a46d532488d093051480817bf0b16da130e4e"
+    },
+    {
+      "path": "client/UI/GameUi.cs",
+      "sha256": "9836b26b8c3f58fca42c38530afd37bd5919ad52bb35d1c19af94fb76102dd40"
+    },
+    {
+      "path": "client/UI/SourceIcons.cs",
+      "sha256": "f60c15b958d072d41280d1a67559a73646a00d2e0857f6fd8b03f9d5a36b4035"
+    },
+    {
+      "path": "client/UI/SourcePrefabView.cs",
+      "sha256": "851c3fb5043d0996e52a8359596a1f40260969f8a725f82e5ee70ea67d8c40b9"
+    },
+    {
+      "path": "client/assets/ui/source/LegacyInputForm.json",
+      "sha256": "0bd3c75ef2a4de15a935c6c47ecf847ff83c4322754099f04bd6172f7a483e7b"
+    },
+    {
+      "path": "client/assets/ui/source/LegacyMessageBox.json",
+      "sha256": "e55c96afda93b0ffb7c284c8f4638fef0cb453c3577654ce59bfd2fb8e047ecc"
+    },
+    {
+      "path": "client/assets/ui/source/LegacyRoleCreatorForm.json",
+      "sha256": "820919355126a315be6dfbeb3d1b01f32c1a79bfd0087d77d98a0768f3cd8551"
+    },
+    {
+      "path": "client/assets/ui/source/LegacyRoleSelectorForm.json",
+      "sha256": "335df36fc8bc1a78a72b3417e6bc65d02d513f080f2c0600c3a58eccf65b8948"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Item_1_48766e6738.png",
+      "sha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Item_2_d95c5f0aa4.png",
+      "sha256": "d95c5f0aa4a71fc4df3cd3abc8bff90cc5e81e2fcc871443086c1d85b3e1872b"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Item_3_b3c11bbe84.png",
+      "sha256": "b3c11bbe8483735944a54cd3020569d38ed65d28e845d715ad237978dcc594f7"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Item_4_cf87ba3a63.png",
+      "sha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e"
+    },
+    {
+      "path": "client/assets/ui/source/UTM CAFETA_108_04d2424978.ttf",
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+    },
+    {
+      "path": "client/assets/ui/source/UTM CAFETA_70_04d2424978.ttf",
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+    },
+    {
+      "path": "client/assets/ui/source/UTM CAFETA_72_04d2424978.ttf",
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+    },
+    {
+      "path": "client/assets/ui/source/UTM CAFETA_94_04d2424978.ttf",
+      "sha256": "04d2424978ab93cd524970aff21200ec88358176992af718ecd9fe96be5ae4b8"
+    },
+    {
+      "path": "client/assets/ui/source/manifest.json",
+      "sha256": "4c4dc7a0eb298817685bd6185be7aa02649100d01c869c7f6adc147faef99f1c"
+    },
+    {
+      "path": "client/assets/ui/source/runtime-item-icons.json",
+      "sha256": "51f62d765f863439e9cc79f1f78a2072cdd9ea18098a21b1a9583048f41d0ead"
+    },
+    {
+      "path": "docs/source-ui/SLICE_2_CHARACTERS_NATIVE_ITEMS.md",
+      "sha256": "94dad26cb68b51fd467627807b73b946a49c9c5e60848278f530dc7eec4f354c"
+    },
+    {
+      "path": "docs/source-ui/slice2-conversion.json",
+      "sha256": "14e53a8c2f2ff92ac2187d25a234f3d6d5518140d9052d40d58fe98267c44313"
+    },
+    {
+      "path": "docs/source-ui/slice2-determinism.json",
+      "sha256": "2ebb636a44f560c5571220588d5fbf13938e1d1eff6c8056f35525c763e767f9"
+    },
+    {
+      "path": "docs/source-ui/slice2-item-icons.json",
+      "sha256": "1eaad29d09b8cd396d4e1c0b14509827123712be398ba15e70e1461062cd41c1"
+    },
+    {
+      "path": "docs/source-ui/slice2-probe-build.txt",
+      "sha256": "8549c110918082cec9f2aff3dbc9bf7aab5d7531edb92193b7ac114eafc4f8e4"
+    },
+    {
+      "path": "docs/source-ui/slice2-probe.txt",
+      "sha256": "b151f48d354e20ea02ae71977a7b38018a6d05a2faa0ffb22e9ef867725b44ec"
+    },
+    {
+      "path": "docs/source-ui/slice2-regression-slice1.txt",
+      "sha256": "613e31d385188538292cccc93f413d4683913a57e12a1a6ef75ee6710f003428"
+    },
+    {
+      "path": "docs/source-ui/slice2-static-audit.json",
+      "sha256": "e6ec6cbb52671dcfa99811b64783255658a6cf1e01ca3bb29b8b06d5cd4e94d1"
+    },
+    {
+      "path": "tools/convert_source_ui.py",
+      "sha256": "0dc3b4d70dcf6ddccad02803361b74f75343b864cf8849090d9f8d5ba9e4eff2"
+    },
+    {
+      "path": "tools/export_unity_item_ui_icons.py",
+      "sha256": "a97b39dc54903c532a40088f89e7d7b0f4c032a31ae8789e39fe349fb78ba480"
+    }
+  ]
+}

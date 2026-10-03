@@ -8,9 +8,11 @@ if [[ -n "${GAME_DEV_ENV:-}" ]]; then source "$GAME_DEV_ENV"; fi
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 probe="$root/runtime/ui-slice1-probe"
 evidence="$root/docs/source-ui"
+probe_name="${1:-SourceUiSlice1Probe}"
+case "$probe_name" in SourceUiSlice1Probe) prefix="slice1"; marker="SOURCE_UI_SLICE1_PROBE";; SourceUiSlice2Probe) prefix="slice2"; marker="SOURCE_UI_SLICE2_PROBE";; *) echo "Unknown source UI probe" >&2; exit 2;; esac
 mkdir -p "$probe"/{UI,QA,assets/ui/source,assets/fonts,assets/maps} "$evidence"
 cp "$root"/client/UI/*.cs "$probe/UI/"
-cp "$root"/client/QA/SourceUiSlice1Probe.{cs,tscn} "$probe/QA/"
+cp "$root"/client/QA/SourceUiSlice*Probe.{cs,tscn} "$probe/QA/"
 cp "$root"/client/assets/ui/source/* "$probe/assets/ui/source/"
 cp "$root"/client/assets/ui/{source_icons.png,loginbg.png} "$probe/assets/ui/"
 cp "$root/client/assets/fonts/simhei.ttf" "$probe/assets/fonts/"
@@ -24,6 +26,9 @@ config/features=PackedStringArray("4.6", "C#", "GL Compatibility")
 [display]
 window/size/viewport_width=1440
 window/size/viewport_height=900
+window/size/window_width_override=1440
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
 [dotnet]
 project/assembly_name="SourceUiSlice1Probe"
 [rendering]
@@ -38,9 +43,9 @@ cat > "$probe/SourceUiSlice1Probe.csproj" <<'EOF'
 EOF
 export XDG_DATA_HOME="$root/runtime/ui-probe-user/data" XDG_CONFIG_HOME="$root/runtime/ui-probe-user/config"
 mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME"
-"$DOTNET" build "$probe/SourceUiSlice1Probe.csproj" -m:1 -v:minimal -p:UseSharedCompilation=false > "$evidence/slice1-probe-build.log" 2>&1
-timeout 120 "$GODOT_BIN" --headless --path "$probe" --editor --import > "$evidence/slice1-probe-import.log" 2>&1
-timeout 90 "$GODOT_BIN" --headless --path "$probe" res://QA/SourceUiSlice1Probe.tscn > "$evidence/slice1-probe.log" 2>&1
-cat "$evidence/slice1-probe.log"
-! grep -E '(^ERROR:|Unhandled exception|PROBE FAIL)' "$evidence/slice1-probe.log"
-grep -q 'SOURCE_UI_SLICE1_PROBE PASS' "$evidence/slice1-probe.log"
+"$DOTNET" build "$probe/SourceUiSlice1Probe.csproj" -m:1 -v:minimal -p:UseSharedCompilation=false > "$evidence/$prefix-probe-build.log" 2>&1
+timeout 120 "$GODOT_BIN" --headless --path "$probe" --editor --import > "$evidence/$prefix-probe-import.log" 2>&1
+timeout 90 "$GODOT_BIN" --headless --path "$probe" "res://QA/$probe_name.tscn" > "$evidence/$prefix-probe.log" 2>&1
+cat "$evidence/$prefix-probe.log"
+! grep -E '(^ERROR:|Unhandled exception|PROBE FAIL)' "$evidence/$prefix-probe.log"
+grep -q "$marker PASS" "$evidence/$prefix-probe.log"
