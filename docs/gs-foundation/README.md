@@ -41,6 +41,10 @@ dotnet run --project tests/GsFoundation.Pak/Recovered.GsPak.Tests.csproj -- \
   "$GS_PAK_INPUTS" runtime/gs-pak-validation.json
 ```
 
+## Stage 4: INI/Tab byte semantics (static reference)
+
+The [KIniFile/KTabFile contract and reference tests](../gs-server-authority/config-loading/README.md) preserve case-sensitive signed-byte hashing, hash-collision identity, default/missing/empty distinctions, raw-byte truncation, TAB cells and blank-row numbering. Thirty reference tests and 197 original ELF/configuration checks pass. Normal startup chooses loose-file open first, then package open if it fails; a successfully opened malformed file is not automatically replaced from PAK. The special KTabFile pre-transform branch and production managed text adapter remain incomplete.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

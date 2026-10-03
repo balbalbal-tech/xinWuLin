@@ -1,0 +1,52 @@
+GS configuration-loading validation, 2026-10-03 UTC
+Executed only our Python static checkers and tests; no GS/Lua execution.
+test_27_startup_loose_then_pack_and_override (__main__.BackendTests.test_27_startup_loose_then_pack_and_override) ... ok
+test_28_loose_ascii_retry_preserves_high_bytes (__main__.BackendTests.test_28_loose_ascii_retry_preserves_high_bytes) ... ok
+test_01_default_main_is_uppercase (__main__.IniTests.test_01_default_main_is_uppercase) ... ok
+test_02_case_and_slash_are_not_normalized (__main__.IniTests.test_02_case_and_slash_are_not_normalized) ... ok
+test_03_first_byte_filter (__main__.IniTests.test_03_first_byte_filter) ... ok
+test_04_duplicate_key_and_section_last_value (__main__.IniTests.test_04_duplicate_key_and_section_last_value) ... ok
+test_05_missing_blank_and_invalid_are_distinct (__main__.IniTests.test_05_missing_blank_and_invalid_are_distinct) ... ok
+test_06_value_and_key_spaces_and_equals_preserved (__main__.IniTests.test_06_value_and_key_spaces_and_equals_preserved) ... ok
+test_07_bytes_may_end_halfway_through_gbk (__main__.IniTests.test_07_bytes_may_end_halfway_through_gbk) ... ok
+test_08_default_capacity_rule (__main__.IniTests.test_08_default_capacity_rule) ... ok
+test_09_cr_lf_and_no_final_newline (__main__.IniTests.test_09_cr_lf_and_no_final_newline) ... ok
+test_10_bracketed_section_and_whole_line (__main__.IniTests.test_10_bracketed_section_and_whole_line) ... ok
+test_11_31_byte_integer_input (__main__.IniTests.test_11_31_byte_integer_input) ... ok
+test_12_signed_hash_golden_vectors (__main__.IniTests.test_12_signed_hash_golden_vectors) ... ok
+test_13_original_non_secret_ini (__main__.IniTests.test_13_original_non_secret_ini) ... ok
+test_14_original_package_list (__main__.IniTests.test_14_original_package_list) ... ok
+test_15_new_safety_rejections (__main__.IniTests.test_15_new_safety_rejections) ... ok
+test_29_hash_collision_uses_original_hash_identity (__main__.IniTests.test_29_hash_collision_uses_original_hash_identity) ... ok
+test_30_section_line_is_clipped_to_63_bytes (__main__.IniTests.test_30_section_line_is_clipped_to_63_bytes) ... ok
+test_16_one_based_and_three_statuses (__main__.TabTests.test_16_one_based_and_three_statuses) ... ok
+test_17_empty_lines_are_rows (__main__.TabTests.test_17_empty_lines_are_rows) ... ok
+test_18_short_rows_are_dense_empty_cells (__main__.TabTests.test_18_short_rows_are_dense_empty_cells) ... ok
+test_19_eof_tab_is_not_a_new_cell (__main__.TabTests.test_19_eof_tab_is_not_a_new_cell) ... ok
+test_20_no_quotes_comments_or_whitespace_normalization (__main__.TabTests.test_20_no_quotes_comments_or_whitespace_normalization) ... ok
+test_21_name_lookup_first_match_and_case_sensitive (__main__.TabTests.test_21_name_lookup_first_match_and_case_sensitive) ... ok
+test_22_name_lookup_uses_127_data_bytes (__main__.TabTests.test_22_name_lookup_uses_127_data_bytes) ... ok
+test_23_byte_truncation_and_invalid_encoding_preserved (__main__.TabTests.test_23_byte_truncation_and_invalid_encoding_preserved) ... ok
+test_24_original_collection_table (__main__.TabTests.test_24_original_collection_table) ... ok
+test_25_original_blank_table_row (__main__.TabTests.test_25_original_blank_table_row) ... ok
+test_26_new_safety_rejections (__main__.TabTests.test_26_new_safety_rejections) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.002s
+
+OK
+PASS: 141 static evidence checks; elf=not supplied; source backups=not supplied
+Scope: exact static bytes plus our transcription tests; original GS/Lua never executed
+PASS: 197 static evidence checks; elf=verified; source backups=verified
+Scope: exact static bytes plus our transcription tests; original GS/Lua never executed
+Prior NPC/quest artifact integrity:
+docs/gs-server-authority/npc-quest/NPC_FLOW.md: OK
+docs/gs-server-authority/npc-quest/QUEST_FLOW.md: OK
+docs/gs-server-authority/npc-quest/README.md: OK
+docs/gs-server-authority/npc-quest/evidence/elf-witness.json: OK
+docs/gs-server-authority/npc-quest/evidence/lofu-spawn-sample.json: OK
+docs/gs-server-authority/npc-quest/evidence/source-excerpts.json: OK
+docs/gs-server-authority/npc-quest/evidence/source-provenance.json: OK
+docs/gs-server-authority/npc-quest/evidence/tree-scope.json: OK
+docs/gs-server-authority/npc-quest/validation.txt: OK
+docs/gs-server-authority/npc-quest/verify_audit.py: OK
