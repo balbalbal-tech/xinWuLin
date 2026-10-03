@@ -7,7 +7,7 @@ The current direction is static reconstruction of GS configuration formats, scri
 ## Stages
 
 1. **Entry, initialization and configuration**: preserve proven `Init`/`Cleanup` order; derive KAPK header/index, filename hashing, compression and bounds checks from the pinned binary. Preserve raw bytes/code pages; validate real packages, malformed inputs, missing references and package/loose-file precedence.
-2. **Network foundation**: reuse the original `KProtocolProcess` and proven function names. Establish application-frame validation, connection/session boundaries, pool ownership and message dispatch. Keep empty/unknown handlers explicit; never call an unimplemented handler “compatible”. This is not yet socket framing or full login support.
+2. **Network foundation**: reuse the original `KProtocolProcess` and proven function names. Establish application-frame validation, connection/session boundaries, pool ownership and message dispatch. Keep empty/unknown handlers explicit; never call an unimplemented handler “compatible”. Raw envelope splitting is implemented; decoding, authenticated sessions and full login remain unavailable.
 3. **Main loop and worlds**: recover `KSwordOnLineSever` (original spelling), `KCoreServerShell`, `KSubWorldSet`, world message queues and active-region/entity heartbeat order. Keep `KPlayer` associated with `KNpc`, not incorrectly derived from it. Distinguish original clock behavior from intentional NEW safety/monotonic-clock adaptations.
 4. **NPC and quests after the foundation**: prove startup callbacks, static/random/scripted spawns and reachable scripts, then admission checks, task slots, events, kill identity, reward and persistence. Existing NPC/constable investigations are evidence only; gameplay implementation waits for the foundational modules.
 5. **Own-server integration and client comparison**: our server reads GS inputs through explicit version/format adapters. Later compare original Unity message IDs/layout/login flow and independently proven art bindings. The current Godot JSON protocol is a new adapter, not evidence of GS/Unity wire compatibility.
@@ -23,9 +23,25 @@ For every module: retain source addresses and known original symbols in a mappin
 
 Both were retrieved as raw blob bytes and checked using Git's `blob <size>\0<bytes>` hash. Preliminary structural inspection identifies 32-byte KAPK headers and 16-byte directory entries, 56,068 map entries and 1,517 settings entries. Directory IDs are sorted and names are not stored as plaintext fields. The static hash/decoding reader now passes complete-package verification; see the [PAK foundation report](../gs-foundation/README.md). This does not establish config/script execution semantics.
 
+## Implemented foundation and remaining execution boundaries
+
+The [foundation index](../gs-foundation/README.md) links each independently tested and published slice. These results describe our managed code and static evidence, not execution of the original program.
+
+| Area | Current implemented/tested subset | Not yet established |
+|---|---|---|
+| Input and startup | KAPK decoding, INI/Tab byte readers, exact source priority, cold table selector, required version read | Full original Init, external services, deployment credentials or ServerReady |
+| Actual source inspection | CLI uses mounted original files; Map100 produces 540 region candidates / 301 readable / 239 absent and 38 fixed raw records | World/entity creation, random/script spawns, script registration and execution |
+| NPC definition inputs | Independent package and explicit-loose profiles each resolve 38 fixed records to 20 template/resource keys | Runtime profile selection without supplied-source observations, models/Unity identity, numeric gameplay rules |
+| Network | Application-frame checks and 71 handler names, local index pool, bounded raw transport envelopes | Payload verification/decoding, authenticated sessions, handler execution and client compatibility |
+| Simulation | Proven normal 18 FPS gate, whole-world message then update passes, region stage order, player/NPC composition | Concrete entity heartbeat bodies, AI/combat, persistence, full clock behavior and services |
+
+The supplied decode wrapper contains argument setup and NOPs without a nested transformation call. That is a documented [compatibility blocker](../gs-foundation/transport-callback-contract/README.md), not permission to treat unverified payloads as trusted. The original KPlayer/NPC association and raw state predicates also cannot be replaced by a default logged-in player.
+
+Next bounded work is read-only selector/NPC-definition composition, concrete actor heartbeat entry gates, session routing predicates, and startup script-registry provenance. Each remains a separate tested commit. There is no return to client-database authority and no original GS execution.
+
 ## Current known gaps
 
-- A complete mapping of loose files versus package entries and load precedence is still being traced.
+- Explicit supplied-source precedence and actual read-only configuration/map inspection are implemented. Host filesystem root discovery, the native warmed global cache and deployment initialization remain outside the tested subset.
 - GS map 100 versus Unity scene identifiers/coordinates/models is not established by a matching city name. Earlier worlddb-derived NPC associations cannot fill this gap.
 - Existing 1201/1202 implementations are `REBUILT_PENDING_GS_AUDIT`; historical real-TCP tests prove only the tested implementation. See [dependency audit](../native-runtime/WORLDDB_DEPENDENCY_AUDIT.md).
 - Missing script host functions, database services and full network compatibility cannot be inferred from readable tables. Complete original source recovery is not guaranteed.

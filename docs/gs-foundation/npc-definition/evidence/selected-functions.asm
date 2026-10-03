@@ -1,7 +1,7 @@
 # Original ELF disassembly. Nearest-symbol offset labels are NOT recovered function names.
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
@@ -113,7 +113,7 @@ Disassembly of section .text:
   6ce66f:	c3                   	ret
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
@@ -225,7 +225,7 @@ Disassembly of section .text:
   4ca9f4:	c3                   	ret
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
@@ -241,7 +241,7 @@ Disassembly of section .text:
   4c7824:	e8 67 66 00 00       	call   4cde90 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0xee16>
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
@@ -521,7 +521,7 @@ Disassembly of section .text:
   4ce255:	c3                   	ret
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
@@ -663,7 +663,7 @@ Disassembly of section .text:
   4ce421:	c3                   	ret
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
@@ -761,7 +761,7 @@ Disassembly of section .text:
   4b31bb:	c3                   	ret
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
@@ -801,7 +801,7 @@ Disassembly of section .text:
   f64d77:	c3                   	ret
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
@@ -859,7 +859,7 @@ Disassembly of section .text:
   f5680a:	c3                   	ret
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
@@ -992,7 +992,7 @@ Disassembly of section .text:
   5f711c:	88 85 84 fa ff ff    	mov    BYTE PTR [rbp-0x57c],al
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
@@ -1054,7 +1054,7 @@ Disassembly of section .text:
   5f81de:	c3                   	ret
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
@@ -1090,7 +1090,7 @@ Disassembly of section .text:
   5ad47f:	e8 e6 ac 04 00       	call   5f816a <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xc689c>
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
@@ -1121,7 +1121,7 @@ Disassembly of section .text:
   5d7ab3:	c3                   	ret
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
@@ -1141,7 +1141,7 @@ Disassembly of section .text:
   5ad588:	89 90 5c 01 00 00    	mov    DWORD PTR [rax+0x15c],edx
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
@@ -1154,7 +1154,7 @@ Disassembly of section .text:
   4cab99:	89 90 5c 01 00 00    	mov    DWORD PTR [rax+0x15c],edx
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
@@ -1183,7 +1183,7 @@ Disassembly of section .text:
   6f658c:	c3                   	ret
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
@@ -1220,7 +1220,7 @@ Disassembly of section .text:
   f68481:	c3                   	ret
 
 
-/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
+<recovery-workspace>/analysis-inputs/SO2GameSvrD.decoder-verified.elf:     file format elf64-x86-64
 
 
 Disassembly of section .text:
