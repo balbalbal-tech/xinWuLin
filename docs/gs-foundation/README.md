@@ -279,6 +279,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The Player +1a0 prerequisite](player-child-1a0/README.md) uses the exact vtable/RTTI-proved original type name while keeping the constructor address-qualified. Its complete six-function normal closure establishes concrete scalar/vector state and a symbolic vptr, preserving seven unknown bytes and the unassigned later +c0 field. Independent serial Release validation passes 643 assertions, twelve static rejection checks and three unchanged regression suites. One exact vector factory addition is the only shared change; no complete Player or guild behavior is inferred from the type name. [Integration evidence](player-child-1a0-integration.json) records the supported serial build mode.
 
+## Stage 56: complete local NPC +14d8 with owned backing
+
+[The six-member child](npc-child-14d8/README.md) retains four concrete tree headers, one vector header and an actual 512-byte pair array, following all source fills, initialization and three same-instance fresh clears. Independent serial Release validation passes sixteen scenarios / 821,211 assertions, twenty-four static tests and the unchanged Character suite. Both 188-write success and 59-write native-null paths are proved; the managed failure-before-publication policy remains explicitly NEW. Sixty bounded bytes remain unknown, native allocator/hooks are unexecuted, and the root store/full reset still require composition before any whole-NPC completion claim.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

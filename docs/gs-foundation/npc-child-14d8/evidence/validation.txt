@@ -1,0 +1,43 @@
+Frozen validation: 2026-10-03T17:00:00Z
+Scope: own C#/.NET8 code and static ELF decoding only.
+
+Final Debug: 16 scenarios / 821211 assertions PASS
+Final Release: 16 scenarios / 821211 assertions PASS
+Both final explicit serial builds: 0 warnings, 0 errors
+Static unittest suite: 24 tests PASS (last rerun after whitespace normalization: 5.964s)
+Independent unchanged CharacterConstruction Release: 12 / 395186 assertions PASS
+CharacterConstruction explicit serial build: 0 warnings, 0 errors
+Project evaluated Compile inventory: Recovered_NpcChild14d8.cs only
+10 dependency hashes verified unchanged; no shared source or tests edited.
+
+Source proof:
+57 local selected function entries / 63 expanded calls
+Successful conditional local path: 188 writes / 200 reads / 71 branch decisions
+Native null-return conditional local path: 59 writes / 7 reads / 6 branch decisions
+Both paths retain the same final 13 writes; root ignores the initializer bool.
+60 unwritten bytes within bounded 0x328 prefix; NOT native sizeof.
+One 512-byte owned backing request, 128 int32 stores, all 64 identity pairs.
+Native malloc/TLS/hooks remain external and unexecuted.
+
+Coverage:
+Exact source-order writes/calls, all six held members, four independent tree/sentinel
+identities, three fresh clear branches, fourth tree not cleared, all 808 byte facts,
+all 512 backing bytes, zero entry retained, 0..513 logical-byte budget boundaries,
+request-budget boundary, deterministic first-request failure, negative policy/bounds,
+owned output copies, cross-owner references, double disposal/use after disposal,
+immutable historical observations after disposal, separate NEW disposal trace,
+parallel/repeated isolated construction, prior Character observations preserved.
+Static negative cases: wrong ELF/pins/bytes/annotations, missing real leaf, changed
+null facts/capacity/loop inputs/fill bounds, substituted constructor writes, out-of-
+child writes. All 256 initial byte patterns preserve source-unwritten bytes.
+
+Runtime limits used: DOTNET_GCHeapHardLimit=0x20000000, DOTNET_PROCESSOR_COUNT=2;
+UseSharedCompilation=false, serial dotnet build -m:1, SDK 8.0.425.
+Initial combined dotnet run invocation returned 'build failed' without compiler
+messages; explicit serial build then direct DLL execution succeeded. No assertion
+was relaxed or removed; final Debug/Release runs include the added prior-Character
+preservation case. Catastrophic CLR OOM was not induced; the deterministic adapter
+failure point was tested. Native code, native allocators and original Lua never ran.
+
+Portable commands and dependency-root override are in the adjacent README.md.
+FILES.sha256 is the exact integration whitelist; research/runtime are excluded.
