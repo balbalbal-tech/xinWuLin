@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "b881fbb3d738b44e6d3ad298bb8e277db8b05990",
+  "payloadManifestSha256": "e84399b61797fa2f94b864aec954a71385f53f44859c8d31a9f470a3abd9e86c",
+  "newPayloadFiles": 14,
+  "unchangedDependencies": 21,
+  "validation": {
+    "ReleaseAssertions": 14861,
+    "failureBoundaries": 12,
+    "failureLoopRepeats": 16,
+    "staticNegativeCases": 15,
+    "incomingBytePatterns": 8,
+    "compiledMutantsRejected": 8,
+    "freshSnapshotFiles": 36,
+    "oldCharacterAssertions": 395186,
+    "oldIntrusiveListsAssertions": 1492014,
+    "cleanFullServer": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "parentHarnessCorrection": "The first old IntrusiveLists invocation omitted its required output-directory argument; the documented corrected invocation passed. No source changes were made for that harness error.",
+  "logSha256": {
+    "tests.txt": "5b65cb594a36658486645c7a1f2031407fb4b09df8e15b9bcf6003637731284d",
+    "old-IntrusiveLists-tests.txt": "e1a6c150b8c19d6178f0821aa30f6dc76a75ddd847652cab8be8956454be326e",
+    "snapshot-build.txt": "9011e3dbfcb4b8bcffb646ab54e06c5d4e14e8c87190316b7bf398df9d2fc33d",
+    "static-proof.txt": "28be5840b1538782903cc1e3c6fd30ec580e9eac2c4d593690500b5ed0a5aec7",
+    "static-tests.txt": "7367a4b998bfd1819f5578054c2db6c1ded0b8710ee35902603e39402c542577",
+    "build.txt": "5aef99c9e4fbd056d098acb26ef5b3222cd4705a108707b476a8bd0c1067e356",
+    "snapshot.txt": "1a77af3918e04e7909c98dc4efcc075d3bc4a55cbe5f42ceaf895803356d3f19",
+    "snapshot-tests.txt": "5b65cb594a36658486645c7a1f2031407fb4b09df8e15b9bcf6003637731284d",
+    "server-build.txt": "a3cc17215e430cc40257d1a645d151238e39c0b98f81b7db1eaf745fe38f9642",
+    "old-IntrusiveLists-build.txt": "281954ed1228a8d1cb84e5fbb4af7367fd985c1f9074fc959f97048138a9fe52",
+    "whitelist.txt": "6f7affa45dbb1ef5226637823fc793dc7363508caa97dcf471533b5fecc6b7b1",
+    "snapshot-static.txt": "7367a4b998bfd1819f5578054c2db6c1ded0b8710ee35902603e39402c542577",
+    "old-CharacterConstruction-tests.txt": "f22a826180c584be6e3b72c444b334ec76ccdc81e43f0db8eb795b177977eaca",
+    "old-CharacterConstruction-build.txt": "34ced4cc6916f16f955976fab7ad752dce41aa4131e186379e0b0bc3bf344787",
+    "mutants.txt": "fe5d1f2fa49469494d423ec3d09e33d78301eac9296affb843efeb5261d00889"
+  },
+  "boundaries": [
+    "Four held prerequisites with two independently reused unchanged factories, not whole Player.",
+    "At +5f28 the source destructor is unproved; NEW drop does not invoke its separate reset.",
+    "Current symbolic vptr state is wrapper-owned; shared constructor snapshots remain historical and private.",
+    "Player capacity unchanged; no large Player pool, original GS/native/Lua execution or worlddb."
+  ]
+}

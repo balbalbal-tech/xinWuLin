@@ -1,0 +1,112 @@
+Official .NET8 SDK; Release -m:1; default project references.
+  Determining projects to restore...
+  Restored <staging>/server/GS/ActorInitialization/GsFoundation.ActorInitialization.csproj (in 83 ms).
+  Restored <staging>/server/GS/PlayerCohort5f00/GsFoundation.PlayerCohort5f00.csproj (in 93 ms).
+  Restored <staging>/server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj (in 83 ms).
+  Restored <staging>/server/GS/CharacterConstruction/GsFoundation.CharacterConstruction.csproj (in 93 ms).
+  Restored <staging>/server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj (in 83 ms).
+  Restored <staging>/tests/GsFoundation.PlayerCohort5f00/GsFoundation.PlayerCohort5f00.Tests.csproj (in 93 ms).
+  GsFoundation.ActorInitialization -> <staging>/runtime/gs-foundation/actor-initialization/bin/module/Release/net8.0/GsFoundation.ActorInitialization.dll
+  GsFoundation.ActorSubobjects -> <staging>/runtime/gs-foundation/actor-subobjects/bin/module/Release/net8.0/GsFoundation.ActorSubobjects.dll
+  GsFoundation.CharacterConstruction -> <staging>/runtime/gs-foundation/character-construction/bin/module/Release/net8.0/GsFoundation.CharacterConstruction.dll
+  GsFoundation.IntrusiveLists -> <staging>/runtime/gs-foundation/intrusive-lists/bin/module/Release/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.PlayerCohort5f00 -> <staging>/runtime/gs-foundation/player-cohort-5f00/bin/module/Release/net8.0/GsFoundation.PlayerCohort5f00.dll
+  GsFoundation.PlayerCohort5f00.Tests -> <staging>/runtime/gs-foundation/player-cohort-5f00/bin/tests/Release/net8.0/GsFoundation.PlayerCohort5f00.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:10.40
+
+PASS: 14861 assertions; four held prerequisites, exact factory reuse, explicit 5f28 NEW-only disposal, source/null guards and 12 failure boundaries
+
+PASS: 15 static negatives and 8 incoming patterns; 5f28 native destructor remains absent
+reject: root pointer nonnull
+reject: vector placement
+reject: vector start nonnull
+reject: cleanup reads outside proved vector
+reject: cleanup reaches unknown release
+reject: fresh owner pointer nonnull
+reject: fresh reset unknown owner field
+reject: fresh reset enters owner/global path
+reject: fresh reset corrupts padding
+reject: fresh reset wrong DWORD
+reject: index constructor wrong source vptr
+reject: index destructor skips base vptr
+reject: index destructor reaches native delete
+reject: list self target wrong
+reject: list base vptr substituted
+
+PASS Static normal closure
+PASS First source tree constructor
+PASS Second source tree constructor
+PASS Distinct owned sentinels and unknown bytes
+PASS Core child pair order and independence
+PASS KNode base before KIndexNode virtual type
+PASS Core does not initialize index or identity
+PASS Character composed normal construction
+PASS Explicit identity observations are only preserved
+PASS Location extent, overlap and owned snapshots
+PASS No constructor path materializes pool or NPC
+PASS Seeded normal-state oracle
+PASS 12/12; 395186 assertions
+
+INTRUSIVE_LISTS_PASS scenarios=25 assertions=1492014 vectors=200
+
+Compiled behavioral mutants, independent fresh copies:
+[
+  {
+    "name": "unknown padding zeroed",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: unknown byte 4"
+  },
+  {
+    "name": "nonnull owner branch silently skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: expected InvalidOperationException, got Exception"
+  },
+  {
+    "name": "reset mislabeled as destructor",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: NEW disposal does not relabel or execute reset as destructor"
+  },
+  {
+    "name": "base vptr not actually restored",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: actual base vptr restored"
+  },
+  {
+    "name": "tail vptr not actually restored",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: actual sentinel vptr stores"
+  },
+  {
+    "name": "wrong sentinel self target",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: symbolic self link"
+  },
+  {
+    "name": "failure returns incomplete object",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: expected New_Player5f00InjectedFailure, got ObjectDisposedException"
+  },
+  {
+    "name": "borrowed child destroys owner state",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: expected InvalidOperationException, got Exception"
+  }
+]
+
+12 failure/publication boundaries, each repeated16 times.
++5f28 source destructor remains unproved; reset and NEW-only disposal are tested as distinct operations.
+No Player capacity or shared file changes. Bare parallel/full-server build success not claimed.
+Fresh whitelist-only verification logs remain outside delivery scope.

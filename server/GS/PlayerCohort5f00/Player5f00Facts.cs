@@ -1,0 +1,25 @@
+namespace Jianxia2.Server.GS.Actors;
+internal static class Player5f00Facts
+{
+ internal static readonly int[] Entries=[0x4ffd78,0x4f247e,0x4f24a4,0x4b9cfa];
+ internal static readonly int[] Offsets=[0x5f00,0x5f28,0x5f48,0x5f70];
+ internal static readonly int[] Extents=[0x20,0x1c,0x20,0x30];
+ internal static readonly Recovered_Player5f00Write[][] Construction=[
+ [new(0x4ffd88,0x0,8,"scalar",0L),new(0x506b2c,0x8,8,"scalar",0L),new(0x506b37,0x10,8,"scalar",0L),new(0x506b43,0x18,8,"scalar",0L)],
+ [new(0x4f248e,0x10,8,"scalar",0L),new(0x53a22c,0x8,1,"scalar",0L),new(0x53a234,0x0,4,"scalar",0L),new(0x53a23e,0x18,4,"scalar",0L)],
+ [new(0x4b9cdd,0x0,8,"symbolicVtable",29494224L),new(0x4b9ce4,0x8,8,"scalar",0L),new(0x4b9cf0,0x10,8,"scalar",0L),new(0x4f24cb,0x0,8,"symbolicVtable",29494768L),new(0x4f24d2,0x18,4,"scalar",0L),new(0x4f24dd,0x1c,4,"scalar",0L)],
+ [new(0x4b9cdd,0x0,8,"symbolicVtable",29494224L),new(0x4b9ce4,0x8,8,"scalar",0L),new(0x4b9cf0,0x10,8,"scalar",0L),new(0x4b9cdd,0x18,8,"symbolicVtable",29494224L),new(0x4b9ce4,0x20,8,"scalar",0L),new(0x4b9cf0,0x28,8,"scalar",0L),new(0x4b9d2e,0x8,8,"selfReference",24L),new(0x4b9d3a,0x28,8,"selfReference",0L)],
+ ];
+ internal static readonly Recovered_Player5f00Write[]?[] Cleanup=[
+ [],
+ null,
+ [new(0x4f354b,0x0,8,"symbolicVtable",29494768L),new(0x4b9c85,0x0,8,"symbolicVtable",29494224L)],
+ [new(0x4b9c85,0x18,8,"symbolicVtable",29494224L),new(0x4b9c85,0x0,8,"symbolicVtable",29494224L)],
+ ];
+ internal static readonly Recovered_Player5f00Call[][] Calls=[
+ [new(0x4ffd9a,0x506286,0x8),new(0x506299,0x5065a4,0x8),new(0x5065b7,0x506b10,0x8),new(0x506b23,0x506e1e,0x8),new(0x506e31,0x506f9c,0x8)],
+ [new(0x4f249d,0x53a1a0,0x0)],
+ [new(0x4f24b7,0x4b9cc6,0x0)],
+ [new(0x4b9d0d,0x4b9cc6,0x0),new(0x4b9d1d,0x4b9cc6,0x18)],
+ ];
+}

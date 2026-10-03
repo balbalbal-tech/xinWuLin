@@ -399,6 +399,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The owned registry](identity-registry/README.md) now performs unsigned lower-bound queries, real node insertion and explicit NEW red-black balancing, preserving duplicate-key node identity and later caller index overwrites. Independent Debug/Release pass eighteen scenarios / 2,036,600 and2,036,487 assertions,26 static checks and unchanged node regressions. Tests cover permutations, full4096-node populations, random ordering, allocation failure, both actual NPC storage modes and source-ordered release. Emitted IL checks protect the nonallocating publication tail; the clean full server builds without warnings/errors. This is a standard-semantics managed adaptation of the unresolved imported rebalancer, not native ABI/tree-shape equivalence. [Integration evidence](identity-registry-integration.json) records the scope.
 
+## Stage 86: Player +5f00 through +5f70 prerequisites
+
+[This four-member cohort](player-cohort-5f00/README.md) owns the source-proved null-vector/reset states and reuses the exact KIndexNode/dual-sentinel factories. Independent Release validation passes14,861 assertions, twelve failure boundaries repeated sixteen times, fifteen static rejection cases, eight prior-byte patterns and eight compiled behavioral mutants. A fresh36-file snapshot, both unchanged Character/IntrusiveLists suites and the clean full server pass. The +5f28 destructor remains unproved: its NEW disposal deliberately does not run the separately recovered reset. Current symbolic vptr cleanup is tested on held wrapper state while constructor snapshots remain historical. [Integration evidence](player-cohort-5f00-integration.json) records the distinctions; whole Player and its capacity remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
