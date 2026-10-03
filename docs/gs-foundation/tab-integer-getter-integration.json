@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "cb3915df89c11546b46fd54e4eeba0d540d0468f",
+  "payloadManifestSha256": "ab10affcd702812c22827393cf11f70075d94a0472b7828981d28a7a5ccfd125",
+  "payloadFilesIncludingManifest": 17,
+  "sharedSourcesChanged": 1,
+  "baselineFiles": 26,
+  "validation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "scenariosEach": 14,
+    "assertionsEach": 39023,
+    "newStaticTests": 24,
+    "oldConfigAssertionsEach": 953,
+    "historicalSourceChecks": 193,
+    "historicalFrozenHashesVerified": true,
+    "nameQualifiedPackColumn2": {
+      "success": 3852,
+      "default": 3,
+      "domainRefusal": 0
+    },
+    "nameQualifiedLooseColumn2": {
+      "success": 4698,
+      "default": 247,
+      "domainRefusal": 0
+    },
+    "cleanFullServer": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "logSha256": {
+    "historical-config-static.log": "2fd0251b02cf290f4d1bffab82de599c141c42ddbee8c7b63e0445022605b5be",
+    "old-Release.log": "dc53d70496d034b08d2c41a2d1a123bb80d60c1892c1ab05dd4bb9a41d4c352c",
+    "build-new-Debug.log": "7b5226e7bd203fad3125ff99d25265c86198c12fc101b7262e3ac666a955e3b6",
+    "build-old-Debug.log": "c1723498215befb5b188e6ca6d8027e14dba45bc68c88f762bd7f2b30aacd75e",
+    "build-old-Release.log": "38c1586456066d5aeead4efcc6fd3e459a9162d8b2946ba95eeaebe4298959ef",
+    "prepare.log": "ecdc7ccee72b1fcc0dc894f3725be2e92a0e37da0c732cc28c2a319c02088e79",
+    "old-Debug.log": "dc53d70496d034b08d2c41a2d1a123bb80d60c1892c1ab05dd4bb9a41d4c352c",
+    "new-Debug.log": "4a509f0cc93e50c2c1da8ea490a50eb73a7a75686c10460d386b8d954abf9501",
+    "new-Release.log": "4a509f0cc93e50c2c1da8ea490a50eb73a7a75686c10460d386b8d954abf9501",
+    "historical-config-hashes.log": "683f8dc226e0cce8b651e37c203bb069aeedfb4276f2b05a125c790e0c325054",
+    "static-new.log": "2f55dc7882f49920b7f20ed62d8e84c59f3b0a0ff90be56445f8ae4104e4dd6c",
+    "build-new-Release.log": "734f255f214cc939ff61038a3054d44f01f70006ff4595bc41a0977bc4dec55e"
+  },
+  "serverLogSha256": "3fc22ee756ac4fd2a4209a22ff30090cf77ee62dc6f956622b9c06be1426a8c1",
+  "boundaries": [
+    "Exact fixed32-byte buffer with31 data bytes; empty cell -1 and out-of-range0 use caller default, nonempty ASCII status1 invokes defined conversion.",
+    "Whitespace-only nonempty cells yield0/status1 rather than default; all signed-index and truncation boundaries are tested.",
+    "NonASCII/overflow NEW refusal records only prior raw-cell status1, without original full getter return or output value.",
+    "Whole-table direct calls include explanatory-row refusals; source-name-qualified rows have no such refusals in the tested column2.",
+    "No NPC field assignment, numeric loader completion, original libc/GS/Lua execution or worlddb authority."
+  ]
+}

@@ -1,0 +1,64 @@
+2026-10-03 UTC. Final packaged aggregate run completed, all tests pass.
+Baseline: 9795ee3b41864092c7e092f2642bf3a705c2cfde; all 26 baseline files matched published Git blobs.
+One source edit only: KTabFile.cs. KIniFile.cs and Recovered_ByteContract.cs byte-identical.
+
+new-Debug.log:
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Name-filter-qualified rows: 3852 successful, 3 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+Name-filter-qualified rows: 4698 successful, 247 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+new-Release.log:
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Name-filter-qualified rows: 3852 successful, 3 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+Name-filter-qualified rows: 4698 successful, 247 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+old-Debug.log:
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+C# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation
+
+old-Release.log:
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+C# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation
+
+static-new.log:
+test_01_complete_contract (__main__.GetterContract.test_01_complete_contract) ... ok
+test_02_row_subtract_is_dword (__main__.GetterContract.test_02_row_subtract_is_dword) ... ok
+test_03_column_subtract_is_dword (__main__.GetterContract.test_03_column_subtract_is_dword) ... ok
+test_04_exact_raw_reader (__main__.GetterContract.test_04_exact_raw_reader) ... ok
+test_05_exact_buffer_capacity (__main__.GetterContract.test_05_exact_buffer_capacity) ... ok
+test_06_only_status_one_parses (__main__.GetterContract.test_06_only_status_one_parses) ... ok
+test_07_empty_default_branch (__main__.GetterContract.test_07_empty_default_branch) ... ok
+test_08_integer_parser_call (__main__.GetterContract.test_08_integer_parser_call) ... ok
+test_09_source_output_parsed_store (__main__.GetterContract.test_09_source_output_parsed_store) ... ok
+test_10_caller_default_not_zero (__main__.GetterContract.test_10_caller_default_not_zero) ... ok
+test_11_default_output_store (__main__.GetterContract.test_11_default_output_store) ... ok
+test_12_return_original_status (__main__.GetterContract.test_12_return_original_status) ... ok
+test_13_signed_row_upper_bound (__main__.GetterContract.test_13_signed_row_upper_bound) ... ok
+test_14_signed_column_upper_bound (__main__.GetterContract.test_14_signed_column_upper_bound) ... ok
+test_15_negative_row_reject (__main__.GetterContract.test_15_negative_row_reject) ... ok
+test_16_empty_has_negative_status (__main__.GetterContract.test_16_empty_has_negative_status) ... ok
+test_17_out_of_range_does_not_zero_buffer (__main__.GetterContract.test_17_out_of_range_does_not_zero_buffer) ... ok
+test_18_32bytes_copies_then_terminates (__main__.GetterContract.test_18_32bytes_copies_then_terminates) ... ok
+test_19_nonempty_status_is_one (__main__.GetterContract.test_19_nonempty_status_is_one) ... ok
+test_20_public_string_uses_same_raw_reader (__main__.GetterContract.test_20_public_string_uses_same_raw_reader) ... ok
+test_21_no_native_output_on_new_refusal (__main__.GetterContract.test_21_no_native_output_on_new_refusal) ... ok
+test_22_int_min_wrap_equivalence (__main__.GetterContract.test_22_int_min_wrap_equivalence) ... ok
+test_23_buffer_logical_prefix_cases (__main__.GetterContract.test_23_buffer_logical_prefix_cases) ... ok
+test_24_reject_unapproved_ini_change (__main__.GetterContract.test_24_reject_unapproved_ini_change) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.216s
+
+OK
+
+historical-config-static.log:
+PASS: 193 static evidence checks; elf=verified; source backups=not supplied
+Scope: exact static bytes plus our transcription tests; original GS/Lua never executed
+
+Four builds: 0 warnings / 0 errors. Original config FROZEN.sha256 passed against before bytes.
+Initial real-table test incorrectly assumed every direct column2 call lay in the ASCII domain. The production getter correctly refused high-byte description cells; final tests explicitly distinguish all direct rows and name-filter-qualified rows. No source implementation guard was weakened.
+No original GS/native/Lua execution, worlddb authority, target write, or whole-NPC/template-loader completion claim.

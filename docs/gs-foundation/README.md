@@ -443,6 +443,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The +87220/+87260/+872b0 members](player-independent-87220/README.md) now own actual scalar/function-identity state and distinct fresh tree headers. Independent validation passes28,285 assertions, eighteen failure boundaries repeated sixteen times, eighteen static negatives, six incoming patterns, ten compiled mutants, old Character regression, a fresh37-file snapshot and the clean full server. The original momentum.ini member is verifiably readable, but preceding +871a8 still requires its real rule loader; flag1 also follows an open-failure return and cannot mean successful load. [Integration evidence](player-independent-87220-integration.json) records these three independent components without claiming to cross the earlier whole-Player order gap.
 
+## Stage 97: source Tab integer getter and explicit conversion domain
+
+[The f5afd8 getter](tab-integer-getter/README.md) preserves raw cell status, caller defaults and the fixed31-data-byte truncation boundary. Independent Debug/Release each pass fourteen scenarios / 39,023 assertions and the953 unchanged Configuration assertions;24 new static checks,193 historical source checks, frozen hashes and the clean full server also pass. NEW non-ASCII/overflow refusals retain the prior cell observation rather than fabricating an original return. Direct calls on explanatory rows are separated from source-name-qualified rows, which have no refusals in the tested original column2. [Integration evidence](tab-integer-getter-integration.json) records this getter only; no NPC numeric fields are assigned yet.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

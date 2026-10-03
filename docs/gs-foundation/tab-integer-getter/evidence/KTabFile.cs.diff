@@ -1,0 +1,40 @@
+--- before/server/GS/Configuration/KTabFile.cs
++++ after/server/GS/Configuration/KTabFile.cs
+@@ -57,6 +57,23 @@
+         return new(1, Recovered_ByteContract.StringBytes(value, capacity));
+     }
+ 
++    /// <summary>Vtable +0x50, f5afd8: one-based indices, raw cell status
++    /// 1/-1/0, fixed 32-byte native buffer (31 logical data bytes). Only status 1
++    /// invokes the defined ASCII signed-decimal conversion. Empty/missing use
++    /// the explicit caller default. NEW non-ASCII/overflow refusal preserves
++    /// SourceCellStatus=1 in its exception; it is not a source cell-read failure.</summary>
++    public Recovered_IntegerResult Recovered_GetInteger(int row, int column, int defaultValue)
++    {
++        var observation = Recovered_GetString(row, column, capacity: 32);
++        if (observation.Status != 1) return new(observation.Status, defaultValue);
++        byte[] bytes = observation.Recovered_CopyBytes();
++        foreach (byte value in bytes)
++            if (value >= 128) throw new Recovered_TabIntegerDomainException("NonAsciiBuffer");
++        try { return new(1, Recovered_ByteContract.AtoiDefined(bytes)); }
++        catch (ArgumentException error)
++        { throw new Recovered_TabIntegerDomainException("SignedDecimalOverflow", error); }
++    }
++
+     /// <summary>Vtable +0x10, 0xf5b876. First matching first-column value, 127-byte candidate limit.</summary>
+     public int Recovered_FindRow(ReadOnlySpan<byte> name)
+     {
+@@ -81,3 +98,13 @@
+         return -1;
+     }
+ }
++
++/// <summary>NEW managed supported-domain refusal after a successful original
++/// cell observation. This is not a native return code, errno or output value.</summary>
++public sealed class Recovered_TabIntegerDomainException : ArgumentException
++{
++    public int SourceCellStatus => 1;
++    public string NewReason { get; }
++    internal Recovered_TabIntegerDomainException(string reason, Exception? inner = null)
++        : base("NEW Tab integer domain refusal: " + reason, inner) { NewReason = reason; }
++}
