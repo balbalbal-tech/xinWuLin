@@ -1,0 +1,29 @@
+{
+  "baseCommit": "3760bd30c2d1f2119d58f82531107c62c8263dd0",
+  "timestampUtc": "2026-10-03T17:22:26.723057+00:00",
+  "serialReleaseBuilds": 3,
+  "warnings": 0,
+  "errors": 0,
+  "newScenarios": 13,
+  "newAssertions": 1462964,
+  "independentChecks": 4673,
+  "elfRanges": 9,
+  "dynamicSymbols": 5,
+  "exactRel32Calls": 13,
+  "independentWorkspaceVectors": 20,
+  "actualIndependentRecordEntries": 38,
+  "unchangedDependencies": 26,
+  "unchangedMapsRegression": [
+    18,
+    412
+  ],
+  "defaultProjectReferences": "three deterministic outputs byte-identical",
+  "allUnsigned16LengthsTested": 65536,
+  "over127TailConsumed": false,
+  "shortReadPolicy": "NEW insufficient complete-read observation; stop before native call, not native partial-read semantics",
+  "nonemptyScript": "PendingRegistryLookup",
+  "sourceRecordLoopExecuted": false,
+  "npcCreated": false,
+  "originalGsExecuted": false,
+  "frozenFilesAfterRun": "unchanged"
+}

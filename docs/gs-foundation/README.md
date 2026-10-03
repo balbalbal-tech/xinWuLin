@@ -287,6 +287,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The bounded owner-association leaf](player-child-268/README.md) clears exactly two bytes and retains the identical typed owner parameter without dereferencing it. Independent serial Release validation passes ninety assertions, nine static rejection checks and the unchanged ActorSubobjects suite. Six padding bytes stay unknown; explicit null differs from unknown, and the real Player callsite is separately proved to pass its own this identity. No shared file changed or Player/authentication readiness is inferred. [Integration evidence](player-child-268-integration.json) records the exact scope.
 
+## Stage 58: original fixed-NPC record read prefix
+
+[The source-ordered record workspace](fixed-npc-entry/README.md) preserves actual cursor position, 208-byte knownness and the unsigned script-length branch: lengths above 127 clear only the first script byte without consuming a tail. Independent serial Release validation passes thirteen scenarios / 1,462,964 assertions, 4,673 cross-checks, the unchanged Maps suite and identical default-reference outputs. All 38 original records are tested as independent entry observations, not a completed creation loop. Nonempty script lookup, name replacement, AddNpc and post-creation actor work remain distinct gates; an insufficient observation is never called a native short-read result.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

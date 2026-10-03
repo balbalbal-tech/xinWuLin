@@ -1,0 +1,62 @@
+{
+  "gsRepositoryPin": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "elf": {
+    "path": "<input>/SO2GameSvrD.decoder-verified.elf",
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "executed": false
+  },
+  "mapsPak": {
+    "path": "<input>/gs-packages/maps_s.pak",
+    "bytes": 27162910,
+    "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585"
+  },
+  "actualMap100": {
+    "memberCount": 301,
+    "recordMembers": 36,
+    "independentRecordEntries": 38,
+    "sourceLoopExecuted": false,
+    "npcCreated": 0
+  },
+  "sourceEntry": "0x6ce51e",
+  "successfulReadCalls": [
+    "0x6ce544",
+    "0x6ce582"
+  ],
+  "partialReadSemanticsImplemented": false,
+  "workingIntervalRelativeToRbp": [
+    "-0x100",
+    "-0x30"
+  ],
+  "workspaceBytes": 208,
+  "sourceTailUnsignedMaximum": 127,
+  "overlongPayloadConsumed": 0,
+  "pendingDependencies": [
+    {
+      "entry": "0x6f654c",
+      "when": "nonempty script CString",
+      "required": "actual already-existing registry instance; source file/catalog presence does not establish membership"
+    },
+    {
+      "entry": "0x4ce256",
+      "when": "after actual registry branch or skipped/empty script branch",
+      "required": "explicit held paired replacement state; existing Npcs data contract is reusable but not applied here"
+    },
+    {
+      "entry": "0x4ca85e",
+      "when": "after replacement",
+      "required": "world-coordinate/actor pool/initialization chain, including4cb242,6d9ade,4ca9f6,4d5220,5ad3f6"
+    },
+    {
+      "entry": "0x5a9398",
+      "when": "only after AddNpc nonnull",
+      "required": "actor flags/state operation and conditional609580 callback"
+    }
+  ],
+  "existingProductionFilesModified": [],
+  "sourceAuthorityExclusions": [
+    "worlddb and derived inputs",
+    "Unity/client coordinates",
+    "npc_search spawn inference",
+    "original runtime/Lua execution"
+  ]
+}

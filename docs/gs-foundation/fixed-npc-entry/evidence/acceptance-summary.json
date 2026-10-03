@@ -1,0 +1,184 @@
+{
+  "status": "FROZEN_PASS",
+  "newSuite": {
+    "status": "PASS",
+    "scenarios": 13,
+    "checks": 1462964,
+    "passed": [
+      "fresh backing zeros remain unknown and explicit prior is owned",
+      "all65536 raw uint16 lengths preserve source unsigned127 split",
+      "length0 still observes zero-byte call then empty lookup before clear",
+      "127 reads full tail while128 and65535 never consume supplied tail",
+      "embedded NUL controls only later CString not read length or copied tail",
+      "all insufficient80 observations stop before virtual read and preserve prior",
+      "every insufficient tail observation preserves complete record and consumes no tail",
+      "workspace reuse preserves old tail and old snapshots keep their own cursor point",
+      "concurrent aliases are NEW stale admissions not synthetic successful reads",
+      "owned cursor and returned ranges cannot be changed by caller",
+      "explicit signed loop-entry and resource admission reject without effects",
+      "terminal prefix repeat is stable and provides no fake continuation API",
+      "actual38 original records independently prepare at proven Maps file offsets"
+    ],
+    "originalGsExecuted": false,
+    "registryLookupsInvented": false,
+    "npcsCreated": 0
+  },
+  "independentEvidence": {
+    "status": "PASS",
+    "checks": 4673,
+    "unchangedDependencies": 26,
+    "elfRanges": 9,
+    "dynamicSymbols": 5,
+    "rel32Targets": 13,
+    "instructionChecks": 7,
+    "independentVectors": 20,
+    "originalRecords": 38,
+    "originalMembersWithRecords": 36,
+    "originalGsExecuted": false,
+    "originalNpcLoopExecuted": false
+  },
+  "unchangedMapsRegression": {
+    "passed": true,
+    "assertions": 412,
+    "categories": [
+      "01 inclusive rect and Y-major X-minor order",
+      "02 exact original region path order",
+      "03 minimum three decimal digits, not fixed width",
+      "04 source GS origin and signed truncating coordinate conversion",
+      "05 worldset suffix uses ServerCount",
+      "06 assignment membership and duplicate matches retained",
+      "07 bounded decimal getter subset",
+      "08 malformed/inverted/unbounded rect rejection",
+      "09 unsafe/empty/truncated stem rejection",
+      "10 absent map key and rect are not fabricated",
+      "11 short present file branch ends at 51 bytes",
+      "12 directory count/bounds and section overflow",
+      "13 opaque extra directory sections shift payload base",
+      "14 overlapping region sections rejected",
+      "15 fixed record fields and payload consumed exactly",
+      "16 negative/excessive NPC count and short header",
+      "17 script maximum/truncation/trailing bytes",
+      "18 bounded fixed strings and defensive copies"
+    ],
+    "sourceArchiveSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+    "earlierSettingsArchiveSha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0",
+    "sharedMemberIds": 0,
+    "mapId": 100,
+    "Rect": {
+      "Left": 76,
+      "Top": 85,
+      "Right": 105,
+      "Bottom": 102,
+      "Width": 30,
+      "Height": 18,
+      "Count": 540
+    },
+    "explicitCallerServerCount": 1,
+    "explicitCallerServerIndices": [
+      1
+    ],
+    "actualServerConfigLoaded": false,
+    "resources": [
+      {
+        "pathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+        "fileId": "27e6088c",
+        "bytes": 46414,
+        "sha256": "53ff19c4d9e53b53772abd77a3536a19e7301f09ee50d46457ca71ab202e0495"
+      },
+      {
+        "pathHex": "5C6D6170735C776F726C647365745F312E696E69",
+        "fileId": "43570256",
+        "bytes": 1853,
+        "sha256": "908f55002b3912370c8e4d942ce46443bd94a957942e8fdfbfda756297a3d552"
+      },
+      {
+        "pathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+        "fileId": "ef51e1bc",
+        "bytes": 113,
+        "sha256": "565cd4b73513dd9c9f60a1b069072d42768c375b9da65906031576445cde53a3"
+      }
+    ],
+    "candidates": 540,
+    "readableRegionMembers": 301,
+    "absentRegionMembers": 239,
+    "fixedRecordRegions": 36,
+    "fixedRecordCount": 38,
+    "readableBytes": 637202,
+    "candidateDigest": "400721dd1e676f206832a698e69f6e5ba192731911d6a7a71ec1d47013b2121c",
+    "rawNpcDigest": "1e284d7c516a527de429cbada69a7003d1fc664af80a023981670d5d10731391",
+    "scope": "package-only read-only source descriptors; loose overrides, script validation and runtime entity creation not performed"
+  },
+  "builds": {
+    "releaseBuilds": 3,
+    "warnings": 0,
+    "errors": 0,
+    "defaultProjectReferenceIdentical": [
+      "tests.json",
+      "record-vectors.json",
+      "map100-fixed-entry.json"
+    ]
+  },
+  "actualSource": {
+    "packageSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+    "present": 301,
+    "npcMembers": 36,
+    "independentRecords": 38,
+    "originalLoopCompleted": false,
+    "editResult": {
+      "pathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038375C3038385F526567696F6E5F532E646174",
+      "recordOffset": 2112,
+      "originalSha256": "8d744bdbc29b8561cbba0301435faa0ebdce199f840614a7512ad594b59d706a",
+      "editedSha256": "a579fb12a84ed7e70782e3bc84a1d4b822eeec1554b1f83bbea1392384a7921e",
+      "byteOffset": 2190,
+      "newLength": 128,
+      "cursorAfter": 2192,
+      "phase": "PendingNameReplacementAt6ce5fc"
+    }
+  },
+  "outputs": [
+    {
+      "runtimeRelativePath": "tests.json",
+      "size": 1187,
+      "sha256": "564b11edd3a8fd283fbce66ff6bb6f88533e224a495aba419c3ac62ecf3c3829"
+    },
+    {
+      "runtimeRelativePath": "record-vectors.json",
+      "size": 334888,
+      "sha256": "0d245e9e3f17afabe1cd8e6a891ed8a9ffdffad766dc90888854b434f6247708"
+    },
+    {
+      "runtimeRelativePath": "map100-fixed-entry.json",
+      "size": 33044,
+      "sha256": "ffc4e95827722c744dbd1477f4f77146370feb7dae5a4623c09772f3681e0d22"
+    },
+    {
+      "runtimeRelativePath": "entry-evidence.json",
+      "size": 317,
+      "sha256": "f3c89478019505ab80ac53581c3be63f1333fbe25f9b9a7ae34f36ca6a8914bc"
+    },
+    {
+      "runtimeRelativePath": "maps/validation.json",
+      "size": 2619,
+      "sha256": "e79becf78a35ffec6432800074b8d1e5abd305d00005676db25665acbf23a745"
+    },
+    {
+      "runtimeRelativePath": "build.txt",
+      "size": 1852,
+      "sha256": "ec43612e7f1974227954c627ea68cc84ad62deb0fac575132c4ba7c32c84429c"
+    },
+    {
+      "runtimeRelativePath": "default-build.txt",
+      "size": 1672,
+      "sha256": "c2928c98130cfcfbd90d34576e2e7a1a5e3c4fc23986deff8afdd18f91b27aac"
+    }
+  ],
+  "existingFilesModified": false,
+  "unrun": [
+    "native GS/file backend/Lua execution",
+    "partial native read semantics",
+    "live script registry lookup",
+    "name replacement/actor admission/creation/callback composition",
+    "world/member readiness",
+    "CLR-fatal or native allocator exceptions"
+  ]
+}
