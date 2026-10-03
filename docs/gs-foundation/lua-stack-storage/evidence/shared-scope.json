@@ -1,0 +1,22 @@
+{
+  "existingSourceEdits": [],
+  "unchangedAssemblySources": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_FreshTable.cs",
+      "sha256": "862139b36cd0dab5bb2d18cf22a1dd72022a7da05be71df9abbdae73468c91ad"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TagTable.cs",
+      "sha256": "bc8007485f7e1c500c4d81b9fd05839a879d1bf9b1be43b51ebc0fce0ff88b6e"
+    }
+  ],
+  "newPartial": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StackStorage.cs",
+      "sha256": "d147ebbc5f6492fef26dc40baff410580c90b13345197a617ec11c450cf41b36"
+    }
+  ],
+  "compatibility": "Exact two-source published tag assembly or exact same two plus reviewed stack file; historical checkers/manifests unchanged",
+  "historicalProof": "Published tag aggregate on its exact historical snapshot",
+  "integratedBehavior": "All five old C# suites built with stack source and compared with historical JSON outputs"
+}

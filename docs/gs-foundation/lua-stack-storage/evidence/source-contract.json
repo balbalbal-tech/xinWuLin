@@ -1,0 +1,68 @@
+{
+  "entry": "0xf88c20",
+  "endExclusive": "0xf88cca",
+  "name": "No exact exported symbol; address-qualified implementation",
+  "caller": "0xf8e518 within f8e38b",
+  "callerArgumentRule": "argument==0 ? 1024 : int32(argument+20) wrapping",
+  "soleNormalCallee": "f88c4a -> f8b008(receiver,null,allocationBytes)",
+  "arithmetic": {
+    "allocationCells": "int32(size+40) wrapping",
+    "allocationBytes": "uint64(signextend64(allocationCells)<<4) wrapping",
+    "sourceB0Charge": "uint64(signextend64(originalSize)<<4) wrapping",
+    "limitCellIndex": "signextend64(originalSize)-1, not int32(size-1)"
+  },
+  "storeOrder": [
+    {
+      "address": "0xf88c56",
+      "field": "+08",
+      "value": "actual allocated backing identity"
+    },
+    {
+      "address": "0xf88c77",
+      "field": "+b0",
+      "value": "same TableOwner counter += size*16"
+    },
+    {
+      "address": "0xf88c9c",
+      "field": "+10",
+      "value": "same backing at cell size-1"
+    },
+    {
+      "address": "0xf88ca7",
+      "field": "+18",
+      "value": "original size DWORD"
+    },
+    {
+      "address": "0xf88cb6",
+      "field": "+00",
+      "value": "same backing at cell0"
+    },
+    {
+      "address": "0xf88cc4",
+      "field": "+20",
+      "value": "copy same actual position from +00"
+    }
+  ],
+  "cellDataWrites": 0,
+  "cellKnownness": "all unknown including40 reserve cells; CLR zeros not observed source writes",
+  "priorObservation": "f8e5c8 proves +08 null; other scoped positions not defaulted",
+  "reserveConsumer": "f88d54 adds0x280=40*16 to+10 before unresolved f89a38 call atf88d71; consumer not implemented",
+  "normalDomain": "NEW positive logical size, no wrapped allocation count, bounded cells/bytes, exclusive borrowed receiver fragment; failure before publication",
+  "ownership": "own byte array only; borrowed same TableOwner with no counter copy; C# record structs for positions/results; no mandatory allocation after source charge in admitted normal block",
+  "disposal": "NEW release of actual own byte backing only; historical source counter and borrowed tables/tags/context fields retained",
+  "pending": [
+    "f88cca capacity/error consumer",
+    "f89b9d protected receiver invocation",
+    "f8e994",
+    "f9d5c4",
+    "f861af",
+    "f86477",
+    "f85b35",
+    "f86223",
+    "f8e773 receiver close",
+    "original allocator errors, setjmp/longjmp, GC, libraries and Lua execution"
+  ],
+  "existingSourceEdits": [],
+  "vmReady": false,
+  "nativeOrLuaExecuted": false
+}

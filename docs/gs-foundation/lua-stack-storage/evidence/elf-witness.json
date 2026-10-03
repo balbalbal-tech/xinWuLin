@@ -1,0 +1,53 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "ranges": [
+    {
+      "label": "complete finite stack initializer",
+      "address": "0xf88c20",
+      "endExclusive": "0xf88cca",
+      "hex": "554889e54883ec1048897df88975f48b45f483c02848984889c248c1e204488b45f8be000000004889c7e8b92300004889c2488b45f848895008488b45f8488b80b00000008b55f44863d248c1e204488d1410488b45f8488990b0000000488b45f8488b40088b55f44863d24883ea0148c1e204488d1410488b45f848895010488b45f88b55f4895018488b45f8488b5008488b45f8488910488b45f8488b10488b45f848895020c9c3"
+    },
+    {
+      "label": "caller default and wrapping size adjustment",
+      "address": "0xf8e39c",
+      "endExclusive": "0xf8e3bf",
+      "hex": "c745e800000000488b45d08b008945ec837dec007509c745ec00040000eb048345ec14"
+    },
+    {
+      "label": "actual caller context stores then stack and unresolved helpers",
+      "address": "0xf8e4ed",
+      "endExclusive": "0xf8e541",
+      "hex": "488903488b45d8c780d400000001000000488b45d8c780d8000000000000008b55ec488b45d889d64889c7e803a7ffff488b45d84889c7e86b040000488b45d84889c7e88ff00000488b45d84889c7e8ff180000"
+    },
+    {
+      "label": "source observed-null storage initialization",
+      "address": "0xf8e5c4",
+      "endExclusive": "0xf8e5d0",
+      "hex": "488b45f848c7400800000000"
+    },
+    {
+      "label": "same receiver accounting initialization",
+      "address": "0xf8e6a4",
+      "endExclusive": "0xf8e6b3",
+      "hex": "488b45f848c780b0000000f0000000"
+    },
+    {
+      "label": "adjacent reserve consumer and pending errors",
+      "address": "0xf88cca",
+      "endExclusive": "0xf88d78",
+      "hex": "554889e54883ec1048897df88975f4488b45f8488b40104889c2488b45f8488b004889d14829c14889c848c1f8044889c28b45f448984839c27f71488b45f8488b40104889c2488b45f8488b40084889d14829c14889c848c1f8044889c2488b45f88b401883e80148984839c27e13488b45f8be050000004889c7e82b0d0000eb2a488b45f8488b4010488d9080020000488b45f848895010488b45f8488d354e665f004889c7e8c20c0000c9c3"
+    },
+    {
+      "label": "already-audited allocator normal/error branches",
+      "address": "0xf8b008",
+      "endExclusive": "0xf8b09d",
+      "hex": "554889e54883ec2048897df8488975f0488955e848837de800751b488b45f04889c7e891933c0048c745f000000000b800000000eb5d48837de8fc7613488b45f8488d35f8435f004889c7e8e0e9ffff488b55e8488b45f04889d64889c7e865a43c00488945f048837df000752148837df8007413488b45f8be040000004889c7e8e7e9ffffeb07b800000000eb04488b45f0c9c3"
+    },
+    {
+      "label": "protected receiver call and unresolved failure close",
+      "address": "0xf8e725",
+      "endExclusive": "0xf8e773",
+      "hex": "488d55ec488b45f8488d3557fcffff4889c7e861b4ffff85c07413488b45f84889c7e827000000b800000000eb1e488b45f8488b80b0000000488d1400488b45f8488990a8000000488b45f8c9c3"
+    }
+  ]
+}

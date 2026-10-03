@@ -411,6 +411,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The private owned creation context](npc-creation-prefix/README.md) composes the actual pool reservation, same-root index writes, ordered held identity-counter stores, same-root identity readback and real registry mapping. Independent Debug/Release each pass eighteen scenarios / 14,929 assertions, 27 static checks, unchanged registry/cold-pool regressions and a clean full-server build. Tests preserve partial effects at every selected mapping failure, distinguish Full diagnostics from managed budget refusal, and verify actual cleanup. It stops before the unclosed template initializer at 5ad3f6; no completed creation or world activation is claimed. [Integration evidence](npc-creation-prefix-integration.json) records the exact boundary.
 
+## Stage 89: actual Lua stack backing and source accounting
+
+[The finite stack initializer](lua-stack-storage/README.md) now allocates actual 16-byte cells and source-ordered typed positions on the same accounting owner as tables/tags. Independent validation passes fourteen scenarios / 17,423 checks plus 10,988 source/model checks. Five old suites produce twelve results identical to their historical versions; seventeen Release builds, nine compatibility cases, default references, byte-evidence regeneration and the clean full server pass. The physical forty-cell reserve is allocated but excluded from the original source accounting charge, and every payload byte remains unknown. This closes one actual storage prerequisite without implying VM-ready state or Lua execution. [Integration evidence](lua-stack-storage-integration.json) records the exact proof and compatibility boundaries.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

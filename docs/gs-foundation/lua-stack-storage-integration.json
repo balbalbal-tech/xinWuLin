@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "ea594bb43518241f8c7d57d54102551237be00f5",
+  "payloadManifestSha256": "007480064351d7c91019ef9d5a13f773b2901afcdbc4e3ec34d08e2382dfe1a9",
+  "newPayloadFiles": 18,
+  "parentIndependentAggregate": true,
+  "validation": {
+    "status": "FROZEN",
+    "newSuite": {
+      "scenarios": 14,
+      "checks": 17423,
+      "stackVectors": 80,
+      "arithmeticVectors": 2023,
+      "vmReady": false,
+      "nativeExecution": false
+    },
+    "sourceAndModel": {
+      "status": "STACK_SOURCE_AND_MODEL_PASS",
+      "checks": 10988,
+      "originalRanges": 8,
+      "originalBytes": 717,
+      "directCalls": 13,
+      "instructions": 25,
+      "unchangedDependencies": 93,
+      "arithmeticVectors": 2023,
+      "stackVectors": 80,
+      "oldSourceEdits": 0,
+      "nativeOrLuaExecuted": false,
+      "vmReady": false
+    },
+    "historicalProof": {
+      "publishedTagAggregate": "passed unchanged with ten zero-warning/error Release builds",
+      "tagChecks": 138376,
+      "tagSourceAndModelChecks": 1430,
+      "tagCompatibilityCases": 10,
+      "earlierByteChecks": [
+        3830,
+        1396,
+        1681,
+        1132
+      ]
+    },
+    "integratedBehavior": {
+      "previousCSharpSuites": [
+        {
+          "name": "ContextSelection",
+          "scenarios": 14,
+          "checks": 417538
+        },
+        {
+          "name": "FreshTable",
+          "scenarios": 14,
+          "checks": 67867
+        },
+        {
+          "name": "ProducerWords",
+          "scenarios": 14,
+          "checks": 193209
+        },
+        {
+          "name": "ContextArrayOwned",
+          "scenarios": 18,
+          "checks": 129038
+        },
+        {
+          "name": "TagTable",
+          "scenarios": 14,
+          "checks": 138376
+        }
+      ],
+      "historicalVsIntegratedIdenticalJsonFiles": 12
+    },
+    "newIntegratedAndDefaultReleaseBuilds": 7,
+    "historicalAggregateReleaseBuilds": 10,
+    "warnings": 0,
+    "errors": 0,
+    "compatibilityCases": 9,
+    "historicalTagCheckerExpectedRejection": true,
+    "reviewedAfterExactHistoricalFiles": 93,
+    "defaultReferenceIdenticalOutputs": 4,
+    "regeneratedIdenticalEvidenceFiles": 2,
+    "existingProductionSourceEdits": 0,
+    "frozenDependenciesUnchanged": 93,
+    "productionSourceSha256": "d147ebbc5f6492fef26dc40baff410580c90b13345197a617ec11c450cf41b36",
+    "runtimeResults": [
+      {
+        "path": "results.json",
+        "sha256": "1bc06c01d4d2b10bcb687b4982285266ec5728d461eec0ab3aa9c373f6317f60"
+      },
+      {
+        "path": "stack-vectors.json",
+        "sha256": "5894874ae631bc50963d7e28abfa5f98f2f7cc1fd843fee82ebe1cd79da23b3c"
+      },
+      {
+        "path": "arithmetic-vectors.json",
+        "sha256": "f238d1179d8d32c0907efee5d1ccaa738b9db32cc9f0177f9cf148eddc7b40b6"
+      },
+      {
+        "path": "original-evidence.json",
+        "sha256": "1c8887e0dcf1b7fc961bb9975932852406664bdbf5fb7a709b1930fa2325fadb"
+      },
+      {
+        "path": "historical-tag-rejection.json",
+        "sha256": "11f04da63969b395c977f1cd3cdb46de29e49684e9139ec5728c90e322884ba6"
+      },
+      {
+        "path": "build.txt",
+        "sha256": "021fc4ffb1f9cee7de1ae987b74299b0aa43cfb867876ffea0f1857b8e7531d2"
+      }
+    ],
+    "nativeOrLuaExecuted": false,
+    "vmReady": false
+  },
+  "cleanFullServer": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "parentLogSha256": {
+    "aggregate": "689ca01b7109fda66c72e9adc79f05878911b85b73a1ac514ce6f921e19d29f3",
+    "server": "9a67b277ab218a39e27a2d2a1561998eae9f6e9db71e8eb53e51402f965f120a"
+  },
+  "boundaries": [
+    "Actual same-owner storage/accounting and typed positions, no cell payload initialization inferred from CLR zero.",
+    "Explicit bounded normal domain; zero/negative/overflow vectors are arithmetic evidence only.",
+    "NEW buffer lifetime and limits; no original VM destructor, stack push, instruction or full VM readiness.",
+    "No existing source or historical checker modified; unchanged checker deliberately rejects unreviewed source sets."
+  ]
+}
