@@ -1,0 +1,87 @@
+{
+  "allSevenEntrypointsExecutedIndependently": true,
+  "entries": [
+    {
+      "entrypoint": "tests/GsConfig.OwnedMemberInspection/run-tests.sh",
+      "passed": true,
+      "builds": 9,
+      "warnings": 0,
+      "errors": 0,
+      "terminalEvidence": [
+        "GS_OWNED_MEMBER_INSPECTION PASS scenarios=5 assertions=81",
+        "GS_OWNED_MEMBER_INSPECTION_CLI PASS checks=65",
+        "GS_OWNED_MEMBER_ORACLE PASS checks=2236",
+        "GS_OWNED_MEMBER_DEFAULT_COMPATIBILITY PASS checks=4"
+      ]
+    },
+    {
+      "entrypoint": "tests/GsFoundation.Bootstrap/run-tests.sh",
+      "passed": true,
+      "builds": 2,
+      "warnings": 0,
+      "errors": 0,
+      "terminalEvidence": [
+        "GS_BOOTSTRAP PASS scenarios=10 checks=54",
+        "GS_BOOTSTRAP_CLI PASS checks=17",
+        "GS_BOOTSTRAP_STATIC_EVIDENCE PASS checks=23"
+      ]
+    },
+    {
+      "entrypoint": "tests/GsConfig.MapInspection/run-tests.sh",
+      "passed": true,
+      "builds": 3,
+      "warnings": 0,
+      "errors": 0,
+      "terminalEvidence": [
+        "GS_MAP_INSPECTION PASS scenarios=8 checks=97",
+        "GS_MAP_INSPECTION_CLI PASS checks=17"
+      ]
+    },
+    {
+      "entrypoint": "tests/GsConfig.NpcInspection/run-tests.sh",
+      "passed": true,
+      "builds": 4,
+      "warnings": 0,
+      "errors": 0,
+      "terminalEvidence": [
+        "GS_NPC_INSPECTION PASS scenarios=7 checks=52",
+        "GS_NPC_INSPECTION_CLI PASS checks=32"
+      ]
+    },
+    {
+      "entrypoint": "tests/GsConfig.ScriptInspection/run-tests.sh",
+      "passed": true,
+      "builds": 5,
+      "warnings": 0,
+      "errors": 0,
+      "terminalEvidence": [
+        "GS_SCRIPT_INSPECTION PASS scenarios=8 assertions=48",
+        "GS_SCRIPT_INSPECTION_CLI PASS checks=31"
+      ]
+    },
+    {
+      "entrypoint": "tests/GsConfig.PointInspection/run-tests.sh",
+      "passed": true,
+      "builds": 6,
+      "warnings": 0,
+      "errors": 0,
+      "terminalEvidence": [
+        "GS_POINT_INSPECTION PASS scenarios=7 assertions=46",
+        "GS_POINT_INSPECTION_CLI PASS checks=25"
+      ]
+    },
+    {
+      "entrypoint": "tests/GsConfig.LayoutInspection/run-tests.sh",
+      "passed": true,
+      "builds": 7,
+      "warnings": 0,
+      "errors": 0,
+      "terminalEvidence": [
+        "GS_LAYOUT_INSPECTION PASS scenarios=6 assertions=52",
+        "GS_LAYOUT_INSPECTION_CLI PASS checks=47",
+        "GS_LAYOUT_HELD_ORACLE PASS checks=3",
+        "Exact historical CLI comparison SKIPPED: historical baseline unavailable"
+      ]
+    }
+  ]
+}

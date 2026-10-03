@@ -299,6 +299,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The finite static investigation](player-string-boundary/README.md) proves the GLIBCXX_3.4 constructor/assignment/destructor bindings, provider requirement, COPY relocation and scoped caller-side representation uses. Post-integration verification passes seventeen mutation-rejection cases, exact ELF reproduction and metadata-only inspection of 195,695 archive entries. Original provider bytes remain unresolved; BSS zeros and the old ABI version do not supply their runtime contents. The later empty assignment stays distinct. This stage proposes but does not implement a NEW managed semantic adapter; [integration evidence](player-string-boundary-integration.json) records the boundary before that separate implementation.
 
+## Stage 61: owned member loading through the configuration entry
+
+[The opt-in owned-member inspection](owned-member-inspection/README.md) connects the actual held layout, original raw member request and selected package provenance to owned region loading/release. Independent serial Release validation passes five scenarios / 81 assertions, 65 CLI checks, 2,236 original-byte/state checks and four identical pre-integration CLI comparisons. All six earlier entrypoint runners pass with twelve assertion sources unchanged. Real pending NPC/object boundaries are reported and explicitly cancelled; header counts never become spawn counts, absent observations remain absent, and all session/pool ownership returns to zero. Positive original outer returns remain unknown, and no world readiness or entity creation is claimed.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

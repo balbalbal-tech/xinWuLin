@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "checks": 4,
+  "cases": [
+    {
+      "case": "missing-input",
+      "exit": 2,
+      "exactStdoutEqual": true,
+      "exactStderrEqual": true
+    },
+    {
+      "case": "configuration",
+      "exit": 0,
+      "exactStdoutEqual": true,
+      "exactStderrEqual": true
+    },
+    {
+      "case": "all-old-options",
+      "exit": 0,
+      "exactStdoutEqual": true,
+      "exactStderrEqual": true
+    },
+    {
+      "case": "all-old-including-layout",
+      "exit": 0,
+      "exactStdoutEqual": true,
+      "exactStderrEqual": true
+    }
+  ]
+}

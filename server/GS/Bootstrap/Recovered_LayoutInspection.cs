@@ -55,7 +55,11 @@ internal static class Recovered_LayoutInspection
 {
     internal static RegionLayoutInspectionReport Inspect(Recovered_MapDescriptor? descriptor,
         MapInspectionReport map, RegionLayoutInspectionRequest request)
+        => Inspect(descriptor, map, request, out _);
+    internal static RegionLayoutInspectionReport Inspect(Recovered_MapDescriptor? descriptor,
+        MapInspectionReport map, RegionLayoutInspectionRequest request, out Recovered_RegionArrayLayout? heldLayout)
     {
+        heldLayout = null;
         var root = request.Root(); var prefix = request.Prefix(); Recovered_RegionArrayLayout? layout = null;
         RegionLayoutInspectionReport Report(bool success, bool complete, string status, string? unsupported = null) =>
             new(true, success, complete, status, map.MapId, map.AssignmentMatched, descriptor is not null,
@@ -86,6 +90,7 @@ internal static class Recovered_LayoutInspection
         try { layout = Recovered_RegionArrayLayout.Recovered_BeginNormalLayoutAt6da8f8(descriptor, root, prefix, request.Budget); }
         catch (Recovered_RegionArrayLayoutException ex) { return Report(false, false, "layout_budget_admission_rejected; layout_not_started", ex.Message); }
         var phase = layout.Recovered_RunToLayoutBoundary();
+        heldLayout = layout; // Same actual objects, retained only by this bounded Bootstrap invocation.
         bool complete = phase == Recovered_RegionLayoutPhase.LayoutBoundaryAt6dac3f;
         return Report(complete, complete, complete ? "normal_layout_boundary_reached; member_loading_not_performed" : "unsupported_prefix_observation; constructed_partial_state_held");
     }
@@ -94,7 +99,7 @@ internal static class Recovered_LayoutInspection
         var storage = path.CopyStorage();
         return new(provenance, storage.Length, Convert.ToHexString(SHA256.HashData(storage)).ToLowerInvariant());
     }
-    private static LayoutHeldStateSummary Summarize(Recovered_RegionArrayLayout layout)
+    internal static LayoutHeldStateSummary Summarize(Recovered_RegionArrayLayout layout)
     {
         // v1: ASCII domain, LE32 held-count; row-major regions,8072 records each of
         // (LE32 evidence, presence byte, value-or0 byte), then six ordered list records:

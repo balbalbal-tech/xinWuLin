@@ -18,6 +18,7 @@
     <ProjectReference Include="$(GsFoundationRoot)/ScriptStartup/Recovered.GsScriptStartup.csproj" />
     <ProjectReference Include="$(GsFoundationRoot)/WorldMap/Recovered.GsWorldMap.csproj" />
     <ProjectReference Include="$(GsFoundationRoot)/RegionArrayLayout/GsFoundation.RegionArrayLayout.csproj" />
+    <ProjectReference Include="$(GsFoundationRoot)/OwnedRegionMember/GsFoundation.OwnedRegionMember.csproj" />
     <Compile Include="*.cs" />
   </ItemGroup>
   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />

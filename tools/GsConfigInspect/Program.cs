@@ -15,7 +15,7 @@ internal static class Program
     {
         try
         {
-            var bindings = Parse(args, out var mapRequest, out var npcRequest, out var scriptRequest, out var pointRequest, out var layoutOptions); // Validate the complete option set before any file read.
+            var bindings = Parse(args, out var mapRequest, out var npcRequest, out var scriptRequest, out var pointRequest, out var layoutOptions, out var ownedRequest); // Validate the complete option set before any file read.
             var inputs = new List<SuppliedInput>(); long totalBytes = 0;
             RegionLayoutInspectionRequest? layoutRequest = null;
             if (layoutOptions is not null)
@@ -33,24 +33,25 @@ internal static class Program
             var report = Recovered_ConfigBootstrap.Inspect(inputs.Where(i => i.Kind is SuppliedInputKind.LooseIni or SuppliedInputKind.Package), mapRequest,
                 mapRequest is null ? null : inputs.Where(i => i.Kind == SuppliedInputKind.MapLooseBytes), npcRequest,
                 npcRequest is null ? null : inputs.Where(i => i.Kind == SuppliedInputKind.NpcLooseBytes), scriptRequest,
-                scriptRequest is null ? null : inputs.Where(i => i.Kind == SuppliedInputKind.ScriptLooseBytes), pointRequest, layoutRequest);
+                scriptRequest is null ? null : inputs.Where(i => i.Kind == SuppliedInputKind.ScriptLooseBytes), pointRequest, layoutRequest, ownedRequest);
             Console.WriteLine(JsonSerializer.Serialize(new {
                 Cli = "GsConfigInspect: NEW read-only catalog adapter",
                 ExplicitBindings = bindings.Select(b => new { b.SourceId, b.Kind, VirtualPathHex = Convert.ToHexString(b.VirtualPath), b.ExplicitHostPath }),
                 Report = report
             }, Json));
-            return report.ConfigurationReadSuccess && (report.MapInspection?.MapInspectionSucceeded ?? true) && (report.NpcDefinitionInspection?.NpcInspectionSucceeded ?? true) && (report.ScriptStartupInspection?.ScriptInspectionSucceeded ?? true) && (report.PointInspection?.PointInspectionSucceeded ?? true) && (report.RegionLayoutInspection?.LayoutInspectionSucceeded ?? true) ? 0 : 2;
+            return report.ConfigurationReadSuccess && (report.MapInspection?.MapInspectionSucceeded ?? true) && (report.NpcDefinitionInspection?.NpcInspectionSucceeded ?? true) && (report.ScriptStartupInspection?.ScriptInspectionSucceeded ?? true) && (report.PointInspection?.PointInspectionSucceeded ?? true) && (report.RegionLayoutInspection?.LayoutInspectionSucceeded ?? true) && (report.OwnedRegionMemberInspection?.OwnedMemberInspectionSucceeded ?? true) ? 0 : 2;
         }
         catch (Exception e) when (e is ArgumentException or FormatException or IOException or UnauthorizedAccessException)
         {
             Console.WriteLine(JsonSerializer.Serialize(new { ServerReady = false, ConfigurationReadSuccess = false,
-                ErrorType = e.GetType().Name, Error = e.Message, Usage = "--package-config FILE [--gs-version FILE] [--pak VIRTUAL_PATH_HEX FILE]... [--map-id 100 --server-count N --effective-server-indices I[,I...] [--map-loose VIRTUAL_PATH_HEX FILE]...] [--npc-definitions [--npc-selector-sha256 HEX] [--npc-loose VIRTUAL_PATH_HEX FILE]...] [--script-startup [--script-selector-sha256 HEX] [--script-loose VIRTUAL_PATH_HEX FILE]...] [--gs-point GS_X GS_Y]... [--region-layout --layout-root-observation FILE --layout-prefix-observation FILE [--layout-max-regions N] [--layout-max-accounted-bytes N]]; no directory scan" }, Json));
+                ErrorType = e.GetType().Name, Error = e.Message, Usage = "--package-config FILE [--gs-version FILE] [--pak VIRTUAL_PATH_HEX FILE]... [--map-id 100 --server-count N --effective-server-indices I[,I...] [--map-loose VIRTUAL_PATH_HEX FILE]...] [--npc-definitions [--npc-selector-sha256 HEX] [--npc-loose VIRTUAL_PATH_HEX FILE]...] [--script-startup [--script-selector-sha256 HEX] [--script-loose VIRTUAL_PATH_HEX FILE]...] [--gs-point GS_X GS_Y]... [--region-layout --layout-root-observation FILE --layout-prefix-observation FILE [--layout-max-regions N] [--layout-max-accounted-bytes N]] [--owned-region-members --world-field08 SIGNED32 [--member-max-bytes N] [--member-max-steady-bytes N] [--member-max-admission-bytes N] [--member-total-decoded-bytes N]]; no directory scan" }, Json));
             return 64;
         }
     }
-    private static List<Binding> Parse(string[] args, out MapInspectionRequest? mapRequest, out NpcDefinitionInspectionRequest? npcRequest, out ScriptStartupInspectionRequest? scriptRequest, out GsPointInspectionRequest? pointRequest, out LayoutOptions? layoutOptions)
+    private static List<Binding> Parse(string[] args, out MapInspectionRequest? mapRequest, out NpcDefinitionInspectionRequest? npcRequest, out ScriptStartupInspectionRequest? scriptRequest, out GsPointInspectionRequest? pointRequest, out LayoutOptions? layoutOptions, out OwnedRegionMemberInspectionRequest? ownedRequest)
     {
         var bindings = new List<Binding>();
+        bool ownedRequested = false; int? rawWorld08 = null, memberBytes = null, steadyBytes = null, admissionBytes = null, totalBytes = null;
         bool layoutRequested = false; string? layoutRoot = null, layoutPrefix = null;
         int? layoutMaxRegions = null, layoutMaxBytes = null;
         var points = new List<GsInspectionPoint>();
@@ -60,6 +61,21 @@ internal static class Program
         for (int i = 0; i < args.Length;)
         {
             string option = args[i++]; byte[] path; SuppliedInputKind kind;
+            if (option == "--owned-region-members") { if (ownedRequested) throw new ArgumentException("Duplicate owned member mode"); ownedRequested = true; continue; }
+            if (option is "--world-field08" or "--member-max-bytes" or "--member-max-steady-bytes" or "--member-max-admission-bytes" or "--member-total-decoded-bytes")
+            {
+                if (i >= args.Length) throw new ArgumentException("Missing explicit owned member operand/budget");
+                int value = ParseInteger(args[i++]);
+                switch (option)
+                {
+                    case "--world-field08": if(rawWorld08 is not null) throw new ArgumentException("Duplicate raw world+8 operand"); rawWorld08=value; break;
+                    case "--member-max-bytes": if(memberBytes is not null) throw new ArgumentException("Duplicate member byte budget"); memberBytes=value; break;
+                    case "--member-max-steady-bytes": if(steadyBytes is not null) throw new ArgumentException("Duplicate steady byte budget"); steadyBytes=value; break;
+                    case "--member-max-admission-bytes": if(admissionBytes is not null) throw new ArgumentException("Duplicate admission byte budget"); admissionBytes=value; break;
+                    default: if(totalBytes is not null) throw new ArgumentException("Duplicate cumulative byte budget"); totalBytes=value; break;
+                }
+                continue;
+            }
             if (option == "--region-layout") { if (layoutRequested) throw new ArgumentException("Duplicate region layout option"); layoutRequested = true; continue; }
             if (option is "--layout-root-observation" or "--layout-prefix-observation" or "--layout-max-regions" or "--layout-max-accounted-bytes")
             {
@@ -133,6 +149,11 @@ internal static class Program
         var budget = new Recovered_RegionLayoutBudget(layoutMaxRegions ?? 1024, layoutMaxBytes ?? 64 * 1024 * 1024);
         RegionLayoutInspectionRequest.ValidateBudget(budget);
         layoutOptions = layoutRequested ? new(layoutRoot!, layoutPrefix!, budget) : null;
+        bool anyOwnedOption = ownedRequested || rawWorld08 is not null || memberBytes is not null || steadyBytes is not null || admissionBytes is not null || totalBytes is not null;
+        if(anyOwnedOption && (!ownedRequested || rawWorld08 is null || layoutOptions is null))
+            throw new ArgumentException("Owned members require --owned-region-members, explicit --world-field08 and the complete --region-layout observation group");
+        ownedRequest = ownedRequested ? new(rawWorld08!.Value, memberBytes ?? 8*1024*1024,
+            steadyBytes ?? 64L*1024*1024, admissionBytes ?? 72L*1024*1024, totalBytes ?? OwnedRegionMemberInspectionRequest.MaximumTotalDecodedBytes) : null;
         return bindings; // No package-config option is a valid missing-input report, never auto-discovery.
     }
     private static int ParseInteger(string text)
