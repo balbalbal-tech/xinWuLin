@@ -1,0 +1,137 @@
+Accepted serial .NET 8 validation, default project references
+8.0.425
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.PlayerCohort6838 -> <staging>/runtime/gs-foundation/player-cohort-6838/bin/module/Release/net8.0/GsFoundation.PlayerCohort6838.dll
+  GsFoundation.PlayerCohort6838.Tests -> <staging>/runtime/gs-foundation/player-cohort-6838/bin/tests/Release/net8.0/GsFoundation.PlayerCohort6838.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.94
+PASS: 2371467 assertions; 20 failure boundaries x4; warm construction+disposal CLR allocated bytes/cohort=264888; not retained/peak/native sizeof
+PASS: four ordered constructor profiles, exact empty body, fresh-null vector cleanup; latter two native destructors unproved
+PASS: 18 static negatives and 8 incoming patterns; large unwritten prefix/tail remain unknown
+reject: invented empty-constructor store
+reject: invented empty-cleanup store
+reject: vector start nonnull
+reject: vector end store skipped
+reject: vector capacity store out of bounds
+reject: vector cleanup unknown input byte
+reject: vector cleanup reaches native free
+reject: first memset too long
+reject: first memset skipped
+reject: second memset overlaps unknown padding
+reject: second memset displaced
+reject: source flag one changed
+reject: DWORD overwrites unwritten bytes
+reject: late owner null store missing
+reject: repeated flag write skipped
+reject: sparse prefix incorrectly initialized
+reject: sparse owner pointer truncated
+reject: sparse tail reads unknown prior field
+
+Accepted build/default-reference test/static commands exited 0.
+Ten independent compiled behavioral mutations of the final managed source and test, each Release -m:1 build exit 0; assertion failures below. Later static contract addition only pins the unreachable release helper; final build/proof tests above include it.
+[
+  {
+    "name": "sparse unknown prefix zeroed",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: actual scalar or source-unknown byte"
+  },
+  {
+    "name": "knownness invented on allocation",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: exact partial source knownness, independent of CLR defaults"
+  },
+  {
+    "name": "clear replaced by successful counter only",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: actual scalar or source-unknown byte"
+  },
+  {
+    "name": "repeat flag write skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: actual scalar or source-unknown byte"
+  },
+  {
+    "name": "vector pointer assignment skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: actual scalar or source-unknown byte"
+  },
+  {
+    "name": "native cleanup guessed for sparse member",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: unknown destructor separate from NEW clear/drop"
+  },
+  {
+    "name": "backing clear skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: NEW clear executes on altered backing"
+  },
+  {
+    "name": "retained view keeps backing",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: retained views drop backing references"
+  },
+  {
+    "name": "failure returns incomplete object",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: expected New_Player6838InjectedFailure, got ObjectDisposedException"
+  },
+  {
+    "name": "borrowed child destroys owner",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: expected InvalidOperationException, got Exception"
+  }
+]
+
+No shared source/project changed or referenced. No old-module regression result inferred. Original GS/native/Lua code never executed. Native destructor remains unproved for +68f8 and +47120.
+Previously parent-reproduced bare parallel Restore exit 1 with zero diagnostics remains unexplained; only accepted serial -m:1 build claimed here. No complete-server build claim.
+
+Fresh whitelist-only candidate snapshot: 17 files.
+Commands: prepare_isolated_validation.py --published-root <target> --output runtime/isolated-candidate; within snapshot: default-reference build -c Release -m:1, managed test DLL, verify_elf.py --elf <original-ELF>, test_static_contract.py --elf <original-ELF>, check_whitelist.py --published-root <target>. All exited 0.
+  Determining projects to restore...
+  Restored <staging>/runtime/isolated-candidate/tests/GsFoundation.PlayerCohort6838/GsFoundation.PlayerCohort6838.Tests.csproj (in 79 ms).
+  Restored <staging>/runtime/isolated-candidate/server/GS/PlayerCohort6838/GsFoundation.PlayerCohort6838.csproj (in 71 ms).
+  GsFoundation.PlayerCohort6838 -> <staging>/runtime/isolated-candidate/runtime/gs-foundation/player-cohort-6838/bin/module/Release/net8.0/GsFoundation.PlayerCohort6838.dll
+  GsFoundation.PlayerCohort6838.Tests -> <staging>/runtime/isolated-candidate/runtime/gs-foundation/player-cohort-6838/bin/tests/Release/net8.0/GsFoundation.PlayerCohort6838.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.24
+PASS: 2371467 assertions; 20 failure boundaries x4; warm construction+disposal CLR allocated bytes/cohort=264888; not retained/peak/native sizeof
+PASS: four ordered constructor profiles, exact empty body, fresh-null vector cleanup; latter two native destructors unproved
+PASS: 18 static negatives and 8 incoming patterns; large unwritten prefix/tail remain unknown
+reject: invented empty-constructor store
+reject: invented empty-cleanup store
+reject: vector start nonnull
+reject: vector end store skipped
+reject: vector capacity store out of bounds
+reject: vector cleanup unknown input byte
+reject: vector cleanup reaches native free
+reject: first memset too long
+reject: first memset skipped
+reject: second memset overlaps unknown padding
+reject: second memset displaced
+reject: source flag one changed
+reject: DWORD overwrites unwritten bytes
+reject: late owner null store missing
+reject: repeated flag write skipped
+reject: sparse prefix incorrectly initialized
+reject: sparse owner pointer truncated
+reject: sparse tail reads unknown prior field
+PASS: 14 new files, no shared edits, 2 unchanged dependencies

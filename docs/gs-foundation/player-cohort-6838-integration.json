@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "3d8306d6a6beb50fb2ba5e879f2f094f3461c15b",
+  "payloadManifestSha256": "ac3623b83657d7da038b4100b137b07c61ab5aac2204064723a69c23e386f323",
+  "newPayloadFiles": 15,
+  "unchangedStaticDependencies": 2,
+  "validation": {
+    "ReleaseAssertions": 2371467,
+    "failureBoundaries": 20,
+    "failureLoopRepeats": 4,
+    "staticNegativeCases": 18,
+    "incomingBytePatterns": 8,
+    "compiledMutantsRejected": 10,
+    "freshSnapshotFiles": 17,
+    "actualBackingBytes": 264192,
+    "warmConstructionAndDisposalClrAllocatedBytesPerCohort": 264888,
+    "cleanFullServer": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "logSha256": {
+    "tests.txt": "5c0dcc265cbc24f9cb39b2ca666c7bfafdcb08b1804fd390c3bdb928cdfeebcf",
+    "snapshot-build.txt": "7ed5c3c1baf5cc063e1d5e345079170cf0e67d8785b716b7c99fdbdcf8c0f6a6",
+    "static-tests.txt": "8ae2ba717efb457ca97643676e5797418e9f688b68a56d24d6bbaf02f0ba37c6",
+    "source-proof.txt": "cadbb8ea31416e7a7bb330bdbee5684bb51ed3528b6c73af8785ddc5c6f338ef",
+    "build.txt": "ead25a8bb5a5439d26eb88e5ddec3c2af019ef3ae692e60eec887a9875cd938c",
+    "snapshot.txt": "52ec542eff8847d81b18787064f4ed8d4b6e93730f6437811e63c01c57b108e5",
+    "snapshot-tests.txt": "5c0dcc265cbc24f9cb39b2ca666c7bfafdcb08b1804fd390c3bdb928cdfeebcf",
+    "server-build.txt": "eef17bc2d1520b7ddd83f2e566e9385a8d2501136d4cf69de02185af6dd019fc",
+    "whitelist.txt": "de7f864b3c5099bf5594bf75f22d330457facc1e4522c3fa03c390ac1984b2dc",
+    "snapshot-static.txt": "8ae2ba717efb457ca97643676e5797418e9f688b68a56d24d6bbaf02f0ba37c6",
+    "mutants.txt": "c64f93e102836d5c3869c689e9e1f03cda4d7344c2a8247a2c7e849f1d79158d"
+  },
+  "boundaries": [
+    "Four actual prerequisites and actual task-storage constructor backing, not whole Player or task authorization/gameplay.",
+    "The fully proven aaa044 constructor is object-effect-empty; that is not a substitute for any unknown callback.",
+    "The fresh-null vector cleanup is10 functions/9calls/5reads/0stores; nonfresh state is refused.",
+    "The large unknown +47120 prefix is not allocated or inferred zero; unknown destructors remain explicit NEW cleanup.",
+    "Retained views and partial failures clear and drop actual private backing references, without claiming immediate CLR collection.",
+    "Initial unresolved Player positions decrease36 to32; no1800-player allocation or player-capacity change, GS/native/Lua execution or worlddb authority."
+  ]
+}

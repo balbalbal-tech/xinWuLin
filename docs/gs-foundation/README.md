@@ -427,6 +427,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The finite two-bucket owner](lua-bucket-storage/README.md) now publishes two actual eight-byte buffers in source order, updates the shared accounting/size/count state and reads the second bucket to copy its value into the first. Independent validation passes fourteen scenarios / 727 assertions and6,347 source/model checks. Six old suites retain fifteen identical outputs;25 Release builds, ten strict compatibility cases, default references, evidence regeneration and a clean full-server build pass. The second-allocation failure preserves the first buffer, while NEW cancellation frees only owned resources. [Integration evidence](lua-bucket-storage-integration.json) records the data-flow and lifetime checks; keyword insertion and full VM creation remain later boundaries.
 
+## Stage 93: actual Player task-storage constructor backing
+
+[The +6838/+68c8/+68f8/+47120 cohort](player-cohort-6838/README.md) closes four further local prerequisites, including262,144+2,048 actual backing bytes and source-ordered scalar writes. Independent Release validation passes2,371,467 assertions, twenty failure boundaries repeated four times, eighteen static negatives, eight incoming patterns, ten compiled mutants and a fresh17-file snapshot; the clean full server passes. The large unknown fourth-member prefix is neither allocated nor filled with invented zeros. Retained views and partial failures verify real clear/drop behavior. [Integration evidence](player-cohort-6838-integration.json) records the bounded allocation sample and unproved destructors; this does not implement task permissions, rewards or whole Player.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
