@@ -21508,17 +21508,26 @@
       "vertices": 493,
       "triangles": 632,
       "skin_count": 1,
-      "animations": {},
+      "kind": "skinned_prefab",
+      "animations": {
+        "idle": {
+          "source": "Assets/Resources/relax_82.anim",
+          "duration": 1.0,
+          "tracks": 114,
+          "unmatched_paths": [],
+          "loop": true
+        }
+      },
       "warnings": [],
       "source_files": [
         "Assets/AssetUse/NPC/npc_10094.prefab",
         "Assets/Material/npc_10094.mat",
         "Assets/Mesh/npc_10039.asset",
+        "Assets/Resources/relax_82.anim",
         "Assets/Texture2D/npc_10094.png"
       ],
-      "buffer_bytes": 37112,
-      "coordinates": "Unity left-handed converted to glTF/Godot by reflecting Z; transforms and inverse bind matrices preserved. Native model height approx 1.2m for players; caller owns world scale.",
-      "kind": "skinned_prefab"
+      "buffer_bytes": 175432,
+      "coordinates": "Unity left-handed converted to glTF/Godot by reflecting Z; transforms and inverse bind matrices preserved. Native model height approx 1.2m for players; caller owns world scale."
     },
     {
       "id": "npc_10095",
@@ -23469,17 +23478,26 @@
       "vertices": 3154,
       "triangles": 3388,
       "skin_count": 1,
-      "animations": {},
+      "kind": "skinned_prefab",
+      "animations": {
+        "idle": {
+          "source": "Assets/Resources/relax_38.anim",
+          "duration": 1.0,
+          "tracks": 141,
+          "unmatched_paths": [],
+          "loop": true
+        }
+      },
       "warnings": [],
       "source_files": [
         "Assets/AssetUse/NPC/npc_10167.prefab",
         "Assets/Material/npc_10167.mat",
         "Assets/Mesh/npc_10167.asset",
+        "Assets/Resources/relax_38.anim",
         "Assets/Texture2D/npc_10167.png"
       ],
-      "buffer_bytes": 219712,
-      "coordinates": "Unity left-handed converted to glTF/Godot by reflecting Z; transforms and inverse bind matrices preserved. Native model height approx 1.2m for players; caller owns world scale.",
-      "kind": "skinned_prefab"
+      "buffer_bytes": 412036,
+      "coordinates": "Unity left-handed converted to glTF/Godot by reflecting Z; transforms and inverse bind matrices preserved. Native model height approx 1.2m for players; caller owns world scale."
     },
     {
       "id": "npc_10168",
@@ -44685,6 +44703,271 @@
       "buffer_bytes": 15312,
       "coordinates": "Unity left-handed converted to glTF/Godot by reflecting Z; transforms and inverse bind matrices preserved. Native model height approx 1.2m for players; caller owns world scale.",
       "attachment_root_reset": "Unity PartInfo.LoadAsset sets the instantiated weapon root local transform to identity"
+    },
+    {
+      "id": "player_unity_1011",
+      "scene": "res://assets/characters/player_unity_1011.gltf",
+      "vertices": 637,
+      "triangles": 780,
+      "skin_count": 4,
+      "kind": "skinned_prefab",
+      "animations": {
+        "idle": {
+          "source": "Assets/Resources/s_stand1_m1.anim",
+          "duration": 1.0,
+          "tracks": 123,
+          "unmatched_paths": [],
+          "loop": true
+        },
+        "run": {
+          "source": "Assets/Resources/s_move_m1.anim",
+          "duration": 1.0,
+          "tracks": 123,
+          "unmatched_paths": [],
+          "loop": true
+        },
+        "attack": {
+          "source": "Assets/Resources/act_j1_m1.anim",
+          "duration": 1.0,
+          "tracks": 123,
+          "unmatched_paths": [],
+          "loop": false
+        },
+        "hurt": {
+          "source": "Assets/Resources/k_hit_m1.anim",
+          "duration": 1.0,
+          "tracks": 123,
+          "unmatched_paths": [],
+          "loop": false
+        },
+        "death": {
+          "source": "Assets/Resources/die_m1.anim",
+          "duration": 1.0,
+          "tracks": 123,
+          "unmatched_paths": [],
+          "loop": false
+        },
+        "ride_idle": {
+          "source": "Assets/Resources/zq_ma_ss_stand_m1.anim",
+          "duration": 1.0,
+          "tracks": 123,
+          "unmatched_paths": [],
+          "loop": true
+        },
+        "ride_run": {
+          "source": "Assets/Resources/zq_ma_ss_walk_m1.anim",
+          "duration": 1.0,
+          "tracks": 123,
+          "unmatched_paths": [],
+          "loop": true
+        },
+        "act_d1_m1": {
+          "source": "Assets/Resources/act_d1_m1.anim",
+          "duration": 1.0,
+          "tracks": 123,
+          "unmatched_paths": [],
+          "loop": false
+        },
+        "act_j2_m1": {
+          "source": "Assets/Resources/act_j2_m1.anim",
+          "duration": 1.0,
+          "tracks": 123,
+          "unmatched_paths": [],
+          "loop": false
+        },
+        "skill_sl_1005_m1": {
+          "source": "Assets/Resources/skill_sl_1005_m1.anim",
+          "duration": 1.0,
+          "tracks": 123,
+          "unmatched_paths": [],
+          "loop": false
+        },
+        "skill_sl_01_m1": {
+          "source": "Assets/Resources/skill_sl_01_m1.anim",
+          "duration": 1.0,
+          "tracks": 123,
+          "unmatched_paths": [],
+          "loop": false
+        },
+        "skill_sl_1004_m1": {
+          "source": "Assets/Resources/skill_sl_1004_m1.anim",
+          "duration": 1.0,
+          "tracks": 123,
+          "unmatched_paths": [],
+          "loop": false
+        }
+      },
+      "warnings": [],
+      "source_files": [
+        "Assets/Material/mod_m1_1010_0.mat",
+        "Assets/Material/mod_m1_1010_1.mat",
+        "Assets/Material/mod_m1_1010_2.mat",
+        "Assets/Material/mod_m1_1010_3.mat",
+        "Assets/Mesh/mod_m1_1010_0.asset",
+        "Assets/Mesh/mod_m1_1010_1.asset",
+        "Assets/Mesh/mod_m1_1010_2.asset",
+        "Assets/Mesh/mod_m1_1010_3.asset",
+        "Assets/Resources/Model/mod_m1_1010_0.prefab",
+        "Assets/Resources/Model/mod_m1_1010_1.prefab",
+        "Assets/Resources/Model/mod_m1_1010_2.prefab",
+        "Assets/Resources/Model/mod_m1_1010_3.prefab",
+        "Assets/Resources/Model/skeleton_m1.prefab",
+        "Assets/Resources/act_d1_m1.anim",
+        "Assets/Resources/act_j1_m1.anim",
+        "Assets/Resources/act_j2_m1.anim",
+        "Assets/Resources/die_m1.anim",
+        "Assets/Resources/k_hit_m1.anim",
+        "Assets/Resources/s_move_m1.anim",
+        "Assets/Resources/s_stand1_m1.anim",
+        "Assets/Resources/skill_sl_01_m1.anim",
+        "Assets/Resources/skill_sl_1004_m1.anim",
+        "Assets/Resources/skill_sl_1005_m1.anim",
+        "Assets/Resources/zq_ma_ss_stand_m1.anim",
+        "Assets/Resources/zq_ma_ss_walk_m1.anim",
+        "Assets/Texture2D/mod_m1_1010_0.png",
+        "Assets/Texture2D/mod_m1_1010_1.png",
+        "Assets/Texture2D/mod_m1_1010_2.png",
+        "Assets/Texture2D/mod_m1_1010_3.png"
+      ],
+      "buffer_bytes": 1075244,
+      "coordinates": "Unity left-handed converted to glTF/Godot by reflecting Z; transforms and inverse bind matrices preserved. Native model height approx 1.2m for players; caller owns world scale.",
+      "native_role_id": 1011,
+      "worlddb_sha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+      "part_selection_source": "PlayerController.ReloadPrototype: RoleCreateData.modHr/Hd/Bd/Le[1] when unequipped",
+      "runtime_clip_evidence": [
+        {
+          "alias": "idle",
+          "source": "Assets/Resources/s_stand1_m1.anim",
+          "sha256": "9528e2f593e5e81e39dcb4bbe85723970db08e85bea7020edab36d14a89de586",
+          "tracks": 123,
+          "sampleRate": 30,
+          "stopTime": 1,
+          "maxKeyTime": 2.5333335,
+          "unmatchedPaths": [],
+          "events": 0
+        },
+        {
+          "alias": "run",
+          "source": "Assets/Resources/s_move_m1.anim",
+          "sha256": "22f6611094040ea99214f158eae95956ee9898397a5eefdb64a03729e0122d76",
+          "tracks": 123,
+          "sampleRate": 30,
+          "stopTime": 1,
+          "maxKeyTime": 0.9333334,
+          "unmatchedPaths": [],
+          "events": 0
+        },
+        {
+          "alias": "attack",
+          "source": "Assets/Resources/act_j1_m1.anim",
+          "sha256": "78a309c2e89cda606adbbc07638cbd48d753bda86d4989d92389c1bb8acb9c49",
+          "tracks": 123,
+          "sampleRate": 30,
+          "stopTime": 1,
+          "maxKeyTime": 0.9666667,
+          "unmatchedPaths": [],
+          "events": 0
+        },
+        {
+          "alias": "hurt",
+          "source": "Assets/Resources/k_hit_m1.anim",
+          "sha256": "c2ae3ff91c6f45d1169c7b362a0c28716281a9977a155a4857da8bcf623b9ba1",
+          "tracks": 123,
+          "sampleRate": 30,
+          "stopTime": 1,
+          "maxKeyTime": 0.5,
+          "unmatchedPaths": [],
+          "events": 0
+        },
+        {
+          "alias": "death",
+          "source": "Assets/Resources/die_m1.anim",
+          "sha256": "0dd5329918622ab9fd872155bdacb3bb117cce2ad52fd28bcc7f544643c97446",
+          "tracks": 123,
+          "sampleRate": 30,
+          "stopTime": 1,
+          "maxKeyTime": 1.3333334,
+          "unmatchedPaths": [],
+          "events": 0
+        },
+        {
+          "alias": "ride_idle",
+          "source": "Assets/Resources/zq_ma_ss_stand_m1.anim",
+          "sha256": "3e42e5f1562b1d59087342245048bbdd6d562c8f0c1d6ec3b6effcd1a7d263ca",
+          "tracks": 123,
+          "sampleRate": 30,
+          "stopTime": 1,
+          "maxKeyTime": 2.6666667,
+          "unmatchedPaths": [],
+          "events": 0
+        },
+        {
+          "alias": "ride_run",
+          "source": "Assets/Resources/zq_ma_ss_walk_m1.anim",
+          "sha256": "6581c973f584df30a541961419e40e0df9a7a4034ccafcc22f7dd838b27eeb67",
+          "tracks": 123,
+          "sampleRate": 30,
+          "stopTime": 1,
+          "maxKeyTime": 0.6666667,
+          "unmatchedPaths": [],
+          "events": 0
+        },
+        {
+          "alias": "act_d1_m1",
+          "source": "Assets/Resources/act_d1_m1.anim",
+          "sha256": "645287a11d01b3c02dcaba5e7ee6cae9a05cb04642cf07efa402036fc25050cb",
+          "tracks": 123,
+          "sampleRate": 30,
+          "stopTime": 1,
+          "maxKeyTime": 1,
+          "unmatchedPaths": [],
+          "events": 0
+        },
+        {
+          "alias": "act_j2_m1",
+          "source": "Assets/Resources/act_j2_m1.anim",
+          "sha256": "b94fa07d8b3fba0421e86b5eae9fdbd44230cd78eebf54d78ce5eedd78685c5b",
+          "tracks": 123,
+          "sampleRate": 30,
+          "stopTime": 1,
+          "maxKeyTime": 1,
+          "unmatchedPaths": [],
+          "events": 0
+        },
+        {
+          "alias": "skill_sl_1005_m1",
+          "source": "Assets/Resources/skill_sl_1005_m1.anim",
+          "sha256": "eb50d84579233d9c5d01be224d7af968fd65b6c1292f634416858fe41806bdb1",
+          "tracks": 123,
+          "sampleRate": 30,
+          "stopTime": 1,
+          "maxKeyTime": 0.9333334,
+          "unmatchedPaths": [],
+          "events": 0
+        },
+        {
+          "alias": "skill_sl_01_m1",
+          "source": "Assets/Resources/skill_sl_01_m1.anim",
+          "sha256": "2fb93e77033db9a3fd071b258c320c96825cb55199860cbf3a3031c0b77ef8ed",
+          "tracks": 123,
+          "sampleRate": 30,
+          "stopTime": 1,
+          "maxKeyTime": 1,
+          "unmatchedPaths": [],
+          "events": 0
+        },
+        {
+          "alias": "skill_sl_1004_m1",
+          "source": "Assets/Resources/skill_sl_1004_m1.anim",
+          "sha256": "f501270246fbe9fdc4feed91ffd63a1cb3a96877dba59c8edb781979d7df510b",
+          "tracks": 123,
+          "sampleRate": 30,
+          "stopTime": 1,
+          "maxKeyTime": 0.9666667,
+          "unmatchedPaths": [],
+          "events": 0
+        }
+      ]
     }
   ],
   "failed": [
