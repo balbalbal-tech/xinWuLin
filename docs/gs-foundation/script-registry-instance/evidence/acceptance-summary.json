@@ -1,0 +1,72 @@
+{
+  "status": "FROZEN_STATIC_CONTRACT_PASS",
+  "validation": {
+    "status": "STATIC_CONTRACT_PASS",
+    "checks": 223,
+    "originalRanges": 45,
+    "originalBytes": 5251,
+    "dynamicSymbols": 13,
+    "vtableSlots": 6,
+    "literalStrings": 5,
+    "luaVersionRelatedStrings": 4,
+    "directCallTargets": 64,
+    "dependencyHashes": 10,
+    "runtimeRegistryInstances": 0,
+    "nativeOrLuaExecuted": false,
+    "officialWebComparison": "manual review with exact URLs; not an offline source-byte ABI proof"
+  },
+  "regeneration": {
+    "status": "PASS",
+    "identicalFiles": [
+      "elf-witness.json",
+      "selected-instructions.asm"
+    ]
+  },
+  "productionCodeImplemented": false,
+  "runtimeInstanceAcceptance": false,
+  "officialSourceComparison": "read-only official manual/source pages; reference source is4.0.1, ELF reports4.0; structural matches are not whole ABI proof",
+  "sourceVersionFacts": {
+    "elfVersion": "Lua 4.0",
+    "globalArgument": 10000,
+    "adjustedStackArgument": 10020,
+    "extraExport": "lua_settraphook",
+    "normalProducerStillRequiresRuntimeState": true
+  },
+  "nextFiniteLeaf": "f86ce1 context-selection state operation, not yet implemented",
+  "outputs": [
+    {
+      "runtimeRelativePath": "validation.json",
+      "size": 421,
+      "sha256": "ea2c6ffe0966b23dd2e6aa2dd823effa2aad5bd1261f48aca19337eaf687fed8"
+    },
+    {
+      "runtimeRelativePath": "validation.txt",
+      "size": 398,
+      "sha256": "8f643c6a3ede8801ab9202dccf96f8bce83b3af12abb96da52e3a9ddcd71a7f5"
+    },
+    {
+      "runtimeRelativePath": "regenerated.txt",
+      "size": 79,
+      "sha256": "941c55bd3534dac10824efcdd5048ed38e90e1897c5406ac365585ac7cda240e"
+    }
+  ],
+  "notRun": [
+    "original GS",
+    "native or Lua state initialization",
+    "script compilation or execution",
+    "runtime registry creation",
+    "NPC creation or world scheduler",
+    "C# build"
+  ],
+  "existingFilesModified": false,
+  "verifierIntegrationCorrection": {
+    "oldVerifierSha256": "86bc9c039ae3623cc373d3d23587d6076c8e79ab3ba7c588bb3ef1e710261adc",
+    "newVerifierSha256": "8eca02678195abd13dc4aaa6499b4dd01c77a6b61bfd3dcad1e152ed4188a4ab",
+    "oldManifestSha256": "96631a218c52d6a1c5336d4d260387a6bebe5125d128507c0b98f7a9b0ad7d2f",
+    "change": "Scope the no-production-facade assertion to frozen manifest payload, not all repository server files. All original semantic and byte checks unchanged.",
+    "stagingChecks": 223,
+    "integratedLikeDefaultDependencyChecks": 223,
+    "integratedLikeContainsServerDependencies": true,
+    "regeneratedEvidenceIdenticalInBoth": true
+  }
+}

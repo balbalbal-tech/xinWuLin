@@ -1,0 +1,44 @@
+{
+  "checkedDateUtc": "2026-10-03",
+  "readOnly": true,
+  "runtimeDownloadedBuiltOrExecuted": false,
+  "referenceVersionCaveat": "The official /source/4.0/ pages are labelled 4.0.1; the recovered ELF embeds Lua 4.0. Neither alone establishes patch-level provenance or ABI equivalence.",
+  "sources": [
+    {
+      "url": "https://www.lua.org/manual/4.0/manual.html#5.1",
+      "title": "Lua 4.0 reference manual, states",
+      "finding": "The sole lua_open integer argument is stack capacity; zero selects1024."
+    },
+    {
+      "url": "https://www.lua.org/source/4.0/lua.h.html",
+      "title": "Official lua.h, labelled4.0.1",
+      "finding": "Declares lua_open with an integer stacksize argument and20 minimum extra stack positions."
+    },
+    {
+      "url": "https://www.lua.org/source/4.0/lstate.c.html",
+      "title": "Official lstate.c, labelled4.0.1",
+      "finding": "State initialization uses the same zero/default versus nonzero/+20 decision and a protected initialization call. Extra ELF context arrays remain unmatched."
+    },
+    {
+      "url": "https://www.lua.org/source/4.0/luadebug.h.html",
+      "title": "Official luadebug.h, labelled4.0.1",
+      "finding": "Declares call and line hook setters; no traphook declaration in the inspected file."
+    },
+    {
+      "url": "https://www.lua.org/source/4.0/ldebug.c.html",
+      "title": "Official ldebug.c, labelled4.0.1",
+      "finding": "Call and line hook setters return the old hook after replacing it. No traphook definition in the inspected file."
+    },
+    {
+      "url": "https://www.lua.org/source/4.0/lstate.h.html",
+      "title": "Official lstate.h, labelled4.0.1",
+      "finding": "State contains callhook and linehook. ELF has an additional exported setter and third field, so this is not a verified drop-in ABI."
+    },
+    {
+      "url": "https://www.lua.org/source/4.0/ltm.c.html",
+      "title": "Official ltm.c, labelled4.0.1",
+      "finding": "Normal lua_newtag and init_entry ordering structurally matches ELF f8fef3/f8fdda: grow, accounted size, increment tag index, clear row, return index. This supports tag-table semantics, not an exported function name or whole ABI match."
+    }
+  ],
+  "automaticOfflineComparison": false
+}

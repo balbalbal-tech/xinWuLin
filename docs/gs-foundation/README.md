@@ -303,6 +303,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The opt-in owned-member inspection](owned-member-inspection/README.md) connects the actual held layout, original raw member request and selected package provenance to owned region loading/release. Independent serial Release validation passes five scenarios / 81 assertions, 65 CLI checks, 2,236 original-byte/state checks and four identical pre-integration CLI comparisons. All six earlier entrypoint runners pass with twelve assertion sources unchanged. Real pending NPC/object boundaries are reported and explicitly cancelled; header counts never become spawn counts, absent observations remain absent, and all session/pool ownership returns to zero. Positive original outer returns remain unknown, and no world readiness or entity creation is claimed.
 
+## Stage 62: actual script-registry production boundary
+
+[The finite registry audit](script-registry-instance/README.md) separates filename-hash membership, a real KLua value, loaded source and executable function state. Independent verification passes 223 static checks over 45 instruction ranges / 5,251 bytes, reproduces two evidence files exactly and retains ten unchanged dependencies. Normal insertion constructs and resets a runtime-associated object before publishing its pointer; catalogue rows cannot create runtime hits. Lua 4.0 strings, the 10,000 stack argument and added trap-hook/context fields are proved, while compatibility with upstream 4.0.1 remains unestablished. No runtime or script is executed and no fake registry facade is introduced.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

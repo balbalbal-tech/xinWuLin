@@ -1,0 +1,96 @@
+{
+  "productionRegistryImplemented": false,
+  "runtimeHitsFromCatalog": false,
+  "nativeOrLuaExecuted": false,
+  "completeOwnedRegistryClosure": false,
+  "lookup": {
+    "wrapper": "0x6f654c",
+    "query": "0xf6841c",
+    "hash": "0xf5680b",
+    "nullOrEmptyWrapperReturn": 0,
+    "receiverRequiredForNonempty": true,
+    "hostFieldContainingMap": 8,
+    "mapRootPointerOffset": 16,
+    "mapEndNodeOffset": 8,
+    "nodeLeftOffset": 16,
+    "nodeRightOffset": 24,
+    "nodeKeyOffset": 32,
+    "nodePayloadOffset": 40,
+    "comparison": "unsigned32",
+    "hitCondition": "actual existing valid tree has key equal to original path hash",
+    "payloadReadByMembership": false,
+    "mutation": "none in proved complete caller chain; iterator output stores only target local frames"
+  },
+  "producer": {
+    "entry": "0xf68186",
+    "existingHash": "return old payload without second name comparison or reinitialization",
+    "newHashOrder": [
+      "0xf68226:allocate/construct KLua using host runtime",
+      "0xf68252:concrete name setter",
+      "0xf68269:concrete reset",
+      "0xf68277:per-object reference collection insertion",
+      "0xf6828e:obtain host map slot",
+      "0xf68297:publish object pointer"
+    ],
+    "requiresActualRuntimeContexts": true,
+    "directSourceLoadSlotInvoked": false,
+    "fullTransitiveRuntimeErrorAndGcClosure": false,
+    "replacementEntry": "0xf684a0",
+    "replacementIsRollbackTransaction": false
+  },
+  "receiver": {
+    "wrapperSymbol": "g_LuaScript",
+    "fixedGlobalCall": "0x4b9b75",
+    "fixedRawArgument": 10000,
+    "wrapperStoreOffset": 8,
+    "hostStoreOffset": 72,
+    "initializer": "0xf8e590",
+    "initializerNameStatus": "stripped; structurally matches Lua4 state-creation pattern, not exported lua_open symbol",
+    "adjustedObservedNormalArgument": 10020,
+    "zeroMeansDisabled": false,
+    "zeroDefault": 1024,
+    "normalHostInitializationUnconditional": true
+  },
+  "gates": {
+    "KLuaRaw8": "constructor/reset state; not used by membership",
+    "KLuaRaw11c": "constructor0; read by lazy loader, separate from raw8",
+    "startupCatalogEnable": "governs later script_init function attempts; does not itself produce registry entries"
+  },
+  "nextFiniteLeaf": {
+    "entry": "0xf86ce1",
+    "proposedName": "Recovered_SelectContextAtF86ce1",
+    "explicitInputs": [
+      "held signed count at0xd4",
+      "held current selection at0xd8",
+      "signed requested index",
+      "whether caller supplied an old-selection output slot"
+    ],
+    "normalRejectedRange": "index<0 or index>=count",
+    "rejectedReturn": -1,
+    "rejectedWrites": [],
+    "acceptedOrder": [
+      "optional output of prior selection",
+      "store new selection at0xd8"
+    ],
+    "acceptedReturn": 0,
+    "createsLuaState": false,
+    "createsRegistryEntry": false,
+    "executesLua": false,
+    "implementedHere": false
+  },
+  "unclosedNormalDependencies": [
+    "runtime-state creator and protected initialization",
+    "context24-byte entry table allocation/growth/clear",
+    "128-byte tag-table row allocation",
+    "per-object hash-reference tree construction/insertion/destruction",
+    "host map node publication and lifetime",
+    "concrete object/runtime destruction and errors"
+  ],
+  "namesRule": "exact exported symbols or Recovered+address; nearest objdump labels are not stripped method names",
+  "upstreamStructuralMatches": {
+    "f8e590": "lua_open-style initialization, extra GS fields still unclosed",
+    "f8fef3": "lua_newtag normal allocation/initialization sequence",
+    "f8fdda": "tag-row clear,15 pointers plus final pointer",
+    "exactExportedNamesForTheseAddresses": false
+  }
+}

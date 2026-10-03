@@ -1,0 +1,25 @@
+{
+  "note": "Arithmetic fixtures only. No registry, catalog-to-runtime insertion or script execution.",
+  "vectors": [
+    {
+      "pathHex": "5c7363726970745c4578616d706c652e6c7561",
+      "hash": "91f8f70f"
+    },
+    {
+      "pathHex": "2f5343524950542f4558414d504c452e4c5541",
+      "hash": "91f8f70f"
+    },
+    {
+      "pathHex": "5c7363726970745cc8aad6dd2e6c7561",
+      "hash": "0bda7d9a"
+    }
+  ],
+  "collision": {
+    "leftHex": "5c7363726970745c73796e7468657469635c7461717062736b73726a64792e6c7561",
+    "rightHex": "5c7363726970745c73796e7468657469635c6570707263677762756366702e6c7561",
+    "hash": "e5508762",
+    "syntheticOnly": true,
+    "registered": false
+  },
+  "generatedCandidates": 9278
+}
