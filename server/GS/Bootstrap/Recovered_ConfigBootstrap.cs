@@ -8,7 +8,7 @@ using Recovered.GS.Configuration;
 
 namespace Jianxia2.Server.GS.Bootstrap;
 
-public enum SuppliedInputKind { LooseIni, Package, MapLooseBytes, NpcLooseBytes }
+public enum SuppliedInputKind { LooseIni, Package, MapLooseBytes, NpcLooseBytes, ScriptLooseBytes }
 
 /// <summary>NEW immutable input catalog entry. Virtual paths are lookup keys,
 /// never host filesystem paths. Audited bootstrap INIs and separately requested map bytes only.</summary>
@@ -36,8 +36,11 @@ public sealed class SuppliedInput
             throw new ArgumentException("Only audited map metadata/region virtual paths are in map inspection scope");
         if (kind == SuppliedInputKind.NpcLooseBytes && !Recovered_NpcInspection.IsAllowedLoosePath(_path))
             throw new ArgumentException("NPC loose bindings permit only the four audited tables and selector config");
+        if (kind == SuppliedInputKind.ScriptLooseBytes && !Recovered_ScriptInspection.IsAllowedLoosePath(_path))
+            throw new ArgumentException("Script loose bindings permit only script_init, manifest and selector config");
         int max = kind == SuppliedInputKind.Package ? Recovered_KapkArchive.MaxArchiveBytes :
-            kind == SuppliedInputKind.NpcLooseBytes ? Recovered_NpcInspection.LooseByteLimit(_path) : 8 * 1024 * 1024;
+            kind == SuppliedInputKind.NpcLooseBytes ? Recovered_NpcInspection.LooseByteLimit(_path) :
+            kind == SuppliedInputKind.ScriptLooseBytes ? Recovered_ScriptInspection.LooseByteLimit(_path) : 8 * 1024 * 1024;
         InputByteLimit = max;
         if (bytes.Length > max) throw new ArgumentException("Supplied input exceeds size limit");
         _bytes = bytes.ToArray(); Kind = kind; SourceId = sourceId;
@@ -66,18 +69,18 @@ public sealed record BootstrapReport(
     ConfigurationObservation PackageConfiguration, string? PackagePathHex,
     IReadOnlyList<MountObservation> Mounts, int? EnumerationStoppedAtKey, string EnumerationStopReason,
     bool AllNamedPackagesMounted, int UniqueMountedArchiveCount, string RepeatedMountStoragePolicy, VersionObservation RequiredGsVersion,
-    IReadOnlyList<string> Unsupported, FidelityStatus LifecycleFidelity, MapInspectionReport? MapInspection = null, NpcDefinitionInspectionReport? NpcDefinitionInspection = null);
+    IReadOnlyList<string> Unsupported, FidelityStatus LifecycleFidelity, MapInspectionReport? MapInspection = null, NpcDefinitionInspectionReport? NpcDefinitionInspection = null, ScriptStartupInspectionReport? ScriptStartupInspection = null);
 
 /// <summary>NEW read-only composition of proven byte readers. No System.IO,
 /// original Init, sockets, credentials, scripts, TAB auto-detection or worlddb.</summary>
 public static class Recovered_ConfigBootstrap
 {
-    public static BootstrapReport Inspect(IEnumerable<SuppliedInput> suppliedInputs, MapInspectionRequest? mapRequest = null, IEnumerable<SuppliedInput>? mapLooseInputs = null, NpcDefinitionInspectionRequest? npcRequest = null, IEnumerable<SuppliedInput>? npcLooseInputs = null)
+    public static BootstrapReport Inspect(IEnumerable<SuppliedInput> suppliedInputs, MapInspectionRequest? mapRequest = null, IEnumerable<SuppliedInput>? mapLooseInputs = null, NpcDefinitionInspectionRequest? npcRequest = null, IEnumerable<SuppliedInput>? npcLooseInputs = null, ScriptStartupInspectionRequest? scriptRequest = null, IEnumerable<SuppliedInput>? scriptLooseInputs = null)
     {
         ArgumentNullException.ThrowIfNull(suppliedInputs);
         var inputs = suppliedInputs.Take(35).ToArray(); // NEW bound even for infinite caller enumerables.
         if (inputs.Length > 34 || inputs.Any(i => i is null)) throw new ArgumentException("At most 32 packages and two audited loose INIs");
-        if (inputs.Any(i => i.Kind is SuppliedInputKind.MapLooseBytes or SuppliedInputKind.NpcLooseBytes)) throw new ArgumentException("Inspection overrides must use their separate bounded catalogs");
+        if (inputs.Any(i => i.Kind is SuppliedInputKind.MapLooseBytes or SuppliedInputKind.NpcLooseBytes or SuppliedInputKind.ScriptLooseBytes)) throw new ArgumentException("Inspection overrides must use their separate bounded catalogs");
         if (mapRequest is null && mapLooseInputs is not null) throw new ArgumentException("Map overrides require an explicit map request");
         var mapInputs = mapLooseInputs?.Take(33).ToArray() ?? [];
         if (mapInputs.Length > 32 || mapInputs.Any(i => i is null || i.Kind != SuppliedInputKind.MapLooseBytes))
@@ -87,13 +90,17 @@ public static class Recovered_ConfigBootstrap
         var npcInputs = npcLooseInputs?.Take(6).ToArray() ?? [];
         if (npcInputs.Length > 5 || npcInputs.Any(i => i is null || i.Kind != SuppliedInputKind.NpcLooseBytes))
             throw new ArgumentException("At most5 audited NPC loose bindings");
-        var allInputs = inputs.Concat(mapInputs).Concat(npcInputs).ToArray();
+        if (scriptRequest is null && scriptLooseInputs is not null) throw new ArgumentException("Script overrides require explicit script inspection");
+        var scriptInputs = scriptLooseInputs?.Take(4).ToArray() ?? [];
+        if (scriptInputs.Length > 3 || scriptInputs.Any(i => i is null || i.Kind != SuppliedInputKind.ScriptLooseBytes))
+            throw new ArgumentException("At most3 audited script loose bindings");
+        var allInputs = inputs.Concat(mapInputs).Concat(npcInputs).Concat(scriptInputs).ToArray();
         if (inputs.Count(i => i.Kind == SuppliedInputKind.LooseIni) > 2) throw new ArgumentException("At most two audited loose INIs");
         if (inputs.Count(i => i.Kind == SuppliedInputKind.Package) > 32) throw new ArgumentException("At most 32 supplied packages");
         if (allInputs.Sum(i => (long)i.ByteCount) > (long)Recovered_KapkArchive.MaxTotalOutputBytes)
             throw new ArgumentException("NEW aggregate supplied input cap: 512 MiB");
         var unique = new HashSet<string>(StringComparer.Ordinal);
-        foreach (var i in allInputs) if (!unique.Add(i.Kind + ":" + i.VirtualPathHex)) throw new ArgumentException("Duplicate normalized virtual input path");
+        foreach (var i in allInputs) if (!unique.Add((i.Kind == SuppliedInputKind.Package ? "Package:" : "Loose:") + i.VirtualPathHex)) throw new ArgumentException("Duplicate normalized virtual input path");
         var inventory = allInputs.Select(i => new InputObservation(i.Kind, i.SourceId, i.VirtualPathHex, i.ByteCount, i.Sha256)).ToArray();
         var loose = allInputs.Where(i => i.Kind != SuppliedInputKind.Package)
             .Select(i => new Recovered_LooseMemoryFile(i.PathBytes, i.CopyBytes(), i.SourceId)).ToArray();
@@ -154,6 +161,7 @@ public static class Recovered_ConfigBootstrap
         }
         var mapReport = mapRequest is null ? null : Recovered_MapInspection.Inspect(fileSource, mapRequest);
         var npcReport = npcRequest is null ? null : Recovered_NpcInspection.Inspect(fileSource, mapReport!, npcRequest);
+        var scriptReport = scriptRequest is null ? null : Recovered_ScriptInspection.Inspect(fileSource, scriptRequest);
         return new(config.Status == "loaded_ini" && versionFile.Status == "loaded_nonzero_version", false,
             "NEW inspection result: package INI parsed and required GS version read nonzero; not original Init success",
             Array.AsReadOnly(inventory), "Only caller-supplied byte catalog; no directory scan, file discovery or complete deployment claim",
@@ -166,8 +174,8 @@ public static class Recovered_ConfigBootstrap
                 "package_Path_missing_cwd_fallback_empty_or_trailing_separator_unsupported",
                 "servercfg_connections_credentials_not_read", "original_Init_and_external_services_not_implemented",
                 "lifecycle_not_started", "original_mutable_pack_cache_not_emulated",
-                "TAB_KAes_selector_and_Lua_execution_not_implemented", "missing_catalog_entry_is_not_proof_of_disk_absence"
-            }), new FidelityStatus(), mapReport, npcReport);
+                "KAes_transform_and_Lua_execution_not_implemented; selectors_are_isolated_readonly_inspection_models", "missing_catalog_entry_is_not_proof_of_disk_absence"
+            }), new FidelityStatus(), mapReport, npcReport, scriptReport);
     }
     private static ConfigurationObservation ReadIni(Recovered_GsFileSource source, ReadOnlySpan<byte> query, out KIniFile? ini)
     {

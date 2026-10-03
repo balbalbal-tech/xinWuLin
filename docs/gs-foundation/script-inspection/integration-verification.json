@@ -1,0 +1,28 @@
+{
+  "baseCommit": "f3dbd0337f110d8e0126d3ec24701312f9e9ca44",
+  "scriptScenarios": 8,
+  "scriptAssertions": 48,
+  "scriptCliChecks": 31,
+  "oldRunnerEntriesExecutedIndependently": [
+    "GsFoundation.Bootstrap",
+    "GsConfig.MapInspection",
+    "GsConfig.NpcInspection"
+  ],
+  "oldChecks": {
+    "bootstrapAssertions": 54,
+    "bootstrapCli": 17,
+    "bootstrapElf": 23,
+    "mapAssertions": 97,
+    "mapCli": 17,
+    "npcAssertions": 52,
+    "npcCli": 32
+  },
+  "warnings": 0,
+  "errors": 0,
+  "sixOldAssertionSources": "byte-identical to baseline",
+  "recordedScriptAndDependencyJson": "matches post-integration output",
+  "frozenFilesAfterAllRuns": "unchanged",
+  "scriptsExecuted": false,
+  "originalGsExecuted": false,
+  "timestampUtc": "2026-10-03T11:57:23.007864+00:00"
+}

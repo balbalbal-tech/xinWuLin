@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "independentEntrypointsActuallyExecuted": [
+    {
+      "entrypoint": "tests/GsConfig.ScriptInspection/run-tests.sh",
+      "passed": true,
+      "passLines": [
+        "GS_SCRIPT_INSPECTION PASS scenarios=8 assertions=48",
+        "GS_SCRIPT_INSPECTION_CLI PASS checks=31",
+        "GS_BOOTSTRAP PASS scenarios=10 checks=54 original_gs_executed=false worlddb_read=false",
+        "GS_BOOTSTRAP_CLI PASS checks=17",
+        "GS_MAP_INSPECTION PASS scenarios=8 checks=97",
+        "GS_MAP_INSPECTION_CLI PASS checks=17",
+        "GS_NPC_INSPECTION PASS scenarios=7 checks=52; two actual profiles38 records/20 keys",
+        "GS_NPC_INSPECTION_CLI PASS checks=32"
+      ],
+      "successfulBuilds": 5,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "entrypoint": "tests/GsFoundation.Bootstrap/run-tests.sh",
+      "passed": true,
+      "passLines": [
+        "GS_BOOTSTRAP PASS scenarios=10 checks=54 original_gs_executed=false worlddb_read=false",
+        "GS_BOOTSTRAP_CLI PASS checks=17",
+        "GS_BOOTSTRAP_STATIC_EVIDENCE PASS checks=23"
+      ],
+      "successfulBuilds": 2,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "entrypoint": "tests/GsConfig.MapInspection/run-tests.sh",
+      "passed": true,
+      "passLines": [
+        "GS_BOOTSTRAP PASS scenarios=10 checks=54 original_gs_executed=false worlddb_read=false",
+        "GS_BOOTSTRAP_CLI PASS checks=17",
+        "GS_MAP_INSPECTION PASS scenarios=8 checks=97",
+        "GS_MAP_INSPECTION_CLI PASS checks=17"
+      ],
+      "successfulBuilds": 3,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "entrypoint": "tests/GsConfig.NpcInspection/run-tests.sh",
+      "passed": true,
+      "passLines": [
+        "GS_BOOTSTRAP PASS scenarios=10 checks=54 original_gs_executed=false worlddb_read=false",
+        "GS_BOOTSTRAP_CLI PASS checks=17",
+        "GS_MAP_INSPECTION PASS scenarios=8 checks=97",
+        "GS_MAP_INSPECTION_CLI PASS checks=17",
+        "GS_NPC_INSPECTION PASS scenarios=7 checks=52; two actual profiles38 records/20 keys",
+        "GS_NPC_INSPECTION_CLI PASS checks=32"
+      ],
+      "successfulBuilds": 4,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "oldAssertionSourcesUnchanged": true,
+  "readerDependencyFiles": 23,
+  "docsBeforeAfterHashCheck": "README and implementation review unchanged by final test run; tests only write runtime",
+  "originalGsExecuted": false,
+  "originalLuaExecuted": false,
+  "worlddbRead": false
+}

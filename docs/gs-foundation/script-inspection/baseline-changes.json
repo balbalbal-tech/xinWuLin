@@ -1,0 +1,62 @@
+{
+  "baselineCommit": "0c18f9ee7dabf60e6ff044910629199fff54e47c",
+  "historicalManifests": "unchanged; they refer to their own prior stage commits",
+  "modifiedExistingFiles": [
+    {
+      "path": "server/GS/Bootstrap/Recovered_ConfigBootstrap.cs",
+      "baselineSha256": "369d07c6f3827a3528fccaef25e7c7bd2244b1749a9954613654c14b6efc5592",
+      "newSha256": "f8a0343d09a3a7a0b2deb6e88c8cc9f7a6602dde64fcdcd13999ef8e7975ed97"
+    },
+    {
+      "path": "server/GS/Bootstrap/Recovered.GsBootstrap.csproj",
+      "baselineSha256": "68b74d36f85335ad826ebda3432c34529c7d272d57285601586bfd3156245c4f",
+      "newSha256": "754705fedc7da45d97e07ca089766fafd18b27dd274a2b31f0a44b67a42b6e7a"
+    },
+    {
+      "path": "tools/GsConfigInspect/Program.cs",
+      "baselineSha256": "67705c7fb32aa939be4bde5593015c25c95d0af1c3458baab7cc4221f376889e",
+      "newSha256": "3f25b2cfa01db41ab724f71f914295a85f3aa8258155816fd25155799955983e"
+    },
+    {
+      "path": "tests/GsFoundation.Bootstrap/run-tests.sh",
+      "baselineSha256": "140cea6d7f86b1abaf862317399522c0f21e06c6151212a3fab64625fb90b95d",
+      "newSha256": "c407856533857343293ccbfa995346f53639211d45995c79d4e11f289cd53cac"
+    },
+    {
+      "path": "tests/GsConfig.MapInspection/run-tests.sh",
+      "baselineSha256": "2737ba977c4b1fe09f1d030702abc661fdfa673b24052fe5f5985402a2907e2b",
+      "newSha256": "dd179cade3461cad61bcd3e8ff02a6a4e3562fd5bd3011d5b49d8855b24ca3f9"
+    },
+    {
+      "path": "tests/GsConfig.NpcInspection/run-tests.sh",
+      "baselineSha256": "cee06fddcdff68e633086c0e602b1c1a5a836dd102366197e6e2647665586ae4",
+      "newSha256": "7c54effc3c455bf756656aa114eef9ce39985ee7b34fccb58dd80d0a111eb13a"
+    }
+  ],
+  "unchangedRegressionAssertions": [
+    {
+      "path": "tests/GsFoundation.Bootstrap/Program.cs",
+      "sha256": "cd195af4c5e5d08096c335cad06d46fa16c341ac18d1a870fae75e860d65d963"
+    },
+    {
+      "path": "tests/GsFoundation.Bootstrap/test-cli.py",
+      "sha256": "87a54a8e13a0bec9baa89d8d90f4c6d6e6e087768177c856d9de0a7b8a2ce110"
+    },
+    {
+      "path": "tests/GsConfig.MapInspection/Program.cs",
+      "sha256": "b3d5f53a1ed2d1c2b59e514473c3beb3403dfd6c090b7cf11ecf5b9dc4a61ab4"
+    },
+    {
+      "path": "tests/GsConfig.MapInspection/test-cli.py",
+      "sha256": "27ded43d8df8c63bdd22b679d1f8ce097ff807263b0021af6b8b8d188823978f"
+    },
+    {
+      "path": "tests/GsConfig.NpcInspection/Program.cs",
+      "sha256": "0eb6101415721e02f0328f83bff027f41066c1807d694826265f8beea283b15c"
+    },
+    {
+      "path": "tests/GsConfig.NpcInspection/test-cli.py",
+      "sha256": "a14ec4c7cf9d64ffa85bea778b8b9e52f10cd17bae65a1b081e19b37d21dc8b1"
+    }
+  ]
+}

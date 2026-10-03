@@ -5,11 +5,18 @@
 当前主线是静态分析旧 GS，并让自有 .NET 服务端读取其配套配置：先恢复启动/配置与 KAPK、连接与会话/协议分发，再恢复地图和 NPC/玩家心跳，之后接玩法。尽量沿用有符号或直接证据的原类名、函数名；未知字段明确标注推断。原 GS 程序不执行。
 
 - [基础模块计划与边界](docs/gs-reconstruction/README.md)
+- [已实现的 GS 基础代码、查询入口与逐项测试](docs/gs-foundation/README.md)
 - [已保存的 GS 静态分析报告、转写与测试](docs/gs-static-recovery/README.md)
 - [worlddb 依赖审计与来源纠正](docs/native-runtime/WORLDDB_DEPENDENCY_AUDIT.md)
 - [暂停工作的无执行副作用恢复资料](docs/recovery-history/2026-10-03-suspended-client-reference/README.md)
 
 `worlddb.bin` 及其导出 JSON/CSV/缓存关系不再作为服务器权威。此前 `unity-source` 的 NPC、1201/1202 任务与技能是历史客户端数据重建 fixture，尚未对齐 GS；原 Unity UI/美术可独立保留。旧功能与原始输入未删除，但其测试不能当成当前 GS 兼容证明，旧运行命令不是新静态主线的验收入口。
+
+## 当前可运行的 GS 配置入口
+
+`server/GS/` 是当前逐项恢复的独立 .NET 基础模块；`tools/GsConfigInspect/` 是可运行的原配置查询入口。它可读取显式提供的原 PAK/INI、泉州 region、NPC 定义及脚本启动表，显示来源、哈希与未恢复边界。修改显式 loose 配置会改变实际查询结果。
+
+这是只读输入与状态查询，尚不启动登录、世界实体或 Lua，`ServerReady` 始终为 false。原文件绑定、运行命令和完整回归见 [配置入口](docs/gs-foundation/bootstrap/README.md)、[NPC 查询](docs/gs-foundation/npc-inspection/README.md) 和 [脚本配置查询](docs/gs-foundation/script-inspection/README.md)。包、原 GS 可执行文件及凭据不在这些新模块的提交中。
 
 ## 历史 Godot 联机基线
 
@@ -37,7 +44,7 @@
 
 这些是本地开发验收，不是公网运营、万人容量、原服务器协议全兼容或移动端认证。可复现测试与已保存证据见 `docs/`、`tests/` 与 `client/QA/`。
 
-## 工程
+## 历史基线工程
 
 - `client/`：Godot 4.6.3 .NET 客户端，原始 2.5D 场景 + 骨骼角色
 - `server/`：独立 .NET 8 TCP 服务端，权威地图、战斗、库存与存档

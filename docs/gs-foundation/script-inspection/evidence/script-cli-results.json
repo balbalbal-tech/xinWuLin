@@ -1,0 +1,736 @@
+{
+  "passed": true,
+  "checks": 31,
+  "assertions": [
+    "default CLI has no script inspection",
+    "actual profile successful read only",
+    "actual 0/2 profile and manifest not supplied",
+    "profile from actual selected origin",
+    "actual allowed selector initialized once",
+    "actual profile successful read only",
+    "actual 0/2 profile and manifest not supplied",
+    "profile from actual selected origin",
+    "actual allowed selector initialized once",
+    "actual loose first Enable verified before edit",
+    "Enable edit changes runtime candidate count",
+    "changed source hash reflected, no report cache",
+    "synthetic manifest prefix/case/duplicates differ from actual absence",
+    "manifest then init share selector without reset",
+    "changed selector without expected hash rejected",
+    "explicit verified selector cannot bypass transform",
+    "selector body marker absent in text and hex",
+    "unsupported input retains real source metadata",
+    "empty stream recognized even when transform selected",
+    "malformed present loose source not replaced by valid package",
+    "invalid option rejected before disk read --script-startup",
+    "invalid option rejected before disk read permit only",
+    "invalid option rejected before disk read selector hash",
+    "invalid option rejected before disk read Duplicate",
+    "preallocation bound oversize-init.txt",
+    "preallocation bound oversize-selector.ini",
+    "cross-feature normalized loose selector duplicate rejected before missing file read",
+    "all features enabled retain map/NPC/script results independently",
+    "original input unchanged GS_PACKAGE_INI",
+    "original input unchanged GS_SETTINGS_PAK",
+    "original input unchanged GS_SCRIPT_INIT"
+  ],
+  "profiles": [
+    {
+      "Requested": true,
+      "ScriptInspectionSucceeded": true,
+      "Complete": true,
+      "Status": "table_catalog_inspected_no_scripts_executed",
+      "SelectorStateModel": "NEW isolated ProvenColdStart selector shared only by manifest then script_init; separate from NPC and live GS state",
+      "Selector": {
+        "File": {
+          "QueryPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+          "Status": "selected_bytes_read",
+          "Sha256": "56c8078171fb3578f5d9aeae90b8382eaf51428d16a9a6414fa007ee27a495e5",
+          "ByteCount": 1717,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-1",
+            "RequestedPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+            "OpenedPathHex": "2F73657474696E67732F78785F636F6E6669672E696E69",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 0,
+            "ConfigurationKey": 2,
+            "PackageFileId": 1158272327
+          },
+          "Error": null
+        },
+        "ExpectedSha256": "56c8078171fb3578f5d9aeae90b8382eaf51428d16a9a6414fa007ee27a495e5",
+        "ExpectedHashBasis": "pinned_original_selector_expected_hash",
+        "ObservationStatus": "OpenedVerifiedBytes_allowed_fields_only",
+        "SwitchStatus": 1,
+        "SwitchValue": 0,
+        "DeclaredCount": 38,
+        "KeptPathCount": 38
+      },
+      "Stages": [
+        {
+          "Role": "optional_manifest",
+          "File": {
+            "QueryPathHex": "5C646174615C73657474696E67735F732E70616B2E747874",
+            "Status": "not_found_in_supplied_sources",
+            "Sha256": null,
+            "ByteCount": null,
+            "Origin": null,
+            "Error": null
+          },
+          "Status": "NotSupplied",
+          "Complete": true,
+          "SelectorDecision": null,
+          "StateBefore": {
+            "StateKnown": true,
+            "Initialized": false,
+            "DecodeMode": false,
+            "KeptPathCount": 0,
+            "InitializationAttempts": 0
+          },
+          "StateAfter": {
+            "StateKnown": true,
+            "Initialized": false,
+            "DecodeMode": false,
+            "KeptPathCount": 0,
+            "InitializationAttempts": 0
+          },
+          "SourceRowCount": 0,
+          "SourceColumnCount": 0,
+          "DataRowCount": 0,
+          "CandidateCount": 0,
+          "ManifestRows": [],
+          "InitRows": [],
+          "Error": null
+        },
+        {
+          "Role": "script_init",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C7363726970745F696E69742E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "5cff54e112ce8bd35648e7c003bb46f22a1c124b438d9a4d43b27496872e9bb8",
+            "ByteCount": 155,
+            "Origin": {
+              "Kind": "Package",
+              "SourceId": "cli-input-1",
+              "RequestedPathHex": "5C73657474696E67735C7363726970745F696E69742E747874",
+              "OpenedPathHex": "2F73657474696E67732F7363726970745F696E69742E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 0,
+              "ConfigurationKey": 2,
+              "PackageFileId": 1644051883
+            },
+            "Error": null
+          },
+          "Status": "ParsedPlain",
+          "Complete": true,
+          "SelectorDecision": {
+            "Route": "PlainParserSelected",
+            "SelectedTransform": false,
+            "ObservationsConsumed": 1
+          },
+          "StateBefore": {
+            "StateKnown": true,
+            "Initialized": false,
+            "DecodeMode": false,
+            "KeptPathCount": 0,
+            "InitializationAttempts": 0
+          },
+          "StateAfter": {
+            "StateKnown": true,
+            "Initialized": true,
+            "DecodeMode": false,
+            "KeptPathCount": 38,
+            "InitializationAttempts": 1
+          },
+          "SourceRowCount": 4,
+          "SourceColumnCount": 3,
+          "DataRowCount": 2,
+          "CandidateCount": 2,
+          "ManifestRows": [],
+          "InitRows": [
+            {
+              "SourceRow": 3,
+              "EnableStatus": 1,
+              "Enable": 1,
+              "ScriptStatus": 1,
+              "FunctionStatus": 1,
+              "ScriptHex": "5C7363726970745C6D697373696F6E735C79705C706F705F65782E6C7561",
+              "FunctionHex": "496E6974",
+              "IsCallCandidate": true,
+              "DisabledFieldsAreInspectionPreview": false
+            },
+            {
+              "SourceRow": 4,
+              "EnableStatus": 1,
+              "Enable": 1,
+              "ScriptStatus": 1,
+              "FunctionStatus": 1,
+              "ScriptHex": "5C7363726970745C66756E6374696F6E5C7A6B5F7570646174655C7A6B5F6D61696E2E6C7561",
+              "FunctionHex": "496E6974",
+              "IsCallCandidate": true,
+              "DisabledFieldsAreInspectionPreview": false
+            }
+          ],
+          "Error": null
+        }
+      ],
+      "SourceProfile": "script_init_selected_from_mounted_package",
+      "ScriptsRegistered": false,
+      "LuaExecuted": false,
+      "CallbacksInvoked": false,
+      "Unsupported": [
+        "candidate gates only; no registry, source-script validation, Lua, callback, world or player startup",
+        "NotSupplied is limited to supplied FileSource catalog; no original file-open failure invented",
+        "disabled script/function fields are inspection previews; original getters were gated by nonzero Enable",
+        "hardcoded datacenter and conditional old_sys/autoexec startup branches not executed or simulated",
+        "NEW limits:3loose bindings,64KiB selector,128selector paths,1MiB/table,10000data rows,128KiB projected raw field bytes",
+        "PAK size cap applies after one existing bounded decode (max32MiB/member); reader row/cell limits and output cap are not total heap bounds",
+        "table hashes computed from selected bytes prove content identity, not original-version authenticity; origin retained"
+      ]
+    },
+    {
+      "Requested": true,
+      "ScriptInspectionSucceeded": true,
+      "Complete": true,
+      "Status": "table_catalog_inspected_no_scripts_executed",
+      "SelectorStateModel": "NEW isolated ProvenColdStart selector shared only by manifest then script_init; separate from NPC and live GS state",
+      "Selector": {
+        "File": {
+          "QueryPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+          "Status": "selected_bytes_read",
+          "Sha256": "56c8078171fb3578f5d9aeae90b8382eaf51428d16a9a6414fa007ee27a495e5",
+          "ByteCount": 1717,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-1",
+            "RequestedPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+            "OpenedPathHex": "2F73657474696E67732F78785F636F6E6669672E696E69",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 0,
+            "ConfigurationKey": 2,
+            "PackageFileId": 1158272327
+          },
+          "Error": null
+        },
+        "ExpectedSha256": "56c8078171fb3578f5d9aeae90b8382eaf51428d16a9a6414fa007ee27a495e5",
+        "ExpectedHashBasis": "pinned_original_selector_expected_hash",
+        "ObservationStatus": "OpenedVerifiedBytes_allowed_fields_only",
+        "SwitchStatus": 1,
+        "SwitchValue": 0,
+        "DeclaredCount": 38,
+        "KeptPathCount": 38
+      },
+      "Stages": [
+        {
+          "Role": "optional_manifest",
+          "File": {
+            "QueryPathHex": "5C646174615C73657474696E67735F732E70616B2E747874",
+            "Status": "not_found_in_supplied_sources",
+            "Sha256": null,
+            "ByteCount": null,
+            "Origin": null,
+            "Error": null
+          },
+          "Status": "NotSupplied",
+          "Complete": true,
+          "SelectorDecision": null,
+          "StateBefore": {
+            "StateKnown": true,
+            "Initialized": false,
+            "DecodeMode": false,
+            "KeptPathCount": 0,
+            "InitializationAttempts": 0
+          },
+          "StateAfter": {
+            "StateKnown": true,
+            "Initialized": false,
+            "DecodeMode": false,
+            "KeptPathCount": 0,
+            "InitializationAttempts": 0
+          },
+          "SourceRowCount": 0,
+          "SourceColumnCount": 0,
+          "DataRowCount": 0,
+          "CandidateCount": 0,
+          "ManifestRows": [],
+          "InitRows": [],
+          "Error": null
+        },
+        {
+          "Role": "script_init",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C7363726970745F696E69742E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "1451eca5343a5ec271ac054ebd0e9612361825c199685e177087b2d39859ee72",
+            "ByteCount": 156,
+            "Origin": {
+              "Kind": "LooseMemory",
+              "SourceId": "cli-input-2",
+              "RequestedPathHex": "5C73657474696E67735C7363726970745F696E69742E747874",
+              "OpenedPathHex": "2F73657474696E67732F7363726970745F696E69742E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": null,
+              "ConfigurationKey": null,
+              "PackageFileId": null
+            },
+            "Error": null
+          },
+          "Status": "ParsedPlain",
+          "Complete": true,
+          "SelectorDecision": {
+            "Route": "PlainParserSelected",
+            "SelectedTransform": false,
+            "ObservationsConsumed": 1
+          },
+          "StateBefore": {
+            "StateKnown": true,
+            "Initialized": false,
+            "DecodeMode": false,
+            "KeptPathCount": 0,
+            "InitializationAttempts": 0
+          },
+          "StateAfter": {
+            "StateKnown": true,
+            "Initialized": true,
+            "DecodeMode": false,
+            "KeptPathCount": 38,
+            "InitializationAttempts": 1
+          },
+          "SourceRowCount": 4,
+          "SourceColumnCount": 3,
+          "DataRowCount": 2,
+          "CandidateCount": 0,
+          "ManifestRows": [],
+          "InitRows": [
+            {
+              "SourceRow": 3,
+              "EnableStatus": 1,
+              "Enable": 0,
+              "ScriptStatus": 1,
+              "FunctionStatus": 1,
+              "ScriptHex": "5C7363726970745C6D697373696F6E735C79705C706F705F65782E6C7561",
+              "FunctionHex": "496E6974",
+              "IsCallCandidate": false,
+              "DisabledFieldsAreInspectionPreview": true
+            },
+            {
+              "SourceRow": 4,
+              "EnableStatus": 1,
+              "Enable": 0,
+              "ScriptStatus": 1,
+              "FunctionStatus": 1,
+              "ScriptHex": "5C7363726970745C66756E6374696F6E5C7A6B5F7570646174655C7A6B5F6D61696E2E6C7561",
+              "FunctionHex": "496E6974",
+              "IsCallCandidate": false,
+              "DisabledFieldsAreInspectionPreview": true
+            }
+          ],
+          "Error": null
+        }
+      ],
+      "SourceProfile": "script_init_selected_from_explicit_loose",
+      "ScriptsRegistered": false,
+      "LuaExecuted": false,
+      "CallbacksInvoked": false,
+      "Unsupported": [
+        "candidate gates only; no registry, source-script validation, Lua, callback, world or player startup",
+        "NotSupplied is limited to supplied FileSource catalog; no original file-open failure invented",
+        "disabled script/function fields are inspection previews; original getters were gated by nonzero Enable",
+        "hardcoded datacenter and conditional old_sys/autoexec startup branches not executed or simulated",
+        "NEW limits:3loose bindings,64KiB selector,128selector paths,1MiB/table,10000data rows,128KiB projected raw field bytes",
+        "PAK size cap applies after one existing bounded decode (max32MiB/member); reader row/cell limits and output cap are not total heap bounds",
+        "table hashes computed from selected bytes prove content identity, not original-version authenticity; origin retained"
+      ]
+    }
+  ],
+  "editedInit": {
+    "Role": "script_init",
+    "File": {
+      "QueryPathHex": "5C73657474696E67735C7363726970745F696E69742E747874",
+      "Status": "selected_bytes_read",
+      "Sha256": "fc5fe75b9cef511bce9c976954e4456fb4a5ab1f608093ee39928e635980ec95",
+      "ByteCount": 156,
+      "Origin": {
+        "Kind": "LooseMemory",
+        "SourceId": "cli-input-2",
+        "RequestedPathHex": "5C73657474696E67735C7363726970745F696E69742E747874",
+        "OpenedPathHex": "2F73657474696E67732F7363726970745F696E69742E747874",
+        "UsedAsciiLowercaseRetry": false,
+        "MountIndex": null,
+        "ConfigurationKey": null,
+        "PackageFileId": null
+      },
+      "Error": null
+    },
+    "Status": "ParsedPlain",
+    "Complete": true,
+    "SelectorDecision": {
+      "Route": "PlainParserSelected",
+      "SelectedTransform": false,
+      "ObservationsConsumed": 1
+    },
+    "StateBefore": {
+      "StateKnown": true,
+      "Initialized": false,
+      "DecodeMode": false,
+      "KeptPathCount": 0,
+      "InitializationAttempts": 0
+    },
+    "StateAfter": {
+      "StateKnown": true,
+      "Initialized": true,
+      "DecodeMode": false,
+      "KeptPathCount": 38,
+      "InitializationAttempts": 1
+    },
+    "SourceRowCount": 4,
+    "SourceColumnCount": 3,
+    "DataRowCount": 2,
+    "CandidateCount": 1,
+    "ManifestRows": [],
+    "InitRows": [
+      {
+        "SourceRow": 3,
+        "EnableStatus": 1,
+        "Enable": 1,
+        "ScriptStatus": 1,
+        "FunctionStatus": 1,
+        "ScriptHex": "5C7363726970745C6D697373696F6E735C79705C706F705F65782E6C7561",
+        "FunctionHex": "496E6974",
+        "IsCallCandidate": true,
+        "DisabledFieldsAreInspectionPreview": false
+      },
+      {
+        "SourceRow": 4,
+        "EnableStatus": 1,
+        "Enable": 0,
+        "ScriptStatus": 1,
+        "FunctionStatus": 1,
+        "ScriptHex": "5C7363726970745C66756E6374696F6E5C7A6B5F7570646174655C7A6B5F6D61696E2E6C7561",
+        "FunctionHex": "496E6974",
+        "IsCallCandidate": false,
+        "DisabledFieldsAreInspectionPreview": true
+      }
+    ],
+    "Error": null
+  },
+  "syntheticManifest": {
+    "Requested": true,
+    "ScriptInspectionSucceeded": true,
+    "Complete": true,
+    "Status": "table_catalog_inspected_no_scripts_executed",
+    "SelectorStateModel": "NEW isolated ProvenColdStart selector shared only by manifest then script_init; separate from NPC and live GS state",
+    "Selector": {
+      "File": {
+        "QueryPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+        "Status": "selected_bytes_read",
+        "Sha256": "56c8078171fb3578f5d9aeae90b8382eaf51428d16a9a6414fa007ee27a495e5",
+        "ByteCount": 1717,
+        "Origin": {
+          "Kind": "Package",
+          "SourceId": "cli-input-1",
+          "RequestedPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+          "OpenedPathHex": "2F73657474696E67732F78785F636F6E6669672E696E69",
+          "UsedAsciiLowercaseRetry": false,
+          "MountIndex": 0,
+          "ConfigurationKey": 2,
+          "PackageFileId": 1158272327
+        },
+        "Error": null
+      },
+      "ExpectedSha256": "56c8078171fb3578f5d9aeae90b8382eaf51428d16a9a6414fa007ee27a495e5",
+      "ExpectedHashBasis": "pinned_original_selector_expected_hash",
+      "ObservationStatus": "OpenedVerifiedBytes_allowed_fields_only",
+      "SwitchStatus": 1,
+      "SwitchValue": 0,
+      "DeclaredCount": 38,
+      "KeptPathCount": 38
+    },
+    "Stages": [
+      {
+        "Role": "optional_manifest",
+        "File": {
+          "QueryPathHex": "5C646174615C73657474696E67735F732E70616B2E747874",
+          "Status": "selected_bytes_read",
+          "Sha256": "d297ec45818e5d5d1eb045c21853c14eca9c54c5e55e3cd1a554f3eb09b9cca3",
+          "ByteCount": 109,
+          "Origin": {
+            "Kind": "LooseMemory",
+            "SourceId": "cli-input-2",
+            "RequestedPathHex": "5C646174615C73657474696E67735F732E70616B2E747874",
+            "OpenedPathHex": "2F646174612F73657474696E67735F732E70616B2E747874",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": null,
+            "ConfigurationKey": null,
+            "PackageFileId": null
+          },
+          "Error": null
+        },
+        "Status": "ParsedPlain",
+        "Complete": true,
+        "SelectorDecision": {
+          "Route": "PlainParserSelected",
+          "SelectedTransform": false,
+          "ObservationsConsumed": 1
+        },
+        "StateBefore": {
+          "StateKnown": true,
+          "Initialized": false,
+          "DecodeMode": false,
+          "KeptPathCount": 0,
+          "InitializationAttempts": 0
+        },
+        "StateAfter": {
+          "StateKnown": true,
+          "Initialized": true,
+          "DecodeMode": false,
+          "KeptPathCount": 38,
+          "InitializationAttempts": 1
+        },
+        "SourceRowCount": 5,
+        "SourceColumnCount": 4,
+        "DataRowCount": 3,
+        "CandidateCount": 2,
+        "ManifestRows": [
+          {
+            "SourceRow": 3,
+            "CellStatus": 1,
+            "NameHex": "5C73657474696E67735C7374617469635F73637269707458",
+            "IsRegistrationCandidate": true
+          },
+          {
+            "SourceRow": 4,
+            "CellStatus": 1,
+            "NameHex": "5C73657474696E67735C7374617469635F73637269707458",
+            "IsRegistrationCandidate": true
+          },
+          {
+            "SourceRow": 5,
+            "CellStatus": 1,
+            "NameHex": "5C53657474696E67735C7374617469635F73637269707458",
+            "IsRegistrationCandidate": false
+          }
+        ],
+        "InitRows": [],
+        "Error": null
+      },
+      {
+        "Role": "script_init",
+        "File": {
+          "QueryPathHex": "5C73657474696E67735C7363726970745F696E69742E747874",
+          "Status": "selected_bytes_read",
+          "Sha256": "5cff54e112ce8bd35648e7c003bb46f22a1c124b438d9a4d43b27496872e9bb8",
+          "ByteCount": 155,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-1",
+            "RequestedPathHex": "5C73657474696E67735C7363726970745F696E69742E747874",
+            "OpenedPathHex": "2F73657474696E67732F7363726970745F696E69742E747874",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 0,
+            "ConfigurationKey": 2,
+            "PackageFileId": 1644051883
+          },
+          "Error": null
+        },
+        "Status": "ParsedPlain",
+        "Complete": true,
+        "SelectorDecision": {
+          "Route": "PlainParserSelected",
+          "SelectedTransform": false,
+          "ObservationsConsumed": 0
+        },
+        "StateBefore": {
+          "StateKnown": true,
+          "Initialized": true,
+          "DecodeMode": false,
+          "KeptPathCount": 38,
+          "InitializationAttempts": 1
+        },
+        "StateAfter": {
+          "StateKnown": true,
+          "Initialized": true,
+          "DecodeMode": false,
+          "KeptPathCount": 38,
+          "InitializationAttempts": 1
+        },
+        "SourceRowCount": 4,
+        "SourceColumnCount": 3,
+        "DataRowCount": 2,
+        "CandidateCount": 2,
+        "ManifestRows": [],
+        "InitRows": [
+          {
+            "SourceRow": 3,
+            "EnableStatus": 1,
+            "Enable": 1,
+            "ScriptStatus": 1,
+            "FunctionStatus": 1,
+            "ScriptHex": "5C7363726970745C6D697373696F6E735C79705C706F705F65782E6C7561",
+            "FunctionHex": "496E6974",
+            "IsCallCandidate": true,
+            "DisabledFieldsAreInspectionPreview": false
+          },
+          {
+            "SourceRow": 4,
+            "EnableStatus": 1,
+            "Enable": 1,
+            "ScriptStatus": 1,
+            "FunctionStatus": 1,
+            "ScriptHex": "5C7363726970745C66756E6374696F6E5C7A6B5F7570646174655C7A6B5F6D61696E2E6C7561",
+            "FunctionHex": "496E6974",
+            "IsCallCandidate": true,
+            "DisabledFieldsAreInspectionPreview": false
+          }
+        ],
+        "Error": null
+      }
+    ],
+    "SourceProfile": "script_init_selected_from_mounted_package",
+    "ScriptsRegistered": false,
+    "LuaExecuted": false,
+    "CallbacksInvoked": false,
+    "Unsupported": [
+      "candidate gates only; no registry, source-script validation, Lua, callback, world or player startup",
+      "NotSupplied is limited to supplied FileSource catalog; no original file-open failure invented",
+      "disabled script/function fields are inspection previews; original getters were gated by nonzero Enable",
+      "hardcoded datacenter and conditional old_sys/autoexec startup branches not executed or simulated",
+      "NEW limits:3loose bindings,64KiB selector,128selector paths,1MiB/table,10000data rows,128KiB projected raw field bytes",
+      "PAK size cap applies after one existing bounded decode (max32MiB/member); reader row/cell limits and output cap are not total heap bounds",
+      "table hashes computed from selected bytes prove content identity, not original-version authenticity; origin retained"
+    ]
+  },
+  "unsupportedSelector": {
+    "Requested": true,
+    "ScriptInspectionSucceeded": false,
+    "Complete": false,
+    "Status": "inspection_incomplete_or_script_init_unavailable",
+    "SelectorStateModel": "NEW isolated ProvenColdStart selector shared only by manifest then script_init; separate from NPC and live GS state",
+    "Selector": {
+      "File": {
+        "QueryPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+        "Status": "selected_bytes_read",
+        "Sha256": "ecf03983dd9a4a1554a3866cec6b4c769da238453e1945a0b9ef0ff406163bcc",
+        "ByteCount": 99,
+        "Origin": {
+          "Kind": "LooseMemory",
+          "SourceId": "cli-input-2",
+          "RequestedPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+          "OpenedPathHex": "2F73657474696E67732F78785F636F6E6669672E696E69",
+          "UsedAsciiLowercaseRetry": false,
+          "MountIndex": null,
+          "ConfigurationKey": null,
+          "PackageFileId": null
+        },
+        "Error": null
+      },
+      "ExpectedSha256": "ecf03983dd9a4a1554a3866cec6b4c769da238453e1945a0b9ef0ff406163bcc",
+      "ExpectedHashBasis": "caller_supplied_expected_hash_not_original_authority",
+      "ObservationStatus": "OpenedVerifiedBytes_allowed_fields_only",
+      "SwitchStatus": 1,
+      "SwitchValue": 1,
+      "DeclaredCount": 1,
+      "KeptPathCount": 1
+    },
+    "Stages": [
+      {
+        "Role": "optional_manifest",
+        "File": {
+          "QueryPathHex": "5C646174615C73657474696E67735F732E70616B2E747874",
+          "Status": "not_found_in_supplied_sources",
+          "Sha256": null,
+          "ByteCount": null,
+          "Origin": null,
+          "Error": null
+        },
+        "Status": "NotSupplied",
+        "Complete": true,
+        "SelectorDecision": null,
+        "StateBefore": {
+          "StateKnown": true,
+          "Initialized": false,
+          "DecodeMode": false,
+          "KeptPathCount": 0,
+          "InitializationAttempts": 0
+        },
+        "StateAfter": {
+          "StateKnown": true,
+          "Initialized": false,
+          "DecodeMode": false,
+          "KeptPathCount": 0,
+          "InitializationAttempts": 0
+        },
+        "SourceRowCount": 0,
+        "SourceColumnCount": 0,
+        "DataRowCount": 0,
+        "CandidateCount": 0,
+        "ManifestRows": [],
+        "InitRows": [],
+        "Error": null
+      },
+      {
+        "Role": "script_init",
+        "File": {
+          "QueryPathHex": "5C73657474696E67735C7363726970745F696E69742E747874",
+          "Status": "selected_bytes_read",
+          "Sha256": "5cff54e112ce8bd35648e7c003bb46f22a1c124b438d9a4d43b27496872e9bb8",
+          "ByteCount": 155,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-1",
+            "RequestedPathHex": "5C73657474696E67735C7363726970745F696E69742E747874",
+            "OpenedPathHex": "2F73657474696E67732F7363726970745F696E69742E747874",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 0,
+            "ConfigurationKey": 2,
+            "PackageFileId": 1644051883
+          },
+          "Error": null
+        },
+        "Status": "UnsupportedSelector",
+        "Complete": false,
+        "SelectorDecision": {
+          "Route": "UnsupportedTransform",
+          "SelectedTransform": true,
+          "ObservationsConsumed": 1
+        },
+        "StateBefore": {
+          "StateKnown": true,
+          "Initialized": false,
+          "DecodeMode": false,
+          "KeptPathCount": 0,
+          "InitializationAttempts": 0
+        },
+        "StateAfter": {
+          "StateKnown": true,
+          "Initialized": true,
+          "DecodeMode": true,
+          "KeptPathCount": 1,
+          "InitializationAttempts": 1
+        },
+        "SourceRowCount": 0,
+        "SourceColumnCount": 0,
+        "DataRowCount": 0,
+        "CandidateCount": 0,
+        "ManifestRows": [],
+        "InitRows": [],
+        "Error": null
+      }
+    ],
+    "SourceProfile": "script_init_selected_from_mounted_package",
+    "ScriptsRegistered": false,
+    "LuaExecuted": false,
+    "CallbacksInvoked": false,
+    "Unsupported": [
+      "candidate gates only; no registry, source-script validation, Lua, callback, world or player startup",
+      "NotSupplied is limited to supplied FileSource catalog; no original file-open failure invented",
+      "disabled script/function fields are inspection previews; original getters were gated by nonzero Enable",
+      "hardcoded datacenter and conditional old_sys/autoexec startup branches not executed or simulated",
+      "NEW limits:3loose bindings,64KiB selector,128selector paths,1MiB/table,10000data rows,128KiB projected raw field bytes",
+      "PAK size cap applies after one existing bounded decode (max32MiB/member); reader row/cell limits and output cap are not total heap bounds",
+      "table hashes computed from selected bytes prove content identity, not original-version authenticity; origin retained"
+    ]
+  },
+  "originalGsExecuted": false
+}

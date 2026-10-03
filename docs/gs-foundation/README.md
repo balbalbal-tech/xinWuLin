@@ -155,6 +155,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The RegionGrid reader and static query](region-grid/README.md) restore the original 16×32 Barrier array and MapTrap-script-ID runs. Post-integration Release tests pass 23 categories / 571,934 assertions; independent original-package/ELF checks pass 1,839 checks and reproduce the same 301-member digest. Source triangle equalities, signed GS coordinate division and cell/region order are preserved. Short-file loading clears Barrier but retains the explicitly supplied prior trap state. A package-member miss alone never creates a zero grid. Dynamic occupancy, pathfinding, movement admission, trap execution and Unity coordinates remain outside this query API.
 
+## Stage 25: actual script-startup source inspection
+
+[The optional script inspection entry](script-inspection/README.md) reads the real selected manifest/script_init sources in original order using one explicitly isolated cold selector model. Post-integration tests pass eight scenarios / 48 assertions and 31 CLI checks; Bootstrap, map and NPC old runners were each executed independently and remain green. The original package/loose result is 2/0 call candidates; changing an explicit Enable produces 1 with a changed hash. Cross-feature duplicate loose bindings are rejected before CLI reads. Missing manifest, source rejection, parser failure and cumulative-budget failure remain distinct; no registry, Lua or callbacks are executed.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

@@ -13,7 +13,7 @@ deps="${GS_DEPENDENCY_ROOT:-$root/server/GS}"; snapshot="$runtime/dependencies/s
 python3 - "$deps" "$snapshot" "$acceptance/dependencies.json" <<'PY'
 import sys,pathlib,hashlib,json,shutil
 src,dst,out=map(pathlib.Path,sys.argv[1:]);manifest=[]
-for name in ('Pak','Configuration','Files','Lifecycle','Maps','ConfigurationSelector','Npcs'):
+for name in ('Pak','Configuration','Files','Lifecycle','Maps','ConfigurationSelector','Npcs','ScriptStartup'):
  d=dst/name;d.mkdir(parents=True,exist_ok=True)
  source_files=[p for p in sorted((src/name).iterdir()) if p.suffix in ('.cs','.csproj')]
  for old in d.iterdir():

@@ -12,7 +12,7 @@ internal static class Program
     {
         try
         {
-            var bindings = Parse(args, out var mapRequest, out var npcRequest); // Validate the complete option set before any file read.
+            var bindings = Parse(args, out var mapRequest, out var npcRequest, out var scriptRequest); // Validate the complete option set before any file read.
             var inputs = new List<SuppliedInput>(); long totalBytes = 0;
             foreach (var b in bindings)
             {
@@ -22,30 +22,34 @@ internal static class Program
             }
             var report = Recovered_ConfigBootstrap.Inspect(inputs.Where(i => i.Kind is SuppliedInputKind.LooseIni or SuppliedInputKind.Package), mapRequest,
                 mapRequest is null ? null : inputs.Where(i => i.Kind == SuppliedInputKind.MapLooseBytes), npcRequest,
-                npcRequest is null ? null : inputs.Where(i => i.Kind == SuppliedInputKind.NpcLooseBytes));
+                npcRequest is null ? null : inputs.Where(i => i.Kind == SuppliedInputKind.NpcLooseBytes), scriptRequest,
+                scriptRequest is null ? null : inputs.Where(i => i.Kind == SuppliedInputKind.ScriptLooseBytes));
             Console.WriteLine(JsonSerializer.Serialize(new {
                 Cli = "GsConfigInspect: NEW read-only catalog adapter",
                 ExplicitBindings = bindings.Select(b => new { b.SourceId, b.Kind, VirtualPathHex = Convert.ToHexString(b.VirtualPath), b.ExplicitHostPath }),
                 Report = report
             }, Json));
-            return report.ConfigurationReadSuccess && (report.MapInspection?.MapInspectionSucceeded ?? true) && (report.NpcDefinitionInspection?.NpcInspectionSucceeded ?? true) ? 0 : 2;
+            return report.ConfigurationReadSuccess && (report.MapInspection?.MapInspectionSucceeded ?? true) && (report.NpcDefinitionInspection?.NpcInspectionSucceeded ?? true) && (report.ScriptStartupInspection?.ScriptInspectionSucceeded ?? true) ? 0 : 2;
         }
         catch (Exception e) when (e is ArgumentException or FormatException or IOException or UnauthorizedAccessException)
         {
             Console.WriteLine(JsonSerializer.Serialize(new { ServerReady = false, ConfigurationReadSuccess = false,
-                ErrorType = e.GetType().Name, Error = e.Message, Usage = "--package-config FILE [--gs-version FILE] [--pak VIRTUAL_PATH_HEX FILE]... [--map-id 100 --server-count N --effective-server-indices I[,I...] [--map-loose VIRTUAL_PATH_HEX FILE]...] [--npc-definitions [--npc-selector-sha256 HEX] [--npc-loose VIRTUAL_PATH_HEX FILE]...]; no directory scan" }, Json));
+                ErrorType = e.GetType().Name, Error = e.Message, Usage = "--package-config FILE [--gs-version FILE] [--pak VIRTUAL_PATH_HEX FILE]... [--map-id 100 --server-count N --effective-server-indices I[,I...] [--map-loose VIRTUAL_PATH_HEX FILE]...] [--npc-definitions [--npc-selector-sha256 HEX] [--npc-loose VIRTUAL_PATH_HEX FILE]...] [--script-startup [--script-selector-sha256 HEX] [--script-loose VIRTUAL_PATH_HEX FILE]...]; no directory scan" }, Json));
             return 64;
         }
     }
-    private static List<Binding> Parse(string[] args, out MapInspectionRequest? mapRequest, out NpcDefinitionInspectionRequest? npcRequest)
+    private static List<Binding> Parse(string[] args, out MapInspectionRequest? mapRequest, out NpcDefinitionInspectionRequest? npcRequest, out ScriptStartupInspectionRequest? scriptRequest)
     {
         var bindings = new List<Binding>();
-        var seen = new HashSet<string>(StringComparer.Ordinal); int packageCount = 0, mapFileCount = 0, baseFileCount = 0, npcFileCount = 0;
-        bool npcRequested = false; string? selectorHash = null;
+        var seen = new HashSet<string>(StringComparer.Ordinal); int packageCount = 0, mapFileCount = 0, baseFileCount = 0, npcFileCount = 0, scriptFileCount = 0;
+        bool npcRequested = false, scriptRequested = false; string? selectorHash = null, scriptSelectorHash = null;
         int? mapId = null, serverCount = null; int[]? effectiveIndices = null;
         for (int i = 0; i < args.Length;)
         {
             string option = args[i++]; byte[] path; SuppliedInputKind kind;
+            if (option == "--script-startup") { if (scriptRequested) throw new ArgumentException("Duplicate script inspection option"); scriptRequested = true; continue; }
+            if (option == "--script-selector-sha256")
+            { if (scriptSelectorHash is not null || i >= args.Length) throw new ArgumentException("Duplicate/missing script selector hash"); scriptSelectorHash = args[i++]; continue; }
             if (option == "--npc-definitions") { if (npcRequested) throw new ArgumentException("Duplicate NPC inspection option"); npcRequested = true; continue; }
             if (option == "--npc-selector-sha256")
             { if (selectorHash is not null || i >= args.Length) throw new ArgumentException("Duplicate/missing expected selector hash"); selectorHash = args[i++]; continue; }
@@ -64,6 +68,7 @@ internal static class Program
             }
             if (option == "--package-config") { path = "\\server_package.ini"u8.ToArray(); kind = SuppliedInputKind.LooseIni; }
             else if (option == "--gs-version") { path = "\\settings\\gs_version.ini"u8.ToArray(); kind = SuppliedInputKind.LooseIni; }
+            else if (option == "--script-loose" && i < args.Length) { path = Convert.FromHexString(args[i++]); kind = SuppliedInputKind.ScriptLooseBytes; }
             else if (option == "--npc-loose" && i < args.Length) { path = Convert.FromHexString(args[i++]); kind = SuppliedInputKind.NpcLooseBytes; }
             else if (option == "--map-loose" && i < args.Length) { path = Convert.FromHexString(args[i++]); kind = SuppliedInputKind.MapLooseBytes; }
             else if (option == "--pak" && i < args.Length) { path = Convert.FromHexString(args[i++]); kind = SuppliedInputKind.Package; }
@@ -74,8 +79,9 @@ internal static class Program
             Recovered_KapkArchive.ValidateAbsolutePath(path);
             // Validate virtual names and duplicates before observing any disk data.
             var validated = new SuppliedInput(kind, path, [], "validate");
-            if (!seen.Add(kind + ":" + validated.VirtualPathHex)) throw new ArgumentException("Duplicate virtual input binding");
-            if (kind == SuppliedInputKind.NpcLooseBytes) { if (++npcFileCount > 5) throw new ArgumentException("At most5 audited NPC loose bindings"); }
+            if (!seen.Add((kind == SuppliedInputKind.Package ? "Package:" : "Loose:") + validated.VirtualPathHex)) throw new ArgumentException("Duplicate virtual input binding");
+            if (kind == SuppliedInputKind.ScriptLooseBytes) { if (++scriptFileCount > 3) throw new ArgumentException("At most3 audited script loose bindings"); }
+            else if (kind == SuppliedInputKind.NpcLooseBytes) { if (++npcFileCount > 5) throw new ArgumentException("At most5 audited NPC loose bindings"); }
             else if (kind == SuppliedInputKind.MapLooseBytes) { if (++mapFileCount > 32) throw new ArgumentException("At most32 map loose bindings"); }
             else if (++baseFileCount > 34) throw new ArgumentException("Too many explicit bootstrap inputs");
             if (kind == SuppliedInputKind.Package && ++packageCount > 32) throw new ArgumentException("At most 32 explicit package bindings");
@@ -91,6 +97,8 @@ internal static class Program
         if (!npcRequested && (selectorHash is not null || npcFileCount > 0)) throw new ArgumentException("NPC bindings/selector hash require explicit --npc-definitions");
         if (npcRequested && mapRequest is null) throw new ArgumentException("NPC definition inspection requires explicit runtime MapId/ServerCount/effective indices");
         npcRequest = npcRequested ? new NpcDefinitionInspectionRequest(selectorHash ?? NpcDefinitionInspectionRequest.PinnedOriginalSelectorSha256) : null;
+        if (!scriptRequested && (scriptSelectorHash is not null || scriptFileCount > 0)) throw new ArgumentException("Script bindings/selector hash require explicit --script-startup");
+        scriptRequest = scriptRequested ? new ScriptStartupInspectionRequest(scriptSelectorHash ?? ScriptStartupInspectionRequest.PinnedOriginalSelectorSha256) : null;
         return bindings; // No package-config option is a valid missing-input report, never auto-discovery.
     }
     private static int ParseInteger(string text)
