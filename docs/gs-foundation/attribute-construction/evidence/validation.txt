@@ -1,0 +1,72 @@
+Attribute normal-construction final validation; 2026-10-03 UTC
+Original GS/native/Lua never executed; GNU decoding and symbolic address/write analysis only
+Frozen list dependency verified: 9cab7ae65613fdbb572a9fbcc1f96407e4375546; source5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5
+Target read-only; dependency source copies and all build output under staging runtime; GC 512 MiB, CPU2
+PASS 80 normal paths, closed call graph and symbolic local-write proof; 26 disjoint children plus final scalar writes
+test_26_children_and_closed_calls (__main__.Tests.test_26_children_and_closed_calls) ... ok
+test_child_overlap_not_allowed (__main__.Tests.test_child_overlap_not_allowed) ... ok
+test_determinism_and_frozen_evidence (__main__.Tests.test_determinism_and_frozen_evidence) ... ok
+test_event_normal_ctor_no_factory (__main__.Tests.test_event_normal_ctor_no_factory) ... ok
+test_exact_unknown_count_relative_to_prefix (__main__.Tests.test_exact_unknown_count_relative_to_prefix) ... ok
+test_false_call_inventory_rejected (__main__.Tests.test_false_call_inventory_rejected) ... ok
+test_false_operand_text_rejected_by_disassembler (__main__.Tests.test_false_operand_text_rejected_by_disassembler) ... ok
+test_machine_bytes_tamper (__main__.Tests.test_machine_bytes_tamper) ... ok
+test_missing_callee_rejected (__main__.Tests.test_missing_callee_rejected) ... ok
+test_missing_instruction_rejected (__main__.Tests.test_missing_instruction_rejected) ... ok
+test_no_later_cleanup_or_pool_success (__main__.Tests.test_no_later_cleanup_or_pool_success) ... ok
+test_path_artifact_tamper (__main__.Tests.test_path_artifact_tamper) ... ok
+test_root_fill_after_children_and_owner_last (__main__.Tests.test_root_fill_after_children_and_owner_last) ... ok
+test_shape_name_not_inferred_from_extent (__main__.Tests.test_shape_name_not_inferred_from_extent) ... ok
+test_too_small_child_write_range (__main__.Tests.test_too_small_child_write_range) ... ok
+test_wrong_child_argument_offset (__main__.Tests.test_wrong_child_argument_offset) ... ok
+test_wrong_elf (__main__.Tests.test_wrong_elf) ... ok
+test_zero_count_at_constructor_not_reset_ten (__main__.Tests.test_zero_count_at_constructor_not_reset_ten) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.658s
+
+OK
+Debug; .NET8; shared compiler disabled
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.04
+PASS Closed normal ELF contract
+PASS 26 child construction order
+PASS 17 independent tree headers
+PASS Four exact null vector headers
+PASS Distinct circular header identities
+PASS Separate event and attribute owners
+PASS Same frozen dual-sentinel implementation
+PASS Root fill bounds and unknown scalar gaps
+PASS All 484 unwritten bytes in bounded prefix
+PASS Owned snapshots and read-only member maps
+PASS Scalar and typed-child access guards
+PASS Concrete child mutation stays local
+PASS No cleanup or pool completion facade
+PASS Repeated fresh-state oracle
+PASS 14/14; 713693 assertions
+Release; .NET8; shared compiler disabled
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:11.17
+PASS Closed normal ELF contract
+PASS 26 child construction order
+PASS 17 independent tree headers
+PASS Four exact null vector headers
+PASS Distinct circular header identities
+PASS Separate event and attribute owners
+PASS Same frozen dual-sentinel implementation
+PASS Root fill bounds and unknown scalar gaps
+PASS All 484 unwritten bytes in bounded prefix
+PASS Owned snapshots and read-only member maps
+PASS Scalar and typed-child access guards
+PASS Concrete child mutation stays local
+PASS No cleanup or pool completion facade
+PASS Repeated fresh-state oracle
+PASS 14/14; 713693 assertions

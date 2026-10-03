@@ -1,0 +1,24 @@
+<Project>
+  <!-- Keep SDK-generated sources outside the existing server/** recursive glob. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/attribute-construction/obj/module/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/attribute-construction/bin/module/</BaseOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GsFoundationDependenciesRoot Condition="'$(GsFoundationDependenciesRoot)' == ''">$(MSBuildThisFileDirectory)..</GsFoundationDependenciesRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(GsFoundationDependenciesRoot)/CharacterConstruction/GsFoundation.CharacterConstruction.csproj" />
+    <ProjectReference Include="$(GsFoundationDependenciesRoot)/IntrusiveLists/GsFoundation.IntrusiveLists.csproj" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

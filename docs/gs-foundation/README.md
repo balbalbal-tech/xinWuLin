@@ -195,6 +195,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The owned-node module](intrusive-lists/README.md) implements eleven original finite entries: KNode/dual-sentinel construction, forward/backward queries, before/after insertion, append and unlink. Post-integration Release validation passes 25 scenarios / 1,492,014 assertions and 661 independent checks. Source no-op ordering and pointer-write order are retained; duplicate, cross-list and sentinel mutations have explicit NEW atomic rejection. Nodes can be detached and reused without implicit deletion. Attribute construction may reuse the fresh list, while virtual destruction and region membership side effects remain separate.
 
+## Stage 35: complete normal fresh attribute construction
+
+[The attribute constructor](attribute-construction/README.md) composes all 26 concrete children and final scalar/owner writes of source `0x60633c`. Post-integration Release validation passes fourteen scenarios / 713,693 assertions and eighteen static verifier tests. Eighty normal paths, 93 calls and 201 expanded writes establish disjoint child ranges and exact preservation; all 484 unwritten bytes in the bounded 3384-byte representation remain unknown. Published tree/list implementations are reused with ten dependency hashes unchanged. This closes normal construction, while attribute cleanup `0x606ee2`, complete NPC construction and pool materialization remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

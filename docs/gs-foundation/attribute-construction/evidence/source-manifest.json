@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "slice": "Complete normal fresh attribute constructor 0x60633c with typed child state",
+  "source": {
+    "logicalPath": "analysis-inputs/SO2GameSvrD.decoder-verified.elf",
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "size": 26589960,
+    "mode": "static decoding and symbolic address/write analysis only"
+  },
+  "dependencyPublishedCommit": "9cab7ae65613fdbb572a9fbcc1f96407e4375546",
+  "intrusiveListProductionSha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5",
+  "dependencySourcesVerifiedExact": [
+    {
+      "repositoryPath": "server/GS/ActorInitialization/GsFoundation.ActorInitialization.csproj",
+      "sha256": "64f93460a2a11e5bc300fbcc48d9b4681c4f76b8039f31e8f7b7617a926e57da"
+    },
+    {
+      "repositoryPath": "server/GS/ActorInitialization/Recovered_CharacterResetFragment.cs",
+      "sha256": "efd3014785d8c36bfa9ca0eed55b35b1e220b2b8c392036fa3202b4704f1710a"
+    },
+    {
+      "repositoryPath": "server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj",
+      "sha256": "82c53cafe721a7a6333adab3ee7360f8b4cc59314ddd42ff0800b2c5b1460f05"
+    },
+    {
+      "repositoryPath": "server/GS/ActorSubobjects/Recovered_NpcIndexSetupFragment.cs",
+      "sha256": "58ce159ca3270a1f50235b78dff24ba838c9b4b96bda0fd4307f2e21cd2d8800"
+    },
+    {
+      "repositoryPath": "server/GS/ActorSubobjects/Recovered_OwnerSubobject.cs",
+      "sha256": "0cfabec20671e41b94ac290f1d3c9e999f84975d0cce0f12de242d6a6e013a07"
+    },
+    {
+      "repositoryPath": "server/GS/CharacterConstruction/GsFoundation.CharacterConstruction.csproj",
+      "sha256": "60d1f90f10f72b639ea6fb9d718246c17aae440ed0dbc405fd5a82aad3bbbfbb"
+    },
+    {
+      "repositoryPath": "server/GS/CharacterConstruction/Recovered_CoreCharacterConstruction.cs",
+      "sha256": "a9149ead6755c62057e2c63a5028a71cd0b8da43cc2ba91fbda1659466f43bbf"
+    },
+    {
+      "repositoryPath": "server/GS/CharacterConstruction/Recovered_FreshConstructionParts.cs",
+      "sha256": "de6b9af15931c02bb34ee51ae6b71c3a424580689294bd0ff41376c146e41f7a"
+    },
+    {
+      "repositoryPath": "server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj",
+      "sha256": "35a7563697db28f08dd4c0fe55d74020ec23099f442fbe6afd6aee0094add187"
+    },
+    {
+      "repositoryPath": "server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+      "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5"
+    }
+  ],
+  "temporaryDependencyCopies": "runtime/dependencies only; excluded from integration files",
+  "normalClosure": {
+    "functions": 80,
+    "callInstructions": 93,
+    "rootChildConstructors": 26,
+    "expandedRootWrites": 201,
+    "onlyExternalImport": "memset",
+    "normalNativeAllocationOrFactoryCalls": false
+  },
+  "representedState": {
+    "extent": 3384,
+    "nativeSizeofClaimed": false,
+    "unwrittenBytesWithinThisPrefixOnly": 484,
+    "uncontainedUnknownBytes": 276,
+    "treeUnknownBytes": 204,
+    "eventPaddingUnknownBytes": 4,
+    "treeHeaders": 17,
+    "vectorHeaders": 4,
+    "standaloneCircularHeaders": 1,
+    "eventChildren": 1,
+    "intrusiveLists": 3
+  },
+  "verification": {
+    "debug": {
+      "scenariosPassed": 14,
+      "assertions": 713693
+    },
+    "release": {
+      "scenariosPassed": 14,
+      "assertions": 713693
+    },
+    "pythonStaticTestsPassed": 18,
+    "compilerWarnings": 0,
+    "compilerErrors": 0,
+    "moduleCompileItems": [
+      "Recovered_AttributeConstruction.cs",
+      "Recovered_FreshAttributeParts.cs"
+    ]
+  },
+  "naming": "Source type names only where symbol-backed; other names describe shape/address. Equal fresh writes do not establish equal value types or nonempty destruction",
+  "boundaries": [
+    "normal fresh construction only; no arbitrary nonempty container imports",
+    "source-unwritten bytes remain unknown",
+    "no original GS/native/Lua execution or emulator side effects",
+    "native exception/unwind ABI not reproduced",
+    "attribute reset606ee2 still unimplemented",
+    "no complete NPC/Player or pool materialization",
+    "no source identity allocation or world/heartbeat/network/authentication binding",
+    "no worlddb or derived client authority",
+    "no credentials or real player saves"
+  ],
+  "integrationFiles": [
+    "docs/gs-foundation/attribute-construction/README.md",
+    "docs/gs-foundation/attribute-construction/evidence/attribute-construction-contract.json",
+    "docs/gs-foundation/attribute-construction/evidence/normal-paths.json",
+    "docs/gs-foundation/attribute-construction/evidence/source-manifest.json",
+    "docs/gs-foundation/attribute-construction/evidence/validation.txt",
+    "server/GS/AttributeConstruction/GsFoundation.AttributeConstruction.csproj",
+    "server/GS/AttributeConstruction/Recovered_AttributeConstruction.cs",
+    "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs",
+    "tests/GsFoundation.AttributeConstruction/GsFoundation.AttributeConstruction.Tests.csproj",
+    "tests/GsFoundation.AttributeConstruction/Program.cs",
+    "tests/GsFoundation.AttributeConstruction/test_elf_verifier.py",
+    "tools/gs_attribute_construction/verify_elf.py"
+  ]
+}

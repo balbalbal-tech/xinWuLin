@@ -1,0 +1,57 @@
+namespace Jianxia2.Server.GS.Actors;
+
+/// <summary>NEW managed identity for a source circular header, never a native address.</summary>
+public sealed class Recovered_CircularSentinel { internal Recovered_CircularSentinel() { } }
+
+/// <summary>Fresh 16-byte shape: two initial null words, then both point to this same header.
+/// Does not implement list insertion, destruction or the contained value's ownership.</summary>
+public sealed class Recovered_FreshCircularHeader
+{
+    public int SourceConstructorEntry { get; }
+    public Recovered_CircularSentinel Sentinel { get; }
+    private readonly Recovered_CircularSentinel? linkAt00;
+    private readonly Recovered_CircularSentinel? linkAt08;
+    public Recovered_CircularSentinel LinkAt00 => linkAt00!;
+    public Recovered_CircularSentinel LinkAt08 => linkAt08!;
+    internal Recovered_FreshCircularHeader(int provenSourceEntry)
+    {
+        SourceConstructorEntry = provenSourceEntry; Sentinel = new();
+        linkAt00 = null; linkAt08 = null;
+        linkAt00 = Sentinel; linkAt08 = Sentinel;
+    }
+}
+
+/// <summary>Fresh vector-shaped state with exactly three witnessed null pointer words.
+/// Source element/value types and nonempty destruction are not inferred from this shape.</summary>
+public sealed class Recovered_FreshVectorHeader
+{
+    public int SourceConstructorEntry { get; }
+    public object? PointerAt00 { get; }
+    public object? PointerAt08 { get; }
+    public object? PointerAt10 { get; }
+    internal Recovered_FreshVectorHeader(int provenSourceEntry)
+    {
+        SourceConstructorEntry = provenSourceEntry;
+        PointerAt00 = null; PointerAt08 = null; PointerAt10 = null;
+    }
+}
+
+/// <summary>Full normal write set of event child constructor 0xb171b8, not event execution/cleanup.</summary>
+public sealed class Recovered_FreshAttributeEventChild
+{
+    public Recovered_FreshCircularHeader HeaderAt00 { get; }
+    public uint DwordAt18 { get; }
+    public bool OwnerAt10IsKnown => true;
+    public object? OwnerAt10 { get; }
+    internal Recovered_FreshAttributeEventChild()
+    {
+        HeaderAt00 = new(0xb1e950);
+        DwordAt18 = 0;
+        OwnerAt10 = null; // source writes DWORD before owner
+    }
+    public byte?[] Recovered_CopyUnwrittenPadding1cTo1f() => new byte?[4];
+}
+
+/// <summary>Source entry and offset remain distinct even for independently proved identical fresh shapes.</summary>
+public readonly record struct Recovered_AttributeChildStep(int Offset, int SourceConstructorEntry, int RepresentedExtent, string Shape);
+public readonly record struct Recovered_AttributeScalarByte(int Offset, byte? Value);

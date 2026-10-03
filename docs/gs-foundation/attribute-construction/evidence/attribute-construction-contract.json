@@ -1,0 +1,10201 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "authority": "GS_STATIC_NORMAL_CONSTRUCTION_WITH_SYMBOLIC_LOCAL_WRITE_PROOF",
+  "normalPathArtifact": {
+    "path": "normal-paths.json",
+    "sha256": "b1ebfcfcdee9e1f4f53e97840f64eb5bd84fc0fd7b8c79c4ddc4847b5b5037ed",
+    "functions": 80,
+    "callInstructions": 93,
+    "wholeDestructorOrUnwindAuditClaimed": false
+  },
+  "constructor": {
+    "entry": 6316860,
+    "childCount": 26,
+    "representedExtent": 3384,
+    "nativeSizeofClaimed": false,
+    "allNormalCalleesClosed": true,
+    "onlyExternalImport": "memset",
+    "dataTablesRead": false,
+    "freshOnly": true
+  },
+  "children": [
+    {
+      "offset": 2000,
+      "entry": 5193406,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 5216675,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216686,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216698,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216710,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216722,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229700,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229711,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229731,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 5229747,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2048,
+      "entry": 5193406,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 5216675,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216686,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216698,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216710,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216722,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229700,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229711,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229731,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 5229747,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2096,
+      "entry": 5193406,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 5216675,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216686,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216698,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216710,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216722,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229700,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229711,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229731,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 5229747,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2144,
+      "entry": 5193406,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 5216675,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216686,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216698,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216710,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216722,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229700,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229711,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229731,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 5229747,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2192,
+      "entry": 4979910,
+      "extent": 16,
+      "shape": "ring",
+      "orderedLocalWrites": [
+        {
+          "site": 4984182,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4984193,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4984220,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        },
+        {
+          "site": 4984231,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2208,
+      "entry": 5197850,
+      "extent": 24,
+      "shape": "vector",
+      "orderedLocalWrites": [
+        {
+          "site": 5224398,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224409,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224421,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2232,
+      "entry": 5197850,
+      "extent": 24,
+      "shape": "vector",
+      "orderedLocalWrites": [
+        {
+          "site": 5224398,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224409,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224421,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2256,
+      "entry": 5197850,
+      "extent": 24,
+      "shape": "vector",
+      "orderedLocalWrites": [
+        {
+          "site": 5224398,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224409,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224421,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2280,
+      "entry": 6383990,
+      "extent": 24,
+      "shape": "vector",
+      "orderedLocalWrites": [
+        {
+          "site": 6394770,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394781,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394793,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2304,
+      "entry": 6384126,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 6394951,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394962,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394974,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394986,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394998,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403822,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403833,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403853,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6403869,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2352,
+      "entry": 6384278,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 6395271,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395282,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395294,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395306,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395318,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404082,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404093,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404113,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404129,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2400,
+      "entry": 6384278,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 6395271,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395282,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395294,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395306,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395318,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404082,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404093,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404113,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404129,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2448,
+      "entry": 6384278,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 6395271,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395282,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395294,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395306,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395318,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404082,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404093,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404113,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404129,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2512,
+      "entry": 6384430,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 6395555,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395566,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395578,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395590,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395602,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404342,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404353,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404373,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404389,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2560,
+      "entry": 6384430,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 6395555,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395566,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395578,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395590,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395602,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404342,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404353,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404373,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404389,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2608,
+      "entry": 6384582,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 6395839,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395850,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395862,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395874,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395886,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404648,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404659,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404679,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404695,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2672,
+      "entry": 11628984,
+      "extent": 32,
+      "shape": "event",
+      "orderedLocalWrites": [
+        {
+          "site": 11661626,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 11661637,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 11660890,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        },
+        {
+          "site": 11660901,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        },
+        {
+          "site": 11629012,
+          "offset": 24,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 11629023,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2712,
+      "entry": 4955386,
+      "extent": 48,
+      "shape": "dual-list",
+      "orderedLocalWrites": [
+        {
+          "site": 4955357,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "symbol",
+            "_ZTV5KNode",
+            16
+          ]
+        },
+        {
+          "site": 4955364,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955376,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955357,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "symbol",
+            "_ZTV5KNode",
+            16
+          ]
+        },
+        {
+          "site": 4955364,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955376,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955438,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "this",
+            24
+          ]
+        },
+        {
+          "site": 4955450,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2760,
+      "entry": 4955386,
+      "extent": 48,
+      "shape": "dual-list",
+      "orderedLocalWrites": [
+        {
+          "site": 4955357,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "symbol",
+            "_ZTV5KNode",
+            16
+          ]
+        },
+        {
+          "site": 4955364,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955376,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955357,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "symbol",
+            "_ZTV5KNode",
+            16
+          ]
+        },
+        {
+          "site": 4955364,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955376,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955438,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "this",
+            24
+          ]
+        },
+        {
+          "site": 4955450,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2808,
+      "entry": 6384734,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 6396159,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396170,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396182,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396194,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396206,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404908,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404919,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404939,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404955,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2904,
+      "entry": 4955386,
+      "extent": 48,
+      "shape": "dual-list",
+      "orderedLocalWrites": [
+        {
+          "site": 4955357,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "symbol",
+            "_ZTV5KNode",
+            16
+          ]
+        },
+        {
+          "site": 4955364,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955376,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955357,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "symbol",
+            "_ZTV5KNode",
+            16
+          ]
+        },
+        {
+          "site": 4955364,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955376,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955438,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "this",
+            24
+          ]
+        },
+        {
+          "site": 4955450,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 2952,
+      "entry": 5193406,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 5216675,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216686,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216698,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216710,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216722,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229700,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229711,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229731,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 5229747,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 3000,
+      "entry": 5193406,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 5216675,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216686,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216698,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216710,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216722,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229700,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229711,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229731,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 5229747,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 3048,
+      "entry": 5197824,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 5224261,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224272,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224284,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224296,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224308,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234100,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234111,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234131,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 5234147,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 3288,
+      "entry": 6384886,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 6396479,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396490,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396502,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396514,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396526,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405158,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405169,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405189,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6405205,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "offset": 3336,
+      "entry": 6385038,
+      "extent": 48,
+      "shape": "tree",
+      "orderedLocalWrites": [
+        {
+          "site": 6396799,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396810,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396822,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396834,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396846,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405418,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405429,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405449,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6405465,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ]
+    }
+  ],
+  "rootOrderedWrites": [
+    {
+      "site": 5216675,
+      "offset": 2008,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216686,
+      "offset": 2016,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216698,
+      "offset": 2024,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216710,
+      "offset": 2032,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216722,
+      "offset": 2040,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229700,
+      "offset": 2008,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229711,
+      "offset": 2016,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229731,
+      "offset": 2024,
+      "width": 8,
+      "value": [
+        "this",
+        2008
+      ]
+    },
+    {
+      "site": 5229747,
+      "offset": 2032,
+      "width": 8,
+      "value": [
+        "this",
+        2008
+      ]
+    },
+    {
+      "site": 5216675,
+      "offset": 2056,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216686,
+      "offset": 2064,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216698,
+      "offset": 2072,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216710,
+      "offset": 2080,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216722,
+      "offset": 2088,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229700,
+      "offset": 2056,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229711,
+      "offset": 2064,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229731,
+      "offset": 2072,
+      "width": 8,
+      "value": [
+        "this",
+        2056
+      ]
+    },
+    {
+      "site": 5229747,
+      "offset": 2080,
+      "width": 8,
+      "value": [
+        "this",
+        2056
+      ]
+    },
+    {
+      "site": 5216675,
+      "offset": 2104,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216686,
+      "offset": 2112,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216698,
+      "offset": 2120,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216710,
+      "offset": 2128,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216722,
+      "offset": 2136,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229700,
+      "offset": 2104,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229711,
+      "offset": 2112,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229731,
+      "offset": 2120,
+      "width": 8,
+      "value": [
+        "this",
+        2104
+      ]
+    },
+    {
+      "site": 5229747,
+      "offset": 2128,
+      "width": 8,
+      "value": [
+        "this",
+        2104
+      ]
+    },
+    {
+      "site": 5216675,
+      "offset": 2152,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216686,
+      "offset": 2160,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216698,
+      "offset": 2168,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216710,
+      "offset": 2176,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216722,
+      "offset": 2184,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229700,
+      "offset": 2152,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229711,
+      "offset": 2160,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229731,
+      "offset": 2168,
+      "width": 8,
+      "value": [
+        "this",
+        2152
+      ]
+    },
+    {
+      "site": 5229747,
+      "offset": 2176,
+      "width": 8,
+      "value": [
+        "this",
+        2152
+      ]
+    },
+    {
+      "site": 4984182,
+      "offset": 2192,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 4984193,
+      "offset": 2200,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 4984220,
+      "offset": 2192,
+      "width": 8,
+      "value": [
+        "this",
+        2192
+      ]
+    },
+    {
+      "site": 4984231,
+      "offset": 2200,
+      "width": 8,
+      "value": [
+        "this",
+        2192
+      ]
+    },
+    {
+      "site": 5224398,
+      "offset": 2208,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5224409,
+      "offset": 2216,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5224421,
+      "offset": 2224,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5224398,
+      "offset": 2232,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5224409,
+      "offset": 2240,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5224421,
+      "offset": 2248,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5224398,
+      "offset": 2256,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5224409,
+      "offset": 2264,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5224421,
+      "offset": 2272,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6394770,
+      "offset": 2280,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6394781,
+      "offset": 2288,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6394793,
+      "offset": 2296,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6394951,
+      "offset": 2312,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6394962,
+      "offset": 2320,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6394974,
+      "offset": 2328,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6394986,
+      "offset": 2336,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6394998,
+      "offset": 2344,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6403822,
+      "offset": 2312,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6403833,
+      "offset": 2320,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6403853,
+      "offset": 2328,
+      "width": 8,
+      "value": [
+        "this",
+        2312
+      ]
+    },
+    {
+      "site": 6403869,
+      "offset": 2336,
+      "width": 8,
+      "value": [
+        "this",
+        2312
+      ]
+    },
+    {
+      "site": 6395271,
+      "offset": 2360,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395282,
+      "offset": 2368,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395294,
+      "offset": 2376,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395306,
+      "offset": 2384,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395318,
+      "offset": 2392,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404082,
+      "offset": 2360,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404093,
+      "offset": 2368,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404113,
+      "offset": 2376,
+      "width": 8,
+      "value": [
+        "this",
+        2360
+      ]
+    },
+    {
+      "site": 6404129,
+      "offset": 2384,
+      "width": 8,
+      "value": [
+        "this",
+        2360
+      ]
+    },
+    {
+      "site": 6395271,
+      "offset": 2408,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395282,
+      "offset": 2416,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395294,
+      "offset": 2424,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395306,
+      "offset": 2432,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395318,
+      "offset": 2440,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404082,
+      "offset": 2408,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404093,
+      "offset": 2416,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404113,
+      "offset": 2424,
+      "width": 8,
+      "value": [
+        "this",
+        2408
+      ]
+    },
+    {
+      "site": 6404129,
+      "offset": 2432,
+      "width": 8,
+      "value": [
+        "this",
+        2408
+      ]
+    },
+    {
+      "site": 6395271,
+      "offset": 2456,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395282,
+      "offset": 2464,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395294,
+      "offset": 2472,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395306,
+      "offset": 2480,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395318,
+      "offset": 2488,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404082,
+      "offset": 2456,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404093,
+      "offset": 2464,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404113,
+      "offset": 2472,
+      "width": 8,
+      "value": [
+        "this",
+        2456
+      ]
+    },
+    {
+      "site": 6404129,
+      "offset": 2480,
+      "width": 8,
+      "value": [
+        "this",
+        2456
+      ]
+    },
+    {
+      "site": 6395555,
+      "offset": 2520,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395566,
+      "offset": 2528,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395578,
+      "offset": 2536,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395590,
+      "offset": 2544,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395602,
+      "offset": 2552,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404342,
+      "offset": 2520,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404353,
+      "offset": 2528,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404373,
+      "offset": 2536,
+      "width": 8,
+      "value": [
+        "this",
+        2520
+      ]
+    },
+    {
+      "site": 6404389,
+      "offset": 2544,
+      "width": 8,
+      "value": [
+        "this",
+        2520
+      ]
+    },
+    {
+      "site": 6395555,
+      "offset": 2568,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395566,
+      "offset": 2576,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395578,
+      "offset": 2584,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395590,
+      "offset": 2592,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395602,
+      "offset": 2600,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404342,
+      "offset": 2568,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404353,
+      "offset": 2576,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404373,
+      "offset": 2584,
+      "width": 8,
+      "value": [
+        "this",
+        2568
+      ]
+    },
+    {
+      "site": 6404389,
+      "offset": 2592,
+      "width": 8,
+      "value": [
+        "this",
+        2568
+      ]
+    },
+    {
+      "site": 6395839,
+      "offset": 2616,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395850,
+      "offset": 2624,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395862,
+      "offset": 2632,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395874,
+      "offset": 2640,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6395886,
+      "offset": 2648,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404648,
+      "offset": 2616,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404659,
+      "offset": 2624,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404679,
+      "offset": 2632,
+      "width": 8,
+      "value": [
+        "this",
+        2616
+      ]
+    },
+    {
+      "site": 6404695,
+      "offset": 2640,
+      "width": 8,
+      "value": [
+        "this",
+        2616
+      ]
+    },
+    {
+      "site": 11661626,
+      "offset": 2672,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 11661637,
+      "offset": 2680,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 11660890,
+      "offset": 2672,
+      "width": 8,
+      "value": [
+        "this",
+        2672
+      ]
+    },
+    {
+      "site": 11660901,
+      "offset": 2680,
+      "width": 8,
+      "value": [
+        "this",
+        2672
+      ]
+    },
+    {
+      "site": 11629012,
+      "offset": 2696,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 11629023,
+      "offset": 2688,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 4955357,
+      "offset": 2712,
+      "width": 8,
+      "value": [
+        "symbol",
+        "_ZTV5KNode",
+        16
+      ]
+    },
+    {
+      "site": 4955364,
+      "offset": 2720,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 4955376,
+      "offset": 2728,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 4955357,
+      "offset": 2736,
+      "width": 8,
+      "value": [
+        "symbol",
+        "_ZTV5KNode",
+        16
+      ]
+    },
+    {
+      "site": 4955364,
+      "offset": 2744,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 4955376,
+      "offset": 2752,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 4955438,
+      "offset": 2720,
+      "width": 8,
+      "value": [
+        "this",
+        2736
+      ]
+    },
+    {
+      "site": 4955450,
+      "offset": 2752,
+      "width": 8,
+      "value": [
+        "this",
+        2712
+      ]
+    },
+    {
+      "site": 4955357,
+      "offset": 2760,
+      "width": 8,
+      "value": [
+        "symbol",
+        "_ZTV5KNode",
+        16
+      ]
+    },
+    {
+      "site": 4955364,
+      "offset": 2768,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 4955376,
+      "offset": 2776,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 4955357,
+      "offset": 2784,
+      "width": 8,
+      "value": [
+        "symbol",
+        "_ZTV5KNode",
+        16
+      ]
+    },
+    {
+      "site": 4955364,
+      "offset": 2792,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 4955376,
+      "offset": 2800,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 4955438,
+      "offset": 2768,
+      "width": 8,
+      "value": [
+        "this",
+        2784
+      ]
+    },
+    {
+      "site": 4955450,
+      "offset": 2800,
+      "width": 8,
+      "value": [
+        "this",
+        2760
+      ]
+    },
+    {
+      "site": 6396159,
+      "offset": 2816,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6396170,
+      "offset": 2824,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6396182,
+      "offset": 2832,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6396194,
+      "offset": 2840,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6396206,
+      "offset": 2848,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404908,
+      "offset": 2816,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404919,
+      "offset": 2824,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6404939,
+      "offset": 2832,
+      "width": 8,
+      "value": [
+        "this",
+        2816
+      ]
+    },
+    {
+      "site": 6404955,
+      "offset": 2840,
+      "width": 8,
+      "value": [
+        "this",
+        2816
+      ]
+    },
+    {
+      "site": 4955357,
+      "offset": 2904,
+      "width": 8,
+      "value": [
+        "symbol",
+        "_ZTV5KNode",
+        16
+      ]
+    },
+    {
+      "site": 4955364,
+      "offset": 2912,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 4955376,
+      "offset": 2920,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 4955357,
+      "offset": 2928,
+      "width": 8,
+      "value": [
+        "symbol",
+        "_ZTV5KNode",
+        16
+      ]
+    },
+    {
+      "site": 4955364,
+      "offset": 2936,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 4955376,
+      "offset": 2944,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 4955438,
+      "offset": 2912,
+      "width": 8,
+      "value": [
+        "this",
+        2928
+      ]
+    },
+    {
+      "site": 4955450,
+      "offset": 2944,
+      "width": 8,
+      "value": [
+        "this",
+        2904
+      ]
+    },
+    {
+      "site": 5216675,
+      "offset": 2960,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216686,
+      "offset": 2968,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216698,
+      "offset": 2976,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216710,
+      "offset": 2984,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216722,
+      "offset": 2992,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229700,
+      "offset": 2960,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229711,
+      "offset": 2968,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229731,
+      "offset": 2976,
+      "width": 8,
+      "value": [
+        "this",
+        2960
+      ]
+    },
+    {
+      "site": 5229747,
+      "offset": 2984,
+      "width": 8,
+      "value": [
+        "this",
+        2960
+      ]
+    },
+    {
+      "site": 5216675,
+      "offset": 3008,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216686,
+      "offset": 3016,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216698,
+      "offset": 3024,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216710,
+      "offset": 3032,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5216722,
+      "offset": 3040,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229700,
+      "offset": 3008,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229711,
+      "offset": 3016,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5229731,
+      "offset": 3024,
+      "width": 8,
+      "value": [
+        "this",
+        3008
+      ]
+    },
+    {
+      "site": 5229747,
+      "offset": 3032,
+      "width": 8,
+      "value": [
+        "this",
+        3008
+      ]
+    },
+    {
+      "site": 5224261,
+      "offset": 3056,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5224272,
+      "offset": 3064,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5224284,
+      "offset": 3072,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5224296,
+      "offset": 3080,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5224308,
+      "offset": 3088,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5234100,
+      "offset": 3056,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5234111,
+      "offset": 3064,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 5234131,
+      "offset": 3072,
+      "width": 8,
+      "value": [
+        "this",
+        3056
+      ]
+    },
+    {
+      "site": 5234147,
+      "offset": 3080,
+      "width": 8,
+      "value": [
+        "this",
+        3056
+      ]
+    },
+    {
+      "site": 6396479,
+      "offset": 3296,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6396490,
+      "offset": 3304,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6396502,
+      "offset": 3312,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6396514,
+      "offset": 3320,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6396526,
+      "offset": 3328,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6405158,
+      "offset": 3296,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6405169,
+      "offset": 3304,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6405189,
+      "offset": 3312,
+      "width": 8,
+      "value": [
+        "this",
+        3296
+      ]
+    },
+    {
+      "site": 6405205,
+      "offset": 3320,
+      "width": 8,
+      "value": [
+        "this",
+        3296
+      ]
+    },
+    {
+      "site": 6396799,
+      "offset": 3344,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6396810,
+      "offset": 3352,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6396822,
+      "offset": 3360,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6396834,
+      "offset": 3368,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6396846,
+      "offset": 3376,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6405418,
+      "offset": 3344,
+      "width": 4,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6405429,
+      "offset": 3352,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6405449,
+      "offset": 3360,
+      "width": 8,
+      "value": [
+        "this",
+        3344
+      ]
+    },
+    {
+      "site": 6405465,
+      "offset": 3368,
+      "width": 8,
+      "value": [
+        "this",
+        3344
+      ]
+    },
+    {
+      "site": 6317360,
+      "offset": 0,
+      "width": 1996,
+      "value": [
+        "constant",
+        0
+      ]
+    },
+    {
+      "site": 6317369,
+      "offset": 2704,
+      "width": 8,
+      "value": [
+        "constant",
+        0
+      ]
+    }
+  ],
+  "normalFunctionEffects": [
+    {
+      "entry": 4955334,
+      "orderedLocalWrites": [
+        {
+          "site": 4955357,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "symbol",
+            "_ZTV5KNode",
+            16
+          ]
+        },
+        {
+          "site": 4955364,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955376,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        }
+      ],
+      "calls": []
+    },
+    {
+      "entry": 4955386,
+      "orderedLocalWrites": [
+        {
+          "site": 4955357,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "symbol",
+            "_ZTV5KNode",
+            16
+          ]
+        },
+        {
+          "site": 4955364,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955376,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955357,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "symbol",
+            "_ZTV5KNode",
+            16
+          ]
+        },
+        {
+          "site": 4955364,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955376,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955438,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "this",
+            24
+          ]
+        },
+        {
+          "site": 4955450,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 4955405,
+          "target": 4955334,
+          "thisOffset": 0
+        },
+        {
+          "site": 4955421,
+          "target": 4955334,
+          "thisOffset": 24
+        }
+      ]
+    },
+    {
+      "entry": 4974594,
+      "orderedLocalWrites": [],
+      "calls": []
+    },
+    {
+      "entry": 4979910,
+      "orderedLocalWrites": [
+        {
+          "site": 4984182,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4984193,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4984220,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        },
+        {
+          "site": 4984231,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 4979929,
+          "target": 4981702,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 4981702,
+      "orderedLocalWrites": [
+        {
+          "site": 4984182,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4984193,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4984220,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        },
+        {
+          "site": 4984231,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 4981724,
+          "target": 4984154,
+          "thisOffset": 0
+        },
+        {
+          "site": 4981736,
+          "target": 4984204,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 4984154,
+      "orderedLocalWrites": [
+        {
+          "site": 4984182,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4984193,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 4984173,
+          "target": 4985818,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 4984204,
+      "orderedLocalWrites": [
+        {
+          "site": 4984220,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        },
+        {
+          "site": 4984231,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        }
+      ],
+      "calls": []
+    },
+    {
+      "entry": 4985818,
+      "orderedLocalWrites": [],
+      "calls": [
+        {
+          "site": 4985837,
+          "target": 4986494,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 4986494,
+      "orderedLocalWrites": [],
+      "calls": []
+    },
+    {
+      "entry": 5193406,
+      "orderedLocalWrites": [
+        {
+          "site": 5216675,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216686,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216698,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216710,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216722,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229700,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229711,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229731,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 5229747,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 5193425,
+          "target": 5202446,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 5197824,
+      "orderedLocalWrites": [
+        {
+          "site": 5224261,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224272,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224284,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224296,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224308,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234100,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234111,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234131,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 5234147,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 5197843,
+          "target": 5209506,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 5197850,
+      "orderedLocalWrites": [
+        {
+          "site": 5224398,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224409,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224421,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 5197869,
+          "target": 5209532,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 5202446,
+      "orderedLocalWrites": [
+        {
+          "site": 5216675,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216686,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216698,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216710,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216722,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229700,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229711,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229731,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 5229747,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 5202465,
+          "target": 5216644,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 5209506,
+      "orderedLocalWrites": [
+        {
+          "site": 5224261,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224272,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224284,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224296,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224308,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234100,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234111,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234131,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 5234147,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 5209525,
+          "target": 5224230,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 5209532,
+      "orderedLocalWrites": [
+        {
+          "site": 5224398,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224409,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224421,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 5209551,
+          "target": 5224370,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 5216644,
+      "orderedLocalWrites": [
+        {
+          "site": 5216675,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216686,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216698,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216710,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216722,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229700,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229711,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229731,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 5229747,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 5216666,
+          "target": 5229662,
+          "thisOffset": 0
+        },
+        {
+          "site": 5216737,
+          "target": 5229688,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 5224230,
+      "orderedLocalWrites": [
+        {
+          "site": 5224261,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224272,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224284,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224296,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224308,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234100,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234111,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234131,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 5234147,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 5224252,
+          "target": 5234062,
+          "thisOffset": 0
+        },
+        {
+          "site": 5224323,
+          "target": 5234088,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 5224370,
+      "orderedLocalWrites": [
+        {
+          "site": 5224398,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224409,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224421,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 5224389,
+          "target": 5234154,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 5229662,
+      "orderedLocalWrites": [],
+      "calls": [
+        {
+          "site": 5229681,
+          "target": 5236830,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 5229688,
+      "orderedLocalWrites": [
+        {
+          "site": 5229700,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229711,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229731,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 5229747,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": []
+    },
+    {
+      "entry": 5234062,
+      "orderedLocalWrites": [],
+      "calls": [
+        {
+          "site": 5234081,
+          "target": 5238226,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 5234088,
+      "orderedLocalWrites": [
+        {
+          "site": 5234100,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234111,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234131,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 5234147,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": []
+    },
+    {
+      "entry": 5234154,
+      "orderedLocalWrites": [],
+      "calls": [
+        {
+          "site": 5234173,
+          "target": 4974594,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 5236830,
+      "orderedLocalWrites": [],
+      "calls": []
+    },
+    {
+      "entry": 5238226,
+      "orderedLocalWrites": [],
+      "calls": []
+    },
+    {
+      "entry": 6316860,
+      "orderedLocalWrites": [
+        {
+          "site": 5216675,
+          "offset": 2008,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216686,
+          "offset": 2016,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216698,
+          "offset": 2024,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216710,
+          "offset": 2032,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216722,
+          "offset": 2040,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229700,
+          "offset": 2008,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229711,
+          "offset": 2016,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229731,
+          "offset": 2024,
+          "width": 8,
+          "value": [
+            "this",
+            2008
+          ]
+        },
+        {
+          "site": 5229747,
+          "offset": 2032,
+          "width": 8,
+          "value": [
+            "this",
+            2008
+          ]
+        },
+        {
+          "site": 5216675,
+          "offset": 2056,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216686,
+          "offset": 2064,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216698,
+          "offset": 2072,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216710,
+          "offset": 2080,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216722,
+          "offset": 2088,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229700,
+          "offset": 2056,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229711,
+          "offset": 2064,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229731,
+          "offset": 2072,
+          "width": 8,
+          "value": [
+            "this",
+            2056
+          ]
+        },
+        {
+          "site": 5229747,
+          "offset": 2080,
+          "width": 8,
+          "value": [
+            "this",
+            2056
+          ]
+        },
+        {
+          "site": 5216675,
+          "offset": 2104,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216686,
+          "offset": 2112,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216698,
+          "offset": 2120,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216710,
+          "offset": 2128,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216722,
+          "offset": 2136,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229700,
+          "offset": 2104,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229711,
+          "offset": 2112,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229731,
+          "offset": 2120,
+          "width": 8,
+          "value": [
+            "this",
+            2104
+          ]
+        },
+        {
+          "site": 5229747,
+          "offset": 2128,
+          "width": 8,
+          "value": [
+            "this",
+            2104
+          ]
+        },
+        {
+          "site": 5216675,
+          "offset": 2152,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216686,
+          "offset": 2160,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216698,
+          "offset": 2168,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216710,
+          "offset": 2176,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216722,
+          "offset": 2184,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229700,
+          "offset": 2152,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229711,
+          "offset": 2160,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229731,
+          "offset": 2168,
+          "width": 8,
+          "value": [
+            "this",
+            2152
+          ]
+        },
+        {
+          "site": 5229747,
+          "offset": 2176,
+          "width": 8,
+          "value": [
+            "this",
+            2152
+          ]
+        },
+        {
+          "site": 4984182,
+          "offset": 2192,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4984193,
+          "offset": 2200,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4984220,
+          "offset": 2192,
+          "width": 8,
+          "value": [
+            "this",
+            2192
+          ]
+        },
+        {
+          "site": 4984231,
+          "offset": 2200,
+          "width": 8,
+          "value": [
+            "this",
+            2192
+          ]
+        },
+        {
+          "site": 5224398,
+          "offset": 2208,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224409,
+          "offset": 2216,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224421,
+          "offset": 2224,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224398,
+          "offset": 2232,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224409,
+          "offset": 2240,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224421,
+          "offset": 2248,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224398,
+          "offset": 2256,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224409,
+          "offset": 2264,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224421,
+          "offset": 2272,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394770,
+          "offset": 2280,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394781,
+          "offset": 2288,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394793,
+          "offset": 2296,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394951,
+          "offset": 2312,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394962,
+          "offset": 2320,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394974,
+          "offset": 2328,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394986,
+          "offset": 2336,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394998,
+          "offset": 2344,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403822,
+          "offset": 2312,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403833,
+          "offset": 2320,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403853,
+          "offset": 2328,
+          "width": 8,
+          "value": [
+            "this",
+            2312
+          ]
+        },
+        {
+          "site": 6403869,
+          "offset": 2336,
+          "width": 8,
+          "value": [
+            "this",
+            2312
+          ]
+        },
+        {
+          "site": 6395271,
+          "offset": 2360,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395282,
+          "offset": 2368,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395294,
+          "offset": 2376,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395306,
+          "offset": 2384,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395318,
+          "offset": 2392,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404082,
+          "offset": 2360,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404093,
+          "offset": 2368,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404113,
+          "offset": 2376,
+          "width": 8,
+          "value": [
+            "this",
+            2360
+          ]
+        },
+        {
+          "site": 6404129,
+          "offset": 2384,
+          "width": 8,
+          "value": [
+            "this",
+            2360
+          ]
+        },
+        {
+          "site": 6395271,
+          "offset": 2408,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395282,
+          "offset": 2416,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395294,
+          "offset": 2424,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395306,
+          "offset": 2432,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395318,
+          "offset": 2440,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404082,
+          "offset": 2408,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404093,
+          "offset": 2416,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404113,
+          "offset": 2424,
+          "width": 8,
+          "value": [
+            "this",
+            2408
+          ]
+        },
+        {
+          "site": 6404129,
+          "offset": 2432,
+          "width": 8,
+          "value": [
+            "this",
+            2408
+          ]
+        },
+        {
+          "site": 6395271,
+          "offset": 2456,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395282,
+          "offset": 2464,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395294,
+          "offset": 2472,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395306,
+          "offset": 2480,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395318,
+          "offset": 2488,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404082,
+          "offset": 2456,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404093,
+          "offset": 2464,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404113,
+          "offset": 2472,
+          "width": 8,
+          "value": [
+            "this",
+            2456
+          ]
+        },
+        {
+          "site": 6404129,
+          "offset": 2480,
+          "width": 8,
+          "value": [
+            "this",
+            2456
+          ]
+        },
+        {
+          "site": 6395555,
+          "offset": 2520,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395566,
+          "offset": 2528,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395578,
+          "offset": 2536,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395590,
+          "offset": 2544,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395602,
+          "offset": 2552,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404342,
+          "offset": 2520,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404353,
+          "offset": 2528,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404373,
+          "offset": 2536,
+          "width": 8,
+          "value": [
+            "this",
+            2520
+          ]
+        },
+        {
+          "site": 6404389,
+          "offset": 2544,
+          "width": 8,
+          "value": [
+            "this",
+            2520
+          ]
+        },
+        {
+          "site": 6395555,
+          "offset": 2568,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395566,
+          "offset": 2576,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395578,
+          "offset": 2584,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395590,
+          "offset": 2592,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395602,
+          "offset": 2600,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404342,
+          "offset": 2568,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404353,
+          "offset": 2576,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404373,
+          "offset": 2584,
+          "width": 8,
+          "value": [
+            "this",
+            2568
+          ]
+        },
+        {
+          "site": 6404389,
+          "offset": 2592,
+          "width": 8,
+          "value": [
+            "this",
+            2568
+          ]
+        },
+        {
+          "site": 6395839,
+          "offset": 2616,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395850,
+          "offset": 2624,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395862,
+          "offset": 2632,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395874,
+          "offset": 2640,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395886,
+          "offset": 2648,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404648,
+          "offset": 2616,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404659,
+          "offset": 2624,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404679,
+          "offset": 2632,
+          "width": 8,
+          "value": [
+            "this",
+            2616
+          ]
+        },
+        {
+          "site": 6404695,
+          "offset": 2640,
+          "width": 8,
+          "value": [
+            "this",
+            2616
+          ]
+        },
+        {
+          "site": 11661626,
+          "offset": 2672,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 11661637,
+          "offset": 2680,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 11660890,
+          "offset": 2672,
+          "width": 8,
+          "value": [
+            "this",
+            2672
+          ]
+        },
+        {
+          "site": 11660901,
+          "offset": 2680,
+          "width": 8,
+          "value": [
+            "this",
+            2672
+          ]
+        },
+        {
+          "site": 11629012,
+          "offset": 2696,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 11629023,
+          "offset": 2688,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955357,
+          "offset": 2712,
+          "width": 8,
+          "value": [
+            "symbol",
+            "_ZTV5KNode",
+            16
+          ]
+        },
+        {
+          "site": 4955364,
+          "offset": 2720,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955376,
+          "offset": 2728,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955357,
+          "offset": 2736,
+          "width": 8,
+          "value": [
+            "symbol",
+            "_ZTV5KNode",
+            16
+          ]
+        },
+        {
+          "site": 4955364,
+          "offset": 2744,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955376,
+          "offset": 2752,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955438,
+          "offset": 2720,
+          "width": 8,
+          "value": [
+            "this",
+            2736
+          ]
+        },
+        {
+          "site": 4955450,
+          "offset": 2752,
+          "width": 8,
+          "value": [
+            "this",
+            2712
+          ]
+        },
+        {
+          "site": 4955357,
+          "offset": 2760,
+          "width": 8,
+          "value": [
+            "symbol",
+            "_ZTV5KNode",
+            16
+          ]
+        },
+        {
+          "site": 4955364,
+          "offset": 2768,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955376,
+          "offset": 2776,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955357,
+          "offset": 2784,
+          "width": 8,
+          "value": [
+            "symbol",
+            "_ZTV5KNode",
+            16
+          ]
+        },
+        {
+          "site": 4955364,
+          "offset": 2792,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955376,
+          "offset": 2800,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955438,
+          "offset": 2768,
+          "width": 8,
+          "value": [
+            "this",
+            2784
+          ]
+        },
+        {
+          "site": 4955450,
+          "offset": 2800,
+          "width": 8,
+          "value": [
+            "this",
+            2760
+          ]
+        },
+        {
+          "site": 6396159,
+          "offset": 2816,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396170,
+          "offset": 2824,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396182,
+          "offset": 2832,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396194,
+          "offset": 2840,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396206,
+          "offset": 2848,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404908,
+          "offset": 2816,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404919,
+          "offset": 2824,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404939,
+          "offset": 2832,
+          "width": 8,
+          "value": [
+            "this",
+            2816
+          ]
+        },
+        {
+          "site": 6404955,
+          "offset": 2840,
+          "width": 8,
+          "value": [
+            "this",
+            2816
+          ]
+        },
+        {
+          "site": 4955357,
+          "offset": 2904,
+          "width": 8,
+          "value": [
+            "symbol",
+            "_ZTV5KNode",
+            16
+          ]
+        },
+        {
+          "site": 4955364,
+          "offset": 2912,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955376,
+          "offset": 2920,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955357,
+          "offset": 2928,
+          "width": 8,
+          "value": [
+            "symbol",
+            "_ZTV5KNode",
+            16
+          ]
+        },
+        {
+          "site": 4955364,
+          "offset": 2936,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955376,
+          "offset": 2944,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 4955438,
+          "offset": 2912,
+          "width": 8,
+          "value": [
+            "this",
+            2928
+          ]
+        },
+        {
+          "site": 4955450,
+          "offset": 2944,
+          "width": 8,
+          "value": [
+            "this",
+            2904
+          ]
+        },
+        {
+          "site": 5216675,
+          "offset": 2960,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216686,
+          "offset": 2968,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216698,
+          "offset": 2976,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216710,
+          "offset": 2984,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216722,
+          "offset": 2992,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229700,
+          "offset": 2960,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229711,
+          "offset": 2968,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229731,
+          "offset": 2976,
+          "width": 8,
+          "value": [
+            "this",
+            2960
+          ]
+        },
+        {
+          "site": 5229747,
+          "offset": 2984,
+          "width": 8,
+          "value": [
+            "this",
+            2960
+          ]
+        },
+        {
+          "site": 5216675,
+          "offset": 3008,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216686,
+          "offset": 3016,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216698,
+          "offset": 3024,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216710,
+          "offset": 3032,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5216722,
+          "offset": 3040,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229700,
+          "offset": 3008,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229711,
+          "offset": 3016,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5229731,
+          "offset": 3024,
+          "width": 8,
+          "value": [
+            "this",
+            3008
+          ]
+        },
+        {
+          "site": 5229747,
+          "offset": 3032,
+          "width": 8,
+          "value": [
+            "this",
+            3008
+          ]
+        },
+        {
+          "site": 5224261,
+          "offset": 3056,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224272,
+          "offset": 3064,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224284,
+          "offset": 3072,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224296,
+          "offset": 3080,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5224308,
+          "offset": 3088,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234100,
+          "offset": 3056,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234111,
+          "offset": 3064,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 5234131,
+          "offset": 3072,
+          "width": 8,
+          "value": [
+            "this",
+            3056
+          ]
+        },
+        {
+          "site": 5234147,
+          "offset": 3080,
+          "width": 8,
+          "value": [
+            "this",
+            3056
+          ]
+        },
+        {
+          "site": 6396479,
+          "offset": 3296,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396490,
+          "offset": 3304,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396502,
+          "offset": 3312,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396514,
+          "offset": 3320,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396526,
+          "offset": 3328,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405158,
+          "offset": 3296,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405169,
+          "offset": 3304,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405189,
+          "offset": 3312,
+          "width": 8,
+          "value": [
+            "this",
+            3296
+          ]
+        },
+        {
+          "site": 6405205,
+          "offset": 3320,
+          "width": 8,
+          "value": [
+            "this",
+            3296
+          ]
+        },
+        {
+          "site": 6396799,
+          "offset": 3344,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396810,
+          "offset": 3352,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396822,
+          "offset": 3360,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396834,
+          "offset": 3368,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396846,
+          "offset": 3376,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405418,
+          "offset": 3344,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405429,
+          "offset": 3352,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405449,
+          "offset": 3360,
+          "width": 8,
+          "value": [
+            "this",
+            3344
+          ]
+        },
+        {
+          "site": 6405465,
+          "offset": 3368,
+          "width": 8,
+          "value": [
+            "this",
+            3344
+          ]
+        },
+        {
+          "site": 6317360,
+          "offset": 0,
+          "width": 1996,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6317369,
+          "offset": 2704,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6316888,
+          "target": 5193406,
+          "thisOffset": 2000
+        },
+        {
+          "site": 6316906,
+          "target": 5193406,
+          "thisOffset": 2048
+        },
+        {
+          "site": 6316924,
+          "target": 5193406,
+          "thisOffset": 2096
+        },
+        {
+          "site": 6316942,
+          "target": 5193406,
+          "thisOffset": 2144
+        },
+        {
+          "site": 6316960,
+          "target": 4979910,
+          "thisOffset": 2192
+        },
+        {
+          "site": 6316978,
+          "target": 5197850,
+          "thisOffset": 2208
+        },
+        {
+          "site": 6316996,
+          "target": 5197850,
+          "thisOffset": 2232
+        },
+        {
+          "site": 6317014,
+          "target": 5197850,
+          "thisOffset": 2256
+        },
+        {
+          "site": 6317032,
+          "target": 6383990,
+          "thisOffset": 2280
+        },
+        {
+          "site": 6317050,
+          "target": 6384126,
+          "thisOffset": 2304
+        },
+        {
+          "site": 6317068,
+          "target": 6384278,
+          "thisOffset": 2352
+        },
+        {
+          "site": 6317086,
+          "target": 6384278,
+          "thisOffset": 2400
+        },
+        {
+          "site": 6317104,
+          "target": 6384278,
+          "thisOffset": 2448
+        },
+        {
+          "site": 6317122,
+          "target": 6384430,
+          "thisOffset": 2512
+        },
+        {
+          "site": 6317140,
+          "target": 6384430,
+          "thisOffset": 2560
+        },
+        {
+          "site": 6317158,
+          "target": 6384582,
+          "thisOffset": 2608
+        },
+        {
+          "site": 6317176,
+          "target": 11628984,
+          "thisOffset": 2672
+        },
+        {
+          "site": 6317194,
+          "target": 4955386,
+          "thisOffset": 2712
+        },
+        {
+          "site": 6317212,
+          "target": 4955386,
+          "thisOffset": 2760
+        },
+        {
+          "site": 6317230,
+          "target": 6384734,
+          "thisOffset": 2808
+        },
+        {
+          "site": 6317248,
+          "target": 4955386,
+          "thisOffset": 2904
+        },
+        {
+          "site": 6317266,
+          "target": 5193406,
+          "thisOffset": 2952
+        },
+        {
+          "site": 6317284,
+          "target": 5193406,
+          "thisOffset": 3000
+        },
+        {
+          "site": 6317302,
+          "target": 5197824,
+          "thisOffset": 3048
+        },
+        {
+          "site": 6317320,
+          "target": 6384886,
+          "thisOffset": 3288
+        },
+        {
+          "site": 6317338,
+          "target": 6385038,
+          "thisOffset": 3336
+        },
+        {
+          "site": 6317360,
+          "target": 4502120,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6383990,
+      "orderedLocalWrites": [
+        {
+          "site": 6394770,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394781,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394793,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6384009,
+          "target": 6387850,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6384126,
+      "orderedLocalWrites": [
+        {
+          "site": 6394951,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394962,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394974,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394986,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394998,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403822,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403833,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403853,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6403869,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6384145,
+          "target": 6388058,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6384278,
+      "orderedLocalWrites": [
+        {
+          "site": 6395271,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395282,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395294,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395306,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395318,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404082,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404093,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404113,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404129,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6384297,
+          "target": 6388234,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6384430,
+      "orderedLocalWrites": [
+        {
+          "site": 6395555,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395566,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395578,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395590,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395602,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404342,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404353,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404373,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404389,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6384449,
+          "target": 6388392,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6384582,
+      "orderedLocalWrites": [
+        {
+          "site": 6395839,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395850,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395862,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395874,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395886,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404648,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404659,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404679,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404695,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6384601,
+          "target": 6388550,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6384734,
+      "orderedLocalWrites": [
+        {
+          "site": 6396159,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396170,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396182,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396194,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396206,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404908,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404919,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404939,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404955,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6384753,
+          "target": 6388726,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6384886,
+      "orderedLocalWrites": [
+        {
+          "site": 6396479,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396490,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396502,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396514,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396526,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405158,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405169,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405189,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6405205,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6384905,
+          "target": 6388902,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6385038,
+      "orderedLocalWrites": [
+        {
+          "site": 6396799,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396810,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396822,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396834,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396846,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405418,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405429,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405449,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6405465,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6385057,
+          "target": 6389078,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6387850,
+      "orderedLocalWrites": [
+        {
+          "site": 6394770,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394781,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394793,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6387869,
+          "target": 6394742,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6388058,
+      "orderedLocalWrites": [
+        {
+          "site": 6394951,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394962,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394974,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394986,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394998,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403822,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403833,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403853,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6403869,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6388077,
+          "target": 6394920,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6388234,
+      "orderedLocalWrites": [
+        {
+          "site": 6395271,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395282,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395294,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395306,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395318,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404082,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404093,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404113,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404129,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6388253,
+          "target": 6395240,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6388392,
+      "orderedLocalWrites": [
+        {
+          "site": 6395555,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395566,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395578,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395590,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395602,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404342,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404353,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404373,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404389,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6388411,
+          "target": 6395524,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6388550,
+      "orderedLocalWrites": [
+        {
+          "site": 6395839,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395850,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395862,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395874,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395886,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404648,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404659,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404679,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404695,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6388569,
+          "target": 6395808,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6388726,
+      "orderedLocalWrites": [
+        {
+          "site": 6396159,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396170,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396182,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396194,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396206,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404908,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404919,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404939,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404955,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6388745,
+          "target": 6396128,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6388902,
+      "orderedLocalWrites": [
+        {
+          "site": 6396479,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396490,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396502,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396514,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396526,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405158,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405169,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405189,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6405205,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6388921,
+          "target": 6396448,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6389078,
+      "orderedLocalWrites": [
+        {
+          "site": 6396799,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396810,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396822,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396834,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396846,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405418,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405429,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405449,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6405465,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6389097,
+          "target": 6396768,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6394742,
+      "orderedLocalWrites": [
+        {
+          "site": 6394770,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394781,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394793,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6394761,
+          "target": 6403700,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6394920,
+      "orderedLocalWrites": [
+        {
+          "site": 6394951,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394962,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394974,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394986,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6394998,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403822,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403833,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403853,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6403869,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6394942,
+          "target": 6403784,
+          "thisOffset": 0
+        },
+        {
+          "site": 6395013,
+          "target": 6403810,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6395240,
+      "orderedLocalWrites": [
+        {
+          "site": 6395271,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395282,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395294,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395306,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395318,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404082,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404093,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404113,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404129,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6395262,
+          "target": 6404044,
+          "thisOffset": 0
+        },
+        {
+          "site": 6395333,
+          "target": 6404070,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6395524,
+      "orderedLocalWrites": [
+        {
+          "site": 6395555,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395566,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395578,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395590,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395602,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404342,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404353,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404373,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404389,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6395546,
+          "target": 6404304,
+          "thisOffset": 0
+        },
+        {
+          "site": 6395617,
+          "target": 6404330,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6395808,
+      "orderedLocalWrites": [
+        {
+          "site": 6395839,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395850,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395862,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395874,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6395886,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404648,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404659,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404679,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404695,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6395830,
+          "target": 6404610,
+          "thisOffset": 0
+        },
+        {
+          "site": 6395901,
+          "target": 6404636,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6396128,
+      "orderedLocalWrites": [
+        {
+          "site": 6396159,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396170,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396182,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396194,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396206,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404908,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404919,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404939,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404955,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6396150,
+          "target": 6404870,
+          "thisOffset": 0
+        },
+        {
+          "site": 6396221,
+          "target": 6404896,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6396448,
+      "orderedLocalWrites": [
+        {
+          "site": 6396479,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396490,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396502,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396514,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396526,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405158,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405169,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405189,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6405205,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6396470,
+          "target": 6405120,
+          "thisOffset": 0
+        },
+        {
+          "site": 6396541,
+          "target": 6405146,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6396768,
+      "orderedLocalWrites": [
+        {
+          "site": 6396799,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396810,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396822,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396834,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6396846,
+          "offset": 40,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405418,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405429,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405449,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6405465,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 6396790,
+          "target": 6405380,
+          "thisOffset": 0
+        },
+        {
+          "site": 6396861,
+          "target": 6405406,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6403700,
+      "orderedLocalWrites": [],
+      "calls": [
+        {
+          "site": 6403719,
+          "target": 6409286,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6403784,
+      "orderedLocalWrites": [],
+      "calls": [
+        {
+          "site": 6403803,
+          "target": 6409296,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6403810,
+      "orderedLocalWrites": [
+        {
+          "site": 6403822,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403833,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6403853,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6403869,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": []
+    },
+    {
+      "entry": 6404044,
+      "orderedLocalWrites": [],
+      "calls": [
+        {
+          "site": 6404063,
+          "target": 6409394,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6404070,
+      "orderedLocalWrites": [
+        {
+          "site": 6404082,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404093,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404113,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404129,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": []
+    },
+    {
+      "entry": 6404304,
+      "orderedLocalWrites": [],
+      "calls": [
+        {
+          "site": 6404323,
+          "target": 6409492,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6404330,
+      "orderedLocalWrites": [
+        {
+          "site": 6404342,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404353,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404373,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404389,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": []
+    },
+    {
+      "entry": 6404610,
+      "orderedLocalWrites": [],
+      "calls": [
+        {
+          "site": 6404629,
+          "target": 6409716,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6404636,
+      "orderedLocalWrites": [
+        {
+          "site": 6404648,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404659,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404679,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404695,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": []
+    },
+    {
+      "entry": 6404870,
+      "orderedLocalWrites": [],
+      "calls": [
+        {
+          "site": 6404889,
+          "target": 6409814,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6404896,
+      "orderedLocalWrites": [
+        {
+          "site": 6404908,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404919,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6404939,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6404955,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": []
+    },
+    {
+      "entry": 6405120,
+      "orderedLocalWrites": [],
+      "calls": [
+        {
+          "site": 6405139,
+          "target": 6409912,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6405146,
+      "orderedLocalWrites": [
+        {
+          "site": 6405158,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405169,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405189,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6405205,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": []
+    },
+    {
+      "entry": 6405380,
+      "orderedLocalWrites": [],
+      "calls": [
+        {
+          "site": 6405399,
+          "target": 6410010,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 6405406,
+      "orderedLocalWrites": [
+        {
+          "site": 6405418,
+          "offset": 8,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405429,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 6405449,
+          "offset": 24,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        },
+        {
+          "site": 6405465,
+          "offset": 32,
+          "width": 8,
+          "value": [
+            "this",
+            8
+          ]
+        }
+      ],
+      "calls": []
+    },
+    {
+      "entry": 6409286,
+      "orderedLocalWrites": [],
+      "calls": []
+    },
+    {
+      "entry": 6409296,
+      "orderedLocalWrites": [],
+      "calls": []
+    },
+    {
+      "entry": 6409394,
+      "orderedLocalWrites": [],
+      "calls": []
+    },
+    {
+      "entry": 6409492,
+      "orderedLocalWrites": [],
+      "calls": []
+    },
+    {
+      "entry": 6409716,
+      "orderedLocalWrites": [],
+      "calls": []
+    },
+    {
+      "entry": 6409814,
+      "orderedLocalWrites": [],
+      "calls": []
+    },
+    {
+      "entry": 6409912,
+      "orderedLocalWrites": [],
+      "calls": []
+    },
+    {
+      "entry": 6410010,
+      "orderedLocalWrites": [],
+      "calls": []
+    },
+    {
+      "entry": 11628984,
+      "orderedLocalWrites": [
+        {
+          "site": 11661626,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 11661637,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 11660890,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        },
+        {
+          "site": 11660901,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        },
+        {
+          "site": 11629012,
+          "offset": 24,
+          "width": 4,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 11629023,
+          "offset": 16,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 11629003,
+          "target": 11659600,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 11659600,
+      "orderedLocalWrites": [
+        {
+          "site": 11661626,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 11661637,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 11660890,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        },
+        {
+          "site": 11660901,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 11659619,
+          "target": 11660556,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 11660556,
+      "orderedLocalWrites": [
+        {
+          "site": 11661626,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 11661637,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 11660890,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        },
+        {
+          "site": 11660901,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 11660578,
+          "target": 11661598,
+          "thisOffset": 0
+        },
+        {
+          "site": 11660590,
+          "target": 11660874,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 11660874,
+      "orderedLocalWrites": [
+        {
+          "site": 11660890,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        },
+        {
+          "site": 11660901,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "this",
+            0
+          ]
+        }
+      ],
+      "calls": []
+    },
+    {
+      "entry": 11661598,
+      "orderedLocalWrites": [
+        {
+          "site": 11661626,
+          "offset": 0,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        },
+        {
+          "site": 11661637,
+          "offset": 8,
+          "width": 8,
+          "value": [
+            "constant",
+            0
+          ]
+        }
+      ],
+      "calls": [
+        {
+          "site": 11661617,
+          "target": 11661990,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 11661990,
+      "orderedLocalWrites": [],
+      "calls": [
+        {
+          "site": 11662009,
+          "target": 11662198,
+          "thisOffset": 0
+        }
+      ]
+    },
+    {
+      "entry": 11662198,
+      "orderedLocalWrites": [],
+      "calls": []
+    }
+  ],
+  "preservationProof": {
+    "childRegionsPairwiseDisjoint": true,
+    "allChildWritesLocalAndWithinOwnRange": true,
+    "selfReferencesStayInSameChild": true,
+    "rootMemsetAfterChildren": true,
+    "rootScalarWritesDisjointFromChildren": true,
+    "unknownByteOffsets": [
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2012,
+      2013,
+      2014,
+      2015,
+      2048,
+      2049,
+      2050,
+      2051,
+      2052,
+      2053,
+      2054,
+      2055,
+      2060,
+      2061,
+      2062,
+      2063,
+      2096,
+      2097,
+      2098,
+      2099,
+      2100,
+      2101,
+      2102,
+      2103,
+      2108,
+      2109,
+      2110,
+      2111,
+      2144,
+      2145,
+      2146,
+      2147,
+      2148,
+      2149,
+      2150,
+      2151,
+      2156,
+      2157,
+      2158,
+      2159,
+      2304,
+      2305,
+      2306,
+      2307,
+      2308,
+      2309,
+      2310,
+      2311,
+      2316,
+      2317,
+      2318,
+      2319,
+      2352,
+      2353,
+      2354,
+      2355,
+      2356,
+      2357,
+      2358,
+      2359,
+      2364,
+      2365,
+      2366,
+      2367,
+      2400,
+      2401,
+      2402,
+      2403,
+      2404,
+      2405,
+      2406,
+      2407,
+      2412,
+      2413,
+      2414,
+      2415,
+      2448,
+      2449,
+      2450,
+      2451,
+      2452,
+      2453,
+      2454,
+      2455,
+      2460,
+      2461,
+      2462,
+      2463,
+      2496,
+      2497,
+      2498,
+      2499,
+      2500,
+      2501,
+      2502,
+      2503,
+      2504,
+      2505,
+      2506,
+      2507,
+      2508,
+      2509,
+      2510,
+      2511,
+      2512,
+      2513,
+      2514,
+      2515,
+      2516,
+      2517,
+      2518,
+      2519,
+      2524,
+      2525,
+      2526,
+      2527,
+      2560,
+      2561,
+      2562,
+      2563,
+      2564,
+      2565,
+      2566,
+      2567,
+      2572,
+      2573,
+      2574,
+      2575,
+      2608,
+      2609,
+      2610,
+      2611,
+      2612,
+      2613,
+      2614,
+      2615,
+      2620,
+      2621,
+      2622,
+      2623,
+      2656,
+      2657,
+      2658,
+      2659,
+      2660,
+      2661,
+      2662,
+      2663,
+      2664,
+      2665,
+      2666,
+      2667,
+      2668,
+      2669,
+      2670,
+      2671,
+      2700,
+      2701,
+      2702,
+      2703,
+      2808,
+      2809,
+      2810,
+      2811,
+      2812,
+      2813,
+      2814,
+      2815,
+      2820,
+      2821,
+      2822,
+      2823,
+      2856,
+      2857,
+      2858,
+      2859,
+      2860,
+      2861,
+      2862,
+      2863,
+      2864,
+      2865,
+      2866,
+      2867,
+      2868,
+      2869,
+      2870,
+      2871,
+      2872,
+      2873,
+      2874,
+      2875,
+      2876,
+      2877,
+      2878,
+      2879,
+      2880,
+      2881,
+      2882,
+      2883,
+      2884,
+      2885,
+      2886,
+      2887,
+      2888,
+      2889,
+      2890,
+      2891,
+      2892,
+      2893,
+      2894,
+      2895,
+      2896,
+      2897,
+      2898,
+      2899,
+      2900,
+      2901,
+      2902,
+      2903,
+      2952,
+      2953,
+      2954,
+      2955,
+      2956,
+      2957,
+      2958,
+      2959,
+      2964,
+      2965,
+      2966,
+      2967,
+      3000,
+      3001,
+      3002,
+      3003,
+      3004,
+      3005,
+      3006,
+      3007,
+      3012,
+      3013,
+      3014,
+      3015,
+      3048,
+      3049,
+      3050,
+      3051,
+      3052,
+      3053,
+      3054,
+      3055,
+      3060,
+      3061,
+      3062,
+      3063,
+      3096,
+      3097,
+      3098,
+      3099,
+      3100,
+      3101,
+      3102,
+      3103,
+      3104,
+      3105,
+      3106,
+      3107,
+      3108,
+      3109,
+      3110,
+      3111,
+      3112,
+      3113,
+      3114,
+      3115,
+      3116,
+      3117,
+      3118,
+      3119,
+      3120,
+      3121,
+      3122,
+      3123,
+      3124,
+      3125,
+      3126,
+      3127,
+      3128,
+      3129,
+      3130,
+      3131,
+      3132,
+      3133,
+      3134,
+      3135,
+      3136,
+      3137,
+      3138,
+      3139,
+      3140,
+      3141,
+      3142,
+      3143,
+      3144,
+      3145,
+      3146,
+      3147,
+      3148,
+      3149,
+      3150,
+      3151,
+      3152,
+      3153,
+      3154,
+      3155,
+      3156,
+      3157,
+      3158,
+      3159,
+      3160,
+      3161,
+      3162,
+      3163,
+      3164,
+      3165,
+      3166,
+      3167,
+      3168,
+      3169,
+      3170,
+      3171,
+      3172,
+      3173,
+      3174,
+      3175,
+      3176,
+      3177,
+      3178,
+      3179,
+      3180,
+      3181,
+      3182,
+      3183,
+      3184,
+      3185,
+      3186,
+      3187,
+      3188,
+      3189,
+      3190,
+      3191,
+      3192,
+      3193,
+      3194,
+      3195,
+      3196,
+      3197,
+      3198,
+      3199,
+      3200,
+      3201,
+      3202,
+      3203,
+      3204,
+      3205,
+      3206,
+      3207,
+      3208,
+      3209,
+      3210,
+      3211,
+      3212,
+      3213,
+      3214,
+      3215,
+      3216,
+      3217,
+      3218,
+      3219,
+      3220,
+      3221,
+      3222,
+      3223,
+      3224,
+      3225,
+      3226,
+      3227,
+      3228,
+      3229,
+      3230,
+      3231,
+      3232,
+      3233,
+      3234,
+      3235,
+      3236,
+      3237,
+      3238,
+      3239,
+      3240,
+      3241,
+      3242,
+      3243,
+      3244,
+      3245,
+      3246,
+      3247,
+      3248,
+      3249,
+      3250,
+      3251,
+      3252,
+      3253,
+      3254,
+      3255,
+      3256,
+      3257,
+      3258,
+      3259,
+      3260,
+      3261,
+      3262,
+      3263,
+      3264,
+      3265,
+      3266,
+      3267,
+      3268,
+      3269,
+      3270,
+      3271,
+      3272,
+      3273,
+      3274,
+      3275,
+      3276,
+      3277,
+      3278,
+      3279,
+      3280,
+      3281,
+      3282,
+      3283,
+      3284,
+      3285,
+      3286,
+      3287,
+      3288,
+      3289,
+      3290,
+      3291,
+      3292,
+      3293,
+      3294,
+      3295,
+      3300,
+      3301,
+      3302,
+      3303,
+      3336,
+      3337,
+      3338,
+      3339,
+      3340,
+      3341,
+      3342,
+      3343,
+      3348,
+      3349,
+      3350,
+      3351
+    ],
+    "unknownByteCount": 484
+  },
+  "freshOnlyLimits": [
+    "no nonempty clear/destruction or element type inferred from container shape",
+    "no allocator node-allocation or event factory called on this normal path",
+    "exception/unwind paths not executed or claimed equivalent",
+    "606ee2 cleanup is separate and remains unimplemented",
+    "other NPC children/reset and pool materialization remain incomplete"
+  ],
+  "managedPolicies": [
+    "existing frozen Character tree representation reused for independently proved equal fresh writes",
+    "same frozen intrusive list implementation, no duplicate KNode",
+    "owned typed child state and symbolic managed references",
+    "uncontained scalar bytes preserve unknown",
+    "no native pointer numbers or callable vtables"
+  ],
+  "boundaries": {
+    "npcComplete": false,
+    "playerComplete": false,
+    "attributeReset606ee2Complete": false,
+    "poolBlockMaterialized": false,
+    "identityAllocated": false,
+    "worldHeartbeatNetworkBound": false,
+    "nativeOrLuaExecuted": false,
+    "worlddbOrDerivedDataUsed": false,
+    "credentialsRead": false
+  }
+}
