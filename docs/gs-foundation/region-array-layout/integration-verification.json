@@ -1,0 +1,29 @@
+{
+  "baseCommit": "95f45566b0799b853fab78278a6784c3dde25dc6",
+  "releaseBuilds": {
+    "count": 6,
+    "warnings": 0,
+    "errors": 0
+  },
+  "newScenarios": 11,
+  "newAssertions": 1772231,
+  "independentChecks": 678,
+  "originalElfChecks": 68,
+  "unchangedDependencies": 39,
+  "independentRegionVectors": 567,
+  "oldRegressions": {
+    "RegionConstruction": "20/930439 +72",
+    "RegionPlacement": "14/178724",
+    "RegionNeighbors": "15/459878 +92",
+    "PathContext": "24/202 +326"
+  },
+  "defaultProjectReferences": "PASS; three deterministic result files identical",
+  "actualMap100Regions": 540,
+  "actualMap100NeighborIndices": 4320,
+  "sourceEditedRectRegions": 4,
+  "frozenFilesAfterRun": "unchanged",
+  "memberLoadingPerformed": false,
+  "worldReadyClaimed": false,
+  "originalGsExecuted": false,
+  "timestampUtc": "2026-10-03T15:19:30.957209+00:00"
+}

@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "scope": "Bounded normal held region-array layout ending at6dac3f; no member loading or world-ready result",
+  "originalGsExecuted": false,
+  "targetChangedByThisSlice": false,
+  "sourceSha256": "c6158d2f8f0e5807896b76ebd19860a235a2ffd6fef01a33d42dab425f73fdf0",
+  "newTests": {
+    "status": "PASS",
+    "scenarios": 11,
+    "checks": 1772231,
+    "passed": [
+      "admission creates no source region or prefix write",
+      "all constructors precede array publication and every assignment",
+      "NEW prefix admission retains all constructed source-earlier state",
+      "NEW count and payload budgets reject before construction",
+      "explicit observations and defensive ownership",
+      "origin edges singleton and unsigned16 coordinate wrap",
+      "held lists and grids remain usable after layout without rerun reset",
+      "different layout instances isolate objects and path state",
+      "row-major outer/inner loop count and finite checkpoint count",
+      "original Map100 byte-backed540 held regions and4320 edge neighbors",
+      "deliberate supplied wor rect edit changes actual held array"
+    ],
+    "originalGsExecuted": false,
+    "worldReadyClaimed": false
+  },
+  "independentChecks": {
+    "status": "PASS",
+    "checks": 678,
+    "originalElfChecks": 68,
+    "unchangedDependencyChecks": 39,
+    "independentRegionVectors": 567,
+    "originalGsExecuted": false
+  },
+  "unchangedRegressionTests": {
+    "region-construction": {
+      "status": "PASS",
+      "scenarios": 20,
+      "assertions": 930439,
+      "originalGsExecuted": false
+    },
+    "region-placement": {
+      "status": "PASS",
+      "scenarios": 14,
+      "assertions": 178724,
+      "originalGsExecuted": false
+    },
+    "region-neighbors": {
+      "status": "PASS",
+      "scenarios": 15,
+      "assertions": 459878,
+      "originalGsExecuted": false
+    },
+    "path-context": {
+      "status": "PASS",
+      "scenarios": 24,
+      "assertions": 202,
+      "originalGsExecuted": false
+    }
+  },
+  "unchangedOriginalEvidenceChecks": {
+    "region-construction": {
+      "status": "PASS",
+      "checks": 72,
+      "originalElfChecks": 44,
+      "frozenDependencyChecks": 10,
+      "independentVectors": 18,
+      "originalGsExecuted": false
+    },
+    "region-neighbors": {
+      "status": "PASS",
+      "checks": 92,
+      "originalElfChecks": 39,
+      "unchangedDependenciesAndRegressions": 18,
+      "revisionChecks": 3,
+      "independentVectors": 32,
+      "originalGsExecuted": false
+    },
+    "path-context": {
+      "status": "PASS",
+      "checks": 326,
+      "originalElfChecks": 78,
+      "unchangedDependencyChecks": 4,
+      "independentFullBufferVectors": 244,
+      "originalGsExecuted": false
+    }
+  },
+  "releaseBuilds": {
+    "count": 6,
+    "warnings": 0,
+    "errors": 0
+  },
+  "defaultProjectReferences": {
+    "build": "PASS",
+    "tests": "PASS",
+    "deterministicResultFilesIdentical": [
+      "tests.json",
+      "layout-vectors.json",
+      "source-inputs.json"
+    ],
+    "projectPathOverrides": false
+  },
+  "runtimeResults": "runtime/gs-foundation/region-array-layout/acceptance"
+}

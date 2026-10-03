@@ -231,6 +231,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The +0xef8 contract](ef8-allocation-contract/README.md) records 123 conditional local entries and all twelve successful allocation/release events, including independent held copies and node-before-map temporary release. Twenty post-integration static tests pass. Original 64-byte maps retain seven locally unwritten slots; 504/500-byte payloads remain locally uninitialized. TCMalloc bodies and hook dispatch are identified but unexecuted, with callback noninterference explicitly conditional. This evidence checkpoint supports a separate NEW managed backend; it does not ship that backend or claim native allocator equivalence.
 
+## Stage 44: actual source-driven region-array layout
+
+[The bounded normal layout phase](region-array-layout/README.md) now creates and places actual owned regions from the byte-backed descriptor, using exact stem formatting and the recovered prefix/coordinate/reset/index sequence. Post-integration validation passes eleven new scenarios / 1,772,231 assertions and 678 independent checks; four prior suites and default-project builds also pass. Original Map100 creates 540 regions and 4,320 checked neighbor indices; editing its raw rect creates four objects. All construction precedes the source publication marker, NEW refusal preserves explicit partial state, and Barrier remains unknown. Member loading, NPC creation and whole-world readiness are not claimed.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
