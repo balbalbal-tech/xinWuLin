@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "slice": "Normal Core/Character construction with proved fresh container state",
+  "source": {
+    "logicalPath": "analysis-inputs/SO2GameSvrD.decoder-verified.elf",
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "size": 26589960,
+    "access": "static reads only"
+  },
+  "targetBaseCommit": "310efd6e7f63bdd302b6f1a37bd5ddc18001a576",
+  "reusedDependencies": [
+    {
+      "repositoryPath": "server/GS/ActorInitialization/GsFoundation.ActorInitialization.csproj",
+      "sha256": "64f93460a2a11e5bc300fbcc48d9b4681c4f76b8039f31e8f7b7617a926e57da"
+    },
+    {
+      "repositoryPath": "server/GS/ActorInitialization/Recovered_CharacterResetFragment.cs",
+      "sha256": "efd3014785d8c36bfa9ca0eed55b35b1e220b2b8c392036fa3202b4704f1710a"
+    },
+    {
+      "repositoryPath": "server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj",
+      "sha256": "82c53cafe721a7a6333adab3ee7360f8b4cc59314ddd42ff0800b2c5b1460f05"
+    },
+    {
+      "repositoryPath": "server/GS/ActorSubobjects/Recovered_NpcIndexSetupFragment.cs",
+      "sha256": "58ce159ca3270a1f50235b78dff24ba838c9b4b96bda0fd4307f2e21cd2d8800"
+    },
+    {
+      "repositoryPath": "server/GS/ActorSubobjects/Recovered_OwnerSubobject.cs",
+      "sha256": "0cfabec20671e41b94ac290f1d3c9e999f84975d0cce0f12de242d6a6e013a07"
+    }
+  ],
+  "stagingDependencyCopies": "runtime/dependencies; exact source copies only; not integration files",
+  "implementedNormalEntries": [
+    "0x4f3376",
+    "0x5ff9f8",
+    "0xd854ce",
+    "0xd8cd74",
+    "0x4f3ebe",
+    "0x4b9cc6",
+    "0x4f24a4"
+  ],
+  "normalCalleeClosure": {
+    "functions": 20,
+    "normalCalls": 20,
+    "exceptionUnwindCallsExcluded": 9,
+    "onlyExternalImport": "memset",
+    "nativeAllocationInNormalPath": false
+  },
+  "verification": {
+    "debugScenariosPassed": 12,
+    "debugAssertions": 395186,
+    "releaseScenariosPassed": 12,
+    "releaseAssertions": 395186,
+    "pythonStaticTestsPassed": 19,
+    "functionFingerprints": 20,
+    "instructionSpans": 14,
+    "exactCalls": 29,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "compileItems": [
+      "Recovered_CoreCharacterConstruction.cs",
+      "Recovered_FreshConstructionParts.cs"
+    ]
+  },
+  "knownness": "Source-unwritten identity/index/padding are unknown unless an explicit prior scalar observation is supplied; Character reset overrides index only",
+  "freshOnly": "Two independent owned sentinel states are derived from actual constructor stores, never an assumed-empty arbitrary container",
+  "boundaries": [
+    "normal constructor scope only; native ABI unwind not reproduced",
+    "no full KNpc/KPlayer or attribute constructor",
+    "no pool block materialization or identity grant",
+    "no world/heartbeat/network/auth binding",
+    "no original GS/native/Lua execution",
+    "no worlddb or derived client authority",
+    "no credentials or player saves"
+  ],
+  "integrationFiles": [
+    "docs/gs-foundation/character-construction/README.md",
+    "docs/gs-foundation/character-construction/evidence/character-construction-contract.json",
+    "docs/gs-foundation/character-construction/evidence/source-manifest.json",
+    "docs/gs-foundation/character-construction/evidence/validation.txt",
+    "server/GS/CharacterConstruction/GsFoundation.CharacterConstruction.csproj",
+    "server/GS/CharacterConstruction/Recovered_CoreCharacterConstruction.cs",
+    "server/GS/CharacterConstruction/Recovered_FreshConstructionParts.cs",
+    "tests/GsFoundation.CharacterConstruction/GsFoundation.CharacterConstruction.Tests.csproj",
+    "tests/GsFoundation.CharacterConstruction/Program.cs",
+    "tests/GsFoundation.CharacterConstruction/test_elf_verifier.py",
+    "tools/gs_character_construction/verify_elf.py"
+  ]
+}

@@ -179,10 +179,14 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The actor-subobject implementation](actor-subobjects/README.md) closes the actual sole callee of NPC index setup: owner assignment plus six zeroed dwords, its null-owner wrapper, and the ordered three-index/self-association writes. Post-integration Release tests pass ten scenarios / 180,842 assertions and twenty-two static verifier tests. Managed reference identity is preserved without pretending to be a native pointer or registered KNpc. Attribute cleanup/preparation still includes unlinking, virtual cleanup and conditional event-owner attachment; those prerequisites are recorded rather than replaced by memset or success callbacks.
 
+## Stage 31: closed normal Core/Character construction
+
+[The normal-construction module](character-construction/README.md) now creates actual held Core/Character state by composing every proved normal callee: two independently owned fresh tree headers, KNode→KIndexNode type transitions, null-owner initialization and Character reset. Post-integration Release validation passes twelve scenarios / 395,186 assertions plus nineteen static verifier tests. All twenty normal calls are closed; nine native exception-unwind calls are retained as unimplemented evidence. Empty containers come from original stores, never a shortcut for clearing live trees. Identity and unwritten padding stay unknown unless explicitly observed; no NPC/Player, pool materialization or world registration is claimed.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
-- Compose the script-startup catalogue and source region Barrier/MapTrap queries in the maintained input entry
+- Close original clock arithmetic and the remaining concrete NPC/Player constructor prerequisites without changing the NEW default timer or inventing empty object state
 - Concrete world/actor services beyond the tested scheduling boundaries, with original names and evidence
 
 See [overall plan](../gs-reconstruction/README.md) and [NPC/quest source audit](../gs-server-authority/npc-quest/README.md). Existing client-reference gameplay remains a historical fixture, not an input to these modules.

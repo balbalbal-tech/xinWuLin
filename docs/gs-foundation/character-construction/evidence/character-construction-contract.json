@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "authority": "GS_STATIC_ELF_NORMAL_CONSTRUCTOR_CLOSURE",
+  "functions": [
+    {
+      "entry": 5190518,
+      "endExclusive": 5190566,
+      "sha256": "c6e2c444ef9fd686205eb53bb2b4df43afd0e5d9d8a19a29ff447cd02402a72c",
+      "exactSymbols": []
+    },
+    {
+      "entry": 6289912,
+      "endExclusive": 6290076,
+      "sha256": "574df4353224351430ad3bf9d93f9631c23f52b52e72bf58bf56c53b51903974",
+      "exactSymbols": []
+    },
+    {
+      "entry": 14177486,
+      "endExclusive": 14177571,
+      "sha256": "8d824bf2745cf94779e3d8ccf5267068c0a61530b6234c44fedfdb4bfdce2539",
+      "exactSymbols": []
+    },
+    {
+      "entry": 14208372,
+      "endExclusive": 14208398,
+      "sha256": "38bdd2afcf4e3e6ec075451dffe6d586fa5851b16bb5cdcf4590925db4ed8748",
+      "exactSymbols": []
+    },
+    {
+      "entry": 14209056,
+      "endExclusive": 14209082,
+      "sha256": "bec0cb26a9b710c781e7c98a40de77a8b9f25817a227ebc57bcaf0129197cf3d",
+      "exactSymbols": []
+    },
+    {
+      "entry": 14210060,
+      "endExclusive": 14210200,
+      "sha256": "f89fae16f5b17312a0ee066c4b3f31168c183511590534034d830f19c973da3d",
+      "exactSymbols": []
+    },
+    {
+      "entry": 14210864,
+      "endExclusive": 14210890,
+      "sha256": "508748fd29bfb3fefa6d4a410c1673cac984713dd2b02cec5af4c14e18820830",
+      "exactSymbols": []
+    },
+    {
+      "entry": 14211018,
+      "endExclusive": 14211028,
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e",
+      "exactSymbols": []
+    },
+    {
+      "entry": 14210890,
+      "endExclusive": 14210955,
+      "sha256": "eb7abaa8d9f26c773655af73890e49166719ad72f54dbe73f9b5f3ca5c3bb964",
+      "exactSymbols": []
+    },
+    {
+      "entry": 5193406,
+      "endExclusive": 5193432,
+      "sha256": "72218a23be5513fb0518fc070aa0b92f94dfd870302d10d4ed71ec2fbabf05b5",
+      "exactSymbols": []
+    },
+    {
+      "entry": 5202446,
+      "endExclusive": 5202472,
+      "sha256": "bb55c438c9b60bf5544039c4f58659810400ae6f06403bd7c8699a5a0659ddd3",
+      "exactSymbols": []
+    },
+    {
+      "entry": 5216644,
+      "endExclusive": 5216784,
+      "sha256": "38ccf4ad1e1d6677ed4afff941df1538eadc549e8c69faae0b526a736566e35d",
+      "exactSymbols": []
+    },
+    {
+      "entry": 5229662,
+      "endExclusive": 5229688,
+      "sha256": "091aa629e4091fe6d3c8e8b64c52161d1106ef44027f563fa80b679a04df172e",
+      "exactSymbols": []
+    },
+    {
+      "entry": 5236830,
+      "endExclusive": 5236840,
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e",
+      "exactSymbols": []
+    },
+    {
+      "entry": 5229688,
+      "endExclusive": 5229753,
+      "sha256": "eb7abaa8d9f26c773655af73890e49166719ad72f54dbe73f9b5f3ca5c3bb964",
+      "exactSymbols": []
+    },
+    {
+      "entry": 5186724,
+      "endExclusive": 5186790,
+      "sha256": "cfbfbce186df022c18467c17d03ef83af506cd9d403dbeb15f18a8674e73250d",
+      "exactSymbols": []
+    },
+    {
+      "entry": 4955334,
+      "endExclusive": 4955386,
+      "sha256": "399b2b376dd4e268f33d75634aff96fb13b57f9de285b578a73753a88c159594",
+      "exactSymbols": []
+    },
+    {
+      "entry": 6200872,
+      "endExclusive": 6200903,
+      "sha256": "eaa357e70661314913de8f4fc65608e77c929ae10654ff3d593fd0b3385599d8",
+      "exactSymbols": []
+    },
+    {
+      "entry": 6200904,
+      "endExclusive": 6200995,
+      "sha256": "518c8901a64d65f0cb6312960bc9e7bc959f3650ef73a54f6acc59e868a836ac",
+      "exactSymbols": []
+    },
+    {
+      "entry": 6290138,
+      "endExclusive": 6290324,
+      "sha256": "538ed73359689c0601737852c3b17dacb5bbee084c871f6226cc989fbb4574c7",
+      "exactSymbols": []
+    }
+  ],
+  "instructionChecks": [
+    {
+      "address": 5190530,
+      "bytes": "488b45f8488b15a3729901488d5210488910488b45f84883c0104889c7e82a218900c9c3",
+      "meaning": "Core vtable then child at10; identity/index not written"
+    },
+    {
+      "address": 6289927,
+      "bytes": "488b45e84889c7e86339efff488b45e8488b151aca8801488d5210488910488b45e84805f00000004889c7e86d2aefff488b45e84805180100004889c7e8dfa3feff488b45e84889c7e885000000eb3c",
+      "meaning": "normal Character order and jump past unwind"
+    },
+    {
+      "address": 14177501,
+      "bytes": "488b45e84889c7e88b780000488b45e84883c0304889c7e8c5e976ffeb1f",
+      "meaning": "two child headers in order then skip unwind"
+    },
+    {
+      "address": 14210087,
+      "bytes": "488b45e8c7400800000000488b45e848c7401000000000488b45e848c7401800000000488b45e848c7402000000000488b45e848c7402800000000488b45e84889c7e8dc020000eb1f",
+      "meaning": "first tree fields zero then header finalizer, skip unwind"
+    },
+    {
+      "address": 14210890,
+      "bytes": "554889e548897df8488b45f8c7400800000000488b45f848c7401000000000488b45f8488d5008488b45f848895018488b45f8488d5008488b45f848895020c9c3",
+      "meaning": "first header self sentinel writes"
+    },
+    {
+      "address": 5216671,
+      "bytes": "488b45e8c7400800000000488b45e848c7401000000000488b45e848c7401800000000488b45e848c7402000000000488b45e848c7402800000000488b45e84889c7e892320000eb1f",
+      "meaning": "second tree fields zero then header finalizer, skip unwind"
+    },
+    {
+      "address": 5229688,
+      "bytes": "554889e548897df8488b45f8c7400800000000488b45f848c7401000000000488b45f8488d5008488b45f848895018488b45f8488d5008488b45f848895020c9c3",
+      "meaning": "second header self sentinel writes"
+    },
+    {
+      "address": 14211018,
+      "bytes": "554889e548897df8c9c3",
+      "meaning": "first empty allocator constructor NOOP"
+    },
+    {
+      "address": 5236830,
+      "bytes": "554889e548897df8c9c3",
+      "meaning": "second empty allocator constructor NOOP"
+    },
+    {
+      "address": 4955342,
+      "bytes": "488b45f8488b150f0c9d01488d5210488910488b45f848c7400800000000488b45f848c7401000000000c9c3",
+      "meaning": "KNode vtype and links null"
+    },
+    {
+      "address": 5186736,
+      "bytes": "488b45f84889c7e80a78fcff488b45f8488b1599979901488d5210488910488b45f8c7401800000000488b45f8c7401c00000000c9c3",
+      "meaning": "KNode base then KIndexNode type and two scalar zeroes"
+    },
+    {
+      "address": 6200884,
+      "bytes": "488b45f8be000000004889c7e803000000c9c3",
+      "meaning": "existing null-owner wrapper"
+    },
+    {
+      "address": 6290213,
+      "bytes": "488b45f84883c070ba3c000000be000000004889c7e829b7e4ff488b45f8c6809400000020488b45f8",
+      "meaning": "existing exact location fill60 then byte94=20"
+    },
+    {
+      "address": 14177748,
+      "bytes": "488b45c84883c0304889c7e8c2dd76ff",
+      "meaning": "paired second container +30 and exact map destructor"
+    }
+  ],
+  "calls": [
+    {
+      "functionEntry": 5190518,
+      "site": 5190559,
+      "bytes": "e82a218900",
+      "target": 14177486,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 6289912,
+      "site": 6289934,
+      "bytes": "e86339efff",
+      "target": 5190518,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 6289912,
+      "site": 6289970,
+      "bytes": "e86d2aefff",
+      "target": 5186724,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 6289912,
+      "site": 6289988,
+      "bytes": "e8dfa3feff",
+      "target": 6200872,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 6289912,
+      "site": 6290000,
+      "bytes": "e885000000",
+      "target": 6290138,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 6289912,
+      "site": 6290025,
+      "bytes": "e8c23aefff",
+      "target": 5190960,
+      "path": "exception-unwind"
+    },
+    {
+      "functionEntry": 6289912,
+      "site": 6290048,
+      "bytes": "e811c5ebff",
+      "target": 4964246,
+      "path": "exception-unwind"
+    },
+    {
+      "functionEntry": 6289912,
+      "site": 6290062,
+      "bytes": "e895bde4ff",
+      "target": 4503592,
+      "path": "exception-unwind"
+    },
+    {
+      "functionEntry": 14177486,
+      "site": 14177508,
+      "bytes": "e88b780000",
+      "target": 14208372,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 14177486,
+      "site": 14177524,
+      "bytes": "e8c5e976ff",
+      "target": 5193406,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 14177486,
+      "site": 14177543,
+      "bytes": "e84e780000",
+      "target": 14208346,
+      "path": "exception-unwind"
+    },
+    {
+      "functionEntry": 14177486,
+      "site": 14177557,
+      "bytes": "e80e636cff",
+      "target": 4503592,
+      "path": "exception-unwind"
+    },
+    {
+      "functionEntry": 14208372,
+      "site": 14208391,
+      "bytes": "e894020000",
+      "target": 14209056,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 14209056,
+      "site": 14209075,
+      "bytes": "e8d4030000",
+      "target": 14210060,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 14210060,
+      "site": 14210082,
+      "bytes": "e809030000",
+      "target": 14210864,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 14210060,
+      "site": 14210153,
+      "bytes": "e8dc020000",
+      "target": 14210890,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 14210060,
+      "site": 14210172,
+      "bytes": "e8b9fbffff",
+      "target": 14209082,
+      "path": "exception-unwind"
+    },
+    {
+      "functionEntry": 14210060,
+      "site": 14210186,
+      "bytes": "e899e36bff",
+      "target": 4503592,
+      "path": "exception-unwind"
+    },
+    {
+      "functionEntry": 14210864,
+      "site": 14210883,
+      "bytes": "e882000000",
+      "target": 14211018,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 5193406,
+      "site": 5193425,
+      "bytes": "e838230000",
+      "target": 5202446,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 5202446,
+      "site": 5202465,
+      "bytes": "e85e370000",
+      "target": 5216644,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 5216644,
+      "site": 5216666,
+      "bytes": "e8bf320000",
+      "target": 5229662,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 5216644,
+      "site": 5216737,
+      "bytes": "e892320000",
+      "target": 5229688,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 5216644,
+      "site": 5216756,
+      "bytes": "e82fc8ffff",
+      "target": 5202472,
+      "path": "exception-unwind"
+    },
+    {
+      "functionEntry": 5216644,
+      "site": 5216770,
+      "bytes": "e8211ef5ff",
+      "target": 4503592,
+      "path": "exception-unwind"
+    },
+    {
+      "functionEntry": 5229662,
+      "site": 5229681,
+      "bytes": "e8e81b0000",
+      "target": 5236830,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 5186724,
+      "site": 5186743,
+      "bytes": "e80a78fcff",
+      "target": 4955334,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 6200872,
+      "site": 6200896,
+      "bytes": "e803000000",
+      "target": 6200904,
+      "path": "normal"
+    },
+    {
+      "functionEntry": 6290138,
+      "site": 6290234,
+      "bytes": "e829b7e4ff",
+      "target": 4502120,
+      "path": "normal"
+    }
+  ],
+  "normalCalleeClosure": {
+    "allTargetsAccountedFor": true,
+    "onlyExternalImport": "memset",
+    "nativeAllocationInNormalPath": false,
+    "nativeOrLuaExecution": false
+  },
+  "freshTreeConstruction": {
+    "firstChain": [
+      14208372,
+      14209056,
+      14210060,
+      14210864,
+      14211018
+    ],
+    "firstFinalizer": 14210890,
+    "secondChain": [
+      5193406,
+      5202446,
+      5216644,
+      5229662,
+      5236830
+    ],
+    "secondFinalizer": 5229688,
+    "orderedWritesBeforeFinalizer": [
+      {
+        "offset": 8,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 16,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "offset": 24,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "offset": 32,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "offset": 40,
+        "width": 8,
+        "value": 0
+      }
+    ],
+    "orderedFinalizerWrites": [
+      {
+        "offset": 8,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 16,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "offset": 24,
+        "width": 8,
+        "value": "same container+8"
+      },
+      {
+        "offset": 32,
+        "width": 8,
+        "value": "same container+8"
+      }
+    ],
+    "unwrittenRanges": [
+      [
+        0,
+        8
+      ],
+      [
+        12,
+        4
+      ]
+    ],
+    "extent": 48,
+    "freshEmptyDerivedFromActualWrites": true,
+    "nonemptyResetOrDestructionSupported": false,
+    "nativeMapTypeOfFirstContainerEstablished": false,
+    "secondContainerTypeEvidence": "wrapper constructor at4f3ebe and paired exact std::map<int,int> destructor4f33a6"
+  },
+  "coreChild": {
+    "entry": 14177486,
+    "orderedChildren": [
+      {
+        "offset": 0,
+        "entry": 14208372
+      },
+      {
+        "offset": 48,
+        "entry": 5193406
+      }
+    ]
+  },
+  "indexNode": {
+    "entry": 5186724,
+    "baseEntry": 4955334,
+    "orderedWrites": [
+      {
+        "offset": 0,
+        "value": "KNode vtable+16"
+      },
+      {
+        "offset": 8,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "offset": 16,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "offset": 0,
+        "value": "KIndexNode vtable+16"
+      },
+      {
+        "offset": 24,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 28,
+        "width": 4,
+        "value": 0
+      }
+    ],
+    "intrusiveListAdmissionOrUnlinkPerformed": false
+  },
+  "normalCore": {
+    "entry": 5190518,
+    "orderedOperations": [
+      "KCoreObject vtable+16",
+      "d854ce(this+10)"
+    ],
+    "identityAt08Written": false,
+    "indexAt0cWritten": false
+  },
+  "normalCharacter": {
+    "entry": 6289912,
+    "orderedOperations": [
+      "4f3376(this)",
+      "KCharacter vtable+16",
+      "4f24a4(this+f0)",
+      "5e9e28(this+118)",
+      "5ffada(this)"
+    ],
+    "identityAt08Written": false,
+    "indexAt0cFinal": 0,
+    "relatedPlayerIndexAt13cFinal": 0,
+    "ownerAt118Final": "known null",
+    "locationFillRange": [
+      112,
+      60
+    ],
+    "locationByte94Final": 32,
+    "allUnwrittenFieldsRemainUnknownUnlessExplicitPriorObservation": true,
+    "managedCodeReusesPriorHelpers": [
+      "Recovered_CharacterResetFragment.Recovered_ApplyResetAt5ffada",
+      "Recovered_OwnerSubobject.Recovered_InitializeNullOwnerAt5e9e28"
+    ]
+  },
+  "symbolBackedTypes": [
+    {
+      "got": 32024112,
+      "symbol": "_ZTV11KCoreObject",
+      "tableAddress": 29494144,
+      "addressPointOffset": 16
+    },
+    {
+      "got": 32031800,
+      "symbol": "_ZTV10KCharacter",
+      "tableAddress": 29501344,
+      "addressPointOffset": 16
+    },
+    {
+      "got": 32024808,
+      "symbol": "_ZTV5KNode",
+      "tableAddress": 29494208,
+      "addressPointOffset": 16
+    },
+    {
+      "got": 32029792,
+      "symbol": "_ZTV10KIndexNode",
+      "tableAddress": 29494752,
+      "addressPointOffset": 16
+    }
+  ],
+  "excludedExceptionBehavior": {
+    "nativeUnwindResumedAt": 4503592,
+    "sites": [
+      6290025,
+      6290048,
+      6290062,
+      14177543,
+      14177557,
+      14210172,
+      14210186,
+      5216756,
+      5216770
+    ],
+    "notAReachableAlternativeOnProvedNormalDirectStorePathWithValidStorage": true,
+    "managedAllocationFailureDoesNotPublishPartialState": true,
+    "cppAbiExceptionCleanupEquivalent": false
+  },
+  "managedNewPolicies": [
+    "fresh-only owned instances; cannot import arbitrary live native container",
+    "managed sentinel identity instead of fabricated pointer numbers",
+    "unknown prefix/padding/identity observations",
+    "public state only after normal construction completes",
+    "owned type-transition/location snapshots",
+    "no native vtable dispatch",
+    "GC allocation and failure semantics"
+  ],
+  "boundaries": {
+    "npcConstructed": false,
+    "playerConstructed": false,
+    "attributeResetClosed": false,
+    "sourceIdentityAllocated": false,
+    "poolBlockMaterialized": false,
+    "worldOrHeartbeatBound": false,
+    "networkOrAuthentication": false,
+    "worlddbOrDerivedClientData": false,
+    "credentialsOrPlayerSave": false
+  }
+}

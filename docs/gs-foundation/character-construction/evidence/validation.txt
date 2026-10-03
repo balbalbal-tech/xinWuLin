@@ -1,0 +1,68 @@
+Character normal-construction validation; 2026-10-03 UTC
+Self-written static/managed tests only. Target source read-only; dependency copies under staging runtime
+Initial dotnet run gave a generic build failure without diagnostics. Explicit build and DLL execution used successfully below
+PASS 20 function hashes, 14 spans, 29 calls; all normal callees closed, allocator NOOPs and vtable symbols verified
+test_all_normal_callees_closed (__main__.Tests.test_all_normal_callees_closed) ... ok
+test_character_exact_order (__main__.Tests.test_character_exact_order) ... ok
+test_core_vtype_then_child (__main__.Tests.test_core_vtype_then_child) ... ok
+test_determinism (__main__.Tests.test_determinism) ... ok
+test_existing_null_owner_callee (__main__.Tests.test_existing_null_owner_callee) ... ok
+test_existing_reset_overlap (__main__.Tests.test_existing_reset_overlap) ... ok
+test_first_allocator_noop_is_proved (__main__.Tests.test_first_allocator_noop_is_proved) ... ok
+test_first_tree_own_sentinel (__main__.Tests.test_first_tree_own_sentinel) ... ok
+test_first_tree_zeros_before_sentinel (__main__.Tests.test_first_tree_zeros_before_sentinel) ... ok
+test_function_fingerprint (__main__.Tests.test_function_fingerprint) ... ok
+test_kindexnode_base_then_derived (__main__.Tests.test_kindexnode_base_then_derived) ... ok
+test_knode_vtype_and_two_null_links (__main__.Tests.test_knode_vtype_and_two_null_links) ... ok
+test_missing_call_rejected (__main__.Tests.test_missing_call_rejected) ... ok
+test_pair_order_and_unwind_skip (__main__.Tests.test_pair_order_and_unwind_skip) ... ok
+test_second_allocator_noop_is_proved (__main__.Tests.test_second_allocator_noop_is_proved) ... ok
+test_second_tree_own_sentinel (__main__.Tests.test_second_tree_own_sentinel) ... ok
+test_second_tree_zeros_before_sentinel (__main__.Tests.test_second_tree_zeros_before_sentinel) ... ok
+test_unproven_path_reclassification_rejected (__main__.Tests.test_unproven_path_reclassification_rejected) ... ok
+test_wrong_elf (__main__.Tests.test_wrong_elf) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.529s
+
+OK
+Debug; .NET8, GC limit 512 MiB, processor count 2, no shared compiler
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.11
+PASS Static normal closure
+PASS First source tree constructor
+PASS Second source tree constructor
+PASS Distinct owned sentinels and unknown bytes
+PASS Core child pair order and independence
+PASS KNode base before KIndexNode virtual type
+PASS Core does not initialize index or identity
+PASS Character composed normal construction
+PASS Explicit identity observations are only preserved
+PASS Location extent, overlap and owned snapshots
+PASS No constructor path materializes pool or NPC
+PASS Seeded normal-state oracle
+PASS 12/12; 395186 assertions
+Release; .NET8, GC limit 512 MiB, processor count 2, no shared compiler
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.17
+PASS Static normal closure
+PASS First source tree constructor
+PASS Second source tree constructor
+PASS Distinct owned sentinels and unknown bytes
+PASS Core child pair order and independence
+PASS KNode base before KIndexNode virtual type
+PASS Core does not initialize index or identity
+PASS Character composed normal construction
+PASS Explicit identity observations are only preserved
+PASS Location extent, overlap and owned snapshots
+PASS No constructor path materializes pool or NPC
+PASS Seeded normal-state oracle
+PASS 12/12; 395186 assertions
