@@ -131,6 +131,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The actor entry contract](actor-heartbeat/README.md) preserves the actual 32-bit NPC same-frame gate and write-before-kind-11 order, plus the player's exact-second latch arithmetic. Post-integration Release validation passes 26 categories / 52,080 assertions and 300 original-byte/branch/call/RTTI checks. Results explicitly stop at an unrestored NPC body or an unexecuted player call; no entity is updated by this module. Player task handling precedes the missing-NPC return in the source, so it is not silently moved behind an association guard. Original body calls remain a finite static directory, not empty-success implementations.
 
+## Stage 19: session routing predicates and clock units
+
+[The session/entity-gate contract](session-routing/README.md) separates numeric function return, dispatch attempt and authentication. Nineteen static tests verify fifteen function hashes, sixty-six instruction spans and forty-three calls. The packet path's nonnegative association predicate and the separate maintenance ownership comparison are documented independently. The connection deadline addition is now proved to be 90 logical frames, while last-activity wall time uses a separate field. Connection comments and test captions were updated without changing behavior; all 69,877 pool assertions remain green. No session transition, authentication, arbiter result or packet execution is supplied.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

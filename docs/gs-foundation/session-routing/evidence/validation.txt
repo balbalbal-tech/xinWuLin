@@ -1,0 +1,34 @@
+GS session routing contract static verification
+Date: 2026-10-03 UTC
+Scope: static data-only reads; no native, Lua, callback, network, login or runtime implementation
+
+$ python tools/gs_session_routing/verify_elf.py
+PASS pinned ELF: 15 code fingerprints, 66 instruction spans, 43 call targets; state/type tables, ownership selector and time import; static only
+
+$ python tests/GsFoundation.SessionRoutingEvidence/test_elf_verifier.py
+test_alternate_opcode_gate (__main__.SessionEvidenceTests.test_alternate_opcode_gate) ... ok
+test_cached_frame_writer (__main__.SessionEvidenceTests.test_cached_frame_writer) ... ok
+test_contract_separates_return_dispatch_and_authentication (__main__.SessionEvidenceTests.test_contract_separates_return_dispatch_and_authentication) ... ok
+test_core_frame_return (__main__.SessionEvidenceTests.test_core_frame_return) ... ok
+test_deterministic_evidence (__main__.SessionEvidenceTests.test_deterministic_evidence) ... ok
+test_entity_link_only_nonnegative (__main__.SessionEvidenceTests.test_entity_link_only_nonnegative) ... ok
+test_frame_deadline_add (__main__.SessionEvidenceTests.test_frame_deadline_add) ... ok
+test_length_narrowing (__main__.SessionEvidenceTests.test_length_narrowing) ... ok
+test_nonzero_reference_is_not_player_existence (__main__.SessionEvidenceTests.test_nonzero_reference_is_not_player_existence) ... ok
+test_ordinary_raw_flags (__main__.SessionEvidenceTests.test_ordinary_raw_flags) ... ok
+test_ordinary_raw_marker (__main__.SessionEvidenceTests.test_ordinary_raw_marker) ... ok
+test_ownership_query_default_zero (__main__.SessionEvidenceTests.test_ownership_query_default_zero) ... ok
+test_registry_signed_bounds (__main__.SessionEvidenceTests.test_registry_signed_bounds) ... ok
+test_signed_deadline_expiration (__main__.SessionEvidenceTests.test_signed_deadline_expiration) ... ok
+test_skips_return_one (__main__.SessionEvidenceTests.test_skips_return_one) ... ok
+test_state_table (__main__.SessionEvidenceTests.test_state_table) ... ok
+test_time_import_call (__main__.SessionEvidenceTests.test_time_import_call) ... ok
+test_type_predicate_slot (__main__.SessionEvidenceTests.test_type_predicate_slot) ... ok
+test_wrong_elf (__main__.SessionEvidenceTests.test_wrong_elf) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.578s
+
+OK
+
+No .NET or authenticated runtime test claimed. NOP decode, handshake, external auth, arbiter and handlers remain Unsupported.

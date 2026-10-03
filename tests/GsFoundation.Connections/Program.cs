@@ -37,7 +37,7 @@ Run("instruction-derived dense permutation release/reuse sequence",()=>{
  var a=Connect(p);var b=Connect(p);Check(a.RawLinkId==0&&b.RawLinkId==1,"freed slots reused in actual original order");
  Check(p.Recovered_ActiveRawLinkIds().SequenceEqual(new[]{2,3,0,1}),"final dense order");
 });
-Run("OnConnected raw fields, unknown clock units, explicit modular arithmetic",()=>{
+Run("OnConnected raw logical-frame fields and explicit modular arithmetic",()=>{
  var p=new Recovered_LinkPool();p.Recovered_Init(2);var h=Connect(p,time:uint.MaxValue-20);var s=Read(p,h);
  Check(s.RawStateAt0x60==0&&s.RawPlayerIndexAt0x5c==0,"native initial fields");Check(s.RawValueAt0x48==69&&s.RawValueAt0x4c==5,"raw add90 wraps32bits, not guessed milliseconds");
  for(int raw=0;raw<5;raw++){Check(p.Recovered_SetRawState(h,raw)==R.Success,"raw state store");Check(Read(p,h).RawStateAt0x60==raw,"raw state load");}

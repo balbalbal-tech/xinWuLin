@@ -1,0 +1,853 @@
+{
+  "schemaVersion": 1,
+  "authority": "GS_STATIC_ELF_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "entry": 4745364,
+      "endExclusive": 4748501,
+      "sha256": "f98cbfd4c1f65d50e8e83aec9722cd43db8b374ca9ce57480b94cb569832da0b",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6770624,
+      "endExclusive": 6770804,
+      "sha256": "d8df0d04d2d8e719775e81a02e6823915ee73831ea86f11c0f11ab118fe99838",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6587962,
+      "endExclusive": 6588344,
+      "sha256": "a4eb4b2e4b006ef2289cac3216d94c3b7b47a7462e20f60ff3d3ae8cd4680782",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 6699642,
+      "endExclusive": 6699988,
+      "sha256": "cca29c07206d925d54ddc7de8d12ea1168eb493883eecc30448b821f399e2b23",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 4751540,
+      "endExclusive": 4751584,
+      "sha256": "0766228af4f89e6de328efae11e4482b689e787db3e83ac7a5e4837970dac67c",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5066556,
+      "endExclusive": 5066617,
+      "sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5067744,
+      "endExclusive": 5067805,
+      "sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 4955850,
+      "endExclusive": 4955867,
+      "sha256": "f57175ac51b9b93d04c5ccf1358c4dc29a4175615516c607610105d2a25de39f",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5065144,
+      "endExclusive": 5065180,
+      "sha256": "fb6a7325f97c0785f3396bc1f2f7a5999913f75dc1f917d206df2179b1c86611",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5099252,
+      "endExclusive": 5099269,
+      "sha256": "5f96364033028853ba0094e21e567125dfb68a91bdf7c4cca962a477657bb1f1",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 5065248,
+      "endExclusive": 5065268,
+      "sha256": "b69ba22f9b71ec4b1bc249a052ff344ee4fd54444ae1716ee805164a61cf25f0",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 4682486,
+      "endExclusive": 4682503,
+      "sha256": "be0aca5d41f829c82f7fa67f3b5006a14a97b14d4780ef1d7147509d134c2abe",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 4832634,
+      "endExclusive": 4832744,
+      "sha256": "021c1a3ece65ea3117b5d05aed2a9e0e1fe6a93d7098836a50dd849d86d2b6c6",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 4832532,
+      "endExclusive": 4832584,
+      "sha256": "7a26ce37e063300b1f2377fb1d70f2e787554e68517fa59f1adaff9b09de2468",
+      "exactDynamicSymbols": []
+    },
+    {
+      "entry": 4744164,
+      "endExclusive": 4744252,
+      "sha256": "07c3bd794e45d517eb61f019eb87525c8d2cbfa7c2ad036440ebc07e94f3e188",
+      "exactDynamicSymbols": []
+    }
+  ],
+  "instructionChecks": [
+    {
+      "address": 4745523,
+      "bytes": "488b85a0feffff89c2",
+      "meaning": "64-bit received length narrows to low32 for application validator"
+    },
+    {
+      "address": 4745858,
+      "bytes": "8b45b883f8040f87360a000089c0488b04c598b03501ffe0",
+      "meaning": "unsigned state bound and absolute64 branch table"
+    },
+    {
+      "address": 4745882,
+      "bytes": "837dbc000f84070a0000",
+      "meaning": "state3 checks associated raw player index only for zero"
+    },
+    {
+      "address": 4746023,
+      "bytes": "3c267530488b85a8feffff488945c0488b45c00fb6400184c07430",
+      "meaning": "notify opcode/subtype determines raw counter skip"
+    },
+    {
+      "address": 4746098,
+      "bytes": "488b85a0feffff89c1",
+      "meaning": "length narrowed for core route"
+    },
+    {
+      "address": 4746124,
+      "bytes": "41b80000000089de4889c7",
+      "meaning": "ordinary registry selection argument is zero"
+    },
+    {
+      "address": 4746244,
+      "bytes": "ba0200000089ce4889c7e819500100",
+      "meaning": "state1 writes state2 only after opaque success branches"
+    },
+    {
+      "address": 4746359,
+      "bytes": "ba0300000089ce4889c7e8a64f0100",
+      "meaning": "state2 writes state3 after ack helper"
+    },
+    {
+      "address": 4747634,
+      "bytes": "ba0200000089ce4889c7e8ab4a0100",
+      "meaning": "state0 opaque branch writes state2"
+    },
+    {
+      "address": 4747745,
+      "bytes": "ba0300000089ce4889c7e83c4a0100",
+      "meaning": "state0 special unaudited header predicate can write state3"
+    },
+    {
+      "address": 4747950,
+      "bytes": "ba0100000089ce4889c7e86f490100",
+      "meaning": "state0 opaque dynamic-password branch writes state1"
+    },
+    {
+      "address": 4748073,
+      "bytes": "ba0200000089ce4889c7e8f4480100",
+      "meaning": "state0 other opaque branch writes state2"
+    },
+    {
+      "address": 4748129,
+      "bytes": "ba0000000089ce4889c7e8bc480100",
+      "meaning": "state0 loading-failure branch writes state0"
+    },
+    {
+      "address": 4748456,
+      "bytes": "90eb1990eb1690eb1390eb1090eb0d",
+      "meaning": "state4 and skipped branches converge to normal return"
+    },
+    {
+      "address": 4748484,
+      "bytes": "b8010000004881c4600100005b415cc9c3",
+      "meaning": "router common return is1, not proof of dispatch"
+    },
+    {
+      "address": 4748530,
+      "bytes": "488b45900fb6008845bf807dbf6f770ab800000000e951010000837d9c00740748837d8805770ab801000000e93a010000",
+      "meaning": "extension reads first byte before size guard; high opcode interception"
+    },
+    {
+      "address": 4748594,
+      "bytes": "0fb645bf83f871740783f8727434eb47",
+      "meaning": "extension only selects71/72; others skip"
+    },
+    {
+      "address": 4751567,
+      "bytes": "488b45f80fb6003c220f94c00fb6c0c9c3",
+      "meaning": "ack helper only compares packet byte0 with22"
+    },
+    {
+      "address": 4751053,
+      "bytes": "48837da0050f85bb000000",
+      "meaning": "opcode20 special helper requires exact length5"
+    },
+    {
+      "address": 4751081,
+      "bytes": "85c07e1f488b45b88b55b489d64889c7e88a38fdff3d070700007f07",
+      "meaning": "opcode20 helper player bounds strictlypositive..0x707"
+    },
+    {
+      "address": 4751241,
+      "bytes": "b801000000e9d3000000",
+      "meaning": "opcode20 helper also returns1 for skipped invalid player reference"
+    },
+    {
+      "address": 6770650,
+      "bytes": "837de000744a488b05e1948101488b80a80713008b55f489d64889c7",
+      "meaning": "alternate registry selection at global+0x1307a8"
+    },
+    {
+      "address": 6770730,
+      "bytes": "488b0597948101488b80e0a912008b55f489d64889c7",
+      "meaning": "ordinary player registry at global+0x12a9e0"
+    },
+    {
+      "address": 6587993,
+      "bytes": "48837db8000f8441010000",
+      "meaning": "null entity exits gate"
+    },
+    {
+      "address": 6588004,
+      "bytes": "488b45b8488b004883c008488b00488b55b84889d7ffd085c00f95c084c00f8491000000",
+      "meaning": "virtual+8 classification predicate; exact method name unknown"
+    },
+    {
+      "address": 6588052,
+      "bytes": "8b80fc02000085c07841",
+      "meaning": "ordinary entity link field+0x2fc only checked nonnegative"
+    },
+    {
+      "address": 6588074,
+      "bytes": "85c07431488b45d8be100000004889c7e8f9c2e8ff85c0751c488b45d8be008000004889c7e8e4c2e8ff85c07507b801000000eb05",
+      "meaning": "ordinary field+8 and flags predicates"
+    },
+    {
+      "address": 6588185,
+      "bytes": "488b45b8488b004883c018488b00488b55b84889d7ffd085c00f95c084c07472",
+      "meaning": "alternate requires virtual+0x18 nonzero"
+    },
+    {
+      "address": 6588229,
+      "bytes": "8b805001000085c07822",
+      "meaning": "alternate link field+0x150 must be nonnegative"
+    },
+    {
+      "address": 6588251,
+      "bytes": "85c07412488b45b00fb6003c267507b801000000eb05",
+      "meaning": "alternate marker nonzero and opcode26 only"
+    },
+    {
+      "address": 6588294,
+      "bytes": "f7d88945ec",
+      "meaning": "alternate dispatcher index is negated32bits"
+    },
+    {
+      "address": 4955862,
+      "bytes": "8b4008c9c3",
+      "meaning": "raw nonzero marker is entity+8, unnamed semantics"
+    },
+    {
+      "address": 5065159,
+      "bytes": "8b900c7208008b45f421d085c00f95c00fb6c0c9c3",
+      "meaning": "flags getter masks player+0x8720c"
+    },
+    {
+      "address": 5099264,
+      "bytes": "8b400cc9c3",
+      "meaning": "ordinary dispatcher index read from entity+0xc"
+    },
+    {
+      "address": 5065260,
+      "bytes": "8b809c010000c9c3",
+      "meaning": "alternate index read from entity+0x19c"
+    },
+    {
+      "address": 5066567,
+      "bytes": "837df4007825488b45f88b40083b45f47e19488b45f8488b008b55f44863d248c1e2034801d0488b00eb05b800000000c9c3",
+      "meaning": "ordinary pointer registry signedbounds and nullable pointer return"
+    },
+    {
+      "address": 5067755,
+      "bytes": "837df4007825488b45f88b40083b45f47e19488b45f8488b008b55f44863d248c1e2034801d0488b00eb05b800000000c9c3",
+      "meaning": "alternate pointer registry signedbounds and nullable pointer return"
+    },
+    {
+      "address": 5189350,
+      "bytes": "b801000000c9c3",
+      "meaning": "KPlayer vtable+8 implementation returns1"
+    },
+    {
+      "address": 4955842,
+      "bytes": "b800000000c9c3",
+      "meaning": "KPlayer vtable+0x18 implementation returns0"
+    },
+    {
+      "address": 4955810,
+      "bytes": "b800000000c9c3",
+      "meaning": "KObserver vtable+8 implementation returns0"
+    },
+    {
+      "address": 4956184,
+      "bytes": "b801000000c9c3",
+      "meaning": "KObserver vtable+0x18 implementation returns1"
+    },
+    {
+      "address": 6699665,
+      "bytes": "48837dc8007416488b45c80fb6003c1f760b488b45c80fb6003c737648",
+      "meaning": "dispatcher null/range guard has no preceding positive length check"
+    },
+    {
+      "address": 6699776,
+      "bytes": "0fb655ef488b45d84863d248c1e204488b04024885c00f84b1000000e82f47a60084c00f94c084c00f859e000000",
+      "meaning": "slot existence then external arbiter branch before indirect handler call"
+    },
+    {
+      "address": 6699963,
+      "bytes": "8b4dc4488b55c88b75d44889dfffd0",
+      "meaning": "handler receives selected index, pointer and length"
+    },
+    {
+      "address": 4832573,
+      "bytes": "8b505483c201895054c9c3",
+      "meaning": "record+0x54 increments32bits; no time call"
+    },
+    {
+      "address": 4832523,
+      "bytes": "8b45f0894258c9c3",
+      "meaning": "failure marker setter writes record+0x58"
+    },
+    {
+      "address": 4682498,
+      "bytes": "8b4010c9c3",
+      "meaning": "clock helper reads outer+0x10"
+    },
+    {
+      "address": 4536525,
+      "bytes": "488b9528ffffff8942108b45b4",
+      "meaning": "outer+0x10 receives core Breathe return"
+    },
+    {
+      "address": 6796479,
+      "bytes": "488b05023081018b401c8d5001488b05f52f810189501c",
+      "meaning": "core logical frame+0x1c increments once"
+    },
+    {
+      "address": 6797343,
+      "bytes": "488b05a22c81018b401c4881c4980000005bc9c3",
+      "meaning": "core returns current logical frame+0x1c"
+    },
+    {
+      "address": 4832680,
+      "bytes": "bf00000000e826fcfaff48894340",
+      "meaning": "time(NULL) stored as qword at record+0x40"
+    },
+    {
+      "address": 4832724,
+      "bytes": "bf00b9f501e818b5fdff894338",
+      "meaning": "cached frame stored as dword at record+0x38"
+    },
+    {
+      "address": 4832013,
+      "bytes": "8b4048c9c3",
+      "meaning": "deadline getter reads record+0x48"
+    },
+    {
+      "address": 4537057,
+      "bytes": "837dc8000f8e90010000",
+      "meaning": "deadline must be signedpositive"
+    },
+    {
+      "address": 4537082,
+      "bytes": "488b9528ffffff8b521039d00f9cc084c00f846a010000",
+      "meaning": "deadline expiration uses signed deadline<cached frame"
+    },
+    {
+      "address": 4537555,
+      "bytes": "be040000004889c7e876182200",
+      "meaning": "maintenance ownership query uses selector4"
+    },
+    {
+      "address": 4537571,
+      "bytes": "837dd8ff740c8b45d83b45c40f84ea000000",
+      "meaning": "maintenance compares query result to minus1 and current linkID"
+    },
+    {
+      "address": 6772093,
+      "bytes": "c785dcfeffff00000000",
+      "meaning": "query result initialized0"
+    },
+    {
+      "address": 6773862,
+      "bytes": "4883bda8feffff000f84910c00004881bda8feffff07070000760fc785dcfeffffffffffffe9750d0000",
+      "meaning": "selector4 reference0 skips; unsigned above0x707 returnsminus1"
+    },
+    {
+      "address": 6773944,
+      "bytes": "4883bd50ffffff000f84450c0000488b8550ffffff8b80fc0200008985dcfeffffe9270d0000",
+      "meaning": "selector4 null player skips, otherwise reads+0x2fc"
+    },
+    {
+      "address": 6777093,
+      "bytes": "90e9fa00000090e9f4000000",
+      "meaning": "selector4 zero and missing player converge without replacing default0"
+    },
+    {
+      "address": 6777349,
+      "bytes": "8b85dcfeffff4881c4580100005bc9c3",
+      "meaning": "query returns selected/default result"
+    },
+    {
+      "address": 4506705,
+      "bytes": "bf00b9f501e82f6d0000",
+      "meaning": "main passes singleton address to outer Breathe"
+    },
+    {
+      "address": 4534678,
+      "bytes": "4889bdb8feffff",
+      "meaning": "Breathe saves same receiver"
+    },
+    {
+      "address": 4534835,
+      "bytes": "488b85b8feffff4889c7e826060000",
+      "meaning": "Breathe forwards same receiver to MainLoop"
+    },
+    {
+      "address": 4834283,
+      "bytes": "bf00b9f501e801affdff83c05a894348",
+      "meaning": "OnConnected deadline is cached logical frame plus90"
+    }
+  ],
+  "directCalls": [
+    {
+      "address": 4745423,
+      "target": 4832156
+    },
+    {
+      "address": 4745449,
+      "target": 4568968
+    },
+    {
+      "address": 4745499,
+      "target": 4748502
+    },
+    {
+      "address": 4745552,
+      "target": 6797364
+    },
+    {
+      "address": 4745660,
+      "target": 4832480
+    },
+    {
+      "address": 4745843,
+      "target": 4744164
+    },
+    {
+      "address": 4745938,
+      "target": 4751030
+    },
+    {
+      "address": 4746068,
+      "target": 4832532
+    },
+    {
+      "address": 4746093,
+      "target": 4832532
+    },
+    {
+      "address": 4746135,
+      "target": 6770624
+    },
+    {
+      "address": 4746177,
+      "target": 4752674
+    },
+    {
+      "address": 4746213,
+      "target": 4754414
+    },
+    {
+      "address": 4746296,
+      "target": 4751540
+    },
+    {
+      "address": 4746369,
+      "target": 4832300
+    },
+    {
+      "address": 4746392,
+      "target": 4832634
+    },
+    {
+      "address": 4747243,
+      "target": 4751584
+    },
+    {
+      "address": 4747431,
+      "target": 4744164
+    },
+    {
+      "address": 4747812,
+      "target": 4753900
+    },
+    {
+      "address": 4748221,
+      "target": 4744164
+    },
+    {
+      "address": 6770678,
+      "target": 5067744
+    },
+    {
+      "address": 6770723,
+      "target": 6587962
+    },
+    {
+      "address": 6770752,
+      "target": 5066556
+    },
+    {
+      "address": 6770797,
+      "target": 6587962
+    },
+    {
+      "address": 6588069,
+      "target": 4955850
+    },
+    {
+      "address": 6588090,
+      "target": 5065144
+    },
+    {
+      "address": 6588111,
+      "target": 5065144
+    },
+    {
+      "address": 6588151,
+      "target": 5099252
+    },
+    {
+      "address": 6588175,
+      "target": 6699642
+    },
+    {
+      "address": 6588246,
+      "target": 4955850
+    },
+    {
+      "address": 6588289,
+      "target": 5065248
+    },
+    {
+      "address": 6588318,
+      "target": 6699642
+    },
+    {
+      "address": 6699804,
+      "target": 17597008
+    },
+    {
+      "address": 4744191,
+      "target": 4833294
+    },
+    {
+      "address": 4506710,
+      "target": 4534666
+    },
+    {
+      "address": 4534845,
+      "target": 4536424
+    },
+    {
+      "address": 4536520,
+      "target": 6796354
+    },
+    {
+      "address": 4834288,
+      "target": 4682486
+    },
+    {
+      "address": 4832685,
+      "target": 4504024
+    },
+    {
+      "address": 4832729,
+      "target": 4682486
+    },
+    {
+      "address": 4537049,
+      "target": 4831972
+    },
+    {
+      "address": 4537077,
+      "target": 4831972
+    },
+    {
+      "address": 4537563,
+      "target": 6772054
+    },
+    {
+      "address": 6773932,
+      "target": 5066556
+    }
+  ],
+  "originalTypeVtables": [
+    {
+      "symbol": "_ZTV7KPlayer",
+      "address": 29494496,
+      "size": 48,
+      "addressPoint": 29494512,
+      "slots": [
+        {
+          "offset": 8,
+          "target": 5189342
+        },
+        {
+          "offset": 24,
+          "target": 4955834
+        }
+      ],
+      "methodNamesRecovered": false
+    },
+    {
+      "symbol": "_ZTV9KObserver",
+      "address": 29494016,
+      "size": 48,
+      "addressPoint": 29494032,
+      "slots": [
+        {
+          "offset": 8,
+          "target": 4955802
+        },
+        {
+          "offset": 24,
+          "target": 4956176
+        }
+      ],
+      "methodNamesRecovered": false
+    }
+  ],
+  "globalRelocations": [
+    {
+      "got": 32040136,
+      "symbol": "g_GlobalVariable",
+      "address": 32931488
+    },
+    {
+      "got": 32029560,
+      "symbol": "g_ProtocolProcess",
+      "address": 40276800
+    },
+    {
+      "got": 32033256,
+      "symbol": "g_GlobalFunction",
+      "address": 34647744
+    }
+  ],
+  "stateTable": {
+    "address": 20295832,
+    "encoding": "five absolute uint64 VAs",
+    "entries": [
+      {
+        "rawState": 0,
+        "target": 4747186,
+        "diagnosticLabel": "PlayerBegin",
+        "diagnosticStringAddress": 20301376
+      },
+      {
+        "rawState": 1,
+        "target": 4746145,
+        "diagnosticLabel": "PlayerInputPassword",
+        "diagnosticStringAddress": 20301388
+      },
+      {
+        "rawState": 2,
+        "target": 4746264,
+        "diagnosticLabel": "PlayerSyncEnd",
+        "diagnosticStringAddress": 20301408
+      },
+      {
+        "rawState": 3,
+        "target": 4745882,
+        "diagnosticLabel": "PlayerPlaying",
+        "diagnosticStringAddress": 20301422
+      },
+      {
+        "rawState": 4,
+        "target": 4748456,
+        "diagnosticLabel": "PlayerExchangingServer",
+        "diagnosticStringAddress": 20301436
+      }
+    ],
+    "labelsAreNotEnumSymbols": true
+  },
+  "selectedApplicationLengths": {
+    "0x20": 5,
+    "0x21": 97,
+    "0x22": 1,
+    "0x26": 6,
+    "0x5d": 1,
+    "0x5e": 33
+  },
+  "inputContract": {
+    "transportDecodeOrIdentifyEstablished": false,
+    "rawEnvelopeInputAllowed": false,
+    "nativePacketPointerReadBeforePositiveLengthGuard": true,
+    "rawLinkBoundsAssumedByAccessors": true,
+    "routerLengthWidth": 64,
+    "ordinaryValidatorAndRouteLengthWidth": 32,
+    "extensionInterceptBeforeOrdinaryValidatorAndStateSwitch": true,
+    "extensionThresholdExclusive": 111,
+    "extensionForwardCandidates": [
+      113,
+      114
+    ]
+  },
+  "routingOutcomes": [
+    {
+      "case": "extension intercepted, including unsupported high opcodes",
+      "functionReturn": 1,
+      "dispatchDisposition": "no ordinary dispatcher; external forwarding may be attempted",
+      "authenticationVerdict": "NOT_ESTABLISHED"
+    },
+    {
+      "case": "ordinary application frame invalid",
+      "functionReturn": 0,
+      "dispatchDisposition": "not attempted; native failure marker and disconnect path",
+      "authenticationVerdict": "NOT_ESTABLISHED"
+    },
+    {
+      "case": "raw state outside unsigned0..4",
+      "functionReturn": 1,
+      "dispatchDisposition": "not attempted",
+      "authenticationVerdict": "NOT_ESTABLISHED"
+    },
+    {
+      "case": "state4",
+      "functionReturn": 1,
+      "dispatchDisposition": "not attempted",
+      "authenticationVerdict": "NOT_ESTABLISHED"
+    },
+    {
+      "case": "state3 player reference equals0",
+      "functionReturn": 1,
+      "dispatchDisposition": "not attempted",
+      "authenticationVerdict": "NOT_ESTABLISHED"
+    },
+    {
+      "case": "state1 opaque helper not ready/fails or final-sync helper fails",
+      "functionReturn": 1,
+      "dispatchDisposition": "no ordinary dispatcher",
+      "authenticationVerdict": "NOT_ESTABLISHED"
+    },
+    {
+      "case": "state2 opcode not22",
+      "functionReturn": 1,
+      "dispatchDisposition": "not attempted; state unchanged in this branch",
+      "authenticationVerdict": "NOT_ESTABLISHED"
+    },
+    {
+      "case": "state3 ordinary core call, even if entity/slot/arbiter later declines",
+      "functionReturn": 1,
+      "dispatchDisposition": "conditional downstream attempt; execution not reported by router",
+      "authenticationVerdict": "NOT_ESTABLISHED"
+    }
+  ],
+  "entityPredicates": {
+    "ordinary": {
+      "entityMustExist": true,
+      "virtualPredicateOffset": 8,
+      "virtualPredicateNonzero": true,
+      "rawMarkerOffset": 8,
+      "rawMarkerMustBeNonzero": true,
+      "associationOffset": 764,
+      "associationSignedMinimum": 0,
+      "rawFlagsOffset": 553484,
+      "forbiddenMasks": [
+        16,
+        32768
+      ],
+      "dispatchIndexOffset": 12,
+      "comparesAssociationWithCurrentLinkId": false,
+      "flagBusinessNamesRecovered": false
+    },
+    "alternate": {
+      "entityMustExist": true,
+      "virtual8MustBeZero": true,
+      "virtual24MustBeNonzero": true,
+      "rawMarkerOffset": 8,
+      "rawMarkerMustBeNonzero": true,
+      "associationOffset": 336,
+      "associationSignedMinimum": 0,
+      "onlyOpcode": 38,
+      "dispatchIndexOffset": 412,
+      "indexTransform": "32-bit NEG; overflow not specially guarded",
+      "KObserverVtableMatchesPredicates": true,
+      "allRegistryMemberTypesEstablished": false
+    },
+    "nullAndOutOfRangeRegistryReference": "null entity, then gate skips; no default player created",
+    "fullOwnershipOrIdentityEstablished": false
+  },
+  "maintenanceOwnershipBoundary": {
+    "call": 4537563,
+    "selector": 4,
+    "selectorTable": 20631908,
+    "caseTarget": 6773862,
+    "existingPlayerField": 764,
+    "comparisonToCurrentLinkAt": 4537580,
+    "samePacketAdmissionCheck": false,
+    "reference0OrMissingPlayerResult": 0,
+    "unsignedReferenceAbove0x707Result": -1,
+    "fullCleanupAndOwnershipLifecycleImplemented": false
+  },
+  "timeEvidenceUpgrade": {
+    "priorUnitsStatus": "unknown in connections slice",
+    "clockHelper": 4682486,
+    "cachedOuterOffset": 16,
+    "cachedOuterSingleton": 32880896,
+    "unit": "logical frame count returned by core Breathe from g_GlobalVariable+0x1c",
+    "deadlineRecordOffset": 72,
+    "initialDeadlineAdd": 90,
+    "deadlineArithmetic": "32-bit ADD",
+    "expirationPredicate": "signed deadline>0 and signed deadline<cachedCurrentFrame",
+    "activityFrameRecordOffset": 56,
+    "wallClockRecordOffset": 64,
+    "wallClockImport": {
+      "symbol": "time",
+      "plt": 4504024,
+      "got": 32041872
+    },
+    "wallClockUnit": "native time_t seconds, separate from frame counter",
+    "default18FpsDoesNotGuaranteeWallClockDuration": true
+  },
+  "candidatePureSubset": {
+    "implemented": false,
+    "proposal": "Read-only predicate explainer over explicit entity facts; outcomes only Skip or WouldReachUnimplementedDispatcher; never auth/admission",
+    "unresolvedDependencies": [
+      "authoritative entity/type facts",
+      "current-link ownership lifetime",
+      "transport validation",
+      "external session/authentication",
+      "arbiter",
+      "business handlers"
+    ]
+  },
+  "boundaries": {
+    "nativeCodeExecuted": false,
+    "realTicketsInitialStatesPasswordsKeysRead": false,
+    "worlddbUsed": false,
+    "runtimeOrProtocolModified": false,
+    "routerOrLoginImplemented": false,
+    "allPayloadsRemainUnverifiedAndUndispatchable": true,
+    "handlerDirectoryDuplicated": false
+  }
+}

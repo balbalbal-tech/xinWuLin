@@ -66,7 +66,7 @@ public sealed class Recovered_LinkPool
     /// <summary>
     /// Diagnostic-supported OnConnected 0x49c282: allocate one-based index,
     /// return index-1, clear player/state, set raw +0x48=(clock+0x5a) modulo2^32,
-    /// +0x4c=5. Clock units and original transport interface names are unresolved.
+    /// +0x4c=5. Later session-routing evidence identifies the raw clock as cached logical frames. Transport method names remain unrecovered.
     /// </summary>
     public Recovered_LinkResult Recovered_OnConnected(object? opaqueConnection, uint observedRawTime,
         out Recovered_LinkHandle handle)

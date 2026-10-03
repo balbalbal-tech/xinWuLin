@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "slice": "gs-session-routing-contract",
+  "authority": "GS_STATIC_ELF_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceReferences": [
+    {
+      "path": "docs/gs-foundation/connections/README.md",
+      "sha256": "8e7e67a9eb2e45bc77df64273ed705601a70c4178058ae625ecb9d4c05432e6f"
+    },
+    {
+      "path": "docs/gs-foundation/connections/evidence/connection-evidence.json",
+      "sha256": "3da664ff90fce391efa97927a9f82f665e8b2cccb510c1a2eb95006cd4e728f9"
+    },
+    {
+      "path": "docs/gs-foundation/network/README.md",
+      "sha256": "eab667d8153e33d2db5449275927a7fda282f4d457df4dd98aae0b421ef73e57"
+    },
+    {
+      "path": "docs/gs-foundation/lifecycle/evidence-review.md",
+      "sha256": "6bf681043331917a8d86df596f6601a0f039b3fc917c5f0d11576d23b402303c"
+    },
+    {
+      "path": "docs/gs-foundation/transport-callback-contract/README.md",
+      "sha256": "5d95d40fd6f55f054e64088553e305a4d612b50c2a84a5f50bdfdd3499efef3b"
+    },
+    {
+      "path": "docs/gs-static-recovery/reports/network.md",
+      "sha256": "d5110633fa5ad0385c0543061ae325f77da869cc4b2f48a00cc2a4ed2f2e0b78"
+    },
+    {
+      "path": "docs/gs-static-recovery/reports/lifecycle.md",
+      "sha256": "750d9b681e49c8eaee7fdc0b86a4ec501761cd8f51957680a0ba73351ed982ac"
+    },
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    }
+  ],
+  "mergeRoots": [
+    "docs/gs-foundation/session-routing",
+    "tools/gs_session_routing",
+    "tests/GsFoundation.SessionRoutingEvidence"
+  ],
+  "priorTargetFilesModified": false,
+  "managedRuntimeImplemented": false,
+  "nativeCodeOrLuaExecuted": false,
+  "actualTicketsStateValuesPasswordsKeysRead": false,
+  "timeUnitUpgrade": "cached logical frames traced through core return; time(NULL) remains a separate seconds field",
+  "oldReportCorrections": "proposed only in connections-correction.md; parent may apply separately",
+  "negativeFindings": [
+    "router return1 does not report execution",
+    "packet entity gate only tests nonnegative association",
+    "separate maintenance equality exists but is not same-packet admission",
+    "query default0 is not a player-found signal"
+  ],
+  "unresolved": [
+    "NOP decode",
+    "handshake",
+    "external login/Goddess/gateway trust",
+    "full ownership lifecycle",
+    "arbiter",
+    "handlers"
+  ],
+  "migration": "Copy exact FILES.sha256 whitelist to corresponding repository-relative paths; no code integration or existing file removal."
+}

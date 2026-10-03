@@ -1,0 +1,36 @@
+{
+  "baseCommit": "fd52e8ce04acf7ac9e36123be22eec9f8ab3f5c1",
+  "staticTests": 19,
+  "functionHashes": 15,
+  "instructionSpans": 66,
+  "callTargets": 43,
+  "connectionRegression": {
+    "scenarios": 10,
+    "assertions": 69877,
+    "warnings": 0,
+    "errors": 0
+  },
+  "historyManifestsNotRewritten": true,
+  "changes": [
+    {
+      "path": "docs/gs-foundation/connections/README.md",
+      "beforeSha256": "8e7e67a9eb2e45bc77df64273ed705601a70c4178058ae625ecb9d4c05432e6f",
+      "afterSha256": "a673473a0946976c77a9ff734b4e10c7066b08864276baefac5bd06b43cbc8a0",
+      "scope": "documentation/comment/test-caption only; no algorithm change"
+    },
+    {
+      "path": "server/GS/Connections/Recovered_LinkPool.cs",
+      "beforeSha256": "ba7f6c592d6706cf8276387b8fc4592e872b215e6d4af0c6faea5f654424cd58",
+      "afterSha256": "fa1b11a1f05b0256082efe52e01286198b68cfc788d4439646144a9bf7caf154",
+      "scope": "documentation/comment/test-caption only; no algorithm change"
+    },
+    {
+      "path": "tests/GsFoundation.Connections/Program.cs",
+      "beforeSha256": "99f564ee1bd635611670af6579e688f4ba21088e0f063690b6872a90e55c4a91",
+      "afterSha256": "59b12c55975a7a67780db37488dd6ce3052c55c5083a913db19b32ad9cf9f336",
+      "scope": "documentation/comment/test-caption only; no algorithm change"
+    }
+  ],
+  "runtimeBindingsAdded": false,
+  "timestampUtc": "2026-10-03T11:09:05.637007+00:00"
+}
