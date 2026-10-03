@@ -56,12 +56,24 @@ public partial class SourcePrefabView
     {
         var p=content.Position;var region=new SourceScrollRegion{Name=qaName,Position=rect.Position,Size=rect.Size,ClipContents=true,MouseFilter=MouseFilterEnum.Stop};parent.AddChild(region);content.Reparent(region,false);content.Position=p-rect.Position;region.SetContent(content);return region;
     }
-    public SourceScrollRegion? MakePanelScroll(Control panel,string qaName="SourceScroll")
+    public SourceScrollRegion? MakePanelScroll(Control panel,string qaName="SourceScroll",bool resetFromSource=false)
     {
         if(PanelClip(panel)is not Rect2 bounds)return null;
         var children=panel.GetChildren().OfType<Control>().Where(c=>c.HasMeta("unity_file_id")).ToArray();var content=new Control{Name="SourcePanelContent",MouseFilter=MouseFilterEnum.Ignore};panel.AddChild(content);
         foreach(var child in children){var pos=child.Position;child.Reparent(content,false);child.Position=pos;}
-        return MakeScroll(panel,bounds,content,qaName);
+        var region=MakeScroll(panel,bounds,content,qaName);
+        if(resetFromSource)
+        {
+            var scroll=SerializedNode(panel).GetProperty("components").EnumerateArray().Select(c=>c.GetProperty("serialized")).FirstOrDefault(c=>c.TryGetProperty("relativePositionOnReset",out _));
+            if(scroll.ValueKind==System.Text.Json.JsonValueKind.Object&&I(scroll,"movement")==1)
+            {
+                var position=V(J(scroll,"relativePositionOnReset"));int pivot=I(scroll,"contentPivot");region.SetMeta("unity_scroll_reset_position",position);region.SetMeta("unity_scroll_content_pivot",pivot);
+                // NEW binding of the preserved reset parameters. The pinned
+                // project has neither QuestListForm nor UIScrollView consumer.
+                region.ResetVertical(position.Y);region.SetMeta("unity_scroll_reset_binding","source-parameters-new-binding");
+            }
+        }
+        return region;
     }
     public void ReflowSourceTable(Control table)
     {
@@ -82,6 +94,10 @@ public partial class SourceScrollRegion : Control
     public float Offset {get;private set;} public float Maximum {get;private set;} public bool AtBottom=>Offset>=Maximum-.5f;
     public event Action? Changed;public event Action? Activated;
     public void SetContent(Control content){_content=content;_origin=content.Position;RefreshBounds();}
+    public void ResetVertical(float normalizedPosition)
+    {
+        if(_content==null)return;var bounds=SourcePrefabView.VisibleWidgetBounds(_content);float value=Math.Clamp(normalizedPosition,0,1);_origin.Y=-bounds.Position.Y+Math.Max(0,Size.Y-bounds.Size.Y)*value;Maximum=Math.Max(0,bounds.Size.Y-Size.Y);SetOffset(Maximum*value);
+    }
     public void RefreshBounds(){if(_content==null)return;Maximum=Math.Max(0,_origin.Y+SourcePrefabView.VisibleWidgetBounds(_content).End.Y-Size.Y);SetOffset(Offset);}
     public void SetOffset(float value){Offset=Math.Clamp(value,0,Maximum);if(_content!=null)_content.Position=_origin-new Vector2(0,Offset);Changed?.Invoke();}
     public override void _GuiInput(InputEvent e)

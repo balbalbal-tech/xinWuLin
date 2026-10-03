@@ -1,0 +1,15 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+SOURCE_UI_SCROLL_CHECK reset is explicitly a new binding of source parameters
+SOURCE_UI_SCROLL_CHECK original TopLeft pivot and reset00 are retained
+SOURCE_UI_SCROLL_CHECK first source row is visible immediately after original reset
+SOURCE_UI_SCROLL_CHECK source panel Transform and serialized clip offset are unchanged
+SOURCE_UI_SCROLL_CHECK last row is reachable with actual mouse wheel inside the original clip
+SOURCE_UI_SCROLL_CHECK source row accepts pointer input
+SOURCE_UI_SCROLL_CHECK selecting a scrolled source row preserves list offset
+SOURCE_UI_SCROLL_CHECK last row actually selects its original detail fields
+SOURCE_UI_SCROLL_CHECK new selected long detail starts at source reset position
+SOURCE_UI_SCROLL_CHECK long original detail scrolls through pointer wheel events
+SOURCE_UI_SCROLL_CHECK unrelated authoritative snapshot refresh preserves both user scroll offsets
+SOURCE_UI_SCROLL_CHECK explicit close and reopen applies the original reset again
+SOURCE_UI_SCROLL_PROBE PASS checks=12 synthetic=true TCP=false screenshots=false

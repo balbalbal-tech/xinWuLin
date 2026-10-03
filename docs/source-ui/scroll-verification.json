@@ -1,0 +1,62 @@
+{
+  "status": "PASS focused and UI regression tests",
+  "checks": {
+    "scroll": 12,
+    "npcQuests": 41,
+    "characters": 49,
+    "loginBag": 32
+  },
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "scope": "new binding of original reset parameters; source consumers unavailable; no source layout edits",
+  "files": [
+    {
+      "path": "client/UI/SourcePrefabView.Layout.cs",
+      "sha256": "cf712dad226976c2e46990bb21a05280d93aaa3e070a102b7cf2f852b9cf5ceb"
+    },
+    {
+      "path": "client/UI/GameUi.SourceQuests.cs",
+      "sha256": "7ce20ca84dd847d7435c772fa5af5b6fdc704807d49c480a1e387c2b64db9056"
+    },
+    {
+      "path": "client/UI/GameUi.SourcePanels.cs",
+      "sha256": "42503b9eada2b38d9f6c1617dc10c6cec3ef9674af400e02eb16d74955e096ae"
+    },
+    {
+      "path": "client/QA/SourceUiScrollProbe.cs",
+      "sha256": "4723ceb1ea09b165e1ce39dc03c4499ae60a8949f04735b3d949b0a5516d95ac"
+    },
+    {
+      "path": "client/QA/SourceUiScrollProbe.tscn",
+      "sha256": "acdd2cc56b911769ad5d62ae08f7af301a767f9e66fb6615cecc40175da8d018"
+    },
+    {
+      "path": "client/QA/run_source_ui_slice1_probe.sh",
+      "sha256": "9fd3fcacc4fac6353a88cbeeac7e7f2dbaa9af803480c1948c053a301ffa1135"
+    },
+    {
+      "path": "docs/source-ui/QUEST_SCROLL_RESET.md",
+      "sha256": "52ab421f59f61822718df1f2c7828e474c48554b662a6f33a91988bc57eff4c8"
+    },
+    {
+      "path": "docs/source-ui/scroll-probe-build.txt",
+      "sha256": "5f84a2a0907f3587a6b5817dc08f50bcb8b7fede44916f1faf7f192043b20140"
+    },
+    {
+      "path": "docs/source-ui/scroll-probe.txt",
+      "sha256": "eb861c285fa35531dcf1ab7ad1014c935d76817fd390514ab5122ecd703e13ec"
+    },
+    {
+      "path": "docs/source-ui/scroll-regression-npc.txt",
+      "sha256": "3932e8a130819cccbaca084829a84d8811170d66c612baf9391b7c604b0bb258"
+    },
+    {
+      "path": "docs/source-ui/scroll-regression-characters.txt",
+      "sha256": "b151f48d354e20ea02ae71977a7b38018a6d05a2faa0ffb22e9ef867725b44ec"
+    },
+    {
+      "path": "docs/source-ui/scroll-regression-login-bag.txt",
+      "sha256": "613e31d385188538292cccc93f413d4683913a57e12a1a6ef75ee6710f003428"
+    }
+  ]
+}

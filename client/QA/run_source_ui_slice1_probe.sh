@@ -9,10 +9,10 @@ root="$(cd "$(dirname "$0")/../.." && pwd)"
 probe="$root/runtime/ui-slice1-probe"
 evidence="$root/docs/source-ui"
 probe_name="${1:-SourceUiSlice1Probe}"
-case "$probe_name" in SourceUiSlice1Probe) prefix="slice1"; marker="SOURCE_UI_SLICE1_PROBE";; SourceUiSlice2Probe) prefix="slice2"; marker="SOURCE_UI_SLICE2_PROBE";; SourceUiSlice3Probe) prefix="slice3"; marker="SOURCE_UI_SLICE3_PROBE";; *) echo "Unknown source UI probe" >&2; exit 2;; esac
+case "$probe_name" in SourceUiSlice1Probe) prefix="slice1"; marker="SOURCE_UI_SLICE1_PROBE";; SourceUiSlice2Probe) prefix="slice2"; marker="SOURCE_UI_SLICE2_PROBE";; SourceUiSlice3Probe) prefix="slice3"; marker="SOURCE_UI_SLICE3_PROBE";; SourceUiScrollProbe) prefix="scroll"; marker="SOURCE_UI_SCROLL_PROBE";; *) echo "Unknown source UI probe" >&2; exit 2;; esac
 mkdir -p "$probe"/{UI,QA,assets/ui/source,assets/fonts,assets/maps} "$evidence"
 cp "$root"/client/UI/*.cs "$probe/UI/"
-cp "$root"/client/QA/SourceUiSlice*Probe.{cs,tscn} "$probe/QA/"
+cp "$root"/client/QA/SourceUi*Probe.{cs,tscn} "$probe/QA/"
 cp "$root"/client/assets/ui/source/* "$probe/assets/ui/source/"
 cp "$root"/client/assets/ui/{source_icons.png,loginbg.png} "$probe/assets/ui/"
 cp "$root/client/assets/fonts/simhei.ttf" "$probe/assets/fonts/"
@@ -44,7 +44,7 @@ EOF
 export XDG_DATA_HOME="$root/runtime/ui-probe-user/data" XDG_CONFIG_HOME="$root/runtime/ui-probe-user/config"
 mkdir -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME"
 "$DOTNET" build "$probe/SourceUiSlice1Probe.csproj" -m:1 -v:minimal -p:UseSharedCompilation=false > "$evidence/$prefix-probe-build.log" 2>&1
-if [[ "$prefix" != "slice3" ]]; then timeout 120 "$GODOT_BIN" --headless --path "$probe" --editor --import > "$evidence/$prefix-probe-import.log" 2>&1; fi
+if [[ "$prefix" == "slice1" || "$prefix" == "slice2" ]]; then timeout 120 "$GODOT_BIN" --headless --path "$probe" --editor --import > "$evidence/$prefix-probe-import.log" 2>&1; fi
 timeout 90 "$GODOT_BIN" --headless --path "$probe" "res://QA/$probe_name.tscn" > "$evidence/$prefix-probe.log" 2>&1
 cat "$evidence/$prefix-probe.log"
 if grep -E '(^ERROR:|Unhandled exception|PROBE FAIL)' "$evidence/$prefix-probe.log"; then exit 1; fi

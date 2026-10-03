@@ -1,0 +1,44 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+SOURCE_UI_SLICE3_CHECK original 11-node DialogueForm
+SOURCE_UI_SLICE3_CHECK opening dialogue does not acknowledge a quest
+SOURCE_UI_SLICE3_CHECK source NGUI color tags and name placeholders render without losing text
+SOURCE_UI_SLICE3_CHECK visible source control DialogueNext
+SOURCE_UI_SLICE3_CHECK source pointer within viewport DialogueNext
+SOURCE_UI_SLICE3_CHECK one pointer advance shows the second line without a quest mutation
+SOURCE_UI_SLICE3_CHECK second original line replaces rather than duplicates the first
+SOURCE_UI_SLICE3_CHECK closing before completion sends no token
+SOURCE_UI_SLICE3_CHECK original 16-node NPC menu
+SOURCE_UI_SLICE3_CHECK visible source control NpcQuest_1201
+SOURCE_UI_SLICE3_CHECK source pointer within viewport NpcQuest_1201
+SOURCE_UI_SLICE3_CHECK original 29-node TaskForm
+SOURCE_UI_SLICE3_CHECK visible source control TaskAccept_1201
+SOURCE_UI_SLICE3_CHECK source pointer within viewport TaskAccept_1201
+SOURCE_UI_SLICE3_CHECK source accept sends the actual publisher and no dialogue token
+SOURCE_UI_SLICE3_CHECK pending task submission disables repeated clicks
+SOURCE_UI_SLICE3_CHECK opening token-bearing dialogue still does not acknowledge
+SOURCE_UI_SLICE3_CHECK visible source control DialogueNext
+SOURCE_UI_SLICE3_CHECK source pointer within viewport DialogueNext
+SOURCE_UI_SLICE3_CHECK intermediate token-bearing line does not acknowledge
+SOURCE_UI_SLICE3_CHECK visible source control DialogueNext
+SOURCE_UI_SLICE3_CHECK source pointer within viewport DialogueNext
+SOURCE_UI_SLICE3_CHECK only final pointer advance acknowledges the exact server token
+SOURCE_UI_SLICE3_CHECK completed dialogue cannot be advanced a second time
+SOURCE_UI_SLICE3_CHECK visible source control NpcQuest_1201
+SOURCE_UI_SLICE3_CHECK source pointer within viewport NpcQuest_1201
+SOURCE_UI_SLICE3_CHECK visible source control TaskClaim_1201
+SOURCE_UI_SLICE3_CHECK source pointer within viewport TaskClaim_1201
+SOURCE_UI_SLICE3_CHECK claim remains an independent original task button action
+SOURCE_UI_SLICE3_CHECK original 70-node quest list
+SOURCE_UI_SLICE3_CHECK both original UIPanel clip regions exist
+SOURCE_UI_SLICE3_CHECK visible source control QuestRow_1201
+SOURCE_UI_SLICE3_CHECK source pointer within viewport QuestRow_1201
+SOURCE_UI_SLICE3_CHECK original source row controls the source details
+SOURCE_UI_SLICE3_CHECK native reward does not claim demo currency
+SOURCE_UI_SLICE3_CHECK long source text requires scrolling rather than shrinking or truncating
+SOURCE_UI_SLICE3_CHECK all long text is retained including its final characters
+SOURCE_UI_SLICE3_CHECK actual wheel events reveal the complete original text
+SOURCE_UI_SLICE3_CHECK scroll cannot overshoot the source content
+SOURCE_UI_SLICE3_CHECK scrolling alone never spends the token
+SOURCE_UI_SLICE3_CHECK cancel after fully reading still sends no completion token
+SOURCE_UI_SLICE3_PROBE PASS checks=41 synthetic=true TCP=false screenshots=false

@@ -131,8 +131,11 @@ public partial class GameUi
         else{SetStatus(SourceQuestBlock(result.Error),true);if(_section=="source-task"&&_self?.Quests.FirstOrDefault(q=>q.Id==quest)is {} current)OpenSourceTask(current,current.Accepted?current.VerifierNpcId:current.PublisherNpcId);}
         return true;
     }
-    private void OpenSourceQuests()
+    private void OpenSourceQuests()=>BuildSourceQuests(false,false);
+    private void BuildSourceQuests(bool preserveScroll,bool selectionChanged)
     {
+        float leftOffset=preserveScroll&&_sourcePanel!=null?SourcePrefabView.Descendants(_sourcePanel).OfType<SourceScrollRegion>().FirstOrDefault(c=>c.Name=="QuestListScroll")?.Offset??0:0;
+        float rightOffset=preserveScroll&&!selectionChanged&&_sourcePanel!=null?SourcePrefabView.Descendants(_sourcePanel).OfType<SourceScrollRegion>().FirstOrDefault(c=>c.Name=="QuestDetailScroll")?.Offset??0:0;
         string selectedId=_sourceQuestId;var p=OpenRetainedPanel("LegacyQuestListForm","source-quests");_sourceQuestId=selectedId;if(_self==null)return;
         p.SetVisible("$recommendQuest",false);p.SetVisible("$questInfo",true);p.SetVisible("$giveUpBtn",true);
         if(p.Component<Button>("$giveUpBtn")is {} giveup){giveup.Disabled=true;giveup.TooltipText="原放弃任务协议尚未接通";}
@@ -140,13 +143,13 @@ public partial class GameUi
         var quests=PlayerQuests().ToList();if(!quests.Any(q=>q.Id==_sourceQuestId))_sourceQuestId=quests.FirstOrDefault()?.Id??"";
         if(p.Object("$questListTable?")is {} table&&p.GridTemplate(table)is {} group){TextIn(group,"$name","任务");VisibleIn(group,"$showBtn",false);VisibleIn(group,"$hideBtn",true);}
         var cell=p.GridCell(grid);int i=0;
-        foreach(var quest in quests){var q=quest;var slot=p.CloneSubtree(template,grid);slot.Position=template.Position+new Vector2(0,i++*cell.Y);TextIn(slot,"$name",q.Name);VisibleIn(slot,"$SelectOnObj",q.Id==_sourceQuestId);if(FirstButton(slot)is {} button){button.Name="QuestRow_"+q.Id;button.Pressed+=()=>{_sourceQuestId=q.Id;OpenSourceQuests();};}}
+        foreach(var quest in quests){var q=quest;var slot=p.CloneSubtree(template,grid);slot.Position=template.Position+new Vector2(0,i++*cell.Y);TextIn(slot,"$name",q.Name);VisibleIn(slot,"$SelectOnObj",q.Id==_sourceQuestId);if(FirstButton(slot)is {} button){button.Name="QuestRow_"+q.Id;button.Pressed+=()=>{_sourceQuestId=q.Id;BuildSourceQuests(true,true);};}}
         if(!UnityRuntimeEnabled)
         {var slot=p.CloneSubtree(template,grid);slot.Position=template.Position+new Vector2(0,i*cell.Y);TextIn(slot,"$name",_snapshot?.Dungeon?.Name??"独立试炼");VisibleIn(slot,"$SelectOnObj",false);if(FirstButton(slot)is {} button){button.Name="DungeonTask";button.Pressed+=OpenSourceDungeonTask;}}
         var selected=quests.FirstOrDefault(q=>q.Id==_sourceQuestId);if(selected!=null)
         {p.SetText("$questName",selected.Name);p.SetText("$questStatus",SourceQuestGoal(selected));p.SetText("$questDesc",string.IsNullOrEmpty(selected.Description)?"原任务描述为空":selected.Description);p.SetText("$chequeReward",UnityRuntimeEnabled?$"经验 {selected.RewardExperience}":$"经验 {selected.RewardExperience} · 银两 {selected.RewardGold}");p.SetVisible("$questRewardGrid?",false);}
         if(p.Object("$rewardTable")is {} rewards)p.ReflowSourceTable(rewards);if(p.Object("$questInfo")is {} info)p.ReflowSourceTable(info);
-        if(p.Object("Scroll View")is {} left)p.MakePanelScroll(left,"QuestListScroll");if(p.Object("$rightScrollView")is {} right)p.MakePanelScroll(right,"QuestDetailScroll");
+        if(p.Object("Scroll View")is {} left)p.MakePanelScroll(left,"QuestListScroll",true)?.SetOffset(leftOffset);if(p.Object("$rightScrollView")is {} right)p.MakePanelScroll(right,"QuestDetailScroll",true)?.SetOffset(rightOffset);
     }
     private void OpenSourceDungeonTask()
     {
