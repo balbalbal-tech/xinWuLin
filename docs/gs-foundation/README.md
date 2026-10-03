@@ -211,6 +211,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The fresh-only reset factory](attribute-fresh-reset/README.md) internally constructs actual attribute state, follows the proved `0x606ee2` path and retains all 26 child identities. Post-integration Release validation passes fourteen scenarios / 697,234 assertions and 22 static verifier tests. Seventy-six reachable entries, 29 branches and 37 field reads are justified by prior constructor/reset writes; nonempty, unknown-owner and nonself inputs do not silently succeed. Only a no-argument factory is exposed, with 223 bounded-prefix bytes still unknown. Reused cleanup and full NPC construction remain unimplemented, including preservation across the other NPC child constructors.
 
+## Stage 39: packed-neighbor indices on held regions
+
+[The bounded neighbor operation](region-neighbors/README.md) now writes the eight source index DWORDs using exact signed16 deltas, signed32 dimension tests and wrapped index arithmetic. Post-integration tests pass fifteen new scenarios / 459,878 assertions and 92 independent checks; unchanged constructor and placement suites pass twenty / fourteen scenarios respectively, with the constructor's 72 original checks also passing. Unknown packed bytes trigger explicit NEW all-input admission with no writes. The actual lists and every non-index observation remain unchanged. Historical revision manifests stay intact; full path context, array setup and member loading are still separate prerequisites.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

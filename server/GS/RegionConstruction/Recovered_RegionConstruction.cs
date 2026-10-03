@@ -7,7 +7,7 @@ namespace Jianxia2.Server.GS.RegionConstruction;
 public enum Recovered_RegionByteEvidence
 {
     Unknown, ExplicitPreconstructorObservation, ConstructorWrite,
-    TypedNodeSlot, ResetWrite, ExplicitGridLoadDecision, CoordinateAssignmentWrite, ArrayIndexAssignmentWrite
+    TypedNodeSlot, ResetWrite, ExplicitGridLoadDecision, CoordinateAssignmentWrite, ArrayIndexAssignmentWrite, NeighborIndexAssignmentWrite
 }
 public readonly record struct Recovered_RegionByteObservation(byte? Value, Recovered_RegionByteEvidence Evidence);
 public enum Recovered_RegionGridApplyStatus { Applied, NewUnsupportedUnknownRetainedBarrier, NewUnsupportedUnknownRetainedMapTrap }
@@ -19,6 +19,10 @@ public readonly record struct Recovered_RegionGridApplication(Recovered_RegionGr
 /// quantity, never a valid native pointer or permission to access a managed array.</summary>
 public readonly record struct Recovered_RegionSlotArithmetic(int RegionXForEsi, int RegionYForEdx,
     int IndexBitsForDword00, long SignedRegionByteDisplacement);
+
+/// <summary>NEW bounded-loop result, not a native function return or world-ready status.</summary>
+public enum Recovered_RegionNeighborStatus { AppliedEightStores, NewUnsupportedUnknownPackedNeighbor }
+public readonly record struct Recovered_RegionNeighborAssignment(Recovered_RegionNeighborStatus Status, int? UnknownPackedSlot);
 
 /// <summary>Actual owned fresh region state for the complete normal ctor at0x6cdbfc.
 /// This type is not a ready world/region manager. No file presence, entity callback,
@@ -133,6 +137,28 @@ public sealed class Recovered_RegionConstructionState
     /// imply membership, execute preceding calls, or mark a world ready.</summary>
     public void Recovered_StoreArrayIndexAt6daabd(int indexBits)
         => WriteDword(0, unchecked((uint)indexBits), Recovered_RegionByteEvidence.ArrayIndexAssignmentWrite);
+
+    /// <summary>Finite original loop6daacb..6dac01. Explicit raw world fields are not
+    /// validated rectangle/array metadata. NEW preflight refuses any unknown input plane
+    /// byte before writes; the source itself would read its storage without that safeguard.</summary>
+    public Recovered_RegionNeighborAssignment Recovered_AssignNeighborIndicesAt6daacb(
+        int widthAt20, int heightAt24, int leftAt2c, int topAt30)
+    {
+        Span<uint> packed = stackalloc uint[8];
+        for (var slot = 0; slot < 8; slot++)
+            if (!TryReadUInt32(0x148 + slot * 4, out packed[slot]))
+                return new(Recovered_RegionNeighborStatus.NewUnsupportedUnknownPackedNeighbor, slot);
+        for (var slot = 0; slot < 8; slot++)
+        {
+            // Native SUB CX,AX narrows before the later signed16 comparisons/sign-extension.
+            int dx = unchecked((short)((ushort)packed[slot] - (ushort)leftAt2c));
+            int dy = unchecked((short)((ushort)(packed[slot] >> 16) - (ushort)topAt30));
+            int index = dx < 0 || dy < 0 || dx >= widthAt20 || dy >= heightAt24
+                ? -1 : unchecked(dy * widthAt20 + dx);
+            WriteDword(0x128 + slot * 4, unchecked((uint)index), Recovered_RegionByteEvidence.NeighborIndexAssignmentWrite);
+        }
+        return new(Recovered_RegionNeighborStatus.AppliedEightStores, null);
+    }
 
     private static uint PackLow16(int x, int y) => unchecked(((uint)y << 16) | (uint)(ushort)x);
 

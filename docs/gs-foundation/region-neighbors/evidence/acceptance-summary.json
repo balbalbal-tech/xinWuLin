@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "builds": {
+    "configuration": "Release",
+    "count": 3,
+    "warnings": 0,
+    "errors": 0
+  },
+  "newTests": {
+    "status": "PASS",
+    "scenarios": 15,
+    "assertions": 459878,
+    "passed": [
+      "fresh unknown neighbor inputs reject before all writes",
+      "every byte of every packed slot must be known",
+      "8 neighboring IDs map to source order at interior cell",
+      "all540 numeric region coordinates edges and corners",
+      "signed16 thresholds32767 and32768",
+      "16bit subtraction wraps before comparison",
+      "width height signed comparisons include equality",
+      "accepted index multiply add wraps and can equal minus1",
+      "10000 raw worlds and arbitrary packed fields independent oracle",
+      "held state writes exactly32bytes with distinct evidence",
+      "all six list identities sentinels and current members preserved",
+      "repeated conversion uses new raw fields not cached indices",
+      "coordinate reassignment does not auto-convert stale indices",
+      "separate source reset keeps computed adjacency indices",
+      "no inferred descriptor array or readiness result"
+    ],
+    "originalGsExecuted": false
+  },
+  "unchangedConstructionTests": {
+    "status": "PASS",
+    "scenarios": 20,
+    "assertions": 930439,
+    "passed": [
+      "full fresh constructor byte knownness",
+      "six distinct owned list objects and twelve sentinel identities",
+      "constructor fields are independent per region",
+      "fresh static Barrier unknown and MapTrap independently known",
+      "query boundaries preserve source distinction",
+      "explicit storage observations preserve every unwritten byte",
+      "observed storage defensive copy",
+      "observed Barrier uses the published triangular query",
+      "separate reset preserves lists including members",
+      "separate reset exact byte and evidence partition",
+      "dirty observed reset projection exhaustive extent",
+      "reset preserves observed Barrier and unknown tail",
+      "malformed explicit storage rejects before publication",
+      "bounded observation offsets",
+      "explicit short-file decision uses fresh constructed MapTrap prior",
+      "full explicit grid decision and owned query snapshot",
+      "NEW unknown Retain projection admission is not source no-write claim",
+      "explicit reset retains loaded grid and activation",
+      "null decision rejects and no package/file API exists",
+      "no original execution scheduler or destructor dependencies"
+    ],
+    "originalGsExecuted": false
+  },
+  "unchangedPlacementTests": {
+    "status": "PASS",
+    "scenarios": 14,
+    "assertions": 178724,
+    "passed": [
+      "fresh held-state assignment exact words and source return",
+      "all8072 bytes and provenance preservation",
+      "existing list objects sentinels members and links preserved",
+      "packed low16 boundaries and every neighbor direction",
+      "full input shifts differ from packed truncation",
+      "32bit add subtract overflow at neighbor generation",
+      "10000 full-width coordinate pairs independent BigInteger oracle",
+      "reassignment updates coordinates without implicit reset",
+      "explicit reset preserves assigned IDs origins and slot",
+      "isolated index store writes only4 bytes and preserves signed bits",
+      "source caller column row and signed displacement arithmetic",
+      "10000 raw caller inputs with wrap and sign extension",
+      "manual finite source sequence has no world readiness implication",
+      "no generic memory mutator or automatic setup API"
+    ],
+    "originalGsExecuted": false
+  },
+  "constructorIndependentChecks": 72,
+  "newIndependentChecks": {
+    "checks": 92,
+    "originalElfChecks": 39,
+    "unchangedDependenciesAndRegressions": 18,
+    "revisionChecks": 3,
+    "independentVectors": 32
+  },
+  "sourceSha256": "813a1b32598d57493a52917d2692eff6f7141697fce5ef1097e887aaea779ff4",
+  "originalGsExecuted": false,
+  "fullWorldSetupImplemented": false,
+  "targetModified": false,
+  "generatedOutputs": "runtime/gs-foundation/region-neighbors/acceptance"
+}
