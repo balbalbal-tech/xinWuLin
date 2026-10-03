@@ -379,6 +379,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The fixed-count node component](identity-registry-nodes/README.md) owns real40-byte storage, preserves32 unknown link/color bytes, and implements source pair copying, mapped-value writes and normal local release. Independent Debug/Release pass seventeen scenarios / 100,884 and100,877 assertions respectively, plus twenty static tests and a clean full-server build. Parent review removed a post-publication return-object allocation; compiled IL checks now enforce the allocation-free result path. Actual red-black linking remains a following explicit NEW adaptation, not a manufactured registry result. [Integration evidence](identity-registry-nodes-integration.json) records the revised payload and exact test scope.
 
+## Stage 81: complete deployment configuration override to2000
+
+[The explicit full-file deployment profile](npc-capacity-2000-override/README.md) changes only MaxNpcCount60000 to2000, preserving every other field and original CRLF byte. Independent Debug/Release each pass forty assertions with identical results, and the staged Git blob hash is checked against the tested140-byte file. Original PAK/member hashes remain unchanged. The actual parser reports2000 slots, stride200 and199 first-block roots; this profile test deliberately uses the old eight-root audit budget and verifies truthful rejection. Compact capacity and activation are following independent work. [Integration evidence](npc-capacity-2000-override-integration.json) records that precise boundary.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
