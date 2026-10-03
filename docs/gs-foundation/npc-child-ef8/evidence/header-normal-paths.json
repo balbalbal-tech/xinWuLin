@@ -1,0 +1,628 @@
+{
+  "functions": [
+    {
+      "entry": 5848112,
+      "normal": [
+        [
+          5848112,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5848113,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5848116,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5848120,
+          "c9",
+          "leave"
+        ],
+        [
+          5848121,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "entry": 5846100,
+      "normal": [
+        [
+          5846100,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5846101,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5846104,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          5846108,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5846112,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5846116,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5846119,
+          "e8c4070000",
+          "call   593c30 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x62362>"
+        ],
+        [
+          5846124,
+          "c9",
+          "leave"
+        ],
+        [
+          5846125,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": [
+        [
+          5846119,
+          5848112
+        ]
+      ]
+    },
+    {
+      "entry": 5846126,
+      "normal": [
+        [
+          5846126,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5846127,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5846130,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5846134,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5846138,
+          "48c70000000000",
+          "mov    QWORD PTR [rax],0x0"
+        ],
+        [
+          5846145,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5846149,
+          "48c7400800000000",
+          "mov    QWORD PTR [rax+0x8],0x0"
+        ],
+        [
+          5846157,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5846161,
+          "48c7401000000000",
+          "mov    QWORD PTR [rax+0x10],0x0"
+        ],
+        [
+          5846169,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5846173,
+          "48c7401800000000",
+          "mov    QWORD PTR [rax+0x18],0x0"
+        ],
+        [
+          5846181,
+          "c9",
+          "leave"
+        ],
+        [
+          5846182,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "entry": 5842954,
+      "normal": [
+        [
+          5842954,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5842955,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5842958,
+          "4154",
+          "push   r12"
+        ],
+        [
+          5842960,
+          "53",
+          "push   rbx"
+        ],
+        [
+          5842961,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          5842965,
+          "48897de8",
+          "mov    QWORD PTR [rbp-0x18],rdi"
+        ],
+        [
+          5842969,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          5842973,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5842976,
+          "e82f0c0000",
+          "call   593454 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x61b86>"
+        ],
+        [
+          5842981,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          5842985,
+          "48c70000000000",
+          "mov    QWORD PTR [rax],0x0"
+        ],
+        [
+          5842992,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          5842996,
+          "48c7400800000000",
+          "mov    QWORD PTR [rax+0x8],0x0"
+        ],
+        [
+          5843004,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          5843008,
+          "4883c010",
+          "add    rax,0x10"
+        ],
+        [
+          5843012,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5843015,
+          "e8220c0000",
+          "call   59346e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x61ba0>"
+        ],
+        [
+          5843020,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          5843024,
+          "4883c030",
+          "add    rax,0x30"
+        ],
+        [
+          5843028,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5843031,
+          "e8120c0000",
+          "call   59346e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x61ba0>"
+        ],
+        [
+          5843036,
+          "eb1f",
+          "jmp    59287d <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x60faf>"
+        ],
+        [
+          5843069,
+          "4883c410",
+          "add    rsp,0x10"
+        ],
+        [
+          5843073,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          5843074,
+          "415c",
+          "pop    r12"
+        ],
+        [
+          5843076,
+          "c9",
+          "leave"
+        ],
+        [
+          5843077,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": [
+        [
+          5842976,
+          5846100
+        ],
+        [
+          5843015,
+          5846126
+        ],
+        [
+          5843031,
+          5846126
+        ]
+      ]
+    },
+    {
+      "entry": 5848416,
+      "normal": [
+        [
+          5848416,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5848417,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5848420,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5848424,
+          "c9",
+          "leave"
+        ],
+        [
+          5848425,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "entry": 5846888,
+      "normal": [
+        [
+          5846888,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5846889,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5846892,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          5846896,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5846900,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5846904,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5846907,
+          "e8e0050000",
+          "call   593d60 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x62492>"
+        ],
+        [
+          5846912,
+          "c9",
+          "leave"
+        ],
+        [
+          5846913,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": [
+        [
+          5846907,
+          5848416
+        ]
+      ]
+    },
+    {
+      "entry": 5846914,
+      "normal": [
+        [
+          5846914,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5846915,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5846918,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5846922,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5846926,
+          "48c70000000000",
+          "mov    QWORD PTR [rax],0x0"
+        ],
+        [
+          5846933,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5846937,
+          "48c7400800000000",
+          "mov    QWORD PTR [rax+0x8],0x0"
+        ],
+        [
+          5846945,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5846949,
+          "48c7401000000000",
+          "mov    QWORD PTR [rax+0x10],0x0"
+        ],
+        [
+          5846957,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5846961,
+          "48c7401800000000",
+          "mov    QWORD PTR [rax+0x18],0x0"
+        ],
+        [
+          5846969,
+          "c9",
+          "leave"
+        ],
+        [
+          5846970,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "entry": 5844092,
+      "normal": [
+        [
+          5844092,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5844093,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5844096,
+          "4154",
+          "push   r12"
+        ],
+        [
+          5844098,
+          "53",
+          "push   rbx"
+        ],
+        [
+          5844099,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          5844103,
+          "48897de8",
+          "mov    QWORD PTR [rbp-0x18],rdi"
+        ],
+        [
+          5844107,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          5844111,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5844114,
+          "e8d10a0000",
+          "call   593768 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x61e9a>"
+        ],
+        [
+          5844119,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          5844123,
+          "48c70000000000",
+          "mov    QWORD PTR [rax],0x0"
+        ],
+        [
+          5844130,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          5844134,
+          "48c7400800000000",
+          "mov    QWORD PTR [rax+0x8],0x0"
+        ],
+        [
+          5844142,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          5844146,
+          "4883c010",
+          "add    rax,0x10"
+        ],
+        [
+          5844150,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5844153,
+          "e8c40a0000",
+          "call   593782 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x61eb4>"
+        ],
+        [
+          5844158,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          5844162,
+          "4883c030",
+          "add    rax,0x30"
+        ],
+        [
+          5844166,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5844169,
+          "e8b40a0000",
+          "call   593782 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x61eb4>"
+        ],
+        [
+          5844174,
+          "eb1f",
+          "jmp    592cef <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x61421>"
+        ],
+        [
+          5844207,
+          "4883c410",
+          "add    rsp,0x10"
+        ],
+        [
+          5844211,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          5844212,
+          "415c",
+          "pop    r12"
+        ],
+        [
+          5844214,
+          "c9",
+          "leave"
+        ],
+        [
+          5844215,
+          "c3",
+          "ret"
+        ]
+      ],
+      "calls": [
+        [
+          5844114,
+          5846888
+        ],
+        [
+          5844153,
+          5846914
+        ],
+        [
+          5844169,
+          5846914
+        ]
+      ]
+    }
+  ]
+}

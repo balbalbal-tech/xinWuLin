@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "codeSpans": [
+    {
+      "start": 5812000,
+      "endExclusive": 5812247,
+      "label": "normal constructor prefix including explicitly skipped unwind branches",
+      "bytes": "554889e54154534881ecb00000004889bd48ffffff488d8550ffffff4889c7e86a6d0000488b8548ffffff488d90c0000000488d8550ffffff4889c64889d7e8f86d0000eb2289d34989c4488d8550ffffff4889c7e84e6d00004c89e04863d34889c7e8a008ecff488d8550ffffff4889c7e8316d0000488d45a04889c7e8df6d0000488b8548ffffff488d9010010000488d45a04889c64889d7e8706e0000eb1989d34989c4488d45a04889c7e8c96d00004c89e04863d3eb3c488d45a04889c7e8b56d0000488b8548ffffff48c780a800000000000000488b8548ffffff48c780b0000000000000004881c4b00000005b415cc9c3",
+      "sha256": "13f87e1c9d285b7b22169d2b004273e23828259a96600f92121c5ceae0bd9aad"
+    },
+    {
+      "start": 5840046,
+      "endExclusive": 5840072,
+      "label": "first temporary constructor wrapper",
+      "bytes": "554889e54883ec1048897df8488b45f84889c7e8c2020000c9c3",
+      "sha256": "da2b24d5faf0dd724ad5a05c38db7505afc668bb12b9cbbbe9eb722c548d9e22"
+    },
+    {
+      "start": 5840776,
+      "endExclusive": 5840862,
+      "label": "first temporary base constructor",
+      "bytes": "554889e54154534883ec1048897de8488b45e84889c7e867080000488b45e8be000000004889c7e8ec080000eb1f89d34989c4488b45e84889c7e8a7ffffff4c89e04863d34889c7e85398ebff4883c4105b415cc9c3",
+      "sha256": "b5d173df191be6b94bab693644bb26165c8d252ca2d854192dd63cd6a7ccf4c0"
+    },
+    {
+      "start": 5843104,
+      "endExclusive": 5843231,
+      "label": "first map setup up to allocator wrapper call",
+      "bytes": "554889e54154534883ec5048897db8488975b0bf0c000000e83cf3ffff488945a8488b45b0ba0000000048f775a84883c001488945d8488b45d84883c002488945c848c745d008000000488d55c8488d45d04889d64889c7e85fa3f1ff488b10488b45b848895008488b45b8488b5008488b45b84889d64889c7e8930b0000",
+      "sha256": "f5e995f779f8b61dc2dc7bafebe5cfbfee366412ca3a36b246780d855701faaf"
+    },
+    {
+      "start": 5846194,
+      "endExclusive": 5846283,
+      "label": "normal map allocator wrapper",
+      "bytes": "554889e54154534883ec2048897dd8488975d0488d45ef488b55d84889d64889c7e8e2000000488d45ef488b4dd0ba000000004889ce4889c7e84a0700004889c3488d45ef4889c7e8f70000004889d84883c4205b415cc9c3",
+      "sha256": "d296cb44e965064ea9377a3a1053b0b51324116d33e0ed15dad9b55548e9950a"
+    },
+    {
+      "start": 5848122,
+      "endExclusive": 5848197,
+      "label": "map allocation checked count to operator new[]",
+      "bytes": "554889e54883ec2048897df8488975f0488955e8488b45f84889c7e8e8040000483b45f00f92c00fb6c04885c00f95c084c07405e88572ebff488b45f048c1e0034889c7e87d13dc00c9c3",
+      "sha256": "9b1e9115ee36c837c6939113ace6b61a85a6fceb5dd1430daaabc6bef2f31948"
+    },
+    {
+      "start": 5849410,
+      "endExclusive": 5849430,
+      "label": "map max-element constant helper",
+      "bytes": "554889e548897df848b8ffffffffffffff1fc9c3",
+      "sha256": "6d8ec3bad0304c3972e9f0cffab2f2c6aacced8d1f6ccf47f900c1e2f3a4bb1f"
+    },
+    {
+      "start": 5839865,
+      "endExclusive": 5839906,
+      "label": "finite source block-element count helper",
+      "bytes": "554889e548897df848817df8ff0100007710b800020000ba0000000048f775f8eb05b801000000c9c3",
+      "sha256": "d49d04a32e61033f0f15757d4b9a25f74f332e6696323feb48aa1409b93ce5b9"
+    },
+    {
+      "start": 4901980,
+      "endExclusive": 4902023,
+      "label": "unsigned max reference helper",
+      "bytes": "554889e548897df8488975f0488b45f8488b10488b45f0488b004839c27306488b45f0eb04488b45f8c9c3",
+      "sha256": "8f0d52c936b6d6a6c4f41e8fcc34d2f1ece09ae684d7d1ccf8f3b1ba11fae477"
+    },
+    {
+      "start": 20271104,
+      "endExclusive": 20271120,
+      "label": "operator new[] first global-dependent branch; global contents not read",
+      "bytes": "488b0579f9bc004885c00f85a6000000",
+      "sha256": "ac401b88db4b5740cdcbbd80628d9390764dfe3a49c8c2851c96297d96b95eb5"
+    },
+    {
+      "start": 5841538,
+      "endExclusive": 5841624,
+      "label": "second temporary base constructor",
+      "bytes": "554889e54154534883ec1048897de8488b45e84889c7e8df090000488b45e8be000000004889c7e8640a0000eb1f89d34989c4488b45e84889c7e8a7ffffff4c89e04863d34889c7e85995ebff4883c4105b415cc9c3",
+      "sha256": "6dffbdb256d94baa4654bcb8c73e46c94a2e0ab2b118b4aaa78ae9c9f0a1f7e4"
+    },
+    {
+      "start": 5935067,
+      "endExclusive": 5935085,
+      "label": "NPC child argument and direct call",
+      "bytes": "488b45e84805f80e00004889c7e8331ffeff",
+      "sha256": "380992c579612d6113a23546d981adc8b562ce2e659696038993f1df4b9e3d66"
+    }
+  ]
+}

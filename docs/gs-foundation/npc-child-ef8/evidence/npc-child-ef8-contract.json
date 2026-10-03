@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "authority": "GS_STATIC_COMPLETE_HEADER_PREREQUISITES_ONLY",
+  "closedFunctions": [
+    5842954,
+    5844092,
+    5846100,
+    5846126,
+    5846888,
+    5846914,
+    5848112,
+    5848416
+  ],
+  "exactEntrySymbols": [],
+  "headers": [
+    {
+      "entry": 5842954,
+      "extent": 80,
+      "nativeSizeofClaimed": false,
+      "normalCalls": [
+        {
+          "site": 5842976,
+          "entry": 5846100,
+          "thisOffset": 0
+        },
+        {
+          "site": 5846119,
+          "entry": 5848112,
+          "thisOffset": 0
+        },
+        {
+          "site": 5843015,
+          "entry": 5846126,
+          "thisOffset": 16
+        },
+        {
+          "site": 5843031,
+          "entry": 5846126,
+          "thisOffset": 48
+        }
+      ],
+      "orderedWrites": [
+        {
+          "site": 5842985,
+          "offset": 0,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5842996,
+          "offset": 8,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846138,
+          "offset": 16,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846149,
+          "offset": 24,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846161,
+          "offset": 32,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846173,
+          "offset": 40,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846138,
+          "offset": 48,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846149,
+          "offset": 56,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846161,
+          "offset": 64,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846173,
+          "offset": 72,
+          "width": 8,
+          "value": 0
+        }
+      ],
+      "unknownByteOffsetsInPrefix": []
+    },
+    {
+      "entry": 5844092,
+      "extent": 80,
+      "nativeSizeofClaimed": false,
+      "normalCalls": [
+        {
+          "site": 5844114,
+          "entry": 5846888,
+          "thisOffset": 0
+        },
+        {
+          "site": 5846907,
+          "entry": 5848416,
+          "thisOffset": 0
+        },
+        {
+          "site": 5844153,
+          "entry": 5846914,
+          "thisOffset": 16
+        },
+        {
+          "site": 5844169,
+          "entry": 5846914,
+          "thisOffset": 48
+        }
+      ],
+      "orderedWrites": [
+        {
+          "site": 5844123,
+          "offset": 0,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5844134,
+          "offset": 8,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846926,
+          "offset": 16,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846937,
+          "offset": 24,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846949,
+          "offset": 32,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846961,
+          "offset": 40,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846926,
+          "offset": 48,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846937,
+          "offset": 56,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846949,
+          "offset": 64,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846961,
+          "offset": 72,
+          "width": 8,
+          "value": 0
+        }
+      ],
+      "unknownByteOffsetsInPrefix": []
+    }
+  ],
+  "normalFunctionEffects": [
+    {
+      "entry": 5842954,
+      "orderedWrites": [
+        {
+          "site": 5842985,
+          "offset": 0,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5842996,
+          "offset": 8,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846138,
+          "offset": 16,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846149,
+          "offset": 24,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846161,
+          "offset": 32,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846173,
+          "offset": 40,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846138,
+          "offset": 48,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846149,
+          "offset": 56,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846161,
+          "offset": 64,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846173,
+          "offset": 72,
+          "width": 8,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "entry": 5844092,
+      "orderedWrites": [
+        {
+          "site": 5844123,
+          "offset": 0,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5844134,
+          "offset": 8,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846926,
+          "offset": 16,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846937,
+          "offset": 24,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846949,
+          "offset": 32,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846961,
+          "offset": 40,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846926,
+          "offset": 48,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846937,
+          "offset": 56,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846949,
+          "offset": 64,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846961,
+          "offset": 72,
+          "width": 8,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "entry": 5846100,
+      "orderedWrites": []
+    },
+    {
+      "entry": 5846126,
+      "orderedWrites": [
+        {
+          "site": 5846138,
+          "offset": 0,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846149,
+          "offset": 8,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846161,
+          "offset": 16,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846173,
+          "offset": 24,
+          "width": 8,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "entry": 5846888,
+      "orderedWrites": []
+    },
+    {
+      "entry": 5846914,
+      "orderedWrites": [
+        {
+          "site": 5846926,
+          "offset": 0,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846937,
+          "offset": 8,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846949,
+          "offset": 16,
+          "width": 8,
+          "value": 0
+        },
+        {
+          "site": 5846961,
+          "offset": 24,
+          "width": 8,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "entry": 5848112,
+      "orderedWrites": []
+    },
+    {
+      "entry": 5848416,
+      "orderedWrites": []
+    }
+  ],
+  "preservation": {
+    "closedHelperReadsObjectOrGlobalState": false,
+    "closedHelperHasExternalCalls": false,
+    "allHelperWritesWithinOwnPrefix": [
+      0,
+      80
+    ],
+    "unwrittenBytesInsidePrefix": 0,
+    "outsidePrefixUntouchedByTheseHelpers": true,
+    "fullChildPreservesAttributeAndBase": "UNPROVED_UNTIL_ALLOCATION_COPY_AND_TEMP_DESTRUCTION_CLOSE"
+  },
+  "callerPhases": [
+    {
+      "site": 5812031,
+      "entry": 5840046
+    },
+    {
+      "site": 5812063,
+      "entry": 5840220
+    },
+    {
+      "site": 5812114,
+      "entry": 5840072
+    },
+    {
+      "site": 5812126,
+      "entry": 5840258
+    },
+    {
+      "site": 5812155,
+      "entry": 5840432
+    },
+    {
+      "site": 5812194,
+      "entry": 5840284
+    }
+  ],
+  "firstAllocationBoundary": {
+    "chain": [
+      5812000,
+      5840046,
+      5840776,
+      5843104,
+      5846194,
+      5848122,
+      20271104
+    ],
+    "exactSymbol": {
+      "symbol": "_Znam",
+      "address": 20271104,
+      "size": 217,
+      "symbolType": 2
+    },
+    "emptyElementCount": 0,
+    "elementWidth": 12,
+    "elementsPerNode": 42,
+    "nodeSlots": 1,
+    "pointerMapEntries": 8,
+    "requestedBytes": 64,
+    "allocatorGlobalBranchCodeAddress": 20271104,
+    "allocatorGlobalContentsRead": false,
+    "allocatorNormalBehaviorClosed": false,
+    "standardLibraryNameDoesNotProveSemantics": true
+  },
+  "blockedNormalPhases": [
+    "first temporary allocation must complete before any held copy",
+    "copy 591d5c/592148 including its allocations",
+    "normal destructor 591cc8 including actual release",
+    "second variant construction/copy/destruction",
+    "final child a8/b0 stores occur only after both temporary destructors return"
+  ],
+  "managedPolicies": [
+    "owned finite header and two distinct embedded-record representations",
+    "raw offset-based QWORD names; no inferred source container/domain name",
+    "only fresh no-argument factories; no clear/copy/destructor or allocator success API",
+    "native unwind remains outside scope"
+  ],
+  "boundaries": {
+    "completeChild58af20": false,
+    "completeTemporary591cae": false,
+    "completeTemporary591d82": false,
+    "copyOrDestructorImplemented": false,
+    "nativeAllocatorImplemented": false,
+    "npcComplete": false,
+    "poolReady": false,
+    "nativeOrLuaExecuted": false,
+    "worlddbOrCredentialsRead": false
+  }
+}

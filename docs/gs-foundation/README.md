@@ -215,6 +215,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The bounded neighbor operation](region-neighbors/README.md) now writes the eight source index DWORDs using exact signed16 deltas, signed32 dimension tests and wrapped index arithmetic. Post-integration tests pass fifteen new scenarios / 459,878 assertions and 92 independent checks; unchanged constructor and placement suites pass twenty / fourteen scenarios respectively, with the constructor's 72 original checks also passing. Unknown packed bytes trigger explicit NEW all-input admission with no writes. The actual lists and every non-index observation remain unchanged. Historical revision manifests stay intact; full path context, array setup and member loading are still separate prerequisites.
 
+## Stage 40: exact +0xef8 header prerequisites
+
+[The two header constructors](npc-child-ef8/README.md) close eight source functions and ten ordered QWORD writes per 80-byte prefix, preserving distinct embedded records. Post-integration Release validation passes ten scenarios / 517,596 assertions and eighteen static verifier tests. The first logically empty outer temporary still requests a real 64-byte pointer map before node allocation, copy and mandatory temporary destruction; those are not skipped or called complete. This checkpoint establishes only the finite local helper footprints, not whole-child preservation or NPC readiness.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

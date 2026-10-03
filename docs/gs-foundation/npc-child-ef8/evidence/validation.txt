@@ -1,0 +1,65 @@
+Final verification: self-authored header prerequisites only; target read-only
+Debug
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.91
+PASS Eight complete source bodies and explicit outer blockers
+PASS Two actual constructor entries
+PASS Exact ten QWORD writes in source order
+PASS Base no-op then both embedded-record calls
+PASS Fully written bounded prefix and raw fields
+PASS Independent embedded records
+PASS Owned snapshots never leak aliases
+PASS Finite helper footprint preserves every outside observation
+PASS No copy, destructor, allocation or readiness facade
+PASS Separate repeated fresh instances
+PASS 10/10; 517596 assertions
+Release
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.10
+PASS Eight complete source bodies and explicit outer blockers
+PASS Two actual constructor entries
+PASS Exact ten QWORD writes in source order
+PASS Base no-op then both embedded-record calls
+PASS Fully written bounded prefix and raw fields
+PASS Independent embedded records
+PASS Owned snapshots never leak aliases
+PASS Finite helper footprint preserves every outside observation
+PASS No copy, destructor, allocation or readiness facade
+PASS Separate repeated fresh instances
+PASS 10/10; 517596 assertions
+PASS 8 normal functions; two 80-byte header prerequisites, 10 ordered stores each; real new[] boundary retained
+test_01_frozen_evidence_and_determinism (__main__.Tests.test_01_frozen_evidence_and_determinism) ... ok
+test_02_elf_identity_guard (__main__.Tests.test_02_elf_identity_guard) ... ok
+test_03_path_artifact_pin (__main__.Tests.test_03_path_artifact_pin) ... ok
+test_04_boundary_artifact_pin (__main__.Tests.test_04_boundary_artifact_pin) ... ok
+test_05_machine_bytes_tamper (__main__.Tests.test_05_machine_bytes_tamper) ... ok
+test_06_false_operand_rejected (__main__.Tests.test_06_false_operand_rejected) ... ok
+test_07_missing_function (__main__.Tests.test_07_missing_function) ... ok
+test_08_false_call_inventory (__main__.Tests.test_08_false_call_inventory) ... ok
+test_09_call_path_instruction_removed (__main__.Tests.test_09_call_path_instruction_removed) ... ok
+test_10_first_allocation_code_tamper (__main__.Tests.test_10_first_allocation_code_tamper) ... ok
+test_11_both_variants_have_exact_ten_writes (__main__.Tests.test_11_both_variants_have_exact_ten_writes) ... ok
+test_12_noop_base_leaves_are_actual_bodies (__main__.Tests.test_12_noop_base_leaves_are_actual_bodies) ... ok
+test_13_no_global_or_object_read_permitted (__main__.Tests.test_13_no_global_or_object_read_permitted) ... ok
+test_14_no_silent_nonzero_initialization (__main__.Tests.test_14_no_silent_nonzero_initialization) ... ok
+test_15_preallocation_is_not_empty_temporary_completion (__main__.Tests.test_15_preallocation_is_not_empty_temporary_completion) ... ok
+test_16_phase_order_includes_normal_temporary_destruction (__main__.Tests.test_16_phase_order_includes_normal_temporary_destruction) ... ok
+test_17_helper_preservation_not_whole_child_preservation (__main__.Tests.test_17_helper_preservation_not_whole_child_preservation) ... ok
+test_18_no_readiness_or_guessed_original_name (__main__.Tests.test_18_no_readiness_or_guessed_original_name) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.410s
+
+OK
+
+Compile items: Recovered_Ef8HeaderPrerequisite.cs only
+No dependency source copy or target write; standalone .NET 8 module
+No server bin/obj or top-level Main introduced

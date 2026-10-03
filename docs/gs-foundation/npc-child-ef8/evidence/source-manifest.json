@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "slice": "Two complete header prerequisites of NPC+ef8, with explicit allocating-constructor boundary",
+  "source": {
+    "logicalPath": "analysis-inputs/SO2GameSvrD.decoder-verified.elf",
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "size": 26589960,
+    "mode": "static bytes, decoded instructions, symbols and local write-set analysis only"
+  },
+  "targetReadOnlyHead": "90506b100a1ed7202202988ac5f99bf11a1892fd",
+  "proofDependency": {
+    "repositoryPath": "tools/gs_network/verify_elf.py",
+    "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+  },
+  "normalClosure": {
+    "roots": [
+      5842954,
+      5844092
+    ],
+    "completeFunctions": 8,
+    "expandedCallsPerRoot": 4,
+    "orderedQwordStoresPerRoot": 10,
+    "prefixExtent": 80,
+    "nativeSizeofClaimed": false,
+    "unwrittenBytesWithinRepresentedPrefix": 0,
+    "objectOrGlobalReads": false,
+    "externalCalls": false
+  },
+  "preservation": "Proved for each local helper footprint only. Whole child 58af20 and preservation of prior NPC base/attribute remain unproved pending allocation, copy, normal temporary destruction.",
+  "allocationBoundary": {
+    "exactSymbol": "_Znam",
+    "address": 20271104,
+    "symbolSize": 217,
+    "firstEmptyTemporaryRequestedMapBytes": 64,
+    "globalContentsRead": false,
+    "bodyClosed": false,
+    "copyOrDestructorSuccessFabricated": false
+  },
+  "verification": {
+    "debug": {
+      "scenariosPassed": 10,
+      "assertions": 517596
+    },
+    "release": {
+      "scenariosPassed": 10,
+      "assertions": 517596
+    },
+    "pythonStaticTestsPassed": 18,
+    "compilerWarnings": 0,
+    "compilerErrors": 0,
+    "moduleCompileItems": [
+      "Recovered_Ef8HeaderPrerequisite.cs"
+    ]
+  },
+  "naming": "Eight original function/type symbols absent at exact entries; only Recovered_ names with source addresses and raw QWORD offsets used.",
+  "boundaries": [
+    "Only two fresh header-prefix constructors, not completed temporaries or held child",
+    "Two distinct managed record objects represent original embedded records; CLR allocation is NEW",
+    "No generic clear, copy, destructor, allocator, readiness token, whole NPC, or pool materialization",
+    "Allocated map entries do not inherit header zeros; their initialization remains unproved",
+    "Attribute reset is not moved before unclosed child constructor work",
+    "Original GS/native/Lua never executed; no worlddb, player data or credentials"
+  ],
+  "integrationFiles": [
+    "docs/gs-foundation/npc-child-ef8/README.md",
+    "docs/gs-foundation/npc-child-ef8/evidence/blocked-constructor-boundaries.json",
+    "docs/gs-foundation/npc-child-ef8/evidence/header-normal-paths.json",
+    "docs/gs-foundation/npc-child-ef8/evidence/npc-child-ef8-contract.json",
+    "docs/gs-foundation/npc-child-ef8/evidence/source-manifest.json",
+    "docs/gs-foundation/npc-child-ef8/evidence/validation.txt",
+    "server/GS/NpcChildEf8/GsFoundation.NpcChildEf8.csproj",
+    "server/GS/NpcChildEf8/Recovered_Ef8HeaderPrerequisite.cs",
+    "tests/GsFoundation.NpcChildEf8/GsFoundation.NpcChildEf8.Tests.csproj",
+    "tests/GsFoundation.NpcChildEf8/Program.cs",
+    "tests/GsFoundation.NpcChildEf8/test_elf_verifier.py",
+    "tools/gs_npc_child_ef8/verify_elf.py"
+  ]
+}
