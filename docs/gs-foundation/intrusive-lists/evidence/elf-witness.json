@@ -1,0 +1,125 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elfBytes": 26589960,
+  "ranges": [
+    {
+      "label": "KNode normal ctor",
+      "address": "0x4b9cc6",
+      "length": 52,
+      "sha256": "399b2b376dd4e268f33d75634aff96fb13b57f9de285b578a73753a88c159594",
+      "hex": "554889e548897df8488b45f8488b150f0c9d01488d5210488910488b45f848c7400800000000488b45f848c7401000000000c9c3"
+    },
+    {
+      "label": "dual sentinel normal ctor",
+      "address": "0x4b9cfa",
+      "length": 70,
+      "sha256": "8fd8feb45ea09457a3911fe66daa1cead827b000437e75a9deb0aef3bc4f353e",
+      "hex": "554889e54883ec1048897df8488b45f84889c7e8b4ffffff488b45f84883c0184889c7e8a4ffffff488b45f8488d5018488b45f848895008488b55f8488b45f848895028c9c3"
+    },
+    {
+      "label": "next suppresses terminal sentinel",
+      "address": "0x4f230c",
+      "length": 55,
+      "sha256": "92669cb43cfa4e098a90922c0d44abe6ad78df07dc189e86e0359002b89dacaa",
+      "hex": "554889e548897df8488b45f8488b40084885c0741b488b45f8488b4008488b40084885c0740a488b45f8488b4008eb05b800000000c9c3"
+    },
+    {
+      "label": "unlink",
+      "address": "0x4f2344",
+      "length": 100,
+      "sha256": "f15b98d23bcd1fd52557140fca89a419c46a42f4d51e72e3bc427807f2b74771",
+      "hex": "554889e548897df8488b45f8488b40104885c07414488b45f8488b4010488b55f8488b520848895008488b45f8488b40084885c07414488b45f8488b4008488b55f8488b521048895010488b45f848c7401000000000488b45f848c7400800000000c9c3"
+    },
+    {
+      "label": "first",
+      "address": "0x4f23a8",
+      "length": 26,
+      "sha256": "87b7a142968746b6e172d0738c2b26b39952f66c6384c5c63d89a4e5520a523d",
+      "hex": "554889e54883ec1048897df8488b45f84889c7e84cffffffc9c3"
+    },
+    {
+      "label": "insert before",
+      "address": "0x4d4770",
+      "length": 107,
+      "sha256": "0c7159c799240ba18706d0e0bf7f14baad2101b0514254276acf5bd7229eb049",
+      "hex": "554889e548897df8488975f048837df0007452488b45f8488b40104885c07448488b45f0488b40084885c0488b45f8488b5010488b45f048895010488b45f0488b55f848895008488b45f8488b4010488b55f048895008488b45f8488b55f048895010eb0490eb0190c9c3"
+    },
+    {
+      "label": "both links predicate",
+      "address": "0x4d47dc",
+      "length": 51,
+      "sha256": "5fa3576cd5f93a4ce3b1286394ae7fcb2aab014fb03c46ca23c1235bf5b6727a",
+      "hex": "554889e548897df8488b45f8488b40104885c07414488b45f8488b40084885c07407b801000000eb05b8000000000fb6c0c9c3"
+    },
+    {
+      "label": "append wrapper",
+      "address": "0x4d4810",
+      "length": 41,
+      "sha256": "a35a8ad0d3397018a6b08c6fd2f06a4c07fb01e67ad3468360e6d583f0d30ef0",
+      "hex": "554889e54883ec1048897df8488975f0488b45f8488d5018488b45f04889c64889d7e839ffffffc9c3"
+    },
+    {
+      "label": "previous suppresses initial sentinel",
+      "address": "0xf5e1b6",
+      "length": 55,
+      "sha256": "68fe6e14512dea11b206da2679c9c0878b0f31f116215fbf4ea1ad06e97647cf",
+      "hex": "554889e548897df8488b45f8488b40104885c0741b488b45f8488b4010488b40104885c0740a488b45f8488b4010eb05b800000000c9c3"
+    },
+    {
+      "label": "insert after",
+      "address": "0xf5e1ee",
+      "length": 96,
+      "sha256": "47f4f615294cb2df328417d96f45c7529d788b8f22ee9006ab9bb79474957035",
+      "hex": "554889e548897df8488975f048837df0007447488b45f8488b40084885c0743d488b45f0488b55f848895010488b45f8488b5008488b45f048895008488b45f8488b4008488b55f048895010488b45f8488b55f048895008eb0490eb0190c9c3"
+    },
+    {
+      "label": "last wrapper",
+      "address": "0xf5e24e",
+      "length": 30,
+      "sha256": "b8e3c2a315dc00b887c325499d2ea5a1f9e44834580c2fa695e9a2c321091eec",
+      "hex": "554889e54883ec1048897df8488b45f84883c0184889c7e84cffffffc9c3"
+    },
+    {
+      "label": "attribute list child0 and1",
+      "address": "0x60647d",
+      "length": 36,
+      "sha256": "0faf27035a2251ef4b4441ed3860c5e6826a2361b3cd948b78518f5e24dd1e81",
+      "hex": "488b45e84805980a00004889c7e86b38ebff488b45e84805c80a00004889c7e85938ebff"
+    },
+    {
+      "label": "attribute list child2",
+      "address": "0x6064b3",
+      "length": 18,
+      "sha256": "209efe2b60dd22970303a25dc9a797d47efb822b36dc337e4408cb0c7b2e57be",
+      "hex": "488b45e84805580b00004889c7e83538ebff"
+    },
+    {
+      "label": "region six list children",
+      "address": "0x6cdc08",
+      "length": 102,
+      "sha256": "6a648c4c3ed2413e72a7a8a3053cad6f5e38f562e5e7010a55bd841e23a573da",
+      "hex": "488b45f84883c0084889c7e8e2c0deff488b45f84883c0384889c7e8d2c0deff488b45f84883c0684889c7e8c2c0deff488b45f84805980000004889c7e8b0c0deff488b45f84805c80000004889c7e89ec0deff488b45f84805f80000004889c7e88cc0deff"
+    },
+    {
+      "label": "region tail insert paths",
+      "address": "0x6cf064",
+      "length": 62,
+      "sha256": "e8c0fb4cda494ffdeb3a596489787dab3e00fdd52b2c6d4bed3cbb80f23d4134",
+      "hex": "488b45f8488d90f0000000488b45e84883c0384889d64889c7e88e57e0ffeb1e488b45f8488d90f0000000488b45e84883c0084889d64889c7e86e57e0ff"
+    },
+    {
+      "label": "region unlink and separate membership side effect",
+      "address": "0x6cf123",
+      "length": 36,
+      "sha256": "fb8d538f36d3e4389ad87d0f84dbcbc00b53fcfec37e80d2a9b732fc616c8e8e",
+      "hex": "488b45f84805f00000004889c7e80f32e2ff488b45f84805f00000004889c7e865940000"
+    },
+    {
+      "label": "attribute unlink and separate virtual destructor",
+      "address": "0x606f85",
+      "length": 42,
+      "sha256": "fddacce5ddebf480caa383dfe4f54247f285cc7104da1c75682e70d16d9792f3",
+      "hex": "488b45e84889c7e8b3b3eeff48837de8007417488b45e8488b004883c008488b00488b55e84889d7ffd0"
+    }
+  ]
+}

@@ -191,6 +191,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The bounded child module](npc-construction-prerequisites/README.md) implements the complete three-function constructor/reset closure with exact byte/DWORD writes. Post-integration Release validation passes twelve scenarios / 1,524,964 assertions and eighteen static verifier tests. Construction establishes only 31 bytes; two 79-byte tails remain unknown or retain explicit observations. The reuse reset preserves +0xb8/+0xbc, unlike construction. Its 189-byte observation prefix is explicitly not native sizeof. A nine-child dependency inventory records the remaining NPC/attribute prerequisites without skipping their side effects or claiming pool-ready entities.
 
+## Stage 34: concrete intrusive node/list operations
+
+[The owned-node module](intrusive-lists/README.md) implements eleven original finite entries: KNode/dual-sentinel construction, forward/backward queries, before/after insertion, append and unlink. Post-integration Release validation passes 25 scenarios / 1,492,014 assertions and 661 independent checks. Source no-op ordering and pointer-write order are retained; duplicate, cross-list and sentinel mutations have explicit NEW atomic rejection. Nodes can be detached and reused without implicit deletion. Attribute construction may reuse the fresh list, while virtual destruction and region membership side effects remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

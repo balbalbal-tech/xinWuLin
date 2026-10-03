@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "build": {
+    "configuration": "Release",
+    "warnings": 0,
+    "errors": 0
+  },
+  "managedTests": {
+    "status": "PASS",
+    "scenarios": 25,
+    "assertions": 1492014,
+    "passed": [
+      "fresh KNode",
+      "fresh dual sentinels",
+      "fresh lists have independent object identities",
+      "append FIFO",
+      "head insert-after prepends",
+      "insert-before middle",
+      "insert-after middle",
+      "null candidates source no-op",
+      "outer sentinel anchors source no-op",
+      "detached anchors source no-op",
+      "native no-op precedes NEW candidate validation",
+      "unlink single and repeated detached",
+      "unlink interior first last",
+      "explicit unlink permits cross-list reuse",
+      "NEW duplicate insertion rejection is atomic",
+      "NEW self insertion rejection is atomic",
+      "NEW foreign-list insertion rejection preserves both lists",
+      "NEW sentinel insertion and removal rejected",
+      "NEW explicit node budget and pre-write failure",
+      "NEW zero and invalid budget",
+      "membership snapshot owns array only",
+      "no public link setters or inheritance mutation",
+      "bounded model sequence and independent trace",
+      "large list iterative traversal",
+      "no native call or scheduler dependency"
+    ],
+    "originalGsExecuted": false
+  },
+  "originalVerification": {
+    "checks": 661,
+    "originalElfChecks": 61,
+    "independentSequenceSteps": 200,
+    "originalGsExecuted": false
+  },
+  "independentModelChecks": 600,
+  "sourceSha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5",
+  "implementedEntries": 11,
+  "normalInternalCallEdges": 5,
+  "targetModified": false,
+  "originalGsExecuted": false,
+  "worldOrRegionLifecycleImplemented": false,
+  "generatedOutputs": "runtime/gs-foundation/intrusive-lists/acceptance"
+}
