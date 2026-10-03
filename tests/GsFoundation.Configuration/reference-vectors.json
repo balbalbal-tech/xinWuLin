@@ -1,0 +1,4566 @@
+{
+  "schema": 1,
+  "oracle": "NEW Python static transcription, not original GS execution",
+  "referenceCommit": "bf6cf753d59ce984304571603775bbe483988991",
+  "referenceSha256": "b07c8b768615f6d22ed45d273975fd0d91ab8e716cf0472998f13a5d1909a9c1",
+  "sourceFixtureSha256": "d8744a9b3443bb4a73aec2f50323d56ee51021fb4ea5e6f45ce60577f5b9089b",
+  "sources": [
+    {
+      "path": "server_package.ini",
+      "repository": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "git_blob_sha1": "20fc8de0b302164bf2761324cf6e0f92e3d65319",
+      "bytes": 105,
+      "sha256": "7b698beadf13a51bd1e78b2e165e9cc7efb72532a703d974960d74a08ab79b01",
+      "scope": "complete non-secret gameplay/package config; no runtime reachability inferred"
+    },
+    {
+      "path": "maps/江南区/罗浮山.ini",
+      "repository": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "git_blob_sha1": "45dab48dbd0965f0bd6fe6d108c39bcf5bc51773",
+      "bytes": 207,
+      "sha256": "cf925f70112f57d4af564df3e36322963ba944e9c74cb581f375466b40457ac4",
+      "scope": "complete non-secret gameplay/package config; no runtime reachability inferred"
+    },
+    {
+      "path": "settings/task/collection/npc.txt",
+      "repository": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "git_blob_sha1": "43f6f4de97981dce9b804d39f38ac0b5a75aa8f1",
+      "bytes": 177,
+      "sha256": "d22d82d7390c153c76023ef0d7835b517ba165e87725d271ccd39278c92bbc72",
+      "scope": "complete non-secret gameplay/package config; no runtime reachability inferred"
+    },
+    {
+      "path": "settings/task/killer/killer_mode.txt",
+      "repository": "balbalbal-tech/gs",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "git_blob_sha1": "e75ce797eb2c4661eb28d4399b249fa1185c6a7f",
+      "bytes": 605,
+      "sha256": "f47208fa870248f9c3e59daaf0a3c134bcd8de03eb692108939d21e72d6bfe78",
+      "scope": "complete non-secret gameplay/package config; no runtime reachability inferred"
+    }
+  ],
+  "cases": [
+    {
+      "id": "synthetic_ini_contract",
+      "kind": "ini",
+      "rawHex": "4b65793d370d0a426c616e6b3d0a4261643d68656c6c6f0a4e756d3d202d31327461696c0a4865783d307831300a4c696d69743d323134373438333634370a4d696e3d2d323134373438333634380a4f766572666c6f773d323134373438333634380a5472756e636174653d20202020202020202020202020202020202020202020202020202020202020390a41413d310a43523d320a4b6579203d2076616c7565203d207461696c203b636f6d6d656e740a51756f74653d2274657874220a4e616d653dc9bdd0dc0a2073706163653d69676e6f7265640a095461623d69676e6f7265640a23636f6d6d656e743d310a816b65793d310a243d320a2e3d330a5f3d340a2d3d350a5b415d0a783d310a783d320a5b415d0a783d340a5b425d0a783d330a5b415d3b7461696c0a783d390a",
+      "operations": [
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "4b6579",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": 7
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4b6579",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4b6579",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "37"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4b6579",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "37"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4b6579",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "37"
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "6b6579",
+          "capacity": 32,
+          "default": 42,
+          "status": 0,
+          "value": 42
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "6b6579",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "6b6579",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": "444546"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "6b6579",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": "44454641554c54"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "6b6579",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": ""
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "426c616e6b",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": 0
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "426c616e6b",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "426c616e6b",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "426c616e6b",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "426c616e6b",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "426164",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": 0
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "426164",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "426164",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "68656c"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "426164",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "68656c6c6f"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "426164",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "68656c6c6f"
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "4e756d",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": -12
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4e756d",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4e756d",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "202d31"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4e756d",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "202d31327461696c"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4e756d",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "202d31327461696c"
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "486578",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": 0
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "486578",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "486578",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "307831"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "486578",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "30783130"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "486578",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "30783130"
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "4c696d6974",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": 2147483647
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4c696d6974",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4c696d6974",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "323134"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4c696d6974",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "32313437343833363437"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4c696d6974",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "32313437343833363437"
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "4d696e",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": -2147483648
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4d696e",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4d696e",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "2d3231"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4d696e",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "2d32313437343833363438"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4d696e",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "2d32313437343833363438"
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "4f766572666c6f77",
+          "capacity": 32,
+          "default": 42,
+          "error": true
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4f766572666c6f77",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4f766572666c6f77",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "323134"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4f766572666c6f77",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "32313437343833363438"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4f766572666c6f77",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "32313437343833363438"
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "5472756e63617465",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": 0
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "5472756e63617465",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "5472756e63617465",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "202020"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "5472756e63617465",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "2020202020202020202020202020202020202020202020202020202020202039"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "5472756e63617465",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "2020202020202020202020202020202020202020202020202020202020202039"
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "4141",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": 2
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4141",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4141",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "32"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4141",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "32"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4141",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "32"
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "4352",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": 2
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4352",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4352",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "32"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4352",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "32"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4352",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "32"
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "416273656e74",
+          "capacity": 32,
+          "default": 42,
+          "status": 0,
+          "value": 42
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "416273656e74",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "416273656e74",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": "444546"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "416273656e74",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": "44454641554c54"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "416273656e74",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": ""
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "4e616d65",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": 0
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4e616d65",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4e616d65",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "c9bdd0"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4e616d65",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "c9bdd0dc"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4e616d65",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "c9bdd0dc"
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "4b657920",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": 0
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4b657920",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4b657920",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "207661"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4b657920",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "2076616c7565203d207461696c203b636f6d6d656e74"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4b657920",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "2076616c7565203d207461696c203b636f6d6d656e74"
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "51756f7465",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": 0
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "51756f7465",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "51756f7465",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "227465"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "51756f7465",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "227465787422"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "51756f7465",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "227465787422"
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "207370616365",
+          "capacity": 32,
+          "default": 42,
+          "status": 0,
+          "value": 42
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "207370616365",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "207370616365",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": "444546"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "207370616365",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": "44454641554c54"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "207370616365",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": ""
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "816b6579",
+          "capacity": 32,
+          "default": 42,
+          "status": 0,
+          "value": 42
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "816b6579",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "816b6579",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": "444546"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "816b6579",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": "44454641554c54"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "816b6579",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": ""
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "24",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": 2
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "24",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "24",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "32"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "24",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "32"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "24",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "32"
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d61696e",
+          "keyHex": "4b6579",
+          "capacity": 32,
+          "default": 42,
+          "status": 0,
+          "value": 42
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d61696e",
+          "keyHex": "4b6579",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d61696e",
+          "keyHex": "4b6579",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": "444546"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d61696e",
+          "keyHex": "4b6579",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": "44454641554c54"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d61696e",
+          "keyHex": "4b6579",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 0,
+          "value": ""
+        },
+        {
+          "op": "integer",
+          "sectionHex": "41",
+          "keyHex": "78",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": 4
+        },
+        {
+          "op": "string",
+          "sectionHex": "41",
+          "keyHex": "78",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "41",
+          "keyHex": "78",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "34"
+        },
+        {
+          "op": "string",
+          "sectionHex": "41",
+          "keyHex": "78",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "34"
+        },
+        {
+          "op": "string",
+          "sectionHex": "41",
+          "keyHex": "78",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "34"
+        },
+        {
+          "op": "integer",
+          "sectionHex": "42",
+          "keyHex": "78",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": 3
+        },
+        {
+          "op": "string",
+          "sectionHex": "42",
+          "keyHex": "78",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "42",
+          "keyHex": "78",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "33"
+        },
+        {
+          "op": "string",
+          "sectionHex": "42",
+          "keyHex": "78",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "33"
+        },
+        {
+          "op": "string",
+          "sectionHex": "42",
+          "keyHex": "78",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "33"
+        },
+        {
+          "op": "integer",
+          "sectionHex": "5b415d3b7461696c",
+          "keyHex": "78",
+          "capacity": 32,
+          "default": 42,
+          "status": 1,
+          "value": 9
+        },
+        {
+          "op": "string",
+          "sectionHex": "5b415d3b7461696c",
+          "keyHex": "78",
+          "capacity": 1,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "5b415d3b7461696c",
+          "keyHex": "78",
+          "capacity": 4,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "39"
+        },
+        {
+          "op": "string",
+          "sectionHex": "5b415d3b7461696c",
+          "keyHex": "78",
+          "capacity": 4096,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "39"
+        },
+        {
+          "op": "string",
+          "sectionHex": "5b415d3b7461696c",
+          "keyHex": "78",
+          "capacity": 4097,
+          "default": "44454641554c54",
+          "status": 1,
+          "value": "39"
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "416273656e74",
+          "capacity": 32,
+          "default": null,
+          "status": 0,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "4d41494e",
+          "keyHex": "4b6579",
+          "capacity": 0,
+          "default": null,
+          "error": true
+        },
+        {
+          "op": "string",
+          "sectionHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "keyHex": "4b6579",
+          "capacity": 32,
+          "default": null,
+          "error": true
+        }
+      ]
+    },
+    {
+      "id": "ini_edge_",
+      "kind": "ini",
+      "rawHex": "",
+      "operations": [
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "4b6579",
+          "capacity": 32,
+          "default": 99,
+          "status": 0,
+          "value": 99
+        }
+      ]
+    },
+    {
+      "id": "ini_edge_4b65793d37",
+      "kind": "ini",
+      "rawHex": "4b65793d37",
+      "operations": [
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "4b6579",
+          "capacity": 32,
+          "default": 99,
+          "status": 1,
+          "value": 7
+        }
+      ]
+    },
+    {
+      "id": "ini_edge_426164576974686f7574457175616c73",
+      "kind": "ini",
+      "rawHex": "426164576974686f7574457175616c73",
+      "operations": [],
+      "constructorError": true
+    },
+    {
+      "id": "ini_edge_6b3d780079",
+      "kind": "ini",
+      "rawHex": "6b3d780079",
+      "operations": [],
+      "constructorError": true
+    },
+    {
+      "id": "ini_edge_5b585d0a6b3d310d6b65793d320a6c6173743d33",
+      "kind": "ini",
+      "rawHex": "5b585d0a6b3d310d6b65793d320a6c6173743d33",
+      "operations": [
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "4b6579",
+          "capacity": 32,
+          "default": 99,
+          "status": 0,
+          "value": 99
+        }
+      ]
+    },
+    {
+      "id": "ini_section_clip",
+      "kind": "ini",
+      "rawHex": "5b787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878785d0a6b3d39",
+      "operations": [
+        {
+          "op": "integer",
+          "sectionHex": "5b7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "keyHex": "6b",
+          "capacity": 32,
+          "default": 0,
+          "status": 1,
+          "value": 9
+        }
+      ]
+    },
+    {
+      "id": "server_package.ini",
+      "kind": "ini",
+      "rawHex": "5b5061636b6167655d0d0a506174683d5c646174610d0a0d0a303d7365727665726c6973742e70616b0d0a313d7570646174655f732e70616b0d0a323d73657474696e67735f732e70616b0d0a333d6d6170735f732e70616b0d0a343d7363726970745f732e70616b",
+      "operations": [
+        {
+          "op": "string",
+          "sectionHex": "5061636b616765",
+          "keyHex": "30",
+          "capacity": 128,
+          "default": null,
+          "status": 1,
+          "value": "7365727665726c6973742e70616b"
+        },
+        {
+          "op": "string",
+          "sectionHex": "5061636b616765",
+          "keyHex": "31",
+          "capacity": 128,
+          "default": null,
+          "status": 1,
+          "value": "7570646174655f732e70616b"
+        },
+        {
+          "op": "string",
+          "sectionHex": "5061636b616765",
+          "keyHex": "32",
+          "capacity": 128,
+          "default": null,
+          "status": 1,
+          "value": "73657474696e67735f732e70616b"
+        },
+        {
+          "op": "string",
+          "sectionHex": "5061636b616765",
+          "keyHex": "33",
+          "capacity": 128,
+          "default": null,
+          "status": 1,
+          "value": "6d6170735f732e70616b"
+        },
+        {
+          "op": "string",
+          "sectionHex": "5061636b616765",
+          "keyHex": "34",
+          "capacity": 128,
+          "default": null,
+          "status": 1,
+          "value": "7363726970745f732e70616b"
+        },
+        {
+          "op": "string",
+          "sectionHex": "5061636b616765",
+          "keyHex": "35",
+          "capacity": 128,
+          "default": null,
+          "status": 0,
+          "value": ""
+        },
+        {
+          "op": "string",
+          "sectionHex": "5061636b616765",
+          "keyHex": "50617468",
+          "capacity": 128,
+          "default": null,
+          "status": 1,
+          "value": "5c64617461"
+        }
+      ]
+    },
+    {
+      "id": "maps/江南区/罗浮山.ini",
+      "kind": "ini",
+      "rawHex": "5b4d61696e5d0d0a3b4d61704c54526567696f6e496e646578bcc7c2bcb5c4ceaad0a1b5d8cdbcb5c4d7f3c9cfbdc7c7f8d3f2d7f8b1ea0d0a4d61704c54526567696f6e496e6465783d38352c38370d0a3b4e7063536f727473bcc7c2bcb5c4ceaab8c3b5d8cdbccbe6bbfad6d8c9fa4e5043b5c4d6d6c0e0b5c4cafdc4bf0d0a4e7063536f7274733d310d0a0d0a5b4e7063536f7274305d0d0a0d0a4e616d653dc9bdd0dc0d0a0d0a4c6576656c3d31322c31320d0a0d0a4e756d6265723d3332310d0a0d0a0d0a0d0a0d0a0d0a",
+      "operations": [
+        {
+          "op": "integer",
+          "sectionHex": "4d61696e",
+          "keyHex": "4e7063536f727473",
+          "capacity": 32,
+          "default": 99,
+          "status": 1,
+          "value": 1
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4d41494e",
+          "keyHex": "4e7063536f727473",
+          "capacity": 32,
+          "default": 99,
+          "status": 0,
+          "value": 99
+        },
+        {
+          "op": "integer",
+          "sectionHex": "4e7063536f727430",
+          "keyHex": "4e756d626572",
+          "capacity": 32,
+          "default": 0,
+          "status": 1,
+          "value": 321
+        },
+        {
+          "op": "string",
+          "sectionHex": "4e7063536f727430",
+          "keyHex": "4e616d65",
+          "capacity": 32,
+          "default": null,
+          "status": 1,
+          "value": "c9bdd0dc"
+        }
+      ]
+    },
+    {
+      "id": "tab_edge__9",
+      "kind": "tab",
+      "rawHex": "",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        }
+      ],
+      "rowCount": 0,
+      "columnCount": 0,
+      "matrixDigest": "574bb63ddbbce342a991463e268333ca003ca9d3b47962f2f2bd1abd91a21ccd",
+      "matrixCells": 12
+    },
+    {
+      "id": "tab_edge_61_10",
+      "kind": "tab",
+      "rawHex": "61",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        }
+      ],
+      "rowCount": 1,
+      "columnCount": 1,
+      "matrixDigest": "e42cf180712bebb5d816b37a2191f895093097b9d9f6e4aeb393174b0b539555",
+      "matrixCells": 27
+    },
+    {
+      "id": "tab_edge_6109_11",
+      "kind": "tab",
+      "rawHex": "6109",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        }
+      ],
+      "rowCount": 1,
+      "columnCount": 1,
+      "matrixDigest": "e42cf180712bebb5d816b37a2191f895093097b9d9f6e4aeb393174b0b539555",
+      "matrixCells": 27
+    },
+    {
+      "id": "tab_edge_61090a_12",
+      "kind": "tab",
+      "rawHex": "61090a",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        }
+      ],
+      "rowCount": 1,
+      "columnCount": 2,
+      "matrixDigest": "b71e0f74d8f9c28159acd77218bcd0054dfb911ed2fccb257a4db335de58d5b1",
+      "matrixCells": 36
+    },
+    {
+      "id": "tab_edge_0a_13",
+      "kind": "tab",
+      "rawHex": "0a",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        }
+      ],
+      "rowCount": 1,
+      "columnCount": 1,
+      "matrixDigest": "81a474f7e3beb7b0fd05bc39d9ea43c3308e362308435f2f06ecbdb6bd58a102",
+      "matrixCells": 27
+    },
+    {
+      "id": "tab_edge_0d0a_14",
+      "kind": "tab",
+      "rawHex": "0d0a",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        }
+      ],
+      "rowCount": 1,
+      "columnCount": 1,
+      "matrixDigest": "81a474f7e3beb7b0fd05bc39d9ea43c3308e362308435f2f06ecbdb6bd58a102",
+      "matrixCells": 27
+    },
+    {
+      "id": "tab_edge_610a0d62_15",
+      "kind": "tab",
+      "rawHex": "610a0d62",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        }
+      ],
+      "rowCount": 3,
+      "columnCount": 1,
+      "matrixDigest": "9490bf120a933e6905e8b3c48b999e0ed3f7df93bec7b6e5146ee98bee5fa448",
+      "matrixCells": 45
+    },
+    {
+      "id": "tab_edge_4109420d0a0d0a78_16",
+      "kind": "tab",
+      "rawHex": "4109420d0a0d0a7809790d0a",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        }
+      ],
+      "rowCount": 3,
+      "columnCount": 2,
+      "matrixDigest": "b62ebe0581d8d96020a1441490234c46117c84f003d56c4dd1dc13cb21efeb1d",
+      "matrixCells": 60
+    },
+    {
+      "id": "tab_edge_410a780979097a0a_17",
+      "kind": "tab",
+      "rawHex": "410a780979097a0a",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        }
+      ],
+      "rowCount": 2,
+      "columnCount": 3,
+      "matrixDigest": "5ac0c8e3934b1a128f144ed8beb4d256c5f28d275836db5a7d2d4099d3db6f71",
+      "matrixCells": 60
+    },
+    {
+      "id": "tab_edge_49440956616c7565_18",
+      "kind": "tab",
+      "rawHex": "49440956616c75650a6e616d6509310a6e616d650932",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "4944",
+          "value": 1
+        },
+        {
+          "op": "column",
+          "nameHex": "4944",
+          "value": 1
+        },
+        {
+          "op": "row",
+          "nameHex": "6e616d65",
+          "value": 2
+        },
+        {
+          "op": "column",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "56616c7565",
+          "value": 2
+        },
+        {
+          "op": "row",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        }
+      ],
+      "rowCount": 3,
+      "columnCount": 2,
+      "matrixDigest": "7f0de3d405dcf77a6ebca240caf1f7fe562fd846d60c8133b3b54a4874c4c612",
+      "matrixCells": 60
+    },
+    {
+      "id": "tab_edge_2078200922610962_19",
+      "kind": "tab",
+      "rawHex": "2078200922610962220a3b636f6d6d656e74",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        }
+      ],
+      "rowCount": 2,
+      "columnCount": 3,
+      "matrixDigest": "cc9b08597ca214bdc0f58b88e3b356fa1b05b5f7c642ca5c62f995d0cdb823d0",
+      "matrixCells": 60
+    },
+    {
+      "id": "tab_edge_7878787878787878_20",
+      "kind": "tab",
+      "rawHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878780a",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": 1
+        },
+        {
+          "op": "column",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": 1
+        },
+        {
+          "op": "row",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        }
+      ],
+      "rowCount": 1,
+      "columnCount": 1,
+      "matrixDigest": "8fb179f16ebf4943b33581442e4daa67004b3e040bdd367e06a94cca02d8c9f0",
+      "matrixCells": 27
+    },
+    {
+      "id": "tab_edge_410ac9bdff_21",
+      "kind": "tab",
+      "rawHex": "410ac9bdff",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4944",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6e616d65",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4e414d45",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "56616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "76616c7565",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "7878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878",
+          "value": -1
+        }
+      ],
+      "rowCount": 2,
+      "columnCount": 1,
+      "matrixDigest": "08d63007515ad2a07f555aa4fe6f60c98f759c7242a2b1de96fb20dbb35e9cb6",
+      "matrixCells": 36
+    },
+    {
+      "id": "tab_edge_780079_22",
+      "kind": "tab",
+      "rawHex": "780079",
+      "operations": [],
+      "constructorError": true
+    },
+    {
+      "id": "settings/task/collection/npc.txt",
+      "kind": "tab",
+      "rawHex": "4e70634944094e70634d6170094e70634e616d65094d617049440d0a4e706309b5d8cdbcc3fbd7d6094e5043c3fbd7d609b5d8cdbc49440d0a3130303009b3c9b6bc09d0d0bdc5c9ccc8cb093330300d0a3130303109e3eabea909d0d0bdc5c9ccc8cb093230300d0a3130303209c8aad6dd09d0d0bdc5c9ccc8cb093130300d0a3130303309d1efd6dd09d0d0bdc5c9ccc8cb093135300d0a3130303409cfe5d1f409d0d0bdc5c9ccc8cb093335300d0a",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "4e70634944",
+          "value": 1
+        },
+        {
+          "op": "column",
+          "nameHex": "4e70634944",
+          "value": 1
+        },
+        {
+          "op": "row",
+          "nameHex": "31303032",
+          "value": 5
+        },
+        {
+          "op": "column",
+          "nameHex": "31303032",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4d61704944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4d61704944",
+          "value": 4
+        },
+        {
+          "op": "row",
+          "nameHex": "4c6576656c",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4c6576656c",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4b696c6c65724944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4b696c6c65724944",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "3730",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "3730",
+          "value": -1
+        }
+      ],
+      "rowCount": 7,
+      "columnCount": 4,
+      "matrixDigest": "194453dbc5d02dbdfdf76dd3ab21070b673a0894c688b9f4e37c7e348fb87e96",
+      "matrixCells": 162
+    },
+    {
+      "id": "settings/task/killer/killer_mode.txt",
+      "kind": "tab",
+      "rawHex": "4c6576656c094b696c6c65724944094b696c6c65724d6f64650d0a0d0a3130093130303009c9b1cad631300d0a3130093130303109c9b1cad631310d0a3130093130303209c9b1cad631320d0a3130093130303309c9b1cad631330d0a3230093130303609c9b1cad632300d0a3230093130303709c9b1cad632310d0a3230093130303809c9b1cad632320d0a3230093130303909c9b1cad632330d0a3330093130313209c9b1cad633300d0a3330093130313309c9b1cad633310d0a3330093130313409c9b1cad633320d0a3330093130313509c9b1cad633330d0a3430093130313809c9b1cad634300d0a3430093130313909c9b1cad634310d0a3430093130323009c9b1cad634320d0a3430093130323109c9b1cad634330d0a3530093130323409c9b1cad635300d0a3530093130323509c9b1cad635310d0a3530093130323609c9b1cad635320d0a3530093130323709c9b1cad635330d0a3630093130333009c9b1cad636300d0a3630093130333109c9b1cad636310d0a3630093130333209c9b1cad636320d0a3630093130333309c9b1cad636330d0a3730093130333609c9b1cad637300d0a3730093130333709c9b1cad637310d0a3730093130333809c9b1cad637320d0a3730093130333909c9b1cad637330d0a3830093130343209c9b1cad638300d0a3830093130343309c9b1cad638310d0a3830093130343409c9b1cad638320d0a3830093130343509c9b1cad638330d0a3930093130343809c9b1cad639300d0a3930093130343909c9b1cad639310d0a3930093130353009c9b1cad639320d0a3930093130353109c9b1cad639330d0a",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "4e70634944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4e70634944",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "31303032",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "31303032",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4d61704944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4d61704944",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "4c6576656c",
+          "value": 1
+        },
+        {
+          "op": "column",
+          "nameHex": "4c6576656c",
+          "value": 1
+        },
+        {
+          "op": "row",
+          "nameHex": "4b696c6c65724944",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "4b696c6c65724944",
+          "value": 2
+        },
+        {
+          "op": "row",
+          "nameHex": "3730",
+          "value": 27
+        },
+        {
+          "op": "column",
+          "nameHex": "3730",
+          "value": -1
+        }
+      ],
+      "rowCount": 38,
+      "columnCount": 3,
+      "matrixDigest": "fa73f0c2968f5a6ed1512da45d78d0fbbb5f8bb488dc54f0f1ffae51ed5c5fe2",
+      "matrixCells": 600
+    },
+    {
+      "id": "deterministic_byte_table_0",
+      "kind": "tab",
+      "rawHex": "61626181628142420a81ff6281ff0942206261ff0d094261",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 3,
+      "columnCount": 2,
+      "matrixDigest": "cbedfb1c42690555f8d712b0f1854d2a354206f5358436aa90700a1c6f22e902",
+      "matrixCells": 60
+    },
+    {
+      "id": "deterministic_byte_table_1",
+      "kind": "tab",
+      "rawHex": "620a61810a20200d090aff8141610941610a0d204142810d20410d62ffff410d620920090909090a20096220",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 11,
+      "columnCount": 6,
+      "matrixDigest": "14a2bf1287f8fae7c55212ae75be44b47a9593e6773c4b6338f3e92ba55663c5",
+      "matrixCells": 312
+    },
+    {
+      "id": "deterministic_byte_table_2",
+      "kind": "tab",
+      "rawHex": "0a0a41204142810a62",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 4,
+      "columnCount": 1,
+      "matrixDigest": "a652b16762f0806427541690666c70b9934de714c29953a0757f39b0ffab3e6e",
+      "matrixCells": 54
+    },
+    {
+      "id": "deterministic_byte_table_3",
+      "kind": "tab",
+      "rawHex": "090a6161610a0a412081ff20428142420d0d6220",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 6,
+      "columnCount": 2,
+      "matrixDigest": "7cedd38503015ed75041cb27d3f0bdc25b0effc9ff1f09b2f711cc7d0f576f2e",
+      "matrixCells": 96
+    },
+    {
+      "id": "deterministic_byte_table_4",
+      "kind": "tab",
+      "rawHex": "414142ff816242ffff81ff0d09420aff202020200d61ff",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 4,
+      "columnCount": 2,
+      "matrixDigest": "f86b279141548e046ea044f0e248589057ab69b1f2d9d70e82b089ad1a61f7b1",
+      "matrixCells": 72
+    },
+    {
+      "id": "deterministic_byte_table_5",
+      "kind": "tab",
+      "rawHex": "ff81ff0d410aff0d612081206120090a4120810d41ff620d090a",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": 2
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 7,
+      "columnCount": 2,
+      "matrixDigest": "552ebfa471b050b0c7e8d87b0122765d6f303bad5c3430264b8e4ec1b86e3e7d",
+      "matrixCells": 108
+    },
+    {
+      "id": "deterministic_byte_table_6",
+      "kind": "tab",
+      "rawHex": "410a620a61",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": 3
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": 1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": 1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 3,
+      "columnCount": 1,
+      "matrixDigest": "b35110db8cc44e10de66cff161cf5a41aa5c8e170c3062db49cf2b11d5e5f4d0",
+      "matrixCells": 45
+    },
+    {
+      "id": "deterministic_byte_table_7",
+      "kind": "tab",
+      "rawHex": "",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 0,
+      "columnCount": 0,
+      "matrixDigest": "574bb63ddbbce342a991463e268333ca003ca9d3b47962f2f2bd1abd91a21ccd",
+      "matrixCells": 12
+    },
+    {
+      "id": "deterministic_byte_table_8",
+      "kind": "tab",
+      "rawHex": "816181814161420d0a4181810dff814241ff410a620dff42410a6161616261ff20200a0d0d09616281424242096142ff2041200d0d614162418162",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 11,
+      "columnCount": 3,
+      "matrixDigest": "afb518bf224daf7576af0a0d8ce0bd3fb867f36d49bbc18fd421230a8a2c75cc",
+      "matrixCells": 195
+    },
+    {
+      "id": "deterministic_byte_table_9",
+      "kind": "tab",
+      "rawHex": "41810a620942628109426241410a610d42ff610a6241620aff094261624242810a0a4142612042614209090d",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": 3
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 8,
+      "columnCount": 3,
+      "matrixDigest": "c32a52a7715aa948c3324497a59e6dacde40ca94e3559090072070c8b0e458cf",
+      "matrixCells": 150
+    },
+    {
+      "id": "deterministic_byte_table_10",
+      "kind": "tab",
+      "rawHex": "ff426220090a62410d62814109090a0a814120418161096120410d0d818120424142200d09814242620d0942",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 9,
+      "columnCount": 3,
+      "matrixDigest": "c9995ef592a0b5954eb9c70781e760cc3d0159e7064b10755ef0d94cd05f0ad7",
+      "matrixCells": 165
+    },
+    {
+      "id": "deterministic_byte_table_11",
+      "kind": "tab",
+      "rawHex": "4209200941090d09620dff0d0d200a20420961420a8109ff418109812042ff42",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": 3
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 7,
+      "columnCount": 4,
+      "matrixDigest": "7e2eb6bdce68173cce4b4cc99293a404b82bd33399ab8acf381b23538a05a0bb",
+      "matrixCells": 162
+    },
+    {
+      "id": "deterministic_byte_table_12",
+      "kind": "tab",
+      "rawHex": "61200d61ff09610d620a8109810a620d6109410d420d0a0a0d61414109410dff0a6161ff4209",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": 6
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 12,
+      "columnCount": 2,
+      "matrixDigest": "51afb7cccf4df2365f6b90954aee10ed847ce8bba6b60895b48cb051592fdfc6",
+      "matrixCells": 168
+    },
+    {
+      "id": "deterministic_byte_table_13",
+      "kind": "tab",
+      "rawHex": "20090981814209810a200d",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 2,
+      "columnCount": 4,
+      "matrixDigest": "5d985dea59926c7f0e5ea68338756d33fc21d51fe664d9b2997fffc605b39ed0",
+      "matrixCells": 72
+    },
+    {
+      "id": "deterministic_byte_table_14",
+      "kind": "tab",
+      "rawHex": "2061096262ff41810a09ff426281ff20096109414109ff620dff610961ff8181410942ff0aff090d424161ff420a",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 5,
+      "columnCount": 5,
+      "matrixDigest": "fa46daf0da29d32b0f9857b19fce9b573ba800389ed59931dcdd874d87ca37b8",
+      "matrixCells": 147
+    },
+    {
+      "id": "deterministic_byte_table_15",
+      "kind": "tab",
+      "rawHex": "0d0d62420d20810d810aff62814109ff81410d",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 6,
+      "columnCount": 2,
+      "matrixDigest": "3621bbbd350a6d1e374b23bd81a25c3bd969325ba900a0f309adf3e4f3522005",
+      "matrixCells": 96
+    },
+    {
+      "id": "deterministic_byte_table_16",
+      "kind": "tab",
+      "rawHex": "620a0a62200a8109410d620dff09810d612061200d20090dff62410d206141",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 10,
+      "columnCount": 2,
+      "matrixDigest": "8bd617be39e27186b7e933e86969c296f13a26a9f0acc717be2cdddc5b7bc09c",
+      "matrixCells": 144
+    },
+    {
+      "id": "deterministic_byte_table_17",
+      "kind": "tab",
+      "rawHex": "ff0d410d61",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": 3
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": 2
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 3,
+      "columnCount": 1,
+      "matrixDigest": "6beecbb4db984cf9edec6f2f2d3c3c4dd74ac5f41dbc08e3ade650a44da81d4d",
+      "matrixCells": 45
+    },
+    {
+      "id": "deterministic_byte_table_18",
+      "kind": "tab",
+      "rawHex": "ff81616141420a420d2041410a41420a81ff0a09428142ff612081420d8162090d62200a610d202081206261ff4261620d090d0d41614181ff626181614241",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": 9
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 13,
+      "columnCount": 2,
+      "matrixDigest": "639cf20e8691d61c8ebacd54284e158fe1ede51141669a31c5135bee136e21ee",
+      "matrixCells": 180
+    },
+    {
+      "id": "deterministic_byte_table_19",
+      "kind": "tab",
+      "rawHex": "4262",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 1,
+      "columnCount": 1,
+      "matrixDigest": "378411665eb3283f62ce7a544bce99510326443d465f3b0b43ecc1f2d90587f6",
+      "matrixCells": 27
+    },
+    {
+      "id": "deterministic_byte_table_20",
+      "kind": "tab",
+      "rawHex": "0a410dff090a622081ff",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": 2
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 4,
+      "columnCount": 2,
+      "matrixDigest": "b41885fe1349b3c60cbfdba8978dc187c90ea5d884aab622caebe711f3fdae16",
+      "matrixCells": 72
+    },
+    {
+      "id": "deterministic_byte_table_21",
+      "kind": "tab",
+      "rawHex": "810dff200a426220ffff428161ff614181410d410dff8109810a61ff628141090a4262",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": 4
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 7,
+      "columnCount": 2,
+      "matrixDigest": "3001d5e6af68f6d0570a1eb190499c7d4230918e23fb0a3b81ad83ecfbce28ea",
+      "matrixCells": 108
+    },
+    {
+      "id": "deterministic_byte_table_22",
+      "kind": "tab",
+      "rawHex": "0d0a626220ff0a62ff0d61ff42424209610dff62",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 5,
+      "columnCount": 2,
+      "matrixDigest": "137f1e0e29d402e9a6e37fd8f55ca700d6499df5d6850f37c8eeb8b8dafff261",
+      "matrixCells": 84
+    },
+    {
+      "id": "deterministic_byte_table_23",
+      "kind": "tab",
+      "rawHex": "0d62410d42206141ff620aff62ff09ff0a0a410aff0a0a420920610d420d0a81200d0d094120",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": 6
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 13,
+      "columnCount": 2,
+      "matrixDigest": "00e80982747be6e3dd4c3958aeb0d32b9fa5f7a59f815a374f8a7b5bcd68bc8b",
+      "matrixCells": 180
+    },
+    {
+      "id": "deterministic_byte_table_24",
+      "kind": "tab",
+      "rawHex": "09620a200a200aff81620a0a204241090a0962ffff81090d810a4109",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": 9
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 9,
+      "columnCount": 3,
+      "matrixDigest": "f7b2f3b7f9a85e9d6bdc08bfcf964085a12a522936955b1006ef7b7dfafcbbf2",
+      "matrixCells": 165
+    },
+    {
+      "id": "deterministic_byte_table_25",
+      "kind": "tab",
+      "rawHex": "6261090d090d414261ff4209ffff42810d0a42",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 4,
+      "columnCount": 2,
+      "matrixDigest": "df250578c89ec145ac4f2fab7b5eb8cea881b0bc76b53bc2e10918708539b4a8",
+      "matrixCells": 72
+    },
+    {
+      "id": "deterministic_byte_table_26",
+      "kind": "tab",
+      "rawHex": "41420a0a610a0a0d818109426261ff0909620a0d6241090a420d610d0a0d0a62410a420d410a420a410aff0941620a8181200a6120810affff62",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": 3
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": 14
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 20,
+      "columnCount": 4,
+      "matrixDigest": "ffe293f22ce4651719dbb0e7bf8a838c26c9a6d3abf4b0a83f28549db761ce65",
+      "matrixCells": 396
+    },
+    {
+      "id": "deterministic_byte_table_27",
+      "kind": "tab",
+      "rawHex": "0a09410d4161424261ff42ff4262426241208120420a41810a0a0a0a81ff20616161616141410a09200d41412009ff420a416241ff8161",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 11,
+      "columnCount": 2,
+      "matrixDigest": "c1e136fb2d68ccc148e23603d4a744b837ba2d7701a41b62896fa71151f51c85",
+      "matrixCells": 156
+    },
+    {
+      "id": "deterministic_byte_table_28",
+      "kind": "tab",
+      "rawHex": "0d610aff626262628109620d610d094209ff200a0909ffff2009810aff614261626162614242200dff4220624220096281200a81816241",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": 2
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 9,
+      "columnCount": 4,
+      "matrixDigest": "35e54464297cbeb0df3d8b39e20af7e230b46410e564e30e91d049c822d4fd70",
+      "matrixCells": 198
+    },
+    {
+      "id": "deterministic_byte_table_29",
+      "kind": "tab",
+      "rawHex": "6281ff0d81416220420d41610a0962416220420a0a20412081ff422081096241",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 6,
+      "columnCount": 2,
+      "matrixDigest": "670eed423a4698df6ab726d6f40d606f941f74d75742bd9f8ed6d0c2c853baaf",
+      "matrixCells": 96
+    },
+    {
+      "id": "deterministic_byte_table_30",
+      "kind": "tab",
+      "rawHex": "61810d426209208120090d0d4109416209412081ff81420a810dffff62620a61ff620a4241206181200d620942200a420d0a0d0d0d0962420dff098142",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": 4
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 15,
+      "columnCount": 3,
+      "matrixDigest": "0fa30e65a23ec99c00d80fd7b6dd4a86a575d66e9ead319be3481c5afbfc891c",
+      "matrixCells": 255
+    },
+    {
+      "id": "deterministic_byte_table_31",
+      "kind": "tab",
+      "rawHex": "41420a62412061624162ff2062202020410a204120610a4142200d2009614262818141ff4262",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 5,
+      "columnCount": 2,
+      "matrixDigest": "ba0fbb60d1a3dd056d1a71c468d9c6ae1ffa85a5398823ed50a2ebe2b1ca5630",
+      "matrixCells": 84
+    },
+    {
+      "id": "deterministic_byte_table_32",
+      "kind": "tab",
+      "rawHex": "61410dff0a41208141094161622041ff42ff090d616142200d200a",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 5,
+      "columnCount": 3,
+      "matrixDigest": "95c5bb9a765fb550edb1605db99bdea980f74b0ce48da7c84067de83eadbec47",
+      "matrixCells": 105
+    },
+    {
+      "id": "deterministic_byte_table_33",
+      "kind": "tab",
+      "rawHex": "420a200a624242810a0a41ff0a4181812061ff0d090a200d61410d4262ff20ff09410d0a81",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 11,
+      "columnCount": 2,
+      "matrixDigest": "72cda25055d97e75e5436a0c651ad15a2683967e54e8f712132a1a4e195a392b",
+      "matrixCells": 156
+    },
+    {
+      "id": "deterministic_byte_table_34",
+      "kind": "tab",
+      "rawHex": "422041ff426161616209620a41",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": 2
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 2,
+      "columnCount": 2,
+      "matrixDigest": "2b7d62755433fab45c15b6d9f943e31a4346c3f8243869c5f4abb16df610f83f",
+      "matrixCells": 48
+    },
+    {
+      "id": "deterministic_byte_table_35",
+      "kind": "tab",
+      "rawHex": "0aff420a412042200961420a41ff0dffff0a810d41422081610981090dff0d090dff09414261410aff4261420981200a62424209810961094281410a0d20",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 14,
+      "columnCount": 4,
+      "matrixDigest": "1f881769307336d6083fd0cb98f1890333a92b156e32717e061910d848ffc88e",
+      "matrixCells": 288
+    },
+    {
+      "id": "deterministic_byte_table_36",
+      "kind": "tab",
+      "rawHex": "0d610dff420d62ff42ff0a20416181628161626142ff420d620d20ff0a418109414262ff610d",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": 2
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 8,
+      "columnCount": 2,
+      "matrixDigest": "bcfba2967b0c2ace920a16a4819f70c852c91c3319be9e3a0f5da6119da7662d",
+      "matrixCells": 120
+    },
+    {
+      "id": "deterministic_byte_table_37",
+      "kind": "tab",
+      "rawHex": "81206120610a0d620a0a410d09208141624162090a6281202009",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": 5
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 7,
+      "columnCount": 3,
+      "matrixDigest": "86f4cfe4fa22e5f98f33b7c0abcbbf9d06a7df4e8fda2e28b649ca2a9639510b",
+      "matrixCells": 135
+    },
+    {
+      "id": "deterministic_byte_table_38",
+      "kind": "tab",
+      "rawHex": "6142096281620a0d200941098120616262612061090d0d61090d200a0a096262",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": 5
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 8,
+      "columnCount": 4,
+      "matrixDigest": "5eb129861b2d83d1ce46bcb97f3d0680fc9673d5cadfa9cb1e9654ae9e3cf67a",
+      "matrixCells": 180
+    },
+    {
+      "id": "deterministic_byte_table_39",
+      "kind": "tab",
+      "rawHex": "61810a20420d816161420d0d612041426142090981810961090d0d0a0a620dff42610d8141ff0d4262ff0d41096161ffff8161200a09ff810a098142",
+      "operations": [
+        {
+          "op": "row",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "61",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "41",
+          "value": 12
+        },
+        {
+          "op": "column",
+          "nameHex": "41",
+          "value": -1
+        },
+        {
+          "op": "row",
+          "nameHex": "6162",
+          "value": -1
+        },
+        {
+          "op": "column",
+          "nameHex": "6162",
+          "value": -1
+        }
+      ],
+      "rowCount": 14,
+      "columnCount": 5,
+      "matrixDigest": "cdbdc4856ae8fd9cd271358f97639ea2190423122f8a6028be2006e292293f5d",
+      "matrixCells": 336
+    }
+  ],
+  "hashes": [
+    {
+      "rawHex": "",
+      "value": 305419896
+    },
+    {
+      "rawHex": "4141",
+      "value": 2452887298
+    },
+    {
+      "rawHex": "4352",
+      "value": 2452887298
+    },
+    {
+      "rawHex": "4b6579",
+      "value": 3989796508
+    },
+    {
+      "rawHex": "6b6579",
+      "value": 3989630140
+    },
+    {
+      "rawHex": "ff",
+      "value": 2452903604
+    },
+    {
+      "rawHex": "612f62",
+      "value": 3989656367
+    },
+    {
+      "rawHex": "615c62",
+      "value": 3989650569
+    },
+    {
+      "rawHex": "17113d8eceecd2",
+      "value": 3482007224
+    },
+    {
+      "rawHex": "63a83bf739cd16211cb0308ad2b5cad9ca22a75845cb2af1c5601ffb0b942a3e720944",
+      "value": 3495204332
+    },
+    {
+      "rawHex": "6f",
+      "value": 3989548761
+    },
+    {
+      "rawHex": "bdaa7faa744f38bbcedac3a8cbdfc67117c5045480e01038695c8d9a79b8e73e97fd962ae009",
+      "value": 3329052021
+    },
+    {
+      "rawHex": "e3e4655c099da86211d64bc037f82201823d16e17bd0d721a545c28d495422ea5981883752d26aacefe71a409c22b8f155a6e1a504eeba86",
+      "value": 340843700
+    },
+    {
+      "rawHex": "c169503c0baabf323c29a2267de64834af79c21201e83089bacaadbcd3887e59d1f4f17bd71003",
+      "value": 272003631
+    },
+    {
+      "rawHex": "46bfc142e7f8a924975b29935aaa9680b894c17c1982faaf1d4293b9455ca57978162a1284ea5fa77eda160c6d299af0ed2f2d65609ace2efd",
+      "value": 4186593130
+    },
+    {
+      "rawHex": "d3275a59e8f7fbc028b7c4e48a362b",
+      "value": 2793241117
+    },
+    {
+      "rawHex": "dbd05a09",
+      "value": 3992955517
+    },
+    {
+      "rawHex": "d9a64d4a46f349bafe595c3b56ecc036d1b79e8c3c7586c1",
+      "value": 915311088
+    },
+    {
+      "rawHex": "cda77f76ccc5",
+      "value": 2857055018
+    },
+    {
+      "rawHex": "d911fced07c5c4c3180e05c8e188d6aa39e05c9bdf02d81575700cd45292c91c8b",
+      "value": 3622298108
+    },
+    {
+      "rawHex": "8c9740f00d2174426f03d84ab83d8c59efcb3d3c6fa6b6699661dfe8caaef52d634c266950c24059993e0b96adadc0",
+      "value": 978917810
+    },
+    {
+      "rawHex": "c40f1cd129876563d3a042b2f71b472b7f5b53c9f41991f1806a",
+      "value": 3834959643
+    },
+    {
+      "rawHex": "223a3b932a162ff5a86ff0f995a0adbd3feffabf0e17f38f5bb6f714d5c2f9b7a849285749c8f583854b49746347ae",
+      "value": 1525589971
+    },
+    {
+      "rawHex": "7782af185d67f5fa10f42b997ac17876eb5b920fc35e1ebf0568d7cfee2a2120db430130842de91673d0a5c06124b808e495b58baef2e826",
+      "value": 3607946585
+    },
+    {
+      "rawHex": "380379cec0814bc723f815ed1deb7e6b5573e49b69078f753510cad660ccf3ca198713138b5d8b5ee126db7e1a91e780ac8c1eb6f3973c5ba9",
+      "value": 2561813537
+    },
+    {
+      "rawHex": "2f4417345cb3abbecbc31ba7fa84d386269db88e6283fc39377b1893ad0ad6",
+      "value": 605472473
+    },
+    {
+      "rawHex": "16e31dd0422dbb4269b1c5",
+      "value": 1986052992
+    },
+    {
+      "rawHex": "86ae5cbaa6cff9098dec1c974b08a02b615e56eeb172c32389492c09813b7d8bf5625d",
+      "value": 3730838701
+    },
+    {
+      "rawHex": "3a8a3887053d0d8ad2adb7fba96e8a7d9fdbef6b907276e39fe9744e459c3679692d4ba0a24d10d44634423cbdb95b0cf60232d8e52dd8242ee8",
+      "value": 2087590898
+    },
+    {
+      "rawHex": "616df0bdd92eba8044910e21b972242ef859bac3eaa735213f815e2d464ff553c53996317b2d34b972060d5250e91c42",
+      "value": 165928309
+    },
+    {
+      "rawHex": "f0b49cb850d19c0c3c8b37e0f663750f0f4e9c8b1b195fa07e3356fe919449266a12aaa4e65c4819",
+      "value": 1193657458
+    },
+    {
+      "rawHex": "6d6d0bf9bac2da81c39850ae77aed2a83d9e",
+      "value": 157278779
+    },
+    {
+      "rawHex": "f3ee4ac4fbaed280ff2fe619bc5d48dba8",
+      "value": 1293458827
+    },
+    {
+      "rawHex": "a3cdc763f08fd5abaf8d595397a693fa76c0df29169c31",
+      "value": 3949368577
+    },
+    {
+      "rawHex": "4c394479db03761f5937696633818eab09dd3b57",
+      "value": 3142513547
+    },
+    {
+      "rawHex": "4f28ba5f824061",
+      "value": 4192509750
+    },
+    {
+      "rawHex": "808aef0f64fa1d9c2a196650e3233ebf5024c21b9bb7732f73deec44a95a95cf19b581d8",
+      "value": 4212138958
+    },
+    {
+      "rawHex": "3ac248b8062718",
+      "value": 2993236574
+    },
+    {
+      "rawHex": "ce410372d639a9ac2c01",
+      "value": 3167974648
+    },
+    {
+      "rawHex": "8b3da264a15046215222ca1767cdc3896a93d3e5351289fd9c9e6005b37f14",
+      "value": 1737166926
+    },
+    {
+      "rawHex": "8b69934b63b95880bfd2635de8ac7c729ae040e8c87e77e5626f0568184ee3531370",
+      "value": 182081912
+    },
+    {
+      "rawHex": "f5d06efea7db9434b9bdff",
+      "value": 2366156192
+    },
+    {
+      "rawHex": "98f1aa49117c",
+      "value": 1319929941
+    },
+    {
+      "rawHex": "b895191917d10e5b416d",
+      "value": 165976336
+    },
+    {
+      "rawHex": "6a6e51d4d0baa5cc3db5a9a21ff88a09ffa17c53",
+      "value": 1253806700
+    },
+    {
+      "rawHex": "2fc70998e7a0a039",
+      "value": 333343546
+    },
+    {
+      "rawHex": "79978422e676f0f37734425cdc7e5def068558da385c477f35e127aafe0b63d9e4a9a43e5ae13dd35abaa97370f0e07044730b274fbd72a2f78f29657db213",
+      "value": 134953280
+    },
+    {
+      "rawHex": "c242632c8c65eaeb268a1894b75e36e31adff3815ed47f7870800d318542f9120f82b56d",
+      "value": 3731964206
+    },
+    {
+      "rawHex": "09716707b5bab46b46462c26c711fc",
+      "value": 515162608
+    },
+    {
+      "rawHex": "49",
+      "value": 3989548383
+    },
+    {
+      "rawHex": "47f2842ffee497c2f2b156733984685fc9c87266e14d16f41fd39cd6b8e48051a2ffb544837569090291a06a60e055b420abd2ab857f",
+      "value": 857814598
+    },
+    {
+      "rawHex": "2e655a1004ed11f336ac100d11ef7f027cbc5c2a9c46",
+      "value": 798957328
+    },
+    {
+      "rawHex": "65426834",
+      "value": 2454501964
+    },
+    {
+      "rawHex": "83534762580fba2eaa311b8a413d29370f1372d403b092932101e4bc3eabd3a5401565e3a9f75106257ae61f3c",
+      "value": 4291067990
+    },
+    {
+      "rawHex": "0dc5b73f925ee6600d3dcc14",
+      "value": 435192496
+    },
+    {
+      "rawHex": "44e84193aaf77308d560ee0a01194292f48c9640ebf8a46ef21b1dea0e27538cdc266fcae2f6796de276b8c44108db2d",
+      "value": 3039032177
+    },
+    {
+      "rawHex": "4aad9c3c45103624642d853c6c50aaf40965a30756b54eb693225f487d1a9eaf598dba4e0e250733bf",
+      "value": 102221679
+    },
+    {
+      "rawHex": "2cadc83111603ccef3be884d2a3e06c16becb1624d830df5ea385bc731a80636f50a0b0ea1334f620335295c05853cfe3723781e6445a88608d715",
+      "value": 1924817666
+    },
+    {
+      "rawHex": "565fb7bc7920",
+      "value": 4189284669
+    },
+    {
+      "rawHex": "8216fcb718920535",
+      "value": 1568429181
+    },
+    {
+      "rawHex": "17088f2f1c1b56b953626be153da663031cd8c0b8d7a8dd860a5c0ca40089ee77f1a9e4a75cadaa34da3bd8e1309ea36202c3296156c5c0c3eb01f196b",
+      "value": 2650765054
+    },
+    {
+      "rawHex": "48b8d9dabbaa092a4e8b7fa81c7c7cf01191e37ac9845c5ee0e3cace1acd4efcce9542cf616797496bb7a1ec82ed719d2a85d12730161e",
+      "value": 3168250246
+    },
+    {
+      "rawHex": "bcb9096d36ac",
+      "value": 2306101183
+    },
+    {
+      "rawHex": "b0cbb030e53a97355d433ad6fd441af249918de37dae383a0d5e090a44878d6c5336e4ea40bb810ff99aeafcdab379732ad11feba78e341436",
+      "value": 2945668957
+    },
+    {
+      "rawHex": "784457422fa5538fdbd3d1d5d8e53792f5d83ed0c030b37c99ea632e5d57253b9ba4e9acced8b2",
+      "value": 200500542
+    },
+    {
+      "rawHex": "7de01c",
+      "value": 3988918775
+    },
+    {
+      "rawHex": "e479b0ba5f76a5f88d5238b968198e1a761ba01838e54bdc7abe04182fdc0d52a456d2a2f67a4e176289f828ccda45a7cd53402f6407fb2e8e",
+      "value": 3148288852
+    },
+    {
+      "rawHex": "e4263581a5dac7a63556ed3421da2370fda3b7a5c2c30cb9568c81c05a47563f8c28371cb59839f7f8e3e67e6d2f2659ba2d236780",
+      "value": 1086192994
+    },
+    {
+      "rawHex": "5eeec16367c94d3d43a60c68036812",
+      "value": 2285366587
+    },
+    {
+      "rawHex": "84593e3162ae372dfa036cc015ad8caa35cc8ba26f85fe841c8cb29e4a75742834eba28f72547c9df9344a3dbd",
+      "value": 1395246484
+    },
+    {
+      "rawHex": "27645d75047f2b241cf50a734eddc17a2cd1d1ad7292c594",
+      "value": 3509457187
+    },
+    {
+      "rawHex": "af",
+      "value": 2452901988
+    }
+  ]
+}

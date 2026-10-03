@@ -1,0 +1,39 @@
+GS configuration C# foundation validation, 2026-10-03 UTC
+Only own code built/executed; original GS/Lua/server never executed.
+SDK 8.0.425
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Recovered.GsConfiguration -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-foundation-config-dotnet/runtime/gs-foundation/config/bin/module/Debug/net8.0/Recovered.GsConfiguration.dll
+  Recovered.GsConfiguration.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-foundation-config-dotnet/runtime/gs-foundation/config/bin/tests/Debug/net8.0/Recovered.GsConfiguration.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.91
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+C# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Recovered.GsConfiguration -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-foundation-config-dotnet/runtime/gs-foundation/config/bin/module/Release/net8.0/Recovered.GsConfiguration.dll
+  Recovered.GsConfiguration.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-foundation-config-dotnet/runtime/gs-foundation/config/bin/tests/Release/net8.0/Recovered.GsConfiguration.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.92
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+C# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation
+65 cases; 605 operations; 6810 matrix cells; 72 hashes; SHA256 cf25330df45306f8d3c6313797194bb8a56a3f0075066f5ab5be141503ce7dec
+PASS: deterministic regeneration byte comparison
+PASS: no build/generated directories under source or tests
+PASS: modified golden rejected before parser tests, exit 1
+docs/gs-server-authority/config-loading/CONTRACT.md: OK
+docs/gs-server-authority/config-loading/README.md: OK
+docs/gs-server-authority/config-loading/config_reference.py: OK
+docs/gs-server-authority/config-loading/evidence/elf-witness.json: OK
+docs/gs-server-authority/config-loading/evidence/source-fixtures.json: OK
+docs/gs-server-authority/config-loading/test_reference.py: OK
+docs/gs-server-authority/config-loading/validation.txt: OK
+docs/gs-server-authority/config-loading/verify_evidence.py: OK

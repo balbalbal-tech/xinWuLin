@@ -66,6 +66,15 @@ export DOTNET=/path/to/dotnet
 bash tests/GsFoundation.Lifecycle/run-tests.sh
 ```
 
+## Stage 7: managed plaintext configuration readers
+
+The maintained [KIniFile/KTabFile C# readers](config-dotnet/README.md) now preserve the accepted byte contracts directly, without invoking Python. Post-integration Release build passes 953 checks against 65 fixed-reference cases, 6,810 matrix cells, 72 hash vectors and four original non-secret fixtures; oracle regeneration is byte-identical. `KTabFile` requires an explicit confirmed-plaintext mode and rejects unknown/pre-transform-required inputs. Filesystem selection and the original KAes path-selector/transformation remain separate, unimplemented by this reader.
+
+```sh
+dotnet run --project tests/GsFoundation.Configuration/Recovered.GsConfiguration.Tests.csproj -- \
+  tests/GsFoundation.Configuration/reference-vectors.json
+```
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
