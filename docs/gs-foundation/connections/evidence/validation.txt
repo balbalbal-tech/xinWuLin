@@ -1,0 +1,25 @@
+GS local link pool validation — 2026-10-03 UTC
+Static original ELF reads and self-written in-memory tests only; no port, native execution, authentication or role cleanup.
+PASS pinned ELF: 16 bounded function ranges, 31 instruction sites, 18 direct calls, 5 original diagnostic labels; no-op and cleanup distinguished
+test_cleanup_target_is_checked (__main__.EvidenceTests.test_cleanup_target_is_checked) ... ok
+test_deterministic_artifacts (__main__.EvidenceTests.test_deterministic_artifacts) ... ok
+test_diagnostic_label_is_checked (__main__.EvidenceTests.test_diagnostic_label_is_checked) ... ok
+test_noop_bytes_are_checked (__main__.EvidenceTests.test_noop_bytes_are_checked) ... ok
+test_wrong_elf (__main__.EvidenceTests.test_wrong_elf) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.145s
+
+OK
+PASS ELF evidence and explicit diagnostic labels: 24 assertions
+PASS initialization, original positive-capacity boundary and NEW budget: 11 assertions
+PASS instruction-derived dense permutation release/reuse sequence: 16 assertions
+PASS OnConnected raw fields, unknown clock units, explicit modular arithmetic: 28 assertions
+PASS null and duplicate opaque references without invoking user code: 7 assertions
+PASS generation, cross-pool and out-of-bounds safety: 19 assertions
+PASS reinit/clear invalidate handles and never reset generation: 8 assertions
+PASS NEW generation exhaustion refuses without slot mutation: 4 assertions
+PASS 20,000 random steps against independent dense-order model: 69,438 assertions
+PASS NEW synchronized local pool under concurrent allocation/release: 322 assertions
+PASS 10/10 scenarios; 69,877 assertions. In-memory bookkeeping only; no native GS, port, authentication, role attach or worlddb.
+PASS Compile items: Recovered_LinkEvidence.g.cs, Recovered_LinkPool.cs; output outside server tree

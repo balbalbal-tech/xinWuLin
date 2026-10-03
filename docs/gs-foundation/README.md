@@ -45,6 +45,17 @@ dotnet run --project tests/GsFoundation.Pak/Recovered.GsPak.Tests.csproj -- \
 
 The [KIniFile/KTabFile contract and reference tests](../gs-server-authority/config-loading/README.md) preserve case-sensitive signed-byte hashing, hash-collision identity, default/missing/empty distinctions, raw-byte truncation, TAB cells and blank-row numbering. Thirty reference tests and 197 original ELF/configuration checks pass. Normal startup chooses loose-file open first, then package open if it fails; a successfully opened malformed file is not automatically replaced from PAK. The special KTabFile pre-transform branch and production managed text adapter remain incomplete.
 
+## Stage 5: local connection indices and raw records
+
+[Original allocation/removal trace and scope](connections/README.md). The managed pool preserves the proven dense index/ inverse-index order and five original diagnostic labels. Ten .NET scenarios and five static verifier tests pass after integration. Pool identities, checked generations and serialization are NEW safety measures. This is local bookkeeping only: authentication, real connections, role attachment and full native disconnect remain unimplemented. The audit also corrects `0x4862f2` to a no-op, with actual adjacent cleanup at `0x4862fc`.
+
+```sh
+export GS_ELF=/path/to/SO2GameSvrD.decoder-verified.elf
+python3 -B tools/gs_connections/verify_elf.py
+python3 -B tests/GsFoundation.Connections/test_elf_verifier.py
+dotnet run --project tests/GsFoundation.Connections/GsFoundation.Connections.Tests.csproj
+```
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

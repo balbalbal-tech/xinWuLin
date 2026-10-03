@@ -1,0 +1,425 @@
+{
+  "schemaVersion": 1,
+  "authority": "GS_STATIC_ELF_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "address": 4743128,
+      "endExclusive": 4743922,
+      "description": "outer initialization; external services omitted",
+      "exactDynamicSymbols": [],
+      "sha256": "b69b037746c7f291b9f113376b38cdfc9696c693e5f44aabfc21d6f397610580"
+    },
+    {
+      "address": 4830442,
+      "endExclusive": 4830784,
+      "description": "base pool initialization",
+      "exactDynamicSymbols": [],
+      "sha256": "c99f95151dbf4adad9b10264f9a716a144cbe7423285a7e3c4874b1576302bb3"
+    },
+    {
+      "address": 4830784,
+      "endExclusive": 4830966,
+      "description": "base pool cleanup",
+      "exactDynamicSymbols": [],
+      "sha256": "5021538997b8d02d0089f6f845a36af7da3e842f564dcc02f229eca4598d3bf5"
+    },
+    {
+      "address": 4833922,
+      "endExclusive": 4834642,
+      "description": "OnConnected diagnostic-supported",
+      "exactDynamicSymbols": [],
+      "sha256": "83e05485bc18cd7bf3ce76af1215673ea4353995070b1bdf83b28e02dc5cb413"
+    },
+    {
+      "address": 4833294,
+      "endExclusive": 4833922,
+      "description": "native disconnect including unimplemented role side effects",
+      "exactDynamicSymbols": [],
+      "sha256": "5a4d97546d72caa0f34eb31c6c75c5978eb69424ec57d8aa2f74b71c8d98f1e9"
+    },
+    {
+      "address": 4832156,
+      "endExclusive": 4832202,
+      "description": "raw state load",
+      "exactDynamicSymbols": [],
+      "sha256": "c1d609208a543f003bbe5c87e28639a50b2470464217b2b9391356f9a00de163"
+    },
+    {
+      "address": 4832248,
+      "endExclusive": 4832300,
+      "description": "raw player index store",
+      "exactDynamicSymbols": [],
+      "sha256": "35370d1a7d0610884c973ff3d697db3cc5e626abce6aacdd1daf3cefcda7a05e"
+    },
+    {
+      "address": 4832300,
+      "endExclusive": 4832352,
+      "description": "raw state store",
+      "exactDynamicSymbols": [],
+      "sha256": "e04be812ad8534c956e5a52c6279eb3a111e51b0e64442e7dc3d0909a45482d8"
+    },
+    {
+      "address": 4568968,
+      "endExclusive": 4569014,
+      "description": "raw player index load",
+      "exactDynamicSymbols": [],
+      "sha256": "8f5d75a6872ddaf3eaf0cf99b21926e3800e789905eff17f11c499cfe13046b5"
+    },
+    {
+      "address": 4743922,
+      "endExclusive": 4743932,
+      "description": "no-op boundary",
+      "exactDynamicSymbols": [],
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e"
+    },
+    {
+      "address": 4743932,
+      "endExclusive": 4744062,
+      "description": "outer cleanup",
+      "exactDynamicSymbols": [],
+      "sha256": "afc80f384b56da8a261980e3479fb10d6890d88fa2528bf351c55adf09c4fb2c"
+    },
+    {
+      "address": 16125890,
+      "endExclusive": 16126094,
+      "description": "index permutation initialization",
+      "exactDynamicSymbols": [],
+      "sha256": "c1f994baf82d95fbbdbc8bc36081cc30e68aa5d474f680a00d2d3257cc0d1ceb"
+    },
+    {
+      "address": 16126094,
+      "endExclusive": 16126398,
+      "description": "index swap removal",
+      "exactDynamicSymbols": [],
+      "sha256": "f14390455bd0938ff65e6efcf30012d11f8b69587309b244c100efa62c2ba47e"
+    },
+    {
+      "address": 16126854,
+      "endExclusive": 16126954,
+      "description": "index allocation",
+      "exactDynamicSymbols": [],
+      "sha256": "5dc114f1de2436e64105c93006af716b52ccc8060ae07ffc6144a9a7f5320e3e"
+    },
+    {
+      "address": 4832950,
+      "endExclusive": 4833294,
+      "description": "raw field reset",
+      "exactDynamicSymbols": [],
+      "sha256": "0ba3fa2564cbb40e263bc47498ddba73ecbd2781e96bd4af2761d8e5d8adc226"
+    },
+    {
+      "address": 6588344,
+      "endExclusive": 6588624,
+      "description": "preexisting player identity comparison; not implemented",
+      "exactDynamicSymbols": [],
+      "sha256": "20cb906345d45cbc0c334ef72ec7f020b8a92503349b43539e504f11e57db649"
+    }
+  ],
+  "diagnosticStateLabels": {
+    "table": 32043328,
+    "entries": [
+      {
+        "rawState": 0,
+        "address": 20301376,
+        "label": "PlayerBegin"
+      },
+      {
+        "rawState": 1,
+        "address": 20301388,
+        "label": "PlayerInputPassword"
+      },
+      {
+        "rawState": 2,
+        "address": 20301408,
+        "label": "PlayerSyncEnd"
+      },
+      {
+        "rawState": 3,
+        "address": 20301422,
+        "label": "PlayerPlaying"
+      },
+      {
+        "rawState": 4,
+        "address": 20301436,
+        "label": "PlayerExchangingServer"
+      }
+    ],
+    "notAnEnumSymbol": true
+  },
+  "verifiedInstructionBytes": [
+    {
+      "address": 4743922,
+      "bytes": "554889e548897df8c9c3"
+    },
+    {
+      "address": 4830466,
+      "bytes": "837dc400"
+    },
+    {
+      "address": 4830497,
+      "bytes": "8d5001"
+    },
+    {
+      "address": 4830603,
+      "bytes": "4981c788000000"
+    },
+    {
+      "address": 4830761,
+      "bytes": "895008"
+    },
+    {
+      "address": 4834081,
+      "bytes": "8d50ff"
+    },
+    {
+      "address": 4834123,
+      "bytes": "c7406000000000"
+    },
+    {
+      "address": 4834163,
+      "bytes": "c7405c00000000"
+    },
+    {
+      "address": 4834293,
+      "bytes": "83c05a894348"
+    },
+    {
+      "address": 4834332,
+      "bytes": "c7404c05000000"
+    },
+    {
+      "address": 4834536,
+      "bytes": "488902"
+    },
+    {
+      "address": 4832197,
+      "bytes": "8b4060"
+    },
+    {
+      "address": 4832294,
+      "bytes": "89425c"
+    },
+    {
+      "address": 4832346,
+      "bytes": "894260"
+    },
+    {
+      "address": 4569009,
+      "bytes": "8b405c"
+    },
+    {
+      "address": 4833886,
+      "bytes": "48c70000000000"
+    },
+    {
+      "address": 4832991,
+      "bytes": "c7406000000000"
+    },
+    {
+      "address": 4833028,
+      "bytes": "c7405c00000000"
+    },
+    {
+      "address": 16126028,
+      "bytes": "8902"
+    },
+    {
+      "address": 16126054,
+      "bytes": "894204"
+    },
+    {
+      "address": 16126914,
+      "bytes": "8b00"
+    },
+    {
+      "address": 16126939,
+      "bytes": "89500c"
+    },
+    {
+      "address": 16126240,
+      "bytes": "8902"
+    },
+    {
+      "address": 16126268,
+      "bytes": "8902"
+    },
+    {
+      "address": 16126298,
+      "bytes": "894204"
+    },
+    {
+      "address": 16126342,
+      "bytes": "894204"
+    },
+    {
+      "address": 16126359,
+      "bytes": "89500c"
+    },
+    {
+      "address": 6588434,
+      "bytes": "8b80fc020000"
+    },
+    {
+      "address": 6588440,
+      "bytes": "83f8ff"
+    },
+    {
+      "address": 6588544,
+      "bytes": "8990fc020000"
+    },
+    {
+      "address": 6588557,
+      "bytes": "899004030000"
+    }
+  ],
+  "verifiedDirectCalls": [
+    {
+      "address": 4743158,
+      "target": 4830442
+    },
+    {
+      "address": 4830489,
+      "target": 4830784
+    },
+    {
+      "address": 4830513,
+      "target": 16125890
+    },
+    {
+      "address": 4833983,
+      "target": 16126854
+    },
+    {
+      "address": 4833357,
+      "target": 16126094
+    },
+    {
+      "address": 4833905,
+      "target": 4832950
+    },
+    {
+      "address": 4743974,
+      "target": 4830784
+    },
+    {
+      "address": 4830941,
+      "target": 16125816
+    },
+    {
+      "address": 4743962,
+      "target": 4895858
+    },
+    {
+      "address": 4833547,
+      "target": 6801272
+    },
+    {
+      "address": 4833772,
+      "target": 6771230
+    },
+    {
+      "address": 4833498,
+      "target": 4835212
+    },
+    {
+      "address": 6588493,
+      "target": 4505752
+    },
+    {
+      "address": 6588528,
+      "target": 4505752
+    },
+    {
+      "address": 4716629,
+      "target": 6805174
+    },
+    {
+      "address": 4717035,
+      "target": 6766372
+    },
+    {
+      "address": 4751941,
+      "target": 6797604
+    },
+    {
+      "address": 6797671,
+      "target": 6588344
+    }
+  ],
+  "record": {
+    "stride": 136,
+    "connectionPointerOffset": 0,
+    "stateOffset": 96,
+    "playerIndexOffset": 92,
+    "rawClockPlus90Offset": 72,
+    "rawFiveOffset": 76,
+    "fieldNamesRecovered": false
+  },
+  "transportVirtualCalls": [
+    {
+      "address": 4834066,
+      "vtableSlotOffset": 80,
+      "argument": 999999,
+      "name": "unresolved",
+      "implemented": false
+    },
+    {
+      "address": 4834575,
+      "vtableSlotOffset": 80,
+      "argument": "rawLinkId",
+      "name": "unresolved",
+      "implemented": false
+    },
+    {
+      "address": 4744228,
+      "vtableSlotOffset": 16,
+      "name": "unresolved",
+      "implemented": false
+    }
+  ],
+  "permutationTrace": {
+    "capacity": 4,
+    "operations": [
+      "allocate",
+      "allocate",
+      "allocate",
+      "allocate",
+      "release rawId1",
+      "release rawId0",
+      "allocate",
+      "allocate"
+    ],
+    "allocatedRawIds": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1
+    ],
+    "usedAfterFirstRelease": [
+      0,
+      3,
+      2
+    ],
+    "usedAfterSecondRelease": [
+      2,
+      3
+    ],
+    "finalUsedOrder": [
+      2,
+      3,
+      0,
+      1
+    ]
+  },
+  "unresolved": [
+    "Exact pool/record/function symbols",
+    "Transport virtual method names and ownership",
+    "Clock units",
+    "Authentication/ticket schema and gateway trust",
+    "Native per-state role/exchange cleanup",
+    "Complete login transitions and Unity compatibility"
+  ]
+}
