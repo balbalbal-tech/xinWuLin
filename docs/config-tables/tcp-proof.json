@@ -1,0 +1,294 @@
+{
+  "serverRevision": "7e2c1690e09476d501c7a54bc15f8082ba59d6be",
+  "frozenSourceSha256": {
+    "server/CharacterLifecycle.cs": "71c2580e46ddd18056927cc2acddbbaea97f6f903756c92daba9256f5f8d5112",
+    "server/Commands.cs": "7611f201c62c55d3ce3f4755f2ee86c138cb2822cad11b621964a3f2f4fb4c8d",
+    "server/Dungeons.cs": "8a6566ac762d86bcd60fc9e3455f3269a5377b67c5728e25258a493e636676aa",
+    "server/Economy.cs": "c2840fdb4813cdb797a92d2287bb88063149c2845bd57a69a756d65b013830f7",
+    "server/GameServer.cs": "1501b9cc6dde874ac5c7ff5326a8277db12cd760ed291f7a6282e198d2b72ffa",
+    "server/Jianxia2.Server.csproj": "1715519b5558f69e75a68e07781f4a7a217767eaab633308054b1365ebf84df2",
+    "server/NavigationSurface.cs": "9ac69197e736e5eefd5b6c96bda284343d109541bf4d787b5dcd665d1b2b45a2",
+    "server/Program.cs": "cfc0587f8806728344c337e0872cb8e7cac6501ab9716c40e79c9475beb8ff66",
+    "server/Progression.cs": "91ff2daf55ddfdad9df1611af820b5eb4c498d11b1ddf808ee6affde3856834c",
+    "server/Social.cs": "539d3004db51833e55e1d5c6081d20f874374318598966e1ceda0a3ee388d3c3",
+    "server/Storage.cs": "4860abc834e2226e63d10e9e55b5da7d8f5f8eb44f13767f9d12eaf9f9b79688",
+    "server/UnityNpcs.cs": "e59205f0efe57ee19477afbd381793796b344da59ea0a3e05644745a034a9e08",
+    "server/UnityQuests.cs": "87a4ca881e159d8f431911a898afdc815b6883462cbf5dc0b1a8298826cbb185",
+    "server/UnityRuntime.cs": "84e35de4e5267503a20f4a24335801e1c59f36249599e39a28884fd54d104e3d",
+    "server/World.cs": "3489eb900f92646274d7e9ffaaf4d53e9d6f55ebd7d37d30a786612c9162d785",
+    "server/WorldZones.cs": "dec712021d9f6ecdf9857f2d97b176841b5760d7a45068db85517a715749cfa0",
+    "shared/FrameCodec.cs": "c2459a821d2026bdd2cea6f6b243c708e83a8126b91adb604d74a6a353562bdc",
+    "shared/Jianxia2.Shared.csproj": "b74e2ed65b0ed73188135dd3ff266ab11d29d0d4b990a473f6e467ec097aa497",
+    "shared/LegacyCodec.cs": "54b61d74e19fdf7f2ac03544e78c786d53facebbe4c675f1907af235febf4e17",
+    "shared/NavigationMesh.cs": "8506abeb6502efbcabdcded26d31907b8ec48b9d44234a4ef27bf0d417a7b576",
+    "shared/ProgressionProtocol.cs": "27090aee9154ea538c403248fe008d8b54d087dad16327b8b68fde7caad78d61",
+    "shared/Protocol.cs": "5aa91ab27b1e9b12c4e24643ffcfcc71fbc3a8b9c610d747ed4f8119dc84320d",
+    "shared/SocialProtocol.cs": "9a68f5f06db6f2d1f604c8f824fbf47dbc7117a9fc3c55b007085662dcd34595",
+    "tests/EditableConfig/EditableConfig.csproj": "c8b42aeb21862fbbb4e97e4fbdab3799d8eb2b4f89fd1b3ba1f5fbf403e0eaf2",
+    "tests/EditableConfig/Program.cs": "3ac9157f6987269494513b703c210647b01695c105321b09cad9a9df2709e049",
+    "tests/ProtocolServerTests/TestSupport.cs": "8d9427bcf1a53afec535967ffb59a5c6305b9ebd3700af048d831c3a6b127ed4"
+  },
+  "currentCompilerSha256": "2ebb79c0f7823c3d51419225403cbdd54ffd4632e49d867db53e40100e57d013",
+  "currentRunnerSha256": "7643a4111afb6467fa5e2b9b2275cc0414d8abebd5b0c34cea9cba4a5cf58a30",
+  "baselineSha256": {
+    "unity_bootstrap_text.json": "e9ad047c21b65db42556c9fa2aa2b7cc76d0be5589c11cf87d6cf87ddf2debae",
+    "unity_item_icons.json": "c16f544b02befce4f820c8b4ee4e8bb4856a0eddc5ebe73c9fce8190bc40c43b",
+    "unity_items.json": "b34f19aa91fa0684c32154ec4a1ac7cffdd7645491767cf98c696dfa8d6519f4",
+    "unity_monsters.json": "d75647684c7df1cd078e4d53b46b257692153d0e372847b66f52020ba9d6dbbc",
+    "unity_npcs.json": "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686",
+    "unity_quests.json": "f1452d64e685a8e2916f7e46810862b2dad6fc0588d7428531cceb79be3b231d",
+    "unity_roles.json": "66a9e2789762039a8880b47afb049220214576959c8492ebdb0a0b2af5d89168",
+    "unity_script_literals.json": "49c4a55735b452fcd9771bcdaff403e20ab4606f67f8df9b07301f6800d1c283",
+    "unity_skills.json": "a155c0c712e12da40d23957fc6f25ee34e043792e04702dcb2302c3a9f905d9e"
+  },
+  "checkedInAuthoringSha256": {
+    "sources.lock.json": "8cac698dd66e6e28da66ba60fbb8ba8e6b985962b8f7e57e9926da216860c13e",
+    "skills.csv": "63ef5684f14d119a21dc4a750d5cd95a4c2f5209dd7053d1222d8965a4d5a2f2",
+    "quests.csv": "5fd88b47344d9f975b4b79773c01ebbfc425f6c38b7fe9a84c567f2a4427c7da",
+    "items.csv": "124c5a7a465e730632b4edf7a3f23c2d4d0d75cbcb7838e4ea4d907293de9ece",
+    "skill_levels_reference.csv": "641376a67d61ab4401b5cf29fc4e767e64de5a15e3c1b7ea62cbd11c742913a9",
+    "spawns.csv": "c44f6e2bc5fd08b12bfcbeaeaeb10dc7e31d6deb863491dbd3786298dcf90221",
+    "npcs.csv": "5635e201f738ad23184868739c77c3f2bf12b9f96ddbe7c8b755b4eb5f72d117"
+  },
+  "navigationInputsSha256": {
+    "client/assets/maps/catalog.json": "01a2eb7ae2b64e2449ae95d0d4a1b40f81b337c1c17c0cfcedec31d87cce47dd",
+    "client/assets/maps/10001_wulingmeng/map.json": "3d0bc8cbd8f62c3aee4dd6707bb68b0b56e92747b4654d2ca1ad4a626581d8f9",
+    "client/assets/maps/10025_quanzhou/map.json": "7c31000ee2f41fa495cc9d1ad8269fbeec80de8e0417377cbeb538a78f1ad909"
+  },
+  "buildExitCode": 0,
+  "testExitCode": 0,
+  "inputsUnchanged": true,
+  "compiledConfigSha256": "5b984df8c7824dcf5bf7969a59f7a2a72718f54fbb42a79a80f20e61880bce8f",
+  "newChanges": [
+    {
+      "table": "npcs",
+      "id": 1001,
+      "field": "name",
+      "origin": "NEW",
+      "reason": "Synthetic isolated TCP edit-impact proof; not shipped balance",
+      "original": "少林方丈玄慈",
+      "effective": "配置验证方丈",
+      "targets": [
+        {
+          "file": "unity_npcs.json",
+          "path": [
+            "npcs",
+            0,
+            "name"
+          ]
+        },
+        {
+          "file": "unity_npcs.json",
+          "path": [
+            "npcs",
+            0,
+            "nameText",
+            "stringCN"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "npcs",
+      "id": 1001,
+      "field": "interactiveBestDist",
+      "origin": "NEW",
+      "reason": "Synthetic isolated TCP edit-impact proof; not shipped balance",
+      "original": 1.0,
+      "effective": 8.0,
+      "targets": [
+        {
+          "file": "unity_npcs.json",
+          "path": [
+            "npcs",
+            0,
+            "prototype",
+            "interactiveBestDist"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "spawns",
+      "id": 13154,
+      "field": "x",
+      "origin": "NEW",
+      "reason": "Synthetic isolated TCP edit-impact proof; not shipped balance",
+      "original": -23.374500274658203,
+      "effective": -23.25,
+      "targets": [
+        {
+          "file": "unity_npcs.json",
+          "path": [
+            "npcs",
+            0,
+            "spawn",
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "spawns",
+      "id": 13154,
+      "field": "o",
+      "origin": "NEW",
+      "reason": "Synthetic isolated TCP edit-impact proof; not shipped balance",
+      "original": 180.0,
+      "effective": 91.5,
+      "targets": [
+        {
+          "file": "unity_npcs.json",
+          "path": [
+            "npcs",
+            0,
+            "spawn",
+            "o"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "quests",
+      "id": 1201,
+      "field": "name",
+      "origin": "NEW",
+      "reason": "Synthetic isolated TCP edit-impact proof; not shipped balance",
+      "original": "不平静的江湖",
+      "effective": "配置验证任务",
+      "targets": [
+        {
+          "file": "unity_quests.json",
+          "path": [
+            "quests",
+            0,
+            "name"
+          ]
+        },
+        {
+          "file": "unity_quests.json",
+          "path": [
+            "quests",
+            0,
+            "texts",
+            "QUEST_NAME",
+            "stringCN"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "quests",
+      "id": 1201,
+      "field": "rewardExp",
+      "origin": "NEW",
+      "reason": "Synthetic isolated TCP edit-impact proof; not shipped balance",
+      "original": 70,
+      "effective": 77,
+      "targets": [
+        {
+          "file": "unity_quests.json",
+          "path": [
+            "quests",
+            0,
+            "native",
+            "questRewardCheques",
+            0,
+            "chequeValue"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "items",
+      "id": 1001,
+      "field": "name",
+      "origin": "NEW",
+      "reason": "Synthetic isolated TCP edit-impact proof; not shipped balance",
+      "original": "戒刀",
+      "effective": "配置验证戒刀",
+      "targets": [
+        {
+          "file": "unity_items.json",
+          "path": [
+            "items",
+            0,
+            "name"
+          ]
+        },
+        {
+          "file": "unity_items.json",
+          "path": [
+            "items",
+            0,
+            "nameText",
+            "stringCN"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "items",
+      "id": 1001,
+      "field": "itemReqLevel",
+      "origin": "NEW",
+      "reason": "Synthetic isolated TCP edit-impact proof; not shipped balance",
+      "original": 1,
+      "effective": 2,
+      "targets": [
+        {
+          "file": "unity_items.json",
+          "path": [
+            "items",
+            0,
+            "native",
+            "itemReqLevel"
+          ]
+        }
+      ]
+    },
+    {
+      "table": "skills",
+      "id": 1027,
+      "field": "name",
+      "origin": "NEW",
+      "reason": "Synthetic isolated TCP edit-impact proof; not shipped balance",
+      "original": "轻功",
+      "effective": "配置验证轻功",
+      "targets": [
+        {
+          "file": "unity_skills.json",
+          "path": [
+            "skills",
+            0,
+            "name"
+          ]
+        },
+        {
+          "file": "unity_skills.json",
+          "path": [
+            "skills",
+            0,
+            "nameText",
+            "stringCN"
+          ]
+        }
+      ]
+    }
+  ],
+  "runtimeOutput": "PASS source-only fixture: original values and original interaction/equipment authority\nPASS edited-CSV fixture: names, position, range authority, equipment requirement, reward claim and restart\nRESULT 2/2 scenarios, 80 assertions\n",
+  "limitations": [
+    "Only archived Stage B native host tested; no claim about future combat host",
+    "Skills remain compile-only data; their execution is not tested",
+    "No Godot/client GUI or original GS binary execution in this test"
+  ],
+  "retainedBinarySha256": {
+    "Jianxia2.Server": "5927429ea8e92b6ce4c6d4d18bc313c715fffeb066e4f85ab812d050ade4fa6f",
+    "Jianxia2.Server.deps.json": "1b42a42785c11aff02d7a170b53dd2ff1890149bd0b71847dc674e982f8c2c0c",
+    "Jianxia2.Server.dll": "e915dd722167684d49f19b5ba883af1a2fae8b2a2d2c962330e662c9a6ac9d02",
+    "Jianxia2.Server.pdb": "204e4ec113688591a72a639bceebf50330c2ee56820bd1132b523e968f289d28",
+    "Jianxia2.Server.runtimeconfig.json": "088bcc1a867d80d3923a812855f7ae9297fc8ac3d844cf9a83510bd8d1352af8",
+    "Jianxia2.Shared.dll": "fc02d04e7c1d5a73bc7a24fd12c0d0e5b119832e9bb4ad8ecbdf724f87ddc427",
+    "Jianxia2.Shared.pdb": "732e4b61393c571ae24e9af9ba50dcc6301587d29110b1ee4ded78f5d6ac3039"
+  }
+}

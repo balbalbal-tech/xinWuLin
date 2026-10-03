@@ -1,0 +1,45 @@
+Validation run UTC: 2026-10-03T06:52:55Z
+$ python -B -m unittest discover -s tests/EditableConfig -p test_*.py -v
+test_baseline_roundtrip_is_byte_exact_for_every_runtime_file (test_config_tables.EditableConfigTests.test_baseline_roundtrip_is_byte_exact_for_every_runtime_file) ... ok
+test_changed_output_has_honest_per_file_and_field_provenance (test_config_tables.EditableConfigTests.test_changed_output_has_honest_per_file_and_field_provenance) ... ok
+test_changed_source_hash_fails_without_touching_edits (test_config_tables.EditableConfigTests.test_changed_source_hash_fails_without_touching_edits) ... ok
+test_compiled_new_data_cannot_be_used_as_original_baseline (test_config_tables.EditableConfigTests.test_compiled_new_data_cannot_be_used_as_original_baseline) ... ok
+test_csv_row_order_bom_and_line_endings_do_not_change_build (test_config_tables.EditableConfigTests.test_csv_row_order_bom_and_line_endings_do_not_change_build) ... ok
+test_duplicate_id_is_rejected (test_config_tables.EditableConfigTests.test_duplicate_id_is_rejected) ... ok
+test_edit_without_new_marker_is_rejected (test_config_tables.EditableConfigTests.test_edit_without_new_marker_is_rejected) ... ok
+test_extra_or_missing_cell_is_rejected (test_config_tables.EditableConfigTests.test_extra_or_missing_cell_is_rejected) ... ok
+test_false_gs_provenance_is_rejected (test_config_tables.EditableConfigTests.test_false_gs_provenance_is_rejected) ... ok
+test_header_mismatch_is_rejected (test_config_tables.EditableConfigTests.test_header_mismatch_is_rejected) ... ok
+test_initialize_reproduces_all_checked_in_csv_and_lock_bytes (test_config_tables.EditableConfigTests.test_initialize_reproduces_all_checked_in_csv_and_lock_bytes) ... ok
+test_invalid_compile_publishes_no_partial_directory (test_config_tables.EditableConfigTests.test_invalid_compile_publishes_no_partial_directory) ... ok
+test_invalid_npc_foreign_key_is_rejected (test_config_tables.EditableConfigTests.test_invalid_npc_foreign_key_is_rejected) ... ok
+test_inverted_quest_level_bounds_are_rejected (test_config_tables.EditableConfigTests.test_inverted_quest_level_bounds_are_rejected) ... ok
+test_item_edit_affects_native_metadata_and_display_alias (test_config_tables.EditableConfigTests.test_item_edit_affects_native_metadata_and_display_alias) ... ok
+test_json_duplicate_keys_and_nonfinite_numbers_fail_closed (test_config_tables.EditableConfigTests.test_json_duplicate_keys_and_nonfinite_numbers_fail_closed) ... ok
+test_missing_id_is_rejected (test_config_tables.EditableConfigTests.test_missing_id_is_rejected) ... ok
+test_monster_spawn_edit_preserves_unresolved_ai_and_source_timing (test_config_tables.EditableConfigTests.test_monster_spawn_edit_preserves_unresolved_ai_and_source_timing) ... ok
+test_new_id_is_rejected (test_config_tables.EditableConfigTests.test_new_id_is_rejected) ... ok
+test_new_marker_requires_meaningful_reason (test_config_tables.EditableConfigTests.test_new_marker_requires_meaningful_reason) ... ok
+test_nonfinite_and_out_of_range_floats_are_rejected (test_config_tables.EditableConfigTests.test_nonfinite_and_out_of_range_floats_are_rejected) ... ok
+test_npc_edit_updates_all_shared_prototypes_and_text_aliases (test_config_tables.EditableConfigTests.test_npc_edit_updates_all_shared_prototypes_and_text_aliases) ... ok
+test_numeric_type_confusion_and_noncanonical_ids_are_rejected (test_config_tables.EditableConfigTests.test_numeric_type_confusion_and_noncanonical_ids_are_rejected) ... ok
+test_original_spawn_map_entry_y_are_immutable (test_config_tables.EditableConfigTests.test_original_spawn_map_entry_y_are_immutable) ... ok
+test_protected_inputs_and_existing_outputs_cannot_be_overwritten (test_config_tables.EditableConfigTests.test_protected_inputs_and_existing_outputs_cannot_be_overwritten) ... ok
+test_quest_reward_and_name_edit_preserves_blocked_condition8 (test_config_tables.EditableConfigTests.test_quest_reward_and_name_edit_preserves_blocked_condition8) ... ok
+test_reinitialization_never_overwrites_existing_tables (test_config_tables.EditableConfigTests.test_reinitialization_never_overwrites_existing_tables) ... ok
+test_repeat_compile_is_byte_deterministic (test_config_tables.EditableConfigTests.test_repeat_compile_is_byte_deterministic) ... ok
+test_scene_bounds_are_enforced (test_config_tables.EditableConfigTests.test_scene_bounds_are_enforced) ... ok
+test_skill_display_edit_preserves_every_unresolved_numeric_field (test_config_tables.EditableConfigTests.test_skill_display_edit_preserves_every_unresolved_numeric_field) ... ok
+test_skill_numeric_and_reference_fields_are_read_only (test_config_tables.EditableConfigTests.test_skill_numeric_and_reference_fields_are_read_only) ... ok
+test_spawn_edits_use_original_ids_without_coordinate_projection (test_config_tables.EditableConfigTests.test_spawn_edits_use_original_ids_without_coordinate_projection) ... ok
+test_unchanged_new_row_is_rejected (test_config_tables.EditableConfigTests.test_unchanged_new_row_is_rejected) ... ok
+test_unsupported_condition_semantics_cannot_be_modified (test_config_tables.EditableConfigTests.test_unsupported_condition_semantics_cannot_be_modified) ... ok
+test_zero_original_item_stacks_are_preserved_but_not_newly_invented (test_config_tables.EditableConfigTests.test_zero_original_item_stacks_are_preserved_but_not_newly_invented) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 8.796s
+
+OK
+$ python tools/compile_config_tables.py check
+{"valueAuthority": "Unity-unmodified", "configSha256": "5d34fd0e851dd1cb55acc0fa7a684a9e7fbf2d3304e6b78f326d67ad2a5d862d", "counts": {"npcs": 61, "spawns": 278, "quests": 3, "items": 23, "skills": 473, "skill_levels_reference": 482}}
+Validated 0 explicit NEW field edits
