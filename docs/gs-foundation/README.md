@@ -247,6 +247,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The two-child construction component](npc-child-1240/README.md) creates the original fresh vector and two owned tree headers, applies scalar writes, then clears the same proved-null headers in source order. Independent post-integration Release validation passes twelve scenarios / 150,482 assertions and eighteen static tests, plus all three unchanged Character/Attribute/FreshReset suites. Twenty-one normal paths close without node allocation or callbacks; 31 bytes remain unknown in the bounded prefix. Two public factory additions are verified against complete before/after source hashes. Complete NPC construction, reused cleanup and pool readiness remain separate.
 
+## Stage 48: actual layout through the configuration entry
+
+[The opt-in layout inspection](layout-inspection/README.md) composes the real byte-backed map descriptor with actual held region construction and reports bounded state/identity digests. Independent post-integration validation passes six scenarios / 52 assertions, 47 CLI checks, three full-state cross-language oracles and three byte-identical historical CLI comparisons. All five old runner entrypoints also pass independently, retaining ten assertion files unchanged. Original Map100 produces 540 regions / 4,320 neighbor stores; an original rect edit produces 4 / 32. Explicit caller observations are fingerprinted only, partial construction remains visible, and earlier map-scan failure retains exit two. Member loading, registration and server readiness are still false.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

@@ -9,7 +9,7 @@ mkdir -p "$out" "$DOTNET_CLI_HOME" "$NUGET_PACKAGES"
 python3 - "$base" "$root" "$snapshot" "$out" <<'PY'
 import sys,pathlib,hashlib,json,xml.sax.saxutils as x
 base,root,dst,out=map(pathlib.Path,sys.argv[1:]);rows=[]
-for name in ('Pak','Configuration','Files','Lifecycle','Maps','ConfigurationSelector','Npcs','ScriptStartup','RegionGrid','WorldMap'):
+for name in ('Pak','Configuration','Files','Lifecycle','Maps','ConfigurationSelector','Npcs','ScriptStartup','RegionGrid','WorldMap','IntrusiveLists','RegionConstruction','PathContext','RegionArrayLayout'):
  files=[p for p in sorted((base/'server/GS'/name).iterdir()) if p.suffix in ('.cs','.csproj')];d=dst/name;d.mkdir(parents=True,exist_ok=True)
  for old in d.iterdir():
   if old.suffix in ('.cs','.csproj') and old.name not in {p.name for p in files}:old.unlink()

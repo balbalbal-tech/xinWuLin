@@ -70,13 +70,14 @@ public sealed record BootstrapReport(
     ConfigurationObservation PackageConfiguration, string? PackagePathHex,
     IReadOnlyList<MountObservation> Mounts, int? EnumerationStoppedAtKey, string EnumerationStopReason,
     bool AllNamedPackagesMounted, int UniqueMountedArchiveCount, string RepeatedMountStoragePolicy, VersionObservation RequiredGsVersion,
-    IReadOnlyList<string> Unsupported, FidelityStatus LifecycleFidelity, MapInspectionReport? MapInspection = null, NpcDefinitionInspectionReport? NpcDefinitionInspection = null, ScriptStartupInspectionReport? ScriptStartupInspection = null, GsPointInspectionReport? PointInspection = null);
+    IReadOnlyList<string> Unsupported, FidelityStatus LifecycleFidelity, MapInspectionReport? MapInspection = null, NpcDefinitionInspectionReport? NpcDefinitionInspection = null, ScriptStartupInspectionReport? ScriptStartupInspection = null, GsPointInspectionReport? PointInspection = null,
+    [property: System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)] RegionLayoutInspectionReport? RegionLayoutInspection = null);
 
 /// <summary>NEW read-only composition of proven byte readers. No System.IO,
 /// original Init, sockets, credentials, scripts, TAB auto-detection or worlddb.</summary>
 public static class Recovered_ConfigBootstrap
 {
-    public static BootstrapReport Inspect(IEnumerable<SuppliedInput> suppliedInputs, MapInspectionRequest? mapRequest = null, IEnumerable<SuppliedInput>? mapLooseInputs = null, NpcDefinitionInspectionRequest? npcRequest = null, IEnumerable<SuppliedInput>? npcLooseInputs = null, ScriptStartupInspectionRequest? scriptRequest = null, IEnumerable<SuppliedInput>? scriptLooseInputs = null, GsPointInspectionRequest? pointRequest = null)
+    public static BootstrapReport Inspect(IEnumerable<SuppliedInput> suppliedInputs, MapInspectionRequest? mapRequest = null, IEnumerable<SuppliedInput>? mapLooseInputs = null, NpcDefinitionInspectionRequest? npcRequest = null, IEnumerable<SuppliedInput>? npcLooseInputs = null, ScriptStartupInspectionRequest? scriptRequest = null, IEnumerable<SuppliedInput>? scriptLooseInputs = null, GsPointInspectionRequest? pointRequest = null, RegionLayoutInspectionRequest? layoutRequest = null)
     {
         ArgumentNullException.ThrowIfNull(suppliedInputs);
         var inputs = suppliedInputs.Take(35).ToArray(); // NEW bound even for infinite caller enumerables.
@@ -84,6 +85,7 @@ public static class Recovered_ConfigBootstrap
         if (inputs.Any(i => i.Kind is SuppliedInputKind.MapLooseBytes or SuppliedInputKind.NpcLooseBytes or SuppliedInputKind.ScriptLooseBytes)) throw new ArgumentException("Inspection overrides must use their separate bounded catalogs");
         if (mapRequest is null && mapLooseInputs is not null) throw new ArgumentException("Map overrides require an explicit map request");
         if (pointRequest is not null && mapRequest is null) throw new ArgumentException("GS point inspection requires explicit MapId/ServerCount/effective indices");
+        if (layoutRequest is not null && mapRequest is null) throw new ArgumentException("Region layout inspection requires explicit MapId/ServerCount/effective indices");
         var mapInputs = mapLooseInputs?.Take(33).ToArray() ?? [];
         if (mapInputs.Length > 32 || mapInputs.Any(i => i is null || i.Kind != SuppliedInputKind.MapLooseBytes))
             throw new ArgumentException("At most32 explicit map loose-byte inputs");
@@ -99,7 +101,7 @@ public static class Recovered_ConfigBootstrap
         var allInputs = inputs.Concat(mapInputs).Concat(npcInputs).Concat(scriptInputs).ToArray();
         if (inputs.Count(i => i.Kind == SuppliedInputKind.LooseIni) > 2) throw new ArgumentException("At most two audited loose INIs");
         if (inputs.Count(i => i.Kind == SuppliedInputKind.Package) > 32) throw new ArgumentException("At most 32 supplied packages");
-        if (allInputs.Sum(i => (long)i.ByteCount) > (long)Recovered_KapkArchive.MaxTotalOutputBytes)
+        if (allInputs.Sum(i => (long)i.ByteCount) + (layoutRequest?.ObservedInputBytes ?? 0) > (long)Recovered_KapkArchive.MaxTotalOutputBytes)
             throw new ArgumentException("NEW aggregate supplied input cap: 512 MiB");
         var unique = new HashSet<string>(StringComparer.Ordinal);
         foreach (var i in allInputs) if (!unique.Add((i.Kind == SuppliedInputKind.Package ? "Package:" : "Loose:") + i.VirtualPathHex)) throw new ArgumentException("Duplicate normalized virtual input path");
@@ -165,6 +167,7 @@ public static class Recovered_ConfigBootstrap
         var mapReport = mapRequest is null ? null : Recovered_MapInspection.Inspect(fileSource, mapRequest, out selectedDescriptor);
         var npcReport = npcRequest is null ? null : Recovered_NpcInspection.Inspect(fileSource, mapReport!, npcRequest);
         var scriptReport = scriptRequest is null ? null : Recovered_ScriptInspection.Inspect(fileSource, scriptRequest);
+        var layoutReport = layoutRequest is null ? null : Recovered_LayoutInspection.Inspect(selectedDescriptor, mapReport!, layoutRequest);
         var pointReport = pointRequest is null ? null : Recovered_GsPointInspection.Inspect(fileSource, selectedDescriptor, mapReport!, pointRequest);
         return new(config.Status == "loaded_ini" && versionFile.Status == "loaded_nonzero_version", false,
             "NEW inspection result: package INI parsed and required GS version read nonzero; not original Init success",
@@ -179,7 +182,7 @@ public static class Recovered_ConfigBootstrap
                 "servercfg_connections_credentials_not_read", "original_Init_and_external_services_not_implemented",
                 "lifecycle_not_started", "original_mutable_pack_cache_not_emulated",
                 "KAes_transform_and_Lua_execution_not_implemented; selectors_are_isolated_readonly_inspection_models", "missing_catalog_entry_is_not_proof_of_disk_absence"
-            }), new FidelityStatus(), mapReport, npcReport, scriptReport, pointReport);
+            }), new FidelityStatus(), mapReport, npcReport, scriptReport, pointReport, layoutReport);
     }
     private static ConfigurationObservation ReadIni(Recovered_GsFileSource source, ReadOnlySpan<byte> query, out KIniFile? ini)
     {

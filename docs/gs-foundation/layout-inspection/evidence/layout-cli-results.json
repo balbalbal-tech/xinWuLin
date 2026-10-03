@@ -1,0 +1,737 @@
+{
+  "passed": true,
+  "checks": 47,
+  "assertions": [
+    "layout option absent preserves old output shape",
+    "actual normal boundary through CLI",
+    "actual540 regions4320 held neighbor stores",
+    "existing raw map census untouched",
+    "actual held object/knowledge summary",
+    "full explicit observations hashed including trailing bytes",
+    "actual root retained and actual setter changes prefix state",
+    "compact report never dumps observation bytes or state arrays",
+    "all execution/readiness flags stay false",
+    "independent CLI instances deterministic with same observations",
+    "explicit original wor rect edit creates4 held objects",
+    "edited descriptor source hash is live file bytes",
+    "unsupported prefix partial state exits2",
+    "actual source-earlier progress retained",
+    "partial held state and rejected unchanged prefix hashed",
+    "budget prevents construction --layout-max-regions",
+    "budget prevents construction --layout-max-accounted-bytes",
+    "exact count/payload budgets admitted",
+    "unassigned map does not create array",
+    "successful layout cannot mask upstream present-region rejection",
+    "fail-fast decode failure stays visible despite completed actual layout",
+    "metadata gate malformed wor",
+    "metadata gate 2048 candidate cap",
+    "pre-read argument validation missing observations",
+    "pre-read argument validation missing explicit feature",
+    "pre-read argument validation duplicate mode",
+    "pre-read argument validation duplicate root",
+    "pre-read argument validation duplicate prefix",
+    "pre-read argument validation zero regions",
+    "pre-read argument validation hard count cap",
+    "pre-read argument validation hard byte cap",
+    "pre-read argument validation fractional budget",
+    "pre-read argument validation duplicate budget",
+    "pre-read argument validation no report import",
+    "explicit map selection required before I/O",
+    "observation bound empty --layout-root-observation",
+    "observation bound empty --layout-prefix-observation",
+    "observation bound missing NUL --layout-root-observation",
+    "observation bound missing NUL --layout-prefix-observation",
+    "observation bound oversized --layout-root-observation",
+    "observation bound oversized --layout-prefix-observation",
+    "observation uses existing sequential symlink guard",
+    "credential basename rejected before reads",
+    "all optional features compose without readiness",
+    "original input unchanged GS_PACKAGE_INI",
+    "original input unchanged GS_SETTINGS_PAK",
+    "original input unchanged GS_MAPS_PAK"
+  ],
+  "actualLayout": {
+    "Requested": true,
+    "LayoutInspectionSucceeded": true,
+    "Complete": true,
+    "Status": "normal_layout_boundary_reached; member_loading_not_performed",
+    "MapId": 100,
+    "AssignmentMatched": true,
+    "DescriptorAvailable": true,
+    "UpstreamMapInspectionSucceeded": true,
+    "UpstreamMapInspectionComplete": true,
+    "UpstreamMapStatus": "map_source_inspection_complete",
+    "MetadataSources": [
+      {
+        "Role": "map_list",
+        "File": {
+          "QueryPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+          "Status": "selected_bytes_read",
+          "Sha256": "53ff19c4d9e53b53772abd77a3536a19e7301f09ee50d46457ca71ab202e0495",
+          "ByteCount": 46414,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-2",
+            "RequestedPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+            "OpenedPathHex": "2F6D6170732F6D61705F6C6973742E696E69",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 669386892
+          },
+          "Error": null
+        }
+      },
+      {
+        "Role": "worldset_by_ServerCount",
+        "File": {
+          "QueryPathHex": "5C6D6170735C776F726C647365745F312E696E69",
+          "Status": "selected_bytes_read",
+          "Sha256": "908f55002b3912370c8e4d942ce46443bd94a957942e8fdfbfda756297a3d552",
+          "ByteCount": 1853,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-2",
+            "RequestedPathHex": "5C6D6170735C776F726C647365745F312E696E69",
+            "OpenedPathHex": "2F6D6170732F776F726C647365745F312E696E69",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 1129775702
+          },
+          "Error": null
+        }
+      },
+      {
+        "Role": "wor",
+        "File": {
+          "QueryPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+          "Status": "selected_bytes_read",
+          "Sha256": "565cd4b73513dd9c9f60a1b069072d42768c375b9da65906031576445cde53a3",
+          "ByteCount": 113,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-2",
+            "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+            "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2E776F72",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 4015120828
+          },
+          "Error": null
+        }
+      }
+    ],
+    "RootObservation": {
+      "Provenance": "explicit_caller_root_storage; not_recovered_global",
+      "ByteCount": 35,
+      "Sha256": "8d0cff6c8953313f223040943b3e6be05c6e62cfff7f2873413ab80b00f1df8a"
+    },
+    "PrefixObservation": {
+      "Provenance": "explicit_caller_prefix_storage; not_recovered_global",
+      "ByteCount": 128,
+      "Sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca"
+    },
+    "Budget": {
+      "MaximumRegions": 1024,
+      "MaximumAccountedBytes": 67108864
+    },
+    "Phase": "LayoutBoundaryAt6dac3f",
+    "LastCompletedSourceCheckpoint": "0x6dac01",
+    "UnsupportedReason": null,
+    "CandidateCount": 540,
+    "ConstructedCount": 540,
+    "PlacedCount": 540,
+    "PrefixSetCount": 540,
+    "ArrayPublishedAt6da9d1": true,
+    "SourceAllocationRequestBytes": 4358888,
+    "AccountedManagedPayloadBytes": 21798720,
+    "MapStemSha256": "0859caf5944b3665ed75648232359e98b365370e7db7eff42b429c5d87707f79",
+    "RawRectSha256": "f92c0f02cf2dc6f34dc0368ed45c4dd8d453a44be940cf52655ced1d4591ca78",
+    "HeldRootObservation": {
+      "Provenance": "held_copy_of_explicit_caller_root",
+      "ByteCount": 35,
+      "Sha256": "8d0cff6c8953313f223040943b3e6be05c6e62cfff7f2873413ab80b00f1df8a"
+    },
+    "HeldPrefixObservation": {
+      "Provenance": "held_prefix_after_reported_operations",
+      "ByteCount": 128,
+      "Sha256": "c07d1773b85600228d5319d6dcb1b444f67c4b1917db8b8ee788e2a19da32402"
+    },
+    "HeldState": {
+      "HeldRegions": 540,
+      "HeldLists": 3240,
+      "EmptyHeldLists": 3240,
+      "DistinctHeldLists": 3240,
+      "DistinctSentinels": 6480,
+      "KnownBytes": 3095280,
+      "UnknownBytes": 1108080,
+      "TypedNodeSlotBytes": 155520,
+      "NeighborIndexStores": 4320,
+      "KnownZeroMapTrapCells": 276480,
+      "UnknownBarrierCells": 276480,
+      "CanonicalFormat": "GS-LAYOUT-HELD-v1",
+      "Sha256": "20a70e4ee3eb700ba0df4666165266cb59389a18a60f75cf8d229660941c8c27"
+    },
+    "MemberLoadingPerformed": false,
+    "MembersRegistered": false,
+    "NpcCreated": false,
+    "NpcRegistered": false,
+    "ScriptRegistered": false,
+    "ScriptExecuted": false,
+    "HeartbeatRegistered": false,
+    "WorldRegistered": false,
+    "ServerReady": false,
+    "Boundaries": [
+      "actual owned normal layout only:6da8f8..6dac3f; not a running/loaded map or original whole-function return",
+      "descriptor from this inspection's actual map_list/worldset/wor bytes; assignment and2048-candidate descriptor gate retained",
+      "prior full-map member scan remains separately reported; successful layout never masks its failure",
+      "explicit caller root/prefix storage only; hashes include trailing observed bytes, never serialized raw",
+      "NEW region/payload budgets are backing-array accounting, not total CLR heap or native allocation",
+      "held summary hashes actual bytes with knowledge/evidence and typed-list topology; unknown bytes are not zero observations",
+      "constructor proves MapTrap zero; Barrier remains unknown regardless of supplied member presence",
+      "NEW prefix rejection retains actual earlier construction/publication state; no fabricated rollback/completion",
+      "member/NPC/script/heartbeat/world registration not performed; no original GS/native/Lua execution, filesystem or CWD mutation"
+    ]
+  },
+  "edited": {
+    "Requested": true,
+    "LayoutInspectionSucceeded": true,
+    "Complete": true,
+    "Status": "normal_layout_boundary_reached; member_loading_not_performed",
+    "MapId": 100,
+    "AssignmentMatched": true,
+    "DescriptorAvailable": true,
+    "UpstreamMapInspectionSucceeded": true,
+    "UpstreamMapInspectionComplete": true,
+    "UpstreamMapStatus": "map_source_inspection_complete",
+    "MetadataSources": [
+      {
+        "Role": "map_list",
+        "File": {
+          "QueryPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+          "Status": "selected_bytes_read",
+          "Sha256": "53ff19c4d9e53b53772abd77a3536a19e7301f09ee50d46457ca71ab202e0495",
+          "ByteCount": 46414,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-2",
+            "RequestedPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+            "OpenedPathHex": "2F6D6170732F6D61705F6C6973742E696E69",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 669386892
+          },
+          "Error": null
+        }
+      },
+      {
+        "Role": "worldset_by_ServerCount",
+        "File": {
+          "QueryPathHex": "5C6D6170735C776F726C647365745F312E696E69",
+          "Status": "selected_bytes_read",
+          "Sha256": "908f55002b3912370c8e4d942ce46443bd94a957942e8fdfbfda756297a3d552",
+          "ByteCount": 1853,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-2",
+            "RequestedPathHex": "5C6D6170735C776F726C647365745F312E696E69",
+            "OpenedPathHex": "2F6D6170732F776F726C647365745F312E696E69",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 1129775702
+          },
+          "Error": null
+        }
+      },
+      {
+        "Role": "wor",
+        "File": {
+          "QueryPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+          "Status": "selected_bytes_read",
+          "Sha256": "45061b2239d914c3048333d0c51ded5a01de1e78b9aaed4cfbc0ac9c242381e9",
+          "ByteCount": 111,
+          "Origin": {
+            "Kind": "LooseMemory",
+            "SourceId": "cli-input-3",
+            "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+            "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2E776F72",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": null,
+            "ConfigurationKey": null,
+            "PackageFileId": null
+          },
+          "Error": null
+        }
+      }
+    ],
+    "RootObservation": {
+      "Provenance": "explicit_caller_root_storage; not_recovered_global",
+      "ByteCount": 35,
+      "Sha256": "8d0cff6c8953313f223040943b3e6be05c6e62cfff7f2873413ab80b00f1df8a"
+    },
+    "PrefixObservation": {
+      "Provenance": "explicit_caller_prefix_storage; not_recovered_global",
+      "ByteCount": 128,
+      "Sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca"
+    },
+    "Budget": {
+      "MaximumRegions": 1024,
+      "MaximumAccountedBytes": 67108864
+    },
+    "Phase": "LayoutBoundaryAt6dac3f",
+    "LastCompletedSourceCheckpoint": "0x6dac01",
+    "UnsupportedReason": null,
+    "CandidateCount": 4,
+    "ConstructedCount": 4,
+    "PlacedCount": 4,
+    "PrefixSetCount": 4,
+    "ArrayPublishedAt6da9d1": true,
+    "SourceAllocationRequestBytes": 32296,
+    "AccountedManagedPayloadBytes": 161472,
+    "MapStemSha256": "0859caf5944b3665ed75648232359e98b365370e7db7eff42b429c5d87707f79",
+    "RawRectSha256": "2e07a486a5ff62abf1479f1579897845e382545101c409f1e106c7645a4d398a",
+    "HeldRootObservation": {
+      "Provenance": "held_copy_of_explicit_caller_root",
+      "ByteCount": 35,
+      "Sha256": "8d0cff6c8953313f223040943b3e6be05c6e62cfff7f2873413ab80b00f1df8a"
+    },
+    "HeldPrefixObservation": {
+      "Provenance": "held_prefix_after_reported_operations",
+      "ByteCount": 128,
+      "Sha256": "c07d1773b85600228d5319d6dcb1b444f67c4b1917db8b8ee788e2a19da32402"
+    },
+    "HeldState": {
+      "HeldRegions": 4,
+      "HeldLists": 24,
+      "EmptyHeldLists": 24,
+      "DistinctHeldLists": 24,
+      "DistinctSentinels": 48,
+      "KnownBytes": 22928,
+      "UnknownBytes": 8208,
+      "TypedNodeSlotBytes": 1152,
+      "NeighborIndexStores": 32,
+      "KnownZeroMapTrapCells": 2048,
+      "UnknownBarrierCells": 2048,
+      "CanonicalFormat": "GS-LAYOUT-HELD-v1",
+      "Sha256": "2373c418d8de1a4eb3ef4044262b547a0cbc56168103fca0cc37c9e0f48fdfa0"
+    },
+    "MemberLoadingPerformed": false,
+    "MembersRegistered": false,
+    "NpcCreated": false,
+    "NpcRegistered": false,
+    "ScriptRegistered": false,
+    "ScriptExecuted": false,
+    "HeartbeatRegistered": false,
+    "WorldRegistered": false,
+    "ServerReady": false,
+    "Boundaries": [
+      "actual owned normal layout only:6da8f8..6dac3f; not a running/loaded map or original whole-function return",
+      "descriptor from this inspection's actual map_list/worldset/wor bytes; assignment and2048-candidate descriptor gate retained",
+      "prior full-map member scan remains separately reported; successful layout never masks its failure",
+      "explicit caller root/prefix storage only; hashes include trailing observed bytes, never serialized raw",
+      "NEW region/payload budgets are backing-array accounting, not total CLR heap or native allocation",
+      "held summary hashes actual bytes with knowledge/evidence and typed-list topology; unknown bytes are not zero observations",
+      "constructor proves MapTrap zero; Barrier remains unknown regardless of supplied member presence",
+      "NEW prefix rejection retains actual earlier construction/publication state; no fabricated rollback/completion",
+      "member/NPC/script/heartbeat/world registration not performed; no original GS/native/Lua execution, filesystem or CWD mutation"
+    ]
+  },
+  "partial": {
+    "Requested": true,
+    "LayoutInspectionSucceeded": false,
+    "Complete": false,
+    "Status": "unsupported_prefix_observation; constructed_partial_state_held",
+    "MapId": 100,
+    "AssignmentMatched": true,
+    "DescriptorAvailable": true,
+    "UpstreamMapInspectionSucceeded": true,
+    "UpstreamMapInspectionComplete": true,
+    "UpstreamMapStatus": "map_source_inspection_complete",
+    "MetadataSources": [
+      {
+        "Role": "map_list",
+        "File": {
+          "QueryPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+          "Status": "selected_bytes_read",
+          "Sha256": "53ff19c4d9e53b53772abd77a3536a19e7301f09ee50d46457ca71ab202e0495",
+          "ByteCount": 46414,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-2",
+            "RequestedPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+            "OpenedPathHex": "2F6D6170732F6D61705F6C6973742E696E69",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 669386892
+          },
+          "Error": null
+        }
+      },
+      {
+        "Role": "worldset_by_ServerCount",
+        "File": {
+          "QueryPathHex": "5C6D6170735C776F726C647365745F312E696E69",
+          "Status": "selected_bytes_read",
+          "Sha256": "908f55002b3912370c8e4d942ce46443bd94a957942e8fdfbfda756297a3d552",
+          "ByteCount": 1853,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-2",
+            "RequestedPathHex": "5C6D6170735C776F726C647365745F312E696E69",
+            "OpenedPathHex": "2F6D6170732F776F726C647365745F312E696E69",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 1129775702
+          },
+          "Error": null
+        }
+      },
+      {
+        "Role": "wor",
+        "File": {
+          "QueryPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+          "Status": "selected_bytes_read",
+          "Sha256": "565cd4b73513dd9c9f60a1b069072d42768c375b9da65906031576445cde53a3",
+          "ByteCount": 113,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-2",
+            "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+            "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2E776F72",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 4015120828
+          },
+          "Error": null
+        }
+      }
+    ],
+    "RootObservation": {
+      "Provenance": "explicit_caller_root_storage; not_recovered_global",
+      "ByteCount": 35,
+      "Sha256": "8d0cff6c8953313f223040943b3e6be05c6e62cfff7f2873413ab80b00f1df8a"
+    },
+    "PrefixObservation": {
+      "Provenance": "explicit_caller_prefix_storage; not_recovered_global",
+      "ByteCount": 1,
+      "Sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "Budget": {
+      "MaximumRegions": 1024,
+      "MaximumAccountedBytes": 67108864
+    },
+    "Phase": "NewUnsupportedPrefixObservation",
+    "LastCompletedSourceCheckpoint": "0x6da9f2",
+    "UnsupportedReason": "NEW unsupported: native read/write exceeds explicitly observed buffer.",
+    "CandidateCount": 540,
+    "ConstructedCount": 540,
+    "PlacedCount": 0,
+    "PrefixSetCount": 0,
+    "ArrayPublishedAt6da9d1": true,
+    "SourceAllocationRequestBytes": 4358888,
+    "AccountedManagedPayloadBytes": 21798720,
+    "MapStemSha256": "0859caf5944b3665ed75648232359e98b365370e7db7eff42b429c5d87707f79",
+    "RawRectSha256": "f92c0f02cf2dc6f34dc0368ed45c4dd8d453a44be940cf52655ced1d4591ca78",
+    "HeldRootObservation": {
+      "Provenance": "held_copy_of_explicit_caller_root",
+      "ByteCount": 35,
+      "Sha256": "8d0cff6c8953313f223040943b3e6be05c6e62cfff7f2873413ab80b00f1df8a"
+    },
+    "HeldPrefixObservation": {
+      "Provenance": "held_prefix_after_reported_operations",
+      "ByteCount": 1,
+      "Sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "HeldState": {
+      "HeldRegions": 540,
+      "HeldLists": 3240,
+      "EmptyHeldLists": 3240,
+      "DistinctHeldLists": 3240,
+      "DistinctSentinels": 6480,
+      "KnownBytes": 3073680,
+      "UnknownBytes": 1129680,
+      "TypedNodeSlotBytes": 155520,
+      "NeighborIndexStores": 0,
+      "KnownZeroMapTrapCells": 276480,
+      "UnknownBarrierCells": 276480,
+      "CanonicalFormat": "GS-LAYOUT-HELD-v1",
+      "Sha256": "1c2d9c653735e7e8f509d2d14cc7876074f4e21f3cf46a2c7948415f4bc5c59e"
+    },
+    "MemberLoadingPerformed": false,
+    "MembersRegistered": false,
+    "NpcCreated": false,
+    "NpcRegistered": false,
+    "ScriptRegistered": false,
+    "ScriptExecuted": false,
+    "HeartbeatRegistered": false,
+    "WorldRegistered": false,
+    "ServerReady": false,
+    "Boundaries": [
+      "actual owned normal layout only:6da8f8..6dac3f; not a running/loaded map or original whole-function return",
+      "descriptor from this inspection's actual map_list/worldset/wor bytes; assignment and2048-candidate descriptor gate retained",
+      "prior full-map member scan remains separately reported; successful layout never masks its failure",
+      "explicit caller root/prefix storage only; hashes include trailing observed bytes, never serialized raw",
+      "NEW region/payload budgets are backing-array accounting, not total CLR heap or native allocation",
+      "held summary hashes actual bytes with knowledge/evidence and typed-list topology; unknown bytes are not zero observations",
+      "constructor proves MapTrap zero; Barrier remains unknown regardless of supplied member presence",
+      "NEW prefix rejection retains actual earlier construction/publication state; no fabricated rollback/completion",
+      "member/NPC/script/heartbeat/world registration not performed; no original GS/native/Lua execution, filesystem or CWD mutation"
+    ]
+  },
+  "unassigned": {
+    "Requested": true,
+    "LayoutInspectionSucceeded": false,
+    "Complete": true,
+    "Status": "not_assigned_to_explicit_indices; layout_not_started",
+    "MapId": 100,
+    "AssignmentMatched": false,
+    "DescriptorAvailable": false,
+    "UpstreamMapInspectionSucceeded": true,
+    "UpstreamMapInspectionComplete": true,
+    "UpstreamMapStatus": "not_assigned_to_explicit_server_indices; regions_not_queried",
+    "MetadataSources": [
+      {
+        "Role": "map_list",
+        "File": {
+          "QueryPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+          "Status": "selected_bytes_read",
+          "Sha256": "53ff19c4d9e53b53772abd77a3536a19e7301f09ee50d46457ca71ab202e0495",
+          "ByteCount": 46414,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-2",
+            "RequestedPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+            "OpenedPathHex": "2F6D6170732F6D61705F6C6973742E696E69",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 669386892
+          },
+          "Error": null
+        }
+      },
+      {
+        "Role": "worldset_by_ServerCount",
+        "File": {
+          "QueryPathHex": "5C6D6170735C776F726C647365745F312E696E69",
+          "Status": "selected_bytes_read",
+          "Sha256": "908f55002b3912370c8e4d942ce46443bd94a957942e8fdfbfda756297a3d552",
+          "ByteCount": 1853,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-2",
+            "RequestedPathHex": "5C6D6170735C776F726C647365745F312E696E69",
+            "OpenedPathHex": "2F6D6170732F776F726C647365745F312E696E69",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 1129775702
+          },
+          "Error": null
+        }
+      }
+    ],
+    "RootObservation": {
+      "Provenance": "explicit_caller_root_storage; not_recovered_global",
+      "ByteCount": 35,
+      "Sha256": "8d0cff6c8953313f223040943b3e6be05c6e62cfff7f2873413ab80b00f1df8a"
+    },
+    "PrefixObservation": {
+      "Provenance": "explicit_caller_prefix_storage; not_recovered_global",
+      "ByteCount": 128,
+      "Sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca"
+    },
+    "Budget": {
+      "MaximumRegions": 1024,
+      "MaximumAccountedBytes": 67108864
+    },
+    "Phase": null,
+    "LastCompletedSourceCheckpoint": null,
+    "UnsupportedReason": null,
+    "CandidateCount": 0,
+    "ConstructedCount": 0,
+    "PlacedCount": 0,
+    "PrefixSetCount": 0,
+    "ArrayPublishedAt6da9d1": false,
+    "SourceAllocationRequestBytes": null,
+    "AccountedManagedPayloadBytes": null,
+    "MapStemSha256": null,
+    "RawRectSha256": null,
+    "HeldRootObservation": null,
+    "HeldPrefixObservation": null,
+    "HeldState": null,
+    "MemberLoadingPerformed": false,
+    "MembersRegistered": false,
+    "NpcCreated": false,
+    "NpcRegistered": false,
+    "ScriptRegistered": false,
+    "ScriptExecuted": false,
+    "HeartbeatRegistered": false,
+    "WorldRegistered": false,
+    "ServerReady": false,
+    "Boundaries": [
+      "actual owned normal layout only:6da8f8..6dac3f; not a running/loaded map or original whole-function return",
+      "descriptor from this inspection's actual map_list/worldset/wor bytes; assignment and2048-candidate descriptor gate retained",
+      "prior full-map member scan remains separately reported; successful layout never masks its failure",
+      "explicit caller root/prefix storage only; hashes include trailing observed bytes, never serialized raw",
+      "NEW region/payload budgets are backing-array accounting, not total CLR heap or native allocation",
+      "held summary hashes actual bytes with knowledge/evidence and typed-list topology; unknown bytes are not zero observations",
+      "constructor proves MapTrap zero; Barrier remains unknown regardless of supplied member presence",
+      "NEW prefix rejection retains actual earlier construction/publication state; no fabricated rollback/completion",
+      "member/NPC/script/heartbeat/world registration not performed; no original GS/native/Lua execution, filesystem or CWD mutation"
+    ]
+  },
+  "upstreamFailure": {
+    "Requested": true,
+    "LayoutInspectionSucceeded": true,
+    "Complete": true,
+    "Status": "normal_layout_boundary_reached; member_loading_not_performed",
+    "MapId": 100,
+    "AssignmentMatched": true,
+    "DescriptorAvailable": true,
+    "UpstreamMapInspectionSucceeded": false,
+    "UpstreamMapInspectionComplete": true,
+    "UpstreamMapStatus": "present_member_rejections; fixed_record_results_partial",
+    "MetadataSources": [
+      {
+        "Role": "map_list",
+        "File": {
+          "QueryPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+          "Status": "selected_bytes_read",
+          "Sha256": "53ff19c4d9e53b53772abd77a3536a19e7301f09ee50d46457ca71ab202e0495",
+          "ByteCount": 46414,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-2",
+            "RequestedPathHex": "5C6D6170735C6D61705F6C6973742E696E69",
+            "OpenedPathHex": "2F6D6170732F6D61705F6C6973742E696E69",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 669386892
+          },
+          "Error": null
+        }
+      },
+      {
+        "Role": "worldset_by_ServerCount",
+        "File": {
+          "QueryPathHex": "5C6D6170735C776F726C647365745F312E696E69",
+          "Status": "selected_bytes_read",
+          "Sha256": "908f55002b3912370c8e4d942ce46443bd94a957942e8fdfbfda756297a3d552",
+          "ByteCount": 1853,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-2",
+            "RequestedPathHex": "5C6D6170735C776F726C647365745F312E696E69",
+            "OpenedPathHex": "2F6D6170732F776F726C647365745F312E696E69",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 1129775702
+          },
+          "Error": null
+        }
+      },
+      {
+        "Role": "wor",
+        "File": {
+          "QueryPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+          "Status": "selected_bytes_read",
+          "Sha256": "565cd4b73513dd9c9f60a1b069072d42768c375b9da65906031576445cde53a3",
+          "ByteCount": 113,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-2",
+            "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD2E776F72",
+            "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2E776F72",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 1,
+            "ConfigurationKey": 3,
+            "PackageFileId": 4015120828
+          },
+          "Error": null
+        }
+      }
+    ],
+    "RootObservation": {
+      "Provenance": "explicit_caller_root_storage; not_recovered_global",
+      "ByteCount": 35,
+      "Sha256": "8d0cff6c8953313f223040943b3e6be05c6e62cfff7f2873413ab80b00f1df8a"
+    },
+    "PrefixObservation": {
+      "Provenance": "explicit_caller_prefix_storage; not_recovered_global",
+      "ByteCount": 128,
+      "Sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca"
+    },
+    "Budget": {
+      "MaximumRegions": 1024,
+      "MaximumAccountedBytes": 67108864
+    },
+    "Phase": "LayoutBoundaryAt6dac3f",
+    "LastCompletedSourceCheckpoint": "0x6dac01",
+    "UnsupportedReason": null,
+    "CandidateCount": 540,
+    "ConstructedCount": 540,
+    "PlacedCount": 540,
+    "PrefixSetCount": 540,
+    "ArrayPublishedAt6da9d1": true,
+    "SourceAllocationRequestBytes": 4358888,
+    "AccountedManagedPayloadBytes": 21798720,
+    "MapStemSha256": "0859caf5944b3665ed75648232359e98b365370e7db7eff42b429c5d87707f79",
+    "RawRectSha256": "f92c0f02cf2dc6f34dc0368ed45c4dd8d453a44be940cf52655ced1d4591ca78",
+    "HeldRootObservation": {
+      "Provenance": "held_copy_of_explicit_caller_root",
+      "ByteCount": 35,
+      "Sha256": "8d0cff6c8953313f223040943b3e6be05c6e62cfff7f2873413ab80b00f1df8a"
+    },
+    "HeldPrefixObservation": {
+      "Provenance": "held_prefix_after_reported_operations",
+      "ByteCount": 128,
+      "Sha256": "c07d1773b85600228d5319d6dcb1b444f67c4b1917db8b8ee788e2a19da32402"
+    },
+    "HeldState": {
+      "HeldRegions": 540,
+      "HeldLists": 3240,
+      "EmptyHeldLists": 3240,
+      "DistinctHeldLists": 3240,
+      "DistinctSentinels": 6480,
+      "KnownBytes": 3095280,
+      "UnknownBytes": 1108080,
+      "TypedNodeSlotBytes": 155520,
+      "NeighborIndexStores": 4320,
+      "KnownZeroMapTrapCells": 276480,
+      "UnknownBarrierCells": 276480,
+      "CanonicalFormat": "GS-LAYOUT-HELD-v1",
+      "Sha256": "20a70e4ee3eb700ba0df4666165266cb59389a18a60f75cf8d229660941c8c27"
+    },
+    "MemberLoadingPerformed": false,
+    "MembersRegistered": false,
+    "NpcCreated": false,
+    "NpcRegistered": false,
+    "ScriptRegistered": false,
+    "ScriptExecuted": false,
+    "HeartbeatRegistered": false,
+    "WorldRegistered": false,
+    "ServerReady": false,
+    "Boundaries": [
+      "actual owned normal layout only:6da8f8..6dac3f; not a running/loaded map or original whole-function return",
+      "descriptor from this inspection's actual map_list/worldset/wor bytes; assignment and2048-candidate descriptor gate retained",
+      "prior full-map member scan remains separately reported; successful layout never masks its failure",
+      "explicit caller root/prefix storage only; hashes include trailing observed bytes, never serialized raw",
+      "NEW region/payload budgets are backing-array accounting, not total CLR heap or native allocation",
+      "held summary hashes actual bytes with knowledge/evidence and typed-list topology; unknown bytes are not zero observations",
+      "constructor proves MapTrap zero; Barrier remains unknown regardless of supplied member presence",
+      "NEW prefix rejection retains actual earlier construction/publication state; no fabricated rollback/completion",
+      "member/NPC/script/heartbeat/world registration not performed; no original GS/native/Lua execution, filesystem or CWD mutation"
+    ]
+  },
+  "originalGsExecuted": false
+}
