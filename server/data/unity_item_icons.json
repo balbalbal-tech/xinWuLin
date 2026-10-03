@@ -1,0 +1,1485 @@
+{
+  "formatVersion": 1,
+  "provenance": {
+    "sourceRepository": "balbalbal-tech/jianxia2",
+    "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "sourceTables": [
+      {
+        "name": "auto_create_role",
+        "source": "Assets/Scripts/Assembly-CSharp/Data/JX_Create_role.cs",
+        "sourceSha256": "5b9f7454017515455a9f2bee955e7f99cf455be40617ad71f5add786521e15e7",
+        "offset": 3106902,
+        "storedBytes": 2153,
+        "storedSha256": "9011e33438540200d1739aceb2bb6c96ffc27bfdba26ddff96ac0d9949c8d351",
+        "compression": "deflate",
+        "decodedBytes": 13407,
+        "decodedSha256": "2f74f620131fb7986a4cd715fb7a1297244c570a3400dab719690108b408f10d",
+        "declaredRows": 70,
+        "decodedRows": 70,
+        "duplicateKeys": 0,
+        "unreadBytes": 0
+      },
+      {
+        "name": "item_prototype",
+        "source": "Assets/Scripts/Assembly-CSharp/Data/ItemPrototype.cs",
+        "sourceSha256": "d2c66baea6dfec403bf75fe9d73dc786f821972f56952e685aabc70bc3639896",
+        "offset": 597266,
+        "storedBytes": 145233,
+        "storedSha256": "80b1017aa137a8deee7ee7358b22fc7bb49db7f4e0ef4e1c373aea243068d8fd",
+        "compression": "deflate",
+        "decodedBytes": 2387266,
+        "decodedSha256": "e8eb6cc7363560d062fdef463dc07c5c998c532e1f5616038d220d9aeb08632b",
+        "declaredRows": 14802,
+        "decodedRows": 14802,
+        "duplicateKeys": 0,
+        "unreadBytes": 0
+      },
+      {
+        "name": "auto_resource_texture",
+        "source": "Assets/Scripts/Assembly-CSharp/Data/ResourceTexture.cs",
+        "sourceSha256": "738782c45a7520fb508ea9d54c499ef24a517ff4d23c201ed587da7e82941964",
+        "offset": 787713,
+        "storedBytes": 17430,
+        "storedSha256": "f3ec8cba0c71e6d1c01eb8118c977ec1184c05fd4a82760899e214895f39b896",
+        "compression": "deflate",
+        "decodedBytes": 53912,
+        "decodedSha256": "141704fcc6e4abfffffd7c679dd1bbd3c41c732ac0041faff33bbd6904c7daf3",
+        "declaredRows": 3476,
+        "decodedRows": 3476,
+        "duplicateKeys": 0,
+        "unreadBytes": 0
+      }
+    ]
+  },
+  "scope": "All distinct initial-inventory items referenced by native auto_create_role",
+  "coordinateConvention": "Source NGUI atlas sprite pixel coordinates; preserve explicit padding and logical size",
+  "records": [
+    {
+      "itemTypeID": 1001,
+      "itemIconId": 10001,
+      "iconResource": {
+        "Id": 10001,
+        "strFile": "wea_bla_003a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item.prefab",
+          "guid": "148a32e1a2a1c014e842682d0cac9170",
+          "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+          "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item.mat",
+          "guid": "c0dd52073d56b004abbfce7860075b87",
+          "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+          "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item.png",
+          "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+          "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+          "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "wea_bla_003a0",
+          "x": 1523,
+          "y": 2,
+          "width": 104,
+          "height": 112,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 9,
+          "paddingRight": 7,
+          "paddingTop": 4,
+          "paddingBottom": 4
+        },
+        "rect": [
+          1523,
+          2,
+          104,
+          112
+        ],
+        "padding": {
+          "left": 9,
+          "top": 4,
+          "right": 7,
+          "bottom": 4
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 1002,
+      "itemIconId": 10002,
+      "iconResource": {
+        "Id": 10002,
+        "strFile": "wea_ddao_001a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item.prefab",
+          "guid": "148a32e1a2a1c014e842682d0cac9170",
+          "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+          "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item.mat",
+          "guid": "c0dd52073d56b004abbfce7860075b87",
+          "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+          "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item.png",
+          "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+          "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+          "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "wea_ddao_001a0",
+          "x": 2,
+          "y": 612,
+          "width": 120,
+          "height": 120,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 0,
+          "paddingRight": 0,
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "rect": [
+          2,
+          612,
+          120,
+          120
+        ],
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 1003,
+      "itemIconId": 10003,
+      "iconResource": {
+        "Id": 10003,
+        "strFile": "wea_swd_003a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item_1",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item_1.prefab",
+          "guid": "76621cfd1dedf5c4593de3ffc180bee0",
+          "sha256": "1a761a18b7b650ac2461a2312981f7c39704d4808eccf1e2eae1b638df5fb7a9",
+          "metaSha256": "c6ad737765f2e4fd0dea1325a36b02477f9db2e08085e43e5017d50db611cdb7"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item_1.mat",
+          "guid": "c64c40c9bdea0a249b3529001e4c717a",
+          "sha256": "6f34769b0c455194f38852f2fe81bc6c6a31dff7e69f719ebc02ee25de6f8e58",
+          "metaSha256": "2e8b8951156362550af73e94f72b6e6fbb427245d422783eb370074cebe1d22f"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item_1.png",
+          "guid": "83d079cd4e3aebf48a53d18d125b5b59",
+          "sha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0",
+          "metaSha256": "9ed62603a0bbeab674b2df76ca99d8f035b74bcc705bfddc1c3b98a780d22d99",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "wea_swd_003a0",
+          "x": 1646,
+          "y": 243,
+          "width": 110,
+          "height": 112,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 7,
+          "paddingRight": 3,
+          "paddingTop": 4,
+          "paddingBottom": 4
+        },
+        "rect": [
+          1646,
+          243,
+          110,
+          112
+        ],
+        "padding": {
+          "left": 7,
+          "top": 4,
+          "right": 3,
+          "bottom": 4
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 1004,
+      "itemIconId": 10004,
+      "iconResource": {
+        "Id": 10004,
+        "strFile": "Wea_lingzhi_001a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item_1",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item_1.prefab",
+          "guid": "76621cfd1dedf5c4593de3ffc180bee0",
+          "sha256": "1a761a18b7b650ac2461a2312981f7c39704d4808eccf1e2eae1b638df5fb7a9",
+          "metaSha256": "c6ad737765f2e4fd0dea1325a36b02477f9db2e08085e43e5017d50db611cdb7"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item_1.mat",
+          "guid": "c64c40c9bdea0a249b3529001e4c717a",
+          "sha256": "6f34769b0c455194f38852f2fe81bc6c6a31dff7e69f719ebc02ee25de6f8e58",
+          "metaSha256": "2e8b8951156362550af73e94f72b6e6fbb427245d422783eb370074cebe1d22f"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item_1.png",
+          "guid": "83d079cd4e3aebf48a53d18d125b5b59",
+          "sha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0",
+          "metaSha256": "9ed62603a0bbeab674b2df76ca99d8f035b74bcc705bfddc1c3b98a780d22d99",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "Wea_lingzhi_001a0",
+          "x": 246,
+          "y": 734,
+          "width": 118,
+          "height": 120,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 1,
+          "paddingRight": 1,
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "rect": [
+          246,
+          734,
+          118,
+          120
+        ],
+        "padding": {
+          "left": 1,
+          "top": 0,
+          "right": 1,
+          "bottom": 0
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 1005,
+      "itemIconId": 10005,
+      "iconResource": {
+        "Id": 10005,
+        "strFile": "wea_han_003a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item.prefab",
+          "guid": "148a32e1a2a1c014e842682d0cac9170",
+          "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+          "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item.mat",
+          "guid": "c0dd52073d56b004abbfce7860075b87",
+          "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+          "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item.png",
+          "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+          "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+          "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "wea_han_003a0",
+          "x": 1931,
+          "y": 2,
+          "width": 90,
+          "height": 94,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 17,
+          "paddingRight": 13,
+          "paddingTop": 17,
+          "paddingBottom": 9
+        },
+        "rect": [
+          1931,
+          2,
+          90,
+          94
+        ],
+        "padding": {
+          "left": 17,
+          "top": 17,
+          "right": 13,
+          "bottom": 9
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 1006,
+      "itemIconId": 10006,
+      "iconResource": {
+        "Id": 10006,
+        "strFile": "wea_qan_001a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item_1",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item_1.prefab",
+          "guid": "76621cfd1dedf5c4593de3ffc180bee0",
+          "sha256": "1a761a18b7b650ac2461a2312981f7c39704d4808eccf1e2eae1b638df5fb7a9",
+          "metaSha256": "c6ad737765f2e4fd0dea1325a36b02477f9db2e08085e43e5017d50db611cdb7"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item_1.mat",
+          "guid": "c64c40c9bdea0a249b3529001e4c717a",
+          "sha256": "6f34769b0c455194f38852f2fe81bc6c6a31dff7e69f719ebc02ee25de6f8e58",
+          "metaSha256": "2e8b8951156362550af73e94f72b6e6fbb427245d422783eb370074cebe1d22f"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item_1.png",
+          "guid": "83d079cd4e3aebf48a53d18d125b5b59",
+          "sha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0",
+          "metaSha256": "9ed62603a0bbeab674b2df76ca99d8f035b74bcc705bfddc1c3b98a780d22d99",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "wea_qan_001a0",
+          "x": 766,
+          "y": 1182,
+          "width": 112,
+          "height": 108,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 8,
+          "paddingRight": 0,
+          "paddingTop": 12,
+          "paddingBottom": 0
+        },
+        "rect": [
+          766,
+          1182,
+          112,
+          108
+        ],
+        "padding": {
+          "left": 8,
+          "top": 12,
+          "right": 0,
+          "bottom": 0
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 1007,
+      "itemIconId": 10007,
+      "iconResource": {
+        "Id": 10007,
+        "strFile": "wea_dar_003a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item.prefab",
+          "guid": "148a32e1a2a1c014e842682d0cac9170",
+          "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+          "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item.mat",
+          "guid": "c0dd52073d56b004abbfce7860075b87",
+          "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+          "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item.png",
+          "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+          "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+          "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "wea_dar_003a0",
+          "x": 2,
+          "y": 856,
+          "width": 120,
+          "height": 120,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 0,
+          "paddingRight": 0,
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "rect": [
+          2,
+          856,
+          120,
+          120
+        ],
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 1008,
+      "itemIconId": 30619,
+      "iconResource": {
+        "Id": 30619,
+        "strFile": "wea_gon_001a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item.prefab",
+          "guid": "148a32e1a2a1c014e842682d0cac9170",
+          "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+          "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item.mat",
+          "guid": "c0dd52073d56b004abbfce7860075b87",
+          "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+          "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item.png",
+          "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+          "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+          "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "wea_gon_001a0",
+          "x": 1494,
+          "y": 980,
+          "width": 88,
+          "height": 94,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 14,
+          "paddingRight": 18,
+          "paddingTop": 14,
+          "paddingBottom": 12
+        },
+        "rect": [
+          1494,
+          980,
+          88,
+          94
+        ],
+        "padding": {
+          "left": 14,
+          "top": 14,
+          "right": 18,
+          "bottom": 12
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 1009,
+      "itemIconId": 30649,
+      "iconResource": {
+        "Id": 30649,
+        "strFile": "wea_sta_003a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item_1",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item_1.prefab",
+          "guid": "76621cfd1dedf5c4593de3ffc180bee0",
+          "sha256": "1a761a18b7b650ac2461a2312981f7c39704d4808eccf1e2eae1b638df5fb7a9",
+          "metaSha256": "c6ad737765f2e4fd0dea1325a36b02477f9db2e08085e43e5017d50db611cdb7"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item_1.mat",
+          "guid": "c64c40c9bdea0a249b3529001e4c717a",
+          "sha256": "6f34769b0c455194f38852f2fe81bc6c6a31dff7e69f719ebc02ee25de6f8e58",
+          "metaSha256": "2e8b8951156362550af73e94f72b6e6fbb427245d422783eb370074cebe1d22f"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item_1.png",
+          "guid": "83d079cd4e3aebf48a53d18d125b5b59",
+          "sha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0",
+          "metaSha256": "9ed62603a0bbeab674b2df76ca99d8f035b74bcc705bfddc1c3b98a780d22d99",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "wea_sta_003a0",
+          "x": 1425,
+          "y": 354,
+          "width": 110,
+          "height": 116,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 7,
+          "paddingRight": 3,
+          "paddingTop": 1,
+          "paddingBottom": 3
+        },
+        "rect": [
+          1425,
+          354,
+          110,
+          116
+        ],
+        "padding": {
+          "left": 7,
+          "top": 1,
+          "right": 3,
+          "bottom": 3
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 1010,
+      "itemIconId": 30597,
+      "iconResource": {
+        "Id": 30597,
+        "strFile": "wea_can_003a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item.prefab",
+          "guid": "148a32e1a2a1c014e842682d0cac9170",
+          "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+          "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item.mat",
+          "guid": "c0dd52073d56b004abbfce7860075b87",
+          "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+          "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item.png",
+          "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+          "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+          "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "wea_can_003a0",
+          "x": 364,
+          "y": 363,
+          "width": 118,
+          "height": 118,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 0,
+          "paddingRight": 2,
+          "paddingTop": 0,
+          "paddingBottom": 2
+        },
+        "rect": [
+          364,
+          363,
+          118,
+          118
+        ],
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 2,
+          "bottom": 2
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 1011,
+      "itemIconId": 30591,
+      "iconResource": {
+        "Id": 30591,
+        "strFile": "wea_bru_003a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item.prefab",
+          "guid": "148a32e1a2a1c014e842682d0cac9170",
+          "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+          "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item.mat",
+          "guid": "c0dd52073d56b004abbfce7860075b87",
+          "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+          "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item.png",
+          "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+          "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+          "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "wea_bru_003a0",
+          "x": 246,
+          "y": 485,
+          "width": 116,
+          "height": 120,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 0,
+          "paddingRight": 4,
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "rect": [
+          246,
+          485,
+          116,
+          120
+        ],
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 4,
+          "bottom": 0
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 1012,
+      "itemIconId": 30641,
+      "iconResource": {
+        "Id": 30641,
+        "strFile": "wea_qin_003a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item_1",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item_1.prefab",
+          "guid": "76621cfd1dedf5c4593de3ffc180bee0",
+          "sha256": "1a761a18b7b650ac2461a2312981f7c39704d4808eccf1e2eae1b638df5fb7a9",
+          "metaSha256": "c6ad737765f2e4fd0dea1325a36b02477f9db2e08085e43e5017d50db611cdb7"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item_1.mat",
+          "guid": "c64c40c9bdea0a249b3529001e4c717a",
+          "sha256": "6f34769b0c455194f38852f2fe81bc6c6a31dff7e69f719ebc02ee25de6f8e58",
+          "metaSha256": "2e8b8951156362550af73e94f72b6e6fbb427245d422783eb370074cebe1d22f"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item_1.png",
+          "guid": "83d079cd4e3aebf48a53d18d125b5b59",
+          "sha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0",
+          "metaSha256": "9ed62603a0bbeab674b2df76ca99d8f035b74bcc705bfddc1c3b98a780d22d99",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "wea_qin_003a0",
+          "x": 541,
+          "y": 844,
+          "width": 120,
+          "height": 108,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 0,
+          "paddingRight": 0,
+          "paddingTop": 0,
+          "paddingBottom": 12
+        },
+        "rect": [
+          541,
+          844,
+          120,
+          108
+        ],
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 12
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 1013,
+      "itemIconId": 30663,
+      "iconResource": {
+        "Id": 30663,
+        "strFile": "wea_zhua_001a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item_1",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item_1.prefab",
+          "guid": "76621cfd1dedf5c4593de3ffc180bee0",
+          "sha256": "1a761a18b7b650ac2461a2312981f7c39704d4808eccf1e2eae1b638df5fb7a9",
+          "metaSha256": "c6ad737765f2e4fd0dea1325a36b02477f9db2e08085e43e5017d50db611cdb7"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item_1.mat",
+          "guid": "c64c40c9bdea0a249b3529001e4c717a",
+          "sha256": "6f34769b0c455194f38852f2fe81bc6c6a31dff7e69f719ebc02ee25de6f8e58",
+          "metaSha256": "2e8b8951156362550af73e94f72b6e6fbb427245d422783eb370074cebe1d22f"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item_1.png",
+          "guid": "83d079cd4e3aebf48a53d18d125b5b59",
+          "sha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0",
+          "metaSha256": "9ed62603a0bbeab674b2df76ca99d8f035b74bcc705bfddc1c3b98a780d22d99",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "wea_zhua_001a0",
+          "x": 309,
+          "y": 1619,
+          "width": 80,
+          "height": 86,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 18,
+          "paddingRight": 22,
+          "paddingTop": 19,
+          "paddingBottom": 15
+        },
+        "rect": [
+          309,
+          1619,
+          80,
+          86
+        ],
+        "padding": {
+          "left": 18,
+          "top": 19,
+          "right": 22,
+          "bottom": 15
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 1014,
+      "itemIconId": 30617,
+      "iconResource": {
+        "Id": 30617,
+        "strFile": "Wea_di_001a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item.prefab",
+          "guid": "148a32e1a2a1c014e842682d0cac9170",
+          "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+          "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item.mat",
+          "guid": "c0dd52073d56b004abbfce7860075b87",
+          "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+          "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item.png",
+          "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+          "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+          "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "Wea_di_001a0",
+          "x": 1629,
+          "y": 226,
+          "width": 98,
+          "height": 88,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 14,
+          "paddingRight": 8,
+          "paddingTop": 20,
+          "paddingBottom": 12
+        },
+        "rect": [
+          1629,
+          226,
+          98,
+          88
+        ],
+        "padding": {
+          "left": 14,
+          "top": 20,
+          "right": 8,
+          "bottom": 12
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 1015,
+      "itemIconId": 30672,
+      "iconResource": {
+        "Id": 30672,
+        "strFile": "wea_dagger_01aa0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item.prefab",
+          "guid": "148a32e1a2a1c014e842682d0cac9170",
+          "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+          "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item.mat",
+          "guid": "c0dd52073d56b004abbfce7860075b87",
+          "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+          "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item.png",
+          "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+          "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+          "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "wea_dagger_01aa0",
+          "x": 124,
+          "y": 124,
+          "width": 120,
+          "height": 118,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 0,
+          "paddingRight": 0,
+          "paddingTop": 0,
+          "paddingBottom": 2
+        },
+        "rect": [
+          124,
+          124,
+          120,
+          118
+        ],
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 2
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 1084,
+      "itemIconId": 30591,
+      "iconResource": {
+        "Id": 30591,
+        "strFile": "wea_bru_003a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item.prefab",
+          "guid": "148a32e1a2a1c014e842682d0cac9170",
+          "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+          "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item.mat",
+          "guid": "c0dd52073d56b004abbfce7860075b87",
+          "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+          "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item.png",
+          "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+          "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+          "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "wea_bru_003a0",
+          "x": 246,
+          "y": 485,
+          "width": 116,
+          "height": 120,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 0,
+          "paddingRight": 4,
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "rect": [
+          246,
+          485,
+          116,
+          120
+        ],
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 4,
+          "bottom": 0
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 21001,
+      "itemIconId": 31284,
+      "iconResource": {
+        "Id": 31284,
+        "strFile": "horse_07a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item_1",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item_1.prefab",
+          "guid": "76621cfd1dedf5c4593de3ffc180bee0",
+          "sha256": "1a761a18b7b650ac2461a2312981f7c39704d4808eccf1e2eae1b638df5fb7a9",
+          "metaSha256": "c6ad737765f2e4fd0dea1325a36b02477f9db2e08085e43e5017d50db611cdb7"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item_1.mat",
+          "guid": "c64c40c9bdea0a249b3529001e4c717a",
+          "sha256": "6f34769b0c455194f38852f2fe81bc6c6a31dff7e69f719ebc02ee25de6f8e58",
+          "metaSha256": "2e8b8951156362550af73e94f72b6e6fbb427245d422783eb370074cebe1d22f"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item_1.png",
+          "guid": "83d079cd4e3aebf48a53d18d125b5b59",
+          "sha256": "48766e6738720d16a9a9df6dfba6e1b9cad3e146a9dbcb5f921bbb61060571c0",
+          "metaSha256": "9ed62603a0bbeab674b2df76ca99d8f035b74bcc705bfddc1c3b98a780d22d99",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "horse_07a0",
+          "x": 659,
+          "y": 1062,
+          "width": 114,
+          "height": 112,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 3,
+          "paddingRight": 3,
+          "paddingTop": 7,
+          "paddingBottom": 1
+        },
+        "rect": [
+          659,
+          1062,
+          114,
+          112
+        ],
+        "padding": {
+          "left": 3,
+          "top": 7,
+          "right": 3,
+          "bottom": 1
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      }
+    },
+    {
+      "itemTypeID": 31570,
+      "itemIconId": 30584,
+      "iconResource": {
+        "Id": 30584,
+        "strFile": "skius_005a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item.prefab",
+          "guid": "148a32e1a2a1c014e842682d0cac9170",
+          "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+          "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item.mat",
+          "guid": "c0dd52073d56b004abbfce7860075b87",
+          "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+          "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item.png",
+          "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+          "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+          "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "skius_005a0",
+          "x": 1745,
+          "y": 1132,
+          "width": 80,
+          "height": 79,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 0,
+          "paddingRight": 0,
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "rect": [
+          1745,
+          1132,
+          80,
+          79
+        ],
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "logicalSize": {
+          "width": 80,
+          "height": 79
+        }
+      }
+    },
+    {
+      "itemTypeID": 31827,
+      "itemIconId": 31243,
+      "iconResource": {
+        "Id": 31243,
+        "strFile": "wea_jian_001a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item.prefab",
+          "guid": "148a32e1a2a1c014e842682d0cac9170",
+          "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+          "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item.mat",
+          "guid": "c0dd52073d56b004abbfce7860075b87",
+          "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+          "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item.png",
+          "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+          "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+          "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "wea_jian_001a0",
+          "x": 993,
+          "y": 1802,
+          "width": 72,
+          "height": 76,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 4,
+          "paddingRight": 4,
+          "paddingTop": 3,
+          "paddingBottom": 1
+        },
+        "rect": [
+          993,
+          1802,
+          72,
+          76
+        ],
+        "padding": {
+          "left": 4,
+          "top": 3,
+          "right": 4,
+          "bottom": 1
+        },
+        "logicalSize": {
+          "width": 80,
+          "height": 80
+        }
+      }
+    },
+    {
+      "itemTypeID": 32056,
+      "itemIconId": 32242,
+      "iconResource": {
+        "Id": 32242,
+        "strFile": "skius_006a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item_3",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item_3.prefab",
+          "guid": "f18932d4e26081f42884453f1938ec77",
+          "sha256": "724500e2dca448d17beec2205d26daf62eff249a3b6214d2b7a302ec428e68bf",
+          "metaSha256": "8bde690e9d26c933dd94251105f81ab48361ed43b20ac24dca43664a87fd5617"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item_3.mat",
+          "guid": "c6f2dc50967e61c40bca0d2311c7ae48",
+          "sha256": "11743d4186f8e272b73784f8586e0390a9c20f58c08c08787cc89aa6a301696e",
+          "metaSha256": "9ac14b72655c4ef5b597cf1fd45d8a275d979e775700e4f91a03ebc7571bfcbf"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item_3.png",
+          "guid": "e818334cb43b8cf43b2778ecfc372b32",
+          "sha256": "b3c11bbe8483735944a54cd3020569d38ed65d28e845d715ad237978dcc594f7",
+          "metaSha256": "da0d2b6ec5757bd56c357f8d9ce3c42dfeac5e89c0c4232426aa06465fbb70bd",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "skius_006a0",
+          "x": 627,
+          "y": 1894,
+          "width": 80,
+          "height": 80,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 0,
+          "paddingRight": 0,
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "rect": [
+          627,
+          1894,
+          80,
+          80
+        ],
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "logicalSize": {
+          "width": 80,
+          "height": 80
+        }
+      }
+    },
+    {
+      "itemTypeID": 34801,
+      "itemIconId": 31935,
+      "iconResource": {
+        "Id": 31935,
+        "strFile": "prop_0561"
+      },
+      "iconAtlas": {
+        "name": "UI_Item_2",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item_2.prefab",
+          "guid": "f51c4be18b44ff94189451e091e8b24f",
+          "sha256": "4f69aead30ef61c996e84962dd31848bc4bf2a620340eda6c4bd70d4883cd029",
+          "metaSha256": "e3292e4e39e7e408a3b22cbbe0e8baba8e32725a749cd7d64a3859ab7af0f646"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item_2.mat",
+          "guid": "a7ab262ccbc38914993562ebd8a256b0",
+          "sha256": "9fb0c55ac1b13fff5adc1fd047046bc895f6a9107a50c491aa4dd59a7ff4f909",
+          "metaSha256": "c7f469d21da6d07d63614eb595f109f88fee8269f3f54863cf5397a9b334a628"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item_2.png",
+          "guid": "dd7cfe6f3f5c0e54fac676fa3fd67a8e",
+          "sha256": "d95c5f0aa4a71fc4df3cd3abc8bff90cc5e81e2fcc871443086c1d85b3e1872b",
+          "metaSha256": "913ac93d4d866c393af6db14923b7168b9737515e76e939fcf0640ded434fca7",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "prop_0561",
+          "x": 368,
+          "y": 832,
+          "width": 70,
+          "height": 56,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 8,
+          "paddingRight": 2,
+          "paddingTop": 15,
+          "paddingBottom": 9
+        },
+        "rect": [
+          368,
+          832,
+          70,
+          56
+        ],
+        "padding": {
+          "left": 8,
+          "top": 15,
+          "right": 2,
+          "bottom": 9
+        },
+        "logicalSize": {
+          "width": 80,
+          "height": 80
+        }
+      }
+    },
+    {
+      "itemTypeID": 34901,
+      "itemIconId": 31440,
+      "iconResource": {
+        "Id": 31440,
+        "strFile": "prop_0397"
+      },
+      "iconAtlas": {
+        "name": "UI_Item_2",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item_2.prefab",
+          "guid": "f51c4be18b44ff94189451e091e8b24f",
+          "sha256": "4f69aead30ef61c996e84962dd31848bc4bf2a620340eda6c4bd70d4883cd029",
+          "metaSha256": "e3292e4e39e7e408a3b22cbbe0e8baba8e32725a749cd7d64a3859ab7af0f646"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item_2.mat",
+          "guid": "a7ab262ccbc38914993562ebd8a256b0",
+          "sha256": "9fb0c55ac1b13fff5adc1fd047046bc895f6a9107a50c491aa4dd59a7ff4f909",
+          "metaSha256": "c7f469d21da6d07d63614eb595f109f88fee8269f3f54863cf5397a9b334a628"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item_2.png",
+          "guid": "dd7cfe6f3f5c0e54fac676fa3fd67a8e",
+          "sha256": "d95c5f0aa4a71fc4df3cd3abc8bff90cc5e81e2fcc871443086c1d85b3e1872b",
+          "metaSha256": "913ac93d4d866c393af6db14923b7168b9737515e76e939fcf0640ded434fca7",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "prop_0397",
+          "x": 838,
+          "y": 1653,
+          "width": 80,
+          "height": 76,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 0,
+          "paddingRight": 0,
+          "paddingTop": 1,
+          "paddingBottom": 3
+        },
+        "rect": [
+          838,
+          1653,
+          80,
+          76
+        ],
+        "padding": {
+          "left": 0,
+          "top": 1,
+          "right": 0,
+          "bottom": 3
+        },
+        "logicalSize": {
+          "width": 80,
+          "height": 80
+        }
+      }
+    },
+    {
+      "itemTypeID": 34925,
+      "itemIconId": 32588,
+      "iconResource": {
+        "Id": 32588,
+        "strFile": "wea_hugesword_01a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item_4",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item_4.prefab",
+          "guid": "a95e498c74702cd468742e616633075b",
+          "sha256": "3a49396852ae1f1c8d84241d051accde743192996e91e33f8adc59e81795f05c",
+          "metaSha256": "ae3bb47e34362ca99c71f18c1e85af45a9c9e6064550857a345739976a4deb63"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item_4.mat",
+          "guid": "dd5191fb16544ad44bdbe438960a4351",
+          "sha256": "bbd61cb9ec6cec5daf0fda69cbc22c80502962e6ab03792fb96a1a0b3b9b0d73",
+          "metaSha256": "14c1df95ebe3f135ec3c9000b79aa9c24d08d7317ea2a204cf4f822953a77af3"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item_4.png",
+          "guid": "3c20b322a7efa164983d156279d15ae0",
+          "sha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e",
+          "metaSha256": "24fb2d553baff176487bdebc1d6614d8052f0fe1ef80db090d42b3dbe0397177",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "wea_hugesword_01a0",
+          "x": 1506,
+          "y": 1702,
+          "width": 76,
+          "height": 80,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 2,
+          "paddingRight": 2,
+          "paddingTop": 0,
+          "paddingBottom": 0
+        },
+        "rect": [
+          1506,
+          1702,
+          76,
+          80
+        ],
+        "padding": {
+          "left": 2,
+          "top": 0,
+          "right": 2,
+          "bottom": 0
+        },
+        "logicalSize": {
+          "width": 80,
+          "height": 80
+        }
+      }
+    }
+  ]
+}
