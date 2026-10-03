@@ -251,6 +251,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The opt-in layout inspection](layout-inspection/README.md) composes the real byte-backed map descriptor with actual held region construction and reports bounded state/identity digests. Independent post-integration validation passes six scenarios / 52 assertions, 47 CLI checks, three full-state cross-language oracles and three byte-identical historical CLI comparisons. All five old runner entrypoints also pass independently, retaining ten assertion files unchanged. Original Map100 produces 540 regions / 4,320 neighbor stores; an original rect edit produces 4 / 32. Explicit caller observations are fingerprinted only, partial construction remains visible, and earlier map-scan failure retains exit two. Member loading, registration and server readiness are still false.
 
+## Stage 49: NPC +1388 and actual +144c queue ownership
+
+[The next source-order pair](npc-child-1388/README.md) preserves the two-byte child constructor and owns the existing concrete five-slot FIFO with its exact cursor initialization. Independent Release validation passes eleven scenarios / 565,846 assertions, fifteen static tests and the unchanged FIFO suite of eleven scenarios / 464,067 assertions. Historical constructor observations retain 187 / 120 unknown bytes despite later real queue mutations; NEW backing values do not rewrite source knowledge. No earlier source/test file changed. Admission, execution and complete NPC construction remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

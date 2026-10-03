@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "integrationBaseline": "5f3b8e68bde30caa6165741fcd3521dd9bb30a12",
+  "existingFilesChanged": [],
+  "dependencies": [
+    {
+      "path": "server/GS/ActorCommands/GsFoundation.ActorCommands.csproj",
+      "sha256": "5d2d69295b1de75b841ef35e88e7f0e698bc361161fed4b53ff8dce70a0f8683"
+    },
+    {
+      "path": "server/GS/ActorCommands/Recovered_RawNpcCommand.cs",
+      "sha256": "4a448275182cd6f0bc3d0301ef7b6c42cc60fcbfea3de58cc7373b5b5e90c2ae"
+    },
+    {
+      "path": "server/GS/ActorCommands/Recovered_RawNpcCommandQueue.cs",
+      "sha256": "9cdd387c66d5f310e89ddb2ab690eaa1f9e61f1a759d50967194a0be4883699a"
+    },
+    {
+      "path": "tests/GsFoundation.ActorCommands/GsFoundation.ActorCommands.Tests.csproj",
+      "sha256": "2892141941de5b0a7450cd4d2531c6ce6a0006b7c75fd4e768e89cb6581bcc6d"
+    },
+    {
+      "path": "tests/GsFoundation.ActorCommands/Program.cs",
+      "sha256": "1fa05b87c261ab23347cce6c39125cc089f539e4073154dee692d2903e02b1c5"
+    },
+    {
+      "path": "docs/gs-foundation/actor-commands/evidence/actor-command-contract.json",
+      "sha256": "ed1bbc357c24d2e850e5796673f6069bdb5fe2cb9efaa032836957ac23991d21"
+    },
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    }
+  ],
+  "notes": [
+    "No Character/Attribute shared factories are referenced or modified",
+    "Existing FIFO is held directly; its backing values are NEW managed storage",
+    "Constructor observations are immutable historical knowledge, not current slot knowledge"
+  ]
+}

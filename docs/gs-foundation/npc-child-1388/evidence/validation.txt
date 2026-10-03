@@ -1,0 +1,93 @@
+NPC +1388/+144c final verification
+
+=== debug-build.txt ===
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.07
+
+=== debug-tests.txt ===
+PASS 1388 constructor writes exactly two BYTEs
+PASS complete local helper call and owned observations
+PASS queue constructor distinguishes source unknowns from NEW CLR backing
+PASS append/pop/reset preserve historical knownness while real storage changes
+PASS held queue performs full/wrap/order operations without changing sibling
+PASS source-order group and independent owned instances
+PASS existing signed cursor/count safety restrictions retained
+PASS constructor trace outputs are independently owned
+PASS no imported state, broader initialization or execution API
+PASS seeded live queue mutations never reclassify source constructor slots
+PASS repeated child instances retain all 187 unwritten bytes
+PASS 11 scenarios / 565846 assertions
+
+=== release-build.txt ===
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.93
+
+=== release-tests.txt ===
+PASS 1388 constructor writes exactly two BYTEs
+PASS complete local helper call and owned observations
+PASS queue constructor distinguishes source unknowns from NEW CLR backing
+PASS append/pop/reset preserve historical knownness while real storage changes
+PASS held queue performs full/wrap/order operations without changing sibling
+PASS source-order group and independent owned instances
+PASS existing signed cursor/count safety restrictions retained
+PASS constructor trace outputs are independently owned
+PASS no imported state, broader initialization or execution API
+PASS seeded live queue mutations never reclassify source constructor slots
+PASS repeated child instances retain all 187 unwritten bytes
+PASS 11 scenarios / 565846 assertions
+
+=== static-tests.txt ===
+test_01_determinism (__main__.Tests.test_01_determinism) ... ok
+test_02_wrong_source (__main__.Tests.test_02_wrong_source) ... ok
+test_03_catalog_fingerprint (__main__.Tests.test_03_catalog_fingerprint) ... ok
+test_04_byte_tampering (__main__.Tests.test_04_byte_tampering) ... ok
+test_05_operand_annotation_rejected (__main__.Tests.test_05_operand_annotation_rejected) ... ok
+test_06_missing_body_rejected (__main__.Tests.test_06_missing_body_rejected) ... ok
+test_07_symbolic_store_width_not_assumed (__main__.Tests.test_07_symbolic_store_width_not_assumed) ... ok
+test_08_nonlocal_read_rejected (__main__.Tests.test_08_nonlocal_read_rejected) ... ok
+test_09_known_offsets_exact (__main__.Tests.test_09_known_offsets_exact) ... ok
+test_10_all_unwritten_observations_preserved (__main__.Tests.test_10_all_unwritten_observations_preserved) ... ok
+test_11_source_write_sets_cannot_overlap_earlier_siblings (__main__.Tests.test_11_source_write_sets_cannot_overlap_earlier_siblings) ... ok
+test_12_original_names_not_invented (__main__.Tests.test_12_original_names_not_invented) ... ok
+test_13_source_snapshot_explicitly_historical (__main__.Tests.test_13_source_snapshot_explicitly_historical) ... ok
+test_14_published_dependencies_unchanged (__main__.Tests.test_14_published_dependencies_unchanged) ... ok
+test_15_boundaries_remain_false (__main__.Tests.test_15_boundaries_remain_false) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.191s
+
+OK
+
+=== fifo-build.txt ===
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.54
+
+=== fifo-tests.txt ===
+PASS ELF-backed layout and explicit unimplemented upper boundaries: 19 assertions
+PASS instruction-derived modulo for every valid cursor combination: 30 assertions
+PASS fresh empty queue and zero-kind is not an empty sentinel: 36 assertions
+PASS fixed capacity, full rejection and no overwrite/expansion: 33 assertions
+PASS wraparound FIFO and pop clears only kind word: 37 assertions
+PASS Clear resets cursors only; stale slots never become pending: 15 assertions
+PASS owned snapshots and returned values never alias mutable queue storage: 11 assertions
+PASS all six fields preserve cartesian int32 boundary values: 46,876 assertions
+PASS raw storage does not apply game-kind clear/reject/execute policies: 6 assertions
+PASS 100,000 random operations versus independent native-arithmetic/list oracle: 416,941 assertions
+PASS NEW corrupt cursors reject without importing/emulating unsafe native state: 63 assertions
+PASS 11/11 scenarios; 464,067 assertions. Pure raw local storage only; pop/store are not admission or execution. No GS/native/Lua/network/runtime integration.
+
+Compile items: Recovered_NpcChild1388.cs only.
+All 7 declared dependency hashes verified unchanged. No existing source/test modifications.
+No original GS/native/Lua/network execution. Constructor-knownness snapshots remain historical after live adapter mutation.
