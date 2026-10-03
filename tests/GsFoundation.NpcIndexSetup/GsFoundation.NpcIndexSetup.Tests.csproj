@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/npc-index-setup/obj/tests/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/npc-index-setup/bin/tests/</BaseOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <GsFoundationDependenciesRoot Condition="'$(GsFoundationDependenciesRoot)' == ''">$(MSBuildThisFileDirectory)../../server/GS</GsFoundationDependenciesRoot>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(GsFoundationDependenciesRoot)/NpcFreshConstruction/GsFoundation.NpcFreshConstruction.csproj" />
+    <None Include="../../docs/gs-foundation/npc-index-setup/evidence/index-setup-contract.json" Link="index-setup-contract.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

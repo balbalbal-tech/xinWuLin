@@ -1,0 +1,54 @@
+{
+  "baseCommit": "42157d0eea229ab57fd2116cf56a96709c8cfecd",
+  "timestampUtc": "2026-10-03T18:42:51.039101+00:00",
+  "releaseAndDebugScenariosEach": 14,
+  "releaseAndDebugAssertionsEach": 898677,
+  "newStaticTests": 16,
+  "unchangedRootStaticTests": 30,
+  "unchangedCsharpRegressions": {
+    "NpcFreshConstruction": [
+      21,
+      681625
+    ],
+    "ActorSubobjects": [
+      10,
+      180842
+    ],
+    "AttributeFreshReset": [
+      14,
+      697234
+    ],
+    "AttributeConstruction": [
+      14,
+      713693
+    ],
+    "Ef8ManagedStorage": [
+      16,
+      272082
+    ],
+    "CharacterConstruction": [
+      12,
+      395186
+    ]
+  },
+  "rootAssertionDeltaExplanation": "Four extra checks from existing unchanged public-API reflection loop; no old assertion source edited",
+  "unchangedRegressionHashes": 16,
+  "pinnedInputs": 56,
+  "existingRootChange": "partial modifier only",
+  "sourceWrites": 10,
+  "writeFootprintBytes": 44,
+  "sourceUnknownBytesAfterFirstSetup": 1349,
+  "boundedLatestTraceEntries": 10,
+  "actualSameRootOwner": true,
+  "constructorFactsAndHeldResourcesPreserved": true,
+  "identityAssigned": false,
+  "poolIndexReserved": false,
+  "worldRegistered": false,
+  "originalGsExecuted": false,
+  "worlddbRead": false,
+  "serialFullServerCandidate": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "frozenPayloadAfterRun": "unchanged"
+}

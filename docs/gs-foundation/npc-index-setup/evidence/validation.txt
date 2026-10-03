@@ -1,0 +1,51 @@
+Frozen 2026-10-03, GS same-held-root index setup
+
+Published root baseline: 5a56344837bc1ee79d8ea3c805a48bef86c5e4b1
+Observed target HEAD during initial pins: 82414e85108417958feaa675d8f165d05b99f67e
+Target read-only; own source and all generated build outputs isolated in this staging.
+
+Final Debug:   14 scenarios / 898677 assertions, PASS
+Final Release: 14 scenarios / 898677 assertions, PASS
+All explicit builds: zero warnings, zero errors.
+New static tests: 16/16 PASS, 56 pinned dependency/source/project/resource checks.
+Whole-body proof: 2 functions, 170 code bytes, 1 direct call, 10 writes / 44 object bytes.
+Existing root static suite: 30/30 PASS (8.497 seconds).
+
+Unchanged public Release regressions, tested against the actual reviewed root delta:
+NpcFreshConstruction: 21 scenarios / 681625 assertions, PASS
+ActorSubobjects:      10 scenarios / 180842 assertions, PASS
+AttributeFreshReset:  14 scenarios / 697234 assertions, PASS
+AttributeConstruction:14 scenarios / 713693 assertions, PASS
+Ef8ManagedStorage:    16 scenarios / 272082 assertions, PASS
+CharacterConstruction:12 scenarios / 395186 assertions, PASS
+
+The old root suite's prior 681621 count becomes 681625 because its unchanged public
+API reflection loop now inspects the three additive public members and the index
+argument. The old source SHA and every old assertion are unchanged. The historical
+11 public-regression hashes remain exact; additional old root/owner inputs are pinned.
+
+Coverage includes all int32 boundaries; 4096 synthetic random index values; 128 full
+6704-byte knownness/value preservation comparisons; actual six-field overwrite from
+nonzero test observations; ten source PC/value trace records; repeat calls; 8 independent
+roots; immutable history; actual child/sentinel/map/node/backing identities; unchanged
+512-byte backing; disposal; NEW ordinal overflow before mutation; owned snapshots;
+and bounded latest-operation trace. The logical construction backing accounting stays
+9 successful requests / 2776 cumulative / 1696 peak / 1644 held until disposal.
+
+No source native call, allocator, original GS, Lua, emulator, socket, worlddb, credential,
+player save or runtime scheduling is used. Static decoding is instruction text plus
+finite symbolic argument/address/write-set propagation only. No CLR OOM is injected.
+
+Development issues corrected before final results:
+- New identity-preservation test initially enumerated a generic dictionary as
+  DictionaryEntry; corrected its test-only cast to the actual typed dictionary.
+- Static decoder initially retained tuple instruction records while JSON uses lists;
+  corrected its emitted record type; all code bytes and assertions remained intact.
+- An isolated old-suite clone lacked the ActorSubobjects JSON input; added that exact
+  published hash/input to the manifest, then rebuilt and reran without assertion edits.
+- dotnet run gave a build-only failure without diagnostics in this shell; all final
+  builds used explicit dotnet build followed by direct execution of our own test DLL.
+
+Root generated constructor plan and initialization facts are unchanged. Existing root
+source differs only by the reviewed partial modifier. New state mutation lives in the
+sibling partial file and never calls constructor Store() or appends initialization facts.

@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "authority": "GS_STATIC_ELF_ONLY",
+  "functions": [
+    {
+      "entry": 5956590,
+      "endExclusive": 5956669,
+      "sha256": "567257d41ac2d621a197503d9862144f74f2c54e28e9cecfc8ccfedbd0114e9b",
+      "codeHex": "554889e54883ec1048897df88975f4488b45f88b55f489500c488b45f88b55f4899008010000488b45f8488b55f84881c2180100004889c64889d7e81aba0300488b45f88b55f48990d8140000c9c3",
+      "exactDynamicSymbols": [],
+      "instructions": [
+        [
+          5956590,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5956591,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5956594,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          5956598,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5956602,
+          "8975f4",
+          "mov    DWORD PTR [rbp-0xc],esi"
+        ],
+        [
+          5956605,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5956609,
+          "8b55f4",
+          "mov    edx,DWORD PTR [rbp-0xc]"
+        ],
+        [
+          5956612,
+          "89500c",
+          "mov    DWORD PTR [rax+0xc],edx"
+        ],
+        [
+          5956615,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5956619,
+          "8b55f4",
+          "mov    edx,DWORD PTR [rbp-0xc]"
+        ],
+        [
+          5956622,
+          "899008010000",
+          "mov    DWORD PTR [rax+0x108],edx"
+        ],
+        [
+          5956628,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5956632,
+          "488b55f8",
+          "mov    rdx,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5956636,
+          "4881c218010000",
+          "add    rdx,0x118"
+        ],
+        [
+          5956643,
+          "4889c6",
+          "mov    rsi,rax"
+        ],
+        [
+          5956646,
+          "4889d7",
+          "mov    rdi,rdx"
+        ],
+        [
+          5956649,
+          "e81aba0300",
+          "call   5e9e48 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0xb857a>"
+        ],
+        [
+          5956654,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5956658,
+          "8b55f4",
+          "mov    edx,DWORD PTR [rbp-0xc]"
+        ],
+        [
+          5956661,
+          "8990d8140000",
+          "mov    DWORD PTR [rax+0x14d8],edx"
+        ],
+        [
+          5956667,
+          "c9",
+          "leave"
+        ],
+        [
+          5956668,
+          "c3",
+          "ret"
+        ]
+      ]
+    },
+    {
+      "entry": 6200904,
+      "endExclusive": 6200995,
+      "sha256": "518c8901a64d65f0cb6312960bc9e7bc959f3650ef73a54f6acc59e868a836ac",
+      "codeHex": "554889e548897df8488975f0488b45f8488b55f0488910488b45f8c7400800000000488b45f8c7400c00000000488b45f8c7401000000000488b45f8c7401400000000488b45f8c7401800000000488b45f8c7401c00000000c9c3",
+      "exactDynamicSymbols": [],
+      "instructions": [
+        [
+          6200904,
+          "55",
+          "push   rbp"
+        ],
+        [
+          6200905,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          6200908,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          6200912,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          6200916,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6200920,
+          "488b55f0",
+          "mov    rdx,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          6200924,
+          "488910",
+          "mov    QWORD PTR [rax],rdx"
+        ],
+        [
+          6200927,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6200931,
+          "c7400800000000",
+          "mov    DWORD PTR [rax+0x8],0x0"
+        ],
+        [
+          6200938,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6200942,
+          "c7400c00000000",
+          "mov    DWORD PTR [rax+0xc],0x0"
+        ],
+        [
+          6200949,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6200953,
+          "c7401000000000",
+          "mov    DWORD PTR [rax+0x10],0x0"
+        ],
+        [
+          6200960,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6200964,
+          "c7401400000000",
+          "mov    DWORD PTR [rax+0x14],0x0"
+        ],
+        [
+          6200971,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6200975,
+          "c7401800000000",
+          "mov    DWORD PTR [rax+0x18],0x0"
+        ],
+        [
+          6200982,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          6200986,
+          "c7401c00000000",
+          "mov    DWORD PTR [rax+0x1c],0x0"
+        ],
+        [
+          6200993,
+          "c9",
+          "leave"
+        ],
+        [
+          6200994,
+          "c3",
+          "ret"
+        ]
+      ]
+    }
+  ],
+  "proof": {
+    "writes": [
+      {
+        "site": 5956612,
+        "offset": 12,
+        "width": 4,
+        "value": "index"
+      },
+      {
+        "site": 5956622,
+        "offset": 264,
+        "width": 4,
+        "value": "index"
+      },
+      {
+        "site": 6200924,
+        "offset": 280,
+        "width": 8,
+        "value": "same-root"
+      },
+      {
+        "site": 6200931,
+        "offset": 288,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "site": 6200942,
+        "offset": 292,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "site": 6200953,
+        "offset": 296,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "site": 6200964,
+        "offset": 300,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "site": 6200975,
+        "offset": 304,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "site": 6200986,
+        "offset": 308,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "site": 5956661,
+        "offset": 5336,
+        "width": 4,
+        "value": "index"
+      }
+    ],
+    "calls": [
+      {
+        "site": 5956649,
+        "target": 6200904,
+        "thisOffset": 280,
+        "owner": "same-root"
+      }
+    ],
+    "instructionPath": [
+      5956590,
+      5956591,
+      5956594,
+      5956598,
+      5956602,
+      5956605,
+      5956609,
+      5956612,
+      5956615,
+      5956619,
+      5956622,
+      5956628,
+      5956632,
+      5956636,
+      5956643,
+      5956646,
+      5956649,
+      6200904,
+      6200905,
+      6200908,
+      6200912,
+      6200916,
+      6200920,
+      6200924,
+      6200927,
+      6200931,
+      6200938,
+      6200942,
+      6200949,
+      6200953,
+      6200960,
+      6200964,
+      6200971,
+      6200975,
+      6200982,
+      6200986,
+      6200993,
+      6200994,
+      5956654,
+      5956658,
+      5956661,
+      5956667,
+      5956668
+    ],
+    "objectReads": [],
+    "globalReads": [],
+    "branches": []
+  },
+  "writtenBytes": 44,
+  "allInt32PatternsAccepted": true,
+  "sourceReturn": "No stable return-value contract; final RAX is this as an incidental machine value",
+  "typeNameAtOwner118": null,
+  "actualFunctionNames": null,
+  "sourceIdentityOrPoolMembershipGranted": false,
+  "nativeExecution": false,
+  "worlddbUsed": false,
+  "managedPolicy": "NEW same-root managed reference; serialized caller; live-root guard and trace reservation before mutation; independent owned trace"
+}

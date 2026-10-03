@@ -327,6 +327,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The bounded f8f6e8 table component](lua-fresh-table/README.md) owns headers, node arrays and the real linked identities while preserving source header publication before node allocation. Independent serial Release validation passes fourteen scenarios / 67,867 checks plus 1,396 original-byte/state checks over 110 vectors. Three deterministic results match and the earlier context-selection suite still passes. Node payloads and the initial first-free field retain explicit unknownness; actual budget failure keeps the published prefix until explicit NEW cancellation preserves the older tables. Normal managed completion remains separate from any native return, VM, GC or registry claim.
 
+## Stage 68: source index writes on the actual held NPC
+
+[The complete 5ae3ee operation](npc-index-setup/README.md) now writes the three index locations and six reset DWORDs on the same held root, binding +118 to that actual root in source order. Independent Release/Debug each pass fourteen scenarios / 898,677 assertions; sixteen new static tests, thirty unchanged root static tests and six unchanged C# suites also pass. The clean full-server candidate builds without warnings/errors. Constructor history and every held resource remain intact, and the NEW trace retains only the latest ten writes. All int32 bit patterns follow the raw helper; membership, identity, template and world admission remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

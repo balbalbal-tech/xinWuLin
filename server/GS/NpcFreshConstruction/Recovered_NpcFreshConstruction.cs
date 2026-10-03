@@ -34,7 +34,7 @@ public sealed class Recovered_Npc1240CurrentView
 /// registration, reused/nonempty reset, original unwinder or native allocator is implemented.
 /// All current scalar/reference reads use one owned knownness store. Older component
 /// observations are exposed only as owned, explicitly historical snapshots.</summary>
-public sealed class Recovered_NpcFreshConstruction : IDisposable
+public sealed partial class Recovered_NpcFreshConstruction : IDisposable
 {
     public const int RepresentedExtent=0x1a30; // Bounded write/read prefix, not native sizeof.
     private readonly Recovered_NpcCurrentByte[] current=Enumerable.Range(0,RepresentedExtent).Select(i=>new Recovered_NpcCurrentByte(i,false,null,null,null)).ToArray();
