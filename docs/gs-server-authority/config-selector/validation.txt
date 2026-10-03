@@ -1,0 +1,52 @@
+GS KTabFile selector static validation, 2026-10-03 UTC
+Own Python control-flow model and static verifier only; no GS/Lua/library/cipher execution.
+test_01_cold_defaults (__main__.SelectorTests.test_01_cold_defaults) ... ok
+test_02_fixed_source_is_disabled (__main__.SelectorTests.test_02_fixed_source_is_disabled) ... ok
+test_03_enabled_exact_match_unsupported (__main__.SelectorTests.test_03_enabled_exact_match_unsupported) ... ok
+test_04_no_extension_guess (__main__.SelectorTests.test_04_no_extension_guess) ... ok
+test_05_case_slash_prefix_whitespace_are_exact (__main__.SelectorTests.test_05_case_slash_prefix_whitespace_are_exact) ... ok
+test_06_missing_config_retries_twice_nonempty (__main__.SelectorTests.test_06_missing_config_retries_twice_nonempty) ... ok
+test_07_missing_switch_cold_false (__main__.SelectorTests.test_07_missing_switch_cold_false) ... ok
+test_08_only_one_enables (__main__.SelectorTests.test_08_only_one_enables) ... ok
+test_09_missing_zero_negative_count (__main__.SelectorTests.test_09_missing_zero_negative_count) ... ok
+test_10_missing_and_empty_paths_skip_not_break (__main__.SelectorTests.test_10_missing_and_empty_paths_skip_not_break) ... ok
+test_11_bytes_255_boundary (__main__.SelectorTests.test_11_bytes_255_boundary) ... ok
+test_12_cached_success_does_not_refresh_switch (__main__.SelectorTests.test_12_cached_success_does_not_refresh_switch) ... ok
+test_13_config_appears_between_calls_current_flag_stays_plain (__main__.SelectorTests.test_13_config_appears_between_calls_current_flag_stays_plain) ... ok
+test_14_requested_table_missing_does_not_initialize (__main__.SelectorTests.test_14_requested_table_missing_does_not_initialize) ... ok
+test_15_empty_table_returns_before_second_init (__main__.SelectorTests.test_15_empty_table_returns_before_second_init) ... ok
+test_16_short_read_does_not_second_init (__main__.SelectorTests.test_16_short_read_does_not_second_init) ... ok
+test_17_writable_separate (__main__.SelectorTests.test_17_writable_separate) ... ok
+test_18_direct_null_selector_no_init (__main__.SelectorTests.test_18_direct_null_selector_no_init) ... ok
+test_19_existing_state_missing_switch_preserves_mode_and_appends (__main__.SelectorTests.test_19_existing_state_missing_switch_preserves_mode_and_appends) ... ok
+test_20_new_safety_guards (__main__.SelectorTests.test_20_new_safety_guards) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.001s
+
+OK
+PASS: 279 static checks; ELF=False; pinned settings package=False
+Only selector booleans, settings paths and call boundaries verified; no original executable or cryptography run
+PASS: 417 static checks; ELF=True; pinned settings package=True
+Only selector booleans, settings paths and call boundaries verified; no original executable or cryptography run
+Prior C# reader remains unchanged:
+docs/gs-foundation/config-dotnet/API.md: OK
+docs/gs-foundation/config-dotnet/README.md: OK
+docs/gs-foundation/config-dotnet/validation.txt: OK
+server/GS/Configuration/KIniFile.cs: OK
+server/GS/Configuration/KTabFile.cs: OK
+server/GS/Configuration/Recovered.GsConfiguration.csproj: OK
+server/GS/Configuration/Recovered_ByteContract.cs: OK
+tests/GsFoundation.Configuration/Program.cs: OK
+tests/GsFoundation.Configuration/Recovered.GsConfiguration.Tests.csproj: OK
+tests/GsFoundation.Configuration/generate_reference_vectors.py: OK
+tests/GsFoundation.Configuration/reference-vectors.json: OK
+Prior configuration audit remains unchanged:
+docs/gs-server-authority/config-loading/CONTRACT.md: OK
+docs/gs-server-authority/config-loading/README.md: OK
+docs/gs-server-authority/config-loading/config_reference.py: OK
+docs/gs-server-authority/config-loading/evidence/elf-witness.json: OK
+docs/gs-server-authority/config-loading/evidence/source-fixtures.json: OK
+docs/gs-server-authority/config-loading/test_reference.py: OK
+docs/gs-server-authority/config-loading/validation.txt: OK
+docs/gs-server-authority/config-loading/verify_evidence.py: OK

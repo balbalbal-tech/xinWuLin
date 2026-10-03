@@ -89,6 +89,10 @@ python3 -B docs/gs-foundation/filesystem/verify_evidence.py "$GS_ELF"
 
 [Concrete async stream and framing audit](transport/README.md) resolves the ingress receive implementation inside the ELF: 2/4-byte little-endian total lengths including headers, with optional identify byte and payload transform. The inspected initial client path uses a five-byte header; other handshake phases alter width. Seven static verifier tests pass after integration. This stage does not implement a socket, transform, authentication or login. The existing application-opcode length table and Godot JSON format are separate layers.
 
+## Stage 10: plaintext/pre-transform selector evidence
+
+[The original KTab selector](../gs-server-authority/config-selector/README.md) uses `settings/xx_config.ini`, cached initialization state and exact original request-path bytes. The pinned loose and package copies agree: `Switch=0` selects plain on cold start. Twenty control-flow tests and 417 original-byte checks pass after integration. Enabled matching paths remain unsupported-transform; file suffixes are not evidence. Missing/open-failure retries and configuration appearing between factory/stream calls are recorded. No keys or transformation algorithm are included.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
