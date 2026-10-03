@@ -1,0 +1,254 @@
+{
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elf_bytes": 26589960,
+  "method": "Direct ELF PT_LOAD bytes; no ELF execution. Names attached by objdump nearest-symbol output are not function identities.",
+  "witnesses": [
+    {
+      "kind": "call_rel32",
+      "site": "0x4affda",
+      "target": "0xd6f3e4",
+      "hex": "e805f48b00",
+      "meaning": "script data center initialization call"
+    },
+    {
+      "kind": "call_rel32",
+      "site": "0x4b0e42",
+      "target": "0xd6d774",
+      "hex": "e82dc98b00",
+      "meaning": "server-start event dispatch"
+    },
+    {
+      "kind": "call_rel32",
+      "site": "0x6e79c7",
+      "target": "0x6da5a6",
+      "hex": "e8da2bffff",
+      "meaning": "world set to LoadMap"
+    },
+    {
+      "kind": "call_rel32",
+      "site": "0x6dacdc",
+      "target": "0x6cdf44",
+      "hex": "e86332ffff",
+      "meaning": "LoadMap to region reader"
+    },
+    {
+      "kind": "call_rel32",
+      "site": "0x6dad33",
+      "target": "0x6db5c2",
+      "hex": "e88a080000",
+      "meaning": "LoadMap to random NPC reader"
+    },
+    {
+      "kind": "call_rel32",
+      "site": "0x6ce20d",
+      "target": "0x6ce4aa",
+      "hex": "e898020000",
+      "meaning": "region NPC section reader"
+    },
+    {
+      "kind": "call_rel32",
+      "site": "0x6ce626",
+      "target": "0x4ca85e",
+      "hex": "e833c2dfff",
+      "meaning": "region record to AddNpc"
+    },
+    {
+      "kind": "call_rel32",
+      "site": "0x6dbcf0",
+      "target": "0x6f654c",
+      "hex": "e857a80100",
+      "meaning": "random NPC script validation"
+    },
+    {
+      "kind": "call_rel32",
+      "site": "0x6dc3a7",
+      "target": "0x4ca85e",
+      "hex": "e8b2e4deff",
+      "meaning": "random NPC record to AddNpc"
+    },
+    {
+      "kind": "call_rel32",
+      "site": "0xf597b2",
+      "target": "0xf5e850",
+      "hex": "e899500000",
+      "meaning": "package-backed lookup"
+    },
+    {
+      "kind": "call_rel32",
+      "site": "0x8141d7",
+      "target": "0x8146a2",
+      "hex": "e8c6040000",
+      "meaning": "time trigger config loader"
+    },
+    {
+      "kind": "call_rel32",
+      "site": "0x8141fd",
+      "target": "0x814d4a",
+      "hex": "e8480b0000",
+      "meaning": "rectangle trigger config loader"
+    },
+    {
+      "kind": "call_rel32",
+      "site": "0xe33d3a",
+      "target": "0x8017dc",
+      "hex": "e89dda9cff",
+      "meaning": "Lua CreateTrigger to player trigger collection"
+    },
+    {
+      "kind": "call_rel32",
+      "site": "0x525aa7",
+      "target": "0x7e61e2",
+      "hex": "e836072c00",
+      "meaning": "task snapshot reads task value"
+    },
+    {
+      "kind": "call_rel32",
+      "site": "0x522793",
+      "target": "0x7e6c44",
+      "hex": "e8ac442c00",
+      "meaning": "DB load restores task value"
+    },
+    {
+      "kind": "call_rel32",
+      "site": "0x5b82bf",
+      "target": "0x4b15e4",
+      "hex": "e82093efff",
+      "meaning": "NPC death script dispatch"
+    },
+    {
+      "kind": "call_rel32",
+      "site": "0xbabd6b",
+      "target": "0x7eda09",
+      "hex": "e8991cc4ff",
+      "meaning": "system switch initialization script"
+    },
+    {
+      "kind": "cstring",
+      "site": "0x135da0d",
+      "text": "script_data_center_init"
+    },
+    {
+      "kind": "cstring",
+      "site": "0x135da28",
+      "text": "\\settings\\static_script\\isolate\\base\\script_data_center.lua"
+    },
+    {
+      "kind": "cstring",
+      "site": "0x135ddf1",
+      "text": "event_server_start"
+    },
+    {
+      "kind": "cstring",
+      "site": "0x13d16af",
+      "text": "\\maps\\map_list.ini"
+    },
+    {
+      "kind": "cstring",
+      "site": "0x13d177b",
+      "text": "\\maps\\worldset_%d.ini"
+    },
+    {
+      "kind": "cstring",
+      "site": "0x13cfa79",
+      "text": "\\maps\\%s.wor"
+    },
+    {
+      "kind": "cstring",
+      "site": "0x13ce147",
+      "text": "\\%sv_%03d"
+    },
+    {
+      "kind": "cstring",
+      "site": "0x13ce151",
+      "text": "Region_S.dat"
+    },
+    {
+      "kind": "cstring",
+      "site": "0x13ce15e",
+      "text": "%s\\%03d_%s"
+    },
+    {
+      "kind": "cstring",
+      "site": "0x13cfad3",
+      "text": "NpcSorts"
+    },
+    {
+      "kind": "cstring",
+      "site": "0x13cfae1",
+      "text": "NpcSort%d"
+    },
+    {
+      "kind": "cstring",
+      "site": "0x13cfafd",
+      "text": "\\maps\\%sNpc_S.dat"
+    },
+    {
+      "kind": "cstring",
+      "site": "0x13d1484",
+      "text": "LoadRandomNpc"
+    },
+    {
+      "kind": "cstring",
+      "site": "0x13d14a1",
+      "text": "LoadMap"
+    },
+    {
+      "kind": "cstring",
+      "site": "0x13878bf",
+      "text": "OnDeath"
+    },
+    {
+      "kind": "cstring",
+      "site": "0x14c0d41",
+      "text": "SystemSwitchInitialize"
+    },
+    {
+      "kind": "bytes",
+      "site": "0x6ce505",
+      "hex": "ba0c000000",
+      "meaning": "region NPC section header bytes=12"
+    },
+    {
+      "kind": "bytes",
+      "site": "0x6ce539",
+      "hex": "ba50000000",
+      "meaning": "region fixed NPC record bytes=80"
+    },
+    {
+      "kind": "bytes",
+      "site": "0x6ce546",
+      "hex": "0fb7854effffff6683f87f",
+      "meaning": "region script length is u16 record offset78, limit127"
+    },
+    {
+      "kind": "bytes",
+      "site": "0x6dbb67",
+      "hex": "ba48000000",
+      "meaning": "random fixed NPC record bytes=72"
+    },
+    {
+      "kind": "bytes",
+      "site": "0x6dbba5",
+      "hex": "0fb740466683f87f",
+      "meaning": "random script length u16 offset70, limit127"
+    },
+    {
+      "kind": "bytes",
+      "site": "0x6dbe1b",
+      "hex": "0fb74044480fbfc048c1e003",
+      "meaning": "random point count u16 offset68, each pair8 bytes"
+    },
+    {
+      "kind": "bytes",
+      "site": "0x525ab7",
+      "hex": "488345e808",
+      "meaning": "snapshot advances8 bytes per task pair"
+    },
+    {
+      "kind": "bytes",
+      "site": "0x525ac3",
+      "hex": "817dfcffff0000",
+      "meaning": "snapshot loop index through65535"
+    }
+  ]
+}

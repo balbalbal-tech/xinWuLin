@@ -1,0 +1,520 @@
+[
+  {
+    "path": "server_package.ini",
+    "start_line": 1,
+    "end_line": 8,
+    "text": "[Package]\nPath=\\data\n\n0=serverlist.pak\n1=update_s.pak\n2=settings_s.pak\n3=maps_s.pak\n4=script_s.pak\n",
+    "utf8_excerpt_sha256": "221205f95630ba151989c6ed21b050a2c261352216404a8b627537011042edbb"
+  },
+  {
+    "path": "maps/map_list.ini",
+    "start_line": 1,
+    "end_line": 12,
+    "text": "[List]\n;世界地图的图文件名（jpg格式）\nWorldMapImage=\\Spr\\Ui3\\小地图\\剑侠大地图2.jpg\n\n;--ID编号潜在规则，只为容易直觉理解判断而定，不影响程序执行\n;--1. 地图ID编号为100的整数倍的为大城市\n;--2. 地图ID编号为10的整数倍的为城市\n\n100=江南区\\泉州\n100_name=泉州\n100_MapPos=500,500\n100_NormalDropRate=\\settings\\droprate\\npcdroprate10.ini\n",
+    "utf8_excerpt_sha256": "946854aa91d01abdef7cd00002a50ff37bdc70ee225e336c1381dcf17cf91bcb"
+  },
+  {
+    "path": "maps/worldset_1.ini",
+    "start_line": 1,
+    "end_line": 22,
+    "text": "[WorldList]\nWorld_100=1\nWorld_101=1\nWorld_102=1\nWorld_103=1\nWorld_104=1\nWorld_105=1\nWorld_106=1\nWorld_107=1\nWorld_108=1\nWorld_109=1\nWorld_110=1\nWorld_111=1\nWorld_112=1\nWorld_113=1\nWorld_114=1\nWorld_115=1\nWorld_116=1\nWorld_117=1\nWorld_150=1\nWorld_151=1\nWorld_152=1\n",
+    "utf8_excerpt_sha256": "86aef78897b7eda0e65e8141be87162548af77b8cde893ab4475b32964b4fc79"
+  },
+  {
+    "path": "maps/江南区/罗浮山.ini",
+    "start_line": 1,
+    "end_line": 16,
+    "text": "[Main]\n;MapLTRegionIndex记录的为小地图的左上角区域坐标\nMapLTRegionIndex=85,87\n;NpcSorts记录的为该地图随机重生NPC的种类的数目\nNpcSorts=1\n\n[NpcSort0]\n\nName=山熊\n\nLevel=12,12\n\nNumber=321\n\n\n\n",
+    "utf8_excerpt_sha256": "64a17b91afea219595f45845aed49ced8bde79c0a9d2dd2419784d069ecea370"
+  },
+  {
+    "path": "maps/江南区/罗浮山.wor",
+    "start_line": 1,
+    "end_line": 7,
+    "text": "[MAIN]\ncolor=255,255,255,255\nevent=ÂÞ¸¡É½\nrect=85,88,98,100\nverson=0\nwindspeed=0.100000,0.000000,0.000000\n\n",
+    "utf8_excerpt_sha256": "a023fea2f466be95c7c3c212e33ce5f7d0ea3cb238d2b0aa9046f722682f37de"
+  },
+  {
+    "path": "settings/npc_search.ini",
+    "start_line": 1,
+    "end_line": 7,
+    "text": "[100]\n1cn=野叟\n1py=ys\n1pos=1447,2800\n2cn=武器店老板\n2py=wqdlb\n2pos=1386,3002\n",
+    "utf8_excerpt_sha256": "abd69521eb18f1da3775ce4b5c14269dce16256dd96bcc3e85bdd6d051750de2"
+  },
+  {
+    "path": "settings/npc_search.ini",
+    "start_line": 74,
+    "end_line": 76,
+    "text": "25cn=行脚商人\n25py=xjsr\n25pos=1462,2922\n",
+    "utf8_excerpt_sha256": "4cfd4d4987fb49631f11886a42779019a028a4074d483896954d28d802bd18d9"
+  },
+  {
+    "path": "settings/npcs.txt",
+    "start_line": 1,
+    "end_line": 5,
+    "text": "模板名字\tNpc类型\t防御的五行\t攻击的五行\t生命\t移动速度\t受伤动作持续时间(游戏桢数)\t闪避动作持续时间(游戏桢数)\t防御动作持续时间(游戏桢数)\t重生时间(游戏桢数)\tNpcResType\t武器资源名称\t命中率\t会心一击率\t闪避率\t物理攻击加成\t内功攻击加成\t洞察\t物理防御\t物理防御百分数\t内功防御\t内功防御百分数\t视野\tAI类型\tAI处理时间间隔(游戏祯数)\t技能1编号\t技能1等级\t技能1几率\t技能2编号\t技能2等级\t技能2几率\t技能3编号\t技能3等级\t技能3几率\t技能4编号\t技能4等级\t技能4几率\t掉落物设定文件\t掉落物数量\t等级\t经验值1\t经验值2\t攻击速度\t是否boss\t是否对话时转动(0:否;1:是;默认:是)\t是否回血(0:否;1:是;默认:是)\tBossAISetting\tBodyRadius\t天命值\t五行攻击\t五行防御\t经脉免疫值\t行为树脚本\t\n\t0=战斗NPC\t0=无\t0=无\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t0=普通对话类型\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tAI类型为32的时候才会生效\t\n\t2=对话Npc\t1=金\t1=金\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t1=穷追不舍型\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t2=木\t2=木\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t2=被动反击型\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t3=水\t3=水\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t3=集体攻击性\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n",
+    "utf8_excerpt_sha256": "dd8459c08ef74686b892a3a6f403fd8c2d2f320749cb2bb557d06a6806cd53f2"
+  },
+  {
+    "path": "settings/npcs.txt",
+    "start_line": 220,
+    "end_line": 220,
+    "text": "中原武器店老板\t6\t\t\t\t3\t\t\t\t\t中原武器店老板\t\t\t\t\t\t\t\t\t\t\t\t\t\t18\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n",
+    "utf8_excerpt_sha256": "23c531e7d2ff14464959e701d229db81d2b3cfed203e9e69ef18395559d375d5"
+  },
+  {
+    "path": "settings/npcs.txt",
+    "start_line": 248,
+    "end_line": 248,
+    "text": "谪臣\t6\t\t\t\t3\t\t\t\t\t谪臣\t\t\t\t\t\t\t\t\t\t\t\t\t\t18\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n",
+    "utf8_excerpt_sha256": "187f4581538761ca865d2b9cb4791c4620c7d7dd4de510124a8378816167fd82"
+  },
+  {
+    "path": "settings/npcs.txt",
+    "start_line": 463,
+    "end_line": 463,
+    "text": "挑担的\t6\t\t\t\t3\t\t\t\t\t挑担的\t\t\t\t\t\t\t\t\t\t\t\t\t\t18\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\n",
+    "utf8_excerpt_sha256": "d3a15c5090369f2eabfb7b8e81166684f4df918eda4011faa252e001735a596e"
+  },
+  {
+    "path": "settings/npcres/普通npc资源.txt",
+    "start_line": 1,
+    "end_line": 1,
+    "text": "Npc显示类型\t模型\t贴图\t动画\t偏色\t插槽1\t武器名称1\t插槽2\t武器名称2\t头像序号\t坐骑\n",
+    "utf8_excerpt_sha256": "8e632418fabb6002675ece1f650e1ff3aad8d4319ccaac3b8225c20117906d7b"
+  },
+  {
+    "path": "settings/npcres/普通npc资源.txt",
+    "start_line": 205,
+    "end_line": 205,
+    "text": "中原武器店老板\t003.mesh\t003a.Mtl\t003a.Ani\t\t\t\t\t\t\t\n",
+    "utf8_excerpt_sha256": "f92313653c8703022477e7e2a90332ec7d3a21a9faaf11af28833aae21bfa8dd"
+  },
+  {
+    "path": "settings/npcres/普通npc资源.txt",
+    "start_line": 233,
+    "end_line": 233,
+    "text": "谪臣\t011.mesh\t011a.Mtl\t011a.Ani\t\t011a\t拐杖a\t\t\t\t\n",
+    "utf8_excerpt_sha256": "ee4cc0e9a0dc8986aa05c1340fc878fd30a0cb6b250739e01dd1e0ad6f2410fe"
+  },
+  {
+    "path": "settings/npcres/普通npc资源.txt",
+    "start_line": 447,
+    "end_line": 447,
+    "text": "挑担的\t076.mesh\t076a.Mtl\t076a.Ani\t\tS_HR\t076aw\t\t\t\t\n",
+    "utf8_excerpt_sha256": "82aa1132a39137f1f915f3ba96253ef5d0ba5a8a4253d71c8d5b6ee5db0403ea"
+  },
+  {
+    "path": "settings/static_script/isolate/base/script_data_center.lua",
+    "start_line": 11,
+    "end_line": 26,
+    "text": "if not __script_date_center__ then\n\t__script_date_center__ = 1\n\tInclude(\"\\\\settings\\\\static_script\\\\isolate\\\\base\\\\gdata_center\\\\gdata_impl.lua\")\t\t--GdataImpl\n\tInclude(\"\\\\settings\\\\static_script\\\\isolate\\\\base\\\\event_center\\\\event_impl.lua\")\t\t--EventImpl\n\tInclude(\"\\\\settings\\\\static_script\\\\isolate\\\\base\\\\isolate_center_impl.lua\")\t--IsolateCenterImpl\n\t\n\tfunction script_data_center_init()\n\t\tprint(\"init script_data_center.lua begin====\")\n\t\tGdataImpl:_init()\t\t\t--跨VM的数据存取服务\n        EventImpl:_init()\t\t\t--基础事件系统服务\n        IsolateCenterImpl:_init()\t--Isolate注册和加载服务\n        print(\"init script_data_center.lua end====\")\n\tend\n\t\n\t--script_data_center_init();--在C++ g_InitScriptEngine 函数中调用\nend\n",
+    "utf8_excerpt_sha256": "5bdb5191cb7cb05b7a4f14ff470382c5e4c7a508dbd06ca02084db475cdb811b"
+  },
+  {
+    "path": "settings/static_script/isolate/base/isolate_center_impl.lua",
+    "start_line": 126,
+    "end_line": 137,
+    "text": "function IsolateCenterImpl:_load_isolate_list(tList)\n\tfor i = 1, getn(tList) do\n\t\tlocal t = tList[i]\n\t\tlocal enable, szMainScriptFile = unpack(t)\n\t\tif enable and enable > 0 and szMainScriptFile then\n\t\t\tself.load_cnt = self.load_cnt + 1\n\t\t\tlocal sCall = format(\"isolate_register_self(%s)\", gVal2String(szMainScriptFile))\n    \t\tSendScript2VM(szMainScriptFile, sCall)\n\t\tend\n\tend\nend\n\n",
+    "utf8_excerpt_sha256": "e843cbea3826dbbdf28f15092af170bbc86b346e419572dd91af065cda8a897e"
+  },
+  {
+    "path": "settings/static_script/isolate/base/isolate_center_impl.lua",
+    "start_line": 173,
+    "end_line": 200,
+    "text": "Include(\"\\\\script\\\\isolate\\\\function_list.lua\")\nInclude(\"\\\\script\\\\isolate\\\\online_activity_list.lua\")\nInclude(\"\\\\settings\\\\static_script\\\\isolate\\\\base\\\\base_isolate_list.lua\")\nInclude(\"\\\\script\\\\ks2vng\\\\isolate\\\\isolate_list_vng.lua\")\nfunction IsolateCenterImpl:_init()\n\tif not self.today_date or 0 == self.today_date then\n\t\tself.today_date = tonumber(date(\"%Y%m%d\"))\n\tend\n\tself.load_cnt = 0\n\tself.init_cnt = 0\n\tself:_load_isolate_list(tBaseIsolateList)\n\tself:_load_isolate_list(tIsolateFunctionList)\n\tself:_load_isolate_list(tIsolateOnlineActivityList)\n\tself:_load_isolate_list(tIsolateListVNG)\n\tself:_sort_and_init()\n\tgDebug:show_msg(format(\"[info][IsolateCenter] %d/%d/%d isolate loaded\", self.init_cnt, getn(self.list), self.load_cnt))\nend\n--所有模块初始化完成后需要做的事 一步一步的完成Isolate初始化操作\nfunction IsolateCenterImpl:_step_init()\n\tfor step = 1, self.isolate_max_init_step do\n\t\tfor i = 1, getn(self.list) do\n            local v = self.list[i]\n            local szMainScriptFile = v[8]\n            local nLoadDate = v[11]\n            if nLoadDate == self.today_date then\n                local sCall = format(\"__on_isolate_step_init(%d, %d)\", step, self.isolate_max_init_step)\n                SendScript2VM(szMainScriptFile, sCall)\n            end\n",
+    "utf8_excerpt_sha256": "86454796051b4089b7720f2c13d62051ccc2687ad2ec37cb5f989a1607091b19"
+  },
+  {
+    "path": "settings/static_script/isolate/base/isolate_base.lua",
+    "start_line": 313,
+    "end_line": 334,
+    "text": "function IsolateBase:__on_isolate_step_init(nStep, nMaxStep)\n\tif 1 == nStep then --先把所有模块符号导出\n\t\t_isolate_process_batch_export_gdata()\n\t\tif on_export_gdata then\n\t\t\ton_export_gdata()\n\t\tend\n\telseif 2 == nStep then --再把所有模块符号导入\n\t\t_isolate_process_batch_import_gdata()\n\t\tisolate_get_gdata(\"gDebug\")--导入debug试试\n\t\tif on_import_gdata then\n\t\t\ton_import_gdata()\n\t\tend\n\telseif 3 == nStep then\n\t\tself:_init_sys_batch_watch_list()\n\t\tself:_init_user_batch_watch_list()\n\t\tif on_add_watches then\n\t\t\ton_add_watches()\n\t\tend\n\tend\n--\tif on_init_step then --回调初始化函数\n--\t\ton_init_step(nStep, nMaxStep)\n--\tend\n",
+    "utf8_excerpt_sha256": "3298d1fee18a1f233b3989757aef4015965b823b5f67b2c55f438e78c2a3290f"
+  },
+  {
+    "path": "script/isolate/function_list.lua",
+    "start_line": 4,
+    "end_line": 21,
+    "text": "tIsolateFunctionList = {\n\t--{enable, main_script_file, }\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\new_world_boss\\\\main.lua\"},\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\longmenhotel\\\\main.lua\"},\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\moyutaoyuan\\\\main.lua\"},\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\translife10\\\\main.lua\"},\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\tong_extension\\\\main.lua\"},\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\gtask\\\\main.lua\"},\n\t{1, \"\\\\script\\\\isolate\\\\functions\\\\armory\\\\main.lua\"},\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\auto_fixup\\\\main.lua\"},\n--\t{1, \"\\\\script\\\\missions\\\\cangjianshanzhuang\\\\hard_main.lua\"},\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\missions\\\\yp\\\\shiluoya_boss\\\\main.lua\" },\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\tong_title\\\\main.lua\" },\n--\t{1, \"\\\\script\\\\function\\\\vip_card\\\\ac_head.lua\" },\n--\t{1, \"\\\\script\\\\task\\\\global_task\\\\gtask_event.lua\" },\n\t{1, \"\\\\script\\\\isolate\\\\functions\\\\old_sys\\\\main.lua\" },\n\n\t-- KSG\n",
+    "utf8_excerpt_sha256": "39eed49e042d76768a30ea1703e894adb3896ababa702fa36d588b07d6b02393"
+  },
+  {
+    "path": "script/isolate/functions/old_sys/main.lua",
+    "start_line": 8,
+    "end_line": 40,
+    "text": "Include(\"\\\\settings\\\\static_script\\\\isolate\\\\base\\\\isolate_base.lua\")\nInclude(\"\\\\script\\\\system_switch_config.lua\")\n\nt_isolate_base_cfg = { --这是一个必填配置项\n    nPriority \t\t= 1,        --加载优先级 <=0:模块失效 >0:模块有效，数值越大越先加载 1 default\n    szEngName \t\t= \"oldSys\",\n    szViewName \t\t= \"\",\n    nTalkBeginDate \t= 0,\n    nBeginDate \t\t=0,\n    nEndDate \t\t= 0,\n}\n\n--模块加载时的初始化函数\nfunction on_add_watches()\n--\tWatchEvent(\"event_server_start\", \"\\\\script\\\\function\\\\ornament\\\\npc_fenghuashizhe.lua\", \"on_server_start\")\n\tWatchEvent(\"event_server_start\", \"\\\\script\\\\global\\\\autoexec.lua\", \"handle_event\")\n\tWatchEvent(\"event_player_login\", \"\\\\script\\\\global\\\\playerloginin.lua\", \"handle_event\")\n\tWatchEvent(\"event_player_logout\", \"\\\\script\\\\global\\\\playerlogout.lua\", \"handle_event\")\n\tWatchEvent(\"event_player_start_offline_live\", \"\\\\script\\\\global\\\\offlinelive.lua\", \"handle_event\")\n\tWatchEvent(\"event_player_death\", \"\\\\script\\\\global\\\\player_death_punish.lua\", \"handle_event\", -1)\n\t\n--\tWatchEvent(\"event_server_start\", \"\\\\script\\\\task\\\\huofengtask\\\\server_start.lua\", \"on_server_start\")\n--\tWatchEvent(\"event_player_login\", \"\\\\script\\\\gongcheng\\\\npc\\\\conf_res_protect.lua\", \"on_player_login\")\n--\tWatchEvent(\"event_daily_clear\", \"\\\\settings\\\\static_script\\\\item\\\\item_fushengdan_impl.lua\", \"on_daily_clear\")\n\tWatchEvent(\"event_server_start\", \"\\\\script\\\\missions\\\\yp\\\\vn\\\\server_start.lua\", \"on_server_start\")\n\tWatchEvent(\"event_player_login\", \"\\\\script\\\\missions\\\\yp\\\\vn\\\\player_login.lua\", \"on_player_login\")\n\tWatchEvent(\"event_player_logout\", \"\\\\script\\\\missions\\\\yp\\\\vn\\\\player_login.lua\", \"on_player_logout\")\n\tWatchEvent(\"event_weekly_clear\", \"\\\\script\\\\equip_shop\\\\equip_shop.lua\", \"on_weekly_clear\")\n--\tWatchEvent(\"event_player_taskvalue_recycle\", \"\\\\script\\\\item\\\\skill_app_box.lua\", \"on_task_recycle\", 3346, -1, -1)\n\t\n\t--月卡消耗天骄令计数\n--\tWatchEvent(\"event_ib_cost\", \"\\\\script\\\\function\\\\vip_card\\\\mission_task.lua\", \"_handler_event_cost_ib\", PackItemId(2, 97, 236))\nend\n",
+    "utf8_excerpt_sha256": "af679e9c7da13136daf6aa09f2fe32570646f5a2f703ef7f19235021ac241ec1"
+  },
+  {
+    "path": "script/global/autoexec.lua",
+    "start_line": 29,
+    "end_line": 47,
+    "text": "function handle_event(data, para)\n\treturn main()\nend\n\nfunction main()\n  addnpc_yanmenbattle_signup();\n  init_xc_ls_sq()  --双倍经验\n\tAddNpcCd();                 --成都任务ADD的NPC\n\tAddNpcXy();                 --襄阳任务ADD的NPC\n\tAddNpcYz();                 --扬州任务ADD的NPC\n\tAddNpcWeekEnd();            --周末活动ADD的NPC\n\tAddNpcXl();                 --闭关修炼ADD的NPC\n\tAddxinan();                 --西南地图NPC\n\tAddNpcQz();                 --泉州新加NPC\n\tAddTl();                    --天牢地图添加的NPC\n\tAddsh();                    --商会添加的NPC\n\tAddtj();                    --通缉任务添加的NPC\n\tAddtaohuadao();             --进出桃花岛添加的NPC\n\tAddcangjian();              --藏剑使者\n",
+    "utf8_excerpt_sha256": "d52e7a3c79fa20bd2ab92cb3ebfd857dc7ef9bba1a40df6617075fa42d2a0b85"
+  },
+  {
+    "path": "script/global/autoexec.lua",
+    "start_line": 422,
+    "end_line": 444,
+    "text": "function AddNpcQz()--泉州NPC\n  local npcIndexLfs = CreateNpc(\"村中少年\", \"李丰收\", 100, 1607, 2970);\n  SetNpcScript(npcIndexLfs, \"\\\\script\\\\中原二区\\\\成都\\\\npc\\\\收耕学习.lua\");\n\n  local npcIndexLys = CreateNpc(\"游方医生\", \"林药师\", 100, 1558, 2958);\n  SetNpcScript(npcIndexLys, \"\\\\script\\\\中原一区\\\\汴京\\\\npc\\\\采药学习.lua\");\n\n  --local npcIndexLds = CreateNpc(\"老板娘\", \"雁门关传送使者\", 100, 1444, 2945);\n  --SetNpcScript(npcIndexLds, \"\\\\script\\\\江南区\\\\泉州\\\\npc\\\\雁门关传送.lua\");\n\n --local npcIndexLds = CreateNpc(\"STR_G_WOMAN_AMORETTO\", \"升阶喵\", 100, 1416, 2938);\n  --SetNpcScript(npcIndexLds, \"\\\\script\\\\江南区\\\\泉州\\\\npc\\\\普通贵妇.lua\");\n\n -- local npcIndexchurchman3 = CreateNpc(\"中原当铺老板\", \"店铺管理人\", 100, 1434, 2971);\n -- SetNpcScript(npcIndexchurchman3, \"\\\\script\\\\global\\\\路人_装备兑换使者.lua\");\n\n--local npcIndexchurchman4 = CreateNpc(\"战旗·火\", \"某帮会战旗\", 100, 1544, 2883);\n -- SetNpcScript(npcIndexchurchman4, \"\\\\script\\\\江南区\\\\泉州\\\\npc\\\\帮会火涯传送.lua\");\n\n--local npcIndexchurchman5 = CreateNpc(\"战旗·山\", \"某帮会战旗\", 100, 1528, 2867);\n  --SetNpcScript(npcIndexchurchman5, \"\\\\script\\\\江南区\\\\泉州\\\\npc\\\\帮会山涯传送.lua\");\n\nend;\n",
+    "utf8_excerpt_sha256": "9ab97fc5eeec8832427e0c10f6cce41f5f2f40c1ea26dfd94ba02cace20b62b8"
+  },
+  {
+    "path": "script/global/autoexec.lua",
+    "start_line": 492,
+    "end_line": 517,
+    "text": "function Addsh()\n  local npcIndexshxjqz = CreateNpc(\"挑担的\", \"行脚商人\", 100, 1462, 2922);\n  SetNpcScript(npcIndexshxjqz, \"\\\\script\\\\中原一区\\\\汴京\\\\npc\\\\行脚商人.lua\");\n\n  local npcIndexshxjyz = CreateNpc(\"挑担的\", \"行脚商人\", 150, 1698, 3203);\n  SetNpcScript(npcIndexshxjyz, \"\\\\script\\\\中原一区\\\\汴京\\\\npc\\\\行脚商人.lua\");\n\n  local npcIndexshxy = CreateNpc(\"中原当铺老板\", \"商会老板\", 350, 1456, 2925);\n  SetNpcScript(npcIndexshxy, \"\\\\script\\\\中原一区\\\\汴京\\\\npc\\\\商会老板.lua\");\n\n  local npcIndexshyz = CreateNpc(\"中原当铺老板\", \"商会老板\", 150, 1636, 3139);\n  SetNpcScript(npcIndexshyz, \"\\\\script\\\\中原一区\\\\汴京\\\\npc\\\\商会老板.lua\");\n\n  local npcIndexsmsr = CreateNpc(\"瘦富家老头\", \"神秘商人\", 200, 1488, 2826);\n  SetNpcScript(npcIndexsmsr, \"\\\\script\\\\中原一区\\\\汴京\\\\npc\\\\神秘商人.lua\");\nend;\n\nfunction Addtj()\n  local npcIndextjqz = CreateNpc(\"官府衙役\", \"捕头\", 100, 1518, 2988);\n  SetNpcScript(npcIndextjqz, \"\\\\script\\\\中原二区\\\\成都\\\\npc\\\\捕头.lua\");\n\n  local npcIndextjyz = CreateNpc(\"官府衙役\", \"捕头\", 150, 1739, 3158);\n  SetNpcScript(npcIndextjyz, \"\\\\script\\\\中原二区\\\\成都\\\\npc\\\\捕头.lua\");\n\n  local npcIndextjxy = CreateNpc(\"官府衙役\", \"捕头\", 350, 1507, 2997);\n  SetNpcScript(npcIndextjxy, \"\\\\script\\\\中原二区\\\\成都\\\\npc\\\\捕头.lua\");\n",
+    "utf8_excerpt_sha256": "b0212e092eac04a5845ed9eff181547179a77541ea9ea4b26f955b28062230e5"
+  },
+  {
+    "path": "script/江南区/泉州/npc/野叟.lua",
+    "start_line": 7,
+    "end_line": 35,
+    "text": "Include(\"\\\\script\\\\lib\\\\dailogsay.lua\");\nInclude(\"\\\\script\\\\task\\\\global_task\\\\gtask_head.lua\");\n\nstrTitle = \"<color=green>野叟<color>：\"\n\nfunction main()\n\tdo return end\n\tlocal nLevel = GetLevel();\n\n\tif tGtTask:check_cur_task(1969) == 1 and GetTask(3342) == 0 then\n\t\tlocal szTalk = {\n\t\t\tstrTitle..\"<sex>，恭喜步入新的阶段，老夫向你介绍新开放的玩法。\",\n\t\t\t\"<color=green>玩家<color>：愿闻其详\",\n\t\t};\n\t\tTalkEx(\"task_set_01\", szTalk);\n\t\treturn\n\tend;\n\tif tGtTask:check_cur_task(1969) == 1 and GetTask(3342) == 1 then\n\t\tlocal strSay = \"\";\n  \t\tstrSay = {\n\t\t\tstrTitle..\"<sex>可点击“每日指引”图标（快捷键F1），查看“华山之巅试炼”、“太虚幻境”、“天门阵”玩法的详情介绍。然后答对三个问题，老夫将有一份小礼相赠。\",\n\t\t\t\"我已查看指引，请问吧/task_Talk_01\",\n\t\t\t\"我还没准备好/nothing\",\n\t\t\t}\n\t\tSelectSay(strSay);\n\t\treturn\n\tend;\nend;\n\n",
+    "utf8_excerpt_sha256": "acacca8d8f3672436ef19947a49b052c00bffbb55e662e4ef33abb53bd22ade6"
+  },
+  {
+    "path": "script/江南区/泉州/npc/武器店老板.lua",
+    "start_line": 1,
+    "end_line": 8,
+    "text": "-- ====================== 文件信息 ======================\n-- 剑侠情缘onlineII 武器店老板脚本\n-- Edited by peres\n-- 2005/02/22 PM 18:03\n--===================================================\nfunction main()\n\tSale(33);\nend;\t\n",
+    "utf8_excerpt_sha256": "548bb5ba7de64f80246bd6b73279df9a00b43c0446635996df356a0f4aee98e5"
+  },
+  {
+    "path": "script/中原一区/汴京/npc/行脚商人.lua",
+    "start_line": 1,
+    "end_line": 32,
+    "text": "-- 世界收集任务的脚本头文件\nInclude(\"\\\\script\\\\task\\\\collection\\\\task_head.lua\")\nInclude(\"\\\\script\\\\lib\\\\globalfunctions.lua\");\n\nFILE_NAME = \"\\\\script\\\\中原一区\\\\汴京\\\\npc\\\\行脚商人.lua\"\n\nfunction main()\n\tlocal nMap, nX, nY = GetWorldPos()\n\tlocal strName = GetTargetNpcName()\n\tlocal time_h = tonumber(date(\"%H\"))\t\t\t--获得当前小时数（24小时制）\n\t\n\tif checkCollectNpc(nMap, strName) ==1 then\n\t\tif time_h >= 18 then\n\t\tSay(\"<color=green>行脚商人<color>：不要问我为何一直走在路上从不停留，我虽非出家之人，但却乐于行走在路上。\\n杖挑明月，衣惹烟霞，个中的自在与洒脱岂是那些凡夫俗子能理解的？\",\n\t\t\t3,\n\t\t\t\"我来接受任务/#createCollectTalk(\\\"行脚商人\\\")\",\n\t\t\t\"离开/Zgc_dialog_end\"\n\t\t)\n\t\telseif checkCollectNpc(nMap, strName) ==1 then\n\t\t\tcreateCollectTalk(strName)\n\t\tend\n\t\treturn\n\tend\n\tif time_h >=18 then\t\t\t\t\t\t\t--不同的时间对话不同\n\t\tlocal szTalk = {\n\t\t\t\"<color=green>行脚商人<color>：由于朝廷打压黑市，诀要供货紧张，我这里就不再提供了。<sex>可去各自的师门密室接引人处兑换。\",\n\t\t};\n\t\tTalkEx(\"\", szTalk);\n\telse\n\t\tTalk(2,\"\",\"<color=green>行脚商人<color>：不要问我为何一直走在路上从不停留，我虽非出家之人，但却乐于行走在路上。\\n杖挑明月，衣惹烟霞，个中的自在与洒脱岂是那些凡夫俗子能理解的？\",\"<color=green>行脚商人<color>：虽阅万卷书不若行万里路，增获见间倒在其次。然行脚非脚动，实为心动。老子曾曰：不出户，知天下事。诚如圣人所言，心的行脚乃我辈行脚之所求。\")\n\tend\t\nend\n",
+    "utf8_excerpt_sha256": "82b22a98b8f36dd167cb0763b4ba0a9e3fc11dc2fea624d9cdebd99957f743c6"
+  },
+  {
+    "path": "script/task/collection/task_head.lua",
+    "start_line": 22,
+    "end_line": 66,
+    "text": "Include(\"\\\\script\\\\class\\\\ktabfile.lua\");\n\ntabNpc    = new(KTabFile, \"\\\\settings\\\\task\\\\collection\\\\npc.txt\");\ntabGoods  = new(KTabFile, \"\\\\settings\\\\task\\\\collection\\\\goods.txt\");\n\n-- 物品收集模版：{奖励加乘值，等级1，等级2...}\ncollMode  = {\n\t{3, 1,1},\n\t{3, 1,1,1},\n\t{3.5, 1,1,2},\n\t{3.5, 1,2,2},\n\t{2.5, 2,2,2},\n\t{2.5, 1,1,3},\n\t{3, 1,3,4},\n\t{2.5, 2,2,3},\n\t{3, 2,3,4},\n\t{2, 2,3,5},\n\t{2, 3,4,5},\n}\n\n-- 特殊奖励的数组\nspeAward  = {\n\t{\"金灵石\", 2,13,1},\n\t{\"木灵石\", 2,13,2},\n\t{\"水灵石\", 2,13,3},\n\t{\"火灵石\", 2,13,4},\n\t{\"土灵石\", 2,13,5},\n}\n\n-- 全局变量ID定义\n\nID_COLLMODE = 99     -- 所要收集物品的模版\nID_COLLNUM = 100;    -- 所要收集物品类型的数量 \nID_COLL1_IDS = 101;  -- 第 1 个所要收集物品的 ID\nID_COLL1_NUM = 102;  -- 第 1 个所要收集物品的 数量\nID_COLL2_IDS = 103;  -- 第 2 个所要收集物品的 ID\nID_COLL2_NUM = 104;  -- 第 2 个所要收集物品的 数量\nID_COLL3_IDS = 105;  -- 第 3 个所要收集物品的 ID\nID_COLL3_NUM = 106;  -- 第 3 个所要收集物品的 数量\nID_COLL_NPC  = 107;  -- 人物ID\nID_COLL_STATE = 108; -- 世界收集任务的状态， 1 为已经开始，2 为已经关闭\nID_COLL_TIME  = 109; -- 世界收集任务开始时的时间，格式为 年/月/日/时/分\nID_ABS_TIME   = 110; -- 记录了收集任务开始时从 1970 年 1 月 1 日开始以来所经历的秒数\n\n-- 玩家个人变量定义\n",
+    "utf8_excerpt_sha256": "210d07e189539c3471aba5eec84ce8019bc21766cb37f8261ffe21685dc3077c"
+  },
+  {
+    "path": "script/task/collection/task_head.lua",
+    "start_line": 169,
+    "end_line": 187,
+    "text": "function checkCollectNpc(nMapID, strName)\n\tlocal glb_NpcID = GetGlbValue(ID_COLL_NPC);\n\n\t-- 如果 NPC 编号为 0 则返回失败\n\tif glb_NpcID==0 then \n\t\treturn 0; \n\tend;\n\n\tlocal nNpcRow   = tabNpc:selectRowNum(\"NpcID\", glb_NpcID);\n\tlocal nNeedMapID = tonumber(tabNpc:getCell(nNpcRow, \"MapID\"));\n\tlocal strNeedName = tabNpc:getCell(nNpcRow, \"NpcName\");\n\n\t-- 地图符合、人物符合、收集正开启这三个状态全符合才返回 1\n\tif nMapID==nNeedMapID and strName==strNeedName and GetGlbValue(ID_COLL_STATE)==1 then\n\t\treturn 1;\n\telse\n\t\treturn 0;\n\tend;\nend;\n",
+    "utf8_excerpt_sha256": "a382b390eb2a95b1bde578d01f4fd531a8db5d5c071b28277a933e804046077d"
+  },
+  {
+    "path": "script/task/collection/task_head.lua",
+    "start_line": 239,
+    "end_line": 266,
+    "text": "function payCollectAward()\n\n\n\tlocal nNpcID      = GetGlbValue(ID_COLL_NPC);\t\t\t\t\t\t-- 得到 NPC ID\n\tlocal nNpcRow    = tabNpc:selectRowNum(\"NpcID\", nNpcID);\t\t\t-- 得到 NPC 的行数\n\tlocal strNpcName = tabNpc:getCell(nNpcRow, \"NpcName\");\t\t\t-- 得到 NPC 的中文名\n\tlocal nModel      = GetGlbValue(ID_COLLMODE);\n\tlocal nValueBasic = countCollectAward();\n\tlocal nPayValue   = floor(nValueBasic * collMode[nModel][1] * 3.5);\t-- 根据难度系数做奖励加乘\n\tlocal nSpe        = 0;\n\n\tEarn(nPayValue);\n\n\tif GetTask(PLAYER_DONUM) == 1 then\n\t\tlocal nAdd,nIdx = AddItem(2,1,1012,1,4);\n\t\tSetItemExpireTime(nIdx,3600*72);\n\t\tSay(\"<color=green>\"..strNpcName..\"<color>：：太好了，我遍寻不着的东西都能给你找到，不简单，不简单啊！这是答谢你的 <color=yellow>\"..nPayValue..\"<color> 个铜钱以及我艰难搜集回来的一个<color=yellow>蓬莱仙水（不可交易，有效时间：3天）<color>。下次我一定会再找你帮忙的。\", 0);\t\t\n\telse\n\t\tSay(\"<color=green>\"..strNpcName..\"<color>：：太好了，我遍寻不着的东西都能给你找到，不简单，不简单啊！这是答谢你的 <color=yellow>\"..nPayValue..\"<color> 个铜钱。下次我一定会再找你帮忙的。\", 0);\n\tend\t\n\t-- 15% 的几率得到特殊奖励\n\tif random(1,100)<=15 then\t\n\t\treturn\t\n\telse\t\t\n\t\tnSpe = random(1, getn(speAward));\n\t\tAddItem(speAward[nSpe][2], speAward[nSpe][3], speAward[nSpe][4], 1);\n\t\tSay(\"<color=green>\"..strNpcName..\"<color>：太好了，我遍寻不着的东西都能给你找到，不简单，不简单啊！这是答谢你的 <color=yellow>\"..nPayValue..\"<color> 个铜钱以及我艰难搜集回来的一个 <color=yellow>\"..speAward[nSpe][1]..\"<color>。下次我一定会再找你帮忙的。\", 0);\n\t\treturn\n",
+    "utf8_excerpt_sha256": "c093ba0985ad236d5ae66343263c55dc40a8213dedbfa04122e9e0a2661b6c8f"
+  },
+  {
+    "path": "script/task/collection/task_head.lua",
+    "start_line": 312,
+    "end_line": 367,
+    "text": "function createCollectTalk(strName)\n\n\tTalk(1, \"\", \"我没有什么可做的!!!!\")\n\tdo return end\n\t-------------\n\tlocal aryColl_ID = createCollectArray();\n\tlocal nCollNum = GetGlbValue(ID_COLLNUM);\n\tlocal strItem, strItemSay, strMain = \"\", \"\", \"\";\n\tlocal i=0;\n\tfor i=1, nCollNum do\n\t\tnRow         = tabGoods:selectRowNum(\"GoodsID\", aryColl_ID[i][1]);\n\t\tstrItem      = tabGoods:getCell(nRow, \"Text\");\n\t\tstrItemSay   = strItemSay..\"<color=yellow>\"..aryColl_ID[i][2]..\"<color> <color=yellow>\"..strItem..\"<color><enter>\";\n\tend;\n\tstrMain = \"<color=green>\"..strName..\"<color>：我喜欢收集奇怪的物品！朋友可以帮我吗？只要帮我<color=yellow>3次<color>，会答谢你以下奖励：<enter>\"..strItemSay;\n\tSay(strMain,\n\t\t2,\n\t\t\"我已经找到了您需要的东西，您将如何答谢我？/_AccCollectCall\",\n\t\t\"我有些累了，先休息一下再说/Main_Exit\");\n\nend;\n\n\n\nfunction _AccCollectCall()\n\tlocal nNpcID      = GetGlbValue(ID_COLL_NPC);\t\t\t\t\t-- 得到 NPC ID\n\tlocal nNpcRow    = tabNpc:selectRowNum(\"NpcID\", nNpcID);\t\t-- 得到 NPC 的行数\n\tlocal strNpcName = tabNpc:getCell(nNpcRow, \"NpcName\");\t\t-- 得到 NPC 的中文名\n\tlocal nGlobalTime = GetGlbValue(ID_COLL_TIME);\n\t-- 如果同一时间内超过 3 次了，则不能再做\n\t--修改为每天只能做3次 edited by vivi\n\tlocal nDate = tonumber(date(\"%Y%m%d\"));\n\tif GetTask(PLAYER_COLLTIME)>=nDate and GetTask(PLAYER_DONUM)>=3 then\n\t\tSay(\"<color=green>\"..strNpcName..\"<color>：今天你已经连续帮助我3次了，所以我不敢再打扰你了。明天有空再来吧！\", 0);\n\t\treturn\n\tend;\n\t\n\tif GetTask(PLAYER_COLLTIME) < nDate then\n\t\tSetTask(PLAYER_COLLTIME, nDate);\n\t\tSetTask(PLAYER_DONUM, 0);\n\tend;\t\n\t\n\tif checkCollectItem()==1 then\n--\t\tSetTask(PLAYER_COLLTIME, nGlobalTime);\n\t\tSetTask(PLAYER_DONUM, GetTask(PLAYER_DONUM)+1);\n\t\tpayCollectAward();\n\telse\n\t\tSay(\"<color=green>\"..strNpcName..\"<color>：年轻人，难道你想欺骗我。我还没老眼昏花呢！\", 0);\n\tend;\n\nend;\n\n-- 什么也不做的空函数\nfunction Main_Exit()\n\nend;\n",
+    "utf8_excerpt_sha256": "89da04e732d74a959aa79a02c7451da52f7033c004cd5faa461565b83b07c9c3"
+  },
+  {
+    "path": "settings/task/collection/npc.txt",
+    "start_line": 1,
+    "end_line": 7,
+    "text": "NpcID\tNpcMap\tNpcName\tMapID\nNpc\t地图名字\tNPC名字\t地图ID\n1000\t成都\t行脚商人\t300\n1001\t汴京\t行脚商人\t200\n1002\t泉州\t行脚商人\t100\n1003\t扬州\t行脚商人\t150\n1004\t襄阳\t行脚商人\t350\n",
+    "utf8_excerpt_sha256": "6cce5844ce9546f394a55613f9624dc4c996aa402487d46d22c37a369d3405d5"
+  },
+  {
+    "path": "script/system_switch_config.lua",
+    "start_line": 26,
+    "end_line": 29,
+    "text": "SYS_SWITCH_TAIXU = 24 -- 太虚环境\nSYS_SWITCH_LIANGSHAN = 25 -- 梁山\nSYS_SWITCH_SHASHOU = 26 -- 杀手\nSYS_SWITCH_BANRUOSHU = 27 -- 种植般若树\n",
+    "utf8_excerpt_sha256": "9959e30ac2cd54202a9f2773f933ea7bad5db60713b10f9b67aa969f8e2dcf5f"
+  },
+  {
+    "path": "script/system_switch_config.lua",
+    "start_line": 65,
+    "end_line": 72,
+    "text": "\t{21, 1, \"TongBattle\", \"帮派宋辽战役\"},\n\t{22, 1, \"Gather\", \"采集技能\"},\n\t{23, 1, \"cangjianshanzhuang\"},--藏剑山庄\n\t{24, 1, \"taixuhuanjing\"},--太虚幻境\n\t{25, 1, \"liangshan\"},--梁山\n\t{26, 1, \"shashou\"},--杀手任务\n\t{27, 1, \"banruoshu\"},--般若树\n\t{28, 1, \"dixuangong\"},--地玄宫\n",
+    "utf8_excerpt_sha256": "e4b93d3402c22d4edb473641b3d3875c2d1926322283b1a973bd3c0169a0f496"
+  },
+  {
+    "path": "script/system_switch_config.lua",
+    "start_line": 90,
+    "end_line": 100,
+    "text": "function SystemSwitchInitialize()\n\tfor i = 1, getn(t_switch_config) do\n\t\tlocal t = t_switch_config[i]\n\t\tif t[1] == i and t[2] == 1 then\n\t\t\tSetSubSystemSwitch(t[1], t[2])\n\t\t\tprint(format(\"%s System Is Open\", t[3]))\n\t\tend\n\tend\n\t\n\treturn 1\nend\n",
+    "utf8_excerpt_sha256": "476c1153241f76594a5a4fd3ef4a5bd87fd8b47f90559979883902bc0451df69"
+  },
+  {
+    "path": "script/system_switch_config.lua",
+    "start_line": 163,
+    "end_line": 165,
+    "text": "function IsSSstemOpen()\n\treturn IsSubSystemOpen(SYS_SWITCH_SHASHOU);\nend\n",
+    "utf8_excerpt_sha256": "0ae40bee6812987268f1825d0d32ded5371e621ffead94e52633e81a86808f27"
+  },
+  {
+    "path": "script/中原二区/成都/npc/捕头.lua",
+    "start_line": 5,
+    "end_line": 81,
+    "text": "Include(\"\\\\script\\\\task\\\\killer\\\\killer_head.lua\");\nInclude(\"\\\\script\\\\task\\\\killer\\\\killyanzheng.lua\");--验证机制\nInclude(\"\\\\script\\\\task\\\\world\\\\task_award.lua\");\nInclude(\"\\\\script\\\\system_switch_config.lua\")\nfunction main()\n\tlocal nMap, nX, nY = GetWorldPos()\n\tif nMap  == 5100 then \n\treturn\n\tend\n\tif IsSSstemOpen() ~= 1 then\n\t\tTalk(1,\"\",\"当前尚未开启\");\n\t\treturn \n\tend\n\n\n\n\tlocal nLevel = GetLevel()\n\tlocal strButouTitle = \"<color=green>捕头<color>：\";\n\tlocal task_state = GetTask(TASK_KILLER_STATE_ID);\n\tlocal nTotalPoint = GetTask(TASK_POINT_TOTAL); \n\tlocal nDoNum = PlayerFunLib:GetTaskDaily(TASK_KILLER_DONUM)--获取玩家已经完成任务数\n\t\n\t--优先处理通缉任务\n\t--积分补偿\n\tif nTotalPoint == 0 then\n    \tlocal nPointCoefficient = GetPointCoefficient();\n\t\tnTotalPoint = nDoNum*100*nPointCoefficient;\n\t\tSetTask(TASK_POINT_TOTAL,nTotalPoint);\n\tend;\n\t\n\t--检查时间是否为10点至24点\n\tif CheckTime() == 1 then\n\t\t--接收任务的等级最低为70级\n\t\tif nLevel >= 70 then\t\n\t\t\tif task_state == 0 then\n\t\t\t\tSay(strButouTitle..\"近日来,各地犯案人数不断增多,衙门的人都忙得快喘不过气来了。不知阁下能够出手相助，以解我官府燃眉之急？\",\n\t\t\t\t\t4,\n\t\t\t\t\t\"好，既然已危机百姓安危我等练武之人岂能坐视不理！/Task_Confirm\",\n--                    \"好，既然已危机百姓安危我等练武之人岂能坐视不理！/Task_yanzheng2\",\n\t\t\t\t\t\"任务流程/Task_Show\",\n\t\t\t\t\t\"任务背景/Task_Backdrop\",\n\t\t\t\t\t\"在下还有要事要办，下次吧/Taks_Exit\");\t\n\t\t\tend;\n\t\t\tif task_state >= 1 then\n\t\t\t\tlocal nSurnameID = GetTask(TASK_KILLER_SURNAME_ID);\n\t\t\t\tlocal nFirstnameID = GetTask(TASK_KILLER_FIRSTNAME_ID);\n\t\t\t\tlocal nKillerName = getKillerName(nSurnameID,nFirstnameID);\n\t\t\t\tlocal nPosID = GetTask(TASK_KILLER_MAP_ID);\n\t\t\t\tlocal nMapName,nMapID,nWx,nYx,nMx,nMy = getPosData(nPosID);\n\t\t\t\tSay(strButouTitle..\"阁下是否已经帮我杀了位于<color=yellow>\"..nMapName..\"(\"..nMx..\", \"..nMy..\")<color>: <color=yellow>\"..nKillerName..\"<color>了？\",\n\t\t\t\t\t3,\n\t\t\t\t\t\"我已经杀了/Task_Finish\",\n\t\t\t\t\t\"暂时还没/Taks_Exit\",\n\t\t\t\t\t\"我不杀了/Task_Cancel\");\t\t\n\t\t\tend;\t\n\t\telse\n\t\t\tSay(strButouTitle..\"阁下资历尚法，况且江湖险恶。等你到了<color=yellow>70级<color>后再来找我吧，我自然有任务分派给你！\",0)\t\t\t\n\t\tend;\n\telseif task_state >= 1 then\t\n\t\tlocal nSurnameID = GetTask(TASK_KILLER_SURNAME_ID);\n\t\tlocal nFirstnameID = GetTask(TASK_KILLER_FIRSTNAME_ID);\n\t\tlocal nKillerName = getKillerName(nSurnameID,nFirstnameID);\t\t\n\t\tlocal nPosID = GetTask(TASK_KILLER_MAP_ID);\n\t\tlocal nMapName,nMapID,nWx,nYx,nMx,nMy = getPosData(nPosID);\t\n\t\tSay(strButouTitle..\"阁下是否已经帮我杀了位于<color=yellow>\"..nMapName..\"(\"..nMx..\", \"..nMy..\")<color>: <color=yellow>\"..nKillerName..\"<color>了？\",\n\t\t\t3,\n\t\t\t\"我已经杀了/Task_Finish\",\n\t\t\t\"暂时还没/Taks_Exit\",\n\t\t\t\"我不杀了/Task_Cancel\");\t\n\telse\n\t\tSay(strButouTitle..\"每日<color=yellow>10:00<color>至<color=yellow>23:59<color>才可以抓捕逃犯，阁下等等再来！\",\n\t\t\t3,\n\t\t\t\"任务流程/Task_Show\",\n\t\t\t\"任务背景/Task_Backdrop\",\n\t\t\t\"在下还有要事要办，下次吧/Taks_Exit\");\t\n\tend;\nend;\n",
+    "utf8_excerpt_sha256": "83a1169c09d397ef37a4ee6405a312526f3c6ceca7cb87485f5d641857dd0595"
+  },
+  {
+    "path": "script/中原二区/成都/npc/捕头.lua",
+    "start_line": 112,
+    "end_line": 215,
+    "text": "function Task_Confirm()\n --   Task_yanzheng2();\n\tlocal nKillerName = \"\";\n\tlocal nKillerMode = \"\";\n\tlocal nMapName = \"\";\n\tlocal nMapID = 0;\n\tlocal nWx,nWy,nMx,nMy = 0,0,0,0;\n\tlocal strButouTitle = \"<color=green>捕头<color>：\";\n\tlocal nTriggerID = 0;\n\tlocal nCustomID = 0;\n\tlocal nTime = 0;\n\tlocal nBuTouMapID = GetWorldPos();\n\tlocal nTotal_DoNum = 0;\n\tlocal i=0;\n\tlocal nNowTime = GetTime();\n\tlocal nLastTime = GetTask(TASK_ACCEPT_TIME);--获取上一次接获任务时间\n\tlocal nCoolTime = 1 - (nNowTime-nLastTime);\n\tif nLastTime == nil or nCoolTime < 0 then\n\t\tnCoolTime = 0;\n\tend;\n\tlocal strCoolTime = TurnTime(nCoolTime);\n\tlocal nDoNum = PlayerFunLib:GetTaskDaily(TASK_KILLER_DONUM)--获取玩家已经完成任务数\n\t\n\t--根据地点读取该地点目前接获通缉任务的人数\n--\tif nBuTouMapID == 100 then nTotal_DoNum = GetMapTaskTemp(100,1);i=1;end;--泉州\n--\tif nBuTouMapID == 150 then nTotal_DoNum = GetMapTaskTemp(150,1);i=2;end;--扬州\n--\tif nBuTouMapID == 200 then nTotal_DoNum = GetMapTaskTemp(200,1);i=3;end;--汴京\n--\tif nBuTouMapID == 300 then nTotal_DoNum = GetMapTaskTemp(300,1);i=4;end;--成都\n--\tif nBuTouMapID == 350 then nTotal_DoNum = GetMapTaskTemp(350,1);i=5;end;--襄阳\n--\t\n--\t--一天内同一地点捕快出接获任务次数少于100\n--\tif nTotal_DoNum < 100 then \n\t\t--每日只能领取20次任务\n\t\tif nDoNum >= 20 then\n\t\t\tTalk(1,\"\",strButouTitle..\"阁下今日已经领取了20次杀手任务，还是把机会先让给后辈们吧！\")\n\t\t\treturn\n\t\tend;\n\n\t\t--接获任务后需要5分钟方能接下一次任务\n\t\tif nCoolTime ~= 0 then\n\t\t\tTalk(1,\"\",strButouTitle..\"别着急，阁下还有 \"..strCoolTime..\"能领取下一次任务，还是把机会先让给后辈们吧！\")\n\t\t\treturn\n\t\tend;\n\t\t\n\t\t--生成一个杀手数据\n\t\tnKillerName,nKillerMode,nMapName,nMapID,nWx,nWy,nMx,nMy = createKillerData();\n\t\t\t\t\n\t\tSetTask(TASK_KILLER_STATE_ID,1);--接受一个通缉任务，置变量为 1\n\t\t--SetMapTaskTemp(nBuTouMapID,1,nTotal_DoNum+1);--记录一天内容易地点捕快接获任务次数\n\t\tSetTask(TASK_PLAYER_LEVEL,GetLevel());--记录玩家接获任务时的等级\n\t\t\n\t\t--nTotal_DoNum = GetMapTaskTemp(BuTouMapData[i][1],1);\n\t\tSay(strButouTitle..\"根据早前获得密报，杀手<color=yellow>\"..nKillerName..\"<color>近日将出现在<color=yellow>\"..nMapName..\"(\"..nMx..\",\"..nMy..\")<color>附近，望阁下迅速前往将其截杀，以免祸害无辜！\",0);--（这是本次该捕头发布的的第<color=yellow>\"..nTotal_DoNum..\"<color>次任务，每次发布任务上限为<color=yellow>100<color>次。）\",0);\n\t\t\n\t\t--生成时间触发器，计数值为1800\n\t\tCreateTrigger(1,400,500);\n\t\tContinueTimer(GetTrigger(500));\n\t\t\n\t\t--保存当前时间\n\t\tnTime = GetTime();--获取1970年至今经过的秒数\n\t\tSetTask(TASK_ACCEPT_TIME,nTime);\n\t\t\n\t\t--生成地图触发器\n\t\tnTriggerID,nCustomID = GetTriggerID(nMapID);\n\t\tCreateTrigger(2,nTriggerID,600);\n\t\t\n\t\t--保存地图触发器ID\n\t\tSetTask(TASK_TRIGGER_ID,nTriggerID);\n\n\t\tTaskTip(\"必须在30分钟完成任务，详细信息可通过物品通辑令查询！\");\n\t\t\n\t\tif GetItemCount(2,0,338) <= 0 then\n\t\t\tAddItem(2,0,338,1,1);\n\t\tend;\n\t\t\t\t\n--\telse\n--\t\tSay(strButouTitle..\"<color=yellow>\"..BuTouMapData[i][2]..\"<color>本批通缉名单已发布完毕！\",0);\n--\t\t\t\t \n--\tend;\n\t\t\nend;\n\n--完成任务及奖励配取\nfunction Task_Finish()\n\tlocal strButouTitle = \"<color=green>捕头<color>：\";\n\tlocal task_state = GetTask(TASK_KILLER_STATE_ID);\n\tif task_state == 2 then\n\t\tSay(strButouTitle..\"我代官府上下以及各地百姓感谢阁下出手帮忙，这是你应得的奖励！\",0);\n\t\tKillerAward();\n\t\tSetTask(TASK_KILLER_STATE_ID,0);--完成任务，任务状态置0\n\t\tSetTask(TASK_KILLER_DONUM_yanzheng,0);--完成任务，验证判断置0\n\t\tPlayerFunLib:AddTaskDaily(TASK_KILLER_DONUM, 1);--完成任务，次数加1\n\t\t--积分累计处理\n\t\tlocal nTotalPoint = GetTask(TASK_POINT_TOTAL);\n\t\tlocal nPointCoefficient = GetPointCoefficient();\n\t\tnTotalPoint = nTotalPoint + 100*nPointCoefficient;\n\t\tSetTask(TASK_POINT_TOTAL,nTotalPoint);\n\t\t--删去通缉令\n\t\tif GetItemCount(2,0,338) > 0 then\n\t\t\tDelItem(2,0,338,1,1);\n\t\tend;\n\telse\n\t\tSay(strButouTitle..\"<color=green>捕头<color>：年纪轻轻就学会说谎，让你成了大侠还得了！！！\",0);\n\tend;\n",
+    "utf8_excerpt_sha256": "d70d574200477c46a64f8d91f350544811a9e4685060a4d7ba26f0dec08df080"
+  },
+  {
+    "path": "script/task/killer/killer_head.lua",
+    "start_line": 18,
+    "end_line": 52,
+    "text": "tabKillerSurname = new(KTabFile, \"\\\\settings\\\\task\\\\killer\\\\killer_surname.txt\");\ntabKillerFirstname = new(KTabFile, \"\\\\settings\\\\task\\\\killer\\\\killer_firstname.txt\");\ntabKillerMode = new(KTabFile, \"\\\\settings\\\\task\\\\killer\\\\killer_mode.txt\");\ntabKillerPos = new(KTabFile, \"\\\\settings\\\\task\\\\killer\\\\killer_pos.txt\");\ntabKillerParMode = new(KTabFile, \"\\\\settings\\\\task\\\\killer\\\\killer_par_mode.txt\");\ntabAwardMedicine = new(KTabFile, \"\\\\settings\\\\task\\\\killer\\\\award_medicine.txt\");\ntabKillerPosTop = new(KTabFile, \"\\\\settings\\\\task\\\\killer\\\\killer_top_pos.txt\");\ntabTopKillerMode = new(KTabFile, \"\\\\settings\\\\task\\\\killer\\\\killer_top_mode.txt\");\ntabTaskPay = new(KTabFile, \"\\\\settings\\\\task\\\\killer\\\\killer_pay.txt\");\ntabAwardEquip = new(KTabFile, \"\\\\settings\\\\task\\\\killer\\\\topkiller_equip.txt\");\ntabTriggerID = new(KTabFile, \"\\\\settings\\\\task\\\\killer\\\\pos_trigger_id.txt\");\n\n--定义任务相关参数\n\nTASK_KILLER_STATE_ID        = 1100; -- 通缉任务状态\nTASK_KILLER_MAP_ID          = 1101; -- 地图ID\n                            \nTASK_KILLER_NPCMODE_ID      = 1102; -- 杀手模板ID\nTASK_KILLER_SURNAME_ID      = 1103; -- 杀手姓ID\nTASK_KILLER_FIRSTNAME_ID    = 1104; -- 杀手名ID\n                            \nTASK_KILLER_NPCINDEX_ID     = 1105; -- 临时生成的杀手索引\nTASK_KILLER_PAR_NPCINDEX_ID = 1106; -- 临时生成的杀手同伴索引\nTASK_KILLER_STATE_STAR      = 1107; -- 通缉任务开关 1 为开始；0 为关闭\nTASK_KILLER_DONUM           = 1108; -- 玩家完成通缉任务次数                          \nTAKS_KILLER_START_TIME      = 1109; -- 记录玩家开始任务的时间（日期）\nTASK_PLAYER_LEVEL\t\t\t\t\t\t= 1110; -- 玩家接获任务时的等级\nTASK_TRIGGER_ID             = 1111; -- 记录生成杀手的地图触发器ID\nTASK_ACCEPT_TIME            = 1112; -- 记录玩家接获任务的时间（从1970年至今经过的秒数）\nTASK_KILLER_DONUM_LIMIT     = 1113; -- 记录该地图上所有玩家接获任务次数\nTASK_USEYANHUO_TIME         = 1114; -- 记录使用传信烟火的时间\nTASK_POINT_TOTAL            = 1115; -- 记录玩家通缉任务积分\n\nTASK_TRIGGER_RECT           = 600;  -- 杀手的地图触发器\nTASK_TRIGGER_TIME           = 500;  -- 杀手计时器\n",
+    "utf8_excerpt_sha256": "e2f84117d199813a209e5530d3705ef2733a38abf9f449d046141febaaafdd9f"
+  },
+  {
+    "path": "script/task/killer/killer_head.lua",
+    "start_line": 119,
+    "end_line": 129,
+    "text": "function selectLevelArea()\n\tlocal playerLevel = GetLevel();\n\tif playerLevel < 10 then \n\t\treturn 10;\n\tend;\n\tif playerLevel > 70 then \n\t\treturn 70;\n\telse \n\t\treturn floor(playerLevel/10)*10;\n\tend;\nend;\n",
+    "utf8_excerpt_sha256": "e8b9a7624806d2886be73c9406a6b31a09a1867020a46ef4216de2eac8b00b6b"
+  },
+  {
+    "path": "script/task/killer/killer_head.lua",
+    "start_line": 164,
+    "end_line": 200,
+    "text": "function getPosLevelArg(nLevel)\n\tlocal argPosID = {};\n\tlocal i = 0;\n\n\tfor i=3,tabKillerPos:getRow() do\n\t\tif tonumber(tabKillerPos:getCell(i,\"Level\")) <= nLevel then\n\t\t\ttinsert(argPosID,tonumber(tabKillerPos:getCell(i,\"PosID\")));\n\t\tend;\n\tend;\n\treturn argPosID;\nend;\n\n--根据玩家等级返回一个地图ID\nfunction getPosID(nLevel)\n\n\tlocal argPosID = 0;\n\tlocal nPosID = 0;\n\tif nLevel >= 70 then\n\t\tnLevel = 70;\n\tend;\n\targPosID = getPosLevelArg(nLevel);\n\tnPosID = argPosID[random(1,getn(argPosID))];\n\treturn nPosID;\nend;\n\t\n\n--根据地图ID获取地图相关信息\n--（地图名，地图号ID，世界坐标X，世界坐标Y，地图坐标x，地图坐标y）\nfunction getPosData(nPosID)\n\tlocal nRow = tabKillerPos:selectRowNum(\"PosID\",nPosID);\n\tlocal nMapName = tabKillerPos:getCell(nRow,\"MapName\");\n\tlocal nMapID = tonumber(tabKillerPos:getCell(nRow,\"MapID\"));\n\tlocal nWx = tonumber(tabKillerPos:getCell(nRow,\"WorldX\"));\n\tlocal nWy = tonumber(tabKillerPos:getCell(nRow,\"WorldY\"));\n\tlocal nMx = tonumber(tabKillerPos:getCell(nRow,\"MapX\"));\n\tlocal nMy = tonumber(tabKillerPos:getCell(nRow,\"MapY\"));\n\treturn nMapName,nMapID,nWx,nWy,nMx,nMy;\n",
+    "utf8_excerpt_sha256": "b46343696e0e9ffc18eb5d15cc3f962fde9187040dcbd8999467a7909c6a4698"
+  },
+  {
+    "path": "script/task/killer/killer_head.lua",
+    "start_line": 206,
+    "end_line": 267,
+    "text": "function createKillerData()\n\t--获取杀手姓名\n\tlocal nSurnameID,nFirstnameID = getKillerNameID();\n\tlocal nKillerName = getKillerName(nSurnameID,nFirstnameID);\n\t--保存杀手姓名ID\n\tSetTask(TASK_KILLER_SURNAME_ID,nSurnameID);\n\tSetTask(TASK_KILLER_FIRSTNAME_ID,nFirstnameID);\n\t--获取玩家任务等级区间\n\tlocal nLevel = selectLevelArea();\n\t--获取杀手模板\n\tlocal nKillerModeID = getKillerID(nLevel);\n\tlocal nKillerMode = getKillerMode(nKillerModeID);\n\t--保存杀手模板ID\n\tSetTask(TASK_KILLER_NPCMODE_ID,nKillerModeID);\t\n\t--获取地图相关信息\n\tlocal nKillerPosID = getPosID(nLevel);\n\tlocal nMapName,nMapID,nWx,nWy,nMx,nMy = getPosData(nKillerPosID);\n\t--保存地图ID\n\tSetTask(TASK_KILLER_MAP_ID,nKillerPosID);\n\t--记录接或任务日期\n\tlocal nStartTime = tonumber(date(\"%y\")..date(\"%m\")..date(\"%d\"));\n\t--保存接获任务的时间\n\tSetTask(TAKS_KILLER_START_TIME,nStartTime);\n\treturn nKillerName,nKillerMode,nMapName,nMapID,nWx,nWy,nMx,nMy;\t\t\nend;\n\n\n--在地图指定地方生成一个杀手\nfunction CreateKiller()\n\t--获取杀手姓名ID\n\tlocal nSurnameID = GetTask(TASK_KILLER_SURNAME_ID);\n\tlocal nFirstnameID = GetTask(TASK_KILLER_FIRSTNAME_ID);\n\t--获取杀手姓名\n\tlocal nKillerName = \"杀手\"..getKillerName(nSurnameID,nFirstnameID);\t\n\t--获取杀手模板ID\n\tlocal nKillerModeID = GetTask(TASK_KILLER_NPCMODE_ID);\t\t\t\n\t--获取杀手模板\n\tlocal nKillerMode = getKillerMode(nKillerModeID);\t\n\t--获取地图ID\n\tlocal nKillerPosID = GetTask(TASK_KILLER_MAP_ID);\t\n\t--获取地图相关信息\n\tlocal nMapName,nMapID,nWx,nWy,nMx,nMy = getPosData(nKillerPosID);\n\t--在指定地方产生一个杀手,返回其Npc索引\n\tlocal nKillerIndex = 0;\n\tlocal nKillerIndex = CreateNpc(nKillerMode,nKillerName,nMapID,nWx,nWy,-1,1,1,450);\n\n\t--设置杀手生存时间\n\tlocal\tnAcceptTime = GetTask(TASK_ACCEPT_TIME);\n\tlocal nNowTime = GetTime();\n\tlocal nTime = 1800-(nNowTime - nAcceptTime);\n\tif nTime < 0 then\n\t\tnTime = 0;\n\tend;\n\tSetNpcLifeTime(nKillerIndex,nTime); \n\t--设置该Npc杀手脚本\n\tSetNpcScript(nKillerIndex,\"\\\\script\\\\task\\\\killer\\\\killer_talk.lua\");\n\t--删掉该地图触发器\n\tRemoveTrigger(GetTrigger(600)); \n\t--保存杀手临时ID\n\tSetTask(TASK_KILLER_NPCINDEX_ID,nKillerIndex);\nend;\n\n",
+    "utf8_excerpt_sha256": "6090a8af39d323614530616523ce0a2c7b472999ce963d8485cd9f238a4271d4"
+  },
+  {
+    "path": "script/task/killer/killer_head.lua",
+    "start_line": 397,
+    "end_line": 430,
+    "text": "function KillerAward()\n\tlocal nLevel = GetTask(TASK_PLAYER_LEVEL);\n\tlocal nExp = GetTask(TASK_PLAYER_LEVEL)*GetTask(TASK_PLAYER_LEVEL)*80;\n\tlocal nMoney = 2*10000\n\tlocal nReputation = 10\n\tif gf_Judge_Room_Weight(1,100,\"\") ~= 1 then\n\t\treturn 0;\n\tend\n--\tgf_Modify(\"Exp\",nExp);\n\tgf_Modify(\"Money\",nMoney);\n\tModifyReputation(nReputation,0);\n--\tEventAddMaterial(1); -- Event\n\ttAllAward[17]:giveClause();\nend;\n\n--获取地图触发器ID\nfunction GetTriggerID(nMapID)\n\tlocal nRow = tabTriggerID:selectRowNum(\"PosID\",nMapID);\n\tlocal nTriggerID = tonumber(tabTriggerID:getCell(nRow,\"TriggerID\"));\n\tlocal nCustomID = tonumber(tabTriggerID:getCell(nRow,\"CustomID\"));\n\treturn nTriggerID,nCustomID;\nend;\n\n--杀手任务计时器,指定时间（900）内没有到达指定地图则任务失败\nfunction TimeOut()\n\tRemoveTrigger(GetTrigger(600));\n\tRemoveTrigger(GetTrigger(500));\n\tTaskTip(\"抱歉，你在指定时间内并没有到达指定地图，任务失败，通缉令消失!\");\n\tTaskPunish();\n\tSetTask(TASK_KILLER_STATE_STAR,0);\n\tSetTask(TASK_KILLER_STATE_ID,0);\n\tDelItem(2,0,338,1,1);\nend;\n\n",
+    "utf8_excerpt_sha256": "87452097bf44736fa15a1b4d201f0772e4a3ef6b7bdf6b6fee22c06c9ad61615"
+  },
+  {
+    "path": "script/task/killer/killer_head.lua",
+    "start_line": 447,
+    "end_line": 459,
+    "text": "function GetPointCoefficient()\n\tlocal nLevel = GetTask(TASK_PLAYER_LEVEL);\n\tlocal nTaskLevel = floor(nLevel/10)*10\n\tlocal nLevelCoefficient = 0;\n\tif nLevel-nTaskLevel > 5 then\t\n\t\tnTaskLevel = nTaskLevel + 5;\n\tend;\n\tif nTaskLevel~=0  then\n\t\tnLevelCoefficient = KillerPointData[nTaskLevel][1];\n\tend;\n\tif nLevelCoefficient~=nil then\n\tend\n\treturn \tnLevelCoefficient \n",
+    "utf8_excerpt_sha256": "309ca36bd23adde5bc9ac716836e2f750faf4c764669a93cb7d9142aa7159bac"
+  },
+  {
+    "path": "script/task/killer/killer_head.lua",
+    "start_line": 485,
+    "end_line": 502,
+    "text": "function CheckTime()\n\tlocal nWeek = GetWeekDay();\n--\tif nWeek == 6 or nWeek ==0 then\n--\t\treturn 0\n--\tend;\n\n\t--换算10:01 ～ 23:59 改成1点了\n\tlocal nBegin = 01 * 60 + 1;\n\tlocal nEnd = 23 * 60 + 59;\n\t\n\tlocal nHour, nMin = GetLocalTime();\n\tlocal nValue = nHour * 60 + nMin;\n\tif nValue >= nBegin and nValue <= nEnd then\n\t\treturn 1\n\telse\n\t\treturn 0\n\tend;\nend;\n",
+    "utf8_excerpt_sha256": "47b6c377e160f749a08ffcfc32553bb6b1ae047ec6ea65b91cff9cb7afd4e494"
+  },
+  {
+    "path": "script/task/killer/killer_talk.lua",
+    "start_line": 7,
+    "end_line": 54,
+    "text": "Include(\"\\\\script\\\\task\\\\killer\\\\killer_head.lua\");\n\nfunction main()\n\tlocal npcName = GetTargetNpcName();\n\tif npcName==nil or npcName==\"\" then npcName = \"杀手\"; end;\t\n\tSay(\"<color=green>\"..npcName..\"<color>: 小子瞅啥了，没见过帅哥吗？你再瞅，信不信不宰了你？\",\n\t\t2,\n\t\t\"我就是瞅了，你来宰我啊，我好怕怕！/Killer_Fight\",\n\t\t\"对不起，我只是路过！/Killer_Exit\");\nend;\n\n\nfunction Killer_Fight()\n\tlocal npcName = GetTargetNpcName();\n\tlocal npcID = GetTargetNpc();\n\tlocal nKillerID = GetTask(TASK_KILLER_NPCINDEX_ID);\n\tlocal nTask_State = GetTask(TASK_KILLER_STATE_ID);\n\tlocal nPlayerName = GetPlayerSex();\n\t\t\n\tif npcID == nKillerID and nTask_State == 1 then\n\t\t--10%几率不战而胜\n\t\tif random(1,100)>90 then\n\t\t\tSay(\"<color=green>\"..npcName..\"<color>：\"..nPlayerName..\"大爷饶命啊，我错了~这东西留给您了~~~跑路~~~~！.\",0);\n\t\t\tSetTask(TASK_KILLER_STATE_ID,2);--完成任务设置变量值为2\n\t\t\tTaskTip(\"恭喜你完成了杀手任务!\");\n\t\t\t--移除时间触发器\n\t\t\tRemoveTrigger(GetTrigger(500));\n\t\t\tSetNpcScript(npcID,\"\");--撤销该Npc所挂脚本\n\t\t\tSetNpcLifeTime(npcID,0);\n--\t\t\tif random(1,100) > 94 then\n--\t\t\t\tAddItem(2,1,195,1,1);\n--\t\t\tend;\n\t\telse\n\t\t\tSay(\"<color=green>\"..npcName..\"<color>：我就不信邪了！\",0);\n\t\t\tSetNpcScript(npcID, \"\\\\script\\\\task\\\\killer\\\\killer_fight.lua\");\n\t\t\tChangeNpcToFight(npcID);\n\t\tend;\n\t\t\n\telse\n\t\tSay(\"<color=green>\"..npcName..\"<color>: 滚一边去，大爷今天心情好不想宰你!\",0);\n\tend;\n\t\nend;\n\n\nfunction Killer_Exit()\n\nend;\n",
+    "utf8_excerpt_sha256": "cd12f79ec763af5751ef52fd2d99f77925172d43178aff9b52618d69ce699c71"
+  },
+  {
+    "path": "script/task/killer/killer_fight.lua",
+    "start_line": 7,
+    "end_line": 78,
+    "text": "Include(\"\\\\script\\\\task\\\\killer\\\\killer_head.lua\");\nInclude(\"\\\\script\\\\lib\\\\lingshi_head.lua\");\n\nfunction OnDeath(NpcIndex)\n\tlocal nSurnameID = GetTask(TASK_KILLER_SURNAME_ID);\n\tlocal nFirstnameID = GetTask(TASK_KILLER_FIRSTNAME_ID);\n\tlocal nKillerName = \"杀手\"..getKillerName(nSurnameID,nFirstnameID);\n\tlocal nKillerParName = nKillerName..\"杀手同伴\";\n\tlocal nNum = random(3,5);--随机出现复仇同伴数量（3～5个）\n\tlocal nKillerParModeID = getKillerParModeID();\n\tlocal nKillerParMode = getKillerParMode(nKillerParModeID);\n\tlocal nMapID,nWx,nWy = GetWorldPos();\n\tlocal i = 0;\n\tlocal argKillerParIndex = {};\n\tlocal nKillerIndex = GetTask(TASK_KILLER_NPCINDEX_ID);\n\tlocal NpcIndex = tonumber(NpcIndex)\n\tlocal nState = GetTask(TASK_KILLER_STATE_ID);\n\n\tSetNpcLifeTime(NpcIndex,0);--使得尸体消失\n\tSetNpcScript(NpcIndex,\"\");--撤销该Npc所挂脚本\n\t\n\tif nState == 1 and nKillerIndex == NpcIndex then--判断杀死该杀手的玩家是否为领该任务的玩家\t \n\t\tSetTask(TASK_KILLER_STATE_ID,2);--完成任务设置变量值为2\n\t\tlocal nExp = GetLevel()*GetLevel()*12;\n\t\tModifyExp(nExp);\n\t\tMsg2Player(\"你获得了\"..nExp..\"点经验点\");\n\t\tTaskTip(\"恭喜你完成杀手任务并获得奖励!\");\n\t\t--移除时间触发器\n\t\tRemoveTrigger(GetTrigger(500));\n\t\t--30%触发特殊事件\n\t\tif random(1,100) <= 30 then\n\t\t\t--80%出现复仇同伴then\n\t\t\tif random(1,100) <= 100 then\n\t\t\t\tTalk(1,\"\",\"<color=green>\"..nKillerName..\"<color>：别以为杀掉我就算完了，我的同伴会为我报仇的！\");\n\t\t\t\tnNum,argKillerParIndex = CreateNpc(nKillerParMode,nKillerParName,nMapID,nWx,nWy,-1,nNum,1,200);\n\t\t\t\tnNum = nNum-1;\n\t\t\t\t--设置杀手同伴脚本\n\t\t\t\tfor i=0,nNum do\n\t\t\t\t\tSetNpcScript(argKillerParIndex[i], \"\\\\script\\\\task\\\\killer\\\\killer_par_fight.lua\");\n\t\t\t\t\tSetNpcLifeTime(argKillerParIndex[i],600);\n\t\t\t\tend;\n\t\t\telse\n\t\t\t\tTalk(2,\"\",\"<color=green>\"..nKillerName..\"<color>：算你厉害！\",\"在<color=yellow>\"..nKillerName..\"<color>身上搜取了一枚<color=yellow>杀手令牌<color>.\");\n\t\t\t\t--掉落杀手令\n\t\t\t\tAddItem(2,1,195,1,1);\n\t\t\tend;\n\t\telse\n\t\t\tTalk(1,\"\",\"<color=green>\"..nKillerName..\"<color>：算你厉害！\");\n\t\tend;\n\t\tlocal nLevel = GetLevel();\n\t\tif random(1,100) <= 10 then\n\t\t\tlocal nLSLevel = 0;\n\t\t\tif nLevel <= 30 then\n\t\t\t\tnLSLevel = 1;\t\t\n\t\t\telseif nLevel <= 40 then\n\t\t\t\tnLSLevel = random(1,2);\n\t\t\telseif nLevel <= 50 then\n\t\t\t\tnLSLevel = random(1,3);\n\t\t\telseif nLevel <= 60 then\n\t\t\t\tnLSLevel = random(1,4);\n\t\t\telseif nLevel <= 80 then\n\t\t\t\tnLSLevel = random(1,5);\n\t\t\telseif nLevel <= 100 then\n\t\t\t\tnLSLevel = random(2,5);\n\t\t\tend;\n\t\t\tlspf_AddLingShiInBottle(nLSLevel,1);\n\t\t\tif nLSLevel ~= 0 then\n\t\t\t\tMsg2Player(\"恭喜你获得了1枚\"..nLSLevel..\"级灵石, 灵石已放入聚灵鼎中，请自行查看！\");\t\t\n\t\t\tend;\n\t\tend;\n\tend;\nend;\n",
+    "utf8_excerpt_sha256": "33841580298488b7b0071ad020b7f9cc497aef84464491376e43dbea5a23d2d6"
+  },
+  {
+    "path": "settings/task/killer/pos_trigger_id.txt",
+    "start_line": 1,
+    "end_line": 24,
+    "text": "PosID\tTriggerID\tCustomID\tText\n\n204\t1600\t600\t少林\n312\t1601\t601\t武当\n303\t1602\t602\t峨嵋\n209\t1603\t603\t丐帮\n305\t1604\t604\t唐门\n218\t1605\t605\t灵宝山\n217\t1606\t606\t野猪林\n106\t1607\t607\t龙泉村\n309\t1608\t608\t剑阁蜀道\n604\t1609\t609\t雁门关\n151\t1610\t610\t云梦泽\n302\t1611\t611\t青城山\n310\t1612\t612\t剑门关\n207\t1613\t613\t二龙山\n107\t1614\t614\t武夷山\n311\t1615\t615\t伏牛山\n103\t1616\t616\t东海海滨一\n208\t1617\t617\t梁山泊\n104\t1618\t618\t东海海滨二\n601\t1619\t619\t大草原一\n602\t1620\t620\t大草原二\n600\t1621\t621\t王旗部落\n",
+    "utf8_excerpt_sha256": "4d6fa0594a61ef0b4a3bc8179825f1769180dd8aa11ac207cc63759103fed257"
+  },
+  {
+    "path": "settings/trigger/rect.txt",
+    "start_line": 1,
+    "end_line": 1,
+    "text": "ID\tTriggerType\tTargetMap\tRectLeftTopX\tRectLeftTopY\tRectRightBottomX\tRectRightBottomY\tScriptFile\tScriptFunc\n",
+    "utf8_excerpt_sha256": "76fb5bfe390d7a4c8092db07378257c6c63d4f71a1a6f0828bef3b990999a987"
+  },
+  {
+    "path": "settings/trigger/rect.txt",
+    "start_line": 66,
+    "end_line": 89,
+    "text": "1600\t0\t204\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1601\t0\t312\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1602\t0\t303\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1603\t0\t209\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1604\t0\t305\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1605\t0\t218\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1606\t0\t217\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1607\t0\t106\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1608\t0\t309\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1609\t0\t604\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1610\t0\t151\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1611\t0\t302\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1612\t0\t310\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1613\t0\t207\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1614\t0\t107\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1615\t0\t311\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1616\t0\t103\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1617\t0\t208\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1618\t0\t104\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1619\t0\t601\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1620\t0\t602\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1621\t0\t600\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateKiller\n1622\t0\t315\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateTopKiller\n1623\t0\t316\t\t\t\t\t\\script\\task\\killer\\killer_head.lua\tCreateTopKiller\n",
+    "utf8_excerpt_sha256": "5d45cd9bd98d60975a18401b226076557138c46bd2c9b4ff59cc3e46c238c0c7"
+  },
+  {
+    "path": "settings/trigger/time.txt",
+    "start_line": 1,
+    "end_line": 1,
+    "text": "ID\tTriggerType\tTotalCount\tScriptFile\tScriptFunc\n",
+    "utf8_excerpt_sha256": "bca6bde17bc8d1ba62c82275b25cbdc97cde6e6c03847a8d3f90866c3e08fe33"
+  },
+  {
+    "path": "settings/trigger/time.txt",
+    "start_line": 21,
+    "end_line": 21,
+    "text": "400\t0\t1800\t\\script\\task\\killer\\killer_head.lua\tTimeOut\n",
+    "utf8_excerpt_sha256": "412d6fada94f53e53ff8c328cee6aa8f8d098ebb235363ce4866f9a4038693b1"
+  },
+  {
+    "path": "settings/task/killer/killer_mode.txt",
+    "start_line": 1,
+    "end_line": 4,
+    "text": "Level\tKillerID\tKillerMode\n\n10\t1000\t杀手10\n10\t1001\t杀手11\n",
+    "utf8_excerpt_sha256": "f207bfd066e5594eb6ecb14136cfe5786197c3cc6000ec7a69744bfd0329a352"
+  },
+  {
+    "path": "settings/task/killer/killer_mode.txt",
+    "start_line": 27,
+    "end_line": 30,
+    "text": "70\t1036\t杀手70\n70\t1037\t杀手71\n70\t1038\t杀手72\n70\t1039\t杀手73\n",
+    "utf8_excerpt_sha256": "25a914523cfcc32742a344861ffc2549c9675bf61711a6cd94fe1111ae72cc2a"
+  },
+  {
+    "path": "settings/task/killer/killer_pos.txt",
+    "start_line": 1,
+    "end_line": 4,
+    "text": "Level\tPosID\tMapName\tMapID\tWorldX\tWorldY\tMapX\tMapY\n\n20\t1001\t少林\t204\t1453\t3468\t181\t216\n20\t1002\t少林\t204\t1652\t3461\t206\t216\n",
+    "utf8_excerpt_sha256": "548312f2be05001bfcb0622413bf5f7197ab1063865cb8e7f31ea85cd205a578"
+  },
+  {
+    "path": "script/server_allaward.lua",
+    "start_line": 155,
+    "end_line": 162,
+    "text": "\t[17] = {--杀手任务完成奖励(ok)\n\t\tmaxRand = 10000,\n\t\tsubclauses = {\n\t\t{{\"陨铁\", {2,2,8,1,1},}, 4400},\t\t\t\n\t\t{{\"陨铁碎片\", {2,2,7,1,1},}, 4000},\t\t\n\t\t{{\"九转回魂丹\", {1,0,32,1,1},}, 1000},\t\t\n        {{\"陨铁精石\", {2,1,1009,1}, }, 100},\t\t\n        {{\"杀手令\", {2,1,195,1}, }, 500},\t\t\t\n",
+    "utf8_excerpt_sha256": "93ee4c9d8d42df26db2f0ee95f39454d8472bc8511da83aaec9fcb04cf097587"
+  },
+  {
+    "path": "script/server_allaward.lua",
+    "start_line": 187,
+    "end_line": 189,
+    "text": "\t\t},\n\t\tgiveClause = ClauseRandom.giveClause,\n\t},\n",
+    "utf8_excerpt_sha256": "34eb45ec456e7c8ae6fb2034e90928f7853ad131af63c3d633887c27e3aa6ab2"
+  },
+  {
+    "path": "script/class/clause2.lua",
+    "start_line": 41,
+    "end_line": 52,
+    "text": "function Clause2:giveClause()\n\tif self.giveClause ~= nil then\n\t\tself:giveClause();\n\telse\n\t\tClause2:giveItem(self);\n\tend\n\tif type(self.onGiveClause) == 'function' then\n\t\tself:onGiveClause();\n\tend\nend\nfunction Clause2:giveItem(Item)\n\t-- item结构\n",
+    "utf8_excerpt_sha256": "cd90dc9c7f30b5ec1eccf504232ef05d2e803e2b620af647869650230e1f8bae"
+  },
+  {
+    "path": "script/class/clause2.lua",
+    "start_line": 159,
+    "end_line": 176,
+    "text": "function ClauseRandom:giveClause()\n\tlocal maxRand = 0;\n\tlocal randMulti = self.randMulti or 1;\n\tfor i = 1, getn(self.subclauses) do\n\t\tmaxRand = maxRand + self.subclauses[i][2]*randMulti;\n\tend\n\tlocal rnd = random(1,maxRand);\n\n\tfor i = 1, getn(self.subclauses) do\n\t\trnd = rnd - self.subclauses[i][2]*randMulti;\n\t\tif rnd <= 0 then\n\t\t\tClause2.giveClause(self.subclauses[i][1]);\n\t\t\treturn i;\n\t\tend\n\tend\n\treturn 0;\nend\nClauseRandom = inherit(Clause2, ClauseRandom);\n",
+    "utf8_excerpt_sha256": "c7e8f0b80c802c5f38fa4d49692927b8f1bb93b0e0583ed4b232ae9aae6543eb"
+  },
+  {
+    "path": "script/class/clause3.lua",
+    "start_line": 23,
+    "end_line": 30,
+    "text": "Import(\"\\\\script\\\\class\\\\mem.lua\");\nImport(\"\\\\script\\\\lib\\\\globalfunctions.lua\");\nInclude(\"\\\\script\\\\lib\\\\hash_callback.lua\");\nInclude(\"\\\\script\\\\class\\\\clause2.lua\");\n-----------------------------------------------------------------------\n\nClause3 = Clause2\n\n",
+    "utf8_excerpt_sha256": "d33da3674be74a209fe72fb448212eb7e00e8a6e442dd34669d38d5360147212"
+  },
+  {
+    "path": "script/class/clause3.lua",
+    "start_line": 32,
+    "end_line": 80,
+    "text": "\t-- item结构\n\t--{ name, {g,d,p,n,...}, p3, p4 }\n\t-- 说明:\n\t--\t\t一般情况\t{物品名, {g,d,p,n,....}}\n\t--\t\t空物品\t\t{ nil }\n\t--\t\t经验,声望等\t{{type, nMin, nMax}}\t\ttype = 'Exp', 'Rep', 'Money'\n\tlocal nRet, nItemIdx = nil;\n\tlocal szNotice = Item[3] or \"\";\n\tlocal nItemIdx = nil;\n\tlocal nNum = 0;\n\tif Item[1] == nil then\n\t\treturn\n\tend\n\tif type(Item[1]) == \"table\" then\n\t\tszType = Item[1][1];\n\t\tnNum = Item[1][2];\n\t\tif Item[1][3] then\n\t\t\tnNum = random(nNum, Item[1][3]);\n\t\tend\n\t\tgf_Modify(szType, nNum);\n\t\tif szNotice then\n\t\t\tlocal t = {Exp=\"经验\",SchoolRep=\"声望\",Money=\"金\"};\n\t\t\tlocal szItemName = t[szType];\n\t\t\tszNotice = gsub(szNotice,\"%$i\",format(\"[%s]×%d\", szItemName,nNum));\n\t\tend\n\t\treturn 0;\n\telseif type(Item[2]) == \"table\" then\n\t\tlocal tExpireTime = Item[4];\n\t\tif type(tExpireTime) == \"table\" then\n\t\t\tfor i = 1, Item[2][4] do\n\t\t\t\tnRet, nItemIdx = gf_AddItemEx(Item[2], Item[1], 1);\n\t\t\t\tgf_SetItemExpireTime(nItemIdx, gf_UnPack(tExpireTime));\n\t\t\tend\n\t\telse\n\t\t\tnRet, nItemIdx = gf_AddItemEx(Item[2], Item[1]);\n\t\tend\n\t\tlocal tMustTask = Item[5];\n\t\tif tMustTask ~= \"\" then\n\t\t\tSetTask(tonumber(tMustTask), 0)\n\t\tend\n\t\tszNotice = gsub(szNotice,\"%$i\",format(\"[%s]×%d\", Item[1], Item[2][4]));\n\t\tszNotice = gsub(szNotice,\"%$n\",GetName());\n\t\tif szNotice ~= \"\" then\n\t\t\tMsg2SubWorld(szNotice);\n\t\tend\n\t\treturn nItemIdx;\n\telseif type(Item[2]) == \"string\" then\n\t\tSendScript2VM(Item[3],Item[2]);\n\t\treturn 0;\n",
+    "utf8_excerpt_sha256": "3451b33ecbda1e79f0fa344bbc325c735d2959e192d782ac8929982681eab0d3"
+  },
+  {
+    "path": "script/lib/playerfunlib.lua",
+    "start_line": 8,
+    "end_line": 22,
+    "text": "Include(\"\\\\script\\\\lib\\\\functionlib.lua\");\nInclude(\"\\\\script\\\\lib\\\\globalfunctions.lua\");\nPlayerFunLib = {}\n\nfunction PlayerFunLib:GetActivityTask(nTaskId)\n\treturn GetTask(nTaskId)\nend\n\nfunction PlayerFunLib:GetActivityTaskBit(nTaskId, nBit)\n\treturn GetBit(self:GetActivityTask(nTaskId), nBit)\nend\n\nfunction PlayerFunLib:SetActivityTask(nTaskId, nValue)\n\treturn SetTask(nTaskId, nValue)\nend\n",
+    "utf8_excerpt_sha256": "73d35b49e8995207907f639e5d8221f4db4cf589124fe858dd20375a07815932"
+  },
+  {
+    "path": "script/lib/playerfunlib.lua",
+    "start_line": 110,
+    "end_line": 118,
+    "text": "function PlayerFunLib:GetTaskDaily(nTaskId)\n\tlocal nTaskValue =  self:GetActivityTask(nTaskId)\n\tlocal nCurDate = tonumber(date(\"%y%m%d\"))\n\tif floor(nTaskValue/256) ~= nCurDate then\n\t\tnTaskValue = nCurDate * 256\n\t\tself:SetActivityTask(nTaskId, nTaskValue)\n\tend\n\treturn mod(nTaskValue, 256)\nend\n",
+    "utf8_excerpt_sha256": "acf1747f325b798f833ac5bca2f521ec55bb182ec411e1c7af06370f17aadcfb"
+  },
+  {
+    "path": "script/lib/playerfunlib.lua",
+    "start_line": 145,
+    "end_line": 154,
+    "text": "function PlayerFunLib:AddTaskDaily(nTaskId, nValue)\n\tnValue = lib:NumberParamTrans(nValue)\n\tlocal nTaskValue =  self:GetActivityTask(nTaskId)\n\tlocal nCurDate = tonumber(date(\"%y%m%d\"))\n\tif floor(nTaskValue/256) ~= nCurDate then\n\t\tnTaskValue = nCurDate * 256\n\t\tself:SetActivityTask(nTaskId, nTaskValue)\n\tend\n\tself:SetActivityTask(nTaskId, nTaskValue + nValue)\t\nend\n",
+    "utf8_excerpt_sha256": "4dc52c4c590bfd5c05d38014a8a416a6282814569ebef9aa0834920a41f127e6"
+  },
+  {
+    "path": "settings/player/taskid_status.txt",
+    "start_line": 1,
+    "end_line": 1,
+    "text": "TaskId\tRecycleVersion\tAccessCode\tClientModify\tClearFlag\t_belong_system\t_remark\n",
+    "utf8_excerpt_sha256": "ed1125f375f2d22c19d406359b0e644dbfb73426c3c8a476057317df5fb13678"
+  },
+  {
+    "path": "settings/player/taskid_status.txt",
+    "start_line": 589,
+    "end_line": 590,
+    "text": "586\t0\t0\t0\t\told system\t\n587\t0\t0\t0\t\told system\t\n",
+    "utf8_excerpt_sha256": "5a899358f4757ef3f84a03464362423e7b5f98465f609b8afdbc289678187db7"
+  },
+  {
+    "path": "settings/player/taskid_status.txt",
+    "start_line": 1103,
+    "end_line": 1118,
+    "text": "1100\t0\t0\t0\t\told system\t\n1101\t0\t0\t0\t\told system\t\n1102\t0\t0\t0\t\told system\t\n1103\t0\t0\t0\t\told system\t\n1104\t0\t0\t0\t\told system\t\n1105\t0\t0\t0\t\told system\t\n1106\t0\t0\t0\t\told system\t\n1107\t0\t0\t0\t\told system\t\n1108\t0\t0\t0\t\told system\t\n1109\t0\t0\t0\t\told system\t\n1110\t0\t0\t0\t\told system\t\n1111\t0\t0\t0\t\told system\t\n1112\t0\t0\t0\t\told system\t\n1113\t0\t0\t0\t\told system\t\n1114\t0\t0\t0\t\told system\t\n1115\t0\t0\t0\t\told system\t\n",
+    "utf8_excerpt_sha256": "e2b629015a9f6cc4f6f829e6fb74bc5c215282b115bd1ea01720587b048894db"
+  },
+  {
+    "path": "settings/player/taskid_status.txt",
+    "start_line": 3345,
+    "end_line": 3345,
+    "text": "3342\t0\t0\t0\t\typ\t\n",
+    "utf8_excerpt_sha256": "70e30d1f15646cd6c79c3edbe4d664f44a99f64dbce875ecdc0e6634d1f1239f"
+  },
+  {
+    "path": "script/task/global_task/gtask_head.lua",
+    "start_line": 902,
+    "end_line": 931,
+    "text": "function tGtNpcMain:start_task(nNpcTabIdx,nType)\n\tlocal nTaskTotal = tGtTask:check_task();\n\tif nTaskTotal == 0 then\n\t\tTalk(1,\"\",\"该任务已收到，请完成任务，然后再返回以获取更多信息\");\n\t\treturn 0;\n\tend\t\n\tif nType == 2 then\n\t\tSetTaskTemp(tGtTask.GT_TEMP_TASK_ID,nNpcTabIdx);\n\t\ttGtNpcInfo[nNpcTabIdx][\"data\"][4]();  --action\n\telseif nType == 1 then --and nNpcTabIdx > 260 then\t\t--2011新资料片\n\t\t--tGtTask:set_task(1,nNpcTabIdx)\n\t\tSetTaskTemp(tGtTask.GT_TEMP_TASK_ID,nNpcTabIdx); --此处设置为了action触发器的处理\n\t\tSetTask(2956, nNpcTabIdx);\n\t\t--print(\"GetTask(2956) = \",GetTask(2956))\n\t\t--print(\"Open(\\\"TaskFace\\\",\"..nNpcTabIdx..\",1)\")\n\t\t--AcceptTask(nNpcTabIdx);\n\t\tSendScript2Client(\"Open(\\\"TaskFace\\\",\"..nNpcTabIdx..\",1)\");\n--\telseif nType == 1 and nNpcTabIdx < 261 then\t\t--2011双剑诛邪\n--\t\ttGtTask:set_task(1,nNpcTabIdx);\n--\t\tSetTaskTemp(tGtTask.GT_TEMP_TASK_ID,nNpcTabIdx); --此处设置为了action触发器的处理\n--\t\ttGtNpcInfo[nNpcTabIdx][\"data\"][4]();\n--\t\tif tonumber(tGtNpcInfo[nNpcTabIdx].data[1]) == 1 then --随机任务\n--\t\t\tlocal nExTaskID = GetTaskTemp(tGtTask.GT_TEMP_RAND_ID);\n--\t\t\ttGtTask:set_ex_task(nNpcTabIdx,nExTaskID);\n--\t\tend\n--\t\tlocal strTip = tGtNpcInfo[nNpcTabIdx][\"get_talk\"].tip;\n--\t\tif strTip ~= nil and strTip ~= \"\" then \n--\t\t\tTaskTip(strTip);\n--\t\tend\n\tend\n",
+    "utf8_excerpt_sha256": "4eff914578d89da10d57ca26bef6a9f93f5f28360db288910f5b4b09e507b331"
+  },
+  {
+    "path": "script/task/global_task/gtask_head.lua",
+    "start_line": 954,
+    "end_line": 957,
+    "text": "function tGtNpcMain:finish_task(nNpcTabIdx)\n\tSetTask(2956, nNpcTabIdx);\n\tSendScript2Client(\"Open(\\\"TaskFace\\\",\"..nNpcTabIdx..\",2)\");\nend\n",
+    "utf8_excerpt_sha256": "641585a42a467d13b087373c42dcc31e9bbe32cb906bb22f4ba64e324d09f36d"
+  },
+  {
+    "path": "script/isolate/functions/gtask/main.lua",
+    "start_line": 85,
+    "end_line": 90,
+    "text": "--function on_event_monthly_clear(nCurMonth, nLastMonth) end\n--function on_event_gdata_change(szGdataName) end\n--function on_first_login_clear() end --isolate上线后第一次登录时的清理\n\n\n\n",
+    "utf8_excerpt_sha256": "9a3aded38668bb47d48288aff3bfee4112bfda826b034d130bbb1e100594e947"
+  },
+  {
+    "path": "script/isolate/functions/gtask/create_npc_list.lua",
+    "start_line": 1,
+    "end_line": 26,
+    "text": "--待创建的npc列表\n--{\n\t--{szTemplate,szName,nMap,nX,nY,szScript=\"\",nCount=1}\n\t--{szTemplate,szName,nMap,nX,nY,szScript=\"\",nCount=1}\n--}\ntCreateNpcList = {\n\t--纹饰任务\n--\t{\"wsyd_jhxxtm\", \"Giang H?Ti猽 Ti觰 u M鬰\",6300,1461,3048},\n--\t{\"wsyd_jl\", \"Kim Linh \",321,1716,3585},\n\t\n\t--9转任务\n--\t{\"jz_ylcdcf\", \"Xa phu Xe v薾 lng\",306,1369,2973},\n--\t{\"jz_tyjjy\", \"Tinh hoa Thi猲 Dng Giao\",6400,1770,3397},\n--\t{\"jz_tyjjy\", \"Tinh hoa Thi猲 Dng Giao\",6400,1776,3401},\n--\t{\"jz_tyjjy\", \"Tinh hoa Thi猲 Dng Giao\",6400,1781,3407},\n--\t{\"jz_tyjjy\", \"Tinh hoa Thi猲 Dng Giao\",6400,1781,3415},\n--\t{\"jz_tyjjy\", \"Tinh hoa Thi猲 Dng Giao\",6400,1775,3419},\n--\t{\"jz_tyjjy\", \"Tinh hoa Thi猲 Dng Giao\",6400,1775,3432},\n--\t{\"jz_tyjjy\", \"Tinh hoa Thi猲 Dng Giao\",6400,1767,3435},\n--\t{\"jz_tyjjy\", \"Tinh hoa Thi猲 Dng Giao\",6400,1756,3435},\n--\t{\"jz_tyjjy\", \"Tinh hoa Thi猲 Dng Giao\",6400,1755,3422},\n--\t{\"jz_tyjjy\", \"Tinh hoa Thi猲 Dng Giao\",6400,1763,3410},\n--\t{\"jz_tyjjy\", \"Tinh hoa Thi猲 Dng Giao\",6400,1763,3410},\n--\t{\"jz_htsk\", \"H祅 Thi誸 Kho竛g\",315,1784,2919},\n--\t{\"jz_lg\", \"Vua 僣 Qu?\", 306,1453,2860},\n}\n",
+    "utf8_excerpt_sha256": "efd8c84a53f020229d8f343433abed3518e271c1f83f5707ab4480e5e31284ac"
+  },
+  {
+    "path": "script/task/teach/teach_main.lua",
+    "start_line": 15,
+    "end_line": 32,
+    "text": "-- 教育任务头文件\nInclude(\"\\\\script\\\\task\\\\teach\\\\teach_head.lua\");\n\n-- 教育任务奖励文件\nInclude(\"\\\\script\\\\task\\\\teach\\\\teach_award.lua\");\n\n-- 第一次与野叟对话\n function task_000_00()\n   local strMain = {\n                                       \"colorgreenDa Toucolor>：欢迎来到coloryellowVo Lam 2color>，我就是传说中的野叟，coloryellowGuide新手color>游戏。你需要我给你一本coloryellow游戏介绍>和coloryellow帮助任务color>吗？这是我自己写的《江湖指南》。\",\n    \"“多谢老前辈！”/task_000_okay\",\n       \"“我是来看老前辈的。”/task_000_01\"\n}\n\tSetTask(1, 1);\nAddItem(2,0,505,1)\nSelectSay(strMain);\n\nend;\n",
+    "utf8_excerpt_sha256": "b917b5cd3bd0e23926f05508ae4d27cc252eb75607f450eba36ac4e1abc66d7f"
+  },
+  {
+    "path": "script/task/teach/teach_main.lua",
+    "start_line": 57,
+    "end_line": 74,
+    "text": "\n   local strMain = {\n                        \"城内武器店老板、男服店老板、女服店老板、金环老板、药店老板、杂货店老板……都是见多识广的人！找他们学习吧！\",\n               \"你试着去看看他们，也许会得到coloryellowColor>的物品。记得打开coloryellow小地图color>去方便！\"\n}\n\nTE_Talk(\"task0002\",strMain);\n\nend;\n\n-- 接了任务，改变任务变量：1\n function task_000_02()\n\tSetTask(1, 1);\n   TaskTip(\"去见军火库的老板\");\nend;\n\n-- 与武器店老板的对话\n function task_001_00()\n",
+    "utf8_excerpt_sha256": "c07a16d2c5823f074776a319eedb11b726992848c98e1af934e561cbf8038d83"
+  }
+]
