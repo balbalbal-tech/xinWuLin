@@ -415,6 +415,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The finite stack initializer](lua-stack-storage/README.md) now allocates actual 16-byte cells and source-ordered typed positions on the same accounting owner as tables/tags. Independent validation passes fourteen scenarios / 17,423 checks plus 10,988 source/model checks. Five old suites produce twelve results identical to their historical versions; seventeen Release builds, nine compatibility cases, default references, byte-evidence regeneration and the clean full server pass. The physical forty-cell reserve is allocated but excluded from the original source accounting charge, and every payload byte remains unknown. This closes one actual storage prerequisite without implying VM-ready state or Lua execution. [Integration evidence](lua-stack-storage-integration.json) records the exact proof and compatibility boundaries.
 
+## Stage 90: Player event-node and life-skill-list prerequisites
+
+[The +5fa0/+5fd0/+6028/+6058 cohort](player-cohort-5fa0/README.md) owns the actual event-node/scalar/sentinel/payload states with source-ordered repeated data clearing. Parent review fixed retained views keeping cleared backing arrays; the delivered NEW cleanup now clears and drops their private references. Independent Release validation passes227,158 assertions,33 failure boundaries repeated eight times, nineteen static negatives, eight incoming patterns, nine compiled mutants, a fresh36-file snapshot and both unchanged old suites. The clean full server builds without warnings/errors. The +5fd0 original destructor remains unproved and is not substituted with a reset. [Integration evidence](player-cohort-5fa0-integration.json) records the corrected lifetime and remaining whole-Player boundary.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

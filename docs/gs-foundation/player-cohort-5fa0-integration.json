@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "6ae49ad7be72f695e2edf466c30180f8298dc560",
+  "payloadManifestSha256": "4a4eb61c2a73570b947bb814127ad04950fcd608102e3033385dd12a487c9ce7",
+  "newPayloadFiles": 15,
+  "unchangedDependencies": 21,
+  "validation": {
+    "ReleaseAssertions": 227158,
+    "failureBoundaries": 33,
+    "failureLoopRepeats": 8,
+    "staticNegativeCases": 19,
+    "incomingBytePatterns": 8,
+    "compiledMutantsRejected": 9,
+    "freshSnapshotFiles": 36,
+    "oldCharacterAssertions": 395186,
+    "oldIntrusiveListsAssertions": 1492014,
+    "cleanFullServer": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "parentReviewCorrection": "Retained payload views initially kept readonly cleared arrays. Before integration the slice was revised to clear and null each actual private backing reference, independently retaining length. Normal and partial-failure retained views plus a dedicated compiled mutant verify this; no immediate physical GC timing is claimed.",
+  "logSha256": {
+    "tests.txt": "8b57604ab9096489b19a96eaa90a09f450a5711457d2d110702e5f60c23e8726",
+    "old-IntrusiveLists-tests.txt": "e1a6c150b8c19d6178f0821aa30f6dc76a75ddd847652cab8be8956454be326e",
+    "snapshot-build.txt": "7e74e8ce2678bbbae3ad984a676d4751534f641471b43d4ef9ae0a7ef3e518cb",
+    "static-tests.txt": "dbc7d969765cbd9d27ffd5e182f60952586e55fd5f8129df59f8943c4c86f106",
+    "source-proof.txt": "417c37a208a9e2440f5abe032f2bc14a13526bb74b1892b8442a40e4b7b9bde2",
+    "build.txt": "7c9edb10b91b59277053d60588bf0b53c6600f337af935487575a2c0916f1ffa",
+    "snapshot.txt": "1a77af3918e04e7909c98dc4efcc075d3bc4a55cbe5f42ceaf895803356d3f19",
+    "snapshot-tests.txt": "8b57604ab9096489b19a96eaa90a09f450a5711457d2d110702e5f60c23e8726",
+    "server-build.txt": "9b0907ef10f7680cd27f977bc4700adb5b5fdef29b1abf587559cbb33ccd827a",
+    "old-IntrusiveLists-build.txt": "fc33a8b0d703c40d4cf05332cd5fb4bcc9ac130c89ac54f8a38ec95a3be08ad1",
+    "whitelist.txt": "6f7affa45dbb1ef5226637823fc793dc7363508caa97dcf471533b5fecc6b7b1",
+    "snapshot-static.txt": "dbc7d969765cbd9d27ffd5e182f60952586e55fd5f8129df59f8943c4c86f106",
+    "old-CharacterConstruction-tests.txt": "f22a826180c584be6e3b72c444b334ec76ccdc81e43f0db8eb795b177977eaca",
+    "old-CharacterConstruction-build.txt": "616091193b590a86b040ec230f8094490e1db1d3bfcb7d601d8925563bed204a",
+    "mutants.txt": "905ff333b5e57abf3ec637f2a880dc14d15b19212b94ea7507db4237187519ce"
+  },
+  "boundaries": [
+    "Four actual held prerequisites, not whole Player or a materialized Player pool.",
+    "At +5fd0 original destruction is unproved; disposal remains explicit NEW clear/drop.",
+    "Source KLifeSkillList repeated memset is actually executed on the same backing, with four unknown bytes preserved.",
+    "Warm construction-plus-disposal CLR allocation is 3392 bytes/cohort, not retained memory, peak or native sizeof.",
+    "Remaining initial Player prerequisites decrease from39 to36 because one helper was already locally proved. No original GS/native/Lua execution or worlddb authority."
+  ]
+}

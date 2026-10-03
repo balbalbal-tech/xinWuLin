@@ -1,0 +1,183 @@
+Lifetime revision: payload views now clear and null their private backing reference; fixed count remains separate. Retained complete/partial views tested. No immediate CLR deallocation claim.
+
+Lifetime-corrected accepted serial .NET 8 validation, default project references
+8.0.425
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.ActorInitialization -> <staging>/runtime/gs-foundation/actor-initialization/bin/module/Release/net8.0/GsFoundation.ActorInitialization.dll
+  GsFoundation.ActorSubobjects -> <staging>/runtime/gs-foundation/actor-subobjects/bin/module/Release/net8.0/GsFoundation.ActorSubobjects.dll
+  GsFoundation.CharacterConstruction -> <staging>/runtime/gs-foundation/character-construction/bin/module/Release/net8.0/GsFoundation.CharacterConstruction.dll
+  GsFoundation.IntrusiveLists -> <staging>/runtime/gs-foundation/intrusive-lists/bin/module/Release/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.PlayerCohort5fa0 -> <staging>/runtime/gs-foundation/player-cohort-5fa0/bin/module/Release/net8.0/GsFoundation.PlayerCohort5fa0.dll
+  GsFoundation.PlayerCohort5fa0.Tests -> <staging>/runtime/gs-foundation/player-cohort-5fa0/bin/tests/Release/net8.0/GsFoundation.PlayerCohort5fa0.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.38
+PASS: 227158 assertions; four held prerequisites; 33 failure boundaries x8; NEW allocation 3392 bytes/cohort (warm construction+disposal, not retained/peak/native size)
+PASS: four constructor profiles, three proved cleanups; 5fd0 destructor unproved; repeated memset exact ranges
+PASS: 19 static negatives and 8 incoming patterns; 5fd0 native destructor remains unproved
+reject: event constructor wrong vptr
+reject: index constructor wrong DWORD
+reject: event constructor skips base child
+reject: event cleanup skips own vptr
+reject: base cleanup wrong vptr
+reject: event cleanup enters native free
+reject: 517080 unknown parameter
+reject: 517080 nonnull parameter
+reject: 517080 wrong 8c9f constant
+reject: 517080 missing last default
+reject: list self target wrong
+reject: list base vptr substituted
+reject: life memset overwrites neighbour
+reject: recipe memset overwrites padding
+reject: recipe child misplaced
+reject: repeated data reset skipped
+reject: owner null store skipped
+reject: recipe native delete taken
+reject: life cleanup data-reset substituted
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.ActorInitialization -> <staging>/runtime/gs-foundation/actor-initialization/bin/module/Release/net8.0/GsFoundation.ActorInitialization.dll
+  GsFoundation.ActorSubobjects -> <staging>/runtime/gs-foundation/actor-subobjects/bin/module/Release/net8.0/GsFoundation.ActorSubobjects.dll
+  GsFoundation.CharacterConstruction -> <staging>/runtime/gs-foundation/character-construction/bin/module/Release/net8.0/GsFoundation.CharacterConstruction.dll
+  GsFoundation.CharacterConstruction.Tests -> <staging>/runtime/gs-foundation/character-construction/bin/tests/Release/net8.0/GsFoundation.CharacterConstruction.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.22
+PASS Static normal closure
+PASS First source tree constructor
+PASS Second source tree constructor
+PASS Distinct owned sentinels and unknown bytes
+PASS Core child pair order and independence
+PASS KNode base before KIndexNode virtual type
+PASS Core does not initialize index or identity
+PASS Character composed normal construction
+PASS Explicit identity observations are only preserved
+PASS Location extent, overlap and owned snapshots
+PASS No constructor path materializes pool or NPC
+PASS Seeded normal-state oracle
+PASS 12/12; 395186 assertions
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.IntrusiveLists -> <staging>/runtime/gs-foundation/intrusive-lists/bin/module/Release/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.IntrusiveLists.Tests -> <staging>/runtime/gs-foundation/intrusive-lists/bin/tests/Release/net8.0/GsFoundation.IntrusiveLists.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.90
+INTRUSIVE_LISTS_PASS scenarios=25 assertions=1492014 vectors=200
+
+All accepted validation commands above exited 0.
+9 compiled managed behavioral mutants, each independent default-reference Release -m:1 build exited 0:
+[
+  {
+    "name": "unknown padding zeroed",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: unknown byte 79c"
+  },
+  {
+    "name": "repeated zero is fake successful no-op",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: actual scalar 10"
+  },
+  {
+    "name": "first event cleanup vptr not stored",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: event-index-base actual vptr transitions"
+  },
+  {
+    "name": "recipe cleanup uses life vptr",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: root-recipe-life source cleanup order"
+  },
+  {
+    "name": "physical backing clear skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: NEW release physically clears retained backing"
+  },
+  {
+    "name": "retained view keeps cleared backing",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: retained views drop their private backing references"
+  },
+  {
+    "name": "constant program silently altered",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: actual scalar 0"
+  },
+  {
+    "name": "failure returns incomplete object",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: expected New_Player5fa0InjectedFailure, got ObjectDisposedException"
+  },
+  {
+    "name": "borrowed child destroys owner state",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: expected InvalidOperationException, got Exception"
+  }
+]
+
+Original GS/native libraries/Lua never executed. Target and prior independent slices read-only.
+Parallel Restore: previously parent-reproduced exit 1 with zero warnings/errors remains unexplained. No bare parallel or complete-server result claimed here.
+
+Fresh lifetime-corrected whitelist-only candidate snapshot: 36 files.
+Commands: prepare_isolated_validation.py --published-root <target> --output runtime/isolated-lifetime-candidate-r2; within snapshot: default-reference build -c Release -m:1, managed test DLL, verify_elf.py --elf <original-ELF>, test_static_contract.py --elf <original-ELF>, check_whitelist.py --published-root <target>. All exited 0.
+  Determining projects to restore...
+  Restored <staging>/runtime/isolated-lifetime-candidate-r2/server/GS/ActorInitialization/GsFoundation.ActorInitialization.csproj (in 88 ms).
+  Restored <staging>/runtime/isolated-lifetime-candidate-r2/tests/GsFoundation.PlayerCohort5fa0/GsFoundation.PlayerCohort5fa0.Tests.csproj (in 100 ms).
+  Restored <staging>/runtime/isolated-lifetime-candidate-r2/server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj (in 88 ms).
+  Restored <staging>/runtime/isolated-lifetime-candidate-r2/server/GS/CharacterConstruction/GsFoundation.CharacterConstruction.csproj (in 100 ms).
+  Restored <staging>/runtime/isolated-lifetime-candidate-r2/server/GS/PlayerCohort5fa0/GsFoundation.PlayerCohort5fa0.csproj (in 100 ms).
+  Restored <staging>/runtime/isolated-lifetime-candidate-r2/server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj (in 88 ms).
+  GsFoundation.ActorInitialization -> <staging>/runtime/isolated-lifetime-candidate-r2/runtime/gs-foundation/actor-initialization/bin/module/Release/net8.0/GsFoundation.ActorInitialization.dll
+  GsFoundation.ActorSubobjects -> <staging>/runtime/isolated-lifetime-candidate-r2/runtime/gs-foundation/actor-subobjects/bin/module/Release/net8.0/GsFoundation.ActorSubobjects.dll
+  GsFoundation.CharacterConstruction -> <staging>/runtime/isolated-lifetime-candidate-r2/runtime/gs-foundation/character-construction/bin/module/Release/net8.0/GsFoundation.CharacterConstruction.dll
+  GsFoundation.IntrusiveLists -> <staging>/runtime/isolated-lifetime-candidate-r2/runtime/gs-foundation/intrusive-lists/bin/module/Release/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.PlayerCohort5fa0 -> <staging>/runtime/isolated-lifetime-candidate-r2/runtime/gs-foundation/player-cohort-5fa0/bin/module/Release/net8.0/GsFoundation.PlayerCohort5fa0.dll
+  GsFoundation.PlayerCohort5fa0.Tests -> <staging>/runtime/isolated-lifetime-candidate-r2/runtime/gs-foundation/player-cohort-5fa0/bin/tests/Release/net8.0/GsFoundation.PlayerCohort5fa0.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:10.74
+PASS: 227158 assertions; four held prerequisites; 33 failure boundaries x8; NEW allocation 3392 bytes/cohort (warm construction+disposal, not retained/peak/native size)
+PASS: four constructor profiles, three proved cleanups; 5fd0 destructor unproved; repeated memset exact ranges
+PASS: 19 static negatives and 8 incoming patterns; 5fd0 native destructor remains unproved
+reject: event constructor wrong vptr
+reject: index constructor wrong DWORD
+reject: event constructor skips base child
+reject: event cleanup skips own vptr
+reject: base cleanup wrong vptr
+reject: event cleanup enters native free
+reject: 517080 unknown parameter
+reject: 517080 nonnull parameter
+reject: 517080 wrong 8c9f constant
+reject: 517080 missing last default
+reject: list self target wrong
+reject: list base vptr substituted
+reject: life memset overwrites neighbour
+reject: recipe memset overwrites padding
+reject: recipe child misplaced
+reject: repeated data reset skipped
+reject: owner null store skipped
+reject: recipe native delete taken
+reject: life cleanup data-reset substituted
+PASS: 14 new files, no shared edits, 21 unchanged dependencies
