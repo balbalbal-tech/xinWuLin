@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup><BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/npc-creation-prefix/obj/module/</BaseIntermediateOutputPath><BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/npc-creation-prefix/bin/module/</BaseOutputPath></PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
+  <PropertyGroup><GsFoundationDependenciesRoot Condition="'$(GsFoundationDependenciesRoot)' == ''">$(MSBuildThisFileDirectory)..</GsFoundationDependenciesRoot></PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(GsFoundationDependenciesRoot)/IdentityRegistry/GsFoundation.IdentityRegistry.csproj" /><ProjectReference Include="$(GsFoundationDependenciesRoot)/NpcPoolInitialization/GsFoundation.NpcPoolInitialization.csproj" /></ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "547c72fafb1807fc448422c3790c37199b313383",
+  "payloadManifestSha256": "04a865e742dcbad79220cf58021487647357aa059b37e74497a7b426713c4c5e",
+  "newPayloadFiles": 13,
+  "unchangedDependencies": 56,
+  "unchangedOldTestFiles": 4,
+  "validation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "scenariosEach": 18,
+    "assertionsEach": 14929,
+    "staticTests": 27,
+    "oldRegistryReleaseAssertions": 2036487,
+    "oldColdPoolReleaseAssertions": 43497,
+    "cleanFullServer": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "logSha256": {
+    "old-IdentityRegistry-tests.txt": "881c3eb9a1ab135f30c8bf3c418ede7e1b8f10f284b2fe6bc378982ba36411e3",
+    "old-NpcPoolInitialization-build.txt": "79ebb919f5c500c963d44b8dd79be46dddd45f7d22db18cdf3b26465f5038542",
+    "build-Debug.txt": "70e21224334f229aa875aa6075bcfbb9ae3f8904e608bc4c5f5aeb0ab47cd69d",
+    "static-tests.txt": "b413f760235fe28f1b9f8b74c130e9dbc92dfa9105aad4fbcf5e9523264863f9",
+    "source-proof.txt": "883d25a4faa421e7bb273c21b5a552eea99f920964ccc1993efbd6534d5b77c9",
+    "old-NpcPoolInitialization-tests.txt": "e3fbeb3e7319b52b4eb647ba4eda1cb56bc5a3a5de4234830e008b3563321478",
+    "server-build.txt": "ea170b6be3d6cb659337dbcf120966d3f71c4990041205122da3cf987ae99a7a",
+    "old-IdentityRegistry-build.txt": "e2b7a87d3717d17a44a6dcfc6366d554604228e2e75490b6f8aa58427df5906f",
+    "tests-Debug.txt": "bff0057f80c6336c569c768459699fba8dd295f36d9131453e2652f00a1d0c71",
+    "build-Release.txt": "4709092cdc33adc09d8a35a0546fec488c1f96bebc269bb079154d8a971674ae",
+    "tests-Release.txt": "bff0057f80c6336c569c768459699fba8dd295f36d9131453e2652f00a1d0c71"
+  },
+  "boundaries": [
+    "Actual private pool, same root, held counter and actual registry; no caller freshness/startup credentials.",
+    "Exact normal prefix stops before template initializer 5ad3f6, full path stops before diagnostic 5f816a. OriginalReturn remains unobserved.",
+    "Registry allocation failure retains the actual reserved slot, index/identity and consumed counter; no invented rollback.",
+    "NEW normal whole-context registry-before-pool cleanup is tested; real OOM strong cleanup and native unwind remain unproved.",
+    "No original GS/native/Lua execution, network/world activation or worlddb authority."
+  ]
+}

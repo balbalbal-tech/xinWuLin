@@ -407,6 +407,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The separate GsNpcPoolInspect CLI](npc-pool-cli/README.md) reads explicitly supplied original settings and the complete 2000 profile, then constructs the actual 199-root first block or explicitly reserves all 1990 usable roots. Independent Debug/Release each pass 38 subprocess cases / 304 assertions and nineteen exception/lifetime checks, including partial-budget refusal and cleanup before broken output. Seven unchanged old inspection modes and their independent oracles pass; 320 dependency/provenance checks, the default-reference tool and clean unchanged server build pass. All actual roots are released before bounded JSON output. This executable probe does not complete server startup, template initialization or world registration. [Integration evidence](npc-pool-cli-integration.json) records the result and remaining boundaries.
 
+## Stage 88: actual NPC reservation-to-registry creation prefix
+
+[The private owned creation context](npc-creation-prefix/README.md) composes the actual pool reservation, same-root index writes, ordered held identity-counter stores, same-root identity readback and real registry mapping. Independent Debug/Release each pass eighteen scenarios / 14,929 assertions, 27 static checks, unchanged registry/cold-pool regressions and a clean full-server build. Tests preserve partial effects at every selected mapping failure, distinguish Full diagnostics from managed budget refusal, and verify actual cleanup. It stops before the unclosed template initializer at 5ad3f6; no completed creation or world activation is claimed. [Integration evidence](npc-creation-prefix-integration.json) records the exact boundary.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

@@ -1,0 +1,86 @@
+Frozen 2026-10-03 22:12 UTC, finite actual NPC creation prefix
+Published dependency baseline: b881fbb3d738b44e6d3ad298bb8e277db8b05990
+No shared source modifications. All 56 source/project/reader hashes match target and
+that published commit's Git blobs. Four unchanged regression-file hashes also match.
+
+Final standalone tests:
+Release: 18 scenarios / 14929 assertions, PASS
+Debug:   18 scenarios / 14929 assertions, PASS
+Static:  27/27, PASS (0.687 seconds)
+Every final build: 0 warnings, 0 errors.
+The final additive prepared-template-argument checks were rerun in both configurations;
+previous 14509 totals are historical, not the final acceptance count.
+
+Unchanged dependency regression tests, run in the same isolated dependency graph:
+IdentityRegistry Release: 18 / 2036487, PASS
+IdentityRegistry Debug:   18 / 2036600, PASS
+NpcPoolInitialization Release: 10 / 43497, PASS
+NpcPoolInitialization Debug:   10 / 43497, PASS
+No old assertions edited. Test-file hashes are in source-manifest.json. Whole server
+integration and other foundation suites are not claimed rerun by this worker.
+
+Actual managed coverage:
+- Explicit source10000 seed fragment versus mandatory unverified uint observation
+- Private actual cold/compact pool, real held counter and actual registry per owner
+- Same actual root observed before reservation and returned at the pending boundary
+- Source index/owner writes, actual ordered counter stores, root identity readback,
+  real key/value insertion and mapped index overwrite
+- Root current bytes outside the precise prefix write set, constructor facts, backing,
+  source kind and frame stamp preserved; template/world/AI work never executed
+- UInt32 extremes including conditional second increment and wrap to0, plus64
+  synthetic explicit counter observations checked against the published pure oracle
+- Ten separate unfinished prefixes fill a real compact pool, with exact reserved
+  local-zero gaps and the original lazy pool+14 behavior kept separate from identity
+- Full stops before5f816a; no identity step or claimed original null return
+- Each registry failure ordinal1..5, and zero/39-byte/request bounds: reservation,
+  actual index/identity and consumed counter persist; no mapping or refund fabricated
+- Later controlled prefixes keep earlier unfinished state; no unknown tail resumed
+- Lazy-block budget stop is distinct from the original full diagnostic path
+- All raw int32 argument boundaries retained; prepared template arguments include
+  the same actual root and exact template==-1 source flag, with no callee execution
+- Two independent standalone contexts have distinct pool handles/roots/entries;
+  equal raw identities across contexts are not treated as global authority
+- Normal NEW registry-before-pool disposal releases actual owned backing, retains
+  counter/history, and rejects duplicate disposal/current-state reuse
+- Borrowed-root early disposal is detected and separately reported by the pool
+- Unexpected dependency exceptions retain the last entered stage and prior effects
+- Test-only NEW index-trace overflow after actual reservation proves no later
+  counter/identity/map effects; no public arbitrary-state/fault/token API is added
+- Public factory results expose no mutable pool/registry owner; results are structs
+
+One first development test expected externally disposed borrowed storage to fail at
+index setup. It instead correctly failed earlier in the unchanged pool ChildLive
+check, before reservation. The test was corrected to assert that exact exception,
+entering-pool phase and untouched counter/map, plus a separate synthetic managed
+index-trace exhaustion case for the later already-reserved boundary. No production
+guard was weakened and no original TCP/assertion suite was modified.
+
+Static proof:
+11 whole original function fingerprints, complete instruction byte/decode continuity,
+exact pool out-root wrapper, prefix call/field/argument order, seed10000 and global
+counter read/write instructions, source conditional skip mask, GOT owner identities,
+source full/template failure branches, and separate erase/reset/local-release cleanup.
+The fixed path receiver is global+28h, registry is receiver+12a880h = global+12a8a8h;
+pool is global+12a9e8h and counter is global+12ef0ch. These are distinct source bases.
+Negative checks cover pool substitution, fake root, null output argument, inverted
+branches, missing diagnostic/index/identity/key/mapping calls, conflated owner offsets,
+wrong flag/kind, default-zero seed, pool-word14 substitution, skip-mask change, skipped
+cleanup stages and wrong GOT owner. The original global initializer remains unclosed.
+
+Boundaries retained:
+Every prefix result has OriginalReturn=null, TemplateCalled=false, ActorActivated=false.
+Pending at4cab1a is not a full source creation return or activation credential. Full
+stops at4caa49 before the template diagnostic. Original template-failure cleanup
+4ca324 and reused actor reset/registry erase are not executed or replaced by release.
+The standalone owner and scalar seed/observation entry points do not attest original
+startup. Existing borrowed-root lifetime and serialization requirements still apply.
+
+Normal bounded NEW cleanup is tested; strong real-OOM cleanup/receipt/retry guarantees
+are not established. Root/child diagnostics and the existing pool's post-release
+readonly-list/class receipt can allocate. Such dependency exceptions propagate with
+completed phase retained; no empty catch, forged receipt, refund or native unwind is
+introduced. A full release-chain allocation audit is a separate later task.
+
+No original GS/native allocator/library/Lua/emulator execution; no worlddb/derived
+Unity inputs, live globals, credentials, player saves, sockets or scheduler wiring.
+No Git write, commit or push performed by this worker. Target remains read-only.
