@@ -31,6 +31,10 @@ public sealed class Recovered_FreshVectorHeader
     public object? PointerAt10 { get; }
     /// <summary>Actual standalone 0x4f501a closure; creates a new header, not an attribute-owned child.</summary>
     public static Recovered_FreshVectorHeader Recovered_ConstructAt4f501a() => new(0x4f501a);
+    /// <summary>Independently proved three-null-word closure used at Player+0xc8.</summary>
+    public static Recovered_FreshVectorHeader Recovered_ConstructAt6379d0() => new(0x6379d0);
+    /// <summary>Independently proved three-null-word closure used at Player+0xf0.</summary>
+    public static Recovered_FreshVectorHeader Recovered_ConstructAt6379ea() => new(0x6379ea);
     internal Recovered_FreshVectorHeader(int provenSourceEntry)
     {
         SourceConstructorEntry = provenSourceEntry;

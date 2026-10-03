@@ -1,0 +1,13 @@
+Command: dotnet build tests/GsFoundation.PlayerChildC0/GsFoundation.PlayerChildC0.Tests.csproj -c Release
+
+  Determining projects to restore...
+
+Build FAILED.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.44
+
+Parallel default build exit code: 1
+
+Before this reproduction, no dotnet/MSBuild process command line referencing this staging directory was observed. This check cannot establish all compiler-server internals. No cause was established. Serial -m:1 with unchanged default project references passes.

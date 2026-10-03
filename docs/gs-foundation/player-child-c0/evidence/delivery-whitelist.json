@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "slice": "gs-player-child-c0",
+  "newFiles": [
+    {
+      "path": "docs/gs-foundation/player-child-c0/NORMAL_CLOSURE.md",
+      "sha256": "71a448fd0eb767b0b5945accd8d21a9bc1e084b91f74d340ee0df5fe7fa5a79f"
+    },
+    {
+      "path": "docs/gs-foundation/player-child-c0/README.md",
+      "sha256": "671c398b5b5e55d47194bed0ae9be7ebe9e7ecaf4fd4fb132f9fda1319c7991e"
+    },
+    {
+      "path": "docs/gs-foundation/player-child-c0/evidence/parallel-build-limitation.txt",
+      "sha256": "fb5f770b1839283619056571da4e6516d99ce7f668ce7f4463faa82dbb85a530"
+    },
+    {
+      "path": "docs/gs-foundation/player-child-c0/evidence/player-child-c0-contract.json",
+      "sha256": "7c04694dd10957e94afb53d53fb1cc5d1d7e62f0c107230021e5942753e186ed"
+    },
+    {
+      "path": "docs/gs-foundation/player-child-c0/evidence/source-manifest.json",
+      "sha256": "1a64d316b05410cd336e65e76c31b385421b70725e03eb7a1ca199153945aa56"
+    },
+    {
+      "path": "docs/gs-foundation/player-child-c0/evidence/validation.txt",
+      "sha256": "e8cdfe0b2571d6764e2d30ffbd8369b58fadb61e6524221e6dbde525d345f080"
+    },
+    {
+      "path": "server/GS/PlayerChildC0/GsFoundation.PlayerChildC0.csproj",
+      "sha256": "5efab957a90eb157d281bc01d3a09dd99b463233050272770b37b320d04a8334"
+    },
+    {
+      "path": "server/GS/PlayerChildC0/Recovered_PlayerChildC0.cs",
+      "sha256": "e037476aada5f4610749a498b2ddaaa9f40417383eb5382d0f9c65def9f8e05f"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChildC0/GsFoundation.PlayerChildC0.Tests.csproj",
+      "sha256": "79f6d5dfe64da04356eca8671cc14f4df1955a4d59b9a236aacedc8555e83b23"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChildC0/Program.cs",
+      "sha256": "1c3a5f2958fd92d4eb3b5d85924cd0f0f9cc037de140d3808fcd249803cda1ce"
+    },
+    {
+      "path": "tools/gs_player_child_c0/check_whitelist.py",
+      "sha256": "8b13cbb0600f47e3da524f5ab87239e5e8e3cfb8a7d2912a36dffcd05c4c9133"
+    },
+    {
+      "path": "tools/gs_player_child_c0/prepare_isolated_validation.py",
+      "sha256": "4a5ebc092f9d72928a1a4ef489782a47f626b09189cb473977b06fa062276b18"
+    },
+    {
+      "path": "tools/gs_player_child_c0/test_static_contract.py",
+      "sha256": "0817ff26c1fc3451c6a3a266b7916ef2e93b367b89107b41ec3945eb8135619f"
+    },
+    {
+      "path": "tools/gs_player_child_c0/verify_elf.py",
+      "sha256": "bcc2654b6baef1ceeb5a8a95e22cb9906fd70f4267d7b7e185488243717542a3"
+    }
+  ],
+  "changedFiles": [
+    {
+      "path": "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs",
+      "sha256": "166dc52ad88fcd07d6c561d2e2e9bc95c8cf509bdea2ebda13f2b59d6d076240",
+      "oldSha256": "6c0aaf0813bbb61c9401fbfed29acfd0945882332450125809b9560d80278aa0"
+    }
+  ],
+  "selfPath": "docs/gs-foundation/player-child-c0/evidence/delivery-whitelist.json",
+  "runtimeAndCopiedDependenciesExcluded": true
+}

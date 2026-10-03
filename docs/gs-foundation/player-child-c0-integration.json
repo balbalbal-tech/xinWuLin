@@ -1,0 +1,34 @@
+{
+  "baseCommit": "08cc011b2e471b40b77089e8bd79a816cb6ca162",
+  "timestampUtc": "2026-10-03T16:38:36.097539+00:00",
+  "serialDefaultProjectReferenceBuilds": 4,
+  "warnings": 0,
+  "errors": 0,
+  "newAssertions": 831,
+  "staticRejectionTests": 15,
+  "unchangedCsharpRegressions": {
+    "AttributeConstruction": 713693,
+    "AttributeFreshReset": 697234,
+    "NpcChild1240": 150482
+  },
+  "normalFunctions": 25,
+  "normalCalls": 25,
+  "orderedWrites": 15,
+  "priorWriteProvedReads": 4,
+  "knownBytes": 100,
+  "unknownPrefixBytes": 8,
+  "changedSharedSource": "two exact additive vector factories only",
+  "historicalManifests": "older exact dependency snapshots remain historical; this stage verifies additive overlay",
+  "parallelBuild": {
+    "status": "reproduced failure in integrated target",
+    "exitCode": 1,
+    "phase": "Restore",
+    "warnings": 0,
+    "errors": 0,
+    "cause": "unresolved",
+    "supportedValidationCommand": "Release -m:1, ordinary default project references"
+  },
+  "originalGsExecuted": false,
+  "fullPlayerReady": false,
+  "frozenFilesAfterRun": "unchanged"
+}
