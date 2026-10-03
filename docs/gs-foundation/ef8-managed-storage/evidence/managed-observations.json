@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "authority": "NEW_MANAGED_MEMORY_ADAPTATION_OF_CONDITIONAL_LOCAL_EMPTY_CONSTRUCTOR",
+  "counters": {
+    "AttemptedRequests": 8,
+    "SuccessfulAllocations": 8,
+    "CumulativeLogicalBytes": 2264,
+    "PeakLiveLogicalBytes": 1696,
+    "LiveLogicalBytes": 1132,
+    "ReleasedRegions": 4
+  },
+  "scalarUnknown": 176,
+  "scalarKnownOffsets": [
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183
+  ],
+  "headers": [
+    {
+      "elementWidth": 12,
+      "headerEntry": 5846578,
+      "mapBytes": 64,
+      "nodeBytes": 504,
+      "mapOrdinal": 3,
+      "nodeOrdinal": 4,
+      "mapEntries": 8,
+      "current": 0,
+      "first": 0,
+      "last": 504,
+      "mapPosition": 24,
+      "knownMapSlots": [
+        3
+      ],
+      "knownPayloadBytes": 0
+    },
+    {
+      "elementWidth": 20,
+      "headerEntry": 5847510,
+      "mapBytes": 64,
+      "nodeBytes": 500,
+      "mapOrdinal": 7,
+      "nodeOrdinal": 8,
+      "mapEntries": 8,
+      "current": 0,
+      "first": 0,
+      "last": 500,
+      "mapPosition": 24,
+      "knownMapSlots": [
+        3
+      ],
+      "knownPayloadBytes": 0
+    }
+  ],
+  "events": [
+    {
+      "action": "Allocate",
+      "role": "Temporary12",
+      "ordinal": 1,
+      "bytes": 64,
+      "site": 5848190,
+      "scalar": null
+    },
+    {
+      "action": "Allocate",
+      "role": "Temporary12",
+      "ordinal": 2,
+      "bytes": 504,
+      "site": 5848105,
+      "scalar": null
+    },
+    {
+      "action": "Allocate",
+      "role": "Held12",
+      "ordinal": 3,
+      "bytes": 64,
+      "site": 5848190,
+      "scalar": null
+    },
+    {
+      "action": "Allocate",
+      "role": "Held12",
+      "ordinal": 4,
+      "bytes": 504,
+      "site": 5848105,
+      "scalar": null
+    },
+    {
+      "action": "NormalTemporaryRelease",
+      "role": "Temporary12",
+      "ordinal": 2,
+      "bytes": 504,
+      "site": 5848021,
+      "scalar": null
+    },
+    {
+      "action": "NormalTemporaryRelease",
+      "role": "Temporary12",
+      "ordinal": 1,
+      "bytes": 64,
+      "site": 5846571,
+      "scalar": null
+    },
+    {
+      "action": "Allocate",
+      "role": "Temporary20",
+      "ordinal": 5,
+      "bytes": 64,
+      "site": 5848494,
+      "scalar": null
+    },
+    {
+      "action": "Allocate",
+      "role": "Temporary20",
+      "ordinal": 6,
+      "bytes": 500,
+      "site": 5849382,
+      "scalar": null
+    },
+    {
+      "action": "Allocate",
+      "role": "Held20",
+      "ordinal": 7,
+      "bytes": 64,
+      "site": 5848494,
+      "scalar": null
+    },
+    {
+      "action": "Allocate",
+      "role": "Held20",
+      "ordinal": 8,
+      "bytes": 500,
+      "site": 5849382,
+      "scalar": null
+    },
+    {
+      "action": "NormalTemporaryRelease",
+      "role": "Temporary20",
+      "ordinal": 6,
+      "bytes": 500,
+      "site": 5848529,
+      "scalar": null
+    },
+    {
+      "action": "NormalTemporaryRelease",
+      "role": "Temporary20",
+      "ordinal": 5,
+      "bytes": 64,
+      "site": 5847503,
+      "scalar": null
+    },
+    {
+      "action": "RootScalarZero",
+      "role": null,
+      "ordinal": null,
+      "bytes": 0,
+      "site": 5812206,
+      "scalar": 168
+    },
+    {
+      "action": "RootScalarZero",
+      "role": null,
+      "ordinal": null,
+      "bytes": 0,
+      "site": 5812224,
+      "scalar": 176
+    }
+  ]
+}

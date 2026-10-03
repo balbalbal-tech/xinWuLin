@@ -235,6 +235,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The bounded normal layout phase](region-array-layout/README.md) now creates and places actual owned regions from the byte-backed descriptor, using exact stem formatting and the recovered prefix/coordinate/reset/index sequence. Post-integration validation passes eleven new scenarios / 1,772,231 assertions and 678 independent checks; four prior suites and default-project builds also pass. Original Map100 creates 540 regions and 4,320 checked neighbor indices; editing its raw rect creates four objects. All construction precedes the source publication marker, NEW refusal preserves explicit partial state, and Barrier remains unknown. Member loading, NPC creation and whole-world readiness are not claimed.
 
+## Stage 45: owned managed empty +0xef8 storage
+
+[The explicit NEW managed adaptation](ef8-managed-storage/README.md) now creates real map/node backing arrays, independent held copies and the exact normal temporary-release sequence. Post-integration Release validation passes sixteen scenarios / 272,082 assertions, eighteen observation/dependency tests and the twenty original contract tests. All eight injected failures clean up without publishing a child. The twelve storage events stay distinct from two late scalar stores and later NEW owner disposal. Unknown map slots, node payloads and 176 scalar bytes remain unknown; TCMalloc, native hooks and complete NPC readiness are not claimed.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

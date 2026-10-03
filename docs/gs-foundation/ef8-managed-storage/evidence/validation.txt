@@ -1,0 +1,125 @@
+GS EF8 managed storage final verification
+
+=== debug-build.txt ===
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.77
+
+=== debug-tests.txt ===
+PASS exact normal allocation/release/scalar order
+PASS two independent held maps/nodes and exact iterator relations
+PASS 176 unwritten scalar bytes, only late 16 zero bytes
+PASS normal audit immutable; later cleanup separately identified NEW
+PASS all eight deterministic failures roll back without publication
+PASS exhaustive cumulative byte budget boundaries
+PASS exhaustive peak live byte budget boundaries
+PASS all request budget boundaries
+PASS seeded mixed budgets and injection oracle
+PASS negative/excessive budgets fail before construction
+PASS wrong-owner, released temporary, null and indexing guards
+PASS arena wrong-owner/double-release guards retain other owner's backing
+PASS owner disposal rejects double and later storage use
+PASS public API exposes no raw pointer, arbitrary copy, mutation callback or fresh token
+PASS parallel owners and serialized disposal prevent cross-owner lifetime races
+PASS source-unknown payload remains unknown on repeat construction
+PASS 16 scenarios / 272082 assertions
+
+=== release-build.txt ===
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.25
+
+=== release-tests.txt ===
+PASS exact normal allocation/release/scalar order
+PASS two independent held maps/nodes and exact iterator relations
+PASS 176 unwritten scalar bytes, only late 16 zero bytes
+PASS normal audit immutable; later cleanup separately identified NEW
+PASS all eight deterministic failures roll back without publication
+PASS exhaustive cumulative byte budget boundaries
+PASS exhaustive peak live byte budget boundaries
+PASS all request budget boundaries
+PASS seeded mixed budgets and injection oracle
+PASS negative/excessive budgets fail before construction
+PASS wrong-owner, released temporary, null and indexing guards
+PASS arena wrong-owner/double-release guards retain other owner's backing
+PASS owner disposal rejects double and later storage use
+PASS public API exposes no raw pointer, arbitrary copy, mutation callback or fresh token
+PASS parallel owners and serialized disposal prevent cross-owner lifetime races
+PASS source-unknown payload remains unknown on repeat construction
+PASS 16 scenarios / 272082 assertions
+
+=== dependency-tests.txt ===
+test_actual_source_root_stores (__main__.Checks.test_actual_source_root_stores) ... ok
+test_alias_copy (__main__.Checks.test_alias_copy) ... ok
+test_boundaries_remain_explicit (__main__.Checks.test_boundaries_remain_explicit) ... ok
+test_budget_conflation (__main__.Checks.test_budget_conflation) ... ok
+test_each_dependency_mutation_rejected (__main__.Checks.test_each_dependency_mutation_rejected) ... ok
+test_late_stores (__main__.Checks.test_late_stores) ... ok
+test_new_disposal_not_normal_constructor (__main__.Checks.test_new_disposal_not_normal_constructor) ... ok
+test_observed_success_matches_source (__main__.Checks.test_observed_success_matches_source) ... ok
+test_order (__main__.Checks.test_order) ... ok
+test_pointer_kind_relation (__main__.Checks.test_pointer_kind_relation) ... ok
+test_published_pins (__main__.Checks.test_published_pins) ... ok
+test_size (__main__.Checks.test_size) ... ok
+test_unknown_count (__main__.Checks.test_unknown_count) ... ok
+test_unknown_map_slots (__main__.Checks.test_unknown_map_slots) ... ok
+test_unknown_payload (__main__.Checks.test_unknown_payload) ... ok
+test_unwritten_zero_fill (__main__.Checks.test_unwritten_zero_fill) ... ok
+test_wrong_authority (__main__.Checks.test_wrong_authority) ... ok
+test_wrong_header_entry (__main__.Checks.test_wrong_header_entry) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.008s
+
+OK
+
+=== source-contract-tests.txt ===
+test_01_deterministic_frozen_contract (__main__.Tests.test_01_deterministic_frozen_contract) ... ok
+test_02_wrong_elf (__main__.Tests.test_02_wrong_elf) ... ok
+test_03_catalog_pin (__main__.Tests.test_03_catalog_pin) ... ok
+test_04_native_pin (__main__.Tests.test_04_native_pin) ... ok
+test_05_local_instruction_tamper (__main__.Tests.test_05_local_instruction_tamper) ... ok
+test_06_operand_text_not_trusted (__main__.Tests.test_06_operand_text_not_trusted) ... ok
+test_07_branch_manifest_tamper (__main__.Tests.test_07_branch_manifest_tamper) ... ok
+test_08_no_assumed_nonempty_loop (__main__.Tests.test_08_no_assumed_nonempty_loop) ... ok
+test_09_missing_local_callee (__main__.Tests.test_09_missing_local_callee) ... ok
+test_10_native_body_tamper (__main__.Tests.test_10_native_body_tamper) ... ok
+test_11_allocator_aliases_are_defined_bodies (__main__.Tests.test_11_allocator_aliases_are_defined_bodies) ... ok
+test_12_map_geometry_and_unknown_slots (__main__.Tests.test_12_map_geometry_and_unknown_slots) ... ok
+test_13_iterator_relations_and_zero_copy_count (__main__.Tests.test_13_iterator_relations_and_zero_copy_count) ... ok
+test_14_nonempty_or_unproved_width_rejected (__main__.Tests.test_14_nonempty_or_unproved_width_rejected) ... ok
+test_15_distinct_copy_requests_before_release (__main__.Tests.test_15_distinct_copy_requests_before_release) ... ok
+test_16_reordered_normal_release_rejected (__main__.Tests.test_16_reordered_normal_release_rejected) ... ok
+test_17_hooks_not_equated_to_ignored_side_effects (__main__.Tests.test_17_hooks_not_equated_to_ignored_side_effects) ... ok
+test_18_explicit_conditions_not_general_proof (__main__.Tests.test_18_explicit_conditions_not_general_proof) ... ok
+test_19_unwritten_root_prefix_and_source_stores (__main__.Tests.test_19_unwritten_root_prefix_and_source_stores) ... ok
+test_20_no_fake_adapter_or_completion (__main__.Tests.test_20_no_fake_adapter_or_completion) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.684s
+
+OK
+
+=== verified-observations.json ===
+{
+  "publishedDependencies": 7,
+  "verified": {
+    "allocations": 8,
+    "normalReleases": 4,
+    "cumulativeLogicalBytes": 2264,
+    "peakLiveLogicalBytes": 1696,
+    "retainedLogicalBytes": 1132,
+    "unwrittenScalarBytes": 176
+  }
+}
+
+Debug and Release observed-constructor JSON: byte-identical.
+Compile items: Recovered_Ef8ManagedStorage.cs, Recovered_Ef8OwnedArena.cs, Recovered_Ef8StorageTypes.cs.
+All 7 published dependency hashes unchanged.
+Original GS/native/library/Lua execution: never performed.
