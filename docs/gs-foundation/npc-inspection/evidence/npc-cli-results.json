@@ -1,0 +1,553 @@
+{
+  "passed": true,
+  "checks": 32,
+  "assertions": [
+    "NPC option requires explicit runtime map selection",
+    "NPC loose bindings never auto-enable feature",
+    "unknown table denied before host read",
+    "invalid expected selector hash rejected",
+    "NPC input cap applied before content allocation oversize-selector.ini",
+    "NPC input cap applied before content allocation oversize-table.txt",
+    "sixth NPC loose binding rejected before first file read",
+    "actual profile CLI success is not server/NPC readiness",
+    "actual runtime Map10038 records/20 keys",
+    "pack and loose replacement results remain distinct",
+    "source profile comes from real selected origins",
+    "upstream map query remains actual",
+    "actual profile CLI success is not server/NPC readiness",
+    "actual runtime Map10038 records/20 keys",
+    "pack and loose replacement results remain distinct",
+    "source profile comes from real selected origins",
+    "upstream map query remains actual",
+    "edited row checked against live template name, not cached ID",
+    "explicit loose template edit changes runtime resource reference",
+    "modified template hash/origin reflected, not report cache",
+    "changed selector without explicit expected hash is rejected",
+    "approved explicit selector does not bypass unsupported transformation",
+    "selector projection never exports unrelated body fields as text or hex",
+    "explicit selector hash does not claim original version",
+    "original input unchanged server_package.ini",
+    "original input unchanged settings_s.pak",
+    "original input unchanged maps_s.pak",
+    "original input unchanged serverlist.pak",
+    "original input unchanged npcs.txt",
+    "original input unchanged \u666e\u901anpc\u8d44\u6e90.txt",
+    "original input unchanged npc_replace_name_old.txt",
+    "original input unchanged npc_replace_name_new.txt"
+  ],
+  "profileSummaries": [
+    {
+      "sourceProfile": "all_four_selected_from_mounted_packages",
+      "fixedRecords": 38,
+      "uniqueTemplateHashes": 20,
+      "uniqueResourceKeys": 20,
+      "replacementMatches": 38,
+      "namesChanged": 38,
+      "tableSources": [
+        {
+          "Role": "templates",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C6E7063732E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "2d61bb7a0cddbacbc56c52c9dc8982565e6442e7535e544da6412a59b5f2196a",
+            "ByteCount": 621395,
+            "Origin": {
+              "Kind": "Package",
+              "SourceId": "cli-input-1",
+              "RequestedPathHex": "5C73657474696E67735C6E7063732E747874",
+              "OpenedPathHex": "2F73657474696E67732F6E7063732E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 0,
+              "ConfigurationKey": 2,
+              "PackageFileId": 954977047
+            },
+            "Error": null
+          },
+          "Decision": {
+            "Route": "PlainParserSelected",
+            "SelectedTransform": false,
+            "ObservationsConsumed": 1
+          },
+          "Status": "PlainParserSelected"
+        },
+        {
+          "Role": "replacement_old",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6F6C642E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "30351db0b9bb28240782703b4e9d553f832a9a984f4245589af62ad8699b8a2f",
+            "ByteCount": 21539,
+            "Origin": {
+              "Kind": "Package",
+              "SourceId": "cli-input-1",
+              "RequestedPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6F6C642E747874",
+              "OpenedPathHex": "2F73657474696E67732F6E70632F6E70635F7265706C6163655F6E616D655F6F6C642E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 0,
+              "ConfigurationKey": 2,
+              "PackageFileId": 878712819
+            },
+            "Error": null
+          },
+          "Decision": {
+            "Route": "PlainParserSelected",
+            "SelectedTransform": false,
+            "ObservationsConsumed": 0
+          },
+          "Status": "PlainParserSelected"
+        },
+        {
+          "Role": "replacement_new",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6E65772E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "8e9cfdc75fd26c2f990c83ed1a9efb1b6b1059db37a82b592c7367b5f8bdea2c",
+            "ByteCount": 36687,
+            "Origin": {
+              "Kind": "Package",
+              "SourceId": "cli-input-1",
+              "RequestedPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6E65772E747874",
+              "OpenedPathHex": "2F73657474696E67732F6E70632F6E70635F7265706C6163655F6E616D655F6E65772E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 0,
+              "ConfigurationKey": 2,
+              "PackageFileId": 2748174534
+            },
+            "Error": null
+          },
+          "Decision": {
+            "Route": "PlainParserSelected",
+            "SelectedTransform": false,
+            "ObservationsConsumed": 0
+          },
+          "Status": "PlainParserSelected"
+        },
+        {
+          "Role": "ordinary_resources",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C6E70637265735CC6D5CDA86E7063D7CAD4B42E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "1bfd2a79dab33febd3a4eb024c8a035d1f8bd319a2cb7da3f2cc170dd624b379",
+            "ByteCount": 118164,
+            "Origin": {
+              "Kind": "Package",
+              "SourceId": "cli-input-1",
+              "RequestedPathHex": "5C73657474696E67735C6E70637265735CC6D5CDA86E7063D7CAD4B42E747874",
+              "OpenedPathHex": "2F73657474696E67732F6E70637265732FC6D5CDA86E7063D7CAD4B42E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 0,
+              "ConfigurationKey": 2,
+              "PackageFileId": 3371760088
+            },
+            "Error": null
+          },
+          "Decision": {
+            "Route": "PlainParserSelected",
+            "SelectedTransform": false,
+            "ObservationsConsumed": 0
+          },
+          "Status": "PlainParserSelected"
+        }
+      ],
+      "selector": {
+        "File": {
+          "QueryPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+          "Status": "selected_bytes_read",
+          "Sha256": "56c8078171fb3578f5d9aeae90b8382eaf51428d16a9a6414fa007ee27a495e5",
+          "ByteCount": 1717,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-1",
+            "RequestedPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+            "OpenedPathHex": "2F73657474696E67732F78785F636F6E6669672E696E69",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 0,
+            "ConfigurationKey": 2,
+            "PackageFileId": 1158272327
+          },
+          "Error": null
+        },
+        "ExpectedSha256": "56c8078171fb3578f5d9aeae90b8382eaf51428d16a9a6414fa007ee27a495e5",
+        "ExpectedHashBasis": "pinned_original_selector_expected_hash",
+        "ObservationStatus": "OpenedVerifiedBytes_allowed_fields_only",
+        "SwitchStatus": 1,
+        "SwitchValue": 0,
+        "DeclaredCount": 38,
+        "KeptPathCount": 38,
+        "FinalState": {
+          "StateKnown": true,
+          "Initialized": true,
+          "DecodeMode": false,
+          "KeptPathCount": 38,
+          "InitializationAttempts": 1
+        }
+      },
+      "mapRawDigest": "1e284d7c516a527de429cbada69a7003d1fc664af80a023981670d5d10731391"
+    },
+    {
+      "sourceProfile": "all_four_selected_from_explicit_loose",
+      "fixedRecords": 38,
+      "uniqueTemplateHashes": 20,
+      "uniqueResourceKeys": 20,
+      "replacementMatches": 38,
+      "namesChanged": 0,
+      "tableSources": [
+        {
+          "Role": "templates",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C6E7063732E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+            "ByteCount": 699994,
+            "Origin": {
+              "Kind": "LooseMemory",
+              "SourceId": "cli-input-4",
+              "RequestedPathHex": "5C73657474696E67735C6E7063732E747874",
+              "OpenedPathHex": "2F73657474696E67732F6E7063732E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": null,
+              "ConfigurationKey": null,
+              "PackageFileId": null
+            },
+            "Error": null
+          },
+          "Decision": {
+            "Route": "PlainParserSelected",
+            "SelectedTransform": false,
+            "ObservationsConsumed": 1
+          },
+          "Status": "PlainParserSelected"
+        },
+        {
+          "Role": "replacement_old",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6F6C642E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "d4d5cb7fdbcda7288b5fe3a5c1933d9b5207bbd66ac052f16f377f0f002febd7",
+            "ByteCount": 21510,
+            "Origin": {
+              "Kind": "LooseMemory",
+              "SourceId": "cli-input-6",
+              "RequestedPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6F6C642E747874",
+              "OpenedPathHex": "2F73657474696E67732F6E70632F6E70635F7265706C6163655F6E616D655F6F6C642E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": null,
+              "ConfigurationKey": null,
+              "PackageFileId": null
+            },
+            "Error": null
+          },
+          "Decision": {
+            "Route": "PlainParserSelected",
+            "SelectedTransform": false,
+            "ObservationsConsumed": 0
+          },
+          "Status": "PlainParserSelected"
+        },
+        {
+          "Role": "replacement_new",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6E65772E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "d4d5cb7fdbcda7288b5fe3a5c1933d9b5207bbd66ac052f16f377f0f002febd7",
+            "ByteCount": 21510,
+            "Origin": {
+              "Kind": "LooseMemory",
+              "SourceId": "cli-input-7",
+              "RequestedPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6E65772E747874",
+              "OpenedPathHex": "2F73657474696E67732F6E70632F6E70635F7265706C6163655F6E616D655F6E65772E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": null,
+              "ConfigurationKey": null,
+              "PackageFileId": null
+            },
+            "Error": null
+          },
+          "Decision": {
+            "Route": "PlainParserSelected",
+            "SelectedTransform": false,
+            "ObservationsConsumed": 0
+          },
+          "Status": "PlainParserSelected"
+        },
+        {
+          "Role": "ordinary_resources",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C6E70637265735CC6D5CDA86E7063D7CAD4B42E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "79d0c7dd395821abbc19ff4cc85f947ef3c82cefcf3736d779171fc0e9ea3955",
+            "ByteCount": 128004,
+            "Origin": {
+              "Kind": "LooseMemory",
+              "SourceId": "cli-input-5",
+              "RequestedPathHex": "5C73657474696E67735C6E70637265735CC6D5CDA86E7063D7CAD4B42E747874",
+              "OpenedPathHex": "2F73657474696E67732F6E70637265732FC6D5CDA86E7063D7CAD4B42E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": null,
+              "ConfigurationKey": null,
+              "PackageFileId": null
+            },
+            "Error": null
+          },
+          "Decision": {
+            "Route": "PlainParserSelected",
+            "SelectedTransform": false,
+            "ObservationsConsumed": 0
+          },
+          "Status": "PlainParserSelected"
+        }
+      ],
+      "selector": {
+        "File": {
+          "QueryPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+          "Status": "selected_bytes_read",
+          "Sha256": "56c8078171fb3578f5d9aeae90b8382eaf51428d16a9a6414fa007ee27a495e5",
+          "ByteCount": 1717,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-1",
+            "RequestedPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+            "OpenedPathHex": "2F73657474696E67732F78785F636F6E6669672E696E69",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 0,
+            "ConfigurationKey": 2,
+            "PackageFileId": 1158272327
+          },
+          "Error": null
+        },
+        "ExpectedSha256": "56c8078171fb3578f5d9aeae90b8382eaf51428d16a9a6414fa007ee27a495e5",
+        "ExpectedHashBasis": "pinned_original_selector_expected_hash",
+        "ObservationStatus": "OpenedVerifiedBytes_allowed_fields_only",
+        "SwitchStatus": 1,
+        "SwitchValue": 0,
+        "DeclaredCount": 38,
+        "KeptPathCount": 38,
+        "FinalState": {
+          "StateKnown": true,
+          "Initialized": true,
+          "DecodeMode": false,
+          "KeptPathCount": 38,
+          "InitializationAttempts": 1
+        }
+      },
+      "mapRawDigest": "1e284d7c516a527de429cbada69a7003d1fc664af80a023981670d5d10731391"
+    }
+  ],
+  "sourceEdit": {
+    "sourceRow": 415,
+    "before": {
+      "SourceRow": 415,
+      "RawNameHex": "BDADBAFEBAC0BDDC",
+      "NpcResTypeHex": "BDADBAFEBAC0BDDC",
+      "WeaponResourceHex": "",
+      "Column48ScriptHex": "",
+      "InitScriptHex": "",
+      "ResourceRow": 399,
+      "ResourceCellsHex": [
+        "BDADBAFEBAC0BDDC",
+        "3033372E6D657368",
+        "303337612E4D746C",
+        "303337612E416E69",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "after": {
+      "SourceRow": 415,
+      "RawNameHex": "BDADBAFEBAC0BDDC",
+      "NpcResTypeHex": "DAD8B3BC",
+      "WeaponResourceHex": "",
+      "Column48ScriptHex": "",
+      "InitScriptHex": "",
+      "ResourceRow": 233,
+      "ResourceCellsHex": [
+        "DAD8B3BC",
+        "3031312E6D657368",
+        "303131612E4D746C",
+        "303131612E416E69",
+        "",
+        "30313161",
+        "B9D5D5C861",
+        "",
+        "",
+        ""
+      ]
+    },
+    "beforeTemplateSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+    "afterTemplateSha256": "f5fd53cbd1da1619e75dcc3c629124218c6e2a80ae2d239f36661ba70c71edd5"
+  },
+  "unsupportedSelector": {
+    "Requested": true,
+    "NpcInspectionSucceeded": false,
+    "Complete": false,
+    "Status": "table_missing_rejected_empty_or_UnsupportedTransform; no definition parsing performed",
+    "SelectorStateModel": "NEW isolated fresh ProvenColdStart inspection; not a claim about a live GS warm state",
+    "Selector": {
+      "File": {
+        "QueryPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+        "Status": "selected_bytes_read",
+        "Sha256": "75c3e95301237c4157304e1273c0a577f3434eedc4b705554e427607b8045636",
+        "ByteCount": 94,
+        "Origin": {
+          "Kind": "LooseMemory",
+          "SourceId": "cli-input-4",
+          "RequestedPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+          "OpenedPathHex": "2F73657474696E67732F78785F636F6E6669672E696E69",
+          "UsedAsciiLowercaseRetry": false,
+          "MountIndex": null,
+          "ConfigurationKey": null,
+          "PackageFileId": null
+        },
+        "Error": null
+      },
+      "ExpectedSha256": "75c3e95301237c4157304e1273c0a577f3434eedc4b705554e427607b8045636",
+      "ExpectedHashBasis": "caller_supplied_expected_hash_not_original_authority",
+      "ObservationStatus": "OpenedVerifiedBytes_allowed_fields_only",
+      "SwitchStatus": 1,
+      "SwitchValue": 1,
+      "DeclaredCount": 1,
+      "KeptPathCount": 1,
+      "FinalState": {
+        "StateKnown": true,
+        "Initialized": true,
+        "DecodeMode": true,
+        "KeptPathCount": 1,
+        "InitializationAttempts": 1
+      }
+    },
+    "Tables": [
+      {
+        "Role": "templates",
+        "File": {
+          "QueryPathHex": "5C73657474696E67735C6E7063732E747874",
+          "Status": "selected_bytes_read",
+          "Sha256": "2d61bb7a0cddbacbc56c52c9dc8982565e6442e7535e544da6412a59b5f2196a",
+          "ByteCount": 621395,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-1",
+            "RequestedPathHex": "5C73657474696E67735C6E7063732E747874",
+            "OpenedPathHex": "2F73657474696E67732F6E7063732E747874",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 0,
+            "ConfigurationKey": 2,
+            "PackageFileId": 954977047
+          },
+          "Error": null
+        },
+        "Decision": {
+          "Route": "UnsupportedTransform",
+          "SelectedTransform": true,
+          "ObservationsConsumed": 1
+        },
+        "Status": "UnsupportedTransform"
+      },
+      {
+        "Role": "replacement_old",
+        "File": {
+          "QueryPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6F6C642E747874",
+          "Status": "selected_bytes_read",
+          "Sha256": "30351db0b9bb28240782703b4e9d553f832a9a984f4245589af62ad8699b8a2f",
+          "ByteCount": 21539,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-1",
+            "RequestedPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6F6C642E747874",
+            "OpenedPathHex": "2F73657474696E67732F6E70632F6E70635F7265706C6163655F6E616D655F6F6C642E747874",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 0,
+            "ConfigurationKey": 2,
+            "PackageFileId": 878712819
+          },
+          "Error": null
+        },
+        "Decision": {
+          "Route": "PlainParserSelected",
+          "SelectedTransform": false,
+          "ObservationsConsumed": 0
+        },
+        "Status": "PlainParserSelected"
+      },
+      {
+        "Role": "replacement_new",
+        "File": {
+          "QueryPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6E65772E747874",
+          "Status": "selected_bytes_read",
+          "Sha256": "8e9cfdc75fd26c2f990c83ed1a9efb1b6b1059db37a82b592c7367b5f8bdea2c",
+          "ByteCount": 36687,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-1",
+            "RequestedPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6E65772E747874",
+            "OpenedPathHex": "2F73657474696E67732F6E70632F6E70635F7265706C6163655F6E616D655F6E65772E747874",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 0,
+            "ConfigurationKey": 2,
+            "PackageFileId": 2748174534
+          },
+          "Error": null
+        },
+        "Decision": {
+          "Route": "PlainParserSelected",
+          "SelectedTransform": false,
+          "ObservationsConsumed": 0
+        },
+        "Status": "PlainParserSelected"
+      },
+      {
+        "Role": "ordinary_resources",
+        "File": {
+          "QueryPathHex": "5C73657474696E67735C6E70637265735CC6D5CDA86E7063D7CAD4B42E747874",
+          "Status": "selected_bytes_read",
+          "Sha256": "1bfd2a79dab33febd3a4eb024c8a035d1f8bd319a2cb7da3f2cc170dd624b379",
+          "ByteCount": 118164,
+          "Origin": {
+            "Kind": "Package",
+            "SourceId": "cli-input-1",
+            "RequestedPathHex": "5C73657474696E67735C6E70637265735CC6D5CDA86E7063D7CAD4B42E747874",
+            "OpenedPathHex": "2F73657474696E67732F6E70637265732FC6D5CDA86E7063D7CAD4B42E747874",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 0,
+            "ConfigurationKey": 2,
+            "PackageFileId": 3371760088
+          },
+          "Error": null
+        },
+        "Decision": {
+          "Route": "PlainParserSelected",
+          "SelectedTransform": false,
+          "ObservationsConsumed": 0
+        },
+        "Status": "PlainParserSelected"
+      }
+    ],
+    "SourceProfile": "all_four_selected_from_mounted_packages",
+    "FixedRecordCount": 38,
+    "ProcessedRecordCount": 0,
+    "ReplacementMatches": 0,
+    "NamesChanged": 0,
+    "UniqueTemplateHashes": 0,
+    "UniqueResourceKeys": 0,
+    "LoadedTemplateRows": null,
+    "AllTableAmbiguousHashGroups": null,
+    "CandidateGroups": [],
+    "Records": [],
+    "RuntimeMapRawRecordDigest": "1e284d7c516a527de429cbada69a7003d1fc664af80a023981670d5d10731391",
+    "NpcCreated": false,
+    "ScriptsValidatedOrExecuted": false,
+    "Unsupported": [
+      "runtime_map_raw_records_only; not all dynamic/random NPCs",
+      "no NPC creation, numeric stat synthesis, Lua, model loading or Unity binding",
+      "all four observed plain nonempty tables required for complete inspection; optional original replacement-open failure policy not generalized",
+      "missing selector is Unsupported, never invented KnownOpenFailure/plain fallback",
+      "hash candidates retained; original duplicate winner unresolved",
+      "NEW budgets:2MiB/table,64KiB selector,128 selector paths,10000rows,64candidates/hash,1024 candidates,4096bytes/cell,512KiB output raw bytes",
+      "PAK byte limits are post one bounded FileSource decode (max32MiB/member); row limits are post bounded KTab parse (max1million dense cells); not total heap/work caps"
+    ]
+  },
+  "originalGsExecuted": false
+}

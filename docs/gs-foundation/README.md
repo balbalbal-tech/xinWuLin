@@ -135,6 +135,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The session/entity-gate contract](session-routing/README.md) separates numeric function return, dispatch attempt and authentication. Nineteen static tests verify fifteen function hashes, sixty-six instruction spans and forty-three calls. The packet path's nonnegative association predicate and the separate maintenance ownership comparison are documented independently. The connection deadline addition is now proved to be 90 logical frames, while last-activity wall time uses a separate field. Connection comments and test captions were updated without changing behavior; all 69,877 pool assertions remain green. No session transition, authentication, arbiter result or packet execution is supplied.
 
+## Stage 20: live-source NPC definition inspection
+
+[The optional NPC-definition CLI path](npc-inspection/README.md) composes the actual Map100 queries, selected file origins, cold table selector and definition readers. Each complete original package/explicit-loose profile resolves 38 records to 20 template/resource keys; their different name-replacement behavior remains visible. Post-integration acceptance passes 52 new assertions and 32 CLI checks, all prior bootstrap/map assertions and CLI checks, plus both old runner entry points and 23 bootstrap ELF checks. An explicit loose-template edit changes the actual resolved resource and source hash. Missing/unknown selector, pre-transformation, collisions and incomplete inputs never become invented NPCs. The result remains a read-only catalog, with no Lua, entity or model instantiation.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

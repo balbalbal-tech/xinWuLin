@@ -1,0 +1,33 @@
+{
+  "comparisonCommit": "fd52e8ce04acf7ac9e36123be22eec9f8ab3f5c1",
+  "precedingMapFeatureCommit": "9c5608e54c331707a330f1f932c0114957e64c2c",
+  "modifiedFiles": [
+    {
+      "path": "server/GS/Bootstrap/Recovered.GsBootstrap.csproj",
+      "baselineSha256": "525a1dcf5808ff464a3660eb265b445752c642dd8b41b472c820641575b1d534",
+      "newSha256": "68b74d36f85335ad826ebda3432c34529c7d272d57285601586bfd3156245c4f"
+    },
+    {
+      "path": "server/GS/Bootstrap/Recovered_ConfigBootstrap.cs",
+      "baselineSha256": "6fc95e1aba0041748526693d391c17d9197c7a310e9f4a96c1ba0213df82a9fc",
+      "newSha256": "369d07c6f3827a3528fccaef25e7c7bd2244b1749a9954613654c14b6efc5592"
+    },
+    {
+      "path": "tools/GsConfigInspect/Program.cs",
+      "baselineSha256": "fa8c661bfdaffa0d1a8be7f779d1e0592a54a05f9223b06d07230fad236b619c",
+      "newSha256": "67705c7fb32aa939be4bde5593015c25c95d0af1c3458baab7cc4221f376889e"
+    },
+    {
+      "path": "tests/GsFoundation.Bootstrap/run-tests.sh",
+      "baselineSha256": "fe2402ceeb1809b592b1c280009f6cd34c5ab6c279a13d622590f00ec0e0e56d",
+      "newSha256": "140cea6d7f86b1abaf862317399522c0f21e06c6151212a3fab64625fb90b95d"
+    },
+    {
+      "path": "tests/GsConfig.MapInspection/run-tests.sh",
+      "baselineSha256": "af883f945eaddb50734ac1613e5cb0707a16ae43a67aa9d95202a49a830941d5",
+      "newSha256": "2737ba977c4b1fe09f1d030702abc661fdfa673b24052fe5f5985402a2907e2b"
+    }
+  ],
+  "historicalManifests": "untouched; each remains evidence for its own stage commit",
+  "sourceDependencies": "evidence/dependencies.json; only copied into runtime for builds"
+}

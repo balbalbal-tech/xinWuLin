@@ -6,13 +6,13 @@ using Jianxia2.Server.GS.Bootstrap;
 
 internal static class Program
 {
-    private sealed record Binding(SuppliedInputKind Kind, byte[] VirtualPath, string ExplicitHostPath, string SourceId);
+    private sealed record Binding(SuppliedInputKind Kind, byte[] VirtualPath, string ExplicitHostPath, string SourceId, int InputByteLimit);
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Converters = { new JsonStringEnumConverter() } };
     public static int Main(string[] args)
     {
         try
         {
-            var bindings = Parse(args, out var mapRequest); // Validate the complete option set before any file read.
+            var bindings = Parse(args, out var mapRequest, out var npcRequest); // Validate the complete option set before any file read.
             var inputs = new List<SuppliedInput>(); long totalBytes = 0;
             foreach (var b in bindings)
             {
@@ -20,30 +20,35 @@ internal static class Program
                 totalBytes += bytes.Length;
                 inputs.Add(new(b.Kind, b.VirtualPath, bytes, b.SourceId));
             }
-            var report = Recovered_ConfigBootstrap.Inspect(inputs.Where(i => i.Kind != SuppliedInputKind.MapLooseBytes), mapRequest,
-                mapRequest is null ? null : inputs.Where(i => i.Kind == SuppliedInputKind.MapLooseBytes));
+            var report = Recovered_ConfigBootstrap.Inspect(inputs.Where(i => i.Kind is SuppliedInputKind.LooseIni or SuppliedInputKind.Package), mapRequest,
+                mapRequest is null ? null : inputs.Where(i => i.Kind == SuppliedInputKind.MapLooseBytes), npcRequest,
+                npcRequest is null ? null : inputs.Where(i => i.Kind == SuppliedInputKind.NpcLooseBytes));
             Console.WriteLine(JsonSerializer.Serialize(new {
                 Cli = "GsConfigInspect: NEW read-only catalog adapter",
                 ExplicitBindings = bindings.Select(b => new { b.SourceId, b.Kind, VirtualPathHex = Convert.ToHexString(b.VirtualPath), b.ExplicitHostPath }),
                 Report = report
             }, Json));
-            return report.ConfigurationReadSuccess && (report.MapInspection?.MapInspectionSucceeded ?? true) ? 0 : 2;
+            return report.ConfigurationReadSuccess && (report.MapInspection?.MapInspectionSucceeded ?? true) && (report.NpcDefinitionInspection?.NpcInspectionSucceeded ?? true) ? 0 : 2;
         }
         catch (Exception e) when (e is ArgumentException or FormatException or IOException or UnauthorizedAccessException)
         {
             Console.WriteLine(JsonSerializer.Serialize(new { ServerReady = false, ConfigurationReadSuccess = false,
-                ErrorType = e.GetType().Name, Error = e.Message, Usage = "--package-config FILE [--gs-version FILE] [--pak VIRTUAL_PATH_HEX FILE]... [--map-id 100 --server-count N --effective-server-indices I[,I...] [--map-loose VIRTUAL_PATH_HEX FILE]...]; no directory scan" }, Json));
+                ErrorType = e.GetType().Name, Error = e.Message, Usage = "--package-config FILE [--gs-version FILE] [--pak VIRTUAL_PATH_HEX FILE]... [--map-id 100 --server-count N --effective-server-indices I[,I...] [--map-loose VIRTUAL_PATH_HEX FILE]...] [--npc-definitions [--npc-selector-sha256 HEX] [--npc-loose VIRTUAL_PATH_HEX FILE]...]; no directory scan" }, Json));
             return 64;
         }
     }
-    private static List<Binding> Parse(string[] args, out MapInspectionRequest? mapRequest)
+    private static List<Binding> Parse(string[] args, out MapInspectionRequest? mapRequest, out NpcDefinitionInspectionRequest? npcRequest)
     {
         var bindings = new List<Binding>();
-        var seen = new HashSet<string>(StringComparer.Ordinal); int packageCount = 0, mapFileCount = 0, baseFileCount = 0;
+        var seen = new HashSet<string>(StringComparer.Ordinal); int packageCount = 0, mapFileCount = 0, baseFileCount = 0, npcFileCount = 0;
+        bool npcRequested = false; string? selectorHash = null;
         int? mapId = null, serverCount = null; int[]? effectiveIndices = null;
         for (int i = 0; i < args.Length;)
         {
             string option = args[i++]; byte[] path; SuppliedInputKind kind;
+            if (option == "--npc-definitions") { if (npcRequested) throw new ArgumentException("Duplicate NPC inspection option"); npcRequested = true; continue; }
+            if (option == "--npc-selector-sha256")
+            { if (selectorHash is not null || i >= args.Length) throw new ArgumentException("Duplicate/missing expected selector hash"); selectorHash = args[i++]; continue; }
             if (option is "--map-id" or "--server-count" or "--effective-server-indices")
             {
                 if (i >= args.Length) throw new ArgumentException("Missing explicit map selection value");
@@ -59,6 +64,7 @@ internal static class Program
             }
             if (option == "--package-config") { path = "\\server_package.ini"u8.ToArray(); kind = SuppliedInputKind.LooseIni; }
             else if (option == "--gs-version") { path = "\\settings\\gs_version.ini"u8.ToArray(); kind = SuppliedInputKind.LooseIni; }
+            else if (option == "--npc-loose" && i < args.Length) { path = Convert.FromHexString(args[i++]); kind = SuppliedInputKind.NpcLooseBytes; }
             else if (option == "--map-loose" && i < args.Length) { path = Convert.FromHexString(args[i++]); kind = SuppliedInputKind.MapLooseBytes; }
             else if (option == "--pak" && i < args.Length) { path = Convert.FromHexString(args[i++]); kind = SuppliedInputKind.Package; }
             else throw new ArgumentException("Unknown or incomplete option");
@@ -69,18 +75,22 @@ internal static class Program
             // Validate virtual names and duplicates before observing any disk data.
             var validated = new SuppliedInput(kind, path, [], "validate");
             if (!seen.Add(kind + ":" + validated.VirtualPathHex)) throw new ArgumentException("Duplicate virtual input binding");
-            if (kind == SuppliedInputKind.MapLooseBytes) { if (++mapFileCount > 32) throw new ArgumentException("At most32 map loose bindings"); }
+            if (kind == SuppliedInputKind.NpcLooseBytes) { if (++npcFileCount > 5) throw new ArgumentException("At most5 audited NPC loose bindings"); }
+            else if (kind == SuppliedInputKind.MapLooseBytes) { if (++mapFileCount > 32) throw new ArgumentException("At most32 map loose bindings"); }
             else if (++baseFileCount > 34) throw new ArgumentException("Too many explicit bootstrap inputs");
             if (kind == SuppliedInputKind.Package && ++packageCount > 32) throw new ArgumentException("At most 32 explicit package bindings");
             // Prevent accidental credential-file selection in this CLI's bounded contract.
             if (string.Equals(Path.GetFileName(Path.TrimEndingDirectorySeparator(Path.GetFullPath(host))), "servercfg.ini", StringComparison.OrdinalIgnoreCase))
                 throw new ArgumentException("servercfg.ini and connection credentials are outside this inspection scope");
-            bindings.Add(new(kind, path, host, "cli-input-" + bindings.Count));
+            bindings.Add(new(kind, path, host, "cli-input-" + bindings.Count, validated.InputByteLimit));
         }
         bool anyMapOption = mapId is not null || serverCount is not null || effectiveIndices is not null || mapFileCount > 0;
         if (anyMapOption && (mapId is null || serverCount is null || effectiveIndices is null))
             throw new ArgumentException("Map inspection requires explicit MapId, ServerCount and effective ServerIndex values together");
         mapRequest = anyMapOption ? new MapInspectionRequest(mapId!.Value, serverCount!.Value, effectiveIndices!) : null;
+        if (!npcRequested && (selectorHash is not null || npcFileCount > 0)) throw new ArgumentException("NPC bindings/selector hash require explicit --npc-definitions");
+        if (npcRequested && mapRequest is null) throw new ArgumentException("NPC definition inspection requires explicit runtime MapId/ServerCount/effective indices");
+        npcRequest = npcRequested ? new NpcDefinitionInspectionRequest(selectorHash ?? NpcDefinitionInspectionRequest.PinnedOriginalSelectorSha256) : null;
         return bindings; // No package-config option is a valid missing-input report, never auto-discovery.
     }
     private static int ParseInteger(string text)
@@ -106,7 +116,8 @@ internal static class Program
         if ((attributes & (FileAttributes.Directory | FileAttributes.Device)) != 0)
             throw new ArgumentException("Directory/device input is outside the ordinary-file CLI contract");
         using var stream = new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.Read);
-        long cap = binding.Kind == SuppliedInputKind.Package ? Recovered_KapkArchive.MaxArchiveBytes : 8 * 1024 * 1024;
+        long cap = binding.InputByteLimit; // Validated centrally before any file read.
+
         if (!stream.CanSeek || stream.Length > cap || stream.Length > remainingBytes) throw new ArgumentException("Input is not bounded seekable data");
         byte[] bytes = new byte[checked((int)stream.Length)]; stream.ReadExactly(bytes);
         if (stream.ReadByte() != -1) throw new IOException("Explicit input changed length during read");

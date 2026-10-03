@@ -1,0 +1,42 @@
+{
+  "bootstrap-regression.json": {
+    "passed": true,
+    "scenarios": 10,
+    "checks": 54
+  },
+  "map-regression.json": {
+    "passed": true,
+    "scenarios": 8,
+    "checks": 97
+  },
+  "cli-results.json": {
+    "passed": true,
+    "checks": 17
+  },
+  "map-cli-results.json": {
+    "passed": true,
+    "checks": 17
+  },
+  "independentRunners": {
+    "independent-bootstrap-runner.stdout.txt": {
+      "lines": [
+        "GS_BOOTSTRAP PASS scenarios=10 checks=54 original_gs_executed=false worlddb_read=false",
+        "GS_BOOTSTRAP_CLI PASS checks=17",
+        "GS_BOOTSTRAP_STATIC_EVIDENCE PASS checks=23"
+      ],
+      "buildWarnings": 2,
+      "buildErrors": 2
+    },
+    "independent-map-runner.stdout.txt": {
+      "lines": [
+        "GS_BOOTSTRAP PASS scenarios=10 checks=54 original_gs_executed=false worlddb_read=false",
+        "GS_BOOTSTRAP_CLI PASS checks=17",
+        "GS_MAP_INSPECTION PASS scenarios=8 checks=97",
+        "GS_MAP_INSPECTION_CLI PASS checks=17"
+      ],
+      "buildWarnings": 3,
+      "buildErrors": 3
+    }
+  },
+  "scope": "Original Programs and CLI assertions reused unchanged; runner dependency lists only expanded. Full transient map results stay runtime, not recorded twice."
+}

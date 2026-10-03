@@ -1,0 +1,2595 @@
+{
+  "Passed": true,
+  "Scenarios": 7,
+  "Checks": 52,
+  "Assertions": [
+    "paired replacement followed by complete reference lookup",
+    "name bytes/hash/resource group, not source row as ID",
+    "all ten raw resource cells retained",
+    "isolated selector caches once without NPC/Lua execution",
+    "selector body/unrelated fields never appear as text or hex",
+    "no plaintext parser even for malformed transform-required bytes",
+    "selector uses exact original path bytes without slash normalization",
+    "empty stream does not fabricate complete definitions",
+    "missing selector not invented KnownOpenFailure/plain fallback",
+    "hash mismatch is not absent or fallback",
+    "malformed selector rejected without tables",
+    "required table unavailable scoped to selected catalog",
+    "hash collisions retain all candidates and remain unresolved",
+    "template miss limited to complete selected table",
+    "resource miss is not a fabricated model",
+    "unknown NPC loose table denied",
+    "servercfg denied",
+    "selector64KiB bound",
+    "NPC input enumerable bounded",
+    "sixth observation rejects without unbounded enumeration",
+    "candidate budget rejects without choosing/truncating winner",
+    "raw cell output budget enforced",
+    "candidate-expanded cell bytes stop at512KiB without partial record success counters",
+    "failed second candidate group does not enter completed prefix",
+    "prefix counters exclude uncommitted resource key and record",
+    "17th64-candidate hash hits1024 total limit without truncating earlier candidates",
+    "all1024 retained candidates remain intact at aggregate rejection",
+    "explicit original loose table fingerprint 0",
+    "explicit original loose table fingerprint 1",
+    "explicit original loose table fingerprint 2",
+    "explicit original loose table fingerprint 3",
+    "actual profile succeeds without server readiness",
+    "38 fixed records came from current map source query",
+    "two distinct source profiles20 keys / paired replacement effects",
+    "global ambiguity retained while these38 queries each have one candidate",
+    "actual selector allowed-fields projection/classification",
+    "profile derived from actual selected source metadata",
+    "actual profile succeeds without server readiness",
+    "38 fixed records came from current map source query",
+    "two distinct source profiles20 keys / paired replacement effects",
+    "global ambiguity retained while these38 queries each have one candidate",
+    "actual selector allowed-fields projection/classification",
+    "profile derived from actual selected source metadata",
+    "pack and loose templates cannot silently be called same version",
+    "source input remains unchanged 0",
+    "source input remains unchanged 1",
+    "source input remains unchanged 2",
+    "source input remains unchanged 3",
+    "source input remains unchanged 4",
+    "source input remains unchanged 5",
+    "source input remains unchanged 6",
+    "source input remains unchanged 7"
+  ],
+  "Profiles": [
+    {
+      "Requested": true,
+      "NpcInspectionSucceeded": true,
+      "Complete": true,
+      "Status": "npc_definition_references_complete_no_entities_created",
+      "SelectorStateModel": "NEW isolated fresh ProvenColdStart inspection; not a claim about a live GS warm state",
+      "Selector": {
+        "File": {
+          "QueryPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+          "Status": "selected_bytes_read",
+          "Sha256": "56c8078171fb3578f5d9aeae90b8382eaf51428d16a9a6414fa007ee27a495e5",
+          "ByteCount": 1717,
+          "Origin": {
+            "Kind": 1,
+            "SourceId": "original-settings",
+            "RequestedPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+            "OpenedPathHex": "2F73657474696E67732F78785F636F6E6669672E696E69",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 0,
+            "ConfigurationKey": 2,
+            "PackageFileId": 1158272327
+          },
+          "Error": null
+        },
+        "ExpectedSha256": "56c8078171fb3578f5d9aeae90b8382eaf51428d16a9a6414fa007ee27a495e5",
+        "ExpectedHashBasis": "pinned_original_selector_expected_hash",
+        "ObservationStatus": "OpenedVerifiedBytes_allowed_fields_only",
+        "SwitchStatus": 1,
+        "SwitchValue": 0,
+        "DeclaredCount": 38,
+        "KeptPathCount": 38,
+        "FinalState": {
+          "StateKnown": true,
+          "Initialized": true,
+          "DecodeMode": false,
+          "KeptPathCount": 38,
+          "InitializationAttempts": 1
+        }
+      },
+      "Tables": [
+        {
+          "Role": "templates",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C6E7063732E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "2d61bb7a0cddbacbc56c52c9dc8982565e6442e7535e544da6412a59b5f2196a",
+            "ByteCount": 621395,
+            "Origin": {
+              "Kind": 1,
+              "SourceId": "original-settings",
+              "RequestedPathHex": "5C73657474696E67735C6E7063732E747874",
+              "OpenedPathHex": "2F73657474696E67732F6E7063732E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 0,
+              "ConfigurationKey": 2,
+              "PackageFileId": 954977047
+            },
+            "Error": null
+          },
+          "Decision": {
+            "Route": 0,
+            "SelectedTransform": false,
+            "ObservationsConsumed": 1
+          },
+          "Status": "PlainParserSelected"
+        },
+        {
+          "Role": "replacement_old",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6F6C642E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "30351db0b9bb28240782703b4e9d553f832a9a984f4245589af62ad8699b8a2f",
+            "ByteCount": 21539,
+            "Origin": {
+              "Kind": 1,
+              "SourceId": "original-settings",
+              "RequestedPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6F6C642E747874",
+              "OpenedPathHex": "2F73657474696E67732F6E70632F6E70635F7265706C6163655F6E616D655F6F6C642E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 0,
+              "ConfigurationKey": 2,
+              "PackageFileId": 878712819
+            },
+            "Error": null
+          },
+          "Decision": {
+            "Route": 0,
+            "SelectedTransform": false,
+            "ObservationsConsumed": 0
+          },
+          "Status": "PlainParserSelected"
+        },
+        {
+          "Role": "replacement_new",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6E65772E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "8e9cfdc75fd26c2f990c83ed1a9efb1b6b1059db37a82b592c7367b5f8bdea2c",
+            "ByteCount": 36687,
+            "Origin": {
+              "Kind": 1,
+              "SourceId": "original-settings",
+              "RequestedPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6E65772E747874",
+              "OpenedPathHex": "2F73657474696E67732F6E70632F6E70635F7265706C6163655F6E616D655F6E65772E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 0,
+              "ConfigurationKey": 2,
+              "PackageFileId": 2748174534
+            },
+            "Error": null
+          },
+          "Decision": {
+            "Route": 0,
+            "SelectedTransform": false,
+            "ObservationsConsumed": 0
+          },
+          "Status": "PlainParserSelected"
+        },
+        {
+          "Role": "ordinary_resources",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C6E70637265735CC6D5CDA86E7063D7CAD4B42E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "1bfd2a79dab33febd3a4eb024c8a035d1f8bd319a2cb7da3f2cc170dd624b379",
+            "ByteCount": 118164,
+            "Origin": {
+              "Kind": 1,
+              "SourceId": "original-settings",
+              "RequestedPathHex": "5C73657474696E67735C6E70637265735CC6D5CDA86E7063D7CAD4B42E747874",
+              "OpenedPathHex": "2F73657474696E67732F6E70637265732FC6D5CDA86E7063D7CAD4B42E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": 0,
+              "ConfigurationKey": 2,
+              "PackageFileId": 3371760088
+            },
+            "Error": null
+          },
+          "Decision": {
+            "Route": 0,
+            "SelectedTransform": false,
+            "ObservationsConsumed": 0
+          },
+          "Status": "PlainParserSelected"
+        }
+      ],
+      "SourceProfile": "all_four_selected_from_mounted_packages",
+      "FixedRecordCount": 38,
+      "ProcessedRecordCount": 38,
+      "ReplacementMatches": 38,
+      "NamesChanged": 38,
+      "UniqueTemplateHashes": 20,
+      "UniqueResourceKeys": 20,
+      "LoadedTemplateRows": 3855,
+      "AllTableAmbiguousHashGroups": 36,
+      "CandidateGroups": [
+        {
+          "TemplateNameHash": "0875dd76",
+          "Candidates": [
+            {
+              "SourceRow": 415,
+              "RawNameHex": "4769616E672068E52068B56F206B69D674",
+              "NpcResTypeHex": "BDADBAFEBAC0BDDC",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 399,
+              "ResourceCellsHex": [
+                "BDADBAFEBAC0BDDC",
+                "3033372E6D657368",
+                "303337612E4D746C",
+                "303337612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "2c4578d5",
+          "Candidates": [
+            {
+              "SourceRow": 248,
+              "RawNameHex": "5472DD6368205468C76E",
+              "NpcResTypeHex": "DAD8B3BC",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 233,
+              "ResourceCellsHex": [
+                "DAD8B3BC",
+                "3031312E6D657368",
+                "303131612E4D746C",
+                "303131612E416E69",
+                "",
+                "30313161",
+                "B9D5D5C861",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "ede85d82",
+          "Candidates": [
+            {
+              "SourceRow": 235,
+              "RawNameHex": "4368F12063C76D20AEE5205472756E67204E677579AA6E",
+              "NpcResTypeHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 220,
+              "ResourceCellsHex": [
+                "D6D0D4ADB5B1C6CCC0CFB0E5",
+                "3030382E6D657368",
+                "303038612E4D746C",
+                "303038612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "66a12db8",
+          "Candidates": [
+            {
+              "SourceRow": 277,
+              "RawNameHex": "A7E56E67206EF731",
+              "NpcResTypeHex": "CDAFC5AE31",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 262,
+              "ResourceCellsHex": [
+                "CDAFC5AE31",
+                "3031392E6D657368",
+                "303139612E4D746C",
+                "303139612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "f97811be",
+          "Candidates": [
+            {
+              "SourceRow": 410,
+              "RawNameHex": "56D62062696E68207468B56E68206DAB6E",
+              "NpcResTypeHex": "B3C7C3C5CEC0B1F8",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 394,
+              "ResourceCellsHex": [
+                "B3C7C3C5CEC0B1F8",
+                "3033322E6D657368",
+                "303332612E4D746C",
+                "303332612E416E69",
+                "",
+                "30333261",
+                "303332C7B9",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "7a124f60",
+          "Candidates": [
+            {
+              "SourceRow": 238,
+              "RawNameHex": "52ADAC6E6720AEE5205472756E67204E677579AA6E",
+              "NpcResTypeHex": "D6D0D4ADB4A2CEEFB9F1",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 223,
+              "ResourceCellsHex": [
+                "D6D0D4ADB4A2CEEFB9F1",
+                "3030392E6D657368",
+                "303039612E4D746C",
+                "303039612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "9a551333",
+          "Candidates": [
+            {
+              "SourceRow": 229,
+              "RawNameHex": "586120706875205472756E67204E677579AA6E",
+              "NpcResTypeHex": "D6D0D4ADC2EDB3B5B4ACB7F2",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 214,
+              "ResourceCellsHex": [
+                "D6D0D4ADC2EDB3B5B4ACB7F2",
+                "3030362E6D657368",
+                "303036612E4D746C",
+                "303036612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "733a5542",
+          "Candidates": [
+            {
+              "SourceRow": 411,
+              "RawNameHex": "4CAD75206D616E68207468B56E68207468DE",
+              "NpcResTypeHex": "B3C7CAD0C1F7C3A5",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 395,
+              "ResourceCellsHex": [
+                "B3C7CAD0C1F7C3A5",
+                "3033332E6D657368",
+                "303333612E4D746C",
+                "303333612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "2511da62",
+          "Candidates": [
+            {
+              "SourceRow": 214,
+              "RawNameHex": "4368ADEB6E672064ADEE63205472756E67204E677579AA6E",
+              "NpcResTypeHex": "D6D0D4ADD2A9B5EAD5C6B9F1",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 199,
+              "ResourceCellsHex": [
+                "D6D0D4ADD2A9B5EAD5C6B9F1",
+                "3030312E6D657368",
+                "303031612E4D746C",
+                "303031612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "4bbd6906",
+          "Candidates": [
+            {
+              "SourceRow": 223,
+              "RawNameHex": "4368F1207469D66D20AEB8205472756E67204E677579AA6E",
+              "NpcResTypeHex": "D6D0D4ADD3F1C6F7C0CFB0E5",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 208,
+              "ResourceCellsHex": [
+                "D6D0D4ADD3F1C6F7C0CFB0E5",
+                "3030342E6D657368",
+                "303034612E4D746C",
+                "303034612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "05fcc514",
+          "Candidates": [
+            {
+              "SourceRow": 452,
+              "RawNameHex": "5468AD2073696E68",
+              "NpcResTypeHex": "CAE9C9FA",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 436,
+              "ResourceCellsHex": [
+                "CAE9C9FA",
+                "3036352E6D657368",
+                "303635612E4D746C",
+                "303635612E416E69",
+                "",
+                "535F4852",
+                "3036356177",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "84cbe8d9",
+          "Candidates": [
+            {
+              "SourceRow": 220,
+              "RawNameHex": "4368F12056F2206B68DD205472756E67204E677579AA6E",
+              "NpcResTypeHex": "D6D0D4ADCEE4C6F7B5EAC0CFB0E5",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 205,
+              "ResourceCellsHex": [
+                "D6D0D4ADCEE4C6F7B5EAC0CFB0E5",
+                "3030332E6D657368",
+                "303033612E4D746C",
+                "303033612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "e2324e32",
+          "Candidates": [
+            {
+              "SourceRow": 226,
+              "RawNameHex": "4368F12054AC206CF461205472756E67204E677579AA6E",
+              "NpcResTypeHex": "D6D0D4ADB3F1B6D0D7AFC0CFB0E5",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 211,
+              "ResourceCellsHex": [
+                "D6D0D4ADB3F1B6D0D7AFC0CFB0E5",
+                "3030352E6D657368",
+                "303035612E4D746C",
+                "303035612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "fb34a625",
+          "Candidates": [
+            {
+              "SourceRow": 450,
+              "RawNameHex": "56E2204CA96D204D696E68204368F131",
+              "NpcResTypeHex": "D6B0C4DCCEE4C1D6C3CBD6F731",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 434,
+              "ResourceCellsHex": [
+                "D6B0C4DCCEE4C1D6C3CBD6F731",
+                "3036332E6D657368",
+                "303633612E4D746C",
+                "303633612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "f81070f0",
+          "Candidates": [
+            {
+              "SourceRow": 447,
+              "RawNameHex": "5175616E2073F82D7472756E67206E69AA6E31",
+              "NpcResTypeHex": "D6D0C4EACADDB9D9C0F431",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 431,
+              "ResourceCellsHex": [
+                "D6D0C4EACADDB9D9C0F431",
+                "3036302E6D657368",
+                "303630612E4D746C",
+                "303630612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "912e77f0",
+          "Candidates": [
+            {
+              "SourceRow": 232,
+              "RawNameHex": "5468EE2072CC6E205472756E67204E677579AA6E",
+              "NpcResTypeHex": "D6D0D4ADCCFABDB3CAA6B8B5",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 217,
+              "ResourceCellsHex": [
+                "D6D0D4ADCCFABDB3CAA6B8B5",
+                "3030372E6D657368",
+                "303037612E4D746C",
+                "303037612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "f3e0a789",
+          "Candidates": [
+            {
+              "SourceRow": 412,
+              "RawNameHex": "4E68612064DE6368",
+              "NpcResTypeHex": "B9D9B8AED1C3D2DB",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 396,
+              "ResourceCellsHex": [
+                "B9D9B8AED1C3D2DB",
+                "3033342E6D657368",
+                "303334612E4D746C",
+                "303334612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "fa4b3671",
+          "Candidates": [
+            {
+              "SourceRow": 414,
+              "RawNameHex": "4769616E672068E5207475CA6E206B69D674",
+              "NpcResTypeHex": "BDADBAFEBFA1BDDC",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 398,
+              "ResourceCellsHex": [
+                "BDADBAFEBFA1BDDC",
+                "3033362E6D657368",
+                "303336612E4D746C",
+                "303336612E416E69",
+                "",
+                "30333661",
+                "5751303336",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "ce5eb9c6",
+          "Candidates": [
+            {
+              "SourceRow": 242,
+              "RawNameHex": "546869D67520556E67",
+              "NpcResTypeHex": "C9DBD3BA",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 227,
+              "ResourceCellsHex": [
+                "C9DBD3BA",
+                "3031302E6D657368",
+                "303130622E4D746C",
+                "303130622E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "62869e30",
+          "Candidates": [
+            {
+              "SourceRow": 246,
+              "RawNameHex": "56ADAC6E6720416E205468B96368",
+              "NpcResTypeHex": "CDF5B0B2CAAF",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 231,
+              "ResourceCellsHex": [
+                "CDF5B0B2CAAF",
+                "3031302E6D657368",
+                "303130662E4D746C",
+                "303130662E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        }
+      ],
+      "Records": [
+        {
+          "MapRecordIndex": 0,
+          "RegionX": 88,
+          "RegionY": 87,
+          "SourceRegionSha256": "8d744bdbc29b8561cbba0301435faa0ebdce199f840614a7512ad594b59d706a",
+          "FileOffset": 2112,
+          "RawDisplayHex": "CEE4CAA6",
+          "RawTemplateHex": "BDADBAFEBAC0BDDC",
+          "EffectiveDisplayHex": "56E22073AD",
+          "EffectiveTemplateHex": "4769616E672068E52068B56F206B69D674",
+          "ReplacementSourceRow": 224,
+          "NamesChanged": true,
+          "TemplateNameHash": "0875dd76",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 1,
+          "RegionX": 90,
+          "RegionY": 87,
+          "SourceRegionSha256": "99cdcf59f4742fc2e134ea620b301211508711118920285ff0a351570719918f",
+          "FileOffset": 2112,
+          "RawDisplayHex": "D2B0DBC5",
+          "RawTemplateHex": "DAD8B3BC",
+          "EffectiveDisplayHex": "44B72054C875",
+          "EffectiveTemplateHex": "5472DD6368205468C76E",
+          "ReplacementSourceRow": 112,
+          "NamesChanged": true,
+          "TemplateNameHash": "2c4578d5",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 2,
+          "RegionX": 87,
+          "RegionY": 88,
+          "SourceRegionSha256": "3c000dc29063c8f9a3d7eeb317ca1a289d97fc4f55d5f16cdebcfb924bb8c1e4",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B4FAD6BEC7BF",
+          "RawTemplateHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+          "EffectiveDisplayHex": "A7B969204368DD2043ADEA6E67",
+          "EffectiveTemplateHex": "4368F12063C76D20AEE5205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 307,
+          "NamesChanged": true,
+          "TemplateNameHash": "ede85d82",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 3,
+          "RegionX": 91,
+          "RegionY": 88,
+          "SourceRegionSha256": "10a9618db9a96bb15f53402814b720610fedfa5c4d378059a69892120acec1c5",
+          "FileOffset": 2112,
+          "RawDisplayHex": "D3D7CDAF",
+          "RawTemplateHex": "CDAFC5AE31",
+          "EffectiveDisplayHex": "5469D37520AEE56E67",
+          "EffectiveTemplateHex": "A7E56E67206EF731",
+          "ReplacementSourceRow": 223,
+          "NamesChanged": true,
+          "TemplateNameHash": "66a12db8",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 4,
+          "RegionX": 83,
+          "RegionY": 89,
+          "SourceRegionSha256": "9a8e72dc913d19789a3de8637d358c1fd884e5a0bab735cac7a1753a361dbc8e",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B3C7C3C5CEC0B1F8",
+          "RawTemplateHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveDisplayHex": "56D62062696E68207468B56E68206DAB6E",
+          "EffectiveTemplateHex": "56D62062696E68207468B56E68206DAB6E",
+          "ReplacementSourceRow": 640,
+          "NamesChanged": true,
+          "TemplateNameHash": "f97811be",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 5,
+          "RegionX": 94,
+          "RegionY": 89,
+          "SourceRegionSha256": "681cd34d20af3b5ba71e4fc18abeae120a8f4bfed6de483b5bf2129454525e0a",
+          "FileOffset": 2112,
+          "RawDisplayHex": "CEEFC6B7B1A3B9DCC8CB",
+          "RawTemplateHex": "D6D0D4ADB4A2CEEFB9F1",
+          "EffectiveDisplayHex": "5468F1206B68E8",
+          "EffectiveTemplateHex": "52ADAC6E6720AEE5205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 70,
+          "NamesChanged": true,
+          "TemplateNameHash": "7a124f60",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 6,
+          "RegionX": 95,
+          "RegionY": 89,
+          "SourceRegionSha256": "ed2619c86b61a631ac911880cebb3469fca1f3abf7209727b59f091ab32b8d16",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B3C7C3C5CEC0B1F8",
+          "RawTemplateHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveDisplayHex": "56D62062696E68207468B56E68206DAB6E",
+          "EffectiveTemplateHex": "56D62062696E68207468B56E68206DAB6E",
+          "ReplacementSourceRow": 640,
+          "NamesChanged": true,
+          "TemplateNameHash": "f97811be",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 7,
+          "RegionX": 96,
+          "RegionY": 89,
+          "SourceRegionSha256": "6d0420ba64c7b7fd752a76e900b76f00048a377c1fcdec1f743b5b93212a1d7c",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B3C7C3C5CEC0B1F8",
+          "RawTemplateHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveDisplayHex": "56D62062696E68207468B56E68206DAB6E",
+          "EffectiveTemplateHex": "56D62062696E68207468B56E68206DAB6E",
+          "ReplacementSourceRow": 640,
+          "NamesChanged": true,
+          "TemplateNameHash": "f97811be",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 8,
+          "RegionX": 83,
+          "RegionY": 90,
+          "SourceRegionSha256": "57fadb4bd331c042a4f36cb15b60503eccb150c51c404cad5a838f0a2809122d",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B3C7C3C5CEC0B1F8",
+          "RawTemplateHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveDisplayHex": "56D62062696E68207468B56E68206DAB6E",
+          "EffectiveTemplateHex": "56D62062696E68207468B56E68206DAB6E",
+          "ReplacementSourceRow": 640,
+          "NamesChanged": true,
+          "TemplateNameHash": "f97811be",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 9,
+          "RegionX": 85,
+          "RegionY": 90,
+          "SourceRegionSha256": "120cfd672a110ae297b203c8d6228f38b23e1789fe3e48215454d60fbf562a07",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C8AAD6DDB3B5B7F2",
+          "RawTemplateHex": "D6D0D4ADC2EDB3B5B4ACB7F2",
+          "EffectiveDisplayHex": "58612070687520547579D26E204368A975",
+          "EffectiveTemplateHex": "586120706875205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 308,
+          "NamesChanged": true,
+          "TemplateNameHash": "9a551333",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 10,
+          "RegionX": 86,
+          "RegionY": 90,
+          "SourceRegionSha256": "6562697c2350dc75eefd4d48ca993af25218f2b5c71f091cd4c4a4aea62c8365",
+          "FileOffset": 2112,
+          "RawDisplayHex": "CEEFC6B7B1A3B9DCC8CB",
+          "RawTemplateHex": "D6D0D4ADB4A2CEEFB9F1",
+          "EffectiveDisplayHex": "5468F1206B68E8",
+          "EffectiveTemplateHex": "52ADAC6E6720AEE5205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 70,
+          "NamesChanged": true,
+          "TemplateNameHash": "7a124f60",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 11,
+          "RegionX": 89,
+          "RegionY": 90,
+          "SourceRegionSha256": "19c28806b4fbf0f878a3cfe3d5fe6b3d6be12f98bf91bb3f3f9d28fc68192158",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B5EAC6CCB9DCC0EDC8CB",
+          "RawTemplateHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+          "EffectiveDisplayHex": "5175B66E206CFD2063F661206869D675",
+          "EffectiveTemplateHex": "4368F12063C76D20AEE5205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 111,
+          "NamesChanged": true,
+          "TemplateNameHash": "ede85d82",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 12,
+          "RegionX": 94,
+          "RegionY": 90,
+          "SourceRegionSha256": "7491c8082264e2b3e9a996abd3a2190a285fe7067f9750a6885d840e0a912a8c",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C8AAD6DDB3B5B7F2",
+          "RawTemplateHex": "D6D0D4ADC2EDB3B5B4ACB7F2",
+          "EffectiveDisplayHex": "58612070687520547579D26E204368A975",
+          "EffectiveTemplateHex": "586120706875205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 308,
+          "NamesChanged": true,
+          "TemplateNameHash": "9a551333",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 13,
+          "RegionX": 83,
+          "RegionY": 91,
+          "SourceRegionSha256": "81f0dd20fe759ec85061f1ddef1e21310f599e628e3fddf2ec48c252ac38a425",
+          "FileOffset": 2112,
+          "RawDisplayHex": "CFC4BDDC",
+          "RawTemplateHex": "B3C7CAD0C1F7C3A5",
+          "EffectiveDisplayHex": "48B9204B69D674",
+          "EffectiveTemplateHex": "4CAD75206D616E68207468B56E68207468DE",
+          "ReplacementSourceRow": 309,
+          "NamesChanged": true,
+          "TemplateNameHash": "733a5542",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 14,
+          "RegionX": 88,
+          "RegionY": 91,
+          "SourceRegionSha256": "ee19452f27b2d55f6b54f01df682516c3d8ae87e416f59e92f1e86cd7b922764",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C7AED7AFC0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+          "EffectiveDisplayHex": "4368F1207469D26E207472616E67",
+          "EffectiveTemplateHex": "4368F12063C76D20AEE5205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 129,
+          "NamesChanged": true,
+          "TemplateNameHash": "ede85d82",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 15,
+          "RegionX": 90,
+          "RegionY": 91,
+          "SourceRegionSha256": "8e799f0ad8d8dbde2629ea21c9cf89cc8195c81c37bdc85b2e439c3cc165df28",
+          "FileOffset": 2112,
+          "RawDisplayHex": "D2A9B5EAC0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADD2A9B5EAD5C6B9F1",
+          "EffectiveDisplayHex": "4368F12044ADEE6320AE69D56D",
+          "EffectiveTemplateHex": "4368ADEB6E672064ADEE63205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 116,
+          "NamesChanged": true,
+          "TemplateNameHash": "2511da62",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 16,
+          "RegionX": 95,
+          "RegionY": 91,
+          "SourceRegionSha256": "be11d004ea4c43422164bb36e4f4739924bf4fad5a3630130a20f1791715c7bc",
+          "FileOffset": 2112,
+          "RawDisplayHex": "CACEC6B7B5EAC0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADD3F1C6F7C0CFB0E5",
+          "EffectiveDisplayHex": "4368F1204B696D20686FB56E",
+          "EffectiveTemplateHex": "4368F1207469D66D20AEB8205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 128,
+          "NamesChanged": true,
+          "TemplateNameHash": "4bbd6906",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 17,
+          "RegionX": 96,
+          "RegionY": 91,
+          "SourceRegionSha256": "d1b7114f5959165a6c1ddaee4cd1d074f170f1686886deb5af61c0b5515aa1f9",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C9CCBBE1C0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+          "EffectiveDisplayHex": "4368F1207468ADAC6E672068E969",
+          "EffectiveTemplateHex": "4368F12063C76D20AEE5205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 310,
+          "NamesChanged": true,
+          "TemplateNameHash": "ede85d82",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 18,
+          "RegionX": 81,
+          "RegionY": 92,
+          "SourceRegionSha256": "067844c4a2b91d29516fcf249a34adadc3035050c8fc6e7cb02baca8c5c3ea96",
+          "FileOffset": 2112,
+          "RawDisplayHex": "D6DCB1F3BED9",
+          "RawTemplateHex": "CAE9C9FA",
+          "EffectiveDisplayHex": "4368752042A96E2043F6",
+          "EffectiveTemplateHex": "5468AD2073696E68",
+          "ReplacementSourceRow": 311,
+          "NamesChanged": true,
+          "TemplateNameHash": "05fcc514",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 19,
+          "RegionX": 83,
+          "RegionY": 92,
+          "SourceRegionSha256": "9940da86433bed97c15262b41b9e3babcd251c580226b6100ef881b28300a3ed",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C0DECCA8C0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADCEE4C6F7B5EAC0CFB0E5",
+          "EffectiveDisplayHex": "4368F1206CAB6920AEB569",
+          "EffectiveTemplateHex": "4368F12056F2206B68DD205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 301,
+          "NamesChanged": true,
+          "TemplateNameHash": "84cbe8d9",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 20,
+          "RegionX": 91,
+          "RegionY": 92,
+          "SourceRegionSha256": "c8fe6748cb8cd7cd9b22257ba75cdf6fc857cb06b8b8d009fe9d91a245028e7e",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C5AED7B0B5EAC0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADB3F1B6D0D7AFC0CFB0E5",
+          "EffectiveDisplayHex": "4368F1205469D66D204EF7207068F463",
+          "EffectiveTemplateHex": "4368F12054AC206CF461205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 225,
+          "NamesChanged": true,
+          "TemplateNameHash": "e2324e32",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 21,
+          "RegionX": 91,
+          "RegionY": 92,
+          "SourceRegionSha256": "c8fe6748cb8cd7cd9b22257ba75cdf6fc857cb06b8b8d009fe9d91a245028e7e",
+          "FileOffset": 2231,
+          "RawDisplayHex": "C3C5C5C9BDD3D2FDC8CB",
+          "RawTemplateHex": "D6B0C4DCCEE4C1D6C3CBD6F731",
+          "EffectiveDisplayHex": "53F8206769B6206DAB6E207068B869",
+          "EffectiveTemplateHex": "56E2204CA96D204D696E68204368F131",
+          "ReplacementSourceRow": 117,
+          "NamesChanged": true,
+          "TemplateNameHash": "fb34a625",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 22,
+          "RegionX": 98,
+          "RegionY": 92,
+          "SourceRegionSha256": "a5a0a20a22d8375734f196c068ab5b8ce4a9978418a640465df7a1cd011c9a61",
+          "FileOffset": 2112,
+          "RawDisplayHex": "CDF5D2B5CEB0",
+          "RawTemplateHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+          "EffectiveDisplayHex": "56ADAC6E67204E676869D6702056DC",
+          "EffectiveTemplateHex": "4368F12063C76D20AEE5205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 312,
+          "NamesChanged": true,
+          "TemplateNameHash": "ede85d82",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 23,
+          "RegionX": 86,
+          "RegionY": 93,
+          "SourceRegionSha256": "6fa53fb209289889c5ec679faa8bbebc8efa25adcf68a4f7220947c2dfb22630",
+          "FileOffset": 2112,
+          "RawDisplayHex": "CEE4C6F7B5EAC0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADCEE4C6F7B5EAC0CFB0E5",
+          "EffectiveDisplayHex": "4368F1205469D66D2076F2206B68DD",
+          "EffectiveTemplateHex": "4368F12056F2206B68DD205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 109,
+          "NamesChanged": true,
+          "TemplateNameHash": "84cbe8d9",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 24,
+          "RegionX": 92,
+          "RegionY": 93,
+          "SourceRegionSha256": "1adfa6b0a4155c90987863996cd62f7d037483667b5d394163f885062ccbb5c9",
+          "FileOffset": 2112,
+          "RawDisplayHex": "D4D3BBF5B5EAC0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADD2A9B5EAD5C6B9F1",
+          "EffectiveDisplayHex": "4368F12054B9702068E361",
+          "EffectiveTemplateHex": "4368ADEB6E672064ADEE63205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 297,
+          "NamesChanged": true,
+          "TemplateNameHash": "2511da62",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 25,
+          "RegionX": 95,
+          "RegionY": 93,
+          "SourceRegionSha256": "3ee5d661ee68ee88d06c609677166c63646d3aab47095ac753bcab2cf0980151",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C8AAD6DDCCABCAD8",
+          "RawTemplateHex": "D6D0C4EACADDB9D9C0F431",
+          "EffectiveDisplayHex": "5468B869207468F3",
+          "EffectiveTemplateHex": "5175616E2073F82D7472756E67206E69AA6E31",
+          "ReplacementSourceRow": 313,
+          "NamesChanged": true,
+          "TemplateNameHash": "f81070f0",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 26,
+          "RegionX": 83,
+          "RegionY": 94,
+          "SourceRegionSha256": "02aaafaa60a8b3999553c074fbdb18b3a359169249f61be9e7592055a6716bb2",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C4D0D7B0B5EAC0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADCEE4C6F7B5EAC0CFB0E5",
+          "EffectiveDisplayHex": "4368F1205469D66D204E616D207068F463",
+          "EffectiveTemplateHex": "4368F12056F2206B68DD205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 302,
+          "NamesChanged": true,
+          "TemplateNameHash": "84cbe8d9",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 27,
+          "RegionX": 85,
+          "RegionY": 94,
+          "SourceRegionSha256": "0ce66b97edb9a9a97ee00086c67677799be6aba21ac3813918d196140f147bf0",
+          "FileOffset": 2112,
+          "RawDisplayHex": "D6D3B7C5",
+          "RawTemplateHex": "D6D0D4ADCCFABDB3CAA6B8B5",
+          "EffectiveDisplayHex": "4368756E67205068E36E67",
+          "EffectiveTemplateHex": "5468EE2072CC6E205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 314,
+          "NamesChanged": true,
+          "TemplateNameHash": "912e77f0",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 28,
+          "RegionX": 93,
+          "RegionY": 94,
+          "SourceRegionSha256": "c0837ddab9f04a30b2924d18d4390aaee78448bf2d57d57548d3159bea659380",
+          "FileOffset": 2112,
+          "RawDisplayHex": "D1C3D2DB",
+          "RawTemplateHex": "B9D9B8AED1C3D2DB",
+          "EffectiveDisplayHex": "4E68612064DE6368",
+          "EffectiveTemplateHex": "4E68612064DE6368",
+          "ReplacementSourceRow": 220,
+          "NamesChanged": true,
+          "TemplateNameHash": "f3e0a789",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 29,
+          "RegionX": 94,
+          "RegionY": 94,
+          "SourceRegionSha256": "ff08dad0ce3b3f40ddb2af9c3981add1b4687dd7507cb88204fd71135cd767ff",
+          "FileOffset": 2112,
+          "RawDisplayHex": "D1C3D2DB",
+          "RawTemplateHex": "B9D9B8AED1C3D2DB",
+          "EffectiveDisplayHex": "4E68612064DE6368",
+          "EffectiveTemplateHex": "4E68612064DE6368",
+          "ReplacementSourceRow": 220,
+          "NamesChanged": true,
+          "TemplateNameHash": "f3e0a789",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 30,
+          "RegionX": 97,
+          "RegionY": 94,
+          "SourceRegionSha256": "62d84f2cd357bd698251e8d73bfea1735c5e9d746ed7c2a3adc9b742362fc998",
+          "FileOffset": 2112,
+          "RawDisplayHex": "EFDACAA6",
+          "RawTemplateHex": "BDADBAFEBFA1BDDC",
+          "EffectiveDisplayHex": "5469AA752073AD",
+          "EffectiveTemplateHex": "4769616E672068E5207475CA6E206B69D674",
+          "ReplacementSourceRow": 315,
+          "NamesChanged": true,
+          "TemplateNameHash": "fa4b3671",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 31,
+          "RegionX": 88,
+          "RegionY": 95,
+          "SourceRegionSha256": "f50c18935e356563f1a0b34a98aba75cad8504231671952acc65bac73d10f62a",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B0D9CFFEC9FA",
+          "RawTemplateHex": "C9DBD3BA",
+          "EffectiveDisplayHex": "42B86368204869D3752053696E68",
+          "EffectiveTemplateHex": "546869D67520556E67",
+          "ReplacementSourceRow": 316,
+          "NamesChanged": true,
+          "TemplateNameHash": "ce5eb9c6",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 32,
+          "RegionX": 90,
+          "RegionY": 95,
+          "SourceRegionSha256": "c1ab01f05b175e27954a941ca170af649ffb6c3a5aebec88f203adb1ee643074",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B0EFC5C9BDE9C9DCC8CB",
+          "RawTemplateHex": "D6D0C4EACADDB9D9C0F431",
+          "EffectiveDisplayHex": "53F8206769B62062616E67207068B869",
+          "EffectiveTemplateHex": "5175616E2073F82D7472756E67206E69AA6E31",
+          "ReplacementSourceRow": 107,
+          "NamesChanged": true,
+          "TemplateNameHash": "f81070f0",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 33,
+          "RegionX": 96,
+          "RegionY": 95,
+          "SourceRegionSha256": "0003f96593840e6065de1baa32f0d6abcb16fb94c5ba6ee04f6f2a0b7fb21a7f",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C8AAD6DDB3B5B7F2",
+          "RawTemplateHex": "D6D0D4ADC2EDB3B5B4ACB7F2",
+          "EffectiveDisplayHex": "58612070687520547579D26E204368A975",
+          "EffectiveTemplateHex": "586120706875205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 308,
+          "NamesChanged": true,
+          "TemplateNameHash": "9a551333",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 34,
+          "RegionX": 97,
+          "RegionY": 96,
+          "SourceRegionSha256": "25a82ecb65ce28360bb83698fa61302143d840f9ba271a2554828abc90248263",
+          "FileOffset": 2112,
+          "RawDisplayHex": "CEEFC6B7B1A3B9DCC8CB",
+          "RawTemplateHex": "D6D0D4ADB4A2CEEFB9F1",
+          "EffectiveDisplayHex": "5468F1206B68E8",
+          "EffectiveTemplateHex": "52ADAC6E6720AEE5205472756E67204E677579AA6E",
+          "ReplacementSourceRow": 70,
+          "NamesChanged": true,
+          "TemplateNameHash": "7a124f60",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 35,
+          "RegionX": 98,
+          "RegionY": 97,
+          "SourceRegionSha256": "5fab10121b4775bec905dd60f1f656ad6b5adee5d870def4bfa88c5574632800",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B3C7C3C5CEC0B1F8",
+          "RawTemplateHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveDisplayHex": "56D62062696E68207468B56E68206DAB6E",
+          "EffectiveTemplateHex": "56D62062696E68207468B56E68206DAB6E",
+          "ReplacementSourceRow": 640,
+          "NamesChanged": true,
+          "TemplateNameHash": "f97811be",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 36,
+          "RegionX": 98,
+          "RegionY": 97,
+          "SourceRegionSha256": "5fab10121b4775bec905dd60f1f656ad6b5adee5d870def4bfa88c5574632800",
+          "FileOffset": 2229,
+          "RawDisplayHex": "B3C7C3C5CEC0B1F8",
+          "RawTemplateHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveDisplayHex": "56D62062696E68207468B56E68206DAB6E",
+          "EffectiveTemplateHex": "56D62062696E68207468B56E68206DAB6E",
+          "ReplacementSourceRow": 640,
+          "NamesChanged": true,
+          "TemplateNameHash": "f97811be",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 37,
+          "RegionX": 91,
+          "RegionY": 98,
+          "SourceRegionSha256": "b205742fe4d715b5f4854d3ee3a9b305be77961584e4a33c92852caf044c0a92",
+          "FileOffset": 2112,
+          "RawDisplayHex": "BEC6C2A5C0CFB0E5",
+          "RawTemplateHex": "CDF5B0B2CAAF",
+          "EffectiveDisplayHex": "4368F12074F675206CC775",
+          "EffectiveTemplateHex": "56ADAC6E6720416E205468B96368",
+          "ReplacementSourceRow": 124,
+          "NamesChanged": true,
+          "TemplateNameHash": "62869e30",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        }
+      ],
+      "RuntimeMapRawRecordDigest": "1e284d7c516a527de429cbada69a7003d1fc664af80a023981670d5d10731391",
+      "NpcCreated": false,
+      "ScriptsValidatedOrExecuted": false,
+      "Unsupported": [
+        "runtime_map_raw_records_only; not all dynamic/random NPCs",
+        "no NPC creation, numeric stat synthesis, Lua, model loading or Unity binding",
+        "all four observed plain nonempty tables required for complete inspection; optional original replacement-open failure policy not generalized",
+        "missing selector is Unsupported, never invented KnownOpenFailure/plain fallback",
+        "hash candidates retained; original duplicate winner unresolved",
+        "NEW budgets:2MiB/table,64KiB selector,128 selector paths,10000rows,64candidates/hash,1024 candidates,4096bytes/cell,512KiB output raw bytes",
+        "PAK byte limits are post one bounded FileSource decode (max32MiB/member); row limits are post bounded KTab parse (max1million dense cells); not total heap/work caps"
+      ]
+    },
+    {
+      "Requested": true,
+      "NpcInspectionSucceeded": true,
+      "Complete": true,
+      "Status": "npc_definition_references_complete_no_entities_created",
+      "SelectorStateModel": "NEW isolated fresh ProvenColdStart inspection; not a claim about a live GS warm state",
+      "Selector": {
+        "File": {
+          "QueryPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+          "Status": "selected_bytes_read",
+          "Sha256": "56c8078171fb3578f5d9aeae90b8382eaf51428d16a9a6414fa007ee27a495e5",
+          "ByteCount": 1717,
+          "Origin": {
+            "Kind": 1,
+            "SourceId": "original-settings",
+            "RequestedPathHex": "5C73657474696E67735C78785F636F6E6669672E696E69",
+            "OpenedPathHex": "2F73657474696E67732F78785F636F6E6669672E696E69",
+            "UsedAsciiLowercaseRetry": false,
+            "MountIndex": 0,
+            "ConfigurationKey": 2,
+            "PackageFileId": 1158272327
+          },
+          "Error": null
+        },
+        "ExpectedSha256": "56c8078171fb3578f5d9aeae90b8382eaf51428d16a9a6414fa007ee27a495e5",
+        "ExpectedHashBasis": "pinned_original_selector_expected_hash",
+        "ObservationStatus": "OpenedVerifiedBytes_allowed_fields_only",
+        "SwitchStatus": 1,
+        "SwitchValue": 0,
+        "DeclaredCount": 38,
+        "KeptPathCount": 38,
+        "FinalState": {
+          "StateKnown": true,
+          "Initialized": true,
+          "DecodeMode": false,
+          "KeptPathCount": 38,
+          "InitializationAttempts": 1
+        }
+      },
+      "Tables": [
+        {
+          "Role": "templates",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C6E7063732E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+            "ByteCount": 699994,
+            "Origin": {
+              "Kind": 0,
+              "SourceId": "5C73657474696E67735C6E7063732E747874",
+              "RequestedPathHex": "5C73657474696E67735C6E7063732E747874",
+              "OpenedPathHex": "2F73657474696E67732F6E7063732E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": null,
+              "ConfigurationKey": null,
+              "PackageFileId": null
+            },
+            "Error": null
+          },
+          "Decision": {
+            "Route": 0,
+            "SelectedTransform": false,
+            "ObservationsConsumed": 1
+          },
+          "Status": "PlainParserSelected"
+        },
+        {
+          "Role": "replacement_old",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6F6C642E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "d4d5cb7fdbcda7288b5fe3a5c1933d9b5207bbd66ac052f16f377f0f002febd7",
+            "ByteCount": 21510,
+            "Origin": {
+              "Kind": 0,
+              "SourceId": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6F6C642E747874",
+              "RequestedPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6F6C642E747874",
+              "OpenedPathHex": "2F73657474696E67732F6E70632F6E70635F7265706C6163655F6E616D655F6F6C642E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": null,
+              "ConfigurationKey": null,
+              "PackageFileId": null
+            },
+            "Error": null
+          },
+          "Decision": {
+            "Route": 0,
+            "SelectedTransform": false,
+            "ObservationsConsumed": 0
+          },
+          "Status": "PlainParserSelected"
+        },
+        {
+          "Role": "replacement_new",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6E65772E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "d4d5cb7fdbcda7288b5fe3a5c1933d9b5207bbd66ac052f16f377f0f002febd7",
+            "ByteCount": 21510,
+            "Origin": {
+              "Kind": 0,
+              "SourceId": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6E65772E747874",
+              "RequestedPathHex": "5C73657474696E67735C6E70635C6E70635F7265706C6163655F6E616D655F6E65772E747874",
+              "OpenedPathHex": "2F73657474696E67732F6E70632F6E70635F7265706C6163655F6E616D655F6E65772E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": null,
+              "ConfigurationKey": null,
+              "PackageFileId": null
+            },
+            "Error": null
+          },
+          "Decision": {
+            "Route": 0,
+            "SelectedTransform": false,
+            "ObservationsConsumed": 0
+          },
+          "Status": "PlainParserSelected"
+        },
+        {
+          "Role": "ordinary_resources",
+          "File": {
+            "QueryPathHex": "5C73657474696E67735C6E70637265735CC6D5CDA86E7063D7CAD4B42E747874",
+            "Status": "selected_bytes_read",
+            "Sha256": "79d0c7dd395821abbc19ff4cc85f947ef3c82cefcf3736d779171fc0e9ea3955",
+            "ByteCount": 128004,
+            "Origin": {
+              "Kind": 0,
+              "SourceId": "5C73657474696E67735C6E70637265735CC6D5CDA86E7063D7CAD4B42E747874",
+              "RequestedPathHex": "5C73657474696E67735C6E70637265735CC6D5CDA86E7063D7CAD4B42E747874",
+              "OpenedPathHex": "2F73657474696E67732F6E70637265732FC6D5CDA86E7063D7CAD4B42E747874",
+              "UsedAsciiLowercaseRetry": false,
+              "MountIndex": null,
+              "ConfigurationKey": null,
+              "PackageFileId": null
+            },
+            "Error": null
+          },
+          "Decision": {
+            "Route": 0,
+            "SelectedTransform": false,
+            "ObservationsConsumed": 0
+          },
+          "Status": "PlainParserSelected"
+        }
+      ],
+      "SourceProfile": "all_four_selected_from_explicit_loose",
+      "FixedRecordCount": 38,
+      "ProcessedRecordCount": 38,
+      "ReplacementMatches": 38,
+      "NamesChanged": 0,
+      "UniqueTemplateHashes": 20,
+      "UniqueResourceKeys": 20,
+      "LoadedTemplateRows": 4945,
+      "AllTableAmbiguousHashGroups": 26,
+      "CandidateGroups": [
+        {
+          "TemplateNameHash": "69a9a733",
+          "Candidates": [
+            {
+              "SourceRow": 415,
+              "RawNameHex": "BDADBAFEBAC0BDDC",
+              "NpcResTypeHex": "BDADBAFEBAC0BDDC",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 399,
+              "ResourceCellsHex": [
+                "BDADBAFEBAC0BDDC",
+                "3033372E6D657368",
+                "303337612E4D746C",
+                "303337612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "edf337eb",
+          "Candidates": [
+            {
+              "SourceRow": 248,
+              "RawNameHex": "DAD8B3BC",
+              "NpcResTypeHex": "DAD8B3BC",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 233,
+              "ResourceCellsHex": [
+                "DAD8B3BC",
+                "3031312E6D657368",
+                "303131612E4D746C",
+                "303131612E416E69",
+                "",
+                "30313161",
+                "B9D5D5C861",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "d9399c1b",
+          "Candidates": [
+            {
+              "SourceRow": 235,
+              "RawNameHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+              "NpcResTypeHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 220,
+              "ResourceCellsHex": [
+                "D6D0D4ADB5B1C6CCC0CFB0E5",
+                "3030382E6D657368",
+                "303038612E4D746C",
+                "303038612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "965b1908",
+          "Candidates": [
+            {
+              "SourceRow": 277,
+              "RawNameHex": "CDAFC5AE31",
+              "NpcResTypeHex": "CDAFC5AE31",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 262,
+              "ResourceCellsHex": [
+                "CDAFC5AE31",
+                "3031392E6D657368",
+                "303139612E4D746C",
+                "303139612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "92ba9a24",
+          "Candidates": [
+            {
+              "SourceRow": 410,
+              "RawNameHex": "B3C7C3C5CEC0B1F8",
+              "NpcResTypeHex": "B3C7C3C5CEC0B1F8",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 394,
+              "ResourceCellsHex": [
+                "B3C7C3C5CEC0B1F8",
+                "3033322E6D657368",
+                "303332612E4D746C",
+                "303332612E416E69",
+                "",
+                "30333261",
+                "303332C7B9",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "61a31989",
+          "Candidates": [
+            {
+              "SourceRow": 238,
+              "RawNameHex": "D6D0D4ADB4A2CEEFB9F1",
+              "NpcResTypeHex": "D6D0D4ADB4A2CEEFB9F1",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 223,
+              "ResourceCellsHex": [
+                "D6D0D4ADB4A2CEEFB9F1",
+                "3030392E6D657368",
+                "303039612E4D746C",
+                "303039612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "5a2ab1fa",
+          "Candidates": [
+            {
+              "SourceRow": 229,
+              "RawNameHex": "D6D0D4ADC2EDB3B5B4ACB7F2",
+              "NpcResTypeHex": "D6D0D4ADC2EDB3B5B4ACB7F2",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 214,
+              "ResourceCellsHex": [
+                "D6D0D4ADC2EDB3B5B4ACB7F2",
+                "3030362E6D657368",
+                "303036612E4D746C",
+                "303036612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "88956668",
+          "Candidates": [
+            {
+              "SourceRow": 411,
+              "RawNameHex": "B3C7CAD0C1F7C3A5",
+              "NpcResTypeHex": "B3C7CAD0C1F7C3A5",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 395,
+              "ResourceCellsHex": [
+                "B3C7CAD0C1F7C3A5",
+                "3033332E6D657368",
+                "303333612E4D746C",
+                "303333612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "319bb07f",
+          "Candidates": [
+            {
+              "SourceRow": 214,
+              "RawNameHex": "D6D0D4ADD2A9B5EAD5C6B9F1",
+              "NpcResTypeHex": "D6D0D4ADD2A9B5EAD5C6B9F1",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 199,
+              "ResourceCellsHex": [
+                "D6D0D4ADD2A9B5EAD5C6B9F1",
+                "3030312E6D657368",
+                "303031612E4D746C",
+                "303031612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "8c1e21d9",
+          "Candidates": [
+            {
+              "SourceRow": 223,
+              "RawNameHex": "D6D0D4ADD3F1C6F7C0CFB0E5",
+              "NpcResTypeHex": "D6D0D4ADD3F1C6F7C0CFB0E5",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 208,
+              "ResourceCellsHex": [
+                "D6D0D4ADD3F1C6F7C0CFB0E5",
+                "3030342E6D657368",
+                "303034612E4D746C",
+                "303034612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "ed84fd73",
+          "Candidates": [
+            {
+              "SourceRow": 452,
+              "RawNameHex": "CAE9C9FA",
+              "NpcResTypeHex": "CAE9C9FA",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 436,
+              "ResourceCellsHex": [
+                "CAE9C9FA",
+                "3036352E6D657368",
+                "303635612E4D746C",
+                "303635612E416E69",
+                "",
+                "535F4852",
+                "3036356177",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "fceb54ff",
+          "Candidates": [
+            {
+              "SourceRow": 220,
+              "RawNameHex": "D6D0D4ADCEE4C6F7B5EAC0CFB0E5",
+              "NpcResTypeHex": "D6D0D4ADCEE4C6F7B5EAC0CFB0E5",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 205,
+              "ResourceCellsHex": [
+                "D6D0D4ADCEE4C6F7B5EAC0CFB0E5",
+                "3030332E6D657368",
+                "303033612E4D746C",
+                "303033612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "08467172",
+          "Candidates": [
+            {
+              "SourceRow": 226,
+              "RawNameHex": "D6D0D4ADB3F1B6D0D7AFC0CFB0E5",
+              "NpcResTypeHex": "D6D0D4ADB3F1B6D0D7AFC0CFB0E5",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 211,
+              "ResourceCellsHex": [
+                "D6D0D4ADB3F1B6D0D7AFC0CFB0E5",
+                "3030352E6D657368",
+                "303035612E4D746C",
+                "303035612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "a3f78889",
+          "Candidates": [
+            {
+              "SourceRow": 450,
+              "RawNameHex": "D6B0C4DCCEE4C1D6C3CBD6F731",
+              "NpcResTypeHex": "D6B0C4DCCEE4C1D6C3CBD6F731",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 434,
+              "ResourceCellsHex": [
+                "D6B0C4DCCEE4C1D6C3CBD6F731",
+                "3036332E6D657368",
+                "303633612E4D746C",
+                "303633612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "ea013c31",
+          "Candidates": [
+            {
+              "SourceRow": 447,
+              "RawNameHex": "D6D0C4EACADDB9D9C0F431",
+              "NpcResTypeHex": "D6D0C4EACADDB9D9C0F431",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 431,
+              "ResourceCellsHex": [
+                "D6D0C4EACADDB9D9C0F431",
+                "3036302E6D657368",
+                "303630612E4D746C",
+                "303630612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "e2e1ed92",
+          "Candidates": [
+            {
+              "SourceRow": 232,
+              "RawNameHex": "D6D0D4ADCCFABDB3CAA6B8B5",
+              "NpcResTypeHex": "D6D0D4ADCCFABDB3CAA6B8B5",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 217,
+              "ResourceCellsHex": [
+                "D6D0D4ADCCFABDB3CAA6B8B5",
+                "3030372E6D657368",
+                "303037612E4D746C",
+                "303037612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "3518d018",
+          "Candidates": [
+            {
+              "SourceRow": 412,
+              "RawNameHex": "B9D9B8AED1C3D2DB",
+              "NpcResTypeHex": "B9D9B8AED1C3D2DB",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 396,
+              "ResourceCellsHex": [
+                "B9D9B8AED1C3D2DB",
+                "3033342E6D657368",
+                "303334612E4D746C",
+                "303334612E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "69ffe946",
+          "Candidates": [
+            {
+              "SourceRow": 414,
+              "RawNameHex": "BDADBAFEBFA1BDDC",
+              "NpcResTypeHex": "BDADBAFEBFA1BDDC",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 398,
+              "ResourceCellsHex": [
+                "BDADBAFEBFA1BDDC",
+                "3033362E6D657368",
+                "303336612E4D746C",
+                "303336612E416E69",
+                "",
+                "30333661",
+                "5751303336",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "ed85e77c",
+          "Candidates": [
+            {
+              "SourceRow": 242,
+              "RawNameHex": "C9DBD3BA",
+              "NpcResTypeHex": "C9DBD3BA",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 227,
+              "ResourceCellsHex": [
+                "C9DBD3BA",
+                "3031302E6D657368",
+                "303130622E4D746C",
+                "303130622E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        },
+        {
+          "TemplateNameHash": "ba5aa5ab",
+          "Candidates": [
+            {
+              "SourceRow": 246,
+              "RawNameHex": "CDF5B0B2CAAF",
+              "NpcResTypeHex": "CDF5B0B2CAAF",
+              "WeaponResourceHex": "",
+              "Column48ScriptHex": "",
+              "InitScriptHex": "",
+              "ResourceRow": 231,
+              "ResourceCellsHex": [
+                "CDF5B0B2CAAF",
+                "3031302E6D657368",
+                "303130662E4D746C",
+                "303130662E416E69",
+                "",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        }
+      ],
+      "Records": [
+        {
+          "MapRecordIndex": 0,
+          "RegionX": 88,
+          "RegionY": 87,
+          "SourceRegionSha256": "8d744bdbc29b8561cbba0301435faa0ebdce199f840614a7512ad594b59d706a",
+          "FileOffset": 2112,
+          "RawDisplayHex": "CEE4CAA6",
+          "RawTemplateHex": "BDADBAFEBAC0BDDC",
+          "EffectiveDisplayHex": "CEE4CAA6",
+          "EffectiveTemplateHex": "BDADBAFEBAC0BDDC",
+          "ReplacementSourceRow": 224,
+          "NamesChanged": false,
+          "TemplateNameHash": "69a9a733",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 1,
+          "RegionX": 90,
+          "RegionY": 87,
+          "SourceRegionSha256": "99cdcf59f4742fc2e134ea620b301211508711118920285ff0a351570719918f",
+          "FileOffset": 2112,
+          "RawDisplayHex": "D2B0DBC5",
+          "RawTemplateHex": "DAD8B3BC",
+          "EffectiveDisplayHex": "D2B0DBC5",
+          "EffectiveTemplateHex": "DAD8B3BC",
+          "ReplacementSourceRow": 112,
+          "NamesChanged": false,
+          "TemplateNameHash": "edf337eb",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 2,
+          "RegionX": 87,
+          "RegionY": 88,
+          "SourceRegionSha256": "3c000dc29063c8f9a3d7eeb317ca1a289d97fc4f55d5f16cdebcfb924bb8c1e4",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B4FAD6BEC7BF",
+          "RawTemplateHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+          "EffectiveDisplayHex": "B4FAD6BEC7BF",
+          "EffectiveTemplateHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+          "ReplacementSourceRow": 307,
+          "NamesChanged": false,
+          "TemplateNameHash": "d9399c1b",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 3,
+          "RegionX": 91,
+          "RegionY": 88,
+          "SourceRegionSha256": "10a9618db9a96bb15f53402814b720610fedfa5c4d378059a69892120acec1c5",
+          "FileOffset": 2112,
+          "RawDisplayHex": "D3D7CDAF",
+          "RawTemplateHex": "CDAFC5AE31",
+          "EffectiveDisplayHex": "D3D7CDAF",
+          "EffectiveTemplateHex": "CDAFC5AE31",
+          "ReplacementSourceRow": 223,
+          "NamesChanged": false,
+          "TemplateNameHash": "965b1908",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 4,
+          "RegionX": 83,
+          "RegionY": 89,
+          "SourceRegionSha256": "9a8e72dc913d19789a3de8637d358c1fd884e5a0bab735cac7a1753a361dbc8e",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B3C7C3C5CEC0B1F8",
+          "RawTemplateHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveDisplayHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveTemplateHex": "B3C7C3C5CEC0B1F8",
+          "ReplacementSourceRow": 640,
+          "NamesChanged": false,
+          "TemplateNameHash": "92ba9a24",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 5,
+          "RegionX": 94,
+          "RegionY": 89,
+          "SourceRegionSha256": "681cd34d20af3b5ba71e4fc18abeae120a8f4bfed6de483b5bf2129454525e0a",
+          "FileOffset": 2112,
+          "RawDisplayHex": "CEEFC6B7B1A3B9DCC8CB",
+          "RawTemplateHex": "D6D0D4ADB4A2CEEFB9F1",
+          "EffectiveDisplayHex": "CEEFC6B7B1A3B9DCC8CB",
+          "EffectiveTemplateHex": "D6D0D4ADB4A2CEEFB9F1",
+          "ReplacementSourceRow": 70,
+          "NamesChanged": false,
+          "TemplateNameHash": "61a31989",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 6,
+          "RegionX": 95,
+          "RegionY": 89,
+          "SourceRegionSha256": "ed2619c86b61a631ac911880cebb3469fca1f3abf7209727b59f091ab32b8d16",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B3C7C3C5CEC0B1F8",
+          "RawTemplateHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveDisplayHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveTemplateHex": "B3C7C3C5CEC0B1F8",
+          "ReplacementSourceRow": 640,
+          "NamesChanged": false,
+          "TemplateNameHash": "92ba9a24",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 7,
+          "RegionX": 96,
+          "RegionY": 89,
+          "SourceRegionSha256": "6d0420ba64c7b7fd752a76e900b76f00048a377c1fcdec1f743b5b93212a1d7c",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B3C7C3C5CEC0B1F8",
+          "RawTemplateHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveDisplayHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveTemplateHex": "B3C7C3C5CEC0B1F8",
+          "ReplacementSourceRow": 640,
+          "NamesChanged": false,
+          "TemplateNameHash": "92ba9a24",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 8,
+          "RegionX": 83,
+          "RegionY": 90,
+          "SourceRegionSha256": "57fadb4bd331c042a4f36cb15b60503eccb150c51c404cad5a838f0a2809122d",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B3C7C3C5CEC0B1F8",
+          "RawTemplateHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveDisplayHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveTemplateHex": "B3C7C3C5CEC0B1F8",
+          "ReplacementSourceRow": 640,
+          "NamesChanged": false,
+          "TemplateNameHash": "92ba9a24",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 9,
+          "RegionX": 85,
+          "RegionY": 90,
+          "SourceRegionSha256": "120cfd672a110ae297b203c8d6228f38b23e1789fe3e48215454d60fbf562a07",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C8AAD6DDB3B5B7F2",
+          "RawTemplateHex": "D6D0D4ADC2EDB3B5B4ACB7F2",
+          "EffectiveDisplayHex": "C8AAD6DDB3B5B7F2",
+          "EffectiveTemplateHex": "D6D0D4ADC2EDB3B5B4ACB7F2",
+          "ReplacementSourceRow": 308,
+          "NamesChanged": false,
+          "TemplateNameHash": "5a2ab1fa",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 10,
+          "RegionX": 86,
+          "RegionY": 90,
+          "SourceRegionSha256": "6562697c2350dc75eefd4d48ca993af25218f2b5c71f091cd4c4a4aea62c8365",
+          "FileOffset": 2112,
+          "RawDisplayHex": "CEEFC6B7B1A3B9DCC8CB",
+          "RawTemplateHex": "D6D0D4ADB4A2CEEFB9F1",
+          "EffectiveDisplayHex": "CEEFC6B7B1A3B9DCC8CB",
+          "EffectiveTemplateHex": "D6D0D4ADB4A2CEEFB9F1",
+          "ReplacementSourceRow": 70,
+          "NamesChanged": false,
+          "TemplateNameHash": "61a31989",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 11,
+          "RegionX": 89,
+          "RegionY": 90,
+          "SourceRegionSha256": "19c28806b4fbf0f878a3cfe3d5fe6b3d6be12f98bf91bb3f3f9d28fc68192158",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B5EAC6CCB9DCC0EDC8CB",
+          "RawTemplateHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+          "EffectiveDisplayHex": "B5EAC6CCB9DCC0EDC8CB",
+          "EffectiveTemplateHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+          "ReplacementSourceRow": 111,
+          "NamesChanged": false,
+          "TemplateNameHash": "d9399c1b",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 12,
+          "RegionX": 94,
+          "RegionY": 90,
+          "SourceRegionSha256": "7491c8082264e2b3e9a996abd3a2190a285fe7067f9750a6885d840e0a912a8c",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C8AAD6DDB3B5B7F2",
+          "RawTemplateHex": "D6D0D4ADC2EDB3B5B4ACB7F2",
+          "EffectiveDisplayHex": "C8AAD6DDB3B5B7F2",
+          "EffectiveTemplateHex": "D6D0D4ADC2EDB3B5B4ACB7F2",
+          "ReplacementSourceRow": 308,
+          "NamesChanged": false,
+          "TemplateNameHash": "5a2ab1fa",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 13,
+          "RegionX": 83,
+          "RegionY": 91,
+          "SourceRegionSha256": "81f0dd20fe759ec85061f1ddef1e21310f599e628e3fddf2ec48c252ac38a425",
+          "FileOffset": 2112,
+          "RawDisplayHex": "CFC4BDDC",
+          "RawTemplateHex": "B3C7CAD0C1F7C3A5",
+          "EffectiveDisplayHex": "CFC4BDDC",
+          "EffectiveTemplateHex": "B3C7CAD0C1F7C3A5",
+          "ReplacementSourceRow": 309,
+          "NamesChanged": false,
+          "TemplateNameHash": "88956668",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 14,
+          "RegionX": 88,
+          "RegionY": 91,
+          "SourceRegionSha256": "ee19452f27b2d55f6b54f01df682516c3d8ae87e416f59e92f1e86cd7b922764",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C7AED7AFC0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+          "EffectiveDisplayHex": "C7AED7AFC0CFB0E5",
+          "EffectiveTemplateHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+          "ReplacementSourceRow": 129,
+          "NamesChanged": false,
+          "TemplateNameHash": "d9399c1b",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 15,
+          "RegionX": 90,
+          "RegionY": 91,
+          "SourceRegionSha256": "8e799f0ad8d8dbde2629ea21c9cf89cc8195c81c37bdc85b2e439c3cc165df28",
+          "FileOffset": 2112,
+          "RawDisplayHex": "D2A9B5EAC0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADD2A9B5EAD5C6B9F1",
+          "EffectiveDisplayHex": "D2A9B5EAC0CFB0E5",
+          "EffectiveTemplateHex": "D6D0D4ADD2A9B5EAD5C6B9F1",
+          "ReplacementSourceRow": 116,
+          "NamesChanged": false,
+          "TemplateNameHash": "319bb07f",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 16,
+          "RegionX": 95,
+          "RegionY": 91,
+          "SourceRegionSha256": "be11d004ea4c43422164bb36e4f4739924bf4fad5a3630130a20f1791715c7bc",
+          "FileOffset": 2112,
+          "RawDisplayHex": "CACEC6B7B5EAC0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADD3F1C6F7C0CFB0E5",
+          "EffectiveDisplayHex": "CACEC6B7B5EAC0CFB0E5",
+          "EffectiveTemplateHex": "D6D0D4ADD3F1C6F7C0CFB0E5",
+          "ReplacementSourceRow": 128,
+          "NamesChanged": false,
+          "TemplateNameHash": "8c1e21d9",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 17,
+          "RegionX": 96,
+          "RegionY": 91,
+          "SourceRegionSha256": "d1b7114f5959165a6c1ddaee4cd1d074f170f1686886deb5af61c0b5515aa1f9",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C9CCBBE1C0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+          "EffectiveDisplayHex": "C9CCBBE1C0CFB0E5",
+          "EffectiveTemplateHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+          "ReplacementSourceRow": 310,
+          "NamesChanged": false,
+          "TemplateNameHash": "d9399c1b",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 18,
+          "RegionX": 81,
+          "RegionY": 92,
+          "SourceRegionSha256": "067844c4a2b91d29516fcf249a34adadc3035050c8fc6e7cb02baca8c5c3ea96",
+          "FileOffset": 2112,
+          "RawDisplayHex": "D6DCB1F3BED9",
+          "RawTemplateHex": "CAE9C9FA",
+          "EffectiveDisplayHex": "D6DCB1F3BED9",
+          "EffectiveTemplateHex": "CAE9C9FA",
+          "ReplacementSourceRow": 311,
+          "NamesChanged": false,
+          "TemplateNameHash": "ed84fd73",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 19,
+          "RegionX": 83,
+          "RegionY": 92,
+          "SourceRegionSha256": "9940da86433bed97c15262b41b9e3babcd251c580226b6100ef881b28300a3ed",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C0DECCA8C0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADCEE4C6F7B5EAC0CFB0E5",
+          "EffectiveDisplayHex": "C0DECCA8C0CFB0E5",
+          "EffectiveTemplateHex": "D6D0D4ADCEE4C6F7B5EAC0CFB0E5",
+          "ReplacementSourceRow": 301,
+          "NamesChanged": false,
+          "TemplateNameHash": "fceb54ff",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 20,
+          "RegionX": 91,
+          "RegionY": 92,
+          "SourceRegionSha256": "c8fe6748cb8cd7cd9b22257ba75cdf6fc857cb06b8b8d009fe9d91a245028e7e",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C5AED7B0B5EAC0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADB3F1B6D0D7AFC0CFB0E5",
+          "EffectiveDisplayHex": "C5AED7B0B5EAC0CFB0E5",
+          "EffectiveTemplateHex": "D6D0D4ADB3F1B6D0D7AFC0CFB0E5",
+          "ReplacementSourceRow": 225,
+          "NamesChanged": false,
+          "TemplateNameHash": "08467172",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 21,
+          "RegionX": 91,
+          "RegionY": 92,
+          "SourceRegionSha256": "c8fe6748cb8cd7cd9b22257ba75cdf6fc857cb06b8b8d009fe9d91a245028e7e",
+          "FileOffset": 2231,
+          "RawDisplayHex": "C3C5C5C9BDD3D2FDC8CB",
+          "RawTemplateHex": "D6B0C4DCCEE4C1D6C3CBD6F731",
+          "EffectiveDisplayHex": "C3C5C5C9BDD3D2FDC8CB",
+          "EffectiveTemplateHex": "D6B0C4DCCEE4C1D6C3CBD6F731",
+          "ReplacementSourceRow": 117,
+          "NamesChanged": false,
+          "TemplateNameHash": "a3f78889",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 22,
+          "RegionX": 98,
+          "RegionY": 92,
+          "SourceRegionSha256": "a5a0a20a22d8375734f196c068ab5b8ce4a9978418a640465df7a1cd011c9a61",
+          "FileOffset": 2112,
+          "RawDisplayHex": "CDF5D2B5CEB0",
+          "RawTemplateHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+          "EffectiveDisplayHex": "CDF5D2B5CEB0",
+          "EffectiveTemplateHex": "D6D0D4ADB5B1C6CCC0CFB0E5",
+          "ReplacementSourceRow": 312,
+          "NamesChanged": false,
+          "TemplateNameHash": "d9399c1b",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 23,
+          "RegionX": 86,
+          "RegionY": 93,
+          "SourceRegionSha256": "6fa53fb209289889c5ec679faa8bbebc8efa25adcf68a4f7220947c2dfb22630",
+          "FileOffset": 2112,
+          "RawDisplayHex": "CEE4C6F7B5EAC0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADCEE4C6F7B5EAC0CFB0E5",
+          "EffectiveDisplayHex": "CEE4C6F7B5EAC0CFB0E5",
+          "EffectiveTemplateHex": "D6D0D4ADCEE4C6F7B5EAC0CFB0E5",
+          "ReplacementSourceRow": 109,
+          "NamesChanged": false,
+          "TemplateNameHash": "fceb54ff",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 24,
+          "RegionX": 92,
+          "RegionY": 93,
+          "SourceRegionSha256": "1adfa6b0a4155c90987863996cd62f7d037483667b5d394163f885062ccbb5c9",
+          "FileOffset": 2112,
+          "RawDisplayHex": "D4D3BBF5B5EAC0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADD2A9B5EAD5C6B9F1",
+          "EffectiveDisplayHex": "D4D3BBF5B5EAC0CFB0E5",
+          "EffectiveTemplateHex": "D6D0D4ADD2A9B5EAD5C6B9F1",
+          "ReplacementSourceRow": 297,
+          "NamesChanged": false,
+          "TemplateNameHash": "319bb07f",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 25,
+          "RegionX": 95,
+          "RegionY": 93,
+          "SourceRegionSha256": "3ee5d661ee68ee88d06c609677166c63646d3aab47095ac753bcab2cf0980151",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C8AAD6DDCCABCAD8",
+          "RawTemplateHex": "D6D0C4EACADDB9D9C0F431",
+          "EffectiveDisplayHex": "C8AAD6DDCCABCAD8",
+          "EffectiveTemplateHex": "D6D0C4EACADDB9D9C0F431",
+          "ReplacementSourceRow": 313,
+          "NamesChanged": false,
+          "TemplateNameHash": "ea013c31",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 26,
+          "RegionX": 83,
+          "RegionY": 94,
+          "SourceRegionSha256": "02aaafaa60a8b3999553c074fbdb18b3a359169249f61be9e7592055a6716bb2",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C4D0D7B0B5EAC0CFB0E5",
+          "RawTemplateHex": "D6D0D4ADCEE4C6F7B5EAC0CFB0E5",
+          "EffectiveDisplayHex": "C4D0D7B0B5EAC0CFB0E5",
+          "EffectiveTemplateHex": "D6D0D4ADCEE4C6F7B5EAC0CFB0E5",
+          "ReplacementSourceRow": 302,
+          "NamesChanged": false,
+          "TemplateNameHash": "fceb54ff",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 27,
+          "RegionX": 85,
+          "RegionY": 94,
+          "SourceRegionSha256": "0ce66b97edb9a9a97ee00086c67677799be6aba21ac3813918d196140f147bf0",
+          "FileOffset": 2112,
+          "RawDisplayHex": "D6D3B7C5",
+          "RawTemplateHex": "D6D0D4ADCCFABDB3CAA6B8B5",
+          "EffectiveDisplayHex": "D6D3B7C5",
+          "EffectiveTemplateHex": "D6D0D4ADCCFABDB3CAA6B8B5",
+          "ReplacementSourceRow": 314,
+          "NamesChanged": false,
+          "TemplateNameHash": "e2e1ed92",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 28,
+          "RegionX": 93,
+          "RegionY": 94,
+          "SourceRegionSha256": "c0837ddab9f04a30b2924d18d4390aaee78448bf2d57d57548d3159bea659380",
+          "FileOffset": 2112,
+          "RawDisplayHex": "D1C3D2DB",
+          "RawTemplateHex": "B9D9B8AED1C3D2DB",
+          "EffectiveDisplayHex": "D1C3D2DB",
+          "EffectiveTemplateHex": "B9D9B8AED1C3D2DB",
+          "ReplacementSourceRow": 220,
+          "NamesChanged": false,
+          "TemplateNameHash": "3518d018",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 29,
+          "RegionX": 94,
+          "RegionY": 94,
+          "SourceRegionSha256": "ff08dad0ce3b3f40ddb2af9c3981add1b4687dd7507cb88204fd71135cd767ff",
+          "FileOffset": 2112,
+          "RawDisplayHex": "D1C3D2DB",
+          "RawTemplateHex": "B9D9B8AED1C3D2DB",
+          "EffectiveDisplayHex": "D1C3D2DB",
+          "EffectiveTemplateHex": "B9D9B8AED1C3D2DB",
+          "ReplacementSourceRow": 220,
+          "NamesChanged": false,
+          "TemplateNameHash": "3518d018",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 30,
+          "RegionX": 97,
+          "RegionY": 94,
+          "SourceRegionSha256": "62d84f2cd357bd698251e8d73bfea1735c5e9d746ed7c2a3adc9b742362fc998",
+          "FileOffset": 2112,
+          "RawDisplayHex": "EFDACAA6",
+          "RawTemplateHex": "BDADBAFEBFA1BDDC",
+          "EffectiveDisplayHex": "EFDACAA6",
+          "EffectiveTemplateHex": "BDADBAFEBFA1BDDC",
+          "ReplacementSourceRow": 315,
+          "NamesChanged": false,
+          "TemplateNameHash": "69ffe946",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 31,
+          "RegionX": 88,
+          "RegionY": 95,
+          "SourceRegionSha256": "f50c18935e356563f1a0b34a98aba75cad8504231671952acc65bac73d10f62a",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B0D9CFFEC9FA",
+          "RawTemplateHex": "C9DBD3BA",
+          "EffectiveDisplayHex": "B0D9CFFEC9FA",
+          "EffectiveTemplateHex": "C9DBD3BA",
+          "ReplacementSourceRow": 316,
+          "NamesChanged": false,
+          "TemplateNameHash": "ed85e77c",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 32,
+          "RegionX": 90,
+          "RegionY": 95,
+          "SourceRegionSha256": "c1ab01f05b175e27954a941ca170af649ffb6c3a5aebec88f203adb1ee643074",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B0EFC5C9BDE9C9DCC8CB",
+          "RawTemplateHex": "D6D0C4EACADDB9D9C0F431",
+          "EffectiveDisplayHex": "B0EFC5C9BDE9C9DCC8CB",
+          "EffectiveTemplateHex": "D6D0C4EACADDB9D9C0F431",
+          "ReplacementSourceRow": 107,
+          "NamesChanged": false,
+          "TemplateNameHash": "ea013c31",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 33,
+          "RegionX": 96,
+          "RegionY": 95,
+          "SourceRegionSha256": "0003f96593840e6065de1baa32f0d6abcb16fb94c5ba6ee04f6f2a0b7fb21a7f",
+          "FileOffset": 2112,
+          "RawDisplayHex": "C8AAD6DDB3B5B7F2",
+          "RawTemplateHex": "D6D0D4ADC2EDB3B5B4ACB7F2",
+          "EffectiveDisplayHex": "C8AAD6DDB3B5B7F2",
+          "EffectiveTemplateHex": "D6D0D4ADC2EDB3B5B4ACB7F2",
+          "ReplacementSourceRow": 308,
+          "NamesChanged": false,
+          "TemplateNameHash": "5a2ab1fa",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 34,
+          "RegionX": 97,
+          "RegionY": 96,
+          "SourceRegionSha256": "25a82ecb65ce28360bb83698fa61302143d840f9ba271a2554828abc90248263",
+          "FileOffset": 2112,
+          "RawDisplayHex": "CEEFC6B7B1A3B9DCC8CB",
+          "RawTemplateHex": "D6D0D4ADB4A2CEEFB9F1",
+          "EffectiveDisplayHex": "CEEFC6B7B1A3B9DCC8CB",
+          "EffectiveTemplateHex": "D6D0D4ADB4A2CEEFB9F1",
+          "ReplacementSourceRow": 70,
+          "NamesChanged": false,
+          "TemplateNameHash": "61a31989",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 35,
+          "RegionX": 98,
+          "RegionY": 97,
+          "SourceRegionSha256": "5fab10121b4775bec905dd60f1f656ad6b5adee5d870def4bfa88c5574632800",
+          "FileOffset": 2112,
+          "RawDisplayHex": "B3C7C3C5CEC0B1F8",
+          "RawTemplateHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveDisplayHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveTemplateHex": "B3C7C3C5CEC0B1F8",
+          "ReplacementSourceRow": 640,
+          "NamesChanged": false,
+          "TemplateNameHash": "92ba9a24",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 36,
+          "RegionX": 98,
+          "RegionY": 97,
+          "SourceRegionSha256": "5fab10121b4775bec905dd60f1f656ad6b5adee5d870def4bfa88c5574632800",
+          "FileOffset": 2229,
+          "RawDisplayHex": "B3C7C3C5CEC0B1F8",
+          "RawTemplateHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveDisplayHex": "B3C7C3C5CEC0B1F8",
+          "EffectiveTemplateHex": "B3C7C3C5CEC0B1F8",
+          "ReplacementSourceRow": 640,
+          "NamesChanged": false,
+          "TemplateNameHash": "92ba9a24",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        },
+        {
+          "MapRecordIndex": 37,
+          "RegionX": 91,
+          "RegionY": 98,
+          "SourceRegionSha256": "b205742fe4d715b5f4854d3ee3a9b305be77961584e4a33c92852caf044c0a92",
+          "FileOffset": 2112,
+          "RawDisplayHex": "BEC6C2A5C0CFB0E5",
+          "RawTemplateHex": "CDF5B0B2CAAF",
+          "EffectiveDisplayHex": "BEC6C2A5C0CFB0E5",
+          "EffectiveTemplateHex": "CDF5B0B2CAAF",
+          "ReplacementSourceRow": 124,
+          "NamesChanged": false,
+          "TemplateNameHash": "ba5aa5ab",
+          "ResolutionStatus": "unique_template_and_resource_reference"
+        }
+      ],
+      "RuntimeMapRawRecordDigest": "1e284d7c516a527de429cbada69a7003d1fc664af80a023981670d5d10731391",
+      "NpcCreated": false,
+      "ScriptsValidatedOrExecuted": false,
+      "Unsupported": [
+        "runtime_map_raw_records_only; not all dynamic/random NPCs",
+        "no NPC creation, numeric stat synthesis, Lua, model loading or Unity binding",
+        "all four observed plain nonempty tables required for complete inspection; optional original replacement-open failure policy not generalized",
+        "missing selector is Unsupported, never invented KnownOpenFailure/plain fallback",
+        "hash candidates retained; original duplicate winner unresolved",
+        "NEW budgets:2MiB/table,64KiB selector,128 selector paths,10000rows,64candidates/hash,1024 candidates,4096bytes/cell,512KiB output raw bytes",
+        "PAK byte limits are post one bounded FileSource decode (max32MiB/member); row limits are post bounded KTab parse (max1million dense cells); not total heap/work caps"
+      ]
+    }
+  ],
+  "InputSha256": [
+    "7b698beadf13a51bd1e78b2e165e9cc7efb72532a703d974960d74a08ab79b01",
+    "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0",
+    "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+    "a71eee3d221b7213da36b4755352789d3c7f0fe960b0cd790299e64faa8f760d",
+    "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+    "79d0c7dd395821abbc19ff4cc85f947ef3c82cefcf3736d779171fc0e9ea3955",
+    "d4d5cb7fdbcda7288b5fe3a5c1933d9b5207bbd66ac052f16f377f0f002febd7",
+    "d4d5cb7fdbcda7288b5fe3a5c1933d9b5207bbd66ac052f16f377f0f002febd7"
+  ],
+  "OriginalGsExecuted": false,
+  "WorlddbRead": false
+}
