@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "build": {
+    "configuration": "Release",
+    "warnings": 0,
+    "errors": 0
+  },
+  "managedTests": {
+    "status": "PASS",
+    "scenarios": 24,
+    "assertions": 202,
+    "passed": [
+      "owned explicit observations and no implicit startup state",
+      "prefix strips exactly one leading separator",
+      "source parent then dot reduction before slash normalization",
+      "setter preserves case and original high bytes",
+      "prefix warm tail participates in source memmove",
+      "missing NUL-following observation rejects atomic prefix update",
+      "no source truncation replaced by NEW bounded rejection",
+      "max4096 owned observation is supported",
+      "null setter is a NEW refusal and empty CString clears",
+      "embedded NUL ends CString without consuming following path text",
+      "loose raw drive and double-backslash bypass branches",
+      "loose single slash paths use observed game root",
+      "loose relative prefix and only leading dot separator removal",
+      "unproved warm root and prefix formatting is preserved",
+      "loose empty input requires actual byte1 observation",
+      "PAK helper uses prefix not loose root and lowercases ASCII",
+      "PAK helper reduction and final hash input preserve slash order",
+      "PAK outer null empty guard precedes helper and destination",
+      "PAK ASCII lowercase does not transcode high bytes",
+      "resolver destination prior is owned and unmodified on failure",
+      "instance contexts do not share global mutable prefix",
+      "frozen FileSource canonical absolute subset stays consistent",
+      "independent full-buffer vectors including explicit warm tails",
+      "no host I/O native imports or shared static context"
+    ],
+    "originalGsExecuted": false
+  },
+  "independentVerification": {
+    "checks": 326,
+    "originalElfChecks": 78,
+    "unchangedDependencyChecks": 4,
+    "independentFullBufferVectors": 244
+  },
+  "sourceSha256": "95882239cea729a570a41f4a227a15db2b84b0b51cc64234d6adcc8357533852",
+  "originalGsExecuted": false,
+  "hostFileSystemOrCwdChanged": false,
+  "fileOpenOrWorldSetupImplemented": false,
+  "targetModified": false,
+  "generatedOutputs": "runtime/gs-foundation/path-context/acceptance"
+}

@@ -219,6 +219,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The two header constructors](npc-child-ef8/README.md) close eight source functions and ten ordered QWORD writes per 80-byte prefix, preserving distinct embedded records. Post-integration Release validation passes ten scenarios / 517,596 assertions and eighteen static verifier tests. The first logically empty outer temporary still requests a real 64-byte pointer map before node allocation, copy and mandatory temporary destruction; those are not skipped or called complete. This checkpoint establishes only the finite local helper footprints, not whole-child preservation or NPC readiness.
 
+## Stage 41: original byte path context
+
+[The owned path context](path-context/README.md) closes prefix mutation, the parent/dot reduction order and distinct loose/package byte builders. Post-integration Release validation passes 24 scenarios / 202 assertions and 326 independent checks, including 244 complete-buffer vectors that preserve post-NUL bytes. Default-project builds also pass. Required prior storage, null/empty/lookahead differences and NEW bounds remain explicit. Existing FileSource/Pak bytes are unchanged, broader raw outputs are not silently admitted into their canonical subset, and no host CWD change, file opening or world setup occurs.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
