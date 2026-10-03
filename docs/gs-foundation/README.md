@@ -107,6 +107,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [Direct map/region parsing](map-inputs/README.md) now reads original bytes rather than client spawn exports. Post-integration validation passes eighteen categories / 412 assertions, fourteen ELF ranges and sixteen source strings. The pinned Quanzhou map describes 540 inclusive region candidates: 301 present members and 239 absent members, with 38 fixed NPC records across 36 regions. Both C# reports exactly match an independent original-package scan. Absent members are not automatically treated as whole-map failure. ServerCount chooses the worldset filename; ServerIndex is a separate caller-supplied assignment selection. These are input descriptors only: no NPC instantiation, script execution, gameplay grants or Unity resource mapping is implied.
 
+## Stage 14: receive callback contract and decoder blocker
+
+[The static callback audit](transport-callback-contract/README.md) now proves original parameter order, marker state arithmetic, opposite identify/decode success conventions, and failure rollback of state but not the consumed cursor. Twelve independent verifier tests, three full function hashes, twenty-six instruction witnesses, six call targets and two callback relocations pass after integration. The pinned `KSG_DecodeBuf` contains argument preparation followed by five NOPs; a functioning transformation is not established. No substitute decoder, valid-state generator, handshake, authentication or dispatch is implemented. Raw envelopes remain unverified.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

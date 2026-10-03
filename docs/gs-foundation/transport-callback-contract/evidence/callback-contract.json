@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "authority": "PINNED_GS_STATIC_ELF_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "symbol": "_Z13KSG_DecodeBufmPhPj",
+      "address": 4903216,
+      "size": 54,
+      "codeSha256": "1d4d3d0c49f26bd15afc4d11e1b842295e9ab244dcd8d7a59ca33dc114d07373"
+    },
+    {
+      "symbol": "_Z13KSG_EncodeBufmPhPj",
+      "address": 4903270,
+      "size": 54,
+      "codeSha256": "1d4d3d0c49f26bd15afc4d11e1b842295e9ab244dcd8d7a59ca33dc114d07373"
+    },
+    {
+      "symbol": "_Z22KSG_VerifyIdentifyCodePhPj",
+      "address": 4903846,
+      "size": 165,
+      "codeSha256": "64e6a40114b40b842a75f8d001adc02468e49f10b02c4defa95d537d83fe8eaf"
+    }
+  ],
+  "relocationBindings": [
+    {
+      "got": 32039928,
+      "symbol": "_Z13KSG_DecodeBufmPhPj",
+      "address": 4903216
+    },
+    {
+      "got": 32032984,
+      "symbol": "_Z22KSG_VerifyIdentifyCodePhPj",
+      "address": 4903846
+    }
+  ],
+  "instructionChecks": [
+    {
+      "address": 4903224,
+      "bytes": "48897de8488975e0488955d8",
+      "meaning": "decode saves length, payload pointer, uint32-state pointer"
+    },
+    {
+      "address": 4903236,
+      "bytes": "488b45d88b008945fc488d55fc488b4de0",
+      "meaning": "decode reads pointed state into a local and prepares its address"
+    },
+    {
+      "address": 4903253,
+      "bytes": "488b45e84889ce4889c79090909090c9c3",
+      "meaning": "decode loads length, prepares arguments, then five NOPs and returns"
+    },
+    {
+      "address": 4903876,
+      "bytes": "48837de800740748837de0007509c745f401000000eb6b",
+      "meaning": "verify null pointer rejection returns 1"
+    },
+    {
+      "address": 4903914,
+      "bytes": "ba350000000fafc283c0058845fb0fb655fb89d001c001d0f7d883e86389c20fb645fb31d08845fb",
+      "meaning": "derive one-byte expected marker from supplied state; literals are arithmetic coefficients"
+    },
+    {
+      "address": 4903954,
+      "bytes": "488b45e80fb6003a45fb7409c745f402000000eb1f",
+      "meaning": "compare exactly one received byte; mismatch returns 2 before state write"
+    },
+    {
+      "address": 4903981,
+      "bytes": "69c00d9298008d9005840808",
+      "meaning": "32-bit multiply/add recurrence with fixed arithmetic coefficients"
+    },
+    {
+      "address": 4903993,
+      "bytes": "488b45e08910c745f4000000008b45f4c9c3",
+      "meaning": "only match path writes state and returns 0"
+    },
+    {
+      "address": 4893744,
+      "bytes": "8b407c8945c8488b8558ffffff8b401c8945cc",
+      "meaning": "Recv snapshots decode and identify state values; values themselves are not read by this audit"
+    },
+    {
+      "address": 4894811,
+      "bytes": "488d481c",
+      "meaning": "identify second argument is address of stream+0x1c"
+    },
+    {
+      "address": 4894839,
+      "bytes": "4889ce4889c7ffd28945bc837dbc00745c",
+      "meaning": "identify argument registers and zero-is-success check"
+    },
+    {
+      "address": 4894978,
+      "bytes": "be00000000",
+      "meaning": "query receive direction, not outbound"
+    },
+    {
+      "address": 4894991,
+      "bytes": "85c0750c488b8558ffffff8b407ceb038b45cc488b9558ffffff89427c",
+      "meaning": "with identify present, decode state receives pre-call identify snapshot"
+    },
+    {
+      "address": 4895041,
+      "bytes": "4c8d687c",
+      "meaning": "decode third argument points at stream+0x7c"
+    },
+    {
+      "address": 4895118,
+      "bytes": "89c04c89ea4c89e64889c7ffd38945bc837dbc007410",
+      "meaning": "payload size zero-extended to 64 bits; pointer/state argument order; decode zero is failure"
+    },
+    {
+      "address": 4895138,
+      "bytes": "7410c745b801000000",
+      "meaning": "successful generic receive records 1"
+    },
+    {
+      "address": 4895243,
+      "bytes": "8b55cc89501c488b8558ffffff8b55c889507c",
+      "meaning": "restore identify and decode snapshots on generic failure"
+    },
+    {
+      "address": 4898010,
+      "bytes": "488b40104885c00f95c00fb6c0c9c3",
+      "meaning": "receive-identify presence helper tests callback pointer only"
+    },
+    {
+      "address": 4896235,
+      "bytes": "488d4dbc488d55c08b5d808b45d089de89c7e8fcc1ffff",
+      "meaning": "accept helper supplies two output-state addresses to setup boundary"
+    },
+    {
+      "address": 4896413,
+      "bytes": "8b75bc448b4dc0",
+      "meaning": "load two setup-produced states for async initialization"
+    },
+    {
+      "address": 4896464,
+      "bytes": "89342489de4889c7e8edebffff",
+      "meaning": "second state passes in first stack argument to initializer"
+    },
+    {
+      "address": 4891511,
+      "bytes": "8b55cc895078488b45e88b551089507c",
+      "meaning": "initializer writes outgoing/receive transform state from arguments"
+    },
+    {
+      "address": 4891531,
+      "bytes": "8b4dcc8b551089ce4889c7e86f180000",
+      "meaning": "same state pair supplied to identify-state setter"
+    },
+    {
+      "address": 4897820,
+      "bytes": "8b55f4895018488b45f88b55f089501c",
+      "meaning": "setter copies arguments into +0x18/+0x1c"
+    },
+    {
+      "address": 4880490,
+      "bytes": "488d4dd0488b55a8488b5db08b45b84889de89c7e848fdffff",
+      "meaning": "setup forwards two state outputs and an opaque buffer output to unsupported producer"
+    },
+    {
+      "address": 4880586,
+      "bytes": "48836de8028345e402488b45e88b55e4668910",
+      "meaning": "setup buffer is prefixed by a two-byte total; contents omitted"
+    }
+  ],
+  "directCalls": [
+    {
+      "address": 4894986,
+      "target": 4897970
+    },
+    {
+      "address": 4896253,
+      "target": 4880382
+    },
+    {
+      "address": 4896472,
+      "target": 4891338
+    },
+    {
+      "address": 4891542,
+      "target": 4897802
+    },
+    {
+      "address": 4880510,
+      "target": 4879819
+    },
+    {
+      "address": 4880629,
+      "target": 4878916
+    }
+  ],
+  "verifyIdentifyContract": {
+    "parameters": [
+      "unsigned char* one-byte marker",
+      "unsigned int* mutable uint32 state"
+    ],
+    "explicitLengthArgument": false,
+    "payloadInspected": false,
+    "resultCodes": {
+      "nullPointer": 1,
+      "markerMismatch": 2,
+      "markerMatch": 0
+    },
+    "nullOrMismatchWritesState": false,
+    "writesThroughFirstPointer": false,
+    "matchWritesState": true,
+    "arithmeticOnlyConstants": {
+      "byteMultiplier": 53,
+      "byteAddend": 5,
+      "mixMultiplier": -3,
+      "mixAddend": -99,
+      "stateMultiplier": 9998861,
+      "stateAddend": 134775813
+    },
+    "identityAuthenticationEstablished": false,
+    "runtimeStateValuesCollected": false
+  },
+  "decodeBufContract": {
+    "parameters": [
+      "unsigned long byteCount",
+      "unsigned char* payload",
+      "unsigned int* state"
+    ],
+    "readsPointedStateWithoutNullGuard": true,
+    "copiesStateToLocal": true,
+    "payloadReadOrWriteInPinnedBody": false,
+    "pointedStateWriteInPinnedBody": false,
+    "nestedDecodeCallInPinnedBody": false,
+    "nopRange": [
+      4903263,
+      4903268
+    ],
+    "observedReturnRegister": "RAX retains byteCount; caller tests low32 EAX for nonzero",
+    "bodyMatchesEncodeWrapper": true,
+    "intendedTransform": "UNSUPPORTED: no transform is present in this body",
+    "nopOriginOrIntent": "UNKNOWN; do not invent a replacement call or a success stub"
+  },
+  "recvStateContract": {
+    "snapshotIdentifyOffset": 28,
+    "snapshotDecodeOffset": 124,
+    "identifySuccessConvention": "zero",
+    "decodeSuccessConvention": "nonzero low32",
+    "order": [
+      "snapshot both states",
+      "extract/copy payload and consume whole envelope",
+      "identify if installed",
+      "choose decoder state",
+      "decode if installed",
+      "success or release output and restore both state snapshots"
+    ],
+    "decodeStateWhenIdentifyInstalled": "pre-call identify snapshot, not newly advanced identify state",
+    "decodeStateWithoutIdentify": "existing decode state",
+    "failureRewindsReceiveCursor": false,
+    "authenticationOrDispatchAuthorized": false
+  },
+  "setupStateBoundary": {
+    "acceptEntry": 4895974,
+    "setupEntry": 4880382,
+    "unsupportedStateAndBufferProducer": 4879819,
+    "initEntry": 4891338,
+    "outgoingStateOffsets": [
+      120,
+      24
+    ],
+    "receiveStateOffsets": [
+      124,
+      28
+    ],
+    "source": "two uint32 caller locals passed by address to setup, then read as initializer arguments; producer write/generation semantics unaudited",
+    "valuesOrPayloadInspected": false,
+    "peerSynchronizationOrTrustEstablished": false,
+    "handshakeImplementationStatus": "UNSUPPORTED"
+  },
+  "boundaries": {
+    "nativeCodeExecuted": false,
+    "portsOpened": false,
+    "callbacksImplemented": false,
+    "runtimeBindingsAdded": false,
+    "realKeysPasswordsTokensCollected": false,
+    "handshakeProducerBodyDumped": false,
+    "alwaysTrueChecksAdded": false,
+    "allManagedEnvelopeOutputsRemainUnverified": true
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "slice": "gs-transport-callback-contract",
+  "authority": "PINNED_GS_STATIC_ELF_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceReferences": [
+    {
+      "path": "docs/gs-foundation/transport/README.md",
+      "sha256": "2ce28a4aebb90d7162eee330eed49dcc196aac087e213d4a25360060aaef10c2"
+    },
+    {
+      "path": "docs/gs-foundation/transport/evidence/transport-evidence.json",
+      "sha256": "cd750dbf353bbf2f70423fc009ac448f4c4131d82ca9d72b6029ab6419ce9c91"
+    },
+    {
+      "path": "docs/gs-foundation/envelope/evidence/envelope-evidence.json",
+      "sha256": "4ba2bdfda40b7fa696d7ece338dfd0fa3c7d80ed1198b618558728920d339b9b"
+    },
+    {
+      "path": "docs/gs-static-recovery/provenance/static-unpack-original.json",
+      "sha256": "5899c648317ddb0fcdbd9933284c0bf94f98ef7ea4292b89c033067f97f7d69c"
+    },
+    {
+      "path": "docs/gs-static-recovery/tools/static_unpack_sample.py",
+      "sha256": "bb0ffaba1733a5453ae1c543497a185efe177a478d1e7018632ffef6fd61e066"
+    },
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    }
+  ],
+  "verifiedLocalImageFingerprints": {
+    "SO2GameSvrD.static-derived.elf": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "SO2GameSvrD.decoder-verified.elf": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "nativeExecution": false,
+  "unpackerRerunThisTask": false,
+  "callbackCodeImplemented": false,
+  "originalInputsModified": false,
+  "runtimeBinding": "none",
+  "mergeRoots": [
+    "docs/gs-foundation/transport-callback-contract",
+    "tools/gs_transport_callbacks",
+    "tests/GsFoundation.TransportCallbackEvidence"
+  ],
+  "privateStateValuesExported": false,
+  "producerBodyOrNearbyDataExported": false,
+  "constantClassification": "Only recurrence/mixing arithmetic operands are recorded; they are not runtime/initial session values",
+  "limitation": "NOP wrapper origin and intended transform are unknown; setup/handshake and all security/application readiness remain Unsupported"
+}

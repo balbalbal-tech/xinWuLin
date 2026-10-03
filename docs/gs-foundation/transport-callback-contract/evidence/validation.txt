@@ -1,0 +1,27 @@
+GS transport callback contract static verification
+Date: 2026-10-03 UTC
+Scope: pinned code/symbol/control-flow evidence only; no callback implementation or execution
+
+$ python tools/gs_transport_callbacks/verify_elf.py
+PASS pinned ELF: 3 original symbols/code hashes, 26 instruction witnesses, 6 call targets, 2 callback relocations; no callback execution or secret-state reads
+
+$ python tests/GsFoundation.TransportCallbackEvidence/test_elf_verifier.py
+test_arithmetic_coefficient_bytes (__main__.CallbackEvidenceTests.test_arithmetic_coefficient_bytes) ... ok
+test_decoder_missing_call_is_not_replaced (__main__.CallbackEvidenceTests.test_decoder_missing_call_is_not_replaced) ... ok
+test_deterministic_report (__main__.CallbackEvidenceTests.test_deterministic_report) ... ok
+test_failure_restores_both_states (__main__.CallbackEvidenceTests.test_failure_restores_both_states) ... ok
+test_identify_mismatch_before_state_write (__main__.CallbackEvidenceTests.test_identify_mismatch_before_state_write) ... ok
+test_identify_null_guard (__main__.CallbackEvidenceTests.test_identify_null_guard) ... ok
+test_original_symbol_extent_and_hash (__main__.CallbackEvidenceTests.test_original_symbol_extent_and_hash) ... ok
+test_precall_identify_snapshot_selection (__main__.CallbackEvidenceTests.test_precall_identify_snapshot_selection) ... ok
+test_relocation_rejects_invented_decoder (__main__.CallbackEvidenceTests.test_relocation_rejects_invented_decoder) ... ok
+test_setup_state_copy (__main__.CallbackEvidenceTests.test_setup_state_copy) ... ok
+test_unimplemented_security_boundary_preserved (__main__.CallbackEvidenceTests.test_unimplemented_security_boundary_preserved) ... ok
+test_wrong_input_hash (__main__.CallbackEvidenceTests.test_wrong_input_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.322s
+
+OK
+
+No .NET/runtime test is claimed: this slice has no C# or callback integration. Existing raw outputs remain unverified.
