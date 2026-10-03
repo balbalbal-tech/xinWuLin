@@ -435,6 +435,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The complete f8eacf hash](lua-string-hash/README.md) now operates directly on actual supplied bytes, preserving the64-bit step/arithmetic and the source's unusual one-byte pointer increment. Independent validation passes eleven scenarios / 1,319 assertions and2,372 source/model checks, including201 input vectors and512 actual byte perturbations. Length boundaries, high-bit bytes, overflow and a distinguishable incorrect-stride implementation are covered. Both evidence files regenerate identically and the clean full server builds without warnings/errors. [Integration evidence](lua-string-hash-integration.json) records this finite function; string ownership/insertion/growth follow separately.
 
+## Stage 95: complete loose-template capacity with preserved old entry points
+
+[The explicit NEW8192 profile](template-query-capacity/README.md) now holds and queries all4672 original loose-template keys using the same actual single-tree algorithms. Independent Debug/Release each pass eleven scenarios / 4,063,518 assertions, all four unchanged old C# suites,102 historical static tests and ten exact-delta checks; the clean full server passes. The prior4096 APIs remain unchanged in behavior, and8193-key refusal releases actual state without publishing a partial owner. Parent full-loose held increment is4,883,840 managed bytes in this isolated sample. [Integration evidence](template-query-capacity-integration.json) records exact three-file changes and memory scope; numeric template fields and complete loading remain later work.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

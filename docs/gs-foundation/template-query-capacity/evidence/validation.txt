@@ -1,0 +1,21 @@
+2026-10-03 UTC. Published baseline 8e61e740bf0b4e922a93d07c01757de9257d13b4.
+NEW capacity: Debug and Release each 11 scenarios / 4063518 assertions.
+All builds: 0 warnings / 0 errors. No full-server claim from isolated worker.
+All 104 baseline files matched published Git blobs. Exact 3-file overlay and 10 delta checks passed.
+old-IdentityRegistry-Debug.log: PASS 18 scenarios / 2036600 assertions
+old-IdentityRegistry-Release.log: PASS 18 scenarios / 2036487 assertions
+old-IdentityRegistryNodes-Debug.log: PASS 17 scenarios / 100884 assertions
+old-IdentityRegistryNodes-Release.log: PASS 17 scenarios / 100877 assertions
+old-NpcCreationPrefix-Debug.log: PASS 18 scenarios / 14929 assertions
+old-NpcCreationPrefix-Release.log: PASS 18 scenarios / 14929 assertions
+old-NpcTemplateQuery-Debug.log: PASS 18 scenarios / 26141 assertions; partial owned template queries; full loader remains pending
+old-NpcTemplateQuery-Release.log: PASS 18 scenarios / 26141 assertions; partial owned template queries; full loader remains pending
+static-IdentityRegistry.log: Ran 26 tests in 0.910s; OK
+static-IdentityRegistryNodes.log: Ran 20 tests in 0.384s; OK
+static-NpcCreationPrefix.log: Ran 27 tests in 0.688s; OK
+static-NpcTemplateQuery.log: Ran 29 tests in 1.199s; OK
+Historical and current source trees are distinct; no old manifest or original test assertion changed.
+Actual original loose input SHA 914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47; all 4672 keys validated.
+No target writes, Git writes, original GS/native/Lua execution, worlddb input, socket or readiness grants.
+Final packaged run_checks.py was executed end-to-end at 23:04-23:06 UTC: all 10 builds and test runs, 4 historical static suites and delta suite passed again.
+Frozen memory JSON records the earlier isolated successful measurement; rerun observations varied in timing/RSS, with the same allocation count and held increment.

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "82c75a960a871548c9ee30386c1db2a1dbe8269e",
+  "payloadManifestSha256": "16fcfb263998bd52e6044a5c892710779f45263cddc4539670cf3ecf6f9ce06f",
+  "payloadFilesIncludingManifest": 31,
+  "sharedSourcesChanged": 3,
+  "baselineFiles": 104,
+  "validation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "scenariosEach": 11,
+    "assertionsEach": 4063518,
+    "completeLooseKeys": 4672,
+    "capacitySuccessBoundary": 8192,
+    "capacityRefusalBoundary": 8193,
+    "unchangedOldSuites": [
+      "IdentityRegistryNodes",
+      "IdentityRegistry",
+      "NpcTemplateQuery",
+      "NpcCreationPrefix"
+    ],
+    "historicalStaticTests": 102,
+    "exactDeltaTests": 10,
+    "cleanFullServer": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "parentReleaseMemorySample": {
+    "runtime": "8.0.31",
+    "inputSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+    "keys": 4672,
+    "profile": "NEW single-tree8192",
+    "newMaximumUniqueValues": 8192,
+    "liveValueLogicalBytes": 1700972,
+    "privateIndexLogicalBytes": 186880,
+    "elapsedMilliseconds": 25.987106,
+    "threadAllocatedBytesDuringFactory": 30079832,
+    "managedBytesBefore": 2339344,
+    "managedBytesWithOwnerHeld": 7223184,
+    "managedHeldDelta": 4883840,
+    "managedBytesAfterDisposeWithOwnerStillHeld": 3223200,
+    "processPeakWorkingSetBytes": 69959680,
+    "note": "Actual CLR observations for this run, not native allocation budgets or leak-free/OOM guarantees. Input bytes preexist baseline; disposed owner metadata remains held."
+  },
+  "logSha256": {
+    "old-IdentityRegistryNodes-Release.log": "8297113d36ec247812f816edf329b34114a21c440ca6453d9f155053378d6513",
+    "static-NpcCreationPrefix.log": "0020e472eb03fc4ebedcda83be6ec579d89961071258a4e79e5394007af4f63f",
+    "delta.log": "1463b6c3be71354223af286d735f741e808f32e9fc488e4f917d7d7ef137f8d6",
+    "build-old-NpcCreationPrefix-Debug.log": "6ee5fad56424b54b768d10f5ec10da909d6f69a6d18f01cb9da02e664624f72d",
+    "static-IdentityRegistry.log": "0b00c349427d0ec67a68ab6e8926449fe0cf8dd29cdd2de7aa4899cc433b6a7a",
+    "build-old-NpcCreationPrefix-Release.log": "155ee9ecceb097d684b0fe2b40f1a7cab76d524f29bbe480841ed1b38effa564",
+    "old-IdentityRegistry-Debug.log": "912773ee43cc46f9699c228e6269653ea6b5e57865c41732ed10b278291421c8",
+    "build-new-Debug.log": "4514f3c7577433631027c4650342c557872e832be428f451f4b1ac39acc430e0",
+    "build-old-IdentityRegistryNodes-Debug.log": "a0299422c9cb753833eea6e8eb17e249d6b01e3d7c263787ecd64d4bfacaf58a",
+    "old-NpcCreationPrefix-Debug.log": "bff0057f80c6336c569c768459699fba8dd295f36d9131453e2652f00a1d0c71",
+    "old-NpcCreationPrefix-Release.log": "bff0057f80c6336c569c768459699fba8dd295f36d9131453e2652f00a1d0c71",
+    "old-NpcTemplateQuery-Debug.log": "6c9f002a284789221833874a738f8a283115fb1cc4da986e2dde082bb318afe4",
+    "build-old-IdentityRegistry-Debug.log": "059698e4b33f5fc9043cff67b0a30ce6e2773e7b4ad49ad28cdc51b1222affd0",
+    "prepare.log": "456449df32c17cd647cbd569984407261ef04e8be83db0b79e70457a3d2403f6",
+    "old-NpcTemplateQuery-Release.log": "6c9f002a284789221833874a738f8a283115fb1cc4da986e2dde082bb318afe4",
+    "old-IdentityRegistryNodes-Debug.log": "a0c70418c4dc7d6a9582479db754126a637cc513b3eeb1b6f154ad5e8d4e5ff2",
+    "build-old-NpcTemplateQuery-Release.log": "4771410e32b0a2c2681dc53d6b28223ff59572cab2373e7637a5738d45ac2909",
+    "new-Debug.log": "4108e4d38d5032bad8530cd70c2c021c6e3697beae05ea2ea96d50252f148e92",
+    "static-NpcTemplateQuery.log": "40db293a32e86406b155ddc5d8f92d8f63192abc92d37873ec63e87e2e8ae420",
+    "new-Release.log": "5271ef1720903a44349144801247351507df66604af434356545c866b88b8b3c",
+    "static-IdentityRegistryNodes.log": "ed4c3a0c73d9ec01c8e9f98d0fa754d5c5f8b36e4f78a2d5cb2267e198dd2dba",
+    "build-old-IdentityRegistry-Release.log": "102389a4a920e8cf57dddaa9f8ab3e22bdcee0dcf2e9d97fa836e208beecce90",
+    "prepare-input.log": "06f688a5ef2507ec42d98f74be4385e9d407400ecda3402fa1a73bf4ef1d5f1c",
+    "build-old-NpcTemplateQuery-Debug.log": "06eba6dcdc690a40672768dacd3f8f4b90873e817ac007e392794e17f948e2f3",
+    "old-IdentityRegistry-Release.log": "881c3eb9a1ab135f30c8bf3c418ede7e1b8f10f284b2fe6bc378982ba36411e3",
+    "build-new-Release.log": "c9b19355b65987d262e98f721e4ed7859d1770d0c35474d2c33f5a3bae428fab",
+    "build-old-IdentityRegistryNodes-Release.log": "09c3180fe648ec3a479881a2cba1f1d68e02f614ac29f5149341a1555f1d1b51"
+  },
+  "serverLogSha256": "63acde85dc8082f04b6799e621d223527abffd0a844ed6d667c14de41953aa9e",
+  "boundaries": [
+    "Explicit NEW8192 profile with one actual tree; all original4096 public entry points preserve their prior behavior.",
+    "Complete4672-key original loose table now succeeds; unchanged partial field knownness/fallback/first-value semantics.",
+    "Original template numeric loader and NPC activation remain incomplete; new managed capacity is not a GS setting or native allocator equivalence.",
+    "Exact historical proof and current unchanged C# behavior are separate; old manifests are not rewritten.",
+    "Memory/timing is one isolated managed test sample, not a production benchmark, native budget or real-OOM guarantee."
+  ]
+}

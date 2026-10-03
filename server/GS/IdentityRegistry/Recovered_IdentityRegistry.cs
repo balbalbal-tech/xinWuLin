@@ -30,13 +30,18 @@ public sealed class Recovered_IdentityRegistry : IDisposable
     private bool disposed;
     private int releasedCount;
     private Recovered_RegistryOperation lastOperation;
-    private Recovered_IdentityRegistry(Recovered_IdentityNodeLimits limits)
+    private Recovered_IdentityRegistry(Recovered_IdentityNodeLimits limits) : this(limits, false) { }
+    private Recovered_IdentityRegistry(Recovered_IdentityNodeLimits limits, bool newTemplate8192Profile)
     {
         // All NEW owner metadata is allocated before returning a usable registry.
-        arena=new(limits);releaseOrder=new uint[limits.MaxLiveLogicalBytes/40];
+        arena=newTemplate8192Profile ? Recovered_IdentityNodeArena.New_ForTemplateQuery8192(limits) : new(limits);releaseOrder=new uint[limits.MaxLiveLogicalBytes/40];
         leftmost=rightmost=sentinel;
     }
     public static Recovered_IdentityRegistry Recovered_ConstructAt4d4e8a(Recovered_IdentityNodeLimits limits)=>new(limits);
+    /// <summary>NEW explicitly opted-in 8192-key template index. Same actual managed
+    /// tree algorithms; no source limit or native template-node equivalence claim.</summary>
+    public static Recovered_IdentityRegistry New_ForTemplateQuery8192(Recovered_IdentityNodeLimits limits)
+        => new(limits, true);
     private void RequireLive(){if(disposed)throw new ObjectDisposedException(nameof(Recovered_IdentityRegistry));}
     private void RequireEntry(Entry entry)
     {

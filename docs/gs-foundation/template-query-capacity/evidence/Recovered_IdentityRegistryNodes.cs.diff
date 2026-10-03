@@ -1,0 +1,20 @@
+--- before/server/GS/IdentityRegistryNodes/Recovered_IdentityRegistryNodes.cs
++++ after/server/GS/IdentityRegistryNodes/Recovered_IdentityRegistryNodes.cs
+@@ -19,10 +19,15 @@
+     private readonly LinkedList<Recovered_IdentityRegistryNode> live=[];
+     private Recovered_IdentityNodeAccounting accounting;
+     private bool disposed;
+-    public Recovered_IdentityNodeArena(Recovered_IdentityNodeLimits limits)
++    public Recovered_IdentityNodeArena(Recovered_IdentityNodeLimits limits) : this(limits, 163840) { }
++    /// <summary>NEW opt-in template-query allocation profile, at most 8192 managed
++    /// index nodes. This is not an original GS allocator limit; default remains 4096.</summary>
++    public static Recovered_IdentityNodeArena New_ForTemplateQuery8192(Recovered_IdentityNodeLimits limits)
++        => new(limits, 327680);
++    private Recovered_IdentityNodeArena(Recovered_IdentityNodeLimits limits, int newMaximumLiveBytes)
+     {
+         ArgumentNullException.ThrowIfNull(limits);
+-        if(limits.MaxLiveLogicalBytes is <0 or >163840||limits.MaxCumulativeLogicalBytes is <0 or >40000000
++        if((limits.MaxLiveLogicalBytes < 0 || limits.MaxLiveLogicalBytes > newMaximumLiveBytes)||limits.MaxCumulativeLogicalBytes is <0 or >40000000
+             ||limits.MaxRequests is <0 or >1000000||limits.FailBeforeRequest<0||limits.FailBeforeRequest>limits.MaxRequests)
+             throw new ArgumentOutOfRangeException(nameof(limits));
+         this.limits=limits;

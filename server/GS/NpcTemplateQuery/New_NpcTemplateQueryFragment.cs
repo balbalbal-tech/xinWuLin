@@ -65,12 +65,15 @@ public sealed class New_NpcTemplateQueryFragment : IDisposable
     private int count, attempted, successful, cumulative, peak, live;
     private bool disposed;
     private New_TemplateFragmentImportHistory history;
-    private New_NpcTemplateQueryFragment(New_TemplateQueryLimits limits, string sha256)
+    private New_NpcTemplateQueryFragment(New_TemplateQueryLimits limits, string sha256, int newMaximumUniqueValues)
     {
         this.limits = limits; SourcePlainBytesSha256 = sha256;
         values = new Value?[limits.MaximumUniqueValues];
-        index = Recovered_IdentityRegistry.Recovered_ConstructAt4d4e8a(new(limits.MaximumUniqueValues * 40,
-            limits.MaximumUniqueValues * 40, limits.MaximumUniqueValues, limits.FailBeforeIndexRequest));
+        var indexLimits = new Recovered_IdentityNodeLimits(limits.MaximumUniqueValues * 40,
+            limits.MaximumUniqueValues * 40, limits.MaximumUniqueValues, limits.FailBeforeIndexRequest);
+        index = newMaximumUniqueValues == 8192
+            ? Recovered_IdentityRegistry.New_ForTemplateQuery8192(indexLimits)
+            : Recovered_IdentityRegistry.Recovered_ConstructAt4d4e8a(indexLimits);
     }
     private void RequireLive() { if (disposed) throw new ObjectDisposedException(nameof(New_NpcTemplateQueryFragment)); }
     public string SourcePlainBytesSha256 { get; }
@@ -88,9 +91,18 @@ public sealed class New_NpcTemplateQueryFragment : IDisposable
     /// provenance is retained as exact raw bytes SHA-256, without code-page conversion.</summary>
     public static New_TemplateQueryBuildResult New_ImportNameRowFragment(byte[] confirmedPlainTable,
         Recovered_TableInputForm inputForm, New_TemplateQueryLimits limits)
+        => ImportNameRowFragment(confirmedPlainTable, inputForm, limits, 4096);
+    /// <summary>NEW explicit capacity-only adaptation for complete GS loose-table
+    /// queries. All field knowledge, import/source boundaries and default API remain unchanged.</summary>
+    public static New_TemplateQueryBuildResult New_ImportNameRowFragment8192(byte[] confirmedPlainTable,
+        Recovered_TableInputForm inputForm, New_TemplateQueryLimits limits)
+        => ImportNameRowFragment(confirmedPlainTable, inputForm, limits, 8192);
+    private static New_TemplateQueryBuildResult ImportNameRowFragment(byte[] confirmedPlainTable,
+        Recovered_TableInputForm inputForm, New_TemplateQueryLimits limits, int newMaximumUniqueValues)
     {
         ArgumentNullException.ThrowIfNull(confirmedPlainTable); ArgumentNullException.ThrowIfNull(limits);
-        if (limits.MaximumUniqueValues is < 0 or > 4096 || limits.MaximumValueLogicalBytes is < 0 or > 1491308
+        if (limits.MaximumUniqueValues < 0 || limits.MaximumUniqueValues > newMaximumUniqueValues
+            || limits.MaximumValueLogicalBytes < 0 || limits.MaximumValueLogicalBytes > (newMaximumUniqueValues + 1) * Recovered_TemplatePairCopy.ValueLength
             || limits.FailBeforeValueRequest < 0 || limits.FailBeforeValueRequest > limits.MaximumUniqueValues + 1
             || limits.FailBeforeIndexRequest < 0 || limits.FailBeforeIndexRequest > limits.MaximumUniqueValues)
             throw new ArgumentOutOfRangeException(nameof(limits));
@@ -100,7 +112,7 @@ public sealed class New_NpcTemplateQueryFragment : IDisposable
         var table = new KTabFile(ownedInput, inputForm);
         if (table.Recovered_RowCount > 100000) throw new ArgumentException("NEW row bound");
         string sha = Convert.ToHexString(SHA256.HashData(ownedInput)).ToLowerInvariant();
-        var owner = new New_NpcTemplateQueryFragment(limits, sha);
+        var owner = new New_NpcTemplateQueryFragment(limits, sha, newMaximumUniqueValues);
         bool published = false;
         try
         {
