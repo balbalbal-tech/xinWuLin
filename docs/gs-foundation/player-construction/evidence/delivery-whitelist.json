@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slice": "gs-player-construction",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "changedExistingPaths": [],
+  "newFiles": [
+    {
+      "path": "docs/gs-foundation/player-construction/DIRECT_INVENTORY.md",
+      "sha256": "ac3f3e5930dbc2496405bd7588b7b25dc43a603cf3bb2ad49746cf1cae983e3a"
+    },
+    {
+      "path": "docs/gs-foundation/player-construction/README.md",
+      "sha256": "940ec782273046e6742b7dec7641bf3e546c3b2142fffa988718b556d37ea017"
+    },
+    {
+      "path": "docs/gs-foundation/player-construction/evidence/player-construction-contract.json",
+      "sha256": "1f74e24314a3a6214fa9979bd5d691c63d09d960f6a03262348ac9b6dfe5314c"
+    },
+    {
+      "path": "docs/gs-foundation/player-construction/evidence/source-manifest.json",
+      "sha256": "a38e295020c8372e0dbb649ff788b5f94bc447ef6456c7e5e2bfba5e6740c5a5"
+    },
+    {
+      "path": "docs/gs-foundation/player-construction/evidence/validation.txt",
+      "sha256": "bc0871c71a3065db7cdbdbb5b9d886e64069bb24e1b86a33f660e9bf4737ad62"
+    },
+    {
+      "path": "server/GS/PlayerConstructionPrerequisites/GsFoundation.PlayerConstructionPrerequisites.csproj",
+      "sha256": "27a2258bb67d3de2e0e54625f0adff69388949b48ff0d720dad26f6cfe686842"
+    },
+    {
+      "path": "server/GS/PlayerConstructionPrerequisites/Recovered_PlayerChild35c.cs",
+      "sha256": "65fc8725232a7659c927e0e89e3e7d1876428e86b950f991ee99aa1d321f8a1e"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrerequisites/GsFoundation.PlayerConstructionPrerequisites.Tests.csproj",
+      "sha256": "8891e9588036dd7cffb72a9b908790d5b6bb953eeae67a6b41f6b620fbaf2750"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrerequisites/Program.cs",
+      "sha256": "0cf34bffae902021ce7aea9d7882770bbb111aa05e20f7d2bff3cc3e335d8bfd"
+    },
+    {
+      "path": "tools/gs_player_construction/check_whitelist.py",
+      "sha256": "6583db4a56cedd81a14d3241048cbee853fb50167d474dde239c696e0da5a3ec"
+    },
+    {
+      "path": "tools/gs_player_construction/test_static_contract.py",
+      "sha256": "2765c8f64aef71a6f51412a575b8c8f8bc2767dcc58e94c0c11c5c79de73f2a1"
+    },
+    {
+      "path": "tools/gs_player_construction/verify_elf.py",
+      "sha256": "645b3ef4dd2e00be13ec7a4813dba6b37b8b7e40e720bcb3de21b609c0100083"
+    }
+  ],
+  "selfPath": "docs/gs-foundation/player-construction/evidence/delivery-whitelist.json",
+  "scratchAndRuntimeExcluded": true
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "authority": "GS_STATIC_ELF_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "readOnlySourceDependencies": [
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    },
+    {
+      "path": "server/GS/CharacterConstruction/Recovered_CoreCharacterConstruction.cs",
+      "sha256": "a9149ead6755c62057e2c63a5028a71cd0b8da43cc2ba91fbda1659466f43bbf"
+    },
+    {
+      "path": "server/GS/CharacterConstruction/Recovered_FreshConstructionParts.cs",
+      "sha256": "24269f9fe7f708308547f7a2cb1f9443e27701400badcf7349aa6eb07e5916bb"
+    },
+    {
+      "path": "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs",
+      "sha256": "6c0aaf0813bbb61c9401fbfed29acfd0945882332450125809b9560d80278aa0"
+    },
+    {
+      "path": "server/GS/ActorPool/Recovered_SegmentedActorIndexPool.cs",
+      "sha256": "af3752a773d5b0cc99567f41fc9e326519ba6d1d6374b3d3c0d1838a2b761d5d"
+    },
+    {
+      "path": "docs/gs-foundation/actor-pool/evidence/actor-pool-contract.json",
+      "sha256": "9199db8a656d1fadbda129e8d7f1b7072a999dbaf377e4fba1c9d3e3df800e5b"
+    },
+    {
+      "path": "docs/gs-foundation/actor-heartbeat/evidence/elf-witness.json",
+      "sha256": "c759209f9eb2fbdee96593a88c9f8b25dbc272ab5b7f785e8215f52c3ce4ab12"
+    }
+  ],
+  "changedSharedFiles": [],
+  "sharedFileHashes": [
+    {
+      "path": "server/GS/CharacterConstruction/Recovered_CoreCharacterConstruction.cs",
+      "oldSha256": "a9149ead6755c62057e2c63a5028a71cd0b8da43cc2ba91fbda1659466f43bbf",
+      "newSha256": "a9149ead6755c62057e2c63a5028a71cd0b8da43cc2ba91fbda1659466f43bbf",
+      "status": "not modified"
+    },
+    {
+      "path": "server/GS/CharacterConstruction/Recovered_FreshConstructionParts.cs",
+      "oldSha256": "24269f9fe7f708308547f7a2cb1f9443e27701400badcf7349aa6eb07e5916bb",
+      "newSha256": "24269f9fe7f708308547f7a2cb1f9443e27701400badcf7349aa6eb07e5916bb",
+      "status": "not modified"
+    },
+    {
+      "path": "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs",
+      "oldSha256": "6c0aaf0813bbb61c9401fbfed29acfd0945882332450125809b9560d80278aa0",
+      "newSha256": "6c0aaf0813bbb61c9401fbfed29acfd0945882332450125809b9560d80278aa0",
+      "status": "not modified"
+    },
+    {
+      "path": "server/GS/ActorPool/Recovered_SegmentedActorIndexPool.cs",
+      "oldSha256": "af3752a773d5b0cc99567f41fc9e326519ba6d1d6374b3d3c0d1838a2b761d5d",
+      "newSha256": "af3752a773d5b0cc99567f41fc9e326519ba6d1d6374b3d3c0d1838a2b761d5d",
+      "status": "not modified"
+    }
+  ],
+  "noTargetEdits": true
+}

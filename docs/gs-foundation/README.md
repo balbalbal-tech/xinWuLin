@@ -255,6 +255,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The next source-order pair](npc-child-1388/README.md) preserves the two-byte child constructor and owns the existing concrete five-slot FIFO with its exact cursor initialization. Independent Release validation passes eleven scenarios / 565,846 assertions, fifteen static tests and the unchanged FIFO suite of eleven scenarios / 464,067 assertions. Historical constructor observations retain 187 / 120 unknown bytes despite later real queue mutations; NEW backing values do not rewrite source knowledge. No earlier source/test file changed. Admission, execution and complete NPC construction remain separate.
 
+## Stage 50: real KPlayer construction inventory and closed leaf
+
+[The player construction audit](player-construction/README.md) proves the real pool call, KPlayer vtable/RTTI and native array stride, inventories 90 normal direct calls / 100 stores, and separates 53 unwind calls. The independently implemented +35c leaf owns exactly 32 source-established bytes. Post-integration Release validation passes 601,896 assertions, the exact ELF verifier and eight mutation-rejection checks; seven dependencies and four shared files remain unchanged. This is a direct dependency inventory with one finite prerequisite, not a complete transitive Player footprint or constructed player. [Integration verification](player-construction-integration.json) is outside the strict frozen artifact directory.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

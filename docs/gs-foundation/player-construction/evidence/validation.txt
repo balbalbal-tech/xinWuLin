@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.PlayerConstructionPrerequisites -> <staging>/runtime/gs-foundation/player-construction/bin/module/Release/net8.0/GsFoundation.PlayerConstructionPrerequisites.dll
+  GsFoundation.PlayerConstructionPrerequisites.Tests -> <staging>/runtime/gs-foundation/player-construction/bin/tests/Release/net8.0/GsFoundation.PlayerConstructionPrerequisites.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.06
+PASS: 601896 assertions; exact 8 stores/32 owned bytes, independent sentinels, copy mutation isolation, bounds/alignment, exhaustive placement knownness, no Player materialization
+PASS: 90 normal direct calls, 100 direct stores, 53 separated unwind calls; exact pool/vtable/RTTI; 8-store +35c leaf; no original GS execution
+PASS: 8 static rejection cases: modified leaf constants, stride, real call, RTTI/base/name, wrong vtable symbol, unclosed call
