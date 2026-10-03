@@ -311,6 +311,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The NEW bounded byte-string adapter](owned-byte-string/README.md) implements actual owned default storage and a separate same-object empty assignment, with preparation-before-commit failure policy and checked managed disposal. Independent serial Release validation passes 4,324 assertions, seventeen unchanged static rejection cases and seven separately compiled behavioral mutants; a fresh nineteen-file snapshot repeats the build, assertions and contract checks. All five prior dependencies remain unchanged. The old imported function bodies, native layout/capacity, allocation and exception equivalence remain unknown; this profile only supplies explicit managed value semantics for later composition. [Integration evidence](owned-byte-string-integration.json) records those limits.
 
+## Stage 64: source-ordered Lua context-selection leaf
+
+[The complete f86ce1 leaf](lua-context-selection/README.md) mutates two actually held observed DWORDs, preserving negative-first return, signed bounds, optional reads and both output-alias write orders. Independent serial Release validation passes fourteen scenarios / 417,538 checks plus 3,830 exact-byte/model checks over 1,870 vectors. Three deterministic outputs match, two evidence files regenerate and the prior 223 registry checks still pass. Missing observations remain unavailable at their exact read points; this component creates no VM, registry value or runtime-ready token.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

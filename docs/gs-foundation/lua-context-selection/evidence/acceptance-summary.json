@@ -1,0 +1,94 @@
+{
+  "status": "FROZEN_FINITE_LEAF_PASS",
+  "csharp": {
+    "scenarios": 14,
+    "checks": 417538,
+    "originalVmExecuted": false,
+    "registryCreated": false,
+    "vectorCount": 1870
+  },
+  "original": {
+    "status": "ORIGINAL_AND_DIFFERENTIAL_PASS",
+    "checks": 3830,
+    "originalRanges": 9,
+    "originalBytes": 1732,
+    "directCallTargets": 16,
+    "exactLeafInstructions": 25,
+    "instructionModelVectors": 1870,
+    "dependencyHashes": 8,
+    "nativeOrLuaExecuted": false,
+    "runtimeVmOrRegistryCreated": false
+  },
+  "releaseBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "integratedLikeDefaultProjectReference": {
+    "warnings": 0,
+    "errors": 0,
+    "sameResults": true,
+    "identicalDeterministicOutputs": [
+      {
+        "runtimeRelativePath": "results.json",
+        "size": 124,
+        "sha256": "1e94cac0bd98ef111792f118cc913e83c37f20a070a3b905647d056e5f2ee5c2"
+      },
+      {
+        "runtimeRelativePath": "selection-vectors.json",
+        "size": 943021,
+        "sha256": "58efeacaef134c5f311f386a44d5f4efce43a6c242363beed605576491040e16"
+      },
+      {
+        "runtimeRelativePath": "original-evidence.json",
+        "size": 304,
+        "sha256": "d4558ab8f7bddbe7f5cfecb30a6d71cfb04d3af55ed196a41e8c38a82f66a1a9"
+      }
+    ]
+  },
+  "originalEvidenceRegeneration": {
+    "identicalFiles": [
+      "elf-witness.json",
+      "selected-instructions.asm"
+    ]
+  },
+  "priorRegistryStaticRegression": {
+    "checks": 223,
+    "regeneratedFiles": 2,
+    "productionRuntimeCreated": false
+  },
+  "newFilesOnly": true,
+  "sharedProductionFilesModified": false,
+  "logicalHeldPayloadBytes": 8,
+  "managedHeapBytesClaimed": false,
+  "normalOperationAllocatedBytesAfterWarmup": 0,
+  "nativeOrLuaExecuted": false,
+  "notImplemented": [
+    "original runtime initialization/allocation",
+    "context array creation or growth",
+    "tag table creation",
+    "KLua construction/reset/destruction",
+    "runtime registry creation or membership integration",
+    "script or NPC execution",
+    "world scheduling"
+  ],
+  "source": {
+    "entry": "0xf86ce1",
+    "endExclusive": "0xf86d37",
+    "sourceInputs": [
+      "RDI receiver",
+      "ESI signed32 requested index",
+      "RDX optional DWORD old-selection output"
+    ],
+    "sourceWordOffsets": [
+      "0xd4",
+      "0xd8"
+    ],
+    "originalSymbolRecovered": false
+  },
+  "newAdmission": [
+    "missing receiver before f86cfa",
+    "unobserved count before f86cfa",
+    "required unobserved old selection before f86d17"
+  ],
+  "nativeFaultConvertedToSuccessfulReturn": false
+}
