@@ -331,6 +331,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The complete 5ae3ee operation](npc-index-setup/README.md) now writes the three index locations and six reset DWORDs on the same held root, binding +118 to that actual root in source order. Independent Release/Debug each pass fourteen scenarios / 898,677 assertions; sixteen new static tests, thirty unchanged root static tests and six unchanged C# suites also pass. The clean full-server candidate builds without warnings/errors. Constructor history and every held resource remain intact, and the NEW trace retains only the latest ten writes. All int32 bit patterns follow the raw helper; membership, identity, template and world admission remain separate.
 
+## Stage 69: Player +50f8 tree prerequisite and remaining call inventory
+
+[The next source-ordered member](player-child-50f8/README.md) owns the independently matched tree representation and closes its fresh cleanup without inventing prefix/owner values. Independent serial Release validation passes 405 assertions, ten static negative cases, two prior-byte patterns and the unchanged Character regression; a fresh thirty-file snapshot repeats the results. No factory or shared source changed. The accompanying original-byte-verified ninety-call inventory identifies 48 remaining distinct initial member targets and 23 uncomposed later local call sites; these are explicit remaining work, not a whole-Player readiness claim. [Integration evidence](player-child-50f8-integration.json) records the test scope.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
