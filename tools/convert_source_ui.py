@@ -45,6 +45,7 @@ FORM_SOURCES={n:'Assets/Resources/UI/Forms/'+n+'.prefab'for n in ['MainWindow','
 FORM_SOURCES.update({'Legacy'+n:'Assets/Resources/'+n+'.prefab'for n in ['RoleBagForm','ItemTips','PromptBubblingBox']})
 FORM_SOURCES.update({'Legacy'+n:'Assets/Resources/'+n+'.prefab'for n in ['RoleSelectorForm','RoleCreatorForm','InputForm','MessageBox']})
 FORM_SOURCES.update({'Legacy'+n:'Assets/Resources/'+n+'.prefab'for n in ['NpcMainWindow','DialogueForm','QuestListForm','TaskForm']})
+FORM_SOURCES.update({'Legacy'+n:'Assets/Resources/'+n+'.prefab'for n in ['SkillForm','MainWindow']})
 
 def main():
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--source',type=Path,required=True);parser.add_argument('--target',type=Path,default=Path(__file__).resolve().parents[1]);parser.add_argument('--check',action='store_true');a=parser.parse_args();source=a.source.resolve();target=a.target.resolve();out=target/'client/assets/ui/source';out.mkdir(parents=True,exist_ok=True)
@@ -115,7 +116,8 @@ def main():
   encoded=(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n').encode()
   if a.check:
    if not path.exists()or path.read_bytes()!=encoded:raise ValueError('stale generated file '+str(path))
-  else:path.write_bytes(encoded)
+  elif not path.exists()or path.read_bytes()!=encoded:
+   temporary=path.with_suffix(path.suffix+'.tmp');temporary.write_bytes(encoded);temporary.replace(path)
  reports=[]
  for name,relative in FORM_SOURCES.items():
   path=source/relative;docs=read_docs(path);ugui=not name.startswith('Legacy');nodes=[]
