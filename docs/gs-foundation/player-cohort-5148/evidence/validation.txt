@@ -1,0 +1,98 @@
+Release .NET8; official SDK; serial -m:1; default project references.
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.ActorInitialization -> <staging>/runtime/gs-foundation/actor-initialization/bin/module/Release/net8.0/GsFoundation.ActorInitialization.dll
+  GsFoundation.ActorSubobjects -> <staging>/runtime/gs-foundation/actor-subobjects/bin/module/Release/net8.0/GsFoundation.ActorSubobjects.dll
+  GsFoundation.CharacterConstruction -> <staging>/runtime/gs-foundation/character-construction/bin/module/Release/net8.0/GsFoundation.CharacterConstruction.dll
+  GsFoundation.IntrusiveLists -> <staging>/runtime/gs-foundation/intrusive-lists/bin/module/Release/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.PlayerCohort5148 -> <staging>/runtime/gs-foundation/player-cohort-5148/bin/module/Release/net8.0/GsFoundation.PlayerCohort5148.dll
+  GsFoundation.PlayerCohort5148.Tests -> <staging>/runtime/gs-foundation/player-cohort-5148/bin/tests/Release/net8.0/GsFoundation.PlayerCohort5148.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.10
+
+PASS: 10497 assertions; two independently owned source-order prerequisites, bounded knownness, fresh cleanup and NEW atomic failure/lifetime policy
+
+PASS: 14 static rejection cases; 4 incoming-pattern cases preserve unknown bytes
+reject: small placement
+reject: root constant
+reject: tree placement
+reject: unknown pointer read
+reject: skip null branch reaches unresolved memset
+reject: constructor nonnull small pointer
+reject: small cleanup unknown read
+reject: fewer list repetitions
+reject: wrong list stride
+reject: foreign vtable GOT
+reject: wrong symbolic self link
+reject: out of bounds tail store
+reject: cleanup wrong count
+reject: cleanup enters native delete
+
+PASS Static normal closure
+PASS First source tree constructor
+PASS Second source tree constructor
+PASS Distinct owned sentinels and unknown bytes
+PASS Core child pair order and independence
+PASS KNode base before KIndexNode virtual type
+PASS Core does not initialize index or identity
+PASS Character composed normal construction
+PASS Explicit identity observations are only preserved
+PASS Location extent, overlap and owned snapshots
+PASS No constructor path materializes pool or NPC
+PASS Seeded normal-state oracle
+PASS 12/12; 395186 assertions
+
+INTRUSIVE_LISTS_PASS scenarios=25 assertions=1492014 vectors=200
+
+Compiled behavioral mutants, each in a separate fresh output tree:
+[
+  {
+    "name": "skip distinct fresh reset",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: distinct executed reset"
+  },
+  {
+    "name": "wrong root constant",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: five root stores"
+  },
+  {
+    "name": "invent unknown prefix",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: unknown 0"
+  },
+  {
+    "name": "skip symbolic destructor write",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: destructor executes symbolic vptr store"
+  },
+  {
+    "name": "omit list cleanup guard",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: missing InvalidOperationException"
+  },
+  {
+    "name": "reverse wrong failure cleanup",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: completed list reverse cleanup"
+  },
+  {
+    "name": "skip lifetime guard",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: missing ObjectDisposedException"
+  }
+]
+
+Fresh whitelist-only 38-file snapshot: Release -m:1 default-reference build passed with zero warnings/errors; 10497 assertions passed; static verifier, 14 static negative checks /4 incoming patterns and strict whitelist passed. Snapshot logs remain outside delivery scope. Final documentation and strict old/new-dependency consistency check were then re-frozen and verified in a second fresh snapshot.
+Bare parallel mode is not claimed; earlier Restore exit1 / zero warning-error remains unexplained.

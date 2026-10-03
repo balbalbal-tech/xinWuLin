@@ -343,6 +343,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The held-root heartbeat entry](npc-heartbeat-entry/README.md) performs the real stamp write before later kind/index reads, closes three proven early-return paths and stops precisely before unsupported bodies. Independent Debug/Release each pass seventeen scenarios / 48,643 assertions, 22 static tests and unchanged root/index/block regressions. A [public-API integration test](../../tests/GsFoundation.NpcEntityPrefixIntegration/README.md) adds 25 checks through actual block construction, reservation, index setup, frame gating, storage reuse and owner disposal. A positive-index body remains pending after the stamp write; a later same-frame return does not retroactively complete it. The supplied stable-frame observation is explicitly NEW, and no AI/world tick or native program is executed.
 
+## Stage 72: two consecutive actual Player member prerequisites
+
+[The +5148/+51c8 cohort](player-cohort-5148/README.md) constructs an owned small-child/tree/reset sequence and five real dual-sentinel lists, preserving exact sparse knownness and reverse fresh cleanup. Independent serial Release validation passes 10,497 assertions, fourteen static negative cases, four prior-byte patterns and seven compiled behavioral mutants. Both old Character/IntrusiveLists suites pass; a fresh 38-file snapshot and clean full-server candidate also pass. Symbolic destructor stores are exercised on actual held view state, not inferred from a constant report. No shared source changes, complete Player or next +52d8 allocation are claimed. [Integration evidence](player-cohort-5148-integration.json) records the boundaries.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
