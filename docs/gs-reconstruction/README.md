@@ -21,7 +21,7 @@ For every module: retain source addresses and known original symbols in a mappin
 | `data/maps_s.pak` | 27,162,910 | `ef81bca6a2989c585b2456036b11f3bec0ad2337` | `97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585` |
 | `data/settings_s.pak` | 3,532,496 | `a88deccfd26eadf9faa1763faf4c8dfa9e959aa5` | `3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0` |
 
-Both were retrieved as raw blob bytes and checked using Git's `blob <size>\0<bytes>` hash. Preliminary structural inspection identifies 32-byte KAPK headers and 16-byte directory entries, 56,068 map entries and 1,517 settings entries. Directory IDs are sorted and names are not stored as plaintext fields. Compression/hash semantics are not yet accepted; the detailed parser report/tests will follow.
+Both were retrieved as raw blob bytes and checked using Git's `blob <size>\0<bytes>` hash. Preliminary structural inspection identifies 32-byte KAPK headers and 16-byte directory entries, 56,068 map entries and 1,517 settings entries. Directory IDs are sorted and names are not stored as plaintext fields. The static hash/decoding reader now passes complete-package verification; see the [PAK foundation report](../gs-foundation/README.md). This does not establish config/script execution semantics.
 
 ## Current known gaps
 

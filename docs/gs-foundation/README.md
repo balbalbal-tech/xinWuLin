@@ -1,0 +1,30 @@
+# GS foundation reconstruction
+
+Static recovery from pinned GS files and ELF bytes, followed by independently tested managed modules. Original GS is never executed. No module depends on worlddb or client-exported gameplay tables.
+
+## Stage 1: KAPK input reader
+
+[Format, source symbols and bounds](pak/README.md), [immutable file hashes](pak/SHA256SUMS).
+
+The standard-library Python reader is a reproducible static reference, not yet the production .NET configuration adapter. It handles stored, compressed and fragmented members and hashes original path bytes. Both original packages have been fully decoded without writing their members: 57,585 entries / 183,683,341 output bytes; exact aggregate digests reproduced independently after integration. Sixteen tests and twelve original instruction-range checks pass. Original map-list bytes and the 113-byte Quanzhou `.wor` are included as fixtures, with code-page limits documented. Full PAKs/ELF are not duplicated in Git.
+
+Run from the repository root, supplying your local original inputs:
+
+```sh
+export GS_PAK_INPUTS=/path/to/gs/data
+export GS_ELF=/path/to/SO2GameSvrD.decoder-verified.elf
+(cd docs/gs-foundation/pak && python3 -B -m unittest -v test_gs_pak.py)
+python3 -B docs/gs-foundation/pak/verify_witness.py "$GS_ELF"
+python3 -B docs/gs-foundation/pak/gs_pak.py "$GS_PAK_INPUTS/settings_s.pak" --verify-all
+python3 -B docs/gs-foundation/pak/gs_pak.py "$GS_PAK_INPUTS/maps_s.pak" --verify-all
+```
+
+Missing original packages cause the three package-dependent unit tests to report a skip; a synthetic-only run is not full acceptance. Explicit full-package runs above must reproduce the checked-in `evidence/*-validation.json`. Package names/IDs do not prove NPC script execution or GS-to-Unity resource mappings. Loose-file precedence and configuration parsing are separate layers.
+
+## Next foundation stages
+
+- Original application-frame length rules and `KProtocolProcess` handler directory, with unimplemented business handlers explicitly unavailable
+- `KSwordOnLineSever` / `KCoreServerShell` / world messages and heartbeat phases, with source names and deliberate safety changes distinguished
+- .NET package/configuration readers for the maintained server, then session/connection ownership and map/actor integration
+
+See [overall plan](../gs-reconstruction/README.md) and [NPC/quest source audit](../gs-server-authority/npc-quest/README.md). Existing client-reference gameplay remains a historical fixture, not an input to these modules.
