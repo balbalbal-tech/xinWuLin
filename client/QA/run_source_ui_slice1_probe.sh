@@ -9,7 +9,7 @@ root="$(cd "$(dirname "$0")/../.." && pwd)"
 probe="$root/runtime/ui-slice1-probe"
 evidence="$root/docs/source-ui"
 probe_name="${1:-SourceUiSlice1Probe}"
-case "$probe_name" in SourceUiSlice1Probe) prefix="slice1"; marker="SOURCE_UI_SLICE1_PROBE";; SourceUiSlice2Probe) prefix="slice2"; marker="SOURCE_UI_SLICE2_PROBE";; SourceUiSlice3Probe) prefix="slice3"; marker="SOURCE_UI_SLICE3_PROBE";; SourceUiScrollProbe) prefix="scroll"; marker="SOURCE_UI_SCROLL_PROBE";; *) echo "Unknown source UI probe" >&2; exit 2;; esac
+case "$probe_name" in SourceUiSlice1Probe) prefix="slice1"; marker="SOURCE_UI_SLICE1_PROBE";; SourceUiSlice2Probe) prefix="slice2"; marker="SOURCE_UI_SLICE2_PROBE";; SourceUiSlice3Probe) prefix="slice3"; marker="SOURCE_UI_SLICE3_PROBE";; SourceUiScrollProbe) prefix="scroll"; marker="SOURCE_UI_SCROLL_PROBE";; SourceUiConfigurationProbe) prefix="configuration-ui"; marker="SOURCE_UI_CONFIGURATION_PROBE";; *) echo "Unknown source UI probe" >&2; exit 2;; esac
 mkdir -p "$probe"/{UI,QA,assets/ui/source,assets/fonts,assets/maps} "$evidence"
 cp "$root"/client/UI/*.cs "$probe/UI/"
 cp "$root"/client/QA/SourceUi*Probe.{cs,tscn} "$probe/QA/"

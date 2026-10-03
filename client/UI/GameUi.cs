@@ -75,7 +75,7 @@ public partial class GameUi : Control
     }
     public void UpdateWorld(WorldSnapshot snapshot,uint targetId)
     {
-        _snapshot=snapshot;UnityRuntimeEnabled=snapshot.RuntimeMode=="unity-source";_self=snapshot.Players.FirstOrDefault(p=>p.Id==snapshot.SelfId);TargetId=targetId;_sinceSnapshot=0;
+        _snapshot=snapshot;UnityRuntimeEnabled=snapshot.RuntimeMode=="unity-source";SetSourceConfiguration(snapshot.Configuration);_self=snapshot.Players.FirstOrDefault(p=>p.Id==snapshot.SelfId);TargetId=targetId;_sinceSnapshot=0;
         if(Page!="world"||_self is null)return;
         _hero.Text=$"{_self.Name}  ·  Lv.{_self.Level}";_hp.MaxValue=_self.MaxHp;_hp.Value=_self.Hp;_mp.MaxValue=_self.MaxMp;_mp.Value=_self.Mp;
         _stats.Text=$"气血 {_self.Hp}/{_self.MaxHp}  内力 {_self.Mp}/{_self.MaxMp}  银两 {_self.Gold}";

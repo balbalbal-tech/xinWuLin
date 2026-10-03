@@ -38,7 +38,7 @@ public partial class GameUi
     {
         switch(packet.Opcode)
         {
-            case Op.AuthResult:UnityRuntimeEnabled=packet.Json<AuthResult>().RuntimeMode=="unity-source";return false;
+            case Op.AuthResult:var authentication=packet.Json<AuthResult>();UnityRuntimeEnabled=authentication.RuntimeMode=="unity-source";SetSourceConfiguration(authentication.Configuration,true);return false;
             case Op.MapListResult:
                 var maps=packet.Json<MapListResult>();_maps=maps.Maps.Where(m=>m.Available).ToList();_mapRequested=false;
                 foreach(var m in _maps)_mapNames[m.MapId]=m.Name;
