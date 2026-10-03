@@ -227,6 +227,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The source element-count helper](allocation-arithmetic/README.md) preserves the full 64-bit unsigned `0x591bf9` branch: inputs above 511 return one, smaller nonzero inputs divide 512 by width. Post-integration Release validation passes seven scenarios / 166,266 assertions and six static tests. Zero explicitly reports a managed division exception rather than a fabricated count or native process fault. This finite arithmetic performs no allocation and grants no container readiness; the managed storage/lifetime adapter remains separate.
 
+## Stage 43: conditional empty-storage allocation/lifetime contract
+
+[The +0xef8 contract](ef8-allocation-contract/README.md) records 123 conditional local entries and all twelve successful allocation/release events, including independent held copies and node-before-map temporary release. Twenty post-integration static tests pass. Original 64-byte maps retain seven locally unwritten slots; 504/500-byte payloads remain locally uninitialized. TCMalloc bodies and hook dispatch are identified but unexecuted, with callback noninterference explicitly conditional. This evidence checkpoint supports a separate NEW managed backend; it does not ship that backend or claim native allocator equivalence.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

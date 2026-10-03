@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "slice": "Conditional successful-empty EF8 allocation/copy/normal-destruction contract and native allocator boundary",
+  "source": {
+    "logicalPath": "analysis-inputs/SO2GameSvrD.decoder-verified.elf",
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "mode": "Static instruction decoding and bounded contract arithmetic; no native execution"
+  },
+  "readOnlyTargetHead": "ba84bb9da8323d7c679aa8a9b7ed34acb6bc090b",
+  "publishedArithmeticDependency": "ba84bb9da8323d7c679aa8a9b7ed34acb6bc090b",
+  "publishedArithmeticSourceSha256": "cc421f5749b371b7b367777f2d6bfa1986c9f986f4220f65c6243d1daaf2b619",
+  "proofReader": {
+    "repositoryPath": "tools/gs_network/verify_elf.py",
+    "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+  },
+  "verification": {
+    "staticTestsPassed": 20,
+    "localFunctions": 123,
+    "uniqueCallSites": 188,
+    "expandedLocalInvocations": 241,
+    "distinctBranchSites": 14,
+    "nativeCodeSpans": 7,
+    "nativeAllocationReleaseBoundaryEvents": 12
+  },
+  "proofQualification": "Successful empty local normal graph conditional on valid distinct allocation, normal return and no interfering native hooks; not automatic general dataflow or native allocator equivalence",
+  "deliverable": "Exact local storage geometry, unknown map/node bytes, copy and mandatory normal temporary release order, plus NEW owned managed backend requirements",
+  "boundaries": [
+    "No allocator global contents or callback identities read",
+    "TCMalloc/cache bookkeeping and unknown hooks are a native-runtime boundary; callbacks may have side effects",
+    "No managed storage adapter shipped here; arithmetic helper is separately frozen and published",
+    "No whole NPC preservation/completion, pool grant, original GS/native/Lua execution, worlddb or credentials"
+  ],
+  "integrationFiles": [
+    "docs/gs-foundation/ef8-allocation-contract/README.md",
+    "docs/gs-foundation/ef8-allocation-contract/evidence/allocation-contract.json",
+    "docs/gs-foundation/ef8-allocation-contract/evidence/native-runtime-boundaries.json",
+    "docs/gs-foundation/ef8-allocation-contract/evidence/source-manifest.json",
+    "docs/gs-foundation/ef8-allocation-contract/evidence/successful-empty-paths.json",
+    "docs/gs-foundation/ef8-allocation-contract/evidence/validation.txt",
+    "tests/GsFoundation.Ef8AllocationContract/test_elf_verifier.py",
+    "tools/gs_ef8_allocation_contract/verify_elf.py"
+  ]
+}

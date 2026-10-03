@@ -1,0 +1,29 @@
+PASS 123 conditional local paths, 14 branch sites, 12 allocation/release boundaries; native callbacks remain unexecuted
+test_01_deterministic_frozen_contract (__main__.Tests.test_01_deterministic_frozen_contract) ... ok
+test_02_wrong_elf (__main__.Tests.test_02_wrong_elf) ... ok
+test_03_catalog_pin (__main__.Tests.test_03_catalog_pin) ... ok
+test_04_native_pin (__main__.Tests.test_04_native_pin) ... ok
+test_05_local_instruction_tamper (__main__.Tests.test_05_local_instruction_tamper) ... ok
+test_06_operand_text_not_trusted (__main__.Tests.test_06_operand_text_not_trusted) ... ok
+test_07_branch_manifest_tamper (__main__.Tests.test_07_branch_manifest_tamper) ... ok
+test_08_no_assumed_nonempty_loop (__main__.Tests.test_08_no_assumed_nonempty_loop) ... ok
+test_09_missing_local_callee (__main__.Tests.test_09_missing_local_callee) ... ok
+test_10_native_body_tamper (__main__.Tests.test_10_native_body_tamper) ... ok
+test_11_allocator_aliases_are_defined_bodies (__main__.Tests.test_11_allocator_aliases_are_defined_bodies) ... ok
+test_12_map_geometry_and_unknown_slots (__main__.Tests.test_12_map_geometry_and_unknown_slots) ... ok
+test_13_iterator_relations_and_zero_copy_count (__main__.Tests.test_13_iterator_relations_and_zero_copy_count) ... ok
+test_14_nonempty_or_unproved_width_rejected (__main__.Tests.test_14_nonempty_or_unproved_width_rejected) ... ok
+test_15_distinct_copy_requests_before_release (__main__.Tests.test_15_distinct_copy_requests_before_release) ... ok
+test_16_reordered_normal_release_rejected (__main__.Tests.test_16_reordered_normal_release_rejected) ... ok
+test_17_hooks_not_equated_to_ignored_side_effects (__main__.Tests.test_17_hooks_not_equated_to_ignored_side_effects) ... ok
+test_18_explicit_conditions_not_general_proof (__main__.Tests.test_18_explicit_conditions_not_general_proof) ... ok
+test_19_unwritten_root_prefix_and_source_stores (__main__.Tests.test_19_unwritten_root_prefix_and_source_stores) ... ok
+test_20_no_fake_adapter_or_completion (__main__.Tests.test_20_no_fake_adapter_or_completion) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.627s
+
+OK
+
+Static decoding/contract verification only; no native execution
+Previously frozen SIZE_HELPER_FILES.sha256 remains byte-identical

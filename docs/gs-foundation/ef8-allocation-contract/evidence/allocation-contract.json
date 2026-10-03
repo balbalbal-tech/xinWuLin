@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "authority": "CONDITIONAL_SUCCESSFUL_EMPTY_LOCAL_CONTRACT_WITH_EXPLICIT_NATIVE_RUNTIME_BOUNDARY",
+  "scope": {
+    "localFunctions": 123,
+    "uniqueLocalCallSites": 188,
+    "expandedLocalInvocations": 241,
+    "distinctBranchSites": 14,
+    "nativeBoundaries": [
+      20271104,
+      20267968
+    ],
+    "emptyOnly": true,
+    "genericAllInputEquivalence": false,
+    "automaticGeneralDataflowEquivalenceClaimed": false
+  },
+  "requiredAssumptions": [
+    "each successful allocation returns an adequately sized, distinct live region",
+    "native allocation/release completes normally",
+    "native hooks do not interfere with caller-visible local regions or control flow during the chosen normal path",
+    "source count is exactly zero and element width is the source 12 or 20"
+  ],
+  "nativeRuntime": {
+    "definedInGivenElf": true,
+    "newAliases": [
+      "_Znam",
+      "_Znwm"
+    ],
+    "deleteAliases": [
+      "free",
+      "_ZdaPvRKSt9nothrow_t",
+      "_ZdlPv",
+      "cfree",
+      "_ZdlPvRKSt9nothrow_t",
+      "__libc_free",
+      "_ZdaPv"
+    ],
+    "observedBookkeeping": "TCMalloc-linked size-class/thread-cache/free-list and accounting state; not reimplemented",
+    "globalAllocatorHookAddresses": [
+      32655744,
+      77518976
+    ],
+    "globalContentsRead": false,
+    "hookIdentityResolved": false,
+    "gsSpecificHookProven": false,
+    "allocationHook": {
+      "dispatch": 20162608,
+      "indirectCall": 20162690,
+      "arguments": [
+        "returned allocation pointer",
+        "requested byte count"
+      ],
+      "normalReturnValue": "ignored; allocated pointer saved/restored around dispatch",
+      "canHaveSideEffects": true
+    },
+    "deletionHook": {
+      "dispatch": 20161136,
+      "indirectCall": 20161254,
+      "arguments": [
+        "pointer before release"
+      ],
+      "normalReturnValue": "ignored; release pointer retained",
+      "canHaveSideEffects": true
+    },
+    "lowerAllocatorInternalsReconstructed": false
+  },
+  "branchFacts": {
+    "sizeHelper": "12 and 20 are unsigned <=511",
+    "maxMap": "8 >= (1+2)",
+    "allocationBounds": "8 map entries and 42/25 node elements are within their source max_size constants",
+    "nodeAllocationLoops": "range map+24 to map+32, increment8: one iteration",
+    "copyLoops": "the same-node start/finish relation gives signed distance0",
+    "temporaryDestructorMapCheck": "successful allocation postcondition supplies nonnull map",
+    "nodeReleaseLoops": "start.mapPosition=map+24 and finish.mapPosition+8=map+32: one iteration"
+  },
+  "layouts": [
+    {
+      "elementWidth": 12,
+      "elementsPerNode": 42,
+      "nodeSlots": 1,
+      "mapEntries": 8,
+      "mapRequestedBytes": 64,
+      "nodeRequestedBytes": 504,
+      "locallyWrittenMapSlots": [
+        3
+      ],
+      "locallyUnwrittenMapSlots": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "nodeBytesLocallyInitialized": 0,
+      "iteratorLocalOffsets": {
+        "current": 0,
+        "first": 8,
+        "last": 16,
+        "mapPosition": 24
+      },
+      "startAt": 16,
+      "finishAt": 48,
+      "iteratorFacts": {
+        "current": [
+          "node",
+          0
+        ],
+        "first": [
+          "node",
+          0
+        ],
+        "last": [
+          "node",
+          504
+        ],
+        "mapPosition": [
+          "map",
+          24
+        ]
+      },
+      "sourceEmptyCopyCount": 0,
+      "nativeAllocatorMayWriteUnspecifiedBytes": true
+    },
+    {
+      "elementWidth": 20,
+      "elementsPerNode": 25,
+      "nodeSlots": 1,
+      "mapEntries": 8,
+      "mapRequestedBytes": 64,
+      "nodeRequestedBytes": 500,
+      "locallyWrittenMapSlots": [
+        3
+      ],
+      "locallyUnwrittenMapSlots": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "nodeBytesLocallyInitialized": 0,
+      "iteratorLocalOffsets": {
+        "current": 0,
+        "first": 8,
+        "last": 16,
+        "mapPosition": 24
+      },
+      "startAt": 16,
+      "finishAt": 48,
+      "iteratorFacts": {
+        "current": [
+          "node",
+          0
+        ],
+        "first": [
+          "node",
+          0
+        ],
+        "last": [
+          "node",
+          500
+        ],
+        "mapPosition": [
+          "map",
+          24
+        ]
+      },
+      "sourceEmptyCopyCount": 0,
+      "nativeAllocatorMayWriteUnspecifiedBytes": true
+    }
+  ],
+  "lifetimeEvents": [
+    {
+      "phase": "temporary12",
+      "action": "allocate",
+      "resourceKind": "map",
+      "sourceSite": 5848190,
+      "sourceBoundary": 20271104,
+      "requestedBytes": 64
+    },
+    {
+      "phase": "temporary12",
+      "action": "allocate",
+      "resourceKind": "node",
+      "sourceSite": 5848105,
+      "sourceBoundary": 20271104,
+      "requestedBytes": 504
+    },
+    {
+      "phase": "held12",
+      "action": "allocate",
+      "resourceKind": "map",
+      "sourceSite": 5848190,
+      "sourceBoundary": 20271104,
+      "requestedBytes": 64
+    },
+    {
+      "phase": "held12",
+      "action": "allocate",
+      "resourceKind": "node",
+      "sourceSite": 5848105,
+      "sourceBoundary": 20271104,
+      "requestedBytes": 504
+    },
+    {
+      "phase": "destroy-temporary12",
+      "action": "release",
+      "resourceKind": "node",
+      "sourceSite": 5848021,
+      "sourceBoundary": 20267968,
+      "requestedBytes": 504
+    },
+    {
+      "phase": "destroy-temporary12",
+      "action": "release",
+      "resourceKind": "map",
+      "sourceSite": 5846571,
+      "sourceBoundary": 20267968,
+      "requestedBytes": 64
+    },
+    {
+      "phase": "temporary20",
+      "action": "allocate",
+      "resourceKind": "map",
+      "sourceSite": 5848494,
+      "sourceBoundary": 20271104,
+      "requestedBytes": 64
+    },
+    {
+      "phase": "temporary20",
+      "action": "allocate",
+      "resourceKind": "node",
+      "sourceSite": 5849382,
+      "sourceBoundary": 20271104,
+      "requestedBytes": 500
+    },
+    {
+      "phase": "held20",
+      "action": "allocate",
+      "resourceKind": "map",
+      "sourceSite": 5848494,
+      "sourceBoundary": 20271104,
+      "requestedBytes": 64
+    },
+    {
+      "phase": "held20",
+      "action": "allocate",
+      "resourceKind": "node",
+      "sourceSite": 5849382,
+      "sourceBoundary": 20271104,
+      "requestedBytes": 500
+    },
+    {
+      "phase": "destroy-temporary20",
+      "action": "release",
+      "resourceKind": "node",
+      "sourceSite": 5848529,
+      "sourceBoundary": 20267968,
+      "requestedBytes": 500
+    },
+    {
+      "phase": "destroy-temporary20",
+      "action": "release",
+      "resourceKind": "map",
+      "sourceSite": 5847503,
+      "sourceBoundary": 20267968,
+      "requestedBytes": 64
+    }
+  ],
+  "heldState": {
+    "firstHeaderOffset": 192,
+    "secondHeaderOffset": 272,
+    "headerExtent": 80,
+    "boundedChildPrefix": 352,
+    "nativeSizeofClaimed": false,
+    "finalDirectRootStores": [
+      {
+        "offset": 168,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "offset": 176,
+        "width": 8,
+        "value": 0
+      }
+    ],
+    "unwrittenRootOffsetsWithinPrefix": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191
+    ],
+    "remainingLiveAllocationKinds": [
+      "held12.map",
+      "held12.node",
+      "held20.map",
+      "held20.node"
+    ],
+    "fullNpcPreservationProved": false
+  },
+  "copyProof": {
+    "width12Chain": [
+      5840220,
+      5841224,
+      5843947,
+      5846746,
+      5848275,
+      5849454,
+      5850182,
+      5851043,
+      5851532
+    ],
+    "width20Chain": [
+      5840432,
+      5841986,
+      5845087,
+      5847678,
+      5848613,
+      5849740,
+      5850494,
+      5851275,
+      5851682
+    ],
+    "distanceHelpers": [
+      5852040,
+      5852430
+    ],
+    "emptyDistance": 0,
+    "copyLoopConditions": [
+      5851647,
+      5851802
+    ],
+    "elementBodyReached": false,
+    "heldCopyAllocatesSeparateStorage": true
+  },
+  "managedAdapterRequirements": [
+    "explicitly NEW allocator/lifetime representation; never claim native hooks or cache bookkeeping ran",
+    "owned map and node regions, separate for temporary and held copy",
+    "slot3 known node identity; seven map slots and all node payload bytes remain logically unknown",
+    "source four-field iterator relations and exact requested byte sizes",
+    "normal temporary node release before its map; retain held regions",
+    "typed resource identity/liveness instead of fabricated native addresses",
+    "bounded fresh-only allocation and failure-before-publication behavior documented NEW; no arbitrary nonempty copy or source unwind claim"
+  ],
+  "boundaries": {
+    "nativeRuntimeExecuted": false,
+    "nativeHookSuccessFabricated": false,
+    "nativeAllocatorEquivalence": false,
+    "managedStorageAdapterImplementedHere": false,
+    "fullNpcComplete": false,
+    "poolReady": false,
+    "worlddbOrCredentialsRead": false
+  }
+}
