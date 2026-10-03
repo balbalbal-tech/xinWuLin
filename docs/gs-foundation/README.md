@@ -275,6 +275,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The NEW owned-session composition](owned-region-member/README.md) couples actual region writes to actual package leases, with separate source-boundary and adapted-release results. Independent serial Release validation passes sixteen scenarios / 1,204,226 assertions, 4,285 cross-checks, two unchanged module suites and identical default-reference results. For original Map100, 265 members complete managed release, 36 retain resources at NPC processing until explicit cancellation, and 239 remain unobserved. Both steady byte owners and the three-copy admission peak are accounted for; cancellation preserves prior region writes. Positive original outer results remain null, and no NPC/world readiness is invented.
 
+## Stage 55: source-named CMemberTongInfo construction
+
+[The Player +1a0 prerequisite](player-child-1a0/README.md) uses the exact vtable/RTTI-proved original type name while keeping the constructor address-qualified. Its complete six-function normal closure establishes concrete scalar/vector state and a symbolic vptr, preserving seven unknown bytes and the unassigned later +c0 field. Independent serial Release validation passes 643 assertions, twelve static rejection checks and three unchanged regression suites. One exact vector factory addition is the only shared change; no complete Player or guild behavior is inferred from the type name. [Integration evidence](player-child-1a0-integration.json) records the supported serial build mode.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

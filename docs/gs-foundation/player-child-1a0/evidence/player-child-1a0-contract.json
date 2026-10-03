@@ -1,0 +1,2007 @@
+{
+  "schemaVersion": 1,
+  "authority": "GS_STATIC_ELF_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "entry": 8554336,
+  "playerOffset": 416,
+  "representedExtent": 188,
+  "sourceSizeUnknown": true,
+  "sourceOriginalType": "CMemberTongInfo",
+  "sourceOriginalMethod": null,
+  "normal": {
+    "calls": [
+      {
+        "site": 8554377,
+        "target": 8580260,
+        "arguments": {
+          "rdi": [
+            "local",
+            120
+          ],
+          "rsi": null,
+          "rdx": [
+            "symbol",
+            "_ZTV15CMemberTongInfo",
+            16
+          ]
+        }
+      },
+      {
+        "site": 8580279,
+        "target": 8580876,
+        "arguments": {
+          "rdi": [
+            "local",
+            120
+          ],
+          "rsi": null,
+          "rdx": [
+            "symbol",
+            "_ZTV15CMemberTongInfo",
+            16
+          ]
+        }
+      },
+      {
+        "site": 8580895,
+        "target": 8581458,
+        "arguments": {
+          "rdi": [
+            "local",
+            120
+          ],
+          "rsi": null,
+          "rdx": [
+            "symbol",
+            "_ZTV15CMemberTongInfo",
+            16
+          ]
+        }
+      },
+      {
+        "site": 8581477,
+        "target": 8581746,
+        "arguments": {
+          "rdi": [
+            "local",
+            120
+          ],
+          "rsi": null,
+          "rdx": [
+            "symbol",
+            "_ZTV15CMemberTongInfo",
+            16
+          ]
+        }
+      },
+      {
+        "site": 8581765,
+        "target": 8581874,
+        "arguments": {
+          "rdi": [
+            "local",
+            120
+          ],
+          "rsi": null,
+          "rdx": [
+            "symbol",
+            "_ZTV15CMemberTongInfo",
+            16
+          ]
+        }
+      },
+      {
+        "site": 8554403,
+        "target": 4502120,
+        "arguments": {
+          "rdi": [
+            "local",
+            20
+          ],
+          "rsi": 0,
+          "rdx": 93
+        }
+      },
+      {
+        "site": 8554459,
+        "target": 4502120,
+        "arguments": {
+          "rdi": [
+            "local",
+            144
+          ],
+          "rsi": 0,
+          "rdx": 32
+        }
+      },
+      {
+        "site": 8554499,
+        "target": 4502120,
+        "arguments": {
+          "rdi": [
+            "local",
+            8
+          ],
+          "rsi": 0,
+          "rdx": 12
+        }
+      }
+    ],
+    "writes": [
+      {
+        "site": 8554363,
+        "offset": 0,
+        "width": 8,
+        "value": [
+          "symbol",
+          "_ZTV15CMemberTongInfo",
+          16
+        ]
+      },
+      {
+        "site": 8581486,
+        "offset": 120,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "site": 8581497,
+        "offset": 128,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "site": 8581509,
+        "offset": 136,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "site": 8554403,
+        "offset": 20,
+        "width": 93,
+        "value": 0
+      },
+      {
+        "site": 8554412,
+        "offset": 176,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "site": 8554426,
+        "offset": 180,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "site": 8554459,
+        "offset": 144,
+        "width": 32,
+        "value": 0
+      },
+      {
+        "site": 8554468,
+        "offset": 184,
+        "width": 4,
+        "value": 1
+      },
+      {
+        "site": 8554499,
+        "offset": 8,
+        "width": 12,
+        "value": 0
+      }
+    ],
+    "reads": [],
+    "normalPaths": {
+      "8581874": [
+        [
+          8581874,
+          "55",
+          "push   rbp"
+        ],
+        [
+          8581875,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          8581878,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          8581882,
+          "c9",
+          "leave"
+        ],
+        [
+          8581883,
+          "c3",
+          "ret"
+        ]
+      ],
+      "8581746": [
+        [
+          8581746,
+          "55",
+          "push   rbp"
+        ],
+        [
+          8581747,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          8581750,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          8581754,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          8581758,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          8581762,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          8581765,
+          "e868000000",
+          "call   82f2f2"
+        ],
+        [
+          8581770,
+          "c9",
+          "leave"
+        ],
+        [
+          8581771,
+          "c3",
+          "ret"
+        ]
+      ],
+      "8581458": [
+        [
+          8581458,
+          "55",
+          "push   rbp"
+        ],
+        [
+          8581459,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          8581462,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          8581466,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          8581470,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          8581474,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          8581477,
+          "e808010000",
+          "call   82f272"
+        ],
+        [
+          8581482,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          8581486,
+          "48c70000000000",
+          "mov    QWORD PTR [rax],0x0"
+        ],
+        [
+          8581493,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          8581497,
+          "48c7400800000000",
+          "mov    QWORD PTR [rax+0x8],0x0"
+        ],
+        [
+          8581505,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          8581509,
+          "48c7401000000000",
+          "mov    QWORD PTR [rax+0x10],0x0"
+        ],
+        [
+          8581517,
+          "c9",
+          "leave"
+        ],
+        [
+          8581518,
+          "c3",
+          "ret"
+        ]
+      ],
+      "8580876": [
+        [
+          8580876,
+          "55",
+          "push   rbp"
+        ],
+        [
+          8580877,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          8580880,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          8580884,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          8580888,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          8580892,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          8580895,
+          "e82e020000",
+          "call   82f152"
+        ],
+        [
+          8580900,
+          "c9",
+          "leave"
+        ],
+        [
+          8580901,
+          "c3",
+          "ret"
+        ]
+      ],
+      "8580260": [
+        [
+          8580260,
+          "55",
+          "push   rbp"
+        ],
+        [
+          8580261,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          8580264,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          8580268,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          8580272,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          8580276,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          8580279,
+          "e850020000",
+          "call   82ef0c"
+        ],
+        [
+          8580284,
+          "c9",
+          "leave"
+        ],
+        [
+          8580285,
+          "c3",
+          "ret"
+        ]
+      ],
+      "8554336": [
+        [
+          8554336,
+          "55",
+          "push   rbp"
+        ],
+        [
+          8554337,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          8554340,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          8554344,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          8554348,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          8554352,
+          "488b15013d6601",
+          "mov    rdx,QWORD PTR [rip+0x1663d01]"
+        ],
+        [
+          8554359,
+          "488d5210",
+          "lea    rdx,[rdx+0x10]"
+        ],
+        [
+          8554363,
+          "488910",
+          "mov    QWORD PTR [rax],rdx"
+        ],
+        [
+          8554366,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          8554370,
+          "4883c078",
+          "add    rax,0x78"
+        ],
+        [
+          8554374,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          8554377,
+          "e816650000",
+          "call   82eca4"
+        ],
+        [
+          8554382,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          8554386,
+          "4883c014",
+          "add    rax,0x14"
+        ],
+        [
+          8554390,
+          "ba5d000000",
+          "mov    edx,0x5d"
+        ],
+        [
+          8554395,
+          "be00000000",
+          "mov    esi,0x0"
+        ],
+        [
+          8554400,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          8554403,
+          "e8c02ac2ff",
+          "call   44b268"
+        ],
+        [
+          8554408,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          8554412,
+          "c780b000000000000000",
+          "mov    DWORD PTR [rax+0xb0],0x0"
+        ],
+        [
+          8554422,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          8554426,
+          "c780b400000000000000",
+          "mov    DWORD PTR [rax+0xb4],0x0"
+        ],
+        [
+          8554436,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          8554440,
+          "480590000000",
+          "add    rax,0x90"
+        ],
+        [
+          8554446,
+          "ba20000000",
+          "mov    edx,0x20"
+        ],
+        [
+          8554451,
+          "be00000000",
+          "mov    esi,0x0"
+        ],
+        [
+          8554456,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          8554459,
+          "e8882ac2ff",
+          "call   44b268"
+        ],
+        [
+          8554464,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          8554468,
+          "c780b800000001000000",
+          "mov    DWORD PTR [rax+0xb8],0x1"
+        ],
+        [
+          8554478,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          8554482,
+          "4883c008",
+          "add    rax,0x8"
+        ],
+        [
+          8554486,
+          "ba0c000000",
+          "mov    edx,0xc"
+        ],
+        [
+          8554491,
+          "be00000000",
+          "mov    esi,0x0"
+        ],
+        [
+          8554496,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          8554499,
+          "e8602ac2ff",
+          "call   44b268"
+        ],
+        [
+          8554504,
+          "c9",
+          "leave"
+        ],
+        [
+          8554505,
+          "c3",
+          "ret"
+        ]
+      ]
+    },
+    "jumps": [],
+    "trace": [
+      {
+        "kind": "write",
+        "site": 8554363,
+        "offset": 0,
+        "width": 8,
+        "value": [
+          "symbol",
+          "_ZTV15CMemberTongInfo",
+          16
+        ]
+      },
+      {
+        "kind": "call",
+        "site": 8554377,
+        "target": 8580260
+      },
+      {
+        "kind": "call",
+        "site": 8580279,
+        "target": 8580876
+      },
+      {
+        "kind": "call",
+        "site": 8580895,
+        "target": 8581458
+      },
+      {
+        "kind": "call",
+        "site": 8581477,
+        "target": 8581746
+      },
+      {
+        "kind": "call",
+        "site": 8581765,
+        "target": 8581874
+      },
+      {
+        "kind": "write",
+        "site": 8581486,
+        "offset": 120,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "kind": "write",
+        "site": 8581497,
+        "offset": 128,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "kind": "write",
+        "site": 8581509,
+        "offset": 136,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "kind": "call",
+        "site": 8554403,
+        "target": 4502120
+      },
+      {
+        "kind": "write",
+        "site": 8554403,
+        "offset": 20,
+        "width": 93,
+        "value": 0
+      },
+      {
+        "kind": "write",
+        "site": 8554412,
+        "offset": 176,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "kind": "write",
+        "site": 8554426,
+        "offset": 180,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "kind": "call",
+        "site": 8554459,
+        "target": 4502120
+      },
+      {
+        "kind": "write",
+        "site": 8554459,
+        "offset": 144,
+        "width": 32,
+        "value": 0
+      },
+      {
+        "kind": "write",
+        "site": 8554468,
+        "offset": 184,
+        "width": 4,
+        "value": 1
+      },
+      {
+        "kind": "call",
+        "site": 8554499,
+        "target": 4502120
+      },
+      {
+        "kind": "write",
+        "site": 8554499,
+        "offset": 8,
+        "width": 12,
+        "value": 0
+      }
+    ],
+    "knownByteOffsets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187
+    ],
+    "unknownByteOffsets": [
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119
+    ],
+    "finalByteFacts": [
+      {
+        "offset": 0,
+        "value": [
+          "symbolic-byte",
+          "_ZTV15CMemberTongInfo",
+          16,
+          0
+        ],
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 1,
+        "value": [
+          "symbolic-byte",
+          "_ZTV15CMemberTongInfo",
+          16,
+          1
+        ],
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 2,
+        "value": [
+          "symbolic-byte",
+          "_ZTV15CMemberTongInfo",
+          16,
+          2
+        ],
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 3,
+        "value": [
+          "symbolic-byte",
+          "_ZTV15CMemberTongInfo",
+          16,
+          3
+        ],
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 4,
+        "value": [
+          "symbolic-byte",
+          "_ZTV15CMemberTongInfo",
+          16,
+          4
+        ],
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 5,
+        "value": [
+          "symbolic-byte",
+          "_ZTV15CMemberTongInfo",
+          16,
+          5
+        ],
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 6,
+        "value": [
+          "symbolic-byte",
+          "_ZTV15CMemberTongInfo",
+          16,
+          6
+        ],
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 7,
+        "value": [
+          "symbolic-byte",
+          "_ZTV15CMemberTongInfo",
+          16,
+          7
+        ],
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 8,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 9,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 10,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 11,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 12,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 13,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 14,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 15,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 16,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 17,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 18,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 19,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 20,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 21,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 22,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 23,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 24,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 25,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 26,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 27,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 28,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 29,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 30,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 31,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 32,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 33,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 34,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 35,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 36,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 37,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 38,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 39,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 40,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 41,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 42,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 43,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 44,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 45,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 46,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 47,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 48,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 49,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 50,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 51,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 52,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 53,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 54,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 55,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 56,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 57,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 58,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 59,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 60,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 61,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 62,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 63,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 64,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 65,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 66,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 67,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 68,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 69,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 70,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 71,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 72,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 73,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 74,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 75,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 76,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 77,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 78,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 79,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 80,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 81,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 82,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 83,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 84,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 85,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 86,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 87,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 88,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 89,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 90,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 91,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 92,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 93,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 94,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 95,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 96,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 97,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 98,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 99,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 100,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 101,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 102,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 103,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 104,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 105,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 106,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 107,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 108,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 109,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 110,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 111,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 112,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 120,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 121,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 122,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 123,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 124,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 125,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 126,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 127,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 128,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 129,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 130,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 131,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 132,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 133,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 134,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 135,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 136,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 137,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 138,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 139,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 140,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 141,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 142,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 143,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 144,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 145,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 146,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 147,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 148,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 149,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 150,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 151,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 152,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 153,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 154,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 155,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 156,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 157,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 158,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 159,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 160,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 161,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 162,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 163,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 164,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 165,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 166,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 167,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 168,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 169,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 170,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 171,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 172,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 173,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 174,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 175,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 176,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 177,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 178,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 179,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 180,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 181,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 182,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 183,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 184,
+        "value": 1,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 185,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 186,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 187,
+        "value": 0,
+        "knownByThisOperation": true
+      }
+    ]
+  },
+  "typeProof": {
+    "vtableSymbol": "_ZTV15CMemberTongInfo",
+    "got": 32031864,
+    "vtable": 29503680,
+    "addressPoint": 29503696,
+    "rtti": 29503712,
+    "typeNameAddress": 21047584,
+    "typeName": "15CMemberTongInfo",
+    "nativeDispatchImplemented": false
+  },
+  "exactVectorEquivalence": {
+    "entry": 8580260,
+    "baseline": 5197850,
+    "effects": [
+      [
+        0,
+        8,
+        0
+      ],
+      [
+        8,
+        8,
+        0
+      ],
+      [
+        16,
+        8,
+        0
+      ]
+    ],
+    "readCount": 0,
+    "allocationCount": 0
+  },
+  "byteClassification": {
+    "scalarCount": 149,
+    "typedNullPointerCount": 24,
+    "symbolicVptrCount": 8,
+    "unknownCount": 7
+  },
+  "functionRanges": [
+    {
+      "start": 8554336,
+      "endExclusive": 8554506,
+      "sha256": "62c87ddab6c1b3d828a5d7b06086d8eec6f2097a7d36d614624a7c684c70286e"
+    },
+    {
+      "start": 8580260,
+      "endExclusive": 8580286,
+      "sha256": "733d4d706d24405e3ace00798a0103c6597e83c51c48844edd8bd91162d507bf"
+    },
+    {
+      "start": 8580876,
+      "endExclusive": 8580902,
+      "sha256": "3c92e3799494650c09c27f2e2bb665858294ce9296d37c917f77ca15fced4815"
+    },
+    {
+      "start": 8581458,
+      "endExclusive": 8581519,
+      "sha256": "84aea68cb258fb009dd04f2f6e0540d90d5bb65684281ebb37a9f6d0d171c3e4"
+    },
+    {
+      "start": 8581746,
+      "endExclusive": 8581772,
+      "sha256": "7d9e8013676c93ed303e94f85a828de08475316ed2a096d67ade3bdfb68a3f3c"
+    },
+    {
+      "start": 8581874,
+      "endExclusive": 8581884,
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e"
+    }
+  ],
+  "baselineRanges": [
+    {
+      "start": 5197850,
+      "endExclusive": 5197876,
+      "sha256": "e68a0d37f1c26e1c4b6ca6b42358fa628b221094421cfccfa14d2e15fdaea594"
+    },
+    {
+      "start": 5209532,
+      "endExclusive": 5209558,
+      "sha256": "6725ce8b3851b6eb1f4a544c6927e1f432e02f13d1d29bc9608b16e88b529d5b"
+    },
+    {
+      "start": 5224370,
+      "endExclusive": 5224431,
+      "sha256": "59d59f9e8f6210d7989d4872918c562c679bd071f22e37c7fc22f8ed5594c352"
+    },
+    {
+      "start": 5234154,
+      "endExclusive": 5234180,
+      "sha256": "f171cee341a7a16164efe3c9517c598b7370d9e75d472e65f449968c623e9907"
+    },
+    {
+      "start": 4974594,
+      "endExclusive": 4974604,
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e"
+    }
+  ],
+  "laterResetBoundary": {
+    "entry": 8554614,
+    "callSite": 5086027,
+    "passedSecondArgument": 0,
+    "relativeC0NotWrittenByConstructor": true,
+    "implemented": false
+  },
+  "boundaries": {
+    "sourceAllocationCalls": 0,
+    "managedBackingIsNew": true,
+    "arbitraryResetImplemented": false,
+    "playerConstructed": false,
+    "poolMaterialized": false,
+    "originalExecuted": false,
+    "worlddbRead": false
+  }
+}

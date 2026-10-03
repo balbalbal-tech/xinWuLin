@@ -1,0 +1,29 @@
+{
+  "baseCommit": "d9b70ce8116d91a3f0f47c3b17acd730c3d18788",
+  "timestampUtc": "2026-10-03T16:55:27.097224+00:00",
+  "serialDefaultProjectReferenceBuilds": 4,
+  "warnings": 0,
+  "errors": 0,
+  "newAssertions": 643,
+  "staticRejectionTests": 12,
+  "unchangedCsharpRegressions": {
+    "AttributeConstruction": 713693,
+    "AttributeFreshReset": 697234,
+    "PlayerChildC0": 831
+  },
+  "normalFunctions": 6,
+  "normalCalls": 8,
+  "orderedWrites": 10,
+  "originalTypeName": "CMemberTongInfo",
+  "typeEvidence": "exact vtable symbol and RTTI",
+  "scalarBytes": 149,
+  "typedNullBytes": 24,
+  "symbolicVptrBytes": 8,
+  "unknownPaddingBytes": 7,
+  "unchangedDependencies": 28,
+  "changedSharedSource": "one exact additive vector factory only",
+  "parallelBuild": "known unresolved limitation; serial -m:1 validated",
+  "originalGsExecuted": false,
+  "fullPlayerReady": false,
+  "frozenFilesAfterRun": "unchanged"
+}

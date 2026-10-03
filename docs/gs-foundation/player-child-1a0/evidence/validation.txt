@@ -1,0 +1,98 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.ActorInitialization -> <staging>/runtime/gs-foundation/actor-initialization/bin/module/Release/net8.0/GsFoundation.ActorInitialization.dll
+  GsFoundation.ActorSubobjects -> <staging>/runtime/gs-foundation/actor-subobjects/bin/module/Release/net8.0/GsFoundation.ActorSubobjects.dll
+  GsFoundation.CharacterConstruction -> <staging>/runtime/gs-foundation/character-construction/bin/module/Release/net8.0/GsFoundation.CharacterConstruction.dll
+  GsFoundation.IntrusiveLists -> <staging>/runtime/gs-foundation/intrusive-lists/bin/module/Release/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.AttributeConstruction -> <staging>/runtime/gs-foundation/attribute-construction/bin/module/Release/net8.0/GsFoundation.AttributeConstruction.dll
+  GsFoundation.PlayerChild1a0 -> <staging>/runtime/gs-foundation/player-child-1a0/bin/module/Release/net8.0/GsFoundation.PlayerChild1a0.dll
+  GsFoundation.PlayerChild1a0.Tests -> <staging>/runtime/gs-foundation/player-child-1a0/bin/tests/Release/net8.0/GsFoundation.PlayerChild1a0.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.61
+PASS: 643 assertions; typed CMemberTongInfo constructor state, symbolic vptr, exact stores, 149 scalar/24 null-pointer/8 symbolic/7 unknown bytes, source ordering, ownership and guards
+  Determining projects to restore...
+  Restored <staging>/tests/GsFoundation.AttributeConstruction/GsFoundation.AttributeConstruction.Tests.csproj (in 96 ms).
+  5 of 6 projects are up-to-date for restore.
+  GsFoundation.ActorInitialization -> <staging>/runtime/gs-foundation/actor-initialization/bin/module/Release/net8.0/GsFoundation.ActorInitialization.dll
+  GsFoundation.ActorSubobjects -> <staging>/runtime/gs-foundation/actor-subobjects/bin/module/Release/net8.0/GsFoundation.ActorSubobjects.dll
+  GsFoundation.CharacterConstruction -> <staging>/runtime/gs-foundation/character-construction/bin/module/Release/net8.0/GsFoundation.CharacterConstruction.dll
+  GsFoundation.IntrusiveLists -> <staging>/runtime/gs-foundation/intrusive-lists/bin/module/Release/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.AttributeConstruction -> <staging>/runtime/gs-foundation/attribute-construction/bin/module/Release/net8.0/GsFoundation.AttributeConstruction.dll
+  GsFoundation.AttributeConstruction.Tests -> <staging>/runtime/gs-foundation/attribute-construction/bin/tests/Release/net8.0/GsFoundation.AttributeConstruction.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.46
+PASS Closed normal ELF contract
+PASS 26 child construction order
+PASS 17 independent tree headers
+PASS Four exact null vector headers
+PASS Distinct circular header identities
+PASS Separate event and attribute owners
+PASS Same frozen dual-sentinel implementation
+PASS Root fill bounds and unknown scalar gaps
+PASS All 484 unwritten bytes in bounded prefix
+PASS Owned snapshots and read-only member maps
+PASS Scalar and typed-child access guards
+PASS Concrete child mutation stays local
+PASS No cleanup or pool completion facade
+PASS Repeated fresh-state oracle
+PASS 14/14; 713693 assertions
+  Determining projects to restore...
+  Restored <staging>/tests/GsFoundation.AttributeFreshReset/GsFoundation.AttributeFreshReset.Tests.csproj (in 115 ms).
+  Restored <staging>/server/GS/AttributeFreshReset/GsFoundation.AttributeFreshReset.csproj (in 115 ms).
+  5 of 7 projects are up-to-date for restore.
+  GsFoundation.ActorInitialization -> <staging>/runtime/gs-foundation/actor-initialization/bin/module/Release/net8.0/GsFoundation.ActorInitialization.dll
+  GsFoundation.ActorSubobjects -> <staging>/runtime/gs-foundation/actor-subobjects/bin/module/Release/net8.0/GsFoundation.ActorSubobjects.dll
+  GsFoundation.CharacterConstruction -> <staging>/runtime/gs-foundation/character-construction/bin/module/Release/net8.0/GsFoundation.CharacterConstruction.dll
+  GsFoundation.IntrusiveLists -> <staging>/runtime/gs-foundation/intrusive-lists/bin/module/Release/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.AttributeConstruction -> <staging>/runtime/gs-foundation/attribute-construction/bin/module/Release/net8.0/GsFoundation.AttributeConstruction.dll
+  GsFoundation.AttributeFreshReset -> <staging>/runtime/gs-foundation/attribute-fresh-reset/bin/module/Release/net8.0/GsFoundation.AttributeFreshReset.dll
+  GsFoundation.AttributeFreshReset.Tests -> <staging>/runtime/gs-foundation/attribute-fresh-reset/bin/tests/Release/net8.0/GsFoundation.AttributeFreshReset.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.05
+PASS Closed fresh-path ELF evidence
+PASS Exact constructor then reset source order
+PASS All scalar bytes against independent ELF write oracle
+PASS Fill endpoints and override order
+PASS 223 unknown bytes within bounded represented prefix
+PASS Original 26 child instances retained
+PASS Tree header clears preserve same sentinels and padding
+PASS Vector capacity and three sentinel lists preserved
+PASS Two separate known-null owners and event early return
+PASS Owned output arrays and guarded scalar reads
+PASS No arbitrary-state reset or freshness-token API
+PASS Existing constructor boundary remains truthful
+PASS Post-publication list mutation cannot enable cleanup
+PASS Repeated isolated complete state oracle
+PASS 14/14; 697234 assertions
+  Determining projects to restore...
+  Restored <staging>/server/GS/PlayerChildC0/GsFoundation.PlayerChildC0.csproj (in 118 ms).
+  Restored <staging>/tests/GsFoundation.PlayerChildC0/GsFoundation.PlayerChildC0.Tests.csproj (in 118 ms).
+  5 of 7 projects are up-to-date for restore.
+  GsFoundation.ActorInitialization -> <staging>/runtime/gs-foundation/actor-initialization/bin/module/Release/net8.0/GsFoundation.ActorInitialization.dll
+  GsFoundation.ActorSubobjects -> <staging>/runtime/gs-foundation/actor-subobjects/bin/module/Release/net8.0/GsFoundation.ActorSubobjects.dll
+  GsFoundation.CharacterConstruction -> <staging>/runtime/gs-foundation/character-construction/bin/module/Release/net8.0/GsFoundation.CharacterConstruction.dll
+  GsFoundation.IntrusiveLists -> <staging>/runtime/gs-foundation/intrusive-lists/bin/module/Release/net8.0/GsFoundation.IntrusiveLists.dll
+  GsFoundation.AttributeConstruction -> <staging>/runtime/gs-foundation/attribute-construction/bin/module/Release/net8.0/GsFoundation.AttributeConstruction.dll
+  GsFoundation.PlayerChildC0 -> <staging>/runtime/gs-foundation/player-child-c0/bin/module/Release/net8.0/GsFoundation.PlayerChildC0.dll
+  GsFoundation.PlayerChildC0.Tests -> <staging>/runtime/gs-foundation/player-child-c0/bin/tests/Release/net8.0/GsFoundation.PlayerChildC0.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.81
+PASS: 831 assertions; complete +c0 owned state, 2 typed vector headers, 15 exact stores, 100 known/8 unknown bytes, source ordering, mutation/instance isolation and guards
+PASS: 6 closed functions, 8 calls, 10 ordered writes, no object reads/branches; 149 scalar/24 null-pointer/8 symbolic-vptr/7 unknown bytes; exact type+vector proof
+PASS: 12 rejection cases: placement/vptr/type/constant/fill/vector/leaf bytes, wrong vtable symbol, unclosed leaf, unproved read and unsupported branch

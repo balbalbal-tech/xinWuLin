@@ -35,6 +35,8 @@ public sealed class Recovered_FreshVectorHeader
     public static Recovered_FreshVectorHeader Recovered_ConstructAt6379d0() => new(0x6379d0);
     /// <summary>Independently proved three-null-word closure used at Player+0xf0.</summary>
     public static Recovered_FreshVectorHeader Recovered_ConstructAt6379ea() => new(0x6379ea);
+    /// <summary>Independently proved three-null-word closure used in CMemberTongInfo+0x78.</summary>
+    public static Recovered_FreshVectorHeader Recovered_ConstructAt82eca4() => new(0x82eca4);
     internal Recovered_FreshVectorHeader(int provenSourceEntry)
     {
         SourceConstructorEntry = provenSourceEntry;
