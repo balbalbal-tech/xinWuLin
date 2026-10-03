@@ -43,6 +43,7 @@ public sealed partial class GameServer
                 Functions=npc.GetProperty("functions").EnumerateArray().Select(f=>new NativeNpcFunction{Id=U(f,"Id"),Type=U(f,"funcType"),Param1=U(f,"funcParam1"),Param2=U(f,"funcParam2"),Params1=UInts(f,"funcVParams1"),Params2=UInts(f,"funcVParams2"),Supported=false}).ToList()};
             if(!state.Position.IsFinite||!float.IsFinite(state.HeadingDegrees)||state.ModelScale<=0||state.InteractionRadius<=0||!_nativeNpcs.TryAdd(id,state))throw new InvalidDataException("unity_npc_invalid_or_duplicate");
         }
+        LoadUnityQuests();
         if(_nativeNpcs.Count!=68)throw new InvalidDataException("unity_npc_scope_mismatch");
         var birth=role.GetProperty("birthPos");uint birthMap=UnityClientMap(U(role,"birthMap"));
         var scene=_unityNpcs.GetProperty("maps").EnumerateArray().Single(m=>U(m,"clientMapId")==birthMap).GetProperty("scene");
@@ -98,7 +99,6 @@ public sealed partial class GameServer
             Op.DungeonEnter or Op.DungeonLeave or Op.DungeonClaim=>"native_dungeon_host_unavailable",
             Op.Mount=>"native_mount_ownership_unresolved",
             Op.UseItem or Op.Pickup=>"native_item_effect_host_unavailable",
-            Op.Quest=>"native_quest_host_pending",
             SocialOp.TradeInvite or SocialOp.TradeRespond or SocialOp.TradeOffer or SocialOp.TradeConfirm=>"native_trade_host_unavailable",
             _=>null};
         if(error==null)return false;Reply(peer,op,false,error,requestId);return true;
@@ -134,6 +134,6 @@ public sealed partial class GameServer
             MapId=c.MapId,Archetype=c.Archetype,Gender=c.Gender,Position=c.Position,Destination=player.Destination,Moving=Vec3.Distance(c.Position,player.Destination)>0.01f,MoveSpeed=MoveSpeed(c),
             Hp=1,MaxHp=1,Mp=0,MaxMp=0,Level=c.Level,Attack=0,Defense=0,NextLevelExperience=0,NativeExperience=includePrivate?c.NativeExperience:0,
             ProgressionStatus="native_exp_ledger_level_curve_unresolved",CombatStatus="native_combat_host_unavailable",InventoryCapacity=includePrivate?InventoryCapacity:0,
-            Inventory=includePrivate?c.Inventory.ToList():c.Inventory.Where(i=>i.Equipped).Select(i=>i with{InstanceId=0,Name="",Description="",Quantity=1}).ToList(),Quest=new(){Id="",Name="",Required=0,RewardGold=0},Quests=[],Skills=[]};
+            Inventory=includePrivate?c.Inventory.ToList():c.Inventory.Where(i=>i.Equipped).Select(i=>i with{InstanceId=0,Name="",Description="",Quantity=1}).ToList(),Quest=includePrivate?UnityQuestInfo(c,1201):new(){Id="",Name="",Required=0,RewardGold=0},Quests=includePrivate?UnityVisibleQuests(c):[],Skills=[]};
     }
 }

@@ -64,8 +64,9 @@ internal sealed class StateStore
     {
         string tmp=_file+".tmp";byte[] data=JsonSerializer.SerializeToUtf8Bytes(State,WireJson.Options);
         using(var f=new FileStream(tmp,FileMode.Create,FileAccess.Write,FileShare.None)){f.Write(data);f.Flush(true);}
+        // Set permissions before the atomic replacement, so permission errors cannot occur after commit.
+        if(!OperatingSystem.IsWindows())File.SetUnixFileMode(tmp,UnixFileMode.UserRead|UnixFileMode.UserWrite);
         File.Move(tmp,_file,true);
-        if(!OperatingSystem.IsWindows())File.SetUnixFileMode(_file,UnixFileMode.UserRead|UnixFileMode.UserWrite);
     }
     public static AccountRecord CreateAccount(string username,string password)
     {

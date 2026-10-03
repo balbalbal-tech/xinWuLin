@@ -64,7 +64,7 @@ public sealed partial class GameServer
                     foreach(var token in _tickets.Where(x=>x.Value.ExpiresAt<=now).Select(x=>x.Key).ToArray())_tickets.Remove(token);
                     TickSocial(now);
                     foreach(var peer in _peers.Values.Where(p=>p.CharacterId!=null))SendSnapshot(peer);
-                    if(now-_lastSave>=1000&&_players.Count>0){_lastSave=now;SavePersistentState();}
+                    if(now-_lastSave>=1000&&_players.Count>0){_lastSave=now;SavePeriodicState();}
                 }
             }
         }

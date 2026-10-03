@@ -174,6 +174,7 @@ public sealed partial class GameServer
     }
     private void Quest(Peer peer,RuntimePlayer player,QuestRequest request)
     {
+        if(_options.UnityRuntime){UnityQuest(peer,player,request);return;}
         var c=player.Record;
         if(request.QuestId!="training"){HuntQuestCommand(peer,player,request);return;}
         if(request.Action=="accept")

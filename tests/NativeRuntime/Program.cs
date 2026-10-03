@@ -3,7 +3,7 @@ using Jianxia2.Server;
 using Jianxia2.Shared;
 
 var root=Path.GetFullPath(args.FirstOrDefault()??".");
-var cases=new (string Name,Func<Task> Run)[]{("native source population, creation, authority and restart",NativePopulation),("native strict configuration and save separation",StrictConfiguration)};
+var cases=new (string Name,Func<Task> Run)[]{("native source population, creation, authority and restart",NativePopulation),("native strict configuration and save separation",StrictConfiguration),("native quest source dialogue, authority and durable claims",()=>NativeQuestTests.DialogueAndClaims(root)),("native quest storage failure rollback",()=>NativeQuestTests.StorageRollback(root)),("native quest Exp overflow rollback",()=>NativeQuestTests.ExperienceOverflow(root))};
 int failed=0;
 foreach(var test in cases){try{await test.Run();Console.WriteLine("PASS "+test.Name);}catch(Exception ex){failed++;Console.WriteLine("FAIL "+test.Name+": "+ex);}}
 Console.WriteLine($"RESULT {cases.Length-failed}/{cases.Length} scenarios, {Check.Assertions} assertions");return failed==0?0:1;
@@ -37,7 +37,7 @@ async Task NativePopulation()
         Check.Error(await peer.Action(Op.Cast,new CastRequest{TargetId=13154}),"native_combat_host_unavailable","no fake combat");
         Check.Error(await peer.Action(Op.ShopBuy,new ShopBuyRequest{NpcId=24834,DefinitionId="starter_sword",Quantity=1}),"native_service_host_unavailable","name never authorizes shop");
         Check.Error(await peer.Action(Op.SkillUpgrade,new SkillUpgradeRequest{SkillId="strike"}),"native_learning_cost_unresolved","no guessed/free learning");
-        Check.Error(await peer.Action(Op.Quest,new QuestRequest()),"native_quest_host_pending","no demo quest");
+        Check.Error(await peer.Action(Op.Quest,new QuestRequest()),"unknown_quest","no demo quest");
         Check.Success(await peer.Action(Op.Travel,new TravelRequest{MapId=10025}),"explicit reconstruction travel for source-map inspection");
         var quanzhou=await peer.Fresh(s=>s.MapId==10025);VerifyPopulation(quanzhou,25,65);
         Check.True(WireJson.Encode(quanzhou).Length<=FrameCodec.MaxPayload,"all native NPCs fit real TCP frame");
