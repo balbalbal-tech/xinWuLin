@@ -103,6 +103,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The bounded in-memory transport splitter](envelope/README.md) handles explicit 2/4-byte length modes, optional identify-byte location, fragmentation, concatenated frames and retained partial tails. Post-integration Release validation passes thirteen scenarios / 704,616 assertions and ten ELF verifier tests. Every result remains `Recovered_UnverifiedRawEnvelope`: no identify verification, payload decoding, application dispatch, authentication or socket is provided. Sticky faults, safe mode changes, owned copies and allocation-before-cursor-commit are documented NEW policies.
 
+## Stage 13: GS map and fixed NPC record inputs
+
+[Direct map/region parsing](map-inputs/README.md) now reads original bytes rather than client spawn exports. Post-integration validation passes eighteen categories / 412 assertions, fourteen ELF ranges and sixteen source strings. The pinned Quanzhou map describes 540 inclusive region candidates: 301 present members and 239 absent members, with 38 fixed NPC records across 36 regions. Both C# reports exactly match an independent original-package scan. Absent members are not automatically treated as whole-map failure. ServerCount chooses the worldset filename; ServerIndex is a separate caller-supplied assignment selection. These are input descriptors only: no NPC instantiation, script execution, gameplay grants or Unity resource mapping is implied.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

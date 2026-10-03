@@ -1,0 +1,19 @@
+PASS 01 inclusive rect and Y-major X-minor order
+PASS 02 exact original region path order
+PASS 03 minimum three decimal digits, not fixed width
+PASS 04 source GS origin and signed truncating coordinate conversion
+PASS 05 worldset suffix uses ServerCount
+PASS 06 assignment membership and duplicate matches retained
+PASS 07 bounded decimal getter subset
+PASS 08 malformed/inverted/unbounded rect rejection
+PASS 09 unsafe/empty/truncated stem rejection
+PASS 10 absent map key and rect are not fabricated
+PASS 11 short present file branch ends at 51 bytes
+PASS 12 directory count/bounds and section overflow
+PASS 13 opaque extra directory sections shift payload base
+PASS 14 overlapping region sections rejected
+PASS 15 fixed record fields and payload consumed exactly
+PASS 16 negative/excessive NPC count and short header
+PASS 17 script maximum/truncation/trailing bytes
+PASS 18 bounded fixed strings and defensive copies
+PASS 412 assertions; 540 candidates, 301 readable, 239 absent; 38 original fixed records
