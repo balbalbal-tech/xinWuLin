@@ -151,6 +151,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The five-slot actor command queue](actor-commands/README.md) implements six-int32 storage, full rejection, native wrap order, cursor-only Clear and kind-only Pop. Post-integration Release tests pass eleven scenarios / 464,067 assertions plus fifteen static verifier tests. Input/output copies and valid-cursor guards are explicit NEW managed policies. Source consumption pops before a later opaque validator, so removal never means execution. Admission, immediate commands, skills, movement, authentication and tick execution remain outside this storage module.
 
+## Stage 24: original Barrier and MapTrap grids
+
+[The RegionGrid reader and static query](region-grid/README.md) restore the original 16×32 Barrier array and MapTrap-script-ID runs. Post-integration Release tests pass 23 categories / 571,934 assertions; independent original-package/ELF checks pass 1,839 checks and reproduce the same 301-member digest. Source triangle equalities, signed GS coordinate division and cell/region order are preserved. Short-file loading clears Barrier but retains the explicitly supplied prior trap state. A package-member miss alone never creates a zero grid. Dynamic occupancy, pathfinding, movement admission, trap execution and Unity coordinates remain outside this query API.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
