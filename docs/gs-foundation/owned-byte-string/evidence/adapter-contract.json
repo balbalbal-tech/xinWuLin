@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "profileId": "NEW_MANAGED_EMPTY_BYTE_STRING_V1",
+  "authority": "EXPLICIT_NEW_MANAGED_ADAPTATION_OF_LANGUAGE_VALUE_SEMANTICS",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalBoundarySha256": "1a6e680fe3727a6607585d8dd5f2615957e35f825b9c9af92b53fb788e9c6bd5",
+  "sourceDefault": {
+    "playerOffset": 848,
+    "call": 5083306,
+    "plt": 4501352,
+    "got": 32040536,
+    "symbol": "_ZNSsC1Ev",
+    "version": "GLIBCXX_3.4",
+    "versionProvider": "libstdc++.so.6",
+    "normalCompletionValueLength": 0,
+    "originalBodyImplemented": false
+  },
+  "sourceAssignment": {
+    "playerOffset": 848,
+    "call": 5086078,
+    "plt": 4503624,
+    "got": 32041672,
+    "symbol": "_ZNSsaSEPKc",
+    "version": "GLIBCXX_3.4",
+    "versionProvider": "libstdc++.so.6",
+    "argument": 20329756,
+    "firstByte": 0,
+    "normalCompletionValueLength": 0,
+    "returnsSameObject": true,
+    "originalBodyImplemented": false
+  },
+  "nativeUnknowns": [
+    "objectSize",
+    "objectBytes",
+    "capacity",
+    "allocatorIdentity",
+    "allocationBehavior",
+    "exceptionBehavior",
+    "globalEffects",
+    "runtimeProviderBuild",
+    "unwindRouting"
+  ],
+  "newManagedPolicy": {
+    "backingBytes": 1,
+    "logicalLength": 0,
+    "terminatorByte": 0,
+    "freshBackingEachSuccessfulAssignment": true,
+    "assignmentIsSeparateExecutedOperation": true,
+    "returnSameObject": true,
+    "ownedBacking": true,
+    "defensiveSnapshots": true,
+    "serializedAccessRequired": true,
+    "idempotentDispose": true,
+    "disposedOperationsThrow": true,
+    "failure": "Before allocation or after preparation before commit, no object is published by default construction and existing assignment target stays unchanged. Managed allocation exceptions propagate.",
+    "faultInjection": "Internal deterministic test-only checkpoints; no external allocator/buffer/callback",
+    "nativeLayoutEquivalent": false,
+    "materializesPlayer": false
+  },
+  "officialContract": {
+    "url": "https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2005/n1905.pdf",
+    "default": "21.3.1 Table 40",
+    "assignment": "21.3.1 paragraphs 17-21 and Table 45",
+    "status": "Historical reference draft; no original provider/dialect claim"
+  },
+  "adapterImplemented": true,
+  "originalNativeImplementationRecovered": false
+}

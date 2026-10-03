@@ -1,0 +1,30 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.OwnedByteString -> <staging>/runtime/gs-foundation/owned-byte-string/bin/module/Release/net8.0/GsFoundation.OwnedByteString.dll
+  GsFoundation.OwnedByteString.Tests -> <staging>/runtime/gs-foundation/owned-byte-string/bin/tests/Release/net8.0/GsFoundation.OwnedByteString.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.93
+PASS: 4324 assertions; concrete NEW owned default/independent empty assignment, identity/defensive copies, atomic failures, guards/lifetime, native unknowns retained
+PASS: original import/body-unknown contract unchanged; explicit NEW default and separate assignment source mapping
+PASS negative: constructor Player offset
+PASS negative: constructor call target
+PASS negative: constructor PLT GOT
+PASS negative: version index
+PASS negative: version name
+PASS negative: provider soname
+PASS negative: defined constructor body claim
+PASS negative: missing needed provider
+PASS negative: unrecorded runpath
+PASS negative: COPY replaced by NONE
+PASS negative: empty storage size
+PASS negative: empty storage file-backed claim
+PASS negative: later assignment source not empty
+PASS negative: later assignment skipped
+PASS negative: unwind destructor target
+PASS negative: inline representation delta
+PASS negative: inline atomic refcount
+PASS: 17 static negative cases; no adapter/native execution

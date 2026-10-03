@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "authority": "NEW_MANAGED_TEST_MUTATIONS_ONLY",
+  "mutants": [
+    {
+      "name": "skip_assignment_allocation",
+      "buildExitCode": 0,
+      "testExitCode": -6,
+      "expectedFailedAssertion": "equal empty value still executes new backing commit"
+    },
+    {
+      "name": "commit_before_preparation",
+      "buildExitCode": 0,
+      "testExitCode": -6,
+      "expectedFailedAssertion": "actual distinct commits"
+    },
+    {
+      "name": "assignment_returns_fresh_object",
+      "buildExitCode": 0,
+      "testExitCode": -6,
+      "expectedFailedAssertion": "returns same object"
+    },
+    {
+      "name": "snapshot_aliases_owned_storage",
+      "buildExitCode": 0,
+      "testExitCode": -6,
+      "expectedFailedAssertion": "snapshot mutation isolated"
+    },
+    {
+      "name": "revive_disposed_object",
+      "buildExitCode": 0,
+      "testExitCode": -6,
+      "expectedFailedAssertion": "length after disposal"
+    },
+    {
+      "name": "fabricate_native_capacity",
+      "buildExitCode": 0,
+      "testExitCode": -6,
+      "expectedFailedAssertion": "native dimensions unknown"
+    },
+    {
+      "name": "shared_default_backing",
+      "buildExitCode": 0,
+      "testExitCode": -6,
+      "expectedFailedAssertion": "distinct object and owned storage"
+    }
+  ],
+  "originalCodeExecuted": false
+}

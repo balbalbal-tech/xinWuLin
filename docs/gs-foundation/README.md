@@ -307,6 +307,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The finite registry audit](script-registry-instance/README.md) separates filename-hash membership, a real KLua value, loaded source and executable function state. Independent verification passes 223 static checks over 45 instruction ranges / 5,251 bytes, reproduces two evidence files exactly and retains ten unchanged dependencies. Normal insertion constructs and resets a runtime-associated object before publishing its pointer; catalogue rows cannot create runtime hits. Lua 4.0 strings, the 10,000 stack argument and added trap-hook/context fields are proved, while compatibility with upstream 4.0.1 remains unestablished. No runtime or script is executed and no fake registry facade is introduced.
 
+## Stage 63: explicit managed empty byte-string ownership
+
+[The NEW bounded byte-string adapter](owned-byte-string/README.md) implements actual owned default storage and a separate same-object empty assignment, with preparation-before-commit failure policy and checked managed disposal. Independent serial Release validation passes 4,324 assertions, seventeen unchanged static rejection cases and seven separately compiled behavioral mutants; a fresh nineteen-file snapshot repeats the build, assertions and contract checks. All five prior dependencies remain unchanged. The old imported function bodies, native layout/capacity, allocation and exception equivalence remain unknown; this profile only supplies explicit managed value semantics for later composition. [Integration evidence](owned-byte-string-integration.json) records those limits.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
