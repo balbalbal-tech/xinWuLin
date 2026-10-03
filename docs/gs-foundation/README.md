@@ -283,6 +283,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The six-member child](npc-child-14d8/README.md) retains four concrete tree headers, one vector header and an actual 512-byte pair array, following all source fills, initialization and three same-instance fresh clears. Independent serial Release validation passes sixteen scenarios / 821,211 assertions, twenty-four static tests and the unchanged Character suite. Both 188-write success and 59-write native-null paths are proved; the managed failure-before-publication policy remains explicitly NEW. Sixty bounded bytes remain unknown, native allocator/hooks are unexecuted, and the root store/full reset still require composition before any whole-NPC completion claim.
 
+## Stage 57: exact Player +268 owner association
+
+[The bounded owner-association leaf](player-child-268/README.md) clears exactly two bytes and retains the identical typed owner parameter without dereferencing it. Independent serial Release validation passes ninety assertions, nine static rejection checks and the unchanged ActorSubobjects suite. Six padding bytes stay unknown; explicit null differs from unknown, and the real Player callsite is separately proved to pass its own this identity. No shared file changed or Player/authentication readiness is inferred. [Integration evidence](player-child-268-integration.json) records the exact scope.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

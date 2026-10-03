@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "authority": "GS_STATIC_ELF_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "entry": 11391556,
+  "endExclusive": 11391608,
+  "playerOffset": 616,
+  "representedExtent": 16,
+  "sourceSizeUnknown": true,
+  "sourceOriginalType": null,
+  "sourceOriginalMethod": null,
+  "callProof": {
+    "site": 5083270,
+    "thisArgument": "Player+0x268",
+    "secondArgument": "same Player this identity",
+    "witness": [
+      [
+        5083249,
+        "488b45e8",
+        "mov rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        5083253,
+        "488d9068020000",
+        "lea rdx,[rax+0x268]"
+      ],
+      [
+        5083260,
+        "488b45e8",
+        "mov rax,QWORD PTR [rbp-0x18]"
+      ],
+      [
+        5083264,
+        "4889c6",
+        "mov rsi,rax"
+      ],
+      [
+        5083267,
+        "4889d7",
+        "mov rdi,rdx"
+      ],
+      [
+        5083270,
+        "e8b9416000",
+        "call add244"
+      ]
+    ]
+  },
+  "normal": {
+    "functionCount": 1,
+    "callCount": 1,
+    "objectReadCount": 0,
+    "ownerDereferenceCount": 0,
+    "branchCount": 0,
+    "allocationCount": 0,
+    "memsetBinding": {
+      "plt": 4502120,
+      "got": 32040920,
+      "symbol": "memset"
+    },
+    "witness": [
+      [
+        11391556,
+        "55",
+        "push rbp"
+      ],
+      [
+        11391557,
+        "4889e5",
+        "mov rbp,rsp"
+      ],
+      [
+        11391560,
+        "4883ec10",
+        "sub rsp,0x10"
+      ],
+      [
+        11391564,
+        "48897df8",
+        "mov QWORD PTR [rbp-0x8],rdi"
+      ],
+      [
+        11391568,
+        "488975f0",
+        "mov QWORD PTR [rbp-0x10],rsi"
+      ],
+      [
+        11391572,
+        "488b45f8",
+        "mov rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        11391576,
+        "ba02000000",
+        "mov edx,0x2"
+      ],
+      [
+        11391581,
+        "be00000000",
+        "mov esi,0x0"
+      ],
+      [
+        11391586,
+        "4889c7",
+        "mov rdi,rax"
+      ],
+      [
+        11391589,
+        "e8fedf96ff",
+        "call 44b268"
+      ],
+      [
+        11391594,
+        "488b45f8",
+        "mov rax,QWORD PTR [rbp-0x8]"
+      ],
+      [
+        11391598,
+        "488b55f0",
+        "mov rdx,QWORD PTR [rbp-0x10]"
+      ],
+      [
+        11391602,
+        "48895008",
+        "mov QWORD PTR [rax+0x8],rdx"
+      ],
+      [
+        11391606,
+        "c9",
+        "leave"
+      ],
+      [
+        11391607,
+        "c3",
+        "ret"
+      ]
+    ],
+    "writes": [
+      {
+        "site": 11391589,
+        "offset": 0,
+        "width": 2,
+        "kind": "constant",
+        "value": 0
+      },
+      {
+        "site": 11391602,
+        "offset": 8,
+        "width": 8,
+        "kind": "argumentIdentity",
+        "argumentIndex": 1
+      }
+    ],
+    "knownScalarOffsets": [
+      0,
+      1
+    ],
+    "unknownOffsets": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "ownerReferenceOffsets": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "ownerIsKnownAfterConstruction": true,
+    "acceptsNullSecondArgument": true
+  },
+  "hashes": [
+    {
+      "start": 11391556,
+      "endExclusive": 11391608,
+      "sha256": "6f91e5c6124d7c743b09e83c734b45e853e0030949c42f090a9e2489a4e4102a"
+    },
+    {
+      "start": 5083249,
+      "endExclusive": 5083275,
+      "sha256": "a59011a70e933fde169f6877c9eec1dd0fcba8523eacb96b64f8fd20bbefc6a8"
+    }
+  ],
+  "boundaries": {
+    "nativeOwnerAddressFabricated": false,
+    "ownerValidated": false,
+    "ownerFieldsRead": false,
+    "playerConstructed": false,
+    "poolMaterialized": false,
+    "originalExecuted": false,
+    "worlddbRead": false
+  }
+}

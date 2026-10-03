@@ -1,0 +1,38 @@
+  Determining projects to restore...
+  Restored <staging>/tests/GsFoundation.PlayerChild268/GsFoundation.PlayerChild268.Tests.csproj (in 89 ms).
+  Restored <staging>/server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj (in 76 ms).
+  Restored <staging>/server/GS/PlayerChild268/GsFoundation.PlayerChild268.csproj (in 89 ms).
+  GsFoundation.ActorSubobjects -> <staging>/runtime/gs-foundation/actor-subobjects/bin/module/Release/net8.0/GsFoundation.ActorSubobjects.dll
+  GsFoundation.PlayerChild268 -> <staging>/runtime/gs-foundation/player-child-268/bin/module/Release/net8.0/GsFoundation.PlayerChild268.dll
+  GsFoundation.PlayerChild268.Tests -> <staging>/runtime/gs-foundation/player-child-268/bin/tests/Release/net8.0/GsFoundation.PlayerChild268.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.74
+PASS: 90 assertions; same typed owner identity, known-null versus unknown, two exact scalar bytes, six unknown bytes, no owner calls, source order, snapshots and guards
+  Determining projects to restore...
+  Restored <staging>/tests/GsFoundation.ActorSubobjects/GsFoundation.ActorSubobjects.Tests.csproj (in 90 ms).
+  1 of 2 projects are up-to-date for restore.
+  GsFoundation.ActorSubobjects -> <staging>/runtime/gs-foundation/actor-subobjects/bin/module/Release/net8.0/GsFoundation.ActorSubobjects.dll
+  GsFoundation.ActorSubobjects.Tests -> <staging>/runtime/gs-foundation/actor-subobjects/bin/tests/Release/net8.0/GsFoundation.ActorSubobjects.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.64
+PASS Static contract and bounded completion
+PASS Unknown differs from witnessed null and zero
+PASS Owner helper writes exactly six int32 values
+PASS Null-owner constructor wrapper is repeatable
+PASS Managed reference identity and no owner mutation
+PASS Index setup closes original callee sequence
+PASS All int32 boundary indices retain raw bits
+PASS Owned snapshots retain prior state
+PASS Multiple fragments cannot share mutable child state
+PASS Seeded field/byte-store oracle
+PASS 10/10; 180842 assertions
+PASS: entire 15-instruction leaf, real same-owner call, 1 memset, 2 writes, no object/owner reads; 2 known scalar/6 unknown/8 typed-owner bytes
+PASS: 9 static rejection cases; changed memset extent/value, saved owner, owner load/store, placement/identity/call and import binding
