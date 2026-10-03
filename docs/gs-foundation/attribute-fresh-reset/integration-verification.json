@@ -1,0 +1,31 @@
+{
+  "baseCommit": "07fa620477b9f7539642f0092ac4b97d80fce580",
+  "releaseBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "scenarios": 14,
+  "assertions": 697234,
+  "staticVerifierTests": 22,
+  "resetFreshFunctionEntries": 76,
+  "expandedCalls": 203,
+  "provedBranches": 29,
+  "provedFieldReads": 37,
+  "orderedObjectWrites": 93,
+  "retainedChildInstances": 26,
+  "unknownBytesWithin3384BytePrefix": 223,
+  "unchangedSourceDependencies": 13,
+  "unchangedProofDependencies": 4,
+  "frozenFilesAfterRun": "Original frozen files unchanged through acceptance; verifier blank-line whitespace then normalized with identical Python AST and static tests rerun",
+  "arbitraryStateCleanupRestored": false,
+  "fullNpcConstructionRestored": false,
+  "originalGsExecuted": false,
+  "timestampUtc": "2026-10-03T14:23:50.072308+00:00",
+  "integrationNormalization": {
+    "path": "tools/gs_attribute_fresh_reset/verify_elf.py",
+    "beforeSha256": "7379e310a24798de3ca96ff3f5dd0dbf77428cf680e941c92fd3e8427003e38a",
+    "afterSha256": "2faf41f96ef1f259f4e492b19ca7ce6e34eb30e66301cb0e3eba06135e2df04d",
+    "change": "Remove indentation from four blank lines only",
+    "pythonAstUnchanged": true
+  }
+}

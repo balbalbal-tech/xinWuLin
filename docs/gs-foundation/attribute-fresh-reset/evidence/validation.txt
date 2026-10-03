@@ -1,0 +1,78 @@
+Final verification; self-authored code only; target read-only
+Debug
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.19
+PASS Closed fresh-path ELF evidence
+PASS Exact constructor then reset source order
+PASS All scalar bytes against independent ELF write oracle
+PASS Fill endpoints and override order
+PASS 223 unknown bytes within bounded represented prefix
+PASS Original 26 child instances retained
+PASS Tree header clears preserve same sentinels and padding
+PASS Vector capacity and three sentinel lists preserved
+PASS Two separate known-null owners and event early return
+PASS Owned output arrays and guarded scalar reads
+PASS No arbitrary-state reset or freshness-token API
+PASS Existing constructor boundary remains truthful
+PASS Post-publication list mutation cannot enable cleanup
+PASS Repeated isolated complete state oracle
+PASS 14/14; 697234 assertions
+Release
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.04
+PASS Closed fresh-path ELF evidence
+PASS Exact constructor then reset source order
+PASS All scalar bytes against independent ELF write oracle
+PASS Fill endpoints and override order
+PASS 223 unknown bytes within bounded represented prefix
+PASS Original 26 child instances retained
+PASS Tree header clears preserve same sentinels and padding
+PASS Vector capacity and three sentinel lists preserved
+PASS Two separate known-null owners and event early return
+PASS Owned output arrays and guarded scalar reads
+PASS No arbitrary-state reset or freshness-token API
+PASS Existing constructor boundary remains truthful
+PASS Post-publication list mutation cannot enable cleanup
+PASS Repeated isolated complete state oracle
+PASS 14/14; 697234 assertions
+Independent static proof
+PASS 76 fresh paths, 203 expanded calls, 29 proved branches, 37 field reads, 93 ordered writes; all 26 child instances retained
+test_01_deterministic_frozen_contract (__main__.Tests.test_01_deterministic_frozen_contract) ... ok
+test_02_wrong_elf (__main__.Tests.test_02_wrong_elf) ... ok
+test_03_artifact_pin (__main__.Tests.test_03_artifact_pin) ... ok
+test_04_instruction_bytes (__main__.Tests.test_04_instruction_bytes) ... ok
+test_05_operand_annotation_not_trusted (__main__.Tests.test_05_operand_annotation_not_trusted) ... ok
+test_06_missing_path_instruction (__main__.Tests.test_06_missing_path_instruction) ... ok
+test_07_missing_callee (__main__.Tests.test_07_missing_callee) ... ok
+test_08_unknown_event_owner_stops (__main__.Tests.test_08_unknown_event_owner_stops) ... ok
+test_09_nonnull_event_owner_is_unsupported (__main__.Tests.test_09_nonnull_event_owner_is_unsupported) ... ok
+test_10_each_nonnull_tree_root_is_unsupported (__main__.Tests.test_10_each_nonnull_tree_root_is_unsupported) ... ok
+test_11_each_nonempty_list_query_is_unsupported (__main__.Tests.test_11_each_nonempty_list_query_is_unsupported) ... ok
+test_12_nonself_ring_is_unsupported (__main__.Tests.test_12_nonself_ring_is_unsupported) ... ok
+test_13_all_unknown_bytes_preserve_observed_values (__main__.Tests.test_13_all_unknown_bytes_preserve_observed_values) ... ok
+test_14_all_branches_have_prior_known_facts (__main__.Tests.test_14_all_branches_have_prior_known_facts) ... ok
+test_15_owners_have_separate_preserved_provenance (__main__.Tests.test_15_owners_have_separate_preserved_provenance) ... ok
+test_16_fill_overrides_and_exact_unknown_prefix (__main__.Tests.test_16_fill_overrides_and_exact_unknown_prefix) ... ok
+test_17_vector_leaves_are_proved_actual_noops (__main__.Tests.test_17_vector_leaves_are_proved_actual_noops) ... ok
+test_18_no_destructor_factory_or_effect_calls (__main__.Tests.test_18_no_destructor_factory_or_effect_calls) ... ok
+test_19_repeated_clear_uses_prior_reset_root_store (__main__.Tests.test_19_repeated_clear_uses_prior_reset_root_store) ... ok
+test_20_same_children_and_no_broader_boundary_claim (__main__.Tests.test_20_same_children_and_no_broader_boundary_claim) ... ok
+test_21_npc_attribute_before_character_reset (__main__.Tests.test_21_npc_attribute_before_character_reset) ... ok
+test_22_bad_query_fact_cannot_silently_clear (__main__.Tests.test_22_bad_query_fact_cannot_silently_clear) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 10.284s
+
+OK
+
+Compile items verified: Recovered_FreshAttributeReset.cs only
+13 source/project dependency copies compared byte-for-byte with read-only target
+No target writes, server bin/obj, top-level server Main, sockets, or original runtime execution

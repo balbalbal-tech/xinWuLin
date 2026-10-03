@@ -207,6 +207,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The additive placement operation](region-placement/README.md) writes the eleven original coordinate/packed-ID DWORDs directly on the existing region state, with exact low16/32-bit-wrap behavior and preserved lists, grids and unknown bytes. Post-integration tests pass fourteen new scenarios / 178,724 assertions and 107 independent checks; unchanged constructor/reset tests pass twenty scenarios / 930,394 assertions and 72 checks, including the documented extra reflection checks. Default-project builds also pass. Two prior files have explicit old/new hashes; the historical freeze remains intact. Separate index arithmetic/store does not complete the unresolved path context, neighbor-index loop or world-array setup.
 
+## Stage 38: internally constructed fresh attribute reset
+
+[The fresh-only reset factory](attribute-fresh-reset/README.md) internally constructs actual attribute state, follows the proved `0x606ee2` path and retains all 26 child identities. Post-integration Release validation passes fourteen scenarios / 697,234 assertions and 22 static verifier tests. Seventy-six reachable entries, 29 branches and 37 field reads are justified by prior constructor/reset writes; nonempty, unknown-owner and nonself inputs do not silently succeed. Only a no-argument factory is exposed, with 223 bounded-prefix bytes still unknown. Reused cleanup and full NPC construction remain unimplemented, including preservation across the other NPC child constructors.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

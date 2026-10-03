@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "slice": "Complete internally constructed attribute state followed by proved fresh-only reset606ee2",
+  "source": {
+    "logicalPath": "analysis-inputs/SO2GameSvrD.decoder-verified.elf",
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "size": 26589960,
+    "mode": "instruction decoding and bounded symbolic address/constant/write-set proof only"
+  },
+  "constructorDependencyPublishedCommit": "bcdcfd4be1c55211c1a1cedd68c1b12cbc9d3624",
+  "targetReadOnlyHeadAtVerification": "fda3dafcbf225ef947d335751227bd5cca9187cf",
+  "dependencySourcesVerifiedExact": [
+    {
+      "repositoryPath": "server/GS/ActorInitialization/GsFoundation.ActorInitialization.csproj",
+      "sha256": "64f93460a2a11e5bc300fbcc48d9b4681c4f76b8039f31e8f7b7617a926e57da"
+    },
+    {
+      "repositoryPath": "server/GS/ActorInitialization/Recovered_CharacterResetFragment.cs",
+      "sha256": "efd3014785d8c36bfa9ca0eed55b35b1e220b2b8c392036fa3202b4704f1710a"
+    },
+    {
+      "repositoryPath": "server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj",
+      "sha256": "82c53cafe721a7a6333adab3ee7360f8b4cc59314ddd42ff0800b2c5b1460f05"
+    },
+    {
+      "repositoryPath": "server/GS/ActorSubobjects/Recovered_NpcIndexSetupFragment.cs",
+      "sha256": "58ce159ca3270a1f50235b78dff24ba838c9b4b96bda0fd4307f2e21cd2d8800"
+    },
+    {
+      "repositoryPath": "server/GS/ActorSubobjects/Recovered_OwnerSubobject.cs",
+      "sha256": "0cfabec20671e41b94ac290f1d3c9e999f84975d0cce0f12de242d6a6e013a07"
+    },
+    {
+      "repositoryPath": "server/GS/AttributeConstruction/GsFoundation.AttributeConstruction.csproj",
+      "sha256": "58cfa56daade1b422ba1380b8e1d3208ab042489915e2f94dd8fb4b4c3f6157d"
+    },
+    {
+      "repositoryPath": "server/GS/AttributeConstruction/Recovered_AttributeConstruction.cs",
+      "sha256": "7ee257a8bf963e673f455f26600cfb61c0f8c8506279ab031cf799f6fcb528de"
+    },
+    {
+      "repositoryPath": "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs",
+      "sha256": "d4d7c6b4d34cf9ea3f1fe71f76dad17a9a6c585beefdaf44874f880d250aaa69"
+    },
+    {
+      "repositoryPath": "server/GS/CharacterConstruction/GsFoundation.CharacterConstruction.csproj",
+      "sha256": "60d1f90f10f72b639ea6fb9d718246c17aae440ed0dbc405fd5a82aad3bbbfbb"
+    },
+    {
+      "repositoryPath": "server/GS/CharacterConstruction/Recovered_CoreCharacterConstruction.cs",
+      "sha256": "a9149ead6755c62057e2c63a5028a71cd0b8da43cc2ba91fbda1659466f43bbf"
+    },
+    {
+      "repositoryPath": "server/GS/CharacterConstruction/Recovered_FreshConstructionParts.cs",
+      "sha256": "de6b9af15931c02bb34ee51ae6b71c3a424580689294bd0ff41376c146e41f7a"
+    },
+    {
+      "repositoryPath": "server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj",
+      "sha256": "35a7563697db28f08dd4c0fe55d74020ec23099f442fbe6afd6aee0094add187"
+    },
+    {
+      "repositoryPath": "server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+      "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5"
+    }
+  ],
+  "proofDependencyFiles": [
+    {
+      "repositoryPath": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    },
+    {
+      "repositoryPath": "tools/gs_attribute_construction/verify_elf.py",
+      "sha256": "87c6419c9e6b2e6b76a63f3d5d649cae51a541e0ccc4d696b662c51459287782"
+    },
+    {
+      "repositoryPath": "docs/gs-foundation/attribute-construction/evidence/normal-paths.json",
+      "sha256": "b1ebfcfcdee9e1f4f53e97840f64eb5bd84fc0fd7b8c79c4ddc4847b5b5037ed"
+    },
+    {
+      "repositoryPath": "docs/gs-foundation/attribute-construction/evidence/attribute-construction-contract.json",
+      "sha256": "f317cdec9e0928d0c24ce6f366a4837da41dd1341f994a9be9f742227e07d3de"
+    }
+  ],
+  "temporaryDependencyCopies": "runtime/dependencies only, excluded from integration files",
+  "freshClosure": {
+    "constructorNormalFunctions": 80,
+    "resetFreshFunctions": 76,
+    "expandedCalls": 203,
+    "conditionalDecisions": 29,
+    "distinctConditionalSites": 14,
+    "objectReadsWithPriorStoreProof": 37,
+    "orderedObjectWrites": 93,
+    "rootScalarOperations": 15,
+    "sourceBoundarySteps": 43,
+    "onlyExternalImport": "memset",
+    "reachableNativeAllocatorDestructorFactoryOrEffect": false
+  },
+  "representedState": {
+    "extent": 3384,
+    "nativeSizeofClaimed": false,
+    "sameTypedChildren": 26,
+    "treeHeaders": 17,
+    "vectorHeaders": 4,
+    "intrusiveListInstances": 3,
+    "circularHeaders": 2,
+    "distinctOwnerFields": 2,
+    "unknownBytesInPrefix": 223,
+    "uncontainedUnknownBytes": 15
+  },
+  "verification": {
+    "debug": {
+      "scenariosPassed": 14,
+      "assertions": 697234
+    },
+    "release": {
+      "scenariosPassed": 14,
+      "assertions": 697234
+    },
+    "pythonStaticTestsPassed": 22,
+    "compilerWarnings": 0,
+    "compilerErrors": 0,
+    "moduleCompileItems": [
+      "Recovered_FreshAttributeReset.cs"
+    ]
+  },
+  "naming": "No exact method symbols at the 76 entry addresses; all API names are Recovered_ descriptions. Nearby objdump labels are not recovered method names.",
+  "boundaries": [
+    "Fresh constructor and immediate reset only; no caller supplied state, callback, token, or external mutation window",
+    "All child object identities retained; private original constructor scalar observations are not exposed as post-reset state",
+    "No arbitrary nonempty cleanup, event factory, native unwind emulation or deallocation equivalence",
+    "Other NPC child constructors still require closure and preservation proof before NPC composition",
+    "No actor pool materialization, source identity allocation, login, scheduler or heartbeat/network binding",
+    "No worlddb or derived client data, original GS/native/Lua execution, credentials or real player saves"
+  ],
+  "integrationFiles": [
+    "docs/gs-foundation/attribute-fresh-reset/README.md",
+    "docs/gs-foundation/attribute-fresh-reset/evidence/attribute-fresh-reset-contract.json",
+    "docs/gs-foundation/attribute-fresh-reset/evidence/fresh-paths.json",
+    "docs/gs-foundation/attribute-fresh-reset/evidence/source-manifest.json",
+    "docs/gs-foundation/attribute-fresh-reset/evidence/validation.txt",
+    "server/GS/AttributeFreshReset/GsFoundation.AttributeFreshReset.csproj",
+    "server/GS/AttributeFreshReset/Recovered_FreshAttributeReset.cs",
+    "tests/GsFoundation.AttributeFreshReset/GsFoundation.AttributeFreshReset.Tests.csproj",
+    "tests/GsFoundation.AttributeFreshReset/Program.cs",
+    "tests/GsFoundation.AttributeFreshReset/test_elf_verifier.py",
+    "tools/gs_attribute_fresh_reset/verify_elf.py"
+  ]
+}
