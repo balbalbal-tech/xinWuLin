@@ -291,6 +291,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The source-ordered record workspace](fixed-npc-entry/README.md) preserves actual cursor position, 208-byte knownness and the unsigned script-length branch: lengths above 127 clear only the first script byte without consuming a tail. Independent serial Release validation passes thirteen scenarios / 1,462,964 assertions, 4,673 cross-checks, the unchanged Maps suite and identical default-reference outputs. All 38 original records are tested as independent entry observations, not a completed creation loop. Nonempty script lookup, name replacement, AddNpc and post-creation actor work remain distinct gates; an insufficient observation is never called a native short-read result.
 
+## Stage 59: Player +2e0 three-pointer prerequisite
+
+[The five-function local closure](player-child-2e0/README.md) owns the exact three-null-pointer representation, establishing only its 24-byte source footprint. Independent serial Release validation passes 92 assertions, ten static rejection checks and four unchanged regression suites. One exact factory addition is the sole shared edit. The next +350 call is a proved undefined std::string constructor import and remains unimplemented; the earlier +35c result does not bypass it. [Integration evidence](player-child-2e0-integration.json) keeps those source-order limits explicit.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

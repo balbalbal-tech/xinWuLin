@@ -1,0 +1,642 @@
+{
+  "schemaVersion": 1,
+  "authority": "GS_STATIC_ELF_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "entry": 5193778,
+  "playerOffset": 736,
+  "representedExtent": 24,
+  "sourceSizeUnknown": true,
+  "sourceOriginalType": null,
+  "sourceOriginalMethod": null,
+  "normal": {
+    "calls": [
+      {
+        "site": 5193797,
+        "target": 5203064,
+        "arguments": {
+          "rdi": [
+            "local",
+            0
+          ],
+          "rsi": null,
+          "rdx": null
+        }
+      },
+      {
+        "site": 5203083,
+        "target": 5217196,
+        "arguments": {
+          "rdi": [
+            "local",
+            0
+          ],
+          "rsi": null,
+          "rdx": null
+        }
+      },
+      {
+        "site": 5217215,
+        "target": 5230038,
+        "arguments": {
+          "rdi": [
+            "local",
+            0
+          ],
+          "rsi": null,
+          "rdx": null
+        }
+      },
+      {
+        "site": 5230057,
+        "target": 5236928,
+        "arguments": {
+          "rdi": [
+            "local",
+            0
+          ],
+          "rsi": null,
+          "rdx": null
+        }
+      }
+    ],
+    "writes": [
+      {
+        "site": 5217224,
+        "offset": 0,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "site": 5217235,
+        "offset": 8,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "site": 5217247,
+        "offset": 16,
+        "width": 8,
+        "value": 0
+      }
+    ],
+    "reads": [],
+    "normalPaths": {
+      "5236928": [
+        [
+          5236928,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5236929,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5236932,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5236936,
+          "c9",
+          "leave"
+        ],
+        [
+          5236937,
+          "c3",
+          "ret"
+        ]
+      ],
+      "5230038": [
+        [
+          5230038,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5230039,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5230042,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          5230046,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5230050,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5230054,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5230057,
+          "e8d21a0000",
+          "call   4fe8c0"
+        ],
+        [
+          5230062,
+          "c9",
+          "leave"
+        ],
+        [
+          5230063,
+          "c3",
+          "ret"
+        ]
+      ],
+      "5217196": [
+        [
+          5217196,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5217197,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5217200,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          5217204,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5217208,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5217212,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5217215,
+          "e812320000",
+          "call   4fcdd6"
+        ],
+        [
+          5217220,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5217224,
+          "48c70000000000",
+          "mov    QWORD PTR [rax],0x0"
+        ],
+        [
+          5217231,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5217235,
+          "48c7400800000000",
+          "mov    QWORD PTR [rax+0x8],0x0"
+        ],
+        [
+          5217243,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5217247,
+          "48c7401000000000",
+          "mov    QWORD PTR [rax+0x10],0x0"
+        ],
+        [
+          5217255,
+          "c9",
+          "leave"
+        ],
+        [
+          5217256,
+          "c3",
+          "ret"
+        ]
+      ],
+      "5203064": [
+        [
+          5203064,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5203065,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5203068,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          5203072,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5203076,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5203080,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5203083,
+          "e81c370000",
+          "call   4f9bac"
+        ],
+        [
+          5203088,
+          "c9",
+          "leave"
+        ],
+        [
+          5203089,
+          "c3",
+          "ret"
+        ]
+      ],
+      "5193778": [
+        [
+          5193778,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5193779,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5193782,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          5193786,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5193790,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5193794,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5193797,
+          "e82e240000",
+          "call   4f6478"
+        ],
+        [
+          5193802,
+          "c9",
+          "leave"
+        ],
+        [
+          5193803,
+          "c3",
+          "ret"
+        ]
+      ]
+    },
+    "jumps": [],
+    "trace": [
+      {
+        "kind": "call",
+        "site": 5193797,
+        "target": 5203064
+      },
+      {
+        "kind": "call",
+        "site": 5203083,
+        "target": 5217196
+      },
+      {
+        "kind": "call",
+        "site": 5217215,
+        "target": 5230038
+      },
+      {
+        "kind": "call",
+        "site": 5230057,
+        "target": 5236928
+      },
+      {
+        "kind": "write",
+        "site": 5217224,
+        "offset": 0,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "kind": "write",
+        "site": 5217235,
+        "offset": 8,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "kind": "write",
+        "site": 5217247,
+        "offset": 16,
+        "width": 8,
+        "value": 0
+      }
+    ],
+    "knownByteOffsets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "unknownByteOffsets": [],
+    "finalByteFacts": [
+      {
+        "offset": 0,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 1,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 2,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 3,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 4,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 5,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 6,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 7,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 8,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 9,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 10,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 11,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 12,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 13,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 14,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 15,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 16,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 17,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 18,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 19,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 20,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 21,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 22,
+        "value": 0,
+        "knownByThisOperation": true
+      },
+      {
+        "offset": 23,
+        "value": 0,
+        "knownByThisOperation": true
+      }
+    ]
+  },
+  "exactVectorEquivalence": {
+    "entry": 5193778,
+    "baseline": 5197850,
+    "effects": [
+      [
+        0,
+        8,
+        0
+      ],
+      [
+        8,
+        8,
+        0
+      ],
+      [
+        16,
+        8,
+        0
+      ]
+    ],
+    "objectReadCount": 0,
+    "allocationCount": 0
+  },
+  "functionRanges": [
+    {
+      "start": 5193778,
+      "endExclusive": 5193804,
+      "sha256": "c7dd123de1b1097577f96dc1887d01153af98a1595bf162120b38f65a2dacfcd"
+    },
+    {
+      "start": 5203064,
+      "endExclusive": 5203090,
+      "sha256": "55ec1c6d327373dfd8e7885dff989cffbab16542a65b1437a1f9ee799e337624"
+    },
+    {
+      "start": 5217196,
+      "endExclusive": 5217257,
+      "sha256": "3bdca61caba96dda37310cca4730bd9025f537a0588f77feea4aed3eb11b746e"
+    },
+    {
+      "start": 5230038,
+      "endExclusive": 5230064,
+      "sha256": "3e9b5340af3a2248cecf5ed10d54b3a8e80858b43586fd328db4d2b21e92a8dc"
+    },
+    {
+      "start": 5236928,
+      "endExclusive": 5236938,
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e"
+    }
+  ],
+  "baselineRanges": [
+    {
+      "start": 5197850,
+      "endExclusive": 5197876,
+      "sha256": "e68a0d37f1c26e1c4b6ca6b42358fa628b221094421cfccfa14d2e15fdaea594"
+    },
+    {
+      "start": 5209532,
+      "endExclusive": 5209558,
+      "sha256": "6725ce8b3851b6eb1f4a544c6927e1f432e02f13d1d29bc9608b16e88b529d5b"
+    },
+    {
+      "start": 5224370,
+      "endExclusive": 5224431,
+      "sha256": "59d59f9e8f6210d7989d4872918c562c679bd071f22e37c7fc22f8ed5594c352"
+    },
+    {
+      "start": 5234154,
+      "endExclusive": 5234180,
+      "sha256": "f171cee341a7a16164efe3c9517c598b7370d9e75d472e65f449968c623e9907"
+    },
+    {
+      "start": 4974594,
+      "endExclusive": 4974604,
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e"
+    }
+  ],
+  "nextSourceOrderBoundary": {
+    "playerOffset": 848,
+    "callSite": 5083306,
+    "plt": 4501352,
+    "got": 32040536,
+    "symbol": "_ZNSsC1Ev",
+    "symbolAddress": 0,
+    "symbolSize": 0,
+    "provedThisArgument": "Player+0x350",
+    "otherFormalArguments": "default constructor has no explicit user arguments; only this is established here",
+    "witness": {
+      "5083293": [
+        "488b45e8",
+        "mov    rax,QWORD PTR [rbp-0x18]"
+      ],
+      "5083297": [
+        "480550030000",
+        "add    rax,0x350"
+      ],
+      "5083303": [
+        "4889c7",
+        "mov    rdi,rax"
+      ],
+      "5083306": [
+        "e8b91ef7ff",
+        "call   44af68"
+      ]
+    },
+    "implementationProvided": false,
+    "providerImplementationNotPresentAtImport": true,
+    "next35cDoesNotBypassThis": true
+  },
+  "boundaries": {
+    "sourceAllocationCalls": 0,
+    "managedBackingIsNew": true,
+    "playerConstructed": false,
+    "poolMaterialized": false,
+    "originalExecuted": false,
+    "worlddbRead": false,
+    "unknownSuccessfulNoop": false
+  }
+}
