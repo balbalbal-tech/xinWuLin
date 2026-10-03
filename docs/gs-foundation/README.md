@@ -2,6 +2,10 @@
 
 Static recovery from pinned GS files and ELF bytes, followed by independently tested managed modules. Original GS is never executed. No module depends on worlddb or client-exported gameplay tables.
 
+## Evidence snapshot versions
+
+Each stage's frozen source-file checksums describe that stage's committed revision. A later tested composition may intentionally change an earlier Bootstrap/CLI file; the old manifest remains historical evidence and is not silently rewritten to bless the new code. Use the corresponding stage commit to reproduce its complete original manifest, and the newer integration's dependency/change hashes and regression checks for current behavior. Test runners write current outputs under ignored `runtime`, never over frozen evidence.
+
 ## Stage 1: KAPK input reader
 
 [Format, source symbols and bounds](pak/README.md), [immutable file hashes](pak/SHA256SUMS).
@@ -122,6 +126,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 ## Stage 17: original map queries through the inspection entry
 
 [The optional Map100 CLI integration](map-inspection/README.md) reads original map-list/worldset/wor/region bytes through the same mounted-source selector. Post-integration tests pass 97 map assertions and seventeen new CLI checks; the prior 54 bootstrap assertions and seventeen CLI checks also remain green. The real input produces 540 candidates, 301 readable / 239 absent members and 38 fixed raw records, with both independent reference digests reproduced. An explicit loose wor edit changes computed bounds, hash and source; malformed present input is rejected without fallback. NEW cumulative budgets and first-decode-failure termination avoid partial scans being called complete. World/NPC creation, scripts and ServerReady remain false.
+
+## Stage 18: NPC/player heartbeat entry decisions
+
+[The actor entry contract](actor-heartbeat/README.md) preserves the actual 32-bit NPC same-frame gate and write-before-kind-11 order, plus the player's exact-second latch arithmetic. Post-integration Release validation passes 26 categories / 52,080 assertions and 300 original-byte/branch/call/RTTI checks. Results explicitly stop at an unrestored NPC body or an unexecuted player call; no entity is updated by this module. Player task handling precedes the missing-NPC return in the source, so it is not silently moved behind an association guard. Original body calls remain a finite static directory, not empty-success implementations.
 
 ## Next foundation stages
 
