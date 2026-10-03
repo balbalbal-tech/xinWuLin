@@ -163,6 +163,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The actor-pool subset](actor-pool/README.md) implements proved per-block slot selection/reuse, separate storage/membership observations, the exact 32-bit identity step and delayed-delete equality decision. Post-integration Release validation passes twelve scenarios / 883,918 assertions plus nineteen static verifier tests. The original Player dimensions reserve six block-zero slots, giving 1,794 usable indices. Player and associated NPC share identity but keep distinct indices. Missing object-block construction consumes no slot or identity; constructors, native cleanup and live actor/heartbeat binding remain unrestored. New local generations are separate safety metadata, never authentication.
 
+## Stage 27: callable original-source world-map queries
+
+[The world-map query API](world-map/README.md) binds one immutable descriptor/source pair and returns static Barrier codes, MapTrap IDs and independent known/unknown/rejected field states at original GS integer coordinates. Post-integration Release validation passes 27 categories / 925,292 assertions; 1,498 independent package/dependency checks reproduce 462,336 original point results. Private bounded caching never stores caller prior state or crosses source profiles. Missing regions stay unobserved, short files require explicit prior for retained traps, and code 0 never implies movement admission. The full-map fixture explicitly raises the entry cap to 540; default remains 512.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

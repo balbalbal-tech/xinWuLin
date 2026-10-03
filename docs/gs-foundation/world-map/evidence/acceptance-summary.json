@@ -1,0 +1,154 @@
+{
+  "status": "PASS",
+  "categories": 27,
+  "assertions": 925292,
+  "present": 301,
+  "unobserved": 239,
+  "points": 462336,
+  "aggregateSha256": "2862d1f309f97845c136d02da1ecb1814ae46c05b2b4e6470bf5e8cc4d3060a0",
+  "barrierReturnCounts": {
+    "0": 372253,
+    "1": 88296,
+    "2": 1645,
+    "4": 142
+  },
+  "cache": {
+    "Entries": 540,
+    "OwnedGridBytes": 1232896,
+    "SourceReadAttempts": 540,
+    "Hits": 462340
+  },
+  "actualTriangleProof": [
+    {
+      "rawCell": 33,
+      "edge": {
+        "MapId": 100,
+        "GsX": 46320,
+        "GsY": 88048,
+        "Status": 0,
+        "Location": {
+          "Status": 0,
+          "Region": {
+            "X": 90,
+            "Y": 85,
+            "GsOriginX": 46080,
+            "GsOriginY": 87040
+          },
+          "RegionArrayIndex": 14,
+          "CellX": 7,
+          "CellY": 31,
+          "WithinCellX": 16,
+          "WithinCellY": 16,
+          "StaticBarrierReturnBeforeRegionRead": null
+        },
+        "StaticBarrier": {
+          "Status": 0,
+          "Value": 1,
+          "IsKnown": true
+        },
+        "MapTrapScriptId": {
+          "Status": 0,
+          "Value": 0,
+          "IsKnown": true
+        },
+        "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038355C3039305F526567696F6E5F532E646174",
+        "RequestedMemberId": 3878722144,
+        "Origin": {
+          "Kind": 1,
+          "SourceId": "maps_s.pak",
+          "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038355C3039305F526567696F6E5F532E646174",
+          "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2F765F3038352F3039305F526567696F6E5F532E646174",
+          "UsedAsciiLowercaseRetry": false,
+          "MountIndex": 1,
+          "ConfigurationKey": 3,
+          "PackageFileId": 3878722144
+        },
+        "ContentBytes": 2100,
+        "ContentSha256": "12e266b9610bce61e101c3cbee1c61832a1a4d93218afb6a7203318dc3a96c02",
+        "Load": {
+          "Origin": 2,
+          "BarrierWrite": 1,
+          "TrapWrite": 0,
+          "BarrierLoaderReturn": 1,
+          "TrapLoaderReturn": 0,
+          "TrapSectionStatus": 1
+        },
+        "UsedExplicitPrior": false,
+        "UsedIrrelevantManagedPlaceholder": true,
+        "CacheHit": true,
+        "Rejection": null,
+        "DynamicBarrier": 0,
+        "PathPlanning": 0,
+        "Movement": 0,
+        "ScriptExecuted": false
+      },
+      "beyond": {
+        "MapId": 100,
+        "GsX": 46320,
+        "GsY": 88049,
+        "Status": 0,
+        "Location": {
+          "Status": 0,
+          "Region": {
+            "X": 90,
+            "Y": 85,
+            "GsOriginX": 46080,
+            "GsOriginY": 87040
+          },
+          "RegionArrayIndex": 14,
+          "CellX": 7,
+          "CellY": 31,
+          "WithinCellX": 16,
+          "WithinCellY": 17,
+          "StaticBarrierReturnBeforeRegionRead": null
+        },
+        "StaticBarrier": {
+          "Status": 0,
+          "Value": 0,
+          "IsKnown": true
+        },
+        "MapTrapScriptId": {
+          "Status": 0,
+          "Value": 0,
+          "IsKnown": true
+        },
+        "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038355C3039305F526567696F6E5F532E646174",
+        "RequestedMemberId": 3878722144,
+        "Origin": {
+          "Kind": 1,
+          "SourceId": "maps_s.pak",
+          "RequestedPathHex": "5C6D6170735CBDADC4CFC7F85CC8AAD6DD5C765F3038355C3039305F526567696F6E5F532E646174",
+          "OpenedPathHex": "2F6D6170732FBDADC4CFC7F82FC8AAD6DD2F765F3038352F3039305F526567696F6E5F532E646174",
+          "UsedAsciiLowercaseRetry": false,
+          "MountIndex": 1,
+          "ConfigurationKey": 3,
+          "PackageFileId": 3878722144
+        },
+        "ContentBytes": 2100,
+        "ContentSha256": "12e266b9610bce61e101c3cbee1c61832a1a4d93218afb6a7203318dc3a96c02",
+        "Load": {
+          "Origin": 2,
+          "BarrierWrite": 1,
+          "TrapWrite": 0,
+          "BarrierLoaderReturn": 1,
+          "TrapLoaderReturn": 0,
+          "TrapSectionStatus": 1
+        },
+        "UsedExplicitPrior": false,
+        "UsedIrrelevantManagedPlaceholder": true,
+        "CacheHit": true,
+        "Rejection": null,
+        "DynamicBarrier": 0,
+        "PathPlanning": 0,
+        "Movement": 0,
+        "ScriptExecuted": false
+      }
+    }
+  ],
+  "sourceProfile": "explicit successful configuration keys2,3; no supplied loose observations",
+  "originalGsExecuted": false,
+  "scriptExecuted": false,
+  "movementPerformed": false,
+  "worlddbRead": false,
+  "independentChecks": 1498
+}
