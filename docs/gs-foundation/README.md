@@ -85,6 +85,10 @@ dotnet run --project tests/GsFoundation.Files/Recovered.GsFiles.Tests.csproj -- 
 python3 -B docs/gs-foundation/filesystem/verify_evidence.py "$GS_ELF"
 ```
 
+## Stage 9: transport envelope evidence
+
+[Concrete async stream and framing audit](transport/README.md) resolves the ingress receive implementation inside the ELF: 2/4-byte little-endian total lengths including headers, with optional identify byte and payload transform. The inspected initial client path uses a five-byte header; other handshake phases alter width. Seven static verifier tests pass after integration. This stage does not implement a socket, transform, authentication or login. The existing application-opcode length table and Godot JSON format are separate layers.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

@@ -1,0 +1,15 @@
+GS transport-boundary static validation — 2026-10-03 UTC
+Original ELF opened only as bytes. No port, native binary/library execution, keys/passwords/tokens extraction or runtime changes.
+PASS pinned ELF: 6 vtables, 36 instruction sites, 19 direct calls, 12 relocations, selector branches and DT_NEEDED; static only
+test_callback_binding (__main__.EvidenceTests.test_callback_binding) ... ok
+test_deterministic_report (__main__.EvidenceTests.test_deterministic_report) ... ok
+test_header_width_bytes (__main__.EvidenceTests.test_header_width_bytes) ... ok
+test_needed_libraries (__main__.EvidenceTests.test_needed_libraries) ... ok
+test_parser_recv_call (__main__.EvidenceTests.test_parser_recv_call) ... ok
+test_receive_vtable_target (__main__.EvidenceTests.test_receive_vtable_target) ... ok
+test_wrong_input_hash (__main__.EvidenceTests.test_wrong_input_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.192s
+
+OK

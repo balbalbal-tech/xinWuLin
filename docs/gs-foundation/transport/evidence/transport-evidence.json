@@ -1,0 +1,575 @@
+{
+  "schemaVersion": 1,
+  "authority": "GS_STATIC_ELF_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "vtables": [
+    {
+      "symbol": "_ZTV20KG_AsyncSocketStream",
+      "address": 29493120,
+      "addressPoint": 29493136,
+      "size": 128,
+      "rawWords": [
+        0,
+        29493760,
+        4898784,
+        4898808,
+        4890948,
+        4892284,
+        4898838,
+        4892364,
+        4898858,
+        4893572,
+        4895280,
+        4895384,
+        4898878,
+        4898910,
+        4898958,
+        4898928
+      ]
+    },
+    {
+      "symbol": "_ZTV17KG_SocketAcceptor",
+      "address": 29493248,
+      "addressPoint": 29493264,
+      "size": 56,
+      "rawWords": [
+        0,
+        29493888,
+        4889546,
+        4889784,
+        4889920,
+        4890416,
+        4889864
+      ]
+    },
+    {
+      "symbol": "_ZTV23KG_SecuritySocketStream",
+      "address": 29493376,
+      "addressPoint": 29493392,
+      "size": 128,
+      "rawWords": [
+        0,
+        29493792,
+        4898204,
+        4898228,
+        4885060,
+        4898258,
+        4898334,
+        4885178,
+        4898410,
+        4885622,
+        4898486,
+        4898552,
+        4898642,
+        4898718,
+        4898026,
+        4898042
+      ]
+    },
+    {
+      "symbol": "_ZTV15KG_SocketStream",
+      "address": 29493504,
+      "addressPoint": 29493520,
+      "size": 128,
+      "rawWords": [
+        0,
+        29493824,
+        4898056,
+        4898080,
+        4882940,
+        4883038,
+        4883118,
+        4883158,
+        4883842,
+        4883882,
+        4882740,
+        4882844,
+        4898110,
+        4898142,
+        4898186,
+        4898160
+      ]
+    },
+    {
+      "symbol": "_ZTV16IKG_SocketStream",
+      "address": 29493632,
+      "addressPoint": 29493648,
+      "size": 128,
+      "rawWords": [
+        0,
+        29493920,
+        4505080,
+        4505080,
+        4505080,
+        4505080,
+        4505080,
+        4505080,
+        4505080,
+        4505080,
+        4505080,
+        4505080,
+        4505080,
+        4505080,
+        4898026,
+        4898042
+      ]
+    },
+    {
+      "symbol": "_ZTV9KG_Buffer",
+      "address": 29492544,
+      "addressPoint": 29492560,
+      "size": 136,
+      "rawWords": [
+        0,
+        29492896,
+        4861046,
+        4861342,
+        4861378,
+        4864510,
+        4864528,
+        4864546,
+        4864568,
+        4861288,
+        18446744073709551608,
+        29492896,
+        4861040,
+        4861335,
+        4861372,
+        4864562,
+        4861281
+      ]
+    }
+  ],
+  "relocationBindings": [
+    {
+      "got": 32021080,
+      "symbol": "_ZTV20KG_AsyncSocketStream",
+      "address": 29493120
+    },
+    {
+      "got": 32031016,
+      "symbol": "_ZTV9KG_Buffer",
+      "address": 29492544
+    },
+    {
+      "got": 32021608,
+      "symbol": "_Z13KSG_EncodeBufmPhPj",
+      "address": 4903270
+    },
+    {
+      "got": 32039928,
+      "symbol": "_Z13KSG_DecodeBufmPhPj",
+      "address": 4903216
+    },
+    {
+      "got": 32038712,
+      "symbol": "Encrypt",
+      "address": 4904449
+    },
+    {
+      "got": 32037056,
+      "symbol": "Decrypt",
+      "address": 4904911
+    },
+    {
+      "got": 32021776,
+      "symbol": "_Z19KSG_EncodeBufSimplemPhPj",
+      "address": 4903638
+    },
+    {
+      "got": 32022392,
+      "symbol": "_Z19KSG_DecodeBufSimplemPhPj",
+      "address": 4903584
+    },
+    {
+      "got": 32024528,
+      "symbol": "_Z17KSG_EncodeDynamicmPhPj",
+      "address": 4903539
+    },
+    {
+      "got": 32022016,
+      "symbol": "_Z17KSG_DecodeDynamicmPhPj",
+      "address": 4903494
+    },
+    {
+      "got": 32022664,
+      "symbol": "_Z19KSG_GenIdentifyCodePhPj",
+      "address": 4903692
+    },
+    {
+      "got": 32032984,
+      "symbol": "_Z22KSG_VerifyIdentifyCodePhPj",
+      "address": 4903846
+    }
+  ],
+  "instructionChecks": [
+    {
+      "address": 4744749,
+      "bytes": "4883c038"
+    },
+    {
+      "address": 4744774,
+      "bytes": "ffd0"
+    },
+    {
+      "address": 4745047,
+      "bytes": "4883c018"
+    },
+    {
+      "address": 4745074,
+      "bytes": "4883c020"
+    },
+    {
+      "address": 4891045,
+      "bytes": "488d5210488910"
+    },
+    {
+      "address": 4891296,
+      "bytes": "48c7809000000004000000"
+    },
+    {
+      "address": 4893616,
+      "bytes": "4883f804"
+    },
+    {
+      "address": 4893643,
+      "bytes": "4883f802"
+    },
+    {
+      "address": 4893678,
+      "bytes": "b805000000"
+    },
+    {
+      "address": 4893685,
+      "bytes": "b803000000"
+    },
+    {
+      "address": 4893931,
+      "bytes": "8b00"
+    },
+    {
+      "address": 4893982,
+      "bytes": "0fb700"
+    },
+    {
+      "address": 4894050,
+      "bytes": "3b45c4"
+    },
+    {
+      "address": 4894053,
+      "bytes": "7236"
+    },
+    {
+      "address": 4894116,
+      "bytes": "8b4060"
+    },
+    {
+      "address": 4894119,
+      "bytes": "3b45c4"
+    },
+    {
+      "address": 4894122,
+      "bytes": "7336"
+    },
+    {
+      "address": 4894602,
+      "bytes": "2945c4"
+    },
+    {
+      "address": 4894770,
+      "bytes": "895070"
+    },
+    {
+      "address": 4894845,
+      "bytes": "ffd2"
+    },
+    {
+      "address": 4894936,
+      "bytes": "c745b8fdffffff"
+    },
+    {
+      "address": 4895129,
+      "bytes": "ffd3"
+    },
+    {
+      "address": 4743302,
+      "bytes": "c744240802000000"
+    },
+    {
+      "address": 4743310,
+      "bytes": "c7042400000000"
+    },
+    {
+      "address": 4743323,
+      "bytes": "41b800200000"
+    },
+    {
+      "address": 4896457,
+      "bytes": "8b7d80"
+    },
+    {
+      "address": 4896460,
+      "bytes": "897c2408"
+    },
+    {
+      "address": 4896453,
+      "bytes": "897c2410"
+    },
+    {
+      "address": 4891707,
+      "bytes": "8b4518"
+    },
+    {
+      "address": 4891733,
+      "bytes": "8b5520"
+    },
+    {
+      "address": 4898948,
+      "bytes": "48899090000000"
+    },
+    {
+      "address": 4880879,
+      "bytes": "be02000000"
+    },
+    {
+      "address": 4890633,
+      "bytes": "be02000000"
+    },
+    {
+      "address": 4864522,
+      "bytes": "488b4020"
+    },
+    {
+      "address": 4864540,
+      "bytes": "8b401c"
+    },
+    {
+      "address": 4864827,
+      "bytes": "89501c"
+    }
+  ],
+  "directCalls": [
+    {
+      "address": 4744347,
+      "target": 4897602
+    },
+    {
+      "address": 4744461,
+      "target": 4833922
+    },
+    {
+      "address": 4745228,
+      "target": 4745364
+    },
+    {
+      "address": 4743344,
+      "target": 4895480
+    },
+    {
+      "address": 4897690,
+      "target": 4896650
+    },
+    {
+      "address": 4897724,
+      "target": 4897230
+    },
+    {
+      "address": 4896844,
+      "target": 4895974
+    },
+    {
+      "address": 4896314,
+      "target": 4891010
+    },
+    {
+      "address": 4896472,
+      "target": 4891338
+    },
+    {
+      "address": 4896172,
+      "target": 4504616
+    },
+    {
+      "address": 4897482,
+      "target": 4503288
+    },
+    {
+      "address": 4894414,
+      "target": 4505144
+    },
+    {
+      "address": 4894289,
+      "target": 4501544
+    },
+    {
+      "address": 4894743,
+      "target": 4505544
+    },
+    {
+      "address": 4894635,
+      "target": 4861512
+    },
+    {
+      "address": 4891715,
+      "target": 4879350
+    },
+    {
+      "address": 4891741,
+      "target": 4897756
+    },
+    {
+      "address": 4897795,
+      "target": 4879611
+    },
+    {
+      "address": 4896253,
+      "target": 4880382
+    }
+  ],
+  "codeRanges": [
+    {
+      "start": 4744286,
+      "endExclusive": 4745364,
+      "sha256": "d04fa33a8e6a7863e90977c9cc7594d60ceed4ea733f5a0fb19d114a17a17275",
+      "exactDynamicSymbols": []
+    },
+    {
+      "start": 4895480,
+      "endExclusive": 4895858,
+      "sha256": "989348fda4534cd96eaf05828133b41f4333bcad9cdb648b78f0b2b0fc5b0522",
+      "exactDynamicSymbols": []
+    },
+    {
+      "start": 4897602,
+      "endExclusive": 4897756,
+      "sha256": "0c2adb2d8b116ecdc83b1cdafc45d12db3c9985d897334955197431c019a83ef",
+      "exactDynamicSymbols": []
+    },
+    {
+      "start": 4895974,
+      "endExclusive": 4896650,
+      "sha256": "15ff8731f9c2c64f5dcf860220c2078fadc38ac05eae14805f0d7dd25a51dde0",
+      "exactDynamicSymbols": []
+    },
+    {
+      "start": 4891010,
+      "endExclusive": 4891338,
+      "sha256": "f6e94c13e3aad253d3e936cd775d33ca105d7a7bb0c1b1e7250bf69b7506e1e0",
+      "exactDynamicSymbols": []
+    },
+    {
+      "start": 4891338,
+      "endExclusive": 4891918,
+      "sha256": "873933af8f4f5a7c9abfa4f3e5090d66dc9c87e069f59a31c829642e47171fb6",
+      "exactDynamicSymbols": []
+    },
+    {
+      "start": 4893572,
+      "endExclusive": 4895280,
+      "sha256": "bf0d82dca693e877b77bd70c5700e4119e05b8ddaabead7868a6099f4b9fb8f3",
+      "exactDynamicSymbols": []
+    },
+    {
+      "start": 4879350,
+      "endExclusive": 4879611,
+      "sha256": "5d5e1ce4fe64817797eb4e60d286c4132ddde487c3be9d83df133095a6c9b291",
+      "exactDynamicSymbols": []
+    },
+    {
+      "start": 4879611,
+      "endExclusive": 4879819,
+      "sha256": "c1c389d2464173346509025439f22e71618257860773f957e4fb5000f746ea3e",
+      "exactDynamicSymbols": []
+    },
+    {
+      "start": 4898878,
+      "endExclusive": 4899006,
+      "sha256": "816ade1b910875917c5b58c09f5b8f661a8ddb8836c0911f2a14acf1d79f07c9",
+      "exactDynamicSymbols": []
+    },
+    {
+      "start": 4861512,
+      "endExclusive": 4861682,
+      "sha256": "6d613e8f19f64d23ad786e09b19f4f2c8396285de45c1b2cd72752cfbc30c491",
+      "exactDynamicSymbols": []
+    }
+  ],
+  "diagnostics": [
+    {
+      "address": 20305108,
+      "text": "Recv"
+    },
+    {
+      "address": 20304896,
+      "text": "uPackSize > (unsigned int)(PackHeaderLen)"
+    },
+    {
+      "address": 20304944,
+      "text": "uPackSize <= m_uRecvBufferSize"
+    },
+    {
+      "address": 20295040,
+      "text": "/libDynamicPwdLogin.so"
+    },
+    {
+      "address": 20295063,
+      "text": "CreateDynamicPwdLogin"
+    }
+  ],
+  "neededLibraries": [
+    "libdl.so.2",
+    "libpthread.so.0",
+    "librt.so.1",
+    "libstdc++.so.6",
+    "libm.so.6",
+    "libgcc_s.so.1",
+    "libc.so.6",
+    "ld-linux-x86-64.so.2"
+  ],
+  "transformSelectorBranches": [
+    {
+      "selector": -1,
+      "target": 4879461
+    },
+    {
+      "selector": 0,
+      "target": 4879479
+    },
+    {
+      "selector": 1,
+      "target": 4879503
+    },
+    {
+      "selector": 2,
+      "target": 4879527
+    },
+    {
+      "selector": 3,
+      "target": 4879551
+    }
+  ],
+  "framing": {
+    "lengthFieldWidths": [
+      2,
+      4
+    ],
+    "byteOrder": "little-endian x86 direct integer load",
+    "lengthIncludesHeader": true,
+    "optionalIdentifyByte": true,
+    "strictlyPositivePayload": true,
+    "maxTotal": "actual receive-buffer capacity at object+0x60",
+    "initialAsyncWidth": 4,
+    "clientInitTransformSelector": 0,
+    "clientInitIdentifySelector": 2,
+    "initialClientHeaderBytes": 5,
+    "callbackAlgorithmsImplemented": false
+  },
+  "boundaries": {
+    "nativeCodeExecuted": false,
+    "portsOpened": false,
+    "keysPasswordsTokensExtracted": false,
+    "authenticationOrArbiterBypassed": false,
+    "managedFramerImplemented": false,
+    "unityCompatibilityEstablished": false
+  }
+}
