@@ -35,7 +35,7 @@ public sealed partial class Recovered_NpcFreshConstruction
         WriteIndexSetupDword(operation,0x5ae40e,0x108,bits);
         // Original call at 0x5ae429 passes this+0x118 and this. No surrogate fragment.
         currentReferences[0x118]=this;
-        for(int i=0;i<8;i++)current[0x118+i]=new(0x118+i,true,null,"npc",0);
+        for(int i=0;i<8;i++)WriteCurrent(0x118+i,new(0x118+i,true,null,"npc",0));
         indexSetupTrace.Add(new(operation,0x5e9e5c,0x118,8,null,true));
         WriteIndexSetupDword(operation,0x5e9e63,0x120,0);
         WriteIndexSetupDword(operation,0x5e9e6e,0x124,0);
@@ -51,7 +51,7 @@ public sealed partial class Recovered_NpcFreshConstruction
     {
         // Only the nine fixed scalar locations above are callable; none overlaps a
         // source reference. This is deliberately not a public arbitrary-memory writer.
-        for(int i=0;i<4;i++)current[offset+i]=new(offset+i,true,unchecked((byte)(bits>>(8*i))),null,null);
+        for(int i=0;i<4;i++)WriteCurrent(offset+i,new(offset+i,true,unchecked((byte)(bits>>(8*i))),null,null));
         indexSetupTrace.Add(new(operation,site,offset,4,bits,false));
     }
 

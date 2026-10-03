@@ -1,0 +1,17 @@
+PASS exact normal allocation/release/scalar order
+PASS two independent held maps/nodes and exact iterator relations
+PASS 176 unwritten scalar bytes, only late 16 zero bytes
+PASS normal audit immutable; later cleanup separately identified NEW
+PASS all eight deterministic failures roll back without publication
+PASS exhaustive cumulative byte budget boundaries
+PASS exhaustive peak live byte budget boundaries
+PASS all request budget boundaries
+PASS seeded mixed budgets and injection oracle
+PASS negative/excessive budgets fail before construction
+PASS wrong-owner, released temporary, null and indexing guards
+PASS arena wrong-owner/double-release guards retain other owner's backing
+PASS owner disposal rejects double and later storage use
+PASS public API exposes no raw pointer, arbitrary copy, mutation callback or fresh token
+PASS parallel owners and serialized disposal prevent cross-owner lifetime races
+PASS source-unknown payload remains unknown on repeat construction
+PASS 16 scenarios / 272082 assertions

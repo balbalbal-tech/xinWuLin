@@ -1,0 +1,14 @@
+PASS fresh identity remains original zero and no store observation is invented
+PASS same-root DWORD store matches exact proved source PC and width
+PASS every uint32 boundary including zero and skipped counter residues is accepted
+PASS unknown prior identity is overwritten without an invented pre-read guard
+PASS all other 6700 current byte facts survive identity mutation
+PASS constructor and index heartbeat histories remain independent and unchanged
+PASS all held tree list map node child owner and backing identities are preserved
+PASS identity is not derived from index and repeated values have no uniqueness gate
+PASS source counter arithmetic stays separate and zero wrap is not skipped
+PASS latest observation is an owned bounded nullable value across repeated stores
+PASS disposed root rejects before any byte or latest-observation mutation
+PASS 10000 random uint32 writes preserve source bits and neighboring index
+PASS no production default seed global counter or registry object is added
+PASS 13 scenarios / 76853 assertions

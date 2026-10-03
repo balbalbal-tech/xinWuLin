@@ -1,0 +1,30 @@
+Debug NpcCompactRuntime: PASS 9 scenarios / 396511 assertions
+Release NpcCompactRuntime: PASS 9 scenarios / 396511 assertions
+Debug NpcFreshConstruction: PASS 21 scenarios / 681633 assertions
+Release NpcFreshConstruction: PASS 21 scenarios / 681633 assertions
+Debug NpcIndexSetup: PASS 14 scenarios / 898677 assertions
+Release NpcIndexSetup: PASS 14 scenarios / 898677 assertions
+Debug NpcIdentityStore: PASS 13 scenarios / 76853 assertions
+Release NpcIdentityStore: PASS 13 scenarios / 76853 assertions
+Debug NpcHeartbeatEntry: PASS 17 scenarios / 48643 assertions
+Release NpcHeartbeatEntry: PASS 17 scenarios / 48643 assertions
+Debug NpcBlockMaterialization: NPC_BLOCK_MATERIALIZATION_PASS scenarios=9 assertions=371
+Release NpcBlockMaterialization: NPC_BLOCK_MATERIALIZATION_PASS scenarios=9 assertions=371
+Debug NpcPoolInitialization: NPC_COLD_POOL_PASS scenarios=10 assertions=43497
+Release NpcPoolInitialization: NPC_COLD_POOL_PASS scenarios=10 assertions=43497
+Debug NpcEntityPrefixIntegration: PASS: 25 public-API integration checks; actual block/reservation/index/heartbeat prefix/reuse/disposal; no world, identity allocation, AI body or original GS execution
+Release NpcEntityPrefixIntegration: PASS: 25 public-API integration checks; actual block/reservation/index/heartbeat prefix/reuse/disposal; no world, identity allocation, AI body or original GS execution
+Debug ActorPool: PASS 12/12 scenarios, 883918 assertions
+Release ActorPool: PASS 12/12 scenarios, 883918 assertions
+Debug ActorSubobjects: PASS 10/10; 180842 assertions
+Release ActorSubobjects: PASS 10/10; 180842 assertions
+Debug AttributeConstruction: PASS 14/14; 713693 assertions
+Release AttributeConstruction: PASS 14/14; 713693 assertions
+Debug AttributeFreshReset: PASS 14/14; 697234 assertions
+Release AttributeFreshReset: PASS 14/14; 697234 assertions
+Debug Ef8ManagedStorage: PASS 16 scenarios / 272082 assertions
+Release Ef8ManagedStorage: PASS 16 scenarios / 272082 assertions
+Debug CharacterConstruction: PASS 12/12; 395186 assertions
+Release CharacterConstruction: PASS 12/12; 395186 assertions
+Historical original-byte proof: complete fresh normal path plus30/30 tests, exact baseline snapshot; generated current plan unchanged
+Heap limit:536870912 B. Actual first block199 and full pool1990 measured, allocated/released, all weak roots collected

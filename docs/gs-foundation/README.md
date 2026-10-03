@@ -383,6 +383,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The explicit full-file deployment profile](npc-capacity-2000-override/README.md) changes only MaxNpcCount60000 to2000, preserving every other field and original CRLF byte. Independent Debug/Release each pass forty assertions with identical results, and the staged Git blob hash is checked against the tested140-byte file. Original PAK/member hashes remain unchanged. The actual parser reports2000 slots, stride200 and199 first-block roots; this profile test deliberately uses the old eight-root audit budget and verifies truthful rejection. Compact capacity and activation are following independent work. [Integration evidence](npc-capacity-2000-override-integration.json) records that precise boundary.
 
+## Stage 82: actual compact storage for the2000-slot target
+
+[The explicit compact representation](npc-compact-runtime/README.md) preserves the same root type, real children, source plan, typed identities, unknown bytes and histories while materializing rich snapshots only on request. Independent Debug/Release each pass nine new scenarios / 396,511 assertions and thirteen unchanged regression suites; thirty historical static tests and a clean full-server build also pass. Parent tests actually construct199 and1990 roots under a512MiB managed cap, exercise all valid slots and Full/reuse boundaries, then release every root with zero weak survivors. Full-pool active retained memory is315,455,536 bytes and process RSS373,186,560 bytes in this local run. The old audit8/32 limits remain unchanged; compact selection and logical budgets are explicit. [Integration evidence](npc-compact-runtime-integration.json) keeps historical proof, current behavior and local memory samples distinct. Config/cold-pool composition follows separately.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

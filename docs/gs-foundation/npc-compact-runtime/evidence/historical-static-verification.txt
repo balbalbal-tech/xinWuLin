@@ -1,0 +1,36 @@
+PASS full fresh local root through 5a9102: 714 mixed effects/facts, 53 reads, 23 decisions, 1353 bounded unknown bytes; no native execution
+test_01_deterministic (__main__.Tests.test_01_deterministic) ... ok
+test_02_wrong_elf (__main__.Tests.test_02_wrong_elf) ... ok
+test_03_catalog_pin (__main__.Tests.test_03_catalog_pin) ... ok
+test_04_changed_bytes (__main__.Tests.test_04_changed_bytes) ... ok
+test_05_changed_operand (__main__.Tests.test_05_changed_operand) ... ok
+test_06_missing_local_helper (__main__.Tests.test_06_missing_local_helper) ... ok
+test_07_missing_summary (__main__.Tests.test_07_missing_summary) ... ok
+test_08_virtual_type_order (__main__.Tests.test_08_virtual_type_order) ... ok
+test_09_only_metadata_global_reads (__main__.Tests.test_09_only_metadata_global_reads) ... ok
+test_10_runtime_global_substitution_rejected (__main__.Tests.test_10_runtime_global_substitution_rejected) ... ok
+test_11_nonnull_ef8_callback_not_faked (__main__.Tests.test_11_nonnull_ef8_callback_not_faked) ... ok
+test_12_nonnull_root_destructor_not_faked (__main__.Tests.test_12_nonnull_root_destructor_not_faked) ... ok
+test_13_nonempty_deque_not_faked (__main__.Tests.test_13_nonempty_deque_not_faked) ... ok
+test_14_cross_region_pointer_subtraction_rejected (__main__.Tests.test_14_cross_region_pointer_subtraction_rejected) ... ok
+test_15_empty_tree_clear_needs_constructor_proven_root (__main__.Tests.test_15_empty_tree_clear_needs_constructor_proven_root) ... ok
+test_16_same_attribute_read_preconditions (__main__.Tests.test_16_same_attribute_read_preconditions) ... ok
+test_17_all_unknown_bytes_survive_all_256_initial_patterns (__main__.Tests.test_17_all_unknown_bytes_survive_all_256_initial_patterns) ... ok
+test_18_root_reset_order (__main__.Tests.test_18_root_reset_order) ... ok
+test_19_post_reset_owner_calls_are_inside_actual_constructor (__main__.Tests.test_19_post_reset_owner_calls_are_inside_actual_constructor) ... ok
+test_20_identity_and_stamp_are_actual_writes (__main__.Tests.test_20_identity_and_stamp_are_actual_writes) ... ok
+test_21_precise_signed_finite_loops (__main__.Tests.test_21_precise_signed_finite_loops) ... ok
+test_22_changed_loop_bound_rejected (__main__.Tests.test_22_changed_loop_bound_rejected) ... ok
+test_23_outside_root_write_rejected (__main__.Tests.test_23_outside_root_write_rejected) ... ok
+test_24_source_width12_is_required_for_deque_formula (__main__.Tests.test_24_source_width12_is_required_for_deque_formula) ... ok
+test_25_generated_plan_is_derived_from_bytes_not_manual_stub (__main__.Tests.test_25_generated_plan_is_derived_from_bytes_not_manual_stub) ... ok
+test_26_final_fact_summaries_are_labeled (__main__.Tests.test_26_final_fact_summaries_are_labeled) ... ok
+test_27_all_source_dependencies_unchanged_or_reviewed_shared_delta (__main__.Tests.test_27_all_source_dependencies_unchanged_or_reviewed_shared_delta) ... ok
+test_28_normal_native_name_not_invented (__main__.Tests.test_28_normal_native_name_not_invented) ... ok
+test_29_no_runtime_pool_or_world_grant (__main__.Tests.test_29_no_runtime_pool_or_world_grant) ... ok
+test_30_actual_owner_sources_are_this_not_constant_pointer_numbers (__main__.Tests.test_30_actual_owner_sources_are_this_not_constant_pointer_numbers) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 10.306s
+
+OK

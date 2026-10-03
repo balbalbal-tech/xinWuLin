@@ -1,0 +1,15 @@
+PASS fresh API and null current owner remain unchanged until explicit operation
+PASS actual same-root owner and all three int32 stores match the ELF write order
+PASS all signed int32 boundary patterns copy without pool restrictions
+PASS repeated equal input still performs all ten stores with separate NEW trace ordinal
+PASS six previously nonzero fields are actually overwritten on the same authoritative store
+PASS all unwritten and already-known bytes outside the exact 44-byte set survive
+PASS constructor facts and all child/history snapshots remain immutable across mutation
+PASS all held child tree list map node and backing identities remain identical
+PASS identity kind stamp queue world and position facts are not index side effects
+PASS owned traces and snapshots cannot write through to current or past operations
+PASS disposed root rejects before any write or appended trace
+PASS NEW trace ordinal overflow rejects before source-mapped writes
+PASS independent roots keep distinct self references and serialized per-root state
+PASS random int32 oracle keeps actual ownership and bounded latest-operation trace
+PASS 14 scenarios / 898677 assertions

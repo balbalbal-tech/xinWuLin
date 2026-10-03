@@ -1,0 +1,15 @@
+PASS Closed fresh-path ELF evidence
+PASS Exact constructor then reset source order
+PASS All scalar bytes against independent ELF write oracle
+PASS Fill endpoints and override order
+PASS 223 unknown bytes within bounded represented prefix
+PASS Original 26 child instances retained
+PASS Tree header clears preserve same sentinels and padding
+PASS Vector capacity and three sentinel lists preserved
+PASS Two separate known-null owners and event early return
+PASS Owned output arrays and guarded scalar reads
+PASS No arbitrary-state reset or freshness-token API
+PASS Existing constructor boundary remains truthful
+PASS Post-publication list mutation cannot enable cleanup
+PASS Repeated isolated complete state oracle
+PASS 14/14; 697234 assertions

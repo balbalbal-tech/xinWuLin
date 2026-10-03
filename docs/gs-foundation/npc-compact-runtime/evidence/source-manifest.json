@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "publishedBaseline": "0c14bb921eac1005aef2e479de6c749c24334f70",
+  "originalElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceFiles": [
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcFreshConstruction.cs",
+      "beforeSha256": "99d41b35a4f5c738a30e43e2fa9b8fa88c442e37cac063b5e1ec4dcc57b169f5",
+      "afterSha256": "6862bee70a39a78b7f664723b55787e828cfbc94a5c78c689413358f2cf9083c"
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcIndexSetup.cs",
+      "beforeSha256": "e3ed9d85679c49c7b98c87140e9c76be92aee764f5801df2b4d130a52b01c148",
+      "afterSha256": "8595acd74fc0526b7366f386a752079b9f5995aca2dc8a68b76bfc1edcbb3538"
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcIdentityStore.cs",
+      "beforeSha256": "c83caa5384296a474142548f1b81b2ad27389a1cf16f6aaa6ce9d8ec85b2e4be",
+      "afterSha256": "9231c264ac2f2bc69e97193f3fbb6cfadeb8b1d632d9e0961eeb25aeecf97ca0"
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcHeartbeatEntry.cs",
+      "beforeSha256": "ea8d0cec5abb8168fcd86faf3c5b21469624864b257496ea0228e707710d4218",
+      "afterSha256": "2cab9a5a7423e25b24ec7e6730a4cdad191599bce6c6da399e73ec294b41f3ae"
+    },
+    {
+      "path": "server/GS/NpcBlockMaterialization/New_OwnedNpcBlocks.cs",
+      "beforeSha256": "a22c447bec2edf41d973e20da7e692eccc589b48ae0d38d18b937c745d780113",
+      "afterSha256": "c2069b68a8ea3626fd12bce22bf8c02b9376c6eeac15853b79792ed8d37418e5"
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/New_CompactNpcFacts.cs",
+      "beforeSha256": null,
+      "afterSha256": "cd0f8cc160f43f2a3cb3aebac7a8509ef3e0a0dcaaca6aacb0caac0227629115"
+    },
+    {
+      "path": "server/GS/NpcBlockMaterialization/New_CompactRuntimeProfile.cs",
+      "beforeSha256": null,
+      "afterSha256": "26088cffaaabec85629a862e89cf7ee37ac2bccd2e1fb7d980e30c756b745a57"
+    }
+  ],
+  "unchangedInitializationPlan": {
+    "path": "server/GS/NpcFreshConstruction/Recovered_NpcInitializationPlan.g.cs",
+    "sha256": "a142cdb588083028da91205a54434214f551f8e3b70da30d8caebb18c80aaab4"
+  },
+  "boundaries": {
+    "originalAuditDefaultRoots": 8,
+    "originalAuditHardRoots": 32,
+    "explicitCompactHardRoots": 1990,
+    "explicitCompactRegistrySlots": 2000,
+    "sourceStride": 200,
+    "sourceObjectsPerBlock": 199,
+    "firstBlockSourceArrayLogicalBytes": 1334104,
+    "sourceNativeExecution": false,
+    "luaExecution": false,
+    "worlddbUsed": false,
+    "coldPoolConfigChanged": false,
+    "unknownBytesInFreshRoot": 1353,
+    "sameActualChildrenAndOwnerReferences": true,
+    "originalEvidenceUnchanged": true
+  }
+}

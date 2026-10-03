@@ -1,0 +1,11 @@
+PASS Static contract and bounded completion
+PASS Unknown differs from witnessed null and zero
+PASS Owner helper writes exactly six int32 values
+PASS Null-owner constructor wrapper is repeatable
+PASS Managed reference identity and no owner mutation
+PASS Index setup closes original callee sequence
+PASS All int32 boundary indices retain raw bits
+PASS Owned snapshots retain prior state
+PASS Multiple fragments cannot share mutable child state
+PASS Seeded field/byte-store oracle
+PASS 10/10; 180842 assertions

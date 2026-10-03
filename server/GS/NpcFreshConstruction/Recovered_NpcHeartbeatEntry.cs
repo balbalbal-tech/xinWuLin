@@ -57,7 +57,7 @@ public sealed partial class Recovered_NpcFreshConstruction
             return ReturnHeartbeat(Recovered_HeldNpcHeartbeatOutcome.SameFrameReturned,false);
 
         ObserveHeartbeatFrame(0x5aa0c7,observedStableGlobalFrame);
-        for(int i=0;i<4;i++)current[0x18e8+i]=new(0x18e8+i,true,unchecked((byte)(observedStableGlobalFrame>>(8*i))),null,null);
+        for(int i=0;i<4;i++)WriteCurrent(0x18e8+i,new(0x18e8+i,true,unchecked((byte)(observedStableGlobalFrame>>(8*i))),null,null));
         heartbeatEntryTrace.Add(new(0x5aa0ce,Recovered_NpcHeartbeatObservationKind.StampWrite,0x18e8,observedStableGlobalFrame,null));
 
         // Deliberately read only AFTER the source stamp store. Unknown kind preserves
@@ -86,7 +86,7 @@ public sealed partial class Recovered_NpcFreshConstruction
         value=0;
         for(int i=0;i<4;i++)
         {
-            var b=current[offset+i];
+            var b=ReadCurrent(offset+i);
             if(!b.IsKnown||b.Value is null)return false;
             value|=(uint)b.Value.Value<<(i*8);
         }

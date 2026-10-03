@@ -1,0 +1,234 @@
+{
+  "sourceBaseline": "0c14bb921eac1005aef2e479de6c749c24334f70",
+  "allBuildsZeroWarningsAndErrors": true,
+  "managedReports": [
+    {
+      "project": "NpcCompactRuntime",
+      "configuration": "Debug",
+      "result": "PASS 9 scenarios / 396511 assertions",
+      "testsSha256": "b51ed97b2104efb7da23e0f5363329ed63c04adc3ec87dd2eb6ed405adc16ca1",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "NpcCompactRuntime",
+      "configuration": "Release",
+      "result": "PASS 9 scenarios / 396511 assertions",
+      "testsSha256": "b51ed97b2104efb7da23e0f5363329ed63c04adc3ec87dd2eb6ed405adc16ca1",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "NpcFreshConstruction",
+      "configuration": "Debug",
+      "result": "PASS 21 scenarios / 681633 assertions",
+      "testsSha256": "3ff2f269ff0ccd5e7763bf3a3ca51bf2b70db3b0237d3b89358152bfc0c36cc7",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "NpcFreshConstruction",
+      "configuration": "Release",
+      "result": "PASS 21 scenarios / 681633 assertions",
+      "testsSha256": "3ff2f269ff0ccd5e7763bf3a3ca51bf2b70db3b0237d3b89358152bfc0c36cc7",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "NpcIndexSetup",
+      "configuration": "Debug",
+      "result": "PASS 14 scenarios / 898677 assertions",
+      "testsSha256": "f62927ffe028ecafddce4f9f23892e2325fc032be1a17fb022fef402501a2e63",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "NpcIndexSetup",
+      "configuration": "Release",
+      "result": "PASS 14 scenarios / 898677 assertions",
+      "testsSha256": "f62927ffe028ecafddce4f9f23892e2325fc032be1a17fb022fef402501a2e63",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "NpcIdentityStore",
+      "configuration": "Debug",
+      "result": "PASS 13 scenarios / 76853 assertions",
+      "testsSha256": "28ac0f474dd79f885d618817bba669f0cd72362e6936616f2bab0fadd78c1e77",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "NpcIdentityStore",
+      "configuration": "Release",
+      "result": "PASS 13 scenarios / 76853 assertions",
+      "testsSha256": "28ac0f474dd79f885d618817bba669f0cd72362e6936616f2bab0fadd78c1e77",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "NpcHeartbeatEntry",
+      "configuration": "Debug",
+      "result": "PASS 17 scenarios / 48643 assertions",
+      "testsSha256": "656bb0246abe1a53cac45e2727c3edef9f02730e30a562355a0fe0974954fa51",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "NpcHeartbeatEntry",
+      "configuration": "Release",
+      "result": "PASS 17 scenarios / 48643 assertions",
+      "testsSha256": "656bb0246abe1a53cac45e2727c3edef9f02730e30a562355a0fe0974954fa51",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "NpcBlockMaterialization",
+      "configuration": "Debug",
+      "result": "NPC_BLOCK_MATERIALIZATION_PASS scenarios=9 assertions=371",
+      "testsSha256": "56eca19dd0eb5593b98a24c07b591e86e21e1f8fdafd302dd88a6bf56eb6be84",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "NpcBlockMaterialization",
+      "configuration": "Release",
+      "result": "NPC_BLOCK_MATERIALIZATION_PASS scenarios=9 assertions=371",
+      "testsSha256": "56eca19dd0eb5593b98a24c07b591e86e21e1f8fdafd302dd88a6bf56eb6be84",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "NpcPoolInitialization",
+      "configuration": "Debug",
+      "result": "NPC_COLD_POOL_PASS scenarios=10 assertions=43497",
+      "testsSha256": "e3fbeb3e7319b52b4eb647ba4eda1cb56bc5a3a5de4234830e008b3563321478",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "NpcPoolInitialization",
+      "configuration": "Release",
+      "result": "NPC_COLD_POOL_PASS scenarios=10 assertions=43497",
+      "testsSha256": "e3fbeb3e7319b52b4eb647ba4eda1cb56bc5a3a5de4234830e008b3563321478",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "NpcEntityPrefixIntegration",
+      "configuration": "Debug",
+      "result": "PASS: 25 public-API integration checks; actual block/reservation/index/heartbeat prefix/reuse/disposal; no world, identity allocation, AI body or original GS execution",
+      "testsSha256": "74b29fa580876b2155bf153345129af951ecb55df1358f84567f2f23efce4a06",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "NpcEntityPrefixIntegration",
+      "configuration": "Release",
+      "result": "PASS: 25 public-API integration checks; actual block/reservation/index/heartbeat prefix/reuse/disposal; no world, identity allocation, AI body or original GS execution",
+      "testsSha256": "74b29fa580876b2155bf153345129af951ecb55df1358f84567f2f23efce4a06",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "ActorPool",
+      "configuration": "Debug",
+      "result": "PASS 12/12 scenarios, 883918 assertions",
+      "testsSha256": "962bf2c4e1f4cf0d4b1198d9ad7ba595b08036d49e41e89c63bae9e68dcc7a01",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "ActorPool",
+      "configuration": "Release",
+      "result": "PASS 12/12 scenarios, 883918 assertions",
+      "testsSha256": "962bf2c4e1f4cf0d4b1198d9ad7ba595b08036d49e41e89c63bae9e68dcc7a01",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "ActorSubobjects",
+      "configuration": "Debug",
+      "result": "PASS 10/10; 180842 assertions",
+      "testsSha256": "dd0ffa0062c571e5feaeb0f251b9249e63569efcc39a805614aa8076b1c4213c",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "ActorSubobjects",
+      "configuration": "Release",
+      "result": "PASS 10/10; 180842 assertions",
+      "testsSha256": "dd0ffa0062c571e5feaeb0f251b9249e63569efcc39a805614aa8076b1c4213c",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "AttributeConstruction",
+      "configuration": "Debug",
+      "result": "PASS 14/14; 713693 assertions",
+      "testsSha256": "1bebd2517a596445f2e5a5b883e8d617402eafcfa148a80fbf04b8e98e2ac89a",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "AttributeConstruction",
+      "configuration": "Release",
+      "result": "PASS 14/14; 713693 assertions",
+      "testsSha256": "1bebd2517a596445f2e5a5b883e8d617402eafcfa148a80fbf04b8e98e2ac89a",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "AttributeFreshReset",
+      "configuration": "Debug",
+      "result": "PASS 14/14; 697234 assertions",
+      "testsSha256": "20ad83f85756d2097d176e06fbdfc6324b3481ba0017ca0ed26d57360e4c2ff8",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "AttributeFreshReset",
+      "configuration": "Release",
+      "result": "PASS 14/14; 697234 assertions",
+      "testsSha256": "20ad83f85756d2097d176e06fbdfc6324b3481ba0017ca0ed26d57360e4c2ff8",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "Ef8ManagedStorage",
+      "configuration": "Debug",
+      "result": "PASS 16 scenarios / 272082 assertions",
+      "testsSha256": "78dcdb6766e959fdc2f71b0a29edbc580bf11700aab0e9457f4e225ebbd03a71",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "Ef8ManagedStorage",
+      "configuration": "Release",
+      "result": "PASS 16 scenarios / 272082 assertions",
+      "testsSha256": "78dcdb6766e959fdc2f71b0a29edbc580bf11700aab0e9457f4e225ebbd03a71",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "CharacterConstruction",
+      "configuration": "Debug",
+      "result": "PASS 12/12; 395186 assertions",
+      "testsSha256": "f22a826180c584be6e3b72c444b334ec76ccdc81e43f0db8eb795b177977eaca",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "project": "CharacterConstruction",
+      "configuration": "Release",
+      "result": "PASS 12/12; 395186 assertions",
+      "testsSha256": "f22a826180c584be6e3b72c444b334ec76ccdc81e43f0db8eb795b177977eaca",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    }
+  ],
+  "historicalStaticTests": 30,
+  "historicalStaticPassed": true,
+  "originalSourcePlanUnchanged": true,
+  "originalNativeCodeExecuted": false
+}

@@ -17,7 +17,7 @@ public sealed partial class Recovered_NpcFreshConstruction
     {
         RequireLive();
         for(int i=0;i<4;i++)
-            current[8+i]=new(8+i,true,unchecked((byte)(sourceIdentityBits>>(8*i))),null,null);
+            WriteCurrent(8+i,new(8+i,true,unchecked((byte)(sourceIdentityBits>>(8*i))),null,null));
         lastIdentityStore=new(0x4d488a,8,4,sourceIdentityBits);
     }
 

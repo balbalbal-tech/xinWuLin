@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("GsFoundation.NpcFreshConstruction.Tests")]
+[assembly: InternalsVisibleTo("GsFoundation.NpcCompactRuntime.Tests")]
 
 namespace Jianxia2.Server.GS.Actors;
 
@@ -37,7 +38,15 @@ public sealed class Recovered_Npc1240CurrentView
 public sealed partial class Recovered_NpcFreshConstruction : IDisposable
 {
     public const int RepresentedExtent=0x1a30; // Bounded write/read prefix, not native sizeof.
-    private readonly Recovered_NpcCurrentByte[] current=Enumerable.Range(0,RepresentedExtent).Select(i=>new Recovered_NpcCurrentByte(i,false,null,null,null)).ToArray();
+    // Original audit storage remains the default, including its private regression seams.
+    private readonly Recovered_NpcCurrentByte[] current;
+    private readonly New_CompactNpcFacts? compactCurrent;
+    private readonly Dictionary<int,New_CompactNpcFacts> compactHistory=[];
+    private New_CompactNpcFacts? compactPreResetHistory;
+    private Recovered_NpcCurrentByte ReadCurrent(int offset)=>compactCurrent is null?current[offset]:compactCurrent.Read(offset);
+    private void WriteCurrent(int offset,Recovered_NpcCurrentByte value)
+    { if(compactCurrent is null)current[offset]=value;else compactCurrent.Write(offset,value); }
+    private Recovered_NpcCurrentByte[] CopyFacts(int offset,int length)=>compactCurrent is null?current.AsSpan(offset,length).ToArray():compactCurrent.Copy(offset,length);
     private readonly Dictionary<(string,ulong),object> addresses=[];
     private readonly Dictionary<int,object> currentReferences=[];
     private readonly Dictionary<int,Recovered_NpcCurrentByte[]> history=[];
@@ -57,8 +66,10 @@ public sealed partial class Recovered_NpcFreshConstruction : IDisposable
     private Recovered_NpcMemoryAccounting accounting;
     private bool completed,disposed;
     private Recovered_NpcCurrentByte[] preResetHistory=[];
-    private Recovered_NpcFreshConstruction()
+    private Recovered_NpcFreshConstruction(bool compact)
     {
+        current=compact?[]:Enumerable.Range(0,RepresentedExtent).Select(i=>new Recovered_NpcCurrentByte(i,false,null,null,null)).ToArray();
+        if(compact)compactCurrent=new(RepresentedExtent);
         addresses.Add(("npc",0),this);
         CurrentEf8=new(this);CurrentChild1240=new(this);
     }
@@ -68,7 +79,7 @@ public sealed partial class Recovered_NpcFreshConstruction : IDisposable
     public int CurrentIndexAt0c=>unchecked((int)ReadKnownDword(12));
     public int CurrentKindAt15c=>unchecked((int)ReadKnownDword(0x15c));
     public uint CurrentFrameStampAt18e8=>ReadKnownDword(0x18e8);
-    public string CurrentVirtualType { get { RequireLive();return current[0].ReferenceTag=="symbol:_ZTV4KNpc"?"KNpc":throw new InvalidOperationException("Unknown source virtual type."); } }
+    public string CurrentVirtualType { get { RequireLive();return ReadCurrent(0).ReferenceTag=="symbol:_ZTV4KNpc"?"KNpc":throw new InvalidOperationException("Unknown source virtual type."); } }
     public Recovered_NpcMemoryAccounting ReadManagedAccounting()=>accounting;
     private static void Require(bool x,string reason) { if(!x)throw new InvalidOperationException("NEW private fresh invariant: "+reason); }
     private void RequireLive() { if(!completed||disposed)throw new ObjectDisposedException(nameof(Recovered_NpcFreshConstruction)); }
@@ -95,7 +106,7 @@ public sealed partial class Recovered_NpcFreshConstruction : IDisposable
         {
             Require(p.Tag=="fill"||p.Width<=8||p.Value==0,"unbounded scalar store");
             foreach(int k in currentReferences.Keys.Where(k=>k<p.Offset+p.Width&&k+8>p.Offset).ToArray())currentReferences.Remove(k);
-            for(int i=0;i<p.Width;i++)current[p.Offset+i]=new(p.Offset+i,true,p.Tag=="fill"?unchecked((byte)p.Value):i<8?unchecked((byte)(p.Value>>(8*i))):(byte)0,null,null);
+            for(int i=0;i<p.Width;i++)WriteCurrent(p.Offset+i,new(p.Offset+i,true,p.Tag=="fill"?unchecked((byte)p.Value):i<8?unchecked((byte)(p.Value>>(8*i))):(byte)0,null,null));
         }
         else
         {
@@ -103,11 +114,12 @@ public sealed partial class Recovered_NpcFreshConstruction : IDisposable
             if(p.Tag.StartsWith("symbol:",StringComparison.Ordinal))value=new SourceVirtualMetadata(p.Tag,p.Value);
             else value=addresses.TryGetValue((p.Tag,p.Value),out var found)?found:throw new InvalidOperationException($"Missing held reference {p.Tag}/{p.Value:x}.");
             currentReferences[p.Offset]=value;
-            for(int i=0;i<8;i++)current[p.Offset+i]=new(p.Offset+i,true,null,p.Tag,p.Value);
+            for(int i=0;i<8;i++)WriteCurrent(p.Offset+i,new(p.Offset+i,true,null,p.Tag,p.Value));
         }
     }
     private sealed record SourceVirtualMetadata(string Name,ulong TableAddend);
-    private bool IsKnownNull(int offset)=>current.AsSpan(offset,8).ToArray().All(x=>x.IsKnown&&x.Value==0);
+    private bool IsKnownNull(int offset)
+    {for(int i=0;i<8;i++){var b=ReadCurrent(offset+i);if(!b.IsKnown||b.Value!=0)return false;}return true;}
     private void GuardTree(Recovered_FreshTreeHeader h)=>Require(h.RootAt10 is null&&h.CountAt28==0&&ReferenceEquals(h.HeaderAt08,h.LeftAt18)&&ReferenceEquals(h.HeaderAt08,h.RightAt20),"tree is no longer fresh-empty");
     private void GuardEf8Empty()
     {
@@ -129,8 +141,12 @@ public sealed partial class Recovered_NpcFreshConstruction : IDisposable
         switch(p.Action)
         {
             case Recovered_NpcPlanAction.Store:Store(p);break;
-            case Recovered_NpcPlanAction.CapturePreReset:preResetHistory=(Recovered_NpcCurrentByte[])current.Clone();break;
-            case Recovered_NpcPlanAction.CaptureHistory:history.Add(p.Offset,current.AsSpan(p.Offset,p.Width).ToArray());break;
+            case Recovered_NpcPlanAction.CapturePreReset:
+                if(compactCurrent is null)preResetHistory=(Recovered_NpcCurrentByte[])current.Clone();
+                else compactPreResetHistory=compactCurrent.Snapshot(0,RepresentedExtent);break;
+            case Recovered_NpcPlanAction.CaptureHistory:
+                if(compactCurrent is null)history.Add(p.Offset,current.AsSpan(p.Offset,p.Width).ToArray());
+                else compactHistory.Add(p.Offset,compactCurrent.Snapshot(p.Offset,p.Width));break;
             case Recovered_NpcPlanAction.ConstructCharacter:
                 character=Recovered_CoreCharacterConstruction.Recovered_ConstructCharacterAt5ff9f8();RegisterTree(0x10,character.CoreChildAt10.TreeAt00);RegisterTree(0x40,character.CoreChildAt10.TreeAt30);break;
             case Recovered_NpcPlanAction.ConstructAttribute:attribute=Recovered_AttributeConstruction.Recovered_ConstructAt60633c();RegisterAttribute();break;
@@ -167,13 +183,18 @@ public sealed partial class Recovered_NpcFreshConstruction : IDisposable
         }
     }
     private sealed class NewAllocationFailure(string message):Exception(message);
-    public static Recovered_NpcConstructionResult Recovered_ConstructFreshAt5a8f9c(Recovered_NpcConstructionLimits? limit=null)
+    public static Recovered_NpcConstructionResult Recovered_ConstructFreshAt5a8f9c(Recovered_NpcConstructionLimits? limit=null)=>Construct(limit,false);
+    /// <summary>Explicit NEW compact owned representation. Runs the identical source plan and
+    /// holds identical actual children, typed references, independent history and backing resources.
+    /// Diagnostic copies are materialized on request; compact storage is not native layout.</summary>
+    public static Recovered_NpcConstructionResult New_ConstructCompactFreshAt5a8f9c(Recovered_NpcConstructionLimits? limit=null)=>Construct(limit,true);
+    private static Recovered_NpcConstructionResult Construct(Recovered_NpcConstructionLimits? limit,bool compact)
     {
         limit??=new();if(limit.MaxAllocationRequests is <0 or >9||limit.MaxCumulativeLogicalBytes is <0 or >2776||limit.MaxLiveLogicalBytes is <0 or >1696||limit.FailBeforeAllocationRequest is <0 or >9)throw new ArgumentOutOfRangeException(nameof(limit));
         Recovered_NpcFreshConstruction? root=null;
         try
         {
-            root=new();foreach(var step in Recovered_NpcInitializationPlan.Steps)root.Perform(step,limit);
+            root=new(compact);foreach(var step in Recovered_NpcInitializationPlan.Steps)root.Perform(step,limit);
             Require(root.currentReferences.TryGetValue(0xfb0,out var ef8Owner)&&ReferenceEquals(ef8Owner,root),"post-reset EF8 owner not bound");
             Require(root.currentReferences.TryGetValue(0x12e8,out var owner1240)&&ReferenceEquals(owner1240,root),"post-reset 1240 owner not bound");
             root.completed=true;return new(root,null,root.accounting);
@@ -195,16 +216,16 @@ public sealed partial class Recovered_NpcFreshConstruction : IDisposable
     {RequireLive();return currentReferences.TryGetValue(offset,out var value)&&value is Recovered_NpcFreshConstruction owner?owner:throw new InvalidOperationException("Current typed owner is not known.");}
     internal bool ReadNullAt(int offset){RequireLive();return IsKnownNull(offset);}
     public Recovered_NpcCurrentByte[] CopyCurrentRange(int offset,int length)
-    {RequireLive();if(offset<0||length<0||offset>RepresentedExtent-length)throw new ArgumentOutOfRangeException(nameof(offset));return current.AsSpan(offset,length).ToArray();}
+    {RequireLive();if(offset<0||length<0||offset>RepresentedExtent-length)throw new ArgumentOutOfRangeException(nameof(offset));return CopyFacts(offset,length);}
     public uint ReadKnownDword(int offset)
     {
         RequireLive();if(offset<0||offset>RepresentedExtent-4)throw new ArgumentOutOfRangeException(nameof(offset));uint value=0;
-        for(int i=0;i<4;i++){var b=current[offset+i];if(!b.IsKnown||b.Value is null)throw new InvalidOperationException("Source byte is unknown or a typed reference.");value|=(uint)b.Value.Value<<(8*i);}return value;
+        for(int i=0;i<4;i++){var b=ReadCurrent(offset+i);if(!b.IsKnown||b.Value is null)throw new InvalidOperationException("Source byte is unknown or a typed reference.");value|=(uint)b.Value.Value<<(8*i);}return value;
     }
     public Recovered_NpcCurrentByte[] CopyConstructorHistory(int sourceChildOffset)
-    {if(!completed)throw new InvalidOperationException("No completed constructor history.");return history.TryGetValue(sourceChildOffset,out var h)?(Recovered_NpcCurrentByte[])h.Clone():throw new ArgumentOutOfRangeException(nameof(sourceChildOffset));}
+    {if(!completed)throw new InvalidOperationException("No completed constructor history.");if(compactCurrent is not null)return compactHistory.TryGetValue(sourceChildOffset,out var c)?c.CopyAll():throw new ArgumentOutOfRangeException(nameof(sourceChildOffset));return history.TryGetValue(sourceChildOffset,out var h)?(Recovered_NpcCurrentByte[])h.Clone():throw new ArgumentOutOfRangeException(nameof(sourceChildOffset));}
     public Recovered_NpcCurrentByte[] CopyPreResetConstructorHistory()
-    {if(!completed)throw new InvalidOperationException("No completed constructor history.");return (Recovered_NpcCurrentByte[])preResetHistory.Clone();}
+    {if(!completed)throw new InvalidOperationException("No completed constructor history.");return compactPreResetHistory?.CopyAll()??(Recovered_NpcCurrentByte[])preResetHistory.Clone();}
     public Recovered_NpcInitializationObservation[] CopyInitializationFacts()=>observations.ToArray();
     public byte[] CopyCurrentIndexBacking(){RequireLive();return child14d8!.Recovered_CopyBackingBytes();}
     internal (Recovered_AttributeConstruction Before,Recovered_FreshAttributeReset After) ActualAttributeForTests=>(attribute,attributeAfterReset);

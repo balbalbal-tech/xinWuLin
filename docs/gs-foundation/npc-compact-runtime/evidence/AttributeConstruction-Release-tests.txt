@@ -1,0 +1,15 @@
+PASS Closed normal ELF contract
+PASS 26 child construction order
+PASS 17 independent tree headers
+PASS Four exact null vector headers
+PASS Distinct circular header identities
+PASS Separate event and attribute owners
+PASS Same frozen dual-sentinel implementation
+PASS Root fill bounds and unknown scalar gaps
+PASS All 484 unwritten bytes in bounded prefix
+PASS Owned snapshots and read-only member maps
+PASS Scalar and typed-child access guards
+PASS Concrete child mutation stays local
+PASS No cleanup or pool completion facade
+PASS Repeated fresh-state oracle
+PASS 14/14; 713693 assertions

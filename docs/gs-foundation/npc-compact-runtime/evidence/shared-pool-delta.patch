@@ -1,0 +1,61 @@
+--- docs/gs-foundation/npc-compact-runtime/evidence/before-New_OwnedNpcBlocks.cs.txt	2026-10-03 13:32:11.263674162 -0700
++++ server/GS/NpcBlockMaterialization/New_OwnedNpcBlocks.cs	2026-10-03 13:23:31.845580674 -0700
+@@ -55,6 +55,7 @@
+     private readonly Recovered_NpcFreshConstruction[]?[] blocks;
+     private readonly List<int> publicationOrder;
+     private readonly New_NpcBlockLimits limits;
++    private readonly bool compactRuntime;
+     private int ownedRoots;private long nativeLogical,peakChild,attemptedRequests,successfulRequests,cumulativeBytes;
+     private bool disposed;
+     public int TotalIndexLimit { get; }
+@@ -62,9 +63,12 @@
+     public int BlockCount=>TotalIndexLimit/BlockStride;
+ 
+     public New_OwnedNpcBlockPool(int totalIndexLimit,int blockStride,New_NpcBlockLimits? newLimits=null,
+-        ulong newInitialLocalGeneration=0)
++        ulong newInitialLocalGeneration=0):this(totalIndexLimit,blockStride,newLimits,newInitialLocalGeneration,false) { }
++    private New_OwnedNpcBlockPool(int totalIndexLimit,int blockStride,New_NpcBlockLimits? newLimits,
++        ulong newInitialLocalGeneration,bool compactRuntime)
+     {
+-        limits=newLimits??new();ValidateLimits(limits);
++        this.compactRuntime=compactRuntime;
++        limits=newLimits??new();ValidateLimits(limits,compactRuntime);
+         if(blockStride<2||totalIndexLimit<blockStride||totalIndexLimit%blockStride!=0||totalIndexLimit>limits.MaximumRegistrySlots)
+             throw new ArgumentOutOfRangeException(nameof(totalIndexLimit),"NEW owner requires exact positive complete blocks and bounded registry slots");
+         TotalIndexLimit=totalIndexLimit;BlockStride=blockStride;publicationOrder=new(BlockCount);
+@@ -73,15 +77,17 @@
+         // NEW empty managed registry only. Does not impersonate4baeaa, which calls native cleanup
+         // and eagerly builds block0. No implicit NPC maximum, native pool value or warm state exists.
+     }
+-    private static void ValidateLimits(New_NpcBlockLimits l)
++    private static void ValidateLimits(New_NpcBlockLimits l,bool compactRuntime)
+     {
+-        if(l.MaximumOwnedRoots is <0 or >HardMaximumRoots||l.MaximumRegistrySlots is <2 or >HardMaximumRegistrySlots||
+-            l.MaximumNativeArrayLogicalBytes is <0 or >HardMaximumRoots*(SourceElementStride+8L)||
+-            l.MaximumHeldChildLogicalBytes is <0 or >HardMaximumRoots*(long)ChildHeld||
+-            l.MaximumChildRequestBytesPerBlock is <0 or >HardMaximumRoots*(long)ChildCumulative||
+-            l.MaximumChildPeakLogicalBytes is <0 or >HardMaximumRoots*(long)ChildHeld+ChildPeak-ChildHeld||
+-            l.MaximumChildRequestsPerBlock is <0 or >HardMaximumRoots*ChildRequests)
+-            throw new ArgumentOutOfRangeException(nameof(l),"NEW small-audit limits exceed hard count/logical-byte bounds");
++        int hardRoots=compactRuntime?New_CompactHardMaximumRoots:HardMaximumRoots;
++        int hardRegistry=compactRuntime?New_CompactHardMaximumRegistrySlots:HardMaximumRegistrySlots;
++        if(l.MaximumOwnedRoots<0||l.MaximumOwnedRoots>hardRoots||l.MaximumRegistrySlots<2||l.MaximumRegistrySlots>hardRegistry||
++            l.MaximumNativeArrayLogicalBytes<0||l.MaximumNativeArrayLogicalBytes>hardRoots*(SourceElementStride+8L)||
++            l.MaximumHeldChildLogicalBytes<0||l.MaximumHeldChildLogicalBytes>hardRoots*(long)ChildHeld||
++            l.MaximumChildRequestBytesPerBlock<0||l.MaximumChildRequestBytesPerBlock>hardRoots*(long)ChildCumulative||
++            l.MaximumChildPeakLogicalBytes<0||l.MaximumChildPeakLogicalBytes>hardRoots*(long)ChildHeld+ChildPeak-ChildHeld||
++            l.MaximumChildRequestsPerBlock<0||l.MaximumChildRequestsPerBlock>hardRoots*ChildRequests)
++            throw new ArgumentOutOfRangeException(nameof(l),"NEW selected storage profile exceeds hard count/logical-byte bounds");
+     }
+     public static long Recovered_SourceArrayRequestBytes(int sourceStride)
+     {
+@@ -132,7 +138,8 @@
+             {
+                 var ctorLimit=fault is {AfterAllConstructors:false}&&fault.ConstructorOrdinal==i+1?
+                     new Recovered_NpcConstructionLimits(FailBeforeAllocationRequest:fault.BackingRequest):null;
+-                var made=Recovered_NpcFreshConstruction.Recovered_ConstructFreshAt5a8f9c(ctorLimit);var a=made.Accounting;
++                var made=compactRuntime?Recovered_NpcFreshConstruction.New_ConstructCompactFreshAt5a8f9c(ctorLimit):
++                    Recovered_NpcFreshConstruction.Recovered_ConstructFreshAt5a8f9c(ctorLimit);var a=made.Accounting;
+                 attemptedRequests+=a.AttemptedRequests;successfulRequests+=a.SuccessfulRequests;cumulativeBytes+=a.CumulativeLogicalBytes;
+                 peakChild=Math.Max(peakChild,heldBefore+(long)completed*ChildHeld+a.PeakLogicalBytes);
+                 if(made.State is null)

@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "c88746735118fea2b7074774b1ab92961bf3ef01",
+  "payloadManifestSha256": "911c0bc9c37e898bc590df6130ebf0822965883bff2ad25b3950ff1afbb68cde",
+  "exactExistingChanges": 5,
+  "newProductionFiles": 2,
+  "sourcePlanUnchanged": true,
+  "independentValidation": {
+    "newScenariosEach": 9,
+    "newAssertionsEach": 396511,
+    "oldSuitesEach": 13,
+    "unchangedOldInputFiles": 26,
+    "DebugReleaseBuilds": 28,
+    "allBuildsZeroWarningsErrors": true,
+    "historicalStaticTests": 30,
+    "cleanFullServer": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "historicalByteProofBaseline": "0c14bb921eac1005aef2e479de6c749c24334f70",
+  "currentAssemblyTestResults": [
+    {
+      "name": "ActorPool-Debug-tests.txt",
+      "sha256": "962bf2c4e1f4cf0d4b1198d9ad7ba595b08036d49e41e89c63bae9e68dcc7a01",
+      "lastLine": "PASS 12/12 scenarios, 883918 assertions"
+    },
+    {
+      "name": "ActorPool-Release-tests.txt",
+      "sha256": "962bf2c4e1f4cf0d4b1198d9ad7ba595b08036d49e41e89c63bae9e68dcc7a01",
+      "lastLine": "PASS 12/12 scenarios, 883918 assertions"
+    },
+    {
+      "name": "ActorSubobjects-Debug-tests.txt",
+      "sha256": "dd0ffa0062c571e5feaeb0f251b9249e63569efcc39a805614aa8076b1c4213c",
+      "lastLine": "PASS 10/10; 180842 assertions"
+    },
+    {
+      "name": "ActorSubobjects-Release-tests.txt",
+      "sha256": "dd0ffa0062c571e5feaeb0f251b9249e63569efcc39a805614aa8076b1c4213c",
+      "lastLine": "PASS 10/10; 180842 assertions"
+    },
+    {
+      "name": "AttributeConstruction-Debug-tests.txt",
+      "sha256": "1bebd2517a596445f2e5a5b883e8d617402eafcfa148a80fbf04b8e98e2ac89a",
+      "lastLine": "PASS 14/14; 713693 assertions"
+    },
+    {
+      "name": "AttributeConstruction-Release-tests.txt",
+      "sha256": "1bebd2517a596445f2e5a5b883e8d617402eafcfa148a80fbf04b8e98e2ac89a",
+      "lastLine": "PASS 14/14; 713693 assertions"
+    },
+    {
+      "name": "AttributeFreshReset-Debug-tests.txt",
+      "sha256": "20ad83f85756d2097d176e06fbdfc6324b3481ba0017ca0ed26d57360e4c2ff8",
+      "lastLine": "PASS 14/14; 697234 assertions"
+    },
+    {
+      "name": "AttributeFreshReset-Release-tests.txt",
+      "sha256": "20ad83f85756d2097d176e06fbdfc6324b3481ba0017ca0ed26d57360e4c2ff8",
+      "lastLine": "PASS 14/14; 697234 assertions"
+    },
+    {
+      "name": "CharacterConstruction-Debug-tests.txt",
+      "sha256": "f22a826180c584be6e3b72c444b334ec76ccdc81e43f0db8eb795b177977eaca",
+      "lastLine": "PASS 12/12; 395186 assertions"
+    },
+    {
+      "name": "CharacterConstruction-Release-tests.txt",
+      "sha256": "f22a826180c584be6e3b72c444b334ec76ccdc81e43f0db8eb795b177977eaca",
+      "lastLine": "PASS 12/12; 395186 assertions"
+    },
+    {
+      "name": "Ef8ManagedStorage-Debug-tests.txt",
+      "sha256": "78dcdb6766e959fdc2f71b0a29edbc580bf11700aab0e9457f4e225ebbd03a71",
+      "lastLine": "PASS 16 scenarios / 272082 assertions"
+    },
+    {
+      "name": "Ef8ManagedStorage-Release-tests.txt",
+      "sha256": "78dcdb6766e959fdc2f71b0a29edbc580bf11700aab0e9457f4e225ebbd03a71",
+      "lastLine": "PASS 16 scenarios / 272082 assertions"
+    },
+    {
+      "name": "NpcBlockMaterialization-Debug-tests.txt",
+      "sha256": "56eca19dd0eb5593b98a24c07b591e86e21e1f8fdafd302dd88a6bf56eb6be84",
+      "lastLine": "NPC_BLOCK_MATERIALIZATION_PASS scenarios=9 assertions=371"
+    },
+    {
+      "name": "NpcBlockMaterialization-Release-tests.txt",
+      "sha256": "56eca19dd0eb5593b98a24c07b591e86e21e1f8fdafd302dd88a6bf56eb6be84",
+      "lastLine": "NPC_BLOCK_MATERIALIZATION_PASS scenarios=9 assertions=371"
+    },
+    {
+      "name": "NpcCompactRuntime-Debug-tests.txt",
+      "sha256": "b51ed97b2104efb7da23e0f5363329ed63c04adc3ec87dd2eb6ed405adc16ca1",
+      "lastLine": "PASS 9 scenarios / 396511 assertions"
+    },
+    {
+      "name": "NpcCompactRuntime-Release-tests.txt",
+      "sha256": "b51ed97b2104efb7da23e0f5363329ed63c04adc3ec87dd2eb6ed405adc16ca1",
+      "lastLine": "PASS 9 scenarios / 396511 assertions"
+    },
+    {
+      "name": "NpcEntityPrefixIntegration-Debug-tests.txt",
+      "sha256": "74b29fa580876b2155bf153345129af951ecb55df1358f84567f2f23efce4a06",
+      "lastLine": "PASS: 25 public-API integration checks; actual block/reservation/index/heartbeat prefix/reuse/disposal; no world, identity allocation, AI body or original GS execution"
+    },
+    {
+      "name": "NpcEntityPrefixIntegration-Release-tests.txt",
+      "sha256": "74b29fa580876b2155bf153345129af951ecb55df1358f84567f2f23efce4a06",
+      "lastLine": "PASS: 25 public-API integration checks; actual block/reservation/index/heartbeat prefix/reuse/disposal; no world, identity allocation, AI body or original GS execution"
+    },
+    {
+      "name": "NpcFreshConstruction-Debug-tests.txt",
+      "sha256": "3ff2f269ff0ccd5e7763bf3a3ca51bf2b70db3b0237d3b89358152bfc0c36cc7",
+      "lastLine": "PASS 21 scenarios / 681633 assertions"
+    },
+    {
+      "name": "NpcFreshConstruction-Release-tests.txt",
+      "sha256": "3ff2f269ff0ccd5e7763bf3a3ca51bf2b70db3b0237d3b89358152bfc0c36cc7",
+      "lastLine": "PASS 21 scenarios / 681633 assertions"
+    },
+    {
+      "name": "NpcHeartbeatEntry-Debug-tests.txt",
+      "sha256": "656bb0246abe1a53cac45e2727c3edef9f02730e30a562355a0fe0974954fa51",
+      "lastLine": "PASS 17 scenarios / 48643 assertions"
+    },
+    {
+      "name": "NpcHeartbeatEntry-Release-tests.txt",
+      "sha256": "656bb0246abe1a53cac45e2727c3edef9f02730e30a562355a0fe0974954fa51",
+      "lastLine": "PASS 17 scenarios / 48643 assertions"
+    },
+    {
+      "name": "NpcIdentityStore-Debug-tests.txt",
+      "sha256": "28ac0f474dd79f885d618817bba669f0cd72362e6936616f2bab0fadd78c1e77",
+      "lastLine": "PASS 13 scenarios / 76853 assertions"
+    },
+    {
+      "name": "NpcIdentityStore-Release-tests.txt",
+      "sha256": "28ac0f474dd79f885d618817bba669f0cd72362e6936616f2bab0fadd78c1e77",
+      "lastLine": "PASS 13 scenarios / 76853 assertions"
+    },
+    {
+      "name": "NpcIndexSetup-Debug-tests.txt",
+      "sha256": "f62927ffe028ecafddce4f9f23892e2325fc032be1a17fb022fef402501a2e63",
+      "lastLine": "PASS 14 scenarios / 898677 assertions"
+    },
+    {
+      "name": "NpcIndexSetup-Release-tests.txt",
+      "sha256": "f62927ffe028ecafddce4f9f23892e2325fc032be1a17fb022fef402501a2e63",
+      "lastLine": "PASS 14 scenarios / 898677 assertions"
+    },
+    {
+      "name": "NpcPoolInitialization-Debug-tests.txt",
+      "sha256": "e3fbeb3e7319b52b4eb647ba4eda1cb56bc5a3a5de4234830e008b3563321478",
+      "lastLine": "NPC_COLD_POOL_PASS scenarios=10 assertions=43497"
+    },
+    {
+      "name": "NpcPoolInitialization-Release-tests.txt",
+      "sha256": "e3fbeb3e7319b52b4eb647ba4eda1cb56bc5a3a5de4234830e008b3563321478",
+      "lastLine": "NPC_COLD_POOL_PASS scenarios=10 assertions=43497"
+    }
+  ],
+  "actualCapacityMemorySamples": {
+    "first-block-memory.jsonl": [
+      {
+        "blocks": 1,
+        "actualRoots": 199,
+        "registrySlots": 2000,
+        "sourceStride": 200,
+        "constructedRetainedBytes": 31452400,
+        "constructionAllocatedBytes": 80542472,
+        "activeRetainedBytes": 31628896,
+        "totalAllocatedBytes": 80755384,
+        "disposedManagedBytes": 418752,
+        "processWorkingSetBytes": 76603392,
+        "availableManagedMemoryBytes": 536870912,
+        "actualChildLogicalBytes": 327156,
+        "releasedRoots": 199,
+        "sourceNativeArrayLogicalBytes": 1334104,
+        "checks": 1432
+      },
+      {
+        "afterUnrootingManagedBytes": 404144,
+        "baselineManagedBytes": 273336,
+        "weakRootCount": 199,
+        "survivingRoots": 0
+      }
+    ],
+    "full-pool-memory.jsonl": [
+      {
+        "blocks": 10,
+        "actualRoots": 1990,
+        "registrySlots": 2000,
+        "sourceStride": 200,
+        "constructedRetainedBytes": 313900480,
+        "constructionAllocatedBytes": 804594696,
+        "activeRetainedBytes": 315455536,
+        "totalAllocatedBytes": 806375560,
+        "disposedManagedBytes": 402896,
+        "processWorkingSetBytes": 373186560,
+        "availableManagedMemoryBytes": 536870912,
+        "actualChildLogicalBytes": 3271560,
+        "releasedRoots": 1990,
+        "sourceNativeArrayLogicalBytes": 13341040,
+        "checks": 14014
+      },
+      {
+        "afterUnrootingManagedBytes": 461464,
+        "baselineManagedBytes": 273344,
+        "weakRootCount": 1990,
+        "survivingRoots": 0
+      }
+    ]
+  },
+  "historicalStaticTestsLogSha256": "f2d6b123056e46af1241a00978a8e0ba0775ee3a6e67ad1d06d6c03d49402052",
+  "cleanProductionBuildLogSha256": "9ebb4374a3e9eedfd3b2abb08a360a731e0698a780079dd92d40e73dde175136",
+  "boundaries": [
+    "Explicit compact storage selection; ordinary audit default8 and hard32 remain unchanged.",
+    "Actual199/1990 roots, Full/reserved slots/handle reuse/owner release, no original native execution.",
+    "Measured retained managed memory and process RSS are local tests, not whole-server production benchmarks.",
+    "Original config/cold-pool entry unchanged here; actual compact config composition follows.",
+    "Whole AI/world/identity registry still not claimed ready; no worlddb or derived authority."
+  ]
+}
