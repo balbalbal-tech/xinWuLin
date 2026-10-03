@@ -423,6 +423,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The actual held template fragment](npc-template-query/README.md) imports exact raw GS names/row identifiers, preserves unique-key first-value retention, deep-copies actual values and returns one owned zero fallback on misses. Independent Debug/Release each pass eighteen scenarios / 26,141 assertions, 29 static checks and a clean full-server build. The full Pack profile creates3811 real held values; the full loose profile has4672 keys and truthfully refuses the current4096-key domain, releasing all private allocations without publishing a partial owner. Numeric bytes remain unknown and cannot silently read as zero. [Integration evidence](npc-template-query-integration.json) records the tested query subset; complete loose capacity and the numeric loader follow separately.
 
+## Stage 92: actual Lua dual-bucket initialization
+
+[The finite two-bucket owner](lua-bucket-storage/README.md) now publishes two actual eight-byte buffers in source order, updates the shared accounting/size/count state and reads the second bucket to copy its value into the first. Independent validation passes fourteen scenarios / 727 assertions and6,347 source/model checks. Six old suites retain fifteen identical outputs;25 Release builds, ten strict compatibility cases, default references, evidence regeneration and a clean full-server build pass. The second-allocation failure preserves the first buffer, while NEW cancellation frees only owned resources. [Integration evidence](lua-bucket-storage-integration.json) records the data-flow and lifetime checks; keyword insertion and full VM creation remain later boundaries.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

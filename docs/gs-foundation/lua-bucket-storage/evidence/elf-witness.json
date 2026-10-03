@@ -1,0 +1,65 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "ranges": [
+    {
+      "label": "complete two-bucket initializer",
+      "address": "0xf8e994",
+      "endExclusive": "0xf8ea56",
+      "hex": "554889e54883ec1048897df8488b45f8ba08000000be000000004889c7e852c6ffff4889c2488b45f848895068488b45f8ba08000000be000000004889c7e831c6ffff4889c2488b45f848899080000000488b45f8488b80b0000000488d5010488b45f8488990b0000000488b45f8c7407001000000488b45f88b5070488b45f8895058488b45f848c7407800000000488b45f8488b5078488b45f848895060488b45f8488b5068488b45f8488b808000000048c70000000000488b00488902c9c3"
+    },
+    {
+      "label": "original numeric and null-pointer prerequisites",
+      "address": "0xf8e5d0",
+      "endExclusive": "0xf8e620",
+      "hex": "488b45f8c7407000000000488b45f88b5070488b45f8895058488b45f848c7407800000000488b45f8488b5078488b45f848895060488b45f848c7406800000000488b45f848c7808000000000000000"
+    },
+    {
+      "label": "same receiver accounting initialization",
+      "address": "0xf8e6a4",
+      "endExclusive": "0xf8e6b3",
+      "hex": "488b45f848c780b0000000f0000000"
+    },
+    {
+      "label": "actual stack bucket keyword tag call order",
+      "address": "0xf8e4ed",
+      "endExclusive": "0xf8e541",
+      "hex": "488903488b45d8c780d400000001000000488b45d8c780d8000000000000008b55ec488b45d889d64889c7e803a7ffff488b45d84889c7e86b040000488b45d84889c7e88ff00000488b45d84889c7e8ff180000"
+    },
+    {
+      "label": "first unresolved eighteen-keyword producer",
+      "address": "0xf9d5c4",
+      "endExclusive": "0xf9d620",
+      "hex": "554889e54883ec2048897de8c745f400000000eb3f8b45f44898488d14c500000000488d05930ec800488b1402488b45e84889d64889c7e8651affff488945f88b45f483c0030fb6d0488b45f88950208345f401837df4117ebbc9c3"
+    },
+    {
+      "label": "keyword string wrapper and unresolved intern call",
+      "address": "0xf8f065",
+      "endExclusive": "0xf8f099",
+      "hex": "554889e54883ec1048897df8488975f0488b45f04889c7e857c34bff4889c2488b4df0488b45f84889ce4889c7e8cafcffffc9c3"
+    },
+    {
+      "label": "string lookup consumer of first bucket",
+      "address": "0xf8ed76",
+      "endExclusive": "0xf8edc0",
+      "hex": "488b55b8488b45c04889d64889c7e846fdffff488945d8488b45d889c2488b45c88b405883e80121d08945e4488b45c8488b40688b55e44863d248c1e2034801d0488b00488945e8eb42"
+    },
+    {
+      "label": "pointer and tag lookup consumer of second bucket",
+      "address": "0xf8efb2",
+      "endExclusive": "0xf8f003",
+      "hex": "554889e54883ec3048897de8488975e08955dc488b45e048c1e80389c2488b45e88b407083e80121d08945f4488b45e8488b80800000008b55f44863d248c1e2034801d0488b00488945f8eb31488b45f8"
+    },
+    {
+      "label": "already-audited allocator",
+      "address": "0xf8b008",
+      "endExclusive": "0xf8b09d",
+      "hex": "554889e54883ec2048897df8488975f0488955e848837de800751b488b45f04889c7e891933c0048c745f000000000b800000000eb5d48837de8fc7613488b45f8488d35f8435f004889c7e8e0e9ffff488b55e8488b45f04889d64889c7e865a43c00488945f048837df000752148837df8007413488b45f8be040000004889c7e8e7e9ffffeb07b800000000eb04488b45f0c9c3"
+    },
+    {
+      "label": "adjacent original release is not NEW Dispose",
+      "address": "0xf8ea56",
+      "endExclusive": "0xf8eacf",
+      "hex": "554889e54883ec1048897df8488b45f8488b90b0000000488b45f88b4858488b45f88b40708d0401489848c1e0034829c2488b45f8488990b0000000488b45f8488b4868488b45f8ba000000004889ce4889c7e85ac5ffff488b45f8488b8880000000488b45f8ba000000004889ce4889c7e83bc5ffffc9c3"
+    }
+  ]
+}

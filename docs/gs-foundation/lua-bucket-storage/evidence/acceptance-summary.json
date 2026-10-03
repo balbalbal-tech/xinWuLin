@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "newBehavior": {
+    "scenarios": 14,
+    "checks": 727,
+    "bucketVectors": 512,
+    "vmReady": false,
+    "nativeExecution": false
+  },
+  "sourceAndModel": {
+    "status": "BUCKET_SOURCE_AND_MODEL_PASS",
+    "checks": 6347,
+    "originalRanges": 10,
+    "originalBytes": 942,
+    "directCalls": 15,
+    "instructions": 31,
+    "unchangedDependencies": 111,
+    "actualOwnedVectors": 512,
+    "nextKeywordsObservedNotInserted": 18,
+    "oldSourceEdits": 0,
+    "nativeOrLuaExecuted": false,
+    "vmReady": false
+  },
+  "integratedPreviousBehavior": [
+    {
+      "suite": "lua-context-selection",
+      "result": {
+        "scenarios": 14,
+        "checks": 417538,
+        "originalVmExecuted": false,
+        "registryCreated": false,
+        "vectorCount": 1870
+      }
+    },
+    {
+      "suite": "lua-fresh-table",
+      "result": {
+        "scenarios": 14,
+        "checks": 67867,
+        "normalVectors": 110,
+        "originalNativeOrLuaExecuted": false,
+        "vmOrRegistryCreated": false,
+        "realClrOomForced": false
+      }
+    },
+    {
+      "suite": "lua-context-array",
+      "result": {
+        "scenarios": 14,
+        "checks": 193209,
+        "vectors": 780,
+        "contextArrayImplemented": false,
+        "nativeOrLuaExecuted": false
+      }
+    },
+    {
+      "suite": "lua-context-array-owned",
+      "result": {
+        "scenarios": 18,
+        "checks": 129038,
+        "portableVectors": 120,
+        "fullVmReady": false,
+        "nativeExecution": false
+      }
+    },
+    {
+      "suite": "lua-tag-table",
+      "result": {
+        "scenarios": 14,
+        "checks": 138376,
+        "tagVectors": 30,
+        "growVectors": 1200,
+        "vmReady": false,
+        "nativeExecution": false
+      }
+    },
+    {
+      "suite": "lua-stack-storage",
+      "result": {
+        "scenarios": 14,
+        "checks": 17423,
+        "stackVectors": 80,
+        "arithmeticVectors": 2023,
+        "vmReady": false,
+        "nativeExecution": false
+      }
+    }
+  ],
+  "compatibilityCases": 10,
+  "newReleaseBuilds": {
+    "count": 8,
+    "warnings": 0,
+    "errors": 0
+  },
+  "historicalStackAndTagBuilds": {
+    "count": 17,
+    "warnings": 0,
+    "errors": 0
+  },
+  "previousJsonOutputsIdentical": 15,
+  "defaultReferenceOutputsIdentical": 3,
+  "originalEvidenceRegenerationsIdentical": 2,
+  "afterFoundationHistoricalReconstructionFilesIdentical": 111,
+  "historicalStackStrictExtraSourceRejectionVerified": true,
+  "targetDependenciesRehashedUnchangedAtFreeze": 111,
+  "actualOsOutOfMemoryForced": false,
+  "nativeOrLuaExecuted": false,
+  "targetMutationsByThisSlice": []
+}

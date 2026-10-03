@@ -1,0 +1,68 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "entry": "0xf8e994",
+  "endExclusive": "0xf8ea56",
+  "exactExportedName": null,
+  "receiverInput": "RDI",
+  "allocations": [
+    {
+      "call": "0xf8e9b1",
+      "oldPointer": "null",
+      "bytes": 8,
+      "publish": "0xf8e9bd",
+      "field": "0x68"
+    },
+    {
+      "call": "0xf8e9d2",
+      "oldPointer": "null",
+      "bytes": 8,
+      "publish": "0xf8e9de",
+      "field": "0x80"
+    }
+  ],
+  "storeOrder": [
+    "pointer68",
+    "pointer80",
+    "QWORD b0+=16 modulo64",
+    "DWORD70=1",
+    "DWORD58=read70",
+    "QWORD78=0",
+    "QWORD60=read78",
+    "QWORD[bucket80]=0",
+    "QWORD[bucket68]=read bucket80"
+  ],
+  "unknownUntilSourceWrite": [
+    "first allocated bucket bytes",
+    "second allocated bucket bytes"
+  ],
+  "unwrittenReceiverPadding": [
+    "0x5c..0x5f",
+    "0x74..0x77"
+  ],
+  "sameActualTableOwnerAccounting": true,
+  "nextUnclosedCall": "0xf9d5c4: eighteen keywords through f8f065 -> f8ed61, then returned object+20 write",
+  "originalProtectedInvocationClosed": false,
+  "nativeReleaseImplemented": false,
+  "newAdmission": [
+    "explicit null bucket observations",
+    "explicit nullable numeric prior observations",
+    "same actual borrowed TableOwner",
+    "single-threaded exclusive non-reentrant profile",
+    "0..16 owned backing byte budget"
+  ],
+  "newFailure": [
+    "first or second budget/allocation failure distinct",
+    "second failure retains first actual publication and unknown bytes",
+    "terminal operation cannot retry",
+    "shared drift retains prefix and reports mismatch"
+  ],
+  "newCancellation": [
+    "release only own incomplete buffers",
+    "preserve source-write history",
+    "never restore borrowed counter/root/tables"
+  ],
+  "newDispose": "only own backing/claim; no original counter subtraction or native cleanup success",
+  "originalReturnManufactured": false,
+  "nativeOrLuaExecuted": false,
+  "worlddbUsed": false
+}
