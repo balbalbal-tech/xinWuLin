@@ -1,0 +1,48 @@
+{
+  "baseCommit": "b42a650fb85b596e59c078341b72db8bae8aeb46",
+  "timestampUtc": "2026-10-03T19:20:55.751820+00:00",
+  "releaseAndDebugScenariosEach": 17,
+  "releaseAndDebugAssertionsEach": 48643,
+  "staticTests": 22,
+  "originalInstructionBytes": 155,
+  "pathWitnesses": 13,
+  "unchangedDependencyInputs": 62,
+  "unchangedCsharpRegressions": {
+    "NpcFreshConstruction": 681628,
+    "NpcIndexSetup": 898677,
+    "NpcBlockMaterialization": 371
+  },
+  "rootAssertionDelta": "3 added checks from unchanged public-method reflection loop",
+  "sameRealRootPublicApiIntegrationChecks": 25,
+  "integrationTestFiles": [
+    {
+      "path": "tests/GsFoundation.NpcEntityPrefixIntegration/GsFoundation.NpcEntityPrefixIntegration.Tests.csproj",
+      "sha256": "0c8dadb529bdec1f414de47ee0623feb5124ef195689ae0355b8881f4902bfda"
+    },
+    {
+      "path": "tests/GsFoundation.NpcEntityPrefixIntegration/Program.cs",
+      "sha256": "9094f7ef26df61b096d090d4f96bcec0ada8228f8d1490fea71df6d0cac570eb"
+    },
+    {
+      "path": "tests/GsFoundation.NpcEntityPrefixIntegration/README.md",
+      "sha256": "c4ae3cc2d0042a294e531e91445c8f657cc81d8109854af159b9e707f0c87768"
+    }
+  ],
+  "completedSourceReturns": [
+    "same frame",
+    "kind11",
+    "non4/non14 signed index<=0"
+  ],
+  "positiveIndexBodyBoundary": "0x5aa8be unsupported; stamp prefix retained",
+  "newClockPolicy": "mandatory caller-supplied stable uint32 observation; no actual global clock read",
+  "latestTraceMaximum": 14,
+  "previousPendingBodyNeverDeclaredCompleteByLaterSameFrameReturn": true,
+  "originalGsExecuted": false,
+  "worlddbRead": false,
+  "aiOrWorldTickExecuted": false,
+  "serialFullServerCandidate": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "frozenPayloadAfterRun": "unchanged"
+}

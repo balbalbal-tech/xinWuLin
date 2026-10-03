@@ -339,6 +339,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The bounded owned block component](npc-block-materialization/README.md) constructs stride-minus-one real independent NPC roots, then publishes their exact references only after every constructor completes. Local reserved-zero slots remain empty; reservation returns the same held root without assigning its source index or identity. Independent Debug/Release each pass nine scenarios / 371 assertions, 43 source/arithmetic checks and three unchanged regression suites; the default-reference result is identical and the clean full server builds without warnings/errors. Failures reverse-dispose actual temporary roots while retaining older blocks. Cleanup separately reports earlier external disposal instead of taking credit for it. Native pool initialization, whole-pool bookkeeping, activation and world registration remain separate.
 
+## Stage 71: heartbeat entry on the same concrete NPC
+
+[The held-root heartbeat entry](npc-heartbeat-entry/README.md) performs the real stamp write before later kind/index reads, closes three proven early-return paths and stops precisely before unsupported bodies. Independent Debug/Release each pass seventeen scenarios / 48,643 assertions, 22 static tests and unchanged root/index/block regressions. A [public-API integration test](../../tests/GsFoundation.NpcEntityPrefixIntegration/README.md) adds 25 checks through actual block construction, reservation, index setup, frame gating, storage reuse and owner disposal. A positive-index body remains pending after the stamp write; a later same-frame return does not retroactively complete it. The supplied stable-frame observation is explicitly NEW, and no AI/world tick or native program is executed.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

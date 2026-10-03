@@ -1,0 +1,46 @@
+Frozen 2026-10-03, same-held-root NPC heartbeat entry
+
+Baseline: f953f4a39dce1ac3a789216f19cb187219dae5ff
+No existing source edit. One new partial in the existing NpcFreshConstruction module.
+No Block project reference. Target read-only; only isolated runtime dependencies built.
+
+Debug:   17 scenarios / 48643 assertions, PASS
+Release: 17 scenarios / 48643 assertions, PASS
+Static:  22/22, PASS; 62 source/project/resource dependency hashes verified.
+All explicit builds: zero warnings and zero errors.
+Original ELF: six exact spans, 155 code bytes, global relocation symbol/type/addend.
+Thirteen decoded CFG witnesses match exact managed read/write/branch observation order.
+All original code remains unexecuted; analysis uses finite symbolic CFG facts only.
+
+Unchanged public regression suites against the actual new partial:
+NpcFreshConstruction: 21 scenarios / 681628 assertions, PASS
+NpcIndexSetup:        14 scenarios / 898677 assertions, PASS
+The prior root count 681625 increases by 3 because the unchanged public-method reflection
+loop checks the two new public methods and the mandatory frame parameter. Old source
+hashes and every old assertion remain unchanged. Additional pinned older regression
+inputs were not rerun in this slice; their hashes are validated, not reported as runs.
+
+Covered: complete fresh kind0/index0 path; uint32 equality/wrap/decreasing frames;
+same-frame skips unknown kind/index; unknown stamp before frame observation/write;
+unknown kind after actual stamp write; unknown index after the three source kind loads;
+partial-dword unknowns; synthetic test-only kind11/4/14; exact pending PCs;
+source signed index boundary through the public same-root index setter; 10000 random
+known-state cases against the existing pure entry oracle and independent local gate;
+all 6700 non-stamp byte facts preserved; identity, owner references, index trace,
+constructor history and held physical addresses/backing preserved; owned snapshots;
+disposed-root rejection before trace clear; bounded 14-entry trace over 1000 calls.
+
+The first Release run and Debug run passed. No existing assertion was changed or
+removed. Static negative cases cover reordered reads, unknown/global/body reads,
+changed write destinations, callbacks, unclosed jumps, altered signed condition,
+wrong kind constants and incomplete source returns.
+
+Source-policy boundary: the single mandatory observedStableGlobalFrame value is an
+explicitly NEW stable snapshot standing for both original global load sites. Trace
+uses SuppliedStableFrameObservation and never claims actual host reads. Root operations
+are caller-serialized. Source stamp writes remain applied before later unknown/pending
+boundaries; same-frame repetition does not complete a previously pending body.
+
+No source original GS, native library, allocator, Lua, emulator, clock, network, callback,
+worlddb data, credential, pool activation, template, scheduler or heartbeat body executes.
+No native return value is reinterpreted as success. CLR OOM was not injected.

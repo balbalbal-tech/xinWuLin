@@ -1,0 +1,1734 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "ranges": [
+    {
+      "start": 5939348,
+      "endExclusive": 5939450,
+      "sha256": "4e5eb2f19e121c74dd29442b48b43ef2b0eb270ec6eea91f3ecc4d510dc581fd",
+      "codeHex": "554889e5534881ec8800000048897da8488b45a88b90e8180000488b0513448e018b401c39c20f84df0d0000488b0501448e018b501c488b45a88990e8180000488b45a88b805c01000083f80b0f84bb0d0000488b45a88b805c01000083f8040f8594060000",
+      "instructions": [
+        [
+          5939348,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5939349,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5939352,
+          "53",
+          "push   rbx"
+        ],
+        [
+          5939353,
+          "4881ec88000000",
+          "sub    rsp,0x88"
+        ],
+        [
+          5939360,
+          "48897da8",
+          "mov    QWORD PTR [rbp-0x58],rdi"
+        ],
+        [
+          5939364,
+          "488b45a8",
+          "mov    rax,QWORD PTR [rbp-0x58]"
+        ],
+        [
+          5939368,
+          "8b90e8180000",
+          "mov    edx,DWORD PTR [rax+0x18e8]"
+        ],
+        [
+          5939374,
+          "488b0513448e01",
+          "mov    rax,QWORD PTR [rip+0x18e4413]"
+        ],
+        [
+          5939381,
+          "8b401c",
+          "mov    eax,DWORD PTR [rax+0x1c]"
+        ],
+        [
+          5939384,
+          "39c2",
+          "cmp    edx,eax"
+        ],
+        [
+          5939386,
+          "0f84df0d0000",
+          "je     5aae9f <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x795d1>"
+        ],
+        [
+          5939392,
+          "488b0501448e01",
+          "mov    rax,QWORD PTR [rip+0x18e4401]"
+        ],
+        [
+          5939399,
+          "8b501c",
+          "mov    edx,DWORD PTR [rax+0x1c]"
+        ],
+        [
+          5939402,
+          "488b45a8",
+          "mov    rax,QWORD PTR [rbp-0x58]"
+        ],
+        [
+          5939406,
+          "8990e8180000",
+          "mov    DWORD PTR [rax+0x18e8],edx"
+        ],
+        [
+          5939412,
+          "488b45a8",
+          "mov    rax,QWORD PTR [rbp-0x58]"
+        ],
+        [
+          5939416,
+          "8b805c010000",
+          "mov    eax,DWORD PTR [rax+0x15c]"
+        ],
+        [
+          5939422,
+          "83f80b",
+          "cmp    eax,0xb"
+        ],
+        [
+          5939425,
+          "0f84bb0d0000",
+          "je     5aaea2 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x795d4>"
+        ],
+        [
+          5939431,
+          "488b45a8",
+          "mov    rax,QWORD PTR [rbp-0x58]"
+        ],
+        [
+          5939435,
+          "8b805c010000",
+          "mov    eax,DWORD PTR [rax+0x15c]"
+        ],
+        [
+          5939441,
+          "83f804",
+          "cmp    eax,0x4"
+        ],
+        [
+          5939444,
+          "0f8594060000",
+          "jne    5aa78e <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x78ec0>"
+        ]
+      ]
+    },
+    {
+      "start": 5941134,
+      "endExclusive": 5941153,
+      "sha256": "e3b3ce85141bddad57ae0f38ce4b4d3955edc962ee20866773d12e36fbebd3f4",
+      "codeHex": "488b45a88b805c01000083f80e0f850e010000",
+      "instructions": [
+        [
+          5941134,
+          "488b45a8",
+          "mov    rax,QWORD PTR [rbp-0x58]"
+        ],
+        [
+          5941138,
+          "8b805c010000",
+          "mov    eax,DWORD PTR [rax+0x15c]"
+        ],
+        [
+          5941144,
+          "83f80e",
+          "cmp    eax,0xe"
+        ],
+        [
+          5941147,
+          "0f850e010000",
+          "jne    5aa8af <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x78fe1>"
+        ]
+      ]
+    },
+    {
+      "start": 5941423,
+      "endExclusive": 5941438,
+      "sha256": "09d608e367833b68efe184cdaaa57a0e3b323c860fcb4f7593069a2934ea7d51",
+      "codeHex": "488b45a88b400c85c00f8ef3050000",
+      "instructions": [
+        [
+          5941423,
+          "488b45a8",
+          "mov    rax,QWORD PTR [rbp-0x58]"
+        ],
+        [
+          5941427,
+          "8b400c",
+          "mov    eax,DWORD PTR [rax+0xc]"
+        ],
+        [
+          5941430,
+          "85c0",
+          "test   eax,eax"
+        ],
+        [
+          5941432,
+          "0f8ef3050000",
+          "jle    5aaeb1 <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x795e3>"
+        ]
+      ]
+    },
+    {
+      "start": 5942943,
+      "endExclusive": 5942949,
+      "sha256": "35637b97eeed5864b4db401e232a4e0d2c59b6cd482ce0f2e8bef9fc71d4dc63",
+      "codeHex": "90eb1990eb16",
+      "instructions": [
+        [
+          5942943,
+          "90",
+          "nop"
+        ],
+        [
+          5942944,
+          "eb19",
+          "jmp    5aaebb <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x795ed>"
+        ],
+        [
+          5942946,
+          "90",
+          "nop"
+        ],
+        [
+          5942947,
+          "eb16",
+          "jmp    5aaebb <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x795ed>"
+        ]
+      ]
+    },
+    {
+      "start": 5942961,
+      "endExclusive": 5942964,
+      "sha256": "eb2302891689d892bf7cdaa44f00192673152b12c52f2ebce88a31d0fd52f5ec",
+      "codeHex": "90eb07",
+      "instructions": [
+        [
+          5942961,
+          "90",
+          "nop"
+        ],
+        [
+          5942962,
+          "eb07",
+          "jmp    5aaebb <_ZN16KPlayerSyncCheck18CheckBoardCastElemEP4KNpc@@Base+0x795ed>"
+        ]
+      ]
+    },
+    {
+      "start": 5942971,
+      "endExclusive": 5942981,
+      "sha256": "a36a2a443e6a0632ec1bde67e210c920196308328b3b5b90399a32ad4f9938c6",
+      "codeHex": "4881c4880000005bc9c3",
+      "instructions": [
+        [
+          5942971,
+          "4881c488000000",
+          "add    rsp,0x88"
+        ],
+        [
+          5942978,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          5942979,
+          "c9",
+          "leave"
+        ],
+        [
+          5942980,
+          "c3",
+          "ret"
+        ]
+      ]
+    }
+  ],
+  "exactEntrySymbols": [],
+  "globalRelocation": {
+    "slot": 32040136,
+    "symbol": "g_GlobalVariable",
+    "type": 6,
+    "addend": 0
+  },
+  "observedGlobalOffset": 28,
+  "freshRootFinalDwords": {
+    "0xc": 0,
+    "0x15c": 0,
+    "0x18e8": 0
+  },
+  "witnesses": [
+    {
+      "name": "fresh-frame-zero",
+      "stamp": 0,
+      "kind": 0,
+      "index": 0,
+      "frame": 0,
+      "analysis": {
+        "outcome": "SameFrameReturned",
+        "boundaryPc": 5942980,
+        "stampWritten": false,
+        "unknownRootOffset": null,
+        "trace": [
+          [
+            5939368,
+            "RootRead",
+            6376,
+            0,
+            null
+          ],
+          [
+            5939381,
+            "SuppliedStableFrameObservation",
+            28,
+            0,
+            null
+          ],
+          [
+            5939386,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5942980,
+            "SourceReturn",
+            -1,
+            null,
+            null
+          ]
+        ],
+        "path": [
+          5939348,
+          5939349,
+          5939352,
+          5939353,
+          5939360,
+          5939364,
+          5939368,
+          5939374,
+          5939381,
+          5939384,
+          5939386,
+          5942943,
+          5942944,
+          5942971,
+          5942978,
+          5942979,
+          5942980
+        ]
+      }
+    },
+    {
+      "name": "fresh-frame-one",
+      "stamp": 0,
+      "kind": 0,
+      "index": 0,
+      "frame": 1,
+      "analysis": {
+        "outcome": "NonPositiveIndexReturned",
+        "boundaryPc": 5942980,
+        "stampWritten": true,
+        "unknownRootOffset": null,
+        "trace": [
+          [
+            5939368,
+            "RootRead",
+            6376,
+            0,
+            null
+          ],
+          [
+            5939381,
+            "SuppliedStableFrameObservation",
+            28,
+            1,
+            null
+          ],
+          [
+            5939386,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939399,
+            "SuppliedStableFrameObservation",
+            28,
+            1,
+            null
+          ],
+          [
+            5939406,
+            "StampWrite",
+            6376,
+            1,
+            null
+          ],
+          [
+            5939416,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5939425,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939435,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5939444,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5941138,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5941147,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5941427,
+            "RootRead",
+            12,
+            0,
+            null
+          ],
+          [
+            5941432,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5942980,
+            "SourceReturn",
+            -1,
+            null,
+            null
+          ]
+        ],
+        "path": [
+          5939348,
+          5939349,
+          5939352,
+          5939353,
+          5939360,
+          5939364,
+          5939368,
+          5939374,
+          5939381,
+          5939384,
+          5939386,
+          5939392,
+          5939399,
+          5939402,
+          5939406,
+          5939412,
+          5939416,
+          5939422,
+          5939425,
+          5939431,
+          5939435,
+          5939441,
+          5939444,
+          5941134,
+          5941138,
+          5941144,
+          5941147,
+          5941423,
+          5941427,
+          5941430,
+          5941432,
+          5942961,
+          5942962,
+          5942971,
+          5942978,
+          5942979,
+          5942980
+        ]
+      }
+    },
+    {
+      "name": "unknown-kind-same-frame",
+      "stamp": 5,
+      "kind": null,
+      "index": null,
+      "frame": 5,
+      "analysis": {
+        "outcome": "SameFrameReturned",
+        "boundaryPc": 5942980,
+        "stampWritten": false,
+        "unknownRootOffset": null,
+        "trace": [
+          [
+            5939368,
+            "RootRead",
+            6376,
+            5,
+            null
+          ],
+          [
+            5939381,
+            "SuppliedStableFrameObservation",
+            28,
+            5,
+            null
+          ],
+          [
+            5939386,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5942980,
+            "SourceReturn",
+            -1,
+            null,
+            null
+          ]
+        ],
+        "path": [
+          5939348,
+          5939349,
+          5939352,
+          5939353,
+          5939360,
+          5939364,
+          5939368,
+          5939374,
+          5939381,
+          5939384,
+          5939386,
+          5942943,
+          5942944,
+          5942971,
+          5942978,
+          5942979,
+          5942980
+        ]
+      }
+    },
+    {
+      "name": "unknown-stamp",
+      "stamp": null,
+      "kind": 0,
+      "index": 0,
+      "frame": 1,
+      "analysis": {
+        "outcome": "UnknownCurrentField",
+        "boundaryPc": 5939368,
+        "stampWritten": false,
+        "unknownRootOffset": 6376,
+        "trace": [
+          [
+            5939368,
+            "UnknownCurrentField",
+            6376,
+            null,
+            null
+          ]
+        ],
+        "path": [
+          5939348,
+          5939349,
+          5939352,
+          5939353,
+          5939360,
+          5939364,
+          5939368
+        ]
+      }
+    },
+    {
+      "name": "unknown-kind-after-write",
+      "stamp": 0,
+      "kind": null,
+      "index": 0,
+      "frame": 1,
+      "analysis": {
+        "outcome": "UnknownCurrentField",
+        "boundaryPc": 5939416,
+        "stampWritten": true,
+        "unknownRootOffset": 348,
+        "trace": [
+          [
+            5939368,
+            "RootRead",
+            6376,
+            0,
+            null
+          ],
+          [
+            5939381,
+            "SuppliedStableFrameObservation",
+            28,
+            1,
+            null
+          ],
+          [
+            5939386,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939399,
+            "SuppliedStableFrameObservation",
+            28,
+            1,
+            null
+          ],
+          [
+            5939406,
+            "StampWrite",
+            6376,
+            1,
+            null
+          ],
+          [
+            5939416,
+            "UnknownCurrentField",
+            348,
+            null,
+            null
+          ]
+        ],
+        "path": [
+          5939348,
+          5939349,
+          5939352,
+          5939353,
+          5939360,
+          5939364,
+          5939368,
+          5939374,
+          5939381,
+          5939384,
+          5939386,
+          5939392,
+          5939399,
+          5939402,
+          5939406,
+          5939412,
+          5939416
+        ]
+      }
+    },
+    {
+      "name": "unknown-index-after-write",
+      "stamp": 0,
+      "kind": 0,
+      "index": null,
+      "frame": 1,
+      "analysis": {
+        "outcome": "UnknownCurrentField",
+        "boundaryPc": 5941427,
+        "stampWritten": true,
+        "unknownRootOffset": 12,
+        "trace": [
+          [
+            5939368,
+            "RootRead",
+            6376,
+            0,
+            null
+          ],
+          [
+            5939381,
+            "SuppliedStableFrameObservation",
+            28,
+            1,
+            null
+          ],
+          [
+            5939386,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939399,
+            "SuppliedStableFrameObservation",
+            28,
+            1,
+            null
+          ],
+          [
+            5939406,
+            "StampWrite",
+            6376,
+            1,
+            null
+          ],
+          [
+            5939416,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5939425,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939435,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5939444,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5941138,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5941147,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5941427,
+            "UnknownCurrentField",
+            12,
+            null,
+            null
+          ]
+        ],
+        "path": [
+          5939348,
+          5939349,
+          5939352,
+          5939353,
+          5939360,
+          5939364,
+          5939368,
+          5939374,
+          5939381,
+          5939384,
+          5939386,
+          5939392,
+          5939399,
+          5939402,
+          5939406,
+          5939412,
+          5939416,
+          5939422,
+          5939425,
+          5939431,
+          5939435,
+          5939441,
+          5939444,
+          5941134,
+          5941138,
+          5941144,
+          5941147,
+          5941423,
+          5941427
+        ]
+      }
+    },
+    {
+      "name": "kind11",
+      "stamp": 0,
+      "kind": 11,
+      "index": null,
+      "frame": 1,
+      "analysis": {
+        "outcome": "Kind11Returned",
+        "boundaryPc": 5942980,
+        "stampWritten": true,
+        "unknownRootOffset": null,
+        "trace": [
+          [
+            5939368,
+            "RootRead",
+            6376,
+            0,
+            null
+          ],
+          [
+            5939381,
+            "SuppliedStableFrameObservation",
+            28,
+            1,
+            null
+          ],
+          [
+            5939386,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939399,
+            "SuppliedStableFrameObservation",
+            28,
+            1,
+            null
+          ],
+          [
+            5939406,
+            "StampWrite",
+            6376,
+            1,
+            null
+          ],
+          [
+            5939416,
+            "RootRead",
+            348,
+            11,
+            null
+          ],
+          [
+            5939425,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5942980,
+            "SourceReturn",
+            -1,
+            null,
+            null
+          ]
+        ],
+        "path": [
+          5939348,
+          5939349,
+          5939352,
+          5939353,
+          5939360,
+          5939364,
+          5939368,
+          5939374,
+          5939381,
+          5939384,
+          5939386,
+          5939392,
+          5939399,
+          5939402,
+          5939406,
+          5939412,
+          5939416,
+          5939422,
+          5939425,
+          5942946,
+          5942947,
+          5942971,
+          5942978,
+          5942979,
+          5942980
+        ]
+      }
+    },
+    {
+      "name": "kind4",
+      "stamp": 0,
+      "kind": 4,
+      "index": null,
+      "frame": 1,
+      "analysis": {
+        "outcome": "UnsupportedKind4Body",
+        "boundaryPc": 5939450,
+        "stampWritten": true,
+        "unknownRootOffset": null,
+        "trace": [
+          [
+            5939368,
+            "RootRead",
+            6376,
+            0,
+            null
+          ],
+          [
+            5939381,
+            "SuppliedStableFrameObservation",
+            28,
+            1,
+            null
+          ],
+          [
+            5939386,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939399,
+            "SuppliedStableFrameObservation",
+            28,
+            1,
+            null
+          ],
+          [
+            5939406,
+            "StampWrite",
+            6376,
+            1,
+            null
+          ],
+          [
+            5939416,
+            "RootRead",
+            348,
+            4,
+            null
+          ],
+          [
+            5939425,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939435,
+            "RootRead",
+            348,
+            4,
+            null
+          ],
+          [
+            5939444,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939450,
+            "UnsupportedBody",
+            -1,
+            null,
+            null
+          ]
+        ],
+        "path": [
+          5939348,
+          5939349,
+          5939352,
+          5939353,
+          5939360,
+          5939364,
+          5939368,
+          5939374,
+          5939381,
+          5939384,
+          5939386,
+          5939392,
+          5939399,
+          5939402,
+          5939406,
+          5939412,
+          5939416,
+          5939422,
+          5939425,
+          5939431,
+          5939435,
+          5939441,
+          5939444
+        ]
+      }
+    },
+    {
+      "name": "kind14",
+      "stamp": 0,
+      "kind": 14,
+      "index": null,
+      "frame": 1,
+      "analysis": {
+        "outcome": "UnsupportedKind14Body",
+        "boundaryPc": 5941153,
+        "stampWritten": true,
+        "unknownRootOffset": null,
+        "trace": [
+          [
+            5939368,
+            "RootRead",
+            6376,
+            0,
+            null
+          ],
+          [
+            5939381,
+            "SuppliedStableFrameObservation",
+            28,
+            1,
+            null
+          ],
+          [
+            5939386,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939399,
+            "SuppliedStableFrameObservation",
+            28,
+            1,
+            null
+          ],
+          [
+            5939406,
+            "StampWrite",
+            6376,
+            1,
+            null
+          ],
+          [
+            5939416,
+            "RootRead",
+            348,
+            14,
+            null
+          ],
+          [
+            5939425,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939435,
+            "RootRead",
+            348,
+            14,
+            null
+          ],
+          [
+            5939444,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5941138,
+            "RootRead",
+            348,
+            14,
+            null
+          ],
+          [
+            5941147,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5941153,
+            "UnsupportedBody",
+            -1,
+            null,
+            null
+          ]
+        ],
+        "path": [
+          5939348,
+          5939349,
+          5939352,
+          5939353,
+          5939360,
+          5939364,
+          5939368,
+          5939374,
+          5939381,
+          5939384,
+          5939386,
+          5939392,
+          5939399,
+          5939402,
+          5939406,
+          5939412,
+          5939416,
+          5939422,
+          5939425,
+          5939431,
+          5939435,
+          5939441,
+          5939444,
+          5941134,
+          5941138,
+          5941144,
+          5941147
+        ]
+      }
+    },
+    {
+      "name": "positive-index",
+      "stamp": 0,
+      "kind": 0,
+      "index": 1,
+      "frame": 1,
+      "analysis": {
+        "outcome": "UnsupportedPositiveIndexBody",
+        "boundaryPc": 5941438,
+        "stampWritten": true,
+        "unknownRootOffset": null,
+        "trace": [
+          [
+            5939368,
+            "RootRead",
+            6376,
+            0,
+            null
+          ],
+          [
+            5939381,
+            "SuppliedStableFrameObservation",
+            28,
+            1,
+            null
+          ],
+          [
+            5939386,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939399,
+            "SuppliedStableFrameObservation",
+            28,
+            1,
+            null
+          ],
+          [
+            5939406,
+            "StampWrite",
+            6376,
+            1,
+            null
+          ],
+          [
+            5939416,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5939425,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939435,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5939444,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5941138,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5941147,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5941427,
+            "RootRead",
+            12,
+            1,
+            null
+          ],
+          [
+            5941432,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5941438,
+            "UnsupportedBody",
+            -1,
+            null,
+            null
+          ]
+        ],
+        "path": [
+          5939348,
+          5939349,
+          5939352,
+          5939353,
+          5939360,
+          5939364,
+          5939368,
+          5939374,
+          5939381,
+          5939384,
+          5939386,
+          5939392,
+          5939399,
+          5939402,
+          5939406,
+          5939412,
+          5939416,
+          5939422,
+          5939425,
+          5939431,
+          5939435,
+          5939441,
+          5939444,
+          5941134,
+          5941138,
+          5941144,
+          5941147,
+          5941423,
+          5941427,
+          5941430,
+          5941432
+        ]
+      }
+    },
+    {
+      "name": "negative-index",
+      "stamp": 0,
+      "kind": 0,
+      "index": 2147483648,
+      "frame": 1,
+      "analysis": {
+        "outcome": "NonPositiveIndexReturned",
+        "boundaryPc": 5942980,
+        "stampWritten": true,
+        "unknownRootOffset": null,
+        "trace": [
+          [
+            5939368,
+            "RootRead",
+            6376,
+            0,
+            null
+          ],
+          [
+            5939381,
+            "SuppliedStableFrameObservation",
+            28,
+            1,
+            null
+          ],
+          [
+            5939386,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939399,
+            "SuppliedStableFrameObservation",
+            28,
+            1,
+            null
+          ],
+          [
+            5939406,
+            "StampWrite",
+            6376,
+            1,
+            null
+          ],
+          [
+            5939416,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5939425,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939435,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5939444,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5941138,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5941147,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5941427,
+            "RootRead",
+            12,
+            2147483648,
+            null
+          ],
+          [
+            5941432,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5942980,
+            "SourceReturn",
+            -1,
+            null,
+            null
+          ]
+        ],
+        "path": [
+          5939348,
+          5939349,
+          5939352,
+          5939353,
+          5939360,
+          5939364,
+          5939368,
+          5939374,
+          5939381,
+          5939384,
+          5939386,
+          5939392,
+          5939399,
+          5939402,
+          5939406,
+          5939412,
+          5939416,
+          5939422,
+          5939425,
+          5939431,
+          5939435,
+          5939441,
+          5939444,
+          5941134,
+          5941138,
+          5941144,
+          5941147,
+          5941423,
+          5941427,
+          5941430,
+          5941432,
+          5942961,
+          5942962,
+          5942971,
+          5942978,
+          5942979,
+          5942980
+        ]
+      }
+    },
+    {
+      "name": "wrapped-frame",
+      "stamp": 4294967295,
+      "kind": 0,
+      "index": 0,
+      "frame": 0,
+      "analysis": {
+        "outcome": "NonPositiveIndexReturned",
+        "boundaryPc": 5942980,
+        "stampWritten": true,
+        "unknownRootOffset": null,
+        "trace": [
+          [
+            5939368,
+            "RootRead",
+            6376,
+            4294967295,
+            null
+          ],
+          [
+            5939381,
+            "SuppliedStableFrameObservation",
+            28,
+            0,
+            null
+          ],
+          [
+            5939386,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939399,
+            "SuppliedStableFrameObservation",
+            28,
+            0,
+            null
+          ],
+          [
+            5939406,
+            "StampWrite",
+            6376,
+            0,
+            null
+          ],
+          [
+            5939416,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5939425,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939435,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5939444,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5941138,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5941147,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5941427,
+            "RootRead",
+            12,
+            0,
+            null
+          ],
+          [
+            5941432,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5942980,
+            "SourceReturn",
+            -1,
+            null,
+            null
+          ]
+        ],
+        "path": [
+          5939348,
+          5939349,
+          5939352,
+          5939353,
+          5939360,
+          5939364,
+          5939368,
+          5939374,
+          5939381,
+          5939384,
+          5939386,
+          5939392,
+          5939399,
+          5939402,
+          5939406,
+          5939412,
+          5939416,
+          5939422,
+          5939425,
+          5939431,
+          5939435,
+          5939441,
+          5939444,
+          5941134,
+          5941138,
+          5941144,
+          5941147,
+          5941423,
+          5941427,
+          5941430,
+          5941432,
+          5942961,
+          5942962,
+          5942971,
+          5942978,
+          5942979,
+          5942980
+        ]
+      }
+    },
+    {
+      "name": "decreasing-frame",
+      "stamp": 9,
+      "kind": 0,
+      "index": 0,
+      "frame": 3,
+      "analysis": {
+        "outcome": "NonPositiveIndexReturned",
+        "boundaryPc": 5942980,
+        "stampWritten": true,
+        "unknownRootOffset": null,
+        "trace": [
+          [
+            5939368,
+            "RootRead",
+            6376,
+            9,
+            null
+          ],
+          [
+            5939381,
+            "SuppliedStableFrameObservation",
+            28,
+            3,
+            null
+          ],
+          [
+            5939386,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939399,
+            "SuppliedStableFrameObservation",
+            28,
+            3,
+            null
+          ],
+          [
+            5939406,
+            "StampWrite",
+            6376,
+            3,
+            null
+          ],
+          [
+            5939416,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5939425,
+            "Branch",
+            -1,
+            null,
+            false
+          ],
+          [
+            5939435,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5939444,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5941138,
+            "RootRead",
+            348,
+            0,
+            null
+          ],
+          [
+            5941147,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5941427,
+            "RootRead",
+            12,
+            0,
+            null
+          ],
+          [
+            5941432,
+            "Branch",
+            -1,
+            null,
+            true
+          ],
+          [
+            5942980,
+            "SourceReturn",
+            -1,
+            null,
+            null
+          ]
+        ],
+        "path": [
+          5939348,
+          5939349,
+          5939352,
+          5939353,
+          5939360,
+          5939364,
+          5939368,
+          5939374,
+          5939381,
+          5939384,
+          5939386,
+          5939392,
+          5939399,
+          5939402,
+          5939406,
+          5939412,
+          5939416,
+          5939422,
+          5939425,
+          5939431,
+          5939435,
+          5939441,
+          5939444,
+          5941134,
+          5941138,
+          5941144,
+          5941147,
+          5941423,
+          5941427,
+          5941430,
+          5941432,
+          5942961,
+          5942962,
+          5942971,
+          5942978,
+          5942979,
+          5942980
+        ]
+      }
+    }
+  ],
+  "stopAddresses": {
+    "0x5aa0fa": "UnsupportedKind4Body",
+    "0x5aa7a1": "UnsupportedKind14Body",
+    "0x5aa8be": "UnsupportedPositiveIndexBody"
+  },
+  "scope": "Only three proven early returns and precise pending stops; no body/callback execution",
+  "newStableSnapshotDomain": "One caller-supplied uint32 observation represents both source global loads; no real host read or concurrent frame-change equivalence",
+  "nativeExecution": false,
+  "worlddbUsed": false
+}

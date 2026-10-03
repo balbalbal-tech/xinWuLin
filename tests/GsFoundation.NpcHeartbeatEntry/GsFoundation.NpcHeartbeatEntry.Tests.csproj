@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/npc-heartbeat-entry/obj/tests/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/npc-heartbeat-entry/bin/tests/</BaseOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <GsFoundationDependenciesRoot Condition="'$(GsFoundationDependenciesRoot)' == ''">$(MSBuildThisFileDirectory)../../server/GS</GsFoundationDependenciesRoot>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="$(GsFoundationDependenciesRoot)/NpcFreshConstruction/GsFoundation.NpcFreshConstruction.csproj" />
+    <ProjectReference Include="$(GsFoundationDependenciesRoot)/Actors/Recovered.GsActors.csproj" />
+    <None Include="../../docs/gs-foundation/npc-heartbeat-entry/evidence/entry-contract.json" Link="entry-contract.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>
