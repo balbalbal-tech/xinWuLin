@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "checks": 54,
+  "originalFonts": 9,
+  "editorImportUsed": false,
+  "systemFontSubstitution": false,
+  "cjkFallback": "explicit migration adapter using pinned original SimHei",
+  "visibleGlyphCounts": {
+    "login": 43,
+    "creator": 120,
+    "HUD-and-bag": 93
+  },
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "files": [
+    {
+      "path": "client/UI/SourceFonts.cs",
+      "sha256": "f39f0303e54c55edf7a778815b505dbf317e035ef4ff3c653127e4690eadf957"
+    },
+    {
+      "path": "client/UI/Ui.cs",
+      "sha256": "5410d47bf322df5d7ce5597c2e314963c50d86e08573b2d0edeaa54316f37d05"
+    },
+    {
+      "path": "client/UI/SourcePrefabView.cs",
+      "sha256": "1367502a315f1cfea4bd81c0855dd537784475b2b389dc7e585b3c282862e094"
+    },
+    {
+      "path": "client/QA/SourceFontRawProbe.cs",
+      "sha256": "ce93ed1893c0b16657c713ec732eaa67be74b98a18de427586b79b1a745c90e5"
+    },
+    {
+      "path": "client/QA/SourceFontRawProbe.tscn",
+      "sha256": "3ae4a7d9487000217bca4d2d2e040794521d18bff730b97d75735a5773655b16"
+    },
+    {
+      "path": "client/QA/run_source_font_raw_probe.sh",
+      "sha256": "fcd726076ee5d0df1c290d8ca56e57e396a3192f986cf55ac6d0597f992a15f2"
+    },
+    {
+      "path": "docs/source-ui/RAW_FONT_LOADING.md",
+      "sha256": "2b5f8dcec31a973e4ebf242e63995430d14eac41d77e69dba5b05f816b635e52"
+    },
+    {
+      "path": "docs/source-ui/raw-font-build.txt",
+      "sha256": "0b7f65691ac7bdd60a3b432ce55de364406c4cbc23669682bfae8ca5232b3cd6"
+    },
+    {
+      "path": "docs/source-ui/raw-font-probe.txt",
+      "sha256": "841b00d4a3700e9d37cd5ef137882777953004f4f23c90ccc2fd14f2005ba678"
+    }
+  ]
+}

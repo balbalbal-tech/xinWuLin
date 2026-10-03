@@ -301,7 +301,7 @@ public partial class Main : Node
         if(NativePresentation){_hp[id]=hp;return;} // No invented label, hurt action or generic FX from HP deltas.
         if(_hp.TryGetValue(id,out var prev)&&hp!=prev)
         {
-            var label=new Label3D{Text=(hp>prev?"+":"")+Math.Abs(prev-hp).ToString(),Font=GD.Load<Font>("res://assets/fonts/simhei.ttf"),FontSize=44,PixelSize=.012f,OutlineSize=8,
+            var label=new Label3D{Text=(hp>prev?"+":"")+Math.Abs(prev-hp).ToString(),Font=SourceFonts.Load("res://assets/fonts/simhei.ttf"),FontSize=44,PixelSize=.012f,OutlineSize=8,
               Modulate=hp>prev?new Color("7dddac"):id==_selfId?new Color("ef7463"):new Color("ffe59b"),Billboard=BaseMaterial3D.BillboardModeEnum.Enabled,NoDepthTest=true,RenderPriority=110,OutlineRenderPriority=109,Position=actor.Position+new Vector3(0,1,-.5f)};
             _world.AddChild(label);var tween=CreateTween();tween.SetParallel();tween.TweenProperty(label,"position",label.Position+new Vector3(0,0,-.65f),.85);tween.TweenProperty(label,"modulate:a",0f,.85);tween.Chain().TweenCallback(Callable.From(label.QueueFree));
             if(hp<prev){if(!actor.Dead)actor.Action("hurt",.25);_fx.Play("strike",actor.Position);}else _fx.Play("heal",actor.Position);
@@ -313,7 +313,7 @@ public partial class Main : Node
         foreach(var item in loot)
         {
             if(!_loot.TryGetValue(item.Id,out var label))
-            {label=new Label3D{Text="◆ "+item.Name,Font=GD.Load<Font>("res://assets/fonts/simhei.ttf"),FontSize=28,PixelSize=.01f,OutlineSize=7,Modulate=Ui.Gold,Billboard=BaseMaterial3D.BillboardModeEnum.Enabled,NoDepthTest=true,RenderPriority=110,OutlineRenderPriority=109};_world.AddChild(label);_loot[item.Id]=label;_fx.Play("loot",RenderPosition(item.Position));}
+            {label=new Label3D{Text="◆ "+item.Name,Font=SourceFonts.Load("res://assets/fonts/simhei.ttf"),FontSize=28,PixelSize=.01f,OutlineSize=7,Modulate=Ui.Gold,Billboard=BaseMaterial3D.BillboardModeEnum.Enabled,NoDepthTest=true,RenderPriority=110,OutlineRenderPriority=109};_world.AddChild(label);_loot[item.Id]=label;_fx.Play("loot",RenderPosition(item.Position));}
             label.Position=RenderPosition(item.Position)+new Vector3(0,.06f,0);
         }
         var ids=loot.Select(l=>l.Id).ToHashSet();foreach(var id in _loot.Keys.Where(id=>!ids.Contains(id)).ToList()){_loot[id].QueueFree();_loot.Remove(id);}

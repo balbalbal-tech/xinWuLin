@@ -10,7 +10,7 @@ public static class Ui
     public static readonly Color Jade = new("78b8aa");
     public static Theme MakeTheme()
     {
-        var t = new Theme { DefaultFont = GD.Load<Font>("res://assets/fonts/simhei.ttf"), DefaultFontSize = 20 };
+        var t = new Theme { DefaultFont = SourceFonts.Load("res://assets/fonts/simhei.ttf"), DefaultFontSize = 20 };
         t.SetColor("font_color", "Label", TextColor);
         t.SetColor("font_color", "Button", TextColor);
         t.SetColor("font_hover_color", "Button", Colors.White);

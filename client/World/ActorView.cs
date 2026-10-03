@@ -51,7 +51,7 @@ public partial class ActorView : Node3D
         if (_model is not null) RegisterSourceModel(_model);
         if(!NativePresentation)
         {
-        _name=new Label3D{Text=title,Font=GD.Load<Font>("res://assets/fonts/simhei.ttf"),FontSize=36,PixelSize=.007f,Modulate=nameColor,
+        _name=new Label3D{Text=title,Font=Jianxia2.Client.UI.SourceFonts.Load("res://assets/fonts/simhei.ttf"),FontSize=36,PixelSize=.007f,Modulate=nameColor,
           Billboard=BaseMaterial3D.BillboardModeEnum.Enabled,NoDepthTest=true,RenderPriority=110,OutlineRenderPriority=109,OutlineSize=8,Position=new Vector3(0,.08f,-1.12f)};AddChild(_name);
         var mesh=new TorusMesh{InnerRadius=.25f,OuterRadius=.28f,Rings=24,RingSegments=6};
         _ring=new MeshInstance3D{Mesh=mesh,Position=new Vector3(0,.025f,0),Visible=false,CastShadow=GeometryInstance3D.ShadowCastingSetting.Off,

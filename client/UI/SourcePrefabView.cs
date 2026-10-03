@@ -97,7 +97,7 @@ public partial class SourcePrefabView : Control
         {
             var label=new Label{Name="Text",Text=S(e,"text"),HorizontalAlignment=I(e,"align")==2?HorizontalAlignment.Center:I(e,"align")==4?HorizontalAlignment.Right:HorizontalAlignment.Left,VerticalAlignment=I(e,"vertical")==256?VerticalAlignment.Top:I(e,"vertical")==1024?VerticalAlignment.Bottom:VerticalAlignment.Center,AutowrapMode=B(e,"wrap")?TextServer.AutowrapMode.WordSmart:TextServer.AutowrapMode.Off,ClipText=I(e,"overflow")!=0};
             label.AddThemeFontSizeOverride("font_size",I(e,"fontSize",30));label.AddThemeColorOverride("font_color",ColorOf(J(e,"color")));label.AddThemeColorOverride("font_shadow_color",Colors.Transparent);label.AddThemeConstantOverride("outline_size",0);
-            if(S(e,"font") is string path&&path!=""){var font=GD.Load<Font>(path);if(_legacy)font.Fallbacks=new Godot.Collections.Array<Font>{GD.Load<Font>("res://assets/fonts/simhei.ttf")};label.AddThemeFontOverride("font",font);}visual=label;
+            if(S(e,"font") is string path&&path!=""){var font=SourceFonts.Load(path);label.AddThemeFontOverride("font",font);}visual=label;
         }
         if(visual==null)return;parent.AddChild(visual);visual.MouseFilter=MouseFilterEnum.Ignore;if(_legacy)ApplyLegacyWidget(visual,e);else Ui.Fill(visual);_components[S(e,"id")]=visual;
         if(_legacy&&visual is Label legacyLabel)
@@ -146,7 +146,7 @@ public partial class SourcePrefabView : Control
         else if(kind=="input")
         {
             var input=new LineEdit{Name="Input",PlaceholderText=S(e,"placeholder"),Secret=B(e,"secret"),MaxLength=I(e,"maxLength",128),ExpandToTextLength=false};
-            foreach(string state in new[]{"normal","focus","read_only"})input.AddThemeStyleboxOverride(state,new StyleBoxEmpty());input.AddThemeFontSizeOverride("font_size",I(e,"fontSize",30));input.AddThemeColorOverride("font_color",Colors.White);input.AddThemeColorOverride("font_placeholder_color",new Color(1,1,1,.4f));if(S(e,"font") is string font&&font!="")input.AddThemeFontOverride("font",GD.Load<Font>(font));parent.AddChild(input);
+            foreach(string state in new[]{"normal","focus","read_only"})input.AddThemeStyleboxOverride(state,new StyleBoxEmpty());input.AddThemeFontSizeOverride("font_size",I(e,"fontSize",30));input.AddThemeColorOverride("font_color",Colors.White);input.AddThemeColorOverride("font_placeholder_color",new Color(1,1,1,.4f));if(S(e,"font") is string font&&font!="")input.AddThemeFontOverride("font",SourceFonts.Load(font));parent.AddChild(input);
             if(_legacy)
             {
                 ApplyLegacyWidget(input,e);
