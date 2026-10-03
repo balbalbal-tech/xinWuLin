@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "builds": {
+    "configuration": "Release",
+    "count": 2,
+    "warnings": 0,
+    "errors": 0
+  },
+  "placementTests": {
+    "status": "PASS",
+    "scenarios": 14,
+    "assertions": 178724,
+    "passed": [
+      "fresh held-state assignment exact words and source return",
+      "all8072 bytes and provenance preservation",
+      "existing list objects sentinels members and links preserved",
+      "packed low16 boundaries and every neighbor direction",
+      "full input shifts differ from packed truncation",
+      "32bit add subtract overflow at neighbor generation",
+      "10000 full-width coordinate pairs independent BigInteger oracle",
+      "reassignment updates coordinates without implicit reset",
+      "explicit reset preserves assigned IDs origins and slot",
+      "isolated index store writes only4 bytes and preserves signed bits",
+      "source caller column row and signed displacement arithmetic",
+      "10000 raw caller inputs with wrap and sign extension",
+      "manual finite source sequence has no world readiness implication",
+      "no generic memory mutator or automatic setup API"
+    ],
+    "originalGsExecuted": false
+  },
+  "unchangedPreviousTests": {
+    "status": "PASS",
+    "scenarios": 20,
+    "assertions": 930394,
+    "passed": [
+      "full fresh constructor byte knownness",
+      "six distinct owned list objects and twelve sentinel identities",
+      "constructor fields are independent per region",
+      "fresh static Barrier unknown and MapTrap independently known",
+      "query boundaries preserve source distinction",
+      "explicit storage observations preserve every unwritten byte",
+      "observed storage defensive copy",
+      "observed Barrier uses the published triangular query",
+      "separate reset preserves lists including members",
+      "separate reset exact byte and evidence partition",
+      "dirty observed reset projection exhaustive extent",
+      "reset preserves observed Barrier and unknown tail",
+      "malformed explicit storage rejects before publication",
+      "bounded observation offsets",
+      "explicit short-file decision uses fresh constructed MapTrap prior",
+      "full explicit grid decision and owned query snapshot",
+      "NEW unknown Retain projection admission is not source no-write claim",
+      "explicit reset retains loaded grid and activation",
+      "null decision rejects and no package/file API exists",
+      "no original execution scheduler or destructor dependencies"
+    ],
+    "originalGsExecuted": false
+  },
+  "previousIndependentChecks": 72,
+  "newIndependentChecks": {
+    "checks": 107,
+    "originalElfChecks": 49,
+    "unchangedDependenciesAndRegressions": 16,
+    "revisionChecks": 4,
+    "independentVectors": 38
+  },
+  "sourceSha256": "843ecda6bf984059289cc19c12607810bfa73029e18e1c180573cb45e4527b4f",
+  "originalGsExecuted": false,
+  "worldOrRegionArraySetupImplemented": false,
+  "targetModified": false,
+  "generatedOutputs": "runtime/gs-foundation/region-placement/acceptance"
+}

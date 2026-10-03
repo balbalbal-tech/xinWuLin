@@ -45,7 +45,7 @@ The six list categories are already documented by the published Lifecycle eviden
 - Clear `+0x1770`, `0x800` bytes
 - Set DWORD `+0x1f7c` to zero
 
-It writes exactly **3,588 bytes**. It preserves the lists and their members, Barrier, MapTrap, the neighboring pointers/coordinates, Activation and every other tail word. It is not a full reset or destruction operation. The constructor ends before this entry and does not call it; `Recovered_ResetAt6cdd74()` is therefore a separate callable operation.
+It writes exactly **3,588 bytes**. It preserves the lists and their members, Barrier, MapTrap, the raw coordinate/adjacency fields, Activation and every other tail word. It is not a full reset or destruction operation. The constructor ends before this entry and does not call it; `Recovered_ResetAt6cdd74()` is therefore a separate callable operation.
 
 For meaningful dirty-input verification, `Recovered_CopyAndResetObservedStorageAt6cdd74` takes a complete explicitly observed storage block and returns an owned copy with only those writes applied. All other bytes are preserved opaquely. That projection does not import node objects or treat copied pointer-sized bytes as usable references. Wrong-sized inputs fail before a result is published, and input storage is never modified.
 
@@ -77,3 +77,9 @@ Set `GS_ELF` to the fixed original read-only ELF. In isolated staging, also set 
 Final acceptance: Release **zero warnings/errors**, **20 scenarios / 930,371 assertions**. Tests check the entire constructor extent, 64 explicitly observed initial-storage patterns, six distinct children, unknown Barrier versus known MapTrap, owned snapshots, exact reset effects over 32 dirty patterns, list/member preservation, source query boundaries, short/full loader-decision composition, rejected sizes/offsets, unknown Retain admission and the absence of native/scheduler/destructor dependencies. Independent verification passes **72 checks**: 44 original-byte/import/call checks, ten unchanged dependency hashes and 18 Python write-set hash vectors. See the [compact acceptance summary](evidence/acceptance-summary.json).
 
 These are constructor/reset and explicit state-query results. Original GS execution, live region loading, NPC creation, membership lifecycle, heartbeat, callbacks, virtual cleanup and a running world were not tested or claimed.
+
+## Additive placement revision
+
+The subsequent [RegionPlacement slice](../region-placement/README.md) adds the complete `0x6cde00` coordinate/packed-identifier assignment, pure caller slot arithmetic, and the isolated `0x6daabd` index store on this held state. It appends distinct CoordinateAssignmentWrite and ArrayIndexAssignmentWrite provenance. Existing constructor/reset tests and behavior remain unchanged; this document's earlier acceptance counts describe that original slice.
+
+Evidence correction: the reset paragraph previously said “neighboring pointers/coordinates.” The original caller at `0x6daacb..0x6dac01` actually writes eight DWORD neighbor array indices at `+0x128..+0x147`; their constructor-zero state does not establish null pointers. The wording now says raw coordinate/adjacency fields. Packed neighbor identifiers at `+0x148..+0x167` and indices at `+0x128..+0x147` are distinct. The new slice records old/new hashes for this README and the additive source change; the previous frozen SHA256SUMS is not silently rewritten.

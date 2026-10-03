@@ -7,13 +7,18 @@ namespace Jianxia2.Server.GS.RegionConstruction;
 public enum Recovered_RegionByteEvidence
 {
     Unknown, ExplicitPreconstructorObservation, ConstructorWrite,
-    TypedNodeSlot, ResetWrite, ExplicitGridLoadDecision
+    TypedNodeSlot, ResetWrite, ExplicitGridLoadDecision, CoordinateAssignmentWrite, ArrayIndexAssignmentWrite
 }
 public readonly record struct Recovered_RegionByteObservation(byte? Value, Recovered_RegionByteEvidence Evidence);
 public enum Recovered_RegionGridApplyStatus { Applied, NewUnsupportedUnknownRetainedBarrier, NewUnsupportedUnknownRetainedMapTrap }
 public readonly record struct Recovered_RegionGridApplication(Recovered_RegionGridApplyStatus Status,
     bool BarrierPriorUsed, bool MapTrapPriorUsed, bool IrrelevantBarrierPlaceholderUsed,
     bool IrrelevantMapTrapPlaceholderUsed);
+
+/// <summary>Pure original 32-bit slot arithmetic. The displacement is a signed relative
+/// quantity, never a valid native pointer or permission to access a managed array.</summary>
+public readonly record struct Recovered_RegionSlotArithmetic(int RegionXForEsi, int RegionYForEdx,
+    int IndexBitsForDword00, long SignedRegionByteDisplacement);
 
 /// <summary>Actual owned fresh region state for the complete normal ctor at0x6cdbfc.
 /// This type is not a ready world/region manager. No file presence, entity callback,
@@ -95,6 +100,41 @@ public sealed class Recovered_RegionConstructionState
             if (evidence[i] is Recovered_RegionByteEvidence.Unknown or Recovered_RegionByteEvidence.TypedNodeSlot) return false;
         value = BinaryPrimitives.ReadUInt32LittleEndian(storage.AsSpan(offset, 4)); return true;
     }
+
+    /// <summary>Complete normal function6cde00: eleven DWORD stores in source order,
+    /// then return1. All integer inputs preserve the original modulo32-bit behavior.</summary>
+    public int Recovered_AssignCoordinatesAt6cde00(int regionX, int regionY)
+    {
+        WriteDword(4, PackLow16(regionX, regionY), Recovered_RegionByteEvidence.CoordinateAssignmentWrite);
+        WriteDword(0x168, unchecked((uint)(regionX << 9)), Recovered_RegionByteEvidence.CoordinateAssignmentWrite);
+        WriteDword(0x16c, unchecked((uint)(regionY << 10)), Recovered_RegionByteEvidence.CoordinateAssignmentWrite);
+        WriteDword(0x148, PackLow16(regionX, unchecked(regionY + 1)), Recovered_RegionByteEvidence.CoordinateAssignmentWrite);
+        WriteDword(0x14c, PackLow16(unchecked(regionX - 1), unchecked(regionY + 1)), Recovered_RegionByteEvidence.CoordinateAssignmentWrite);
+        WriteDword(0x150, PackLow16(unchecked(regionX - 1), regionY), Recovered_RegionByteEvidence.CoordinateAssignmentWrite);
+        WriteDword(0x154, PackLow16(unchecked(regionX - 1), unchecked(regionY - 1)), Recovered_RegionByteEvidence.CoordinateAssignmentWrite);
+        WriteDword(0x158, PackLow16(regionX, unchecked(regionY - 1)), Recovered_RegionByteEvidence.CoordinateAssignmentWrite);
+        WriteDword(0x15c, PackLow16(unchecked(regionX + 1), unchecked(regionY - 1)), Recovered_RegionByteEvidence.CoordinateAssignmentWrite);
+        WriteDword(0x160, PackLow16(unchecked(regionX + 1), regionY), Recovered_RegionByteEvidence.CoordinateAssignmentWrite);
+        WriteDword(0x164, PackLow16(unchecked(regionX + 1), unchecked(regionY + 1)), Recovered_RegionByteEvidence.CoordinateAssignmentWrite);
+        return 1;
+    }
+
+    /// <summary>Pure arithmetic slice of the original caller afterf55fa3 returns. Raw
+    /// width/left/top are explicit inputs; no rectangle validity or array presence is assumed.</summary>
+    public static Recovered_RegionSlotArithmetic Recovered_CalculateSlotAt6daa1e(
+        int widthAt20, int leftAt2c, int topAt30, int columnAtLocal48, int rowAtLocal44)
+    {
+        int index = unchecked(widthAt20 * rowAtLocal44 + columnAtLocal48);
+        return new(unchecked(leftAt2c + columnAtLocal48), unchecked(topAt30 + rowAtLocal44),
+            index, (long)index * SourceExtent);
+    }
+
+    /// <summary>Exact isolated caller store6daabd. It does not validate an array index,
+    /// imply membership, execute preceding calls, or mark a world ready.</summary>
+    public void Recovered_StoreArrayIndexAt6daabd(int indexBits)
+        => WriteDword(0, unchecked((uint)indexBits), Recovered_RegionByteEvidence.ArrayIndexAssignmentWrite);
+
+    private static uint PackLow16(int x, int y) => unchecked(((uint)y << 16) | (uint)(ushort)x);
 
     /// <summary>Separate source reset at6cdd74. Does not reconstruct lists, load files,
     /// clear Barrier/MapTrap, assign coordinates, or reset activation.</summary>

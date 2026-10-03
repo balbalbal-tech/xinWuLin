@@ -203,6 +203,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The region state module](region-construction/README.md) holds six independent concrete lists and the complete source constructor/reset write sets. Post-integration Release validation passes twenty scenarios / 930,371 assertions and 72 independent checks; direct default-project dependency builds also pass. Construction establishes MapTrap zero while Barrier stays unknown, with 2,092 unwritten bytes preserved across the source's 8,072-byte extent. The separate 3,588-byte reset preserves lists, Barrier, MapTrap and activation. Explicit grid-decision composition is distinguished from a native loader or inferred file failure; no missing PAK member silently creates a region.
 
+## Stage 37: coordinate assignment on held regions
+
+[The additive placement operation](region-placement/README.md) writes the eleven original coordinate/packed-ID DWORDs directly on the existing region state, with exact low16/32-bit-wrap behavior and preserved lists, grids and unknown bytes. Post-integration tests pass fourteen new scenarios / 178,724 assertions and 107 independent checks; unchanged constructor/reset tests pass twenty scenarios / 930,394 assertions and 72 checks, including the documented extra reflection checks. Default-project builds also pass. Two prior files have explicit old/new hashes; the historical freeze remains intact. Separate index arithmetic/store does not complete the unresolved path context, neighbor-index loop or world-array setup.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
