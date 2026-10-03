@@ -183,10 +183,14 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The normal-construction module](character-construction/README.md) now creates actual held Core/Character state by composing every proved normal callee: two independently owned fresh tree headers, KNode→KIndexNode type transitions, null-owner initialization and Character reset. Post-integration Release validation passes twelve scenarios / 395,186 assertions plus nineteen static verifier tests. All twenty normal calls are closed; nine native exception-unwind calls are retained as unimplemented evidence. Empty containers come from original stores, never a shortcut for clearing live trees. Identity and unwritten padding stay unknown unless explicitly observed; no NPC/Player, pool materialization or world registration is claimed.
 
+## Stage 32: explicit legacy clock arithmetic
+
+[The isolated clock reference](clock-reference/README.md) preserves the original wrapped frame expression, raw CPU fallback threshold, accepted-frame statistics, division faults and nested baseline reset with two ordered timeval observations. Post-integration Release validation passes 27 scenarios / 100,501 assertions and 73 independent checks, including 24 cross-language vectors and four unchanged default-scheduler files. Missing samples and the forced-path diagnostic remain explicit pending program points; no clock, log or world call is invented. The historical starting-microsecond omission is represented only in this reference; the default monotonic scheduler is unchanged.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
-- Close original clock arithmetic and the remaining concrete NPC/Player constructor prerequisites without changing the NEW default timer or inventing empty object state
+- Close the remaining concrete NPC/Player constructor prerequisites without inventing empty object state
 - Concrete world/actor services beyond the tested scheduling boundaries, with original names and evidence
 
 See [overall plan](../gs-reconstruction/README.md) and [NPC/quest source audit](../gs-server-authority/npc-quest/README.md). Existing client-reference gameplay remains a historical fixture, not an input to these modules.
