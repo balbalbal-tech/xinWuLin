@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/bootstrap/obj/module/</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/bootstrap/bin/module/</BaseOutputPath>
+    <GsFoundationRoot Condition="'$(GsFoundationRoot)' == ''">$(MSBuildThisFileDirectory)../</GsFoundationRoot>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(GsFoundationRoot)/Pak/Recovered.GsPak.csproj" />
+    <ProjectReference Include="$(GsFoundationRoot)/Configuration/Recovered.GsConfiguration.csproj" />
+    <ProjectReference Include="$(GsFoundationRoot)/Files/Recovered.GsFiles.csproj" />
+    <ProjectReference Include="$(GsFoundationRoot)/Lifecycle/GsFoundation.Lifecycle.csproj" />
+    <Compile Include="*.cs" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

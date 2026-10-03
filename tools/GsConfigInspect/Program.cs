@@ -1,0 +1,87 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Jianxia2.GS;
+using Jianxia2.Server.GS.Bootstrap;
+
+internal static class Program
+{
+    private sealed record Binding(SuppliedInputKind Kind, byte[] VirtualPath, string ExplicitHostPath, string SourceId);
+    private static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Converters = { new JsonStringEnumConverter() } };
+    public static int Main(string[] args)
+    {
+        try
+        {
+            var bindings = Parse(args); // Validate the complete option set before any file read.
+            var inputs = new List<SuppliedInput>(); long totalBytes = 0;
+            foreach (var b in bindings)
+            {
+                byte[] bytes = ReadExplicitNonSecretFile(b, checked((long)Recovered_KapkArchive.MaxTotalOutputBytes - totalBytes));
+                totalBytes += bytes.Length;
+                inputs.Add(new(b.Kind, b.VirtualPath, bytes, b.SourceId));
+            }
+            var report = Recovered_ConfigBootstrap.Inspect(inputs);
+            Console.WriteLine(JsonSerializer.Serialize(new {
+                Cli = "GsConfigInspect: NEW read-only catalog adapter",
+                ExplicitBindings = bindings.Select(b => new { b.SourceId, b.Kind, VirtualPathHex = Convert.ToHexString(b.VirtualPath), b.ExplicitHostPath }),
+                Report = report
+            }, Json));
+            return report.ConfigurationReadSuccess ? 0 : 2;
+        }
+        catch (Exception e) when (e is ArgumentException or FormatException or IOException or UnauthorizedAccessException)
+        {
+            Console.WriteLine(JsonSerializer.Serialize(new { ServerReady = false, ConfigurationReadSuccess = false,
+                ErrorType = e.GetType().Name, Error = e.Message, Usage = "--package-config FILE [--gs-version FILE] [--pak VIRTUAL_PATH_HEX FILE]...; no directory scan" }, Json));
+            return 64;
+        }
+    }
+    private static List<Binding> Parse(string[] args)
+    {
+        var bindings = new List<Binding>();
+        var seen = new HashSet<string>(StringComparer.Ordinal); int packageCount = 0;
+        for (int i = 0; i < args.Length;)
+        {
+            string option = args[i++]; byte[] path; SuppliedInputKind kind;
+            if (option == "--package-config") { path = "\\server_package.ini"u8.ToArray(); kind = SuppliedInputKind.LooseIni; }
+            else if (option == "--gs-version") { path = "\\settings\\gs_version.ini"u8.ToArray(); kind = SuppliedInputKind.LooseIni; }
+            else if (option == "--pak" && i < args.Length) { path = Convert.FromHexString(args[i++]); kind = SuppliedInputKind.Package; }
+            else throw new ArgumentException("Unknown or incomplete option");
+            if (i >= args.Length) throw new ArgumentException("Missing explicit host filename");
+            string host = args[i++];
+            if (string.IsNullOrWhiteSpace(host) || host.Contains('\0')) throw new ArgumentException("Invalid explicit host filename");
+            Recovered_KapkArchive.ValidateAbsolutePath(path);
+            // Validate virtual names and duplicates before observing any disk data.
+            var validated = new SuppliedInput(kind, path, [], "validate");
+            if (!seen.Add(kind + ":" + validated.VirtualPathHex)) throw new ArgumentException("Duplicate virtual input binding");
+            if (bindings.Count >= 34) throw new ArgumentException("Too many explicit inputs");
+            if (kind == SuppliedInputKind.Package && ++packageCount > 32) throw new ArgumentException("At most 32 explicit package bindings");
+            // Prevent accidental credential-file selection in this CLI's bounded contract.
+            if (string.Equals(Path.GetFileName(Path.TrimEndingDirectorySeparator(Path.GetFullPath(host))), "servercfg.ini", StringComparison.OrdinalIgnoreCase))
+                throw new ArgumentException("servercfg.ini and connection credentials are outside this inspection scope");
+            bindings.Add(new(kind, path, host, "cli-input-" + bindings.Count));
+        }
+        return bindings; // No package-config option is a valid missing-input report, never auto-discovery.
+    }
+    private static byte[] ReadExplicitNonSecretFile(Binding binding, long remainingBytes)
+    {
+        string fullPath = Path.GetFullPath(binding.ExplicitHostPath);
+        // NEW sequential guard: reject observed symlinks/reparse points along the explicit path.
+        // This is not an atomic filesystem sandbox; hostile concurrent replacement and
+        // special Unix file kinds are unsupported. Callers supply ordinary data files.
+        // No config or package member ever reaches this method.
+        for (string? current = fullPath; current is not null; current = Path.GetDirectoryName(current))
+        {
+            if ((File.GetAttributes(current) & FileAttributes.ReparsePoint) != 0)
+                throw new ArgumentException("Symlink/reparse-point input paths are outside the bounded CLI");
+            if (current == Path.GetPathRoot(current)) break;
+        }
+        var attributes = File.GetAttributes(fullPath);
+        if ((attributes & (FileAttributes.Directory | FileAttributes.Device)) != 0)
+            throw new ArgumentException("Directory/device input is outside the ordinary-file CLI contract");
+        using var stream = new FileStream(fullPath, FileMode.Open, FileAccess.Read, FileShare.Read);
+        long cap = binding.Kind == SuppliedInputKind.Package ? Recovered_KapkArchive.MaxArchiveBytes : 8 * 1024 * 1024;
+        if (!stream.CanSeek || stream.Length > cap || stream.Length > remainingBytes) throw new ArgumentException("Input is not bounded seekable data");
+        byte[] bytes = new byte[checked((int)stream.Length)]; stream.ReadExactly(bytes);
+        if (stream.ReadByte() != -1) throw new IOException("Explicit input changed length during read");
+        return bytes;
+    }
+}

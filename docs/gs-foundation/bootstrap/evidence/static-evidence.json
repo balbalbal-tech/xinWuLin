@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "checks": 23,
+  "sampleSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "method": "read-only ELF bytes through PT_LOAD address mapping",
+  "originalGsExecuted": false,
+  "worlddbRead": false,
+  "checksPassed": [
+    "exact verified GS ELF sha256",
+    "ELF64 little-endian input",
+    "ET_EXEC x86-64 metadata; never executed",
+    "call 0x452259 -> 0xf5590e",
+    "call 0x45230d -> 0xf56b28",
+    "call 0x45232b -> 0x45b932",
+    "call 0x4523e5 -> 0xf56b28",
+    "call 0xf5ec69 -> 0xf81db4",
+    "normal startup package mode1",
+    "required version nonzero branch, no positivity gate",
+    "package name getter capacity64",
+    "inclusive numeric package key31 limit",
+    "package enumeration normal return1 regardless of mount count",
+    "Init ignores package loader return before next call",
+    "exact source literal at 0x1356bf3",
+    "exact source literal at 0x1356c72",
+    "exact source literal at 0x1356c64",
+    "exact source literal at 0x1356ce5",
+    "exact source literal at 0x1356cf7",
+    "exact source literal at 0x1356cf1",
+    "exact source literal at 0x1356b8c",
+    "exact source literal at 0x1356b84",
+    "exact source literal at 0x157bff4"
+  ]
+}

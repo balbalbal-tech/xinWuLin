@@ -93,6 +93,12 @@ python3 -B docs/gs-foundation/filesystem/verify_evidence.py "$GS_ELF"
 
 [The original KTab selector](../gs-server-authority/config-selector/README.md) uses `settings/xx_config.ini`, cached initialization state and exact original request-path bytes. The pinned loose and package copies agree: `Switch=0` selects plain on cold start. Twenty control-flow tests and 417 original-byte checks pass after integration. Enabled matching paths remain unsupported-transform; file suffixes are not evidence. Missing/open-failure retries and configuration appearing between factory/stream calls are recorded. No keys or transformation algorithm are included.
 
+## Stage 11: actual read-only configuration entry
+
+[`GsConfigInspect` and the bootstrap composition](bootstrap/README.md) now read explicitly supplied original files using the maintained .NET modules. Post-integration acceptance passes ten C# scenarios / 54 checks, seventeen actual CLI checks and twenty-three original-byte checks. The original input set yields version `309` from `GameSvrVerion`, settings source key2/mount0, two mounted KAPK files, one rejected PACK file and two not-supplied packages. `ConfigurationReadSuccess=true` is a narrow inspector result; `ServerReady=false` is permanent in this entry. No servercfg credentials, relative-cwd guessing, lifecycle launch, DB/login, TAB auto-detection or original GS execution occurs. The CLI accepts explicit file arguments, never resolves INI/member names into arbitrary disk paths, and is not an atomic hostile-filesystem sandbox.
+
+See the module README for exact input bindings and repeatable CLI examples; tests write only under ignored `runtime`.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
