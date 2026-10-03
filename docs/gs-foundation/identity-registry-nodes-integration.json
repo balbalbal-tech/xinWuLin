@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "99fceefe3ccfc75a3ffb48aa3b10465f9b0a1e03",
+  "revisedPayloadManifestSha256": "8a9eb7d3f9c8c43171b69486b3f26b0f45f6233c2cc96a05808ded692ebe3e27",
+  "productionSha256": "b5120df7ef04d7a7e3d154f28a282f39b554c378b75abb4d617bc6e68cb85805",
+  "unchangedPinnedDependencies": 47,
+  "validation": {
+    "Debug": {
+      "scenarios": 17,
+      "assertions": 100884
+    },
+    "Release": {
+      "scenarios": 17,
+      "assertions": 100877
+    },
+    "staticTests": 20,
+    "functionFingerprints": 31,
+    "cleanFullServer": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "parentReviewFix": "Result is a readonly record struct; recursive compiled IL validation rejects mandatory reference allocation/boxing/indirect calls after actual node publication. Debug has seven additional IL checks.",
+  "logSha256": {
+    "build-Debug.txt": "b5fb2e294e2bb376c8b021bbce0aece64f69e9d322a045d20f88d11ab2add017",
+    "server-build.txt": "6b9339538777bd5645000ee0dbe949888f857d32136657b79ed24395fb02ee3f",
+    "elf.json": "c92380832887f037a7d11f8c1bc0295e57657cfd34be0becd851cd88cd11ca1e",
+    "build-Release.txt": "c2d4b1aaa7428ea950b36929b875200117da80589c8f426790f0761fff912d2b",
+    "static.txt": "1d698e9c90b8555acf026ac13834e87d26cc49bc7572bc3b150ac25b3b4baedf",
+    "run-Debug.txt": "a0c70418c4dc7d6a9582479db754126a637cc513b3eeb1b6f154ad5e8d4e5ff2",
+    "run-Release.txt": "8297113d36ec247812f816edf329b34114a21c440ca6453d9f155053378d6513"
+  },
+  "boundaries": [
+    "Actual unlinked 40-byte nodes and 8-byte pairs; first32 bytes remain unknown.",
+    "Normal local copy/value write/release with explicit NEW managed allocation and owner guards.",
+    "No fake tree link, registry membership, original rebalance or startup success.",
+    "Original native/GS/Lua not executed; worlddb not used."
+  ]
+}

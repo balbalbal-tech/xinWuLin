@@ -375,6 +375,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The +5b20/+5cd8/+5cf0/+5eb0 cohort](player-cohort-5b20/README.md) owns compact scalar/knownness state, a real typed null-vector child and descriptive function identities. Independent Release validation passes 139,713 assertions, 115 failure checkpoints repeated three times, seventeen static rejection cases, eight prior-byte patterns and eight compiled behavioral mutants. An eighteen-file fresh snapshot repeats the results and the clean full server builds without warnings/errors. Tests verify actual cleanup rewrites, preflight rejection and borrowed lifetime. No shared source changed; whole Player and the remaining later phases are separate. [Integration evidence](player-cohort-5b20-integration.json) records the measured local allocation scope and proof boundaries.
 
+## Stage 80: actual identity-registry node ownership
+
+[The fixed-count node component](identity-registry-nodes/README.md) owns real40-byte storage, preserves32 unknown link/color bytes, and implements source pair copying, mapped-value writes and normal local release. Independent Debug/Release pass seventeen scenarios / 100,884 and100,877 assertions respectively, plus twenty static tests and a clean full-server build. Parent review removed a post-publication return-object allocation; compiled IL checks now enforce the allocation-free result path. Actual red-black linking remains a following explicit NEW adaptation, not a manufactured registry result. [Integration evidence](identity-registry-nodes-integration.json) records the revised payload and exact test scope.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

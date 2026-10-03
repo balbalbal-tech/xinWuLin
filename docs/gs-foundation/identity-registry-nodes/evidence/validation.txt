@@ -1,0 +1,65 @@
+Re-frozen 2026-10-03 20:31 UTC, owned identity-registry node prerequisite
+
+Published root dependency baseline: d9023b30cfdbc9108a45176a3befd49d8fd23ed6
+No existing/shared/root source edited. Production component depends only on .NET8 BCL.
+Target read-only; 47 exact dependencies copied only under staging runtime for the
+actual same-held-root composition test. No original executable or library runs.
+
+Final Release: 17 scenarios / 100877 assertions, PASS
+Final Debug:   17 scenarios / 100884 assertions, PASS
+Final static:  20/20, PASS (0.399 seconds)
+Every explicit build: zero warnings, zero errors.
+31 complete function fingerprints, selected successful normal call-path expansion,
+source fixed allocation count/size, placement/copy offsets, verified no-write leaves,
+normal destruction order, exact mapped DWORD caller and actual rebalance PLT/GOT.
+
+Managed coverage:
+- Actual readonly result struct and emitted post-publication IL validation in both
+  configurations; seven extra Debug assertions reflect its longer emitted IL
+- Real owned 40-byte arrays, eight actual source-known payload bytes
+- All first32 bytes remain unknown, including 256 synthetic nonzero physical-prefix seeds
+- All uint32/int32 boundaries, zero, 10000 random copies and exact byte oracle
+- Caller mapped DWORD changes only +24h and retains node/key/constructor history
+- Owned current copies and immutable historical values
+- Actual independent same-key pre-link storage, not pretend registry membership
+- Exact pair-dtor / allocator-dtor / release milestone order
+- Wrong-owner, double-release, use-after-release and disposed-owner guards
+- Distinct cumulative/peak/live logical request accounting
+- 39/40-byte boundaries and exhausted request policy
+- All four deterministic failed request ordinals among otherwise successful requests,
+  preservation of prior nodes and safe retry before request cap
+- NEW owner cleanup of all remaining nodes
+- Explicit actual held-root key input with unchanged root bytes; mapped value stays0,
+  no tree publication or implied transfer of root index
+
+The first managed run (before the separately proved mapped-DWORD primitive was added)
+passed15/100736. The final additive scalar test and UAF check raise this to16/100758.
+Parent review found the prior reference-type success result could allocate after live
+publication/accounting. This revision replaces it with a readonly record struct and
+adds a shape check plus emitted-IL call-graph inspection after existing-link AddLast.
+The earlier 12-file whitelist 4e2661f6d6de53a9e706b80dc668d325431768583c5b3063a5671c8cda8f83b8
+is superseded. Prior production SHA c58014ef45730f8bf774b1c746a24e3404baec6456c2da1917fd725ec7a8f100
+is replaced; there is no catch after publication and no hidden partially published
+node recovery. These additional checks pass in Debug and Release. No existing
+assertions were relaxed. No shared API was
+changed; historical full root regression suites were not rerun or claimed in this
+standalone-node slice. Their relevant dependency hashes are unchanged.
+
+NEW adaptation boundary:
+Actual managed allocation/release, caller serialization, budgets, failure policy,
+ownership guards and reverse-allocation owner cleanup. Native hooks/TLS/statistics,
+native exception/unwind behavior and CLR memory overhead are not equated to source
+allocation semantics. Real CLR OOM is not injected. Source-request accounting records
+completed logical40-byte allocations, not every possible transient metadata allocation.
+
+Registry/query boundary:
+No node links/colors are invented from managed zeros. The complete local unsigned
+lower-bound contract is documented and byte-backed but not given a fake default-empty
+registry API. Native _Rb_tree_insert_and_rebalance is an unresolved imported body;
+NEW managed standard-semantics adaptation is approved for the next composition slice.
+Current count is never incremented and no registry insertion reports success here.
+Existing-key node reuse and later caller mapped-value overwrite remain separate layers.
+The source full-tree cleanup traversal remains separate from NEW arena owner disposal.
+
+No counter seeding, startup completion, AI/template/world/heartbeat body, original GS,
+native/Lua/emulator, worlddb, live credentials, player-save inputs or socket operation.
