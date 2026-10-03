@@ -21,9 +21,20 @@ python3 -B docs/gs-foundation/pak/gs_pak.py "$GS_PAK_INPUTS/maps_s.pak" --verify
 
 Missing original packages cause the three package-dependent unit tests to report a skip; a synthetic-only run is not full acceptance. Explicit full-package runs above must reproduce the checked-in `evidence/*-validation.json`. Package names/IDs do not prove NPC script execution or GS-to-Unity resource mappings. Loose-file precedence and configuration parsing are separate layers.
 
+## Stage 2: application-frame validation and handler directory
+
+[Recovered rules and original name/address mapping](network/README.md). The maintained C# module lives in `server/GS/Network`; standalone tests in `tests/GsFoundation.Network`. It validates the pinned original length table and exposes 71 proven handler names as metadata. All business execution remains unavailable, and no socket/login/session implementation is claimed. Post-integration validation passed six .NET scenarios covering all opcode/variable-length boundaries plus five ELF verifier tests. Build products are isolated under `runtime`, outside the parent server's source glob.
+
+```sh
+export GS_ELF=/path/to/SO2GameSvrD.decoder-verified.elf
+python3 -B tools/gs_network/verify_elf.py
+python3 -B tests/GsFoundation.Network/test_elf_verifier.py
+dotnet run --project tests/GsFoundation.Network/GsFoundation.Network.Tests.csproj
+```
+
 ## Next foundation stages
 
-- Original application-frame length rules and `KProtocolProcess` handler directory, with unimplemented business handlers explicitly unavailable
+- Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
 - `KSwordOnLineSever` / `KCoreServerShell` / world messages and heartbeat phases, with source names and deliberate safety changes distinguished
 - .NET package/configuration readers for the maintained server, then session/connection ownership and map/actor integration
 

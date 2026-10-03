@@ -1,0 +1,22 @@
+GS foundation network repository-layout validation — 2026-10-03 UTC
+No parent server project, current runtime, E/F source or original ELF changed; original ELF read as data only.
+PASS: pinned ELF, 85 size entries, 71 constructor/GOT/symbol bindings, 5 session branches, instruction widths and prior evidence; original GS never executed
+test_reproducible_artifacts (__main__.StaticVerifierTests.test_reproducible_artifacts) ... ok
+test_tampered_frame_evidence_rejected (__main__.StaticVerifierTests.test_tampered_frame_evidence_rejected) ... ok
+test_tampered_handler_evidence_rejected (__main__.StaticVerifierTests.test_tampered_handler_evidence_rejected) ... ok
+test_tampered_session_evidence_rejected (__main__.StaticVerifierTests.test_tampered_session_evidence_rejected) ... ok
+test_wrong_elf_hash_rejected (__main__.StaticVerifierTests.test_wrong_elf_hash_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.160s
+
+OK
+PASS ELF-extracted table and complete handler metadata: 833 assertions
+PASS all byte opcodes, empty frame, fixed lengths and every truncation: 38,637 assertions
+PASS all variable opcodes, all 65536 u16 fields, wrap boundary: 4,522,030 assertions
+PASS variable truncation/trailing bytes, little endian and immutable input: 3,130,852 assertions
+PASS 71 unimplemented bindings and 13 intentionally empty gameplay slots: 266 assertions
+PASS deterministic random input and independent validation oracle: 75,000 assertions
+PASS 6/6 scenarios; 7,767,618 assertions. No socket, original GS execution, client database or legacy runtime dependency.
+PASS independent Compile items: KProtocolProcess.cs, Recovered_ApplicationFrameValidator.cs, Recovered_ProtocolCatalog.g.cs
+PASS generated bin/obj remain under repository runtime root; no server-tree generated files or test Main

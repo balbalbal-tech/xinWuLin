@@ -1,0 +1,818 @@
+{
+  "schemaVersion": 1,
+  "authority": "GS_STATIC_ELF_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "table": {
+    "symbol": "g_nProtocolSize",
+    "address": 32081440,
+    "sentinelIndex": 0,
+    "values": [
+      -1,
+      5,
+      97,
+      1,
+      -1,
+      18,
+      7,
+      6,
+      7,
+      11,
+      9,
+      10,
+      -1,
+      17,
+      5,
+      5,
+      -1,
+      2,
+      4,
+      13,
+      4,
+      5,
+      6,
+      6,
+      3,
+      5,
+      2,
+      5,
+      7,
+      130,
+      6,
+      6,
+      1,
+      6,
+      33,
+      -1,
+      5,
+      5,
+      13,
+      -1,
+      6,
+      -1,
+      -1,
+      9,
+      -1,
+      -1,
+      9,
+      -1,
+      9,
+      41,
+      9,
+      10,
+      6,
+      130,
+      10,
+      -1,
+      -1,
+      66,
+      1,
+      1,
+      6,
+      10,
+      1,
+      33,
+      33,
+      5,
+      1,
+      1,
+      38,
+      40,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      5,
+      5,
+      -1,
+      5,
+      33,
+      -1,
+      -1,
+      -1,
+      -1
+    ]
+  },
+  "process": {
+    "symbol": "g_ProtocolProcess",
+    "address": 40276800,
+    "nativeSize": 1856
+  },
+  "functions": [
+    {
+      "address": 6797364,
+      "originalSymbols": [],
+      "sha256": "abe3727d163560ef01f215e5fbe544f9fcb6efb1c2da788cc9321aaea2d2a138"
+    },
+    {
+      "address": 6697252,
+      "originalSymbols": [],
+      "sha256": "8eee8dffd7b6b8ba53c1c8cfad8750095134d7fe1f052dcfac5204b84ac84c65"
+    },
+    {
+      "address": 6699642,
+      "originalSymbols": [],
+      "sha256": "cca29c07206d925d54ddc7de8d12ea1168eb493883eecc30448b821f399e2b23"
+    }
+  ],
+  "instructionChecks": [
+    {
+      "address": 6797388,
+      "bytes": "0fb600"
+    },
+    {
+      "address": 6797394,
+      "bytes": "807def73"
+    },
+    {
+      "address": 6797400,
+      "bytes": "807def1f"
+    },
+    {
+      "address": 6797437,
+      "bytes": "8d50e1"
+    },
+    {
+      "address": 6797453,
+      "bytes": "83f8ff"
+    },
+    {
+      "address": 6797466,
+      "bytes": "0fb70083c001668945ec"
+    },
+    {
+      "address": 6797498,
+      "bytes": "668945ec0fb745ec3b45cc"
+    },
+    {
+      "address": 6797591,
+      "bytes": "b801000000"
+    },
+    {
+      "address": 6697268,
+      "bytes": "ba40070000be00000000"
+    },
+    {
+      "address": 4745872,
+      "bytes": "488b04c598b03501"
+    }
+  ],
+  "handlers": [
+    {
+      "opcode": 35,
+      "address": 6699988,
+      "symbol": "_ZN16KProtocolProcess18C2S_NpcCommandSyncEiPhi",
+      "constructorStore": 6697297,
+      "got": 32020448,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_NpcCommandSync(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 36,
+      "address": 6700296,
+      "symbol": "_ZN16KProtocolProcess23C2S_NpcImmedCommandSyncEiPhi",
+      "constructorStore": 6697330,
+      "got": 32025184,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_NpcImmedCommandSync(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 37,
+      "address": 6700494,
+      "symbol": "_ZN16KProtocolProcess18C2S_PlayerMoveItemEiPhi",
+      "constructorStore": 6697363,
+      "got": 32028168,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_PlayerMoveItem(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 38,
+      "address": 6703352,
+      "symbol": "_ZN16KProtocolProcess10C2S_NotifyEiPhi",
+      "constructorStore": 6697396,
+      "got": 32033904,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_Notify(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 39,
+      "address": 6717760,
+      "symbol": "_ZN16KProtocolProcess16C2S_PlayerBuyCmdEiPhi",
+      "constructorStore": 6697429,
+      "got": 32032232,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_PlayerBuyCmd(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 40,
+      "address": 6717912,
+      "symbol": "_ZN16KProtocolProcess21C2S_PlayerAddPropertyEiPhi",
+      "constructorStore": 6697462,
+      "got": 32031232,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_PlayerAddProperty(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 41,
+      "address": 6718160,
+      "symbol": "_ZN16KProtocolProcess15C2S_SetQuickBarEiPhi",
+      "constructorStore": 6697495,
+      "got": 32023696,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_SetQuickBar(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 42,
+      "address": 6720392,
+      "symbol": "_ZN16KProtocolProcess8C2S_TeamEiPhi",
+      "constructorStore": 6697561,
+      "got": 32019896,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_Team(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 43,
+      "address": 6720042,
+      "symbol": "_ZN16KProtocolProcess6C2S_PKEiPhi",
+      "constructorStore": 6697528,
+      "got": 32033576,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_PK(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 44,
+      "address": 6720932,
+      "symbol": "_ZN16KProtocolProcess13C2S_ItemBesetEiPhi",
+      "constructorStore": 6697594,
+      "got": 32030656,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_ItemBeset(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 45,
+      "address": 6722946,
+      "symbol": "_ZN16KProtocolProcess16C2S_IdentifyItemEiPhi",
+      "constructorStore": 6697693,
+      "got": 32036544,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_IdentifyItem(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 46,
+      "address": 6721812,
+      "symbol": "_ZN16KProtocolProcess15C2S_ItemComposeEiPhi",
+      "constructorStore": 6697759,
+      "got": 32032384,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_ItemCompose(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 48,
+      "address": 6721956,
+      "symbol": "_ZN16KProtocolProcess16C2S_ItemEnhance2EiPhi",
+      "constructorStore": 6699145,
+      "got": 32032000,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_ItemEnhance2(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 49,
+      "address": 6722106,
+      "symbol": "_ZN16KProtocolProcess21C2S_CleanEnhance2RoomEiPhi",
+      "constructorStore": 6699178,
+      "got": 32027984,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_CleanEnhance2Room(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 50,
+      "address": 6722762,
+      "symbol": "_ZN16KProtocolProcess16C2S_StoneEpurateEiPhi",
+      "constructorStore": 6697627,
+      "got": 32033608,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_StoneEpurate(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 51,
+      "address": 6722848,
+      "symbol": "_ZN16KProtocolProcess16C2S_StuffEpurateEiPhi",
+      "constructorStore": 6697660,
+      "got": 32024520,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_StuffEpurate(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 52,
+      "address": 6723262,
+      "symbol": "_ZN16KProtocolProcess19C2S_TradeApplyStartEiPhi",
+      "constructorStore": 6697825,
+      "got": 32023712,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_TradeApplyStart(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 53,
+      "address": 6723350,
+      "symbol": "_ZN16KProtocolProcess19C2S_TradeReplyStartEiPhi",
+      "constructorStore": 6697858,
+      "got": 32021104,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_TradeReplyStart(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 54,
+      "address": 6723438,
+      "symbol": "_ZN16KProtocolProcess16C2S_TradePutItemEiPhi",
+      "constructorStore": 6697891,
+      "got": 32021736,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_TradePutItem(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 55,
+      "address": 6723526,
+      "symbol": "_ZN16KProtocolProcess16C2S_TradeGetItemEiPhi",
+      "constructorStore": 6697924,
+      "got": 32031240,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_TradeGetItem(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 56,
+      "address": 6723614,
+      "symbol": "_ZN16KProtocolProcess17C2S_TradeMonySyncEiPhi",
+      "constructorStore": 6697957,
+      "got": 32031480,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_TradeMonySync(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 57,
+      "address": 6723702,
+      "symbol": "_ZN16KProtocolProcess20C2S_TradeStateChangeEiPhi",
+      "constructorStore": 6697990,
+      "got": 32022336,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_TradeStateChange(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 58,
+      "address": 6724772,
+      "symbol": "_ZN16KProtocolProcess13C2S_ViewEquipEiPhi",
+      "constructorStore": 6697792,
+      "got": 32031816,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_ViewEquip(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 59,
+      "address": 6723790,
+      "symbol": "_ZN16KProtocolProcess17C2S_ExchangeMoneyEiPhi",
+      "constructorStore": 6698023,
+      "got": 32035840,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_ExchangeMoney(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 60,
+      "address": 6723998,
+      "symbol": "_ZN16KProtocolProcess16C2S_BoxOperationEiPhi",
+      "constructorStore": 6698056,
+      "got": 32039912,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_BoxOperation(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 61,
+      "address": 6725154,
+      "symbol": "_ZN16KProtocolProcess20C2S_InteractiveApplyEiPhi",
+      "constructorStore": 6698089,
+      "got": 32028584,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_InteractiveApply(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 62,
+      "address": 6725264,
+      "symbol": "_ZN16KProtocolProcess20C2S_InteractiveReplyEiPhi",
+      "constructorStore": 6698122,
+      "got": 32028072,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_InteractiveReply(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 63,
+      "address": 6725374,
+      "symbol": "_ZN16KProtocolProcess20C2S_InteractiveCleanEiPhi",
+      "constructorStore": 6698155,
+      "got": 32029768,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_InteractiveClean(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 64,
+      "address": 6725454,
+      "symbol": "_ZN16KProtocolProcess17C2S_SepxxxxxxItemEiPhi",
+      "constructorStore": 6698188,
+      "got": 32028792,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_SepxxxxxxItem(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 65,
+      "address": 6725598,
+      "symbol": "_ZN16KProtocolProcess19C2S_StallSetSellAdvEiPhi",
+      "constructorStore": 6698221,
+      "got": 32034896,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_StallSetSellAdv(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 66,
+      "address": 6725652,
+      "symbol": "_ZN16KProtocolProcess18C2S_StallMarkPriceEiPhi",
+      "constructorStore": 6698254,
+      "got": 32024544,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_StallMarkPrice(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 67,
+      "address": 6725808,
+      "symbol": "_ZN16KProtocolProcess21C2S_StallSetSellStateEiPhi",
+      "constructorStore": 6698287,
+      "got": 32023624,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_StallSetSellState(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 68,
+      "address": 6725874,
+      "symbol": "_ZN16KProtocolProcess18C2S_StallViewStallEiPhi",
+      "constructorStore": 6698320,
+      "got": 32022928,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_StallViewStall(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 69,
+      "address": 6725932,
+      "symbol": "_ZN16KProtocolProcess12C2S_StallBuyEiPhi",
+      "constructorStore": 6698353,
+      "got": 32031648,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_StallBuy(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 70,
+      "address": 6726022,
+      "symbol": "_ZN16KProtocolProcess17C2S_SetMoodPhraseEiPhi",
+      "constructorStore": 6698386,
+      "got": 32032800,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_SetMoodPhrase(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 71,
+      "address": 6726122,
+      "symbol": "_ZN16KProtocolProcess16C2S_SyncCompListEiPhi",
+      "constructorStore": 6698419,
+      "got": 32031168,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_SyncCompList(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 72,
+      "address": 6726192,
+      "symbol": "_ZN16KProtocolProcess18C2S_NewTongHanlderEiPhi",
+      "constructorStore": 6698452,
+      "got": 32031776,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_NewTongHanlder(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 73,
+      "address": 6726296,
+      "symbol": "_ZN16KProtocolProcess16C2S_GamePlugAntiEiPhi",
+      "constructorStore": 6698518,
+      "got": 32021000,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_GamePlugAnti(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 74,
+      "address": 6726598,
+      "symbol": "_ZN16KProtocolProcess22C2S_RandomTaskCallBackEiPhi",
+      "constructorStore": 6698551,
+      "got": 32024960,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_RandomTaskCallBack(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 75,
+      "address": 6726708,
+      "symbol": "_ZN16KProtocolProcess17C2S_DynChannelMsgEiPhi",
+      "constructorStore": 6698584,
+      "got": 32020176,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_DynChannelMsg(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 76,
+      "address": 6726832,
+      "symbol": "_ZN16KProtocolProcess21C2S_CommonInputStringEiPhi",
+      "constructorStore": 6698617,
+      "got": 32026872,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_CommonInputString(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 77,
+      "address": 6726994,
+      "symbol": "_ZN16KProtocolProcess21C2S_CommonInputNumberEiPhi",
+      "constructorStore": 6698650,
+      "got": 32030000,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_CommonInputNumber(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 80,
+      "address": 6726440,
+      "symbol": "_ZN16KProtocolProcess18C2S_LingShiComposeEiPhi",
+      "constructorStore": 6698683,
+      "got": 32033120,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_LingShiCompose(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 81,
+      "address": 6723038,
+      "symbol": "_ZN16KProtocolProcess18C2S_CatchLifeSkillEiPhi",
+      "constructorStore": 6697726,
+      "got": 32038768,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_CatchLifeSkill(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 82,
+      "address": 6727156,
+      "symbol": "_ZN16KProtocolProcess13C2S_RollAItemEiPhi",
+      "constructorStore": 6698716,
+      "got": 32025256,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_RollAItem(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 83,
+      "address": 6727406,
+      "symbol": "_ZN16KProtocolProcess19C2S_CountDownChoiceEiPhi",
+      "constructorStore": 6698749,
+      "got": 32035312,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_CountDownChoice(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 84,
+      "address": 6728358,
+      "symbol": "_ZN16KProtocolProcess14C2S_ItemLockOpEiPhi",
+      "constructorStore": 6698782,
+      "got": 32020856,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_ItemLockOp(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 85,
+      "address": 6700686,
+      "symbol": "_ZN16KProtocolProcess13C2S_NotifyBigEiPhi",
+      "constructorStore": 6698815,
+      "got": 32023960,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_NotifyBig(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 87,
+      "address": 6730084,
+      "symbol": "_ZN16KProtocolProcess18C2S_MasterPrenticeEiPhi",
+      "constructorStore": 6698848,
+      "got": 32022536,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_MasterPrentice(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 88,
+      "address": 6731130,
+      "symbol": "_ZN16KProtocolProcess13C2S_BaGuaSuitEiPhi",
+      "constructorStore": 6698881,
+      "got": 32020640,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_BaGuaSuit(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 89,
+      "address": 6731538,
+      "symbol": "_ZN16KProtocolProcess41C2S_UpgradeSwordCollectorEquipmentUpgradeEiPhi",
+      "constructorStore": 6698914,
+      "got": 32028192,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_UpgradeSwordCollectorEquipmentUpgrade(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 90,
+      "address": 6731640,
+      "symbol": "_ZN16KProtocolProcess39C2S_UpgradeSwordCollectorEquipmentCleanEiPhi",
+      "constructorStore": 6698947,
+      "got": 32025416,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_UpgradeSwordCollectorEquipmentClean(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 91,
+      "address": 6729020,
+      "symbol": "_ZN16KProtocolProcess27C2S_GestConventionOperationEiPhi",
+      "constructorStore": 6699013,
+      "got": 32039440,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_GestConventionOperation(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 92,
+      "address": 6729916,
+      "symbol": "_ZN16KProtocolProcess24C2S_GestConventionRankOpEiPhi",
+      "constructorStore": 6699046,
+      "got": 32033144,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_GestConventionRankOp(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 95,
+      "address": 6732104,
+      "symbol": "_ZN16KProtocolProcess18C2S_QueryPlayerPosEiPhi",
+      "constructorStore": 6699079,
+      "got": 32030824,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_QueryPlayerPos(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 96,
+      "address": 6731946,
+      "symbol": "_ZN16KProtocolProcess17C2S_GetNewbieGiftEiPhi",
+      "constructorStore": 6698980,
+      "got": 32031752,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_GetNewbieGift(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 97,
+      "address": 6731742,
+      "symbol": "_ZN16KProtocolProcess27C2S_ComposeSilingMountBeginEiPhi",
+      "constructorStore": 6699112,
+      "got": 32022640,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_ComposeSilingMountBegin(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 98,
+      "address": 6731844,
+      "symbol": "_ZN16KProtocolProcess28C2S_ComposeSilingMountCancelEiPhi",
+      "constructorStore": 6699244,
+      "got": 32029112,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_ComposeSilingMountCancel(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 99,
+      "address": 6733848,
+      "symbol": "_ZN16KProtocolProcess18C2S_OnNotifyStringEiPhi",
+      "constructorStore": 6699310,
+      "got": 32022240,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_OnNotifyString(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 100,
+      "address": 6722254,
+      "symbol": "_ZN16KProtocolProcess18C2S_CollectionOperEiPhi",
+      "constructorStore": 6699211,
+      "got": 32029616,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_CollectionOper(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 101,
+      "address": 6733204,
+      "symbol": "_ZN16KProtocolProcess22C2S_PlayerSelectResultEiPhi",
+      "constructorStore": 6699343,
+      "got": 32036920,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_PlayerSelectResult(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 102,
+      "address": 6733426,
+      "symbol": "_ZN16KProtocolProcess16C2S_Sync_RequireEiPhi",
+      "constructorStore": 6699376,
+      "got": 32023912,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_Sync_Require(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 103,
+      "address": 6733686,
+      "symbol": "_ZN16KProtocolProcess17C2S_Agent_RequireEiPhi",
+      "constructorStore": 6699409,
+      "got": 32034048,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_Agent_Require(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 104,
+      "address": 6733980,
+      "symbol": "_ZN16KProtocolProcess19C2S_FightTeamNotifyEiPhi",
+      "constructorStore": 6699442,
+      "got": 32040152,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_FightTeamNotify(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 105,
+      "address": 6732242,
+      "symbol": "_ZN16KProtocolProcess18C2S_Mail_OperationEiPhi",
+      "constructorStore": 6699277,
+      "got": 32027592,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_Mail_Operation(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 106,
+      "address": 6726244,
+      "symbol": "_ZN16KProtocolProcess21C2S_WantedBossHandlerEiPhi",
+      "constructorStore": 6698485,
+      "got": 32035704,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_WantedBossHandler(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 107,
+      "address": 6734086,
+      "symbol": "_ZN16KProtocolProcess21C2S_IdentifyLeftPearlEiPhi",
+      "constructorStore": 6699475,
+      "got": 32022040,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_IdentifyLeftPearl(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 108,
+      "address": 6734476,
+      "symbol": "_ZN16KProtocolProcess19C2S_QuenchLeftPearlEiPhi",
+      "constructorStore": 6699508,
+      "got": 32030592,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_QuenchLeftPearl(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 109,
+      "address": 6734886,
+      "symbol": "_ZN16KProtocolProcess24C2S_DisassembleLeftPearlEiPhi",
+      "constructorStore": 6699541,
+      "got": 32039152,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_DisassembleLeftPearl(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 110,
+      "address": 6735294,
+      "symbol": "_ZN16KProtocolProcess18C2S_ActCDKGetAwardEiPhi",
+      "constructorStore": 6699574,
+      "got": 32029856,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_ActCDKGetAward(int, unsigned char*, int)"
+    },
+    {
+      "opcode": 111,
+      "address": 6735556,
+      "symbol": "_ZN16KProtocolProcess14C2S_ActiveCodeEiPhi",
+      "constructorStore": 6699607,
+      "got": 32022224,
+      "adjustment": 0,
+      "name": "KProtocolProcess::C2S_ActiveCode(int, unsigned char*, int)"
+    }
+  ],
+  "sessionEvidenceOnly": {
+    "table": 20295832,
+    "branchAddresses": [
+      4747186,
+      4746145,
+      4746264,
+      4745882,
+      4748456
+    ],
+    "implemented": false
+  },
+  "priorEvidenceSha256": {
+    "network-dispatch-table.json": "85598c921da79322c2d45c342b2272a034703c42c0f029effdf8742a2c088647",
+    "network-opcodes-framing.json": "d6b8ca2583e6938895d973229cb37b15291ec103d565178d4e9fe893f30e6e6e",
+    "network-session-state-table.json": "bc4e8cc9462a2682ec57ac16534d9800816cbe900ad3da7c156187863844d6ee"
+  }
+}

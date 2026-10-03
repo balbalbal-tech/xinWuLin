@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Relocate the frozen GS-only application-frame module into repository-relative paths without runtime activation",
+  "sourceDirectory": "analysis-staging/gs-foundation-network",
+  "sourceManifest": "FILES.sha256",
+  "sourceManifestSha256": "e15b0aa028aa558509dfa9df373b9c8e0cb043cfc6640c616866d664b2372cb7",
+  "files": [
+    {
+      "source": "README.md",
+      "sourceSha256": "b891ce16d1b542598db15b9d46c10f90e4161cb95cc2b23aa72c252a356feb17",
+      "destination": "docs/gs-foundation/network/README.md",
+      "destinationSha256": "eab667d8153e33d2db5449275927a7fda282f4d457df4dd98aae0b421ef73e57",
+      "byteIdentical": false
+    },
+    {
+      "source": "evidence/elf-verification.json",
+      "sourceSha256": "67045fcacbe83d139de4c360681399b618b7b6e9850cc06b5d1f59fd1fa0d40a",
+      "destination": "docs/gs-foundation/network/evidence/elf-verification.json",
+      "destinationSha256": "67045fcacbe83d139de4c360681399b618b7b6e9850cc06b5d1f59fd1fa0d40a",
+      "byteIdentical": true
+    },
+    {
+      "source": "evidence/validation.txt",
+      "sourceSha256": "6fb9f1405b6ecf4869b4edd531bf13d82b1c9e901220b17a74e4afe690a9ef18",
+      "destination": "docs/gs-foundation/network/evidence/validation.txt",
+      "destinationSha256": "3400fad1bdc5f77934a609686c1588d2a47c8e6cdd2992cf43b70e656b918b5d",
+      "byteIdentical": false
+    },
+    {
+      "source": "src/GsFoundation.Network.csproj",
+      "sourceSha256": "81a11b71aab9b5efa3bac5ca5b868b594f03ba4b3f72c7c07e62725968b91b78",
+      "destination": "server/GS/Network/GsFoundation.Network.csproj",
+      "destinationSha256": "ed980b1524c34b3bd7f5a165955cf5de326f6b15a381941abf28dd6db61f6192",
+      "byteIdentical": false
+    },
+    {
+      "source": "src/KProtocolProcess.cs",
+      "sourceSha256": "380042a1f5cb5b8f39425301e53141ab08d7b8b3bb7a8216934c17d91a556690",
+      "destination": "server/GS/Network/KProtocolProcess.cs",
+      "destinationSha256": "380042a1f5cb5b8f39425301e53141ab08d7b8b3bb7a8216934c17d91a556690",
+      "byteIdentical": true
+    },
+    {
+      "source": "src/Recovered_ApplicationFrameValidator.cs",
+      "sourceSha256": "5032c15dfaa9733b0814d8cf40b56c738cc86bb658bcefa9a57e330cc9b8318b",
+      "destination": "server/GS/Network/Recovered_ApplicationFrameValidator.cs",
+      "destinationSha256": "5032c15dfaa9733b0814d8cf40b56c738cc86bb658bcefa9a57e330cc9b8318b",
+      "byteIdentical": true
+    },
+    {
+      "source": "src/Recovered_ProtocolCatalog.g.cs",
+      "sourceSha256": "e2e30ecb8a1b273f4b4714780eea76bca993370b5fe08e295307090f1ffbd264",
+      "destination": "server/GS/Network/Recovered_ProtocolCatalog.g.cs",
+      "destinationSha256": "948e40687b1a3a46432491047d59aa925da831d19e512321b88cc8c7a69a37cd",
+      "byteIdentical": false
+    },
+    {
+      "source": "tests/GsFoundation.Network.Tests.csproj",
+      "sourceSha256": "72c5d3fe2d74d9ccd8ba33654228990508b9e530482d07400c8ce1e976581523",
+      "destination": "tests/GsFoundation.Network/GsFoundation.Network.Tests.csproj",
+      "destinationSha256": "5f9b82d842dc13894027dd78ae61b27143a9ce9719686cf8ad245c86bb31d80a",
+      "byteIdentical": false
+    },
+    {
+      "source": "tests/Program.cs",
+      "sourceSha256": "7ab5abe5b0c3b837408c04e60e4a06e82872fc30a649d674c194dd4813e817cd",
+      "destination": "tests/GsFoundation.Network/Program.cs",
+      "destinationSha256": "7ab5abe5b0c3b837408c04e60e4a06e82872fc30a649d674c194dd4813e817cd",
+      "byteIdentical": true
+    },
+    {
+      "source": "tests/test_elf_verifier.py",
+      "sourceSha256": "d29b1175550792c69fff1290099e492d604c60f210d557809978fd8e7064deca",
+      "destination": "tests/GsFoundation.Network/test_elf_verifier.py",
+      "destinationSha256": "809223d7bbae15aa1220de0a1eaaedcebe7b4b3b70a3678dc897f9aa0e5c3586",
+      "byteIdentical": false
+    },
+    {
+      "source": "tools/verify_elf.py",
+      "sourceSha256": "797cea66f17d3ede3a2d9ae0b4ee33275b528559dfb4317554c956812770c7f5",
+      "destination": "tools/gs_network/verify_elf.py",
+      "destinationSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+      "byteIdentical": false
+    }
+  ],
+  "omittedSourceFiles": [
+    {
+      "path": ".gitignore",
+      "reason": "Repository runtime/ already ignored; generated outputs relocated outside server tree. Caches and build files are excluded from this merge whitelist."
+    }
+  ],
+  "integration": "No parent csproj, Program, GameServer, protocol, state, E/F or socket changes. Independent module only."
+}
