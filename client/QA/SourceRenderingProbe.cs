@@ -7,9 +7,9 @@ namespace Jianxia2.Client.QA;
 public partial class SourceRenderingProbe : Node
 {
     private readonly SourceClickGesture _gesture=new();private int _clicks,_checks;
-    public override void _Input(InputEvent e)=>_gesture.Observe(e);
+    public override void _Input(InputEvent e)=>_gesture.Observe(e,GetViewport().GetScreenTransform());
     public override void _UnhandledInput(InputEvent e)
-    {if(e is InputEventMouseButton mouse){if(SourceClickGesture.IsPointerOverGui(GetViewport(),mouse.Position)){_gesture.Cancel();return;}if(mouse.Pressed)_gesture.Begin(mouse);else if(_gesture.TryRelease(mouse))_clicks++;}}
+    {if(e is InputEventMouseButton mouse){if(SourceClickGesture.IsPointerOverGui(GetViewport(),mouse.Position)){_gesture.Cancel();return;}if(mouse.Pressed)_gesture.Begin(mouse,GetViewport().GetScreenTransform());else if(_gesture.TryRelease(mouse))_clicks++;}}
     public override async void _Ready()
     {
         try
@@ -17,11 +17,12 @@ public partial class SourceRenderingProbe : Node
             var canvas=new CanvasLayer();AddChild(canvas);var blocker=new ColorRect{Position=new(0,0),Size=new(150,150),Color=Colors.Gray,MouseFilter=Control.MouseFilterEnum.Stop};canvas.AddChild(blocker);await Frames();
             await Button(new(300,200),true);Check(_clicks==0,"press emits no path intent");await Button(new(300,200),false);Check(_clicks==1,"release emits one path intent");
             await Button(new(300,200),true);await Motion(new(315,200));await Button(new(315,200),false);Check(_clicks==2,"15px release is a click");
-            await Button(new(300,200),true);await Motion(new(316,200));await Button(new(316,200),false);Check(_clicks==2,"16px boundary is drag");
-            await Button(new(300,200),true);await Motion(new(340,200));await Motion(new(300,200));await Button(new(300,200),false);Check(_clicks==2,"drag out and back is not a click");
-            await Button(new(140,155),true);await Motion(new(140,145));await Button(new(140,145),false);Check(_clicks==2,"subthreshold release over actual GUI is consumed");
-            await Button(new(140,140),true);await Motion(new(155,140));await Button(new(155,140),false);Check(_clicks==2,"press over actual GUI cannot begin world gesture");
-            await Button(new(300,200),false);Check(_clicks==2,"orphan release after GUI emits nothing");
+            await Button(new(300,200),true);await Motion(new(316,200));await Button(new(316,200),false);Check(_clicks==3,"source exact 16px boundary is still a click");
+            await Button(new(300,200),true);await Motion(new(317,200));await Button(new(317,200),false);Check(_clicks==3,"source 17px motion is drag");
+            await Button(new(300,200),true);await Motion(new(340,200));await Motion(new(300,200));await Button(new(300,200),false);Check(_clicks==3,"drag out and back is not a click");
+            await Button(new(140,155),true);await Motion(new(140,145));await Button(new(140,145),false);Check(_clicks==3,"subthreshold release over actual GUI is consumed");
+            await Button(new(140,140),true);await Motion(new(155,140));await Button(new(155,140),false);Check(_clicks==3,"press over actual GUI cannot begin world gesture");
+            await Button(new(300,200),false);Check(_clicks==3,"orphan release after GUI emits nothing");
             blocker.QueueFree();await Frames();
             var map=new MapLoader();AddChild(map);map.LoadMap("res://assets/maps/10001_wulingmeng/map.json");await Frames();
             Check(map.MapId==10001&&map.SourceSpriteCount==4738,"source scene and sprite count");Check(map.VisibleTileCellCount==70778&&map.LoadedTilemapBatchCount==1324,"all source tile cells loaded");Check(map.BatchCount==6062,"individually sortable source draws");Check(map.IsWalkable(new(0,12)),"native shared client navigation");Check(!map.IsWalkable(new(float.NaN,0)),"client rejects nonfinite navigation");

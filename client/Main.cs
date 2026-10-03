@@ -318,7 +318,7 @@ public partial class Main : Node
         }
         var ids=loot.Select(l=>l.Id).ToHashSet();foreach(var id in _loot.Keys.Where(id=>!ids.Contains(id)).ToList()){_loot[id].QueueFree();_loot.Remove(id);}
     }
-    public override void _Input(InputEvent e)=>_clickGesture.Observe(e);
+    public override void _Input(InputEvent e)=>_clickGesture.Observe(e,GetViewport().GetScreenTransform());
     public override void _UnhandledInput(InputEvent e)
     {
         if(e is InputEventKey capture&&capture.Pressed&&!capture.Echo&&capture.PhysicalKeycode==Key.F12){CaptureEvidence();return;}
@@ -339,7 +339,7 @@ public partial class Main : Node
         if(mouse.Pressed&&mouse.ButtonIndex is MouseButton.WheelUp or MouseButton.WheelDown){_cameraSize=Mathf.Clamp(_cameraSize+(mouse.ButtonIndex==MouseButton.WheelUp?-.2f:.2f),2,8.4f);_camera.Size=_cameraSize;return;}
         if(mouse.ButtonIndex!=MouseButton.Left&&mouse.ButtonIndex!=MouseButton.Right)return;
         if(SourceClickGesture.IsPointerOverGui(GetViewport(),mouse.Position)){_clickGesture.Cancel();return;}
-        if(mouse.Pressed){_clickGesture.Begin(mouse);return;}
+        if(mouse.Pressed){_clickGesture.Begin(mouse,GetViewport().GetScreenTransform());return;}
         if(!_clickGesture.TryRelease(mouse))return;
         if(mouse.ButtonIndex==MouseButton.Left)
         {

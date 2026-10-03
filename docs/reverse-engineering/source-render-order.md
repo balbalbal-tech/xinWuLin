@@ -14,7 +14,7 @@ Source pin: `10997606fbcb870f23762487239e6a5fa9f7db72`.
 - `ProjectSettings/GraphicsSettings.asset` uses custom transparency axis
   `(0,0,1)`. `TagManager.asset` puts `modle` at sorting layer index 8.
 - `Character/HeroController.cs:123–154` records the mouse press, distinguishes
-  dragging at a 16-pixel threshold, and triggers `MouseClick` on release.
+  dragging only when held-motion distance is strictly greater than 16 screen/window pixels, and triggers `MouseClick` on release when no prior drag was observed. Exactly 16 is still a click. The release branch does not recheck distance. See the correction in [source-click-pixel-metric.md](source-click-pixel-metric.md).
 
 The converter emulates the formula using float32 multiplication and truncation
 near zero, not floor or decimal arithmetic. This matters at boundaries such as
@@ -91,8 +91,8 @@ of drawable sprites is therefore distinguished from enabled renderer components.
   contract checks pass (2 Python tests); manifest records compressed and decoded
   SHA256 plus exact byte lengths for every map
 - Full client C# build: zero warnings, zero errors
-- Real Godot 4.6.3 headless probe: 20 assertions pass, including actual
-  Viewport.PushInput press/release/15px/16px/drag-back events, subthreshold release
+- Historical pre-pixel-metric Godot 4.6.3 headless probe: 20 assertions passed, including actual
+  Viewport.PushInput press/release/15px/16px/drag-back events (the old exact-16 expectation was incorrect and is superseded by the correction below), subthreshold release
   across a live GUI edge, GUI-origin press rejection, source center-vs-pivot order,
   all body/weapon feet-root order, original source Y, native client collision,
   unload/frame-yield/reload of all 681 textures and 6,062 draws in 10001
@@ -108,3 +108,7 @@ Reproduce with `python tests/SourceRendering/test_source_rendering.py` and, afte
 sourcing the shared development environment, `client/QA/run_source_rendering_probe.sh`.
 The probe imports only its tiny script project before linking source assets;
 it never performs a whole-map/whole-character resource import.
+
+### Input correction, 2026-10-03
+
+The earlier recovery described the threshold as release strictly within 16 pixels and tested exact 16 as a drag. Re-reading `HeroController.cs:123–153` disproved that description: source held-motion uses `> 16*16`, and the release branch only checks the already-recorded drag flag. The new adapter follows those actual source branches. It additionally converts Godot viewport displacement using `GetScreenTransform()` so source window-pixel units survive viewport scaling. The original 20-check artifact remains historical; it is not evidence that the corrected 21-check Godot probe has run. Current corrected coverage and numerical/adapter limits are in [source-click-pixel-metric.md](source-click-pixel-metric.md).
