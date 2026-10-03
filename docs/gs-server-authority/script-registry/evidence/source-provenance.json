@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "files": [
+    {
+      "path": "settings/static_script/isolate/base/script_data_center.lua",
+      "sourceRoot": "authority-root",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "bytes": 1069,
+      "gitBlobSha1": "920467f7505afc46cdd026ece8304231640096e0",
+      "sha256": "f24322afda7c7716a48e7c572838a45b141af3ffccbb8c2f8959edcf883cfc8f",
+      "displayEncoding": "gbk"
+    },
+    {
+      "path": "settings/static_script/isolate/base/isolate_center_impl.lua",
+      "sourceRoot": "authority-root",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "bytes": 8161,
+      "gitBlobSha1": "5d462ed37a8cc94a06ff5039897447e99fdad1d6",
+      "sha256": "d8f04035979ac16903e5e88345500cd5a03cd1dda92dee08f52a8714f71f9e1c",
+      "displayEncoding": "gbk"
+    },
+    {
+      "path": "settings/static_script/isolate/base/isolate_base.lua",
+      "sourceRoot": "authority-root",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "bytes": 15028,
+      "gitBlobSha1": "94b815aedb074e2eed14bb4b120a2ceca264331b",
+      "sha256": "a2c273f336c2fc04ce6641aa91ff3473bfc8df4624cf3ab0feb6806f88478cb2",
+      "displayEncoding": "gbk"
+    },
+    {
+      "path": "script/isolate/function_list.lua",
+      "sourceRoot": "authority-root",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "bytes": 1142,
+      "gitBlobSha1": "8063c166c9cc29c7b1d22303fa834d90ea6df49c",
+      "sha256": "148dd79ca7e3f3aaf805b669a9fd6e841834cdcf43702ddf4d4969a606a7791c",
+      "displayEncoding": "gbk"
+    },
+    {
+      "path": "script/isolate/functions/old_sys/main.lua",
+      "sourceRoot": "authority-root",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "bytes": 4326,
+      "gitBlobSha1": "42ea386696bfe070c64bd3a5b3be68941803f20a",
+      "sha256": "3dbe3484028888460a212bf7e0d099120002cdd0eb072d553010914a4cd42479",
+      "displayEncoding": "gbk"
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "sourceRoot": "authority-root",
+      "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+      "bytes": 133634,
+      "gitBlobSha1": "26e3f989b54f5ad4ca2ca7d38303f9180d98a5a7",
+      "sha256": "39e50c66afd883ed467946785292c1a0a022e7b54445ad5187db41b5a665b736",
+      "displayEncoding": "gbk"
+    }
+  ],
+  "packages": [
+    {
+      "path": "settings_s.pak",
+      "bytes": 3532496,
+      "sha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0"
+    },
+    {
+      "path": "maps_s.pak",
+      "bytes": 27162910,
+      "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585"
+    }
+  ],
+  "packagePathObservations": [
+    {
+      "package": "settings_s.pak",
+      "pathHex": "5c646174615c73657474696e67735f732e70616b2e747874",
+      "memberId": "0x21cdfe2",
+      "exists": false
+    },
+    {
+      "package": "settings_s.pak",
+      "pathHex": "5c73657474696e67735c7374617469635f7363726970745c69736f6c6174655c626173655c7363726970745f646174615f63656e7465722e6c7561",
+      "memberId": "0xe5435101",
+      "exists": true,
+      "bytes": 1069,
+      "sha256": "f24322afda7c7716a48e7c572838a45b141af3ffccbb8c2f8959edcf883cfc8f",
+      "gitBlobSha1": "920467f7505afc46cdd026ece8304231640096e0"
+    },
+    {
+      "package": "settings_s.pak",
+      "pathHex": "5c73657474696e67735c7374617469635f7363726970745c69736f6c6174655c626173655c69736f6c6174655f63656e7465725f696d706c2e6c7561",
+      "memberId": "0xdad99dce",
+      "exists": true,
+      "bytes": 8161,
+      "sha256": "d8f04035979ac16903e5e88345500cd5a03cd1dda92dee08f52a8714f71f9e1c",
+      "gitBlobSha1": "5d462ed37a8cc94a06ff5039897447e99fdad1d6"
+    },
+    {
+      "package": "settings_s.pak",
+      "pathHex": "5c73657474696e67735c7374617469635f7363726970745c69736f6c6174655c626173655c69736f6c6174655f626173652e6c7561",
+      "memberId": "0xa05d1e71",
+      "exists": true,
+      "bytes": 15028,
+      "sha256": "a2c273f336c2fc04ce6641aa91ff3473bfc8df4624cf3ab0feb6806f88478cb2",
+      "gitBlobSha1": "94b815aedb074e2eed14bb4b120a2ceca264331b"
+    },
+    {
+      "package": "settings_s.pak",
+      "pathHex": "5c7363726970745c69736f6c6174655c66756e6374696f6e5f6c6973742e6c7561",
+      "memberId": "0x9166ac03",
+      "exists": false
+    },
+    {
+      "package": "settings_s.pak",
+      "pathHex": "5c7363726970745c69736f6c6174655c66756e6374696f6e735c6f6c645f7379735c6d61696e2e6c7561",
+      "memberId": "0x92502d73",
+      "exists": false
+    },
+    {
+      "package": "settings_s.pak",
+      "pathHex": "5c7363726970745c676c6f62616c5c6175746f657865632e6c7561",
+      "memberId": "0x5fc9d26d",
+      "exists": false
+    },
+    {
+      "package": "maps_s.pak",
+      "pathHex": "5c646174615c73657474696e67735f732e70616b2e747874",
+      "memberId": "0x21cdfe2",
+      "exists": false
+    },
+    {
+      "package": "maps_s.pak",
+      "pathHex": "5c73657474696e67735c7374617469635f7363726970745c69736f6c6174655c626173655c7363726970745f646174615f63656e7465722e6c7561",
+      "memberId": "0xe5435101",
+      "exists": false
+    },
+    {
+      "package": "maps_s.pak",
+      "pathHex": "5c73657474696e67735c7374617469635f7363726970745c69736f6c6174655c626173655c69736f6c6174655f63656e7465725f696d706c2e6c7561",
+      "memberId": "0xdad99dce",
+      "exists": false
+    },
+    {
+      "package": "maps_s.pak",
+      "pathHex": "5c73657474696e67735c7374617469635f7363726970745c69736f6c6174655c626173655c69736f6c6174655f626173652e6c7561",
+      "memberId": "0xa05d1e71",
+      "exists": false
+    },
+    {
+      "package": "maps_s.pak",
+      "pathHex": "5c7363726970745c69736f6c6174655c66756e6374696f6e5f6c6973742e6c7561",
+      "memberId": "0x9166ac03",
+      "exists": false
+    },
+    {
+      "package": "maps_s.pak",
+      "pathHex": "5c7363726970745c69736f6c6174655c66756e6374696f6e735c6f6c645f7379735c6d61696e2e6c7561",
+      "memberId": "0x92502d73",
+      "exists": false
+    },
+    {
+      "package": "maps_s.pak",
+      "pathHex": "5c7363726970745c676c6f62616c5c6175746f657865632e6c7561",
+      "memberId": "0x5fc9d26d",
+      "exists": false
+    }
+  ],
+  "manifestLooseLookup": {
+    "path": "data/settings_s.pak.txt",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "result": "GitHub exact-path fetch returned 404; not a live filesystem observation"
+  },
+  "scope": "Only explicit original script/config inputs; no servercfg, credentials or worlddb"
+}

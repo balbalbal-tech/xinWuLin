@@ -139,6 +139,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The optional NPC-definition CLI path](npc-inspection/README.md) composes the actual Map100 queries, selected file origins, cold table selector and definition readers. Each complete original package/explicit-loose profile resolves 38 records to 20 template/resource keys; their different name-replacement behavior remains visible. Post-integration acceptance passes 52 new assertions and 32 CLI checks, all prior bootstrap/map assertions and CLI checks, plus both old runner entry points and 23 bootstrap ELF checks. An explicit loose-template edit changes the actual resolved resource and source hash. Missing/unknown selector, pre-transformation, collisions and incomplete inputs never become invented NPCs. The result remains a read-only catalog, with no Lua, entity or model instantiation.
 
+## Stage 21: script registration and startup source contracts
+
+[The script-registry audit](../gs-server-authority/script-registry/README.md) proves rooted loose-directory discovery, optional manifest filtering, name/hash registration and separate lazy source loading. Post-integration checks pass 224 portable / 366 full-input assertions against the original ELF, packages and raw source blobs. Pinned loose script_init disables its two Init rows; the package enables them. Datacenter has an independent C++ startup attempt and remains conditional on successful registration/loading and later event initialization. Missing script_s.pak therefore does not establish that no loose registration route exists. No Lua executor, live registry or dynamic NPC effect is claimed.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

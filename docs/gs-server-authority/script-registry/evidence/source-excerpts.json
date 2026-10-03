@@ -1,0 +1,65 @@
+[
+  {
+    "path": "settings/static_script/isolate/base/script_data_center.lua",
+    "startLine": 11,
+    "endLine": 26,
+    "displayText": "if not __script_date_center__ then\n\t__script_date_center__ = 1\n\tInclude(\"\\\\settings\\\\static_script\\\\isolate\\\\base\\\\gdata_center\\\\gdata_impl.lua\")\t\t--GdataImpl\n\tInclude(\"\\\\settings\\\\static_script\\\\isolate\\\\base\\\\event_center\\\\event_impl.lua\")\t\t--EventImpl\n\tInclude(\"\\\\settings\\\\static_script\\\\isolate\\\\base\\\\isolate_center_impl.lua\")\t--IsolateCenterImpl\n\t\n\tfunction script_data_center_init()\n\t\tprint(\"init script_data_center.lua begin====\")\n\t\tGdataImpl:_init()\t\t\t--跨VM的数据存取服务\n        EventImpl:_init()\t\t\t--基础事件系统服务\n        IsolateCenterImpl:_init()\t--Isolate注册和加载服务\n        print(\"init script_data_center.lua end====\")\n\tend\n\t\n\t--script_data_center_init();--在C++ g_InitScriptEngine 函数中调用\nend\n",
+    "displayUtf8Sha256": "5bdb5191cb7cb05b7a4f14ff470382c5e4c7a508dbd06ca02084db475cdb811b"
+  },
+  {
+    "path": "settings/static_script/isolate/base/isolate_center_impl.lua",
+    "startLine": 1,
+    "endLine": 8,
+    "displayText": "Include(\"\\\\settings\\\\static_script\\\\isolate\\\\base\\\\gdata_center\\\\base_export\\\\g_val2string.lua\")\nInclude(\"\\\\settings\\\\static_script\\\\isolate\\\\base\\\\gdata_center\\\\base_export\\\\g_debug.lua\")\n\nIsolateCenterImpl = {\n\tisolate_max_init_step = 3,\n\thas_finish_init = 0,\n\tthisVM = \"\\\\settings\\\\static_script\\\\isolate\\\\base\\\\isolate_center_impl.lua\",\n\tszVM = \"\\\\settings\\\\static_script\\\\isolate\\\\base\\\\script_data_center.lua\",\n",
+    "displayUtf8Sha256": "f761fd71ab8fb3f3e649f3eb29652e651a8f49d6bb69c162a5758a05759c8abd"
+  },
+  {
+    "path": "settings/static_script/isolate/base/isolate_center_impl.lua",
+    "startLine": 126,
+    "endLine": 135,
+    "displayText": "function IsolateCenterImpl:_load_isolate_list(tList)\n\tfor i = 1, getn(tList) do\n\t\tlocal t = tList[i]\n\t\tlocal enable, szMainScriptFile = unpack(t)\n\t\tif enable and enable > 0 and szMainScriptFile then\n\t\t\tself.load_cnt = self.load_cnt + 1\n\t\t\tlocal sCall = format(\"isolate_register_self(%s)\", gVal2String(szMainScriptFile))\n    \t\tSendScript2VM(szMainScriptFile, sCall)\n\t\tend\n\tend\n",
+    "displayUtf8Sha256": "c05d17de890fb40910bc99116cfdfd3710f0cc890ddcec0ca39db36150fce61d"
+  },
+  {
+    "path": "settings/static_script/isolate/base/isolate_center_impl.lua",
+    "startLine": 173,
+    "endLine": 200,
+    "displayText": "Include(\"\\\\script\\\\isolate\\\\function_list.lua\")\nInclude(\"\\\\script\\\\isolate\\\\online_activity_list.lua\")\nInclude(\"\\\\settings\\\\static_script\\\\isolate\\\\base\\\\base_isolate_list.lua\")\nInclude(\"\\\\script\\\\ks2vng\\\\isolate\\\\isolate_list_vng.lua\")\nfunction IsolateCenterImpl:_init()\n\tif not self.today_date or 0 == self.today_date then\n\t\tself.today_date = tonumber(date(\"%Y%m%d\"))\n\tend\n\tself.load_cnt = 0\n\tself.init_cnt = 0\n\tself:_load_isolate_list(tBaseIsolateList)\n\tself:_load_isolate_list(tIsolateFunctionList)\n\tself:_load_isolate_list(tIsolateOnlineActivityList)\n\tself:_load_isolate_list(tIsolateListVNG)\n\tself:_sort_and_init()\n\tgDebug:show_msg(format(\"[info][IsolateCenter] %d/%d/%d isolate loaded\", self.init_cnt, getn(self.list), self.load_cnt))\nend\n--所有模块初始化完成后需要做的事 一步一步的完成Isolate初始化操作\nfunction IsolateCenterImpl:_step_init()\n\tfor step = 1, self.isolate_max_init_step do\n\t\tfor i = 1, getn(self.list) do\n            local v = self.list[i]\n            local szMainScriptFile = v[8]\n            local nLoadDate = v[11]\n            if nLoadDate == self.today_date then\n                local sCall = format(\"__on_isolate_step_init(%d, %d)\", step, self.isolate_max_init_step)\n                SendScript2VM(szMainScriptFile, sCall)\n            end\n",
+    "displayUtf8Sha256": "86454796051b4089b7720f2c13d62051ccc2687ad2ec37cb5f989a1607091b19"
+  },
+  {
+    "path": "settings/static_script/isolate/base/isolate_base.lua",
+    "startLine": 312,
+    "endLine": 331,
+    "displayText": "end\nfunction IsolateBase:__on_isolate_step_init(nStep, nMaxStep)\n\tif 1 == nStep then --先把所有模块符号导出\n\t\t_isolate_process_batch_export_gdata()\n\t\tif on_export_gdata then\n\t\t\ton_export_gdata()\n\t\tend\n\telseif 2 == nStep then --再把所有模块符号导入\n\t\t_isolate_process_batch_import_gdata()\n\t\tisolate_get_gdata(\"gDebug\")--导入debug试试\n\t\tif on_import_gdata then\n\t\t\ton_import_gdata()\n\t\tend\n\telseif 3 == nStep then\n\t\tself:_init_sys_batch_watch_list()\n\t\tself:_init_user_batch_watch_list()\n\t\tif on_add_watches then\n\t\t\ton_add_watches()\n\t\tend\n\tend\n",
+    "displayUtf8Sha256": "4102ff8a42db6576b936230412ba033a0896b056648d9a866fbc330a29d2fb06"
+  },
+  {
+    "path": "settings/static_script/isolate/base/isolate_base.lua",
+    "startLine": 394,
+    "endLine": 405,
+    "displayText": "function isolate_register_self(szMainVMScript)\n\tlocal t = t_isolate_base_cfg\n\tif _verify_isolate_register_base(szMainVMScript) == 1 then\n\t\tRegIsolate(t.nPriority, t.szEngName, t.szViewName, t.nTalkBeginDate, t.nBeginDate, t.nEndDate, szMainVMScript, 0, 0)\n\tend\nend\nfunction __on_isolate_init(nId, eng_name, view_name, talk_begin_date, begin_date, end_date, main_script_file)\n\treturn IsolateBase:__on_isolate_init(nId, eng_name, view_name, talk_begin_date, begin_date, end_date, main_script_file)\nend\nfunction __on_isolate_step_init(nStep, nMaxStep)\n\treturn IsolateBase:__on_isolate_step_init(nStep, nMaxStep)\nend\n",
+    "displayUtf8Sha256": "d2e31ee89235223e466e301afc3edba60ca7100e658e81f69fa32a2d30f969ea"
+  },
+  {
+    "path": "script/isolate/function_list.lua",
+    "startLine": 4,
+    "endLine": 23,
+    "displayText": "tIsolateFunctionList = {\n\t--{enable, main_script_file, }\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\new_world_boss\\\\main.lua\"},\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\longmenhotel\\\\main.lua\"},\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\moyutaoyuan\\\\main.lua\"},\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\translife10\\\\main.lua\"},\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\tong_extension\\\\main.lua\"},\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\gtask\\\\main.lua\"},\n\t{1, \"\\\\script\\\\isolate\\\\functions\\\\armory\\\\main.lua\"},\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\auto_fixup\\\\main.lua\"},\n--\t{1, \"\\\\script\\\\missions\\\\cangjianshanzhuang\\\\hard_main.lua\"},\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\missions\\\\yp\\\\shiluoya_boss\\\\main.lua\" },\n--\t{1, \"\\\\script\\\\isolate\\\\functions\\\\tong_title\\\\main.lua\" },\n--\t{1, \"\\\\script\\\\function\\\\vip_card\\\\ac_head.lua\" },\n--\t{1, \"\\\\script\\\\task\\\\global_task\\\\gtask_event.lua\" },\n\t{1, \"\\\\script\\\\isolate\\\\functions\\\\old_sys\\\\main.lua\" },\n\n\t-- KSG\n--\t{1, \"\\\\script\\\\ksgvn\\\\autoexec\\\\ksg_system.lua\" },\n}\n",
+    "displayUtf8Sha256": "b8059b2984a5baa753af41299df98b55346c71430987bf69e3b3697399aef5e0"
+  },
+  {
+    "path": "script/isolate/functions/old_sys/main.lua",
+    "startLine": 8,
+    "endLine": 25,
+    "displayText": "Include(\"\\\\settings\\\\static_script\\\\isolate\\\\base\\\\isolate_base.lua\")\nInclude(\"\\\\script\\\\system_switch_config.lua\")\n\nt_isolate_base_cfg = { --这是一个必填配置项\n    nPriority \t\t= 1,        --加载优先级 <=0:模块失效 >0:模块有效，数值越大越先加载 1 default\n    szEngName \t\t= \"oldSys\",\n    szViewName \t\t= \"\",\n    nTalkBeginDate \t= 0,\n    nBeginDate \t\t=0,\n    nEndDate \t\t= 0,\n}\n\n--模块加载时的初始化函数\nfunction on_add_watches()\n--\tWatchEvent(\"event_server_start\", \"\\\\script\\\\function\\\\ornament\\\\npc_fenghuashizhe.lua\", \"on_server_start\")\n\tWatchEvent(\"event_server_start\", \"\\\\script\\\\global\\\\autoexec.lua\", \"handle_event\")\n\tWatchEvent(\"event_player_login\", \"\\\\script\\\\global\\\\playerloginin.lua\", \"handle_event\")\n\tWatchEvent(\"event_player_logout\", \"\\\\script\\\\global\\\\playerlogout.lua\", \"handle_event\")\n",
+    "displayUtf8Sha256": "f27c5bb87fbddd5a36e35404f715185c38a1ae0be20d3b743b190291f5e09a64"
+  },
+  {
+    "path": "script/global/autoexec.lua",
+    "startLine": 29,
+    "endLine": 46,
+    "displayText": "function handle_event(data, para)\n\treturn main()\nend\n\nfunction main()\n  addnpc_yanmenbattle_signup();\n  init_xc_ls_sq()  --双倍经验\n\tAddNpcCd();                 --成都任务ADD的NPC\n\tAddNpcXy();                 --襄阳任务ADD的NPC\n\tAddNpcYz();                 --扬州任务ADD的NPC\n\tAddNpcWeekEnd();            --周末活动ADD的NPC\n\tAddNpcXl();                 --闭关修炼ADD的NPC\n\tAddxinan();                 --西南地图NPC\n\tAddNpcQz();                 --泉州新加NPC\n\tAddTl();                    --天牢地图添加的NPC\n\tAddsh();                    --商会添加的NPC\n\tAddtj();                    --通缉任务添加的NPC\n\tAddtaohuadao();             --进出桃花岛添加的NPC\n",
+    "displayUtf8Sha256": "63eeddc994d0b11c478da229a0da11cd697a519d6a622876ef678327974e7485"
+  }
+]

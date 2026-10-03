@@ -1,0 +1,31 @@
+GS script registration/startup source-contract validation, 2026-10-03 UTC
+Static bytes/source excerpts only; no GS/Lua/library/interpreter/service execution.
+PASS: 224 static checks; ELF=False, packages=False, old sources=False, new sources=False
+Source identities and possible control flow only; no Lua/GS execution or live registry/initialization success claimed
+PASS: 366 static checks; ELF=True, packages=True, old sources=True, new sources=True
+Source identities and possible control flow only; no Lua/GS execution or live registry/initialization success claimed
+New raw-source backups:
+1451eca5343a5ec271ac054ebd0e9612361825c199685e177087b2d39859ee72  inputs/gs-script-registry-source/settings/script_init.txt
+a2c273f336c2fc04ce6641aa91ff3473bfc8df4624cf3ab0feb6806f88478cb2  inputs/gs-script-registry-source/settings/static_script/isolate/base/isolate_base.lua
+Earlier NPC/quest source audit unchanged:
+docs/gs-server-authority/npc-quest/NPC_FLOW.md: OK
+docs/gs-server-authority/npc-quest/QUEST_FLOW.md: OK
+docs/gs-server-authority/npc-quest/README.md: OK
+docs/gs-server-authority/npc-quest/evidence/elf-witness.json: OK
+docs/gs-server-authority/npc-quest/evidence/lofu-spawn-sample.json: OK
+docs/gs-server-authority/npc-quest/evidence/source-excerpts.json: OK
+docs/gs-server-authority/npc-quest/evidence/source-provenance.json: OK
+docs/gs-server-authority/npc-quest/evidence/tree-scope.json: OK
+docs/gs-server-authority/npc-quest/validation.txt: OK
+docs/gs-server-authority/npc-quest/verify_audit.py: OK
+Earlier C# selector unchanged:
+docs/gs-foundation/config-selector-dotnet/API.md: OK
+docs/gs-foundation/config-selector-dotnet/README.md: OK
+docs/gs-foundation/config-selector-dotnet/validation.txt: OK
+server/GS/ConfigurationSelector/Recovered.GsConfigurationSelector.csproj: OK
+server/GS/ConfigurationSelector/Recovered_SelectorObservation.cs: OK
+server/GS/ConfigurationSelector/Recovered_TableSelector.cs: OK
+tests/GsFoundation.ConfigurationSelector/Program.cs: OK
+tests/GsFoundation.ConfigurationSelector/Recovered.GsConfigurationSelector.Tests.csproj: OK
+tests/GsFoundation.ConfigurationSelector/generate_oracle.py: OK
+tests/GsFoundation.ConfigurationSelector/oracle.json: OK
