@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "slice": "Complete NPC child +0x1058 constructor and independent pure reset operations",
+  "source": {
+    "logicalPath": "analysis-inputs/SO2GameSvrD.decoder-verified.elf",
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "size": 26589960,
+    "mode": "static reads only"
+  },
+  "targetBaseCommit": "e7d71de99a25257d2f0fe12dc7fbba98b1109354",
+  "completeImplementedEntries": [
+    "0x5f0830",
+    "0x5f086c",
+    "0x5f0a9a"
+  ],
+  "sourceChildTypeNameEstablished": false,
+  "existingFoundation": "Core/Character, owner/index and FIFO are retained independently; no duplicated implementation and no new parent NPC composition",
+  "writeFacts": {
+    "minimumRepresentedPrefix": 189,
+    "notNativeSizeof": true,
+    "uniqueConstructorWrittenBytes": 31,
+    "untouchedBytesWithinPrefix": 158,
+    "reuse5f086cDoesNotWrite": [
+      "+0xb8 DWORD",
+      "+0xbc BYTE"
+    ]
+  },
+  "verification": {
+    "debug": {
+      "scenarios": 12,
+      "assertions": 1524964
+    },
+    "release": {
+      "scenarios": 12,
+      "assertions": 1524964
+    },
+    "pythonStaticTests": 18,
+    "wholeFunctionFingerprints": 9,
+    "boundedAttributeNormalPrefix": 1,
+    "instructionSpans": 12,
+    "callInstructions": 33,
+    "additionalNpcChildOffsetCallChecks": 9,
+    "compilerWarnings": 0,
+    "compilerErrors": 0,
+    "moduleCompileItems": [
+      "Recovered_NpcChild1058.cs"
+    ]
+  },
+  "managedNewPolicies": [
+    "per-byte nullable knownness",
+    "owned 189-byte observation prefix",
+    "exact extent/bounds and scalar-offset checks",
+    "explicit observation import is not native constructor or actor authority",
+    "single-owner operations"
+  ],
+  "unchangedBoundaries": [
+    "no full NPC/Player construction",
+    "no complete attribute construction/cleanup",
+    "no opaque destructor/factory skipped",
+    "no pool block materialization or identity allocation",
+    "no network/auth/heartbeat callback binding",
+    "no worlddb or derived client authority",
+    "no original GS/native/Lua execution",
+    "no credentials or player saves"
+  ],
+  "integrationFiles": [
+    "docs/gs-foundation/npc-construction-prerequisites/PREREQUISITES.md",
+    "docs/gs-foundation/npc-construction-prerequisites/README.md",
+    "docs/gs-foundation/npc-construction-prerequisites/evidence/npc-construction-prerequisites-contract.json",
+    "docs/gs-foundation/npc-construction-prerequisites/evidence/source-manifest.json",
+    "docs/gs-foundation/npc-construction-prerequisites/evidence/validation.txt",
+    "server/GS/NpcConstructionPrerequisites/GsFoundation.NpcConstructionPrerequisites.csproj",
+    "server/GS/NpcConstructionPrerequisites/Recovered_NpcChild1058.cs",
+    "tests/GsFoundation.NpcConstructionPrerequisites/GsFoundation.NpcConstructionPrerequisites.Tests.csproj",
+    "tests/GsFoundation.NpcConstructionPrerequisites/Program.cs",
+    "tests/GsFoundation.NpcConstructionPrerequisites/test_elf_verifier.py",
+    "tools/gs_npc_construction_prerequisites/verify_elf.py"
+  ]
+}

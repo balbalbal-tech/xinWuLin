@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "authority": "GS_STATIC_ELF_FINITE_CHILD_CONSTRUCTION",
+  "functions": [
+    {
+      "entry": 6228016,
+      "endExclusive": 6228075,
+      "sha256": "e078dd034d7d48ef4968e0d5da74f76d8661be3c8c30cca2fc21c9a10dca7ef3",
+      "exactSymbols": []
+    },
+    {
+      "entry": 6228076,
+      "endExclusive": 6228185,
+      "sha256": "2d561d0852a5989b62c0ad0858806203b715e4b852589a90965b0fee77ea2325",
+      "exactSymbols": []
+    },
+    {
+      "entry": 6228634,
+      "endExclusive": 6228669,
+      "sha256": "bf878cf5da21eb880f69fdf52cb279589a17b49d1e297c90a1e70a00be8af490",
+      "exactSymbols": []
+    },
+    {
+      "entry": 5935004,
+      "endExclusive": 5935611,
+      "sha256": "493f45e21023377264ea01364f64ed3577dfdf14890abf6eb5b9d8cda66e6b9d",
+      "exactSymbols": []
+    },
+    {
+      "entry": 4955386,
+      "endExclusive": 4955456,
+      "sha256": "8fd8feb45ea09457a3911fe66daa1cead827b000437e75a9deb0aef3bc4f353e",
+      "exactSymbols": []
+    },
+    {
+      "entry": 4955334,
+      "endExclusive": 4955386,
+      "sha256": "399b2b376dd4e268f33d75634aff96fb13b57f9de285b578a73753a88c159594",
+      "exactSymbols": []
+    },
+    {
+      "entry": 5186316,
+      "endExclusive": 5186371,
+      "sha256": "92669cb43cfa4e098a90922c0d44abe6ad78df07dc189e86e0359002b89dacaa",
+      "exactSymbols": []
+    },
+    {
+      "entry": 5186472,
+      "endExclusive": 5186498,
+      "sha256": "87b7a142968746b6e172d0738c2b26b39952f66c6384c5c63d89a4e5520a523d",
+      "exactSymbols": []
+    },
+    {
+      "entry": 11628984,
+      "endExclusive": 11629033,
+      "sha256": "c0e3ec0c4814ae94fa5e31598555009f2bdf0822f1d6d672cc6485e8ac6fa284",
+      "exactSymbols": []
+    }
+  ],
+  "boundedPrefixes": [
+    {
+      "entry": 6316860,
+      "endExclusive": 6317389,
+      "sha256": "d03fd22b556671fd03646949448aba008956ff0498777633f0d0424ba91ca6ef",
+      "scope": "attribute constructor normal prefix; exception path outside this range is not claimed audited"
+    }
+  ],
+  "instructionChecks": [
+    {
+      "address": 6228028,
+      "bytes": "488b45f8c60000488b45f8c780a000000000000000488b45f84889c7e83d020000488b45f84889c7e803000000c9c3",
+      "meaning": "constructor first byte/a0 then two pure helpers"
+    },
+    {
+      "address": 6228084,
+      "bytes": "488b45f8c60000488b45f8c6405000488b45f8c780a000000000000000488b45f8c780a400000000000000488b45f8c780b400000000000000488b45f8c780a800000000000000488b45f8c780ac00000000000000488b45f8c780b000000000000000c9c3",
+      "meaning": "reset exact two bytes/six dwords; b4 before a8"
+    },
+    {
+      "address": 6228642,
+      "bytes": "488b45f8c780b800000000000000488b45f8c680bc00000000c9c3",
+      "meaning": "separate state helper b8 dword then bc byte"
+    },
+    {
+      "address": 5935067,
+      "bytes": "488b45e84805f80e00004889c7e8331ffeff488b45e84805581000004889c7e831780400488b45e84805281200004889c7e809c0f4ff",
+      "meaning": "NPC child1058 construction after previous opaque child and before vector"
+    },
+    {
+      "address": 5938955,
+      "bytes": "488b45d84805581000004889c7e84f690400",
+      "meaning": "later NPC reset invokes same child1058 helper"
+    },
+    {
+      "address": 4955398,
+      "bytes": "488b45f84889c7e8b4ffffff488b45f84883c0184889c7e8a4ffffff488b45f8488d5018488b45f848895008488b55f8488b45f848895028c9c3",
+      "meaning": "two KNode sentinels then front-next/back-previous links"
+    },
+    {
+      "address": 4955342,
+      "bytes": "488b45f8488b150f0c9d01488d5210488910488b45f848c7400800000000488b45f848c7401000000000c9c3",
+      "meaning": "KNode type and two null links"
+    },
+    {
+      "address": 5186324,
+      "bytes": "488b45f8488b40084885c0741b488b45f8488b4008488b40084885c0740a488b45f8488b4008eb05b800000000c9c3",
+      "meaning": "source first-node sentinel predicate"
+    },
+    {
+      "address": 6317109,
+      "bytes": "488b45e84805d00900004889c7e8e7060100488b45e84805000a00004889c7e8d5060100488b45e84805300a00004889c7e85b070100488b45e84805700a00004889c7e83b0d5100",
+      "meaning": "attribute trees then event child"
+    },
+    {
+      "address": 6317181,
+      "bytes": "488b45e84805980a00004889c7e86b38ebff488b45e84805c80a00004889c7e85938ebff488b45e84805f80a00004889c7e8ab070100488b45e84805580b00004889c7e83538ebff",
+      "meaning": "three intrusive list constructions with opaque af8 between"
+    },
+    {
+      "address": 6317343,
+      "bytes": "488b45e8bacc070000be000000004889c7e8334de4ff488b45e848c780900a0000000000004883c4105b415cc9c3",
+      "meaning": "attribute numeric memset then separate owner null"
+    },
+    {
+      "address": 11628996,
+      "bytes": "488b45f84889c7e880770000488b45f8c7401800000000488b45f848c7401000000000c9c3",
+      "meaning": "event internal ctor call then counter/owner zero"
+    }
+  ],
+  "directCallInventory": [
+    {
+      "functionOrPrefix": 6228016,
+      "site": 6228056,
+      "bytes": "e83d020000",
+      "target": 6228634
+    },
+    {
+      "functionOrPrefix": 6228016,
+      "site": 6228068,
+      "bytes": "e803000000",
+      "target": 6228076
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6316888,
+      "bytes": "e861dbeeff",
+      "target": 5193406
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6316906,
+      "bytes": "e84fdbeeff",
+      "target": 5193406
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6316924,
+      "bytes": "e83ddbeeff",
+      "target": 5193406
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6316942,
+      "bytes": "e82bdbeeff",
+      "target": 5193406
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6316960,
+      "bytes": "e82199ebff",
+      "target": 4979910
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6316978,
+      "bytes": "e863eceeff",
+      "target": 5197850
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6316996,
+      "bytes": "e851eceeff",
+      "target": 5197850
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317014,
+      "bytes": "e83feceeff",
+      "target": 5197850
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317032,
+      "bytes": "e889050100",
+      "target": 6383990
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317050,
+      "bytes": "e8ff050100",
+      "target": 6384126
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317068,
+      "bytes": "e885060100",
+      "target": 6384278
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317086,
+      "bytes": "e873060100",
+      "target": 6384278
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317104,
+      "bytes": "e861060100",
+      "target": 6384278
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317122,
+      "bytes": "e8e7060100",
+      "target": 6384430
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317140,
+      "bytes": "e8d5060100",
+      "target": 6384430
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317158,
+      "bytes": "e85b070100",
+      "target": 6384582
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317176,
+      "bytes": "e83b0d5100",
+      "target": 11628984
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317194,
+      "bytes": "e86b38ebff",
+      "target": 4955386
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317212,
+      "bytes": "e85938ebff",
+      "target": 4955386
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317230,
+      "bytes": "e8ab070100",
+      "target": 6384734
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317248,
+      "bytes": "e83538ebff",
+      "target": 4955386
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317266,
+      "bytes": "e8e7d9eeff",
+      "target": 5193406
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317284,
+      "bytes": "e8d5d9eeff",
+      "target": 5193406
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317302,
+      "bytes": "e805ebeeff",
+      "target": 5197824
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317320,
+      "bytes": "e8e9070100",
+      "target": 6384886
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317338,
+      "bytes": "e86f080100",
+      "target": 6385038
+    },
+    {
+      "functionOrPrefix": 6316860,
+      "site": 6317360,
+      "bytes": "e8334de4ff",
+      "target": 4502120
+    },
+    {
+      "functionOrPrefix": 4955386,
+      "site": 4955405,
+      "bytes": "e8b4ffffff",
+      "target": 4955334
+    },
+    {
+      "functionOrPrefix": 4955386,
+      "site": 4955421,
+      "bytes": "e8a4ffffff",
+      "target": 4955334
+    },
+    {
+      "functionOrPrefix": 5186472,
+      "site": 5186491,
+      "bytes": "e84cffffff",
+      "target": 5186316
+    },
+    {
+      "functionOrPrefix": 11628984,
+      "site": 11629003,
+      "bytes": "e880770000",
+      "target": 11659600
+    }
+  ],
+  "child1058": {
+    "parentOffset": 4184,
+    "constructor": 6228016,
+    "originalTypeNameEstablished": false,
+    "originalMethodNamesEstablished": false,
+    "completePureClosureImplemented": true,
+    "externalCalls": [],
+    "representedPrefixLength": 189,
+    "nativeChildSizeNotInferred": true,
+    "constructorOperations": [
+      {
+        "offset": 0,
+        "width": 1,
+        "value": 0
+      },
+      {
+        "offset": 160,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "call": 6228634
+      },
+      {
+        "call": 6228076
+      }
+    ],
+    "resetAt5f086c": [
+      {
+        "offset": 0,
+        "width": 1,
+        "value": 0
+      },
+      {
+        "offset": 80,
+        "width": 1,
+        "value": 0
+      },
+      {
+        "offset": 160,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 164,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 180,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 168,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 172,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 176,
+        "width": 4,
+        "value": 0
+      }
+    ],
+    "resetAt5f0a9a": [
+      {
+        "offset": 184,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "offset": 188,
+        "width": 1,
+        "value": 0
+      }
+    ],
+    "uniqueConstructorWrittenBytes": 31,
+    "constructorUntouchedByteRangesInclusive": [
+      [
+        1,
+        79
+      ],
+      [
+        81,
+        159
+      ]
+    ],
+    "laterNpcResetCall": {
+      "site": 5938968,
+      "target": 6228076,
+      "relativeChild": 4184
+    },
+    "reuse5f086cPreservesB8AndBc": true,
+    "outerNpcResetPreservationNotClaimed": true
+  },
+  "npcChildConstructionOrder": [
+    {
+      "parentOffset": 448,
+      "site": 5935062,
+      "target": 6316860,
+      "closedInThisSlice": false
+    },
+    {
+      "parentOffset": 3832,
+      "site": 5935080,
+      "target": 5812000,
+      "closedInThisSlice": false
+    },
+    {
+      "parentOffset": 4184,
+      "site": 5935098,
+      "target": 6228016,
+      "closedInThisSlice": true
+    },
+    {
+      "parentOffset": 4648,
+      "site": 5935116,
+      "target": 5197850,
+      "closedInThisSlice": false
+    },
+    {
+      "parentOffset": 4672,
+      "site": 5935134,
+      "target": 6162692,
+      "closedInThisSlice": false
+    },
+    {
+      "parentOffset": 5000,
+      "site": 5935152,
+      "target": 6126526,
+      "closedInThisSlice": false
+    },
+    {
+      "parentOffset": 5196,
+      "site": 5935170,
+      "target": 6138344,
+      "closedInThisSlice": false
+    },
+    {
+      "parentOffset": 5336,
+      "site": 5935188,
+      "target": 7023192,
+      "closedInThisSlice": false
+    },
+    {
+      "parentOffset": 6440,
+      "site": 5935206,
+      "target": 13377016,
+      "closedInThisSlice": false
+    }
+  ],
+  "parentBeforeChildren": {
+    "entry": 5935004,
+    "characterCall": 6289912,
+    "characterModuleReusedByArchitectureNotDuplicated": true
+  },
+  "parentAfterChildren": {
+    "firstReset": 5937548,
+    "firstResetCall": 5935233,
+    "entireNpcStillUnsupported": true
+  },
+  "attributeFacts": {
+    "normalPrefix": [
+      6316860,
+      6317389
+    ],
+    "completeConstructorImplemented": false,
+    "provedTreeConstructor4f3ebeOffsets": [
+      2000,
+      2048,
+      2096,
+      2144,
+      2952,
+      3000
+    ],
+    "treeHelperAlreadyClosedIn": "character-construction",
+    "intrusiveListsAt": [
+      2712,
+      2760,
+      2904
+    ],
+    "intrusiveListCtor": 4955386,
+    "listWrites": [
+      "KNode at+0 with null links",
+      "KNode at+18 with null links",
+      "front+8=back",
+      "back+10=front"
+    ],
+    "firstQuery": {
+      "wrapper": 5186472,
+      "entry": 5186316,
+      "predicate": "return front+8 only if front+8 and (front+8)+8 nonnull",
+      "freshImmediateResult": "null because back+8 is null"
+    },
+    "laterOpaqueCallsMayInvalidateUnprovedWholeObjectPostconditions": true,
+    "eventCtor": {
+      "entry": 11628984,
+      "innerUnresolvedCall": 11659600,
+      "counterAt18AfterCall": 0,
+      "ownerAt10AfterCall": "null",
+      "attributeChildOffset": 2672
+    },
+    "finalDirectWrites": [
+      {
+        "offset": 0,
+        "width": 1996,
+        "value": "zero-fill"
+      },
+      {
+        "offset": 2704,
+        "width": 8,
+        "value": "null"
+      }
+    ],
+    "noResetLoopSkippedInRuntime": true,
+    "noEmptyContainerCompletionToken": true
+  },
+  "managedNewPolicies": [
+    "nullable per-byte knownness with exact 0xbd extent",
+    "owned input/output observations",
+    "read bounds and source scalar-offset guards",
+    "read DWORD only when all four observed bytes are known",
+    "fresh factory plus exact pure reset operations; no owner/type/authentication admission",
+    "single-owner state with no native atomicity promise"
+  ],
+  "boundaries": {
+    "npcConstructorComplete": false,
+    "attributeConstructorComplete": false,
+    "attributeCleanupComplete": false,
+    "poolBlockMaterialized": false,
+    "identityAllocated": false,
+    "heartbeatOrNetworkBound": false,
+    "worlddbOrDerivedData": false,
+    "nativeOrLuaExecuted": false,
+    "credentialsOrPlayerSaveRead": false
+  }
+}

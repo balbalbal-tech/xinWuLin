@@ -1,0 +1,66 @@
+NPC child1058 validation; 2026-10-03 UTC; original/native/Lua never executed
+Target source read-only; self-written tests, runtime outputs only; GC limit 512 MiB and processor count 2
+PASS 9 functions, 1 bounded prefix, 12 spans, 33 call instructions, nine child offsets/calls and full child1058 closure
+test_attribute_final_direct_writes (__main__.Tests.test_attribute_final_direct_writes) ... ok
+test_attribute_list_sites (__main__.Tests.test_attribute_list_sites) ... ok
+test_attribute_prefix_not_whole_function (__main__.Tests.test_attribute_prefix_not_whole_function) ... ok
+test_constructor_order (__main__.Tests.test_constructor_order) ... ok
+test_determinism (__main__.Tests.test_determinism) ... ok
+test_event_owner_after_opaque_inner_call (__main__.Tests.test_event_owner_after_opaque_inner_call) ... ok
+test_exact_write_union_and_bounds (__main__.Tests.test_exact_write_union_and_bounds) ... ok
+test_inventory_tamper (__main__.Tests.test_inventory_tamper) ... ok
+test_knode_initial_null_links (__main__.Tests.test_knode_initial_null_links) ... ok
+test_nine_offsets_tamper (__main__.Tests.test_nine_offsets_tamper) ... ok
+test_parent_child_offset (__main__.Tests.test_parent_child_offset) ... ok
+test_parent_reuse_call (__main__.Tests.test_parent_reuse_call) ... ok
+test_reset_widths_and_order (__main__.Tests.test_reset_widths_and_order) ... ok
+test_sentinel_constructor (__main__.Tests.test_sentinel_constructor) ... ok
+test_sentinel_query (__main__.Tests.test_sentinel_query) ... ok
+test_separate_state_fields (__main__.Tests.test_separate_state_fields) ... ok
+test_whole_function (__main__.Tests.test_whole_function) ... ok
+test_wrong_elf (__main__.Tests.test_wrong_elf) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.476s
+
+OK
+Debug; .NET8; shared compiler disabled
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.90
+PASS ELF contract and no broad completion
+PASS Default constructor retains unknown tails
+PASS Known buffer tails are preserved
+PASS Constructor exact call ordering result
+PASS Reuse reset does not reset state bytes
+PASS State reset does not reset other fields
+PASS Mixed knownness and DWORD assembly
+PASS Input/output ownership
+PASS Bounds and invalid extents
+PASS Repeated reset and commuting independent write sets
+PASS Independent instances
+PASS Seeded byte-level oracle
+PASS 12/12; 1524964 assertions
+Release; .NET8; shared compiler disabled
+
+
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.03
+PASS ELF contract and no broad completion
+PASS Default constructor retains unknown tails
+PASS Known buffer tails are preserved
+PASS Constructor exact call ordering result
+PASS Reuse reset does not reset state bytes
+PASS State reset does not reset other fields
+PASS Mixed knownness and DWORD assembly
+PASS Input/output ownership
+PASS Bounds and invalid extents
+PASS Repeated reset and commuting independent write sets
+PASS Independent instances
+PASS Seeded byte-level oracle
+PASS 12/12; 1524964 assertions

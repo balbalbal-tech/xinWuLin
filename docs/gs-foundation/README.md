@@ -187,6 +187,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The isolated clock reference](clock-reference/README.md) preserves the original wrapped frame expression, raw CPU fallback threshold, accepted-frame statistics, division faults and nested baseline reset with two ordered timeval observations. Post-integration Release validation passes 27 scenarios / 100,501 assertions and 73 independent checks, including 24 cross-language vectors and four unchanged default-scheduler files. Missing samples and the forced-path diagnostic remain explicit pending program points; no clock, log or world call is invented. The historical starting-microsecond omission is represented only in this reference; the default monotonic scheduler is unchanged.
 
+## Stage 33: complete NPC child +0x1058 construction and reuse
+
+[The bounded child module](npc-construction-prerequisites/README.md) implements the complete three-function constructor/reset closure with exact byte/DWORD writes. Post-integration Release validation passes twelve scenarios / 1,524,964 assertions and eighteen static verifier tests. Construction establishes only 31 bytes; two 79-byte tails remain unknown or retain explicit observations. The reuse reset preserves +0xb8/+0xbc, unlike construction. Its 189-byte observation prefix is explicitly not native sizeof. A nine-child dependency inventory records the remaining NPC/attribute prerequisites without skipping their side effects or claiming pool-ready entities.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
