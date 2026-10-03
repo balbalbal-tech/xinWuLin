@@ -1,0 +1,104 @@
+{
+  "files": [
+    {
+      "path": "docs/gs-foundation/lua-context-selection/README.md",
+      "sha256": "5162dbe15bec11f04c264173c29f0628fbc6ffa5c7e8193edcbdd0737682e9b1"
+    },
+    {
+      "path": "docs/gs-foundation/lua-context-selection/evidence/dependency-baseline.json",
+      "sha256": "e446dca04167107af39e00e56ee14b2b309fd52f40b4982d3c4c6ad813e96e29"
+    },
+    {
+      "path": "docs/gs-foundation/lua-context-selection/evidence/elf-witness.json",
+      "sha256": "7953ee8090461407085741162725db7e0969a5042058281dd6c93ef5fc03da39"
+    },
+    {
+      "path": "docs/gs-foundation/lua-fresh-table/evidence/dependency-baseline.json",
+      "sha256": "f86759b9f09181e020d03c38bd897ad2757ae986f88ad574999b1cf4b05f29e8"
+    },
+    {
+      "path": "docs/gs-foundation/lua-fresh-table/evidence/elf-witness.json",
+      "sha256": "b6de87f349243b4059d843b9fd87c7486127c0d92f81748a86aafad6f23136f0"
+    },
+    {
+      "path": "docs/gs-foundation/script-registry-instance/README.md",
+      "sha256": "4b9e950a0f9d54340bbed59583100e7dff6c4cedff7e71ab6757714df8a21e1e"
+    },
+    {
+      "path": "docs/gs-foundation/script-registry-instance/evidence/elf-witness.json",
+      "sha256": "57af8ef1ec21d784ce5843c16c08e93ba830a2726e5cbe7be2eda4f4fa607ed6"
+    },
+    {
+      "path": "server/GS/FixedNpcEntry/Recovered_FixedNpcEntry.cs",
+      "sha256": "b71ff20bad366ec7ec7fcf8eb184a9f8becf171f9be201b8c8f2eb146649747f"
+    },
+    {
+      "path": "server/GS/Lifecycle/Entities.cs",
+      "sha256": "9ddf67ac72a67ebb98cef779348d41d2a0214d1d34e691fe0ad4891fae578d6a"
+    },
+    {
+      "path": "server/GS/Lifecycle/Lifecycle.cs",
+      "sha256": "aa7ebbe694b9a75cb5f09aabfa28c21643b745a4f262de29e78f44ed944cc7c5"
+    },
+    {
+      "path": "server/GS/Lifecycle/WorldLoop.cs",
+      "sha256": "291fdee70267bc6167725b4d8efdac174cb7b3e6714c047a142eb57a79621653"
+    },
+    {
+      "path": "server/GS/LuaContextSelection/GsFoundation.LuaContextSelection.csproj",
+      "sha256": "b1bd5d8e7a52a516a2544ce5b1942de8156385256f9e1267987f06bce0da0df2"
+    },
+    {
+      "path": "server/GS/LuaContextSelection/Recovered_ContextSelection.cs",
+      "sha256": "ad51150b86649b030cf291114f38d252248a5bc02981a03bcb14186b490ac978"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/GsFoundation.LuaFreshTable.csproj",
+      "sha256": "67813069bcdd176a8b320a39307b7ad9e7db1638d73732693b7eb1495e29ffe3"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_FreshTable.cs",
+      "sha256": "2a9ee60cc693fec1e9a28eb40a1a516bd6e962bd7dff1bef3b0ce7e08ccde2ad"
+    },
+    {
+      "path": "server/GS/OwnedRegionMember/New_OwnedRegionMember.cs",
+      "sha256": "4500bf9940c29b27f41dd07cd788328ead586924b7fa842c349030e050b592ee"
+    },
+    {
+      "path": "server/GS/ScriptStartup/Recovered_ScriptStartupCatalog.cs",
+      "sha256": "cd877a1b42c942a9aa8cd05bf7e48dc69f4cb2bd721cd1adbbc40500312def88"
+    },
+    {
+      "path": "tests/GsFoundation.LuaContextSelection/GsFoundation.LuaContextSelection.Tests.csproj",
+      "sha256": "371279df96a45f9caca1af342ffcee80178b6cfb1ca2389fc067cad2a6a60838"
+    },
+    {
+      "path": "tests/GsFoundation.LuaContextSelection/Program.cs",
+      "sha256": "03f6dc9fe14876c73668f963902c54dd57f690a65b5027b22d359e289be9f586"
+    },
+    {
+      "path": "tests/GsFoundation.LuaContextSelection/collect-evidence.py",
+      "sha256": "d058ac512e3883a06080d76c6ffff4577c7db03ab96c501bc669f47855091969"
+    },
+    {
+      "path": "tests/GsFoundation.LuaContextSelection/verify-original.py",
+      "sha256": "c5f49345acfbdeb264cc19a6340a53717fccf656d72f89376d10f15a63e6021e"
+    },
+    {
+      "path": "tests/GsFoundation.LuaFreshTable/GsFoundation.LuaFreshTable.Tests.csproj",
+      "sha256": "a28646bc9b3ff22796b7af82496c18b856b93f51720ffe35299293689c9bfff6"
+    },
+    {
+      "path": "tests/GsFoundation.LuaFreshTable/Program.cs",
+      "sha256": "ef2647f911d954fcd93225cd1e38df250901e0ad8fad42330060e827fc02364a"
+    },
+    {
+      "path": "tests/GsFoundation.LuaFreshTable/collect-evidence.py",
+      "sha256": "338c9d460a8883a6a76e1c0d57f7046ac68a7f4bd26bb73e239b918efdd8b224"
+    },
+    {
+      "path": "tests/GsFoundation.LuaFreshTable/verify-original.py",
+      "sha256": "b3601a3bc1a3c4240e2f8428c3ed8eb9914c37930dd7f64a1a2823e21fd55784"
+    }
+  ]
+}

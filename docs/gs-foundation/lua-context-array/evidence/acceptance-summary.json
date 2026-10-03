@@ -1,0 +1,144 @@
+{
+  "status": "FROZEN_CONTEXT_PRODUCER_WORD_PREREQUISITE_PASS",
+  "newCsharp": {
+    "scenarios": 14,
+    "checks": 193209,
+    "vectors": 780,
+    "contextArrayImplemented": false,
+    "nativeOrLuaExecuted": false
+  },
+  "original": {
+    "status": "PRODUCER_WORD_PREREQUISITE_PASS",
+    "checks": 1681,
+    "ranges": 6,
+    "originalBytes": 1406,
+    "directCalls": 9,
+    "exactInstructions": 43,
+    "vectors": 780,
+    "oldSelectMethodAndEarlierEnumValuesPreserved": true,
+    "contextArrayImplemented": false,
+    "nativeOrLuaExecuted": false
+  },
+  "oldContextSelection": {
+    "csharp": {
+      "scenarios": 14,
+      "checks": 417538,
+      "originalVmExecuted": false,
+      "registryCreated": false,
+      "vectorCount": 1870
+    },
+    "original": {
+      "status": "ORIGINAL_AND_DIFFERENTIAL_PASS",
+      "checks": 3830,
+      "originalRanges": 9,
+      "originalBytes": 1732,
+      "directCallTargets": 16,
+      "exactLeafInstructions": 25,
+      "instructionModelVectors": 1870,
+      "dependencyHashes": 8,
+      "nativeOrLuaExecuted": false,
+      "runtimeVmOrRegistryCreated": false
+    }
+  },
+  "oldFreshTable": {
+    "csharp": {
+      "scenarios": 14,
+      "checks": 67867,
+      "normalVectors": 110,
+      "originalNativeOrLuaExecuted": false,
+      "vmOrRegistryCreated": false,
+      "realClrOomForced": false
+    },
+    "original": {
+      "status": "STATIC_AND_NORMAL_STATE_PASS",
+      "checks": 1396,
+      "originalRanges": 10,
+      "originalBytes": 1893,
+      "directCallTargets": 24,
+      "exactInstructions": 50,
+      "normalVectors": 110,
+      "dependencyHashes": 8,
+      "errorPathsExecuted": false,
+      "nativeOrLuaExecuted": false,
+      "originalVmOrRegistryCreated": false
+    }
+  },
+  "compatibility": {
+    "status": "EXACT_COMPATIBILITY_PASS",
+    "checks": 8,
+    "cases": [
+      {
+        "case": "exact_after",
+        "accepted": true,
+        "processExitCode": 0
+      },
+      {
+        "case": "exact_original_before",
+        "accepted": true,
+        "processExitCode": 0
+      },
+      {
+        "case": "modified_old_function",
+        "accepted": false,
+        "processExitCode": 1
+      },
+      {
+        "case": "modified_appended_enum",
+        "accepted": false,
+        "processExitCode": 1
+      },
+      {
+        "case": "modified_compatibility_manifest",
+        "accepted": false,
+        "processExitCode": 1
+      },
+      {
+        "case": "unknown_source_variant",
+        "accepted": false,
+        "processExitCode": 1
+      },
+      {
+        "case": "missing_manifest_for_after",
+        "accepted": false,
+        "processExitCode": 1
+      },
+      {
+        "case": "original_without_compatibility_manifest",
+        "accepted": true,
+        "processExitCode": 0
+      }
+    ],
+    "oldFrozenBaselineRewritten": false
+  },
+  "releaseBuilds": 4,
+  "warnings": 0,
+  "errors": 0,
+  "defaultReferenceIdenticalOutputs": [
+    {
+      "path": "results.json",
+      "size": 128,
+      "sha256": "b112ab78f0f69cea488ee74a8fffd8d21b30303110ba158b06fc752ede73f7f2"
+    },
+    {
+      "path": "word-vectors.json",
+      "size": 406792,
+      "sha256": "104f6fd53c7613b5eb9f39bc237cba14e9cb458f051f3db820ea29669ff76227"
+    },
+    {
+      "path": "original-evidence.json",
+      "size": 297,
+      "sha256": "36fae729dc5a36da6cf705bae0000e3dee5a67a5239a17b10af3108b907e7071"
+    }
+  ],
+  "originalEvidenceRegenerationIdenticalFiles": [
+    "elf-witness.json",
+    "selected-instructions.asm"
+  ],
+  "oldCsharpAssertionSourcesChanged": false,
+  "oldFrozenManifestOrBaselineRewritten": false,
+  "productionScope": "Two address-qualified actual held-word blocks plus four appended provenance values; prior f86ce1 and full before source restored exactly by inverse enum edit",
+  "fullContextArrayImplemented": false,
+  "contextArrayCompositionIsNextSlice": true,
+  "nativeOrLuaExecuted": false,
+  "vmOrRegistryReadyClaim": false
+}

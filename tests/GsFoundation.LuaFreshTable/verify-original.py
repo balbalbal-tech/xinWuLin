@@ -21,7 +21,21 @@ def read(at,size):
 w=json.loads((e/'elf-witness.json').read_text())
 for r in w['ranges']:
  at=int(r['address'],16);raw=bytes.fromhex(r['hex']);check(at+len(raw)==int(r['endExclusive'],16),'range extent');check(read(at,len(raw))==raw,'original '+r['label'])
-for r in json.loads((e/'dependency-baseline.json').read_text())['files']:check(sha((base/r['path']).read_bytes())==r['sha256'],'unchanged '+r['path'])
+# Exact, reversible compatibility for the one reviewed ContextSelection enum-only revision.
+# Unknown source variants or a changed compatibility manifest remain rejected by default.
+def accepted_dependency(path, expected):
+ data=(base/path).read_bytes()
+ if sha(data)==expected:return True
+ if path!='server/GS/LuaContextSelection/Recovered_ContextSelection.cs' or expected!='ad51150b86649b030cf291114f38d252248a5bc02981a03bcb14186b490ac978':return False
+ manifest=base/'docs/gs-foundation/lua-context-array/evidence/context-selection-compatibility.json'
+ if not manifest.is_file():return False
+ raw=manifest.read_bytes()
+ if sha(raw)!='ad29f52656913d2202f80a6ebf95e13e2f31bb7ccf79284f7976a9fb4279a3c6':return False
+ contract=json.loads(raw)
+ if contract['path']!=path or contract['beforeSha256']!=expected or sha(data)!=contract['afterSha256']:return False
+ before=bytes.fromhex(contract['beforeFragmentHex']);after=bytes.fromhex(contract['afterFragmentHex'])
+ return data.count(after)==1 and sha(data.replace(after,before,1))==expected
+for r in json.loads((e/'dependency-baseline.json').read_text())['files']:check(accepted_dependency(r['path'],r['sha256']),'unchanged or exact reviewed reversible revision '+r['path'])
 sh=struct.unpack_from('<Q',b,40)[0];stride,count=struct.unpack_from('<HH',b,58);sections=[struct.unpack_from('<IIQQQQIIQQ',b,sh+i*stride) for i in range(count)];symbols={}
 for s in sections:
  if s[1]!=11:continue

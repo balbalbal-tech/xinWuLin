@@ -6,7 +6,11 @@ public enum New_WordEvidence
     Unobserved,
     ExplicitPriorObservation,
     SourceOldSelectionStoreAtF86d21,
-    SourceRequestedSelectionStoreAtF86d2a
+    SourceRequestedSelectionStoreAtF86d2a,
+    SourceOldSelectionStoreAtF86bb9,
+    SourceNewContextSelectionStoreAtF86bc9,
+    SourceContextCountStoreAtF86bd6,
+    SourceNewContextOutputStoreAtF86cbf
 }
 
 public readonly record struct New_WordObservation(int? Value, New_WordEvidence Evidence);

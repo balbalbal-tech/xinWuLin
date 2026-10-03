@@ -347,6 +347,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The +5148/+51c8 cohort](player-cohort-5148/README.md) constructs an owned small-child/tree/reset sequence and five real dual-sentinel lists, preserving exact sparse knownness and reverse fresh cleanup. Independent serial Release validation passes 10,497 assertions, fourteen static negative cases, four prior-byte patterns and seven compiled behavioral mutants. Both old Character/IntrusiveLists suites pass; a fresh 38-file snapshot and clean full-server candidate also pass. Symbolic destructor stores are exercised on actual held view state, not inferred from a constant report. No shared source changes, complete Player or next +52d8 allocation are claimed. [Integration evidence](player-cohort-5148-integration.json) records the boundaries.
 
+## Stage 73: same-held-word context-producer write blocks
+
+[The two finite producer blocks](lua-context-array/README.md) preserve optional old-output writes, the subsequent actual count reread, current/count updates and final optional output, including whole-word aliases and unknown-state partial effects. Independent Release validation passes fourteen scenarios / 193,209 checks plus 1,681 source/model checks; both older context/table suites and eight strict compatibility cases pass. The original selection body and existing enum values remain unchanged. The old verifier accepts only the exact reversible reviewed addition while rejecting altered or missing evidence; historical manifests remain intact. Actual context-array construction, the VM and registry are still separate. The clean full server also builds without warnings/errors.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

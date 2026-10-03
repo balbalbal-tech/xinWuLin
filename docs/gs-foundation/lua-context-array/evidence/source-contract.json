@@ -1,0 +1,37 @@
+{
+  "sourceEntry": "0xf86a67",
+  "endExclusive": "0xf86ccd",
+  "sourceReceiverFields": {
+    "count": "int32 +d4",
+    "current": "int32 +d8",
+    "capacity": "int32 +dc",
+    "contextArray": "pointer +e0",
+    "tableRoot": "pointer +50 via actual f8f6e8",
+    "accounting": "uint64 +b0 via actual f8f6e8"
+  },
+  "entryStride": 24,
+  "callOrder": [
+    "f86ae1 -> f8b008 allocate only when count==capacity",
+    "copy count entries as three QWORD loads/stores",
+    "f86b83 -> f8b008 old array with size0",
+    "store e0 then dc",
+    "optional output old current",
+    "reload count, current=count, count++",
+    "f86c11 -> f8f6e8(receiver,16)",
+    "slot+0 = returned table",
+    "slot+14 DWORD0",
+    "slot+10 DWORD0",
+    "slot+8 QWORD0",
+    "optional output current",
+    "return int0"
+  ],
+  "notableDifferences": [
+    "fresh initializer clears all 24 bytes of all capacity entries, but growth only copies count entries and leaves spare tail unknown",
+    "array allocation/growth does not update +b0 in this producer; only fresh table does",
+    "old-current output can alias count before count is re-read",
+    "slot destination for +0 is captured before table call; later zero stores recompute from current",
+    "explicit source -1 only if growing allocator actually returns null; protected allocator error may transfer without returning"
+  ],
+  "nativeOrLuaExecuted": false,
+  "productionScope": "Only two held-word blocks; full owned context-array composition deferred to the next independently tested slice"
+}
