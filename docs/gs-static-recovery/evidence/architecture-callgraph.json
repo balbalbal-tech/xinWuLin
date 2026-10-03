@@ -1,0 +1,1026 @@
+{
+  "nodes": [
+    {
+      "address": "0x44c3d4",
+      "label": "main",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x45220e",
+      "label": "Server Init",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x452fda",
+      "label": "Server Cleanup",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x45318a",
+      "label": "Server Breathe",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x4536e0",
+      "label": "Server MsgLoop",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x453868",
+      "label": "Server MainLoop",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x4b3d02",
+      "label": "CoreInitialize wrapper",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x4affe1",
+      "label": "Core initialization",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x48645e",
+      "label": "Network pump",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x49c282",
+      "label": "OnConnected",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x486894",
+      "label": "PlayerMessageProcess",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x4874d6",
+      "label": "Extension pre-handler",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x67b834",
+      "label": "Frame validator",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x674fc0",
+      "label": "Core client-command wrapper",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x64863a",
+      "label": "Entity message gate",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x663a7a",
+      "label": "Gameplay dispatcher",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x663124",
+      "label": "Gameplay handler-table initializer",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x67b442",
+      "label": "Core shell Breathe",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x67b2e5",
+      "label": "Logical frame gate",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x6e8744",
+      "label": "SubWorld message loops",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x6e7f4e",
+      "label": "SubWorld MainLoop",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x6d9762",
+      "label": "World update",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x6ce6a4",
+      "label": "Active region update",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x5aa094",
+      "label": "NPC update",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x7aae08",
+      "label": "Object update",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0xe236ae",
+      "label": "Missile update",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x4dc0c2",
+      "label": "Player update",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0xdef9fc",
+      "label": "Unknown region category update",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x45414a",
+      "label": "Save-queue consumer",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x67bab8",
+      "label": "Primary save dequeue",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x67bb04",
+      "label": "Supplemental save dequeue",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x454210",
+      "label": "SavePlayerData request",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x67b9ec",
+      "label": "Player snapshot accessor",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x4ddfec",
+      "label": "Snapshot update wrapper",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x51f644",
+      "label": "UpdateDBPlayerInfo",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x51ed2c",
+      "label": "LoadDBPlayerInfo",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x51f870",
+      "label": "LoadPlayerBaseInfo",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x48edfe",
+      "label": "Service-connection send",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0xe5d566",
+      "label": "Lua SaveNow",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x4e709e",
+      "label": "Player PrepareSave",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x4e3452",
+      "label": "Player associated NPC accessor",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0xe3b51d",
+      "label": "Lua GetTask",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0xe3b60b",
+      "label": "Lua SetTask",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x4e76b6",
+      "label": "Player task read wrapper",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x4e76e0",
+      "label": "Player task write wrapper",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x7e61e2",
+      "label": "Task value read",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x7e6212",
+      "label": "Task value write",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x7ed06c",
+      "label": "Task config access-code getter",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x7e6da4",
+      "label": "Task status table loader",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x999968",
+      "label": "Lua AddItem",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x4ead6e",
+      "label": "Player AddItem pipeline",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x76278e",
+      "label": "ItemList Add",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x78a040",
+      "label": "Item template table list",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x78a288",
+      "label": "Common item template parser",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x78c11e",
+      "label": "Surface item template parser",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x9918a8",
+      "label": "Six script API registries",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0xf680ee",
+      "label": "Lua name/function registration",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x6f648c",
+      "label": "Script cache/load lookup",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x6a6200",
+      "label": "Skill script parameter loader",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x6a7146",
+      "label": "Ordinary skill text parser",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x6a7396",
+      "label": "Magic record text parser",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x5b5670",
+      "label": "Raw skill magic calculation",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x5c5d52",
+      "label": "Damage pipeline (partial recovery)",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x5cfbe0",
+      "label": "Hit path dispatcher",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x5cf79c",
+      "label": "Critical chance",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x5cf9be",
+      "label": "Critical extra",
+      "evidence": "A/B, see reports"
+    },
+    {
+      "address": "0x5cfc74",
+      "label": "Destiny multiplier",
+      "evidence": "A/B, see reports"
+    }
+  ],
+  "edges": [
+    {
+      "site": "0x44c432",
+      "caller": "0x44c3d4",
+      "target": "0x45220e",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x44c445",
+      "caller": "0x44c3d4",
+      "target": "0x452fda",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x44c456",
+      "caller": "0x44c3d4",
+      "target": "0x45318a",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x44c46e",
+      "caller": "0x44c3d4",
+      "target": "0x452fda",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x452c12",
+      "caller": "0x45220e",
+      "target": "0x4b3d02",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x452f3c",
+      "caller": "0x45220e",
+      "target": "0x48edfe",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4531ff",
+      "caller": "0x45318a",
+      "target": "0x4536e0",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x45323d",
+      "caller": "0x45318a",
+      "target": "0x453868",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x45379b",
+      "caller": "0x4536e0",
+      "target": "0x48645e",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4538c8",
+      "caller": "0x453868",
+      "target": "0x67b442",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x453907",
+      "caller": "0x453868",
+      "target": "0x45414a",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x45418a",
+      "caller": "0x45414a",
+      "target": "0x67bab8",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4541b2",
+      "caller": "0x45414a",
+      "target": "0x454210",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4541ca",
+      "caller": "0x45414a",
+      "target": "0x454210",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4541dd",
+      "caller": "0x45414a",
+      "target": "0x67bb04",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x454257",
+      "caller": "0x454210",
+      "target": "0x67b9ec",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x454320",
+      "caller": "0x454210",
+      "target": "0x48edfe",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x48650d",
+      "caller": "0x48645e",
+      "target": "0x49c282",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x48680c",
+      "caller": "0x48645e",
+      "target": "0x486894",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x48691b",
+      "caller": "0x486894",
+      "target": "0x4874d6",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x486950",
+      "caller": "0x486894",
+      "target": "0x67b834",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x486b97",
+      "caller": "0x486894",
+      "target": "0x674fc0",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x486f6e",
+      "caller": "0x486894",
+      "target": "0x48edfe",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4b0ba4",
+      "caller": "0x4affe1",
+      "target": "0x78a040",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4b0d43",
+      "caller": "0x4affe1",
+      "target": "0x7e6da4",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4b3d13",
+      "caller": "0x4b3d02",
+      "target": "0x4affe1",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4dc1c2",
+      "caller": "0x4dc0c2",
+      "target": "0x7e61e2",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4dc225",
+      "caller": "0x4dc0c2",
+      "target": "0x7e6212",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4dc252",
+      "caller": "0x4dc0c2",
+      "target": "0x7e6212",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4dc49b",
+      "caller": "0x4dc0c2",
+      "target": "0x7e61e2",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4dc53c",
+      "caller": "0x4dc0c2",
+      "target": "0x7e6212",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4dc563",
+      "caller": "0x4dc0c2",
+      "target": "0x7e6212",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4dc5e5",
+      "caller": "0x4dc0c2",
+      "target": "0x7e61e2",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4dc614",
+      "caller": "0x4dc0c2",
+      "target": "0x7e6212",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4dcafe",
+      "caller": "0x4dc0c2",
+      "target": "0x7e61e2",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4dcb5b",
+      "caller": "0x4dc0c2",
+      "target": "0x7e6212",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4de01a",
+      "caller": "0x4ddfec",
+      "target": "0x51f644",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4e70fc",
+      "caller": "0x4e709e",
+      "target": "0x4e3452",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4e76d8",
+      "caller": "0x4e76b6",
+      "target": "0x7e61e2",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4e7720",
+      "caller": "0x4e76e0",
+      "target": "0x7e6212",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x4eae7b",
+      "caller": "0x4ead6e",
+      "target": "0x4e3452",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x51ed98",
+      "caller": "0x51ed2c",
+      "target": "0x51f870",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x5c5fd4",
+      "caller": "0x5c5d52",
+      "target": "0x5b5670",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x5cafe8",
+      "caller": "0x5c5d52",
+      "target": "0x4e3452",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x5cb7c1",
+      "caller": "0x5c5d52",
+      "target": "0x5cf79c",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x5cb801",
+      "caller": "0x5c5d52",
+      "target": "0x5cf9be",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x5cb886",
+      "caller": "0x5c5d52",
+      "target": "0x5cfc74",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x64870f",
+      "caller": "0x64863a",
+      "target": "0x663a7a",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x64879e",
+      "caller": "0x64863a",
+      "target": "0x663a7a",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x675023",
+      "caller": "0x674fc0",
+      "target": "0x64863a",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x67506d",
+      "caller": "0x674fc0",
+      "target": "0x64863a",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x67b471",
+      "caller": "0x67b442",
+      "target": "0x67b2e5",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x67b668",
+      "caller": "0x67b442",
+      "target": "0x6e8744",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x67b698",
+      "caller": "0x67b442",
+      "target": "0x6e7f4e",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x67ba3e",
+      "caller": "0x67b9ec",
+      "target": "0x4ddfec",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x6a6c8e",
+      "caller": "0x6a6200",
+      "target": "0x6f648c",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x6a6f3a",
+      "caller": "0x6a6200",
+      "target": "0x6a7146",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x6a6f5d",
+      "caller": "0x6a6200",
+      "target": "0x6a7396",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x6ce992",
+      "caller": "0x6ce6a4",
+      "target": "0x5aa094",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x6ceaf0",
+      "caller": "0x6ce6a4",
+      "target": "0x5aa094",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x6cec4e",
+      "caller": "0x6ce6a4",
+      "target": "0x7aae08",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x6ced7c",
+      "caller": "0x6ce6a4",
+      "target": "0xe236ae",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x6cedf8",
+      "caller": "0x6ce6a4",
+      "target": "0x4dc0c2",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x6cee5b",
+      "caller": "0x6ce6a4",
+      "target": "0xdef9fc",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x6d97fd",
+      "caller": "0x6d9762",
+      "target": "0x6ce6a4",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x6d9864",
+      "caller": "0x6d9762",
+      "target": "0x5aa094",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x6e8306",
+      "caller": "0x6e7f4e",
+      "target": "0x6d9762",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x762cf1",
+      "caller": "0x76278e",
+      "target": "0x4e3452",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a05a",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a06d",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a080",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a093",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a0a6",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a0b9",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a0cc",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a0df",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a0f2",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a105",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a118",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a12b",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a13e",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a151",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a164",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a177",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a18a",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a19d",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a1b0",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a1c3",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a1d6",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a1e9",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a1fc",
+      "caller": "0x78a040",
+      "target": "0x78c11e",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a20f",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a222",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a235",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a248",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a25b",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a26e",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x78a281",
+      "caller": "0x78a040",
+      "target": "0x78a288",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x7e6288",
+      "caller": "0x7e6212",
+      "target": "0x7ed06c",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x7e62ae",
+      "caller": "0x7e6212",
+      "target": "0x7ed06c",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x9918cc",
+      "caller": "0x9918a8",
+      "target": "0xf680ee",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x9918e9",
+      "caller": "0x9918a8",
+      "target": "0xf680ee",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x991906",
+      "caller": "0x9918a8",
+      "target": "0xf680ee",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x991923",
+      "caller": "0x9918a8",
+      "target": "0xf680ee",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x991942",
+      "caller": "0x9918a8",
+      "target": "0xf680ee",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x991961",
+      "caller": "0x9918a8",
+      "target": "0xf680ee",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0x999c79",
+      "caller": "0x999968",
+      "target": "0x4ead6e",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0xdefa60",
+      "caller": "0xdef9fc",
+      "target": "0x4e3452",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0xdefa85",
+      "caller": "0xdef9fc",
+      "target": "0x4e3452",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0xdefb85",
+      "caller": "0xdef9fc",
+      "target": "0x4e3452",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0xe3b5dd",
+      "caller": "0xe3b51d",
+      "target": "0x4e76b6",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0xe3b712",
+      "caller": "0xe3b60b",
+      "target": "0x4e76e0",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0xe3b72b",
+      "caller": "0xe3b60b",
+      "target": "0x4e3452",
+      "kind": "direct_call"
+    },
+    {
+      "site": "0xe5d5b4",
+      "caller": "0xe5d566",
+      "target": "0x4e709e",
+      "kind": "direct_call"
+    }
+  ],
+  "limits": "Selected direct calls only. Indirect dispatch, callbacks, template helpers, external service behavior and complete CFG are not represented."
+}

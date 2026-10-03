@@ -1,0 +1,93 @@
+{
+  "grouping_evidence": "C: reconstruction module boundaries grounded in A/B evidence linked per report; not original source directories",
+  "modules": [
+    {
+      "module": "bootstrap_and_clock",
+      "report": "reports/lifecycle.md",
+      "entrypoints": [
+        "0x44c3d4",
+        "0x45220e",
+        "0x45318a",
+        "0x67b442"
+      ]
+    },
+    {
+      "module": "transport_session_protocol",
+      "report": "reports/network.md",
+      "entrypoints": [
+        "0x48645e",
+        "0x486894",
+        "0x663a7a"
+      ]
+    },
+    {
+      "module": "world_region_entity",
+      "report": "reports/lifecycle.md",
+      "entrypoints": [
+        "0x6e8744",
+        "0x6e7f4e",
+        "0x6d9762",
+        "0x6ce6a4"
+      ]
+    },
+    {
+      "module": "configuration_templates",
+      "report": "reports/domains.md",
+      "entrypoints": [
+        "0x4affe1",
+        "0x78a040",
+        "0x7e6da4"
+      ]
+    },
+    {
+      "module": "skill_combat",
+      "report": "reports/domains.md",
+      "previous_report": "combat/GS_COMBAT_RECOVERY.md",
+      "entrypoints": [
+        "0x6a6200",
+        "0x5b5670",
+        "0x5c5d52"
+      ]
+    },
+    {
+      "module": "player_tasks_missions",
+      "report": "reports/domains.md",
+      "entrypoints": [
+        "0xe3b51d",
+        "0xe3b60b",
+        "0x7e6212",
+        "0x7e692e",
+        "0x7d4eb8"
+      ]
+    },
+    {
+      "module": "items_inventory",
+      "report": "reports/domains.md",
+      "entrypoints": [
+        "0x999968",
+        "0x4ead6e",
+        "0x76278e"
+      ]
+    },
+    {
+      "module": "snapshot_persistence",
+      "report": "reports/domains.md",
+      "entrypoints": [
+        "0x4e709e",
+        "0x45414a",
+        "0x454210",
+        "0x51f644",
+        "0x51ed2c"
+      ]
+    },
+    {
+      "module": "script_host",
+      "report": "reports/domains.md",
+      "entrypoints": [
+        "0x9918a8",
+        "0xf680ee",
+        "0x6f648c"
+      ]
+    }
+  ]
+}

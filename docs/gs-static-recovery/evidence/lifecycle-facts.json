@@ -1,0 +1,133 @@
+{
+  "sample_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "method": "static-only; target never executed",
+  "entry": "0x44c2f0",
+  "main": "0x44c3d4",
+  "server_object": "0x1f5b900",
+  "lifecycle": {
+    "init": "0x45220e",
+    "breathe": "0x45318a",
+    "cleanup": "0x452fda",
+    "core_initialize_wrapper": "0x4b3d02",
+    "core_initialize_body": "0x4affe1"
+  },
+  "tick_chain": [
+    {
+      "address": "0x45318a",
+      "label": "KSwordOnLineSever::Breathe",
+      "name_evidence": "in-function diagnostic string"
+    },
+    {
+      "address": "0x4536e0",
+      "label": "server MsgLoop",
+      "name_evidence": "in-function diagnostic string"
+    },
+    {
+      "address": "0x453868",
+      "label": "KSwordOnLineSever::MainLoop",
+      "name_evidence": "in-function diagnostic string"
+    },
+    {
+      "address": "0x67b442",
+      "label": "KCoreServerShell::Breathe",
+      "name_evidence": "in-function diagnostic string"
+    },
+    {
+      "address": "0x67b2e5",
+      "label": "_IsFrameNew",
+      "name_evidence": "in-function diagnostic string"
+    },
+    {
+      "address": "0x6e8744",
+      "label": "KSubWorldSet message loop",
+      "name_evidence": "caller SubWorld MsgLoop/MainLoop diagnostic plus ordered calls"
+    },
+    {
+      "address": "0x6e7f4e",
+      "label": "KSubWorldSet::MainLoop",
+      "name_evidence": "in-function diagnostic string"
+    },
+    {
+      "address": "0x6d9762",
+      "label": "world update",
+      "name_evidence": "structural semantics; original name unconfirmed"
+    },
+    {
+      "address": "0x6ce6a4",
+      "label": "active region update",
+      "name_evidence": "structural semantics; original name unconfirmed"
+    }
+  ],
+  "clock": {
+    "default_fps": 18,
+    "initialization_site": "0x4b000c",
+    "gate": "(frame - baseline) * 1000 <= targetFps * elapsedMs",
+    "timer": "gettimeofday",
+    "timer_helper": "0xf6299e",
+    "one_frame_per_successful_breathe": true,
+    "idle_usleep_microseconds": 1000,
+    "runtime_fps_verified": false
+  },
+  "layout": {
+    "world_stride": "0xc70",
+    "region_stride": "0x1f88",
+    "world_region_array": "0x18",
+    "world_region_count": "0x28",
+    "world_queue": "0x38",
+    "region_activation_field": "0x1f80"
+  },
+  "region_list_order": [
+    {
+      "offset": "0x08",
+      "category": "primary NPC category",
+      "update": "0x5aa094"
+    },
+    {
+      "offset": "0x38",
+      "category": "secondary NPC category, exact name unknown",
+      "update": "0x5aa094"
+    },
+    {
+      "offset": "0x68",
+      "category": "object",
+      "update": "0x7aae08"
+    },
+    {
+      "offset": "0x98",
+      "category": "missile",
+      "update": "0xe236ae"
+    },
+    {
+      "offset": "0xc8",
+      "category": "player",
+      "update": "0x4dc0c2"
+    },
+    {
+      "offset": "0xf8",
+      "category": "unknown category",
+      "update": "0xdef9fc"
+    }
+  ],
+  "world_internal_commands": {
+    "1001": "identity-checked NPC removal",
+    "2001": "object removal",
+    "2002": "object/region relocation; parameter semantics incomplete",
+    "4001": "missile removal"
+  },
+  "limits": [
+    "Not full source recovery",
+    "Not current Unity protocol compatibility",
+    "Not all threads recovered",
+    "Offsets are sample layout, not recommended managed-code ABI",
+    "No runtime tests of oldGS"
+  ],
+  "save_queue": {
+    "consumer": "0x45414a",
+    "core_tick_call_site": "0x453907",
+    "primary_dequeue": "0x67bab8",
+    "supplemental_dequeue": "0x67bb04",
+    "save": "0x454210",
+    "supplemental_save_budget": 6,
+    "hazard": "seventh supplemental item may be unhooked before budget rejection; runtime persistence-loss not established"
+  }
+}

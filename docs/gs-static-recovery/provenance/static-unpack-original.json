@@ -1,0 +1,81 @@
+{
+  "sourceSha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+  "outputSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "outputSize": 26589960,
+  "outputPath": "/workspace/scratch/82170c2f696a/gs-combat-static-20261003/derived/SO2GameSvrD.unpacked.elf",
+  "sourceUnchanged": true,
+  "originalBinaryExecuted": false,
+  "unpackedBinaryExecuted": false,
+  "installedSoftware": false,
+  "blocks": [
+    {
+      "packedHeaderOffset": "0x100",
+      "packedPayloadOffset": "0x10c",
+      "compressedBytes": 171,
+      "uncompressedBytes": 568,
+      "outputOffset": "0x0",
+      "method": "LZMA1",
+      "filter": 0,
+      "lc": 3,
+      "lp": 0,
+      "pb": 2,
+      "sha256": "a23ad7d866b7b5eeb58ecd728ba388f5604327ba581982b90f4e3ed9efbb317b"
+    },
+    {
+      "packedHeaderOffset": "0x1b7",
+      "packedPayloadOffset": "0x1c3",
+      "compressedBytes": 3992091,
+      "uncompressedBytes": 23184630,
+      "outputOffset": "0x238",
+      "method": "LZMA1",
+      "filter": 0,
+      "lc": 3,
+      "lp": 0,
+      "pb": 2,
+      "sha256": "9d3103b444d8e957e45e09353e4ff73672cc47ebbc3401a559258d03e81fd53a"
+    },
+    {
+      "packedHeaderOffset": "0x3cebde",
+      "packedPayloadOffset": "0x3cebea",
+      "compressedBytes": 941774,
+      "uncompressedBytes": 3401728,
+      "outputOffset": "0x161c740",
+      "method": "LZMA1",
+      "filter": 0,
+      "lc": 3,
+      "lp": 0,
+      "pb": 2,
+      "sha256": "b0ff1f4a91fb2f13e26f242258a39d98bc9f6baa0f7980bc847ec66d9f39f589"
+    },
+    {
+      "packedHeaderOffset": "0x4b5eb8",
+      "packedPayloadOffset": "0x4b5ec4",
+      "compressedBytes": 9,
+      "uncompressedBytes": 18,
+      "outputOffset": "0x161c72e",
+      "method": "LZMA1",
+      "filter": 0,
+      "lc": 3,
+      "lp": 0,
+      "pb": 2,
+      "sha256": "60daa3a5f7dbfa200f8c82840ecf5b42640b70f3b7218a4c6bbd67db542e75a4"
+    },
+    {
+      "packedHeaderOffset": "0x4b5ecd",
+      "packedPayloadOffset": "0x4b5ed9",
+      "compressedBytes": 793,
+      "uncompressedBytes": 3016,
+      "outputOffset": "0x195af40",
+      "method": "LZMA1",
+      "filter": 0,
+      "lc": 3,
+      "lp": 0,
+      "pb": 2,
+      "sha256": "2dc13cab435b9de3e81145ad336866bfbd3ec7f0a265af93d07d7679431dc797"
+    }
+  ],
+  "uncompressedAdler32": "0x9934b7d0",
+  "compressedAdler32": "0x4e5924b4",
+  "bothUpxChecksumsMatch": true,
+  "note": "UPX marker words are zero/nonstandard; blocks recovered statically and both stored UPX checksum values matched. Output is a separate data-only derived file, not executed."
+}

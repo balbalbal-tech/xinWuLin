@@ -1,0 +1,508 @@
+[
+  {
+    "handler": "C2S_Notify",
+    "function": "0x6648f8",
+    "opcode": "0x26",
+    "selector": "packet[1]",
+    "table": "0x13ab0c0",
+    "representation": "s32 little-endian offset relative to table base",
+    "out_of_range": "0x667faf",
+    "entries": [
+      {
+        "selector": 0,
+        "target": "0x664a05"
+      },
+      {
+        "selector": 1,
+        "target": "0x664dbb"
+      },
+      {
+        "selector": 2,
+        "target": "0x664ddb"
+      },
+      {
+        "selector": 3,
+        "target": "0x664e71"
+      },
+      {
+        "selector": 4,
+        "target": "0x664e91"
+      },
+      {
+        "selector": 5,
+        "target": "0x664f33"
+      },
+      {
+        "selector": 6,
+        "target": "0x664f53"
+      },
+      {
+        "selector": 7,
+        "target": "0x6650ca"
+      },
+      {
+        "selector": 8,
+        "target": "0x664d3d"
+      },
+      {
+        "selector": 9,
+        "target": "0x667faf"
+      },
+      {
+        "selector": 10,
+        "target": "0x667faf"
+      },
+      {
+        "selector": 11,
+        "target": "0x667faf"
+      },
+      {
+        "selector": 12,
+        "target": "0x66556d"
+      },
+      {
+        "selector": 13,
+        "target": "0x6657b6"
+      },
+      {
+        "selector": 14,
+        "target": "0x664f67"
+      },
+      {
+        "selector": 15,
+        "target": "0x664f81"
+      },
+      {
+        "selector": 16,
+        "target": "0x66556d"
+      },
+      {
+        "selector": 17,
+        "target": "0x66556d"
+      },
+      {
+        "selector": 18,
+        "target": "0x66556d"
+      },
+      {
+        "selector": 19,
+        "target": "0x667faf"
+      },
+      {
+        "selector": 20,
+        "target": "0x6657f4"
+      },
+      {
+        "selector": 21,
+        "target": "0x665977"
+      },
+      {
+        "selector": 22,
+        "target": "0x665997"
+      },
+      {
+        "selector": 23,
+        "target": "0x6659be"
+      },
+      {
+        "selector": 24,
+        "target": "0x665ae9"
+      },
+      {
+        "selector": 25,
+        "target": "0x665b0e"
+      },
+      {
+        "selector": 26,
+        "target": "0x665b58"
+      },
+      {
+        "selector": 27,
+        "target": "0x665c60"
+      },
+      {
+        "selector": 28,
+        "target": "0x665c95"
+      },
+      {
+        "selector": 29,
+        "target": "0x665cd4"
+      },
+      {
+        "selector": 30,
+        "target": "0x665f17"
+      },
+      {
+        "selector": 31,
+        "target": "0x664e22"
+      },
+      {
+        "selector": 32,
+        "target": "0x665f68"
+      },
+      {
+        "selector": 33,
+        "target": "0x666012"
+      },
+      {
+        "selector": 34,
+        "target": "0x666206"
+      },
+      {
+        "selector": 35,
+        "target": "0x666050"
+      },
+      {
+        "selector": 36,
+        "target": "0x666072"
+      },
+      {
+        "selector": 37,
+        "target": "0x666131"
+      },
+      {
+        "selector": 38,
+        "target": "0x6661c6"
+      },
+      {
+        "selector": 39,
+        "target": "0x666347"
+      },
+      {
+        "selector": 40,
+        "target": "0x6665f0"
+      },
+      {
+        "selector": 41,
+        "target": "0x6665f0"
+      },
+      {
+        "selector": 42,
+        "target": "0x666beb"
+      },
+      {
+        "selector": 43,
+        "target": "0x664fb0"
+      },
+      {
+        "selector": 44,
+        "target": "0x664fdf"
+      },
+      {
+        "selector": 45,
+        "target": "0x66500e"
+      },
+      {
+        "selector": 46,
+        "target": "0x665b33"
+      },
+      {
+        "selector": 47,
+        "target": "0x664c2a"
+      },
+      {
+        "selector": 48,
+        "target": "0x667010"
+      },
+      {
+        "selector": 49,
+        "target": "0x66712b"
+      },
+      {
+        "selector": 50,
+        "target": "0x667152"
+      },
+      {
+        "selector": 51,
+        "target": "0x66716c"
+      },
+      {
+        "selector": 52,
+        "target": "0x6671c2"
+      },
+      {
+        "selector": 53,
+        "target": "0x6676da"
+      },
+      {
+        "selector": 54,
+        "target": "0x6671fd"
+      },
+      {
+        "selector": 55,
+        "target": "0x66738e"
+      },
+      {
+        "selector": 56,
+        "target": "0x66768e"
+      },
+      {
+        "selector": 57,
+        "target": "0x667706"
+      },
+      {
+        "selector": 58,
+        "target": "0x66772d"
+      },
+      {
+        "selector": 59,
+        "target": "0x665926"
+      },
+      {
+        "selector": 60,
+        "target": "0x667754"
+      },
+      {
+        "selector": 61,
+        "target": "0x667777"
+      },
+      {
+        "selector": 62,
+        "target": "0x66779a"
+      },
+      {
+        "selector": 63,
+        "target": "0x6677c1"
+      },
+      {
+        "selector": 64,
+        "target": "0x6677e8"
+      },
+      {
+        "selector": 65,
+        "target": "0x66780f"
+      },
+      {
+        "selector": 66,
+        "target": "0x667836"
+      },
+      {
+        "selector": 67,
+        "target": "0x66785d"
+      },
+      {
+        "selector": 68,
+        "target": "0x667877"
+      },
+      {
+        "selector": 69,
+        "target": "0x668011"
+      },
+      {
+        "selector": 70,
+        "target": "0x6678a3"
+      },
+      {
+        "selector": 71,
+        "target": "0x6678ca"
+      },
+      {
+        "selector": 72,
+        "target": "0x66503d"
+      },
+      {
+        "selector": 73,
+        "target": "0x66506c"
+      },
+      {
+        "selector": 74,
+        "target": "0x6678e4"
+      },
+      {
+        "selector": 75,
+        "target": "0x66790e"
+      },
+      {
+        "selector": 76,
+        "target": "0x66509b"
+      },
+      {
+        "selector": 77,
+        "target": "0x667984"
+      },
+      {
+        "selector": 78,
+        "target": "0x6679ae"
+      },
+      {
+        "selector": 79,
+        "target": "0x6679de"
+      },
+      {
+        "selector": 80,
+        "target": "0x667a08"
+      },
+      {
+        "selector": 81,
+        "target": "0x667a32"
+      },
+      {
+        "selector": 82,
+        "target": "0x667a5c"
+      },
+      {
+        "selector": 83,
+        "target": "0x667aa6"
+      },
+      {
+        "selector": 84,
+        "target": "0x667ae5"
+      },
+      {
+        "selector": 85,
+        "target": "0x667b11"
+      },
+      {
+        "selector": 86,
+        "target": "0x667b3d"
+      },
+      {
+        "selector": 87,
+        "target": "0x667b69"
+      },
+      {
+        "selector": 88,
+        "target": "0x667b95"
+      },
+      {
+        "selector": 89,
+        "target": "0x667bc1"
+      },
+      {
+        "selector": 90,
+        "target": "0x667bed"
+      },
+      {
+        "selector": 91,
+        "target": "0x667c19"
+      },
+      {
+        "selector": 92,
+        "target": "0x667c45"
+      },
+      {
+        "selector": 93,
+        "target": "0x667c9d"
+      },
+      {
+        "selector": 94,
+        "target": "0x667c71"
+      },
+      {
+        "selector": 95,
+        "target": "0x667cc9"
+      },
+      {
+        "selector": 96,
+        "target": "0x667cf5"
+      },
+      {
+        "selector": 97,
+        "target": "0x667d29"
+      },
+      {
+        "selector": 98,
+        "target": "0x667d0f"
+      },
+      {
+        "selector": 99,
+        "target": "0x667d62"
+      },
+      {
+        "selector": 100,
+        "target": "0x667d9b"
+      },
+      {
+        "selector": 101,
+        "target": "0x667dc2"
+      },
+      {
+        "selector": 102,
+        "target": "0x667e02"
+      },
+      {
+        "selector": 103,
+        "target": "0x667e54"
+      },
+      {
+        "selector": 104,
+        "target": "0x66582b"
+      },
+      {
+        "selector": 105,
+        "target": "0x665862"
+      },
+      {
+        "selector": 106,
+        "target": "0x667e7b"
+      },
+      {
+        "selector": 107,
+        "target": "0x667ec0"
+      },
+      {
+        "selector": 108,
+        "target": "0x667efc"
+      },
+      {
+        "selector": 109,
+        "target": "0x667f1c"
+      },
+      {
+        "selector": 110,
+        "target": "0x667f5b"
+      }
+    ]
+  },
+  {
+    "handler": "C2S_NotifyBig",
+    "function": "0x663e8e",
+    "opcode": "0x55",
+    "selector": "packet[1]",
+    "table": "0x13aa9d4",
+    "representation": "s32 little-endian offset relative to table base",
+    "out_of_range": "0x664873",
+    "entries": [
+      {
+        "selector": 0,
+        "target": "0x663f6e"
+      },
+      {
+        "selector": 1,
+        "target": "0x664141"
+      },
+      {
+        "selector": 2,
+        "target": "0x664175"
+      },
+      {
+        "selector": 3,
+        "target": "0x664225"
+      },
+      {
+        "selector": 4,
+        "target": "0x6643f1"
+      },
+      {
+        "selector": 5,
+        "target": "0x664424"
+      },
+      {
+        "selector": 6,
+        "target": "0x66458e"
+      },
+      {
+        "selector": 7,
+        "target": "0x6646ea"
+      },
+      {
+        "selector": 8,
+        "target": "0x664765"
+      },
+      {
+        "selector": 9,
+        "target": "0x6647cb"
+      }
+    ]
+  }
+]

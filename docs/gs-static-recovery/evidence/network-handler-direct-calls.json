@@ -1,0 +1,3974 @@
+[
+  {
+    "opcode": "0x23",
+    "handler": "KProtocolProcess::C2S_NpcCommandSync(int, unsigned char*, int)",
+    "address": "0x663bd4",
+    "direct_calls": [
+      {
+        "callsite": "0x663c09",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x663c3a",
+        "target": "0x4bb42e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x663cf8",
+        "target": "0x5aca52",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x24",
+    "handler": "KProtocolProcess::C2S_NpcImmedCommandSync(int, unsigned char*, int)",
+    "address": "0x663d08",
+    "direct_calls": [
+      {
+        "callsite": "0x663d3d",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x663d6a",
+        "target": "0x4bb42e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x663dc2",
+        "target": "0x5ab1b0",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x25",
+    "handler": "KProtocolProcess::C2S_PlayerMoveItem(int, unsigned char*, int)",
+    "address": "0x663dce",
+    "direct_calls": [
+      {
+        "callsite": "0x663e57",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x663e82",
+        "target": "0x4ddd6c",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x26",
+    "handler": "KProtocolProcess::C2S_Notify(int, unsigned char*, int)",
+    "address": "0x6648f8",
+    "direct_calls": [
+      {
+        "callsite": "0x664976",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6649b0",
+        "target": "0x4bb42e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664a39",
+        "target": "0x4d53e0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664a73",
+        "target": "0x64140a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664aa4",
+        "target": "0x4bb42e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664add",
+        "target": "0x64a10a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664af1",
+        "target": "0x4e3452",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664b14",
+        "target": "0x4cde1e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664b45",
+        "target": "0x4bb42e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664b69",
+        "target": "0x5d0c1a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664b8b",
+        "target": "0x5d0dfc",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664bbc",
+        "target": "0x6495a0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664bdc",
+        "target": "0x60ce14",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664beb",
+        "target": "0x5ffb94",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664c20",
+        "target": "0x52f964",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664c41",
+        "target": "0x4cde1e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664c72",
+        "target": "0x4bb42e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664ca7",
+        "target": "0x60ce14",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664cb6",
+        "target": "0x5ffb94",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664ceb",
+        "target": "0x52f964",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664d0f",
+        "target": "0x651360",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664d33",
+        "target": "0x651574",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664d63",
+        "target": "0x4d53e0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664d84",
+        "target": "0x7b24ea",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664db1",
+        "target": "0x7b24ea",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664dd1",
+        "target": "0x4ddb5c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664e18",
+        "target": "0x764e3e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664e67",
+        "target": "0x942f9e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664e87",
+        "target": "0x4dd584",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664eae",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664f29",
+        "target": "0x6fd8ec",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664f49",
+        "target": "0x4e1696",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664f5d",
+        "target": "0x4e1040",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664f77",
+        "target": "0x52fab2",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664fa6",
+        "target": "0x850112",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664fd5",
+        "target": "0x850112",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665004",
+        "target": "0x850112",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665033",
+        "target": "0x851d94",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665062",
+        "target": "0x851d94",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665091",
+        "target": "0x851d94",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6650c0",
+        "target": "0x850112",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6650ea",
+        "target": "0x4bb42e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66518d",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6651ad",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6651cd",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6651ed",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66520d",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66522d",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66524d",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66526d",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66528d",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6652ad",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6652cd",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6652ed",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66530d",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66532d",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66534d",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66536d",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66538d",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6653ad",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6653ca",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6653e7",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665404",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665421",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665454",
+        "target": "0x6f648c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66548a",
+        "target": "0xf5ef64",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66549e",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6654ce",
+        "target": "0xf6794e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6654e5",
+        "target": "0xf67ba6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6654fb",
+        "target": "0xf67aaa",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665550",
+        "target": "0xf6798e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665617",
+        "target": "0x74401a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66566d",
+        "target": "0x4f3e80",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6656a0",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6656b3",
+        "target": "0x4de98e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6656d6",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6656ec",
+        "target": "0x4defbc",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665718",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66572e",
+        "target": "0x4defbc",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665757",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66576d",
+        "target": "0x4defbc",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665791",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6657a7",
+        "target": "0x4defbc",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6657ea",
+        "target": "0x6309a2",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665821",
+        "target": "0x4e571e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665858",
+        "target": "0x4e5976",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665887",
+        "target": "0x44b2f8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6658a1",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6658b3",
+        "target": "0x44b648",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6658cb",
+        "target": "0x44b418",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6658d9",
+        "target": "0x44b828",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66591c",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665943",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66596d",
+        "target": "0x4e64d6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66598d",
+        "target": "0x4e68c6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6659b4",
+        "target": "0x8f721c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6659e1",
+        "target": "0x4e3452",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665a0f",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665a79",
+        "target": "0x6417b0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665aaa",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665adf",
+        "target": "0x8f54a6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665b04",
+        "target": "0x5420cc",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665b29",
+        "target": "0x5421fc",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665b4e",
+        "target": "0x54232c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665b62",
+        "target": "0x4e3452",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665b92",
+        "target": "0x6e8ade",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665bd5",
+        "target": "0xd6d65a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665bfd",
+        "target": "0xd6d774",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665c18",
+        "target": "0x44b3d8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665c46",
+        "target": "0x4dcef4",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665c56",
+        "target": "0x703d6c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665c6f",
+        "target": "0x4d49b8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665c8b",
+        "target": "0x4dd1ce",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665ca4",
+        "target": "0x4d49b8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665cca",
+        "target": "0x4dcea8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665ce3",
+        "target": "0x4d49b8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665f88",
+        "target": "0x4bb42e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665fac",
+        "target": "0x4b9edc",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x665fc9",
+        "target": "0x44bfb8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666008",
+        "target": "0xa70024",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666046",
+        "target": "0x97a726",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666068",
+        "target": "0x97a55c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6660a4",
+        "target": "0x6c0140",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6660e0",
+        "target": "0x4dcef4",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666127",
+        "target": "0x650458",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66614e",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6661bc",
+        "target": "0x4b1c86",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666259",
+        "target": "0x6725a6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66627d",
+        "target": "0x44b008",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6662a7",
+        "target": "0x44b008",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6662df",
+        "target": "0xa2ce3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66630d",
+        "target": "0xa2c976",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66633d",
+        "target": "0x6505a2",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666351",
+        "target": "0x4e3452",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66639e",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666400",
+        "target": "0x4f3e80",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666421",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66643b",
+        "target": "0x4b9f1c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666476",
+        "target": "0x4b1dae",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66648f",
+        "target": "0x4b9f1c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6664a0",
+        "target": "0x4b9edc",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6664dc",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66651e",
+        "target": "0x74cee6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6665b0",
+        "target": "0x4b9edc",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6665e6",
+        "target": "0x64b422",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666619",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66667b",
+        "target": "0x4f3e80",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6666ae",
+        "target": "0x74df46",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6666dd",
+        "target": "0x74d11a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666706",
+        "target": "0x74d11a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666711",
+        "target": "0x44bc18",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666733",
+        "target": "0x4b9f1c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66677d",
+        "target": "0x74d0ca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6667ae",
+        "target": "0xb03710",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6667c3",
+        "target": "0x54aec6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6667e9",
+        "target": "0xa255de",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666809",
+        "target": "0xa25588",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66682b",
+        "target": "0x4e3452",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66685e",
+        "target": "0x74d0b6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6668a3",
+        "target": "0xf5f756",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6668b4",
+        "target": "0x74d0b6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6668f9",
+        "target": "0xf5f756",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66693b",
+        "target": "0x74cfbe",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66694d",
+        "target": "0x74cf86",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66695f",
+        "target": "0x74cf50",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666970",
+        "target": "0x74d0b6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6669d0",
+        "target": "0x44bfb8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6669f3",
+        "target": "0xf5f342",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666a47",
+        "target": "0x64f77a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666a5c",
+        "target": "0xa259aa",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666a7c",
+        "target": "0x4dcea8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666abd",
+        "target": "0x64f77a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666acc",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666af7",
+        "target": "0x64f77a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666b10",
+        "target": "0x74cee6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666b29",
+        "target": "0x74cee6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666be1",
+        "target": "0x64b422",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666bfa",
+        "target": "0x4d49b8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666c3c",
+        "target": "0x64f77a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666c6f",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666cd1",
+        "target": "0x4f3e80",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666cf6",
+        "target": "0x4b9f1c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666d0e",
+        "target": "0x4b9f1c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666d35",
+        "target": "0x74d11a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666d74",
+        "target": "0x44bc18",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666d98",
+        "target": "0xa257f2",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666dc9",
+        "target": "0x4dcea8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666e02",
+        "target": "0x64f77a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666e44",
+        "target": "0x74cfbe",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666e56",
+        "target": "0x74cf86",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666e68",
+        "target": "0x74cf50",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666e79",
+        "target": "0x74d0b6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666ed9",
+        "target": "0x44bfb8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666efc",
+        "target": "0xf5f342",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666f15",
+        "target": "0x74cee6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x666fcd",
+        "target": "0x64b422",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667006",
+        "target": "0x64f77a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66701a",
+        "target": "0x4e3452",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667056",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667095",
+        "target": "0x5415d2",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6670c2",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6670e6",
+        "target": "0x4b9edc",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667121",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667148",
+        "target": "0x76dde0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667162",
+        "target": "0x76dfc0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667173",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6671b8",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6671da",
+        "target": "0xab81f0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6671f3",
+        "target": "0xab8006",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66720e",
+        "target": "0x4e3452",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66723f",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667292",
+        "target": "0x4f3e80",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6672ad",
+        "target": "0x74cfbe",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6672bc",
+        "target": "0x74cf86",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6672ca",
+        "target": "0x74cf50",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66732a",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667384",
+        "target": "0x64f7de",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6673ac",
+        "target": "0x4f475a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6673d3",
+        "target": "0x4e3452",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6673ed",
+        "target": "0x672b20",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66740d",
+        "target": "0x76d554",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66744f",
+        "target": "0x61b4a2",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66746a",
+        "target": "0x61b3c6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667484",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6674d7",
+        "target": "0x4f3e80",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6674f2",
+        "target": "0x74cfbe",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667501",
+        "target": "0x74cf86",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66750f",
+        "target": "0x74cf50",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66756f",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6675a4",
+        "target": "0x61b3c6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6675b8",
+        "target": "0x672b72",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6675cd",
+        "target": "0x618fa2",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6675ed",
+        "target": "0x672b35",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667644",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667662",
+        "target": "0x4f475a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66769e",
+        "target": "0x4f6d7e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6676d0",
+        "target": "0x617670",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6676fc",
+        "target": "0xafb3fa",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667723",
+        "target": "0x4ea410",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66774a",
+        "target": "0x4ea58c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66776d",
+        "target": "0xb628d0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667790",
+        "target": "0xb6a2e0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6677b7",
+        "target": "0xb8cf70",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6677de",
+        "target": "0xb8d486",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667805",
+        "target": "0xb8df1c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66782c",
+        "target": "0xb8e198",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667853",
+        "target": "0xb8e228",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66786d",
+        "target": "0xb8b97e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667899",
+        "target": "0xb97348",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6678c0",
+        "target": "0xb98da2",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6678da",
+        "target": "0xb9919e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6678f0",
+        "target": "0xbb209c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667904",
+        "target": "0xbb26e6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667918",
+        "target": "0xbb209c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667922",
+        "target": "0xbb2684",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66797a",
+        "target": "0xf6029c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6679a4",
+        "target": "0xbc6892",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6679d4",
+        "target": "0x4e7c9c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6679ea",
+        "target": "0xc77730",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6679fe",
+        "target": "0xc77f36",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667a14",
+        "target": "0xc77730",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667a28",
+        "target": "0xc7818a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667a3e",
+        "target": "0xc77730",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667a52",
+        "target": "0xc78732",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667a68",
+        "target": "0xcf19bc",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667a72",
+        "target": "0xcf1e84",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667a9c",
+        "target": "0xceb40a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667ab6",
+        "target": "0x53b546",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667adb",
+        "target": "0x54e708",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667b07",
+        "target": "0xd0c160",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667b33",
+        "target": "0xd0c186",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667b5f",
+        "target": "0xd0c136",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667b8b",
+        "target": "0xd0c228",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667bb7",
+        "target": "0xd0c404",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667be3",
+        "target": "0xd0cb4a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667c0f",
+        "target": "0xd0c61a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667c3b",
+        "target": "0xd0c78a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667c67",
+        "target": "0xd0c86c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667c93",
+        "target": "0xd0c8c0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667cbf",
+        "target": "0xd0c914",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667ceb",
+        "target": "0xd0c95a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667d05",
+        "target": "0xd1b470",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667d1f",
+        "target": "0xd22626",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667d58",
+        "target": "0xd1b52a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667d91",
+        "target": "0xd226e0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667db8",
+        "target": "0xd30420",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667de0",
+        "target": "0xbabc2c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667df8",
+        "target": "0xbabf22",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667e13",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667e4a",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667e71",
+        "target": "0xb8fbbc",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667e87",
+        "target": "0x4ba494",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667e91",
+        "target": "0xda654a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667eb6",
+        "target": "0xdac878",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667ef2",
+        "target": "0x79dc0a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667f12",
+        "target": "0x4e7a20",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667f23",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667f51",
+        "target": "0x4b1dae",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667f6e",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667fa5",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x667ff5",
+        "target": "0xf6029c",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x27",
+    "handler": "KProtocolProcess::C2S_PlayerBuyCmd(int, unsigned char*, int)",
+    "address": "0x668140",
+    "direct_calls": [
+      {
+        "callsite": "0x668175",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6681cc",
+        "target": "0x6fd142",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x28",
+    "handler": "KProtocolProcess::C2S_PlayerAddProperty(int, unsigned char*, int)",
+    "address": "0x6681d8",
+    "direct_calls": [
+      {
+        "callsite": "0x66820c",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66822d",
+        "target": "0xaaa11c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668256",
+        "target": "0x4e15de",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668272",
+        "target": "0x4e15de",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66828e",
+        "target": "0x4e15de",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6682aa",
+        "target": "0x4e15de",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6682c6",
+        "target": "0x4e15de",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x29",
+    "handler": "KProtocolProcess::C2S_SetQuickBar(int, unsigned char*, int)",
+    "address": "0x6682d0",
+    "direct_calls": [
+      {
+        "callsite": "0x668306",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66837d",
+        "target": "0x74401a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6683a1",
+        "target": "0x4ddd6c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6683ec",
+        "target": "0x7444f2",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66842c",
+        "target": "0x4ddd6c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6684ba",
+        "target": "0x74401a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6684de",
+        "target": "0x4ddd6c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668546",
+        "target": "0x7444f2",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66858c",
+        "target": "0x4ddd6c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66865f",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668689",
+        "target": "0x4de226",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6686b7",
+        "target": "0x4de50e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6687fb",
+        "target": "0x4de50e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668935",
+        "target": "0x4de50e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668952",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6689d9",
+        "target": "0x4de50e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668a1b",
+        "target": "0x4de4d6",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x2a",
+    "handler": "KProtocolProcess::C2S_Team(int, unsigned char*, int)",
+    "address": "0x668b88",
+    "direct_calls": [
+      {
+        "callsite": "0x668bbc",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668c15",
+        "target": "0x53a278",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668c2c",
+        "target": "0x53a3b4",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668c43",
+        "target": "0x53a4f6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668c6c",
+        "target": "0x53ac92",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668c95",
+        "target": "0x53ad5c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668cb1",
+        "target": "0x53a43c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668cd9",
+        "target": "0x53a5e8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668cfa",
+        "target": "0x53ab8a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668d22",
+        "target": "0x53a8f8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668d40",
+        "target": "0x53b02e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668d5e",
+        "target": "0x53b190",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668d7c",
+        "target": "0x53b22a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668d9a",
+        "target": "0x53b288",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x2b",
+    "handler": "KProtocolProcess::C2S_PK(int, unsigned char*, int)",
+    "address": "0x668a2a",
+    "direct_calls": [
+      {
+        "callsite": "0x668a5f",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668a90",
+        "target": "0x4bb42e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668af5",
+        "target": "0x5171a8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668b14",
+        "target": "0x517880",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668b54",
+        "target": "0x6417b0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668b76",
+        "target": "0x517d62",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x2c",
+    "handler": "KProtocolProcess::C2S_ItemBeset(int, unsigned char*, int)",
+    "address": "0x668da4",
+    "direct_calls": [
+      {
+        "callsite": "0x668dd9",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668e38",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668e70",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668edd",
+        "target": "0x7c78da",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668f08",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668f75",
+        "target": "0x7c78da",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x668fa0",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66900d",
+        "target": "0x7c78da",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6690d1",
+        "target": "0x64b422",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6690fa",
+        "target": "0x64f77a",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x2d",
+    "handler": "KProtocolProcess::C2S_IdentifyItem(int, unsigned char*, int)",
+    "address": "0x669582",
+    "direct_calls": [
+      {
+        "callsite": "0x6695ae",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6695d6",
+        "target": "0x4dd336",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x2e",
+    "handler": "KProtocolProcess::C2S_ItemCompose(int, unsigned char*, int)",
+    "address": "0x669114",
+    "direct_calls": [
+      {
+        "callsite": "0x669148",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669174",
+        "target": "0x4e6c5c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669186",
+        "target": "0x688146",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66919d",
+        "target": "0x4e6bc6",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x30",
+    "handler": "KProtocolProcess::C2S_ItemEnhance2(int, unsigned char*, int)",
+    "address": "0x6691a4",
+    "direct_calls": [
+      {
+        "callsite": "0x6691d8",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669209",
+        "target": "0xc0a8ee",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x31",
+    "handler": "KProtocolProcess::C2S_CleanEnhance2Room(int, unsigned char*, int)",
+    "address": "0x66923a",
+    "direct_calls": [
+      {
+        "callsite": "0x66926e",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66929f",
+        "target": "0xc0aaa0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6692c6",
+        "target": "0xc0aaec",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x32",
+    "handler": "KProtocolProcess::C2S_StoneEpurate(int, unsigned char*, int)",
+    "address": "0x6694ca",
+    "direct_calls": [
+      {
+        "callsite": "0x669514",
+        "target": "0x7ce1b8",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x33",
+    "handler": "KProtocolProcess::C2S_StuffEpurate(int, unsigned char*, int)",
+    "address": "0x669520",
+    "direct_calls": [
+      {
+        "callsite": "0x669576",
+        "target": "0x7ce68a",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x34",
+    "handler": "KProtocolProcess::C2S_TradeApplyStart(int, unsigned char*, int)",
+    "address": "0x6696be",
+    "direct_calls": [
+      {
+        "callsite": "0x6696ea",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66970f",
+        "target": "0x5426ea",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x35",
+    "handler": "KProtocolProcess::C2S_TradeReplyStart(int, unsigned char*, int)",
+    "address": "0x669716",
+    "direct_calls": [
+      {
+        "callsite": "0x669742",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669767",
+        "target": "0x54245e",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x36",
+    "handler": "KProtocolProcess::C2S_TradePutItem(int, unsigned char*, int)",
+    "address": "0x66976e",
+    "direct_calls": [
+      {
+        "callsite": "0x66979a",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6697bf",
+        "target": "0x541b7e",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x37",
+    "handler": "KProtocolProcess::C2S_TradeGetItem(int, unsigned char*, int)",
+    "address": "0x6697c6",
+    "direct_calls": [
+      {
+        "callsite": "0x6697f2",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669817",
+        "target": "0x541e4c",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x38",
+    "handler": "KProtocolProcess::C2S_TradeMonySync(int, unsigned char*, int)",
+    "address": "0x66981e",
+    "direct_calls": [
+      {
+        "callsite": "0x66984a",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66986f",
+        "target": "0x541fb8",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x39",
+    "handler": "KProtocolProcess::C2S_TradeStateChange(int, unsigned char*, int)",
+    "address": "0x669876",
+    "direct_calls": [
+      {
+        "callsite": "0x6698a2",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6698c7",
+        "target": "0x54289c",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x3a",
+    "handler": "KProtocolProcess::C2S_ViewEquip(int, unsigned char*, int)",
+    "address": "0x669ca4",
+    "direct_calls": [
+      {
+        "callsite": "0x669cd1",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669d02",
+        "target": "0x4bb42e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669d20",
+        "target": "0x4d4a8a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669d49",
+        "target": "0x4d4a8a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669d6e",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669dc0",
+        "target": "0x6417b0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669de4",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669e00",
+        "target": "0x4e08f6",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x3b",
+    "handler": "KProtocolProcess::C2S_ExchangeMoney(int, unsigned char*, int)",
+    "address": "0x6698ce",
+    "direct_calls": [
+      {
+        "callsite": "0x66994b",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669988",
+        "target": "0x7662fc",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x3c",
+    "handler": "KProtocolProcess::C2S_BoxOperation(int, unsigned char*, int)",
+    "address": "0x66999e",
+    "direct_calls": [
+      {
+        "callsite": "0x6699d9",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669a17",
+        "target": "0x6f648c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669a44",
+        "target": "0xf5ef64",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669a55",
+        "target": "0x4dcef4",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669a65",
+        "target": "0xf67ba6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669a78",
+        "target": "0xf67aaa",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669a84",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669ab3",
+        "target": "0xf67ba6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669ac6",
+        "target": "0xf67aaa",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669b0a",
+        "target": "0x672568",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669b26",
+        "target": "0x76c020",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669b42",
+        "target": "0x76c476",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669b66",
+        "target": "0x76c754",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669b87",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669ba1",
+        "target": "0x76cc54",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669bc2",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669bdc",
+        "target": "0x76cfbe",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669bed",
+        "target": "0x76c186",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669c0e",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669c1f",
+        "target": "0x76c952",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669c3d",
+        "target": "0x44bfc8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669c6d",
+        "target": "0x76c3d2",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669c7b",
+        "target": "0x76c6ac",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669c89",
+        "target": "0x76cf0a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669c97",
+        "target": "0x76d2c6",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x3d",
+    "handler": "KProtocolProcess::C2S_InteractiveApply(int, unsigned char*, int)",
+    "address": "0x669e22",
+    "direct_calls": [
+      {
+        "callsite": "0x669e56",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669e88",
+        "target": "0x510162",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x3e",
+    "handler": "KProtocolProcess::C2S_InteractiveReply(int, unsigned char*, int)",
+    "address": "0x669e90",
+    "direct_calls": [
+      {
+        "callsite": "0x669ec4",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669ef6",
+        "target": "0x51046e",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x3f",
+    "handler": "KProtocolProcess::C2S_InteractiveClean(int, unsigned char*, int)",
+    "address": "0x669efe",
+    "direct_calls": [
+      {
+        "callsite": "0x669f2a",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669f47",
+        "target": "0x510db4",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x40",
+    "handler": "KProtocolProcess::C2S_SepxxxxxxItem(int, unsigned char*, int)",
+    "address": "0x669f4e",
+    "direct_calls": [
+      {
+        "callsite": "0x669f83",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669fd2",
+        "target": "0x76ba4a",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x41",
+    "handler": "KProtocolProcess::C2S_StallSetSellAdv(int, unsigned char*, int)",
+    "address": "0x669fde",
+    "direct_calls": [
+      {
+        "callsite": "0x66a00c",
+        "target": "0xdf5a48",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x42",
+    "handler": "KProtocolProcess::C2S_StallMarkPrice(int, unsigned char*, int)",
+    "address": "0x66a014",
+    "direct_calls": [
+      {
+        "callsite": "0x66a0a5",
+        "target": "0xdf5b78",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x43",
+    "handler": "KProtocolProcess::C2S_StallSetSellState(int, unsigned char*, int)",
+    "address": "0x66a0b0",
+    "direct_calls": [
+      {
+        "callsite": "0x66a0de",
+        "target": "0xdf5cfa",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a0ea",
+        "target": "0xdf6206",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x44",
+    "handler": "KProtocolProcess::C2S_StallViewStall(int, unsigned char*, int)",
+    "address": "0x66a0f2",
+    "direct_calls": [
+      {
+        "callsite": "0x66a124",
+        "target": "0xdf648c",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x45",
+    "handler": "KProtocolProcess::C2S_StallBuy(int, unsigned char*, int)",
+    "address": "0x66a12c",
+    "direct_calls": [
+      {
+        "callsite": "0x66a179",
+        "target": "0xdf6588",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x46",
+    "handler": "KProtocolProcess::C2S_SetMoodPhrase(int, unsigned char*, int)",
+    "address": "0x66a186",
+    "direct_calls": [
+      {
+        "callsite": "0x66a1ba",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a1e2",
+        "target": "0x631172",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x47",
+    "handler": "KProtocolProcess::C2S_SyncCompList(int, unsigned char*, int)",
+    "address": "0x66a1ea",
+    "direct_calls": [
+      {
+        "callsite": "0x66a229",
+        "target": "0x6725e0",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x48",
+    "handler": "KProtocolProcess::C2S_NewTongHanlder(int, unsigned char*, int)",
+    "address": "0x66a230",
+    "direct_calls": [
+      {
+        "callsite": "0x66a25c",
+        "target": "0x82f906",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x49",
+    "handler": "KProtocolProcess::C2S_GamePlugAnti(int, unsigned char*, int)",
+    "address": "0x66a298",
+    "direct_calls": [
+      {
+        "callsite": "0x66a2c5",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a318",
+        "target": "0x4e694c",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x4a",
+    "handler": "KProtocolProcess::C2S_RandomTaskCallBack(int, unsigned char*, int)",
+    "address": "0x66a3c6",
+    "direct_calls": [
+      {
+        "callsite": "0x66a3f2",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a42c",
+        "target": "0x4e4506",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x4b",
+    "handler": "KProtocolProcess::C2S_DynChannelMsg(int, unsigned char*, int)",
+    "address": "0x66a434",
+    "direct_calls": [
+      {
+        "callsite": "0x66a45f",
+        "target": "0x87ee10",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a475",
+        "target": "0x87ee30",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a488",
+        "target": "0x87ee26",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a496",
+        "target": "0x44b828",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a4a2",
+        "target": "0x87ee26",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x4c",
+    "handler": "KProtocolProcess::C2S_CommonInputString(int, unsigned char*, int)",
+    "address": "0x66a4b0",
+    "direct_calls": [
+      {
+        "callsite": "0x66a4f4",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a53d",
+        "target": "0xa70024",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x4d",
+    "handler": "KProtocolProcess::C2S_CommonInputNumber(int, unsigned char*, int)",
+    "address": "0x66a552",
+    "direct_calls": [
+      {
+        "callsite": "0x66a596",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a5de",
+        "target": "0xa70024",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x50",
+    "handler": "KProtocolProcess::C2S_LingShiCompose(int, unsigned char*, int)",
+    "address": "0x66a328",
+    "direct_calls": [
+      {
+        "callsite": "0x66a354",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a3b1",
+        "target": "0x9f3d2a",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x51",
+    "handler": "KProtocolProcess::C2S_CatchLifeSkill(int, unsigned char*, int)",
+    "address": "0x6695de",
+    "direct_calls": [
+      {
+        "callsite": "0x66960a",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669677",
+        "target": "0x4f3e80",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6696b6",
+        "target": "0x4b170c",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x52",
+    "handler": "KProtocolProcess::C2S_RollAItem(int, unsigned char*, int)",
+    "address": "0x66a5f4",
+    "direct_calls": [
+      {
+        "callsite": "0x66a653",
+        "target": "0xa1a7e0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a66a",
+        "target": "0x672592",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a68f",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a6c0",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x53",
+    "handler": "KProtocolProcess::C2S_CountDownChoice(int, unsigned char*, int)",
+    "address": "0x66a6ee",
+    "direct_calls": [
+      {
+        "callsite": "0x66a749",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a784",
+        "target": "0x9ba8ec",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a7b9",
+        "target": "0x672626",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a7dd",
+        "target": "0x9ba8ec",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a7e9",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a814",
+        "target": "0x9ba9f6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a839",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a859",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a882",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a8b5",
+        "target": "0x44b9d8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a916",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a92a",
+        "target": "0x672626",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a94e",
+        "target": "0x9ba8ec",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a95a",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a985",
+        "target": "0x9ba9f6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a9aa",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a9ca",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66a9f3",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66aa26",
+        "target": "0x44b9d8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66aa8d",
+        "target": "0x4b223a",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x54",
+    "handler": "KProtocolProcess::C2S_ItemLockOp(int, unsigned char*, int)",
+    "address": "0x66aaa6",
+    "direct_calls": [
+      {
+        "callsite": "0x66aaea",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66ab62",
+        "target": "0xa253e4",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66ab94",
+        "target": "0xa25490",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66abb6",
+        "target": "0xa2553a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66abd8",
+        "target": "0xa25588",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66abe7",
+        "target": "0x4e3452",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66ac31",
+        "target": "0xf5f756",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66ac58",
+        "target": "0xa258c4",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66ac82",
+        "target": "0xa25a9a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66ac97",
+        "target": "0xa259aa",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66acae",
+        "target": "0x4dcea8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66ace3",
+        "target": "0x64f77a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66ad27",
+        "target": "0x64f77a",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x55",
+    "handler": "KProtocolProcess::C2S_NotifyBig(int, unsigned char*, int)",
+    "address": "0x663e8e",
+    "direct_calls": [
+      {
+        "callsite": "0x663edf",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x663f19",
+        "target": "0x4bb42e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x663f89",
+        "target": "0x44b9d8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x663f9f",
+        "target": "0x44b868",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x663ffe",
+        "target": "0x54aff6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66401f",
+        "target": "0x44b3d8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66404d",
+        "target": "0x4dcef4",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66405d",
+        "target": "0x703d6c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664088",
+        "target": "0x672a0a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6640bd",
+        "target": "0x672a44",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664137",
+        "target": "0x97ad4a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66416b",
+        "target": "0x73de40",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664192",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66421b",
+        "target": "0xb2f2f8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66426c",
+        "target": "0xb76e24",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664279",
+        "target": "0xb78256",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664290",
+        "target": "0x672ae4",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6642ad",
+        "target": "0x672abe",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6642cd",
+        "target": "0x672afe",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6642f3",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66433f",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66435e",
+        "target": "0xc8d948",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664398",
+        "target": "0xc8da2a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6643e7",
+        "target": "0x64f77a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66441a",
+        "target": "0xb8d760",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664432",
+        "target": "0x7e6cd4",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66443c",
+        "target": "0x7e707c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664486",
+        "target": "0x4e76e0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6644ee",
+        "target": "0x44b008",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664504",
+        "target": "0x4e3452",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664531",
+        "target": "0x44b008",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664584",
+        "target": "0xf6029c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6645bf",
+        "target": "0x44b9d8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6645d7",
+        "target": "0x44b868",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664605",
+        "target": "0x7e61e2",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66466e",
+        "target": "0x7e6212",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66469a",
+        "target": "0x64f77a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6646a6",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6646e0",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6646f4",
+        "target": "0xbb209c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6646fe",
+        "target": "0xbb2684",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66475b",
+        "target": "0xf6029c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664785",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6647c1",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6647eb",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x664827",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66486c",
+        "target": "0x64f7de",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x6648c7",
+        "target": "0xf6029c",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x57",
+    "handler": "KProtocolProcess::C2S_MasterPrentice(int, unsigned char*, int)",
+    "address": "0x66b164",
+    "direct_calls": [
+      {
+        "callsite": "0x66b1c0",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b252",
+        "target": "0xa840a0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b28c",
+        "target": "0xa85dde",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b2cc",
+        "target": "0xa840a0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b2e8",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b31f",
+        "target": "0x4b170c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b33b",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b372",
+        "target": "0x4b170c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b38e",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b3c5",
+        "target": "0x4b170c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b3ff",
+        "target": "0xa840a0",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b429",
+        "target": "0x7e61e2",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b44b",
+        "target": "0xa84322",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b484",
+        "target": "0xa84322",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b4be",
+        "target": "0xa84322",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b4fd",
+        "target": "0xa84322",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b539",
+        "target": "0xa84322",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b55f",
+        "target": "0xa84322",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x58",
+    "handler": "KProtocolProcess::C2S_BaGuaSuit(int, unsigned char*, int)",
+    "address": "0x66b57a",
+    "direct_calls": [
+      {
+        "callsite": "0x66b5ae",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b5ff",
+        "target": "0xa95448",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b62d",
+        "target": "0xa95790",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b64e",
+        "target": "0x74401a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b698",
+        "target": "0x4f3e80",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b6ba",
+        "target": "0xa95f74",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b6e1",
+        "target": "0xa96004",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b701",
+        "target": "0xa97404",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x59",
+    "handler": "KProtocolProcess::C2S_UpgradeSwordCollectorEquipmentUpgrade(int, unsigned char*, int)",
+    "address": "0x66b712",
+    "direct_calls": [
+      {
+        "callsite": "0x66b746",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b75c",
+        "target": "0x67254e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b76b",
+        "target": "0xb4d1f2",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x5a",
+    "handler": "KProtocolProcess::C2S_UpgradeSwordCollectorEquipmentClean(int, unsigned char*, int)",
+    "address": "0x66b778",
+    "direct_calls": [
+      {
+        "callsite": "0x66b7ac",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b7c2",
+        "target": "0x67254e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b7d1",
+        "target": "0xb4d6ce",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x5b",
+    "handler": "KProtocolProcess::C2S_GestConventionOperation(int, unsigned char*, int)",
+    "address": "0x66ad3c",
+    "direct_calls": [
+      {
+        "callsite": "0x66ad87",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66adb8",
+        "target": "0x4bb42e",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66ae13",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66ae4f",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66ae60",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66ae9c",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66aead",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66aee9",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66aefa",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66af36",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66af47",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66af83",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66af94",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66afd0",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66afe1",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b01d",
+        "target": "0x4b223a",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b04e",
+        "target": "0x7e6212",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b066",
+        "target": "0xaea32c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b074",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b0a4",
+        "target": "0x4b170c",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x5c",
+    "handler": "KProtocolProcess::C2S_GestConventionRankOp(int, unsigned char*, int)",
+    "address": "0x66b0bc",
+    "direct_calls": [
+      {
+        "callsite": "0x66b0f8",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b14f",
+        "target": "0xaf1092",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x5f",
+    "handler": "KProtocolProcess::C2S_QueryPlayerPos(int, unsigned char*, int)",
+    "address": "0x66b948",
+    "direct_calls": [
+      {
+        "callsite": "0x66b974",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b991",
+        "target": "0x6240be",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b9ca",
+        "target": "0x62416a",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x60",
+    "handler": "KProtocolProcess::C2S_GetNewbieGift(int, unsigned char*, int)",
+    "address": "0x66b8aa",
+    "direct_calls": [
+      {
+        "callsite": "0x66b8e7",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b905",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b939",
+        "target": "0x4b223a",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x61",
+    "handler": "KProtocolProcess::C2S_ComposeSilingMountBegin(int, unsigned char*, int)",
+    "address": "0x66b7de",
+    "direct_calls": [
+      {
+        "callsite": "0x66b812",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b828",
+        "target": "0x67255b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b837",
+        "target": "0xb57f7a",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x62",
+    "handler": "KProtocolProcess::C2S_ComposeSilingMountCancel(int, unsigned char*, int)",
+    "address": "0x66b844",
+    "direct_calls": [
+      {
+        "callsite": "0x66b878",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b88e",
+        "target": "0x67255b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66b89d",
+        "target": "0xb5865e",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x63",
+    "handler": "KProtocolProcess::C2S_OnNotifyString(int, unsigned char*, int)",
+    "address": "0x66c018",
+    "direct_calls": [
+      {
+        "callsite": "0x66c04d",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c090",
+        "target": "0xb8c490",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x64",
+    "handler": "KProtocolProcess::C2S_CollectionOper(int, unsigned char*, int)",
+    "address": "0x6692ce",
+    "direct_calls": [
+      {
+        "callsite": "0x669303",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x669327",
+        "target": "0xbdc7cc",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x65",
+    "handler": "KProtocolProcess::C2S_PlayerSelectResult(int, unsigned char*, int)",
+    "address": "0x66bd94",
+    "direct_calls": [
+      {
+        "callsite": "0x66bdc1",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66be1f",
+        "target": "0xbcd576",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66be63",
+        "target": "0xbcd398",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x66",
+    "handler": "KProtocolProcess::C2S_Sync_Require(int, unsigned char*, int)",
+    "address": "0x66be72",
+    "direct_calls": [
+      {
+        "callsite": "0x66be9f",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66beca",
+        "target": "0xc3aa1c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bee5",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bef5",
+        "target": "0xc3a90c",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x67",
+    "handler": "KProtocolProcess::C2S_Agent_Require(int, unsigned char*, int)",
+    "address": "0x66bf76",
+    "direct_calls": [
+      {
+        "callsite": "0x66bfa3",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bfc4",
+        "target": "0x672995",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bfce",
+        "target": "0x6727a0",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x68",
+    "handler": "KProtocolProcess::C2S_FightTeamNotify(int, unsigned char*, int)",
+    "address": "0x66c09c",
+    "direct_calls": [
+      {
+        "callsite": "0x66c0cb",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c0df",
+        "target": "0x4ba3d4",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c0f5",
+        "target": "0xc9ec4e",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x69",
+    "handler": "KProtocolProcess::C2S_Mail_Operation(int, unsigned char*, int)",
+    "address": "0x66b9d2",
+    "direct_calls": [
+      {
+        "callsite": "0x66ba13",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66baa5",
+        "target": "0xc30802",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bacc",
+        "target": "0x44be68",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66baed",
+        "target": "0x44c1c8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bb0d",
+        "target": "0xc313d6",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bb23",
+        "target": "0x44c1a8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bb3a",
+        "target": "0x44c1a8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bb50",
+        "target": "0x44c2d8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bb5e",
+        "target": "0x44b828",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bb6d",
+        "target": "0x44c2d8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bb91",
+        "target": "0x44be68",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bbac",
+        "target": "0x44c1c8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bbc9",
+        "target": "0xc31266",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bbdc",
+        "target": "0x44c1a8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bbf0",
+        "target": "0x44c1a8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bc03",
+        "target": "0x44c2d8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bc11",
+        "target": "0x44b828",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bc1d",
+        "target": "0x44c2d8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bc41",
+        "target": "0x44be68",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bc5c",
+        "target": "0x44c1c8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bc79",
+        "target": "0xc316bc",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bc8c",
+        "target": "0x44c1a8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bca0",
+        "target": "0x44c1a8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bcb3",
+        "target": "0x44c2d8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bcc1",
+        "target": "0x44b828",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bccd",
+        "target": "0x44c2d8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bcf1",
+        "target": "0x44be68",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bd0c",
+        "target": "0x44c1c8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bd29",
+        "target": "0xc31b62",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bd3c",
+        "target": "0x44c1a8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bd50",
+        "target": "0x44c1a8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bd63",
+        "target": "0x44c2d8",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bd71",
+        "target": "0x44b828",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66bd7d",
+        "target": "0x44c2d8",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x6a",
+    "handler": "KProtocolProcess::C2S_WantedBossHandler(int, unsigned char*, int)",
+    "address": "0x66a264",
+    "direct_calls": [
+      {
+        "callsite": "0x66a290",
+        "target": "0xde8a5c",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x6b",
+    "handler": "KProtocolProcess::C2S_IdentifyLeftPearl(int, unsigned char*, int)",
+    "address": "0x66c106",
+    "direct_calls": [
+      {
+        "callsite": "0x66c164",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c17f",
+        "target": "0x4e3452",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c1aa",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c1eb",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c216",
+        "target": "0x4b1dae",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c23e",
+        "target": "0x4f3e80",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c255",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c276",
+        "target": "0x652d18",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x6c",
+    "handler": "KProtocolProcess::C2S_QuenchLeftPearl(int, unsigned char*, int)",
+    "address": "0x66c28c",
+    "direct_calls": [
+      {
+        "callsite": "0x66c2f1",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c30c",
+        "target": "0x4e3452",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c337",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c387",
+        "target": "0x4f3e80",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c3a2",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c3cd",
+        "target": "0x4b1dae",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c3ec",
+        "target": "0x4b9eca",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c40d",
+        "target": "0x652d98",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x6d",
+    "handler": "KProtocolProcess::C2S_DisassembleLeftPearl(int, unsigned char*, int)",
+    "address": "0x66c426",
+    "direct_calls": [
+      {
+        "callsite": "0x66c48b",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c4a6",
+        "target": "0x4e3452",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c4e4",
+        "target": "0x765e16",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c52b",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c556",
+        "target": "0x4b1dae",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c5ab",
+        "target": "0x652e18",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x6e",
+    "handler": "KProtocolProcess::C2S_ActCDKGetAward(int, unsigned char*, int)",
+    "address": "0x66c5be",
+    "direct_calls": [
+      {
+        "callsite": "0x66c615",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c630",
+        "target": "0x4e3452",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c650",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c678",
+        "target": "0x4b1dae",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c6ae",
+        "target": "0x652c1c",
+        "target_symbol": null
+      }
+    ]
+  },
+  {
+    "opcode": "0x6f",
+    "handler": "KProtocolProcess::C2S_ActiveCode(int, unsigned char*, int)",
+    "address": "0x66c6c4",
+    "direct_calls": [
+      {
+        "callsite": "0x66c71b",
+        "target": "0x4d4f3c",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c732",
+        "target": "0x4e3452",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c751",
+        "target": "0xf5680b",
+        "target_symbol": null
+      },
+      {
+        "callsite": "0x66c786",
+        "target": "0x4b223a",
+        "target_symbol": null
+      }
+    ]
+  }
+]

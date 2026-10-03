@@ -1,0 +1,77 @@
+{
+  "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "fragments": [
+    {
+      "address": "0x5c0525",
+      "hex": "0fafc8ba1f85eb5189c8f7eac1fa0589c8c1f81f89d129c189c801c3",
+      "meaning": "int32 product and signed divide by100"
+    },
+    {
+      "address": "0x5c057a",
+      "hex": "0fb78544ffffff98",
+      "meaning": "signed16 per-skill bonus"
+    },
+    {
+      "address": "0x5c058b",
+      "hex": "0fb680c0130000",
+      "meaning": "unsigned8 NPC bonus"
+    },
+    {
+      "address": "0x5c06ed",
+      "hex": "be320000004889c7e8506f0100",
+      "meaning": "priority threshold50 and helper call"
+    },
+    {
+      "address": "0x5c07ce",
+      "hex": "e86df90f00",
+      "meaning": "child skill lookup"
+    },
+    {
+      "address": "0x5c07e2",
+      "hex": "48894590",
+      "meaning": "replace current skill pointer"
+    },
+    {
+      "address": "0x5c081e",
+      "hex": "e8e11f0e00",
+      "meaning": "cast using selected pointer"
+    },
+    {
+      "address": "0x5d7693",
+      "hex": "3b45e40f9cc0",
+      "meaning": "strict signed threshold compare"
+    }
+  ],
+  "level_names": {
+    "9": {
+      "address": "0x13b4b40",
+      "name": "skill_sub_skill1_probability"
+    },
+    "10": {
+      "address": "0x13b4b60",
+      "name": "skill_sub_skill1_factor"
+    },
+    "11": {
+      "address": "0x13b4b80",
+      "name": "skill_sub_skill2_probability"
+    },
+    "12": {
+      "address": "0x13b4ba0",
+      "name": "skill_sub_skill2_factor"
+    }
+  },
+  "vtable": {
+    "address": "0x1c228a0",
+    "words": [
+      "0x0",
+      "0x1c22950",
+      "0x69c17e",
+      "0x69c1fc",
+      "0x6b13e4",
+      "0x6b1400",
+      "0x6ab57e",
+      "0x6aa77e",
+      "0x6b1442"
+    ]
+  }
+}

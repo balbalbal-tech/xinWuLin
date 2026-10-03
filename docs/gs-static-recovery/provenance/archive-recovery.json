@@ -1,0 +1,371 @@
+{
+  "recovery_date_utc": "2026-10-03",
+  "archives": [
+    {
+      "name": "GS_Architecture_Static_Recovery.zip",
+      "bytes": 14125604,
+      "sha256": "0bd7e1c8913490661522f713d4936d3f15079ef5b22812bba6ed52979be8baae"
+    },
+    {
+      "name": "GS_Combat_Static_Recovery.zip",
+      "bytes": 135044,
+      "sha256": "456a50059c9e1d65ac6753b1f240cfa6534a1cf97a28278fd1d4a36ffd8efd40"
+    }
+  ],
+  "source_repository": {
+    "repository": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "original_sha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884",
+    "derived_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "source_exports": [
+    {
+      "path": "sources/skillfunctions.lua",
+      "upstream": "script/skill/skillfunctions.lua",
+      "git_blob_sha1": "2df0ce373692db6a3e2b807351070e50c304bce7"
+    },
+    {
+      "path": "sources/gblvar_cfg.ini",
+      "upstream": "settings/datacfg/gblvar_cfg.ini",
+      "git_blob_sha1": "731d804eeb117a70dc8915f658f98133861d1769"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "8a2d754d8b4d7338a604d6df7bcc206e5d4d28f4f82259444c16689d8958453f",
+      "mode": "reconstructed_or_reformatted_during_recovery"
+    },
+    {
+      "path": "VALIDATION.md",
+      "sha256": "4a5def55ccce468b7271d50bad473bdc09e1819e601d155a8286bc8b8fe27ec4",
+      "mode": "reconstructed_or_reformatted_during_recovery"
+    },
+    {
+      "path": "architecture-callgraph.dot",
+      "sha256": "45d3bbefa5cac654901bab47ecfc3572f856426dc72a1017e3d70fd9bc1330cd",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/architecture-callgraph.dot"
+        }
+      ]
+    },
+    {
+      "path": "combat/GS_COMBAT_RECOVERY.md",
+      "sha256": "fffd46a8bc7d5b4d7e508daa15c9b47316c15398f514f477ce775a3d3d9a65ff",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/combat/GS_COMBAT_RECOVERY.md"
+        },
+        {
+          "archive": "GS_Combat_Static_Recovery.zip",
+          "entry": "GS_COMBAT_RECOVERY.md"
+        }
+      ]
+    },
+    {
+      "path": "combat/evidence/assembly-index.json",
+      "sha256": "b58822c5d937a8993e21abdd284c7b731f2486ddc1912bcc2427bf718e12a47c",
+      "mode": "reconstructed_or_reformatted_during_recovery"
+    },
+    {
+      "path": "combat/evidence/selected-functions.asm",
+      "sha256": "bb7f5b1c78b98237801588ce291816e20a4ebbc3efca804b0f09bf4ce01db793",
+      "mode": "combined_historical_assembly",
+      "evidence_index": "combat/evidence/assembly-index.json"
+    },
+    {
+      "path": "combat/recovered_formulas.py",
+      "sha256": "742cb979951f69f5f4a84db5f359c368baf2e35e47073eb8ef15fc5c8ed350ac",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/combat/recovered_formulas.py"
+        },
+        {
+          "archive": "GS_Combat_Static_Recovery.zip",
+          "entry": "recovered_formulas.py"
+        }
+      ]
+    },
+    {
+      "path": "combat/test_recovered_formulas.py",
+      "sha256": "18ba3000a9af40146cfea737f102212447e55cc29fa45ee580b8bc6136f32796",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/combat/test_recovered_formulas.py"
+        },
+        {
+          "archive": "GS_Combat_Static_Recovery.zip",
+          "entry": "test_recovered_formulas.py"
+        }
+      ]
+    },
+    {
+      "path": "evidence/architecture-callgraph.json",
+      "sha256": "a64bb8156b99655ed2d3dfcadafc686e2ded953629759f794e21aa8ce42f44b5",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/evidence/architecture-callgraph.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/assembly-index.json",
+      "sha256": "9861dc5f28b59fb79ae03e20ee6701dce726454bfaa85667e076d745f77f0d4c",
+      "mode": "reconstructed_or_reformatted_during_recovery"
+    },
+    {
+      "path": "evidence/business-rtti.json",
+      "sha256": "da5fe389b9e198cc79b4a0f62b5e85b97d96b35003704caecc76d1d4bd72ca91",
+      "mode": "reconstructed_or_reformatted_during_recovery"
+    },
+    {
+      "path": "evidence/domains-selected.asm",
+      "sha256": "55475b2ca28b518d49e666c4401c2375365a5a81492c09801136fb455aac7223",
+      "mode": "combined_historical_assembly",
+      "evidence_index": "evidence/assembly-index.json"
+    },
+    {
+      "path": "evidence/lifecycle-facts.json",
+      "sha256": "85516ab9b003a237a7f13dd9fc138fe46e93528adb2b32e361af9d34ea73ca36",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/evidence/lifecycle-facts.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/lifecycle-selected.asm",
+      "sha256": "cdd56a14ddd4b1428193d642d0ef82373ccbcdce48e68564e97aa82b85972f22",
+      "mode": "combined_historical_assembly",
+      "evidence_index": "evidence/assembly-index.json"
+    },
+    {
+      "path": "evidence/module-directory.json",
+      "sha256": "c3ec2d8499bb996431fb610ca5040eb25eeb9531c168d0f6e4e5b9ca083cc8fc",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/evidence/module-directory.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/network-dispatch-table.json",
+      "sha256": "85598c921da79322c2d45c342b2272a034703c42c0f029effdf8742a2c088647",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/evidence/network-dispatch-table.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/network-handler-direct-calls.json",
+      "sha256": "c0c0467face4389173511f671d5255ce61f23f71922799138243997b58d632d6",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/evidence/network-handler-direct-calls.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/network-opcodes-framing.json",
+      "sha256": "d6b8ca2583e6938895d973229cb37b15291ec103d565178d4e9fe893f30e6e6e",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/evidence/network-opcodes-framing.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/network-secondary-switches.json",
+      "sha256": "15772b83d2d06afa6ba1aee38bb9af31de17c7ee6ac1963e54485dfc8b07ad00",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/evidence/network-secondary-switches.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/network-selected.asm",
+      "sha256": "1709db2d55106d4e4c7336eac030f7c5f5b906b6b5f76ee59f43dabd91595441",
+      "mode": "combined_historical_assembly",
+      "evidence_index": "evidence/assembly-index.json"
+    },
+    {
+      "path": "evidence/network-session-state-table.json",
+      "sha256": "bc4e8cc9462a2682ec57ac16534d9800816cbe900ad3da7c156187863844d6ee",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/evidence/network-session-state-table.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/resource-path-references.json",
+      "sha256": "2fb94c1afda314d329334b549c2c800e5fb6f7924328d4cbc344312aae67be7d",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/evidence/resource-path-references.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/script-table-catalog.json",
+      "sha256": "f3a94c88d43f4acf267e7d9c90135753a6b9c0df3160ccebf68eb2badb09d0b5",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/evidence/script-table-catalog.json"
+        }
+      ]
+    },
+    {
+      "path": "evidence/subskill-byte-witness.json",
+      "sha256": "28cb3e8c62856f8dd4224a714a9aa53dca7a0a33f7371848dca02bc15ed0748d",
+      "mode": "reconstructed_or_reformatted_during_recovery"
+    },
+    {
+      "path": "evidence/subskill-selected.asm",
+      "sha256": "3fe7706b75ad5bcc3debd2cb5fc0d291e0d63ce2388aa3ab6249fc764ce60c0d",
+      "mode": "fresh_static_disassembly",
+      "evidence_index": "evidence/assembly-index.json"
+    },
+    {
+      "path": "provenance/static-unpack-original.json",
+      "sha256": "5899c648317ddb0fcdbd9933284c0bf94f98ef7ea4292b89c033067f97f7d69c",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/combat/evidence/static-unpack.json"
+        },
+        {
+          "archive": "GS_Combat_Static_Recovery.zip",
+          "entry": "evidence/static-unpack.json"
+        }
+      ]
+    },
+    {
+      "path": "reference_contracts.py",
+      "sha256": "cea553c00ed06ad63f211477942eda82fe76bab5ddf289321d3ed15fb912bbb8",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/reference_contracts.py"
+        }
+      ]
+    },
+    {
+      "path": "reports/domains.md",
+      "sha256": "0f604f2206f3a14abc181c8c98f563c7fa9710334443a838cf3f8e07b89f8627",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/reports/domains.md"
+        }
+      ]
+    },
+    {
+      "path": "reports/lifecycle.md",
+      "sha256": "750d9b681e49c8eaee7fdc0b86a4ec501761cd8f51957680a0ba73351ed982ac",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/reports/lifecycle.md"
+        }
+      ]
+    },
+    {
+      "path": "reports/network.md",
+      "sha256": "d5110633fa5ad0385c0543061ae325f77da869cc4b2f48a00cc2a4ed2f2e0b78",
+      "mode": "byte_exact_recovery",
+      "source": [
+        {
+          "archive": "GS_Architecture_Static_Recovery.zip",
+          "entry": "gs-architecture-static-20261003/reports/network.md"
+        }
+      ]
+    },
+    {
+      "path": "reports/subskill-and-aura-bridge.md",
+      "sha256": "54725399a7a383ce30fa1bb0cb795c004e55fb0c50338635a24607c31422b181",
+      "mode": "reconstructed_or_reformatted_during_recovery"
+    },
+    {
+      "path": "sources/gblvar_cfg.ini",
+      "sha256": "36dd83b59dc7dd9ddb47ad4aec2a21af12e51483428b1229d1288f53b4cfd772",
+      "mode": "reconstructed_or_reformatted_during_recovery"
+    },
+    {
+      "path": "sources/skillfunctions.lua",
+      "sha256": "f76bdad3879a0d3d9feb8fcc47d66291d5cb821ee1d5f3542371c0fc5719eb69",
+      "mode": "reconstructed_or_reformatted_during_recovery"
+    },
+    {
+      "path": "subskill_contracts.py",
+      "sha256": "8c39998e1352b2d8c5c1963f56f840f0ca76a9fcf2eb965f741e5c0ba7206bce",
+      "mode": "reconstructed_or_reformatted_during_recovery"
+    },
+    {
+      "path": "tests/test_network_bytes.py",
+      "sha256": "0c4c12ba52605f404fd31efa666ecff3273dd60398ef42cea6a73a2eaf18ceff",
+      "mode": "reconstructed_or_reformatted_during_recovery"
+    },
+    {
+      "path": "tests/test_reference_contracts.py",
+      "sha256": "12fc8a9e10a21242a52b1abae16c25f6e6eb8cafdc2a087ef596f41aebc9fdf2",
+      "mode": "reconstructed_or_reformatted_during_recovery"
+    },
+    {
+      "path": "tests/test_subskill_contracts.py",
+      "sha256": "c4f0dec8ba76c82ff5672f5472a0eaba6a3402f5b59934eee3932d9190d09319",
+      "mode": "reconstructed_or_reformatted_during_recovery"
+    },
+    {
+      "path": "tools/run_checks.py",
+      "sha256": "2826a57d288ce47f8b37bbdbabb48fb5c94778e5d312a3892c1fb0a3dfca589c",
+      "mode": "reconstructed_or_reformatted_during_recovery"
+    },
+    {
+      "path": "tools/static_unpack_sample.py",
+      "sha256": "bb0ffaba1733a5453ae1c543497a185efe177a478d1e7018632ffef6fd61e066",
+      "mode": "reconstructed_or_reformatted_during_recovery"
+    },
+    {
+      "path": "tools/verify_evidence.py",
+      "sha256": "96a4b7cdd74e31a30cc962331bae1d835ceac2df13f9b9b9ee523c2692bac5d1",
+      "mode": "reconstructed_or_reformatted_during_recovery"
+    }
+  ],
+  "note": "Historical reports are recovered byte-exact where labeled. New reports, test paths, and curated evidence are reconstructed or reformatted; this is not recovery of the prior unsaved temporary files. SHA256SUMS is the current package whitelist. No original/derived ELF or large indexes are included."
+}

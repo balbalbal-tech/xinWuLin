@@ -1,0 +1,2130 @@
+[
+  {
+    "typeinfo": "0x1c2c690",
+    "name": "KAloneFile",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c26990",
+        "name": "IFile",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c20c50",
+    "name": "KCharacter",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20c70",
+        "name": "KCoreObject",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c20c70",
+    "name": "KCoreObject",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c22e80",
+    "name": "KEventNode",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20c80",
+        "name": "KNode",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c20c80",
+    "name": "KNode",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c21d30",
+    "name": "KHostility",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25e50",
+        "name": "KAIBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c25e50",
+    "name": "KAIBase",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20f10",
+        "name": "IAI",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c20e90",
+    "name": "KIndexNode",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20c80",
+        "name": "KNode",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c229d0",
+    "name": "KLifeSkill",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c22970",
+        "name": "ISkill",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c22d60",
+    "name": "KMoneyCoin",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c22da0",
+        "name": "IMoney",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c22de0",
+    "name": "KStateNode",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20c80",
+        "name": "KNode",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c20e40",
+    "name": "KAntiBotMan",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c20e50",
+    "name": "KAntiPlugin",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c23990",
+    "name": "KDiceNormal",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c239b0",
+        "name": "KDiceBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c239b0",
+    "name": "KDiceBase",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c23520",
+    "name": "KPicProcess",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c21930",
+    "name": "KSMAiAttack",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c21950",
+        "name": "KSMAi",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c21950",
+    "name": "KSMAi",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25e50",
+        "name": "KAIBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c218f0",
+    "name": "KSMAiPatrol",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c21950",
+        "name": "KSMAi",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c26200",
+    "name": "KBillingItem",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c261a0",
+        "name": "KItemBillingObject",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c261a0",
+    "name": "KItemBillingObject",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c261c0",
+        "name": "IItemBillingObjectVectorInterface",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c237c0",
+    "name": "KBillingPage",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c261a0",
+        "name": "KItemBillingObject",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c23450",
+    "name": "KClientNpcAI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20f10",
+        "name": "IAI",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24590",
+    "name": "KCollectCoat",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c244b0",
+        "name": "KItemCollect",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c244b0",
+    "name": "KItemCollect",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c2cc50",
+    "name": "KGPostOffice",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c2cc70",
+        "name": "IGPostOffice",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c233d0",
+    "name": "KGatherSkill",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c229d0",
+        "name": "KLifeSkill",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c2c850",
+    "name": "KLogDatabase",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c2c770",
+        "name": "IKLogDataBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c22d80",
+    "name": "KMoneySilver",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c22da0",
+        "name": "IMoney",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c23970",
+    "name": "KNpcDiceItem",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c23990",
+        "name": "KDiceNormal",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c23f70",
+    "name": "KPetAttackAI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25e50",
+        "name": "KAIBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24200",
+    "name": "KPetObserver",
+    "kind": "multiple_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c24230",
+        "name": "KEventObserver",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": false,
+        "external": false
+      }
+    ],
+    "flags": 0,
+    "base_count": 1
+  },
+  {
+    "typeinfo": "0x1c24230",
+    "name": "KEventObserver",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c234a0",
+    "name": "KSG_ExtPoint",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c218d0",
+    "name": "KSMAiProtect",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c21950",
+        "name": "KSMAi",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c25280",
+    "name": "KSkillFilter",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c252a0",
+        "name": "TSingleton<KSkillFilter>",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c23d20",
+    "name": "KTCWDFighter",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c23d80",
+        "name": "KTCWDBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c23d80",
+    "name": "KTCWDBase",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c23d40",
+    "name": "KTCWDManager",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c23d80",
+        "name": "KTCWDBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24790",
+    "name": "KCollectHorse",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c244b0",
+        "name": "KItemCollect",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c23350",
+    "name": "KComposeSkill",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c229d0",
+        "name": "KLifeSkill",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c263f0",
+    "name": "KItemEnhance2",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c22c60",
+    "name": "KMissionArray<KMission, 10ul>",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c22c80",
+        "name": "KLinkArrayTemplate<KMission, 10ul>",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c22c80",
+    "name": "KLinkArrayTemplate<KMission, 10ul>",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c22c30",
+    "name": "KMissionArray<KMission, 50ul>",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c22c50",
+        "name": "KLinkArrayTemplate<KMission, 50ul>",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c22c50",
+    "name": "KLinkArrayTemplate<KMission, 50ul>",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c22530",
+    "name": "KPathPatrolAI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25e50",
+        "name": "KAIBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c21fb0",
+    "name": "KPickCorpseAI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25e50",
+        "name": "KAIBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c23b50",
+    "name": "KPlayerLsData",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c23b90",
+        "name": "IIbData",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c23b30",
+    "name": "KPlayerSqData",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c23b90",
+        "name": "IIbData",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c22ee0",
+    "name": "KTimerTaskFun",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c22f00",
+        "name": "KTaskFun",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c22f00",
+    "name": "KTaskFun",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c23de0",
+    "name": "KWeaponEffect",
+    "kind": "multiple_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20c70",
+        "name": "KCoreObject",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      },
+      {
+        "typeinfo": "0x1c23e40",
+        "name": "KWeaponEffectManager",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": false,
+        "external": false
+      },
+      {
+        "typeinfo": "0x1c23e30",
+        "name": "KWeaponEffectAttribute",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": false,
+        "external": false
+      }
+    ],
+    "flags": 0,
+    "base_count": 3
+  },
+  {
+    "typeinfo": "0x1c23e40",
+    "name": "KWeaponEffectManager",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c23e30",
+    "name": "KWeaponEffectAttribute",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c22a20",
+    "name": "KWorldMsgNode",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20c80",
+        "name": "KNode",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c25800",
+    "name": "KCharmRankData",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c25230",
+    "name": "KFightTeamRank",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c21bf0",
+    "name": "KGroupAttackAI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25e50",
+        "name": "KAIBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c25a80",
+    "name": "KLeftPearlSuit",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25aa0",
+        "name": "TSingleton<KLeftPearlSuit>",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c20e60",
+    "name": "KLifeSkillList",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c23b70",
+    "name": "KPlayerXclData",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c23b90",
+        "name": "IIbData",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c22cc0",
+    "name": "KTimerFunArray<KTimerTaskFun, 3ul, &(g_MissionTimerCallBackFun(void*, char*))>",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c22ce0",
+        "name": "KLinkArrayTemplate<KTimerTaskFun, 3ul>",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c22ce0",
+    "name": "KLinkArrayTemplate<KTimerTaskFun, 3ul>",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c25d10",
+    "name": "KActiveAttackAI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25e50",
+        "name": "KAIBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c23590",
+    "name": "KAntiPlugConfig",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c25620",
+    "name": "KCustomAwardCfg",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c20a40",
+    "name": "KG_SocketStream",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20aa0",
+        "name": "IKG_SocketStream",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c20e20",
+    "name": "KIndexEventNode",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20e90",
+        "name": "KIndexNode",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c2c870",
+    "name": "KLogDBRecordSet",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c2c780",
+        "name": "IKLogDBRecordSet",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c25bd0",
+    "name": "KActiveAttack2AI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25e50",
+        "name": "KAIBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c236a0",
+    "name": "KAntiBotSignMade",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c235a0",
+    "name": "KAntiPlugGenePic",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c24890",
+    "name": "KCollectFollower",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c244b0",
+        "name": "KItemCollect",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24990",
+    "name": "KCollectOrnament",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c244b0",
+        "name": "KItemCollect",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c22400",
+    "name": "KCorpseRevivalAI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25e50",
+        "name": "KAIBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24a50",
+    "name": "KIE2_ArmoryLevel",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c263f0",
+        "name": "KItemEnhance2",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c23bf0",
+    "name": "KPlayerTitleData",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c23b90",
+        "name": "IIbData",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c26e40",
+    "name": "KTabFileWritable",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c26c80",
+        "name": "ITabFile",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c235f0",
+    "name": "KAntiPlugGenePic1",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c235a0",
+        "name": "KAntiPlugGenePic",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c23650",
+    "name": "KAntiPlugGenePic2",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c235a0",
+        "name": "KAntiPlugGenePic",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c255e0",
+    "name": "KCommonEnhanceGem",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c262c0",
+        "name": "KCommonEnhanceBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c262c0",
+    "name": "KCommonEnhanceBase",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c250c0",
+    "name": "KFightTeamManager",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c20a80",
+    "name": "KG_SocketAcceptor",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c25a00",
+    "name": "KLeftPearlManager",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25a20",
+        "name": "TSingleton<KLeftPearlManager>",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c218b0",
+    "name": "KSMAiAttackTarget",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c21930",
+        "name": "KSMAiAttack",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c25860",
+    "name": "KActivityCondition",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25880",
+        "name": "TSingleton<KActivityCondition>",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c234e0",
+    "name": "KAntiBotSignConfig",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c26240",
+    "name": "KBillingNumberable",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c261a0",
+        "name": "KItemBillingObject",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c2ce70",
+    "name": "KEMailConditionObj",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c2ce90",
+        "name": "IEMailConditionObj",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c20a90",
+    "name": "KG_SocketConnector",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c24bd0",
+    "name": "KIE2_ArmoryAdvance",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c263f0",
+        "name": "KItemEnhance2",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24b10",
+    "name": "KIE2_ArmoryQuality",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c263f0",
+        "name": "KItemEnhance2",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24c90",
+    "name": "KIE2_ArmoryRebuild",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c263f0",
+        "name": "KItemEnhance2",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c26030",
+    "name": "KIE2_CutBlockLevel",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c263f0",
+        "name": "KItemEnhance2",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c25f70",
+    "name": "KIE2_PetSwordLevel",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c263f0",
+        "name": "KItemEnhance2",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c22cb0",
+    "name": "KLinkArrayTemplate<TMissionPlayerInfo, 1800ul>",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c21e70",
+    "name": "KPassivityAttackAI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25e50",
+        "name": "KAIBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c23090",
+    "name": "KAreaActiveAttackAI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25e50",
+        "name": "KAIBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c20be0",
+    "name": "KBookAppendixCenter",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20c00",
+        "name": "TSingleton<KBookAppendixCenter>",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c2cf60",
+    "name": "KEMailAttachmentObj",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c2cf80",
+        "name": "IEMailAttachmentObj",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c254e0",
+    "name": "KEquipRecycleConfig",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c21ab0",
+    "name": "KFollowerPassivitAI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25e50",
+        "name": "KAIBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24690",
+    "name": "KCollectCoatEnchants",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c244b0",
+        "name": "KItemCollect",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c242a0",
+    "name": "KCommonEnhanceUnbind",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c262c0",
+        "name": "KCommonEnhanceBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c20a00",
+    "name": "KG_AsyncSocketStream",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20aa0",
+        "name": "IKG_SocketStream",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c232d0",
+    "name": "KAIClientAutoFightEmei",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25e50",
+        "name": "KAIBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24ee0",
+    "name": "KCommonEnhanceEquipFeed",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c262c0",
+        "name": "KCommonEnhanceBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c223c0",
+    "name": "KCorpseRevivalBerserkAI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c22400",
+        "name": "KCorpseRevivalAI",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c223e0",
+    "name": "KCorpseRevivalPassiveAI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c22400",
+        "name": "KCorpseRevivalAI",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c20a20",
+    "name": "KG_SecuritySocketStream",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20aa0",
+        "name": "IKG_SocketStream",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c26340",
+    "name": "KCommonEnhanceEmbroidery",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c262c0",
+        "name": "KCommonEnhanceBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c25710",
+    "name": "KSubsidiaryDataItemEntry",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25730",
+        "name": "ISubsidiaryDataEntry",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c25900",
+    "name": "KCommonEnhanceUnbindSuper",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c262c0",
+        "name": "KCommonEnhanceBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24de0",
+    "name": "KCommonEnhanceEquipFeedResetGrow",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c262c0",
+        "name": "KCommonEnhanceBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24e60",
+    "name": "KCommonEnhanceEquipFeedResetUnlock",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c262c0",
+        "name": "KCommonEnhanceBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c259a0",
+    "name": "KSubsidiaryDataItemEntry_LeftPearl",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25710",
+        "name": "KSubsidiaryDataItemEntry",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c25210",
+    "name": "KFightTeamRank_eTEAM_RANK_NEW_CREATE",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25230",
+        "name": "KFightTeamRank",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c257c0",
+    "name": "KSubsidiaryDataItemEntry_BookAppendix",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25710",
+        "name": "KSubsidiaryDataItemEntry",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c251d0",
+    "name": "KFightTeamRank_eTEAM_RANK_SCORE_MASTER",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25230",
+        "name": "KFightTeamRank",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c251f0",
+    "name": "KFightTeamRank_eTEAM_RANK_SCORE_NEWCOMER",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25230",
+        "name": "KFightTeamRank",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c25520",
+    "name": "KGem",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c26f50",
+    "name": "KLua",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c22590",
+    "name": "KNpc",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20c50",
+        "name": "KCharacter",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c23740",
+    "name": "KCamp",
+    "kind": "multiple_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20c70",
+        "name": "KCoreObject",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      },
+      {
+        "typeinfo": "0x1c23780",
+        "name": "ICamp",
+        "offset_or_vtable_offset": 112,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ],
+    "flags": 0,
+    "base_count": 2
+  },
+  {
+    "typeinfo": "0x1c22e60",
+    "name": "KItem",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20c70",
+        "name": "KCoreObject",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c20c30",
+    "name": "KTeam",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20c70",
+        "name": "KCoreObject",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c25020",
+    "name": "KCDKey",
+    "kind": "multiple_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25060",
+        "name": "TSingleton<KCDKey>",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      },
+      {
+        "typeinfo": "0x1c25070",
+        "name": "IRequireClient",
+        "offset_or_vtable_offset": 8,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ],
+    "flags": 0,
+    "base_count": 2
+  },
+  {
+    "typeinfo": "0x1c22950",
+    "name": "KSkill",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c22970",
+        "name": "ISkill",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c25560",
+    "name": "KGemCfg",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c25ea0",
+    "name": "KMissle",
+    "kind": "multiple_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25ed0",
+        "name": "KMissleDataStruct",
+        "offset_or_vtable_offset": 8,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ],
+    "flags": 0,
+    "base_count": 1
+  },
+  {
+    "typeinfo": "0x1c25ed0",
+    "name": "KMissleDataStruct",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c20e00",
+    "name": "KPlayer",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20c70",
+        "name": "KCoreObject",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c25420",
+    "name": "K3V3Hall",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25440",
+        "name": "I3v3Hall",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c26800",
+    "name": "KIniFile",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c26820",
+        "name": "IIniFile",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c26ec0",
+    "name": "KLogFile",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c26c60",
+    "name": "KTabFile",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c26c80",
+        "name": "ITabFile",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c22f60",
+    "name": "KTrigger",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20c70",
+        "name": "KCoreObject",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c20cc0",
+    "name": "KBlueBoss",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c20f70",
+    "name": "KClientAI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20f10",
+        "name": "IAI",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c22030",
+    "name": "KDeludeAI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20f10",
+        "name": "IAI",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c210b0",
+    "name": "KDialogAI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25e50",
+        "name": "KAIBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c2cd80",
+    "name": "KEMailObj",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c2cda0",
+        "name": "IEMailObj",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c21970",
+    "name": "KEscapeAI",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c25e50",
+        "name": "KAIBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c206a0",
+    "name": "KG_Buffer",
+    "kind": "multiple_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20700",
+        "name": "IKG_Buffer",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      },
+      {
+        "typeinfo": "0x1c206e0",
+        "name": "IKG_Buffer_ReSize",
+        "offset_or_vtable_offset": 8,
+        "virtual": false,
+        "public": false,
+        "external": false
+      }
+    ],
+    "flags": 1,
+    "base_count": 2
+  },
+  {
+    "typeinfo": "0x1c20c10",
+    "name": "KObserver",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20c50",
+        "name": "KCharacter",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c26970",
+    "name": "KPackFile",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c26990",
+        "name": "IFile",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c21910",
+    "name": "KSMAiMove",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c21950",
+        "name": "KSMAi",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c23d60",
+    "name": "KTCWDBoss",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c23d80",
+        "name": "KTCWDBase",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c23800",
+    "name": "KLingShiAttr::tagLingShiAttrElem",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20c80",
+        "name": "KNode",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c22800",
+    "name": "KNpcAttribute::KCustomStateNode",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c20c80",
+        "name": "KNode",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24160",
+    "name": "KNpcEvent2Magic::KMagicValue",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c24150",
+    "name": "KNpcEvent2Magic::IMagicValueSet",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c24190",
+    "name": "KNpcEvent2Magic::KMagicValueSet<KNpcEvent2Magic::KMagicValue>",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c24150",
+        "name": "KNpcEvent2Magic::IMagicValueSet",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24170",
+    "name": "KNpcEvent2Magic::KMagicValueSet<KNpcEvent2Magic::tagLifeDamage2MagicValue>",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c24150",
+        "name": "KNpcEvent2Magic::IMagicValueSet",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24140",
+    "name": "KNpcEvent2Magic::KMagicValueSetFactory::IMagicValueSetPool",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c240e0",
+    "name": "KNpcEvent2Magic::KMagicValueSetFactory::KMagicValueSetPool<KNpcEvent2Magic::KMagicValue>",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c24140",
+        "name": "KNpcEvent2Magic::KMagicValueSetFactory::IMagicValueSetPool",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24100",
+    "name": "KNpcEvent2Magic::KMagicValueSetFactory::KMagicValueSetPool<KNpcEvent2Magic::tagLifeDamage2MagicValue>",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c24140",
+        "name": "KNpcEvent2Magic::KMagicValueSetFactory::IMagicValueSetPool",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24120",
+    "name": "KNpcEvent2Magic::tagLifeDamage2MagicValue",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c24160",
+        "name": "KNpcEvent2Magic::KMagicValue",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c24380",
+    "name": "KPlayerSelectState::tagFunCallback",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c243c0",
+        "name": "KPlayerSelectState::ISelectCallback",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  },
+  {
+    "typeinfo": "0x1c243c0",
+    "name": "KPlayerSelectState::ISelectCallback",
+    "kind": "no_base",
+    "bases": []
+  },
+  {
+    "typeinfo": "0x1c243a0",
+    "name": "KPlayerSelectState::tagScriptCallback",
+    "kind": "single_inheritance",
+    "bases": [
+      {
+        "typeinfo": "0x1c243c0",
+        "name": "KPlayerSelectState::ISelectCallback",
+        "offset_or_vtable_offset": 0,
+        "virtual": false,
+        "public": true,
+        "external": false
+      }
+    ]
+  }
+]
