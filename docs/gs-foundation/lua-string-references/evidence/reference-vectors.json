@@ -1,0 +1,6813 @@
+[
+  {
+    "name": "normal-0",
+    "phase": "PendingStdioAtF992cc",
+    "stop": 16356044,
+    "top": 1,
+    "b0": 27214,
+    "strings": 80,
+    "closures": 60,
+    "count": 3,
+    "free": -1,
+    "capacity": 4,
+    "backing": 256,
+    "stringBacking": 32,
+    "input": 1,
+    "output": 2,
+    "InputPayloadWritten": true,
+    "OutputPayloadWritten": true,
+    "rows": [
+      {
+        "index": 0,
+        "table": true,
+        "str": null,
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 4,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "table": false,
+        "str": "_INPUT",
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 3,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "table": false,
+        "str": "_OUTPUT",
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 3,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      }
+    ],
+    "payload": [
+      {
+        "at": 0,
+        "value": 1,
+        "kind": 1
+      },
+      {
+        "at": 1,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 2,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 3,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 4,
+        "value": 2,
+        "kind": 1
+      },
+      {
+        "at": 5,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 6,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 7,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 8,
+        "value": 6,
+        "kind": 1
+      },
+      {
+        "at": 9,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 10,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 11,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 12,
+        "value": 7,
+        "kind": 1
+      },
+      {
+        "at": 13,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 14,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 15,
+        "value": 0,
+        "kind": 1
+      }
+    ],
+    "trace": [
+      16355987,
+      16355996,
+      16356015,
+      16356032,
+      16356041
+    ]
+  },
+  {
+    "name": "normal-1",
+    "phase": "PendingStdioAtF992cc",
+    "stop": 16356044,
+    "top": 1,
+    "b0": 11166,
+    "strings": 80,
+    "closures": 60,
+    "count": 3,
+    "free": -1,
+    "capacity": 4,
+    "backing": 256,
+    "stringBacking": 32,
+    "input": 1,
+    "output": 2,
+    "InputPayloadWritten": true,
+    "OutputPayloadWritten": true,
+    "rows": [
+      {
+        "index": 0,
+        "table": true,
+        "str": null,
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 4,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "table": false,
+        "str": "_INPUT",
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 3,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "table": false,
+        "str": "_OUTPUT",
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 3,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      }
+    ],
+    "payload": [
+      {
+        "at": 0,
+        "value": 1,
+        "kind": 1
+      },
+      {
+        "at": 1,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 2,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 3,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 4,
+        "value": 2,
+        "kind": 1
+      },
+      {
+        "at": 5,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 6,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 7,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 8,
+        "value": 6,
+        "kind": 1
+      },
+      {
+        "at": 9,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 10,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 11,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 12,
+        "value": 7,
+        "kind": 1
+      },
+      {
+        "at": 13,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 14,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 15,
+        "value": 0,
+        "kind": 1
+      }
+    ],
+    "trace": [
+      16355987,
+      16355996,
+      16356015,
+      16356032,
+      16356041
+    ]
+  },
+  {
+    "name": "normal-10000",
+    "phase": "PendingStdioAtF992cc",
+    "stop": 16356044,
+    "top": 1,
+    "b0": 171150,
+    "strings": 80,
+    "closures": 60,
+    "count": 3,
+    "free": -1,
+    "capacity": 4,
+    "backing": 256,
+    "stringBacking": 32,
+    "input": 1,
+    "output": 2,
+    "InputPayloadWritten": true,
+    "OutputPayloadWritten": true,
+    "rows": [
+      {
+        "index": 0,
+        "table": true,
+        "str": null,
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 4,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "table": false,
+        "str": "_INPUT",
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 3,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "table": false,
+        "str": "_OUTPUT",
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 3,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      }
+    ],
+    "payload": [
+      {
+        "at": 0,
+        "value": 1,
+        "kind": 1
+      },
+      {
+        "at": 1,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 2,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 3,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 4,
+        "value": 2,
+        "kind": 1
+      },
+      {
+        "at": 5,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 6,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 7,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 8,
+        "value": 6,
+        "kind": 1
+      },
+      {
+        "at": 9,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 10,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 11,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 12,
+        "value": 7,
+        "kind": 1
+      },
+      {
+        "at": 13,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 14,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 15,
+        "value": 0,
+        "kind": 1
+      }
+    ],
+    "trace": [
+      16355987,
+      16355996,
+      16356015,
+      16356032,
+      16356041
+    ]
+  },
+  {
+    "name": "owned-224",
+    "phase": "InputReferenceStopped",
+    "stop": 16278833,
+    "top": 2,
+    "b0": 171058,
+    "strings": 79,
+    "closures": 60,
+    "count": 1,
+    "free": -1,
+    "capacity": 4,
+    "backing": 224,
+    "stringBacking": 0,
+    "input": null,
+    "output": null,
+    "InputPayloadWritten": false,
+    "OutputPayloadWritten": false,
+    "rows": [
+      {
+        "index": 0,
+        "table": true,
+        "str": null,
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 4,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      }
+    ],
+    "payload": [
+      {
+        "at": 0,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 1,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 2,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 3,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 4,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 5,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 6,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 7,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 8,
+        "value": 6,
+        "kind": 1
+      },
+      {
+        "at": 9,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 10,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 11,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 12,
+        "value": 7,
+        "kind": 1
+      },
+      {
+        "at": 13,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 14,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 15,
+        "value": 0,
+        "kind": 1
+      }
+    ],
+    "trace": [
+      16355987
+    ]
+  },
+  {
+    "name": "owned-255",
+    "phase": "InputReferenceStopped",
+    "stop": 16278833,
+    "top": 2,
+    "b0": 171058,
+    "strings": 79,
+    "closures": 60,
+    "count": 1,
+    "free": -1,
+    "capacity": 4,
+    "backing": 224,
+    "stringBacking": 0,
+    "input": null,
+    "output": null,
+    "InputPayloadWritten": false,
+    "OutputPayloadWritten": false,
+    "rows": [
+      {
+        "index": 0,
+        "table": true,
+        "str": null,
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 4,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      }
+    ],
+    "payload": [
+      {
+        "at": 0,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 1,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 2,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 3,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 4,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 5,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 6,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 7,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 8,
+        "value": 6,
+        "kind": 1
+      },
+      {
+        "at": 9,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 10,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 11,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 12,
+        "value": 7,
+        "kind": 1
+      },
+      {
+        "at": 13,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 14,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 15,
+        "value": 0,
+        "kind": 1
+      }
+    ],
+    "trace": [
+      16355987
+    ]
+  },
+  {
+    "name": "owned-256",
+    "phase": "PendingStdioAtF992cc",
+    "stop": 16356044,
+    "top": 1,
+    "b0": 171150,
+    "strings": 80,
+    "closures": 60,
+    "count": 3,
+    "free": -1,
+    "capacity": 4,
+    "backing": 256,
+    "stringBacking": 32,
+    "input": 1,
+    "output": 2,
+    "InputPayloadWritten": true,
+    "OutputPayloadWritten": true,
+    "rows": [
+      {
+        "index": 0,
+        "table": true,
+        "str": null,
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 4,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "table": false,
+        "str": "_INPUT",
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 3,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "table": false,
+        "str": "_OUTPUT",
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 3,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      }
+    ],
+    "payload": [
+      {
+        "at": 0,
+        "value": 1,
+        "kind": 1
+      },
+      {
+        "at": 1,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 2,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 3,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 4,
+        "value": 2,
+        "kind": 1
+      },
+      {
+        "at": 5,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 6,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 7,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 8,
+        "value": 6,
+        "kind": 1
+      },
+      {
+        "at": 9,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 10,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 11,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 12,
+        "value": 7,
+        "kind": 1
+      },
+      {
+        "at": 13,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 14,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 15,
+        "value": 0,
+        "kind": 1
+      }
+    ],
+    "trace": [
+      16355987,
+      16355996,
+      16356015,
+      16356032,
+      16356041
+    ]
+  },
+  {
+    "name": "metadata-0",
+    "phase": "InputReferenceStopped",
+    "stop": 16278833,
+    "top": 2,
+    "b0": 171058,
+    "strings": 79,
+    "closures": 60,
+    "count": 1,
+    "free": -1,
+    "capacity": 4,
+    "backing": 224,
+    "stringBacking": 0,
+    "input": null,
+    "output": null,
+    "InputPayloadWritten": false,
+    "OutputPayloadWritten": false,
+    "rows": [
+      {
+        "index": 0,
+        "table": true,
+        "str": null,
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 4,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      }
+    ],
+    "payload": [
+      {
+        "at": 0,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 1,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 2,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 3,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 4,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 5,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 6,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 7,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 8,
+        "value": 6,
+        "kind": 1
+      },
+      {
+        "at": 9,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 10,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 11,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 12,
+        "value": 7,
+        "kind": 1
+      },
+      {
+        "at": 13,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 14,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 15,
+        "value": 0,
+        "kind": 1
+      }
+    ],
+    "trace": [
+      16355987
+    ]
+  },
+  {
+    "name": "metadata-31",
+    "phase": "InputReferenceStopped",
+    "stop": 16278833,
+    "top": 2,
+    "b0": 171058,
+    "strings": 79,
+    "closures": 60,
+    "count": 1,
+    "free": -1,
+    "capacity": 4,
+    "backing": 224,
+    "stringBacking": 0,
+    "input": null,
+    "output": null,
+    "InputPayloadWritten": false,
+    "OutputPayloadWritten": false,
+    "rows": [
+      {
+        "index": 0,
+        "table": true,
+        "str": null,
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 4,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      }
+    ],
+    "payload": [
+      {
+        "at": 0,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 1,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 2,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 3,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 4,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 5,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 6,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 7,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 8,
+        "value": 6,
+        "kind": 1
+      },
+      {
+        "at": 9,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 10,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 11,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 12,
+        "value": 7,
+        "kind": 1
+      },
+      {
+        "at": 13,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 14,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 15,
+        "value": 0,
+        "kind": 1
+      }
+    ],
+    "trace": [
+      16355987
+    ]
+  },
+  {
+    "name": "metadata-32",
+    "phase": "PendingStdioAtF992cc",
+    "stop": 16356044,
+    "top": 1,
+    "b0": 171150,
+    "strings": 80,
+    "closures": 60,
+    "count": 3,
+    "free": -1,
+    "capacity": 4,
+    "backing": 256,
+    "stringBacking": 32,
+    "input": 1,
+    "output": 2,
+    "InputPayloadWritten": true,
+    "OutputPayloadWritten": true,
+    "rows": [
+      {
+        "index": 0,
+        "table": true,
+        "str": null,
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 4,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "table": false,
+        "str": "_INPUT",
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 3,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "table": false,
+        "str": "_OUTPUT",
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 3,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      }
+    ],
+    "payload": [
+      {
+        "at": 0,
+        "value": 1,
+        "kind": 1
+      },
+      {
+        "at": 1,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 2,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 3,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 4,
+        "value": 2,
+        "kind": 1
+      },
+      {
+        "at": 5,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 6,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 7,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 8,
+        "value": 6,
+        "kind": 1
+      },
+      {
+        "at": 9,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 10,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 11,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 12,
+        "value": 7,
+        "kind": 1
+      },
+      {
+        "at": 13,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 14,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 15,
+        "value": 0,
+        "kind": 1
+      }
+    ],
+    "trace": [
+      16355987,
+      16355996,
+      16356015,
+      16356032,
+      16356041
+    ]
+  },
+  {
+    "name": "strings-79",
+    "phase": "OutputPushStopped",
+    "stop": 16276125,
+    "top": 1,
+    "b0": 171082,
+    "strings": 79,
+    "closures": 60,
+    "count": 2,
+    "free": -1,
+    "capacity": 4,
+    "backing": 256,
+    "stringBacking": 32,
+    "input": 1,
+    "output": null,
+    "InputPayloadWritten": true,
+    "OutputPayloadWritten": false,
+    "rows": [
+      {
+        "index": 0,
+        "table": true,
+        "str": null,
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 4,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "table": false,
+        "str": "_INPUT",
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 3,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      }
+    ],
+    "payload": [
+      {
+        "at": 0,
+        "value": 1,
+        "kind": 1
+      },
+      {
+        "at": 1,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 2,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 3,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 4,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 5,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 6,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 7,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 8,
+        "value": 6,
+        "kind": 1
+      },
+      {
+        "at": 9,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 10,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 11,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 12,
+        "value": 7,
+        "kind": 1
+      },
+      {
+        "at": 13,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 14,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 15,
+        "value": 0,
+        "kind": 1
+      }
+    ],
+    "trace": [
+      16355987,
+      16355996,
+      16356015
+    ]
+  },
+  {
+    "name": "stack-80479",
+    "phase": "OutputPushStopped",
+    "stop": 16276120,
+    "top": 1,
+    "b0": 171082,
+    "strings": 79,
+    "closures": 60,
+    "count": 2,
+    "free": -1,
+    "capacity": 4,
+    "backing": 256,
+    "stringBacking": 32,
+    "input": 1,
+    "output": null,
+    "InputPayloadWritten": true,
+    "OutputPayloadWritten": false,
+    "rows": [
+      {
+        "index": 0,
+        "table": true,
+        "str": null,
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 4,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "table": false,
+        "str": "_INPUT",
+        "status": -4,
+        "bytes": [
+          {
+            "at": 0,
+            "value": 3,
+            "kind": 1
+          },
+          {
+            "at": 1,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 2,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 3,
+            "value": 0,
+            "kind": 1
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 2
+          },
+          {
+            "at": 16,
+            "value": 252,
+            "kind": 1
+          },
+          {
+            "at": 17,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 18,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 19,
+            "value": 255,
+            "kind": 1
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "table": false,
+        "str": null,
+        "status": null,
+        "bytes": [
+          {
+            "at": 0,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 1,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 2,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 3,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 4,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 5,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 6,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 7,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 8,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 9,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 10,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 11,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 12,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 13,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 14,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 15,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 16,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 17,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 18,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 19,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 20,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 21,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 22,
+            "value": null,
+            "kind": 0
+          },
+          {
+            "at": 23,
+            "value": null,
+            "kind": 0
+          }
+        ]
+      }
+    ],
+    "payload": [
+      {
+        "at": 0,
+        "value": 1,
+        "kind": 1
+      },
+      {
+        "at": 1,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 2,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 3,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 4,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 5,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 6,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 7,
+        "value": null,
+        "kind": 0
+      },
+      {
+        "at": 8,
+        "value": 6,
+        "kind": 1
+      },
+      {
+        "at": 9,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 10,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 11,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 12,
+        "value": 7,
+        "kind": 1
+      },
+      {
+        "at": 13,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 14,
+        "value": 0,
+        "kind": 1
+      },
+      {
+        "at": 15,
+        "value": 0,
+        "kind": 1
+      }
+    ],
+    "trace": [
+      16355987,
+      16355996,
+      16356015
+    ]
+  }
+]

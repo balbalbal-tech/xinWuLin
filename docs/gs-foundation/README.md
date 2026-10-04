@@ -682,3 +682,7 @@ See the module README for exact input bindings and repeatable CLI examples; test
 - Concrete world/actor services beyond the tested scheduling boundaries, with original names and evidence
 
 See [overall plan](../gs-reconstruction/README.md) and [NPC/quest source audit](../gs-server-authority/npc-quest/README.md). Existing client-reference gameplay remains a historical fixture, not an input to these modules.
+
+## Stage 155: actual string references and userdata IDs
+
+[The two string saves](lua-string-references/README.md) retain the same actual reference array, copy real interned strings and knownness in source order, and write the returned IDs into the original userdata payload. Independent Release acceptance passes44 scenarios/851 checks,4,091 source/row/knownness checks and26 compatibility checks;619 exact before dependencies and the latest clean server build pass0/0. [Integration evidence](lua-string-references-integration.json) separates ten worker builds and eleven identical old JSON outputs. Mixed table/string growth, overwrite, reuse, partial failures and disposal are tested. Final payload is1,2,6,7 with count3,top1,strings80 and sourceB0=171150. Execution stops at f992cc before standard-stream argument preparation; FILE resources, GC and registered function execution remain open.

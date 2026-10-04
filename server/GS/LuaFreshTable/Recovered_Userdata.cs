@@ -4,7 +4,7 @@ namespace Jianxia2.Server.GS.LuaFreshTable;
 public enum New_UserdataByteKind : byte { Unknown, SourceScalar, SourceNullPointer, ManagedReference }
 public readonly record struct New_UserdataByteObservation(byte? Value, New_UserdataByteKind Kind);
 public readonly record struct New_UserdataReferenceObservation(bool IsKnown, Recovered_UserdataAtF8eece? Object);
-public sealed class New_UserdataPayloadView
+public sealed partial class New_UserdataPayloadView
 {
     internal New_UserdataPayloadView(Recovered_UserdataAtF8eece owner) { Object = owner; }
     public Recovered_UserdataAtF8eece Object { get; }
@@ -16,7 +16,7 @@ public sealed class New_UserdataPayloadView
     internal void Recovered_TagAtF991e5(int value) => Object.NewWritePayloadTag(this, 8, value);
     internal void Recovered_TagAtF991f8(int value) => Object.NewWritePayloadTag(this, 12, value);
 }
-public sealed class Recovered_UserdataAtF8eece
+public sealed partial class Recovered_UserdataAtF8eece
 {
     private byte[]? _bytes = new byte[56], _known = new byte[56];
     private readonly New_UserdataPayloadView _payload;

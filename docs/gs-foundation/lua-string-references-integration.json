@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "195caabc32d637e7a6fd64bc1e1eefe9d6692285",
+  "frozenManifestSha256": "1b04088c32df6810dbb257daf37c3200870190f2b5ec8ae768a1c39a1b88b0f5",
+  "frozenChecksumsSha256": "c524ead7e66d45af16e2b848bc09e4fb717b35e9f1a5d9f407bfbe1ef1748e59",
+  "payloadFiles": 37,
+  "sharedProductionFiles": 3,
+  "newProductionFiles": 2,
+  "unchangedDependencies": 619,
+  "parentIndependentValidation": {
+    "configuration": "Release",
+    "newSuite": {
+      "status": "STRING_REFERENCES_PASS",
+      "scenarios": 44,
+      "checks": 851,
+      "nativeExecution": false
+    },
+    "sourceModel": {
+      "status": "STRING_REFERENCES_SOURCE_MODEL_PASS",
+      "checks": 4091,
+      "vectors": 11,
+      "phaseVectors": 11,
+      "mixedVectors": 5,
+      "ranges": 7,
+      "sourceBytes": 1053,
+      "instructions": 34,
+      "calls": 8,
+      "originalFixedReallocations": 0,
+      "sourceChargeDelta": 92,
+      "trackedBackingDelta": 120,
+      "mixedGrowthTrackedPeak": 768,
+      "nextStop": "0xf992cc",
+      "nativeExecution": false
+    },
+    "compatibility": {
+      "status": "EXACT_COMPATIBILITY_PASS",
+      "checks": 26,
+      "cases": [
+        "exact before foundation accepted",
+        "exact current foundation accepted",
+        "whole before recovered server/GS/LuaFreshTable/Recovered_ReferenceRecords.cs",
+        "mixed before/current rejected server/GS/LuaFreshTable/Recovered_ReferenceRecords.cs",
+        "unknown shared mutation rejected server/GS/LuaFreshTable/Recovered_ReferenceRecords.cs",
+        "whole before recovered server/GS/LuaFreshTable/Recovered_Userdata.cs",
+        "mixed before/current rejected server/GS/LuaFreshTable/Recovered_Userdata.cs",
+        "unknown shared mutation rejected server/GS/LuaFreshTable/Recovered_Userdata.cs",
+        "whole before recovered server/GS/LuaContextArrayOwned/Recovered_UserdataLibraryRegistration.cs",
+        "mixed before/current rejected server/GS/LuaContextArrayOwned/Recovered_UserdataLibraryRegistration.cs",
+        "unknown shared mutation rejected server/GS/LuaContextArrayOwned/Recovered_UserdataLibraryRegistration.cs",
+        "payload drift rejected server/GS/LuaFreshTable/Recovered_StringReferences.cs",
+        "payload drift rejected server/GS/LuaContextArrayOwned/Recovered_StringReferenceInitialization.cs",
+        "payload drift rejected docs/gs-foundation/lua-string-references/evidence/shared-delta.json",
+        "payload drift rejected docs/gs-foundation/lua-string-references/evidence/dependency-baseline.json",
+        "payload drift rejected docs/gs-foundation/lua-string-references/evidence/source-contract.json",
+        "payload drift rejected docs/gs-foundation/lua-string-references/evidence/elf-witness.json",
+        "payload drift rejected docs/gs-foundation/lua-string-references/evidence/selected-instructions.asm",
+        "extra assembly source rejected",
+        "nested assembly source rejected",
+        "modified manifest bytes rejected",
+        "missing companion rejected docs/gs-foundation/lua-string-references/evidence/string-references-compatibility.json",
+        "missing companion rejected server/GS/LuaFreshTable/Recovered_StringReferences.cs",
+        "missing companion rejected server/GS/LuaContextArrayOwned/Recovered_StringReferenceInitialization.cs",
+        "missing companion rejected docs/gs-foundation/lua-string-references/baseline/server/GS/LuaFreshTable/Recovered_ReferenceRecords.cs",
+        "dependency project drift rejected"
+      ]
+    },
+    "frozenResultsAndAllThreeVectorSetsEqual": true,
+    "cleanServer": {
+      "committedSourceBase": "195caabc32d637e7a6fd64bc1e1eefe9d6692285",
+      "cleanOwnFiles": 303,
+      "sourceInventorySha256": "c8d95d7ae20c18ea608e5d8cf1f1d134a566652b2f39c709f29df227a374a53f",
+      "overlays": {
+        "server/GS/LuaContextArrayOwned/Recovered_UserdataLibraryRegistration.cs": "f2410a510c0cedafeeb8952c0fcb916ad15e28052ca0ac5871c287d9eb5d3b96",
+        "server/GS/LuaFreshTable/Recovered_ReferenceRecords.cs": "cfbaa91bfacc7b626d4aab5c0f6f79063ee6300d9e202b26dc8cd534db647e1e",
+        "server/GS/LuaFreshTable/Recovered_Userdata.cs": "772f3194b25bdfc4d9249fbbea4ffcd36c61f3e7a79a674e493162ffcf100cfe",
+        "server/GS/LuaContextArrayOwned/Recovered_StringReferenceInitialization.cs": "f640be334190ca4d5e7895b46b2e4e1860c2cc6e4c61c909dcaae6a6c6ad371a",
+        "server/GS/LuaFreshTable/Recovered_StringReferences.cs": "3c4dcf6a743efa939f2350eb97333a5f0f9dff8a7456e8200626ea739bf68eea"
+      },
+      "mainCompileItems": 188,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/",
+        "GS/AsyncStream/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "fb162f7fb5ed712e100d9b50334bfebe2b783beb6cc0bbfb680b32b7336ddd19",
+        "GsFoundation.SetupPayload.dll": "e8b31d56158c1f5651c6bc1c6026beb952129d2f36e1c74e86bcf2e34f070acc",
+        "GsFoundation.SetupSend.LinuxX64.dll": "403e4d16f6b0dc8c18fb205e7b31bd2ca4c679e39b363cc87e2f8393b278732a",
+        "GsFoundation.SocketStartup.dll": "5d33ebaad2f36d41e8ca6e0df60d44487025d1cd053108e44d5061cde00eb434",
+        "GsFoundation.AsyncStream.dll": "9e5b42e98ecb6d48deaa3ae0db2eeaf50a64e4c6a66989aee51f2dd4c32005f0"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverStarted": false,
+      "originalExecuted": false,
+      "worldAssetsCopied": false
+    },
+    "oldBeforeCurrentMatrixRerunByParent": false
+  },
+  "workerAdditionalValidation": {
+    "releaseBuilds": [
+      "new",
+      "before-lua-reference-records",
+      "current-lua-reference-records",
+      "before-lua-cold-startup",
+      "current-lua-cold-startup",
+      "before-lua-userdata-initialization",
+      "current-lua-userdata-initialization",
+      "before-lua-userdata-library-registration",
+      "current-lua-userdata-library-registration",
+      "default"
+    ],
+    "identicalOriginalOutputs": [
+      "lua-reference-records/failure-vectors.json",
+      "lua-reference-records/reference-trace.json",
+      "lua-reference-records/results.json",
+      "lua-cold-startup/results.json",
+      "lua-cold-startup/startup-vectors.json",
+      "lua-userdata-initialization/phase-vectors.json",
+      "lua-userdata-initialization/results.json",
+      "lua-userdata-initialization/userdata-vectors.json",
+      "lua-userdata-library-registration/phase-vectors.json",
+      "lua-userdata-library-registration/registration-vectors.json",
+      "lua-userdata-library-registration/results.json"
+    ],
+    "regressions": [
+      {
+        "suite": "lua-reference-records",
+        "before": {
+          "scenarios": 19,
+          "checks": 6274,
+          "traceEvents": 120,
+          "failureVectors": 3,
+          "privateObservedTypeFixtures": 4,
+          "privateMalformedLinkFixtures": 1,
+          "nativeOrLuaExecution": false,
+          "vmReady": false
+        },
+        "current": {
+          "scenarios": 19,
+          "checks": 6274,
+          "traceEvents": 120,
+          "failureVectors": 3,
+          "privateObservedTypeFixtures": 4,
+          "privateMalformedLinkFixtures": 1,
+          "nativeOrLuaExecution": false,
+          "vmReady": false
+        }
+      },
+      {
+        "suite": "lua-cold-startup",
+        "before": {
+          "scenarios": 72,
+          "checks": 26208,
+          "vectors": 44,
+          "actualNormalStartup": true,
+          "managedExceptionPolicy": true,
+          "originalSetjmpLongjmpOrLuaExecution": false,
+          "vmOrRegistryReady": false,
+          "privateCorruptFixtures": true
+        },
+        "current": {
+          "scenarios": 72,
+          "checks": 26208,
+          "vectors": 44,
+          "actualNormalStartup": true,
+          "managedExceptionPolicy": true,
+          "originalSetjmpLongjmpOrLuaExecution": false,
+          "vmOrRegistryReady": false,
+          "privateCorruptFixtures": true
+        }
+      },
+      {
+        "suite": "lua-userdata-initialization",
+        "before": {
+          "status": "USERDATA_INITIALIZATION_PASS",
+          "scenarios": 43,
+          "checks": 542,
+          "nativeExecution": false
+        },
+        "current": {
+          "status": "USERDATA_INITIALIZATION_PASS",
+          "scenarios": 43,
+          "checks": 542,
+          "nativeExecution": false
+        }
+      },
+      {
+        "suite": "lua-userdata-library-registration",
+        "before": {
+          "status": "USERDATA_LIBRARY_REGISTRATION_PASS",
+          "scenarios": 60,
+          "checks": 846,
+          "nativeExecution": false
+        },
+        "current": {
+          "status": "USERDATA_LIBRARY_REGISTRATION_PASS",
+          "scenarios": 60,
+          "checks": 846,
+          "nativeExecution": false
+        }
+      }
+    ],
+    "priorUserdataLibrarySourceEvidence": {
+      "status": "USERDATA_LIBRARY_SOURCE_MODEL_PASS",
+      "checks": 15317,
+      "vectors": 19,
+      "phaseVectors": 19,
+      "ranges": 11,
+      "sourceBytes": 2036,
+      "instructions": 32,
+      "calls": 11,
+      "wholeGraphSlots": 64,
+      "sourceChargeDelta": 866,
+      "trackedBackingDelta": 1804,
+      "nextStop": "0xf99293",
+      "nativeExecution": false
+    }
+  },
+  "parentEvidenceSha256": {
+    "lua-string-ref-parent-build.txt": "2ae24ebb1edecf64efdebd2e626645aee9f67d2e65b11fedf9703139b2717e6c",
+    "lua-string-ref-parent-tests.txt": "c949da61efb8fc447cf85f207aac4f0397741e02f969b9d0654274f2e6bbd138",
+    "lua-string-ref-parent-static.txt": "61851070ce015c71d4f29fbe50b6a0744eb0b00b218fbd03d13cbb3b098ca14b",
+    "lua-string-ref-parent-clean.txt": "20855c3d6ff534bc4b30ee052ebc71b8e2c806d14ea9d7744552e1654b76a9a1"
+  },
+  "boundaries": [
+    "Same actual four-row reference backing is retained for the two original string saves. Actual count stores produce IDs1/2; source-order word, knownness and typed-string copies precede status−4 and the actual top pop. Partial effects remain observable.",
+    "Actual payload becomes1,2,6,7; row0 remains the startup table, rows1/2 own the actual interned strings, row3 remains unknown. Strings80,closures60,top1,sourceB0=171150. Source growth92 and NEW tracked backing growth120 are distinct from CLR allocation.",
+    "Existing table/nil behavior retains its domain. Actual later4→8 mixed-row growth copies all typed identities/knownness; old backing lifetime, overwrite, free-list reuse and budgets are tested. NEW typed metadata and managed cleanup do not simulate native GC.",
+    "Stops at f992cc before stdio argument preparation. The next missing resource read is f992d3/f992da and call f992eb→f97815. No FILE pointer, stdio body, registered function execution, original GS/vendor/Lua execution, worlddb authority, paused column16 continuation or ServerReady claim."
+  ],
+  "reviewedWhitespaceDiagnostics": {
+    "frozenAsmTrailingSpaceLines": 5,
+    "frozenAsmExtraEofBlankLine": 1,
+    "policy": "Preserve exact regenerated hash-pinned disassembly witness"
+  }
+}

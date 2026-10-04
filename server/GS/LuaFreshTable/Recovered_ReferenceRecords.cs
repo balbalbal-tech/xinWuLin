@@ -53,7 +53,7 @@ public readonly record struct New_ReferenceTableObservation(bool IsKnown, Recove
 public readonly record struct New_ReferenceWordObservation(int? Value, uint? SourceStoreAddress);
 public readonly record struct New_ReferenceArrayObservation(bool IsKnown, Recovered_ReferenceRows? Rows, uint? SourceStoreAddress);
 /// <summary>Actual owned 24-byte records, byte evidence and typed references. Array padding/spare rows begin unknown.</summary>
-public sealed class Recovered_ReferenceRows
+public sealed partial class Recovered_ReferenceRows
 {
     private byte[]? _bytes, _kinds;
     private Recovered_TableAtF8f6e8?[]? _tables;
@@ -65,25 +65,25 @@ public sealed class Recovered_ReferenceRows
     }
     public int Capacity { get; }
     public bool NewStorageReleased => _bytes is null;
-    public long NewOwnedBackingBytes => (_bytes?.LongLength ?? 0) + (_kinds?.LongLength ?? 0) + (_tables?.LongLength ?? 0) * IntPtr.Size;
+    public long NewOwnedBackingBytes => (_bytes?.LongLength ?? 0) + (_kinds?.LongLength ?? 0) + (_tables?.LongLength ?? 0) * IntPtr.Size + NewStringReferenceBackingBytes;
     public New_ReferenceByteObservation ObserveByte(int row, int offset)
     { Check(row); if (offset is < 0 or >= 24) throw new ArgumentOutOfRangeException(nameof(offset)); int at = row * 24 + offset; var kind = (New_ReferenceByteKind)_kinds![at]; return new(kind == New_ReferenceByteKind.SourceScalar ? _bytes![at] : null, kind); }
     public New_ReferenceTableObservation ObserveTable(int row)
-    { Check(row); bool known = _kinds![row * 24 + 8] == (byte)New_ReferenceByteKind.ManagedReference; return new(known, known ? _tables![row] : null); }
+    { Check(row); bool known = _kinds![row * 24 + 8] == (byte)New_ReferenceByteKind.ManagedReference && _tables![row] is not null; return new(known, known ? _tables![row] : null); }
     public int? ObserveStatusAt10(int row)
     { Check(row); for (int i = 16; i < 20; i++) if (_kinds![row * 24 + i] != (byte)New_ReferenceByteKind.SourceScalar) return null; return BinaryPrimitives.ReadInt32LittleEndian(_bytes!.AsSpan(row * 24 + 16)); }
     internal void NewCopyReallocatedArray(Recovered_ReferenceRows old)
     {
         int rows = Math.Min(Capacity, old.Capacity), bytes = checked(rows * 24);
-        old._bytes!.AsSpan(0, bytes).CopyTo(_bytes); old._kinds!.AsSpan(0, bytes).CopyTo(_kinds); old._tables!.AsSpan(0, rows).CopyTo(_tables);
+        old._bytes!.AsSpan(0, bytes).CopyTo(_bytes); old._kinds!.AsSpan(0, bytes).CopyTo(_kinds); old._tables!.AsSpan(0, rows).CopyTo(_tables); NewCopyReallocatedStringReferences(old);
     }
     internal void Recovered_CopyStackValueAtF865a5(int row, New_StackPosition slot)
-    { slot.Storage.Recovered_CopyValueAtF865a5(slot.CellIndex, _bytes!.AsSpan(row * 24, 16), _kinds!.AsSpan(row * 24, 16), out var table); _tables![row] = table; }
+    { slot.Storage.Recovered_CopyValueAtF865a5(slot.CellIndex, _bytes!.AsSpan(row * 24, 16), _kinds!.AsSpan(row * 24, 16), out var table); _tables![row] = table; NewDropStringReferenceForTable(row); }
     internal void Recovered_StoreStatus(int row, int status)
     { BinaryPrimitives.WriteInt32LittleEndian(_bytes!.AsSpan(row * 24 + 16), status); _kinds!.AsSpan(row * 24 + 16, 4).Fill((byte)New_ReferenceByteKind.SourceScalar); }
     private void Check(int row)
     { if (_bytes is null) throw new ObjectDisposedException(nameof(Recovered_ReferenceRows)); if (row < 0 || row >= Capacity) throw new ArgumentOutOfRangeException(nameof(row)); }
-    internal void NewRelease() { _bytes = null; _kinds = null; _tables = null; }
+    internal void NewRelease() { NewReleaseStringReferences(); _bytes = null; _kinds = null; _tables = null; }
 }
 public sealed record New_ReferenceLimits
 {
@@ -109,7 +109,7 @@ public readonly record struct New_ReferenceReleaseResult(New_ReferenceReleaseOut
 { public bool NativeExecutionOccurred => false; }
 
 /// <summary>A separate actual +98/+a0/+a4 fragment sharing the same stack and TableOwner; not the script registry tree or context array.</summary>
-public sealed class Recovered_ReferenceRecordOwner : IDisposable
+public sealed partial class Recovered_ReferenceRecordOwner : IDisposable
 {
     private static readonly object ClaimLock = new();
     private static readonly ConditionalWeakTable<Recovered_TableOwner, Recovered_ReferenceRecordOwner> Claims = new();
@@ -144,7 +144,7 @@ public sealed class Recovered_ReferenceRecordOwner : IDisposable
     }
     public New_ReferenceSaveResult Recovered_SaveAtF86477(int rawMode)
     {
-        RequireLive(); if (_stopped) return Result(New_ReferenceSaveOutcome.PreviousCallIncomplete);
+        RequireLive(); if (_stopped || NewStringReferencePending) return Result(New_ReferenceSaveOutcome.PreviousCallIncomplete);
         if (Stack.NewDisposed || Tables.NewDisposed) return Result(New_ReferenceSaveOutcome.SharedOwnerUnavailable); // NEW borrowed-lifetime admission
         var input = Stack.Recovered_ReadReferenceInputAtF86487();
         if (input.State == New_ReferenceStackState.KnownTypeOne)
@@ -165,7 +165,7 @@ public sealed class Recovered_ReferenceRecordOwner : IDisposable
             realloc = plan.Value.Decision == Recovered_GrowVectorDecision.AllocateRounded;
             ulong capacity = realloc ? plan.Value.RoundedCount!.Value : (ulong)(_rows?.Capacity ?? 0);
             if (count >= _limits.MaximumRecords || capacity > (ulong)_limits.MaximumRecords || capacity <= (ulong)count) return Result(New_ReferenceSaveOutcome.CountOrCapacityRejected, plan: plan);
-            long bytes = checked((long)capacity * (48 + IntPtr.Size));
+            long bytes = checked((long)capacity * (48 + IntPtr.Size + (_rows?.NewStringReferenceBackingBytes > 0 ? IntPtr.Size : 0)));
             if (bytes > _limits.MaximumOwnedBackingBytes) return Result(New_ReferenceSaveOutcome.BackingBudgetRejected, plan: plan);
             if (realloc && bytes + NewOwnedBackingBytes > _limits.MaximumReallocationPeakBytes) return Result(New_ReferenceSaveOutcome.ReallocationPeakRejected, plan: plan);
             if (realloc)
@@ -197,7 +197,7 @@ public sealed class Recovered_ReferenceRecordOwner : IDisposable
     public New_ReferenceReleaseResult Recovered_ReleaseAtF86763(int index)
     {
         if (index < 0) return new(New_ReferenceReleaseOutcome.NegativeIndexNoEffect, false, false); // original before receiver read, also before NEW disposed check
-        RequireLive(); if (_stopped) return new(New_ReferenceReleaseOutcome.PreviousCallIncomplete, false, false);
+        RequireLive(); if (_stopped || NewStringReferencePending) return new(New_ReferenceReleaseOutcome.PreviousCallIncomplete, false, false);
         if (Stack.NewDisposed || Tables.NewDisposed) return new(New_ReferenceReleaseOutcome.SharedOwnerUnavailable, false, false); // NEW, after original negative fast path
         if (!_arrayKnown || !_count.Value.HasValue || !_free.Value.HasValue) return new(New_ReferenceReleaseOutcome.UninitializedReferenceFields, false, false);
         int count = _count.Value.Value;

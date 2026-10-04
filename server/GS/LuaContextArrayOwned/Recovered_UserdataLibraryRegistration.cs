@@ -46,6 +46,10 @@ public sealed class Recovered_UserdataLibraryRegistrationPrefix : IDisposable
         _startup = startup; _initialization = initialization; _nodeReferenceBudget = maximumNodeReferenceBytes; _nodeLinkBudget = maximumNodeLinkBytes; _stringReferenceBudget = maximumStringReferenceBytes;
         lock (ClaimLock) { if (Claims.TryGetValue(startup, out _)) throw new InvalidOperationException("NEW one-shot fixed userdata registration already claimed."); Claims.Add(startup, this); }
     }
+    internal New_UserdataPayloadView? NewPayloadForStringReferences(Recovered_ColdStartup startup)
+        => ReferenceEquals(_startup, startup) && _initialization is not null && _initialization.NewStoppedForUserdataLibrary(startup) &&
+           Phase == New_UserdataLibraryPhase.PendingStringReferenceAtF99293 && CompletedEntries == 9 && InputPush?.TopAdvanced == true
+           ? _initialization.Payload : null;
     private void Step(uint at) => _trace.Add(new(CurrentEntry, at));
     private New_UserdataLibraryPhase Stop(New_UserdataLibraryPhase phase, uint at)
     { StoppedBeforeAddress = at; return Phase = phase; }

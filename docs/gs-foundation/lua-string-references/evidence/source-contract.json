@@ -1,0 +1,63 @@
+{
+  "scope": "same-array string reference appends and two actual userdata payload ID writes",
+  "entry": "0xf99293",
+  "stopBefore": "0xf992cc",
+  "precondition": {
+    "referenceCapacity": 4,
+    "count": 1,
+    "free": -1,
+    "row0": "actual prior table",
+    "top": 2,
+    "topString": "_INPUT"
+  },
+  "sourceReallocations": 0,
+  "sourceRowBytes": 24,
+  "newStringReferenceBacking": 32,
+  "sameArraySourceOrder": [
+    "publish98",
+    "charge24",
+    "readCountAndIncrement",
+    "locateDestination",
+    "rereadTopMinus1",
+    "copyFirstWord",
+    "copyStringReference",
+    "rereadArrayAndStoreMinus4",
+    "rereadTopAndPop",
+    "returnActualIndex"
+  ],
+  "normalModel": {
+    "references": 3,
+    "capacity": 4,
+    "free": -1,
+    "ids": [
+      1,
+      2
+    ],
+    "payloadWords": [
+      1,
+      2,
+      6,
+      7
+    ],
+    "top": 1,
+    "strings": 80,
+    "closures": 60,
+    "b0AtRaw10000": 171150,
+    "sourceChargeDelta": 92,
+    "trackedBackingDelta": 120
+  },
+  "oldTableMixedGrowth": {
+    "nextOldCount": 3,
+    "roundedCapacity": 8,
+    "trackedNewBlock": 512,
+    "trackedDualBlockPeak": 768,
+    "sourceAppendCharge": 24
+  },
+  "notImplemented": [
+    "string reference free-slot reuse or growth producer",
+    "stdio FILE resources",
+    "native GC",
+    "function bodies"
+  ],
+  "sharedFiles": 3
+}

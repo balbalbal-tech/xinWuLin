@@ -1,0 +1,623 @@
+{
+  "sourceSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "ranges": [
+    {
+      "label": "two string reference caller and next stdio boundary",
+      "address": "0xf99271",
+      "endExclusive": "0xf992f0",
+      "sha256": "5beb3a1fcdc423787297af8df89efd5454c4067bab0abdb310ad7ea7af63e99e",
+      "hex": "488b15e84dc800488b45d84889d64889c7e865c8feff488b45d8be010000004889c7e8dfd1feff488b55e08902488b15c34dc800488b45d84889d64889c7e838c8feff488b45d8be010000004889c7e8b2d1feff488b55e0894204488b0d8d4dc800488b052e4def00488b10488b5de0488b45d84889de4889c7e825e5ffff"
+    },
+    {
+      "label": "reference save original array count copy marker and pop",
+      "address": "0xf86477",
+      "endExclusive": "0xf86606",
+      "sha256": "011bce9de188bd0286505f497540cfb8ca2c0313660c8b426aaada456e32ed09",
+      "hex": "554889e5534883ec3848897dd88975d4488b45d8488b004883e8108b0083f801750cc745ecffffffffe945010000488b45d88b80a400000083f8ff7441488b45d88b80a40000008945ec488b45d8488b88980000008b45ec4863d04889d04801c04801d048c1e003488d04018b5010488b45d88990a4000000e983000000488b45d88b80a00000004863d0488b45d8488b9898000000488b45d848c70424fdffff7f4c8d0d008c5f0041b818000000b9010000004889de4889c7e82a4a00004889c2488b45d848899098000000488b45d8488b80b0000000488d5018488b45d8488990b0000000488b45d88b80a00000008945ec8d5001488b45d88990a0000000488b45d8488b88980000008b45ec4863d04889d04801c04801d048c1e003488d0401488b55d8488b124883ea10488b0a488908488b520848895008488b45d8488b88980000008b45ec4863d04889d04801c04801d048c1e003488d1401837dd4007407b8fcffffffeb05b8feffffff894210488b45d8488b00488d50f0488b45d84889108b45ec4883c4385bc9c3"
+    },
+    {
+      "label": "existing reference release free-link stores",
+      "address": "0xf86763",
+      "endExclusive": "0xf867b2",
+      "sha256": "304f30a495b335777bd4c9b85c4dd7aff44dde81a619d299d7a22fea6e59d6ba",
+      "hex": "554889e548897df88975f4837df400783c488b45f8488b88980000008b45f44863d04889d04801c04801d048c1e003488d1401488b45f88b80a4000000894210488b45f88b55f48990a4000000c9c3"
+    },
+    {
+      "label": "original growvector no-allocation branch",
+      "address": "0xf8af60",
+      "endExclusive": "0xf8b008",
+      "sha256": "466cfef84f46b224e57b30dd5ea842773a734884ae48d522a0827d948795307f",
+      "hex": "554889e54883ec4048897de8488975e0488955d848894dd04c8945c84c894dc0488b45d0488b55d8488d0402488945f8488b45d0488b55104889d14829c14889c8483b45d87713488b55c0488b45e84889d64889c7e87eeaffff488b45d8488b55f84831d0483b45d8760e48837dd800740d48837df8037706488b45e0eb27488b45f84889c7e8b50000004889c2480faf55c8488b4de0488b45e84889ce4889c7e802000000c9c3"
+    },
+    {
+      "label": "reference capacity rounding",
+      "address": "0xf8b0a0",
+      "endExclusive": "0xf8b0c6",
+      "sha256": "15620a22fd818886897fbb110c93873c7d6f509547525c44d7cc3fed708213d4",
+      "hex": "554889e548897de848c745f804000000eb0448d165f8488b45f8483b45e876f2488b45f8c9c3"
+    },
+    {
+      "label": "existing string push",
+      "address": "0xf85a6a",
+      "endExclusive": "0xf85b35",
+      "sha256": "374c622e4992340487321f61ffb6cc5809d04091db0f7f946cec8895c1e537bc",
+      "hex": "554889e5534883ec2848897de8488975e0488955d8488b45e8488b18488b55d8488b4de0488b45e84889ce4889c7e8c492000048894308488b45e8488b00c70003000000488b45e8488b10488b45e8488b40104839c27511488b45e8be010000004889c7e8f7310000488b45e8488b00488d5010488b45e84889104883c4285bc9c3554889e54883ec1048897df8488975f048837df000750e488b45f84889c7e8a3feffffeb22488b45f04889c7e8bb584cff4889c2488b4df0488b45f84889ce4889c7e837ffffffc9c3"
+    },
+    {
+      "label": "actual cold reference array initialization",
+      "address": "0xf8e67d",
+      "endExclusive": "0xf8e6a4",
+      "sha256": "0bf58fb2a25b5a3892d3e81e6854358ce7be6d4f2b850b16d67872b0a3795f5d",
+      "hex": "48c7809800000000000000488b45f8c780a000000000000000488b45f8c780a4000000ffffffff"
+    }
+  ],
+  "registrationTable": {
+    "address": "0x1c1dd80",
+    "count": 35,
+    "recordBytes": 16,
+    "sha256": "b40a344c209018d0fa57b1f1b9e0bb502c6496568b2b95f1b8463665ee88e04c",
+    "entries": [
+      {
+        "index": 0,
+        "recordAddress": "0x1c1dd80",
+        "nameAddress": "0x1580220",
+        "name": "_ALERT",
+        "nameNulHex": "5f414c45525400",
+        "functionAddress": "0xf950f4",
+        "recordHex": "2002580100000000f450f90000000000"
+      },
+      {
+        "index": 1,
+        "recordAddress": "0x1c1dd90",
+        "nameAddress": "0x1580351",
+        "name": "_ERRORMESSAGE",
+        "nameNulHex": "5f4552524f524d45535341474500",
+        "functionAddress": "0xf95143",
+        "recordHex": "51035801000000004351f90000000000"
+      },
+      {
+        "index": 2,
+        "recordAddress": "0x1c1dda0",
+        "nameAddress": "0x1580497",
+        "name": "call",
+        "nameNulHex": "63616c6c00",
+        "functionAddress": "0xf95ce0",
+        "recordHex": "9704580100000000e05cf90000000000"
+      },
+      {
+        "index": 3,
+        "recordAddress": "0x1c1ddb0",
+        "nameAddress": "0x158049c",
+        "name": "collectgarbage",
+        "nameNulHex": "636f6c6c6563746761726261676500",
+        "functionAddress": "0xf95a5a",
+        "recordHex": "9c045801000000005a5af90000000000"
+      },
+      {
+        "index": 4,
+        "recordAddress": "0x1c1ddc0",
+        "nameAddress": "0x15804ab",
+        "name": "copytagmethods",
+        "nameNulHex": "636f70797461676d6574686f647300",
+        "functionAddress": "0xf956f1",
+        "recordHex": "ab04580100000000f156f90000000000"
+      },
+      {
+        "index": 5,
+        "recordAddress": "0x1c1ddd0",
+        "nameAddress": "0x15804ba",
+        "name": "dofile",
+        "nameNulHex": "646f66696c6500",
+        "functionAddress": "0xf95c7e",
+        "recordHex": "ba045801000000007e5cf90000000000"
+      },
+      {
+        "index": 6,
+        "recordAddress": "0x1c1dde0",
+        "nameAddress": "0x15804c1",
+        "name": "dostring",
+        "nameNulHex": "646f737472696e6700",
+        "functionAddress": "0xf95bdd",
+        "recordHex": "c104580100000000dd5bf90000000000"
+      },
+      {
+        "index": 7,
+        "recordAddress": "0x1c1ddf0",
+        "nameAddress": "0x15804ca",
+        "name": "error",
+        "nameNulHex": "6572726f7200",
+        "functionAddress": "0xf95559",
+        "recordHex": "ca045801000000005955f90000000000"
+      },
+      {
+        "index": 8,
+        "recordAddress": "0x1c1de00",
+        "nameAddress": "0x15804d0",
+        "name": "foreach",
+        "nameNulHex": "666f726561636800",
+        "functionAddress": "0xf96181",
+        "recordHex": "d0045801000000008161f90000000000"
+      },
+      {
+        "index": 9,
+        "recordAddress": "0x1c1de10",
+        "nameAddress": "0x15804d8",
+        "name": "foreachi",
+        "nameNulHex": "666f72656163686900",
+        "functionAddress": "0xf9609b",
+        "recordHex": "d8045801000000009b60f90000000000"
+      },
+      {
+        "index": 10,
+        "recordAddress": "0x1c1de20",
+        "nameAddress": "0x15804e1",
+        "name": "gcinfo",
+        "nameNulHex": "6763696e666f00",
+        "functionAddress": "0xf959d5",
+        "recordHex": "e104580100000000d559f90000000000"
+      },
+      {
+        "index": 11,
+        "recordAddress": "0x1c1de30",
+        "nameAddress": "0x15804e8",
+        "name": "getglobal",
+        "nameNulHex": "676574676c6f62616c00",
+        "functionAddress": "0xf955e5",
+        "recordHex": "e804580100000000e555f90000000000"
+      },
+      {
+        "index": 12,
+        "recordAddress": "0x1c1de40",
+        "nameAddress": "0x15804f2",
+        "name": "gettagmethod",
+        "nameNulHex": "6765747461676d6574686f6400",
+        "functionAddress": "0xf95951",
+        "recordHex": "f2045801000000005159f90000000000"
+      },
+      {
+        "index": 13,
+        "recordAddress": "0x1c1de50",
+        "nameAddress": "0x15804ff",
+        "name": "globals",
+        "nameNulHex": "676c6f62616c7300",
+        "functionAddress": "0xf95754",
+        "recordHex": "ff045801000000005457f90000000000"
+      },
+      {
+        "index": 14,
+        "recordAddress": "0x1c1de60",
+        "nameAddress": "0x1580507",
+        "name": "newtag",
+        "nameNulHex": "6e657774616700",
+        "functionAddress": "0xf956c2",
+        "recordHex": "0705580100000000c256f90000000000"
+      },
+      {
+        "index": 15,
+        "recordAddress": "0x1c1de70",
+        "nameAddress": "0x158050e",
+        "name": "next",
+        "nameNulHex": "6e65787400",
+        "functionAddress": "0xf95aef",
+        "recordHex": "0e05580100000000ef5af90000000000"
+      },
+      {
+        "index": 16,
+        "recordAddress": "0x1c1de80",
+        "nameAddress": "0x1580513",
+        "name": "print",
+        "nameNulHex": "7072696e7400",
+        "functionAddress": "0xf952cf",
+        "recordHex": "1305580100000000cf52f90000000000"
+      },
+      {
+        "index": 17,
+        "recordAddress": "0x1c1de90",
+        "nameAddress": "0x1580519",
+        "name": "rawget",
+        "nameNulHex": "72617767657400",
+        "functionAddress": "0xf957bc",
+        "recordHex": "1905580100000000bc57f90000000000"
+      },
+      {
+        "index": 18,
+        "recordAddress": "0x1c1dea0",
+        "nameAddress": "0x1580520",
+        "name": "rawset",
+        "nameNulHex": "72617773657400",
+        "functionAddress": "0xf95807",
+        "recordHex": "20055801000000000758f90000000000"
+      },
+      {
+        "index": 19,
+        "recordAddress": "0x1c1deb0",
+        "nameAddress": "0x1580527",
+        "name": "rawgettable",
+        "nameNulHex": "7261776765747461626c6500",
+        "functionAddress": "0xf957bc",
+        "recordHex": "2705580100000000bc57f90000000000"
+      },
+      {
+        "index": 20,
+        "recordAddress": "0x1c1dec0",
+        "nameAddress": "0x1580533",
+        "name": "rawsettable",
+        "nameNulHex": "7261777365747461626c6500",
+        "functionAddress": "0xf95807",
+        "recordHex": "33055801000000000758f90000000000"
+      },
+      {
+        "index": 21,
+        "recordAddress": "0x1c1ded0",
+        "nameAddress": "0x158053f",
+        "name": "setglobal",
+        "nameNulHex": "736574676c6f62616c00",
+        "functionAddress": "0xf95599",
+        "recordHex": "3f055801000000009955f90000000000"
+      },
+      {
+        "index": 22,
+        "recordAddress": "0x1c1dee0",
+        "nameAddress": "0x1580549",
+        "name": "settag",
+        "nameNulHex": "73657474616700",
+        "functionAddress": "0xf95665",
+        "recordHex": "49055801000000006556f90000000000"
+      },
+      {
+        "index": 23,
+        "recordAddress": "0x1c1def0",
+        "nameAddress": "0x1580550",
+        "name": "settagmethod",
+        "nameNulHex": "7365747461676d6574686f6400",
+        "functionAddress": "0xf95863",
+        "recordHex": "50055801000000006358f90000000000"
+      },
+      {
+        "index": 24,
+        "recordAddress": "0x1c1df00",
+        "nameAddress": "0x158055d",
+        "name": "tag",
+        "nameNulHex": "74616700",
+        "functionAddress": "0xf95620",
+        "recordHex": "5d055801000000002056f90000000000"
+      },
+      {
+        "index": 25,
+        "recordAddress": "0x1c1df10",
+        "nameAddress": "0x1580561",
+        "name": "tonumber",
+        "nameNulHex": "746f6e756d62657200",
+        "functionAddress": "0xf953e8",
+        "recordHex": "6105580100000000e853f90000000000"
+      },
+      {
+        "index": 26,
+        "recordAddress": "0x1c1df20",
+        "nameAddress": "0x1580248",
+        "name": "tostring",
+        "nameNulHex": "746f737472696e6700",
+        "functionAddress": "0xf95ebd",
+        "recordHex": "4802580100000000bd5ef90000000000"
+      },
+      {
+        "index": 27,
+        "recordAddress": "0x1c1df30",
+        "nameAddress": "0x158056a",
+        "name": "type",
+        "nameNulHex": "7479706500",
+        "functionAddress": "0xf95a98",
+        "recordHex": "6a05580100000000985af90000000000"
+      },
+      {
+        "index": 28,
+        "recordAddress": "0x1c1df40",
+        "nameAddress": "0x158056f",
+        "name": "assert",
+        "nameNulHex": "61737365727400",
+        "functionAddress": "0xf9625f",
+        "recordHex": "6f055801000000005f62f90000000000"
+      },
+      {
+        "index": 29,
+        "recordAddress": "0x1c1df50",
+        "nameAddress": "0x1580576",
+        "name": "getn",
+        "nameNulHex": "6765746e00",
+        "functionAddress": "0xf962d1",
+        "recordHex": "7605580100000000d162f90000000000"
+      },
+      {
+        "index": 30,
+        "recordAddress": "0x1c1df60",
+        "nameAddress": "0x158057b",
+        "name": "sort",
+        "nameNulHex": "736f727400",
+        "functionAddress": "0xf96a7e",
+        "recordHex": "7b055801000000007e6af90000000000"
+      },
+      {
+        "index": 31,
+        "recordAddress": "0x1c1df70",
+        "nameAddress": "0x1580580",
+        "name": "tinsert",
+        "nameNulHex": "74696e7365727400",
+        "functionAddress": "0xf9631b",
+        "recordHex": "80055801000000001b63f90000000000"
+      },
+      {
+        "index": 32,
+        "recordAddress": "0x1c1df80",
+        "nameAddress": "0x1580588",
+        "name": "tremove",
+        "nameNulHex": "7472656d6f766500",
+        "functionAddress": "0xf96428",
+        "recordHex": "88055801000000002864f90000000000"
+      },
+      {
+        "index": 33,
+        "recordAddress": "0x1c1df90",
+        "nameAddress": "0x1580590",
+        "name": "usepack",
+        "nameNulHex": "7573657061636b00",
+        "functionAddress": "0xf96539",
+        "recordHex": "90055801000000003965f90000000000"
+      },
+      {
+        "index": 34,
+        "recordAddress": "0x1c1dfa0",
+        "nameAddress": "0x1580598",
+        "name": "curpack",
+        "nameNulHex": "6375727061636b00",
+        "functionAddress": "0xf965c4",
+        "recordHex": "9805580100000000c465f90000000000"
+      }
+    ]
+  },
+  "nextWrapperStrings": [
+    {
+      "address": "0x15805a0",
+      "nulHex": "4c756120342e3000"
+    },
+    {
+      "address": "0x15805a8",
+      "nulHex": "5f56455253494f4e00"
+    }
+  ],
+  "compatibilityNames": [
+    {
+      "index": 0,
+      "recordHex": "4b045801000000008161f90000000000",
+      "nameAddress": "0x158044b",
+      "nulHex": "666f726561636876617200"
+    },
+    {
+      "index": 1,
+      "recordHex": "5604580100000000ef5af90000000000",
+      "nameAddress": "0x1580456",
+      "nulHex": "6e65787476617200"
+    },
+    {
+      "index": 2,
+      "recordHex": "5e04580100000000bc57f90000000000",
+      "nameAddress": "0x158045e",
+      "nulHex": "726177676574676c6f62616c00"
+    },
+    {
+      "index": 3,
+      "recordHex": "6b045801000000000758f90000000000",
+      "nameAddress": "0x158046b",
+      "nulHex": "726177736574676c6f62616c00"
+    }
+  ],
+  "hostRegistrationTable": [
+    {
+      "index": 0,
+      "recordAddress": "0x1c1e080",
+      "recordHex": "e20a580100000000658df90000000000",
+      "nameAddress": "0x1580ae2",
+      "nulHex": "5f4552524f524d45535341474500",
+      "name": "_ERRORMESSAGE",
+      "functionAddress": "0xf98d65"
+    },
+    {
+      "index": 1,
+      "recordAddress": "0x1c1e090",
+      "recordHex": "f00a5801000000007e88f90000000000",
+      "nameAddress": "0x1580af0",
+      "nulHex": "636c6f636b00",
+      "name": "clock",
+      "functionAddress": "0xf9887e"
+    },
+    {
+      "index": 2,
+      "recordAddress": "0x1c1e0a0",
+      "recordHex": "f60a580100000000d88af90000000000",
+      "nameAddress": "0x1580af6",
+      "nulHex": "6461746500",
+      "name": "date",
+      "functionAddress": "0xf98ad8"
+    },
+    {
+      "index": 3,
+      "recordAddress": "0x1c1e0b0",
+      "recordHex": "fb0a580100000000b18cf90000000000",
+      "nameAddress": "0x1580afb",
+      "nulHex": "646562756700",
+      "name": "debug",
+      "functionAddress": "0xf98cb1"
+    },
+    {
+      "index": 4,
+      "recordAddress": "0x1c1e0c0",
+      "recordHex": "010b5801000000002587f90000000000",
+      "nameAddress": "0x1580b01",
+      "nulHex": "6578656375746500",
+      "name": "execute",
+      "functionAddress": "0xf98725"
+    },
+    {
+      "index": 5,
+      "recordAddress": "0x1c1e0d0",
+      "recordHex": "090b5801000000007a8cf90000000000",
+      "nameAddress": "0x1580b09",
+      "nulHex": "6578697400",
+      "name": "exit",
+      "functionAddress": "0xf98c7a"
+    },
+    {
+      "index": 6,
+      "recordAddress": "0x1c1e0e0",
+      "recordHex": "0e0b5801000000003b88f90000000000",
+      "nameAddress": "0x1580b0e",
+      "nulHex": "676574656e7600",
+      "name": "getenv",
+      "functionAddress": "0xf9883b"
+    },
+    {
+      "index": 7,
+      "recordAddress": "0x1c1e0f0",
+      "recordHex": "150b5801000000006687f90000000000",
+      "nameAddress": "0x1580b15",
+      "nulHex": "72656d6f766500",
+      "name": "remove",
+      "functionAddress": "0xf98766"
+    },
+    {
+      "index": 8,
+      "recordAddress": "0x1c1e100",
+      "recordHex": "1c0b580100000000a887f90000000000",
+      "nameAddress": "0x1580b1c",
+      "nulHex": "72656e616d6500",
+      "name": "rename",
+      "functionAddress": "0xf987a8"
+    },
+    {
+      "index": 9,
+      "recordAddress": "0x1c1e110",
+      "recordHex": "230b580100000000ce8bf90000000000",
+      "nameAddress": "0x1580b23",
+      "nulHex": "7365746c6f63616c6500",
+      "name": "setlocale",
+      "functionAddress": "0xf98bce"
+    },
+    {
+      "index": 10,
+      "recordAddress": "0x1c1e120",
+      "recordHex": "2d0b5801000000000c88f90000000000",
+      "nameAddress": "0x1580b2d",
+      "nulHex": "746d706e616d6500",
+      "name": "tmpname",
+      "functionAddress": "0xf9880c"
+    }
+  ],
+  "userdataRegistrationTable": [
+    {
+      "index": 0,
+      "recordAddress": "0x1c1e140",
+      "recordHex": "350b580100000000977cf90000000000",
+      "nameAddress": "0x1580b35",
+      "nulHex": "617070656e64746f00",
+      "name": "appendto",
+      "functionAddress": "0xf97c97"
+    },
+    {
+      "index": 1,
+      "recordAddress": "0x1c1e150",
+      "recordHex": "3e0b5801000000007379f90000000000",
+      "nameAddress": "0x1580b3e",
+      "nulHex": "636c6f736566696c6500",
+      "name": "closefile",
+      "functionAddress": "0xf97973"
+    },
+    {
+      "index": 2,
+      "recordAddress": "0x1c1e160",
+      "recordHex": "480b5801000000007e86f90000000000",
+      "nameAddress": "0x1580b48",
+      "nulHex": "666c75736800",
+      "name": "flush",
+      "functionAddress": "0xf9867e"
+    },
+    {
+      "index": 3,
+      "recordAddress": "0x1c1e170",
+      "recordHex": "4e0b580100000000657af90000000000",
+      "nameAddress": "0x1580b4e",
+      "nulHex": "6f70656e66696c6500",
+      "name": "openfile",
+      "functionAddress": "0xf97a65"
+    },
+    {
+      "index": 4,
+      "recordAddress": "0x1c1e180",
+      "recordHex": "570b5801000000005781f90000000000",
+      "nameAddress": "0x1580b57",
+      "nulHex": "7265616400",
+      "name": "read",
+      "functionAddress": "0xf98157"
+    },
+    {
+      "index": 5,
+      "recordAddress": "0x1c1e190",
+      "recordHex": "5c0b5801000000004b7cf90000000000",
+      "nameAddress": "0x1580b5c",
+      "nulHex": "7265616466726f6d00",
+      "name": "readfrom",
+      "functionAddress": "0xf97c4b"
+    },
+    {
+      "index": 6,
+      "recordAddress": "0x1c1e1a0",
+      "recordHex": "650b5801000000005b85f90000000000",
+      "nameAddress": "0x1580b65",
+      "nulHex": "7365656b00",
+      "name": "seek",
+      "functionAddress": "0xf9855b"
+    },
+    {
+      "index": 7,
+      "recordAddress": "0x1c1e1b0",
+      "recordHex": "6a0b580100000000fa83f90000000000",
+      "nameAddress": "0x1580b6a",
+      "nulHex": "777269746500",
+      "name": "write",
+      "functionAddress": "0xf983fa"
+    },
+    {
+      "index": 8,
+      "recordAddress": "0x1c1e1c0",
+      "recordHex": "700b580100000000717cf90000000000",
+      "nameAddress": "0x1580b70",
+      "nulHex": "7772697465746f00",
+      "name": "writeto",
+      "functionAddress": "0xf97c71"
+    }
+  ],
+  "outputName": {
+    "pointerAddress": "0x1c1e068",
+    "pointerHex": "8707580100000000",
+    "address": "0x1580787",
+    "nulHex": "5f4f555450555400"
+  },
+  "inputName": {
+    "pointerAddress": "0x1c1e060",
+    "pointerHex": "8007580100000000",
+    "address": "0x1580780",
+    "nulHex": "5f494e50555400"
+  },
+  "jumpTables": [
+    {
+      "address": "0x157f7f8",
+      "hex": "56f9a0ff8cf9a0ff31f9a0ff45f9a0ff68f9a0ff7af9a0ff8cf9a0ff23f9a0ff",
+      "stringType": 3,
+      "stringTarget": "0xf8f13d"
+    },
+    {
+      "address": "0x157f4bc",
+      "hex": "a1bca0fff2bca0ff7ebca0ffa1bca0ffbcbca0ffd7bca0fff2bca0ff63bca0ff",
+      "stringType": 3,
+      "stringTarget": "0xf8b15d"
+    }
+  ]
+}

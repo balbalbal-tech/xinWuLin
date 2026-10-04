@@ -1,0 +1,22 @@
+{
+  "baseCommit": "7c1e76489768eea9e6166d75bf5bfe88806e2570",
+  "changes": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_ReferenceRecords.cs",
+      "beforeSha256": "997bb5c86afc0262dd0216fa1262d1ae1a47852afc034575966e9b67b0a9a9b7"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_Userdata.cs",
+      "beforeSha256": "c9bcdd160a6a6dc71c9e84d4b32b68361e0ed43cc7216801b2261586accbbee4"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_UserdataLibraryRegistration.cs",
+      "beforeSha256": "bcc760008624c9057439a0720f775d95d666f4dad1b5acb0a5532073c82f22d7"
+    }
+  ],
+  "newSources": [
+    "server/GS/LuaFreshTable/Recovered_StringReferences.cs",
+    "server/GS/LuaContextArrayOwned/Recovered_StringReferenceInitialization.cs"
+  ],
+  "boundary": "f992cc before stdio argument preparation"
+}
