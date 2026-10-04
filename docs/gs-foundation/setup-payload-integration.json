@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "821b2c052287d0c5624380497e1c8182d26e42ea",
+  "frozenManifestSha256": "7b5ab5aa273b2a90b4d616865abd1f76ab15fef88b188b434db3bc00d3179059",
+  "newPayloadFiles": 22,
+  "existingProductionChanges": 0,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "scenariosEach": 8,
+    "newAssertionsEach": 79796,
+    "newInjectedFailuresEach": 37,
+    "concurrentOutputsEach": 800,
+    "unchangedBufferRegressionAssertions": 200343,
+    "sourceInstructions": 57,
+    "directCalls": 30,
+    "boundedFunctionHashes": 13,
+    "importBindings": 6,
+    "sourceContractPureAssertions": 101791,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "independentReview": {
+    "productionBlockers": 0,
+    "reviewedProductionHashes": {
+      "Recovered_Mode0SetupProducer.cs": "8fecd0172f11b5cb516fd7bf6c2ed780caacea49d1ca63006d9cdca58dd17dd1",
+      "Recovered_Mode0SetupFields.cs": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb"
+    },
+    "oneSlotPublicationFailureGapFixedAndRetested": true,
+    "sameOutputReadReleaseAndOwnerDisposeRacesNotStressTested": true
+  },
+  "workerAdditionalValidation": {
+    "compiledMutantsKilled": 17,
+    "freshSourceOnlySnapshotPassed": true,
+    "source": "setup-payload/validation.json"
+  },
+  "parentLogSha256": {
+    "setup-payload-parent-tests.txt": "219f822fe2486647ed4263daa59c191a1797cb9f2065c916d8b4405ec5e5cfb4",
+    "setup-payload-parent-clean-build.txt": "acb32e2fb78eafcebdf295731f94f21efc978609c5b1d2b2b52d1eaa077ff0c2"
+  },
+  "boundaries": [
+    "Actual owned KG_Buffer(42), explicit first-use scalar, exact two uint32 steps, ten source-written bytes and NEW zeros only in the verified unread ranges.",
+    "Same-ELF field consumer compatibility only; no Unity or other-client equivalence claim.",
+    "Source headroom mutation, real send/setup, actual clock/process-global binding and Async initialization remain incomplete.",
+    "The 44-byte detached projection is test-only. Failure keeps consumed generator prefix and releases actual temporary ownership.",
+    "No native GS/Lua execution, no sockets opened by this feature and no ServerReady claim."
+  ]
+}

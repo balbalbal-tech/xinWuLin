@@ -1,0 +1,681 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "baseTargetCommit": "5b3ec92b7dbeaaf6dce56ba73cecd4ea0aa101b4",
+  "instructions": [
+    {
+      "address": "0x4a7627",
+      "bytes": "8b45cc83c00183f8040f8796010000",
+      "meaning": "selector signed input normalized with uint32 +1 and unsigned limit4"
+    },
+    {
+      "address": "0x4a7662",
+      "bytes": "bf2a000000",
+      "meaning": "mode0/2/3 payload allocation42"
+    },
+    {
+      "address": "0x4a772d",
+      "bytes": "bf20000000",
+      "meaning": "mode1 payload allocation32"
+    },
+    {
+      "address": "0x4a76b5",
+      "bytes": "c60020",
+      "meaning": "payload byte0=0x20"
+    },
+    {
+      "address": "0x4a76bc",
+      "bytes": "c6400100",
+      "meaning": "payload byte1=0"
+    },
+    {
+      "address": "0x4a76c5",
+      "bytes": "c1ea188b45e8c1e01809c28b45e82500ffff0009d0f7d00599236d2e89c281f2cf236d2e488b",
+      "meaning": "swap only outer bytes then NOT and ADD constant"
+    },
+    {
+      "address": "0x4a76e3",
+      "bytes": "81f2cf236d2e",
+      "meaning": "XOR fixed arithmetic constant"
+    },
+    {
+      "address": "0x4a76ed",
+      "bytes": "895011",
+      "meaning": "first generated state encoded at payload17"
+    },
+    {
+      "address": "0x4a771d",
+      "bytes": "895008",
+      "meaning": "second state encoded at payload8"
+    },
+    {
+      "address": "0x4a7792",
+      "bytes": "895008",
+      "meaning": "mode1 first complemented state at8"
+    },
+    {
+      "address": "0x4a77a0",
+      "bytes": "89500c",
+      "meaning": "mode1 second complemented state at12"
+    },
+    {
+      "address": "0x4a77ad",
+      "bytes": "891048",
+      "meaning": "commit first DWORD output only at common success"
+    },
+    {
+      "address": "0x4a77b6",
+      "bytes": "891048",
+      "meaning": "commit second DWORD output"
+    },
+    {
+      "address": "0x4a77c0",
+      "bytes": "488910",
+      "meaning": "transfer buffer output pointer"
+    },
+    {
+      "address": "0x4a77c3",
+      "bytes": "c745d801000000",
+      "meaning": "producer return1 only after output writes"
+    },
+    {
+      "address": "0x4a77cd",
+      "bytes": "837dd8007526",
+      "meaning": "failed producer cleanup branch"
+    },
+    {
+      "address": "0x4a77e1",
+      "bytes": "4883c010",
+      "meaning": "failed producer releases local buffer virtual10"
+    },
+    {
+      "address": "0x4a6f9b",
+      "bytes": "bf00000000",
+      "meaning": "first initialization calls time with null pointer"
+    },
+    {
+      "address": "0x4a6fa5",
+      "bytes": "8905ed0cac01",
+      "meaning": "clock return narrowed to32bit state"
+    },
+    {
+      "address": "0x4a6fbd",
+      "bytes": "69c0fd43030005c39e2600",
+      "meaning": "LCG multiply/add modulo32"
+    },
+    {
+      "address": "0x4a6fc8",
+      "bytes": "8905ca0cac018b05c40cac01",
+      "meaning": "store recurrence then reload full32 result"
+    },
+    {
+      "address": "0x4a7833",
+      "bytes": "48c745c8e8030000",
+      "meaning": "setup timeout microseconds1000"
+    },
+    {
+      "address": "0x4a7886",
+      "bytes": "837de000747e",
+      "meaning": "real producer nonzero required"
+    },
+    {
+      "address": "0x4a7890",
+      "bytes": "4885c0746e",
+      "meaning": "null returned buffer follows source separate branch"
+    },
+    {
+      "address": "0x4a78ca",
+      "bytes": "48836de8028345e402",
+      "meaning": "prepend two headroom bytes and total+2"
+    },
+    {
+      "address": "0x4a78da",
+      "bytes": "668910",
+      "meaning": "little endian low16 total write"
+    },
+    {
+      "address": "0x4a78fd",
+      "bytes": "837de0017507",
+      "meaning": "setup requires send return exactly1"
+    },
+    {
+      "address": "0x4a791a",
+      "bytes": "4883c010",
+      "meaning": "setup common exit temporary buffer release"
+    },
+    {
+      "address": "0x4a71fb",
+      "bytes": "66c745e40400",
+      "meaning": "poll event bits4"
+    },
+    {
+      "address": "0x4a721e",
+      "bytes": "837dec007507b800000000eb12837dec007e07b801000000eb05b8ff",
+      "meaning": "poll zero timeout positive ready negative error; no revents test"
+    },
+    {
+      "address": "0x4a704e",
+      "bytes": "83f8040f94c0",
+      "meaning": "only errno4 classified as retry"
+    },
+    {
+      "address": "0x4a72c7",
+      "bytes": "837de400750b8b45e48945e0e914010000",
+      "meaning": "send wait timeout yields0"
+    },
+    {
+      "address": "0x4a7302",
+      "bytes": "b900000000",
+      "meaning": "send flags0"
+    },
+    {
+      "address": "0x4a739f",
+      "bytes": "837de4007443837de400",
+      "meaning": "send0 fails, negative goes error classifier"
+    },
+    {
+      "address": "0x4a73bb",
+      "bytes": "8b45e44898480145d08b45e42945cc",
+      "meaning": "positive send advances pointer and subtracts remaining"
+    },
+    {
+      "address": "0x4a73ca",
+      "bytes": "837dcc000f9fc084c00f85d4feffffc745e001000000eb0a90eb0790eb",
+      "meaning": "repeat while signed remaining positive; only full completion sets1"
+    },
+    {
+      "address": "0x4a79ef",
+      "bytes": "be02000000",
+      "meaning": "receiver temporarily selects2byte length width"
+    },
+    {
+      "address": "0x4a7b1b",
+      "bytes": "83f82a0f95c084c07436",
+      "meaning": "mode0/2/3 receiver requires size42"
+    },
+    {
+      "address": "0x4a7bb7",
+      "bytes": "0fb6003c207436",
+      "meaning": "receiver checks payload0=0x20"
+    },
+    {
+      "address": "0x4a7bf8",
+      "bytes": "0fb6400184c07436",
+      "meaning": "receiver checks payload1=0"
+    },
+    {
+      "address": "0x4a7c47",
+      "bytes": "8b4011",
+      "meaning": "receiver reads first wire state at17"
+    },
+    {
+      "address": "0x4a7c93",
+      "bytes": "8b4008",
+      "meaning": "receiver reads second wire state at8"
+    },
+    {
+      "address": "0x4a7c4a",
+      "bytes": "35cf236d2e2d99236d2ef7d089c2",
+      "meaning": "inverse XOR subtract NOT"
+    },
+    {
+      "address": "0x4a7d36",
+      "bytes": "83f8200f95c084c07436",
+      "meaning": "mode1 receiver requires size32"
+    },
+    {
+      "address": "0x4a7e62",
+      "bytes": "8b4008",
+      "meaning": "mode1 receiver reads8"
+    },
+    {
+      "address": "0x4a7e6d",
+      "bytes": "8b400c",
+      "meaning": "mode1 receiver reads12"
+    },
+    {
+      "address": "0x4a7f0a",
+      "bytes": "4883c010",
+      "meaning": "received payload released at common exit"
+    },
+    {
+      "address": "0x4a89b6",
+      "bytes": "895030",
+      "meaning": "wrapper first scalar stored+30"
+    },
+    {
+      "address": "0x4a89c0",
+      "bytes": "895034",
+      "meaning": "wrapper second scalar stored+34"
+    },
+    {
+      "address": "0x4a89cb",
+      "bytes": "48895028",
+      "meaning": "wrapper retains underlying stream, not packet pointer"
+    },
+    {
+      "address": "0x4a875f",
+      "bytes": "0fb7000fb7c02b45c48945d8",
+      "meaning": "plain receiver u16 total minus header"
+    },
+    {
+      "address": "0x4a876b",
+      "bytes": "817dd8000004007636",
+      "meaning": "plain receiver unsigned payload max0x40000"
+    },
+    {
+      "address": "0x4a886d",
+      "bytes": "4885c00f8498000000",
+      "meaning": "plain newly constructed stream skips absent identify callback"
+    },
+    {
+      "address": "0x4ab5f3",
+      "bytes": "8b5d808b45d089de89c7e8fcc1ffff",
+      "meaning": "native accept forwards actual selector and output addresses"
+    },
+    {
+      "address": "0x4ab605",
+      "bytes": "837dcc01741c",
+      "meaning": "native accept requires setup exactly1 before Async allocation"
+    },
+    {
+      "address": "0x486086",
+      "bytes": "c744240802000000c7042400000000",
+      "meaning": "initial client path selectors2 and0"
+    },
+    {
+      "address": "0x4ab6e6",
+      "bytes": "c745d0ffffffff",
+      "meaning": "caller transfers descriptor only after Async initializer success"
+    }
+  ],
+  "calls": [
+    {
+      "address": "0x4a7667",
+      "target": "0x4a2e48"
+    },
+    {
+      "address": "0x4a7732",
+      "target": "0x4a2e48"
+    },
+    {
+      "address": "0x4a76a1",
+      "target": "0x4a6f74"
+    },
+    {
+      "address": "0x4a76a9",
+      "target": "0x4a6f74"
+    },
+    {
+      "address": "0x4a7768",
+      "target": "0x4a6f74"
+    },
+    {
+      "address": "0x4a7770",
+      "target": "0x4a6f74"
+    },
+    {
+      "address": "0x4a6f8d",
+      "target": "0x44b2f8"
+    },
+    {
+      "address": "0x4a6fa0",
+      "target": "0x44b9d8"
+    },
+    {
+      "address": "0x4a6fb2",
+      "target": "0x44b648"
+    },
+    {
+      "address": "0x4a787e",
+      "target": "0x4a75cb"
+    },
+    {
+      "address": "0x4a78f5",
+      "target": "0x4a7244"
+    },
+    {
+      "address": "0x4a7216",
+      "target": "0x44b258"
+    },
+    {
+      "address": "0x4a72bf",
+      "target": "0x4a7188"
+    },
+    {
+      "address": "0x4a72de",
+      "target": "0x4a7043"
+    },
+    {
+      "address": "0x4a730c",
+      "target": "0x44b308"
+    },
+    {
+      "address": "0x4a73ab",
+      "target": "0x4a7043"
+    },
+    {
+      "address": "0x4a7047",
+      "target": "0x44bf38"
+    },
+    {
+      "address": "0x4a7cf0",
+      "target": "0x4a8960"
+    },
+    {
+      "address": "0x4a7e8b",
+      "target": "0x4a8960"
+    },
+    {
+      "address": "0x4a8985",
+      "target": "0x4abc34"
+    },
+    {
+      "address": "0x4a8a06",
+      "target": "0x4a73f6"
+    },
+    {
+      "address": "0x4a8a1e",
+      "target": "0x4abbdc"
+    },
+    {
+      "address": "0x4a8a39",
+      "target": "0x4abc0a"
+    },
+    {
+      "address": "0x4a91b7",
+      "target": "0x4a793c"
+    },
+    {
+      "address": "0x4a9a7e",
+      "target": "0x4a793c"
+    },
+    {
+      "address": "0x4a904f",
+      "target": "0x4a80a4"
+    },
+    {
+      "address": "0x4a80be",
+      "target": "0x4abc34"
+    },
+    {
+      "address": "0x4a8708",
+      "target": "0x4a7244"
+    },
+    {
+      "address": "0x4a8817",
+      "target": "0x4a7244"
+    },
+    {
+      "address": "0x4ab5fd",
+      "target": "0x4a77fe"
+    }
+  ],
+  "imports": [
+    {
+      "plt": "0x44b2f8",
+      "got": "0x1e8e820",
+      "symbol": "__cxa_guard_acquire"
+    },
+    {
+      "plt": "0x44b9d8",
+      "got": "0x1e8eb90",
+      "symbol": "time"
+    },
+    {
+      "plt": "0x44b648",
+      "got": "0x1e8e9c8",
+      "symbol": "__cxa_guard_release"
+    },
+    {
+      "plt": "0x44b258",
+      "got": "0x1e8e7d0",
+      "symbol": "poll"
+    },
+    {
+      "plt": "0x44b308",
+      "got": "0x1e8e828",
+      "symbol": "send"
+    },
+    {
+      "plt": "0x44bf38",
+      "got": "0x1e8ee40",
+      "symbol": "__errno_location"
+    }
+  ],
+  "functions": [
+    {
+      "start": "0x4a75cb",
+      "endExclusive": "0x4a77fe",
+      "sha256": "a01fd08353c2ff4bba26881b14840d995cf674576da8a0f8faccd068d2b26505"
+    },
+    {
+      "start": "0x4a77fe",
+      "endExclusive": "0x4a793c",
+      "sha256": "2a3a18ca1bad69f42f53acbb713519cea33ee052a5d3cdb70042ffc96e40ddae"
+    },
+    {
+      "start": "0x4a6f74",
+      "endExclusive": "0x4a6fd6",
+      "sha256": "05ceb85de180d4319a69f069dd34804fb4d8ebc27258df1a7c29b7c5c2920003"
+    },
+    {
+      "start": "0x4a7188",
+      "endExclusive": "0x4a7244",
+      "sha256": "611bcbd74ef63a8f863fc3662099548d733644dee48fe190b2d59d087be4c4c1"
+    },
+    {
+      "start": "0x4a7244",
+      "endExclusive": "0x4a73f6",
+      "sha256": "c91200712dd091ca5eb6a23918a23afc6315d0c138a4d642b8c78159e03725d7"
+    },
+    {
+      "start": "0x4a7043",
+      "endExclusive": "0x4a7059",
+      "sha256": "881fd87d22649bf47df0f4ce692d1789d13915c9beb51980708dbbc2c604b5e9"
+    },
+    {
+      "start": "0x4a793c",
+      "endExclusive": "0x4a7f5d",
+      "sha256": "32e7320f3e28ae732356e88f63cd3918855b121ce936a4007988251df8da4bf9"
+    },
+    {
+      "start": "0x4a8960",
+      "endExclusive": "0x4a8a44",
+      "sha256": "ff67eaface7a052f4993f9ada7f938540d402c39e51810b60edb0296bd88dc21"
+    },
+    {
+      "start": "0x4a80a4",
+      "endExclusive": "0x4a8134",
+      "sha256": "6d0d82446b92054459f27a2196d11259ce4b84b17b0b7891c684d5adef1859ae"
+    },
+    {
+      "start": "0x4a85aa",
+      "endExclusive": "0x4a8960",
+      "sha256": "1177616e085fe6bab694354e4a957f8840cdaf5eeca6df44ea17ecdbf78adf1c"
+    },
+    {
+      "start": "0x4abc34",
+      "endExclusive": "0x4abc8e",
+      "sha256": "b9bb48d9d893d49005ad208a13e353340f0212e54b5d4808460279b4a903b78f"
+    },
+    {
+      "start": "0x4a2e48",
+      "endExclusive": "0x4a2ef2",
+      "sha256": "6d613e8f19f64d23ad786e09b19f4f2c8396285de45c1b2cd72752cfbc30c491"
+    },
+    {
+      "start": "0x4a3aca",
+      "endExclusive": "0x4a3b4c",
+      "sha256": "a11631ad511383794217ae346bac2485e67452369780c686cd3d696ce5cb35c6"
+    }
+  ],
+  "selectorTable": {
+    "address": "0x135cfc8",
+    "bytes": "dda714ff92a614ff5da714ff92a614ff92a614ff",
+    "entries": [
+      {
+        "selector": -1,
+        "target": "0x4a77a5"
+      },
+      {
+        "selector": 0,
+        "target": "0x4a765a"
+      },
+      {
+        "selector": 1,
+        "target": "0x4a7725"
+      },
+      {
+        "selector": 2,
+        "target": "0x4a765a"
+      },
+      {
+        "selector": 3,
+        "target": "0x4a765a"
+      }
+    ]
+  },
+  "vtables": [
+    {
+      "symbol": "_ZTV18KG_SocketConnector",
+      "address": "0x1c20840",
+      "size": 56,
+      "slots": [
+        {
+          "offset": "0x0",
+          "target": "0x4a8ef0"
+        },
+        {
+          "offset": "0x10",
+          "target": "0x4a90e0"
+        },
+        {
+          "offset": "0x18",
+          "target": "0x4a99da"
+        }
+      ]
+    },
+    {
+      "symbol": "_ZTV15KG_SocketStream",
+      "address": "0x1c20900",
+      "size": 128,
+      "slots": [
+        {
+          "offset": "0x38",
+          "target": "0x4a85aa"
+        }
+      ]
+    },
+    {
+      "symbol": "_ZTV23KG_SecuritySocketStream",
+      "address": "0x1c20880",
+      "size": 128,
+      "slots": []
+    }
+  ],
+  "layouts": {
+    "mode0_2_3": {
+      "payloadLength": 42,
+      "wireLength": 44,
+      "knownPayloadRanges": [
+        [
+          0,
+          2
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          17,
+          21
+        ]
+      ],
+      "unwrittenPayloadRanges": [
+        [
+          2,
+          8
+        ],
+        [
+          12,
+          17
+        ],
+        [
+          21,
+          42
+        ]
+      ],
+      "unwrittenBytes": 32,
+      "receiverConsumedPayloadRanges": [
+        [
+          0,
+          2
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          17,
+          21
+        ]
+      ],
+      "receiverScope": "verified concrete KG_SocketConnector to KG_SocketStream to4a793c path in this ELF"
+    },
+    "mode1": {
+      "payloadLength": 32,
+      "wireLength": 34,
+      "knownPayloadRanges": [
+        [
+          0,
+          2
+        ],
+        [
+          8,
+          16
+        ]
+      ],
+      "unwrittenPayloadRanges": [
+        [
+          2,
+          8
+        ],
+        [
+          16,
+          32
+        ]
+      ],
+      "unwrittenBytes": 22
+    }
+  },
+  "boundaries": {
+    "nativeExecuted": false,
+    "runtimeStateOrGlobalDataRead": false,
+    "actualClockSampled": false,
+    "credentialsRead": false,
+    "networkingPerformed": false,
+    "deterministicFillPolicyChosen": false,
+    "externalClientCompatibilityProved": false
+  },
+  "gsSourcePin": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "approvedNewPureMemoryPolicy": {
+    "mode": 0,
+    "zeroRanges": [
+      [
+        2,
+        8
+      ],
+      [
+        12,
+        17
+      ],
+      [
+        21,
+        42
+      ]
+    ],
+    "scope": "same-ELF verified field consumer only",
+    "appliedToProductionCode": false,
+    "networkTransmissionAuthorizedOrPerformedInThisDeliverable": false
+  }
+}

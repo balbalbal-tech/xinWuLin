@@ -1,0 +1,179 @@
+using System.Buffers.Binary;
+using System.Runtime.CompilerServices;
+[assembly: InternalsVisibleTo("GsFoundation.SetupPayload.Tests")]
+
+namespace Jianxia2.Server.GS;
+
+/// <summary>Privately owns its real KG_Buffer reference. Public observations are copied.</summary>
+public sealed class Recovered_Mode0SetupPayload : IDisposable
+{
+    private readonly Recovered_Mode0SetupProducer owner;
+    private readonly Recovered_KgBufferReference buffer;
+    private readonly Recovered_SetupStatePair states;
+    internal Recovered_Mode0SetupPayload(Recovered_Mode0SetupProducer owner, Recovered_KgBufferReference buffer, Recovered_SetupStatePair states)
+    { this.owner = owner; this.buffer = buffer; this.states = states; }
+    public Recovered_SetupStatePair SourceStateOutputs => owner.NewReadStateOutputs(this);
+    public uint ReportedPayloadBytes => owner.NewReadSize(this);
+    public byte[] NewCopyPayload() => owner.NewCopyPayload(this);
+    public void Dispose() => owner.NewRelease(this);
+    internal bool BelongsTo(Recovered_Mode0SetupProducer candidate) => ReferenceEquals(owner, candidate);
+    internal byte[] Copy(Recovered_KgBufferAllocator allocator) => allocator.NewCopyPayload(buffer);
+    internal uint Size(Recovered_KgBufferAllocator allocator) => allocator.Recovered_GetSize(buffer);
+    internal Recovered_SetupStatePair ReadStates() => states;
+    internal void ReleaseBuffer() => buffer.Dispose();
+}
+
+/// <summary>
+/// Source mode0 producer over actual owned KG_Buffer storage. NEW isolated serialized
+/// owner with an explicitly supplied first-use epoch-seconds scalar; no real clock
+/// is sampled and no original process-global state is claimed observed/reproduced.
+/// Only source-unwritten ranges [2,8),[12,17),[21,42) get the selected NEW zero policy.
+/// No headroom write, wire sender, socket or setup-success token exists here.
+/// </summary>
+public sealed class Recovered_Mode0SetupProducer : IDisposable
+{
+    private readonly object gate = new();
+    private readonly long suppliedFirstUseEpochSeconds;
+    private readonly Recovered_KgBufferAllocator buffers;
+    private readonly HashSet<Recovered_Mode0SetupPayload> active = new(ReferenceEqualityComparer.Instance);
+    private bool disposed, clockConsumed;
+    private uint state;
+    private long advances;
+    public int NewLiveOutputLimit { get; }
+    public Recovered_KgBufferUsage NewBufferUsage { get { lock (gate) return buffers.NewUsage; } }
+
+    public Recovered_Mode0SetupProducer(long suppliedFirstUseEpochSeconds, int liveOutputLimit = 32)
+    {
+        if (liveOutputLimit < 1 || liveOutputLimit > 32) throw new ArgumentOutOfRangeException(nameof(liveOutputLimit));
+        this.suppliedFirstUseEpochSeconds = suppliedFirstUseEpochSeconds;
+        NewLiveOutputLimit = liveOutputLimit;
+        buffers = new(new(payloadBytes: 42, storageBytes: liveOutputLimit * 50, buffers: liveOutputLimit, references: liveOutputLimit));
+    }
+
+    public Recovered_Mode0SetupPayload Recovered_ProduceMode0() => Produce(null);
+    private Recovered_Mode0SetupPayload Produce(NewSetupTestProbe? probe)
+    {
+        lock (gate)
+        {
+            ObjectDisposedException.ThrowIf(disposed, this);
+            if (active.Count >= NewLiveOutputLimit) throw new InvalidOperationException("NEW live setup-buffer budget exhausted.");
+            Fail(probe, NewSetupFault.BeforeAllocation);
+            Recovered_KgBufferReference? temporary = null;
+            Recovered_Mode0SetupPayload? result = null;
+            try
+            {
+                temporary = buffers.NewAllocate(42); // Actual KG_Buffer allocation precedes any clock/RNG consumption.
+                probe?.Record(NewSetupStep.BufferAllocated);
+                Fail(probe, NewSetupFault.AfterAllocation);
+                uint first = Next(probe); probe?.Record(NewSetupStep.FirstAdvanced);
+                Fail(probe, NewSetupFault.AfterFirstAdvance);
+                uint second = Next(probe); probe?.Record(NewSetupStep.SecondAdvanced);
+                Fail(probe, NewSetupFault.AfterSecondAdvance);
+                buffers.NewWrite(temporary, 0, [0x20]); probe?.Record(NewSetupStep.Byte0Written);
+                buffers.NewWrite(temporary, 1, [0]); probe?.Record(NewSetupStep.Byte1Written);
+                Span<byte> encoded = stackalloc byte[4];
+                BinaryPrimitives.WriteUInt32LittleEndian(encoded, Recovered_Mode0SetupFields.Encode(first));
+                buffers.NewWrite(temporary, 17, encoded); probe?.Record(NewSetupStep.FirstAt17Written);
+                BinaryPrimitives.WriteUInt32LittleEndian(encoded, Recovered_Mode0SetupFields.Encode(second));
+                buffers.NewWrite(temporary, 8, encoded); probe?.Record(NewSetupStep.SecondAt8Written);
+                Fail(probe, NewSetupFault.AfterKnownFields);
+                if (probe?.SyntheticUnreadFill is byte fill) FillUnread(temporary, fill, null); // NEW own-memory fixture only.
+                if (probe is not null) probe.BeforeZeroCopy = buffers.NewCopyPayload(temporary);
+                FillUnread(temporary, 0, probe); // Explicit NEW policy, not native heap-content recovery.
+                Fail(probe, NewSetupFault.AfterNewZeros);
+                result = new(this, temporary, new(first, second));
+                Fail(probe, NewSetupFault.BeforePublication);
+                active.Add(result);
+                Fail(probe, NewSetupFault.AfterMapInsertion);
+                temporary = null; // Real owned reference transfers to the private result.
+                probe?.Record(NewSetupStep.OwnershipTransferred);
+                return result;
+            }
+            catch
+            {
+                if (result is not null) active.Remove(result);
+                // Keep every already-consumed clock/RNG step; do not invent rollback.
+                if (temporary is not null) { temporary.Dispose(); probe?.Record(NewSetupStep.TemporaryReleased); }
+                throw;
+            }
+        }
+    }
+
+    private uint Next(NewSetupTestProbe? probe)
+    {
+        if (!clockConsumed)
+        {
+            state = unchecked((uint)suppliedFirstUseEpochSeconds);
+            clockConsumed = true;
+            probe?.Record(NewSetupStep.ExplicitClockScalarConsumed);
+            Fail(probe, NewSetupFault.AfterClockScalar);
+        }
+        state = Recovered_Mode0SetupFields.Recovered_StateStep(state);
+        advances = unchecked(advances + 1); // NEW observation counter, not source state.
+        return state;
+    }
+    private void FillUnread(Recovered_KgBufferReference buffer, byte value, NewSetupTestProbe? probe)
+    {
+        Span<byte> bytes = stackalloc byte[21]; bytes.Fill(value);
+        buffers.NewWrite(buffer, 2, bytes[..6]); probe?.Record(NewSetupStep.NewRange2To8Filled);
+        buffers.NewWrite(buffer, 12, bytes[..5]); probe?.Record(NewSetupStep.NewRange12To17Filled);
+        buffers.NewWrite(buffer, 21, bytes); probe?.Record(NewSetupStep.NewRange21To42Filled);
+    }
+
+    public byte[] NewCopyPayload(Recovered_Mode0SetupPayload payload) { lock (gate) { RequireLive(payload); return payload.Copy(buffers); } }
+    public Recovered_SetupStatePair NewReadStateOutputs(Recovered_Mode0SetupPayload payload) { lock (gate) { RequireLive(payload); return payload.ReadStates(); } }
+    public uint NewReadSize(Recovered_Mode0SetupPayload payload) { lock (gate) { RequireLive(payload); return payload.Size(buffers); } }
+    /// <summary>NEW idempotent release; no source setup/send status is returned.</summary>
+    public bool NewRelease(Recovered_Mode0SetupPayload payload)
+    {
+        lock (gate)
+        {
+            RequireOwner(payload);
+            if (!active.Remove(payload)) return false;
+            payload.ReleaseBuffer();
+            return true;
+        }
+    }
+    private void RequireOwner(Recovered_Mode0SetupPayload payload)
+    {
+        ArgumentNullException.ThrowIfNull(payload);
+        if (!payload.BelongsTo(this)) throw new ArgumentException("Payload belongs to another producer.", nameof(payload));
+    }
+    private void RequireLive(Recovered_Mode0SetupPayload payload)
+    {
+        RequireOwner(payload);
+        ObjectDisposedException.ThrowIf(disposed, this);
+        if (!active.Contains(payload)) throw new ObjectDisposedException(nameof(Recovered_Mode0SetupPayload));
+    }
+    public void Dispose()
+    {
+        lock (gate)
+        {
+            if (disposed) return;
+            disposed = true;
+            foreach (var payload in active) payload.ReleaseBuffer();
+            active.Clear();
+            buffers.Dispose();
+        }
+    }
+    private static void Fail(NewSetupTestProbe? probe, NewSetupFault boundary)
+    {
+        if (probe?.Fault == boundary) throw new NewSetupInjectedException(boundary);
+    }
+    internal Recovered_Mode0SetupPayload NewProduceForTest(NewSetupTestProbe probe) => Produce(probe);
+    internal (bool ClockConsumed, uint? State, long Advances) NewGeneratorForTest { get { lock (gate) return (clockConsumed, clockConsumed ? state : null, advances); } }
+}
+
+internal enum NewSetupStep { BufferAllocated, ExplicitClockScalarConsumed, FirstAdvanced, SecondAdvanced, Byte0Written, Byte1Written, FirstAt17Written, SecondAt8Written, NewRange2To8Filled, NewRange12To17Filled, NewRange21To42Filled, OwnershipTransferred, TemporaryReleased }
+internal enum NewSetupFault { None, BeforeAllocation, AfterAllocation, AfterClockScalar, AfterFirstAdvance, AfterSecondAdvance, AfterKnownFields, AfterNewZeros, BeforePublication, AfterMapInsertion }
+internal sealed class NewSetupTestProbe
+{
+    internal NewSetupFault Fault;
+    internal byte? SyntheticUnreadFill;
+    internal byte[]? BeforeZeroCopy;
+    internal readonly NewSetupStep[] Steps = new NewSetupStep[32];
+    internal int Count;
+    internal bool Overflowed;
+    internal void Record(NewSetupStep step) { if (Count >= Steps.Length) { Overflowed = true; return; } Steps[Count++] = step; }
+}
+internal sealed class NewSetupInjectedException(NewSetupFault fault) : Exception("NEW injected managed mode0 producer failure: " + fault);

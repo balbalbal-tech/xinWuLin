@@ -531,6 +531,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The read-only upstream comparison](lua-upstream-comparison/README.md) pins two official source archives and nineteen function definitions against the fixed GS ELF. Independent verification passes266 checks over3,653 original function bytes, while all production files remain unchanged. The selected definitions are identical in4.0 and4.0.1, so the exact patch baseline remains unresolved. The sequential-byte string hash is confirmed upstream behavior; the context array, hook/layout and protected-context changes remain GS-specific. [Integration evidence](lua-upstream-comparison-integration.json) records this limited correspondence and the concrete next global-table prerequisites. No upstream interpreter or original program was built or run.
 
+## Stage 119: actual owned mode-0 setup payload and bounded field consumer
+
+[The memory-only setup producer](setup-payload/README.md) now owns a real42-byte KG_Buffer, consumes the supplied first-use scalar and exact two uint32 advances, then writes the ten original bytes in order. Only the32 bytes proved unread by the same-ELF consumer receive NEW deterministic zeros. Independent Debug/Release each pass eight scenarios /79,796 assertions,37 failure cases and800 concurrent outputs; the unchanged buffer suite passes200,343 assertions. Direct source witnesses,101,791 pure arithmetic checks and the clean full server pass. Review found and closed a one-slot failed-publication regression gap; worker validation kills seventeen mutants. [Integration evidence](setup-payload-integration.json) distinguishes tested concurrent outputs from untested shutdown races. Actual headroom/send/setup, process-global clock binding and Async initialization remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

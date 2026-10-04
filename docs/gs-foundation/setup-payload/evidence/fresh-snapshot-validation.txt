@@ -1,0 +1,64 @@
+PASS four unchanged KG_Buffer source/test dependencies and all five original contract artifacts; no networking, actual clock sampling or production wire API
+  Determining projects to restore...
+  Restored <SOURCE_SNAPSHOT_ROOT>/tests/GsFoundation.SetupPayload/GsFoundation.SetupPayload.Tests.csproj (in 94 ms).
+  Restored <SOURCE_SNAPSHOT_ROOT>/server/GS/SetupPayload/GsFoundation.SetupPayload.csproj (in 94 ms).
+  Restored <SOURCE_SNAPSHOT_ROOT>/server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj (in 76 ms).
+  GsFoundation.TransportBuffer -> <SOURCE_SNAPSHOT_ROOT>/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.SetupPayload -> <SOURCE_SNAPSHOT_ROOT>/runtime/gs-foundation/setup-payload/bin/module/Debug/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SetupPayload.Tests -> <SOURCE_SNAPSHOT_ROOT>/runtime/gs-foundation/setup-payload/bin/tests/Debug/net8.0/GsFoundation.SetupPayload.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.54
+PASS real buffer allocation before first explicit clock scalar and exact source write order
+PASS NEW poison fixture proves exact unread clearing without changing any source field
+PASS same-ELF field consumer exact lengths markers inverses and unread-byte invariance
+PASS NEW copied44-byte test projection adds header without mutating owned headroom
+PASS actual32-output budget rejects before consuming further RNG prefix
+PASS all NEW failure boundaries release buffers and retain exactly consumed clock/RNG prefix
+PASS opaque ownership refuses stale and foreign access and disposes actual buffers
+PASS serialized concurrent producers keep pairs coherent and observer overflow cannot lose ownership
+RESULT scenarios=8 assertions=79796 injectedFailures=37 concurrentOutputs=800; explicit clock scalars only; original GS/native/Lua never executed; no send/setup/headroom write
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> <SOURCE_SNAPSHOT_ROOT>/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.SetupPayload -> <SOURCE_SNAPSHOT_ROOT>/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SetupPayload.Tests -> <SOURCE_SNAPSHOT_ROOT>/runtime/gs-foundation/setup-payload/bin/tests/Release/net8.0/GsFoundation.SetupPayload.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.63
+PASS real buffer allocation before first explicit clock scalar and exact source write order
+PASS NEW poison fixture proves exact unread clearing without changing any source field
+PASS same-ELF field consumer exact lengths markers inverses and unread-byte invariance
+PASS NEW copied44-byte test projection adds header without mutating owned headroom
+PASS actual32-output budget rejects before consuming further RNG prefix
+PASS all NEW failure boundaries release buffers and retain exactly consumed clock/RNG prefix
+PASS opaque ownership refuses stale and foreign access and disposes actual buffers
+PASS serialized concurrent producers keep pairs coherent and observer overflow cannot lose ownership
+RESULT scenarios=8 assertions=79796 injectedFailures=37 concurrentOutputs=800; explicit clock scalars only; original GS/native/Lua never executed; no send/setup/headroom write
+  Determining projects to restore...
+  Restored <SOURCE_SNAPSHOT_ROOT>/tests/GsFoundation.TransportBuffer/GsFoundation.TransportBuffer.Tests.csproj (in 82 ms).
+  1 of 2 projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> <SOURCE_SNAPSHOT_ROOT>/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.TransportBuffer.Tests -> <SOURCE_SNAPSHOT_ROOT>/runtime/gs-foundation/transport-buffer/bin/tests/Release/net8.0/GsFoundation.TransportBuffer.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.63
+PASS zero and boundary sizes own exact initialized backing and independent size fields
+PASS two real references retain shared bytes until final release
+PASS cross-owner and stale capabilities reject without mutation
+PASS aggregate backing buffer and reference budgets refuse before allocation
+PASS negative overflow and malformed budgets refuse before byte allocation
+PASS NEW injected failures clear unpublished bytes and preserve retained count
+PASS randomized real aliases agree with independent reference identities
+PASS concurrent per-operation retain write read and release remain coherent
+PASS forced disposal invalidates remaining leases and clears every actual body
+RESULT scenarios=9 assertions=200343 injectedFailures=84 capturedBackingScrubs=64 concurrentIterations=2000; original GS/native/Lua never executed; no sockets opened

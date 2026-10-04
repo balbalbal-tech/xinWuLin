@@ -1,0 +1,113 @@
+{
+  "sourceSha256": {
+    "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs": "8fecd0172f11b5cb516fd7bf6c2ed780caacea49d1ca63006d9cdca58dd17dd1",
+    "server/GS/SetupPayload/Recovered_Mode0SetupFields.cs": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb"
+  },
+  "count": 17,
+  "allCompiledAndKilled": true,
+  "nativeExecuted": false,
+  "results": [
+    {
+      "name": "clock_scalar_consumed_eagerly",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: construction samples no clock and consumes no scalar"
+    },
+    {
+      "name": "clock_top_bit_lost",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: actual source states and reported KG_Buffer size42"
+    },
+    {
+      "name": "wrong_recurrence",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: actual source states and reported KG_Buffer size42"
+    },
+    {
+      "name": "truncated_rng_output",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: actual source states and reported KG_Buffer size42"
+    },
+    {
+      "name": "full_swap_instead_of_outer_swap",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: independent outer-byte/math encoding at exact offsets"
+    },
+    {
+      "name": "second_state_not_advanced",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: actual source states and reported KG_Buffer size42"
+    },
+    {
+      "name": "first_state_wrong_offset",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: independent outer-byte/math encoding at exact offsets"
+    },
+    {
+      "name": "wrong_source_marker",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: exact source payload length and markers"
+    },
+    {
+      "name": "long_payload_accepted",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: exact42-byte input domain"
+    },
+    {
+      "name": "second_marker_ignored",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: all marker alternatives checked"
+    },
+    {
+      "name": "zero_range_overwrites_source_byte",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: independent outer-byte/math encoding at exact offsets"
+    },
+    {
+      "name": "missing_explicit_unread_zero_fill",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: actual allocation/scalar/advance/write/NEW-fill/transfer order"
+    },
+    {
+      "name": "failure_rolls_back_consumed_rng",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: exact irreversible consumed generator prefix retained"
+    },
+    {
+      "name": "failed_temporary_leaked",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: all actual KG_Buffer ownership released"
+    },
+    {
+      "name": "failed_map_entry_retained",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.InvalidOperationException: NEW live setup-buffer budget exhausted."
+    },
+    {
+      "name": "foreign_owner_guard_missing",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.ObjectDisposedException: Cannot access a disposed object."
+    },
+    {
+      "name": "peer_state_directions_not_reversed",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: bounded receiver projects reverse peer directions, no auth claim"
+    }
+  ]
+}

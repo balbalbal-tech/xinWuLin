@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "baseTargetCommit": "5b3ec92b7dbeaaf6dce56ba73cecd4ea0aa101b4",
+  "dotnetSdk": "8.0.425",
+  "runtime": "8.0.31",
+  "sourceSha256": {
+    "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs": "8fecd0172f11b5cb516fd7bf6c2ed780caacea49d1ca63006d9cdca58dd17dd1",
+    "server/GS/SetupPayload/Recovered_Mode0SetupFields.cs": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb"
+  },
+  "scope": {
+    "newRuntimeProjects": 1,
+    "existingSourceEdits": 0,
+    "runtimeDependencies": [
+      "unchanged TransportBuffer"
+    ],
+    "copiedReadOnlyDependencyFilesExcludedFromPayload": 4
+  },
+  "producer": {
+    "mode": 0,
+    "actualKgBufferPayloadBytes": 42,
+    "headroomBytesOwnedByUnchangedAllocator": 8,
+    "liveOutputLimit": 32,
+    "actualMaxOutputsProved": 32,
+    "maximumOwnedBackingBytes": 1600,
+    "clock": "explicitly supplied first-use epoch-seconds scalar, consumed lazily after actual buffer allocation",
+    "originalClockOrGlobalStateObserved": false,
+    "fullUint32Recurrence": {
+      "multiplier": "0x343fd",
+      "increment": "0x269ec3"
+    },
+    "sourceWrittenPayloadBytes": 10,
+    "newZeroRanges": [
+      [
+        2,
+        8
+      ],
+      [
+        12,
+        17
+      ],
+      [
+        21,
+        42
+      ]
+    ],
+    "newZeroByteCount": 32,
+    "privateBufferAndStateOwnership": true,
+    "rngPrefixRetainedAfterNewFailures": true
+  },
+  "debug": {
+    "passed": true,
+    "scenarios": 8,
+    "assertions": 79796,
+    "warnings": 0,
+    "errors": 0
+  },
+  "release": {
+    "passed": true,
+    "scenarios": 8,
+    "assertions": 79796,
+    "warnings": 0,
+    "errors": 0
+  },
+  "perRun": {
+    "newInjectedFailures": 37,
+    "concurrentOutputs": 800,
+    "exhaustiveSingleUnreadBytePerturbations": 8192,
+    "recurrenceEnumeratedInputs": [
+      0,
+      65535
+    ],
+    "fullUint32InputSpaceExhausted": false,
+    "oneSlotGhostEntryRecoveryTested": true,
+    "sameResultReadReleaseRaceTested": false,
+    "ownerDisposeVersusConstructObserveRaceTested": false
+  },
+  "compiledMutants": {
+    "count": 17,
+    "allCompiled": true,
+    "allKilled": true,
+    "ghostMapEntryMutantKilled": true
+  },
+  "unchangedKgBufferRegression": {
+    "scenarios": 9,
+    "assertions": 200343,
+    "passed": true
+  },
+  "sourceContract": {
+    "originalManifestSha256": "1b720a634b311ec6b23b0c802759b1e3d50116eb6e823ebe6dd459e127e24b38",
+    "allFiveFilesIncludedUnchanged": true,
+    "instructionSpans": 57,
+    "directCalls": 30,
+    "functionHashes": 13,
+    "importBindings": 6,
+    "pureMathematicalAssertions": 101791,
+    "parentIndependentVerificationPassed": true
+  },
+  "freshSourceSnapshot": {
+    "passed": true,
+    "filesCopied": 21,
+    "exactReadOnlyDependenciesIncluded": 4,
+    "debugReleaseAndKgRegressionRepeated": true,
+    "binariesAssetsArchivesCopied": false
+  },
+  "boundaries": {
+    "actualHeadroomWriteImplemented": false,
+    "productionWireProjectionApi": false,
+    "detached44ByteProjectionTestOnly": true,
+    "sendSetupOrAsyncInitializationImplemented": false,
+    "modeMinusOneFallbackExists": false,
+    "originalGsNativeLuaExecuted": false,
+    "networkingPerformed": false,
+    "credentialsRead": false,
+    "pausedBranchInspected": false,
+    "payloadDecoderOrAuthenticationImplemented": false,
+    "externalClientCompatibilityProved": false,
+    "freshAsyncModified": false
+  },
+  "remaining": [
+    "Parent independent acceptance and clean full-server build",
+    "Parent commit and push",
+    "Actual first-use clock/process-global binding, in-place headroom write, send/setup and Async initialization remain separate boundaries"
+  ]
+}

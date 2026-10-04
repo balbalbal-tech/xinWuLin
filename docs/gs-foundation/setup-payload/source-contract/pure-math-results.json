@@ -1,0 +1,24 @@
+{
+  "assertions": 101791,
+  "recurrenceInputCount": 69671,
+  "stateVectorCount": 4135,
+  "syntheticClockInputCount": 10,
+  "receiverInvariance": {
+    "0": {
+      "unwrittenBytes": 32,
+      "exhaustiveSingleBytePerturbations": 8192,
+      "combinedSyntheticFills": 256
+    },
+    "1": {
+      "unwrittenBytes": 22,
+      "exhaustiveSingleBytePerturbations": 5632,
+      "combinedSyntheticFills": 256
+    }
+  },
+  "scope": "pure source-field arithmetic and consumption projection, not full native receiver execution",
+  "nativeExecuted": false,
+  "actualClockSampled": false,
+  "globalStateRead": false,
+  "networkingPerformed": false,
+  "externalClientCompatibilityProved": false
+}
