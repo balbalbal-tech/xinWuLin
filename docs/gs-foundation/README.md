@@ -627,6 +627,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The string tail](lua-base-open-tail/README.md) interns and pushes `Lua 4.0`, assigns it as a real tag3 value to_VERSION at node57, pops once, then pushes the first foreachvar string. Independent Release acceptance passes41 scenarios/1,352 checks,7,422 source/full-graph checks and35 compatibility checks;457 exact before files and the latest clean server build pass0/0. [Integration evidence](lua-base-open-tail-integration.json) separates the worker’s14 builds/15 unchanged old JSON outputs. Actual string backing, mixed-type overwrites, failure prefixes and final owner cleanup are tested. The result has56 strings,36 closures,top1,firstfree56 and sourceB0=168256. Execution stops before f96b99’s nup1 closure; the base opener and executable functions are still incomplete.
 
+## Stage 143: next three actual Player members and proved cleanup paths
+
+[The+875a8/+90be8/+90e88 members](player-cohort-875a8/README.md) now own their actual initialized storage and header representations. The first executes four clears plus a DWORD store; complete normal-parent evidence proves no extra member cleanup call there. The other two read their actual fresh headers before separately labeled managed release. Independent Debug/Release each pass813,357 checks/223 failures,968 source negatives and the latest clean server build0/0. [Integration evidence](player-cohort-875a8-integration.json) distinguishes the unchanged Attribute matrix and fourteen worker-killed mutants. Unknown holes and22 non-callable identities remain explicit. Independent unclosed members reduce24→21; the actual Player prefix stays37 until a separate composition.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

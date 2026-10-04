@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "copiedCheckoutHead": "0e587862da154ea8a19adce3b59552d847172cfa",
+  "acceptedPrefix37Commit": "1ffcf4843591b4cbf8d8c0f03ccaa0c6ea448fd3",
+  "newDebugReleasePassed": true,
+  "newChecks": 7,
+  "assertionsPerConfiguration": 813357,
+  "boundedFailureRefusalCasesPerConfiguration": 223,
+  "exposedMemberConstructionBoundaries": 69,
+  "memberCleanupCallbacks": 21,
+  "sharedFilesChanged": 1,
+  "unchangedDependencies": 19,
+  "sourceWrites": [
+    5,
+    63,
+    8
+  ],
+  "sourceReadsFreshCleanup": [
+    0,
+    8,
+    10
+  ],
+  "sourceCleanupWrites": [
+    0,
+    0,
+    0
+  ],
+  "sourceFunctionIdentities": 22,
+  "noncallableIdentities": true,
+  "independentInventory": {
+    "beforeAcceptance": 24,
+    "onlyAfterAcceptance": 21
+  },
+  "prefixModified": false,
+  "wholePlayerClaimed": false,
+  "nativeEhClosed": false,
+  "static": {
+    "spans": 43,
+    "completeFdes": 101,
+    "explicitCalls": 405,
+    "branches": 185,
+    "negativeCases": 968,
+    "parentNormalInstructions": 264,
+    "parentNormalUnconditionalJumps": 42,
+    "parentNormalCalls": 52,
+    "boundedPrefix": "4f6ad4..4f6ad6 checked only as bytes, excluded from whole instruction/function semantics"
+  },
+  "attributeBeforeCurrent": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "assertionsPerConfiguration": 713693,
+    "managedStdoutIdentical": true,
+    "beforeSteps": 5,
+    "currentSteps": 5,
+    "unchangedOldTestSource": true
+  },
+  "currentValidationSteps": 12,
+  "compiledMutants": {
+    "baselinePassed": true,
+    "rejected": 14,
+    "compilationFailures": 0
+  },
+  "freshSourceValidation": {
+    "steps": 7,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "sourceToolProjectFilesUnchanged": 33,
+    "behaviorEvidenceFilesUnchanged": 3,
+    "managedResultByteIdentical": true,
+    "binObjOrCacheCopied": false,
+    "sourceSetSha256": "2098f39a5c0971c89ccc6a4aa20e6151a369d1dab8f41b2288facbc25f55a1db"
+  }
+}

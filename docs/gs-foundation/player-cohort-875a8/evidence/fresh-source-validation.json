@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "initialSnapshotFileCount": 49,
+  "initialSnapshotManifestSha256": "417aa27da1478a9a9c8f62804c0a0fa779b1f5d0f140142e1f7d21107ce06aba",
+  "binObjOrCacheCopied": false,
+  "sourceToolProjectFilesUnchanged": 33,
+  "sourceSetSha256": "2098f39a5c0971c89ccc6a4aa20e6151a369d1dab8f41b2288facbc25f55a1db",
+  "sourceSetHashAlgorithm": "SHA256 of sorted UTF-8 path + space + manifest SHA256 + newline for .cs/.csproj/.py/.sh/.props/.targets; candidate and tested copy both equal every listed digest",
+  "behaviorEvidenceFilesUnchanged": [
+    "contract.json",
+    "parent-cleanup-audit.json",
+    "adjacent-audit.json"
+  ],
+  "managedResultByteIdentical": true,
+  "configurations": [
+    "Debug",
+    "Release"
+  ],
+  "results": [
+    {
+      "check": "static",
+      "exit": 0,
+      "tail": "PASS: 43 exact byte spans; 101 complete component FDEs; 405 explicit calls; 185 branches; 22 exact GOT identities; nine-write tree reuse; 264-instruction/42-jump/52-call normal parent cleanup; no emitted +875a8 member cleanup; bounded unknown intervals; normalized contract agrees\nSTATIC ONLY: no original execution, build, worlddb/client data, column16 access or production changes; no transitive cleanup or complete native EH claim\nBOUNDED PREFIX: audit bytes 0x4f6ad4..0x4f6ad6 start the next function and include a truncated REX prefix; byte-checked only, excluded from instruction/function semantic claims"
+    },
+    {
+      "check": "static-negative",
+      "exit": 0,
+      "tail": "PASS: 43 exact byte spans; 101 complete component FDEs; 405 explicit calls; 185 branches; 22 exact GOT identities; nine-write tree reuse; 264-instruction/42-jump/52-call normal parent cleanup; no emitted +875a8 member cleanup; bounded unknown intervals; normalized contract agrees\nPASS: 968 bounded corruption negatives; semantic write/call/branch, relocation, no-cleanup mapping, unknown-bound and FDE checks\nSTATIC ONLY: no original execution, build, worlddb/client data, column16 access or production changes; no transitive cleanup or complete native EH claim\nBOUNDED PREFIX: audit bytes 0x4f6ad4..0x4f6ad6 start the next function and include a truncated REX prefix; byte-checked only, excluded from instruction/function semantic claims"
+    },
+    {
+      "check": "shared-delta",
+      "exit": 0,
+      "tail": "PASS: exactly1 shared file; preserved before bytes and exact forward/reverse patch"
+    },
+    {
+      "check": "PlayerCohort875a8-build-Debug",
+      "exit": 0,
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:12.35"
+    },
+    {
+      "check": "PlayerCohort875a8-Debug",
+      "exit": 0,
+      "tail": "PASS: 813357 assertions; 223 bounded failure/refusal cases; 69 member construction boundaries; 21 cleanup callbacks; 3 actual members; 22 noncallable identities; retained actual-owner retry"
+    },
+    {
+      "check": "PlayerCohort875a8-build-Release",
+      "exit": 0,
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:12.77"
+    },
+    {
+      "check": "PlayerCohort875a8-Release",
+      "exit": 0,
+      "tail": "PASS: 813357 assertions; 223 bounded failure/refusal cases; 69 member construction boundaries; 21 cleanup callbacks; 3 actual members; 22 noncallable identities; retained actual-owner retry"
+    }
+  ],
+  "postValidationChanges": "Only validation/acceptance records, comparison stdout, README and delivery manifest; no source/tool/project or behavior evidence changed"
+}

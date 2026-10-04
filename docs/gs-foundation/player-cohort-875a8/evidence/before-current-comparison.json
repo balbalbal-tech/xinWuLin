@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "onlyNecessaryAttributeRegression": true,
+  "oldTestSourceUnchanged": true,
+  "oldSharedBeforeSha256": "02b6d6d5be6d04c9789b59edefbbc5ef330d6a063b7b833ced1b62510c24e8a1",
+  "currentSharedSha256": "88034d855893caa815e094fbc8aafa6e19fe1db5bef15df859748834464ee2ee",
+  "comparisons": [
+    {
+      "configuration": "Debug",
+      "managedStdoutEqual": true,
+      "sha256": "1bebd2517a596445f2e5a5b883e8d617402eafcfa148a80fbf04b8e98e2ac89a",
+      "assertions": 713693,
+      "commonExactManagedStdout": "PASS Closed normal ELF contract\nPASS 26 child construction order\nPASS 17 independent tree headers\nPASS Four exact null vector headers\nPASS Distinct circular header identities\nPASS Separate event and attribute owners\nPASS Same frozen dual-sentinel implementation\nPASS Root fill bounds and unknown scalar gaps\nPASS All 484 unwritten bytes in bounded prefix\nPASS Owned snapshots and read-only member maps\nPASS Scalar and typed-child access guards\nPASS Concrete child mutation stays local\nPASS No cleanup or pool completion facade\nPASS Repeated fresh-state oracle\nPASS 14/14; 713693 assertions\n"
+    },
+    {
+      "configuration": "Release",
+      "managedStdoutEqual": true,
+      "sha256": "1bebd2517a596445f2e5a5b883e8d617402eafcfa148a80fbf04b8e98e2ac89a",
+      "assertions": 713693,
+      "commonExactManagedStdout": "PASS Closed normal ELF contract\nPASS 26 child construction order\nPASS 17 independent tree headers\nPASS Four exact null vector headers\nPASS Distinct circular header identities\nPASS Separate event and attribute owners\nPASS Same frozen dual-sentinel implementation\nPASS Root fill bounds and unknown scalar gaps\nPASS All 484 unwritten bytes in bounded prefix\nPASS Owned snapshots and read-only member maps\nPASS Scalar and typed-child access guards\nPASS Concrete child mutation stays local\nPASS No cleanup or pool completion facade\nPASS Repeated fresh-state oracle\nPASS 14/14; 713693 assertions\n"
+    }
+  ]
+}

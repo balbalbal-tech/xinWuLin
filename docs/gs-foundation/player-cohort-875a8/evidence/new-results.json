@@ -1,0 +1,37 @@
+[
+  {
+    "check": "static",
+    "exit": 0,
+    "tail": "PASS: 43 exact byte spans; 101 complete component FDEs; 405 explicit calls; 185 branches; 22 exact GOT identities; nine-write tree reuse; 264-instruction/42-jump/52-call normal parent cleanup; no emitted +875a8 member cleanup; bounded unknown intervals; normalized contract agrees\nSTATIC ONLY: no original execution, build, worlddb/client data, column16 access or production changes; no transitive cleanup or complete native EH claim\nBOUNDED PREFIX: audit bytes 0x4f6ad4..0x4f6ad6 start the next function and include a truncated REX prefix; byte-checked only, excluded from instruction/function semantic claims"
+  },
+  {
+    "check": "static-negative",
+    "exit": 0,
+    "tail": "PASS: 43 exact byte spans; 101 complete component FDEs; 405 explicit calls; 185 branches; 22 exact GOT identities; nine-write tree reuse; 264-instruction/42-jump/52-call normal parent cleanup; no emitted +875a8 member cleanup; bounded unknown intervals; normalized contract agrees\nPASS: 968 bounded corruption negatives; semantic write/call/branch, relocation, no-cleanup mapping, unknown-bound and FDE checks\nSTATIC ONLY: no original execution, build, worlddb/client data, column16 access or production changes; no transitive cleanup or complete native EH claim\nBOUNDED PREFIX: audit bytes 0x4f6ad4..0x4f6ad6 start the next function and include a truncated REX prefix; byte-checked only, excluded from instruction/function semantic claims"
+  },
+  {
+    "check": "shared-delta",
+    "exit": 0,
+    "tail": "PASS: exactly1 shared file; preserved before bytes and exact forward/reverse patch"
+  },
+  {
+    "check": "PlayerCohort875a8-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:12.00"
+  },
+  {
+    "check": "PlayerCohort875a8-Debug",
+    "exit": 0,
+    "tail": "PASS: 813357 assertions; 223 bounded failure/refusal cases; 69 member construction boundaries; 21 cleanup callbacks; 3 actual members; 22 noncallable identities; retained actual-owner retry"
+  },
+  {
+    "check": "PlayerCohort875a8-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:12.15"
+  },
+  {
+    "check": "PlayerCohort875a8-Release",
+    "exit": 0,
+    "tail": "PASS: 813357 assertions; 223 bounded failure/refusal cases; 69 member construction boundaries; 21 cleanup callbacks; 3 actual members; 22 noncallable identities; retained actual-owner retry"
+  }
+]

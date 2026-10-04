@@ -1,0 +1,38 @@
+{
+  "schema": "gs-player-cohort-875a8-managed-result-v1",
+  "passed": true,
+  "assertions": 813357,
+  "boundedFailureCases": 223,
+  "memberConstructionBoundaries": 69,
+  "memberCleanupCallbacks": 21,
+  "cohortConstructionBoundaries": 7,
+  "cohortReleaseCallbacks": 3,
+  "sourceWriteCounts": [
+    5,
+    63,
+    8
+  ],
+  "sourceCleanupReadCounts": [
+    0,
+    8,
+    10
+  ],
+  "actualMembers": 3,
+  "noncallableFunctionIdentities": 22,
+  "normalFreshParentEmitsNoMemberCall875a8": true,
+  "sourceExecution": false,
+  "nativeExecution": false,
+  "reusedHeaderInternalFaultInjection": false,
+  "coverage": [
+    "actual backing and returned headers",
+    "all known and unknown bytes",
+    "every exposed construction callback",
+    "every exposed cleanup callback",
+    "repeated trailing qword clears",
+    "retained member and cohort views",
+    "one and two nonfresh cohort owners",
+    "reverse draining and ordered aggregates",
+    "test-only poison restoration and actual-owner retry",
+    "idempotent release"
+  ]
+}

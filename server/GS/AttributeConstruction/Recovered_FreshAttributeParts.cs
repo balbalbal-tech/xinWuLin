@@ -7,6 +7,8 @@ public sealed class Recovered_CircularSentinel { internal Recovered_CircularSent
 /// Does not implement list insertion, destruction or the contained value's ownership.</summary>
 public sealed class Recovered_FreshCircularHeader
 {
+    /// <summary>Fixed a8c3ee closure; separately proved null/null/self/self writes.</summary>
+    public static Recovered_FreshCircularHeader Recovered_ConstructAtA8c3ee() => new(0xa8c3ee);
     /// <summary>Fixed a2c1ca closure: independently matched null/null/self/self writes.</summary>
     public static Recovered_FreshCircularHeader Recovered_ConstructAtA2c1ca() => new(0xa2c1ca);
     public int SourceConstructorEntry { get; }
@@ -27,6 +29,10 @@ public sealed class Recovered_FreshCircularHeader
 /// Source element/value types and nonempty destruction are not inferred from this shape.</summary>
 public sealed class Recovered_FreshVectorHeader
 {
+    /// <summary>Three separately proved fixed three-null-word construction closures.</summary>
+    public static Recovered_FreshVectorHeader Recovered_ConstructAtA8c3d4() => new(0xa8c3d4);
+    public static Recovered_FreshVectorHeader Recovered_ConstructAt4f3b66() => new(0x4f3b66);
+    public static Recovered_FreshVectorHeader Recovered_ConstructAt4f3bee() => new(0x4f3bee);
     public int SourceConstructorEntry { get; }
     public object? PointerAt00 { get; }
     public object? PointerAt08 { get; }

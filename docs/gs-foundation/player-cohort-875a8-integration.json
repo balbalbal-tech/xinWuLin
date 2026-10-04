@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "00ae4b7ba2ce35de76b9b0faad2b95ab3de59a20",
+  "frozenWhitelistSha256": "51fab2efd741d772cea881670c2f0b8c13ac91ae98efa51dc5c8165092d653e6",
+  "payloadFiles": 31,
+  "existingProductionChanges": 1,
+  "newProductionFiles": 4,
+  "unchangedDependencies": 19,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newAssertionsPerConfiguration": 813357,
+    "failureRefusalCases": 223,
+    "memberConstructionBoundaries": 69,
+    "memberCleanupCallbacks": 21,
+    "static": {
+      "spans": 43,
+      "completeFdes": 101,
+      "explicitCalls": 405,
+      "branches": 185,
+      "negativeCases": 968,
+      "parentNormalInstructions": 264,
+      "parentNormalUnconditionalJumps": 42,
+      "parentNormalCalls": 52,
+      "boundedPrefix": "4f6ad4..4f6ad6 checked only as bytes, excluded from whole instruction/function semantics"
+    },
+    "sourceOnlySnapshotFiles": 50,
+    "validationSteps": 7,
+    "sharedPatchExactlyReversible": true,
+    "cleanServer": {
+      "committedSourceBase": "00ae4b7ba2ce35de76b9b0faad2b95ab3de59a20",
+      "cleanOwnFiles": 276,
+      "sourceInventorySha256": "e0f8c1924fa99cc89a418d2c1e3117953be74e6161d3a05d5929181396674065",
+      "overlays": {
+        "server/GS/PlayerCohort875a8/GsFoundation.PlayerCohort875a8.csproj": "55fa7ebe6f794bb7979a69264b6e1ec56087d8bb72b31bfcee67c6358ec27fb8",
+        "server/GS/PlayerCohort875a8/New_OwnedPlayer875a8Members.cs": "69a20143dfc9796a43bb71e7f48e8161857b0009ba302c8a4d84b9c3c70436a3",
+        "server/GS/PlayerCohort875a8/Player875a8Facts.cs": "a0cc931fc0a1273b0ef27cc4f25cb8c9d2436848f4560be11fe7c35f5b4662a8",
+        "server/GS/PlayerCohort875a8/Recovered_Player875a8Members.cs": "cdfd71585569cd25e433f03784814ac57753ee0b2eb3919abc8df877c84245d9",
+        "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs": "88034d855893caa815e094fbc8aafa6e19fe1db5bef15df859748834464ee2ee"
+      },
+      "mainCompileItems": 175,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "fb3144afa1ac7f6cbee3765d4d51e35a220226d9a29571655a224ee3a6d0324d",
+        "GsFoundation.SetupPayload.dll": "d121d39ea4221c63642c69daffaed5d8c017ec2faf1f838d6fa77235be1df115",
+        "GsFoundation.SetupSend.LinuxX64.dll": "bf210dfcebb2a938c4d863a9ba63971396b0c82c58a18825e9ca5df86c47469a",
+        "GsFoundation.SocketStartup.dll": "8d80818afc9bfa3cb516e9daf7bfa78ed2ee51b164322c578f45962d9d83c23f"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverStarted": false,
+      "originalExecuted": false,
+      "worldAssetsCopied": false
+    },
+    "attributeBeforeCurrentRerunByParent": false,
+    "mutantsRerunByParent": false
+  },
+  "workerAdditionalValidation": {
+    "attributeBeforeCurrentBothConfigurations": true,
+    "attributeAssertionsPerRun": 713693,
+    "attributeManagedOutputIdentical": true,
+    "compiledMutantsKilled": 14
+  },
+  "parentEvidenceSha256": {
+    "player-cohort-875a8-parent-tests.txt": "c8192c42ceac4ab13a37ec4fa7848817e6fefb33d71c6f60ffae8cc7a994b0c6",
+    "player-cohort-875a8-parent-clean.txt": "bb363f5fc4e17c25ff5349a38c7f9721a3d0548524392218490f3870f8997a01"
+  },
+  "inventory": {
+    "independentlyUnclosedBefore": 24,
+    "independentlyUnclosedAfter": 21,
+    "actualPlayerPrefixStill": 37
+  },
+  "boundaries": [
+    "+875a8 executes four actual0x2588 clears and a trailing DWORD store, preserving partial knownness. Its final28-byte gap stays unknown.",
+    "The complete proved normal parent cleanup path emits no extra +875a8 member call; this does not infer a universal/trivial destructor or close all native EH. NEW managed clear/reference drop is separately labeled.",
+    "+90be8/+90e88 own the real tree/vector/circular representations and read8/10 actual fields during fresh cleanup, with zero source cleanup writes. Nonfresh refusal retains that same owner while other group members drain.",
+    "Twenty-two function identities remain non-callable. KAffairData naming is supported by the exact embedded cleanup symbol; enclosing classes remain address-named.",
+    "Source tree entry9ba724 and reused managed representation4f3ebe are distinct. The original path does not call4f3ebe.",
+    "Only these three independent members are accepted. Fixed37 remains unchanged; further members, native EH/nonfresh destruction, full Player/pool and ServerReady remain unclosed. No original GS/vendor/Lua or worlddb authority."
+  ]
+}

@@ -1,0 +1,820 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "authority": "STATIC_ORIGINAL_ELF_AND_FRESH_PATHS_ONLY",
+  "members": [
+    {
+      "entry": 5191290,
+      "playerOffset": 554408,
+      "representedExtent": 38436,
+      "writes": [
+        {
+          "site": 5188465,
+          "offset": 0,
+          "width": 9608,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 5188465,
+          "offset": 9608,
+          "width": 9608,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 5188465,
+          "offset": 19216,
+          "width": 9608,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 5188465,
+          "offset": 28824,
+          "width": 9608,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 5194679,
+          "offset": 38432,
+          "width": 4,
+          "kind": "Scalar",
+          "value": 0
+        }
+      ],
+      "cleanupEntry": null,
+      "cleanupBasis": "CompleteNormalFreshParentEmitsNoMemberCall",
+      "cleanupReads": [],
+      "cleanupWrites": [],
+      "placementGap": 28,
+      "unknownRanges": []
+    },
+    {
+      "entry": 11023144,
+      "playerOffset": 592872,
+      "representedExtent": 668,
+      "writes": [
+        {
+          "site": 11023163,
+          "offset": 352,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 10227891,
+          "offset": 448,
+          "width": 4,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 10227902,
+          "offset": 456,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 10227914,
+          "offset": 464,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 10227926,
+          "offset": 472,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 10227938,
+          "offset": 480,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 10229790,
+          "offset": 448,
+          "width": 4,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 10229801,
+          "offset": 456,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 10229821,
+          "offset": 464,
+          "width": 8,
+          "kind": "SelfReference",
+          "value": 448
+        },
+        {
+          "site": 10229837,
+          "offset": 472,
+          "width": 8,
+          "kind": "SelfReference",
+          "value": 448
+        },
+        {
+          "site": 11062344,
+          "offset": 568,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11062355,
+          "offset": 576,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11062367,
+          "offset": 584,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11062406,
+          "offset": 592,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11062417,
+          "offset": 600,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11061072,
+          "offset": 592,
+          "width": 8,
+          "kind": "SelfReference",
+          "value": 592
+        },
+        {
+          "site": 11061083,
+          "offset": 600,
+          "width": 8,
+          "kind": "SelfReference",
+          "value": 592
+        },
+        {
+          "site": 11023251,
+          "offset": 608,
+          "width": 60,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023273,
+          "offset": 0,
+          "width": 352,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023289,
+          "offset": 0,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa8390c"
+        },
+        {
+          "site": 11023296,
+          "offset": 8,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023315,
+          "offset": 16,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83930"
+        },
+        {
+          "site": 11023323,
+          "offset": 24,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023342,
+          "offset": 32,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa8398e"
+        },
+        {
+          "site": 11023350,
+          "offset": 40,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023369,
+          "offset": 48,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa839ec"
+        },
+        {
+          "site": 11023377,
+          "offset": 56,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023396,
+          "offset": 64,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83a4a"
+        },
+        {
+          "site": 11023404,
+          "offset": 72,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023423,
+          "offset": 80,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83aa8"
+        },
+        {
+          "site": 11023431,
+          "offset": 88,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023450,
+          "offset": 96,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83b06"
+        },
+        {
+          "site": 11023458,
+          "offset": 104,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023477,
+          "offset": 112,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83b64"
+        },
+        {
+          "site": 11023485,
+          "offset": 120,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023504,
+          "offset": 128,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83ba0"
+        },
+        {
+          "site": 11023515,
+          "offset": 136,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023537,
+          "offset": 144,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83bdc"
+        },
+        {
+          "site": 11023548,
+          "offset": 152,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023570,
+          "offset": 160,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83c2e"
+        },
+        {
+          "site": 11023581,
+          "offset": 168,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023603,
+          "offset": 176,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83c80"
+        },
+        {
+          "site": 11023614,
+          "offset": 184,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023636,
+          "offset": 192,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83d02"
+        },
+        {
+          "site": 11023647,
+          "offset": 200,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023669,
+          "offset": 208,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83d84"
+        },
+        {
+          "site": 11023680,
+          "offset": 216,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023702,
+          "offset": 224,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83e04"
+        },
+        {
+          "site": 11023713,
+          "offset": 232,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023735,
+          "offset": 240,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83e54"
+        },
+        {
+          "site": 11023746,
+          "offset": 248,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023768,
+          "offset": 256,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83ea4"
+        },
+        {
+          "site": 11023779,
+          "offset": 264,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023801,
+          "offset": 272,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83ef8"
+        },
+        {
+          "site": 11023812,
+          "offset": 280,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023834,
+          "offset": 288,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83f4c"
+        },
+        {
+          "site": 11023845,
+          "offset": 296,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023867,
+          "offset": 304,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83fa0"
+        },
+        {
+          "site": 11023878,
+          "offset": 312,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023900,
+          "offset": 320,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa83ff4"
+        },
+        {
+          "site": 11023911,
+          "offset": 328,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 11023933,
+          "offset": 336,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": "0xa8404a"
+        },
+        {
+          "site": 11023944,
+          "offset": 344,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        }
+      ],
+      "cleanupEntry": 5191360,
+      "cleanupBasis": "ProvedFreshMemberCalls",
+      "cleanupReads": [
+        {
+          "site": 5204527,
+          "offset": 592
+        },
+        {
+          "site": 5194732,
+          "offset": 576
+        },
+        {
+          "site": 5194740,
+          "offset": 568
+        },
+        {
+          "site": 5204319,
+          "offset": 584
+        },
+        {
+          "site": 5204330,
+          "offset": 568
+        },
+        {
+          "site": 5204353,
+          "offset": 568
+        },
+        {
+          "site": 10227522,
+          "offset": 464
+        },
+        {
+          "site": 10227262,
+          "offset": 456
+        }
+      ],
+      "cleanupWrites": [],
+      "placementGap": 4,
+      "unknownRanges": [
+        [
+          360,
+          448
+        ],
+        [
+          452,
+          456
+        ],
+        [
+          488,
+          568
+        ]
+      ]
+    },
+    {
+      "entry": 5189150,
+      "playerOffset": 593544,
+      "representedExtent": 64,
+      "writes": [
+        {
+          "site": 5216286,
+          "offset": 0,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 5216297,
+          "offset": 8,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 5216309,
+          "offset": 16,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 5216464,
+          "offset": 24,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 5216475,
+          "offset": 32,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 5216487,
+          "offset": 40,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 5189197,
+          "offset": 48,
+          "width": 4,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 5189208,
+          "offset": 56,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        }
+      ],
+      "cleanupEntry": 5189256,
+      "cleanupBasis": "ProvedFreshMemberCalls",
+      "cleanupReads": [
+        {
+          "site": 5192746,
+          "offset": 32
+        },
+        {
+          "site": 5192754,
+          "offset": 24
+        },
+        {
+          "site": 5201893,
+          "offset": 40
+        },
+        {
+          "site": 5201904,
+          "offset": 24
+        },
+        {
+          "site": 5201944,
+          "offset": 24
+        },
+        {
+          "site": 5192610,
+          "offset": 8
+        },
+        {
+          "site": 5192618,
+          "offset": 0
+        },
+        {
+          "site": 5201659,
+          "offset": 16
+        },
+        {
+          "site": 5201670,
+          "offset": 0
+        },
+        {
+          "site": 5201693,
+          "offset": 0
+        }
+      ],
+      "cleanupWrites": [],
+      "placementGap": 0,
+      "unknownRanges": [
+        [
+          52,
+          56
+        ]
+      ]
+    }
+  ],
+  "functionIdentities": [
+    {
+      "address": 11024652,
+      "symbol": "_ZN22KMasterPrenticeProcess8_defaultERi",
+      "got": 32023648,
+      "nativeCallable": false
+    },
+    {
+      "address": 11024688,
+      "symbol": "_ZN22KMasterPrenticeProcess8_level30ERi",
+      "got": 32027776,
+      "nativeCallable": false
+    },
+    {
+      "address": 11024782,
+      "symbol": "_ZN22KMasterPrenticeProcess8_level40ERi",
+      "got": 32037904,
+      "nativeCallable": false
+    },
+    {
+      "address": 11024876,
+      "symbol": "_ZN22KMasterPrenticeProcess8_level50ERi",
+      "got": 32024416,
+      "nativeCallable": false
+    },
+    {
+      "address": 11024970,
+      "symbol": "_ZN22KMasterPrenticeProcess8_level60ERi",
+      "got": 32036584,
+      "nativeCallable": false
+    },
+    {
+      "address": 11025064,
+      "symbol": "_ZN22KMasterPrenticeProcess8_level70ERi",
+      "got": 32030760,
+      "nativeCallable": false
+    },
+    {
+      "address": 11025158,
+      "symbol": "_ZN22KMasterPrenticeProcess8_level73ERi",
+      "got": 32028448,
+      "nativeCallable": false
+    },
+    {
+      "address": 11025252,
+      "symbol": "_ZN22KMasterPrenticeProcess12_reputationAERi",
+      "got": 32028512,
+      "nativeCallable": false
+    },
+    {
+      "address": 11025312,
+      "symbol": "_ZN22KMasterPrenticeProcess12_reputationBERi",
+      "got": 32038928,
+      "nativeCallable": false
+    },
+    {
+      "address": 11025372,
+      "symbol": "_ZN22KMasterPrenticeProcess20_faction_reputationAERi",
+      "got": 32025480,
+      "nativeCallable": false
+    },
+    {
+      "address": 11025454,
+      "symbol": "_ZN22KMasterPrenticeProcess20_faction_reputationBERi",
+      "got": 32025888,
+      "nativeCallable": false
+    },
+    {
+      "address": 11025536,
+      "symbol": "_ZN22KMasterPrenticeProcess7_honorAERi",
+      "got": 32031096,
+      "nativeCallable": false
+    },
+    {
+      "address": 11025666,
+      "symbol": "_ZN22KMasterPrenticeProcess7_honorBERi",
+      "got": 32028416,
+      "nativeCallable": false
+    },
+    {
+      "address": 11025796,
+      "symbol": "_ZN22KMasterPrenticeProcess9_task_tmzERi",
+      "got": 32029192,
+      "nativeCallable": false
+    },
+    {
+      "address": 11025924,
+      "symbol": "_ZN22KMasterPrenticeProcess8_task_fdERi",
+      "got": 32022264,
+      "nativeCallable": false
+    },
+    {
+      "address": 11026004,
+      "symbol": "_ZN22KMasterPrenticeProcess8_task_bjERi",
+      "got": 32037912,
+      "nativeCallable": false
+    },
+    {
+      "address": 11026084,
+      "symbol": "_ZN22KMasterPrenticeProcess8_task_cdERi",
+      "got": 32036992,
+      "nativeCallable": false
+    },
+    {
+      "address": 11026168,
+      "symbol": "_ZN22KMasterPrenticeProcess8_task_qzERi",
+      "got": 32022216,
+      "nativeCallable": false
+    },
+    {
+      "address": 11026252,
+      "symbol": "_ZN22KMasterPrenticeProcess9_task_xn1ERi",
+      "got": 32022176,
+      "nativeCallable": false
+    },
+    {
+      "address": 11026336,
+      "symbol": "_ZN22KMasterPrenticeProcess9_task_xn2ERi",
+      "got": 32026168,
+      "nativeCallable": false
+    },
+    {
+      "address": 11026420,
+      "symbol": "_ZN22KMasterPrenticeProcess11_tu_xiao_yaERi",
+      "got": 32031192,
+      "nativeCallable": false
+    },
+    {
+      "address": 11026506,
+      "symbol": "_ZN22KMasterPrenticeProcess18_dragon_boat_pointERi",
+      "got": 32038440,
+      "nativeCallable": false
+    }
+  ],
+  "treeReuse": {
+    "sourceEntry": 10200868,
+    "reusedRepresentationEntry": 5193406,
+    "originalCallToRepresentationEntry": false
+  },
+  "stopBefore": {
+    "site": 5083918,
+    "entry": 9624488,
+    "playerOffset": 593608,
+    "implemented": false
+  },
+  "nativeEhClosed": false,
+  "nonfreshCleanupImplemented": false,
+  "independentUnresolvedBeforeAcceptance": 24,
+  "independentUnresolvedAfterAcceptance": 21,
+  "prefixModified": false
+}

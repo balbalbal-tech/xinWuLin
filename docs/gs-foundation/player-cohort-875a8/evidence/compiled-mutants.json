@@ -1,0 +1,92 @@
+[
+  {
+    "name": "baseline",
+    "buildExit": 0,
+    "testExit": 0,
+    "diagnostic": "PASS: 813357 assertions; 223 bounded failure/refusal cases; 69 member construction boundaries; 21 cleanup callbacks; 3 actual members; 22 noncallable identities; retained actual-owner retry"
+  },
+  {
+    "name": "four clear calls reduced to three",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: completed member 0 actual known/unknown byte at 28824"
+  },
+  {
+    "name": "one source clear shortened",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: partial construction 0/Construction/1 actual known/unknown byte at 9607"
+  },
+  {
+    "name": "all raw bytes prematurely known",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: partial construction 0/Construction/1 actual known/unknown byte at 9608"
+  },
+  {
+    "name": "final counter wrong",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: completed member 0 actual known/unknown byte at 38432"
+  },
+  {
+    "name": "unknown placement bytes fabricated zero",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: unrepresented placement bytes remain unknown"
+  },
+  {
+    "name": "wrong saved function identity",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: completed member 1 actual known/unknown byte at 0"
+  },
+  {
+    "name": "source identities made callable",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: exact held noncallable function identity 0"
+  },
+  {
+    "name": "circular source read replaced by self",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL missing exception: unproved nonfresh member cleanup refused"
+  },
+  {
+    "name": "failed circular owner discarded",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: source reads/zero writes distinguished from NEW physical clearing and reference release"
+  },
+  {
+    "name": "tree root read replaced by null",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL missing exception: unproved nonfresh member cleanup refused"
+  },
+  {
+    "name": "vector capacity read replaced by null",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL missing exception: unproved nonfresh member cleanup refused"
+  },
+  {
+    "name": "actual byte release clear skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: retained actual byte backing physically cleared"
+  },
+  {
+    "name": "saved function references not cleared",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: retained actual identity array physically cleared"
+  },
+  {
+    "name": "cohort cleanup order reversed",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.AggregateException: NEW reverse-order cleanup errors (FAIL: reverse drain retains only unreleased predecessors) (FAIL: reverse drain retains only unreleased predecessors)"
+  }
+]
