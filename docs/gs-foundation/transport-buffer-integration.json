@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "aa35c95631d52c89e73c5e55874c7b8d397d72cd",
+  "publicationPayloadManifestSha256": "e9ead085d17215136ddbe1a1e7e3356ca3090be650cabe31b8e9692c7f10a62d",
+  "payloadFilesIncludingManifest": 18,
+  "changedExistingRuntimeFiles": 0,
+  "sharedReadOnlyDependencyCount": 1,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "scenariosEach": 9,
+    "assertionsEach": 200343,
+    "newInjectedFailuresEach": 84,
+    "capturedBackingScrubChecksEach": 64,
+    "concurrentIterationsEach": 2000,
+    "staticTests": 7,
+    "staticByteNegatives": 83,
+    "instructionSpans": 50,
+    "directCalls": 28,
+    "boundedFunctionHashes": 20,
+    "virtualSlots": 5,
+    "exactProductionReverseRenameVerified": true,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "independentReview": {
+    "productionBlockers": 0,
+    "sourceRoleTypeName": "KG_Buffer",
+    "fixedTestGap": "Body-only capacity exhaustion is now tested with byte/reference budgets still available, with its own compiled mutant."
+  },
+  "workerAdditionalValidation": {
+    "compiledMutantsRejected": 14,
+    "independentSourceOnlySnapshotPassed": true,
+    "originalFrozenPayloadPreserved": true,
+    "source": "transport-buffer/validation.json"
+  },
+  "parentLogSha256": {
+    "kg-buffer-parent-tests.txt": "22fa4cb61ee8871d569d2dc21ecf71ca4094c048a00f2ccab259da6996881692",
+    "kg-buffer-parent-clean-build.txt": "edad21adc8e38ea32dca4856ade7133209599e11b57c76100f273ce42b43b6c9"
+  },
+  "boundaries": [
+    "Actual privately held buffer bytes and per-reference ownership implement the bounded initial-size/refcount lifetime; fixed source type name retained.",
+    "Managed allocator, zero initialization, scrubbing, locks, opaque leases and aggregate budgets are explicit NEW adaptations.",
+    "Native KG_Memory, Async construction/initialization, opaque setup, callbacks and descriptor publication are not implemented by this slice.",
+    "No original GS/native/Lua execution, sockets or worlddb authority; full server remains not ready."
+  ]
+}

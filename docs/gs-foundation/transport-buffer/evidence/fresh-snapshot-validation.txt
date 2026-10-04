@@ -1,0 +1,47 @@
+{"calls": 28, "functions": 20, "instructions": 50, "nativeExecuted": false, "slots": 5}
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.043s
+
+OK
+  Determining projects to restore...
+  Restored <NAMED_SNAPSHOT_ROOT>/tests/GsFoundation.TransportBuffer/GsFoundation.TransportBuffer.Tests.csproj (in 96 ms).
+  Restored <NAMED_SNAPSHOT_ROOT>/server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj (in 87 ms).
+  GsFoundation.TransportBuffer -> <NAMED_SNAPSHOT_ROOT>/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.TransportBuffer.Tests -> <NAMED_SNAPSHOT_ROOT>/runtime/gs-foundation/transport-buffer/bin/tests/Debug/net8.0/GsFoundation.TransportBuffer.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.20
+PASS zero and boundary sizes own exact initialized backing and independent size fields
+PASS two real references retain shared bytes until final release
+PASS cross-owner and stale capabilities reject without mutation
+PASS aggregate backing buffer and reference budgets refuse before allocation
+PASS negative overflow and malformed budgets refuse before byte allocation
+PASS NEW injected failures clear unpublished bytes and preserve retained count
+PASS randomized real aliases agree with independent reference identities
+PASS concurrent per-operation retain write read and release remain coherent
+PASS forced disposal invalidates remaining leases and clears every actual body
+RESULT scenarios=9 assertions=200343 injectedFailures=84 capturedBackingScrubs=64 concurrentIterations=2000; original GS/native/Lua never executed; no sockets opened
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> <NAMED_SNAPSHOT_ROOT>/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.TransportBuffer.Tests -> <NAMED_SNAPSHOT_ROOT>/runtime/gs-foundation/transport-buffer/bin/tests/Release/net8.0/GsFoundation.TransportBuffer.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.02
+PASS zero and boundary sizes own exact initialized backing and independent size fields
+PASS two real references retain shared bytes until final release
+PASS cross-owner and stale capabilities reject without mutation
+PASS aggregate backing buffer and reference budgets refuse before allocation
+PASS negative overflow and malformed budgets refuse before byte allocation
+PASS NEW injected failures clear unpublished bytes and preserve retained count
+PASS randomized real aliases agree with independent reference identities
+PASS concurrent per-operation retain write read and release remain coherent
+PASS forced disposal invalidates remaining leases and clears every actual body
+RESULT scenarios=9 assertions=200343 injectedFailures=84 capturedBackingScrubs=64 concurrentIterations=2000; original GS/native/Lua never executed; no sockets opened

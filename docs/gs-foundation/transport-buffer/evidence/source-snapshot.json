@@ -1,0 +1,102 @@
+{
+  "originalPayloadManifestSha256": "231e31ca21e1f272924298e53935fea71427c03601cfa548a9c7967b756c8c00",
+  "copiedPayloadFiles": [
+    {
+      "path": "docs/gs-foundation/transport-buffer/README.md",
+      "beforeSha256": "9a5ce462a1f26531573552f3b2eac030883d9525d926ed95b62a9e50663235d3"
+    },
+    {
+      "path": "docs/gs-foundation/transport-buffer/dependencies.json",
+      "beforeSha256": "9148ba7dbb7cca31195b62604c13f8d34f959f98be0e0cf6abd8865f61e1ea71"
+    },
+    {
+      "path": "docs/gs-foundation/transport-buffer/evidence/compiled-mutations.json",
+      "beforeSha256": "9b20ff1d607827b94649c403c49bdf69537ab79d26010bb02b001120619516a8"
+    },
+    {
+      "path": "docs/gs-foundation/transport-buffer/evidence/fresh-snapshot-validation.txt",
+      "beforeSha256": "fd042dc06b117b334dd90ee005f7fed89ddc2dc1dd511956097a3a728b78fa0c"
+    },
+    {
+      "path": "docs/gs-foundation/transport-buffer/evidence/log-path-normalization.json",
+      "beforeSha256": "138913969664f4f836d8deb7a40d2a1c14dd726c416abab9ded77fed7798ded9"
+    },
+    {
+      "path": "docs/gs-foundation/transport-buffer/evidence/source-checks.json",
+      "beforeSha256": "3d278ccd308a1475153152b5b1e5831a653939100822f2c5e279d7fd8d7c18ba"
+    },
+    {
+      "path": "docs/gs-foundation/transport-buffer/evidence/source-snapshot.json",
+      "beforeSha256": "cefa068ae4c62e057a3b702fb419874f2f536d6030187527cc4de9257c3a10b0"
+    },
+    {
+      "path": "docs/gs-foundation/transport-buffer/evidence/static-validation.txt",
+      "beforeSha256": "6f59a28933a6052094be82e1ac8d3e9a71dd4ac9698ab9464be1da7bed37e3b1"
+    },
+    {
+      "path": "docs/gs-foundation/transport-buffer/validation.json",
+      "beforeSha256": "91604eb770100cd920cde1a1d11ffac06dd30b6001a161740ad567d53495ab12"
+    },
+    {
+      "path": "server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj",
+      "beforeSha256": "c0fe5b57c4fe13dc1c105aad207c7547ed0f3019e148a5df5fae5b1da32cd30d"
+    },
+    {
+      "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+      "beforeSha256": "66285fe218d63ca16817548ecfb1686ae6fdf9d1655a508565dedb42c30ffa20"
+    },
+    {
+      "path": "tests/GsFoundation.TransportBuffer/GsFoundation.TransportBuffer.Tests.csproj",
+      "beforeSha256": "6244dc13362bda4a4daadda7dcc83d6e83b32f6b8d710d4400584ee8cd613af1"
+    },
+    {
+      "path": "tests/GsFoundation.TransportBuffer/Program.cs",
+      "beforeSha256": "55020504b75b1edc2871ac307c9a7a32b2dec39678d0904eda1e35a48a149cc6"
+    },
+    {
+      "path": "tests/GsFoundation.TransportBuffer/run-tests.sh",
+      "beforeSha256": "8283c173989ffc8384531f744fcbdb70d13b97041ccb94c6e7160eaae92c9fd2"
+    },
+    {
+      "path": "tests/GsFoundation.TransportBuffer/run_mutations.py",
+      "beforeSha256": "9a7bd0979ebc735671fdf050de3668fbdebad83b81aa7e548d5880c5db8ad9d8"
+    },
+    {
+      "path": "tests/GsFoundation.TransportBuffer/test_evidence.py",
+      "beforeSha256": "5e7e285c1a8e8d9f9836f84f605fc183a64d524b05acb0e37b93d9a09e30261c"
+    },
+    {
+      "path": "tools/gs_transport_buffer/verify_elf.py",
+      "beforeSha256": "c249d29c18e2325233c38eab62cf2884d7163a3c2bedfe57cc78ee51dd082ebe"
+    }
+  ],
+  "extraReadOnlyDependency": {
+    "path": "tools/gs_network/verify_elf.py",
+    "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+  },
+  "renameOccurrences": 15,
+  "reverseRenameMatchesOriginal": true,
+  "snapshotKind": "independent source-only named snapshot copied from frozen 17-file payload plus one pinned shared reader",
+  "productionChange": {
+    "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+    "onlyPrivateTypeRenameAndSourceRoleComment": true,
+    "originalType": "Body",
+    "newType": "KG_Buffer",
+    "nativeAbiEquivalenceClaimed": false,
+    "beforeSha256": "66285fe218d63ca16817548ecfb1686ae6fdf9d1655a508565dedb42c30ffa20",
+    "afterSha256": "0c53b25594df2b52b5635bdbcd6272661f7c9605da41924066475b1174b5c602",
+    "reverseRenameSha256": "66285fe218d63ca16817548ecfb1686ae6fdf9d1655a508565dedb42c30ffa20"
+  },
+  "testAmendment": {
+    "purpose": "isolate body-count exhaustion with ample byte and total-reference budgets",
+    "productionGuardChanged": false,
+    "assertionsAdded": 4,
+    "targetedCompiledMutantAdded": "missing_body_count_budget"
+  },
+  "noRuntimeOrElfCopied": true,
+  "exactImplementationAndTestDiffs": {
+    "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs": "--- frozen/server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs\n+++ named/server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs\n@@ -51,18 +51,19 @@\n {\n     public const int SourceHeadroomBytes = 8; // 0x4a3a22; object 0x28, data at allocation+0x30.\n     private readonly object gate = new();\n-    private readonly Dictionary<Recovered_KgBufferReference, Body> references = new(ReferenceEqualityComparer.Instance);\n-    private readonly HashSet<Body> bodies = new(ReferenceEqualityComparer.Instance);\n+    private readonly Dictionary<Recovered_KgBufferReference, KG_Buffer> references = new(ReferenceEqualityComparer.Instance);\n+    private readonly HashSet<KG_Buffer> bodies = new(ReferenceEqualityComparer.Instance);\n     private long ownedBytes;\n     private bool disposed;\n     private long storageAllocations;\n-    private sealed class Body\n+    // Proven source class name; managed source-role representation, not native ABI.\n+    private sealed class KG_Buffer\n     {\n         internal byte[]? Bytes;\n         internal readonly int RequestedSize; // source object+0x18\n         internal readonly int ReportedSize;  // source object+0x1c, separately initialized\n         internal int References = 1;        // source object+0x10\n-        internal Body(byte[] bytes, int size) { Bytes = bytes; RequestedSize = size; ReportedSize = size; }\n+        internal KG_Buffer(byte[] bytes, int size) { Bytes = bytes; RequestedSize = size; ReportedSize = size; }\n     }\n \n     public Recovered_KgBufferBudget Budget { get; }\n@@ -88,7 +89,7 @@\n                 throw new InvalidOperationException(\"NEW managed buffer budget exhausted.\");\n             Fail(probe, NewBufferFault.BeforeStorageAllocation);\n             byte[]? bytes = null;\n-            Body? body = null;\n+            KG_Buffer? body = null;\n             Recovered_KgBufferReference? reference = null;\n             try\n             {\n@@ -132,7 +133,7 @@\n     {\n         lock (gate)\n         {\n-            Body body = RequireLive(reference);\n+            KG_Buffer body = RequireLive(reference);\n             if (references.Count >= Budget.References) throw new InvalidOperationException(\"NEW managed reference budget exhausted.\");\n             Fail(probe, NewBufferFault.BeforeRetainAllocation);\n             var retained = new Recovered_KgBufferReference(this);\n@@ -159,7 +160,7 @@\n         {\n             RequireOwner(reference);\n             if (disposed) return new(Recovered_KgBufferReleaseStatus.AllocatorDisposed, null);\n-            if (!references.Remove(reference, out Body? body)) return new(Recovered_KgBufferReleaseStatus.AlreadyReleased, null);\n+            if (!references.Remove(reference, out KG_Buffer? body)) return new(Recovered_KgBufferReleaseStatus.AlreadyReleased, null);\n             int remaining = --body.References;\n             if (remaining == 0) { ClearStorage(body); bodies.Remove(body); }\n             return new(Recovered_KgBufferReleaseStatus.ReferenceReleased, remaining);\n@@ -175,7 +176,7 @@\n     {\n         lock (gate)\n         {\n-            Body body = RequireLive(reference);\n+            KG_Buffer body = RequireLive(reference);\n             CheckRange(body, offset, input.Length);\n             input.CopyTo(body.Bytes!.AsSpan(SourceHeadroomBytes + offset, input.Length));\n         }\n@@ -184,7 +185,7 @@\n     {\n         lock (gate)\n         {\n-            Body body = RequireLive(reference);\n+            KG_Buffer body = RequireLive(reference);\n             CheckRange(body, offset, output.Length);\n             body.Bytes!.AsSpan(SourceHeadroomBytes + offset, output.Length).CopyTo(output);\n         }\n@@ -192,14 +193,14 @@\n     /// <summary>NEW caller-owned copy, outside allocator backing budgets.</summary>\n     public byte[] NewCopyPayload(Recovered_KgBufferReference reference)\n     {\n-        lock (gate) { Body body = RequireLive(reference); return body.Bytes!.AsSpan(SourceHeadroomBytes, body.ReportedSize).ToArray(); }\n+        lock (gate) { KG_Buffer body = RequireLive(reference); return body.Bytes!.AsSpan(SourceHeadroomBytes, body.ReportedSize).ToArray(); }\n     }\n     /// <summary>NEW caller-owned copy of initialized headroom; no handshake is generated.</summary>\n     public byte[] NewCopyHeadroom(Recovered_KgBufferReference reference)\n     {\n         lock (gate) return RequireLive(reference).Bytes!.AsSpan(0, SourceHeadroomBytes).ToArray();\n     }\n-    private static void CheckRange(Body body, int offset, int length)\n+    private static void CheckRange(KG_Buffer body, int offset, int length)\n     {\n         if (offset < 0 || offset > body.ReportedSize || length > body.ReportedSize - offset)\n             throw new ArgumentOutOfRangeException(nameof(offset));\n@@ -209,14 +210,14 @@\n         ArgumentNullException.ThrowIfNull(reference);\n         if (!ReferenceEquals(reference.Owner, this)) throw new ArgumentException(\"Reference belongs to another allocator.\", nameof(reference));\n     }\n-    private Body RequireLive(Recovered_KgBufferReference reference)\n+    private KG_Buffer RequireLive(Recovered_KgBufferReference reference)\n     {\n         RequireOwner(reference);\n         ObjectDisposedException.ThrowIf(disposed, this);\n-        if (!references.TryGetValue(reference, out Body? body)) throw new ObjectDisposedException(nameof(Recovered_KgBufferReference));\n+        if (!references.TryGetValue(reference, out KG_Buffer? body)) throw new ObjectDisposedException(nameof(Recovered_KgBufferReference));\n         return body;\n     }\n-    private void ClearStorage(Body body)\n+    private void ClearStorage(KG_Buffer body)\n     {\n         byte[] bytes = body.Bytes!;\n         Array.Clear(bytes); // NEW actual clearing, absent from the source destructor.\n@@ -231,7 +232,7 @@\n         {\n             if (disposed) return;\n             disposed = true;\n-            foreach (Body body in bodies) ClearStorage(body);\n+            foreach (KG_Buffer body in bodies) ClearStorage(body);\n             bodies.Clear();\n             references.Clear();\n         }\n",
+    "tests/GsFoundation.TransportBuffer/Program.cs": "--- frozen/tests/GsFoundation.TransportBuffer/Program.cs\n+++ named/tests/GsFoundation.TransportBuffer/Program.cs\n@@ -92,6 +92,16 @@\n             Check(d.NewUsage.References == 64 && d.NewReferenceCount(root) == 64, \"actual 64-reference total limit\");\n             Reject<InvalidOperationException>(() => d.NewRetain(root, out _)); Reject<InvalidOperationException>(() => d.NewAllocate(0));\n             foreach (var r in refs) r.Dispose(); root.Dispose(); Empty(d);\n+            using var bodyOnly = new A(new(payloadBytes: 4, storageBytes: 1024, buffers: 1, references: 10));\n+            var soleBody = bodyOnly.NewAllocate(4);\n+            var usageBeforeBodyRefusal = bodyOnly.NewUsage;\n+            long allocationsBeforeBodyRefusal = bodyOnly.NewStorageAllocationsForTest;\n+            Check(usageBeforeBodyRefusal.BackingBytes + 8 < bodyOnly.Budget.StorageBytes && usageBeforeBodyRefusal.References + 1 < bodyOnly.Budget.References,\n+                \"only body capacity exhausted; byte and reference budgets remain ample\");\n+            Reject<InvalidOperationException>(() => bodyOnly.NewAllocate(0));\n+            Check(bodyOnly.NewUsage == usageBeforeBodyRefusal && bodyOnly.NewStorageAllocationsForTest == allocationsBeforeBodyRefusal,\n+                \"body-only refusal precedes allocation and leaves all accounting unchanged\");\n+            soleBody.Dispose(); var recoveredBodySlot = bodyOnly.NewAllocate(0); recoveredBodySlot.Dispose(); Empty(bodyOnly);\n         });\n         Test(\"negative overflow and malformed budgets refuse before byte allocation\", () =>\n         {\n",
+    "tests/GsFoundation.TransportBuffer/run_mutations.py": "--- frozen/tests/GsFoundation.TransportBuffer/run_mutations.py\n+++ named/tests/GsFoundation.TransportBuffer/run_mutations.py\n@@ -11,6 +11,7 @@\n  ('wrong_headroom', 'public const int SourceHeadroomBytes = 8;', 'public const int SourceHeadroomBytes = 7;'),\n  ('wrong_reported_size', 'ReportedSize = size;', 'ReportedSize = size + 1;'),\n  ('missing_aggregate_byte_budget', ' || ownedBytes + backingSize > Budget.StorageBytes', ''),\n+ ('missing_body_count_budget', 'bodies.Count >= Budget.Buffers || ', ''),\n  ('per_body_instead_of_total_reference_budget', 'if (references.Count >= Budget.References) throw', 'if (body.References >= Budget.References) throw'),\n  ('missing_retain_increment', 'resultingCount = ++body.References;', 'resultingCount = body.References;'),\n  ('premature_final_cleanup', 'if (remaining == 0)', 'if (remaining <= 1)'),\n"
+  }
+}

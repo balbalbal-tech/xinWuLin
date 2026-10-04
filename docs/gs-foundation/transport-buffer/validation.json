@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "baseTargetCommit": "03eee27f7ce3eaacdd55298b6cf0790bcdd8adf1",
+  "dotnetSdk": "8.0.425",
+  "runtime": "8.0.31",
+  "sourceSha256": "0c53b25594df2b52b5635bdbcd6272661f7c9605da41924066475b1174b5c602",
+  "scope": {
+    "newRuntimeProjects": 1,
+    "existingTargetFilesChanged": 0,
+    "sharedRuntimeDependencies": 0,
+    "sharedReadOnlyVerifierDependencies": 1
+  },
+  "profile": {
+    "maxPayloadBytes": 65536,
+    "maxBodiesPerAllocator": 32,
+    "maxTotalReferencesPerAllocator": 64,
+    "maxBackingBytesPerAllocator": 2097152,
+    "headroomIncluded": 8,
+    "zeroPayloadSupported": true,
+    "simultaneousMaximumPayloadsProved": 31,
+    "nextMaximumPayloadRefusedBeforeAllocation": true,
+    "clrAndCallerCopyOverheadIncluded": false
+  },
+  "debug": {
+    "passed": true,
+    "scenarios": 9,
+    "assertions": 200343,
+    "warnings": 0,
+    "errors": 0
+  },
+  "release": {
+    "passed": true,
+    "scenarios": 9,
+    "assertions": 200343,
+    "warnings": 0,
+    "errors": 0
+  },
+  "perRun": {
+    "newInjectedFailures": 84,
+    "capturedBackingScrubChecks": 64,
+    "concurrentIterations": 2000,
+    "randomAliasLedgerSteps": 4000
+  },
+  "static": {
+    "tests": 7,
+    "negativeByteCases": 83,
+    "instructionSpans": 50,
+    "directCalls": 28,
+    "functionHashes": 20,
+    "vtableSlots": 5
+  },
+  "compiledMutants": {
+    "count": 14,
+    "allCompiled": true,
+    "allKilled": true
+  },
+  "freshSourceSnapshot": {
+    "passed": true,
+    "filesCopied": 18,
+    "sharedVerifierFilesIncluded": 1,
+    "debugAndReleaseRepeated": true,
+    "binariesAssetsArchivesCopied": false,
+    "kind": "independent named source-only snapshot from frozen 17-file payload plus one pinned reader"
+  },
+  "unchangedFrozenPredecessors": {
+    "rawIngressManifestChecksPassed": true,
+    "listenerManifestChecksPassed": true
+  },
+  "boundaries": {
+    "nativeAllocatorImplemented": false,
+    "originalGsNativeLuaExecuted": false,
+    "publicOrLoopbackNetworkingPerformed": false,
+    "credentialsInspected": false,
+    "ptraceRetried": false,
+    "column16Inspected": false,
+    "setup4a77feImplemented": false,
+    "asyncConstructorOrInitializerImplemented": false,
+    "callbacksInstalled": false,
+    "descriptorPublished": false,
+    "decodedTrustedPacketsProduced": false,
+    "serverReadyClaimed": false
+  },
+  "remaining": [
+    "Parent independent acceptance and clean full-server build",
+    "Parent commit and push",
+    "Subsequent connection startup still needs original setup/state and actual Async construction/initializer integration"
+  ],
+  "amendment": {
+    "originalFrozenManifestSha256": "231e31ca21e1f272924298e53935fea71427c03601cfa548a9c7967b756c8c00",
+    "privateTypeName": "KG_Buffer",
+    "productionBehaviorChanged": false,
+    "reverseRenameReproducesOriginalModule": true,
+    "typeNameOccurrences": 15,
+    "separateTestAmendment": "body-only exhaustion with byte/reference capacity remaining",
+    "assertionsAdded": 4,
+    "mutantsAdded": 1,
+    "originalFrozenPayloadVerifiedUnchanged": true
+  }
+}

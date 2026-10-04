@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "authority": "GS_STATIC_ELF_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "instructions": [
+    {
+      "address": "0x4a2e7a",
+      "bytes": "8b45cc83c0308945d4",
+      "meaning": "DWORD request plus 0x30, wrapping in native domain"
+    },
+    {
+      "address": "0x4a2e98",
+      "bytes": "48837dd8007448",
+      "meaning": "null allocator result skips construction"
+    },
+    {
+      "address": "0x4a2ea3",
+      "bytes": "4883c030",
+      "meaning": "data begins allocation+0x30"
+    },
+    {
+      "address": "0x4a2eb2",
+      "bytes": "bf28000000",
+      "meaning": "placement object extent 0x28"
+    },
+    {
+      "address": "0x45d142",
+      "bytes": "488b45f0c9c3",
+      "meaning": "placement helper returns supplied address"
+    },
+    {
+      "address": "0x4a3b04",
+      "bytes": "488d5210488910",
+      "meaning": "primary KG_Buffer vtable address point+0x10"
+    },
+    {
+      "address": "0x4a3b16",
+      "bytes": "488d526048895008",
+      "meaning": "secondary interface address point+0x60 at object+8"
+    },
+    {
+      "address": "0x4a3b22",
+      "bytes": "48c7401001000000",
+      "meaning": "initial QWORD refcount 1"
+    },
+    {
+      "address": "0x4a3b31",
+      "bytes": "895018",
+      "meaning": "requested size DWORD at object+0x18"
+    },
+    {
+      "address": "0x4a3b3b",
+      "bytes": "89501c",
+      "meaning": "reported size DWORD at object+0x1c"
+    },
+    {
+      "address": "0x4a3b46",
+      "bytes": "48895020",
+      "meaning": "data pointer QWORD at object+0x20"
+    },
+    {
+      "address": "0x4a39c5",
+      "bytes": "b801000000f00fc101ffc0",
+      "meaning": "AddRef DWORD atomic xadd then postincrement"
+    },
+    {
+      "address": "0x4a39e9",
+      "bytes": "b8fffffffff00fc101ffc8",
+      "meaning": "Release DWORD atomic xadd then postdecrement"
+    },
+    {
+      "address": "0x4a2def",
+      "bytes": "837dfc007e078b45fc4898eb4a",
+      "meaning": "positive signed count returned without destructor"
+    },
+    {
+      "address": "0x4a2dfc",
+      "bytes": "837dfc00791d",
+      "meaning": "negative count logs; zero skips log"
+    },
+    {
+      "address": "0x4a2e3e",
+      "bytes": "8945f88b45fc4898",
+      "meaning": "allocator release result stored then count sign-extended, not tested"
+    },
+    {
+      "address": "0x4a39fe",
+      "bytes": "554889e548897df8488b45f8488b4020c9c3",
+      "meaning": "data accessor"
+    },
+    {
+      "address": "0x4a3a10",
+      "bytes": "554889e548897df8488b45f88b401cc9c3",
+      "meaning": "reported size accessor"
+    },
+    {
+      "address": "0x4a3a22",
+      "bytes": "554889e548897df8b808000000c9c3",
+      "meaning": "headroom accessor returns 8"
+    },
+    {
+      "address": "0x4a3c88",
+      "bytes": "837dd400743d",
+      "meaning": "KG_Memory rejects zero TOTAL request"
+    },
+    {
+      "address": "0x4a3cc3",
+      "bytes": "4883c00c",
+      "meaning": "allocator skips 12-byte internal prefix"
+    },
+    {
+      "address": "0x4a3c0d",
+      "bytes": "ba000000004883c20c48f7da4801d0",
+      "meaning": "deallocator restores internal 12-byte prefix"
+    },
+    {
+      "address": "0x4a3294",
+      "bytes": "8b45bc83c00d8945ec837dec0d0f868f000000",
+      "meaning": "native fallback allocation has extra13 and wrap guard"
+    },
+    {
+      "address": "0x4a3328",
+      "bytes": "8b559c895008",
+      "meaning": "allocator header stores requested total size"
+    },
+    {
+      "address": "0x4a33b1",
+      "bytes": "488b45d88b40088945ec837dec007475488d75",
+      "meaning": "free reads stored total and refuses zero"
+    },
+    {
+      "address": "0x4a33ed",
+      "bytes": "4885c07517",
+      "meaning": "bucket absence chooses delete branch"
+    },
+    {
+      "address": "0x4a340d",
+      "bytes": "c7400800000000",
+      "meaning": "bucket release resets block size header"
+    },
+    {
+      "address": "0x4a3904",
+      "bytes": "488b45e8488b55e0488910488b45e0488b55f848891048",
+      "meaning": "free-list push stores old head in released block"
+    },
+    {
+      "address": "0x4aa319",
+      "bytes": "837dd4000f8491010000",
+      "meaning": "initializer rejects zero receive size"
+    },
+    {
+      "address": "0x4aa323",
+      "bytes": "8b45d085c00f8486010000",
+      "meaning": "initializer rejects zero send-buffer request"
+    },
+    {
+      "address": "0x4aa37a",
+      "bytes": "895078",
+      "meaning": "outgoing transform state store"
+    },
+    {
+      "address": "0x4aa384",
+      "bytes": "89507c",
+      "meaning": "incoming transform state store"
+    },
+    {
+      "address": "0x4aa3c0",
+      "bytes": "48894258",
+      "meaning": "initializer owns buffer at+0x58"
+    },
+    {
+      "address": "0x4aa3cc",
+      "bytes": "4885c00f84df000000",
+      "meaning": "null buffer is initialization failure"
+    },
+    {
+      "address": "0x4aa3e0",
+      "bytes": "4883c020",
+      "meaning": "reported size vslot+0x20"
+    },
+    {
+      "address": "0x4aa3f8",
+      "bytes": "894260",
+      "meaning": "cache reported size at+0x60"
+    },
+    {
+      "address": "0x4aa406",
+      "bytes": "4883c018",
+      "meaning": "data vslot+0x18"
+    },
+    {
+      "address": "0x4aa421",
+      "bytes": "48895068",
+      "meaning": "cache data at+0x68"
+    },
+    {
+      "address": "0x4aa472",
+      "bytes": "41b8040000004889d1ba07000000be0100000089c7",
+      "meaning": "SO_SNDBUF level1 option7 len4"
+    },
+    {
+      "address": "0x4aa48f",
+      "bytes": "837df4ff741f",
+      "meaning": "OS option return minus1 is failure"
+    },
+    {
+      "address": "0x4aa49c",
+      "bytes": "895028",
+      "meaning": "only success path publishes descriptor+0x28"
+    },
+    {
+      "address": "0x4aa4d2",
+      "bytes": "4883c010",
+      "meaning": "failed initializer buffer release vslot+0x10"
+    },
+    {
+      "address": "0x4aa4ea",
+      "bytes": "48c7405800000000",
+      "meaning": "clear failed buffer ownership"
+    },
+    {
+      "address": "0x4aa4f6",
+      "bytes": "c7406000000000",
+      "meaning": "clear failed size"
+    },
+    {
+      "address": "0x4aa501",
+      "bytes": "48c7406800000000",
+      "meaning": "clear failed data pointer"
+    },
+    {
+      "address": "0x4ab6e0",
+      "bytes": "837dcc00741ec745d0ffffffff",
+      "meaning": "caller clears own descriptor only after init success"
+    },
+    {
+      "address": "0x4aa1d6",
+      "bytes": "c74028ffffffff",
+      "meaning": "fresh Async constructor descriptor -1"
+    },
+    {
+      "address": "0x4aa205",
+      "bytes": "48c7405800000000",
+      "meaning": "fresh Async constructor buffer null"
+    },
+    {
+      "address": "0x4aa211",
+      "bytes": "c7406000000000",
+      "meaning": "fresh Async constructor reported buffer size zero"
+    },
+    {
+      "address": "0x4aa21c",
+      "bytes": "48c7406800000000",
+      "meaning": "fresh Async constructor data pointer null"
+    }
+  ],
+  "calls": [
+    {
+      "address": "0x4a2e8f",
+      "target": "0x4a3c62"
+    },
+    {
+      "address": "0x4a2eb7",
+      "target": "0x45d136"
+    },
+    {
+      "address": "0x4a2ed6",
+      "target": "0x4a3aca"
+    },
+    {
+      "address": "0x4a2db5",
+      "target": "0x4a39b6"
+    },
+    {
+      "address": "0x4a2de7",
+      "target": "0x4a39da"
+    },
+    {
+      "address": "0x4a2e1a",
+      "target": "0xf6029c"
+    },
+    {
+      "address": "0x4a2e26",
+      "target": "0x4a3b4c"
+    },
+    {
+      "address": "0x4a2e39",
+      "target": "0x4a3bdc"
+    },
+    {
+      "address": "0x4a3ca3",
+      "target": "0x4a31f2"
+    },
+    {
+      "address": "0x4a3cba",
+      "target": "0x4a39b6"
+    },
+    {
+      "address": "0x4a3c37",
+      "target": "0x4a3341"
+    },
+    {
+      "address": "0x4a3c50",
+      "target": "0x4a39b6"
+    },
+    {
+      "address": "0x4a3273",
+      "target": "0x4a2f47"
+    },
+    {
+      "address": "0x4a32b7",
+      "target": "0x1354d80"
+    },
+    {
+      "address": "0x4a32d0",
+      "target": "0x4a3856"
+    },
+    {
+      "address": "0x4a3314",
+      "target": "0x1354d80"
+    },
+    {
+      "address": "0x4a33db",
+      "target": "0x4a2f47"
+    },
+    {
+      "address": "0x4a3402",
+      "target": "0x13543c0"
+    },
+    {
+      "address": "0x4a3422",
+      "target": "0x4a38d9"
+    },
+    {
+      "address": "0x4aa396",
+      "target": "0x4abc0a"
+    },
+    {
+      "address": "0x4aa3a0",
+      "target": "0x4a6fd6"
+    },
+    {
+      "address": "0x4aa3b7",
+      "target": "0x4a2e48"
+    },
+    {
+      "address": "0x4aa443",
+      "target": "0x4a73f6"
+    },
+    {
+      "address": "0x4aa45d",
+      "target": "0x4abbdc"
+    },
+    {
+      "address": "0x4aa487",
+      "target": "0x44afc8"
+    },
+    {
+      "address": "0x4ab63a",
+      "target": "0x4aa182"
+    },
+    {
+      "address": "0x4ab6d8",
+      "target": "0x4aa2ca"
+    },
+    {
+      "address": "0x4ab75b",
+      "target": "0x4a7086"
+    }
+  ],
+  "boundedFunctions": [
+    {
+      "start": "0x4a2e48",
+      "endExclusive": "0x4a2ef2",
+      "sha256": "6d613e8f19f64d23ad786e09b19f4f2c8396285de45c1b2cd72752cfbc30c491"
+    },
+    {
+      "start": "0x45d136",
+      "endExclusive": "0x45d148",
+      "sha256": "edd8cead24f93287c0f9ec77cb83cc5a52efd258d386c7c44cbd4e1ed1586d21"
+    },
+    {
+      "start": "0x4a3aca",
+      "endExclusive": "0x4a3b4c",
+      "sha256": "a11631ad511383794217ae346bac2485e67452369780c686cd3d696ce5cb35c6"
+    },
+    {
+      "start": "0x4a3b4c",
+      "endExclusive": "0x4a3b7c",
+      "sha256": "d1ad2576f13fd6ef307704e042eced0098407109fbe41f95f207dcdbd8715872"
+    },
+    {
+      "start": "0x4a2d9e",
+      "endExclusive": "0x4a2dbc",
+      "sha256": "738fab54107e3d50ee0cf48903c86fb673b2ed534b0dd773128a4f2358b07d5b"
+    },
+    {
+      "start": "0x4a2dc2",
+      "endExclusive": "0x4a2e48",
+      "sha256": "0b6c74b49291352017f7837f1bd1c4127c4ad9c47bd2805455bc1ee3310085f1"
+    },
+    {
+      "start": "0x4a39b6",
+      "endExclusive": "0x4a39da",
+      "sha256": "38bb72bbf3e1aeb7f432d9f6c442d0488755b63d6bbdb79178cf5632ac7da4f0"
+    },
+    {
+      "start": "0x4a39da",
+      "endExclusive": "0x4a39fe",
+      "sha256": "d3b6094c9f9f80796b9bc0bda5804fd8dc3c18d893c3bd5cc29d14ce6f744258"
+    },
+    {
+      "start": "0x4a39fe",
+      "endExclusive": "0x4a3a10",
+      "sha256": "813fe0f100ce4c4cb7e1aa4c48de5c4d528267a20125fad7e85ba868ee641e40"
+    },
+    {
+      "start": "0x4a3a10",
+      "endExclusive": "0x4a3a22",
+      "sha256": "3bf081bfd44d887236b9bcbab40538a9cbf8be42454bd1080a93392312c05413"
+    },
+    {
+      "start": "0x4a3a22",
+      "endExclusive": "0x4a3a32",
+      "sha256": "c667bf54a31c8bc73c1ea859f2113816e952842040748800d28308a3c1b7097a"
+    },
+    {
+      "start": "0x4a3c62",
+      "endExclusive": "0x4a3cd1",
+      "sha256": "f4acc9f85051fdb5b66e52fc6bb1a924b8df2dc40cfeec7f7114a649f2b2c13e"
+    },
+    {
+      "start": "0x4a3bdc",
+      "endExclusive": "0x4a3c62",
+      "sha256": "79fa2049ebea5ec57084fa34750687b067c2fe9c71343fea3e11a950a5fe0726"
+    },
+    {
+      "start": "0x4a31f2",
+      "endExclusive": "0x4a3341",
+      "sha256": "f92fa0555c7bf641e623507d5b4cddd3705c6160a5b9d721c0edf700947a83d2"
+    },
+    {
+      "start": "0x4a3341",
+      "endExclusive": "0x4a3440",
+      "sha256": "83c995a5aa6b0c01a508b0453ef72a884f730c5411b2e34f8d34903e39e59ca0"
+    },
+    {
+      "start": "0x4a2f47",
+      "endExclusive": "0x4a302e",
+      "sha256": "f349d635fa79917092743439ecec8d11a9ad382719b11ca3c5d5fd9f49f3cacc"
+    },
+    {
+      "start": "0x4a3856",
+      "endExclusive": "0x4a38d9",
+      "sha256": "c9926446c9a44a0a5bdf2232ed5c6aa42cccb78dec1ff45dbc37d01061864b29"
+    },
+    {
+      "start": "0x4a38d9",
+      "endExclusive": "0x4a3956",
+      "sha256": "b2e5fd03c80c1b74e1197ac07e59ccf969ac2baf27b7d888339d557dfdfbe1d8"
+    },
+    {
+      "start": "0x4aa2ca",
+      "endExclusive": "0x4aa50e",
+      "sha256": "873933af8f4f5a7c9abfa4f3e5090d66dc9c87e069f59a31c829642e47171fb6"
+    },
+    {
+      "start": "0x4aa182",
+      "endExclusive": "0x4aa2ae",
+      "sha256": "602170e7ee478b2d48a29528eb8ee1cc7cf2b6beb2cd5e80d86ba98425e9d9f8"
+    }
+  ],
+  "vtable": {
+    "symbol": "_ZTV9KG_Buffer",
+    "address": "0x1c20540",
+    "addressPoint": "0x1c20550",
+    "size": 136,
+    "slots": [
+      {
+        "offset": "0x8",
+        "target": "0x4a2d9e"
+      },
+      {
+        "offset": "0x10",
+        "target": "0x4a2dc2"
+      },
+      {
+        "offset": "0x18",
+        "target": "0x4a39fe"
+      },
+      {
+        "offset": "0x20",
+        "target": "0x4a3a10"
+      },
+      {
+        "offset": "0x28",
+        "target": "0x4a3a22"
+      }
+    ]
+  },
+  "constructorVtableGot": {
+    "address": "0x1e8c128",
+    "symbol": "_ZTV9KG_Buffer",
+    "target": "0x1c20540"
+  },
+  "boundaries": {
+    "nativeExecuted": false,
+    "nativeAllocatorImplemented": false,
+    "producer4a75cbInspected": false,
+    "setup4a77feImplemented": false,
+    "asyncInitializerImplemented": false,
+    "keysPasswordsTokensExtracted": false,
+    "socketsOpened": false
+  }
+}

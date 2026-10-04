@@ -13,7 +13,7 @@ The work below closes dependencies within that sequence. It is not permission to
 | Configuration and resource ownership | KAPK/source priority, byte-based INI/Tab, actual required version309, map queries, General and ordered Specified momentum rules, actual owned INI arena bulk-clear/four-slot same-instance recycle | Original Init composition, delayed file-open/size/read/release composition, relevant original cold/warm gate behavior and unresolved configuration/provider paths |
 | Runtime and scripts | Actual table/context/tag/stack/bucket/string/keyword/reference-record and fixed zero-upvalue closure components | Protected receiver initialization, libraries/host registration, genuine KLua construction and script loading/execution; a filename catalog is insufficient |
 | Entities and worlds | Actual1990 usable NPC roots under the2000-slot profile, source identity/registry/creation prefix, twelve-field Pack template fragment, held map/region parsing and partial Player members | Complete template initialization; column16 continuation is paused;29 initial Player positions remain unresolved; actual spawn-to-world registration and positive entity heartbeat bodies |
-| Client transport and sessions | Source local pool, raw-envelope parser, frame-format checks/handler directory, tested owned-loopback raw ingress, and an actual owned Linux-x64 listener factory | Original full listener/event-pump and accept/setup chain, identify/decode, authenticated gateway/role association and actual handler execution. Separate owned-loopback probing does not grant this status |
+| Client transport and sessions | Source local pool, raw-envelope parser, frame-format checks/handler directory, tested owned-loopback raw ingress, an actual owned Linux-x64 listener factory and bounded KG_Buffer backing/reference lifetime | Original full listener/event-pump and accept/setup chain, identify/decode, authenticated gateway/role association and actual handler execution. Separate owned-loopback probing does not grant this status |
 | Running simulation and persistence | Normal18Hz gate and proved world/region phase order | Actual services/entities wired into the loop, remaining timing/cleanup boundaries, saving and required database/relay/gateway behavior |
 
 ## Concrete completion test
@@ -26,7 +26,7 @@ Current published commands are the [configuration inspector](../gs-foundation/bo
 
 1. Compose the tested owned INI reader with actual delayed file-open/size/read/release and General/Specified consumers, then preserve original gate order/failure behavior rather than introduce a parallel successful-load gate
 2. Continue the actual Lua global-table assignment after the tested startup closure, without treating these fragments as full interpreter or registry readiness
-3. Continue from the tested listener factory into source accepted-stream setup dependencies and retain raw payloads as unverified until the real next stage exists
+3. Continue from the tested listener factory and KG_Buffer lifetime into source accepted-stream construction/setup dependencies and retain raw payloads as unverified until the real next stage exists
 4. Compose those completed pieces into the original startup sequence; keep the NPC template pause visible and do not route around it
 
 There is no completion percentage or promised date here. Original GS/native/Lua code remains unexecuted, and worlddb-derived authority remains excluded.

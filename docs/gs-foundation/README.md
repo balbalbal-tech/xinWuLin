@@ -507,6 +507,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The startup closure](lua-startup-closure/README.md) now owns a real32-byte closure, publishes its actual identity, updates the same source counter and writes it to the held stack. Only a normal stack return permits the fixed function identity and kind writes; full-stack errors retain the actual earlier effects without executing an error function. Independent Release acceptance passes eighteen scenarios /13,980 assertions,2,843 source/model checks, nineteen compatibility cases and thirteen current/default builds. Twelve prior C# suites pass, with31 outputs matching the independently executed historical results;221 source dependencies reconstruct exactly. The clean full server passes. [Integration evidence](lua-startup-closure-integration.json) separately records the worker's72 historical builds and the narrowed IL-proof documentation. Actual global-table assignment, protected initialization and full VM remain open.
 
+## Stage 113: actual KG_Buffer backing and reference lifetime
+
+[The bounded KG_Buffer adapter](transport-buffer/README.md) now holds shared private bytes across real references, returns post-decrement counts and releases its backing only after the last reference. Independent Debug/Release each pass nine scenarios /200,343 assertions, including84 explicit failures,64 captured-backing scrub checks and2,000 concurrent per-operation iterations. Seven static tests verify50 instruction spans/28 calls/20 function hashes/five virtual slots; the clean full server passes. Independent review prompted an isolated body-limit test with spare byte/reference capacity; worker validation kills all14 mutants. [Integration evidence](transport-buffer-integration.json) records the exact source-class rename and NEW allocator/initialization/budget boundaries. Native KG_Memory, Async setup, callbacks, descriptor publication and full startup remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
