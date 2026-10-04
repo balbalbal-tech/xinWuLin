@@ -1,0 +1,34 @@
+{
+  "baseCommit": "e802c991286db13c88443f6b392effce1bd0e1e5",
+  "changes": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_BucketStorage.cs",
+      "beforeSha256": "b24e8c39fb5320ba554346655f0d8533c4ab5124f51a2b35143e7444ebaf1807"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StackTablePush.cs",
+      "beforeSha256": "58c462781be0286b5afa03bdb5509bd1269c1d66998e1fea6e27033ebdb2a012"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+      "beforeSha256": "0e0e6e4b6b1770fd3a9b9c81ac8577d49ae6ba6ed56a4b7efbde80aa86a8c0e9"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StringValue.cs",
+      "beforeSha256": "2c9241b98d15f2aac3d14e1459cd3416b8db46031b5233bd95768ee5ab71ca0b"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_ColdStorage.cs",
+      "beforeSha256": "23a475e02c9a909813a64263c9f159629eb8f9bcc330ba3285938eb2ad10ec68"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_HostLibraryRegistration.cs",
+      "beforeSha256": "4a09f5b6f64309a21bfffe8e35d4b2397189c192cde527a8314784b2f3bc5e9e"
+    }
+  ],
+  "newSources": [
+    "server/GS/LuaFreshTable/Recovered_Userdata.cs",
+    "server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs"
+  ],
+  "boundary": "f99210 before userdata TValue duplication"
+}

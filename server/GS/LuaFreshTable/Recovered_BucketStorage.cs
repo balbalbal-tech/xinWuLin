@@ -36,7 +36,7 @@ public sealed partial class Recovered_SingleBucket
     internal void Recovered_CopyAtF8ea51(ulong actualSecondBucketWord)
     { RequireLive(); BinaryPrimitives.WriteUInt64LittleEndian(_bytes!, actualSecondBucketWord); _known = true; LastSourceWriteAddress = 0xf8ea51; }
     private void RequireLive() { if (_bytes is null) throw new ObjectDisposedException(nameof(Recovered_SingleBucket)); }
-    internal void NewRelease() { _bytes = null; NewReleaseStringHeadBacking(); }
+    internal void NewRelease() { NewReleaseUserdataHeads(); _bytes = null; NewReleaseStringHeadBacking(); }
 }
 public sealed record New_BucketStorageLimits
 {
@@ -178,7 +178,7 @@ public sealed partial class Recovered_BucketStorageOwner : IDisposable
     {
         if (_disposed) return;
         if (_operation is not null && _operation.Phase is not (New_BucketOperationPhase.NormalInitializationEffectsCompleted or New_BucketOperationPhase.NewCancelled)) Cancel(_operation);
-        NewReleaseOwnedStrings();
+        NewReleaseOwnedUserdata(); NewReleaseOwnedStrings();
         _bucket68?.NewRelease(); _bucket68 = null; _bucket80?.NewRelease(); _bucket80 = null;
         _disposed = true; lock (ClaimLock) Claims.Remove(Tables);
         // NEW own-resource lifetime only. Historical source accounting and every borrowed object survive.

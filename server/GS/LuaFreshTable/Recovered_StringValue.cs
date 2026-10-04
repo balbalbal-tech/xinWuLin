@@ -26,6 +26,7 @@ public sealed partial class Recovered_StackCells
     { if (_stringReferences is not null) _stringReferences[cell] = null; if (_cellWriteKinds is not null) _cellWriteKinds[cell] &= unchecked((byte)~8); }
     internal void Recovered_StoreStringAtF85a9d(int cell, Recovered_StringAtF8ed61 value)
     {
+        NewDropUserdataReferenceForOtherWrite(cell);
         _tableReferences![cell] = null;
         if (_closureReferences is not null) _closureReferences[cell] = null;
         _stringReferences![cell] = value;

@@ -42,6 +42,9 @@ public sealed class Recovered_HostLibraryRegistrationPrefix : IDisposable
         _startup = startup; _base = completedBase; _nodeReferenceBudget = maximumNodeReferenceBytes; _nodeLinkBudget = maximumNodeLinkBytes;
         lock (ClaimLock) { if (Claims.TryGetValue(startup, out _)) throw new InvalidOperationException("NEW one-shot fixed host registration already claimed."); Claims.Add(startup, this); }
     }
+    internal bool NewStoppedForUserdata(Recovered_ColdStartup startup)
+        => ReferenceEquals(_startup, startup) && _base is not null && _base.NewBaseReturnedFor(startup) &&
+           OriginalRegistrationLoopReturnedNormally && CompletedEntries == 11;
     private void Step(uint at) => _trace.Add(new(CurrentEntry, at));
     private New_HostLibraryPhase Stop(New_HostLibraryPhase phase, uint at)
     { StoppedBeforeAddress = at; return Phase = phase; }

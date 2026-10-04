@@ -655,6 +655,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The source Release path](async-resource-release/README.md) now decrements the same body’s sole initial reference1→0, executes actual UnInit, restores the destructor vptr and drops the exact owned body. NEW partial failure retains that owner and resumes remaining cleanup without another decrement or repeating a completed UnInit. Independent Debug/Release each pass eight scenarios/203 checks with21 real loopback candidates; four static groups/29 negatives and the latest clean server build pass0/0. [Integration evidence](async-resource-release-integration.json) separates twelve identical old before/current runs and eleven compiled mutant nonzero exits. The unsupported general reference domain, formal epoll installation and event lifetime remain open; failure direct destruction is preserved as a distinct path.
 
+## Stage 150: actual first userdata object, payload and tags
+
+[The fixed userdata path](lua-userdata-initialization/README.md) now owns a real56-byte object and its16-byte interior view, charges the source53 bytes, publishes the actual bucket/stack references and appends real tags6/7 into the payload. Independent Release acceptance passes43 scenarios/542 checks,1,560 source/byte-model checks and35 compatibility checks;551 exact dependencies and the latest clean server build pass0/0. [Integration evidence](lua-userdata-initialization-integration.json) separates the worker’s14 builds and12 identical old JSON outputs. Unknown bytes, partial stack/limit effects and typed-reference replacement remain explicit. NEW resource disposal does not simulate original GC. The path stops before f99210’s userdata TValue copy; library function execution and standard-stream setup remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

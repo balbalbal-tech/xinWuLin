@@ -16,7 +16,7 @@ public sealed partial class Recovered_StackCells
         Check(cell); if (offset is < 0 or >= 16) throw new ArgumentOutOfRangeException(nameof(offset));
         byte flags = _cellWriteKinds?[cell] ?? 0;
         if (offset < 4 && (flags & 2) != 0) return new(_bytes![cell * 16 + offset], New_StackCellByteKind.SourceScalar);
-        if (offset >= 8 && (flags & 13) != 0) return new(null, New_StackCellByteKind.ManagedReference);
+        if (offset >= 8 && (flags & 29) != 0) return new(null, New_StackCellByteKind.ManagedReference);
         return new(null, New_StackCellByteKind.Unknown);
     }
     private byte? NewObserveWrittenStackByte(int cell, int offset) => NewObserveCellByte(cell, offset).Value;
@@ -30,10 +30,10 @@ public sealed partial class Recovered_StackCells
         _tableReferences = references; _cellWriteKinds = kinds;
     }
     internal void Recovered_StoreTableAtF861d4(int cell, Recovered_TableAtF8f6e8 table)
-    { NewDropStringReferenceForOtherWrite(cell); NewDropClosureReferenceForTableWrite(cell); _tableReferences![cell] = table; _cellWriteKinds![cell] |= 1; }
+    { NewDropUserdataReferenceForOtherWrite(cell); NewDropStringReferenceForOtherWrite(cell); NewDropClosureReferenceForTableWrite(cell); _tableReferences![cell] = table; _cellWriteKinds![cell] |= 1; }
     internal void Recovered_StoreTypeAtF861df(int cell)
     { BinaryPrimitives.WriteInt32LittleEndian(_bytes!.AsSpan(cell * 16), 4); _cellWriteKinds![cell] |= 2; }
-    private void NewReleaseStackTableReferences() { NewReleaseStackStringReferences(); NewReleaseStackClosureReferences(); _tableReferences = null; _cellWriteKinds = null; }
+    private void NewReleaseStackTableReferences() { NewReleaseStackUserdataReferences(); NewReleaseStackStringReferences(); NewReleaseStackClosureReferences(); _tableReferences = null; _cellWriteKinds = null; }
 }
 
 public enum New_StackTablePushOutcome

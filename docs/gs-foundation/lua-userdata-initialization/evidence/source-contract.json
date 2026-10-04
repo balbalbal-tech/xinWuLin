@@ -1,0 +1,52 @@
+{
+  "scope": "first actual owned userdata at f991cc, then two existing tag appends; stop f99210",
+  "shape": {
+    "allocation": 56,
+    "header": 40,
+    "payload": 16,
+    "sourceCharge": 53,
+    "rawBacking": 56,
+    "knownnessBacking": 56,
+    "payloadSourceInitialization": "none during producer"
+  },
+  "sourceOrder": [
+    "f8ef0c mark0",
+    "f8ef17 nextnull",
+    "f8ef27 length16",
+    "f8ef2f objecttag0",
+    "f8ef4e actual same-allocation payloadview at+40",
+    "f8ef69 b0+53",
+    "f8ecec next actual buckethead",
+    "f8ed0a head publication",
+    "f8ed1d count0->1",
+    "f8ed34 count1<=size1 unsigned JBE; no resize",
+    "f86a15 stack payload holds header object",
+    "f86a20 TValue tag0",
+    "f86a5a top advances after limit check",
+    "f86a61 returns actual payload view",
+    "f991dc actual newtag6",
+    "f991e5 payload+8 tag6",
+    "f991ef actual newtag7",
+    "f991f8 payload+12 tag7"
+  ],
+  "normalRaw10000": {
+    "top": 1,
+    "userdataCount": 1,
+    "userdataSize": 1,
+    "tagLast": 7,
+    "b0": 170192,
+    "bodyBacking": 112,
+    "headReferenceBacking": 9,
+    "stackReferenceBacking": 80480,
+    "trackedIncrement": 80601
+  },
+  "gcEvidenceOnly": {
+    "retain": "marked object when non-forced resets mark and stays linked",
+    "sweep": "otherwise unlink bucket, transfer to tag+78, subtract len+37 and count",
+    "drain": "unlink tag pending list, inspect tag gc slot+68, call if nonnull, then free original base atf8ae14",
+    "newDispose": "physical managed owner cleanup only; no source GC, b0/count decrements, callback or successful unlink claims"
+  },
+  "publicAdvance": "none; public producer synchronously completes or returns stopped prefix; internal steps for actual state verification",
+  "sourceNames": "exact addresses retained; no public Lua source names inferred from version string",
+  "nativeExecution": false
+}

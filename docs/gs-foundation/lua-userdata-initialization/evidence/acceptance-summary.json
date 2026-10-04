@@ -1,0 +1,235 @@
+{
+  "status": "USERDATA_INITIALIZATION_AGGREGATE_PASS",
+  "baselineFiles": 551,
+  "newSuite": {
+    "status": "USERDATA_INITIALIZATION_PASS",
+    "scenarios": 43,
+    "checks": 542,
+    "nativeExecution": false
+  },
+  "regressions": [
+    {
+      "suite": "lua-bucket-storage",
+      "before": {
+        "scenarios": 14,
+        "checks": 727,
+        "bucketVectors": 512,
+        "vmReady": false,
+        "nativeExecution": false
+      },
+      "current": {
+        "scenarios": 14,
+        "checks": 727,
+        "bucketVectors": 512,
+        "vmReady": false,
+        "nativeExecution": false
+      }
+    },
+    {
+      "suite": "lua-stack-table-push",
+      "before": {
+        "scenarios": 18,
+        "checks": 1628,
+        "vectors": 69,
+        "nativeOrLuaExecution": false,
+        "vmReady": false
+      },
+      "current": {
+        "scenarios": 18,
+        "checks": 1628,
+        "vectors": 69,
+        "nativeOrLuaExecution": false,
+        "vmReady": false
+      }
+    },
+    {
+      "suite": "lua-startup-closure",
+      "before": {
+        "scenarios": 18,
+        "checks": 13980,
+        "traceEvents": 180,
+        "privateObservedPositionFixtures": 1,
+        "privateAdvancedLimitFixtures": 1,
+        "nativeOrLuaExecution": false,
+        "vmReady": false
+      },
+      "current": {
+        "scenarios": 18,
+        "checks": 13980,
+        "traceEvents": 180,
+        "privateObservedPositionFixtures": 1,
+        "privateAdvancedLimitFixtures": 1,
+        "nativeOrLuaExecution": false,
+        "vmReady": false
+      }
+    },
+    {
+      "suite": "lua-cold-startup",
+      "before": {
+        "scenarios": 72,
+        "checks": 26208,
+        "vectors": 44,
+        "actualNormalStartup": true,
+        "managedExceptionPolicy": true,
+        "originalSetjmpLongjmpOrLuaExecution": false,
+        "vmOrRegistryReady": false,
+        "privateCorruptFixtures": true
+      },
+      "current": {
+        "scenarios": 72,
+        "checks": 26208,
+        "vectors": 44,
+        "actualNormalStartup": true,
+        "managedExceptionPolicy": true,
+        "originalSetjmpLongjmpOrLuaExecution": false,
+        "vmOrRegistryReady": false,
+        "privateCorruptFixtures": true
+      }
+    },
+    {
+      "suite": "lua-base-open-tail",
+      "before": {
+        "status": "BASE_OPEN_TAIL_PASS",
+        "scenarios": 41,
+        "checks": 1352,
+        "nativeExecution": false
+      },
+      "current": {
+        "status": "BASE_OPEN_TAIL_PASS",
+        "scenarios": 41,
+        "checks": 1352,
+        "nativeExecution": false
+      }
+    },
+    {
+      "suite": "lua-host-library-registration",
+      "before": {
+        "status": "HOST_LIBRARY_REGISTRATION_PASS",
+        "scenarios": 54,
+        "checks": 562,
+        "nativeExecution": false
+      },
+      "current": {
+        "status": "HOST_LIBRARY_REGISTRATION_PASS",
+        "scenarios": 54,
+        "checks": 562,
+        "nativeExecution": false
+      }
+    }
+  ],
+  "identicalOriginalOutputs": [
+    "lua-bucket-storage/bucket-vectors.json",
+    "lua-bucket-storage/results.json",
+    "lua-stack-table-push/push-vectors.json",
+    "lua-stack-table-push/results.json",
+    "lua-startup-closure/closure-vectors.json",
+    "lua-startup-closure/results.json",
+    "lua-cold-startup/results.json",
+    "lua-cold-startup/startup-vectors.json",
+    "lua-base-open-tail/results.json",
+    "lua-base-open-tail/tail-vectors.json",
+    "lua-host-library-registration/registration-vectors.json",
+    "lua-host-library-registration/results.json"
+  ],
+  "releaseBuilds": [
+    "new",
+    "before-lua-bucket-storage",
+    "current-lua-bucket-storage",
+    "before-lua-stack-table-push",
+    "current-lua-stack-table-push",
+    "before-lua-startup-closure",
+    "current-lua-startup-closure",
+    "before-lua-cold-startup",
+    "current-lua-cold-startup",
+    "before-lua-base-open-tail",
+    "current-lua-base-open-tail",
+    "before-lua-host-library-registration",
+    "current-lua-host-library-registration",
+    "default"
+  ],
+  "warnings": 0,
+  "errors": 0,
+  "sharedFiles": 6,
+  "reversibleIncrements": 6,
+  "newProductionFiles": 2,
+  "sourceEvidence": {
+    "status": "USERDATA_SOURCE_MODEL_PASS",
+    "checks": 1560,
+    "vectors": 10,
+    "phaseVectors": 14,
+    "ranges": 10,
+    "sourceBytes": 2135,
+    "instructions": 32,
+    "calls": 11,
+    "allocation": 56,
+    "sourceCharge": 53,
+    "payload": 16,
+    "countOneDoesNotResize": true,
+    "gcEvidenceOnly": true,
+    "nextStop": "0xf99210",
+    "nativeExecution": false
+  },
+  "priorHostRegistrationSourceEvidence": {
+    "status": "HOST_LIBRARY_SOURCE_MODEL_PASS",
+    "checks": 24897,
+    "vectors": 40,
+    "ranges": 14,
+    "sourceBytes": 2356,
+    "instructions": 32,
+    "calls": 22,
+    "hostEntries": 11,
+    "wholeGraphSlots": 64,
+    "heldClosureIdentityOrdinalsChecked": true,
+    "growthEntry": 6,
+    "nextStop": "0xf991cc",
+    "nativeExecution": false
+  },
+  "compatibility": {
+    "status": "EXACT_COMPATIBILITY_PASS",
+    "checks": 35,
+    "cases": [
+      "exact before foundation accepted",
+      "exact current foundation accepted",
+      "whole before recovered server/GS/LuaFreshTable/Recovered_BucketStorage.cs",
+      "mixed before/current rejected server/GS/LuaFreshTable/Recovered_BucketStorage.cs",
+      "unknown shared mutation rejected server/GS/LuaFreshTable/Recovered_BucketStorage.cs",
+      "whole before recovered server/GS/LuaFreshTable/Recovered_StackTablePush.cs",
+      "mixed before/current rejected server/GS/LuaFreshTable/Recovered_StackTablePush.cs",
+      "unknown shared mutation rejected server/GS/LuaFreshTable/Recovered_StackTablePush.cs",
+      "whole before recovered server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+      "mixed before/current rejected server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+      "unknown shared mutation rejected server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+      "whole before recovered server/GS/LuaFreshTable/Recovered_StringValue.cs",
+      "mixed before/current rejected server/GS/LuaFreshTable/Recovered_StringValue.cs",
+      "unknown shared mutation rejected server/GS/LuaFreshTable/Recovered_StringValue.cs",
+      "whole before recovered server/GS/LuaFreshTable/Recovered_ColdStorage.cs",
+      "mixed before/current rejected server/GS/LuaFreshTable/Recovered_ColdStorage.cs",
+      "unknown shared mutation rejected server/GS/LuaFreshTable/Recovered_ColdStorage.cs",
+      "whole before recovered server/GS/LuaContextArrayOwned/Recovered_HostLibraryRegistration.cs",
+      "mixed before/current rejected server/GS/LuaContextArrayOwned/Recovered_HostLibraryRegistration.cs",
+      "unknown shared mutation rejected server/GS/LuaContextArrayOwned/Recovered_HostLibraryRegistration.cs",
+      "payload drift rejected server/GS/LuaFreshTable/Recovered_Userdata.cs",
+      "payload drift rejected server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs",
+      "payload drift rejected docs/gs-foundation/lua-userdata-initialization/evidence/shared-delta.json",
+      "payload drift rejected docs/gs-foundation/lua-userdata-initialization/evidence/dependency-baseline.json",
+      "payload drift rejected docs/gs-foundation/lua-userdata-initialization/evidence/source-contract.json",
+      "payload drift rejected docs/gs-foundation/lua-userdata-initialization/evidence/elf-witness.json",
+      "payload drift rejected docs/gs-foundation/lua-userdata-initialization/evidence/selected-instructions.asm",
+      "extra assembly source rejected",
+      "nested assembly source rejected",
+      "modified manifest bytes rejected",
+      "missing companion rejected docs/gs-foundation/lua-userdata-initialization/evidence/userdata-initialization-compatibility.json",
+      "missing companion rejected server/GS/LuaFreshTable/Recovered_Userdata.cs",
+      "missing companion rejected server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs",
+      "missing companion rejected docs/gs-foundation/lua-userdata-initialization/baseline/server/GS/LuaFreshTable/Recovered_BucketStorage.cs",
+      "dependency project drift rejected"
+    ]
+  },
+  "afterReimportExact": true,
+  "defaultGraphOutputsIdentical": true,
+  "staticEvidenceRegeneratedExact": true,
+  "legacy31And35AndTailAndCompatibilityApisUnchanged": true,
+  "historicalNestedMatricesRerun": false,
+  "fullServerBuildRun": false,
+  "nativeOrLuaExecution": false
+}
