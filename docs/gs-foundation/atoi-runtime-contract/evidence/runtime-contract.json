@@ -1,0 +1,116 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "metadata": {
+    "imports": [
+      {
+        "symbol": "atoi",
+        "dynsymIndex": 82,
+        "sectionIndex": 0,
+        "versionIndex": 5,
+        "requiredVersion": "GLIBC_2.2.5",
+        "providerSoname": "libc.so.6",
+        "plt": 4502168,
+        "jumpSlot": 32040944
+      },
+      {
+        "symbol": "setlocale",
+        "dynsymIndex": 215,
+        "sectionIndex": 0,
+        "versionIndex": 5,
+        "requiredVersion": "GLIBC_2.2.5",
+        "providerSoname": "libc.so.6",
+        "plt": 4504216,
+        "jumpSlot": 32041968
+      },
+      {
+        "symbol": "strtol",
+        "dynsymIndex": 249,
+        "sectionIndex": 0,
+        "versionIndex": 5,
+        "requiredVersion": "GLIBC_2.2.5",
+        "providerSoname": "libc.so.6",
+        "plt": 4504760,
+        "jumpSlot": 32042240
+      }
+    ],
+    "needed": [
+      "libdl.so.2",
+      "libpthread.so.0",
+      "librt.so.1",
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux-x86-64.so.2"
+    ],
+    "interpreter": "/lib64/ld-linux-x86-64.so.2",
+    "rpath": null,
+    "runpath": null,
+    "libcVersionRequirements": [
+      "GLIBC_2.2.5",
+      "GLIBC_2.3",
+      "GLIBC_2.3.2",
+      "GLIBC_2.7"
+    ],
+    "actualRuntimeBuildIdentified": false
+  },
+  "contract": {
+    "tab": {
+      "call": 16101426,
+      "receivedRegister": "EAX",
+      "outputStore": 16101435,
+      "outputBytes": 4,
+      "returnedCellStatusLoad": 16101448,
+      "errnoCheck": false,
+      "integerRangeCheck": false,
+      "calleeOverflowResultEstablished": false
+    },
+    "localeCalls": [
+      {
+        "site": 4915248,
+        "containingFunction": 4915169,
+        "category": 6,
+        "localeArgument": "empty string",
+        "returnCheckedBeforeOverwrite": false,
+        "globalInitComplete": false
+      },
+      {
+        "site": 16354396,
+        "containingFunction": 16354254,
+        "registrationName": "setlocale",
+        "registrationPair": 29483280,
+        "categoryOptions": {
+          "all": 6,
+          "collate": 3,
+          "ctype": 0,
+          "monetary": 4,
+          "numeric": 1,
+          "time": 2
+        },
+        "localeArgument": "pointer returned by 0xf9f9b6(VM argument, 1, null default)",
+        "calleeHelpersFullyRecovered": false
+      },
+      {
+        "site": 16496952,
+        "containingFunction": 16496704,
+        "category": 0,
+        "localeArgument": "empty string",
+        "returnChecked": true,
+        "subsequentCall": {
+          "site": 16496971,
+          "import": "nl_langinfo",
+          "argument": 14
+        },
+        "originalFunctionNameUnknown": true
+      }
+    ],
+    "actualLocaleAtNpcLoadUnknown": true
+  },
+  "originalCodeExecuted": false,
+  "conversionImplemented": false,
+  "directLocaleCallsites": [
+    4915248,
+    16354396,
+    16496952
+  ]
+}

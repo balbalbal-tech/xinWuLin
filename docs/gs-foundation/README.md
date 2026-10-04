@@ -463,6 +463,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The keyword loop](lua-keyword-initialization/README.md) interns the exact eighteen source literals and writes marks3..20 on their actual held nodes, only after each intern/growth return. Independent validation passes fourteen scenarios /49,386 assertions and660 source/model checks; every keyword has before-allocation and after-insert failure coverage. Nine unchanged suites retain24 identical outputs,163 historical files reconstruct exactly, sixteen compatibility cases and eleven current/default Release builds pass. The clean full server has zero warnings/errors. Partial failure retains earlier marks and the current inserted prefix without inventing a normal return. [Integration evidence](lua-keyword-initialization-integration.json) records the same-owner behavior; full VM creation and script execution remain separate.
 
+## Stage 102: original integer-provider and locale evidence
+
+[The read-only atoi contract](atoi-runtime-contract/README.md) now pins imported symbol versions/relocations, the GS four-byte result store and all three direct setlocale callsites. Independent validation passes nineteen source/negative tests, a full executable-section reference scan and nine bounded input metadata queries. The supplied inputs do not identify the old libc build or actual locale. [Integration evidence](atoi-runtime-contract-integration.json) therefore preserves the50000000000 overflow and high-byte-tail boundaries without inventing HP values or changing production conversion behavior.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

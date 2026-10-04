@@ -1,0 +1,68 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "codeSpans": [
+    {
+      "start": 16101336,
+      "endExclusive": 16101458,
+      "bytesHex": "554889e5534883ec5848897db88975b48955b0894dac4c8945a0c745ec000000008b45b08d70ff8b45b48d58ff488d55c0488b45b841b8200000004889d189f289de4889c7e8ce0600008945ec837dec017514488d45c04889c7e861024fff488b55a08902eb09488b45a08b55ac89108b45ec4883c4585bc9c3"
+    },
+    {
+      "start": 4915236,
+      "endExclusive": 4915279,
+      "bytesHex": "488d354ed7ea00bf06000000e863baf9ffb900001000488d1523daea00488d3526daea00488b05a9d89d01"
+    },
+    {
+      "start": 16354254,
+      "endExclusive": 16354426,
+      "bytesHex": "554889e54883ec2048897de8488b45e8b900000000488d15fb7d5e00be020000004889c7e8296e0000488d35e255c8004889c7e8626b00008945fc837dfcff7518488b45e8488d15cf7d5e00be020000004889c7e8a26b0000488b45e8ba00000000be010000004889c7e8796d00004889c28b45fc4898488d0c8500000000488d056c7f5e008b04014889d689c7e8372e4bff4889c2488b45e84889d64889c7e879cefeffb801000000c9c3"
+    },
+    {
+      "start": 16496936,
+      "endExclusive": 16496988,
+      "bytesHex": "488d35405f840031ff4c8d2d376d5c00e85b0149ff4885c00f84c5000000bf0e000000e8780049ff4885c04989c50f84af000000"
+    }
+  ],
+  "nonSecretData": [
+    {
+      "address": 4502168,
+      "bytesHex": "ff255235a401",
+      "purpose": "atoi PLT jump"
+    },
+    {
+      "address": 4504216,
+      "bytesHex": "ff255231a401",
+      "purpose": "setlocale PLT jump"
+    },
+    {
+      "address": 4504760,
+      "bytesHex": "ff254230a401",
+      "purpose": "strtol PLT jump"
+    },
+    {
+      "address": 20305785,
+      "bytesHex": "00",
+      "purpose": "global init empty locale"
+    },
+    {
+      "address": 25172079,
+      "bytesHex": "00",
+      "purpose": "third call empty locale"
+    },
+    {
+      "address": 22547392,
+      "bytesHex": "060000000300000000000000040000000100000002000000",
+      "purpose": "six category numbers"
+    },
+    {
+      "address": 29483280,
+      "bytesHex": "230b580100000000ce8bf90000000000",
+      "purpose": "setlocale registration pair"
+    },
+    {
+      "address": 29483488,
+      "bytesHex": "e509580100000000920b5801000000009a0b580100000000a00b580100000000a90b580100000000b10b5801000000000000000000000000",
+      "purpose": "six option-name pointers and null"
+    }
+  ],
+  "originalCodeExecuted": false
+}

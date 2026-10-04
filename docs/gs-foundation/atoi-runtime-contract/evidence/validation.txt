@@ -1,0 +1,33 @@
+Final static validation 2026-10-04 UTC. Original GS, native libraries and Lua were never executed.
+
+elf.log
+PASS original imports/versions, EAX store, three locale call contracts; runtime libc identity remains unknown
+
+inputs.log
+PASS 9 bounded metadata scopes; candidate runtime filenames: 0
+
+tests.log
+test_atoi_target_mutation (__main__.Tests.test_atoi_target_mutation) ... ok
+test_empty_literal_mutation (__main__.Tests.test_empty_literal_mutation) ... ok
+test_frozen_proof (__main__.Tests.test_frozen_proof) ... ok
+test_known_filename_patterns (__main__.Tests.test_known_filename_patterns) ... ok
+test_locale_unknown (__main__.Tests.test_locale_unknown) ... ok
+test_no_overflow_policy (__main__.Tests.test_no_overflow_policy) ... ok
+test_query_scope_boundaries (__main__.Tests.test_query_scope_boundaries) ... ok
+test_qword_store_rejected (__main__.Tests.test_qword_store_rejected) ... ok
+test_recorded_no_candidate (__main__.Tests.test_recorded_no_candidate) ... ok
+test_registration_pointer_mutation (__main__.Tests.test_registration_pointer_mutation) ... ok
+test_relocation_symbol_mutation (__main__.Tests.test_relocation_symbol_mutation) ... ok
+test_return_status_mutation (__main__.Tests.test_return_status_mutation) ... ok
+test_startup_category_mutation (__main__.Tests.test_startup_category_mutation) ... ok
+test_store_width (__main__.Tests.test_store_width) ... ok
+test_third_category_mutation (__main__.Tests.test_third_category_mutation) ... ok
+test_third_result_branch_mutation (__main__.Tests.test_third_result_branch_mutation) ... ok
+test_undefined_imports (__main__.Tests.test_undefined_imports) ... ok
+test_version_not_runtime_identity (__main__.Tests.test_version_not_runtime_identity) ... ok
+test_vm_category_mutation (__main__.Tests.test_vm_category_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.175s
+
+OK

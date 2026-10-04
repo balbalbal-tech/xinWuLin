@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "d69bf1c8fbc6fb2e3a1fffe8c86c18a145144a7f",
+  "payloadManifestSha256": "7fbe8efc53157c03bdd9b98733b77e8539b55d5f67a57b7329bca06226d2e1e8",
+  "parentIndependentChecks": {
+    "tests": 19,
+    "fullExecutableDirectLocaleCallsites": 3,
+    "boundedMetadataScopes": 9,
+    "runtimeCandidateNames": 0,
+    "result": "PASS"
+  },
+  "parentLogSha256": "35d933ed67fd2c85e7753ed6b03faf5a0cfbeefa8591ced3233f94479a1a88c0",
+  "productionChanged": false,
+  "originalCodeExecuted": false,
+  "remaining": [
+    "Original deployed libc identity and locale are unobserved.",
+    "No overflow conversion, HP value or expanded numeric parser is implemented by this evidence-only stage."
+  ]
+}
