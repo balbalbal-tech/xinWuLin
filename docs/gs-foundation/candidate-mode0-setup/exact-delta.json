@@ -1,0 +1,59 @@
+{
+  "changes": [
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "beforeSha256": "f6cc245f2228cb9817f500c9afaf81310d1d97d50c4b0b301eb2c689f6354330",
+      "afterSha256": "99d43562543788514494d2a4dc92090198cddfdfc38072168c9ba3c4fc18606d",
+      "edits": [
+        {
+          "beforeStart": 2121,
+          "beforeEnd": 2236,
+          "afterStart": 2121,
+          "afterEnd": 2314,
+          "before": "                return NewLinuxAcceptedCandidate.Acquire(descriptor, out candidate, out nativeError, observation);\n",
+          "after": "                return NewLinuxAcceptedCandidate.Acquire(descriptor, field18 ?? throw new InvalidOperationException(\"Unknown source setup mode.\"), out candidate, out nativeError, observation);\n"
+        },
+        {
+          "beforeStart": 2699,
+          "beforeEnd": 2759,
+          "afterStart": 2777,
+          "afterEnd": 2845,
+          "before": "public sealed class NewLinuxAcceptedCandidate : IDisposable\n",
+          "after": "public sealed partial class NewLinuxAcceptedCandidate : IDisposable\n"
+        },
+        {
+          "beforeStart": 2954,
+          "beforeEnd": 2954,
+          "afterStart": 3040,
+          "afterEnd": 3082,
+          "before": "",
+          "after": "    private readonly int sourceSetupMode;\n"
+        },
+        {
+          "beforeStart": 3044,
+          "beforeEnd": 3155,
+          "afterStart": 3172,
+          "afterEnd": 3349,
+          "before": "    private NewLinuxAcceptedCandidate(NewAcceptCandidateProbe? observation) => this.observation = observation;\n",
+          "after": "    private NewLinuxAcceptedCandidate(int sourceSetupMode, NewAcceptCandidateProbe? observation)\n    { this.sourceSetupMode = sourceSetupMode; this.observation = observation; }\n"
+        },
+        {
+          "beforeStart": 3156,
+          "beforeEnd": 3275,
+          "afterStart": 3350,
+          "afterEnd": 3490,
+          "before": "    internal static NewAcceptCandidateStatus Acquire(int listenerDescriptor, out NewLinuxAcceptedCandidate? published,\n",
+          "after": "    internal static NewAcceptCandidateStatus Acquire(int listenerDescriptor, int sourceSetupMode, out NewLinuxAcceptedCandidate? published,\n"
+        },
+        {
+          "beforeStart": 3391,
+          "beforeEnd": 3455,
+          "afterStart": 3606,
+          "afterEnd": 3687,
+          "before": "        var owned = new NewLinuxAcceptedCandidate(observation);\n",
+          "after": "        var owned = new NewLinuxAcceptedCandidate(sourceSetupMode, observation);\n"
+        }
+      ]
+    }
+  ]
+}

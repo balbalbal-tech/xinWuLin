@@ -599,6 +599,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The relocation path](lua-node-relocation/README.md) repairs the real predecessor link, moves five8-byte words with their raw/known/reference state, and clears only the old main-slot next pointer before writing the new key. Both actual relocations complete; registration then reaches tinsert, publishes its key and7→2 link, and stops before node rehash with the value still source nil. Independent Release acceptance passes116 scenarios/4,842 checks,9,226 source/graph/word-copy checks and30 compatibility cases. Nine clean builds preserve seven unaffected old outputs; the22-entry suite runs on its exact before graph. All382 baseline files reconstruct and the clean full server builds0/0. [Integration evidence](lua-node-relocation-integration.json) records50 strings,33 closures,top1,firstfree0 and sourceB0=166612. Rehash and remaining library/host execution remain open.
 
+## Stage 136: accepted candidate through actual mode0 setup
+
+[The candidate setup composition](candidate-mode0-setup/README.md) captures the actual acceptor selector and sends through the existing persistent process service with the candidate’s real state pair. First-attempt failure closes that owner while preserving committed outputs; successful and concurrent repeat admission preserves the prepared connection. Independent Debug/Release each pass nine scenarios/467 checks and seven current old suites, with39 actual candidates,24 complete44-byte envelopes and nine real shutdown-send failures per run. Twenty-eight source spans and the latest clean server build pass0/0. [Integration evidence](candidate-mode0-setup-integration.json) distinguishes fifteen worker-killed mutants and worker before-source runs. This closes the setup segment only; Async construction, epoll ADD, Async Init and authenticated startup remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

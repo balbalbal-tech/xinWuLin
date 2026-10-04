@@ -1,0 +1,203 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "readerSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+  "instructions": [
+    {
+      "address": "0x486086",
+      "bytes": "c744240802000000"
+    },
+    {
+      "address": "0x48608e",
+      "bytes": "c7042400000000"
+    },
+    {
+      "address": "0x486095",
+      "bytes": "41b900001000"
+    },
+    {
+      "address": "0x48609b",
+      "bytes": "41b800200000"
+    },
+    {
+      "address": "0x4860a1",
+      "bytes": "b908000000"
+    },
+    {
+      "address": "0x4ab372",
+      "bytes": "895018"
+    },
+    {
+      "address": "0x4ab37c",
+      "bytes": "89501c"
+    },
+    {
+      "address": "0x4ab817",
+      "bytes": "8b781c"
+    },
+    {
+      "address": "0x4ab81e",
+      "bytes": "8b4818"
+    },
+    {
+      "address": "0x4ab52c",
+      "bytes": "c745c000000000c745bc00000000"
+    },
+    {
+      "address": "0x4ab5eb",
+      "bytes": "488d4dbc488d55c0"
+    },
+    {
+      "address": "0x4ab5f3",
+      "bytes": "8b5d80"
+    },
+    {
+      "address": "0x4ab5f9",
+      "bytes": "89de"
+    },
+    {
+      "address": "0x4ab605",
+      "bytes": "837dcc01741c"
+    },
+    {
+      "address": "0x4ab61b",
+      "bytes": "c745d0ffffffff"
+    },
+    {
+      "address": "0x4ab6fe",
+      "bytes": "e97cfeffff"
+    },
+    {
+      "address": "0x4a782b",
+      "bytes": "48c745c000000000"
+    },
+    {
+      "address": "0x4a7833",
+      "bytes": "48c745c8e8030000"
+    },
+    {
+      "address": "0x4a7662",
+      "bytes": "bf2a000000"
+    },
+    {
+      "address": "0x4a77ad",
+      "bytes": "8910"
+    },
+    {
+      "address": "0x4a77b6",
+      "bytes": "8910"
+    },
+    {
+      "address": "0x4a78ca",
+      "bytes": "48836de802"
+    },
+    {
+      "address": "0x4a78cf",
+      "bytes": "8345e402"
+    },
+    {
+      "address": "0x4a78da",
+      "bytes": "668910"
+    },
+    {
+      "address": "0x4a78f0",
+      "bytes": "bf01000000"
+    },
+    {
+      "address": "0x4a78fd",
+      "bytes": "837de0017507"
+    },
+    {
+      "address": "0x4aa37a",
+      "bytes": "895078"
+    },
+    {
+      "address": "0x4aa384",
+      "bytes": "89507c"
+    }
+  ],
+  "calls": [
+    {
+      "address": "0x4860b0",
+      "target": "0x4ab2f8"
+    },
+    {
+      "address": "0x4ab84c",
+      "target": "0x4ab4e6"
+    },
+    {
+      "address": "0x4ab5fd",
+      "target": "0x4a77fe"
+    },
+    {
+      "address": "0x4ab616",
+      "target": "0x4a7086"
+    },
+    {
+      "address": "0x4a787e",
+      "target": "0x4a75cb"
+    },
+    {
+      "address": "0x4a7667",
+      "target": "0x4a2e48"
+    },
+    {
+      "address": "0x4a76a1",
+      "target": "0x4a6f74"
+    },
+    {
+      "address": "0x4a76a9",
+      "target": "0x4a6f74"
+    },
+    {
+      "address": "0x4a78f5",
+      "target": "0x4a7244"
+    },
+    {
+      "address": "0x4ab68f",
+      "target": "0x44ae48"
+    },
+    {
+      "address": "0x4ab6d8",
+      "target": "0x4aa2ca"
+    }
+  ],
+  "functions": [
+    {
+      "start": "0x4a75cb",
+      "endExclusive": "0x4a77fe",
+      "sha256": "a01fd08353c2ff4bba26881b14840d995cf674576da8a0f8faccd068d2b26505"
+    },
+    {
+      "start": "0x4a77fe",
+      "endExclusive": "0x4a793c",
+      "sha256": "2a3a18ca1bad69f42f53acbb713519cea33ee052a5d3cdb70042ffc96e40ddae"
+    },
+    {
+      "start": "0x4ab4e6",
+      "endExclusive": "0x4ab78a",
+      "sha256": "15ff8731f9c2c64f5dcf860220c2078fadc38ac05eae14805f0d7dd25a51dde0"
+    },
+    {
+      "start": "0x4a7188",
+      "endExclusive": "0x4a7244",
+      "sha256": "611bcbd74ef63a8f863fc3662099548d733644dee48fe190b2d59d087be4c4c1"
+    },
+    {
+      "start": "0x4a7244",
+      "endExclusive": "0x4a73f6",
+      "sha256": "c91200712dd091ca5eb6a23918a23afc6315d0c138a4d642b8c78159e03725d7"
+    }
+  ],
+  "mode0Jump": {
+    "table": "0x135cfc8",
+    "index": 1,
+    "destination": "0x4a765a",
+    "bytes": "92a614ff"
+  },
+  "callSiteBlock": {
+    "start": "0x48606c",
+    "endExclusive": "0x4860c8",
+    "sha256": "272836b89d2d4d97e4d17a588660eea9251dd246e26032b06c7cecb2b259ae6e"
+  },
+  "nativeExecuted": false
+}

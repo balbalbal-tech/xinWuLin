@@ -1,0 +1,106 @@
+{
+  "status": "FROZEN_CANDIDATE_READY_FOR_PARENT_ACCEPTANCE",
+  "baseline": "c214269ffeaf9ea8f72edfbb77cc673dea82a83a",
+  "sharedProductionDeltas": 1,
+  "unchangedDependencies": 29,
+  "newSuite": {
+    "Debug": {
+      "scenarios": 9,
+      "assertions": 467
+    },
+    "Release": {
+      "scenarios": 9,
+      "assertions": 467
+    },
+    "perRunRealCandidates": 39,
+    "perRunActualServiceReturns": 33,
+    "perRunComplete44ByteReceives": 24,
+    "perRunRealShutdownSendFailures": 9,
+    "failedPeerBytes": null,
+    "failedPeerBytesObserved": false,
+    "firstUseClockReturns": 1,
+    "fdCountBefore": 66,
+    "fdCountAfter": 66
+  },
+  "regressionBeforeAndCurrentBothConfigurations": {
+    "SocketStartup": [
+      7,
+      2189
+    ],
+    "TransportBuffer": [
+      11,
+      200380
+    ],
+    "SetupPayload": [
+      11,
+      79851
+    ],
+    "SetupSend": [
+      8,
+      147
+    ],
+    "SetupClock": [
+      7,
+      186
+    ],
+    "AcceptorStartup": [
+      9,
+      1338
+    ],
+    "AcceptCandidate": [
+      9,
+      810
+    ]
+  },
+  "compiledMutantsKilled": 15,
+  "staticSourceProof": {
+    "instructionSpans": 28,
+    "boundedFunctionHashes": 5,
+    "callerBlockHashes": 1,
+    "directCalls": 11,
+    "mode0JumpProved": true,
+    "rejectedCorruptEvidence": [
+      "instructions",
+      "functions",
+      "calls",
+      "mode0Jump"
+    ],
+    "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "originalExecuted": false
+  },
+  "cleanMain": {
+    "commit": "81a288a6bb7af6432bc393a9adc8ed365c3fcbd9",
+    "ownSourceInputs": 266,
+    "compileItems": 164,
+    "warnings": 0,
+    "errors": 0,
+    "unsafe": false
+  },
+  "sourceMode": 0,
+  "sourceOtherSelector": 2,
+  "otherSelectorInstalled": false,
+  "pollTimeoutMillisecondsPerIteration": 1,
+  "aggregateTimeoutClaimed": false,
+  "repeatedAdmissionRetainsSuccessfulOwner": true,
+  "repeatedAdmissionChangesOutputsOrRngOrWire": false,
+  "firstAttemptFailureRetiresSameOwner": true,
+  "stateOutputsRollback": false,
+  "newNativeImports": 0,
+  "epollRegistrations": 0,
+  "asyncInstalls": 0,
+  "readyTokens": 0,
+  "signalMutations": 0,
+  "originalExecuted": false,
+  "nativeVendorOrLuaExecuted": false,
+  "worldOrDerivedInputsRead": false,
+  "column16SafetyBlockUntouched": true,
+  "targetWrittenByWorker": false,
+  "committedByWorker": false,
+  "notRuntimeObserved": [
+    "rare EINTR",
+    "allocation failure",
+    "process signal observation failure",
+    "abandoned candidate finalization",
+    "all native close-error schedules"
+  ]
+}

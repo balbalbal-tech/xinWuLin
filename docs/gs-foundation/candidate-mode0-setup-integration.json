@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "81a288a6bb7af6432bc393a9adc8ed365c3fcbd9",
+  "payloadFiles": 56,
+  "existingProductionChanges": 1,
+  "newProductionFiles": 1,
+  "frozenChecksumsSha256": "b41aaa820175b51d7291cd5054b18bd375cee71d010915bf084731d9934a10c3",
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newScenariosPerConfiguration": 9,
+    "newChecksPerConfiguration": 467,
+    "existingCurrentSuitesPerConfiguration": 7,
+    "unchangedDependencies": 29,
+    "source": {
+      "instructionSpans": 28,
+      "boundedFunctionHashes": 5,
+      "callerBlockHashes": 1,
+      "directCalls": 11,
+      "mode0JumpProved": true,
+      "rejectedCorruptEvidence": [
+        "instructions",
+        "functions",
+        "calls",
+        "mode0Jump"
+      ],
+      "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "originalExecuted": false
+    },
+    "cleanServer": {
+      "committedSourceBase": "81a288a6bb7af6432bc393a9adc8ed365c3fcbd9",
+      "cleanOwnFiles": 266,
+      "sourceInventorySha256": "994c3004811793d7f3e83e98d6bb18ecc993472bf47ba1db9bdebbd70345aa41",
+      "overlays": {
+        "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs": "99d43562543788514494d2a4dc92090198cddfdfc38072168c9ba3c4fc18606d",
+        "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs": "3b9da7dc3c70e08faa952801f383d29a72c699a34fdafc127b2a8f099541e714"
+      },
+      "mainCompileItems": 164,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "de4d727d32dee49cf02cdbb9075391d428c163ab9d6099f5b9af4b71f5a72ae3",
+        "GsFoundation.SetupPayload.dll": "7fa49d38ab1e3a5becbaba0ef7a2795d4b316b8a733b00d35f611a252ed203e5",
+        "GsFoundation.SetupSend.LinuxX64.dll": "55f7d7124ee8744d9440c73edc5cacb830064fac2ed77c56bd66914da8d70156",
+        "GsFoundation.SocketStartup.dll": "5a790a949e3092cf0dad0f01de6a5374ff2ff0b7b54d4cb083f9e56878516df2"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverStarted": false,
+      "originalExecuted": false,
+      "worldAssetsCopied": false
+    },
+    "beforeSourceSuitesRerunByParent": false,
+    "compiledMutantsRerunByParent": false
+  },
+  "workerAdditionalValidation": {
+    "sevenBeforeCurrentSuitesBothConfigurations": true,
+    "compiledMutantsKilled": 15
+  },
+  "parentEvidenceSha256": {
+    "before-source-before-tests.txt": "a626e78df129debb26ed0b4cdc04982be4d6abc29f50376cf59aef5a0c1389c6",
+    "clean-server-build.txt": "639f51793489b3cb8caa2675fd7ceff86160c0683a944c3ef1a33983684607ba",
+    "clean-server-validation.json": "8bc9fe5e38cfa6cf8a070c9902d9655b4c57b317eedbbb627f9199206e4d9ec5",
+    "compiled-mutations.json": "9a0d393dbee33c29e7183641f5edb82ce864c24d774e2ee31d4a526a9e75f2a1",
+    "current-source-before-tests.txt": "1f66886ea086808f53a37e8d0e66295dae1caccb045193097da888ba3dbecc7f",
+    "current-source-current-tests.txt": "8cbb0e51bd169482203fb66e5f186f49b9985a3b1a57aab2c8e3545bd825ff7b",
+    "snapshot-validation.json": "5d7a6e18ce8ebd13f12e9c7eaf874339732ec093c47d01cd96b2cdd30c02f1bf",
+    "source-validation.json": "313427160de6ab82d3f12cdce40427689288efe78843d6467547d707be52c171"
+  },
+  "actualPerConfiguration": {
+    "candidates": 39,
+    "serviceReturns": 33,
+    "complete44ByteEnvelopes": 24,
+    "nativeShutdownSendFailures": 9,
+    "failedPeerBytes": null,
+    "failedPeerBytesObserved": false,
+    "clockSamples": 1,
+    "fdBefore": 66,
+    "fdAfter": 66
+  },
+  "boundaries": [
+    "The actual acceptor+18 selector is captured under its gate; only source mode0 reaches the fixed existing process service.",
+    "Ref outputs are the actual private state pair. First-attempt failure closes the same candidate without rolling back committed outputs; success retains the uninstalled owner.",
+    "Repeated admission occurs outside the first-attempt cleanup/finally and changes no output, RNG, wire or successful owner lifetime.",
+    "NEW managed refusal and injected failures remain exceptions; they are not source setup0. The original timeout is1ms per poll iteration, not an aggregate deadline.",
+    "No new imports, epoll registrations, Async installation, authentication, Ready token, signal change or original GS/vendor/Lua execution. No worlddb authority or paused parser work."
+  ]
+}

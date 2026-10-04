@@ -1,0 +1,5 @@
+# Fixed mode0 candidate setup
+
+One shared source file changes: NewLinuxAcceptCandidate.cs, before SHA f6cc245f2228cb9817f500c9afaf81310d1d97d50c4b0b301eb2c689f6354330. Add partial to candidate and copy original acceptor+18 to a private readonly candidate scalar inside the existing acceptor gate. Native descriptor-to-handle installation sequence stays unchanged.
+
+Fixed new API: NewLinuxCandidateMode0Setup.SendOnce(NewLinuxAcceptedCandidate, out Recovered_SetupStatePair) returning the actual setup0/1, not original full accept/install success. The candidate gate spans the fixed existing process service call; its own output pair is initialized zero and committed states are copied out even on later failure. Native0 or NEW failure closes the same candidate. Repeated calls reject admission before any new output/RNG/send and preserve an already successful live candidate plus its prior states; they do not enter the first-attempt failure cleanup. Success retains the same independently owned, still-blocking and uninstalled socket. No acceptor reference, arbitrary callback/provider, reset/seed, new native import, epoll registration or Async installation is added.

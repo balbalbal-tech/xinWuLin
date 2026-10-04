@@ -43,7 +43,7 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
                 listenerHandle.DangerousAddRef(ref held);
                 observation?.Record(NewAcceptCandidateStep.ListenerRetained);
                 int descriptor = checked((int)listenerHandle.DangerousGetHandle());
-                return NewLinuxAcceptedCandidate.Acquire(descriptor, out candidate, out nativeError, observation);
+                return NewLinuxAcceptedCandidate.Acquire(descriptor, field18 ?? throw new InvalidOperationException("Unknown source setup mode."), out candidate, out nativeError, observation);
             }
             finally
             {
@@ -56,21 +56,23 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
 /// <summary>NEW exclusive owner of a native-accepted connection. Public access is
 /// copied endpoints and Dispose only. No setup/send, registration, stream install,
 /// socket/fd borrowing, callback, replacement handle or readiness authority.</summary>
-public sealed class NewLinuxAcceptedCandidate : IDisposable
+public sealed partial class NewLinuxAcceptedCandidate : IDisposable
 {
     private readonly object gate = new();
     private readonly SafeSocketHandle handle = new(); // Owning, invalid -1, before accept.
     private readonly NewAcceptCandidateProbe? observation;
+    private readonly int sourceSetupMode;
     private Socket? socket;
     private IPEndPoint? local, peer;
     private bool closed;
-    private NewLinuxAcceptedCandidate(NewAcceptCandidateProbe? observation) => this.observation = observation;
+    private NewLinuxAcceptedCandidate(int sourceSetupMode, NewAcceptCandidateProbe? observation)
+    { this.sourceSetupMode = sourceSetupMode; this.observation = observation; }
 
-    internal static NewAcceptCandidateStatus Acquire(int listenerDescriptor, out NewLinuxAcceptedCandidate? published,
+    internal static NewAcceptCandidateStatus Acquire(int listenerDescriptor, int sourceSetupMode, out NewLinuxAcceptedCandidate? published,
         out int nativeError, NewAcceptCandidateProbe? observation)
     {
         published = null; nativeError = 0;
-        var owned = new NewLinuxAcceptedCandidate(observation);
+        var owned = new NewLinuxAcceptedCandidate(sourceSetupMode, observation);
         bool transferred = false;
         try
         {

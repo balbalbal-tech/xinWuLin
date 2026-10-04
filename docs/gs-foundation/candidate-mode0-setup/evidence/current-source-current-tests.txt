@@ -1,0 +1,59 @@
+$ /workspace/scratch/82170c2f696a/shared-game-dev-tools-recovery/dotnet/dotnet build tests/GsFoundation.CandidateMode0Setup/GsFoundation.CandidateMode0Setup.Tests.csproj -c Debug -p:UseSharedCompilation=false -m:1
+  Determining projects to restore...
+  Restored <stage>/runtime/gs-foundation/candidate-mode0-setup/current-source-current-tests/tests/GsFoundation.CandidateMode0Setup/GsFoundation.CandidateMode0Setup.Tests.csproj (in 94 ms).
+  Restored <stage>/runtime/gs-foundation/candidate-mode0-setup/current-source-current-tests/server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj (in 94 ms).
+  Restored <stage>/runtime/gs-foundation/candidate-mode0-setup/current-source-current-tests/server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj (in 1 ms).
+  Restored <stage>/runtime/gs-foundation/candidate-mode0-setup/current-source-current-tests/server/GS/SetupPayload/GsFoundation.SetupPayload.csproj (in 1 ms).
+  Restored <stage>/runtime/gs-foundation/candidate-mode0-setup/current-source-current-tests/server/GS/SocketStartup/GsFoundation.SocketStartup.csproj (in 0.6 ms).
+  GsFoundation.TransportBuffer -> <stage>/runtime/gs-foundation/candidate-mode0-setup/current-source-current-tests/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.SetupPayload -> <stage>/runtime/gs-foundation/candidate-mode0-setup/current-source-current-tests/runtime/gs-foundation/setup-payload/bin/module/Debug/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> <stage>/runtime/gs-foundation/candidate-mode0-setup/current-source-current-tests/runtime/gs-foundation/listener-startup/bin/module/Debug/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> <stage>/runtime/gs-foundation/candidate-mode0-setup/current-source-current-tests/runtime/gs-foundation/setup-send-linux-x64/bin/module/Debug/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.CandidateMode0Setup.Tests -> <stage>/runtime/gs-foundation/candidate-mode0-setup/current-source-current-tests/runtime/gs-foundation/candidate-mode0-setup/bin/tests/Debug/net8.0/GsFoundation.CandidateMode0Setup.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.80
+
+$ /workspace/scratch/82170c2f696a/shared-game-dev-tools-recovery/dotnet/dotnet runtime/gs-foundation/candidate-mode0-setup/bin/tests/Debug/net8.0/GsFoundation.CandidateMode0Setup.Tests.dll
+PASS fixed public API and direct existing-service/ref-state composition
+PASS captured mode0 domain: non0 first-attempt refusal closes its own actual candidate
+PASS existing-service managed exception closes owner without fabricating setup0 or consuming RNG
+PASS actual44-byte setup, unchanged blocking fd, acceptor-independent lifetime and non-destructive repeat refusal
+PASS real native shutdown-send failure retires candidate and retains source state prefix
+PASS before-service and after-real-send failures preserve actual prefixes and clean the same owner
+PASS concurrent one-shot admission preserves one successful live candidate and one envelope
+PASS Dispose serialization closes only after real setup and inner borrow/buffer release
+PASS 24 real successful/failed native candidates retain shared recurrence and stable resources
+RESULT scenarios=9 assertions=467
+{"scenarios":9,"checks":467,"connections":39,"actualServiceReturns":33,"completeWires":24,"realSendFailures":9,"countBefore":66,"countAfter":66,"firstUseClockReturns":1,"actualMode":0,"downstreamMode2Installed":false,"epollRegistrations":0,"asyncInstalls":0,"readyTokens":0,"signalMutations":0,"originalExecuted":false}
+
+$ /workspace/scratch/82170c2f696a/shared-game-dev-tools-recovery/dotnet/dotnet build tests/GsFoundation.CandidateMode0Setup/GsFoundation.CandidateMode0Setup.Tests.csproj -c Release -p:UseSharedCompilation=false -m:1
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> <stage>/runtime/gs-foundation/candidate-mode0-setup/current-source-current-tests/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.SetupPayload -> <stage>/runtime/gs-foundation/candidate-mode0-setup/current-source-current-tests/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> <stage>/runtime/gs-foundation/candidate-mode0-setup/current-source-current-tests/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> <stage>/runtime/gs-foundation/candidate-mode0-setup/current-source-current-tests/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.CandidateMode0Setup.Tests -> <stage>/runtime/gs-foundation/candidate-mode0-setup/current-source-current-tests/runtime/gs-foundation/candidate-mode0-setup/bin/tests/Release/net8.0/GsFoundation.CandidateMode0Setup.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.79
+
+$ /workspace/scratch/82170c2f696a/shared-game-dev-tools-recovery/dotnet/dotnet runtime/gs-foundation/candidate-mode0-setup/bin/tests/Release/net8.0/GsFoundation.CandidateMode0Setup.Tests.dll
+PASS fixed public API and direct existing-service/ref-state composition
+PASS captured mode0 domain: non0 first-attempt refusal closes its own actual candidate
+PASS existing-service managed exception closes owner without fabricating setup0 or consuming RNG
+PASS actual44-byte setup, unchanged blocking fd, acceptor-independent lifetime and non-destructive repeat refusal
+PASS real native shutdown-send failure retires candidate and retains source state prefix
+PASS before-service and after-real-send failures preserve actual prefixes and clean the same owner
+PASS concurrent one-shot admission preserves one successful live candidate and one envelope
+PASS Dispose serialization closes only after real setup and inner borrow/buffer release
+PASS 24 real successful/failed native candidates retain shared recurrence and stable resources
+RESULT scenarios=9 assertions=467
+{"scenarios":9,"checks":467,"connections":39,"actualServiceReturns":33,"completeWires":24,"realSendFailures":9,"countBefore":66,"countAfter":66,"firstUseClockReturns":1,"actualMode":0,"downstreamMode2Installed":false,"epollRegistrations":0,"asyncInstalls":0,"readyTokens":0,"signalMutations":0,"originalExecuted":false}

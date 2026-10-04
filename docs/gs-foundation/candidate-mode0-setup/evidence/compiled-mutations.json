@@ -1,0 +1,157 @@
+{
+  "mutants": [
+    {
+      "name": "source_mode_forced0",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "before": "field18 ?? throw new InvalidOperationException(\"Unknown source setup mode.\")",
+      "after": "0",
+      "sha256": "93ae41889339bf17567af3ccf3a4feb6a99b1b0d03917e015c5eeafa171f1bbf",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS fixed public API and direct existing-service/ref-state composition\nUnhandled exception. System.Exception: actual acceptor selector captured, not guessed0: 0 != -1\n   at Program.<<Main>$>g__Check|0_0(Boolean value, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 12\n   at Program.<<Main>$>g__Equal|0_1[T](T a, T b, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 13\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 55\n"
+    },
+    {
+      "name": "wrong_source_selector",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "before": "field18 ?? throw new InvalidOperationException(\"Unknown source setup mode.\")",
+      "after": "field1c ?? throw new InvalidOperationException(\"Unknown source setup mode.\")",
+      "sha256": "cb9aed87bda95c51ef483c552c5a911423bdea96dc6dbb4c189e99f02624075d",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS fixed public API and direct existing-service/ref-state composition\nUnhandled exception. System.Exception: actual acceptor selector captured, not guessed0: 2 != -1\n   at Program.<<Main>$>g__Check|0_0(Boolean value, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 12\n   at Program.<<Main>$>g__Equal|0_1[T](T a, T b, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 13\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 55\n"
+    },
+    {
+      "name": "wrong_mode_domain",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs",
+      "before": "if (sourceSetupMode != 0)",
+      "after": "if (sourceSetupMode == 0)",
+      "sha256": "c899c5b85432b42c95d31d74ad96e0b6d53528bca768b3a011910b35e1353e43",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS fixed public API and direct existing-service/ref-state composition\nUnhandled exception. System.Exception: non0 source mode is NEW exception, never source0\n   at Program.<<Main>$>g__Check|0_0(Boolean value, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 12\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 57\n"
+    },
+    {
+      "name": "missing_once_admission",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs",
+      "before": "if (newSetupAttempted) throw new InvalidOperationException(\"NEW candidate setup admits only one attempt.\");",
+      "after": "// mutant omits one-shot admission",
+      "sha256": "b09da62866268116229181a09321f841cc5423de91233ba56d45785f82a943c1",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS fixed public API and direct existing-service/ref-state composition\nPASS captured mode0 domain: non0 first-attempt refusal closes its own actual candidate\nPASS existing-service managed exception closes owner without fabricating setup0 or consuming RNG\nUnhandled exception. System.Exception: repeat is NEW admission refusal\n   at Program.<<Main>$>g__Check|0_0(Boolean value, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 12\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 86\n"
+    },
+    {
+      "name": "repeat_closes_successful_owner",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs",
+      "before": "if (newSetupAttempted) throw new InvalidOperationException(\"NEW candidate setup admits only one attempt.\");",
+      "after": "if (newSetupAttempted) { Dispose(); throw new InvalidOperationException(\"NEW candidate setup admits only one attempt.\"); }",
+      "sha256": "6c47a735ab7418cbd2208990685840074fc86508dd05aeffd553d69bb133be93",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS fixed public API and direct existing-service/ref-state composition\nPASS captured mode0 domain: non0 first-attempt refusal closes its own actual candidate\nPASS existing-service managed exception closes owner without fabricating setup0 or consuming RNG\nUnhandled exception. System.Exception: repeat preserves prior candidate state and lifetime: NewCandidateSetupSnapshot { SourceMode = 0, Attempted = True, Outputs = Recovered_SetupStatePair { Outgoing = 3643297100, Incoming = 286910175 }, ActualSetupReturn = 1, Closed = True } != NewCandidateSetupSnapshot { SourceMode = 0, Attempted = True, Outputs = Recovered_SetupStatePair { Outgoing = 3643297100, Incoming = 286910175 }, ActualSetupReturn = 1, Closed = False }\n   at Program.<<Main>$>g__Check|0_0(Boolean value, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 12\n   at Program.<<Main>$>g__Equal|0_1[T](T a, T b, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 13\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 86\n"
+    },
+    {
+      "name": "repeat_writes_new_output",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs",
+      "before": "ObjectDisposedException.ThrowIf(closed, this);",
+      "after": "sourceOutputs = default; ObjectDisposedException.ThrowIf(closed, this);",
+      "sha256": "c599b4c8128e12eeac52466bf8af93484722794fe8a367b5047e3c8d3f12d952",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS fixed public API and direct existing-service/ref-state composition\nPASS captured mode0 domain: non0 first-attempt refusal closes its own actual candidate\nPASS existing-service managed exception closes owner without fabricating setup0 or consuming RNG\nUnhandled exception. System.Exception: repeat performs no new output write: Recovered_SetupStatePair { Outgoing = 0, Incoming = 0 } != Recovered_SetupStatePair { Outgoing = 287454020, Incoming = 1432778632 }\n   at Program.<<Main>$>g__Check|0_0(Boolean value, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 12\n   at Program.<<Main>$>g__Equal|0_1[T](T a, T b, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 13\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 86\n"
+    },
+    {
+      "name": "repeat_clears_prior_states",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs",
+      "before": "ObjectDisposedException.ThrowIf(closed, this);",
+      "after": "newSetupOutputs = default; ObjectDisposedException.ThrowIf(closed, this);",
+      "sha256": "da9d3eca7d2b2f03ad92304e96a37f1825d28bf2fdbbee991ff14771aa57187e",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS fixed public API and direct existing-service/ref-state composition\nPASS captured mode0 domain: non0 first-attempt refusal closes its own actual candidate\nPASS existing-service managed exception closes owner without fabricating setup0 or consuming RNG\nUnhandled exception. System.Exception: repeat preserves prior candidate state and lifetime: NewCandidateSetupSnapshot { SourceMode = 0, Attempted = True, Outputs = Recovered_SetupStatePair { Outgoing = 0, Incoming = 0 }, ActualSetupReturn = 1, Closed = False } != NewCandidateSetupSnapshot { SourceMode = 0, Attempted = True, Outputs = Recovered_SetupStatePair { Outgoing = 3647363347, Incoming = 2933235594 }, ActualSetupReturn = 1, Closed = False }\n   at Program.<<Main>$>g__Check|0_0(Boolean value, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 12\n   at Program.<<Main>$>g__Equal|0_1[T](T a, T b, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 13\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 86\n"
+    },
+    {
+      "name": "detached_state_copy",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs",
+      "before": "int result = NewLinuxProcessMode0Setup.Recovered_SetupMode0(socket, ref newSetupOutputs);",
+      "after": "var detached = newSetupOutputs; int result = NewLinuxProcessMode0Setup.Recovered_SetupMode0(socket, ref detached);",
+      "sha256": "a3fb0ea176aa12c762ec4dfe32c451f78e00e6801aed24b10eb8ed6bae0f6308",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "Unhandled exception. System.Exception: direct ref to actual candidate state pair, no local rollback copy\n   at Program.<<Main>$>g__Check|0_0(Boolean value, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 12\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 46\n"
+    },
+    {
+      "name": "fabricated_success_result",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs",
+      "before": "return result; // Setup0/1 only",
+      "after": "return 1; // Setup0/1 only",
+      "sha256": "6945343f8b214d7b0fb45212e1d47e7fb0e7e83872d584686ff455c7bb37a5f8",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS fixed public API and direct existing-service/ref-state composition\nPASS captured mode0 domain: non0 first-attempt refusal closes its own actual candidate\nPASS existing-service managed exception closes owner without fabricating setup0 or consuming RNG\nPASS actual44-byte setup, unchanged blocking fd, acceptor-independent lifetime and non-destructive repeat refusal\nUnhandled exception. System.Exception: actual native send failure maps source setup0: 1 != 0\n   at Program.<<Main>$>g__Check|0_0(Boolean value, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 12\n   at Program.<<Main>$>g__Equal|0_1[T](T a, T b, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 13\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 95\n"
+    },
+    {
+      "name": "rollback_copied_output",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs",
+      "before": "sourceOutputs = newSetupOutputs; // Preserve",
+      "after": "sourceOutputs = default; // Preserve",
+      "sha256": "e43ac8517c2cf973c79232104d81e5fc029b00ed1a46fa537864591f6870b6a6",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS fixed public API and direct existing-service/ref-state composition\nPASS captured mode0 domain: non0 first-attempt refusal closes its own actual candidate\nPASS existing-service managed exception closes owner without fabricating setup0 or consuming RNG\nUnhandled exception. System.Exception: independent full32 recurrence continues: Recovered_SetupStatePair { Outgoing = 0, Incoming = 0 } != Recovered_SetupStatePair { Outgoing = 3653355711, Incoming = 1181810822 }\n   at Program.<<Main>$>g__Check|0_0(Boolean value, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 12\n   at Program.<<Main>$>g__Equal|0_1[T](T a, T b, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 13\n   at Program.<<Main>$>g__Track|0_10(Recovered_SetupStatePair states, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 31\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 80\n"
+    },
+    {
+      "name": "omit_zero_cleanup",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs",
+      "before": "if (result != 1) Dispose();",
+      "after": "if (result == int.MinValue) Dispose();",
+      "sha256": "190cd0f8b2a7c02afc3798c61a6161444c687eb46124ef05fa4be62a9fe7afe9",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS fixed public API and direct existing-service/ref-state composition\nPASS captured mode0 domain: non0 first-attempt refusal closes its own actual candidate\nPASS existing-service managed exception closes owner without fabricating setup0 or consuming RNG\nPASS actual44-byte setup, unchanged blocking fd, acceptor-independent lifetime and non-destructive repeat refusal\nUnhandled exception. System.Exception: candidate actually retired\n   at Program.<<Main>$>g__Check|0_0(Boolean value, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 12\n   at Program.<<Main>$>g__Closed|0_7(NewLinuxAcceptedCandidate c, NewAcceptCandidateProbe p, Boolean verifyCurrentFd, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 25\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 95\n"
+    },
+    {
+      "name": "omit_exception_cleanup",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs",
+      "before": "Dispose(); // Same actual owner;",
+      "after": "// mutant omits exception cleanup; same actual owner;",
+      "sha256": "8aaa84e40f94fbf7c8e82640ea60f8b5313c9f707360f2f329da58d1c0c4ee33",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS fixed public API and direct existing-service/ref-state composition\nUnhandled exception. System.Exception: candidate actually retired\n   at Program.<<Main>$>g__Check|0_0(Boolean value, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 12\n   at Program.<<Main>$>g__Closed|0_7(NewLinuxAcceptedCandidate c, NewAcceptCandidateProbe p, Boolean verifyCurrentFd, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 25\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 57\n"
+    },
+    {
+      "name": "close_success_instead",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs",
+      "before": "if (result != 1) Dispose();",
+      "after": "if (result == 1) Dispose();",
+      "sha256": "ba884ee170f14c907f0cd8c10759abdbf81052f57425fdebdd7bc02e1ce77214",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS fixed public API and direct existing-service/ref-state composition\nPASS captured mode0 domain: non0 first-attempt refusal closes its own actual candidate\nPASS existing-service managed exception closes owner without fabricating setup0 or consuming RNG\nUnhandled exception. System.Exception: actual success retains same live candidate before receiver reads\n   at Program.<<Main>$>g__Check|0_0(Boolean value, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 12\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 80\n"
+    },
+    {
+      "name": "wrong_candidate_gate",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs",
+      "before": "lock (gate)\n        {",
+      "after": "lock (new object())\n        {",
+      "sha256": "ff6d4dda3a767c011f304c16a2bb40f70fb80de3807e3b1790afb03864bc7fee",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS fixed public API and direct existing-service/ref-state composition\nPASS captured mode0 domain: non0 first-attempt refusal closes its own actual candidate\nPASS existing-service managed exception closes owner without fabricating setup0 or consuming RNG\nPASS actual44-byte setup, unchanged blocking fd, acceptor-independent lifetime and non-destructive repeat refusal\nPASS real native shutdown-send failure retires candidate and retains source state prefix\nPASS before-service and after-real-send failures preserve actual prefixes and clean the same owner\nUnhandled exception. System.Exception: concurrent duplicate waits for same candidate gate\n   at Program.<<Main>$>g__Check|0_0(Boolean value, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 12\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 123\n"
+    },
+    {
+      "name": "replace_process_producer",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs",
+      "before": "NewLinuxProcessMode0Setup.Recovered_SetupMode0(socket, ref newSetupOutputs)",
+      "after": "Recovered_LinuxMode0SetupSender.Recovered_SetupMode0(socket, new Recovered_Mode0SetupProducer(0), ref newSetupOutputs)",
+      "sha256": "5d8722283d84f0d62e52575bda7da870d1da86d3e68ac8972c360171d0f24567",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "Unhandled exception. System.Exception: one fixed real process service call site\n   at Program.<<Main>$>g__Check|0_0(Boolean value, String why, <>c__DisplayClass0_0&) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 12\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.CandidateMode0Setup/Program.cs:line 46\n"
+    }
+  ],
+  "compileErrorsCountAsKill": false,
+  "timeoutsCountAsKill": false,
+  "originalExecuted": false
+}
