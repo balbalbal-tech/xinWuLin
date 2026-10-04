@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "stage": 164,
+  "sourceOnly": true,
+  "runtimeImplementationAccepted": false,
+  "parentBaseline": "db7ff9c8d323146a311828ec5938c47862306d1f",
+  "frozenManifestSha256": "6d0b4ee513892e90eb55f32101b652533057761d41a60dff757d73cd3d052acc",
+  "payloadFiles": 7,
+  "unchangedDependencies": 2,
+  "parentIndependentValidation": {
+    "memberFdes": 15,
+    "memberBytes": 604,
+    "supportFdes": 5,
+    "constructorInstructions": 47,
+    "constructorWrites": 3,
+    "freshCleanupFunctions": 10,
+    "freshCleanupInstructions": 127,
+    "freshCleanupReads": 5,
+    "freshCleanupWrites": 0,
+    "freshAllocationReleaseCalls": 0,
+    "parentInstructions": 264,
+    "parentReceiverCalls": 52,
+    "negativeCases": 138,
+    "exactSharedHeaderBeforeVerified": true,
+    "originalExecuted": false,
+    "dotnetExecuted": false
+  },
+  "boundaries": [
+    "This member has an actual source cleanup chain:4f44be plus nine downstream fresh helpers, unlike the previous910d0 no-direct-call observation.",
+    "Three actual QWORD stores cover24 bytes;16 additional placement bytes remainUnknown. Original class, element type and native size are not inferred from adjacent labels.",
+    "Fresh reads occur at offsets8/0/16/0/0. Actual final begin=null selects4f6e63\u21924f6e7c; the nonfresh4f6e77\u21924fa3ec edge is not expanded.",
+    "Malformed nonfresh end/capacity with begin=null must not be mislabeled as taking the excluded native edge. Any extra fresh-only refusal is a separate NEW scope guard.",
+    "Native EH, nonfresh behavior, next91158 implementation and fixed46 integration remain outside this contract. The15 independent unresolved positions and prior910d0 cleanupUnknown are unchanged."
+  ]
+}

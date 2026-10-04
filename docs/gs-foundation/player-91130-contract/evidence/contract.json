@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "authority": "STATIC_CONSTRUCTION_AND_RETURNING_FRESH_CLEANUP_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "dependencies": {
+    "tools/gs_network/verify_elf.py": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+    "docs/gs-foundation/player-cohort-875a8/evidence/parent-cleanup-audit.json": "9de69f302a066d29a3f6cad8ca00227261225d3325211fd6cac62137f0a5e4bb"
+  },
+  "sourceEntry": 5194916,
+  "sourceCleanupEntry": 5194942,
+  "sourcePlayerOffset": 594224,
+  "provedClassName": null,
+  "provedElementType": null,
+  "nativeSize": null,
+  "representedExtent": 24,
+  "knownRanges": [
+    [
+      0,
+      24
+    ]
+  ],
+  "unknownPlacementRanges": [
+    [
+      24,
+      40
+    ]
+  ],
+  "placementDistance": 40,
+  "constructorFunctionOrder": [
+    5194916,
+    5204718,
+    5218820,
+    5231178,
+    4974624
+  ],
+  "constructorInstructionCount": 47,
+  "constructorWrites": [
+    {
+      "site": 5218848,
+      "offset": 0,
+      "width": 8,
+      "kind": "Scalar",
+      "value": 0
+    },
+    {
+      "site": 5218859,
+      "offset": 8,
+      "width": 8,
+      "kind": "Scalar",
+      "value": 0
+    },
+    {
+      "site": 5218871,
+      "offset": 16,
+      "width": 8,
+      "kind": "Scalar",
+      "value": 0
+    }
+  ],
+  "constructorReads": [],
+  "cleanupFunctionOrder": [
+    5194942,
+    5204870,
+    5204884,
+    5218881,
+    5231204,
+    5204744,
+    5205578,
+    5204692,
+    4970596,
+    4973994
+  ],
+  "cleanupInstructionCount": 127,
+  "cleanupReads": [
+    {
+      "site": 5194976,
+      "offset": 8,
+      "width": 8,
+      "kind": "Scalar",
+      "value": 0
+    },
+    {
+      "site": 5194984,
+      "offset": 0,
+      "width": 8,
+      "kind": "Scalar",
+      "value": 0
+    },
+    {
+      "site": 5204763,
+      "offset": 16,
+      "width": 8,
+      "kind": "Scalar",
+      "value": 0
+    },
+    {
+      "site": 5204774,
+      "offset": 0,
+      "width": 8,
+      "kind": "Scalar",
+      "value": 0
+    },
+    {
+      "site": 5204797,
+      "offset": 0,
+      "width": 8,
+      "kind": "Scalar",
+      "value": 0
+    }
+  ],
+  "cleanupWrites": [],
+  "freshWords": [
+    [
+      0,
+      8,
+      0
+    ],
+    [
+      8,
+      8,
+      0
+    ],
+    [
+      16,
+      8,
+      0
+    ]
+  ],
+  "freshBranches": [
+    [
+      5205603,
+      true
+    ]
+  ],
+  "freshUnconditionalJumps": [
+    [
+      5194998,
+      5195031
+    ],
+    [
+      5204815,
+      5204848
+    ]
+  ],
+  "cleanupEntryRegisterValues": [
+    [
+      "member",
+      null,
+      null
+    ],
+    [
+      "member",
+      null,
+      null
+    ],
+    [
+      0,
+      0,
+      "member"
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      "member",
+      null,
+      null
+    ],
+    [
+      "member",
+      0,
+      0
+    ],
+    [
+      "member",
+      null,
+      null
+    ],
+    [
+      "member",
+      null,
+      null
+    ],
+    [
+      "member",
+      null,
+      null
+    ]
+  ],
+  "entryRegisterOrder": [
+    "rdi",
+    "rsi",
+    "rdx"
+  ],
+  "functionPrototypesInferred": false,
+  "capacityDifferenceArithmeticRightShift": 2,
+  "nonfreshFirstExcludedCall": [
+    5205623,
+    5219308
+  ],
+  "freshObjectWrites": 0,
+  "freshAllocationReleaseCalls": 0,
+  "freshExternalHostCalls": 0,
+  "constructorParentCall": [
+    5084044,
+    5194916,
+    594224
+  ],
+  "normalParentCleanupCall": [
+    5088558,
+    5194942,
+    594224
+  ],
+  "completeParentProof": "docs/gs-foundation/player-cohort-875a8/evidence/parent-cleanup-audit.json",
+  "parentNormalInstructions": 264,
+  "parentNormalCalls": 52,
+  "parentNormalJumps": 42,
+  "constructorCaller": {
+    "start": 5084031,
+    "endExclusive": 5084049,
+    "hex": "488b45e84805301109004889c7e813b10100",
+    "sha256": "851d40a265ff3195031cb1cfcccc5c498d0137a97c4cb1e958325402797e5f99"
+  },
+  "cleanupCaller": {
+    "start": 5088545,
+    "endExclusive": 5088563,
+    "hex": "488b45e84805301109004889c7e88b9f0100",
+    "sha256": "85caccd640b20f7dcc6fd8abb37ad29a627461248cbe94cbcb73b7be58ec56e5"
+  },
+  "nextBoundary": {
+    "site": 5084070,
+    "entry": 12105900,
+    "playerOffset": 594264,
+    "secondArgument": "same Player",
+    "callerStart": 5084049,
+    "callerEndExclusive": 5084075,
+    "hex": "488b45e8488d9058110900488b45e84889c64889d7e801256b00",
+    "sha256": "33b5966b8b6df3482dd8556ab6c9ca2f0f1291eb4fc00d017ba0f20cecccb8ac",
+    "followed": false
+  },
+  "implementationProposal": {
+    "existingManagedRepresentation": "Recovered_FreshVectorHeader",
+    "sharedPath": "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs",
+    "sharedBeforeSha256": "453f3f1c7d8e0e2ec3e0e5932ba13298e906f8965628263a8101ec5bd6e09503",
+    "suggestedFixedFactory": "Recovered_ConstructAt4f6aee",
+    "sourceHeaderEntry": 5204718,
+    "originalCallsExistingFactory": false,
+    "existingFactoriesUnchanged": true,
+    "sourceAndRepresentationIdentitiesSeparate": true,
+    "sharedDeltaIfImplemented": "one fixed factory only",
+    "actualHeaderReadsRequired": true,
+    "nonfreshManagedRefusalWouldBeNewPolicy": true,
+    "newReferenceDropWouldBeSeparate": true
+  },
+  "limits": {
+    "nativeEhClosed": false,
+    "nonfreshCleanupClosed": false,
+    "wholeParentTransitiveFootprintsClosed": false,
+    "nativeSizeofClaimed": false,
+    "managedImplementationWritten": false,
+    "sharedProductionFilesChanged": 0,
+    "prior910d0CleanupKnowledge": "Unknown",
+    "independentUnresolvedBefore": 15,
+    "independentUnresolvedAfter": 15,
+    "fixed46Modified": false,
+    "originalCodeExecuted": false,
+    "worlddbUsed": false,
+    "pausedColumn16Touched": false
+  }
+}
