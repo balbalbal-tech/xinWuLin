@@ -643,6 +643,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The fixed host table](lua-host-library-registration/README.md) creates eleven actual zero-upvalue closures on the same receiver, replaces the original error entry, preserves mixed string/upvalue values and performs three real relocations plus64→128 string-bucket growth. Independent Release acceptance passes54 scenarios/562 checks,24,897 source/full-graph checks and23 compatibility checks;521 exact dependencies and the latest clean server build pass0/0. [Integration evidence](lua-host-library-registration-integration.json) distinguishes the worker’s12 builds and12 identical old JSON outputs. Final state has69 strings,51 closures,top0,firstfree34 and sourceB0=169883. Function identities remain inert; execution stops before f991cc→f869de(16), so userdata, standard streams and host return remain open.
 
+## Stage 147: actual Async Init and UnInit resources
+
+[The internal resource core](async-init-resources/README.md) now performs real candidate/nonblocking setup, Buffer allocation/GetSize/same-backing GetData and ordered cleanup through the matching owned Socket. Reentrant or foreign cleanup refuses before changing ownership, and natural descriptor reuse is tested. Independent Debug/Release each pass nine scenarios/492 checks with51 actual candidates; twelve static tests and the latest clean server build pass0/0 with one Async type identity and five foundation DLLs. [Integration evidence](async-init-resources-integration.json) separately records44 matching old runs and eighteen compiled mutant nonzero exits, including cleanup refusals that may obscure the first assertion. The formal construct→epoll ADD→Init→transfer accept path remains unimplemented; callback identities are inert and full ServerReady remains false.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

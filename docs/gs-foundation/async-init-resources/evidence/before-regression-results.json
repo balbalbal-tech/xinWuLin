@@ -1,0 +1,180 @@
+{
+  "runs": [
+    {
+      "scenarios": 8,
+      "assertions": 9124,
+      "profile": "before",
+      "configuration": "Debug",
+      "module": "AsyncStream",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 8,
+      "assertions": 13086,
+      "profile": "before",
+      "configuration": "Debug",
+      "module": "AsyncUnpublished",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 200380,
+      "profile": "before",
+      "configuration": "Debug",
+      "module": "TransportBuffer",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 1506,
+      "profile": "before",
+      "configuration": "Debug",
+      "module": "BufferDataAlias",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 79851,
+      "profile": "before",
+      "configuration": "Debug",
+      "module": "SetupPayload",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 8,
+      "assertions": 147,
+      "profile": "before",
+      "configuration": "Debug",
+      "module": "SetupSend.LinuxX64",
+      "mode": "normal"
+    },
+    {
+      "assertions": 8,
+      "profile": "before",
+      "configuration": "Debug",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--resolver-conflict"
+    },
+    {
+      "assertions": 8,
+      "profile": "before",
+      "configuration": "Debug",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--binding-failure"
+    },
+    {
+      "scenarios": 9,
+      "assertions": 1338,
+      "profile": "before",
+      "configuration": "Debug",
+      "module": "AcceptorStartup",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 9,
+      "assertions": 810,
+      "profile": "before",
+      "configuration": "Debug",
+      "module": "AcceptCandidate",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 9,
+      "assertions": 467,
+      "profile": "before",
+      "configuration": "Debug",
+      "module": "CandidateMode0Setup",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 8,
+      "assertions": 9124,
+      "profile": "before",
+      "configuration": "Release",
+      "module": "AsyncStream",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 8,
+      "assertions": 13086,
+      "profile": "before",
+      "configuration": "Release",
+      "module": "AsyncUnpublished",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 200380,
+      "profile": "before",
+      "configuration": "Release",
+      "module": "TransportBuffer",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 1506,
+      "profile": "before",
+      "configuration": "Release",
+      "module": "BufferDataAlias",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 79851,
+      "profile": "before",
+      "configuration": "Release",
+      "module": "SetupPayload",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 8,
+      "assertions": 147,
+      "profile": "before",
+      "configuration": "Release",
+      "module": "SetupSend.LinuxX64",
+      "mode": "normal"
+    },
+    {
+      "assertions": 8,
+      "profile": "before",
+      "configuration": "Release",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--resolver-conflict"
+    },
+    {
+      "assertions": 8,
+      "profile": "before",
+      "configuration": "Release",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--binding-failure"
+    },
+    {
+      "scenarios": 9,
+      "assertions": 1338,
+      "profile": "before",
+      "configuration": "Release",
+      "module": "AcceptorStartup",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 9,
+      "assertions": 810,
+      "profile": "before",
+      "configuration": "Release",
+      "module": "AcceptCandidate",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 9,
+      "assertions": 467,
+      "profile": "before",
+      "configuration": "Release",
+      "module": "CandidateMode0Setup",
+      "mode": "normal"
+    }
+  ],
+  "builds": 18,
+  "warnings": 0,
+  "errors": 0,
+  "originalGsExecuted": false
+}

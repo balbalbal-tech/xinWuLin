@@ -27,6 +27,11 @@ internal sealed class NewPinnedSystemLibc
         _ = NativeLibrary.GetExport(Bound.Value.handle, "close");
     }
     internal static void EnsureAcceptExport() => _ = NativeLibrary.GetExport(Bound.Value.handle, "accept");
+    internal static void EnsureAsyncResourceExports()
+    {
+        _ = NativeLibrary.GetExport(Bound.Value.handle, "fcntl");
+        _ = NativeLibrary.GetExport(Bound.Value.handle, "setsockopt");
+    }
     private nint Resolve(string name) => name == "libc.so.6" ? handle : 0;
 
     private static NewPinnedSystemLibc Bind()

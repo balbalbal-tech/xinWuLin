@@ -1,0 +1,163 @@
+{
+  "count": 18,
+  "planned": 18,
+  "mutants": [
+    {
+      "name": "invent-zero-native-pointer",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: NEW direct destruction requires no owned buffer/data or descriptor."
+    },
+    {
+      "name": "retain-old-null-mask",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: NEW direct destruction requires no owned buffer/data or descriptor."
+    },
+    {
+      "name": "fake-data-binding",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: NEW direct destruction requires no owned buffer/data or descriptor."
+    },
+    {
+      "name": "fake-constant-GetSize",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: NEW direct destruction requires no owned buffer/data or descriptor."
+    },
+    {
+      "name": "swap-setup-outgoing-state",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: NEW direct destruction requires no owned buffer/data or descriptor."
+    },
+    {
+      "name": "skip-real-send-buffer-call",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.Exception: real Init must reach fixed operation SetSendBuffer"
+    },
+    {
+      "name": "nonblock-bit-omitted",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: NEW direct destruction requires no owned buffer/data or descriptor."
+    },
+    {
+      "name": "late-fd-store-moved-early",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.Exception: 27 constructor plus 19 Init plus 15 UnInit writes"
+    },
+    {
+      "name": "full-cleanup-for-failed-Init",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.Exception: failed prefix never pretends fd transfer or +98 success"
+    },
+    {
+      "name": "source-null-before-actual-Release",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: NEW direct destruction requires no owned buffer/data or descriptor."
+    },
+    {
+      "name": "fake-buffer-Release-success",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.Exception: actual owned buffer released"
+    },
+    {
+      "name": "foreign-pair-guards-removed",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.Exception: Expected InvalidOperationException: foreign actual candidate cannot release buffer or close fd"
+    },
+    {
+      "name": "same-candidate-second-body-allowed",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: NEW direct destruction requires no owned buffer/data or descriptor."
+    },
+    {
+      "name": "public-candidate-Dispose-reentrant",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.Exception: Expected InvalidOperationException: same-thread public candidate Dispose refuses active access"
+    },
+    {
+      "name": "public-owner-Dispose-reentrant",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.Exception: Expected InvalidOperationException: same-thread public object Dispose refuses active session"
+    },
+    {
+      "name": "public-arena-Dispose-reentrant",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.Exception: Expected InvalidOperationException: same-thread public arena Dispose refuses active session"
+    },
+    {
+      "name": "wrong-thread-session-dispose",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: Cannot dispose candidate while Async resource access is active."
+    },
+    {
+      "name": "constant-native-call-observation",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: NEW direct destruction requires no owned buffer/data or descriptor."
+    }
+  ],
+  "timeoutIsKill": false,
+  "compileFailureIsKill": false,
+  "sourceHashes": {
+    "server/GS/AsyncStream/New_AsyncResourceSession.cs": "6b11ea612c463b04f68a1a7470224030da6039e1576a110c3de0db195149e7b0",
+    "server/GS/AsyncStream/KG_AsyncSocketStream.cs": "b5e893a0f015564abced43684b31d5d227bdd3d33b8407598e8823a51f962ee9",
+    "server/GS/AsyncStream/GsFoundation.AsyncStream.csproj": "1f81c575cbfe1972c0c61876e7c6be0b44076c387ead1b7f84db37642ffb4ee8",
+    "server/GS/AsyncStream/Recovered_AsyncStreamArena.cs": "186224219f014981f75b139678ace2d723a0fd7284f77768aa6b5e4f16500f4e",
+    "server/GS/AsyncStream/New_UnpublishedAsyncArena.cs": "cc19b6e62c156e1f616dd3d4597c155629855888a8bca5a9f5ed5f93565f7fc3",
+    "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs": "7da58fccd3e83c72403bb07e9b16266e5fe8a6aab0acd72876e64f537174ba6b",
+    "server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj": "c0fe5b57c4fe13dc1c105aad207c7547ed0f3019e148a5df5fae5b1da32cd30d",
+    "server/GS/SetupPayload/GsFoundation.SetupPayload.csproj": "be771113fddd19b04298a014b97d989fed13ea50995be74dbfb511a5535c363f",
+    "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs": "bf3cd7cd0b8d62ea04208a61dc15696c0b35b147e7c95bda4ab71bb55fb61cbc",
+    "server/GS/SetupPayload/Recovered_Mode0SetupFields.cs": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb",
+    "server/GS/SocketStartup/GsFoundation.SocketStartup.csproj": "e9422bfb0a84524be22c2e040d1faf8df18edd7e94dbe502e07dc2261f2798e6",
+    "server/GS/SocketStartup/Recovered_LinuxX64LoopbackListener.cs": "82e25b196b9e5b9ef170ae87a7d0e394d31fa62d7eef3a31d73e4c9045a6b187",
+    "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj": "7a98a2b240420378327686cd0a1284f7cbda658ee3e4dc50d178c9a4b3a77edc",
+    "server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs": "8c7318004df196062d15c9543d2fc147fc26873acf80206230b67e1d0e9b1b8e",
+    "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs": "c67ffd75164446293238600dd692bac7614ce70d81bc4c4d304914d03bfe53a9",
+    "server/GS/SetupSendLinuxX64/NewLinuxSend44.cs": "64a3ddf0d4bf8a828305e23595397b308b993be63cfce19e29b6a85b1c65c3c6",
+    "server/GS/SetupSendLinuxX64/Recovered_LinuxMode0SetupSender.cs": "f30fb3792ec698f4bcf316fab89591254a3832d95c934f4e142e59ce8f48a9d9",
+    "server/GS/SetupSendLinuxX64/NewLinuxProcessMode0Setup.cs": "91d7d5e6ae902f1c832d2aa2a3c36ef8040947fd855b39af21698617291c836d",
+    "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs": "9af6b4a4b63a72ac4cf9e20ef745fe4e3c6cf2786e23c4900bce448135351790",
+    "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs": "1bfef59c43aa009d7505641a38cb3febad83cef97da4a8500da0ac402c105dbc",
+    "server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs": "fdce5cee0012e97289907672c9c7712eb4113364abc08e123f71f866cdee4b8e",
+    "server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceCore.cs": "9311c2d44f34194c8644a0acf2280d09cce6ccaf27da40369f893738ed6216ff",
+    "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs": "3b9da7dc3c70e08faa952801f383d29a72c699a34fdafc127b2a8f099541e714",
+    "tests/GsFoundation.AsyncInitResources/Program.cs": "98334d44f3f724874e35da321e8e8544fcb32808db3df833a757bd4ff3a786b7",
+    "tests/GsFoundation.AsyncInitResources/GsFoundation.AsyncInitResources.Tests.csproj": "2c4bddc55c950dcc834c69074cb5b88fcef2b159dab5510af5190495971804b9"
+  },
+  "interpretation": "Compiled mutant nonzero exits; some observed terminal errors are cleanup refusals and may mask an earlier failure. Intended primary assertion identity is not inferred from the terminal error.",
+  "criterion": "compiled successfully and exited nonzero, excluding timeout"
+}

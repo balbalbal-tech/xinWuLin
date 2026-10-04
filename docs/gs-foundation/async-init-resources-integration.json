@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "d92459c17a6d26b7eec367a902407d4d2646e080",
+  "frozenManifestSha256": "7fe403d87ce639af92ecce75f6f3ba5f1a552601ebe3fde4d213bc288359b27d",
+  "payloadFiles": 83,
+  "sourceOnlySnapshotFiles": 118,
+  "unchangedDependencies": 35,
+  "existingProductionChanges": 7,
+  "newProductionFiles": 3,
+  "existingTestChanges": 1,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newResultsPerConfiguration": {
+      "scenarios": 9,
+      "assertions": 492,
+      "actualCandidates": 51,
+      "sourceGsExecuted": false,
+      "formalEpollRegistration": false,
+      "callbackExecution": false
+    },
+    "newStaticTests": 5,
+    "currentScopeStaticTests": 7,
+    "sourceEvidence": {
+      "regions": 9,
+      "completeFunctions": 4,
+      "calls": 11,
+      "exactInertSymbols": 3
+    },
+    "cleanServer": {
+      "committedSourceBase": "d92459c17a6d26b7eec367a902407d4d2646e080",
+      "cleanOwnFiles": 284,
+      "sourceInventorySha256": "22f8bd916d3803ba78621708b6d6f874166d60d9372cb620b578a8fe3be8dacb",
+      "overlays": {
+        "server/GS/AsyncStream/KG_AsyncSocketStream.cs": "b5e893a0f015564abced43684b31d5d227bdd3d33b8407598e8823a51f962ee9",
+        "server/GS/AsyncStream/New_UnpublishedAsyncArena.cs": "cc19b6e62c156e1f616dd3d4597c155629855888a8bca5a9f5ed5f93565f7fc3",
+        "server/GS/AsyncStream/GsFoundation.AsyncStream.csproj": "1f81c575cbfe1972c0c61876e7c6be0b44076c387ead1b7f84db37642ffb4ee8",
+        "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs": "1bfef59c43aa009d7505641a38cb3febad83cef97da4a8500da0ac402c105dbc",
+        "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs": "c67ffd75164446293238600dd692bac7614ce70d81bc4c4d304914d03bfe53a9",
+        "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj": "7a98a2b240420378327686cd0a1284f7cbda658ee3e4dc50d178c9a4b3a77edc",
+        "server/Jianxia2.Server.csproj": "e51491af1c660757cee895566c523cd0e9bb1315b89d9fbedf28199e64f29714",
+        "server/GS/AsyncStream/New_AsyncResourceSession.cs": "6b11ea612c463b04f68a1a7470224030da6039e1576a110c3de0db195149e7b0",
+        "server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs": "fdce5cee0012e97289907672c9c7712eb4113364abc08e123f71f866cdee4b8e",
+        "server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceCore.cs": "9311c2d44f34194c8644a0acf2280d09cce6ccaf27da40369f893738ed6216ff"
+      },
+      "mainCompileItems": 176,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/",
+        "GS/AsyncStream/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "5986855044509134bbbf03c41fea8f84e61867f59c51409db7aa7dbf29e3159e",
+        "GsFoundation.SetupPayload.dll": "4ea52515963a1357ea96a8d7b8cdfa0eb6f5977a46be5295bcf90eff83223034",
+        "GsFoundation.SetupSend.LinuxX64.dll": "ef3e6bdd28d98a36d8ce56de1c27bd5c3ee1b3f673cc63eec4f4444dff4e5298",
+        "GsFoundation.SocketStartup.dll": "14761120fbbf140668e03ab4b8f656836d7e0073d8d125e019b4b799e801b775",
+        "GsFoundation.AsyncStream.dll": "97963bf942a24cc43c72ad4dbb66d6f6ff6c8b72d5bcbab4dc76c3cdc8264ffa"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverStarted": false,
+      "originalExecuted": false,
+      "worldAssetsCopied": false
+    },
+    "oldBeforeCurrentExecutableMatrixRerunByParent": false,
+    "compiledMutantsRerunByParent": false
+  },
+  "workerAdditionalValidation": {
+    "oldSuites": 9,
+    "oldExecutableRuns": 44,
+    "oldBeforeCurrentBothConfigurationsEqual": true,
+    "validatedBaselineBuilds": 38,
+    "compiledMutantNonzeroExits": 18,
+    "compileFailureOrTimeoutCountedAsKill": false,
+    "mutantTerminalErrorLimit": "Some observed terminal errors are cleanup refusals; no inference that every intended primary assertion was the terminal failure."
+  },
+  "parentEvidenceSha256": {
+    "async-init-parent-tests.txt": "bac5f62ab0d9ad99bfbe2ba4aaf147ba33b978ef029f8c5f33197452798ce8ff",
+    "async-init-parent-static.txt": "10f4089003bb9823c3dabce5cb34b0f9d9a5b9cf50d1d2614b5452c8b8129ad0",
+    "async-init-parent-clean.txt": "94c237ea54e789e286180710791d5d28babf48e50600ef009c8cb1bc26d56928"
+  },
+  "boundaries": [
+    "This internal actual Init/UnInit core is exercised by own-loopback fixtures. It does not establish the formal outer construct→epoll ADD→Init→transfer accept chain.",
+    "Actual accepted raw peer/state, nonblocking and send-buffer syscalls, allocated Buffer/GetSize/same-backing GetData and original resource cleanup order are preserved.",
+    "Candidate/body pairing, synchronous owner scopes and retired SafeHandle identity prevent wrong-owner cleanup, reentrant disposal and closing a recycled integer descriptor. These safeguards and managed failure behavior are NEW.",
+    "Native pointer numerical bytes remain unknown; actual managed/inert-symbol binding identities are tracked separately. Knownness144→108→148 is not fabricated pointer content.",
+    "Only fixed mode0/identify2 is supported. Source callbacks remain non-callable identities; rare native errors/fd0 are static or pure models, not forced OS observations.",
+    "The2MiB tracked buffer budget admits31 actual65536+8 allocations and refuses the32nd; this is not total CLR memory or native capacity.",
+    "Main has one actual Async assembly identity, five excluded foundation source directories/five output DLLs and unsafe=false.",
+    "No original GS/vendor/Lua execution, worlddb authority, paused column16 continuation or whole ServerReady claim."
+  ],
+  "reviewedWhitespaceDiagnostics": {
+    "frozenPatchContextLines": 4,
+    "policy": "Preserve exact hash-pinned reversible witness patch"
+  }
+}

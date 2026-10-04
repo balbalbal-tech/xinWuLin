@@ -1,0 +1,48 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-init-resources/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-init-resources/runtime/gs-foundation/async-stream/bin/module/Debug/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-init-resources/runtime/gs-foundation/setup-payload/bin/module/Debug/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-init-resources/runtime/gs-foundation/listener-startup/bin/module/Debug/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-init-resources/runtime/gs-foundation/setup-send-linux-x64/bin/module/Debug/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.AsyncInitResources.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-init-resources/runtime/gs-foundation/async-init-resources/bin/tests/Debug/net8.0/GsFoundation.AsyncInitResources.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.58
+PASS actual isolated Init and full UnInit
+PASS actual pairing and reentrant admission
+PASS all Init prefixes and retry admission
+PASS actual partial UnInit and resumed cleanup
+PASS actual allocator budget and fixed source profile
+PASS actual aggregate backing budget
+PASS thread-affine sessions and independent candidate lifetime
+PASS retired owner and natural descriptor reuse
+PASS single type identity and bounded native models
+{"scenarios":9,"assertions":492,"actualCandidates":51,"sourceGsExecuted":false,"formalEpollRegistration":false,"callbackExecution":false}
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-init-resources/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-init-resources/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-init-resources/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-init-resources/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-init-resources/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.AsyncInitResources.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-init-resources/runtime/gs-foundation/async-init-resources/bin/tests/Release/net8.0/GsFoundation.AsyncInitResources.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.19
+PASS actual isolated Init and full UnInit
+PASS actual pairing and reentrant admission
+PASS all Init prefixes and retry admission
+PASS actual partial UnInit and resumed cleanup
+PASS actual allocator budget and fixed source profile
+PASS actual aggregate backing budget
+PASS thread-affine sessions and independent candidate lifetime
+PASS retired owner and natural descriptor reuse
+PASS single type identity and bounded native models
+{"scenarios":9,"assertions":492,"actualCandidates":51,"sourceGsExecuted":false,"formalEpollRegistration":false,"callbackExecution":false}

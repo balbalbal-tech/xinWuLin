@@ -43,7 +43,7 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
                 listenerHandle.DangerousAddRef(ref held);
                 observation?.Record(NewAcceptCandidateStep.ListenerRetained);
                 int descriptor = checked((int)listenerHandle.DangerousGetHandle());
-                return NewLinuxAcceptedCandidate.Acquire(descriptor, field18 ?? throw new InvalidOperationException("Unknown source setup mode."), out candidate, out nativeError, observation);
+                return NewLinuxAcceptedCandidate.Acquire(descriptor, field18 ?? throw new InvalidOperationException("Unknown source setup mode."), field0c ?? throw new InvalidOperationException("Unknown receive size."), field10 ?? throw new InvalidOperationException("Unknown send size."), field1c ?? throw new InvalidOperationException("Unknown identify mode."), out candidate, out nativeError, observation);
             }
             finally
             {
@@ -54,25 +54,26 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
 }
 
 /// <summary>NEW exclusive owner of a native-accepted connection. Public access is
-/// copied endpoints and Dispose only. No setup/send, registration, stream install,
+/// copied endpoints and Dispose only; the separate fixed setup service can send. No registration, stream install,
 /// socket/fd borrowing, callback, replacement handle or readiness authority.</summary>
 public sealed partial class NewLinuxAcceptedCandidate : IDisposable
 {
     private readonly object gate = new();
     private readonly SafeSocketHandle handle = new(); // Owning, invalid -1, before accept.
     private readonly NewAcceptCandidateProbe? observation;
-    private readonly int sourceSetupMode;
+    private readonly int sourceSetupMode, sourceReceiveBytes, sourceSendBytes, sourceIdentifyMode;
+    private NewNativePeer? sourcePeer;
     private Socket? socket;
     private IPEndPoint? local, peer;
     private bool closed;
-    private NewLinuxAcceptedCandidate(int sourceSetupMode, NewAcceptCandidateProbe? observation)
-    { this.sourceSetupMode = sourceSetupMode; this.observation = observation; }
+    private NewLinuxAcceptedCandidate(int sourceSetupMode, int receiveBytes, int sendBytes, int identifyMode, NewAcceptCandidateProbe? observation)
+    { this.sourceSetupMode = sourceSetupMode; sourceReceiveBytes = receiveBytes; sourceSendBytes = sendBytes; sourceIdentifyMode = identifyMode; this.observation = observation; }
 
-    internal static NewAcceptCandidateStatus Acquire(int listenerDescriptor, int sourceSetupMode, out NewLinuxAcceptedCandidate? published,
+    internal static NewAcceptCandidateStatus Acquire(int listenerDescriptor, int sourceSetupMode, int receiveBytes, int sendBytes, int identifyMode, out NewLinuxAcceptedCandidate? published,
         out int nativeError, NewAcceptCandidateProbe? observation)
     {
         published = null; nativeError = 0;
-        var owned = new NewLinuxAcceptedCandidate(sourceSetupMode, observation);
+        var owned = new NewLinuxAcceptedCandidate(sourceSetupMode, receiveBytes, sendBytes, identifyMode, observation);
         bool transferred = false;
         try
         {
@@ -111,6 +112,7 @@ public sealed partial class NewLinuxAcceptedCandidate : IDisposable
                     !actualPeer.Equals(expectedPeer))
                     throw new InvalidOperationException("NEW accepted Socket metadata did not match actual IPv4 loopback peer; no candidate published.");
                 owned.local = Copy(actualLocal); owned.peer = Copy(actualPeer);
+                owned.sourcePeer = address; // Preserve the actual returned 16B, including its final QWORD.
                 observation?.Inject(NewAcceptCandidateFault.BeforePublication);
                 published = owned; transferred = true;
                 observation?.Record(NewAcceptCandidateStep.Published);
@@ -130,29 +132,34 @@ public sealed partial class NewLinuxAcceptedCandidate : IDisposable
     {
         lock (gate)
         {
-            if (closed) return;
-            closed = true;
-            try
+            if (newActiveAsyncAccess != 0) throw new InvalidOperationException("Cannot dispose candidate while Async resource access is active.");
+            NewDisposeOwnedUnderGate();
+        }
+    }
+    private void NewDisposeOwnedUnderGate()
+    {
+        if (closed) return;
+        closed = true;
+        try
+        {
+            if (socket is not null)
             {
-                if (socket is not null)
-                {
-                    // Existing source normal-domain linger(1,0) then close policy.
-                    // A constructor-failure path has only the owning SafeSocketHandle;
-                    // its framework ReleaseHandle takes the abortive cleanup path.
-                    try { socket.SetRawSocketOption(1, 13, [1, 0, 0, 0, 0, 0, 0, 0]); }
-                    catch (SocketException) { }
-                    catch (ObjectDisposedException) { }
-                    finally { socket.Dispose(); }
-                }
+                // Existing source normal-domain linger(1,0) then close policy.
+                // A constructor-failure path has only the owning SafeSocketHandle;
+                // its framework ReleaseHandle takes the abortive cleanup path.
+                try { socket.SetRawSocketOption(1, 13, [1, 0, 0, 0, 0, 0, 0, 0]); }
+                catch (SocketException) { }
+                catch (ObjectDisposedException) { }
+                finally { socket.Dispose(); }
             }
-            finally
-            {
-                // Socket uses this SAME handle object. This is idempotent, never
-                // a second raw close, even if Socket construction itself failed.
-                handle.Dispose();
-                observation?.RecordDisposed(handle);
-                GC.SuppressFinalize(this);
-            }
+        }
+        finally
+        {
+            // Socket uses this SAME handle object. This is idempotent, never
+            // a second raw close, even if Socket construction itself failed.
+            handle.Dispose();
+            observation?.RecordDisposed(handle);
+            GC.SuppressFinalize(this);
         }
     }
     ~NewLinuxAcceptedCandidate() { try { Dispose(); } catch { /* SafeHandle retains finalization responsibility. */ } }

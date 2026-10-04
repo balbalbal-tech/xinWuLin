@@ -26,6 +26,18 @@ internal abstract class IUnknown
         }
         Probe?.Record(new(offset, length, value));
     }
+    protected void WroteBinding(int offset, NewSourceValueKind kind, object? managed, NewOriginalSymbolIdentity? symbol)
+    {
+        // Actual managed/symbol identity is observed, but the native pointer's
+        // numeric bytes are unknown. Retire the constructor's old null mask.
+        for (int i = offset; i < offset + 8; i++)
+        {
+            if (i < 64) knownLow &= ~(1UL << i);
+            else if (i < 128) knownMiddle &= ~(1UL << (i - 64));
+            else knownHigh &= ~(1UL << (i - 128));
+        }
+        Probe?.Record(new(offset, 8, null, kind, managed, symbol));
+    }
     internal byte[] NewCopyKnownness()
     {
         byte[] result = new byte[0xa0];
@@ -53,7 +65,7 @@ internal abstract class IKG_SocketStream : IUnknown
     }
 }
 
-internal sealed class KG_AsyncSocketStream : IKG_SocketStream
+internal sealed partial class KG_AsyncSocketStream : IKG_SocketStream
 {
     internal int Recovered_ReferenceCountAt20;
     internal int Recovered_DescriptorAt28;
@@ -156,7 +168,10 @@ public readonly record struct Recovered_FreshAsyncStreamState(int References, in
     bool HasIdentifyOutAt08, bool HasIdentifyInAt10, uint IdentifyOutStateAt18, uint IdentifyInStateAt1c,
     ulong LengthWidthAt90, uint? ValueAt98);
 
-internal readonly record struct NewSourceStoreWitness(int Offset, int Length, ulong Value);
+internal enum NewSourceValueKind { RawScalar, ManagedBinding, OriginalSymbol }
+internal readonly record struct NewSourceStoreWitness(int Offset, int Length, ulong? Value,
+    NewSourceValueKind Kind = NewSourceValueKind.RawScalar, object? ManagedIdentity = null,
+    NewOriginalSymbolIdentity? Symbol = null);
 internal enum NewAsyncFault { None, BeforeObjectAllocation, AfterConstruction, AfterBodyInsertion, BeforeConstructionPublication, BeforeRetainAllocation, BeforeRetainPublication }
 internal sealed class NewAsyncTestProbe
 {

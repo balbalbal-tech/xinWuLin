@@ -50,9 +50,16 @@ class Evidence(unittest.TestCase):
         r=json.loads((ROOT/'docs/gs-foundation/async-stream/dependencies.json').read_text())
         self.assertEqual(r['runtimeDependencies'],[]);self.assertEqual(r['sharedSourceEdits'],0);self.assertEqual(len(r['files']),1)
         self.assertEqual(hashlib.sha256(self.reader.read_bytes()).hexdigest(),r['files'][0]['sha256'])
-    def test_no_socket_buffer_initializer_or_native_execution_api(self):
-        project=(ROOT/'server/GS/AsyncStream/GsFoundation.AsyncStream.csproj').read_text();self.assertNotIn('ProjectReference',project)
+    def test_exact_resource_type_graph_and_no_native_execution_api(self):
+        import xml.etree.ElementTree as ET
+        def refs(path): return [n.attrib['Include'] for n in ET.parse(ROOT/path).getroot().iter('ProjectReference')]
+        self.assertEqual(refs('server/GS/AsyncStream/GsFoundation.AsyncStream.csproj'), ['../TransportBuffer/GsFoundation.TransportBuffer.csproj'])
+        self.assertEqual(refs('server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj'), ['../AsyncStream/GsFoundation.AsyncStream.csproj', '../SetupPayload/GsFoundation.SetupPayload.csproj', '../SocketStartup/GsFoundation.SocketStartup.csproj'])
+        self.assertEqual(refs('server/Jianxia2.Server.csproj'), ['../shared/Jianxia2.Shared.csproj', 'GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj'])
+        main = ET.parse(ROOT/'server/Jianxia2.Server.csproj').getroot()
+        self.assertEqual([n.attrib['Remove'] for n in main.iter('Compile')], ['GS/TransportBuffer/**/*.cs;GS/SetupPayload/**/*.cs;GS/SetupSendLinuxX64/**/*.cs;GS/SocketStartup/**/*.cs;GS/AsyncStream/**/*.cs'])
+        self.assertFalse(any(n.text == 'true' for n in main.iter('AllowUnsafeBlocks')))
         code='\n'.join(p.read_text() for p in (ROOT/'server/GS/AsyncStream').glob('*.cs'))
-        for token in ['System.Net','DllImport','LibraryImport','NativeLibrary','NewAllocateUnpublishedReceiveStorage','ServerReady','AuthenticationEstablished','Recovered_KgBufferAllocator']:
+        for token in ['System.Net','DllImport','LibraryImport','NativeLibrary','NewAllocateUnpublishedReceiveStorage','ServerReady','AuthenticationEstablished']:
             self.assertNotIn(token,code)
 if __name__=='__main__':unittest.main()

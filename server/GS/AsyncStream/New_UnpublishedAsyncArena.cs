@@ -20,7 +20,7 @@ public enum NewUnpublishedAsyncDiscardStatus { DirectDestroyed, AlreadyDiscarded
 /// Discard restores the source vtable and drops managed ownership without source Release
 /// or UnInit. Source deallocation and CLR collection timing are not claimed equivalent.
 /// </summary>
-public sealed class NewUnpublishedAsyncArena : IDisposable
+public sealed partial class NewUnpublishedAsyncArena : IDisposable
 {
     private readonly object gate = new();
     private readonly Dictionary<NewUnpublishedAsyncObject, KG_AsyncSocketStream> objects = new(ReferenceEqualityComparer.Instance);
@@ -72,6 +72,7 @@ public sealed class NewUnpublishedAsyncArena : IDisposable
         lock (gate)
         {
             RequireOwner(owner);
+            if (newActiveResourceSessions != 0) throw new InvalidOperationException("Cannot discard while a resource session is active.");
             if (disposed) return NewUnpublishedAsyncDiscardStatus.ArenaDisposed;
             if (!objects.TryGetValue(owner, out KG_AsyncSocketStream? body)) return NewUnpublishedAsyncDiscardStatus.AlreadyDiscarded;
             RequireResourceEmpty(body); // Refusal retains this exact owner and its budget.
@@ -89,12 +90,13 @@ public sealed class NewUnpublishedAsyncArena : IDisposable
     }
     private static void RequireResourceEmpty(KG_AsyncSocketStream body)
     {
-        if (body.Recovered_BufferAt58 is not null || body.Recovered_DataAt68 is not null || body.Recovered_DescriptorAt28 != -1)
+        if (body.Recovered_BufferAt58 is not null || body.Recovered_DataAt68 is not null || body.Recovered_DescriptorAt28 != -1 || body.NewOwnedReceiveBuffer is not null ||
+            body.NewResourcePhase is NewAsyncResourcePhase.Initialized or NewAsyncResourcePhase.Uninitializing)
             throw new InvalidOperationException("NEW direct destruction requires no owned buffer/data or descriptor.");
     }
     public Recovered_FreshAsyncStreamState NewInspect(NewUnpublishedAsyncObject owner)
     {
-        lock (gate) return RequireLive(owner).Snapshot();
+        lock (gate) { KG_AsyncSocketStream body = RequireLive(owner); RequireResourceEmpty(body); return body.Snapshot(); }
     }
     /// <summary>NEW independent copy of source-byte knownness, including unknown +0x98.</summary>
     public byte[] NewCopySourceKnownness(NewUnpublishedAsyncObject owner)
@@ -118,10 +120,12 @@ public sealed class NewUnpublishedAsyncArena : IDisposable
     {
         lock (gate)
         {
+            if (newActiveResourceSessions != 0) throw new InvalidOperationException("Cannot dispose arena while a resource session is active.");
             if (disposed) return;
             foreach (KG_AsyncSocketStream body in objects.Values) RequireResourceEmpty(body);
             foreach (KG_AsyncSocketStream body in objects.Values) DirectDestroy(body);
             objects.Clear();
+            newResourceBuffers?.Dispose();
             disposed = true;
         }
     }

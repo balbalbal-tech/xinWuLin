@@ -1,0 +1,94 @@
+{
+  "baseline": "2e27d28cafbeb082a083931acef80bfdfadacb38",
+  "files": [
+    {
+      "path": "server/GS/AsyncStream/KG_AsyncSocketStream.cs",
+      "kind": "shared",
+      "beforeSha256": "110097d8a42604cf6ab651358b09359ab5de7d35593b7afe86af1e966185d22a",
+      "afterSha256": "b5e893a0f015564abced43684b31d5d227bdd3d33b8407598e8823a51f962ee9"
+    },
+    {
+      "path": "server/GS/AsyncStream/New_UnpublishedAsyncArena.cs",
+      "kind": "shared",
+      "beforeSha256": "aa83269aa23f961b6773bb19311eabac69ac5df4871ea18a4750ef9970fec930",
+      "afterSha256": "cc19b6e62c156e1f616dd3d4597c155629855888a8bca5a9f5ed5f93565f7fc3"
+    },
+    {
+      "path": "server/GS/AsyncStream/GsFoundation.AsyncStream.csproj",
+      "kind": "shared",
+      "beforeSha256": "2515bbb9d338ef0698a744d5019b2a60d0bead37f35dae33b8f8f42a9b3e1bc3",
+      "afterSha256": "1f81c575cbfe1972c0c61876e7c6be0b44076c387ead1b7f84db37642ffb4ee8"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "kind": "shared",
+      "beforeSha256": "99d43562543788514494d2a4dc92090198cddfdfc38072168c9ba3c4fc18606d",
+      "afterSha256": "1bfef59c43aa009d7505641a38cb3febad83cef97da4a8500da0ac402c105dbc"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs",
+      "kind": "shared",
+      "beforeSha256": "fa4d0b69cf228514e856e3c2b587384f6ab269f3eac7f75a4d3c2a58d853c98d",
+      "afterSha256": "c67ffd75164446293238600dd692bac7614ce70d81bc4c4d304914d03bfe53a9"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj",
+      "kind": "shared",
+      "beforeSha256": "34d845ecd9f044d1013379554137e17328ae2b1657cec05ac7d10af0d9584c59",
+      "afterSha256": "7a98a2b240420378327686cd0a1284f7cbda658ee3e4dc50d178c9a4b3a77edc"
+    },
+    {
+      "path": "server/Jianxia2.Server.csproj",
+      "kind": "shared",
+      "beforeSha256": "ddf00941017c1f88d2443cdfca74c06321a43c5cd91d5a49d867ceb4c0f0e752",
+      "afterSha256": "e51491af1c660757cee895566c523cd0e9bb1315b89d9fbedf28199e64f29714"
+    },
+    {
+      "path": "server/GS/AsyncStream/New_AsyncResourceSession.cs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "6b11ea612c463b04f68a1a7470224030da6039e1576a110c3de0db195149e7b0"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "fdce5cee0012e97289907672c9c7712eb4113364abc08e123f71f866cdee4b8e"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceCore.cs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "9311c2d44f34194c8644a0acf2280d09cce6ccaf27da40369f893738ed6216ff"
+    }
+  ],
+  "projectReferences": {
+    "AsyncStream": [
+      "../TransportBuffer/GsFoundation.TransportBuffer.csproj"
+    ],
+    "SetupSendLinuxX64": [
+      "../AsyncStream/GsFoundation.AsyncStream.csproj",
+      "../SetupPayload/GsFoundation.SetupPayload.csproj",
+      "../SocketStartup/GsFoundation.SocketStartup.csproj"
+    ],
+    "Main": [
+      "../shared/Jianxia2.Shared.csproj",
+      "GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj"
+    ]
+  },
+  "mainCompileRemove": [
+    "GS/TransportBuffer/**/*.cs",
+    "GS/SetupPayload/**/*.cs",
+    "GS/SetupSendLinuxX64/**/*.cs",
+    "GS/SocketStartup/**/*.cs",
+    "GS/AsyncStream/**/*.cs"
+  ],
+  "expectedFoundationDlls": [
+    "GsFoundation.TransportBuffer.dll",
+    "GsFoundation.SetupPayload.dll",
+    "GsFoundation.SocketStartup.dll",
+    "GsFoundation.AsyncStream.dll",
+    "GsFoundation.SetupSend.LinuxX64.dll"
+  ],
+  "mainUnsafe": false
+}

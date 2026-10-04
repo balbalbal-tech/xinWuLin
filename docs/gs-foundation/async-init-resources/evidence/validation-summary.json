@@ -1,0 +1,396 @@
+{
+  "newSuite": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "scenarios": 9,
+    "assertions": 492,
+    "actualCandidatesPerRun": 51
+  },
+  "oldProfiles": [
+    {
+      "runs": [
+        {
+          "scenarios": 8,
+          "assertions": 9124,
+          "profile": "before",
+          "configuration": "Debug",
+          "module": "AsyncStream",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 8,
+          "assertions": 13086,
+          "profile": "before",
+          "configuration": "Debug",
+          "module": "AsyncUnpublished",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 11,
+          "assertions": 200380,
+          "profile": "before",
+          "configuration": "Debug",
+          "module": "TransportBuffer",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 11,
+          "assertions": 1506,
+          "profile": "before",
+          "configuration": "Debug",
+          "module": "BufferDataAlias",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 11,
+          "assertions": 79851,
+          "profile": "before",
+          "configuration": "Debug",
+          "module": "SetupPayload",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 8,
+          "assertions": 147,
+          "profile": "before",
+          "configuration": "Debug",
+          "module": "SetupSend.LinuxX64",
+          "mode": "normal"
+        },
+        {
+          "assertions": 8,
+          "profile": "before",
+          "configuration": "Debug",
+          "module": "SetupSend.LinuxX64",
+          "mode": "--resolver-conflict"
+        },
+        {
+          "assertions": 8,
+          "profile": "before",
+          "configuration": "Debug",
+          "module": "SetupSend.LinuxX64",
+          "mode": "--binding-failure"
+        },
+        {
+          "scenarios": 9,
+          "assertions": 1338,
+          "profile": "before",
+          "configuration": "Debug",
+          "module": "AcceptorStartup",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 9,
+          "assertions": 810,
+          "profile": "before",
+          "configuration": "Debug",
+          "module": "AcceptCandidate",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 9,
+          "assertions": 467,
+          "profile": "before",
+          "configuration": "Debug",
+          "module": "CandidateMode0Setup",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 8,
+          "assertions": 9124,
+          "profile": "before",
+          "configuration": "Release",
+          "module": "AsyncStream",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 8,
+          "assertions": 13086,
+          "profile": "before",
+          "configuration": "Release",
+          "module": "AsyncUnpublished",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 11,
+          "assertions": 200380,
+          "profile": "before",
+          "configuration": "Release",
+          "module": "TransportBuffer",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 11,
+          "assertions": 1506,
+          "profile": "before",
+          "configuration": "Release",
+          "module": "BufferDataAlias",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 11,
+          "assertions": 79851,
+          "profile": "before",
+          "configuration": "Release",
+          "module": "SetupPayload",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 8,
+          "assertions": 147,
+          "profile": "before",
+          "configuration": "Release",
+          "module": "SetupSend.LinuxX64",
+          "mode": "normal"
+        },
+        {
+          "assertions": 8,
+          "profile": "before",
+          "configuration": "Release",
+          "module": "SetupSend.LinuxX64",
+          "mode": "--resolver-conflict"
+        },
+        {
+          "assertions": 8,
+          "profile": "before",
+          "configuration": "Release",
+          "module": "SetupSend.LinuxX64",
+          "mode": "--binding-failure"
+        },
+        {
+          "scenarios": 9,
+          "assertions": 1338,
+          "profile": "before",
+          "configuration": "Release",
+          "module": "AcceptorStartup",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 9,
+          "assertions": 810,
+          "profile": "before",
+          "configuration": "Release",
+          "module": "AcceptCandidate",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 9,
+          "assertions": 467,
+          "profile": "before",
+          "configuration": "Release",
+          "module": "CandidateMode0Setup",
+          "mode": "normal"
+        }
+      ],
+      "builds": 18,
+      "warnings": 0,
+      "errors": 0,
+      "originalGsExecuted": false
+    },
+    {
+      "runs": [
+        {
+          "scenarios": 8,
+          "assertions": 9124,
+          "profile": "current",
+          "configuration": "Debug",
+          "module": "AsyncStream",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 8,
+          "assertions": 13086,
+          "profile": "current",
+          "configuration": "Debug",
+          "module": "AsyncUnpublished",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 11,
+          "assertions": 200380,
+          "profile": "current",
+          "configuration": "Debug",
+          "module": "TransportBuffer",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 11,
+          "assertions": 1506,
+          "profile": "current",
+          "configuration": "Debug",
+          "module": "BufferDataAlias",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 11,
+          "assertions": 79851,
+          "profile": "current",
+          "configuration": "Debug",
+          "module": "SetupPayload",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 8,
+          "assertions": 147,
+          "profile": "current",
+          "configuration": "Debug",
+          "module": "SetupSend.LinuxX64",
+          "mode": "normal"
+        },
+        {
+          "assertions": 8,
+          "profile": "current",
+          "configuration": "Debug",
+          "module": "SetupSend.LinuxX64",
+          "mode": "--resolver-conflict"
+        },
+        {
+          "assertions": 8,
+          "profile": "current",
+          "configuration": "Debug",
+          "module": "SetupSend.LinuxX64",
+          "mode": "--binding-failure"
+        },
+        {
+          "scenarios": 9,
+          "assertions": 1338,
+          "profile": "current",
+          "configuration": "Debug",
+          "module": "AcceptorStartup",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 9,
+          "assertions": 810,
+          "profile": "current",
+          "configuration": "Debug",
+          "module": "AcceptCandidate",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 9,
+          "assertions": 467,
+          "profile": "current",
+          "configuration": "Debug",
+          "module": "CandidateMode0Setup",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 8,
+          "assertions": 9124,
+          "profile": "current",
+          "configuration": "Release",
+          "module": "AsyncStream",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 8,
+          "assertions": 13086,
+          "profile": "current",
+          "configuration": "Release",
+          "module": "AsyncUnpublished",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 11,
+          "assertions": 200380,
+          "profile": "current",
+          "configuration": "Release",
+          "module": "TransportBuffer",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 11,
+          "assertions": 1506,
+          "profile": "current",
+          "configuration": "Release",
+          "module": "BufferDataAlias",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 11,
+          "assertions": 79851,
+          "profile": "current",
+          "configuration": "Release",
+          "module": "SetupPayload",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 8,
+          "assertions": 147,
+          "profile": "current",
+          "configuration": "Release",
+          "module": "SetupSend.LinuxX64",
+          "mode": "normal"
+        },
+        {
+          "assertions": 8,
+          "profile": "current",
+          "configuration": "Release",
+          "module": "SetupSend.LinuxX64",
+          "mode": "--resolver-conflict"
+        },
+        {
+          "assertions": 8,
+          "profile": "current",
+          "configuration": "Release",
+          "module": "SetupSend.LinuxX64",
+          "mode": "--binding-failure"
+        },
+        {
+          "scenarios": 9,
+          "assertions": 1338,
+          "profile": "current",
+          "configuration": "Release",
+          "module": "AcceptorStartup",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 9,
+          "assertions": 810,
+          "profile": "current",
+          "configuration": "Release",
+          "module": "AcceptCandidate",
+          "mode": "normal"
+        },
+        {
+          "scenarios": 9,
+          "assertions": 467,
+          "profile": "current",
+          "configuration": "Release",
+          "module": "CandidateMode0Setup",
+          "mode": "normal"
+        }
+      ],
+      "builds": 18,
+      "warnings": 0,
+      "errors": 0,
+      "originalGsExecuted": false
+    }
+  ],
+  "validatedBaselineBuilds": 38,
+  "warnings": 0,
+  "errors": 0,
+  "staticTests": {
+    "new": 5,
+    "originalBefore": 7,
+    "currentMigrated": 7
+  },
+  "productionSharedFiles": 7,
+  "productionNewFiles": 3,
+  "existingTestFileChanges": 1,
+  "originalGsExecuted": false,
+  "formalEpollRegistration": false,
+  "callbackExecution": false,
+  "cleanLatestMain": "parent-owned; not claimed by worker",
+  "limitations": [
+    "rare native errors and fd0 are model/static cases, not forced OS observations",
+    "CLR cannot revoke an already-extracted Span; internal synchronous-borrow rules apply",
+    "source Init result1 in this fixture is not formal accept success or readiness",
+    "raw numerical buffer/callback pointers are unknown; actual binding identity is separate"
+  ],
+  "compiledMutantNonzeroExits": 18,
+  "mutantTerminalErrorLimit": "Some observed terminal errors are cleanup refusals; no inference that every intended primary assertion was the terminal failure."
+}

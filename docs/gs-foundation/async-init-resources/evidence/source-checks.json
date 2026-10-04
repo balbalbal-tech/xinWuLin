@@ -1,0 +1,139 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "regions": [
+    {
+      "meaning": "init input register/stack order",
+      "address": "0x4ab69d",
+      "bytes": "8b75bc448b4dc0448b45848b4d88488d55a08b5dd0488b45d848c7442418000000008bbd7cffffff897c24108b7d80897c240889342489de4889c7e8edebffff"
+    },
+    {
+      "meaning": "source prefix and nonblock",
+      "address": "0x4aa32e",
+      "bytes": "488b45e8488b55d8488b0a48894840488b520848895048488b45e848c74030ffffffff488b45e848c74038ffffffff488b45e8c7407000000000488b45e8c7407400000000488b45e88b55cc895078488b45e88b551089507c488b45e88b4dcc8b551089ce4889c7e86f1800008b45e489c7e831ccffff8945f4837df4000f8402010000"
+    },
+    {
+      "meaning": "actual buffer GetSize/GetData sequence",
+      "address": "0x4aa3b2",
+      "bytes": "8b45d489c7e88c8affff488b55e848894258488b45e8488b40584885c00f84df000000488b45e8488b4058488b004883c020488b00488b55e8488b52584889d7ffd0488b55e8894260488b45e8488b4058488b004883c018488b00488b55e8488b52584889d7ffd04889c2488b45e848895068"
+    },
+    {
+      "meaning": "late setsockopt and completion stores",
+      "address": "0x4aa46b",
+      "bytes": "488d55d08b45e441b8040000004889d1ba07000000be0100000089c7e83c0bfaff8945f4837df4ff741f488b45e88b55e4895028488b45e8c7809800000000000000c745f001000000"
+    },
+    {
+      "meaning": "Init partial failure",
+      "address": "0x4aa4b4",
+      "bytes": "837df000754f488b45e8488b40584885c0742b488b45e8488b4058488b004883c010488b00488b55e8488b52584889d7ffd0488b45e848c7405800000000488b45e8c7406000000000488b45e848c74068000000008b45f0c9c3"
+    },
+    {
+      "meaning": "UnInit close/reset finish",
+      "address": "0x4aa5f3",
+      "bytes": "488b45e88b402883f8ff7419488b45e88b402889c7e879caffff488b45e8c74028ffffffff488b45e8c78098000000000000008b45fcc9c3"
+    },
+    {
+      "meaning": "actual peer and acceptor inputs",
+      "address": "0x4ab813",
+      "bytes": "488b45c88b781c488b45c88b4818488b45c88b5010488b45c88b580c488b45c88b4014448b45ec488d75d8488934244589c14189f889de89c7e895fcffff"
+    },
+    {
+      "meaning": "setup failure closes then retries accept",
+      "address": "0x4ab60b",
+      "bytes": "837dd0ff74118b45d089c7e86bbaffffc745d0ffffffffe9d7000000"
+    },
+    {
+      "meaning": "outer retry branch",
+      "address": "0x4ab6fe",
+      "bytes": "e97cfeffff"
+    }
+  ],
+  "functions": [
+    {
+      "name": "Init",
+      "address": "0x4aa2ca",
+      "size": 580,
+      "sha256": "873933af8f4f5a7c9abfa4f3e5090d66dc9c87e069f59a31c829642e47171fb6"
+    },
+    {
+      "name": "UnInit",
+      "address": "0x4aa50e",
+      "size": 285,
+      "sha256": "10c660ab2c1fe3fe8a12dd278e8a1958bd9a39d6ff0c3f6a5a93690206c9de62"
+    },
+    {
+      "name": "nonblock helper",
+      "address": "0x4a6fd6",
+      "size": 109,
+      "sha256": "2d3e8f2b227aa1ccd2021735d4f09ec5b99707526603c2ddf60e537d2a476926"
+    },
+    {
+      "name": "linger and close helper",
+      "address": "0x4a7086",
+      "size": 70,
+      "sha256": "98f3314b8f7e8a6f09e26af9b25d7b7732cf52a1712f87e8c0190f774ec6ab61"
+    }
+  ],
+  "calls": [
+    {
+      "address": "0x4aa396",
+      "target": "0x4abc0a"
+    },
+    {
+      "address": "0x4aa3a0",
+      "target": "0x4a6fd6"
+    },
+    {
+      "address": "0x4aa3b7",
+      "target": "0x4a2e48"
+    },
+    {
+      "address": "0x4aa443",
+      "target": "0x4a73f6"
+    },
+    {
+      "address": "0x4aa45d",
+      "target": "0x4abbdc"
+    },
+    {
+      "address": "0x4aa487",
+      "target": "0x44afc8"
+    },
+    {
+      "address": "0x4aa608",
+      "target": "0x4a7086"
+    },
+    {
+      "address": "0x4a700a",
+      "target": "0x44aff8"
+    },
+    {
+      "address": "0x4a7029",
+      "target": "0x44aff8"
+    },
+    {
+      "address": "0x4a70bb",
+      "target": "0x44afc8"
+    },
+    {
+      "address": "0x4a70c5",
+      "target": "0x44b118"
+    }
+  ],
+  "symbols": [
+    {
+      "got": "0x1e89c68",
+      "name": "_Z13KSG_EncodeBufmPhPj",
+      "address": "0x4ad166"
+    },
+    {
+      "got": "0x1e8e3f8",
+      "name": "_Z13KSG_DecodeBufmPhPj",
+      "address": "0x4ad130"
+    },
+    {
+      "got": "0x1e8c8d8",
+      "name": "_Z22KSG_VerifyIdentifyCodePhPj",
+      "address": "0x4ad3a6"
+    }
+  ]
+}

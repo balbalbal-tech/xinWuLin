@@ -1,0 +1,267 @@
+--- before/server/GS/AsyncStream/KG_AsyncSocketStream.cs
++++ current/server/GS/AsyncStream/KG_AsyncSocketStream.cs
+@@ -26,6 +26,18 @@
+         }
+         Probe?.Record(new(offset, length, value));
+     }
++    protected void WroteBinding(int offset, NewSourceValueKind kind, object? managed, NewOriginalSymbolIdentity? symbol)
++    {
++        // Actual managed/symbol identity is observed, but the native pointer's
++        // numeric bytes are unknown. Retire the constructor's old null mask.
++        for (int i = offset; i < offset + 8; i++)
++        {
++            if (i < 64) knownLow &= ~(1UL << i);
++            else if (i < 128) knownMiddle &= ~(1UL << (i - 64));
++            else knownHigh &= ~(1UL << (i - 128));
++        }
++        Probe?.Record(new(offset, 8, null, kind, managed, symbol));
++    }
+     internal byte[] NewCopyKnownness()
+     {
+         byte[] result = new byte[0xa0];
+@@ -53,7 +65,7 @@
+     }
+ }
+ 
+-internal sealed class KG_AsyncSocketStream : IKG_SocketStream
++internal sealed partial class KG_AsyncSocketStream : IKG_SocketStream
+ {
+     internal int Recovered_ReferenceCountAt20;
+     internal int Recovered_DescriptorAt28;
+@@ -156,7 +168,10 @@
+     bool HasIdentifyOutAt08, bool HasIdentifyInAt10, uint IdentifyOutStateAt18, uint IdentifyInStateAt1c,
+     ulong LengthWidthAt90, uint? ValueAt98);
+ 
+-internal readonly record struct NewSourceStoreWitness(int Offset, int Length, ulong Value);
++internal enum NewSourceValueKind { RawScalar, ManagedBinding, OriginalSymbol }
++internal readonly record struct NewSourceStoreWitness(int Offset, int Length, ulong? Value,
++    NewSourceValueKind Kind = NewSourceValueKind.RawScalar, object? ManagedIdentity = null,
++    NewOriginalSymbolIdentity? Symbol = null);
+ internal enum NewAsyncFault { None, BeforeObjectAllocation, AfterConstruction, AfterBodyInsertion, BeforeConstructionPublication, BeforeRetainAllocation, BeforeRetainPublication }
+ internal sealed class NewAsyncTestProbe
+ {
+--- before/server/GS/AsyncStream/New_UnpublishedAsyncArena.cs
++++ current/server/GS/AsyncStream/New_UnpublishedAsyncArena.cs
+@@ -20,7 +20,7 @@
+ /// Discard restores the source vtable and drops managed ownership without source Release
+ /// or UnInit. Source deallocation and CLR collection timing are not claimed equivalent.
+ /// </summary>
+-public sealed class NewUnpublishedAsyncArena : IDisposable
++public sealed partial class NewUnpublishedAsyncArena : IDisposable
+ {
+     private readonly object gate = new();
+     private readonly Dictionary<NewUnpublishedAsyncObject, KG_AsyncSocketStream> objects = new(ReferenceEqualityComparer.Instance);
+@@ -72,6 +72,7 @@
+         lock (gate)
+         {
+             RequireOwner(owner);
++            if (newActiveResourceSessions != 0) throw new InvalidOperationException("Cannot discard while a resource session is active.");
+             if (disposed) return NewUnpublishedAsyncDiscardStatus.ArenaDisposed;
+             if (!objects.TryGetValue(owner, out KG_AsyncSocketStream? body)) return NewUnpublishedAsyncDiscardStatus.AlreadyDiscarded;
+             RequireResourceEmpty(body); // Refusal retains this exact owner and its budget.
+@@ -89,12 +90,13 @@
+     }
+     private static void RequireResourceEmpty(KG_AsyncSocketStream body)
+     {
+-        if (body.Recovered_BufferAt58 is not null || body.Recovered_DataAt68 is not null || body.Recovered_DescriptorAt28 != -1)
++        if (body.Recovered_BufferAt58 is not null || body.Recovered_DataAt68 is not null || body.Recovered_DescriptorAt28 != -1 || body.NewOwnedReceiveBuffer is not null ||
++            body.NewResourcePhase is NewAsyncResourcePhase.Initialized or NewAsyncResourcePhase.Uninitializing)
+             throw new InvalidOperationException("NEW direct destruction requires no owned buffer/data or descriptor.");
+     }
+     public Recovered_FreshAsyncStreamState NewInspect(NewUnpublishedAsyncObject owner)
+     {
+-        lock (gate) return RequireLive(owner).Snapshot();
++        lock (gate) { KG_AsyncSocketStream body = RequireLive(owner); RequireResourceEmpty(body); return body.Snapshot(); }
+     }
+     /// <summary>NEW independent copy of source-byte knownness, including unknown +0x98.</summary>
+     public byte[] NewCopySourceKnownness(NewUnpublishedAsyncObject owner)
+@@ -118,10 +120,12 @@
+     {
+         lock (gate)
+         {
++            if (newActiveResourceSessions != 0) throw new InvalidOperationException("Cannot dispose arena while a resource session is active.");
+             if (disposed) return;
+             foreach (KG_AsyncSocketStream body in objects.Values) RequireResourceEmpty(body);
+             foreach (KG_AsyncSocketStream body in objects.Values) DirectDestroy(body);
+             objects.Clear();
++            newResourceBuffers?.Dispose();
+             disposed = true;
+         }
+     }
+--- before/server/GS/AsyncStream/GsFoundation.AsyncStream.csproj
++++ current/server/GS/AsyncStream/GsFoundation.AsyncStream.csproj
+@@ -2,5 +2,6 @@
+   <PropertyGroup><BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/async-stream/obj/module/</BaseIntermediateOutputPath><BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/async-stream/bin/module/</BaseOutputPath></PropertyGroup>
+   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+   <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
++  <ItemGroup><ProjectReference Include="../TransportBuffer/GsFoundation.TransportBuffer.csproj" /></ItemGroup>
+   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+ </Project>
+--- before/server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs
++++ current/server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs
+@@ -43,7 +43,7 @@
+                 listenerHandle.DangerousAddRef(ref held);
+                 observation?.Record(NewAcceptCandidateStep.ListenerRetained);
+                 int descriptor = checked((int)listenerHandle.DangerousGetHandle());
+-                return NewLinuxAcceptedCandidate.Acquire(descriptor, field18 ?? throw new InvalidOperationException("Unknown source setup mode."), out candidate, out nativeError, observation);
++                return NewLinuxAcceptedCandidate.Acquire(descriptor, field18 ?? throw new InvalidOperationException("Unknown source setup mode."), field0c ?? throw new InvalidOperationException("Unknown receive size."), field10 ?? throw new InvalidOperationException("Unknown send size."), field1c ?? throw new InvalidOperationException("Unknown identify mode."), out candidate, out nativeError, observation);
+             }
+             finally
+             {
+@@ -54,25 +54,26 @@
+ }
+ 
+ /// <summary>NEW exclusive owner of a native-accepted connection. Public access is
+-/// copied endpoints and Dispose only. No setup/send, registration, stream install,
++/// copied endpoints and Dispose only; the separate fixed setup service can send. No registration, stream install,
+ /// socket/fd borrowing, callback, replacement handle or readiness authority.</summary>
+ public sealed partial class NewLinuxAcceptedCandidate : IDisposable
+ {
+     private readonly object gate = new();
+     private readonly SafeSocketHandle handle = new(); // Owning, invalid -1, before accept.
+     private readonly NewAcceptCandidateProbe? observation;
+-    private readonly int sourceSetupMode;
++    private readonly int sourceSetupMode, sourceReceiveBytes, sourceSendBytes, sourceIdentifyMode;
++    private NewNativePeer? sourcePeer;
+     private Socket? socket;
+     private IPEndPoint? local, peer;
+     private bool closed;
+-    private NewLinuxAcceptedCandidate(int sourceSetupMode, NewAcceptCandidateProbe? observation)
+-    { this.sourceSetupMode = sourceSetupMode; this.observation = observation; }
+-
+-    internal static NewAcceptCandidateStatus Acquire(int listenerDescriptor, int sourceSetupMode, out NewLinuxAcceptedCandidate? published,
++    private NewLinuxAcceptedCandidate(int sourceSetupMode, int receiveBytes, int sendBytes, int identifyMode, NewAcceptCandidateProbe? observation)
++    { this.sourceSetupMode = sourceSetupMode; sourceReceiveBytes = receiveBytes; sourceSendBytes = sendBytes; sourceIdentifyMode = identifyMode; this.observation = observation; }
++
++    internal static NewAcceptCandidateStatus Acquire(int listenerDescriptor, int sourceSetupMode, int receiveBytes, int sendBytes, int identifyMode, out NewLinuxAcceptedCandidate? published,
+         out int nativeError, NewAcceptCandidateProbe? observation)
+     {
+         published = null; nativeError = 0;
+-        var owned = new NewLinuxAcceptedCandidate(sourceSetupMode, observation);
++        var owned = new NewLinuxAcceptedCandidate(sourceSetupMode, receiveBytes, sendBytes, identifyMode, observation);
+         bool transferred = false;
+         try
+         {
+@@ -111,6 +112,7 @@
+                     !actualPeer.Equals(expectedPeer))
+                     throw new InvalidOperationException("NEW accepted Socket metadata did not match actual IPv4 loopback peer; no candidate published.");
+                 owned.local = Copy(actualLocal); owned.peer = Copy(actualPeer);
++                owned.sourcePeer = address; // Preserve the actual returned 16B, including its final QWORD.
+                 observation?.Inject(NewAcceptCandidateFault.BeforePublication);
+                 published = owned; transferred = true;
+                 observation?.Record(NewAcceptCandidateStep.Published);
+@@ -130,29 +132,34 @@
+     {
+         lock (gate)
+         {
+-            if (closed) return;
+-            closed = true;
+-            try
+-            {
+-                if (socket is not null)
+-                {
+-                    // Existing source normal-domain linger(1,0) then close policy.
+-                    // A constructor-failure path has only the owning SafeSocketHandle;
+-                    // its framework ReleaseHandle takes the abortive cleanup path.
+-                    try { socket.SetRawSocketOption(1, 13, [1, 0, 0, 0, 0, 0, 0, 0]); }
+-                    catch (SocketException) { }
+-                    catch (ObjectDisposedException) { }
+-                    finally { socket.Dispose(); }
+-                }
+-            }
+-            finally
+-            {
+-                // Socket uses this SAME handle object. This is idempotent, never
+-                // a second raw close, even if Socket construction itself failed.
+-                handle.Dispose();
+-                observation?.RecordDisposed(handle);
+-                GC.SuppressFinalize(this);
+-            }
++            if (newActiveAsyncAccess != 0) throw new InvalidOperationException("Cannot dispose candidate while Async resource access is active.");
++            NewDisposeOwnedUnderGate();
++        }
++    }
++    private void NewDisposeOwnedUnderGate()
++    {
++        if (closed) return;
++        closed = true;
++        try
++        {
++            if (socket is not null)
++            {
++                // Existing source normal-domain linger(1,0) then close policy.
++                // A constructor-failure path has only the owning SafeSocketHandle;
++                // its framework ReleaseHandle takes the abortive cleanup path.
++                try { socket.SetRawSocketOption(1, 13, [1, 0, 0, 0, 0, 0, 0, 0]); }
++                catch (SocketException) { }
++                catch (ObjectDisposedException) { }
++                finally { socket.Dispose(); }
++            }
++        }
++        finally
++        {
++            // Socket uses this SAME handle object. This is idempotent, never
++            // a second raw close, even if Socket construction itself failed.
++            handle.Dispose();
++            observation?.RecordDisposed(handle);
++            GC.SuppressFinalize(this);
+         }
+     }
+     ~NewLinuxAcceptedCandidate() { try { Dispose(); } catch { /* SafeHandle retains finalization responsibility. */ } }
+--- before/server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs
++++ current/server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs
+@@ -27,6 +27,11 @@
+         _ = NativeLibrary.GetExport(Bound.Value.handle, "close");
+     }
+     internal static void EnsureAcceptExport() => _ = NativeLibrary.GetExport(Bound.Value.handle, "accept");
++    internal static void EnsureAsyncResourceExports()
++    {
++        _ = NativeLibrary.GetExport(Bound.Value.handle, "fcntl");
++        _ = NativeLibrary.GetExport(Bound.Value.handle, "setsockopt");
++    }
+     private nint Resolve(string name) => name == "libc.so.6" ? handle : 0;
+ 
+     private static NewPinnedSystemLibc Bind()
+--- before/server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj
++++ current/server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj
+@@ -2,6 +2,6 @@
+   <PropertyGroup><BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/setup-send-linux-x64/obj/module/</BaseIntermediateOutputPath><BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/setup-send-linux-x64/bin/module/</BaseOutputPath></PropertyGroup>
+   <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+   <PropertyGroup><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><AllowUnsafeBlocks>true</AllowUnsafeBlocks></PropertyGroup>
+-  <ItemGroup><ProjectReference Include="../SetupPayload/GsFoundation.SetupPayload.csproj" /><ProjectReference Include="../SocketStartup/GsFoundation.SocketStartup.csproj" /></ItemGroup>
++  <ItemGroup><ProjectReference Include="../AsyncStream/GsFoundation.AsyncStream.csproj" /><ProjectReference Include="../SetupPayload/GsFoundation.SetupPayload.csproj" /><ProjectReference Include="../SocketStartup/GsFoundation.SocketStartup.csproj" /></ItemGroup>
+   <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+ </Project>
+--- before/server/Jianxia2.Server.csproj
++++ current/server/Jianxia2.Server.csproj
+@@ -3,7 +3,7 @@
+   <ItemGroup><ProjectReference Include="../shared/Jianxia2.Shared.csproj"/><None Update="data/*.json" CopyToOutputDirectory="PreserveNewest"/></ItemGroup>
+   <ItemGroup><None Include="config/sources.lock.json" Link="data/unity_sources.lock.json" CopyToOutputDirectory="PreserveNewest"/></ItemGroup>
+   <ItemGroup>
+-    <Compile Remove="GS/TransportBuffer/**/*.cs;GS/SetupPayload/**/*.cs;GS/SetupSendLinuxX64/**/*.cs;GS/SocketStartup/**/*.cs" />
++    <Compile Remove="GS/TransportBuffer/**/*.cs;GS/SetupPayload/**/*.cs;GS/SetupSendLinuxX64/**/*.cs;GS/SocketStartup/**/*.cs;GS/AsyncStream/**/*.cs" />
+     <ProjectReference Include="GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj" />
+   </ItemGroup>
+ </Project>
+--- before/tests/GsFoundation.AsyncStream/test_evidence.py
++++ current/tests/GsFoundation.AsyncStream/test_evidence.py
+@@ -50,9 +50,16 @@
+         r=json.loads((ROOT/'docs/gs-foundation/async-stream/dependencies.json').read_text())
+         self.assertEqual(r['runtimeDependencies'],[]);self.assertEqual(r['sharedSourceEdits'],0);self.assertEqual(len(r['files']),1)
+         self.assertEqual(hashlib.sha256(self.reader.read_bytes()).hexdigest(),r['files'][0]['sha256'])
+-    def test_no_socket_buffer_initializer_or_native_execution_api(self):
+-        project=(ROOT/'server/GS/AsyncStream/GsFoundation.AsyncStream.csproj').read_text();self.assertNotIn('ProjectReference',project)
++    def test_exact_resource_type_graph_and_no_native_execution_api(self):
++        import xml.etree.ElementTree as ET
++        def refs(path): return [n.attrib['Include'] for n in ET.parse(ROOT/path).getroot().iter('ProjectReference')]
++        self.assertEqual(refs('server/GS/AsyncStream/GsFoundation.AsyncStream.csproj'), ['../TransportBuffer/GsFoundation.TransportBuffer.csproj'])
++        self.assertEqual(refs('server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj'), ['../AsyncStream/GsFoundation.AsyncStream.csproj', '../SetupPayload/GsFoundation.SetupPayload.csproj', '../SocketStartup/GsFoundation.SocketStartup.csproj'])
++        self.assertEqual(refs('server/Jianxia2.Server.csproj'), ['../shared/Jianxia2.Shared.csproj', 'GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj'])
++        main = ET.parse(ROOT/'server/Jianxia2.Server.csproj').getroot()
++        self.assertEqual([n.attrib['Remove'] for n in main.iter('Compile')], ['GS/TransportBuffer/**/*.cs;GS/SetupPayload/**/*.cs;GS/SetupSendLinuxX64/**/*.cs;GS/SocketStartup/**/*.cs;GS/AsyncStream/**/*.cs'])
++        self.assertFalse(any(n.text == 'true' for n in main.iter('AllowUnsafeBlocks')))
+         code='\n'.join(p.read_text() for p in (ROOT/'server/GS/AsyncStream').glob('*.cs'))
+-        for token in ['System.Net','DllImport','LibraryImport','NativeLibrary','NewAllocateUnpublishedReceiveStorage','ServerReady','AuthenticationEstablished','Recovered_KgBufferAllocator']:
++        for token in ['System.Net','DllImport','LibraryImport','NativeLibrary','NewAllocateUnpublishedReceiveStorage','ServerReady','AuthenticationEstablished']:
+             self.assertNotIn(token,code)
+ if __name__=='__main__':unittest.main()
