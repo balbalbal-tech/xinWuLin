@@ -1,0 +1,57 @@
+{
+  "scope": "Actual zero-upvalue startup C-closure producer at f85b35(receiver, fixed f8e328 identity, 0)",
+  "originalNamesRecovered": false,
+  "importantCorrection": "f85b35 does not execute protected code or call f8e328; outer protected initialization is f8e737 -> f89b9d(receiver,f8e38b,&size).",
+  "normalCalls": [
+    "f85b35 -> f92498",
+    "f92498 -> f923ae",
+    "f923ae -> f89ce4",
+    "f89ce4 -> f8b008",
+    "f923ae equality-only full path -> f88cca(1)"
+  ],
+  "initialization": {
+    "address": "0xf8e648",
+    "effect": "receiver+48 QWORD null; actual owned fragment must execute this producer, starts unknown otherwise"
+  },
+  "sourceOrder": [
+    "f89d14 allocate (signextend int32(n)+2)*16, n=0 ->32 bytes",
+    "f89d29 object+8=old receiver+48",
+    "f89d35 receiver+48=actual new object",
+    "f89d41 object+10=self",
+    "f89d4e object+1a=low16(n), zero in this domain",
+    "f89d68 same receiver+b0 +=32 uint64 wrapping",
+    "f923d3 re-read actual top and f923ef store top-minus-zero",
+    "f9242b zero upvalues test; descending copy loop has zero iterations",
+    "f92445 re-read top and store same closure payload",
+    "f92450 re-read top and store DWORD type5",
+    "f92465 compare actual top/limit; equality calls f88cca(1)",
+    "f9247f re-read actual top and f9248a advance16 only on normal continuation",
+    "f924c8 object+0=f8e328 symbolic function identity",
+    "f924cf object+18 WORD1"
+  ],
+  "layout": {
+    "allocationBytes": 32,
+    "function0": "unknown until wrapper normal continuation; fixed typed symbolic source identity, never a CLR/native pointer value or executable delegate",
+    "next8": "actual owned previous closure identity or source null",
+    "mark16": "actual self identity",
+    "kind24": "WORD1 only after normal push returns",
+    "upvalues26": "WORD0",
+    "padding28to31": "unknown, never source-cleared"
+  },
+  "errorBoundaries": [
+    "f8b008 native allocation failure f89a75 remains unimplemented; NEW budget/managed allocation failures are explicit no-original-return results",
+    "first full-stack prefix preserves closure/root/b0/payload/type/top-minus0 and writes limit+40 before stopping at f89a38; function/kind still unknown",
+    "already advanced-limit full branch stops at f89a75 before limit rewrite",
+    "previous unresolved stack push prevents reentry; no source error callback or success stub"
+  ],
+  "ownership": "One exclusive closure owner per actual borrowed TableOwner; actual owned chain and stack typed references share object identity. Dispose closure owner releases its chain backing, not stack/table/counter; Stack.Dispose drops its typed references, not independent closure owner. Early borrowed disposal refuses new mutations but own cleanup remains valid. NEW CLR retention does not restore native collector semantics.",
+  "newBudgets": "Closure count and actual raw+knownness backing64B per object bounded separately from native32B charge; stack table-kind+table-reference+closure-reference arrays require capacity*(1+2*IntPtr.Size). Object headers, root references and metadata overhead are excluded from exact backing count, bounded through object count. No required allocation after source publication.",
+  "sharedDelta": "Only three exact StackTablePush fragments: pointer-byte observation mask1->5, table overwrite cleanup, stack release cleanup; all old function initialization/project and historical evidence otherwise unchanged.",
+  "notRestored": [
+    "upvalue-count !=0 capture/copy",
+    "execution of f8e328 or any Lua/native function",
+    "following f86223(_ERRORMESSAGE) -> f92c3d global table writes",
+    "protected startup/error recovery/full receiver destruction",
+    "VM or script registry readiness"
+  ]
+}

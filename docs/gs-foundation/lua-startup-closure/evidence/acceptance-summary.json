@@ -1,0 +1,90 @@
+{
+  "status": "FROZEN_STARTUP_ZERO_UPVALUE_CLOSURE_PASS",
+  "baselinePublishedReferenceCommit": "f8f2661cccda7e21aa8ca595f7000da57ccfb752",
+  "tests": {
+    "scenarios": 18,
+    "checks": 13980,
+    "traceEvents": 180,
+    "privateObservedPositionFixtures": 1,
+    "privateAdvancedLimitFixtures": 1,
+    "nativeOrLuaExecution": false,
+    "vmReady": false
+  },
+  "originalEvidence": {
+    "status": "STARTUP_CLOSURE_SOURCE_AND_MODEL_PASS",
+    "checks": 2843,
+    "originalRanges": 11,
+    "originalCodeBytes": 1335,
+    "literalBytes": 38,
+    "instructions": 40,
+    "directCalls": 10,
+    "exactHistoricalDependencies": 221,
+    "existingProductionFilesChanged": 1,
+    "exactSharedDeltaParts": 3,
+    "traceEvents": 180,
+    "normalEvents": 162,
+    "fullErrorPrefixes": 18,
+    "nativeOrLuaExecuted": false,
+    "vmReady": false
+  },
+  "compatibilityCases": 19,
+  "historicalProof": {
+    "exactFiles": 221,
+    "targetDependenciesRecheckedUnchanged": true,
+    "unchangedHistoricalCheckers": true,
+    "successfulReleaseBuilds": 72,
+    "zeroWarningReports": 72,
+    "zeroErrorReports": 72
+  },
+  "integratedBehavior": {
+    "unchangedOldCSharpSuites": 12,
+    "byteIdenticalOldJsonOutputs": 31,
+    "currentAndDefaultReleaseBuilds": 14,
+    "allBuildsZeroWarningsAndErrors": true,
+    "byteIdenticalDefaultJsonOutputs": 3,
+    "byteIdenticalRegeneratedEvidenceFiles": 2,
+    "unchangedPreviousStrictVerifierRejectsNewSourceSet": true
+  },
+  "production": {
+    "changedExistingFiles": [
+      "server/GS/LuaFreshTable/Recovered_StackTablePush.cs"
+    ],
+    "exactReversibleDeltaParts": 3,
+    "newFiles": [
+      "server/GS/LuaFreshTable/Recovered_StartupClosure.cs"
+    ],
+    "existingProjectFilesChanged": false,
+    "existingInitializationBodiesChanged": false
+  },
+  "resultFiles": [
+    {
+      "path": "runtime/gs-foundation/lua-startup-closure/acceptance/results.json",
+      "sha256": "e036a63cac5a0fdadf051944657e27d51d05b0ac64809233a3ff3479a0c53262"
+    },
+    {
+      "path": "runtime/gs-foundation/lua-startup-closure/acceptance/closure-vectors.json",
+      "sha256": "ff6e336b9e691f52b560b734797c5f85a43a5fcba9b30e945a9f94652a044d96"
+    },
+    {
+      "path": "runtime/gs-foundation/lua-startup-closure/acceptance/original-evidence.json",
+      "sha256": "ff02e4992f176d7f63b5948282378cf128ebfea0cd98e1a37b5a893a25df76ad"
+    },
+    {
+      "path": "runtime/gs-foundation/lua-startup-closure/acceptance/compatibility/results.json",
+      "sha256": "dc9fbea9fffb47fc79d6ad126d0f4fc38a9fbb50ff28bd0b5477c3256a99eeea"
+    },
+    {
+      "path": "runtime/gs-foundation/lua-startup-closure/acceptance/historical-reference-rejection.json",
+      "sha256": "bde3ef04aff2eee68e22ae8578e77e3c2e8b286a003b0356ec843cabb232d416"
+    }
+  ],
+  "notRun": [
+    "full server build (parent integration)",
+    "original GS/native/Lua",
+    "error reporter f8e328",
+    "real process out-of-memory injection",
+    "following global-table write or protected startup"
+  ],
+  "vmReady": false,
+  "outputs": "Ignored runtime only; snapshots contain source/evidence, no original ELF/PAK/assets copied."
+}

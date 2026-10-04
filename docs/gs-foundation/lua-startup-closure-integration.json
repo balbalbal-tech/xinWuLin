@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "518e292506e2e6b1a3db33e96cbcc282cb76d646",
+  "payloadFilesIncludingManifest": 20,
+  "publicationManifestSha256": "63e2ded6677999361b3e081f0d630161691fdb62dd54115df2dfedd402dc5700",
+  "workerFrozenManifestSha256": "45e28e98f9871e24046ee51036cb44b165328154ab57390161a627fb4fa619b3",
+  "sharedSourceChanges": [
+    "server/GS/LuaFreshTable/Recovered_StackTablePush.cs: exact3 reviewed fragments"
+  ],
+  "parentIndependentValidation": {
+    "configuration": "Release",
+    "newScenarios": 18,
+    "newAssertions": 13980,
+    "originalAndModelChecks": 2843,
+    "independentTraceEvents": 180,
+    "compatibilityCases": 19,
+    "currentDefaultBuilds": 13,
+    "unchangedPriorCSharpSuites": 12,
+    "historicalDependencyFilesExactlyReconstructed": 221,
+    "currentOutputsByteIdenticalToWorkerExecutedHistoricalResults": 31,
+    "historicalBinariesRerunByParentThisSlice": false,
+    "regeneratedEvidenceFilesByteIdentical": 2,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "workerAdditionalValidation": {
+    "currentDefaultBuilds": 14,
+    "historicalBuilds": 72,
+    "historicalAggregatePassed": true,
+    "defaultResultComparisons": 3,
+    "source": "lua-startup-closure/evidence/acceptance-summary.json"
+  },
+  "independentReview": {
+    "productionBlockers": 0,
+    "documentationCorrection": {
+      "path": "docs/gs-foundation/lua-startup-closure/README.md",
+      "beforeSha256": "33faefdca66c72d3b3f781d364eb406e32a7cb4d1d64f97ac43c4f39e9b81edd",
+      "afterSha256": "effd9a6184bbd611ddcc0e9a9d0e2fad146b9a71adfac511c9c4ac4edc027183",
+      "beforeManifestSha256": "45e28e98f9871e24046ee51036cb44b165328154ab57390161a627fb4fa619b3",
+      "afterManifestSha256": "63e2ded6677999361b3e081f0d630161691fdb62dd54115df2dfedd402dc5700",
+      "reason": "Independent review corrected the scope of the compiled-IL allocation check. Production, tests, contracts and outcomes unchanged."
+    }
+  },
+  "parentLogSha256": {
+    "lua-closure-parent-checks.txt": "8175418d72355e79ca7f63dc8a8a6f380e19447c0274683d7035e656cc36dc3d",
+    "lua-closure-parent-clean-build.txt": "ea13bb6a4c9b98e8e0c2d10d1e4cb911d0ab5f045c480896ed8195ec98d59b6f",
+    "lua-closure-parent/unchanged-json-comparison.json": "69e7d4df004bbaafe3e02a8aeec2d3d533d6dcca7b31d5fc80973eda22bd423c",
+    "lua-closure-parent/original-evidence.json": "ff02e4992f176d7f63b5948282378cf128ebfea0cd98e1a37b5a893a25df76ad"
+  },
+  "boundaries": [
+    "Fixed startup n=0 and symbolic error-reporter identity only; no executable delegate or VM-ready flag.",
+    "Full-stack path retains actual published32-byte closure, source charge and slot effects, then stops at unresolved original error before function/kind writes.",
+    "Same actual stack/TableOwner and separate owned closure chain; disposal and unknown native pointer bytes remain explicit.",
+    "Global-table assignment, protected receiver initialization, scripts/host registration and full service startup remain incomplete.",
+    "No original GS/native/Lua execution or worlddb authority."
+  ]
+}
