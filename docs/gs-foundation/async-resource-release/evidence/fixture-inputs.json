@@ -1,0 +1,31 @@
+{
+  "suites": [
+    {
+      "suite": "AsyncStream",
+      "path": "tests/GsFoundation.AsyncStream/Program.cs",
+      "sha256": "175a07558d0804c3c42ba9b6e114b28a002c5f1f33a44d0885bf3ec877fae11d",
+      "literalFileReadAllText": [
+        "docs/gs-foundation/async-stream/evidence/source-checks.json"
+      ]
+    },
+    {
+      "suite": "AsyncUnpublished",
+      "path": "tests/GsFoundation.AsyncUnpublished/Program.cs",
+      "sha256": "7c87f3cfa1939015b9617a92750428e253c84aaadd9d1495497c09c05785442b",
+      "literalFileReadAllText": [
+        "docs/gs-foundation/async-stream/evidence/source-checks.json"
+      ]
+    },
+    {
+      "suite": "AsyncInitResources",
+      "path": "tests/GsFoundation.AsyncInitResources/Program.cs",
+      "sha256": "98334d44f3f724874e35da321e8e8544fcb32808db3df833a757bd4ff3a786b7",
+      "literalFileReadAllText": []
+    }
+  ],
+  "fixture": {
+    "path": "docs/gs-foundation/async-stream/evidence/source-checks.json",
+    "sha256": "148d8878c571be440d04cd96abeadf08c37c4b884189cc2c3a95a7b244b8f11f"
+  },
+  "initialIncompleteSnapshot": "initial-before-fixture-missing.txt records a missing required fixture before behavior assertions; it was restored from the pinned baseline, then all 12 historical runs passed. No historical test was edited."
+}

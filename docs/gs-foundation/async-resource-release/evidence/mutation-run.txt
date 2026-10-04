@@ -1,0 +1,12 @@
+omit_actual_count_decrement COMPILED -6
+wrong_supported_initial_count COMPILED -6
+allow_direct_destroy_pending_empty COMPILED -6
+omit_actual_uninit COMPILED -6
+omit_source_destructor COMPILED -6
+omit_exact_arena_remove COMPILED -6
+omit_actual_drop COMPILED -6
+repeat_completed_uninit COMPILED -6
+skip_release_uninit_after_prior_manual COMPILED -6
+invent_resume_source_return COMPILED -6
+return_completed_as_second_source_release COMPILED -6
+PASS 11 compiled nonzero exits; temporary source/build trees removed

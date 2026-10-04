@@ -1,0 +1,720 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "targetCommit": "dd6b024c4276991cf169750bd9903b7b6ad855d4",
+  "instructions": [
+    {
+      "address": "0x4aa19e",
+      "bytes": "488b15b3f89d01488d5210488910",
+      "meaning": "constructor binds original Async vtable"
+    },
+    {
+      "address": "0x4aa1b0",
+      "bytes": "48c7402001000000",
+      "meaning": "refcount starts1"
+    },
+    {
+      "address": "0x4aa1c0",
+      "bytes": "ba10000000be000000004889c7e89610",
+      "meaning": "zero16 peer bytes through memset"
+    },
+    {
+      "address": "0x4aa1d6",
+      "bytes": "c74028ffffffff",
+      "meaning": "descriptor -1"
+    },
+    {
+      "address": "0x4aa1e1",
+      "bytes": "48c74030ffffffff",
+      "meaning": "field30 -1"
+    },
+    {
+      "address": "0x4aa1ed",
+      "bytes": "48c74038ffffffff",
+      "meaning": "field38 -1"
+    },
+    {
+      "address": "0x4aa1f9",
+      "bytes": "48c7405000000000",
+      "meaning": "user tag zero"
+    },
+    {
+      "address": "0x4aa205",
+      "bytes": "48c7405800000000",
+      "meaning": "buffer owner null"
+    },
+    {
+      "address": "0x4aa211",
+      "bytes": "c7406000000000",
+      "meaning": "reported buffer size zero"
+    },
+    {
+      "address": "0x4aa21c",
+      "bytes": "48c7406800000000",
+      "meaning": "cached data null"
+    },
+    {
+      "address": "0x4aa228",
+      "bytes": "c7407000000000",
+      "meaning": "consumed cursor zero"
+    },
+    {
+      "address": "0x4aa233",
+      "bytes": "c7407400000000",
+      "meaning": "received cursor zero"
+    },
+    {
+      "address": "0x4aa23e",
+      "bytes": "c7407800000000",
+      "meaning": "outgoing state zero"
+    },
+    {
+      "address": "0x4aa249",
+      "bytes": "c7407c00000000",
+      "meaning": "incoming state zero"
+    },
+    {
+      "address": "0x4aa254",
+      "bytes": "48c7808000000000000000",
+      "meaning": "outgoing transform callback null"
+    },
+    {
+      "address": "0x4aa263",
+      "bytes": "48c7808800000000000000",
+      "meaning": "incoming transform callback null"
+    },
+    {
+      "address": "0x4aa272",
+      "bytes": "48c7400800000000",
+      "meaning": "outgoing identify callback null"
+    },
+    {
+      "address": "0x4aa27e",
+      "bytes": "48c7401000000000",
+      "meaning": "incoming identify callback null"
+    },
+    {
+      "address": "0x4aa28a",
+      "bytes": "c7401800000000",
+      "meaning": "outgoing identify state zero"
+    },
+    {
+      "address": "0x4aa295",
+      "bytes": "c7401c00000000",
+      "meaning": "incoming identify state zero"
+    },
+    {
+      "address": "0x4aa2a0",
+      "bytes": "48c7809000000004000000c9c3",
+      "meaning": "QWORD width4 followed by return; no field98 write"
+    },
+    {
+      "address": "0x4ac008",
+      "bytes": "4883c020",
+      "meaning": "AddRef uses object+20"
+    },
+    {
+      "address": "0x4aa154",
+      "bytes": "4883c020",
+      "meaning": "Release uses object+20"
+    },
+    {
+      "address": "0x4aa163",
+      "bytes": "837dfc0074058b45fceb11",
+      "meaning": "destroy only on equal zero; other counts return EAX"
+    },
+    {
+      "address": "0x4aa530",
+      "bytes": "c7407800000000",
+      "meaning": "cleanup zeros outgoing state first"
+    },
+    {
+      "address": "0x4aa5a6",
+      "bytes": "4883c010",
+      "meaning": "cleanup buffer release virtual+10"
+    },
+    {
+      "address": "0x4aa5be",
+      "bytes": "48c7405800000000",
+      "meaning": "cleanup clears buffer ownership after Release"
+    },
+    {
+      "address": "0x4aa5ca",
+      "bytes": "c7406000000000",
+      "meaning": "cleanup clears cached size"
+    },
+    {
+      "address": "0x4aa5d5",
+      "bytes": "48c7406800000000",
+      "meaning": "cleanup clears cached data"
+    },
+    {
+      "address": "0x4aa5fa",
+      "bytes": "83f8ff7419",
+      "meaning": "skip close when descriptor -1"
+    },
+    {
+      "address": "0x4aa611",
+      "bytes": "c74028ffffffff",
+      "meaning": "descriptor reset after close"
+    },
+    {
+      "address": "0x4aa61c",
+      "bytes": "c7809800000000000000",
+      "meaning": "cleanup assigns field98 zero"
+    },
+    {
+      "address": "0x4ab605",
+      "bytes": "837dcc01741c",
+      "meaning": "actual setup return must equal1 before object allocation"
+    },
+    {
+      "address": "0x4ab627",
+      "bytes": "bfa0000000",
+      "meaning": "actual stream object extent a0"
+    },
+    {
+      "address": "0x4ab66c",
+      "bytes": "c7459001000080",
+      "meaning": "epoll event bits80000001 before initializer"
+    },
+    {
+      "address": "0x4ab6e0",
+      "bytes": "837dcc00741ec745d0ffffffff",
+      "meaning": "caller transfers descriptor only on initializer nonzero"
+    },
+    {
+      "address": "0x4a7886",
+      "bytes": "837de000747e",
+      "meaning": "opaque producer must return nonzero"
+    },
+    {
+      "address": "0x4a7890",
+      "bytes": "4885c0746e",
+      "meaning": "producer returned null buffer selects separate branch"
+    },
+    {
+      "address": "0x4a78ca",
+      "bytes": "48836de8028345e402",
+      "meaning": "temporary buffer data-2 and size+2"
+    },
+    {
+      "address": "0x4a78da",
+      "bytes": "668910",
+      "meaning": "write low16 total into headroom"
+    },
+    {
+      "address": "0x4a78fd",
+      "bytes": "837de0017507",
+      "meaning": "send must return1"
+    },
+    {
+      "address": "0x4a791a",
+      "bytes": "4883c010",
+      "meaning": "always release nonnull temporary buffer at common exit"
+    }
+  ],
+  "calls": [
+    {
+      "address": "0x4aa195",
+      "target": "0x4abc34"
+    },
+    {
+      "address": "0x4abc47",
+      "target": "0x4a3a56"
+    },
+    {
+      "address": "0x4aa1cd",
+      "target": "0x44b268"
+    },
+    {
+      "address": "0x4ac00f",
+      "target": "0x4a39b6"
+    },
+    {
+      "address": "0x4aa15b",
+      "target": "0x4a39da"
+    },
+    {
+      "address": "0x4aa175",
+      "target": "0x4aa62c"
+    },
+    {
+      "address": "0x4aa64b",
+      "target": "0x4aa50e"
+    },
+    {
+      "address": "0x4aa65e",
+      "target": "0x4aa2ae"
+    },
+    {
+      "address": "0x4aa66a",
+      "target": "0x13543c0"
+    },
+    {
+      "address": "0x4aa608",
+      "target": "0x4a7086"
+    },
+    {
+      "address": "0x4ab5fd",
+      "target": "0x4a77fe"
+    },
+    {
+      "address": "0x4ab616",
+      "target": "0x4a7086"
+    },
+    {
+      "address": "0x4ab62c",
+      "target": "0x1355000"
+    },
+    {
+      "address": "0x4ab63a",
+      "target": "0x4aa182"
+    },
+    {
+      "address": "0x4ab68f",
+      "target": "0x44ae48"
+    },
+    {
+      "address": "0x4ab6d8",
+      "target": "0x4aa2ca"
+    },
+    {
+      "address": "0x4a787e",
+      "target": "0x4a75cb"
+    },
+    {
+      "address": "0x4a78f5",
+      "target": "0x4a7244"
+    },
+    {
+      "address": "0x4aa3b7",
+      "target": "0x4a2e48"
+    },
+    {
+      "address": "0x4aa443",
+      "target": "0x4a73f6"
+    },
+    {
+      "address": "0x4aa45d",
+      "target": "0x4abbdc"
+    },
+    {
+      "address": "0x4aa487",
+      "target": "0x44afc8"
+    }
+  ],
+  "vtable": {
+    "symbol": "_ZTV20KG_AsyncSocketStream",
+    "address": "0x1c20780",
+    "size": 128,
+    "slots": [
+      {
+        "offset": "0x8",
+        "target": "0x4abff8"
+      },
+      {
+        "offset": "0x10",
+        "target": "0x4aa144"
+      },
+      {
+        "offset": "0x38",
+        "target": "0x4aab84"
+      }
+    ]
+  },
+  "functions": [
+    {
+      "start": "0x4aa182",
+      "endExclusive": "0x4aa2ae",
+      "sha256": "602170e7ee478b2d48a29528eb8ee1cc7cf2b6beb2cd5e80d86ba98425e9d9f8"
+    },
+    {
+      "start": "0x4aa2ae",
+      "endExclusive": "0x4aa2ca",
+      "sha256": "8a45c98cba6b28e17d94b6b5b43df6dde5baa9a802c160fd2b3f5f33075dd5ec"
+    },
+    {
+      "start": "0x4abc34",
+      "endExclusive": "0x4abc8e",
+      "sha256": "b9bb48d9d893d49005ad208a13e353340f0212e54b5d4808460279b4a903b78f"
+    },
+    {
+      "start": "0x4abff8",
+      "endExclusive": "0x4ac016",
+      "sha256": "ec32c93c84efb160ff4a8c2b1448536601c146f365417c123632abf08ca0ae1f"
+    },
+    {
+      "start": "0x4aa144",
+      "endExclusive": "0x4aa182",
+      "sha256": "2874b70f9ce878cb670c56e4acdd6fd893302c35cc1a4ab844c03f15013eb4a2"
+    },
+    {
+      "start": "0x4aa50e",
+      "endExclusive": "0x4aa62c",
+      "sha256": "2b7274f24073b507593354e00726929916725f9d17c2a2ac07d34c5b6ba9f5ce"
+    },
+    {
+      "start": "0x4aa62c",
+      "endExclusive": "0x4aa67c",
+      "sha256": "ac861d89d7fe12f5b3b9bd29ba9567c5242570dab7c934a31d268d36f73f60de"
+    },
+    {
+      "start": "0x4aa2ca",
+      "endExclusive": "0x4aa50e",
+      "sha256": "873933af8f4f5a7c9abfa4f3e5090d66dc9c87e069f59a31c829642e47171fb6"
+    },
+    {
+      "start": "0x4a77fe",
+      "endExclusive": "0x4a793c",
+      "sha256": "2a3a18ca1bad69f42f53acbb713519cea33ee052a5d3cdb70042ffc96e40ddae"
+    },
+    {
+      "start": "0x4a3a56",
+      "endExclusive": "0x4a3a72",
+      "sha256": "40f080d0f05bd4ad27b447e3b4b824779e3664aa3934c1592be9cad498945dc1"
+    }
+  ],
+  "dependencyPins": [
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    }
+  ],
+  "nativeExecuted": false,
+  "producerBodyInspected": false,
+  "implementationWritten": true,
+  "fieldWriteModel": {
+    "constructor": [
+      {
+        "address": "0x4a3a6d",
+        "bytes": "488910",
+        "offset": 0,
+        "length": 8,
+        "value": 29492848
+      },
+      {
+        "address": "0x4abc5b",
+        "bytes": "488910",
+        "offset": 0,
+        "length": 8,
+        "value": 29493648
+      },
+      {
+        "address": "0x4abc62",
+        "bytes": "48c7400800000000",
+        "offset": 8,
+        "length": 8,
+        "value": 0
+      },
+      {
+        "address": "0x4abc6e",
+        "bytes": "48c7401000000000",
+        "offset": 16,
+        "length": 8,
+        "value": 0
+      },
+      {
+        "address": "0x4abc7a",
+        "bytes": "c7401800000000",
+        "offset": 24,
+        "length": 4,
+        "value": 0
+      },
+      {
+        "address": "0x4abc85",
+        "bytes": "c7401c00000000",
+        "offset": 28,
+        "length": 4,
+        "value": 0
+      },
+      {
+        "address": "0x4aa1a9",
+        "bytes": "488910",
+        "offset": 0,
+        "length": 8,
+        "value": 29493136
+      },
+      {
+        "address": "0x4aa1b0",
+        "bytes": "48c7402001000000",
+        "offset": 32,
+        "length": 8,
+        "value": 1
+      },
+      {
+        "address": "0x4aa1cd",
+        "bytes": "e89610faff",
+        "offset": 64,
+        "length": 16,
+        "value": 0
+      },
+      {
+        "address": "0x4aa1d6",
+        "bytes": "c74028ffffffff",
+        "offset": 40,
+        "length": 4,
+        "value": 4294967295
+      },
+      {
+        "address": "0x4aa1e1",
+        "bytes": "48c74030ffffffff",
+        "offset": 48,
+        "length": 8,
+        "value": 18446744073709551615
+      },
+      {
+        "address": "0x4aa1ed",
+        "bytes": "48c74038ffffffff",
+        "offset": 56,
+        "length": 8,
+        "value": 18446744073709551615
+      },
+      {
+        "address": "0x4aa1f9",
+        "bytes": "48c7405000000000",
+        "offset": 80,
+        "length": 8,
+        "value": 0
+      },
+      {
+        "address": "0x4aa205",
+        "bytes": "48c7405800000000",
+        "offset": 88,
+        "length": 8,
+        "value": 0
+      },
+      {
+        "address": "0x4aa211",
+        "bytes": "c7406000000000",
+        "offset": 96,
+        "length": 4,
+        "value": 0
+      },
+      {
+        "address": "0x4aa21c",
+        "bytes": "48c7406800000000",
+        "offset": 104,
+        "length": 8,
+        "value": 0
+      },
+      {
+        "address": "0x4aa228",
+        "bytes": "c7407000000000",
+        "offset": 112,
+        "length": 4,
+        "value": 0
+      },
+      {
+        "address": "0x4aa233",
+        "bytes": "c7407400000000",
+        "offset": 116,
+        "length": 4,
+        "value": 0
+      },
+      {
+        "address": "0x4aa23e",
+        "bytes": "c7407800000000",
+        "offset": 120,
+        "length": 4,
+        "value": 0
+      },
+      {
+        "address": "0x4aa249",
+        "bytes": "c7407c00000000",
+        "offset": 124,
+        "length": 4,
+        "value": 0
+      },
+      {
+        "address": "0x4aa254",
+        "bytes": "48c7808000000000000000",
+        "offset": 128,
+        "length": 8,
+        "value": 0
+      },
+      {
+        "address": "0x4aa263",
+        "bytes": "48c7808800000000000000",
+        "offset": 136,
+        "length": 8,
+        "value": 0
+      },
+      {
+        "address": "0x4aa272",
+        "bytes": "48c7400800000000",
+        "offset": 8,
+        "length": 8,
+        "value": 0
+      },
+      {
+        "address": "0x4aa27e",
+        "bytes": "48c7401000000000",
+        "offset": 16,
+        "length": 8,
+        "value": 0
+      },
+      {
+        "address": "0x4aa28a",
+        "bytes": "c7401800000000",
+        "offset": 24,
+        "length": 4,
+        "value": 0
+      },
+      {
+        "address": "0x4aa295",
+        "bytes": "c7401c00000000",
+        "offset": 28,
+        "length": 4,
+        "value": 0
+      },
+      {
+        "address": "0x4aa2a0",
+        "bytes": "48c7809000000004000000",
+        "offset": 144,
+        "length": 8,
+        "value": 4
+      }
+    ],
+    "freshCleanup": [
+      {
+        "address": "0x4aa530",
+        "bytes": "c7407800000000",
+        "offset": 120,
+        "length": 4,
+        "value": 0
+      },
+      {
+        "address": "0x4aa53b",
+        "bytes": "c7407c00000000",
+        "offset": 124,
+        "length": 4,
+        "value": 0
+      },
+      {
+        "address": "0x4aa546",
+        "bytes": "48c7808000000000000000",
+        "offset": 128,
+        "length": 8,
+        "value": 0
+      },
+      {
+        "address": "0x4aa555",
+        "bytes": "48c7808800000000000000",
+        "offset": 136,
+        "length": 8,
+        "value": 0
+      },
+      {
+        "address": "0x4aa564",
+        "bytes": "48c7400800000000",
+        "offset": 8,
+        "length": 8,
+        "value": 0
+      },
+      {
+        "address": "0x4aa570",
+        "bytes": "48c7401000000000",
+        "offset": 16,
+        "length": 8,
+        "value": 0
+      },
+      {
+        "address": "0x4aa57c",
+        "bytes": "c7401800000000",
+        "offset": 24,
+        "length": 4,
+        "value": 0
+      },
+      {
+        "address": "0x4aa587",
+        "bytes": "c7401c00000000",
+        "offset": 28,
+        "length": 4,
+        "value": 0
+      },
+      {
+        "address": "0x4aa5ca",
+        "bytes": "c7406000000000",
+        "offset": 96,
+        "length": 4,
+        "value": 0
+      },
+      {
+        "address": "0x4aa5d5",
+        "bytes": "48c7406800000000",
+        "offset": 104,
+        "length": 8,
+        "value": 0
+      },
+      {
+        "address": "0x4aa5e1",
+        "bytes": "c7407000000000",
+        "offset": 112,
+        "length": 4,
+        "value": 0
+      },
+      {
+        "address": "0x4aa5ec",
+        "bytes": "c7407400000000",
+        "offset": 116,
+        "length": 4,
+        "value": 0
+      },
+      {
+        "address": "0x4aa61c",
+        "bytes": "c7809800000000000000",
+        "offset": 152,
+        "length": 4,
+        "value": 0
+      }
+    ],
+    "destructor": [
+      {
+        "address": "0x4aa2c5",
+        "bytes": "488910",
+        "offset": 0,
+        "length": 8,
+        "value": 29493136
+      }
+    ],
+    "freshKnownBytes": 144,
+    "afterCleanupKnownBytes": 148,
+    "unknownRangesAfterCleanup": [
+      [
+        44,
+        48
+      ],
+      [
+        100,
+        104
+      ],
+      [
+        156,
+        160
+      ]
+    ],
+    "freshBranchSkips": [
+      "buffer Release",
+      "conditional buffer owner null store",
+      "descriptor close",
+      "conditional descriptor reset"
+    ]
+  },
+  "vtableBindings": [
+    {
+      "got": "0x1e8a410",
+      "symbol": "_ZTV8IUnknown",
+      "target": "0x1c20660"
+    },
+    {
+      "got": "0x1e8c010",
+      "symbol": "_ZTV16IKG_SocketStream",
+      "target": "0x1c20980"
+    },
+    {
+      "got": "0x1e89a58",
+      "symbol": "_ZTV20KG_AsyncSocketStream",
+      "target": "0x1c20780"
+    }
+  ]
+}

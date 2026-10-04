@@ -1,0 +1,27 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj (in 76 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/tests/GsFoundation.AsyncStream/GsFoundation.AsyncStream.Tests.csproj (in 85 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/server/GS/AsyncStream/GsFoundation.AsyncStream.csproj (in 2 ms).
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/async-stream/bin/module/Debug/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.AsyncStream.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/async-stream/bin/tests/Debug/net8.0/GsFoundation.AsyncStream.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.18
+Unhandled exception. System.TypeInitializationException: The type initializer for 'Program' threw an exception.
+ ---> System.IO.DirectoryNotFoundException: Could not find a part of the path '/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/docs/gs-foundation/async-stream/evidence/source-checks.json'.
+   at Interop.ThrowExceptionForIoErrno(ErrorInfo errorInfo, String path, Boolean isDirError)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String path, OpenFlags flags, Int32 mode, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, UnixFileMode openPermissions, Int64& fileLength, UnixFileMode& filePermissions, Boolean failForSymlink, Boolean& wasSymlink, Func`4 createOpenException)
+   at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode)
+   at System.IO.StreamReader.ValidateArgsAndOpenPath(String path, Encoding encoding, Int32 bufferSize)
+   at System.IO.File.ReadAllText(String path, Encoding encoding)
+   at Program..cctor() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/tests/GsFoundation.AsyncStream/Program.cs:line 11
+   --- End of inner exception stack trace ---
+   at Program.Check(Boolean ok, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/tests/GsFoundation.AsyncStream/Program.cs:line 12
+   at Program.<>c.<Main>b__14_0() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/tests/GsFoundation.AsyncStream/Program.cs:line 45
+   at Program.Test(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/tests/GsFoundation.AsyncStream/Program.cs:line 14
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/tests/GsFoundation.AsyncStream/Program.cs:line 42

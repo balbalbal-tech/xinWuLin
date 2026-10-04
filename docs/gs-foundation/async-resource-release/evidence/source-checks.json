@@ -1,0 +1,165 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "regions": [
+    {
+      "address": "0x4a39e9",
+      "bytes": "b8fffffffff00fc101ffc8",
+      "meaning": "atomic DWORD decrement returns post count"
+    },
+    {
+      "address": "0x4aa154",
+      "bytes": "4883c0204889c7",
+      "meaning": "actual object reference offset20"
+    },
+    {
+      "address": "0x4aa163",
+      "bytes": "837dfc0074058b45fceb11488b45e84889",
+      "meaning": "equal zero only selects cleanup"
+    },
+    {
+      "address": "0x4aa17a",
+      "bytes": "b800000000c9c3",
+      "meaning": "Release returns0 after full lifetime"
+    },
+    {
+      "address": "0x4aa643",
+      "bytes": "be00000000",
+      "meaning": "cleanup passes unused UnInit second argument0"
+    },
+    {
+      "address": "0x4ab70a",
+      "bytes": "837dd4007418",
+      "meaning": "failed uninitialized caller skips UnInit"
+    },
+    {
+      "address": "0x4ab6e6",
+      "bytes": "c745d0ffffffffc745d401000000",
+      "meaning": "helper success clears local fd and sets initialized flag"
+    },
+    {
+      "address": "0x4ab917",
+      "bytes": "488b004883c01048",
+      "meaning": "batch pending stream Release slot10"
+    },
+    {
+      "address": "0x4ab996",
+      "bytes": "488b004883c01048",
+      "meaning": "batch returned stream Release slot10"
+    },
+    {
+      "address": "0x4ab677",
+      "bytes": "48894594",
+      "meaning": "epoll userdata stores actual body at packed offset4"
+    },
+    {
+      "address": "0x4ab66c",
+      "bytes": "c7459001000080",
+      "meaning": "epoll event bits80000001"
+    }
+  ],
+  "calls": [
+    {
+      "address": "0x4aa15b",
+      "target": "0x4a39da"
+    },
+    {
+      "address": "0x4aa175",
+      "target": "0x4aa62c"
+    },
+    {
+      "address": "0x4aa64b",
+      "target": "0x4aa50e"
+    },
+    {
+      "address": "0x4aa65e",
+      "target": "0x4aa2ae"
+    },
+    {
+      "address": "0x4aa66a",
+      "target": "0x13543c0"
+    },
+    {
+      "address": "0x4ab73b",
+      "target": "0x4aa2ae"
+    },
+    {
+      "address": "0x4ab743",
+      "target": "0x13543c0"
+    },
+    {
+      "address": "0x4ab75b",
+      "target": "0x4a7086"
+    },
+    {
+      "address": "0x4ab68f",
+      "target": "0x44ae48"
+    },
+    {
+      "address": "0x4ab6d8",
+      "target": "0x4aa2ca"
+    }
+  ],
+  "functions": [
+    {
+      "address": "0x4aa144",
+      "size": 61,
+      "name": "Release",
+      "sha256": "6129ce0822aef65ad0d0e1947056c51c2c2df9c494dd5eaeb100d122a47646a9"
+    },
+    {
+      "address": "0x4a39da",
+      "size": 36,
+      "name": "atomic decrement",
+      "sha256": "d3b6094c9f9f80796b9bc0bda5804fd8dc3c18d893c3bd5cc29d14ce6f744258"
+    },
+    {
+      "address": "0x4aa62c",
+      "size": 79,
+      "name": "zero-count lifetime",
+      "sha256": "efe3a6df92870e47c931a33b9fc0ed533941a15e70a62456e6ad78541684aeff"
+    },
+    {
+      "address": "0x4aa2ae",
+      "size": 28,
+      "name": "direct destructor",
+      "sha256": "8a45c98cba6b28e17d94b6b5b43df6dde5baa9a802c160fd2b3f5f33075dd5ec"
+    },
+    {
+      "address": "0x4ab4e6",
+      "size": 676,
+      "name": "formal helper",
+      "sha256": "15ff8731f9c2c64f5dcf860220c2078fadc38ac05eae14805f0d7dd25a51dde0"
+    },
+    {
+      "address": "0x4ab78a",
+      "size": 580,
+      "name": "batch success and rollback",
+      "sha256": "a681f5a179dcae798d6d4f84e43daa502abea8bec231aa04ac3581ff9084bd5f"
+    }
+  ],
+  "aliases": [
+    {
+      "address": "0x13543c0",
+      "names": [
+        "_ZdaPv",
+        "_ZdaPvRKSt9nothrow_t",
+        "_ZdlPv",
+        "_ZdlPvRKSt9nothrow_t",
+        "__libc_free",
+        "cfree",
+        "free"
+      ]
+    },
+    {
+      "address": "0x1355000",
+      "names": [
+        "_Znam",
+        "_Znwm"
+      ]
+    }
+  ],
+  "vtableRelease": {
+    "slot": "0x1c207a0",
+    "bytes": "44a14a0000000000"
+  }
+}

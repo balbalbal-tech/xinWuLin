@@ -1,0 +1,46 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/runtime/gs-foundation/async-stream/bin/module/Debug/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/runtime/gs-foundation/setup-payload/bin/module/Debug/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/runtime/gs-foundation/listener-startup/bin/module/Debug/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/runtime/gs-foundation/setup-send-linux-x64/bin/module/Debug/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.AsyncResourceRelease.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/runtime/gs-foundation/async-resource-release/bin/tests/Debug/net8.0/GsFoundation.AsyncResourceRelease.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.00
+PASS real initial source reference to zero, actual UnInit and destruction
+PASS paired admission and labelled unsupported-count models
+PASS all injected lifecycle prefixes and retained empty-resource owner
+PASS actual buffer borrow refusal and matched continuation
+PASS thread and ended-session admission
+PASS concurrent release after independent acceptor disposal
+PASS unchanged direct destruction and internal type surface
+PASS first Release still calls UnInit after prior explicit UnInit
+PASS 8 scenarios / 203 assertions / 21 actual own-loopback candidates
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.AsyncResourceRelease.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/runtime/gs-foundation/async-resource-release/bin/tests/Release/net8.0/GsFoundation.AsyncResourceRelease.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.07
+PASS real initial source reference to zero, actual UnInit and destruction
+PASS paired admission and labelled unsupported-count models
+PASS all injected lifecycle prefixes and retained empty-resource owner
+PASS actual buffer borrow refusal and matched continuation
+PASS thread and ended-session admission
+PASS concurrent release after independent acceptor disposal
+PASS unchanged direct destruction and internal type surface
+PASS first Release still calls UnInit after prior explicit UnInit
+PASS 8 scenarios / 203 assertions / 21 actual own-loopback candidates

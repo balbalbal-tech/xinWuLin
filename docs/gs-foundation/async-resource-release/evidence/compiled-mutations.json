@@ -1,0 +1,115 @@
+{
+  "criterion": "Successfully compiled mutant exits nonzero; cleanup refusal may mask a prior assertion. Compiler errors and timeouts never count.",
+  "results": [
+    {
+      "name": "omit_actual_count_decrement",
+      "path": "server/GS/AsyncStream/New_AsyncResourceRelease.cs",
+      "before": "Interlocked.Decrement(ref Recovered_ReferenceCountAt20)",
+      "after": "0",
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "Unhandled exception. System.InvalidOperationException: Only completed actual UnInit may finish zero-reference release.\n   at Jianxia2.Server.GS.NewUnpublishedAsyncArena.NewAsyncResourceSession.NewFinishResourceRelease() in <mutant>/server/GS/AsyncStream/New_AsyncResourceRelease.cs:line 88\n   at Jianxia2.Server.GS.NewLinuxAsyncResourceRelease.Release(NewAsyncResourceSession stream, NewAsyncCandidateAccess accepted, NewAsyncReleaseProbe probe) in <mutant>/server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs:line 40\n   at Jianxia2.Server.GS.NewLinuxAsyncResourceRelease.NewReleaseForTest(NewAsyncResourceSession stream, NewAsyncCandidateAccess accepted, NewAsyncReleaseProbe probe) in <mutant>/server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs:line 50\n   at Program.Normal() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 50\n   at Program.Run(String name, Action f) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 15\n   at Program.Main() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 209\n"
+    },
+    {
+      "name": "wrong_supported_initial_count",
+      "path": "server/GS/AsyncStream/New_AsyncResourceRelease.cs",
+      "before": "if (body.Recovered_ReferenceCountAt20 != 1)",
+      "after": "if (body.Recovered_ReferenceCountAt20 != 2)",
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "Unhandled exception. System.InvalidOperationException: NEW resource Release supports this caller's sole initial source reference only.\n   at Jianxia2.Server.GS.NewUnpublishedAsyncArena.NewAsyncResourceSession.NewAdmitResourceRelease(Object candidate) in <mutant>/server/GS/AsyncStream/New_AsyncResourceRelease.cs:line 59\n   at Jianxia2.Server.GS.NewLinuxAsyncResourceRelease.Release(NewAsyncResourceSession stream, NewAsyncCandidateAccess accepted, NewAsyncReleaseProbe probe) in <mutant>/server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs:line 23\n   at Jianxia2.Server.GS.NewLinuxAsyncResourceRelease.NewReleaseForTest(NewAsyncResourceSession stream, NewAsyncCandidateAccess accepted, NewAsyncReleaseProbe probe) in <mutant>/server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs:line 50\n   at Program.Normal() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 50\n   at Program.Run(String name, Action f) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 15\n   at Program.Main() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 209\n"
+    },
+    {
+      "name": "allow_direct_destroy_pending_empty",
+      "path": "server/GS/AsyncStream/New_UnpublishedAsyncArena.cs",
+      "before": "body.NewResourceRelease is NewAsyncReleaseProgress.Pending or NewAsyncReleaseProgress.UnInitCompleted ||",
+      "after": "false ||",
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "PASS real initial source reference to zero, actual UnInit and destruction\nPASS paired admission and labelled unsupported-count models\nUnhandled exception. System.Exception: Expected InvalidOperationException: public direct destruction cannot bypass pending Release\n   at Program.Throws[T](Action f, String why) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 14\n   at Program.FaultPrefixes() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 109\n   at Program.Run(String name, Action f) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 15\n   at Program.Main() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 211\n"
+    },
+    {
+      "name": "omit_actual_uninit",
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs",
+      "before": "NewLinuxAsyncResourceCore.Recovered_UnInit(stream, accepted);",
+      "after": "// omitted UnInit",
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "Unhandled exception. System.InvalidOperationException: Only completed actual UnInit may finish zero-reference release.\n   at Jianxia2.Server.GS.NewUnpublishedAsyncArena.NewAsyncResourceSession.NewFinishResourceRelease() in <mutant>/server/GS/AsyncStream/New_AsyncResourceRelease.cs:line 88\n   at Jianxia2.Server.GS.NewLinuxAsyncResourceRelease.Release(NewAsyncResourceSession stream, NewAsyncCandidateAccess accepted, NewAsyncReleaseProbe probe) in <mutant>/server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs:line 40\n   at Jianxia2.Server.GS.NewLinuxAsyncResourceRelease.NewReleaseForTest(NewAsyncResourceSession stream, NewAsyncCandidateAccess accepted, NewAsyncReleaseProbe probe) in <mutant>/server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs:line 50\n   at Program.Normal() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 50\n   at Program.Run(String name, Action f) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 15\n   at Program.Main() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 209\n"
+    },
+    {
+      "name": "omit_source_destructor",
+      "path": "server/GS/AsyncStream/New_AsyncResourceRelease.cs",
+      "before": "body.Recovered_Destructor();",
+      "after": "// omitted Destructor",
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "Unhandled exception. System.Exception: complete normal store sequence fits fixed witness\n   at Program.Check(Boolean yes, String why) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 12\n   at Program.Normal() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 57\n   at Program.Run(String name, Action f) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 15\n   at Program.Main() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 209\n"
+    },
+    {
+      "name": "omit_exact_arena_remove",
+      "path": "server/GS/AsyncStream/New_AsyncResourceRelease.cs",
+      "before": "arena.objects.Remove(owner);",
+      "after": "// omitted removal",
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "Unhandled exception. System.Exception: same body removed, matching handle retired once\n   at Program.Check(Boolean yes, String why) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 12\n   at Program.Normal() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 54\n   at Program.Run(String name, Action f) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 15\n   at Program.Main() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 209\n"
+    },
+    {
+      "name": "omit_actual_drop",
+      "path": "server/GS/AsyncStream/New_AsyncResourceRelease.cs",
+      "before": "body.NewDropOwnership();",
+      "after": "// omitted Drop",
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "Unhandled exception. System.Exception: actual count then drop\n   at Program.Check(Boolean yes, String why) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 12\n   at Program.Normal() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 51\n   at Program.Run(String name, Action f) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 15\n   at Program.Main() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 209\n"
+    },
+    {
+      "name": "repeat_completed_uninit",
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs",
+      "before": "if (stream.NewReleaseNeedsUnInit)",
+      "after": "if (true)",
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "PASS real initial source reference to zero, actual UnInit and destruction\nPASS paired admission and labelled unsupported-count models\nUnhandled exception. System.Exception: no repeat decrement or actual close\n   at Program.Check(Boolean yes, String why) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 12\n   at Program.FaultPrefixes() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 121\n   at Program.Run(String name, Action f) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 15\n   at Program.Main() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 211\n"
+    },
+    {
+      "name": "skip_release_uninit_after_prior_manual",
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs",
+      "before": "if (stream.NewReleaseNeedsUnInit)",
+      "after": "if (stream.NewReleaseNeedsUnInit && stream.Phase != NewAsyncResourcePhase.Uninitialized)",
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "PASS real initial source reference to zero, actual UnInit and destruction\nPASS paired admission and labelled unsupported-count models\nPASS all injected lifecycle prefixes and retained empty-resource owner\nPASS actual buffer borrow refusal and matched continuation\nPASS thread and ended-session admission\nPASS concurrent release after independent acceptor disposal\nPASS unchanged direct destruction and internal type surface\nUnhandled exception. System.InvalidOperationException: Only completed actual UnInit may finish zero-reference release.\n   at Jianxia2.Server.GS.NewUnpublishedAsyncArena.NewAsyncResourceSession.NewFinishResourceRelease() in <mutant>/server/GS/AsyncStream/New_AsyncResourceRelease.cs:line 88\n   at Jianxia2.Server.GS.NewLinuxAsyncResourceRelease.Release(NewAsyncResourceSession stream, NewAsyncCandidateAccess accepted, NewAsyncReleaseProbe probe) in <mutant>/server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs:line 40\n   at Jianxia2.Server.GS.NewLinuxAsyncResourceRelease.NewReleaseForTest(NewAsyncResourceSession stream, NewAsyncCandidateAccess accepted, NewAsyncReleaseProbe probe) in <mutant>/server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs:line 50\n   at Program.PriorManualUnInit() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 203\n   at Program.Run(String name, Action f) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 15\n   at Program.Main() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 216\n"
+    },
+    {
+      "name": "invent_resume_source_return",
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs",
+      "before": "admission == NewAsyncReleaseAdmission.First ? 0 : null",
+      "after": "0",
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "PASS real initial source reference to zero, actual UnInit and destruction\nPASS paired admission and labelled unsupported-count models\nUnhandled exception. System.Exception: resumed cleanup does not invent original call return\n   at Program.Check(Boolean yes, String why) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 12\n   at Program.FaultPrefixes() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 120\n   at Program.Run(String name, Action f) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 15\n   at Program.Main() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 211\n"
+    },
+    {
+      "name": "return_completed_as_second_source_release",
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs",
+      "before": "new(NewAsyncResourceReleaseStatus.AlreadyReleased, null)",
+      "after": "new(NewAsyncResourceReleaseStatus.Released, 0)",
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "Unhandled exception. System.Exception: same still-valid private session reads only completion metadata\n   at Program.Check(Boolean yes, String why) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 12\n   at Program.Normal() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 59\n   at Program.Run(String name, Action f) in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 15\n   at Program.Main() in <mutant>/tests/GsFoundation.AsyncResourceRelease/Program.cs:line 209\n"
+    }
+  ]
+}

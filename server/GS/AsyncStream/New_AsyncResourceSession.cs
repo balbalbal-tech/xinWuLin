@@ -112,15 +112,16 @@ public sealed partial class NewUnpublishedAsyncArena
         => NewAsyncResourceSession.Acquire(this, owner);
 
     // This is a production ownership interface, not the old test body getter.
-    internal sealed class NewAsyncResourceSession : IDisposable
+    internal sealed partial class NewAsyncResourceSession : IDisposable
     {
         private readonly NewUnpublishedAsyncArena arena;
         private readonly KG_AsyncSocketStream body;
+        private readonly NewUnpublishedAsyncObject owner;
         private readonly Recovered_KgBufferAllocator buffers;
         private readonly int threadId = Environment.CurrentManagedThreadId;
         private bool ended;
-        private NewAsyncResourceSession(NewUnpublishedAsyncArena arena, KG_AsyncSocketStream body, Recovered_KgBufferAllocator buffers)
-        { this.arena = arena; this.body = body; this.buffers = buffers; }
+        private NewAsyncResourceSession(NewUnpublishedAsyncArena arena, NewUnpublishedAsyncObject owner, KG_AsyncSocketStream body, Recovered_KgBufferAllocator buffers)
+        { this.arena = arena; this.owner = owner; this.body = body; this.buffers = buffers; }
         internal static NewAsyncResourceSession Acquire(NewUnpublishedAsyncArena arena, NewUnpublishedAsyncObject owner)
         {
             Monitor.Enter(arena.gate);
@@ -130,7 +131,7 @@ public sealed partial class NewUnpublishedAsyncArena
                 if (arena.newActiveResourceSessions != 0) throw new InvalidOperationException("Only one synchronous resource session per arena.");
                 arena.newResourceBuffers ??= new(new(payloadBytes: 65536, storageBytes: 2 * 1024 * 1024,
                     buffers: arena.ObjectLimit, references: arena.ObjectLimit));
-                var session = new NewAsyncResourceSession(arena, body, arena.newResourceBuffers);
+                var session = new NewAsyncResourceSession(arena, owner, body, arena.newResourceBuffers);
                 arena.newActiveResourceSessions++;
                 return session;
             }

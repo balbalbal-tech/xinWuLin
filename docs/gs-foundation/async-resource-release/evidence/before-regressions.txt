@@ -1,0 +1,133 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/async-stream/bin/module/Debug/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.AsyncStream.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/async-stream/bin/tests/Debug/net8.0/GsFoundation.AsyncStream.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.07
+PASS real constructor hierarchy fields order and complete source knownness
+PASS multiple actual references survive until exact final release
+PASS independent source zero branch covers negative boundaries without corrupting live objects
+PASS actual32 objects and64 total references are independently bounded
+PASS invalid budget cross-owner stale and repeated operations refuse without mutation
+PASS NEW publication failures clean completed constructors and preserve retained references
+PASS concurrent per-operation lifetime and duplicate release remain coherent
+PASS first and last object shutdown preserves source cleanup before NEW ownership drop
+RESULT scenarios=8 assertions=9124 injectedFailures=72 concurrentIterations=1600; original GS/native/Lua never executed; no buffers or sockets installed
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.AsyncStream.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/async-stream/bin/tests/Release/net8.0/GsFoundation.AsyncStream.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.27
+PASS real constructor hierarchy fields order and complete source knownness
+PASS multiple actual references survive until exact final release
+PASS independent source zero branch covers negative boundaries without corrupting live objects
+PASS actual32 objects and64 total references are independently bounded
+PASS invalid budget cross-owner stale and repeated operations refuse without mutation
+PASS NEW publication failures clean completed constructors and preserve retained references
+PASS concurrent per-operation lifetime and duplicate release remain coherent
+PASS first and last object shutdown preserves source cleanup before NEW ownership drop
+RESULT scenarios=8 assertions=9124 injectedFailures=72 concurrentIterations=1600; original GS/native/Lua never executed; no buffers or sockets installed
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/tests/GsFoundation.AsyncUnpublished/GsFoundation.AsyncUnpublished.Tests.csproj (in 86 ms).
+  2 of 3 projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/async-stream/bin/module/Debug/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.AsyncUnpublished.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/async-unpublished/bin/tests/Debug/net8.0/GsFoundation.AsyncUnpublished.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.98
+PASS source construction and direct destruction
+PASS every publication prefix
+PASS budget and slot reuse
+PASS opaque owner admission
+PASS unsupported resource refusal model
+PASS concurrent object and arena disposal
+PASS nonthrowing full fixed probe
+PASS bounded actual owner churn
+{"scenarios":8,"assertions":13086,"nativeExecuted":false}
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.AsyncUnpublished.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/async-unpublished/bin/tests/Release/net8.0/GsFoundation.AsyncUnpublished.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.80
+PASS source construction and direct destruction
+PASS every publication prefix
+PASS budget and slot reuse
+PASS opaque owner admission
+PASS unsupported resource refusal model
+PASS concurrent object and arena disposal
+PASS nonthrowing full fixed probe
+PASS bounded actual owner churn
+{"scenarios":8,"assertions":13086,"nativeExecuted":false}
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj (in 93 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/server/GS/SetupPayload/GsFoundation.SetupPayload.csproj (in 93 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/tests/GsFoundation.AsyncInitResources/GsFoundation.AsyncInitResources.Tests.csproj (in 2 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/server/GS/SocketStartup/GsFoundation.SocketStartup.csproj (in 0.8 ms).
+  2 of 6 projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/async-stream/bin/module/Debug/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/setup-payload/bin/module/Debug/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/listener-startup/bin/module/Debug/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/setup-send-linux-x64/bin/module/Debug/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.AsyncInitResources.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/async-init-resources/bin/tests/Debug/net8.0/GsFoundation.AsyncInitResources.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.88
+PASS actual isolated Init and full UnInit
+PASS actual pairing and reentrant admission
+PASS all Init prefixes and retry admission
+PASS actual partial UnInit and resumed cleanup
+PASS actual allocator budget and fixed source profile
+PASS actual aggregate backing budget
+PASS thread-affine sessions and independent candidate lifetime
+PASS retired owner and natural descriptor reuse
+PASS single type identity and bounded native models
+{"scenarios":9,"assertions":492,"actualCandidates":51,"sourceGsExecuted":false,"formalEpollRegistration":false,"callbackExecution":false}
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.AsyncInitResources.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-resource-release/docs/gs-foundation/async-resource-release/before/runtime/gs-foundation/async-init-resources/bin/tests/Release/net8.0/GsFoundation.AsyncInitResources.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.05
+PASS actual isolated Init and full UnInit
+PASS actual pairing and reentrant admission
+PASS all Init prefixes and retry admission
+PASS actual partial UnInit and resumed cleanup
+PASS actual allocator budget and fixed source profile
+PASS actual aggregate backing budget
+PASS thread-affine sessions and independent candidate lifetime
+PASS retired owner and natural descriptor reuse
+PASS single type identity and bounded native models
+{"scenarios":9,"assertions":492,"actualCandidates":51,"sourceGsExecuted":false,"formalEpollRegistration":false,"callbackExecution":false}

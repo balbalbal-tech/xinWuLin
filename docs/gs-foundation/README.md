@@ -651,6 +651,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The+90ec8/+90fc8/+91008 members](player-cohort-90ec8/README.md) preserve the actual clear/count cleanup prefix, proved KAntiBotMan metadata and the third complete empty cleanup. Nonfresh count rejection retains the actual owner and completed clear; constructor-failure rollback is explicitly NEW. Independent fresh-source Debug/Release each pass6,241 checks/54 failure cases; seven complete member FDEs,155 static negatives and the latest clean server build pass0/0. [Integration evidence](player-cohort-90ec8-integration.json) distinguishes fourteen worker-compiled mutants and their corrected structured-failure recognizer. No shared production files change. Independent unresolved positions reduce21→18; actual Player construction remains40 calls until these members are composed. The next following member+91048 and full Player remain open.
 
+## Stage 149: actual zero-reference Async resource lifetime
+
+[The source Release path](async-resource-release/README.md) now decrements the same body’s sole initial reference1→0, executes actual UnInit, restores the destructor vptr and drops the exact owned body. NEW partial failure retains that owner and resumes remaining cleanup without another decrement or repeating a completed UnInit. Independent Debug/Release each pass eight scenarios/203 checks with21 real loopback candidates; four static groups/29 negatives and the latest clean server build pass0/0. [Integration evidence](async-resource-release-integration.json) separates twelve identical old before/current runs and eleven compiled mutant nonzero exits. The unsupported general reference domain, formal epoll installation and event lifetime remain open; failure direct destruction is preserved as a distinct path.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

@@ -90,7 +90,8 @@ public sealed partial class NewUnpublishedAsyncArena : IDisposable
     }
     private static void RequireResourceEmpty(KG_AsyncSocketStream body)
     {
-        if (body.Recovered_BufferAt58 is not null || body.Recovered_DataAt68 is not null || body.Recovered_DescriptorAt28 != -1 || body.NewOwnedReceiveBuffer is not null ||
+        if (body.NewResourceRelease is NewAsyncReleaseProgress.Pending or NewAsyncReleaseProgress.UnInitCompleted ||
+            body.Recovered_BufferAt58 is not null || body.Recovered_DataAt68 is not null || body.Recovered_DescriptorAt28 != -1 || body.NewOwnedReceiveBuffer is not null ||
             body.NewResourcePhase is NewAsyncResourcePhase.Initialized or NewAsyncResourcePhase.Uninitializing)
             throw new InvalidOperationException("NEW direct destruction requires no owned buffer/data or descriptor.");
     }

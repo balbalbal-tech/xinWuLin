@@ -1,0 +1,43 @@
+--- a/server/GS/AsyncStream/New_UnpublishedAsyncArena.cs
++++ b/server/GS/AsyncStream/New_UnpublishedAsyncArena.cs
+@@ -90,7 +90,8 @@
+     }
+     private static void RequireResourceEmpty(KG_AsyncSocketStream body)
+     {
+-        if (body.Recovered_BufferAt58 is not null || body.Recovered_DataAt68 is not null || body.Recovered_DescriptorAt28 != -1 || body.NewOwnedReceiveBuffer is not null ||
++        if (body.NewResourceRelease is NewAsyncReleaseProgress.Pending or NewAsyncReleaseProgress.UnInitCompleted ||
++            body.Recovered_BufferAt58 is not null || body.Recovered_DataAt68 is not null || body.Recovered_DescriptorAt28 != -1 || body.NewOwnedReceiveBuffer is not null ||
+             body.NewResourcePhase is NewAsyncResourcePhase.Initialized or NewAsyncResourcePhase.Uninitializing)
+             throw new InvalidOperationException("NEW direct destruction requires no owned buffer/data or descriptor.");
+     }
+--- a/server/GS/AsyncStream/New_AsyncResourceSession.cs
++++ b/server/GS/AsyncStream/New_AsyncResourceSession.cs
+@@ -112,15 +112,16 @@
+         => NewAsyncResourceSession.Acquire(this, owner);
+ 
+     // This is a production ownership interface, not the old test body getter.
+-    internal sealed class NewAsyncResourceSession : IDisposable
++    internal sealed partial class NewAsyncResourceSession : IDisposable
+     {
+         private readonly NewUnpublishedAsyncArena arena;
+         private readonly KG_AsyncSocketStream body;
++        private readonly NewUnpublishedAsyncObject owner;
+         private readonly Recovered_KgBufferAllocator buffers;
+         private readonly int threadId = Environment.CurrentManagedThreadId;
+         private bool ended;
+-        private NewAsyncResourceSession(NewUnpublishedAsyncArena arena, KG_AsyncSocketStream body, Recovered_KgBufferAllocator buffers)
+-        { this.arena = arena; this.body = body; this.buffers = buffers; }
++        private NewAsyncResourceSession(NewUnpublishedAsyncArena arena, NewUnpublishedAsyncObject owner, KG_AsyncSocketStream body, Recovered_KgBufferAllocator buffers)
++        { this.arena = arena; this.owner = owner; this.body = body; this.buffers = buffers; }
+         internal static NewAsyncResourceSession Acquire(NewUnpublishedAsyncArena arena, NewUnpublishedAsyncObject owner)
+         {
+             Monitor.Enter(arena.gate);
+@@ -130,7 +131,7 @@
+                 if (arena.newActiveResourceSessions != 0) throw new InvalidOperationException("Only one synchronous resource session per arena.");
+                 arena.newResourceBuffers ??= new(new(payloadBytes: 65536, storageBytes: 2 * 1024 * 1024,
+                     buffers: arena.ObjectLimit, references: arena.ObjectLimit));
+-                var session = new NewAsyncResourceSession(arena, body, arena.newResourceBuffers);
++                var session = new NewAsyncResourceSession(arena, owner, body, arena.newResourceBuffers);
+                 arena.newActiveResourceSessions++;
+                 return session;
+             }
