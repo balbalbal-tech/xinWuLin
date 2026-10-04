@@ -1,0 +1,679 @@
+{
+  "format": 1,
+  "status": "STATIC_CONTRACT_ONLY",
+  "implementationPresent": false,
+  "runtimeValidationPerformed": false,
+  "originalNativeExecution": false,
+  "fixedCommit": "10949494120078b8002107fa65d36751e01cf623",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "entry": "0xf992cc",
+  "stopBefore": "0xf992f0",
+  "sourceRanges": [
+    {
+      "label": "first stdin caller",
+      "start": "0xf992cc",
+      "endExclusive": "0xf992f0"
+    },
+    {
+      "label": "wrapper",
+      "start": "0xf97815",
+      "endExclusive": "0xf9785c"
+    },
+    {
+      "label": "tag validation and userdata push",
+      "start": "0xf85b60",
+      "endExclusive": "0xf85c1c"
+    },
+    {
+      "label": "pointer and tag lookup",
+      "start": "0xf8efb2",
+      "endExclusive": "0xf8f065"
+    },
+    {
+      "label": "userdata allocation header and insertion",
+      "start": "0xf8eece",
+      "endExclusive": "0xf8efb2"
+    },
+    {
+      "label": "userdata insertion and resize call",
+      "start": "0xf8ecb9",
+      "endExclusive": "0xf8ed61"
+    },
+    {
+      "label": "bucket resize both hash branches",
+      "start": "0xf8eb3a",
+      "endExclusive": "0xf8ecb9"
+    },
+    {
+      "label": "global set and captured pop",
+      "start": "0xf86223",
+      "endExclusive": "0xf86274"
+    },
+    {
+      "label": "explicit close helper",
+      "start": "0xf978e3",
+      "endExclusive": "0xf97973"
+    },
+    {
+      "label": "gc close helper",
+      "start": "0xf979e5",
+      "endExclusive": "0xf97a65"
+    },
+    {
+      "label": "nonstandard close retag store",
+      "start": "0xf866cb",
+      "endExclusive": "0xf86763"
+    },
+    {
+      "label": "later dependencies only",
+      "start": "0xf992f0",
+      "endExclusive": "0xf993ed"
+    }
+  ],
+  "instructions": [
+    {
+      "address": "0xf992d3",
+      "hex": "488b052e4def00"
+    },
+    {
+      "address": "0xf992da",
+      "hex": "488b10"
+    },
+    {
+      "address": "0xf97831",
+      "hex": "8b5008"
+    },
+    {
+      "address": "0xf85b74",
+      "hex": "837ddcff"
+    },
+    {
+      "address": "0xf85b80",
+      "hex": "837ddc05"
+    },
+    {
+      "address": "0xf85b8a",
+      "hex": "8b8090000000"
+    },
+    {
+      "address": "0xf85bb4",
+      "hex": "488b18"
+    },
+    {
+      "address": "0xf8efc9",
+      "hex": "48c1e803"
+    },
+    {
+      "address": "0xf8efcd",
+      "hex": "89c2"
+    },
+    {
+      "address": "0xf8efd6",
+      "hex": "83e801"
+    },
+    {
+      "address": "0xf8efd9",
+      "hex": "21d0"
+    },
+    {
+      "address": "0xf8f003",
+      "hex": "488b4008"
+    },
+    {
+      "address": "0xf8f007",
+      "hex": "483b45e0"
+    },
+    {
+      "address": "0xf8f011",
+      "hex": "8b00"
+    },
+    {
+      "address": "0xf8f013",
+      "hex": "3b45dc"
+    },
+    {
+      "address": "0xf8f018",
+      "hex": "837ddcff"
+    },
+    {
+      "address": "0xf8f028",
+      "hex": "488b4018"
+    },
+    {
+      "address": "0xf8f03f",
+      "hex": "be00000000"
+    },
+    {
+      "address": "0xf8eee7",
+      "hex": "488d5028"
+    },
+    {
+      "address": "0xf8ef0c",
+      "hex": "c7402000000000"
+    },
+    {
+      "address": "0xf8ef17",
+      "hex": "48c7401800000000"
+    },
+    {
+      "address": "0xf8ef27",
+      "hex": "48895010"
+    },
+    {
+      "address": "0xf8ef2f",
+      "hex": "c70000000000"
+    },
+    {
+      "address": "0xf8ef40",
+      "hex": "4883c028"
+    },
+    {
+      "address": "0xf8ef46",
+      "hex": "488b45c8"
+    },
+    {
+      "address": "0xf8ef4e",
+      "hex": "48894208"
+    },
+    {
+      "address": "0xf8ef61",
+      "hex": "488d5025"
+    },
+    {
+      "address": "0xf8ef69",
+      "hex": "488990b0000000"
+    },
+    {
+      "address": "0xf8ecec",
+      "hex": "48895018"
+    },
+    {
+      "address": "0xf8ed0a",
+      "hex": "488902"
+    },
+    {
+      "address": "0xf8ed1d",
+      "hex": "48895008"
+    },
+    {
+      "address": "0xf8ed34",
+      "hex": "7629"
+    },
+    {
+      "address": "0xf8ed49",
+      "hex": "8d1400"
+    },
+    {
+      "address": "0xf8eb86",
+      "hex": "48c70000000000"
+    },
+    {
+      "address": "0xf8ebc7",
+      "hex": "488b4018"
+    },
+    {
+      "address": "0xf8ebd3",
+      "hex": "4883c058"
+    },
+    {
+      "address": "0xf8ebdb",
+      "hex": "7509"
+    },
+    {
+      "address": "0xf8ebe1",
+      "hex": "488b00"
+    },
+    {
+      "address": "0xf8ebea",
+      "hex": "488b4008"
+    },
+    {
+      "address": "0xf8ebee",
+      "hex": "48c1e803"
+    },
+    {
+      "address": "0xf8ebfd",
+      "hex": "83ea01"
+    },
+    {
+      "address": "0xf8ec00",
+      "hex": "21d0"
+    },
+    {
+      "address": "0xf8ec19",
+      "hex": "48895018"
+    },
+    {
+      "address": "0xf8ec2e",
+      "hex": "488910"
+    },
+    {
+      "address": "0xf8ec96",
+      "hex": "488990b0000000"
+    },
+    {
+      "address": "0xf8eca4",
+      "hex": "8910"
+    },
+    {
+      "address": "0xf8ecae",
+      "hex": "48895010"
+    },
+    {
+      "address": "0xf8f05d",
+      "hex": "8910"
+    },
+    {
+      "address": "0xf85bcd",
+      "hex": "48894308"
+    },
+    {
+      "address": "0xf85bd8",
+      "hex": "c70000000000"
+    },
+    {
+      "address": "0xf85c12",
+      "hex": "488910"
+    },
+    {
+      "address": "0xf8626f",
+      "hex": "488910"
+    },
+    {
+      "address": "0xf97927",
+      "hex": "b801000000"
+    },
+    {
+      "address": "0xf9792c",
+      "hex": "eb43"
+    },
+    {
+      "address": "0xf9796b",
+      "hex": "0f94c0"
+    },
+    {
+      "address": "0xf8672a",
+      "hex": "8910"
+    },
+    {
+      "address": "0xf97a30",
+      "hex": "742c"
+    },
+    {
+      "address": "0xf97a40",
+      "hex": "741c"
+    },
+    {
+      "address": "0xf97a50",
+      "hex": "740c"
+    },
+    {
+      "address": "0xf97a5e",
+      "hex": "b800000000"
+    },
+    {
+      "address": "0xf97905",
+      "hex": "7420"
+    },
+    {
+      "address": "0xf97915",
+      "hex": "7410"
+    },
+    {
+      "address": "0xf97925",
+      "hex": "7507"
+    },
+    {
+      "address": "0xf9794c",
+      "hex": "8b500c"
+    },
+    {
+      "address": "0xf97969",
+      "hex": "85c0"
+    },
+    {
+      "address": "0xf9796e",
+      "hex": "0fb6c0"
+    }
+  ],
+  "calls": [
+    {
+      "address": "0xf992eb",
+      "target": "0xf97815"
+    },
+    {
+      "address": "0xf97842",
+      "target": "0xf85b60"
+    },
+    {
+      "address": "0xf97855",
+      "target": "0xf86223"
+    },
+    {
+      "address": "0xf85bc8",
+      "target": "0xf8efb2"
+    },
+    {
+      "address": "0xf8f047",
+      "target": "0xf8eece"
+    },
+    {
+      "address": "0xf8eef7",
+      "target": "0xf8b008"
+    },
+    {
+      "address": "0xf8efa2",
+      "target": "0xf8ecb9"
+    },
+    {
+      "address": "0xf8ed5a",
+      "target": "0xf8eb3a"
+    },
+    {
+      "address": "0xf8eb67",
+      "target": "0xf8b008"
+    },
+    {
+      "address": "0xf8ec6a",
+      "target": "0xf8b008"
+    },
+    {
+      "address": "0xf85bfe",
+      "target": "0xf88cca"
+    },
+    {
+      "address": "0xf97943",
+      "target": "0xf85b60"
+    },
+    {
+      "address": "0xf97958",
+      "target": "0xf866cb"
+    },
+    {
+      "address": "0xf97964",
+      "target": "0x44b438"
+    },
+    {
+      "address": "0xf97a59",
+      "target": "0x44b438"
+    },
+    {
+      "address": "0xf99393",
+      "target": "0xf85b35"
+    },
+    {
+      "address": "0xf993af",
+      "target": "0xf9020f"
+    }
+  ],
+  "stdinImport": {
+    "gotAddress": "0x1e8e008",
+    "symbol": "stdin",
+    "version": "GLIBC_2.2.5",
+    "relocationType": 6,
+    "gotContains": "address of imported FILE* variable",
+    "secondLoadContains": "runtime FILE* value, not observed"
+  },
+  "hash": {
+    "expression": "uint32(pointer >> 3) & uint32(size - 1)",
+    "resizeExpression": "uint32(pointer >> 3) & uint32(newSize - 1)",
+    "originalPointerValuesKnown": false,
+    "firstResizeResidues": "bit3 of each actual payload identity address; all four symbolic pairs tested"
+  },
+  "originalOwnership": {
+    "initializerCallsFclose": false,
+    "stdioBorrowed": true,
+    "standardExplicitCloseReturn": 1,
+    "standardExplicitCloseRetags": false,
+    "standardGcCallsFclose": false,
+    "nonstandardExplicitCloseOrder": [
+      "f85b60(original tag)",
+      "f866cb(tag7)",
+      "fclose",
+      "compare fclose return with0"
+    ],
+    "nonstandardGcOrder": [
+      "fclose",
+      "return0"
+    ],
+    "gcHelperExecuted": false,
+    "standardIdentityCondition": "equals any then-current stdin/stdout/stderr FILE* value; no permanent standard-stream flag is stored"
+  },
+  "normalPrediction": {
+    "preB0AtRaw10000": 171150,
+    "allocationBytes": 40,
+    "sourceBodyCharge": 37,
+    "sourceBucketDelta": 8,
+    "postB0AtRaw10000": 171195,
+    "userdataCount": 2,
+    "userdataBucketSize": 2,
+    "newHeaderTag": 6,
+    "stackTop": 1,
+    "strings": 80,
+    "closures": 60,
+    "globalKeys": 60,
+    "nodeCapacity": 64,
+    "firstfree": 12,
+    "destination": 44,
+    "relocatedKey": "foreach",
+    "relocatedFrom": 44,
+    "relocatedTo": 18,
+    "relocationPredecessor": 22
+  },
+  "plannedManagedAdapter": {
+    "status": "DESIGN_NOT_IMPLEMENTED",
+    "resource": "explicit temporary input FileStream held by its real test owner; no implicit Console or user-file binding",
+    "resourceIdentity": "typed canonical same-owner lease; never a FILE* or OS file descriptor masquerading as one",
+    "externalAddress": "stable address in provider-owned pinned identity storage, explicitly NEW",
+    "internalAddress": "actual owned56-byte control backing plus checked offset40",
+    "nativePointerBytes": "remain unobserved and are not overwritten with a claimed original address",
+    "topology": "the formula is applied to NEW mapped addresses; native original-process bucket topology is not claimed",
+    "ownerDispose": "revoke acquisition and hash access immediately; retain the physical temporary resource/pin until last borrow releases",
+    "borrowRelease": "drop only own reference/pin obligations; no original stdio close/gc function is executed",
+    "wrongOwnerAndReleasedLease": "reject before any current-address use",
+    "ioBoundary": "initializer receives an already-owned resource lease and performs no content read/write/close; test setup and owner cleanup are separate NEW actions"
+  },
+  "outOfScope": [
+    "stdout and other standard bindings",
+    "64-to128 global node rehash",
+    "native FILE representation and pointer observation",
+    "original close/gc function execution",
+    "full VM and library return",
+    "resource C# implementation in this deliverable"
+  ],
+  "plannedAcceptance": [
+    {
+      "id": "binding",
+      "status": "NOT_RUN",
+      "requirement": "Reject absent, foreign-receiver, wrong-owner and revoked leases before source effects"
+    },
+    {
+      "id": "addresses",
+      "status": "NOT_RUN",
+      "requirement": "Verify actual owner/pin lifetime, controlled internal offset40, and distinct NEW-versus-original evidence"
+    },
+    {
+      "id": "lookup",
+      "status": "NOT_RUN",
+      "requirement": "Read payload identity before tag; exact tag and source wildcard order; reuse actual matching objects"
+    },
+    {
+      "id": "resize",
+      "status": "NOT_RUN",
+      "requirement": "Both collision/separation outcomes from actual mapped witnesses; save old next before rewriting; source free/charge/size/pointer order"
+    },
+    {
+      "id": "prefixes",
+      "status": "NOT_RUN",
+      "requirement": "Retain reached header/charge/head/count/new-array/link/free prefixes at allocation, budget and lifetime failures"
+    },
+    {
+      "id": "global",
+      "status": "NOT_RUN",
+      "requirement": "Real foreach44-to18 relocation, userdata value copy, captured pop and stopf992f0"
+    },
+    {
+      "id": "mixed",
+      "status": "NOT_RUN",
+      "requirement": "Both directions of closure/string/userdata payload overwrite clear only the superseded typed reference at the payload store"
+    },
+    {
+      "id": "cleanup",
+      "status": "NOT_RUN",
+      "requirement": "Cold owner releases actual node/bucket/header/pin backing; host owner release cannot leave a usable stale hash witness"
+    },
+    {
+      "id": "zero-io",
+      "status": "NOT_RUN",
+      "requirement": "No original FILE functions or resource read/write/close in initializer; owner cleanup is separately identified"
+    },
+    {
+      "id": "compatibility",
+      "status": "NOT_RUN",
+      "requirement": "Old userdata, nine-entry, string-reference, table-node and string-value finite domains remain unchanged"
+    }
+  ],
+  "prospectiveSharedScope": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_Userdata.cs",
+      "allowed": [
+        "separate40-byte external shape from existing56-byte internal payload shape",
+        "typed external lease and source-unknown pointer observation",
+        "control backing pin and owner-held external-object list",
+        "owned1-to2 userdata bucket storage, rechain and cleanup",
+        "actual body/head/pin metadata accounting"
+      ],
+      "preserve": [
+        "existing internal16-byte payload API and source53 charge",
+        "old control-only NewOwnedUserdata identity contract",
+        "no FILE-pointer fabrication or stdio function execution"
+      ]
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs",
+      "allowed": [
+        "typed userdata value reference array",
+        "budget and release hooks through existing node-reference aggregate",
+        "clear previous userdata reference only at existing closure payload store"
+      ],
+      "preserve": [
+        "old Capture domain",
+        "key placement and closure-only relocation domain",
+        "no64-to128 rehash extension"
+      ]
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StringValue.cs",
+      "allowed": [
+        "clear prior userdata value reference at actual string payload store"
+      ],
+      "preserve": [
+        "string push and tag3 behavior",
+        "no early clearing during first-word copy"
+      ]
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_StringReferenceInitialization.cs",
+      "allowed": [
+        "internal same-startup completed-boundary proof and borrow of the original control payload view"
+      ],
+      "preserve": [
+        "existing f992cc stop",
+        "actual reference IDs and ownership"
+      ]
+    }
+  ],
+  "reusableWithoutSharedEdits": [
+    "Recovered_BucketStorage: existing NewRelease already invokes userdata-head cleanup",
+    "Recovered_StackTablePush/Userdata stack slots: already hold actual Recovered_UserdataAtF8eece references",
+    "Recovered_ColdStorage: existing userdata aggregate and real owner disposal hooks",
+    "Recovered_NodeRelocation: first_INPUT moves the existing foreach closure, a proved branch",
+    "Recovered_KeyPlacement: no new key placement branch required for first_INPUT"
+  ],
+  "explicitUnsupportedLegacyCases": [
+    "A closure-only relocation encountering userdata value must stop before relocating it",
+    "The existing fixed32-to64 rehash must not accept64-to128 or silently drop userdata values",
+    "Old closure/string payload writes must clear userdata sidecars only at the second-word store",
+    "Released-resource diagnostic identities may remain as history, but cannot yield a current hash witness"
+  ],
+  "failurePrefixRules": [
+    {
+      "cut": "before f992d3 adapted resource acquisition",
+      "retain": "old published string-reference boundary only; no original stdin value observed"
+    },
+    {
+      "cut": "before f8eef7 header allocation",
+      "retain": "only actual NEW metadata/leases already allocated; no fabricated original object"
+    },
+    {
+      "cut": "before f8ece5 old-head read",
+      "retain": "real initialized tag0 header and source37 charge"
+    },
+    {
+      "cut": "before f8ed1d count update",
+      "retain": "published old-bucket head and actual next link; count has not advanced"
+    },
+    {
+      "cut": "before f8eb67 resize allocation",
+      "retain": "count2/size1, source37, tag0, no stack/global effects"
+    },
+    {
+      "cut": "during f8ec19/f8ec2e rechain",
+      "retain": "both actual arrays, each reached next/head write and independent ownership of both userdata objects"
+    },
+    {
+      "cut": "after f8ec6a old-array free",
+      "retain": "old view invalid; new array still owned; source size/pointer may still denote the old prefix until their real stores"
+    },
+    {
+      "cut": "before f8f05d tag6 store",
+      "retain": "completed bucket migration can exist while external header tag remains0"
+    },
+    {
+      "cut": "between f85bcd and f85bd8",
+      "retain": "captured slot has external header payload but its old type word may remain"
+    },
+    {
+      "cut": "between value word and value reference stores",
+      "retain": "new word/knownness, previous typed payload reference until actual replacement"
+    },
+    {
+      "cut": "any revoked-owner boundary",
+      "retain": "all source effects already reached; current-address access fails; no fake native error return or successful binding"
+    },
+    {
+      "cut": "NEW final disposal",
+      "retain": "historical source b0/count values; release real owned backing and leases only; no GC or original FILE-close claim"
+    }
+  ],
+  "ripImports": [
+    {
+      "instruction": "0xf992d3",
+      "got": "0x1e8e008"
+    },
+    {
+      "instruction": "0xf978f7",
+      "got": "0x1e8e008"
+    },
+    {
+      "instruction": "0xf97907",
+      "got": "0x1e8b408"
+    },
+    {
+      "instruction": "0xf97917",
+      "got": "0x1e8b7c8"
+    },
+    {
+      "instruction": "0xf97a22",
+      "got": "0x1e8e008"
+    },
+    {
+      "instruction": "0xf97a32",
+      "got": "0x1e8b408"
+    },
+    {
+      "instruction": "0xf97a42",
+      "got": "0x1e8b7c8"
+    }
+  ]
+}

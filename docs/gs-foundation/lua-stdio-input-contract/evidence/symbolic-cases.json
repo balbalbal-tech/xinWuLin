@@ -1,0 +1,384 @@
+{
+  "status": "STATIC_SYMBOLIC_CASES_ONLY",
+  "liveResourcesCreated": false,
+  "originalAddressesObserved": false,
+  "resize": [
+    {
+      "kind": "SYMBOLIC_RESIDUES_NOT_ADDRESS_OBSERVATIONS",
+      "controlBit3": 0,
+      "externalBit3": 0,
+      "sourceOrder": [
+        "external",
+        "control"
+      ],
+      "snapshots": [
+        {
+          "stage": "new array cleared; old head remains external",
+          "heads": [
+            null,
+            null
+          ],
+          "next": {
+            "external": "control",
+            "control": null
+          }
+        },
+        {
+          "stage": "external next written after old-next capture",
+          "heads": [
+            null,
+            null
+          ],
+          "next": {
+            "external": null,
+            "control": null
+          }
+        },
+        {
+          "stage": "external new head published",
+          "heads": [
+            "external",
+            null
+          ],
+          "next": {
+            "external": null,
+            "control": null
+          }
+        },
+        {
+          "stage": "control next written after old-next capture",
+          "heads": [
+            "external",
+            null
+          ],
+          "next": {
+            "external": null,
+            "control": "external"
+          }
+        },
+        {
+          "stage": "control new head published",
+          "heads": [
+            "control",
+            null
+          ],
+          "next": {
+            "external": null,
+            "control": "external"
+          }
+        }
+      ],
+      "allocationBytes": 16,
+      "sourceResizeCharge": 8,
+      "tagBeforeNormalProducerReturn": 0,
+      "tagAfterF8f05d": 6
+    },
+    {
+      "kind": "SYMBOLIC_RESIDUES_NOT_ADDRESS_OBSERVATIONS",
+      "controlBit3": 0,
+      "externalBit3": 1,
+      "sourceOrder": [
+        "external",
+        "control"
+      ],
+      "snapshots": [
+        {
+          "stage": "new array cleared; old head remains external",
+          "heads": [
+            null,
+            null
+          ],
+          "next": {
+            "external": "control",
+            "control": null
+          }
+        },
+        {
+          "stage": "external next written after old-next capture",
+          "heads": [
+            null,
+            null
+          ],
+          "next": {
+            "external": null,
+            "control": null
+          }
+        },
+        {
+          "stage": "external new head published",
+          "heads": [
+            null,
+            "external"
+          ],
+          "next": {
+            "external": null,
+            "control": null
+          }
+        },
+        {
+          "stage": "control next written after old-next capture",
+          "heads": [
+            null,
+            "external"
+          ],
+          "next": {
+            "external": null,
+            "control": null
+          }
+        },
+        {
+          "stage": "control new head published",
+          "heads": [
+            "control",
+            "external"
+          ],
+          "next": {
+            "external": null,
+            "control": null
+          }
+        }
+      ],
+      "allocationBytes": 16,
+      "sourceResizeCharge": 8,
+      "tagBeforeNormalProducerReturn": 0,
+      "tagAfterF8f05d": 6
+    },
+    {
+      "kind": "SYMBOLIC_RESIDUES_NOT_ADDRESS_OBSERVATIONS",
+      "controlBit3": 1,
+      "externalBit3": 0,
+      "sourceOrder": [
+        "external",
+        "control"
+      ],
+      "snapshots": [
+        {
+          "stage": "new array cleared; old head remains external",
+          "heads": [
+            null,
+            null
+          ],
+          "next": {
+            "external": "control",
+            "control": null
+          }
+        },
+        {
+          "stage": "external next written after old-next capture",
+          "heads": [
+            null,
+            null
+          ],
+          "next": {
+            "external": null,
+            "control": null
+          }
+        },
+        {
+          "stage": "external new head published",
+          "heads": [
+            "external",
+            null
+          ],
+          "next": {
+            "external": null,
+            "control": null
+          }
+        },
+        {
+          "stage": "control next written after old-next capture",
+          "heads": [
+            "external",
+            null
+          ],
+          "next": {
+            "external": null,
+            "control": null
+          }
+        },
+        {
+          "stage": "control new head published",
+          "heads": [
+            "external",
+            "control"
+          ],
+          "next": {
+            "external": null,
+            "control": null
+          }
+        }
+      ],
+      "allocationBytes": 16,
+      "sourceResizeCharge": 8,
+      "tagBeforeNormalProducerReturn": 0,
+      "tagAfterF8f05d": 6
+    },
+    {
+      "kind": "SYMBOLIC_RESIDUES_NOT_ADDRESS_OBSERVATIONS",
+      "controlBit3": 1,
+      "externalBit3": 1,
+      "sourceOrder": [
+        "external",
+        "control"
+      ],
+      "snapshots": [
+        {
+          "stage": "new array cleared; old head remains external",
+          "heads": [
+            null,
+            null
+          ],
+          "next": {
+            "external": "control",
+            "control": null
+          }
+        },
+        {
+          "stage": "external next written after old-next capture",
+          "heads": [
+            null,
+            null
+          ],
+          "next": {
+            "external": null,
+            "control": null
+          }
+        },
+        {
+          "stage": "external new head published",
+          "heads": [
+            null,
+            "external"
+          ],
+          "next": {
+            "external": null,
+            "control": null
+          }
+        },
+        {
+          "stage": "control next written after old-next capture",
+          "heads": [
+            null,
+            "external"
+          ],
+          "next": {
+            "external": null,
+            "control": "external"
+          }
+        },
+        {
+          "stage": "control new head published",
+          "heads": [
+            null,
+            "control"
+          ],
+          "next": {
+            "external": null,
+            "control": "external"
+          }
+        }
+      ],
+      "allocationBytes": 16,
+      "sourceResizeCharge": 8,
+      "tagBeforeNormalProducerReturn": 0,
+      "tagAfterF8f05d": 6
+    }
+  ],
+  "lookup": [
+    {
+      "kind": "ABSTRACT_IDENTITY_COMPARISON_ONLY",
+      "requestedTag": 6,
+      "found": "b",
+      "trace": [
+        "a:payload",
+        "a:next",
+        "b:payload",
+        "b:tag"
+      ]
+    },
+    {
+      "kind": "ABSTRACT_IDENTITY_COMPARISON_ONLY",
+      "requestedTag": 6,
+      "found": "b",
+      "trace": [
+        "a:payload",
+        "a:tag",
+        "a:requested-tag-is-minus-one",
+        "a:next",
+        "b:payload",
+        "b:tag"
+      ]
+    },
+    {
+      "kind": "ABSTRACT_IDENTITY_COMPARISON_ONLY",
+      "requestedTag": -1,
+      "found": "a",
+      "trace": [
+        "a:payload",
+        "a:tag",
+        "a:requested-tag-is-minus-one"
+      ]
+    },
+    {
+      "kind": "ABSTRACT_IDENTITY_COMPARISON_ONLY",
+      "requestedTag": 6,
+      "found": null,
+      "trace": [
+        "a:payload",
+        "a:next"
+      ]
+    }
+  ],
+  "globalPlacement": [
+    {
+      "name": "_INPUT",
+      "main": 44,
+      "destination": 44,
+      "relocation": {
+        "key": "foreach",
+        "source": 44,
+        "destination": 18,
+        "predecessor": 22
+      },
+      "firstfree": 12,
+      "reachesRehashBeforeValueCopy": false,
+      "status": "PREDICTION_ONLY"
+    },
+    {
+      "name": "_OUTPUT",
+      "main": 17,
+      "destination": 12,
+      "relocation": null,
+      "firstfree": 8,
+      "reachesRehashBeforeValueCopy": false,
+      "status": "DEPENDENCY_ONLY"
+    },
+    {
+      "name": "_STDIN",
+      "main": 41,
+      "destination": 8,
+      "relocation": null,
+      "firstfree": 7,
+      "reachesRehashBeforeValueCopy": false,
+      "status": "DEPENDENCY_ONLY"
+    },
+    {
+      "name": "_STDOUT",
+      "main": 6,
+      "destination": 7,
+      "relocation": null,
+      "firstfree": 2,
+      "reachesRehashBeforeValueCopy": false,
+      "status": "DEPENDENCY_ONLY"
+    },
+    {
+      "name": "_STDERR",
+      "main": 58,
+      "destination": 2,
+      "relocation": null,
+      "firstfree": 0,
+      "reachesRehashBeforeValueCopy": true,
+      "status": "DEPENDENCY_ONLY"
+    }
+  ]
+}

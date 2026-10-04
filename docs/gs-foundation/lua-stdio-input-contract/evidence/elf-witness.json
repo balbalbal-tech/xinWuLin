@@ -1,0 +1,171 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalPointerValuesObserved": false,
+  "ranges": [
+    {
+      "label": "first stdin caller",
+      "start": "0xf992cc",
+      "endExclusive": "0xf992f0",
+      "sha256": "5a3ef13f2216f8477bbe9e16380f8ba8a5cece5f58e6e552efeae4eab91cff03",
+      "hex": "488b0d8d4dc800488b052e4def00488b10488b5de0488b45d84889de4889c7e825e5ffff"
+    },
+    {
+      "label": "wrapper",
+      "start": "0xf97815",
+      "endExclusive": "0xf9785c",
+      "sha256": "aa0702dd6ad75e06c3299c63e5154b11439e927dc9873a5490b97212bbc9678d",
+      "hex": "554889e54883ec2048897df8488975f0488955e848894de0488b45f08b5008488b4de8488b45f84889ce4889c7e819e3feff488b55e0488b45f84889d64889c7e8c9e9feffc9c3"
+    },
+    {
+      "label": "tag validation and userdata push",
+      "start": "0xf85b60",
+      "endExclusive": "0xf85c1c",
+      "sha256": "514199e4f220c4ab0d082706bda8aac5388ea2a93507f76449b9ead57b7a4d80",
+      "hex": "554889e5534883ec2848897de8488975e08955dc837ddcff7436837ddc007430837ddc057e0f488b45e88b80900000003b45dc7d1b8b55dc488b45e8488d355d955f004889c7b800000000e827570000488b45e8488b188b55dc488b4de0488b45e84889ce4889c7e8e593000048894308488b45e8488b00c70000000000488b45e8488b10488b45e8488b40104839c27511488b45e8be010000004889c7e8c7300000488b45e8488b00488d5010488b45e84889104883c4285bc9c3"
+    },
+    {
+      "label": "pointer and tag lookup",
+      "start": "0xf8efb2",
+      "endExclusive": "0xf8f065",
+      "sha256": "9b0c28c1115611faef91c2efb34e0034481cebf4652ead05a600535e28094f6f",
+      "hex": "554889e54883ec3048897de8488975e08955dc488b45e048c1e80389c2488b45e88b407083e80121d08945f4488b45e8488b80800000008b55f44863d248c1e2034801d0488b00488945f8eb31488b45f8488b4008483b45e07517488b45f88b003b45dc7406837ddcff7506488b45f8eb3f488b45f8488b4018488945f848837df80075c8488b55e0488b45e8be000000004889c7e882feffff488945f8837ddcff7409488b45f88b55dc8910488b45f8c9c3"
+    },
+    {
+      "label": "userdata allocation header and insertion",
+      "start": "0xf8eece",
+      "endExclusive": "0xf8efb2",
+      "sha256": "671e6015f549cb24ac45347d78fa1230bed1e0a12293ac331d84e0b36b6c54c9",
+      "hex": "554889e5534883ec3848897dd8488975d0488955c8488b45d0488d5028488b45d8be000000004889c7e80cc1ffff488945e0488b45e0488945e8488b45e8c7402000000000488b45e848c7401800000000488b45e8488b55d048895010488b45e8c7000000000048837dc800750a488b45e04883c028eb04488b45c8488b55e848894208488b45d8488b80b0000000480345d0488d5025488b45d8488990b0000000488b45e8488b400848c1e80389c2488b45d88b407083e80189d121c1488b45d8488d5870488b55e8488b45d84889de4889c7e812fdffff488b45e84883c4385bc9c3"
+    },
+    {
+      "label": "userdata insertion and resize call",
+      "start": "0xf8ecb9",
+      "endExclusive": "0xf8ed61",
+      "sha256": "737bf65cff02fa4d6acdd7738616fe896f6dd0e377995c1f1b3ac37bfcb2fac0",
+      "hex": "554889e54883ec2048897df8488975f0488955e8894de4488b45f0488b40108b55e44863d248c1e2034801d0488b10488b45e848895018488b45f0488b40108b55e44863d248c1e203488d1410488b45e8488902488b45f0488b4008488d5001488b45f048895008488b45f0488b5008488b45f08b0048984839c27629488b45f08b003dfdffff3f7f1c488b45f08b008d1400488b4df0488b45f84889ce4889c7e8dbfdffffc9c3"
+    },
+    {
+      "label": "bucket resize both hash branches",
+      "start": "0xf8eb3a",
+      "endExclusive": "0xf8ecb9",
+      "sha256": "1f3ac9fe856c38c84db1ed56a202070560abd1dc1d1dcb0a6e5e13d8b1b870f7",
+      "hex": "554889e5534883ec5848897db8488975b08955ac8b45ac4898488d14c500000000488b45b8be000000004889c7e89cc4ffff488945c0c745cc00000000eb188b45cc489848c1e003480345c048c700000000008345cc018b45cc3b45ac7ce0c745cc00000000e99f000000488b45b0488b40108b55cc4863d248c1e2034801d0488b00488945d0eb76488b45d0488b4018488945d8488b45b84883c058483b45b07509488b45d0488b00eb0c488b45d0488b400848c1e803488945e0488b45e08b55ac83ea0121d08945ec8b45ec489848c1e003480345c0488b10488b45d0488950188b45ec489848c1e003480345c0488b55d0488910488b45d8488945d048837dd00075838345cc01488b45b08b003b45cc0f8f52ffffff488b45b0488b4810488b45b8ba000000004889ce4889c7e899c3ffff488b45b8488b90b0000000488b45b08b008b4dac89cb29c389d8489848c1e0034801c2488b45b8488990b0000000488b45b08b55ac8910488b45b0488b55c0488950104883c4585bc9c3"
+    },
+    {
+      "label": "global set and captured pop",
+      "start": "0xf86223",
+      "endExclusive": "0xf86274",
+      "sha256": "7b9a9a5c90490ce47311116d43b6a22f96f5cba6b1a39749468e227bdd8033d7",
+      "hex": "554889e54883ec2048897de8488975e0488b45e8488b00488945f8488b55e0488b45e84889d64889c7e8148e00004889c2488b45e84889d64889c7e8dac90000488b45f8488d50f0488b45e8488910c9c3"
+    },
+    {
+      "label": "explicit close helper",
+      "start": "0xf978e3",
+      "endExclusive": "0xf97973",
+      "sha256": "c24168932fd8178e37dea069abd68ee6d437cb43713b9d1658be6a7100bee390",
+      "hex": "554889e54883ec2048897df8488975f0488955e8488b050a67ef00488b00483945e87420488b05fa3aef00488b00483945e87410488b05aa3eef00488b00483945e87507b801000000eb43488b45f08b5008488b4de8488b45f84889ce4889c7e818e2feff488b45f08b500c488b45f889d64889c7e86eedfeff488b45e84889c7e8cf3a4bff85c00f94c00fb6c0c9c3"
+    },
+    {
+      "label": "gc close helper",
+      "start": "0xf979e5",
+      "endExclusive": "0xf97a65",
+      "sha256": "6b75c1c1fa8567f9d45fc6a1d202034082044027e1f5ea75c6e8377435492900",
+      "hex": "554889e54883ec2048897de8488b45e8beffffffff4889c7e817defeff488945f0488b4df0488b45e8ba010000004889ce4889c7e801fdffff488945f8488b05df65ef00488b00483945f8742c488b05cf39ef00488b00483945f8741c488b057f3def00488b00483945f8740c488b45f84889c7e8da394bffb800000000c9c3"
+    },
+    {
+      "label": "nonstandard close retag store",
+      "start": "0xf866cb",
+      "endExclusive": "0xf86763",
+      "sha256": "a8e7501a0c85a1e528f7656a62b8925c26959ea00cd1b022469b46c24a372c1a",
+      "hex": "554889e54883ec1048897df88975f48b55f4488b45f889d64889c7e802990000488b45f8488b004883e8108b0085c0741c83f804752d488b45f8488b004883e810488b40088b55f4895008eb49488b45f8488b004883e810488b40088b55f48910eb33488b45f8488b004883e8108b10488b056e6ef0004863d2488b14d0488b45f8488d35ec895f004889c7b800000000e8764b0000c9c3"
+    },
+    {
+      "label": "later dependencies only",
+      "start": "0xf992f0",
+      "endExclusive": "0xf993ed",
+      "sha256": "f8cec9a0666c1cc47d90565c4b33e712c6867f63ead350608bca1726dc11ae65",
+      "hex": "488b0d714dc800488b050a21ef00488b10488b5de0488b45d84889de4889c7e801e5ffff488b05ed4cef00488b10488b5de0488b45d8488d0d4b785e004889de4889c7e8dde4ffff488b05c920ef00488b10488b5de0488b45d8488d0d2e785e004889de4889c7e8b9e4ffff488b056524ef00488b10488b5de0488b45d8488d0d12785e004889de4889c7e895e4ffff488b45d8ba01000000488d3555e6ffff4889c7e89dc7feff488b45e08b4808488b45d8488d15e5775e0089ce4889c7e85b6effff4883c4285bc9c3554889e54883ec1048897df8488b45f8ba0b000000488d35a94cc8004889c7e874670000488b45f84889c7e8c8fdffffc9c3"
+    }
+  ],
+  "imports": [
+    {
+      "address": "0x1e8e008",
+      "relocationType": 6,
+      "addend": 0,
+      "symbol": "stdin",
+      "symbolType": 1,
+      "undefined": true,
+      "symbolValue": "0x0",
+      "library": "libc.so.6",
+      "version": "GLIBC_2.2.5"
+    },
+    {
+      "address": "0x1e8b408",
+      "relocationType": 6,
+      "addend": 0,
+      "symbol": "stdout",
+      "symbolType": 1,
+      "undefined": true,
+      "symbolValue": "0x0",
+      "library": "libc.so.6",
+      "version": "GLIBC_2.2.5"
+    },
+    {
+      "address": "0x1e8b7c8",
+      "relocationType": 6,
+      "addend": 0,
+      "symbol": "stderr",
+      "symbolType": 1,
+      "undefined": true,
+      "symbolValue": "0x0",
+      "library": "libc.so.6",
+      "version": "GLIBC_2.2.5"
+    },
+    {
+      "address": "0x1e8e8c0",
+      "relocationType": 7,
+      "addend": 0,
+      "symbol": "fclose",
+      "symbolType": 2,
+      "undefined": true,
+      "symbolValue": "0x0",
+      "library": "libc.so.6",
+      "version": "GLIBC_2.2.5"
+    }
+  ],
+  "fclosePlt": {
+    "address": "0x44b438",
+    "firstInstructionHex": "ff258234a401"
+  },
+  "names": [
+    {
+      "address": "0x1580780",
+      "nulHex": "5f494e50555400"
+    },
+    {
+      "address": "0x1580787",
+      "nulHex": "5f4f555450555400"
+    },
+    {
+      "address": "0x1580b78",
+      "nulHex": "5f535444494e00"
+    },
+    {
+      "address": "0x1580b7f",
+      "nulHex": "5f5354444f555400"
+    },
+    {
+      "address": "0x1580b87",
+      "nulHex": "5f53544445525200"
+    },
+    {
+      "address": "0x1580b8f",
+      "nulHex": "676300"
+    }
+  ],
+  "inputNamePointer": {
+    "address": "0x1c1e060",
+    "hex": "8007580100000000",
+    "target": "0x1580780"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "format": 1,
+  "revision": 2,
+  "scope": "gs-lua-stdio-input-contract static-only frozen delivery",
+  "baselineTargetHead": "10949494120078b8002107fa65d36751e01cf623",
+  "targetUntouchedByThisStage": true,
+  "existingPaths": [],
+  "additions": [
+    "docs/gs-foundation/lua-stdio-input-contract/README.md",
+    "docs/gs-foundation/lua-stdio-input-contract/SHA256SUMS",
+    "docs/gs-foundation/lua-stdio-input-contract/contract.json",
+    "docs/gs-foundation/lua-stdio-input-contract/evidence/baseline-sources.json",
+    "docs/gs-foundation/lua-stdio-input-contract/evidence/delivery-manifest.json",
+    "docs/gs-foundation/lua-stdio-input-contract/evidence/elf-witness.json",
+    "docs/gs-foundation/lua-stdio-input-contract/evidence/portability-results.json",
+    "docs/gs-foundation/lua-stdio-input-contract/evidence/selected-instructions.asm",
+    "docs/gs-foundation/lua-stdio-input-contract/evidence/static-results-with-recovery.json",
+    "docs/gs-foundation/lua-stdio-input-contract/evidence/static-results.json",
+    "docs/gs-foundation/lua-stdio-input-contract/evidence/symbolic-cases.json",
+    "tests/GsFoundation.LuaStdioInputContract/test-portability.py",
+    "tests/GsFoundation.LuaStdioInputContract/verify-static.py"
+  ],
+  "productionSourceChanges": 0,
+  "resourceImplementationPresent": false,
+  "resourceRuntimeTestsRun": false,
+  "prospectiveSharedSourceCount": 4,
+  "staticVerificationModes": {
+    "portableChecks": 189,
+    "indexedChecks": 206,
+    "sameSourceSymbolResults": true,
+    "badIndexRejected": true
+  },
+  "files": [
+    {
+      "path": "docs/gs-foundation/lua-stdio-input-contract/README.md",
+      "sha256": "8f6af2acd258511d59478150368120bcb1dba667586a0d30f6e7a187bd9611a5"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-input-contract/contract.json",
+      "sha256": "0e2e8a1a3143d15591cd573ac38f5b76e3be7a3da1224a9d4d2c1ed4965459b0"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-input-contract/evidence/baseline-sources.json",
+      "sha256": "95a0dc7ab7e86ff66912c9b48262c0d25e87154dec5fc1decf58a449491a0eb7"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-input-contract/evidence/elf-witness.json",
+      "sha256": "9f8dd612869c2c30ea055616ee4b8d971948b0bebd5e865f18fe4798060be8ba"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-input-contract/evidence/portability-results.json",
+      "sha256": "5bae4b3115a17871400846d0700fc1f9a87fbe42d8a19d69839e16c3783f5afb"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-input-contract/evidence/selected-instructions.asm",
+      "sha256": "641ef4487ff2725dace7400cbdbffa4ef9f5bfcfd952889f370609e3258c87f4"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-input-contract/evidence/static-results-with-recovery.json",
+      "sha256": "dc873d42a1657290839913fa3e5081ff2462670da1821cd86acf08587ed9da3e"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-input-contract/evidence/static-results.json",
+      "sha256": "66ae0ca2cd1ff139f9294156ac14a7b516a13da3e04bcd806f92f60e88b55efd"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-input-contract/evidence/symbolic-cases.json",
+      "sha256": "7c938363caa1e8cca04ffbc62677b67d53de8e14b5d16b9f5b66c2196739e90f"
+    },
+    {
+      "path": "tests/GsFoundation.LuaStdioInputContract/test-portability.py",
+      "sha256": "3e521b124a09597a64dd199268b257795aa7d6bcbaf264aa8b88ec72d5d1ab62"
+    },
+    {
+      "path": "tests/GsFoundation.LuaStdioInputContract/verify-static.py",
+      "sha256": "738a32822a26fefb7d3970758914ff084ff9618c1e59c2db4dfb7bb929f63da6"
+    }
+  ],
+  "excluded": [
+    "runtime/**",
+    "**/__pycache__/**"
+  ],
+  "checksums": "docs/gs-foundation/lua-stdio-input-contract/SHA256SUMS"
+}

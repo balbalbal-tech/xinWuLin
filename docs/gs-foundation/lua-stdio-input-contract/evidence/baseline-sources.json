@@ -1,0 +1,110 @@
+{
+  "fixedCommit": "10949494120078b8002107fa65d36751e01cf623",
+  "recoveryIndexSha256": "b776e9678ef36e5b1a309d97dff1e2a45b230b5c7b4274ffabd42622f197f7fc",
+  "recoveryPaths": 1477,
+  "independentlyPinnedFiles": 14,
+  "sharedImplementationCandidates": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_Userdata.cs",
+      "beforeSha256": "772f3194b25bdfc4d9249fbbea4ffcd36c61f3e7a79a674e493162ffcf100cfe"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs",
+      "beforeSha256": "e56f46bf3d6a87d105d41e599c6d8a5c970b0b7d500b1dd6dc8af4d1362e97cd"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StringValue.cs",
+      "beforeSha256": "1ba76a53eff99deb9934aaf74e99058ac0d66ce65887ef3c5bb5fbb908223dc1"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_StringReferenceInitialization.cs",
+      "beforeSha256": "f640be334190ca4d5e7895b46b2e4e1860c2cc6e4c61c909dcaae6a6c6ad371a"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/gs-foundation/lua-string-references/evidence/reference-vectors.json",
+      "blob": "e1715b2baa1d5a891d244376608cd9918547bc20",
+      "sha256": "92e8837a232557c80d3a7fc13790bcb00a673e9b1e2817aab3d9dd6a5a954998",
+      "bytes": 124575
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/registration-vectors.json",
+      "blob": "a48e424bb05fce2fc5015b7c9f5eacd49b360b74",
+      "sha256": "72d8d76162a20d2e96f8b040430371b2e16cbc4959c193df1644ab01b839ce55",
+      "bytes": 539524
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_StringReferenceInitialization.cs",
+      "blob": "2be0bd445f79d10ad36e21fea2157346b0a45508",
+      "sha256": "f640be334190ca4d5e7895b46b2e4e1860c2cc6e4c61c909dcaae6a6c6ad371a",
+      "bytes": 7232
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_BucketStorage.cs",
+      "blob": "34b61f2252e121efcdcf387879ae49f810d9d13f",
+      "sha256": "3165723d6065eb4aa50b3578c4f34a081411f0c2f82e88ed8f8055168b7ae911",
+      "bytes": 11691
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_ColdStorage.cs",
+      "blob": "ed7efd29022ce2b9e5995412d145df104d04459e",
+      "sha256": "69c34549ad05b059ac9fd06bf922c2ead7f759fb760109c82eb08894f880c2c6",
+      "bytes": 9351
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_KeyPlacement.cs",
+      "blob": "d1d4826c5250624497bd24f17b56f62770a6dcc0",
+      "sha256": "ba6ddaadaebb921d35de26c1652df9e4a2106d9d2450f85baf8ee38f0c4d2083",
+      "bytes": 10575
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_NodeRelocation.cs",
+      "blob": "f28bb41682403c4e1a6e71d385ead5adb1b2e696",
+      "sha256": "33024d2d9b685cc6ed1bce08b153fbd05d738f215b7849081dd51e123773d452",
+      "bytes": 5990
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StackTablePush.cs",
+      "blob": "8f801be633bbd857afae247e3ba2b293201abb0a",
+      "sha256": "eacd42128dd2a8f0136d67fb77276c494462e99bbe6e5db82fcd8bcfa7767c79",
+      "bytes": 10620
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StringStorage.cs",
+      "blob": "ba4014e09e596abdc5f5c1d8faefef9ebdbcc90d",
+      "sha256": "132be2ad50e349ecdfb0e9adecb70de84baa263fbb96101ff1aac5607bbf70c2",
+      "bytes": 21654
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StringValue.cs",
+      "blob": "3cf290d10de61a2d3d96b9f5b1ef41fd5b6ad044",
+      "sha256": "1ba76a53eff99deb9934aaf74e99058ac0d66ce65887ef3c5bb5fbb908223dc1",
+      "bytes": 14402
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs",
+      "blob": "acaf31bbc827468a978ddc51ef702a8c9686dc0d",
+      "sha256": "e56f46bf3d6a87d105d41e599c6d8a5c970b0b7d500b1dd6dc8af4d1362e97cd",
+      "bytes": 16228
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TableRehash.cs",
+      "blob": "fc645bb893951df04b56abdb6a770279b285831d",
+      "sha256": "67a5c903161500630c71e18e06c0e6f71b0930a5ad4687022de370a2b684e27f",
+      "bytes": 15434
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_Userdata.cs",
+      "blob": "c0edc09dd2c68caf133065b30ffa25cc95910c8c",
+      "sha256": "772f3194b25bdfc4d9249fbbea4ffcd36c61f3e7a79a674e493162ffcf100cfe",
+      "bytes": 18043
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_UserdataClosure.cs",
+      "blob": "79030ee204238ca97dba833678814b90569742a5",
+      "sha256": "d60de8e13d46ebfe7d332644396dc0d37f0b4d3c3e5089baafad76e3495f2c2b",
+      "bytes": 22477
+    }
+  ]
+}

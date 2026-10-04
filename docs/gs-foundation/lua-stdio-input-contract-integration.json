@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "publishedParent": "0742d6b81a231d23ddd7273d6436a7aed46585ce",
+  "fixedSourceBaseline": "10949494120078b8002107fa65d36751e01cf623",
+  "frozenFiles": 13,
+  "manifestSha256": "1d64edb32231529bbe90fa720558886964ba45aa2fae6fb35ae70dc01684f2b3",
+  "checksumsSha256": "629571864519b6be9a9abcea1ac28faaa713051bbbe3a16dcf17a8d431be9782",
+  "parentIndependentValidation": {
+    "portable": {
+      "status": "STDIO_INPUT_STATIC_CONTRACT_PASS",
+      "checks": 189,
+      "recoveryIndexVerified": false,
+      "sourceSymbolResultsSha256": "3277105032c743407d4af4f8919b0e8bf35dfd75ad499972043e1ed0b15214b6",
+      "pinnedSourceFiles": 14,
+      "prospectiveSharedFiles": 4,
+      "ranges": 12,
+      "sourceBytes": 2011,
+      "instructions": 66,
+      "calls": 17,
+      "relocationProofs": 4,
+      "symbolicResizeCases": 4,
+      "originalPointerValuesObserved": false,
+      "resourceImplementationPresent": false,
+      "resourceRuntimeTestsRun": false,
+      "nativeOrLuaExecution": false,
+      "predictedBoundary": "0xf992f0"
+    },
+    "withRecoveryIndex": {
+      "status": "STDIO_INPUT_STATIC_CONTRACT_PASS",
+      "checks": 206,
+      "recoveryIndexVerified": true,
+      "sourceSymbolResultsSha256": "3277105032c743407d4af4f8919b0e8bf35dfd75ad499972043e1ed0b15214b6",
+      "pinnedSourceFiles": 14,
+      "prospectiveSharedFiles": 4,
+      "ranges": 12,
+      "sourceBytes": 2011,
+      "instructions": 66,
+      "calls": 17,
+      "relocationProofs": 4,
+      "symbolicResizeCases": 4,
+      "originalPointerValuesObserved": false,
+      "resourceImplementationPresent": false,
+      "resourceRuntimeTestsRun": false,
+      "nativeOrLuaExecution": false,
+      "predictedBoundary": "0xf992f0"
+    },
+    "sourceSymbolSummaryIdentical": true,
+    "symbolicCasesByteIdentical": true,
+    "badIndexRejectedWithoutSuccessOutput": true,
+    "portableWrapperWithoutPrivateIndex": {
+      "status": "PORTABILITY_PASS",
+      "portable": {
+        "status": "STDIO_INPUT_STATIC_CONTRACT_PASS",
+        "checks": 189,
+        "recoveryIndexVerified": false,
+        "sourceSymbolResultsSha256": "3277105032c743407d4af4f8919b0e8bf35dfd75ad499972043e1ed0b15214b6",
+        "pinnedSourceFiles": 14,
+        "prospectiveSharedFiles": 4,
+        "ranges": 12,
+        "sourceBytes": 2011,
+        "instructions": 66,
+        "calls": 17,
+        "relocationProofs": 4,
+        "symbolicResizeCases": 4,
+        "originalPointerValuesObserved": false,
+        "resourceImplementationPresent": false,
+        "resourceRuntimeTestsRun": false,
+        "nativeOrLuaExecution": false,
+        "predictedBoundary": "0xf992f0"
+      },
+      "indexed": null,
+      "sourceSymbolResultsIdentical": null,
+      "symbolicOutputBytesIdentical": null,
+      "targetModified": false,
+      "nativeOrResourceExecution": false,
+      "badIndex": {
+        "rejected": true,
+        "returnCode": 1,
+        "reason": "fixed recovery index SHA-256 mismatch",
+        "successResultWritten": false
+      }
+    },
+    "frozenResultsEqual": true
+  },
+  "portableInvocation": "python3 -B <contract-checkout>/tests/GsFoundation.LuaStdioInputContract/verify-static.py --elf <decoded-original-elf> --target <checkout-containing-pinned-14-source-files> --output-dir <separate-output-directory>",
+  "boundaries": [
+    "This is a static contract plus executable Python verification only. No C# resource implementation, runtime stream, observed native pointer or new runtime validation exists.",
+    "The exact GOT/stdin-variable/FILE-value distinctions, unsigned pointer hash, first1→2 bucket relink and delayed tag6 stores are evidenced. Four possible symbolic bit3 pairs are not live addresses.",
+    "Source close and GC compare against then-current standard-stream identities. Explicit close and GC have distinct nonstandard-stream effects. No such function is executed.",
+    "The proposed temporary-resource lease and pin identity are NEW managed adapters. Their addresses are not original FILE pointers; lifecycle and all resource tests remain NOT_RUN.",
+    "Runtime still stops at f992cc; f992f0 is the predicted end of a future first-wrapper implementation. Original native EH/GC, remaining library/KLua work and ServerReady remain open."
+  ],
+  "reviewedWhitespaceDiagnostics": {
+    "frozenAsmTrailingWhitespaceLines": 2,
+    "policy": "Preserve exact hash-pinned disassembly witness"
+  }
+}
