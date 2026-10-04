@@ -1,0 +1,7924 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceGlobals": [
+    {
+      "symbol": "_ZN15KPlayerMomentum29ms_sGeneralMomentumChangeRuleE",
+      "address": 57125152,
+      "size": 56,
+      "symbolType": 1
+    },
+    {
+      "symbol": "_ZN15KPlayerMomentum34ms_vecSpecifiedMomentumChangeRulesE",
+      "address": 57125216,
+      "size": 24,
+      "symbolType": 1
+    },
+    {
+      "symbol": "_ZN15KPlayerMomentum32ms_mapWorldID2SpecifiedRuleIndexE",
+      "address": 57125248,
+      "size": 48,
+      "symbolType": 1
+    }
+  ],
+  "normalTemporaryConstructor": {
+    "calls": [
+      {
+        "site": 11092205,
+        "target": 4502120,
+        "thisOffset": 0,
+        "secondArgument": 0,
+        "thirdArgument": 24
+      },
+      {
+        "site": 11092231,
+        "target": 4502120,
+        "thisOffset": 24,
+        "secondArgument": 0,
+        "thirdArgument": 24
+      },
+      {
+        "site": 11092257,
+        "target": 4502120,
+        "thisOffset": 48,
+        "secondArgument": 0,
+        "thirdArgument": 8
+      }
+    ],
+    "writes": [
+      {
+        "site": 11092205,
+        "offset": 0,
+        "width": 24,
+        "kind": "scalar",
+        "value": 0
+      },
+      {
+        "site": 11092231,
+        "offset": 24,
+        "width": 24,
+        "kind": "scalar",
+        "value": 0
+      },
+      {
+        "site": 11092257,
+        "offset": 48,
+        "width": 8,
+        "kind": "scalar",
+        "value": 0
+      }
+    ],
+    "reads": [],
+    "branches": [],
+    "normalPaths": [
+      {
+        "entry": 11092176,
+        "instructions": [
+          [
+            11092176,
+            "55",
+            "push   rbp"
+          ],
+          [
+            11092177,
+            "4889e5",
+            "mov    rbp,rsp"
+          ],
+          [
+            11092180,
+            "4883ec10",
+            "sub    rsp,0x10"
+          ],
+          [
+            11092184,
+            "48897df8",
+            "mov    QWORD PTR [rbp-0x8],rdi"
+          ],
+          [
+            11092188,
+            "488b45f8",
+            "mov    rax,QWORD PTR [rbp-0x8]"
+          ],
+          [
+            11092192,
+            "ba18000000",
+            "mov    edx,0x18"
+          ],
+          [
+            11092197,
+            "be00000000",
+            "mov    esi,0x0"
+          ],
+          [
+            11092202,
+            "4889c7",
+            "mov    rdi,rax"
+          ],
+          [
+            11092205,
+            "e876719bff",
+            "call   44b268"
+          ],
+          [
+            11092210,
+            "488b45f8",
+            "mov    rax,QWORD PTR [rbp-0x8]"
+          ],
+          [
+            11092214,
+            "4883c018",
+            "add    rax,0x18"
+          ],
+          [
+            11092218,
+            "ba18000000",
+            "mov    edx,0x18"
+          ],
+          [
+            11092223,
+            "be00000000",
+            "mov    esi,0x0"
+          ],
+          [
+            11092228,
+            "4889c7",
+            "mov    rdi,rax"
+          ],
+          [
+            11092231,
+            "e85c719bff",
+            "call   44b268"
+          ],
+          [
+            11092236,
+            "488b45f8",
+            "mov    rax,QWORD PTR [rbp-0x8]"
+          ],
+          [
+            11092240,
+            "4883c030",
+            "add    rax,0x30"
+          ],
+          [
+            11092244,
+            "ba08000000",
+            "mov    edx,0x8"
+          ],
+          [
+            11092249,
+            "be00000000",
+            "mov    esi,0x0"
+          ],
+          [
+            11092254,
+            "4889c7",
+            "mov    rdi,rax"
+          ],
+          [
+            11092257,
+            "e842719bff",
+            "call   44b268"
+          ],
+          [
+            11092262,
+            "c9",
+            "leave"
+          ],
+          [
+            11092263,
+            "c3",
+            "ret"
+          ]
+        ]
+      }
+    ],
+    "steps": 23
+  },
+  "specifiedOrder": {
+    "pairCalls": [
+      11065028,
+      11065134,
+      11065241,
+      11065348,
+      11065455,
+      11065559
+    ],
+    "fallbackFirstStores": [
+      11065048,
+      11065155,
+      11065262,
+      11065369,
+      11065476,
+      11065580
+    ],
+    "fallbackSecondStores": [
+      11065064,
+      11065171,
+      11065278,
+      11065385,
+      11065489,
+      11065593
+    ],
+    "scalarCalls": [
+      11065661,
+      11065728
+    ],
+    "append": 11065750,
+    "worldGetter": 11065817,
+    "nextIndex": 11066239,
+    "nextName": 11066268,
+    "sectionExists": 11066308
+  },
+  "vector": {
+    "recordBytes": 56,
+    "headerBytes": 24,
+    "inCapacityCopiesQwords": 7,
+    "growth": "size+max(size,1), source maximum/overflow check",
+    "allocate": 20271104,
+    "release": 20267968,
+    "normalPublication": [
+      11093620,
+      11093634,
+      11093677
+    ],
+    "generalInsertionBranchExcluded": [
+      11092888,
+      11093157
+    ],
+    "nativeExceptionPathsNotExecuted": true
+  },
+  "world": {
+    "capacity": 512,
+    "logicalDataLimit": 511,
+    "rangeLeftDataLimit": 7,
+    "positiveOnly": true,
+    "inclusiveRange": true,
+    "firstHyphen": true,
+    "commaSkipsEmpty": true,
+    "newKeyDefaultValue": 0,
+    "mappedValue": "current actual vector size minus one",
+    "mapNativeBodyImplemented": false,
+    "newAdapter": "private reuse of Recovered_IdentityRegistry.New_ForTemplateQuery8192",
+    "inherited40ByteNodeAccountingIsNotMomentumNativeNodeSize": true
+  },
+  "newBounds": {
+    "maxRules": 256,
+    "maxUniqueIds": 8192,
+    "maxRangeLength": 8192,
+    "maxMapWriteAttempts": 262144,
+    "maxRangeEnd": 2147483646,
+    "maxSingleId": 2147483647
+  },
+  "originalResourceAndFlagBoundary": {
+    "normalRelease": 11066363,
+    "normalReleaseTarget": 4569320,
+    "nativeReleaseImplemented": false,
+    "nativeFlagWritten": false,
+    "wholeNativeLoaderCompleted": false
+  },
+  "functions": [
+    {
+      "begin": 11064881,
+      "endExclusive": 11066380,
+      "sha256": "12cf69b909cf8acda6c976151604cc6d4d0b30591d90c1575575647d91a1150d",
+      "instructions": [
+        [
+          11064881,
+          "c745cc00000000",
+          "mov    DWORD PTR [rbp-0x34],0x0"
+        ],
+        [
+          11064888,
+          "c78530ffffff53706563",
+          "mov    DWORD PTR [rbp-0xd0],0x63657053"
+        ],
+        [
+          11064898,
+          "c78534ffffff69666965",
+          "mov    DWORD PTR [rbp-0xcc],0x65696669"
+        ],
+        [
+          11064908,
+          "48c78538ffffff645f3000",
+          "mov    QWORD PTR [rbp-0xc8],0x305f64"
+        ],
+        [
+          11064919,
+          "488d9d40ffffff",
+          "lea    rbx,[rbp-0xc0]"
+        ],
+        [
+          11064926,
+          "b800000000",
+          "mov    eax,0x0"
+        ],
+        [
+          11064931,
+          "ba06000000",
+          "mov    edx,0x6"
+        ],
+        [
+          11064936,
+          "4889df",
+          "mov    rdi,rbx"
+        ],
+        [
+          11064939,
+          "4889d1",
+          "mov    rcx,rdx"
+        ],
+        [
+          11064942,
+          "f348ab",
+          "rep stos QWORD PTR es:[rdi],rax"
+        ],
+        [
+          11064945,
+          "e92b050000",
+          "jmp    a8dba1"
+        ],
+        [
+          11064950,
+          "488d8570ffffff",
+          "lea    rax,[rbp-0x90]"
+        ],
+        [
+          11064957,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11064960,
+          "e84b6a0000",
+          "call   a940d0"
+        ],
+        [
+          11064965,
+          "488d45c0",
+          "lea    rax,[rbp-0x40]"
+        ],
+        [
+          11064969,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11064972,
+          "e8b9e29cff",
+          "call   45b94a"
+        ],
+        [
+          11064977,
+          "488b10",
+          "mov    rdx,QWORD PTR [rax]"
+        ],
+        [
+          11064980,
+          "4883c260",
+          "add    rdx,0x60"
+        ],
+        [
+          11064984,
+          "488b1a",
+          "mov    rbx,QWORD PTR [rdx]"
+        ],
+        [
+          11064987,
+          "488d9570ffffff",
+          "lea    rdx,[rbp-0x90]"
+        ],
+        [
+          11064994,
+          "488d4a18",
+          "lea    rcx,[rdx+0x18]"
+        ],
+        [
+          11064998,
+          "488d9570ffffff",
+          "lea    rdx,[rbp-0x90]"
+        ],
+        [
+          11065005,
+          "488db530ffffff",
+          "lea    rsi,[rbp-0xd0]"
+        ],
+        [
+          11065012,
+          "4989c8",
+          "mov    r8,rcx"
+        ],
+        [
+          11065015,
+          "4889d1",
+          "mov    rcx,rdx"
+        ],
+        [
+          11065018,
+          "488d1515d09f00",
+          "lea    rdx,[rip+0x9fd015]"
+        ],
+        [
+          11065025,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065028,
+          "ffd3",
+          "call   rbx"
+        ],
+        [
+          11065030,
+          "85c0",
+          "test   eax,eax"
+        ],
+        [
+          11065032,
+          "0f94c0",
+          "sete   al"
+        ],
+        [
+          11065035,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          11065037,
+          "741c",
+          "je     a8d6eb"
+        ],
+        [
+          11065039,
+          "488b05e2f53f01",
+          "mov    rax,QWORD PTR [rip+0x13ff5e2]"
+        ],
+        [
+          11065046,
+          "8b00",
+          "mov    eax,DWORD PTR [rax]"
+        ],
+        [
+          11065048,
+          "898570ffffff",
+          "mov    DWORD PTR [rbp-0x90],eax"
+        ],
+        [
+          11065054,
+          "488b05d3f53f01",
+          "mov    rax,QWORD PTR [rip+0x13ff5d3]"
+        ],
+        [
+          11065061,
+          "8b4018",
+          "mov    eax,DWORD PTR [rax+0x18]"
+        ],
+        [
+          11065064,
+          "894588",
+          "mov    DWORD PTR [rbp-0x78],eax"
+        ],
+        [
+          11065067,
+          "488d45c0",
+          "lea    rax,[rbp-0x40]"
+        ],
+        [
+          11065071,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065074,
+          "e853e29cff",
+          "call   45b94a"
+        ],
+        [
+          11065079,
+          "488b10",
+          "mov    rdx,QWORD PTR [rax]"
+        ],
+        [
+          11065082,
+          "4883c260",
+          "add    rdx,0x60"
+        ],
+        [
+          11065086,
+          "488b1a",
+          "mov    rbx,QWORD PTR [rdx]"
+        ],
+        [
+          11065089,
+          "488d9570ffffff",
+          "lea    rdx,[rbp-0x90]"
+        ],
+        [
+          11065096,
+          "488d4a1c",
+          "lea    rcx,[rdx+0x1c]"
+        ],
+        [
+          11065100,
+          "488d9570ffffff",
+          "lea    rdx,[rbp-0x90]"
+        ],
+        [
+          11065107,
+          "4883c204",
+          "add    rdx,0x4"
+        ],
+        [
+          11065111,
+          "488db530ffffff",
+          "lea    rsi,[rbp-0xd0]"
+        ],
+        [
+          11065118,
+          "4989c8",
+          "mov    r8,rcx"
+        ],
+        [
+          11065121,
+          "4889d1",
+          "mov    rcx,rdx"
+        ],
+        [
+          11065124,
+          "488d15cdcf9f00",
+          "lea    rdx,[rip+0x9fcfcd]"
+        ],
+        [
+          11065131,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065134,
+          "ffd3",
+          "call   rbx"
+        ],
+        [
+          11065136,
+          "85c0",
+          "test   eax,eax"
+        ],
+        [
+          11065138,
+          "0f94c0",
+          "sete   al"
+        ],
+        [
+          11065141,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          11065143,
+          "741d",
+          "je     a8d756"
+        ],
+        [
+          11065145,
+          "488b0578f53f01",
+          "mov    rax,QWORD PTR [rip+0x13ff578]"
+        ],
+        [
+          11065152,
+          "8b4004",
+          "mov    eax,DWORD PTR [rax+0x4]"
+        ],
+        [
+          11065155,
+          "898574ffffff",
+          "mov    DWORD PTR [rbp-0x8c],eax"
+        ],
+        [
+          11065161,
+          "488b0568f53f01",
+          "mov    rax,QWORD PTR [rip+0x13ff568]"
+        ],
+        [
+          11065168,
+          "8b401c",
+          "mov    eax,DWORD PTR [rax+0x1c]"
+        ],
+        [
+          11065171,
+          "89458c",
+          "mov    DWORD PTR [rbp-0x74],eax"
+        ],
+        [
+          11065174,
+          "488d45c0",
+          "lea    rax,[rbp-0x40]"
+        ],
+        [
+          11065178,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065181,
+          "e8e8e19cff",
+          "call   45b94a"
+        ],
+        [
+          11065186,
+          "488b10",
+          "mov    rdx,QWORD PTR [rax]"
+        ],
+        [
+          11065189,
+          "4883c260",
+          "add    rdx,0x60"
+        ],
+        [
+          11065193,
+          "488b1a",
+          "mov    rbx,QWORD PTR [rdx]"
+        ],
+        [
+          11065196,
+          "488d9570ffffff",
+          "lea    rdx,[rbp-0x90]"
+        ],
+        [
+          11065203,
+          "488d4a20",
+          "lea    rcx,[rdx+0x20]"
+        ],
+        [
+          11065207,
+          "488d9570ffffff",
+          "lea    rdx,[rbp-0x90]"
+        ],
+        [
+          11065214,
+          "4883c208",
+          "add    rdx,0x8"
+        ],
+        [
+          11065218,
+          "488db530ffffff",
+          "lea    rsi,[rbp-0xd0]"
+        ],
+        [
+          11065225,
+          "4989c8",
+          "mov    r8,rcx"
+        ],
+        [
+          11065228,
+          "4889d1",
+          "mov    rcx,rdx"
+        ],
+        [
+          11065231,
+          "488d1579cf9f00",
+          "lea    rdx,[rip+0x9fcf79]"
+        ],
+        [
+          11065238,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065241,
+          "ffd3",
+          "call   rbx"
+        ],
+        [
+          11065243,
+          "85c0",
+          "test   eax,eax"
+        ],
+        [
+          11065245,
+          "0f94c0",
+          "sete   al"
+        ],
+        [
+          11065248,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          11065250,
+          "741d",
+          "je     a8d7c1"
+        ],
+        [
+          11065252,
+          "488b050df53f01",
+          "mov    rax,QWORD PTR [rip+0x13ff50d]"
+        ],
+        [
+          11065259,
+          "8b4008",
+          "mov    eax,DWORD PTR [rax+0x8]"
+        ],
+        [
+          11065262,
+          "898578ffffff",
+          "mov    DWORD PTR [rbp-0x88],eax"
+        ],
+        [
+          11065268,
+          "488b05fdf43f01",
+          "mov    rax,QWORD PTR [rip+0x13ff4fd]"
+        ],
+        [
+          11065275,
+          "8b4020",
+          "mov    eax,DWORD PTR [rax+0x20]"
+        ],
+        [
+          11065278,
+          "894590",
+          "mov    DWORD PTR [rbp-0x70],eax"
+        ],
+        [
+          11065281,
+          "488d45c0",
+          "lea    rax,[rbp-0x40]"
+        ],
+        [
+          11065285,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065288,
+          "e87de19cff",
+          "call   45b94a"
+        ],
+        [
+          11065293,
+          "488b10",
+          "mov    rdx,QWORD PTR [rax]"
+        ],
+        [
+          11065296,
+          "4883c260",
+          "add    rdx,0x60"
+        ],
+        [
+          11065300,
+          "488b1a",
+          "mov    rbx,QWORD PTR [rdx]"
+        ],
+        [
+          11065303,
+          "488d9570ffffff",
+          "lea    rdx,[rbp-0x90]"
+        ],
+        [
+          11065310,
+          "488d4a24",
+          "lea    rcx,[rdx+0x24]"
+        ],
+        [
+          11065314,
+          "488d9570ffffff",
+          "lea    rdx,[rbp-0x90]"
+        ],
+        [
+          11065321,
+          "4883c20c",
+          "add    rdx,0xc"
+        ],
+        [
+          11065325,
+          "488db530ffffff",
+          "lea    rsi,[rbp-0xd0]"
+        ],
+        [
+          11065332,
+          "4989c8",
+          "mov    r8,rcx"
+        ],
+        [
+          11065335,
+          "4889d1",
+          "mov    rcx,rdx"
+        ],
+        [
+          11065338,
+          "488d1526cf9f00",
+          "lea    rdx,[rip+0x9fcf26]"
+        ],
+        [
+          11065345,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065348,
+          "ffd3",
+          "call   rbx"
+        ],
+        [
+          11065350,
+          "85c0",
+          "test   eax,eax"
+        ],
+        [
+          11065352,
+          "0f94c0",
+          "sete   al"
+        ],
+        [
+          11065355,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          11065357,
+          "741d",
+          "je     a8d82c"
+        ],
+        [
+          11065359,
+          "488b05a2f43f01",
+          "mov    rax,QWORD PTR [rip+0x13ff4a2]"
+        ],
+        [
+          11065366,
+          "8b400c",
+          "mov    eax,DWORD PTR [rax+0xc]"
+        ],
+        [
+          11065369,
+          "89857cffffff",
+          "mov    DWORD PTR [rbp-0x84],eax"
+        ],
+        [
+          11065375,
+          "488b0592f43f01",
+          "mov    rax,QWORD PTR [rip+0x13ff492]"
+        ],
+        [
+          11065382,
+          "8b4024",
+          "mov    eax,DWORD PTR [rax+0x24]"
+        ],
+        [
+          11065385,
+          "894594",
+          "mov    DWORD PTR [rbp-0x6c],eax"
+        ],
+        [
+          11065388,
+          "488d45c0",
+          "lea    rax,[rbp-0x40]"
+        ],
+        [
+          11065392,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065395,
+          "e812e19cff",
+          "call   45b94a"
+        ],
+        [
+          11065400,
+          "488b10",
+          "mov    rdx,QWORD PTR [rax]"
+        ],
+        [
+          11065403,
+          "4883c260",
+          "add    rdx,0x60"
+        ],
+        [
+          11065407,
+          "488b1a",
+          "mov    rbx,QWORD PTR [rdx]"
+        ],
+        [
+          11065410,
+          "488d9570ffffff",
+          "lea    rdx,[rbp-0x90]"
+        ],
+        [
+          11065417,
+          "488d4a28",
+          "lea    rcx,[rdx+0x28]"
+        ],
+        [
+          11065421,
+          "488d9570ffffff",
+          "lea    rdx,[rbp-0x90]"
+        ],
+        [
+          11065428,
+          "4883c210",
+          "add    rdx,0x10"
+        ],
+        [
+          11065432,
+          "488db530ffffff",
+          "lea    rsi,[rbp-0xd0]"
+        ],
+        [
+          11065439,
+          "4989c8",
+          "mov    r8,rcx"
+        ],
+        [
+          11065442,
+          "4889d1",
+          "mov    rcx,rdx"
+        ],
+        [
+          11065445,
+          "488d15d9ce9f00",
+          "lea    rdx,[rip+0x9fced9]"
+        ],
+        [
+          11065452,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065455,
+          "ffd3",
+          "call   rbx"
+        ],
+        [
+          11065457,
+          "85c0",
+          "test   eax,eax"
+        ],
+        [
+          11065459,
+          "0f94c0",
+          "sete   al"
+        ],
+        [
+          11065462,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          11065464,
+          "741a",
+          "je     a8d894"
+        ],
+        [
+          11065466,
+          "488b0537f43f01",
+          "mov    rax,QWORD PTR [rip+0x13ff437]"
+        ],
+        [
+          11065473,
+          "8b4010",
+          "mov    eax,DWORD PTR [rax+0x10]"
+        ],
+        [
+          11065476,
+          "894580",
+          "mov    DWORD PTR [rbp-0x80],eax"
+        ],
+        [
+          11065479,
+          "488b052af43f01",
+          "mov    rax,QWORD PTR [rip+0x13ff42a]"
+        ],
+        [
+          11065486,
+          "8b4028",
+          "mov    eax,DWORD PTR [rax+0x28]"
+        ],
+        [
+          11065489,
+          "894598",
+          "mov    DWORD PTR [rbp-0x68],eax"
+        ],
+        [
+          11065492,
+          "488d45c0",
+          "lea    rax,[rbp-0x40]"
+        ],
+        [
+          11065496,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065499,
+          "e8aae09cff",
+          "call   45b94a"
+        ],
+        [
+          11065504,
+          "488b10",
+          "mov    rdx,QWORD PTR [rax]"
+        ],
+        [
+          11065507,
+          "4883c260",
+          "add    rdx,0x60"
+        ],
+        [
+          11065511,
+          "488b1a",
+          "mov    rbx,QWORD PTR [rdx]"
+        ],
+        [
+          11065514,
+          "488d9570ffffff",
+          "lea    rdx,[rbp-0x90]"
+        ],
+        [
+          11065521,
+          "488d4a2c",
+          "lea    rcx,[rdx+0x2c]"
+        ],
+        [
+          11065525,
+          "488d9570ffffff",
+          "lea    rdx,[rbp-0x90]"
+        ],
+        [
+          11065532,
+          "4883c214",
+          "add    rdx,0x14"
+        ],
+        [
+          11065536,
+          "488db530ffffff",
+          "lea    rsi,[rbp-0xd0]"
+        ],
+        [
+          11065543,
+          "4989c8",
+          "mov    r8,rcx"
+        ],
+        [
+          11065546,
+          "4889d1",
+          "mov    rcx,rdx"
+        ],
+        [
+          11065549,
+          "488d158cce9f00",
+          "lea    rdx,[rip+0x9fce8c]"
+        ],
+        [
+          11065556,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065559,
+          "ffd3",
+          "call   rbx"
+        ],
+        [
+          11065561,
+          "85c0",
+          "test   eax,eax"
+        ],
+        [
+          11065563,
+          "0f94c0",
+          "sete   al"
+        ],
+        [
+          11065566,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          11065568,
+          "741a",
+          "je     a8d8fc"
+        ],
+        [
+          11065570,
+          "488b05cff33f01",
+          "mov    rax,QWORD PTR [rip+0x13ff3cf]"
+        ],
+        [
+          11065577,
+          "8b4014",
+          "mov    eax,DWORD PTR [rax+0x14]"
+        ],
+        [
+          11065580,
+          "894584",
+          "mov    DWORD PTR [rbp-0x7c],eax"
+        ],
+        [
+          11065583,
+          "488b05c2f33f01",
+          "mov    rax,QWORD PTR [rip+0x13ff3c2]"
+        ],
+        [
+          11065590,
+          "8b402c",
+          "mov    eax,DWORD PTR [rax+0x2c]"
+        ],
+        [
+          11065593,
+          "89459c",
+          "mov    DWORD PTR [rbp-0x64],eax"
+        ],
+        [
+          11065596,
+          "488d45c0",
+          "lea    rax,[rbp-0x40]"
+        ],
+        [
+          11065600,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065603,
+          "e842e09cff",
+          "call   45b94a"
+        ],
+        [
+          11065608,
+          "488b10",
+          "mov    rdx,QWORD PTR [rax]"
+        ],
+        [
+          11065611,
+          "4883c250",
+          "add    rdx,0x50"
+        ],
+        [
+          11065615,
+          "488b1a",
+          "mov    rbx,QWORD PTR [rdx]"
+        ],
+        [
+          11065618,
+          "488b159ff33f01",
+          "mov    rdx,QWORD PTR [rip+0x13ff39f]"
+        ],
+        [
+          11065625,
+          "8b5230",
+          "mov    edx,DWORD PTR [rdx+0x30]"
+        ],
+        [
+          11065628,
+          "488d8d70ffffff",
+          "lea    rcx,[rbp-0x90]"
+        ],
+        [
+          11065635,
+          "4883c130",
+          "add    rcx,0x30"
+        ],
+        [
+          11065639,
+          "488db530ffffff",
+          "lea    rsi,[rbp-0xd0]"
+        ],
+        [
+          11065646,
+          "4989c8",
+          "mov    r8,rcx"
+        ],
+        [
+          11065649,
+          "89d1",
+          "mov    ecx,edx"
+        ],
+        [
+          11065651,
+          "488d1542ce9f00",
+          "lea    rdx,[rip+0x9fce42]"
+        ],
+        [
+          11065658,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065661,
+          "ffd3",
+          "call   rbx"
+        ],
+        [
+          11065663,
+          "488d45c0",
+          "lea    rax,[rbp-0x40]"
+        ],
+        [
+          11065667,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065670,
+          "e8ffdf9cff",
+          "call   45b94a"
+        ],
+        [
+          11065675,
+          "488b10",
+          "mov    rdx,QWORD PTR [rax]"
+        ],
+        [
+          11065678,
+          "4883c250",
+          "add    rdx,0x50"
+        ],
+        [
+          11065682,
+          "488b1a",
+          "mov    rbx,QWORD PTR [rdx]"
+        ],
+        [
+          11065685,
+          "488b155cf33f01",
+          "mov    rdx,QWORD PTR [rip+0x13ff35c]"
+        ],
+        [
+          11065692,
+          "8b5234",
+          "mov    edx,DWORD PTR [rdx+0x34]"
+        ],
+        [
+          11065695,
+          "488d8d70ffffff",
+          "lea    rcx,[rbp-0x90]"
+        ],
+        [
+          11065702,
+          "4883c134",
+          "add    rcx,0x34"
+        ],
+        [
+          11065706,
+          "488db530ffffff",
+          "lea    rsi,[rbp-0xd0]"
+        ],
+        [
+          11065713,
+          "4989c8",
+          "mov    r8,rcx"
+        ],
+        [
+          11065716,
+          "89d1",
+          "mov    ecx,edx"
+        ],
+        [
+          11065718,
+          "488d1514ce9f00",
+          "lea    rdx,[rip+0x9fce14]"
+        ],
+        [
+          11065725,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065728,
+          "ffd3",
+          "call   rbx"
+        ],
+        [
+          11065730,
+          "488d8570ffffff",
+          "lea    rax,[rbp-0x90]"
+        ],
+        [
+          11065737,
+          "4889c6",
+          "mov    rsi,rax"
+        ],
+        [
+          11065740,
+          "488b05adfb3f01",
+          "mov    rax,QWORD PTR [rip+0x13ffbad]"
+        ],
+        [
+          11065747,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065750,
+          "e8a7670000",
+          "call   a94142"
+        ],
+        [
+          11065755,
+          "488d45c0",
+          "lea    rax,[rbp-0x40]"
+        ],
+        [
+          11065759,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065762,
+          "e8a3df9cff",
+          "call   45b94a"
+        ],
+        [
+          11065767,
+          "488b10",
+          "mov    rdx,QWORD PTR [rax]"
+        ],
+        [
+          11065770,
+          "4883c248",
+          "add    rdx,0x48"
+        ],
+        [
+          11065774,
+          "488b1a",
+          "mov    rbx,QWORD PTR [rdx]"
+        ],
+        [
+          11065777,
+          "488d9530fdffff",
+          "lea    rdx,[rbp-0x2d0]"
+        ],
+        [
+          11065784,
+          "488db530ffffff",
+          "lea    rsi,[rbp-0xd0]"
+        ],
+        [
+          11065791,
+          "41b900020000",
+          "mov    r9d,0x200"
+        ],
+        [
+          11065797,
+          "4989d0",
+          "mov    r8,rdx"
+        ],
+        [
+          11065800,
+          "488d0dd8cd9f00",
+          "lea    rcx,[rip+0x9fcdd8]"
+        ],
+        [
+          11065807,
+          "488d15d2cd9f00",
+          "lea    rdx,[rip+0x9fcdd2]"
+        ],
+        [
+          11065814,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065817,
+          "ffd3",
+          "call   rbx"
+        ],
+        [
+          11065819,
+          "0fb68530fdffff",
+          "movzx  eax,BYTE PTR [rbp-0x2d0]"
+        ],
+        [
+          11065826,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          11065828,
+          "0f8495010000",
+          "je     a8db7f"
+        ],
+        [
+          11065834,
+          "488d8530fdffff",
+          "lea    rax,[rbp-0x2d0]"
+        ],
+        [
+          11065841,
+          "488d35b8cd9f00",
+          "lea    rsi,[rip+0x9fcdb8]"
+        ],
+        [
+          11065848,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065851,
+          "e808d89bff",
+          "call   44b208"
+        ],
+        [
+          11065856,
+          "488945d0",
+          "mov    QWORD PTR [rbp-0x30],rax"
+        ],
+        [
+          11065860,
+          "e966010000",
+          "jmp    a8db6f"
+        ],
+        [
+          11065865,
+          "48c745d800000000",
+          "mov    QWORD PTR [rbp-0x28],0x0"
+        ],
+        [
+          11065873,
+          "488b45d0",
+          "mov    rax,QWORD PTR [rbp-0x30]"
+        ],
+        [
+          11065877,
+          "be2d000000",
+          "mov    esi,0x2d"
+        ],
+        [
+          11065882,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065885,
+          "e8a6db9bff",
+          "call   44b5c8"
+        ],
+        [
+          11065890,
+          "488945d8",
+          "mov    QWORD PTR [rbp-0x28],rax"
+        ],
+        [
+          11065894,
+          "48837dd800",
+          "cmp    QWORD PTR [rbp-0x28],0x0"
+        ],
+        [
+          11065899,
+          "0f95c0",
+          "setne  al"
+        ],
+        [
+          11065902,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          11065904,
+          "0f84e1000000",
+          "je     a8db17"
+        ],
+        [
+          11065910,
+          "c745e400000000",
+          "mov    DWORD PTR [rbp-0x1c],0x0"
+        ],
+        [
+          11065917,
+          "c745e800000000",
+          "mov    DWORD PTR [rbp-0x18],0x0"
+        ],
+        [
+          11065924,
+          "488b0574cd9f00",
+          "mov    rax,QWORD PTR [rip+0x9fcd74]"
+        ],
+        [
+          11065931,
+          "488945b0",
+          "mov    QWORD PTR [rbp-0x50],rax"
+        ],
+        [
+          11065935,
+          "488b45d8",
+          "mov    rax,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11065939,
+          "89c2",
+          "mov    edx,eax"
+        ],
+        [
+          11065941,
+          "488b45d0",
+          "mov    rax,QWORD PTR [rbp-0x30]"
+        ],
+        [
+          11065945,
+          "89d1",
+          "mov    ecx,edx"
+        ],
+        [
+          11065947,
+          "29c1",
+          "sub    ecx,eax"
+        ],
+        [
+          11065949,
+          "89c8",
+          "mov    eax,ecx"
+        ],
+        [
+          11065951,
+          "8945ec",
+          "mov    DWORD PTR [rbp-0x14],eax"
+        ],
+        [
+          11065954,
+          "837dec07",
+          "cmp    DWORD PTR [rbp-0x14],0x7"
+        ],
+        [
+          11065958,
+          "7e07",
+          "jle    a8da6f"
+        ],
+        [
+          11065960,
+          "c745ec07000000",
+          "mov    DWORD PTR [rbp-0x14],0x7"
+        ],
+        [
+          11065967,
+          "8b45ec",
+          "mov    eax,DWORD PTR [rbp-0x14]"
+        ],
+        [
+          11065970,
+          "4863d0",
+          "movsxd rdx,eax"
+        ],
+        [
+          11065973,
+          "488b4dd0",
+          "mov    rcx,QWORD PTR [rbp-0x30]"
+        ],
+        [
+          11065977,
+          "488d45b0",
+          "lea    rax,[rbp-0x50]"
+        ],
+        [
+          11065981,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11065984,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11065987,
+          "e880d59bff",
+          "call   44b008"
+        ],
+        [
+          11065992,
+          "8b45ec",
+          "mov    eax,DWORD PTR [rbp-0x14]"
+        ],
+        [
+          11065995,
+          "4898",
+          "cdqe"
+        ],
+        [
+          11065997,
+          "c64405b000",
+          "mov    BYTE PTR [rbp+rax*1-0x50],0x0"
+        ],
+        [
+          11066002,
+          "488d45b0",
+          "lea    rax,[rbp-0x50]"
+        ],
+        [
+          11066006,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11066009,
+          "e8fad79bff",
+          "call   44b298"
+        ],
+        [
+          11066014,
+          "8945e4",
+          "mov    DWORD PTR [rbp-0x1c],eax"
+        ],
+        [
+          11066017,
+          "488b45d8",
+          "mov    rax,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11066021,
+          "4883c001",
+          "add    rax,0x1"
+        ],
+        [
+          11066025,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11066028,
+          "e8e7d79bff",
+          "call   44b298"
+        ],
+        [
+          11066033,
+          "8945e8",
+          "mov    DWORD PTR [rbp-0x18],eax"
+        ],
+        [
+          11066036,
+          "837de400",
+          "cmp    DWORD PTR [rbp-0x1c],0x0"
+        ],
+        [
+          11066040,
+          "0f8e9c000000",
+          "jle    a8db5a"
+        ],
+        [
+          11066046,
+          "8b45e8",
+          "mov    eax,DWORD PTR [rbp-0x18]"
+        ],
+        [
+          11066049,
+          "3b45e4",
+          "cmp    eax,DWORD PTR [rbp-0x1c]"
+        ],
+        [
+          11066052,
+          "0f8c90000000",
+          "jl     a8db5a"
+        ],
+        [
+          11066058,
+          "8b45e4",
+          "mov    eax,DWORD PTR [rbp-0x1c]"
+        ],
+        [
+          11066061,
+          "8945ac",
+          "mov    DWORD PTR [rbp-0x54],eax"
+        ],
+        [
+          11066064,
+          "eb36",
+          "jmp    a8db08"
+        ],
+        [
+          11066066,
+          "488d45ac",
+          "lea    rax,[rbp-0x54]"
+        ],
+        [
+          11066070,
+          "4889c6",
+          "mov    rsi,rax"
+        ],
+        [
+          11066073,
+          "488b0590fa3f01",
+          "mov    rax,QWORD PTR [rip+0x13ffa90]"
+        ],
+        [
+          11066080,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11066083,
+          "e8885ca6ff",
+          "call   4f3770"
+        ],
+        [
+          11066088,
+          "4889c3",
+          "mov    rbx,rax"
+        ],
+        [
+          11066091,
+          "488b054efa3f01",
+          "mov    rax,QWORD PTR [rip+0x13ffa4e]"
+        ],
+        [
+          11066098,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11066101,
+          "e8c2660000",
+          "call   a941bc"
+        ],
+        [
+          11066106,
+          "83e801",
+          "sub    eax,0x1"
+        ],
+        [
+          11066109,
+          "8903",
+          "mov    DWORD PTR [rbx],eax"
+        ],
+        [
+          11066111,
+          "8b45ac",
+          "mov    eax,DWORD PTR [rbp-0x54]"
+        ],
+        [
+          11066114,
+          "83c001",
+          "add    eax,0x1"
+        ],
+        [
+          11066117,
+          "8945ac",
+          "mov    DWORD PTR [rbp-0x54],eax"
+        ],
+        [
+          11066120,
+          "8b45ac",
+          "mov    eax,DWORD PTR [rbp-0x54]"
+        ],
+        [
+          11066123,
+          "3b45e8",
+          "cmp    eax,DWORD PTR [rbp-0x18]"
+        ],
+        [
+          11066126,
+          "0f9ec0",
+          "setle  al"
+        ],
+        [
+          11066129,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          11066131,
+          "75bd",
+          "jne    a8dad2"
+        ],
+        [
+          11066133,
+          "eb43",
+          "jmp    a8db5a"
+        ],
+        [
+          11066135,
+          "488b45d0",
+          "mov    rax,QWORD PTR [rbp-0x30]"
+        ],
+        [
+          11066139,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11066142,
+          "e875d79bff",
+          "call   44b298"
+        ],
+        [
+          11066147,
+          "8945a8",
+          "mov    DWORD PTR [rbp-0x58],eax"
+        ],
+        [
+          11066150,
+          "8b45a8",
+          "mov    eax,DWORD PTR [rbp-0x58]"
+        ],
+        [
+          11066153,
+          "85c0",
+          "test   eax,eax"
+        ],
+        [
+          11066155,
+          "7e2d",
+          "jle    a8db5a"
+        ],
+        [
+          11066157,
+          "488d45a8",
+          "lea    rax,[rbp-0x58]"
+        ],
+        [
+          11066161,
+          "4889c6",
+          "mov    rsi,rax"
+        ],
+        [
+          11066164,
+          "488b0535fa3f01",
+          "mov    rax,QWORD PTR [rip+0x13ffa35]"
+        ],
+        [
+          11066171,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11066174,
+          "e82d5ca6ff",
+          "call   4f3770"
+        ],
+        [
+          11066179,
+          "4889c3",
+          "mov    rbx,rax"
+        ],
+        [
+          11066182,
+          "488b05f3f93f01",
+          "mov    rax,QWORD PTR [rip+0x13ff9f3]"
+        ],
+        [
+          11066189,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11066192,
+          "e867660000",
+          "call   a941bc"
+        ],
+        [
+          11066197,
+          "83e801",
+          "sub    eax,0x1"
+        ],
+        [
+          11066200,
+          "8903",
+          "mov    DWORD PTR [rbx],eax"
+        ],
+        [
+          11066202,
+          "488d354fcc9f00",
+          "lea    rsi,[rip+0x9fcc4f]"
+        ],
+        [
+          11066209,
+          "bf00000000",
+          "mov    edi,0x0"
+        ],
+        [
+          11066214,
+          "e89dd69bff",
+          "call   44b208"
+        ],
+        [
+          11066219,
+          "488945d0",
+          "mov    QWORD PTR [rbp-0x30],rax"
+        ],
+        [
+          11066223,
+          "48837dd000",
+          "cmp    QWORD PTR [rbp-0x30],0x0"
+        ],
+        [
+          11066228,
+          "0f95c0",
+          "setne  al"
+        ],
+        [
+          11066231,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          11066233,
+          "0f858afeffff",
+          "jne    a8da09"
+        ],
+        [
+          11066239,
+          "8345cc01",
+          "add    DWORD PTR [rbp-0x34],0x1"
+        ],
+        [
+          11066243,
+          "8b55cc",
+          "mov    edx,DWORD PTR [rbp-0x34]"
+        ],
+        [
+          11066246,
+          "488d8530ffffff",
+          "lea    rax,[rbp-0xd0]"
+        ],
+        [
+          11066253,
+          "488d351ecc9f00",
+          "lea    rsi,[rip+0x9fcc1e]"
+        ],
+        [
+          11066260,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11066263,
+          "b800000000",
+          "mov    eax,0x0"
+        ],
+        [
+          11066268,
+          "e817e49bff",
+          "call   44bfb8"
+        ],
+        [
+          11066273,
+          "488d45c0",
+          "lea    rax,[rbp-0x40]"
+        ],
+        [
+          11066277,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11066280,
+          "e89ddd9cff",
+          "call   45b94a"
+        ],
+        [
+          11066285,
+          "488b10",
+          "mov    rdx,QWORD PTR [rax]"
+        ],
+        [
+          11066288,
+          "4883c230",
+          "add    rdx,0x30"
+        ],
+        [
+          11066292,
+          "488b12",
+          "mov    rdx,QWORD PTR [rdx]"
+        ],
+        [
+          11066295,
+          "488d8d30ffffff",
+          "lea    rcx,[rbp-0xd0]"
+        ],
+        [
+          11066302,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11066305,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11066308,
+          "ffd2",
+          "call   rdx"
+        ],
+        [
+          11066310,
+          "85c0",
+          "test   eax,eax"
+        ],
+        [
+          11066312,
+          "0f95c0",
+          "setne  al"
+        ],
+        [
+          11066315,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          11066317,
+          "0f85a3faffff",
+          "jne    a8d676"
+        ],
+        [
+          11066323,
+          "eb1f",
+          "jmp    a8dbf4"
+        ],
+        [
+          11066325,
+          "89d3",
+          "mov    ebx,edx"
+        ],
+        [
+          11066327,
+          "4989c4",
+          "mov    r12,rax"
+        ],
+        [
+          11066330,
+          "488d45c0",
+          "lea    rax,[rbp-0x40]"
+        ],
+        [
+          11066334,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11066337,
+          "e802dd9cff",
+          "call   45b8e8"
+        ],
+        [
+          11066342,
+          "4c89e0",
+          "mov    rax,r12"
+        ],
+        [
+          11066345,
+          "4863d3",
+          "movsxd rdx,ebx"
+        ],
+        [
+          11066348,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11066351,
+          "e834dc9bff",
+          "call   44b828"
+        ],
+        [
+          11066356,
+          "488d45c0",
+          "lea    rax,[rbp-0x40]"
+        ],
+        [
+          11066360,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11066363,
+          "e8e8dc9cff",
+          "call   45b8e8"
+        ],
+        [
+          11066368,
+          "4881c4c0020000",
+          "add    rsp,0x2c0"
+        ],
+        [
+          11066375,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          11066376,
+          "415c",
+          "pop    r12"
+        ],
+        [
+          11066378,
+          "c9",
+          "leave"
+        ],
+        [
+          11066379,
+          "c3",
+          "ret"
+        ]
+      ]
+    },
+    {
+      "begin": 11092176,
+      "endExclusive": 11092264,
+      "sha256": "60d6f3e851e3e1efcaa9f0dde7953d59c0113148bdc3f4c146d33b3b1e1a1e16",
+      "instructions": [
+        [
+          11092176,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11092177,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11092180,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          11092184,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11092188,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11092192,
+          "ba18000000",
+          "mov    edx,0x18"
+        ],
+        [
+          11092197,
+          "be00000000",
+          "mov    esi,0x0"
+        ],
+        [
+          11092202,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11092205,
+          "e876719bff",
+          "call   44b268"
+        ],
+        [
+          11092210,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11092214,
+          "4883c018",
+          "add    rax,0x18"
+        ],
+        [
+          11092218,
+          "ba18000000",
+          "mov    edx,0x18"
+        ],
+        [
+          11092223,
+          "be00000000",
+          "mov    esi,0x0"
+        ],
+        [
+          11092228,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11092231,
+          "e85c719bff",
+          "call   44b268"
+        ],
+        [
+          11092236,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11092240,
+          "4883c030",
+          "add    rax,0x30"
+        ],
+        [
+          11092244,
+          "ba08000000",
+          "mov    edx,0x8"
+        ],
+        [
+          11092249,
+          "be00000000",
+          "mov    esi,0x0"
+        ],
+        [
+          11092254,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11092257,
+          "e842719bff",
+          "call   44b268"
+        ],
+        [
+          11092262,
+          "c9",
+          "leave"
+        ],
+        [
+          11092263,
+          "c3",
+          "ret"
+        ]
+      ]
+    },
+    {
+      "begin": 11092264,
+      "endExclusive": 11093857,
+      "sha256": "6ada720455fd9cee5096e415360c7c955922eea0771563e0188335ba6447db22",
+      "instructions": [
+        [
+          11092264,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11092265,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11092268,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          11092272,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11092276,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11092280,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11092283,
+          "e804010000",
+          "call   a94244"
+        ],
+        [
+          11092288,
+          "c9",
+          "leave"
+        ],
+        [
+          11092289,
+          "c3",
+          "ret"
+        ],
+        [
+          11092290,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11092291,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11092294,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          11092298,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11092302,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          11092306,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11092310,
+          "488b5008",
+          "mov    rdx,QWORD PTR [rax+0x8]"
+        ],
+        [
+          11092314,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11092318,
+          "488b4010",
+          "mov    rax,QWORD PTR [rax+0x10]"
+        ],
+        [
+          11092322,
+          "4839c2",
+          "cmp    rdx,rax"
+        ],
+        [
+          11092325,
+          "7431",
+          "je     a94198"
+        ],
+        [
+          11092327,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11092331,
+          "488b4808",
+          "mov    rcx,QWORD PTR [rax+0x8]"
+        ],
+        [
+          11092335,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11092339,
+          "488b55f0",
+          "mov    rdx,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11092343,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11092346,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11092349,
+          "e86a010000",
+          "call   a942ec"
+        ],
+        [
+          11092354,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11092358,
+          "488b4008",
+          "mov    rax,QWORD PTR [rax+0x8]"
+        ],
+        [
+          11092362,
+          "488d5038",
+          "lea    rdx,[rax+0x38]"
+        ],
+        [
+          11092366,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11092370,
+          "48895008",
+          "mov    QWORD PTR [rax+0x8],rdx"
+        ],
+        [
+          11092374,
+          "eb22",
+          "jmp    a941ba"
+        ],
+        [
+          11092376,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11092380,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11092383,
+          "e8be050000",
+          "call   a94762"
+        ],
+        [
+          11092388,
+          "4889c1",
+          "mov    rcx,rax"
+        ],
+        [
+          11092391,
+          "488b55f0",
+          "mov    rdx,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11092395,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11092399,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11092402,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11092405,
+          "e89c010000",
+          "call   a94356"
+        ],
+        [
+          11092410,
+          "c9",
+          "leave"
+        ],
+        [
+          11092411,
+          "c3",
+          "ret"
+        ],
+        [
+          11092412,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11092413,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11092416,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11092420,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11092424,
+          "488b4008",
+          "mov    rax,QWORD PTR [rax+0x8]"
+        ],
+        [
+          11092428,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11092431,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11092435,
+          "488b00",
+          "mov    rax,QWORD PTR [rax]"
+        ],
+        [
+          11092438,
+          "4889d1",
+          "mov    rcx,rdx"
+        ],
+        [
+          11092441,
+          "4829c1",
+          "sub    rcx,rax"
+        ],
+        [
+          11092444,
+          "4889c8",
+          "mov    rax,rcx"
+        ],
+        [
+          11092447,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11092450,
+          "48c1fa03",
+          "sar    rdx,0x3"
+        ],
+        [
+          11092454,
+          "48b8b76ddbb66ddbb66d",
+          "movabs rax,0x6db6db6db6db6db7"
+        ],
+        [
+          11092464,
+          "480fafc2",
+          "imul   rax,rdx"
+        ],
+        [
+          11092468,
+          "c9",
+          "leave"
+        ],
+        [
+          11092469,
+          "c3",
+          "ret"
+        ],
+        [
+          11092470,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11092471,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11092474,
+          "53",
+          "push   rbx"
+        ],
+        [
+          11092475,
+          "48897df0",
+          "mov    QWORD PTR [rbp-0x10],rdi"
+        ],
+        [
+          11092479,
+          "488975e8",
+          "mov    QWORD PTR [rbp-0x18],rsi"
+        ],
+        [
+          11092483,
+          "488b45f0",
+          "mov    rax,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11092487,
+          "488b10",
+          "mov    rdx,QWORD PTR [rax]"
+        ],
+        [
+          11092490,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11092494,
+          "48c1e003",
+          "shl    rax,0x3"
+        ],
+        [
+          11092498,
+          "488d0cc500000000",
+          "lea    rcx,[rax*8+0x0]"
+        ],
+        [
+          11092506,
+          "4889cb",
+          "mov    rbx,rcx"
+        ],
+        [
+          11092509,
+          "4829c3",
+          "sub    rbx,rax"
+        ],
+        [
+          11092512,
+          "4889d8",
+          "mov    rax,rbx"
+        ],
+        [
+          11092515,
+          "488d0402",
+          "lea    rax,[rdx+rax*1]"
+        ],
+        [
+          11092519,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          11092520,
+          "c9",
+          "leave"
+        ],
+        [
+          11092521,
+          "c3",
+          "ret"
+        ],
+        [
+          11092522,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11092523,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11092526,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          11092530,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11092534,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11092538,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11092541,
+          "e888050000",
+          "call   a947ca"
+        ],
+        [
+          11092546,
+          "c9",
+          "leave"
+        ],
+        [
+          11092547,
+          "c3",
+          "ret"
+        ],
+        [
+          11092548,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11092549,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11092552,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          11092556,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11092560,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11092564,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11092567,
+          "e830050000",
+          "call   a9478c"
+        ],
+        [
+          11092572,
+          "c9",
+          "leave"
+        ],
+        [
+          11092573,
+          "c3",
+          "ret"
+        ],
+        [
+          11092574,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11092575,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11092578,
+          "4154",
+          "push   r12"
+        ],
+        [
+          11092580,
+          "53",
+          "push   rbx"
+        ],
+        [
+          11092581,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          11092585,
+          "48897de8",
+          "mov    QWORD PTR [rbp-0x18],rdi"
+        ],
+        [
+          11092589,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11092593,
+          "488b4010",
+          "mov    rax,QWORD PTR [rax+0x10]"
+        ],
+        [
+          11092597,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11092600,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11092604,
+          "488b00",
+          "mov    rax,QWORD PTR [rax]"
+        ],
+        [
+          11092607,
+          "4889d1",
+          "mov    rcx,rdx"
+        ],
+        [
+          11092610,
+          "4829c1",
+          "sub    rcx,rax"
+        ],
+        [
+          11092613,
+          "4889c8",
+          "mov    rax,rcx"
+        ],
+        [
+          11092616,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11092619,
+          "48c1fa03",
+          "sar    rdx,0x3"
+        ],
+        [
+          11092623,
+          "48b8b76ddbb66ddbb66d",
+          "movabs rax,0x6db6db6db6db6db7"
+        ],
+        [
+          11092633,
+          "480fafc2",
+          "imul   rax,rdx"
+        ],
+        [
+          11092637,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11092640,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11092644,
+          "488b08",
+          "mov    rcx,QWORD PTR [rax]"
+        ],
+        [
+          11092647,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11092651,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11092654,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11092657,
+          "e82e050000",
+          "call   a947e4"
+        ],
+        [
+          11092662,
+          "eb1f",
+          "jmp    a942d7"
+        ],
+        [
+          11092664,
+          "89d3",
+          "mov    ebx,edx"
+        ],
+        [
+          11092666,
+          "4989c4",
+          "mov    r12,rax"
+        ],
+        [
+          11092669,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11092673,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11092676,
+          "e861ffffff",
+          "call   a9422a"
+        ],
+        [
+          11092681,
+          "4c89e0",
+          "mov    rax,r12"
+        ],
+        [
+          11092684,
+          "4863d3",
+          "movsxd rdx,ebx"
+        ],
+        [
+          11092687,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11092690,
+          "e851759bff",
+          "call   44b828"
+        ],
+        [
+          11092695,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11092699,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11092702,
+          "e847ffffff",
+          "call   a9422a"
+        ],
+        [
+          11092707,
+          "4883c410",
+          "add    rsp,0x10"
+        ],
+        [
+          11092711,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          11092712,
+          "415c",
+          "pop    r12"
+        ],
+        [
+          11092714,
+          "c9",
+          "leave"
+        ],
+        [
+          11092715,
+          "c3",
+          "ret"
+        ],
+        [
+          11092716,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11092717,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11092720,
+          "4883ec20",
+          "sub    rsp,0x20"
+        ],
+        [
+          11092724,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11092728,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          11092732,
+          "488955e8",
+          "mov    QWORD PTR [rbp-0x18],rdx"
+        ],
+        [
+          11092736,
+          "488b45f0",
+          "mov    rax,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11092740,
+          "4889c6",
+          "mov    rsi,rax"
+        ],
+        [
+          11092743,
+          "bf38000000",
+          "mov    edi,0x38"
+        ],
+        [
+          11092748,
+          "e8258e9cff",
+          "call   45d136"
+        ],
+        [
+          11092753,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11092756,
+          "4885d2",
+          "test   rdx,rdx"
+        ],
+        [
+          11092759,
+          "743a",
+          "je     a94353"
+        ],
+        [
+          11092761,
+          "488b55e8",
+          "mov    rdx,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11092765,
+          "488b0a",
+          "mov    rcx,QWORD PTR [rdx]"
+        ],
+        [
+          11092768,
+          "488908",
+          "mov    QWORD PTR [rax],rcx"
+        ],
+        [
+          11092771,
+          "488b4a08",
+          "mov    rcx,QWORD PTR [rdx+0x8]"
+        ],
+        [
+          11092775,
+          "48894808",
+          "mov    QWORD PTR [rax+0x8],rcx"
+        ],
+        [
+          11092779,
+          "488b4a10",
+          "mov    rcx,QWORD PTR [rdx+0x10]"
+        ],
+        [
+          11092783,
+          "48894810",
+          "mov    QWORD PTR [rax+0x10],rcx"
+        ],
+        [
+          11092787,
+          "488b4a18",
+          "mov    rcx,QWORD PTR [rdx+0x18]"
+        ],
+        [
+          11092791,
+          "48894818",
+          "mov    QWORD PTR [rax+0x18],rcx"
+        ],
+        [
+          11092795,
+          "488b4a20",
+          "mov    rcx,QWORD PTR [rdx+0x20]"
+        ],
+        [
+          11092799,
+          "48894820",
+          "mov    QWORD PTR [rax+0x20],rcx"
+        ],
+        [
+          11092803,
+          "488b4a28",
+          "mov    rcx,QWORD PTR [rdx+0x28]"
+        ],
+        [
+          11092807,
+          "48894828",
+          "mov    QWORD PTR [rax+0x28],rcx"
+        ],
+        [
+          11092811,
+          "488b5230",
+          "mov    rdx,QWORD PTR [rdx+0x30]"
+        ],
+        [
+          11092815,
+          "48895030",
+          "mov    QWORD PTR [rax+0x30],rdx"
+        ],
+        [
+          11092819,
+          "c9",
+          "leave"
+        ],
+        [
+          11092820,
+          "c3",
+          "ret"
+        ],
+        [
+          11092821,
+          "90",
+          "nop"
+        ],
+        [
+          11092822,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11092823,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11092826,
+          "4154",
+          "push   r12"
+        ],
+        [
+          11092828,
+          "53",
+          "push   rbx"
+        ],
+        [
+          11092829,
+          "4881ec90000000",
+          "sub    rsp,0x90"
+        ],
+        [
+          11092836,
+          "4889bd78ffffff",
+          "mov    QWORD PTR [rbp-0x88],rdi"
+        ],
+        [
+          11092843,
+          "4889b570ffffff",
+          "mov    QWORD PTR [rbp-0x90],rsi"
+        ],
+        [
+          11092850,
+          "48899568ffffff",
+          "mov    QWORD PTR [rbp-0x98],rdx"
+        ],
+        [
+          11092857,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11092864,
+          "488b5008",
+          "mov    rdx,QWORD PTR [rax+0x8]"
+        ],
+        [
+          11092868,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11092875,
+          "488b4010",
+          "mov    rax,QWORD PTR [rax+0x10]"
+        ],
+        [
+          11092879,
+          "4839c2",
+          "cmp    rdx,rax"
+        ],
+        [
+          11092882,
+          "0f840d010000",
+          "je     a944a5"
+        ],
+        [
+          11092888,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11092895,
+          "488b4008",
+          "mov    rax,QWORD PTR [rax+0x8]"
+        ],
+        [
+          11092899,
+          "488d50c8",
+          "lea    rdx,[rax-0x38]"
+        ],
+        [
+          11092903,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11092910,
+          "488b4808",
+          "mov    rcx,QWORD PTR [rax+0x8]"
+        ],
+        [
+          11092914,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11092921,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11092924,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11092927,
+          "e828ffffff",
+          "call   a942ec"
+        ],
+        [
+          11092932,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11092939,
+          "488b4008",
+          "mov    rax,QWORD PTR [rax+0x8]"
+        ],
+        [
+          11092943,
+          "488d5038",
+          "lea    rdx,[rax+0x38]"
+        ],
+        [
+          11092947,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11092954,
+          "48895008",
+          "mov    QWORD PTR [rax+0x8],rdx"
+        ],
+        [
+          11092958,
+          "488b8568ffffff",
+          "mov    rax,QWORD PTR [rbp-0x98]"
+        ],
+        [
+          11092965,
+          "488b10",
+          "mov    rdx,QWORD PTR [rax]"
+        ],
+        [
+          11092968,
+          "48895580",
+          "mov    QWORD PTR [rbp-0x80],rdx"
+        ],
+        [
+          11092972,
+          "488b5008",
+          "mov    rdx,QWORD PTR [rax+0x8]"
+        ],
+        [
+          11092976,
+          "48895588",
+          "mov    QWORD PTR [rbp-0x78],rdx"
+        ],
+        [
+          11092980,
+          "488b5010",
+          "mov    rdx,QWORD PTR [rax+0x10]"
+        ],
+        [
+          11092984,
+          "48895590",
+          "mov    QWORD PTR [rbp-0x70],rdx"
+        ],
+        [
+          11092988,
+          "488b5018",
+          "mov    rdx,QWORD PTR [rax+0x18]"
+        ],
+        [
+          11092992,
+          "48895598",
+          "mov    QWORD PTR [rbp-0x68],rdx"
+        ],
+        [
+          11092996,
+          "488b5020",
+          "mov    rdx,QWORD PTR [rax+0x20]"
+        ],
+        [
+          11093000,
+          "488955a0",
+          "mov    QWORD PTR [rbp-0x60],rdx"
+        ],
+        [
+          11093004,
+          "488b5028",
+          "mov    rdx,QWORD PTR [rax+0x28]"
+        ],
+        [
+          11093008,
+          "488955a8",
+          "mov    QWORD PTR [rbp-0x58],rdx"
+        ],
+        [
+          11093012,
+          "488b4030",
+          "mov    rax,QWORD PTR [rax+0x30]"
+        ],
+        [
+          11093016,
+          "488945b0",
+          "mov    QWORD PTR [rbp-0x50],rax"
+        ],
+        [
+          11093020,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093027,
+          "488b4008",
+          "mov    rax,QWORD PTR [rax+0x8]"
+        ],
+        [
+          11093031,
+          "4c8d60c8",
+          "lea    r12,[rax-0x38]"
+        ],
+        [
+          11093035,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093042,
+          "488b4008",
+          "mov    rax,QWORD PTR [rax+0x8]"
+        ],
+        [
+          11093046,
+          "488d5890",
+          "lea    rbx,[rax-0x70]"
+        ],
+        [
+          11093050,
+          "488d8570ffffff",
+          "lea    rax,[rbp-0x90]"
+        ],
+        [
+          11093057,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093060,
+          "e8cf030000",
+          "call   a94818"
+        ],
+        [
+          11093065,
+          "488b00",
+          "mov    rax,QWORD PTR [rax]"
+        ],
+        [
+          11093068,
+          "4c89e2",
+          "mov    rdx,r12"
+        ],
+        [
+          11093071,
+          "4889de",
+          "mov    rsi,rbx"
+        ],
+        [
+          11093074,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093077,
+          "e8cc030000",
+          "call   a94826"
+        ],
+        [
+          11093082,
+          "488d8570ffffff",
+          "lea    rax,[rbp-0x90]"
+        ],
+        [
+          11093089,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093092,
+          "e803040000",
+          "call   a9486c"
+        ],
+        [
+          11093097,
+          "488b5580",
+          "mov    rdx,QWORD PTR [rbp-0x80]"
+        ],
+        [
+          11093101,
+          "488910",
+          "mov    QWORD PTR [rax],rdx"
+        ],
+        [
+          11093104,
+          "488b5588",
+          "mov    rdx,QWORD PTR [rbp-0x78]"
+        ],
+        [
+          11093108,
+          "48895008",
+          "mov    QWORD PTR [rax+0x8],rdx"
+        ],
+        [
+          11093112,
+          "488b5590",
+          "mov    rdx,QWORD PTR [rbp-0x70]"
+        ],
+        [
+          11093116,
+          "48895010",
+          "mov    QWORD PTR [rax+0x10],rdx"
+        ],
+        [
+          11093120,
+          "488b5598",
+          "mov    rdx,QWORD PTR [rbp-0x68]"
+        ],
+        [
+          11093124,
+          "48895018",
+          "mov    QWORD PTR [rax+0x18],rdx"
+        ],
+        [
+          11093128,
+          "488b55a0",
+          "mov    rdx,QWORD PTR [rbp-0x60]"
+        ],
+        [
+          11093132,
+          "48895020",
+          "mov    QWORD PTR [rax+0x20],rdx"
+        ],
+        [
+          11093136,
+          "488b55a8",
+          "mov    rdx,QWORD PTR [rbp-0x58]"
+        ],
+        [
+          11093140,
+          "48895028",
+          "mov    QWORD PTR [rax+0x28],rdx"
+        ],
+        [
+          11093144,
+          "488b55b0",
+          "mov    rdx,QWORD PTR [rbp-0x50]"
+        ],
+        [
+          11093148,
+          "48895030",
+          "mov    QWORD PTR [rax+0x30],rdx"
+        ],
+        [
+          11093152,
+          "e9b0020000",
+          "jmp    a94755"
+        ],
+        [
+          11093157,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093164,
+          "488d1514639f00",
+          "lea    rdx,[rip+0x9f6314]"
+        ],
+        [
+          11093171,
+          "be01000000",
+          "mov    esi,0x1"
+        ],
+        [
+          11093176,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093179,
+          "e8be030000",
+          "call   a9487e"
+        ],
+        [
+          11093184,
+          "488945d0",
+          "mov    QWORD PTR [rbp-0x30],rax"
+        ],
+        [
+          11093188,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093195,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093198,
+          "e875040000",
+          "call   a94948"
+        ],
+        [
+          11093203,
+          "488945c0",
+          "mov    QWORD PTR [rbp-0x40],rax"
+        ],
+        [
+          11093207,
+          "488d55c0",
+          "lea    rdx,[rbp-0x40]"
+        ],
+        [
+          11093211,
+          "488d8570ffffff",
+          "lea    rax,[rbp-0x90]"
+        ],
+        [
+          11093218,
+          "4889d6",
+          "mov    rsi,rdx"
+        ],
+        [
+          11093221,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093224,
+          "e880040000",
+          "call   a9496d"
+        ],
+        [
+          11093229,
+          "488945d8",
+          "mov    QWORD PTR [rbp-0x28],rax"
+        ],
+        [
+          11093233,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093240,
+          "488b55d0",
+          "mov    rdx,QWORD PTR [rbp-0x30]"
+        ],
+        [
+          11093244,
+          "4889d6",
+          "mov    rsi,rdx"
+        ],
+        [
+          11093247,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093250,
+          "e8bd040000",
+          "call   a949c4"
+        ],
+        [
+          11093255,
+          "488945e0",
+          "mov    QWORD PTR [rbp-0x20],rax"
+        ],
+        [
+          11093259,
+          "488b45e0",
+          "mov    rax,QWORD PTR [rbp-0x20]"
+        ],
+        [
+          11093263,
+          "488945e8",
+          "mov    QWORD PTR [rbp-0x18],rax"
+        ],
+        [
+          11093267,
+          "488b45d8",
+          "mov    rax,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11093271,
+          "48c1e003",
+          "shl    rax,0x3"
+        ],
+        [
+          11093275,
+          "488d14c500000000",
+          "lea    rdx,[rax*8+0x0]"
+        ],
+        [
+          11093283,
+          "4889d1",
+          "mov    rcx,rdx"
+        ],
+        [
+          11093286,
+          "4829c1",
+          "sub    rcx,rax"
+        ],
+        [
+          11093289,
+          "4889c8",
+          "mov    rax,rcx"
+        ],
+        [
+          11093292,
+          "4889c1",
+          "mov    rcx,rax"
+        ],
+        [
+          11093295,
+          "48034de0",
+          "add    rcx,QWORD PTR [rbp-0x20]"
+        ],
+        [
+          11093299,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093306,
+          "488b9568ffffff",
+          "mov    rdx,QWORD PTR [rbp-0x98]"
+        ],
+        [
+          11093313,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11093316,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093319,
+          "e8a0fdffff",
+          "call   a942ec"
+        ],
+        [
+          11093324,
+          "48c745e800000000",
+          "mov    QWORD PTR [rbp-0x18],0x0"
+        ],
+        [
+          11093332,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093339,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093342,
+          "e899040000",
+          "call   a949fc"
+        ],
+        [
+          11093347,
+          "4989c4",
+          "mov    r12,rax"
+        ],
+        [
+          11093350,
+          "488d8570ffffff",
+          "lea    rax,[rbp-0x90]"
+        ],
+        [
+          11093357,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093360,
+          "e8a3020000",
+          "call   a94818"
+        ],
+        [
+          11093365,
+          "488b18",
+          "mov    rbx,QWORD PTR [rax]"
+        ],
+        [
+          11093368,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093375,
+          "488b00",
+          "mov    rax,QWORD PTR [rax]"
+        ],
+        [
+          11093378,
+          "488b55e0",
+          "mov    rdx,QWORD PTR [rbp-0x20]"
+        ],
+        [
+          11093382,
+          "4c89e1",
+          "mov    rcx,r12"
+        ],
+        [
+          11093385,
+          "4889de",
+          "mov    rsi,rbx"
+        ],
+        [
+          11093388,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093391,
+          "e876040000",
+          "call   a94a0a"
+        ],
+        [
+          11093396,
+          "488945e8",
+          "mov    QWORD PTR [rbp-0x18],rax"
+        ],
+        [
+          11093400,
+          "488345e838",
+          "add    QWORD PTR [rbp-0x18],0x38"
+        ],
+        [
+          11093405,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093412,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093415,
+          "e850040000",
+          "call   a949fc"
+        ],
+        [
+          11093420,
+          "4989c4",
+          "mov    r12,rax"
+        ],
+        [
+          11093423,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093430,
+          "488b5808",
+          "mov    rbx,QWORD PTR [rax+0x8]"
+        ],
+        [
+          11093434,
+          "488d8570ffffff",
+          "lea    rax,[rbp-0x90]"
+        ],
+        [
+          11093441,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093444,
+          "e84f020000",
+          "call   a94818"
+        ],
+        [
+          11093449,
+          "488b00",
+          "mov    rax,QWORD PTR [rax]"
+        ],
+        [
+          11093452,
+          "488b55e8",
+          "mov    rdx,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11093456,
+          "4c89e1",
+          "mov    rcx,r12"
+        ],
+        [
+          11093459,
+          "4889de",
+          "mov    rsi,rbx"
+        ],
+        [
+          11093462,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093465,
+          "e82c040000",
+          "call   a94a0a"
+        ],
+        [
+          11093470,
+          "488945e8",
+          "mov    QWORD PTR [rbp-0x18],rax"
+        ],
+        [
+          11093474,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093481,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093484,
+          "e80b040000",
+          "call   a949fc"
+        ],
+        [
+          11093489,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11093492,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093499,
+          "488b4808",
+          "mov    rcx,QWORD PTR [rax+0x8]"
+        ],
+        [
+          11093503,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093510,
+          "488b00",
+          "mov    rax,QWORD PTR [rax]"
+        ],
+        [
+          11093513,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11093516,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093519,
+          "e85a040000",
+          "call   a94a6e"
+        ],
+        [
+          11093524,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093531,
+          "488b4010",
+          "mov    rax,QWORD PTR [rax+0x10]"
+        ],
+        [
+          11093535,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11093538,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093545,
+          "488b00",
+          "mov    rax,QWORD PTR [rax]"
+        ],
+        [
+          11093548,
+          "4889d1",
+          "mov    rcx,rdx"
+        ],
+        [
+          11093551,
+          "4829c1",
+          "sub    rcx,rax"
+        ],
+        [
+          11093554,
+          "4889c8",
+          "mov    rax,rcx"
+        ],
+        [
+          11093557,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11093560,
+          "48c1fa03",
+          "sar    rdx,0x3"
+        ],
+        [
+          11093564,
+          "48b8b76ddbb66ddbb66d",
+          "movabs rax,0x6db6db6db6db6db7"
+        ],
+        [
+          11093574,
+          "480fafc2",
+          "imul   rax,rdx"
+        ],
+        [
+          11093578,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11093581,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093588,
+          "488b08",
+          "mov    rcx,QWORD PTR [rax]"
+        ],
+        [
+          11093591,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093598,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11093601,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093604,
+          "e87b010000",
+          "call   a947e4"
+        ],
+        [
+          11093609,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093616,
+          "488b55e0",
+          "mov    rdx,QWORD PTR [rbp-0x20]"
+        ],
+        [
+          11093620,
+          "488910",
+          "mov    QWORD PTR [rax],rdx"
+        ],
+        [
+          11093623,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093630,
+          "488b55e8",
+          "mov    rdx,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11093634,
+          "48895008",
+          "mov    QWORD PTR [rax+0x8],rdx"
+        ],
+        [
+          11093638,
+          "488b45d0",
+          "mov    rax,QWORD PTR [rbp-0x30]"
+        ],
+        [
+          11093642,
+          "48c1e003",
+          "shl    rax,0x3"
+        ],
+        [
+          11093646,
+          "488d14c500000000",
+          "lea    rdx,[rax*8+0x0]"
+        ],
+        [
+          11093654,
+          "4889d1",
+          "mov    rcx,rdx"
+        ],
+        [
+          11093657,
+          "4829c1",
+          "sub    rcx,rax"
+        ],
+        [
+          11093660,
+          "4889c8",
+          "mov    rax,rcx"
+        ],
+        [
+          11093663,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11093666,
+          "480355e0",
+          "add    rdx,QWORD PTR [rbp-0x20]"
+        ],
+        [
+          11093670,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093677,
+          "48895010",
+          "mov    QWORD PTR [rax+0x10],rdx"
+        ],
+        [
+          11093681,
+          "e99f000000",
+          "jmp    a94755"
+        ],
+        [
+          11093686,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093689,
+          "e89a679bff",
+          "call   44ae58"
+        ],
+        [
+          11093694,
+          "48837de800",
+          "cmp    QWORD PTR [rbp-0x18],0x0"
+        ],
+        [
+          11093699,
+          "7534",
+          "jne    a946f9"
+        ],
+        [
+          11093701,
+          "488b45d8",
+          "mov    rax,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11093705,
+          "48c1e003",
+          "shl    rax,0x3"
+        ],
+        [
+          11093709,
+          "488d14c500000000",
+          "lea    rdx,[rax*8+0x0]"
+        ],
+        [
+          11093717,
+          "4889d1",
+          "mov    rcx,rdx"
+        ],
+        [
+          11093720,
+          "4829c1",
+          "sub    rcx,rax"
+        ],
+        [
+          11093723,
+          "4889c8",
+          "mov    rax,rcx"
+        ],
+        [
+          11093726,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11093729,
+          "480355e0",
+          "add    rdx,QWORD PTR [rbp-0x20]"
+        ],
+        [
+          11093733,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093740,
+          "4889d6",
+          "mov    rsi,rdx"
+        ],
+        [
+          11093743,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093746,
+          "e859030000",
+          "call   a94a50"
+        ],
+        [
+          11093751,
+          "eb25",
+          "jmp    a9471e"
+        ],
+        [
+          11093753,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093760,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093763,
+          "e8f4020000",
+          "call   a949fc"
+        ],
+        [
+          11093768,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11093771,
+          "488b4de8",
+          "mov    rcx,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11093775,
+          "488b45e0",
+          "mov    rax,QWORD PTR [rbp-0x20]"
+        ],
+        [
+          11093779,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11093782,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093785,
+          "e850030000",
+          "call   a94a6e"
+        ],
+        [
+          11093790,
+          "488b8578ffffff",
+          "mov    rax,QWORD PTR [rbp-0x88]"
+        ],
+        [
+          11093797,
+          "488b55d0",
+          "mov    rdx,QWORD PTR [rbp-0x30]"
+        ],
+        [
+          11093801,
+          "488b4de0",
+          "mov    rcx,QWORD PTR [rbp-0x20]"
+        ],
+        [
+          11093805,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11093808,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093811,
+          "e8ac000000",
+          "call   a947e4"
+        ],
+        [
+          11093816,
+          "e84b749bff",
+          "call   44bb88"
+        ],
+        [
+          11093821,
+          "89d3",
+          "mov    ebx,edx"
+        ],
+        [
+          11093823,
+          "4989c4",
+          "mov    r12,rax"
+        ],
+        [
+          11093826,
+          "e871739bff",
+          "call   44bab8"
+        ],
+        [
+          11093831,
+          "4c89e0",
+          "mov    rax,r12"
+        ],
+        [
+          11093834,
+          "4863d3",
+          "movsxd rdx,ebx"
+        ],
+        [
+          11093837,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093840,
+          "e8d3709bff",
+          "call   44b828"
+        ],
+        [
+          11093845,
+          "4881c490000000",
+          "add    rsp,0x90"
+        ],
+        [
+          11093852,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          11093853,
+          "415c",
+          "pop    r12"
+        ],
+        [
+          11093855,
+          "c9",
+          "leave"
+        ],
+        [
+          11093856,
+          "c3",
+          "ret"
+        ]
+      ]
+    },
+    {
+      "begin": 11093858,
+      "endExclusive": 11095772,
+      "sha256": "db94b81f56e0a5ab34bf65b988e1b176b0a15b2e571f1d49313d4ee4bfac75cb",
+      "instructions": [
+        [
+          11093858,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11093859,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11093862,
+          "4883ec20",
+          "sub    rsp,0x20"
+        ],
+        [
+          11093866,
+          "48897de8",
+          "mov    QWORD PTR [rbp-0x18],rdi"
+        ],
+        [
+          11093870,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11093874,
+          "488d5008",
+          "lea    rdx,[rax+0x8]"
+        ],
+        [
+          11093878,
+          "488d45f0",
+          "lea    rax,[rbp-0x10]"
+        ],
+        [
+          11093882,
+          "4889d6",
+          "mov    rsi,rdx"
+        ],
+        [
+          11093885,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093888,
+          "e813030000",
+          "call   a94a98"
+        ],
+        [
+          11093893,
+          "488b45f0",
+          "mov    rax,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11093897,
+          "c9",
+          "leave"
+        ],
+        [
+          11093898,
+          "c3",
+          "ret"
+        ],
+        [
+          11093899,
+          "90",
+          "nop"
+        ],
+        [
+          11093900,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11093901,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11093904,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          11093908,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11093912,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11093916,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093919,
+          "e810030000",
+          "call   a94ab4"
+        ],
+        [
+          11093924,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11093928,
+          "48c70000000000",
+          "mov    QWORD PTR [rax],0x0"
+        ],
+        [
+          11093935,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11093939,
+          "48c7400800000000",
+          "mov    QWORD PTR [rax+0x8],0x0"
+        ],
+        [
+          11093947,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11093951,
+          "48c7401000000000",
+          "mov    QWORD PTR [rax+0x10],0x0"
+        ],
+        [
+          11093959,
+          "c9",
+          "leave"
+        ],
+        [
+          11093960,
+          "c3",
+          "ret"
+        ],
+        [
+          11093961,
+          "90",
+          "nop"
+        ],
+        [
+          11093962,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11093963,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11093966,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          11093970,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11093974,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11093978,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11093981,
+          "e8ec020000",
+          "call   a94ace"
+        ],
+        [
+          11093986,
+          "c9",
+          "leave"
+        ],
+        [
+          11093987,
+          "c3",
+          "ret"
+        ],
+        [
+          11093988,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11093989,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11093992,
+          "4883ec20",
+          "sub    rsp,0x20"
+        ],
+        [
+          11093996,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11094000,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          11094004,
+          "488955e8",
+          "mov    QWORD PTR [rbp-0x18],rdx"
+        ],
+        [
+          11094008,
+          "48837df000",
+          "cmp    QWORD PTR [rbp-0x10],0x0"
+        ],
+        [
+          11094013,
+          "7417",
+          "je     a94816"
+        ],
+        [
+          11094015,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11094019,
+          "488b55e8",
+          "mov    rdx,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11094023,
+          "488b4df0",
+          "mov    rcx,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11094027,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11094030,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094033,
+          "e8c2020000",
+          "call   a94ad8"
+        ],
+        [
+          11094038,
+          "c9",
+          "leave"
+        ],
+        [
+          11094039,
+          "c3",
+          "ret"
+        ],
+        [
+          11094040,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094041,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094044,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11094048,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11094052,
+          "c9",
+          "leave"
+        ],
+        [
+          11094053,
+          "c3",
+          "ret"
+        ],
+        [
+          11094054,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094055,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094058,
+          "53",
+          "push   rbx"
+        ],
+        [
+          11094059,
+          "4883ec28",
+          "sub    rsp,0x28"
+        ],
+        [
+          11094063,
+          "48897de8",
+          "mov    QWORD PTR [rbp-0x18],rdi"
+        ],
+        [
+          11094067,
+          "488975e0",
+          "mov    QWORD PTR [rbp-0x20],rsi"
+        ],
+        [
+          11094071,
+          "488955d8",
+          "mov    QWORD PTR [rbp-0x28],rdx"
+        ],
+        [
+          11094075,
+          "488b45e0",
+          "mov    rax,QWORD PTR [rbp-0x20]"
+        ],
+        [
+          11094079,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094082,
+          "e8b3020000",
+          "call   a94afa"
+        ],
+        [
+          11094087,
+          "4889c3",
+          "mov    rbx,rax"
+        ],
+        [
+          11094090,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11094094,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094097,
+          "e8a4020000",
+          "call   a94afa"
+        ],
+        [
+          11094102,
+          "488b55d8",
+          "mov    rdx,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11094106,
+          "4889de",
+          "mov    rsi,rbx"
+        ],
+        [
+          11094109,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094112,
+          "e8a3020000",
+          "call   a94b08"
+        ],
+        [
+          11094117,
+          "4883c428",
+          "add    rsp,0x28"
+        ],
+        [
+          11094121,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          11094122,
+          "c9",
+          "leave"
+        ],
+        [
+          11094123,
+          "c3",
+          "ret"
+        ],
+        [
+          11094124,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094125,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094128,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11094132,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11094136,
+          "488b00",
+          "mov    rax,QWORD PTR [rax]"
+        ],
+        [
+          11094139,
+          "c9",
+          "leave"
+        ],
+        [
+          11094140,
+          "c3",
+          "ret"
+        ],
+        [
+          11094141,
+          "90",
+          "nop"
+        ],
+        [
+          11094142,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094143,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094146,
+          "53",
+          "push   rbx"
+        ],
+        [
+          11094147,
+          "4883ec38",
+          "sub    rsp,0x38"
+        ],
+        [
+          11094151,
+          "48897dd8",
+          "mov    QWORD PTR [rbp-0x28],rdi"
+        ],
+        [
+          11094155,
+          "488975d0",
+          "mov    QWORD PTR [rbp-0x30],rsi"
+        ],
+        [
+          11094159,
+          "488955c8",
+          "mov    QWORD PTR [rbp-0x38],rdx"
+        ],
+        [
+          11094163,
+          "488b45d8",
+          "mov    rax,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11094167,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094170,
+          "e8c1020000",
+          "call   a94b60"
+        ],
+        [
+          11094175,
+          "4889c3",
+          "mov    rbx,rax"
+        ],
+        [
+          11094178,
+          "488b45d8",
+          "mov    rax,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11094182,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094185,
+          "e80ef9ffff",
+          "call   a941bc"
+        ],
+        [
+          11094190,
+          "4889da",
+          "mov    rdx,rbx"
+        ],
+        [
+          11094193,
+          "4829c2",
+          "sub    rdx,rax"
+        ],
+        [
+          11094196,
+          "488b45d0",
+          "mov    rax,QWORD PTR [rbp-0x30]"
+        ],
+        [
+          11094200,
+          "4839c2",
+          "cmp    rdx,rax"
+        ],
+        [
+          11094203,
+          "0f92c0",
+          "setb   al"
+        ],
+        [
+          11094206,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          11094208,
+          "740c",
+          "je     a948ce"
+        ],
+        [
+          11094210,
+          "488b45c8",
+          "mov    rax,QWORD PTR [rbp-0x38]"
+        ],
+        [
+          11094214,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094217,
+          "e85a6e9bff",
+          "call   44b728"
+        ],
+        [
+          11094222,
+          "488b45d8",
+          "mov    rax,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11094226,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094229,
+          "e8e2f8ffff",
+          "call   a941bc"
+        ],
+        [
+          11094234,
+          "4889c3",
+          "mov    rbx,rax"
+        ],
+        [
+          11094237,
+          "488b45d8",
+          "mov    rax,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11094241,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094244,
+          "e8d3f8ffff",
+          "call   a941bc"
+        ],
+        [
+          11094249,
+          "488945e0",
+          "mov    QWORD PTR [rbp-0x20],rax"
+        ],
+        [
+          11094253,
+          "488d55d0",
+          "lea    rdx,[rbp-0x30]"
+        ],
+        [
+          11094257,
+          "488d45e0",
+          "lea    rax,[rbp-0x20]"
+        ],
+        [
+          11094261,
+          "4889d6",
+          "mov    rsi,rdx"
+        ],
+        [
+          11094264,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094267,
+          "e85c83a1ff",
+          "call   4acc5c"
+        ],
+        [
+          11094272,
+          "488b00",
+          "mov    rax,QWORD PTR [rax]"
+        ],
+        [
+          11094275,
+          "488d0403",
+          "lea    rax,[rbx+rax*1]"
+        ],
+        [
+          11094279,
+          "488945e8",
+          "mov    QWORD PTR [rbp-0x18],rax"
+        ],
+        [
+          11094283,
+          "488b45d8",
+          "mov    rax,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11094287,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094290,
+          "e8a5f8ffff",
+          "call   a941bc"
+        ],
+        [
+          11094295,
+          "483b45e8",
+          "cmp    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11094299,
+          "7712",
+          "ja     a9492f"
+        ],
+        [
+          11094301,
+          "488b45d8",
+          "mov    rax,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11094305,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094308,
+          "e837020000",
+          "call   a94b60"
+        ],
+        [
+          11094313,
+          "483b45e8",
+          "cmp    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11094317,
+          "730e",
+          "jae    a9493d"
+        ],
+        [
+          11094319,
+          "488b45d8",
+          "mov    rax,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11094323,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094326,
+          "e825020000",
+          "call   a94b60"
+        ],
+        [
+          11094331,
+          "eb04",
+          "jmp    a94941"
+        ],
+        [
+          11094333,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11094337,
+          "4883c438",
+          "add    rsp,0x38"
+        ],
+        [
+          11094341,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          11094342,
+          "c9",
+          "leave"
+        ],
+        [
+          11094343,
+          "c3",
+          "ret"
+        ],
+        [
+          11094344,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094345,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094348,
+          "4883ec20",
+          "sub    rsp,0x20"
+        ],
+        [
+          11094352,
+          "48897de8",
+          "mov    QWORD PTR [rbp-0x18],rdi"
+        ],
+        [
+          11094356,
+          "488b55e8",
+          "mov    rdx,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11094360,
+          "488d45f0",
+          "lea    rax,[rbp-0x10]"
+        ],
+        [
+          11094364,
+          "4889d6",
+          "mov    rsi,rdx"
+        ],
+        [
+          11094367,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094370,
+          "e831010000",
+          "call   a94a98"
+        ],
+        [
+          11094375,
+          "488b45f0",
+          "mov    rax,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11094379,
+          "c9",
+          "leave"
+        ],
+        [
+          11094380,
+          "c3",
+          "ret"
+        ],
+        [
+          11094381,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094382,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094385,
+          "53",
+          "push   rbx"
+        ],
+        [
+          11094386,
+          "4883ec18",
+          "sub    rsp,0x18"
+        ],
+        [
+          11094390,
+          "48897de8",
+          "mov    QWORD PTR [rbp-0x18],rdi"
+        ],
+        [
+          11094394,
+          "488975e0",
+          "mov    QWORD PTR [rbp-0x20],rsi"
+        ],
+        [
+          11094398,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11094402,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094405,
+          "e88efeffff",
+          "call   a94818"
+        ],
+        [
+          11094410,
+          "488b00",
+          "mov    rax,QWORD PTR [rax]"
+        ],
+        [
+          11094413,
+          "4889c3",
+          "mov    rbx,rax"
+        ],
+        [
+          11094416,
+          "488b45e0",
+          "mov    rax,QWORD PTR [rbp-0x20]"
+        ],
+        [
+          11094420,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094423,
+          "e87cfeffff",
+          "call   a94818"
+        ],
+        [
+          11094428,
+          "488b00",
+          "mov    rax,QWORD PTR [rax]"
+        ],
+        [
+          11094431,
+          "4889da",
+          "mov    rdx,rbx"
+        ],
+        [
+          11094434,
+          "4829c2",
+          "sub    rdx,rax"
+        ],
+        [
+          11094437,
+          "4889d0",
+          "mov    rax,rdx"
+        ],
+        [
+          11094440,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11094443,
+          "48c1fa03",
+          "sar    rdx,0x3"
+        ],
+        [
+          11094447,
+          "48b8b76ddbb66ddbb66d",
+          "movabs rax,0x6db6db6db6db6db7"
+        ],
+        [
+          11094457,
+          "480fafc2",
+          "imul   rax,rdx"
+        ],
+        [
+          11094461,
+          "4883c418",
+          "add    rsp,0x18"
+        ],
+        [
+          11094465,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          11094466,
+          "c9",
+          "leave"
+        ],
+        [
+          11094467,
+          "c3",
+          "ret"
+        ],
+        [
+          11094468,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094469,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094472,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          11094476,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11094480,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          11094484,
+          "48837df000",
+          "cmp    QWORD PTR [rbp-0x10],0x0"
+        ],
+        [
+          11094489,
+          "741a",
+          "je     a949f5"
+        ],
+        [
+          11094491,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11094495,
+          "488b4df0",
+          "mov    rcx,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11094499,
+          "ba00000000",
+          "mov    edx,0x0"
+        ],
+        [
+          11094504,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11094507,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094510,
+          "e88f010000",
+          "call   a94b82"
+        ],
+        [
+          11094515,
+          "eb05",
+          "jmp    a949fa"
+        ],
+        [
+          11094517,
+          "b800000000",
+          "mov    eax,0x0"
+        ],
+        [
+          11094522,
+          "c9",
+          "leave"
+        ],
+        [
+          11094523,
+          "c3",
+          "ret"
+        ],
+        [
+          11094524,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094525,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094528,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11094532,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11094536,
+          "c9",
+          "leave"
+        ],
+        [
+          11094537,
+          "c3",
+          "ret"
+        ],
+        [
+          11094538,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094539,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094542,
+          "53",
+          "push   rbx"
+        ],
+        [
+          11094543,
+          "4883ec28",
+          "sub    rsp,0x28"
+        ],
+        [
+          11094547,
+          "48897de8",
+          "mov    QWORD PTR [rbp-0x18],rdi"
+        ],
+        [
+          11094551,
+          "488975e0",
+          "mov    QWORD PTR [rbp-0x20],rsi"
+        ],
+        [
+          11094555,
+          "488955d8",
+          "mov    QWORD PTR [rbp-0x28],rdx"
+        ],
+        [
+          11094559,
+          "48894dd0",
+          "mov    QWORD PTR [rbp-0x30],rcx"
+        ],
+        [
+          11094563,
+          "488b4dd0",
+          "mov    rcx,QWORD PTR [rbp-0x30]"
+        ],
+        [
+          11094567,
+          "488b55d8",
+          "mov    rdx,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11094571,
+          "488b5de0",
+          "mov    rbx,QWORD PTR [rbp-0x20]"
+        ],
+        [
+          11094575,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11094579,
+          "4889de",
+          "mov    rsi,rbx"
+        ],
+        [
+          11094582,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094585,
+          "e8a0010000",
+          "call   a94bde"
+        ],
+        [
+          11094590,
+          "4883c428",
+          "add    rsp,0x28"
+        ],
+        [
+          11094594,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          11094595,
+          "c9",
+          "leave"
+        ],
+        [
+          11094596,
+          "c3",
+          "ret"
+        ],
+        [
+          11094597,
+          "90",
+          "nop"
+        ],
+        [
+          11094598,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094599,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094602,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11094606,
+          "c9",
+          "leave"
+        ],
+        [
+          11094607,
+          "c3",
+          "ret"
+        ],
+        [
+          11094608,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094609,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094612,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          11094616,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11094620,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          11094624,
+          "488b45f0",
+          "mov    rax,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11094628,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094631,
+          "e8daffffff",
+          "call   a94a46"
+        ],
+        [
+          11094636,
+          "c9",
+          "leave"
+        ],
+        [
+          11094637,
+          "c3",
+          "ret"
+        ],
+        [
+          11094638,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094639,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094642,
+          "4883ec20",
+          "sub    rsp,0x20"
+        ],
+        [
+          11094646,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11094650,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          11094654,
+          "488955e8",
+          "mov    QWORD PTR [rbp-0x18],rdx"
+        ],
+        [
+          11094658,
+          "488b55f0",
+          "mov    rdx,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11094662,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11094666,
+          "4889d6",
+          "mov    rsi,rdx"
+        ],
+        [
+          11094669,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094672,
+          "e87a010000",
+          "call   a94c0f"
+        ],
+        [
+          11094677,
+          "c9",
+          "leave"
+        ],
+        [
+          11094678,
+          "c3",
+          "ret"
+        ],
+        [
+          11094679,
+          "90",
+          "nop"
+        ],
+        [
+          11094680,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094681,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094684,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11094688,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          11094692,
+          "488b45f0",
+          "mov    rax,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11094696,
+          "488b10",
+          "mov    rdx,QWORD PTR [rax]"
+        ],
+        [
+          11094699,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11094703,
+          "488910",
+          "mov    QWORD PTR [rax],rdx"
+        ],
+        [
+          11094706,
+          "c9",
+          "leave"
+        ],
+        [
+          11094707,
+          "c3",
+          "ret"
+        ],
+        [
+          11094708,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094709,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094712,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          11094716,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11094720,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11094724,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094727,
+          "e868010000",
+          "call   a94c34"
+        ],
+        [
+          11094732,
+          "c9",
+          "leave"
+        ],
+        [
+          11094733,
+          "c3",
+          "ret"
+        ],
+        [
+          11094734,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094735,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094738,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11094742,
+          "c9",
+          "leave"
+        ],
+        [
+          11094743,
+          "c3",
+          "ret"
+        ],
+        [
+          11094744,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094745,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094748,
+          "4883ec20",
+          "sub    rsp,0x20"
+        ],
+        [
+          11094752,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11094756,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          11094760,
+          "488955e8",
+          "mov    QWORD PTR [rbp-0x18],rdx"
+        ],
+        [
+          11094764,
+          "488b45f0",
+          "mov    rax,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11094768,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094771,
+          "e8c8f88b00",
+          "call   13543c0"
+        ],
+        [
+          11094776,
+          "c9",
+          "leave"
+        ],
+        [
+          11094777,
+          "c3",
+          "ret"
+        ],
+        [
+          11094778,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094779,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094782,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11094786,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11094790,
+          "c9",
+          "leave"
+        ],
+        [
+          11094791,
+          "c3",
+          "ret"
+        ],
+        [
+          11094792,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094793,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094796,
+          "4154",
+          "push   r12"
+        ],
+        [
+          11094798,
+          "53",
+          "push   rbx"
+        ],
+        [
+          11094799,
+          "4883ec20",
+          "sub    rsp,0x20"
+        ],
+        [
+          11094803,
+          "48897de8",
+          "mov    QWORD PTR [rbp-0x18],rdi"
+        ],
+        [
+          11094807,
+          "488975e0",
+          "mov    QWORD PTR [rbp-0x20],rsi"
+        ],
+        [
+          11094811,
+          "488955d8",
+          "mov    QWORD PTR [rbp-0x28],rdx"
+        ],
+        [
+          11094815,
+          "488b45d8",
+          "mov    rax,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11094819,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094822,
+          "e813010000",
+          "call   a94c3e"
+        ],
+        [
+          11094827,
+          "4989c4",
+          "mov    r12,rax"
+        ],
+        [
+          11094830,
+          "488b45e0",
+          "mov    rax,QWORD PTR [rbp-0x20]"
+        ],
+        [
+          11094834,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094837,
+          "e804010000",
+          "call   a94c3e"
+        ],
+        [
+          11094842,
+          "4889c3",
+          "mov    rbx,rax"
+        ],
+        [
+          11094845,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11094849,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094852,
+          "e8f5000000",
+          "call   a94c3e"
+        ],
+        [
+          11094857,
+          "4c89e2",
+          "mov    rdx,r12"
+        ],
+        [
+          11094860,
+          "4889de",
+          "mov    rsi,rbx"
+        ],
+        [
+          11094863,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094866,
+          "e8f5000000",
+          "call   a94c4c"
+        ],
+        [
+          11094871,
+          "4883c420",
+          "add    rsp,0x20"
+        ],
+        [
+          11094875,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          11094876,
+          "415c",
+          "pop    r12"
+        ],
+        [
+          11094878,
+          "c9",
+          "leave"
+        ],
+        [
+          11094879,
+          "c3",
+          "ret"
+        ],
+        [
+          11094880,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094881,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094884,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          11094888,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11094892,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11094896,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094899,
+          "e806010000",
+          "call   a94c7e"
+        ],
+        [
+          11094904,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094907,
+          "e80c010000",
+          "call   a94c8c"
+        ],
+        [
+          11094912,
+          "c9",
+          "leave"
+        ],
+        [
+          11094913,
+          "c3",
+          "ret"
+        ],
+        [
+          11094914,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11094915,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11094918,
+          "4883ec20",
+          "sub    rsp,0x20"
+        ],
+        [
+          11094922,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11094926,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          11094930,
+          "488955e8",
+          "mov    QWORD PTR [rbp-0x18],rdx"
+        ],
+        [
+          11094934,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11094938,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094941,
+          "e8ea000000",
+          "call   a94c8c"
+        ],
+        [
+          11094946,
+          "483b45f0",
+          "cmp    rax,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11094950,
+          "0f92c0",
+          "setb   al"
+        ],
+        [
+          11094953,
+          "0fb6c0",
+          "movzx  eax,al"
+        ],
+        [
+          11094956,
+          "4885c0",
+          "test   rax,rax"
+        ],
+        [
+          11094959,
+          "0f95c0",
+          "setne  al"
+        ],
+        [
+          11094962,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          11094964,
+          "7405",
+          "je     a94bbb"
+        ],
+        [
+          11094966,
+          "e83d639bff",
+          "call   44aef8"
+        ],
+        [
+          11094971,
+          "488b45f0",
+          "mov    rax,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11094975,
+          "48c1e003",
+          "shl    rax,0x3"
+        ],
+        [
+          11094979,
+          "488d14c500000000",
+          "lea    rdx,[rax*8+0x0]"
+        ],
+        [
+          11094987,
+          "4889d1",
+          "mov    rcx,rdx"
+        ],
+        [
+          11094990,
+          "4829c1",
+          "sub    rcx,rax"
+        ],
+        [
+          11094993,
+          "4889c8",
+          "mov    rax,rcx"
+        ],
+        [
+          11094996,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11094999,
+          "e824048c00",
+          "call   1355000"
+        ],
+        [
+          11095004,
+          "c9",
+          "leave"
+        ],
+        [
+          11095005,
+          "c3",
+          "ret"
+        ],
+        [
+          11095006,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11095007,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11095010,
+          "4883ec20",
+          "sub    rsp,0x20"
+        ],
+        [
+          11095014,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11095018,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          11095022,
+          "488955e8",
+          "mov    QWORD PTR [rbp-0x18],rdx"
+        ],
+        [
+          11095026,
+          "48894de0",
+          "mov    QWORD PTR [rbp-0x20],rcx"
+        ],
+        [
+          11095030,
+          "488b55e8",
+          "mov    rdx,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11095034,
+          "488b4df0",
+          "mov    rcx,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11095038,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11095042,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11095045,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11095048,
+          "e893000000",
+          "call   a94ca0"
+        ],
+        [
+          11095053,
+          "c9",
+          "leave"
+        ],
+        [
+          11095054,
+          "c3",
+          "ret"
+        ],
+        [
+          11095055,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11095056,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11095059,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          11095063,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11095067,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          11095071,
+          "488b55f0",
+          "mov    rdx,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11095075,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11095079,
+          "4889d6",
+          "mov    rsi,rdx"
+        ],
+        [
+          11095082,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11095085,
+          "e89b000000",
+          "call   a94ccd"
+        ],
+        [
+          11095090,
+          "c9",
+          "leave"
+        ],
+        [
+          11095091,
+          "c3",
+          "ret"
+        ],
+        [
+          11095092,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11095093,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11095096,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11095100,
+          "c9",
+          "leave"
+        ],
+        [
+          11095101,
+          "c3",
+          "ret"
+        ],
+        [
+          11095102,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11095103,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11095106,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11095110,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11095114,
+          "c9",
+          "leave"
+        ],
+        [
+          11095115,
+          "c3",
+          "ret"
+        ],
+        [
+          11095116,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11095117,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11095120,
+          "4883ec30",
+          "sub    rsp,0x30"
+        ],
+        [
+          11095124,
+          "48897de8",
+          "mov    QWORD PTR [rbp-0x18],rdi"
+        ],
+        [
+          11095128,
+          "488975e0",
+          "mov    QWORD PTR [rbp-0x20],rsi"
+        ],
+        [
+          11095132,
+          "488955d8",
+          "mov    QWORD PTR [rbp-0x28],rdx"
+        ],
+        [
+          11095136,
+          "c645ff00",
+          "mov    BYTE PTR [rbp-0x1],0x0"
+        ],
+        [
+          11095140,
+          "488b55d8",
+          "mov    rdx,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11095144,
+          "488b4de0",
+          "mov    rcx,QWORD PTR [rbp-0x20]"
+        ],
+        [
+          11095148,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11095152,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11095155,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11095158,
+          "e860000000",
+          "call   a94cdb"
+        ],
+        [
+          11095163,
+          "c9",
+          "leave"
+        ],
+        [
+          11095164,
+          "c3",
+          "ret"
+        ],
+        [
+          11095165,
+          "90",
+          "nop"
+        ],
+        [
+          11095166,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11095167,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11095170,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11095174,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11095178,
+          "c9",
+          "leave"
+        ],
+        [
+          11095179,
+          "c3",
+          "ret"
+        ],
+        [
+          11095180,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11095181,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11095184,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11095188,
+          "48b89224499224499204",
+          "movabs rax,0x492492492492492"
+        ],
+        [
+          11095198,
+          "c9",
+          "leave"
+        ],
+        [
+          11095199,
+          "c3",
+          "ret"
+        ],
+        [
+          11095200,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11095201,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11095204,
+          "4883ec20",
+          "sub    rsp,0x20"
+        ],
+        [
+          11095208,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11095212,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          11095216,
+          "488955e8",
+          "mov    QWORD PTR [rbp-0x18],rdx"
+        ],
+        [
+          11095220,
+          "488b55e8",
+          "mov    rdx,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11095224,
+          "488b4df0",
+          "mov    rcx,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11095228,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11095232,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11095235,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11095238,
+          "e8ab000000",
+          "call   a94d76"
+        ],
+        [
+          11095243,
+          "c9",
+          "leave"
+        ],
+        [
+          11095244,
+          "c3",
+          "ret"
+        ],
+        [
+          11095245,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11095246,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11095249,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11095253,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          11095257,
+          "c9",
+          "leave"
+        ],
+        [
+          11095258,
+          "c3",
+          "ret"
+        ],
+        [
+          11095259,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11095260,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11095263,
+          "48897de8",
+          "mov    QWORD PTR [rbp-0x18],rdi"
+        ],
+        [
+          11095267,
+          "488975e0",
+          "mov    QWORD PTR [rbp-0x20],rsi"
+        ],
+        [
+          11095271,
+          "488955d8",
+          "mov    QWORD PTR [rbp-0x28],rdx"
+        ],
+        [
+          11095275,
+          "488b55e0",
+          "mov    rdx,QWORD PTR [rbp-0x20]"
+        ],
+        [
+          11095279,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11095283,
+          "4889d1",
+          "mov    rcx,rdx"
+        ],
+        [
+          11095286,
+          "4829c1",
+          "sub    rcx,rax"
+        ],
+        [
+          11095289,
+          "4889c8",
+          "mov    rax,rcx"
+        ],
+        [
+          11095292,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11095295,
+          "48c1fa03",
+          "sar    rdx,0x3"
+        ],
+        [
+          11095299,
+          "48b8b76ddbb66ddbb66d",
+          "movabs rax,0x6db6db6db6db6db7"
+        ],
+        [
+          11095309,
+          "480fafc2",
+          "imul   rax,rdx"
+        ],
+        [
+          11095313,
+          "488945f8",
+          "mov    QWORD PTR [rbp-0x8],rax"
+        ],
+        [
+          11095317,
+          "eb4d",
+          "jmp    a94d64"
+        ],
+        [
+          11095319,
+          "48836dd838",
+          "sub    QWORD PTR [rbp-0x28],0x38"
+        ],
+        [
+          11095324,
+          "488b45d8",
+          "mov    rax,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11095328,
+          "48836de038",
+          "sub    QWORD PTR [rbp-0x20],0x38"
+        ],
+        [
+          11095333,
+          "488b55e0",
+          "mov    rdx,QWORD PTR [rbp-0x20]"
+        ],
+        [
+          11095337,
+          "488b0a",
+          "mov    rcx,QWORD PTR [rdx]"
+        ],
+        [
+          11095340,
+          "488908",
+          "mov    QWORD PTR [rax],rcx"
+        ],
+        [
+          11095343,
+          "488b4a08",
+          "mov    rcx,QWORD PTR [rdx+0x8]"
+        ],
+        [
+          11095347,
+          "48894808",
+          "mov    QWORD PTR [rax+0x8],rcx"
+        ],
+        [
+          11095351,
+          "488b4a10",
+          "mov    rcx,QWORD PTR [rdx+0x10]"
+        ],
+        [
+          11095355,
+          "48894810",
+          "mov    QWORD PTR [rax+0x10],rcx"
+        ],
+        [
+          11095359,
+          "488b4a18",
+          "mov    rcx,QWORD PTR [rdx+0x18]"
+        ],
+        [
+          11095363,
+          "48894818",
+          "mov    QWORD PTR [rax+0x18],rcx"
+        ],
+        [
+          11095367,
+          "488b4a20",
+          "mov    rcx,QWORD PTR [rdx+0x20]"
+        ],
+        [
+          11095371,
+          "48894820",
+          "mov    QWORD PTR [rax+0x20],rcx"
+        ],
+        [
+          11095375,
+          "488b4a28",
+          "mov    rcx,QWORD PTR [rdx+0x28]"
+        ],
+        [
+          11095379,
+          "48894828",
+          "mov    QWORD PTR [rax+0x28],rcx"
+        ],
+        [
+          11095383,
+          "488b5230",
+          "mov    rdx,QWORD PTR [rdx+0x30]"
+        ],
+        [
+          11095387,
+          "48895030",
+          "mov    QWORD PTR [rax+0x30],rdx"
+        ],
+        [
+          11095391,
+          "48836df801",
+          "sub    QWORD PTR [rbp-0x8],0x1"
+        ],
+        [
+          11095396,
+          "48837df800",
+          "cmp    QWORD PTR [rbp-0x8],0x0"
+        ],
+        [
+          11095401,
+          "0f9fc0",
+          "setg   al"
+        ],
+        [
+          11095404,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          11095406,
+          "75a7",
+          "jne    a94d17"
+        ],
+        [
+          11095408,
+          "488b45d8",
+          "mov    rax,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11095412,
+          "c9",
+          "leave"
+        ],
+        [
+          11095413,
+          "c3",
+          "ret"
+        ],
+        [
+          11095414,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11095415,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11095418,
+          "4154",
+          "push   r12"
+        ],
+        [
+          11095420,
+          "53",
+          "push   rbx"
+        ],
+        [
+          11095421,
+          "4883ec30",
+          "sub    rsp,0x30"
+        ],
+        [
+          11095425,
+          "48897dd8",
+          "mov    QWORD PTR [rbp-0x28],rdi"
+        ],
+        [
+          11095429,
+          "488975d0",
+          "mov    QWORD PTR [rbp-0x30],rsi"
+        ],
+        [
+          11095433,
+          "488955c8",
+          "mov    QWORD PTR [rbp-0x38],rdx"
+        ],
+        [
+          11095437,
+          "488b45c8",
+          "mov    rax,QWORD PTR [rbp-0x38]"
+        ],
+        [
+          11095441,
+          "488945e8",
+          "mov    QWORD PTR [rbp-0x18],rax"
+        ],
+        [
+          11095445,
+          "eb1d",
+          "jmp    a94db4"
+        ],
+        [
+          11095447,
+          "488b55d8",
+          "mov    rdx,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11095451,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11095455,
+          "4889d6",
+          "mov    rsi,rdx"
+        ],
+        [
+          11095458,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11095461,
+          "e85e000000",
+          "call   a94e08"
+        ],
+        [
+          11095466,
+          "488345d838",
+          "add    QWORD PTR [rbp-0x28],0x38"
+        ],
+        [
+          11095471,
+          "488345e838",
+          "add    QWORD PTR [rbp-0x18],0x38"
+        ],
+        [
+          11095476,
+          "488b45d8",
+          "mov    rax,QWORD PTR [rbp-0x28]"
+        ],
+        [
+          11095480,
+          "483b45d0",
+          "cmp    rax,QWORD PTR [rbp-0x30]"
+        ],
+        [
+          11095484,
+          "0f95c0",
+          "setne  al"
+        ],
+        [
+          11095487,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          11095489,
+          "75d4",
+          "jne    a94d97"
+        ],
+        [
+          11095491,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11095495,
+          "4883c430",
+          "add    rsp,0x30"
+        ],
+        [
+          11095499,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          11095500,
+          "415c",
+          "pop    r12"
+        ],
+        [
+          11095502,
+          "c9",
+          "leave"
+        ],
+        [
+          11095503,
+          "c3",
+          "ret"
+        ],
+        [
+          11095504,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11095507,
+          "e880609bff",
+          "call   44ae58"
+        ],
+        [
+          11095512,
+          "488b55e8",
+          "mov    rdx,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11095516,
+          "488b45c8",
+          "mov    rax,QWORD PTR [rbp-0x38]"
+        ],
+        [
+          11095520,
+          "4889d6",
+          "mov    rsi,rdx"
+        ],
+        [
+          11095523,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11095526,
+          "e824feffff",
+          "call   a94c0f"
+        ],
+        [
+          11095531,
+          "e8986d9bff",
+          "call   44bb88"
+        ],
+        [
+          11095536,
+          "89d3",
+          "mov    ebx,edx"
+        ],
+        [
+          11095538,
+          "4989c4",
+          "mov    r12,rax"
+        ],
+        [
+          11095541,
+          "e8be6c9bff",
+          "call   44bab8"
+        ],
+        [
+          11095546,
+          "4c89e0",
+          "mov    rax,r12"
+        ],
+        [
+          11095549,
+          "4863d3",
+          "movsxd rdx,ebx"
+        ],
+        [
+          11095552,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11095555,
+          "e8206a9bff",
+          "call   44b828"
+        ],
+        [
+          11095560,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11095561,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11095564,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          11095568,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          11095572,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          11095576,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          11095580,
+          "4889c6",
+          "mov    rsi,rax"
+        ],
+        [
+          11095583,
+          "bf38000000",
+          "mov    edi,0x38"
+        ],
+        [
+          11095588,
+          "e80d839cff",
+          "call   45d136"
+        ],
+        [
+          11095593,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11095596,
+          "4885d2",
+          "test   rdx,rdx"
+        ],
+        [
+          11095599,
+          "743a",
+          "je     a94e6b"
+        ],
+        [
+          11095601,
+          "488b55f0",
+          "mov    rdx,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          11095605,
+          "488b0a",
+          "mov    rcx,QWORD PTR [rdx]"
+        ],
+        [
+          11095608,
+          "488908",
+          "mov    QWORD PTR [rax],rcx"
+        ],
+        [
+          11095611,
+          "488b4a08",
+          "mov    rcx,QWORD PTR [rdx+0x8]"
+        ],
+        [
+          11095615,
+          "48894808",
+          "mov    QWORD PTR [rax+0x8],rcx"
+        ],
+        [
+          11095619,
+          "488b4a10",
+          "mov    rcx,QWORD PTR [rdx+0x10]"
+        ],
+        [
+          11095623,
+          "48894810",
+          "mov    QWORD PTR [rax+0x10],rcx"
+        ],
+        [
+          11095627,
+          "488b4a18",
+          "mov    rcx,QWORD PTR [rdx+0x18]"
+        ],
+        [
+          11095631,
+          "48894818",
+          "mov    QWORD PTR [rax+0x18],rcx"
+        ],
+        [
+          11095635,
+          "488b4a20",
+          "mov    rcx,QWORD PTR [rdx+0x20]"
+        ],
+        [
+          11095639,
+          "48894820",
+          "mov    QWORD PTR [rax+0x20],rcx"
+        ],
+        [
+          11095643,
+          "488b4a28",
+          "mov    rcx,QWORD PTR [rdx+0x28]"
+        ],
+        [
+          11095647,
+          "48894828",
+          "mov    QWORD PTR [rax+0x28],rcx"
+        ],
+        [
+          11095651,
+          "488b5230",
+          "mov    rdx,QWORD PTR [rdx+0x30]"
+        ],
+        [
+          11095655,
+          "48895030",
+          "mov    QWORD PTR [rax+0x30],rdx"
+        ],
+        [
+          11095659,
+          "c9",
+          "leave"
+        ],
+        [
+          11095660,
+          "c3",
+          "ret"
+        ],
+        [
+          11095661,
+          "90",
+          "nop"
+        ],
+        [
+          11095662,
+          "55",
+          "push   rbp"
+        ],
+        [
+          11095663,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          11095666,
+          "4154",
+          "push   r12"
+        ],
+        [
+          11095668,
+          "53",
+          "push   rbx"
+        ],
+        [
+          11095669,
+          "4883ec10",
+          "sub    rsp,0x10"
+        ],
+        [
+          11095673,
+          "48897de8",
+          "mov    QWORD PTR [rbp-0x18],rdi"
+        ],
+        [
+          11095677,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11095681,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11095684,
+          "e873fbffff",
+          "call   a949fc"
+        ],
+        [
+          11095689,
+          "4889c2",
+          "mov    rdx,rax"
+        ],
+        [
+          11095692,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11095696,
+          "488b4808",
+          "mov    rcx,QWORD PTR [rax+0x8]"
+        ],
+        [
+          11095700,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11095704,
+          "488b00",
+          "mov    rax,QWORD PTR [rax]"
+        ],
+        [
+          11095707,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          11095710,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11095713,
+          "e8c8fbffff",
+          "call   a94a6e"
+        ],
+        [
+          11095718,
+          "eb1f",
+          "jmp    a94ec7"
+        ],
+        [
+          11095720,
+          "89d3",
+          "mov    ebx,edx"
+        ],
+        [
+          11095722,
+          "4989c4",
+          "mov    r12,rax"
+        ],
+        [
+          11095725,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11095729,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11095732,
+          "e8a5f3ffff",
+          "call   a9425e"
+        ],
+        [
+          11095737,
+          "4c89e0",
+          "mov    rax,r12"
+        ],
+        [
+          11095740,
+          "4863d3",
+          "movsxd rdx,ebx"
+        ],
+        [
+          11095743,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11095746,
+          "e861699bff",
+          "call   44b828"
+        ],
+        [
+          11095751,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          11095755,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          11095758,
+          "e88bf3ffff",
+          "call   a9425e"
+        ],
+        [
+          11095763,
+          "4883c410",
+          "add    rsp,0x10"
+        ],
+        [
+          11095767,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          11095768,
+          "415c",
+          "pop    r12"
+        ],
+        [
+          11095770,
+          "c9",
+          "leave"
+        ],
+        [
+          11095771,
+          "c3",
+          "ret"
+        ]
+      ]
+    },
+    {
+      "begin": 4575542,
+      "endExclusive": 4575560,
+      "sha256": "edd8cead24f93287c0f9ec77cb83cc5a52efd258d386c7c44cbd4e1ed1586d21",
+      "instructions": [
+        [
+          4575542,
+          "55",
+          "push   rbp"
+        ],
+        [
+          4575543,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          4575546,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          4575550,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          4575554,
+          "488b45f0",
+          "mov    rax,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          4575558,
+          "c9",
+          "leave"
+        ],
+        [
+          4575559,
+          "c3",
+          "ret"
+        ]
+      ]
+    },
+    {
+      "begin": 4901980,
+      "endExclusive": 4902023,
+      "sha256": "8f0d52c936b6d6a6c4f41e8fcc34d2f1ece09ae684d7d1ccf8f3b1ba11fae477",
+      "instructions": [
+        [
+          4901980,
+          "55",
+          "push   rbp"
+        ],
+        [
+          4901981,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          4901984,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          4901988,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          4901992,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          4901996,
+          "488b10",
+          "mov    rdx,QWORD PTR [rax]"
+        ],
+        [
+          4901999,
+          "488b45f0",
+          "mov    rax,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          4902003,
+          "488b00",
+          "mov    rax,QWORD PTR [rax]"
+        ],
+        [
+          4902006,
+          "4839c2",
+          "cmp    rdx,rax"
+        ],
+        [
+          4902009,
+          "7306",
+          "jae    4acc81"
+        ],
+        [
+          4902011,
+          "488b45f0",
+          "mov    rax,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          4902015,
+          "eb04",
+          "jmp    4acc85"
+        ],
+        [
+          4902017,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          4902021,
+          "c9",
+          "leave"
+        ],
+        [
+          4902022,
+          "c3",
+          "ret"
+        ]
+      ]
+    },
+    {
+      "begin": 5191536,
+      "endExclusive": 5191767,
+      "sha256": "12de4ed838ea53b4453ac5bc6bed2d7d4536ed5bba3e79c9512bf2eb999e6185",
+      "instructions": [
+        [
+          5191536,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5191537,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5191540,
+          "53",
+          "push   rbx"
+        ],
+        [
+          5191541,
+          "4883ec48",
+          "sub    rsp,0x48"
+        ],
+        [
+          5191545,
+          "48897db8",
+          "mov    QWORD PTR [rbp-0x48],rdi"
+        ],
+        [
+          5191549,
+          "488975b0",
+          "mov    QWORD PTR [rbp-0x50],rsi"
+        ],
+        [
+          5191553,
+          "488b55b0",
+          "mov    rdx,QWORD PTR [rbp-0x50]"
+        ],
+        [
+          5191557,
+          "488b45b8",
+          "mov    rax,QWORD PTR [rbp-0x48]"
+        ],
+        [
+          5191561,
+          "4889d6",
+          "mov    rsi,rdx"
+        ],
+        [
+          5191564,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5191567,
+          "e814210000",
+          "call   4f58a8"
+        ],
+        [
+          5191572,
+          "488945c0",
+          "mov    QWORD PTR [rbp-0x40],rax"
+        ],
+        [
+          5191576,
+          "488b45b8",
+          "mov    rax,QWORD PTR [rbp-0x48]"
+        ],
+        [
+          5191580,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5191583,
+          "e8da000000",
+          "call   4f387e"
+        ],
+        [
+          5191588,
+          "488945d0",
+          "mov    QWORD PTR [rbp-0x30],rax"
+        ],
+        [
+          5191592,
+          "488d55d0",
+          "lea    rdx,[rbp-0x30]"
+        ],
+        [
+          5191596,
+          "488d45c0",
+          "lea    rax,[rbp-0x40]"
+        ],
+        [
+          5191600,
+          "4889d6",
+          "mov    rsi,rdx"
+        ],
+        [
+          5191603,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5191606,
+          "e849020000",
+          "call   4f3a04"
+        ],
+        [
+          5191611,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          5191613,
+          "7538",
+          "jne    4f37f7"
+        ],
+        [
+          5191615,
+          "488d45c0",
+          "lea    rax,[rbp-0x40]"
+        ],
+        [
+          5191619,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5191622,
+          "e81d210000",
+          "call   4f58e8"
+        ],
+        [
+          5191627,
+          "4889c3",
+          "mov    rbx,rax"
+        ],
+        [
+          5191630,
+          "488b45b8",
+          "mov    rax,QWORD PTR [rbp-0x48]"
+        ],
+        [
+          5191634,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5191637,
+          "e8f4200000",
+          "call   4f58ce"
+        ],
+        [
+          5191642,
+          "8845df",
+          "mov    BYTE PTR [rbp-0x21],al"
+        ],
+        [
+          5191645,
+          "488b4db0",
+          "mov    rcx,QWORD PTR [rbp-0x50]"
+        ],
+        [
+          5191649,
+          "488d45df",
+          "lea    rax,[rbp-0x21]"
+        ],
+        [
+          5191653,
+          "4889da",
+          "mov    rdx,rbx"
+        ],
+        [
+          5191656,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          5191659,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5191662,
+          "e8ad12f7ff",
+          "call   464aa0"
+        ],
+        [
+          5191667,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          5191669,
+          "7407",
+          "je     4f37fe"
+        ],
+        [
+          5191671,
+          "b801000000",
+          "mov    eax,0x1"
+        ],
+        [
+          5191676,
+          "eb05",
+          "jmp    4f3803"
+        ],
+        [
+          5191678,
+          "b800000000",
+          "mov    eax,0x0"
+        ],
+        [
+          5191683,
+          "84c0",
+          "test   al,al"
+        ],
+        [
+          5191685,
+          "7439",
+          "je     4f3840"
+        ],
+        [
+          5191687,
+          "c745ec00000000",
+          "mov    DWORD PTR [rbp-0x14],0x0"
+        ],
+        [
+          5191694,
+          "488d55ec",
+          "lea    rdx,[rbp-0x14]"
+        ],
+        [
+          5191698,
+          "488b4db0",
+          "mov    rcx,QWORD PTR [rbp-0x50]"
+        ],
+        [
+          5191702,
+          "488d45e0",
+          "lea    rax,[rbp-0x20]"
+        ],
+        [
+          5191706,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          5191709,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5191712,
+          "e8d9200000",
+          "call   4f58fe"
+        ],
+        [
+          5191717,
+          "488d55e0",
+          "lea    rdx,[rbp-0x20]"
+        ],
+        [
+          5191721,
+          "488b4dc0",
+          "mov    rcx,QWORD PTR [rbp-0x40]"
+        ],
+        [
+          5191725,
+          "488b45b8",
+          "mov    rax,QWORD PTR [rbp-0x48]"
+        ],
+        [
+          5191729,
+          "4889ce",
+          "mov    rsi,rcx"
+        ],
+        [
+          5191732,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5191735,
+          "e8ee200000",
+          "call   4f592a"
+        ],
+        [
+          5191740,
+          "488945c0",
+          "mov    QWORD PTR [rbp-0x40],rax"
+        ],
+        [
+          5191744,
+          "488d45c0",
+          "lea    rax,[rbp-0x40]"
+        ],
+        [
+          5191748,
+          "4889c7",
+          "mov    rdi,rax"
+        ],
+        [
+          5191751,
+          "e89c200000",
+          "call   4f58e8"
+        ],
+        [
+          5191756,
+          "4883c004",
+          "add    rax,0x4"
+        ],
+        [
+          5191760,
+          "4883c448",
+          "add    rsp,0x48"
+        ],
+        [
+          5191764,
+          "5b",
+          "pop    rbx"
+        ],
+        [
+          5191765,
+          "c9",
+          "leave"
+        ],
+        [
+          5191766,
+          "c3",
+          "ret"
+        ]
+      ]
+    },
+    {
+      "begin": 5200126,
+      "endExclusive": 5200169,
+      "sha256": "3c51fdd0438a1ea6e6e8bd1c4ac51db8b746351543bda8ebadc28aca511b6a25",
+      "instructions": [
+        [
+          5200126,
+          "55",
+          "push   rbp"
+        ],
+        [
+          5200127,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          5200130,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          5200134,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          5200138,
+          "488955e8",
+          "mov    QWORD PTR [rbp-0x18],rdx"
+        ],
+        [
+          5200142,
+          "488b45f0",
+          "mov    rax,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          5200146,
+          "8b10",
+          "mov    edx,DWORD PTR [rax]"
+        ],
+        [
+          5200148,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5200152,
+          "8910",
+          "mov    DWORD PTR [rax],edx"
+        ],
+        [
+          5200154,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          5200158,
+          "8b10",
+          "mov    edx,DWORD PTR [rax]"
+        ],
+        [
+          5200160,
+          "488b45f8",
+          "mov    rax,QWORD PTR [rbp-0x8]"
+        ],
+        [
+          5200164,
+          "895004",
+          "mov    DWORD PTR [rax+0x4],edx"
+        ],
+        [
+          5200167,
+          "c9",
+          "leave"
+        ],
+        [
+          5200168,
+          "c3",
+          "ret"
+        ]
+      ]
+    },
+    {
+      "begin": 4606624,
+      "endExclusive": 4606659,
+      "sha256": "317defe0d4bdcd11fd7cf9f7dc845862c97b88d34ec718f51e8bedae88f82e00",
+      "instructions": [
+        [
+          4606624,
+          "55",
+          "push   rbp"
+        ],
+        [
+          4606625,
+          "4889e5",
+          "mov    rbp,rsp"
+        ],
+        [
+          4606628,
+          "48897df8",
+          "mov    QWORD PTR [rbp-0x8],rdi"
+        ],
+        [
+          4606632,
+          "488975f0",
+          "mov    QWORD PTR [rbp-0x10],rsi"
+        ],
+        [
+          4606636,
+          "488955e8",
+          "mov    QWORD PTR [rbp-0x18],rdx"
+        ],
+        [
+          4606640,
+          "488b45f0",
+          "mov    rax,QWORD PTR [rbp-0x10]"
+        ],
+        [
+          4606644,
+          "8b10",
+          "mov    edx,DWORD PTR [rax]"
+        ],
+        [
+          4606646,
+          "488b45e8",
+          "mov    rax,QWORD PTR [rbp-0x18]"
+        ],
+        [
+          4606650,
+          "8b00",
+          "mov    eax,DWORD PTR [rax]"
+        ],
+        [
+          4606652,
+          "39c2",
+          "cmp    edx,eax"
+        ],
+        [
+          4606654,
+          "0f9cc0",
+          "setl   al"
+        ],
+        [
+          4606657,
+          "c9",
+          "leave"
+        ],
+        [
+          4606658,
+          "c3",
+          "ret"
+        ]
+      ]
+    }
+  ]
+}

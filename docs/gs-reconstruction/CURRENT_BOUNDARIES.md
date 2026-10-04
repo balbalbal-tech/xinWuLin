@@ -1,6 +1,6 @@
 # Current reconstruction boundaries
 
-Reviewed 2026-10-04 against published commit `cb11f45c9f6586a351fbebdc81011cb2247edee1`.
+NPC template status recorded 2026-10-04 against published commit `cb11f45c9f6586a351fbebdc81011cb2247edee1`. Independent module acceptance is linked below and in the foundation index.
 
 ## NPC template continuation: paused
 
@@ -12,7 +12,7 @@ The existing source data, proved earlier fields, conversion-provenance records a
 
 ## Independent work can continue
 
-- Momentum General is tested and published; subsequent Specified rules and WorldID mapping remain a separately validated continuation
+- Momentum General and the [bounded Specified loop](../gs-foundation/momentum-specified/README.md) are tested, including16 actual rules and464 world mappings; native global publication, attempt flag and whole-Player construction remain open
 - Actual Lua stack/table/string/keyword effects are tested; reference records and later receiver startup remain separate from full VM readiness
 - Raw connection ownership can be developed against already established pool/framing evidence, without authenticating a session or treating undecoded payload as trusted
 

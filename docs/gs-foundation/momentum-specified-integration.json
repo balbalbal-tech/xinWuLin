@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "5a1fc8a4ad2f659873c41a9982889c4de551f02c",
+  "payloadManifestSha256": "e129f3c5f1420efaa2a91fb2b64e58989de0a9fd6a736b99659d7685579f2e9d",
+  "newFilesIncludingManifest": 20,
+  "sharedEdits": 0,
+  "unchangedDependencies": 82,
+  "parentIndependentValidation": [
+    {
+      "check": "static",
+      "exit": 0,
+      "tail": "PASS: exact Specified caller order, temporary writes, bounded append/source allocator boundaries and WorldID primitives; NEW map profile distinct"
+    },
+    {
+      "check": "static-negatives",
+      "exit": 0,
+      "tail": "PASS: 27 static negatives (24 source-derived contract integrity +3 instruction-effect mutations) /6 incoming patterns"
+    },
+    {
+      "check": "specified-build-Debug",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:14.64"
+    },
+    {
+      "check": "specified-Debug",
+      "exit": 0,
+      "tail": "Real input: 16 rules / 464 mappings, NEW allocated bytes for file+INI+General+vector+registry=210224; no Player pool\nPASS: 943 assertions; actual original-order Specified vector and world map; NEW registry profile"
+    },
+    {
+      "check": "general-build-Debug",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.18"
+    },
+    {
+      "check": "general-Debug",
+      "exit": 0,
+      "tail": "Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization\nPASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open"
+    },
+    {
+      "check": "getters-build-Debug",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.70"
+    },
+    {
+      "check": "getters-Debug",
+      "exit": 0,
+      "tail": "PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented"
+    },
+    {
+      "check": "configuration-build-Debug",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.78"
+    },
+    {
+      "check": "configuration-Debug",
+      "exit": 0,
+      "tail": "PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs\nC# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation"
+    },
+    {
+      "check": "files-build-Debug",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.94"
+    },
+    {
+      "check": "files-Debug",
+      "exit": 0,
+      "tail": "PASS 21 source identifiers and unavailable content guards\nPASS 22 source snapshots have no cross-package cache history\nPASS 23 exactly 32 successful mounts accepted\nPASS 24 original settings/maps subset yields traced package origin\nPASS 25 complete pinned input inventory includes rejected PACK variant\nPASS 49 assertions in 25 categories"
+    },
+    {
+      "check": "registry-build-Debug",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:29.37"
+    },
+    {
+      "check": "registry-Debug",
+      "exit": 0,
+      "tail": "PASS same actual held NPC maps current identity and index without mutating root\nPASS same actual compact held NPC maps current identity and index without mutating root\nPASS invalid constructor limits and empty cleanup have no usable partial tree\nPASS public linked entry has no key setter raw storage disposal or external constructor\nPASS emitted balance and publication paths have no required reference allocation\nPASS 18 scenarios / 2036600 assertions"
+    },
+    {
+      "check": "registry-nodes-build-Debug",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:05.33"
+    },
+    {
+      "check": "registry-nodes-Debug",
+      "exit": 0,
+      "tail": "PASS live-budget failure consumes only a NEW attempt and release permits another request\nPASS NEW owner disposal releases all live nodes without inventing tree unlink\nPASS invalid NEW policies reject before allocating or granting ownership\nPASS real held NPC identity can supply key while registry publication remains absent\nPASS 10000 random pair copies keep every input bit and all link bytes unknown\nPASS 17 scenarios / 100884 assertions"
+    },
+    {
+      "check": "specified-build-Release",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:15.37"
+    },
+    {
+      "check": "specified-Release",
+      "exit": 0,
+      "tail": "Real input: 16 rules / 464 mappings, NEW allocated bytes for file+INI+General+vector+registry=210224; no Player pool\nPASS: 943 assertions; actual original-order Specified vector and world map; NEW registry profile"
+    },
+    {
+      "check": "general-build-Release",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.11"
+    },
+    {
+      "check": "general-Release",
+      "exit": 0,
+      "tail": "Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization\nPASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open"
+    },
+    {
+      "check": "getters-build-Release",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.73"
+    },
+    {
+      "check": "getters-Release",
+      "exit": 0,
+      "tail": "PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented"
+    },
+    {
+      "check": "configuration-build-Release",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.78"
+    },
+    {
+      "check": "configuration-Release",
+      "exit": 0,
+      "tail": "PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs\nC# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation"
+    },
+    {
+      "check": "files-build-Release",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.91"
+    },
+    {
+      "check": "files-Release",
+      "exit": 0,
+      "tail": "PASS 21 source identifiers and unavailable content guards\nPASS 22 source snapshots have no cross-package cache history\nPASS 23 exactly 32 successful mounts accepted\nPASS 24 original settings/maps subset yields traced package origin\nPASS 25 complete pinned input inventory includes rejected PACK variant\nPASS 49 assertions in 25 categories"
+    },
+    {
+      "check": "registry-build-Release",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:28.29"
+    },
+    {
+      "check": "registry-Release",
+      "exit": 0,
+      "tail": "PASS same actual held NPC maps current identity and index without mutating root\nPASS same actual compact held NPC maps current identity and index without mutating root\nPASS invalid constructor limits and empty cleanup have no usable partial tree\nPASS public linked entry has no key setter raw storage disposal or external constructor\nPASS emitted balance and publication paths have no required reference allocation\nPASS 18 scenarios / 2036487 assertions"
+    },
+    {
+      "check": "registry-nodes-build-Release",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:05.28"
+    },
+    {
+      "check": "registry-nodes-Release",
+      "exit": 0,
+      "tail": "PASS live-budget failure consumes only a NEW attempt and release permits another request\nPASS NEW owner disposal releases all live nodes without inventing tree unlink\nPASS invalid NEW policies reject before allocating or granting ownership\nPASS real held NPC identity can supply key while registry publication remains absent\nPASS 10000 random pair copies keep every input bit and all link bytes unknown\nPASS 17 scenarios / 100877 assertions"
+    }
+  ],
+  "parentHistoricalBridge": "Exact32-file General snapshot and original strict manifest pass, with10d historical KTab and current78ac independently pinned.",
+  "workerAdditionalValidation": {
+    "compiledMutantsKilled": 16,
+    "freshWhitelistSnapshotFiles": 102,
+    "historicalGeneralSnapshotBehaviorBothConfigurations": true,
+    "source": "momentum-specified/evidence/validation.txt"
+  },
+  "cleanFullServer": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "parentLogSha256": {
+    "momentum-specified-parent-run.txt": "5f8a04182ccb1c4d749212ada38d7abbf794a65432ad16872db8914dcc58c629",
+    "momentum-specified-parent-history.txt": "c1b7590e0503015c0e2eedf2dc4e2d8f377c3428930424ca760735b4728bbb68",
+    "momentum-specified-clean-server-build.txt": "08c48304d59d81cc6b6488860df1af6d2d7b07a422618f7999929cfdefa2e6dc"
+  },
+  "boundaries": [
+    "Same actual original input feeds General, then each Specified rule append and its WorldID map before the next section.",
+    "Real16 rules and464 mappings match the independent input oracle; each new map key is actually inserted as0 before its separate mapped-index store.",
+    "Explicit NEW managed arrays, limits and private approved RB adaptation do not claim native allocator/tree ABI or error-unwind equivalence.",
+    "Original global publication/attempt flag/INI Release and earliest whole-Player gap remain open; no GS/native/Lua execution or worlddb input."
+  ]
+}

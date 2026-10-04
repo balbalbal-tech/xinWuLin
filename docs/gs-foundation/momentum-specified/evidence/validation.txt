@@ -1,0 +1,609 @@
+Official .NET8, default references, -m:1. Original code not executed.
+
+static exit 0
+PASS: exact Specified caller order, temporary writes, bounded append/source allocator boundaries and WorldID primitives; NEW map profile distinct
+
+specified-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.97
+
+specified-Debug exit 0
+Real input: 16 rules / 464 mappings, NEW allocated bytes for file+INI+General+vector+registry=210224; no Player pool
+PASS: 943 assertions; actual original-order Specified vector and world map; NEW registry profile
+
+general-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.23
+
+general-Debug exit 0
+Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization
+PASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open
+
+getters-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.96
+
+getters-Debug exit 0
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+configuration-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.07
+
+configuration-Debug exit 0
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+C# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation
+
+files-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.18
+
+files-Debug exit 0
+PASS 21 source identifiers and unavailable content guards
+PASS 22 source snapshots have no cross-package cache history
+PASS 23 exactly 32 successful mounts accepted
+PASS 24 original settings/maps subset yields traced package origin
+PASS 25 complete pinned input inventory includes rejected PACK variant
+PASS 49 assertions in 25 categories
+
+registry-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.73
+
+registry-Debug exit 0
+PASS same actual held NPC maps current identity and index without mutating root
+PASS same actual compact held NPC maps current identity and index without mutating root
+PASS invalid constructor limits and empty cleanup have no usable partial tree
+PASS public linked entry has no key setter raw storage disposal or external constructor
+PASS emitted balance and publication paths have no required reference allocation
+PASS 18 scenarios / 2036600 assertions
+
+registry-nodes-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.47
+
+registry-nodes-Debug exit 0
+PASS live-budget failure consumes only a NEW attempt and release permits another request
+PASS NEW owner disposal releases all live nodes without inventing tree unlink
+PASS invalid NEW policies reject before allocating or granting ownership
+PASS real held NPC identity can supply key while registry publication remains absent
+PASS 10000 random pair copies keep every input bit and all link bytes unknown
+PASS 17 scenarios / 100884 assertions
+
+specified-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.73
+
+specified-Release exit 0
+Real input: 16 rules / 464 mappings, NEW allocated bytes for file+INI+General+vector+registry=210224; no Player pool
+PASS: 943 assertions; actual original-order Specified vector and world map; NEW registry profile
+
+general-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.26
+
+general-Release exit 0
+Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization
+PASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open
+
+getters-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.74
+
+getters-Release exit 0
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+configuration-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.78
+
+configuration-Release exit 0
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+C# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation
+
+files-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.01
+
+files-Release exit 0
+PASS 21 source identifiers and unavailable content guards
+PASS 22 source snapshots have no cross-package cache history
+PASS 23 exactly 32 successful mounts accepted
+PASS 24 original settings/maps subset yields traced package origin
+PASS 25 complete pinned input inventory includes rejected PACK variant
+PASS 49 assertions in 25 categories
+
+registry-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:26.82
+
+registry-Release exit 0
+PASS same actual held NPC maps current identity and index without mutating root
+PASS same actual compact held NPC maps current identity and index without mutating root
+PASS invalid constructor limits and empty cleanup have no usable partial tree
+PASS public linked entry has no key setter raw storage disposal or external constructor
+PASS emitted balance and publication paths have no required reference allocation
+PASS 18 scenarios / 2036487 assertions
+
+registry-nodes-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.99
+
+registry-nodes-Release exit 0
+PASS live-budget failure consumes only a NEW attempt and release permits another request
+PASS NEW owner disposal releases all live nodes without inventing tree unlink
+PASS invalid NEW policies reject before allocating or granting ownership
+PASS real held NPC identity can supply key while registry publication remains absent
+PASS 10000 random pair copies keep every input bit and all link bytes unknown
+PASS 17 scenarios / 100877 assertions
+
+
+Static negatives additionally passed:27 /6 patterns.
+
+Compiled behavioral mutants:
+[
+  {
+    "name": "temporary actual clears omitted",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: partial construction knownness"
+  },
+  {
+    "name": "partial temp falsely all known",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: partial construction knownness"
+  },
+  {
+    "name": "missing no-comma fallback",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: missing first fallback"
+  },
+  {
+    "name": "second fallback missing",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: missing second fallback"
+  },
+  {
+    "name": "growth new row DWORD omitted",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: missing first fallback"
+  },
+  {
+    "name": "old vector backing not cleared",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: successful growth physically clears old backing"
+  },
+  {
+    "name": "in-capacity end not advanced",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual256 rule cap before present next section"
+  },
+  {
+    "name": "mapped value successful noop",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: duplicate ID overwritten with later appended index"
+  },
+  {
+    "name": "default-binding boundary delayed until after mapped store",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: existing binding preserved before later overwrite"
+  },
+  {
+    "name": "WorldID capacity wrong",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: 511 byte original string truncation"
+  },
+  {
+    "name": "range left prefix eight instead of seven",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: left endpoint seven-byte truncation"
+  },
+  {
+    "name": "inclusive range last ID skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: source skips/duplicate assignments"
+  },
+  {
+    "name": "section index advanced before WorldID",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: append before WorldID query"
+  },
+  {
+    "name": "registry owned node release skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: registry actual storage release"
+  },
+  {
+    "name": "held WorldID byte cleanup omitted",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: held WorldID bytes physically cleared"
+  },
+  {
+    "name": "false native loader completion",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: no native loader authority"
+  }
+]
+
+Historical General32-file strict snapshot (KTab10d):
+static exit 0
+PASS: complete 3-clear constructor and actual General 8-query operands/order; direct global constructor binding; no runtime global/flag claim
+
+static-negative exit 0
+PASS: 26 static negatives / 6 incoming patterns; exact constructor and ordered General operands
+
+new-general-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.43
+
+new-general-Debug exit 0
+Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization
+PASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open
+
+old-getters-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.74
+
+old-getters-Debug exit 0
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+old-config-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.80
+
+old-config-Debug exit 0
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+C# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation
+
+old-files-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.92
+
+old-files-Debug exit 0
+PASS 21 source identifiers and unavailable content guards
+PASS 22 source snapshots have no cross-package cache history
+PASS 23 exactly 32 successful mounts accepted
+PASS 24 original settings/maps subset yields traced package origin
+PASS 25 complete pinned input inventory includes rejected PACK variant
+PASS 49 assertions in 25 categories
+
+new-general-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.22
+
+new-general-Release exit 0
+Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization
+PASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open
+
+old-getters-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.68
+
+old-getters-Release exit 0
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+old-config-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.82
+
+old-config-Release exit 0
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+C# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation
+
+old-files-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.95
+
+old-files-Release exit 0
+PASS 21 source identifiers and unavailable content guards
+PASS 22 source snapshots have no cross-package cache history
+PASS 23 exactly 32 successful mounts accepted
+PASS 24 original settings/maps subset yields traced package origin
+PASS 25 complete pinned input inventory includes rejected PACK variant
+PASS 49 assertions in 25 categories
+
+
+Intermediate validation notes: the bridge setup initially asserted an assumed10d current baseline, while the actual initial record was already78ac. That aborted copying the expected result fixture, so the first aggregate stopped after passing Debug suites with a missing oracle file. The exact approved historical/current bridge and oracle were supplied and the complete aggregate rerun passed. An enhanced test initially had CS8602; its nonnull annotation was corrected and subsequent build/run exit codes were checked. No intermediate stale-DLL output is used as final evidence.
+
+Fresh102-file whitelist-only candidate snapshot:
+static exit 0
+PASS: exact Specified caller order, temporary writes, bounded append/source allocator boundaries and WorldID primitives; NEW map profile distinct
+
+static-negatives exit 0
+PASS: 27 static negatives (24 source-derived contract integrity +3 instruction-effect mutations) /6 incoming patterns
+
+specified-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:13.83
+
+specified-Debug exit 0
+Real input: 16 rules / 464 mappings, NEW allocated bytes for file+INI+General+vector+registry=210224; no Player pool
+PASS: 943 assertions; actual original-order Specified vector and world map; NEW registry profile
+
+general-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.09
+
+general-Debug exit 0
+Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization
+PASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open
+
+getters-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.55
+
+getters-Debug exit 0
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+configuration-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.67
+
+configuration-Debug exit 0
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+C# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation
+
+files-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.81
+
+files-Debug exit 0
+PASS 21 source identifiers and unavailable content guards
+PASS 22 source snapshots have no cross-package cache history
+PASS 23 exactly 32 successful mounts accepted
+PASS 24 original settings/maps subset yields traced package origin
+PASS 25 complete pinned input inventory includes rejected PACK variant
+PASS 49 assertions in 25 categories
+
+registry-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:25.52
+
+registry-Debug exit 0
+PASS same actual held NPC maps current identity and index without mutating root
+PASS same actual compact held NPC maps current identity and index without mutating root
+PASS invalid constructor limits and empty cleanup have no usable partial tree
+PASS public linked entry has no key setter raw storage disposal or external constructor
+PASS emitted balance and publication paths have no required reference allocation
+PASS 18 scenarios / 2036600 assertions
+
+registry-nodes-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.74
+
+registry-nodes-Debug exit 0
+PASS live-budget failure consumes only a NEW attempt and release permits another request
+PASS NEW owner disposal releases all live nodes without inventing tree unlink
+PASS invalid NEW policies reject before allocating or granting ownership
+PASS real held NPC identity can supply key while registry publication remains absent
+PASS 10000 random pair copies keep every input bit and all link bytes unknown
+PASS 17 scenarios / 100884 assertions
+
+specified-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:13.12
+
+specified-Release exit 0
+Real input: 16 rules / 464 mappings, NEW allocated bytes for file+INI+General+vector+registry=210224; no Player pool
+PASS: 943 assertions; actual original-order Specified vector and world map; NEW registry profile
+
+general-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.91
+
+general-Release exit 0
+Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization
+PASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open
+
+getters-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.49
+
+getters-Release exit 0
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+configuration-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.56
+
+configuration-Release exit 0
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+C# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation
+
+files-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.89
+
+files-Release exit 0
+PASS 21 source identifiers and unavailable content guards
+PASS 22 source snapshots have no cross-package cache history
+PASS 23 exactly 32 successful mounts accepted
+PASS 24 original settings/maps subset yields traced package origin
+PASS 25 complete pinned input inventory includes rejected PACK variant
+PASS 49 assertions in 25 categories
+
+registry-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:26.46
+
+registry-Release exit 0
+PASS same actual held NPC maps current identity and index without mutating root
+PASS same actual compact held NPC maps current identity and index without mutating root
+PASS invalid constructor limits and empty cleanup have no usable partial tree
+PASS public linked entry has no key setter raw storage disposal or external constructor
+PASS emitted balance and publication paths have no required reference allocation
+PASS 18 scenarios / 2036487 assertions
+
+registry-nodes-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.59
+
+registry-nodes-Release exit 0
+PASS live-budget failure consumes only a NEW attempt and release permits another request
+PASS NEW owner disposal releases all live nodes without inventing tree unlink
+PASS invalid NEW policies reject before allocating or granting ownership
+PASS real held NPC identity can supply key while registry publication remains absent
+PASS 10000 random pair copies keep every input bit and all link bytes unknown
+PASS 17 scenarios / 100877 assertions
+
+
+Actual original result JSON matched byte-for-byte in Debug and Release. No full-server build claimed by this worker.

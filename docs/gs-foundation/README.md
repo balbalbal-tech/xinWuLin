@@ -483,6 +483,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The explicit twelve-field fragment](template-twelve-integers/README.md) now holds all3811 Pack keys with89 known bytes per364-byte value and twelve owned getter observations. Independent Debug/Release each pass twenty-one scenarios /1,638,488 assertions,32 static/negative checks, five unchanged suites on historical/current assemblies and22 clean builds; the clean full server passes. The full loose input still refuses unchanged50000000000 at row4948/column5, releasing4666 preceding values/observations and all private indices without returning a partial owner. Parent held managed increment is5,404,624 bytes in this bounded local sample. [Integration evidence](template-twelve-integers-integration.json) records explicit NEW conversion and memory categories; column16 and complete template initialization remain open.
 
+## Stage 107: actual ordered Specified momentum rules and world mapping
+
+[The owned Specified loop](momentum-specified/README.md) now reads the same original INI into General and then processes each rule, real vector append and WorldID mapping before advancing. Independent Debug/Release each pass943 new assertions and six unchanged suites;27 static negatives and six prior-byte patterns pass. All16 rules and464 actual tree bindings reproduce the independent source oracle exactly. The32-file historical General bridge and clean full-server build pass; worker validation also covers sixteen compiled mutants and a fresh102-file snapshot. [Integration evidence](momentum-specified-integration.json) records explicit NEW resource limits, private RB adaptation and terminal partial effects. Native global publication, attempt flag, INI release and whole Player remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
