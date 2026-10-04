@@ -1,0 +1,62 @@
+[
+  {
+    "check": "PlayerConstructionPrefix-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:06.96"
+  },
+  {
+    "check": "PlayerConstructionPrefix-Debug",
+    "exit": 0,
+    "tail": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes"
+  },
+  {
+    "check": "PlayerConstructionPrefix34-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:08.05"
+  },
+  {
+    "check": "PlayerConstructionPrefix34-Debug",
+    "exit": 0,
+    "tail": "PASS: 556796 assertions; 73 managed boundary/cleanup failures; fixed33/fixed34 same owner; warm CLR allocation33=361016, allocation34=361176"
+  },
+  {
+    "check": "PlayerConstructionPrefix37-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.99"
+  },
+  {
+    "check": "PlayerConstructionPrefix37-Debug",
+    "exit": 0,
+    "tail": "PASS: 558349 assertions; 80 managed failures; fixed33/34/37 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928"
+  },
+  {
+    "check": "PlayerConstructionPrefix-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.56"
+  },
+  {
+    "check": "PlayerConstructionPrefix-Release",
+    "exit": 0,
+    "tail": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes"
+  },
+  {
+    "check": "PlayerConstructionPrefix34-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.78"
+  },
+  {
+    "check": "PlayerConstructionPrefix34-Release",
+    "exit": 0,
+    "tail": "PASS: 556796 assertions; 73 managed boundary/cleanup failures; fixed33/fixed34 same owner; warm CLR allocation33=361016, allocation34=361176"
+  },
+  {
+    "check": "PlayerConstructionPrefix37-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.65"
+  },
+  {
+    "check": "PlayerConstructionPrefix37-Release",
+    "exit": 0,
+    "tail": "PASS: 558349 assertions; 80 managed failures; fixed33/34/37 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928"
+  }
+]

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "2e27d28cafbeb082a083931acef80bfdfadacb38",
+  "fixedPublicEntries": [
+    33,
+    34,
+    37,
+    40
+  ],
+  "oldStageValuesPreserved": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "newStageValue": 6,
+  "sameActualOwnerAt268": true,
+  "last40Call": "4d92fc",
+  "pendingCall": "4d930e",
+  "pendingEntry": "92dba8",
+  "pendingOffset": "90ec8",
+  "next90ec8Constructed": false,
+  "independentlyUnresolvedMembers": 21,
+  "inventoryReductionFromComposition": 0,
+  "sharedFilesChanged": 5,
+  "unchangedDependencies": 514,
+  "legacyTestChanges": "Old34 and37 each change one strict API shape assertion to4fixed names/actualglobals; old33 test unchanged",
+  "newValidationSteps": 7,
+  "newStaticNegativeCases": 51,
+  "newAssertionsPerConfiguration": 1981144,
+  "newFailureCasesPerConfiguration": 87,
+  "newConstructionBoundaryCases": 82,
+  "warmClrAllocatedBytes": {
+    "prefix33": 361016,
+    "prefix34": 361176,
+    "prefix37": 361928,
+    "prefix40": 404184,
+    "increase40Versus37": 42256
+  },
+  "allocationLimits": "Warm local CLR construction+disposal; not native sizeof/retained/peak memory/pool capacity",
+  "realRules": 16,
+  "realBindings": 464,
+  "wholePlayerConstructed": false,
+  "fullServerBuildClaimed": false,
+  "currentValidationSteps": 19,
+  "baselineValidationSteps": 13,
+  "beforeCurrentComparison": {
+    "legacy33SourceUnchanged": true,
+    "legacy34And37ApiOnlyLineMigration": true,
+    "oldBehaviorStdoutEqual": true,
+    "oldGoldenJsonEqual": true,
+    "allocationDiagnosticsEqual": true
+  },
+  "legacyAssertionsPerConfiguration": {
+    "prefix33": 530409,
+    "prefix34": 556796,
+    "prefix37": 558349
+  },
+  "legacyFailuresPerConfiguration": {
+    "prefix33": 73,
+    "prefix34": 73,
+    "prefix37": 80
+  },
+  "compiledMutants": {
+    "baselinePassed": true,
+    "rejected": 14,
+    "compilationFailures": 0
+  },
+  "freshSourceValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "steps": 7,
+    "sourceToolProjectFilesUnchanged": 339,
+    "behaviorEvidenceFilesUnchanged": 7,
+    "managedJsonAndStdoutByteIdentical": true,
+    "binObjOrCacheCopied": false,
+    "sourceSetSha256": "a7efafd941e8955ef84d97b021785496a989625b031bff857e975daeb17cd65f"
+  }
+}

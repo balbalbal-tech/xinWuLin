@@ -1,0 +1,37 @@
+[
+  {
+    "check": "static",
+    "exit": 0,
+    "tail": "PASS: fixed40 span753B; immutable first33/34/37 contracts; same-self witness; next4d930e verified"
+  },
+  {
+    "check": "static-negative",
+    "exit": 0,
+    "tail": "PASS: 51 static negative cases; exact original ELF pinned"
+  },
+  {
+    "check": "shared-delta",
+    "exit": 0,
+    "tail": "PASS: exactly5 shared files; immutable before bytes; old34/37 API-only lines; exact forward/reverse patch"
+  },
+  {
+    "check": "PlayerConstructionPrefix40-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:57.17"
+  },
+  {
+    "check": "PlayerConstructionPrefix40-Debug",
+    "exit": 0,
+    "tail": "PASS: 1981144 assertions; 87 managed failures; fixed33/34/37/40 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928, allocation40=404184"
+  },
+  {
+    "check": "PlayerConstructionPrefix40-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:58.61"
+  },
+  {
+    "check": "PlayerConstructionPrefix40-Release",
+    "exit": 0,
+    "tail": "PASS: 1981144 assertions; 87 managed failures; fixed33/34/37/40 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928, allocation40=404184"
+  }
+]

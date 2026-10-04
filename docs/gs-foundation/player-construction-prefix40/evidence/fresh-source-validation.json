@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "initialSnapshotFileCount": 547,
+  "initialSnapshotManifestSha256": "ed66545f4aba40787e0b6567b268e974e09ad3ea3889ce291f3a07ce3597df8a",
+  "binObjOrCacheCopied": false,
+  "sourceToolProjectFilesUnchanged": 339,
+  "sourceSetSha256": "a7efafd941e8955ef84d97b021785496a989625b031bff857e975daeb17cd65f",
+  "sourceSetHashAlgorithm": "SHA256 of sorted UTF-8 path + space + manifest SHA256 + newline for .cs/.csproj/.py/.sh/.props/.targets; candidate and tested copy match each digest",
+  "behaviorEvidenceFilesUnchanged": [
+    "docs/gs-foundation/player-construction-prefix/evidence/prefix-contract.json",
+    "docs/gs-foundation/player-construction-prefix34/evidence/contract.json",
+    "docs/gs-foundation/player-construction-prefix37/evidence/contract.json",
+    "docs/gs-foundation/player-construction-prefix40/evidence/contract.json",
+    "docs/gs-foundation/player-construction-prefix40/evidence/original-result.json",
+    "docs/gs-foundation/player-cohort-875a8/evidence/contract.json",
+    "docs/gs-foundation/momentum-specified/evidence/original-result.json"
+  ],
+  "managedJsonAndStdoutByteIdentical": true,
+  "configurations": [
+    "Debug",
+    "Release"
+  ],
+  "results": [
+    {
+      "check": "static",
+      "exit": 0,
+      "tail": "PASS: fixed40 span753B; immutable first33/34/37 contracts; same-self witness; next4d930e verified"
+    },
+    {
+      "check": "static-negative",
+      "exit": 0,
+      "tail": "PASS: 51 static negative cases; exact original ELF pinned"
+    },
+    {
+      "check": "shared-delta",
+      "exit": 0,
+      "tail": "PASS: exactly5 shared files; immutable before bytes; old34/37 API-only lines; exact forward/reverse patch"
+    },
+    {
+      "check": "PlayerConstructionPrefix40-build-Debug",
+      "exit": 0,
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:58.78"
+    },
+    {
+      "check": "PlayerConstructionPrefix40-Debug",
+      "exit": 0,
+      "tail": "PASS: 1981144 assertions; 87 managed failures; fixed33/34/37/40 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928, allocation40=404184"
+    },
+    {
+      "check": "PlayerConstructionPrefix40-build-Release",
+      "exit": 0,
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:57.29"
+    },
+    {
+      "check": "PlayerConstructionPrefix40-Release",
+      "exit": 0,
+      "tail": "PASS: 1981144 assertions; 87 managed failures; fixed33/34/37/40 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928, allocation40=404184"
+    }
+  ],
+  "postValidationChanges": "Only this validation record, acceptance summary, README and delivery manifest; no source/tool/project or behavior inputs changed"
+}

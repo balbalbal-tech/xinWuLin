@@ -635,6 +635,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The compatibility loop](lua-base-compatibility-loop/README.md) constructs four separate48-byte closures with real string upvalues, completes the actual global writes/pop and reaches the base opener return. Independent Release acceptance passes45 scenarios/383 checks,11,552 source/full-graph checks and23 compatibility checks;491 exact before files and the latest clean server build pass0/0. [Integration evidence](lua-base-compatibility-loop-integration.json) separates the worker’s12 builds/12 identical old outputs. Publication/accounting, top decrement, separate value-word/reference copies and late function/kind writes retain their real failure prefixes. Final state is59 strings,40 closures,top0,firstfree50 and sourceB0=168590. Host f67f8c→f993bb and registered function execution remain open.
 
+## Stage 145: fixed40-call Player construction on the same owner
+
+[The40-call entry](player-construction-prefix40/README.md) directly holds the three accepted +875a8/+90be8/+90e88 members in the actual Player owner, preserving fixed33/34/37 and the same +268 identity. Independent Debug/Release each pass1,981,144 checks/87 failure cases;51 source negatives, five reversible changes,514 unchanged dependencies and the latest clean server build pass0/0. [Integration evidence](player-construction-prefix40-integration.json) distinguishes the worker’s before/current comparison and fourteen killed compiled mutants. Two old tests change only their strict API-shape assertion. One warm40 operation allocates404,184 CLR bytes,42,256 above37; this is not native size or pool capacity. The path stops before4d930e→92dba8/+90ec8;21 independent positions and full Player remain unresolved.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

@@ -1,0 +1,92 @@
+[
+  {
+    "name": "baseline",
+    "buildExit": 0,
+    "testExit": 0,
+    "diagnostic": "PASS: 1981144 assertions; 87 managed failures; fixed33/34/37/40 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928, allocation40=404184"
+  },
+  {
+    "name": "old33 silently extends to40",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: fixed factory publishes only its exact original stop"
+  },
+  {
+    "name": "old34 silently extends to40",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: fixed factory publishes only its exact original stop"
+  },
+  {
+    "name": "old37 silently extends to40",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: fixed factory publishes only its exact original stop"
+  },
+  {
+    "name": "new40 incorrectly stops at37",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: fixed factory publishes only its exact original stop"
+  },
+  {
+    "name": "wrong first added factory",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: correct direct standalone accepted member in the actual prefix slot"
+  },
+  {
+    "name": "same-self replaced by another root",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: +268 holds the exact actual prefix owner"
+  },
+  {
+    "name": "old37 next-site overwritten",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: fixed factory publishes only its exact original stop"
+  },
+  {
+    "name": "40 published as37 stage",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: fixed factory publishes only its exact original stop"
+  },
+  {
+    "name": "last added member omitted from cleanup",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: all actual returned references drained"
+  },
+  {
+    "name": "failed added member ownership discarded",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL wrong error: one/two genuine nonfresh new-member cleanup refusals"
+  },
+  {
+    "name": "new observations fabricated from zero",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: every suffix byte routes actual member, including internal holes and 28/4-byte external gaps"
+  },
+  {
+    "name": "disposed owner view guard removed",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL missing error: retained40 root view closes"
+  },
+  {
+    "name": "unknown unconstructed range fabricated as zero",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: all old stop views retain unknown suffix bytes"
+  },
+  {
+    "name": "local disposal destroys shared rules",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.ObjectDisposedException: Cannot access a disposed object."
+  }
+]

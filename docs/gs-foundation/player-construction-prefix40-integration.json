@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "df9d0cfbfb6c003c4517e7958f15147c2d43843c",
+  "frozenWhitelistSha256": "da900f88f66227c67128be67be5b6b6b170b678dc5243ad5402f24d0dace90ff",
+  "payloadFiles": 34,
+  "existingProductionChanges": 3,
+  "existingTestChanges": 2,
+  "unchangedDependencies": 514,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newChecksPerConfiguration": 1981144,
+    "failureCasesPerConfiguration": 87,
+    "finiteValidationSteps": 7,
+    "staticNegativeChecks": 51,
+    "sharedDeltasExactlyReversible": 5,
+    "sourceOnlySnapshotFilesIncludingManifest": 548,
+    "sourceSpanStart": "4d9010",
+    "sourceSpanEndExclusive": "4d9301",
+    "sourceSpanBytes": 753,
+    "sourceSpanSha256": "a37da7c3a7aa90b22a236295eb02f8612a2ae5f6b5f9a32b9325171c453d2656",
+    "cleanServer": {
+      "committedSourceBase": "df9d0cfbfb6c003c4517e7958f15147c2d43843c",
+      "cleanOwnFiles": 282,
+      "sourceInventorySha256": "21a821398e14bc5da7081034f9898ff5f4a2978947d30c0ca27b8a247b15d875",
+      "overlays": {
+        "server/GS/PlayerConstructionPrefix/New_PlayerConstructionPrefix.cs": "271261f7d6914f146d6fbc3f6ee226a0117227ce97b1ce1e19a9ffa7606efcfe",
+        "server/GS/PlayerConstructionPrefix/PlayerPrefixSourceFacts.cs": "575a0152443eb777de89367158b823e45dd147b7fd54e618f22164cf1b345254",
+        "server/GS/PlayerConstructionPrefix/Recovered.GsPlayerConstructionPrefix.csproj": "86115ba8af4773b2971e13fd115bc67f4aeca05dd3eab1b635c873b12290f66f"
+      },
+      "mainCompileItems": 177,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "a9221d555c6c1501204ccf3d0356c29f3162bcca006d749413c1fe068fbe004c",
+        "GsFoundation.SetupPayload.dll": "d926635c3155798fb98ae45592ae0f17b59b53bf4fba755c21bef37489dc7539",
+        "GsFoundation.SetupSend.LinuxX64.dll": "978981322edd08b3831fb3ece6646c1b62114d8dc7fa5ca0c7e727d94eebb7fb",
+        "GsFoundation.SocketStartup.dll": "026c8303eff0f2d91c5804e8e1ae882c41e5cb08a76341f0ced12dd3722196c5"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverStarted": false,
+      "originalExecuted": false,
+      "worldAssetsCopied": false
+    },
+    "oldBeforeCurrentSuitesRerunByParent": false,
+    "compiledMutantsRerunByParent": false
+  },
+  "workerAdditionalValidation": {
+    "beforeCurrentComparison": {
+      "legacy33SourceUnchanged": true,
+      "legacy34And37ApiOnlyLineMigration": true,
+      "oldBehaviorStdoutEqual": true,
+      "oldGoldenJsonEqual": true,
+      "allocationDiagnosticsEqual": true
+    },
+    "legacyAssertionsPerConfiguration": {
+      "prefix33": 530409,
+      "prefix34": 556796,
+      "prefix37": 558349
+    },
+    "legacyFailuresPerConfiguration": {
+      "prefix33": 73,
+      "prefix34": 73,
+      "prefix37": 80
+    },
+    "compiledMutants": {
+      "baselinePassed": true,
+      "rejected": 14,
+      "compilationFailures": 0
+    },
+    "freshSourceValidation": {
+      "configurations": [
+        "Debug",
+        "Release"
+      ],
+      "steps": 7,
+      "sourceToolProjectFilesUnchanged": 339,
+      "behaviorEvidenceFilesUnchanged": 7,
+      "managedJsonAndStdoutByteIdentical": true,
+      "binObjOrCacheCopied": false,
+      "sourceSetSha256": "a7efafd941e8955ef84d97b021785496a989625b031bff857e975daeb17cd65f"
+    }
+  },
+  "parentEvidenceSha256": {
+    "player-prefix40-parent-tests.txt": "d18fb9775cf085867517a551ea0dbe4e6f7d4f36fa691bf346eba7a6a7fd0c39",
+    "player-prefix40-parent-clean.txt": "2b78071873d6e2ef55bf242c12a5dc29e98f1ccec56252a328a3bf3257eaae3b"
+  },
+  "warmClrAllocatedBytes": {
+    "prefix33": 361016,
+    "prefix34": 361176,
+    "prefix37": 361928,
+    "prefix40": 404184,
+    "increase40Versus37": 42256
+  },
+  "allocationScope": "Warm local CLR construction+disposal; not native sizeof/retained/peak memory/pool capacity",
+  "boundaries": [
+    "Fixed33/34/37/40 entries own their actual members and reference the same root at+268; source stage values0..5 remain unchanged and stage6 is appended.",
+    "Three already accepted members are directly held in original source order; no cohort wrapper, surrogate root or successful callback.",
+    "The fixed40 path stops before4d930e→92dba8/+90ec8. Independent unresolved positions remain21; composition does not reduce them again.",
+    "Native EH, complete Player/pool/startup and ServerReady remain unclosed. No original GS/vendor/Lua execution, worlddb authority or paused column16 analysis."
+  ],
+  "reviewedWhitespaceDiagnostics": {
+    "frozenPatchContextLines": 2,
+    "policy": "Preserve exact hash-pinned reversible patch bytes; no source behavior difference"
+  }
+}
