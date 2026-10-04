@@ -607,6 +607,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The next three members](player-cohort-87328/README.md) now execute their actual constructor/fresh-cleanup behavior in source order, including proved KAntiPlugin metadata, a real circular header and four non-callable creator identities. Nonfresh cleanup refuses and retains the affected owner while the group drains its other members. Independent Debug/Release each pass7,560 checks and35 failure/refusal cases;19 complete source functions, six header reuse pairs,44 static negatives and the latest clean server build pass0/0. [Integration evidence](player-cohort-87328-integration.json) separately records unchanged Attribute before/current output at713,693 checks per configuration and ten worker-killed mutants. Independent unclosed members reduce27→24; the actual Player prefix remains34 calls until a separate composition. The next+875a8 cleanup and full Player remain open.
 
+## Stage 138: actual unpublished Async direct destruction
+
+[The unpublished Async owner](async-unpublished-owner/README.md) constructs the existing real object, then executes its direct destructor and managed ownership drop without source Release or FreshCleanup. Reference count stays1, +98 stays unknown and the source-known byte count stays144. Independent Debug/Release each pass eight scenarios/13,086 checks; four static tests and the latest clean server build pass0/0. [Integration evidence](async-unpublished-owner-integration.json) separately records the unchanged old before/current suite and fifteen worker-killed mutants. This adds one production file with zero existing production edits. Source allocation/deallocation aliases are documented without inferring a unique C++ expression. Init resource cleanup, installed lifetime and epoll ownership remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

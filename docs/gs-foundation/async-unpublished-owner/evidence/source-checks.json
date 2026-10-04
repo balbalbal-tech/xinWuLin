@@ -1,0 +1,176 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "regions": [
+    {
+      "name": "complete-direct-destructor",
+      "address": "0x4aa2ae",
+      "bytes": "554889e548897df8488b45f8488b1597f79d01488d5210488910c9c3"
+    },
+    {
+      "name": "caller-three-cleanup-order",
+      "address": "0x4ab704",
+      "bytes": "837dc8ff7546837dd4007418488b45d8be000000004889c7e8ededffffc745d40000000048837dd8007421488b5dd84885db74104889dfe86eebffff4889dfe8788cea0048c745d800000000837dd0ff74118b45d089c7e826b9ffffc745d0ffffffff"
+    },
+    {
+      "name": "init-internal-failure",
+      "address": "0x4aa4b4",
+      "bytes": "837df000754f488b45e8488b40584885c0742b488b45e8488b4058488b004883c010488b00488b55e8488b52584889d7ffd0488b45e848c7405800000000488b45e8c7406000000000488b45e848c74068000000008b45f0c9c3"
+    },
+    {
+      "name": "init-final-source-stores",
+      "address": "0x4aa48f",
+      "bytes": "837df4ff741f488b45e88b55e4895028488b45e8c7809800000000000000c745f001000000"
+    },
+    {
+      "name": "caller-construction-and-add-init",
+      "address": "0x4ab627",
+      "bytes": "bfa0000000e8cf99ea004889c34889d84889c7e843ebffffeb1c4189d44989c54889dfe8718dea004c89e84963d44889c7e8cb01faff48895dd848837dd8000f8498000000c7459001000080488b45d848894594488d4d908b55d08b8578ffffffbe0100000089c7e8b4f7f9ff8945cc837dcc0078678b75bc448b4dc0448b45848b4d88488d55a08b5dd0488b45d848c7442418000000008bbd7cffffff897c24108b7d80897c240889342489de4889c7e8edebffff8945cc837dcc00741ec745d0ffffffffc745d40100000090c745c801000000"
+    },
+    {
+      "name": "mode0-symbol-loads",
+      "address": "0x4a7477",
+      "bytes": "488b05ea279e01488945f0488b056f6f9e01488945f8eb47"
+    },
+    {
+      "name": "transform-symbol-stores",
+      "address": "0x4a74d6",
+      "bytes": "488b45d0488b55f0488910488b45c8488b55f8488910c745ec01000000eb01908b45ecc9c3"
+    },
+    {
+      "name": "identify2-symbol-loads",
+      "address": "0x4a757d",
+      "bytes": "48c745f000000000488b054c539e01488945f8eb17"
+    },
+    {
+      "name": "identify-symbol-stores",
+      "address": "0x4a75a9",
+      "bytes": "488b45d0488b55f0488910488b45c8488b55f8488910c745ec010000008b45ecc9c3"
+    },
+    {
+      "name": "caller-initialized-flag-zero",
+      "address": "0x4ab53a",
+      "bytes": "c745d400000000"
+    }
+  ],
+  "calls": [
+    {
+      "address": "0x4ab62c",
+      "target": "0x1355000"
+    },
+    {
+      "address": "0x4ab63a",
+      "target": "0x4aa182"
+    },
+    {
+      "address": "0x4ab68f",
+      "target": "0x44ae48"
+    },
+    {
+      "address": "0x4ab6d8",
+      "target": "0x4aa2ca"
+    },
+    {
+      "address": "0x4ab71c",
+      "target": "0x4aa50e"
+    },
+    {
+      "address": "0x4ab73b",
+      "target": "0x4aa2ae"
+    },
+    {
+      "address": "0x4ab743",
+      "target": "0x13543c0"
+    },
+    {
+      "address": "0x4ab75b",
+      "target": "0x4a7086"
+    },
+    {
+      "address": "0x4aa443",
+      "target": "0x4a73f6"
+    },
+    {
+      "address": "0x4aa45d",
+      "target": "0x4abbdc"
+    },
+    {
+      "address": "0x4aa608",
+      "target": "0x4a7086"
+    },
+    {
+      "address": "0x4aa64b",
+      "target": "0x4aa50e"
+    },
+    {
+      "address": "0x4aa65e",
+      "target": "0x4aa2ae"
+    },
+    {
+      "address": "0x4aa66a",
+      "target": "0x13543c0"
+    }
+  ],
+  "bindings": [
+    {
+      "got": "0x1e89a58",
+      "symbol": "_ZTV20KG_AsyncSocketStream",
+      "address": "0x1c20780"
+    },
+    {
+      "got": "0x1e89c68",
+      "symbol": "_Z13KSG_EncodeBufmPhPj",
+      "address": "0x4ad166"
+    },
+    {
+      "got": "0x1e8e3f8",
+      "symbol": "_Z13KSG_DecodeBufmPhPj",
+      "address": "0x4ad130"
+    },
+    {
+      "got": "0x1e8c8d8",
+      "symbol": "_Z22KSG_VerifyIdentifyCodePhPj",
+      "address": "0x4ad3a6"
+    }
+  ],
+  "functions": [
+    {
+      "name": "full-init",
+      "address": "0x4aa2ca",
+      "size": 580,
+      "sha256": "873933af8f4f5a7c9abfa4f3e5090d66dc9c87e069f59a31c829642e47171fb6"
+    },
+    {
+      "name": "full-uninit",
+      "address": "0x4aa50e",
+      "size": 286,
+      "sha256": "2b7274f24073b507593354e00726929916725f9d17c2a2ac07d34c5b6ba9f5ce"
+    },
+    {
+      "name": "full-reference-finalizer",
+      "address": "0x4aa62c",
+      "size": 79,
+      "sha256": "efe3a6df92870e47c931a33b9fc0ed533941a15e70a62456e6ad78541684aeff"
+    }
+  ],
+  "allocationAliases": [
+    {
+      "address": "0x1355000",
+      "names": [
+        "_Znwm",
+        "_Znam"
+      ]
+    },
+    {
+      "address": "0x13543c0",
+      "names": [
+        "free",
+        "cfree",
+        "__libc_free",
+        "_ZdlPv",
+        "_ZdaPv",
+        "_ZdlPvRKSt9nothrow_t",
+        "_ZdaPvRKSt9nothrow_t"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{"bindings": 4, "calls": 14, "functions": 3, "nativeExecuted": false, "regions": 10}
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.043s
+
+OK
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-unpublished-owner/server/GS/AsyncStream/GsFoundation.AsyncStream.csproj (in 78 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-unpublished-owner/tests/GsFoundation.AsyncUnpublished/GsFoundation.AsyncUnpublished.Tests.csproj (in 85 ms).
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-unpublished-owner/runtime/gs-foundation/async-stream/bin/module/Debug/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.AsyncUnpublished.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-unpublished-owner/runtime/gs-foundation/async-unpublished/bin/tests/Debug/net8.0/GsFoundation.AsyncUnpublished.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.95
+PASS source construction and direct destruction
+PASS every publication prefix
+PASS budget and slot reuse
+PASS opaque owner admission
+PASS unsupported resource refusal model
+PASS concurrent object and arena disposal
+PASS nonthrowing full fixed probe
+PASS bounded actual owner churn
+{"scenarios":8,"assertions":13086,"nativeExecuted":false}
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-unpublished-owner/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.AsyncUnpublished.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-unpublished-owner/runtime/gs-foundation/async-unpublished/bin/tests/Release/net8.0/GsFoundation.AsyncUnpublished.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.04
+PASS source construction and direct destruction
+PASS every publication prefix
+PASS budget and slot reuse
+PASS opaque owner admission
+PASS unsupported resource refusal model
+PASS concurrent object and arena disposal
+PASS nonthrowing full fixed probe
+PASS bounded actual owner churn
+{"scenarios":8,"assertions":13086,"nativeExecuted":false}

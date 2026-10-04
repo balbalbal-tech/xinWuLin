@@ -1,0 +1,49 @@
+{
+  "managedRuns": [
+    {
+      "log": "current-source-current-tests.txt",
+      "configurations": [
+        "Debug",
+        "Release"
+      ],
+      "runs": 2,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "log": "current-source-before-tests.txt",
+      "configurations": [
+        "Debug",
+        "Release"
+      ],
+      "runs": 2,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "log": "before-source-before-tests.txt",
+      "configurations": [
+        "Debug",
+        "Release"
+      ],
+      "runs": 2,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "newSuite": {
+    "scenarios": 8,
+    "assertions": 13086
+  },
+  "oldSuite": {
+    "scenarios": 8,
+    "assertions": 9124
+  },
+  "mutantsCompiledAndKilled": 15,
+  "newStaticTests": 4,
+  "oldStaticTests": 7,
+  "originalGsExecuted": false,
+  "nativeResourcesAcquired": false,
+  "unsupportedResourceFixtures": "metadata-only models",
+  "cleanMainBuild": "parent-owned, not performed by this worker"
+}

@@ -1,0 +1,113 @@
+{
+  "sourceSha256": "aa83269aa23f961b6773bb19311eabac69ac5df4871ea18a4750ef9970fec930",
+  "count": 15,
+  "mutants": [
+    {
+      "name": "fresh-cleanup-before-destructor",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "assertion": "System.Exception: exact real store count"
+    },
+    {
+      "name": "decrement-source-reference",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "assertion": "System.Exception: all source scalar values preserved"
+    },
+    {
+      "name": "invent-known-plus98",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "assertion": "System.Exception: all source scalar values preserved"
+    },
+    {
+      "name": "skip-real-destructor",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "assertion": "System.Exception: exact real store count"
+    },
+    {
+      "name": "skip-actual-drop",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "assertion": "System.Exception: exact real store count"
+    },
+    {
+      "name": "constant-destruction-counter",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "assertion": "System.Exception: shutdown accounts all actual objects"
+    },
+    {
+      "name": "wrong-budget-fence",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "assertion": "System.Exception: budget exhaustion"
+    },
+    {
+      "name": "publication-failure-leak",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "assertion": "System.Exception: completed constructor actually discarded"
+    },
+    {
+      "name": "skip-first-completed-prefix-fault",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "assertion": "System.Exception: injected AfterConstruction"
+    },
+    {
+      "name": "lose-owner-before-resource-check",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "assertion": "System.Exception: shutdown preflight refusal 0"
+    },
+    {
+      "name": "fd-zero-treated-invalid",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "assertion": "System.Exception: resource discard refusal 0"
+    },
+    {
+      "name": "ignore-buffer-resource",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "assertion": "System.Exception: resource discard refusal 1"
+    },
+    {
+      "name": "ignore-data-resource",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "assertion": "System.Exception: resource discard refusal 2"
+    },
+    {
+      "name": "shutdown-without-preflight",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "assertion": "System.Exception: shutdown preflight refusal 0"
+    },
+    {
+      "name": "destroyed-arena-after-refusal",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "assertion": "System.ObjectDisposedException: Cannot access a disposed object."
+    }
+  ],
+  "timeoutIsKill": false,
+  "compileFailureIsKill": false
+}

@@ -1,0 +1,45 @@
+{"calls": 22, "fieldWrites": 41, "functions": 10, "instructions": 42, "nativeExecuted": false, "virtualSlots": 3}
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.112s
+
+OK
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-unpublished-owner/docs/gs-foundation/async-unpublished-owner/before/server/GS/AsyncStream/GsFoundation.AsyncStream.csproj (in 85 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-unpublished-owner/docs/gs-foundation/async-unpublished-owner/before/tests/GsFoundation.AsyncStream/GsFoundation.AsyncStream.Tests.csproj (in 93 ms).
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-unpublished-owner/docs/gs-foundation/async-unpublished-owner/before/runtime/gs-foundation/async-stream/bin/module/Debug/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.AsyncStream.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-unpublished-owner/docs/gs-foundation/async-unpublished-owner/before/runtime/gs-foundation/async-stream/bin/tests/Debug/net8.0/GsFoundation.AsyncStream.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.13
+PASS real constructor hierarchy fields order and complete source knownness
+PASS multiple actual references survive until exact final release
+PASS independent source zero branch covers negative boundaries without corrupting live objects
+PASS actual32 objects and64 total references are independently bounded
+PASS invalid budget cross-owner stale and repeated operations refuse without mutation
+PASS NEW publication failures clean completed constructors and preserve retained references
+PASS concurrent per-operation lifetime and duplicate release remain coherent
+PASS first and last object shutdown preserves source cleanup before NEW ownership drop
+RESULT scenarios=8 assertions=9124 injectedFailures=72 concurrentIterations=1600; original GS/native/Lua never executed; no buffers or sockets installed
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-unpublished-owner/docs/gs-foundation/async-unpublished-owner/before/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.AsyncStream.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-async-unpublished-owner/docs/gs-foundation/async-unpublished-owner/before/runtime/gs-foundation/async-stream/bin/tests/Release/net8.0/GsFoundation.AsyncStream.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.12
+PASS real constructor hierarchy fields order and complete source knownness
+PASS multiple actual references survive until exact final release
+PASS independent source zero branch covers negative boundaries without corrupting live objects
+PASS actual32 objects and64 total references are independently bounded
+PASS invalid budget cross-owner stale and repeated operations refuse without mutation
+PASS NEW publication failures clean completed constructors and preserve retained references
+PASS concurrent per-operation lifetime and duplicate release remain coherent
+PASS first and last object shutdown preserves source cleanup before NEW ownership drop
+RESULT scenarios=8 assertions=9124 injectedFailures=72 concurrentIterations=1600; original GS/native/Lua never executed; no buffers or sockets installed

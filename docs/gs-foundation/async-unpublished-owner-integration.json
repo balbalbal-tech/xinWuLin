@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "3ea66afb53610319ecc7dad50fee660c4238fc66",
+  "payloadFiles": 34,
+  "newProductionFiles": 1,
+  "existingProductionChanges": 0,
+  "unchangedDependencies": 10,
+  "frozenChecksumsSha256": "76afa9053d4ed4c749acc4c8f3bba174294e1e4053ac4383d5f88b7b55df04e2",
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newScenariosPerConfiguration": 8,
+    "newAssertionsPerConfiguration": 13086,
+    "newStaticTests": 4,
+    "sourceRegions": 10,
+    "sourceCalls": 14,
+    "symbolBindings": 4,
+    "fullFunctionHashes": 3,
+    "allocationAliases": 2,
+    "deallocationAliases": 7,
+    "cleanServer": {
+      "committedSourceBase": "3ea66afb53610319ecc7dad50fee660c4238fc66",
+      "cleanOwnFiles": 271,
+      "sourceInventorySha256": "4fc543529af837e84034027eeb99cc9d648823dc1446fdb4ae90c00c3953ae8d",
+      "overlays": {
+        "server/GS/AsyncStream/New_UnpublishedAsyncArena.cs": "aa83269aa23f961b6773bb19311eabac69ac5df4871ea18a4750ef9970fec930"
+      },
+      "mainCompileItems": 168,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "98b103ff34cb1b105b8a8bdca1a26541f64b911b01a64df6b2f57f1d54370af3",
+        "GsFoundation.SetupPayload.dll": "a4d4bbc9b28fff1b42ff8dc60bf28292aee423e78fabaaea63db1638c35b2751",
+        "GsFoundation.SetupSend.LinuxX64.dll": "64168d184522481af9a88bddf5f67391c3ce2177d73a2d65db3915005ff99e48",
+        "GsFoundation.SocketStartup.dll": "8650055465ce3846e79e9681db6de11808f7edc782424444a1e1d247d80a0cc8"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverStarted": false,
+      "originalExecuted": false,
+      "worldAssetsCopied": false
+    },
+    "oldSuiteBeforeCurrentRerunByParent": false,
+    "mutantsRerunByParent": false
+  },
+  "workerAdditionalValidation": {
+    "oldSuiteBeforeAndCurrentBothConfigurations": true,
+    "oldScenarios": 8,
+    "oldAssertionsPerRun": 9124,
+    "compiledMutantsKilled": 15,
+    "oldStaticTests": 7
+  },
+  "parentEvidenceSha256": {
+    "async-unpublished-parent-tests.txt": "1d356c534a2695ea6f23e73841812ba5d247428a50e6d6164e8d6542989d9d17",
+    "async-unpublished-parent-clean.txt": "04c2e181546ba942e7857c98a4c0be11d738f7b4b23fec532cb33f976d1b0f7d"
+  },
+  "boundaries": [
+    "One real KG_AsyncSocketStream body executes its existing constructor, direct destructor vtable write and NEW ownership drop. No source Release, reference decrement or FreshCleanup occurs.",
+    "Source reference count remains1; +98 remains unknown and knownness remains144 bytes. No source fields are blanket-cleared.",
+    "New bounded arena shutdown preflights all held objects; unsupported buffer/data/fd metadata retains the same owners and budget. Those refusal fixtures acquire no OS resources.",
+    "Call addresses have allocation/deallocation aliases and cannot identify a unique scalar/array source expression. Neither native allocator execution nor immediate CLR collection is claimed.",
+    "Init partial-buffer cleanup, initialized UnInit, same-backing GetData alias, descriptor transfer, epoll identity lifetime and execution of stored callback identities remain separate dependencies.",
+    "No original GS/vendor/Lua execution, worlddb authority, paused column16 continuation, signal changes or ServerReady claim."
+  ]
+}
