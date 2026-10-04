@@ -1,0 +1,13 @@
+<Project>
+ <PropertyGroup><BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/player-cohort-91048/obj/tests/</BaseIntermediateOutputPath><BaseOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/player-cohort-91048/bin/tests/</BaseOutputPath></PropertyGroup>
+ <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+ <PropertyGroup><TargetFramework>net8.0</TargetFramework><AssemblyName>GsFoundation.PlayerCohort91048.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><OutputType>Exe</OutputType></PropertyGroup>
+ <ItemGroup>
+  <ProjectReference Include="../../server/GS/PlayerCohort91048/GsFoundation.PlayerCohort91048.csproj" />
+  <None Include="../../docs/gs-foundation/player-cohort-91048/evidence/constructor-audit.json" Link="constructor-audit.json" CopyToOutputDirectory="PreserveNewest" />
+  <None Include="../../docs/gs-foundation/player-cohort-91048/evidence/cleanup-audit.json" Link="cleanup-audit.json" CopyToOutputDirectory="PreserveNewest" />
+  <None Include="../../docs/gs-foundation/player-cohort-91048/evidence/normal-receivers.json" Link="normal-receivers.json" CopyToOutputDirectory="PreserveNewest" />
+  <None Include="../../docs/gs-foundation/character-construction/evidence/character-construction-contract.json" Link="character-construction-contract.json" CopyToOutputDirectory="PreserveNewest" />
+ </ItemGroup>
+ <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

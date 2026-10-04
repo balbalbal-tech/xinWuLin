@@ -1,0 +1,110 @@
+{
+  "schema": "gs-player-cohort-91048-managed-result-v1",
+  "passed": true,
+  "assertions": 5236,
+  "boundedFailureCases": 90,
+  "memberConstructionBoundaries": 17,
+  "memberCleanupCallbacks": 10,
+  "cohortConstructionBoundaries": 7,
+  "cohortReleaseCallbacks": 3,
+  "actualHeaderPoisonCases": 12,
+  "sourceWriteCounts": [
+    3,
+    17,
+    1
+  ],
+  "sourceCleanupReadCounts": [
+    5,
+    2,
+    0
+  ],
+  "sourceCleanupWriteCounts": [
+    0,
+    0,
+    0
+  ],
+  "actualMembers": 3,
+  "actualOwnedHeaders": [
+    1,
+    2,
+    0
+  ],
+  "representedExtents": [
+    24,
+    84,
+    8
+  ],
+  "placementGaps": [
+    0,
+    4,
+    16
+  ],
+  "secondTreeUnknownBytes": 12,
+  "completeEmptyConstructorBases": 3,
+  "completeEmptyThirdCleanup": true,
+  "nonfreshGuardsAreNewScope": true,
+  "sourceExecution": false,
+  "nativeExecution": false,
+  "nativeAllocatorCallsOnFreshPath": 0,
+  "nativeEhClosed": false,
+  "sourceClassNamesProved": false,
+  "nativeSizeProved": false,
+  "prefixModified": false,
+  "tests": [
+    {
+      "name": "independent static evidence, source receivers and fixed public surface",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "all known bytes, unknown holes, placement gaps and defensive journals",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "stepwise source knownness, three empty bases and actual shared-header/inline storage",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "all seventeen constructor boundaries and partial NEW rollback",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "all ten cleanup callbacks preserve real owners and permit retry",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "actual vector/list/tree poison, original read order and separate NEW guards",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "operation-first retained member failures and real-state restoration",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "source-ordered cohort, reverse drain and seven construction faults",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "three cohort release faults continue draining in original order",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "actual failed middle owner, both retained view kinds and retry",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "mixed cleanup errors preserve order and retain only failed owners",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

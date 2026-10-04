@@ -671,6 +671,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The registration owner](epoll-registration/README.md) now performs real ADD/DEL with an actual body/candidate/epoll binding, non-reused NEW keys and bounded uncertain-retirement records. Independent Debug/Release each pass eight scenarios/310 checks with42 actual candidates, including real kernel event keys, EEXIST/ENOENT, copied-event rejection, descriptor reuse and concurrent closing. Five static groups/27 negatives and the latest clean server build pass0/0. [Integration evidence](epoll-registration-integration.json) separates24 identical old runs and fourteen compiled mutant nonzero exits. Close-return observations remain distinct from IsClosed/default values. The same-body formal install/ownership-transfer helper and production event pump are still unimplemented.
 
+## Stage 154: three actual Player members after+91048
+
+[The+91048/+91060/+910b8 members](player-cohort-91048/README.md) own actual vector/tree/circular/scalar state with3/17/1 constructor writes and5/2/0 normal cleanup reads. Nonfresh refusal retains real owners after the proved read; complete empty helpers have exact byte evidence. Independent fresh-source Debug/Release each pass5,236 checks/90 failure cases;66 source spans,327 negatives, the reversible two-factory change and the latest clean server build pass0/0. [Integration evidence](player-cohort-91048-integration.json) distinguishes the unchanged713,693-check Attribute matrix and fourteen worker-killed mutants. Independent unresolved positions reduce18→15; actual Player construction remains43 calls until a separate composition. No business class names or native sizeof are guessed.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

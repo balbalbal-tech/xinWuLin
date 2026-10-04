@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "b6ce5ebc85a18219ba7592d75cb8848a429034e7",
+  "frozenWhitelistSha256": "7d478b1037ed999b66c795990dca06a17ce46333c7020f37893692fa5be9d923",
+  "payloadFiles": 29,
+  "newProductionFilesIncludingProject": 4,
+  "sharedProductionChanges": 1,
+  "unchangedDependencies": 21,
+  "parentIndependentValidation": {
+    "freshSourceOnlySnapshotFiles": 50,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "assertionsPerConfiguration": 5236,
+    "failureRefusalCasesPerConfiguration": 90,
+    "finiteChecks": 7,
+    "completeSourceSpans": 66,
+    "completeNormalParentInstructions": 264,
+    "completeNormalParentCalls": 52,
+    "staticNegativeCases": 327,
+    "exactSharedFactoryAdditions": 2,
+    "cleanServer": {
+      "committedSourceBase": "b6ce5ebc85a18219ba7592d75cb8848a429034e7",
+      "cleanOwnFiles": 299,
+      "sourceInventorySha256": "002f0b578f850eee405204fe9a3df3848ea9a571ba0069c61957ab9e02ce7d39",
+      "overlays": {
+        "server/GS/PlayerCohort91048/GsFoundation.PlayerCohort91048.csproj": "97cc428120febde3f40a9fad27530082a64227697589b0263b0a37c84e6d514c",
+        "server/GS/PlayerCohort91048/New_OwnedPlayer91048Members.cs": "85542c94a04286267bafc4f4773454c696dbcf29100cfb890f7c8be10a4ea641",
+        "server/GS/PlayerCohort91048/Player91048Facts.cs": "8c316ad4f8d2ddac3aecd07409802020ff2fbc33579d81b01335b8d373a51c80",
+        "server/GS/PlayerCohort91048/Recovered_Player91048Members.cs": "971388b37bf78aa0c6fea2199ed22a731f3b694442c0808fc584565049b01673",
+        "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs": "453f3f1c7d8e0e2ec3e0e5932ba13298e906f8965628263a8101ec5bd6e09503"
+      },
+      "mainCompileItems": 186,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/",
+        "GS/AsyncStream/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "d345e022986bb9e9a8895053b86817eb8c6816e3a075ee4122b27138d2122f00",
+        "GsFoundation.SetupPayload.dll": "340a6eafc49434b4c1b6fc69990bd8d1b89ede82ccfee4ad26258d796f41925b",
+        "GsFoundation.SetupSend.LinuxX64.dll": "6b1814a005e1d6bbdb25f2a31691ce729c345f94fa0f3dc3ccdf2538a8a884dd",
+        "GsFoundation.SocketStartup.dll": "e2b71d36188eb26e42e5884a6af544f6db5d4e0f83abf9c4611db6d82b2acde8",
+        "GsFoundation.AsyncStream.dll": "e96757f9b42e69a15fd699d873360731bce23a319ec2312075a38e725c7a0b9a"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverStarted": false,
+      "originalExecuted": false,
+      "worldAssetsCopied": false
+    },
+    "affectedAttributeMatrixRerunByParent": false,
+    "compiledMutantsRerunByParent": false
+  },
+  "workerAdditionalValidation": {
+    "affectedAttributeBeforeCurrent": {
+      "checks": 8,
+      "configurations": [
+        "Debug",
+        "Release"
+      ],
+      "groupsPerRun": 14,
+      "assertionsPerRun": 713693,
+      "completeStdoutStderrByteMatch": true,
+      "allBuildWarnings": 0,
+      "allBuildErrors": 0
+    },
+    "compiledMutants": {
+      "separateCleanBaselinePassed": true,
+      "baselineGoldenByteMatch": true,
+      "compiledSuccessfullyAndBehaviorRejected": 14,
+      "buildFailures": 0,
+      "onlyExplicitAssertionFailuresAccepted": true,
+      "candidateProductionSourceUntouched": true
+    },
+    "sourceFreeze": {
+      "sourceToolProjectFiles": 30,
+      "sourceSetSha256": "417cdd73b4bc26574b66ba767f08e0e283b24f7c44ab20bdf13100ad868a2b7c",
+      "behaviorInputs": 9,
+      "workerFinalFrozenManagedRun": false,
+      "parentFinalFrozenManagedRequired": true,
+      "finalFrozenManagedPassClaimed": false
+    }
+  },
+  "parentEvidenceSha256": {
+    "player-91048-parent-tests.txt": "0e620a58b1935bf422cdd51b75a8b985f096e7a0ee3bed38c2702ba34b30508d",
+    "player-91048-parent-clean.txt": "ea424e89e00c925b33db8a1394dbc4e01e7e8bf623e9a372bd0901a74f2bdd95"
+  },
+  "boundaries": [
+    "Three actual independent vector/tree/circular/scalar owners preserve ordered3/17/1 construction writes and normal fresh cleanup5/2/0 actual reads with zero source object writes or native frees. Complete empty constructor-base/cleanup functions have pinned evidence, not guessed successful callbacks.",
+    "Nonfresh guards run after their actual source read and retain the real failed owner and completed prefix. Unclosed traversal/free branches, native EH, native sizeof and unproved business names are not implemented.",
+    "Only two fixed factories are appended to the shared fresh-header implementation; all other bytes and its before/current behavior are preserved.",
+    "Independent unresolved positions18→15. Actual Player prefix remains43 until these three accepted objects are composed; following4d937a→bcd1fc/+910d0 is not implemented.",
+    "No original GS/vendor/Lua execution, worlddb authority, paused column16 continuation, full Player/pool or ServerReady claim."
+  ]
+}

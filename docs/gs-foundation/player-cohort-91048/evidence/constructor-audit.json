@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "authority": "STATIC_ORIGINAL_ELF_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "start": 9971848,
+      "endExclusive": 9971874,
+      "bytes": 26,
+      "sha256": "b36b41941bee77ee03c1e851a125fa5b9f73f4238aca0ee19863cafe2b21ff2d",
+      "hex": "554889e54883ec1048897df8488b45f84889c7e8e8610000c9c3",
+      "exactSymbols": [],
+      "disassembly": "0000000000982888 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x5459d>:\n  982888:\t55                   \tpush   rbp\n  982889:\t48 89 e5             \tmov    rbp,rsp\n  98288c:\t48 83 ec 10          \tsub    rsp,0x10\n  982890:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  982894:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  982898:\t48 89 c7             \tmov    rdi,rax\n  98289b:\te8 e8 61 00 00       \tcall   988a88 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x5a79d>\n  9828a0:\tc9                   \tleave\n  9828a1:\tc3                   \tret"
+    },
+    {
+      "start": 9996936,
+      "endExclusive": 9996962,
+      "bytes": 26,
+      "sha256": "5e3af960967fb93f66714006448afc6be0949dac22b18f1259c7ada9500014b8",
+      "hex": "554889e54883ec1048897df8488b45f84889c7e86a020000c9c3",
+      "exactSymbols": [],
+      "disassembly": "0000000000988a88 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x5a79d>:\n  988a88:\t55                   \tpush   rbp\n  988a89:\t48 89 e5             \tmov    rbp,rsp\n  988a8c:\t48 83 ec 10          \tsub    rsp,0x10\n  988a90:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  988a94:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  988a98:\t48 89 c7             \tmov    rdi,rax\n  988a9b:\te8 6a 02 00 00       \tcall   988d0a <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x5aa1f>\n  988aa0:\tc9                   \tleave\n  988aa1:\tc3                   \tret"
+    },
+    {
+      "start": 9997578,
+      "endExclusive": 9997604,
+      "bytes": 26,
+      "sha256": "7acb5e602935eb45211ca517fd30a81851187f19a3f0b69130b92efd65090cf5",
+      "hex": "554889e54883ec1048897df8488b45f84889c7e8de050000c9c3",
+      "exactSymbols": [],
+      "disassembly": "0000000000988d0a <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x5aa1f>:\n  988d0a:\t55                   \tpush   rbp\n  988d0b:\t48 89 e5             \tmov    rbp,rsp\n  988d0e:\t48 83 ec 10          \tsub    rsp,0x10\n  988d12:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  988d16:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  988d1a:\t48 89 c7             \tmov    rdi,rax\n  988d1d:\te8 de 05 00 00       \tcall   989300 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x5b015>\n  988d22:\tc9                   \tleave\n  988d23:\tc3                   \tret"
+    },
+    {
+      "start": 9999104,
+      "endExclusive": 9999165,
+      "bytes": 61,
+      "sha256": "f7cd64f897fcc95eafcd6a03a487bff216a7c78d16f37a4d39ab3f3b98893375",
+      "hex": "554889e54883ec1048897df8488b45f84889c7e894020000488b45f848c70000000000488b45f848c7400800000000488b45f848c7401000000000c9c3",
+      "exactSymbols": [],
+      "disassembly": "0000000000989300 <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x5b015>:\n  989300:\t55                   \tpush   rbp\n  989301:\t48 89 e5             \tmov    rbp,rsp\n  989304:\t48 83 ec 10          \tsub    rsp,0x10\n  989308:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  98930c:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  989310:\t48 89 c7             \tmov    rdi,rax\n  989313:\te8 94 02 00 00       \tcall   9895ac <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x5b2c1>\n  989318:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  98931c:\t48 c7 00 00 00 00 00 \tmov    QWORD PTR [rax],0x0\n  989323:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  989327:\t48 c7 40 08 00 00 00 \tmov    QWORD PTR [rax+0x8],0x0\n  98932e:\t00 \n  98932f:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  989333:\t48 c7 40 10 00 00 00 \tmov    QWORD PTR [rax+0x10],0x0\n  98933a:\t00 \n  98933b:\tc9                   \tleave\n  98933c:\tc3                   \tret"
+    },
+    {
+      "start": 9999788,
+      "endExclusive": 9999814,
+      "bytes": 26,
+      "sha256": "e340017eca5d660b0b374b2b784979b8441e68c19615a3e396ba5e201f0d4952",
+      "hex": "554889e54883ec1048897df8488b45f84889c7e858010000c9c3",
+      "exactSymbols": [],
+      "disassembly": "00000000009895ac <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x5b2c1>:\n  9895ac:\t55                   \tpush   rbp\n  9895ad:\t48 89 e5             \tmov    rbp,rsp\n  9895b0:\t48 83 ec 10          \tsub    rsp,0x10\n  9895b4:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  9895b8:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  9895bc:\t48 89 c7             \tmov    rdi,rax\n  9895bf:\te8 58 01 00 00       \tcall   98971c <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x5b431>\n  9895c4:\tc9                   \tleave\n  9895c5:\tc3                   \tret"
+    },
+    {
+      "start": 10000156,
+      "endExclusive": 10000166,
+      "bytes": 10,
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e",
+      "hex": "554889e548897df8c9c3",
+      "exactSymbols": [],
+      "disassembly": "000000000098971c <_Z31FunCheckRecordByDetectorAndTimeR20ANTIBOT_RECORD_IONFOjj@@Base+0x5b431>:\n  98971c:\t55                   \tpush   rbp\n  98971d:\t48 89 e5             \tmov    rbp,rsp\n  989720:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  989724:\tc9                   \tleave\n  989725:\tc3                   \tret"
+    },
+    {
+      "start": 11232990,
+      "endExclusive": 11233232,
+      "bytes": 242,
+      "sha256": "ee2d090efeaa7cb222596808367069914b0256d7849ca1fa5014f6dc56cf97a8",
+      "hex": "554889e54154534883ec1048897de8488b45e84889c7e891840000488b45e84889c7e895820000488b45e84889c7e8c9850000488b45e848c70000000000488b45e84883c0084889c7e892d7a3ff488b45e8c7403800000000488b45e8c7403c00000000488b45e84883c0404889c7e836890000488b45e8c74050000000004883c4105b415cc9c389d34989c4488b45e84883c0084889c7e82bcca3ff4c89e04863d3eb0089d34989c4488b45e84889c7e8508500004c89e04863d389d34989c4488b45e84889c7e8f98100004c89e04863d389d34989c4488b45e84889c7e8d28300004c89e04863d34889c7e8585099ff",
+      "exactSymbols": [],
+      "disassembly": "0000000000ab66de <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x21870>:\n  ab66de:\t55                   \tpush   rbp\n  ab66df:\t48 89 e5             \tmov    rbp,rsp\n  ab66e2:\t41 54                \tpush   r12\n  ab66e4:\t53                   \tpush   rbx\n  ab66e5:\t48 83 ec 10          \tsub    rsp,0x10\n  ab66e9:\t48 89 7d e8          \tmov    QWORD PTR [rbp-0x18],rdi\n  ab66ed:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  ab66f1:\t48 89 c7             \tmov    rdi,rax\n  ab66f4:\te8 91 84 00 00       \tcall   abeb8a <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x29d1c>\n  ab66f9:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  ab66fd:\t48 89 c7             \tmov    rdi,rax\n  ab6700:\te8 95 82 00 00       \tcall   abe99a <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x29b2c>\n  ab6705:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  ab6709:\t48 89 c7             \tmov    rdi,rax\n  ab670c:\te8 c9 85 00 00       \tcall   abecda <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x29e6c>\n  ab6711:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  ab6715:\t48 c7 00 00 00 00 00 \tmov    QWORD PTR [rax],0x0\n  ab671c:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  ab6720:\t48 83 c0 08          \tadd    rax,0x8\n  ab6724:\t48 89 c7             \tmov    rdi,rax\n  ab6727:\te8 92 d7 a3 ff       \tcall   4f3ebe <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xb18>\n  ab672c:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  ab6730:\tc7 40 38 00 00 00 00 \tmov    DWORD PTR [rax+0x38],0x0\n  ab6737:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  ab673b:\tc7 40 3c 00 00 00 00 \tmov    DWORD PTR [rax+0x3c],0x0\n  ab6742:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  ab6746:\t48 83 c0 40          \tadd    rax,0x40\n  ab674a:\t48 89 c7             \tmov    rdi,rax\n  ab674d:\te8 36 89 00 00       \tcall   abf088 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x2a21a>\n  ab6752:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  ab6756:\tc7 40 50 00 00 00 00 \tmov    DWORD PTR [rax+0x50],0x0\n  ab675d:\t48 83 c4 10          \tadd    rsp,0x10\n  ab6761:\t5b                   \tpop    rbx\n  ab6762:\t41 5c                \tpop    r12\n  ab6764:\tc9                   \tleave\n  ab6765:\tc3                   \tret\n  ab6766:\t89 d3                \tmov    ebx,edx\n  ab6768:\t49 89 c4             \tmov    r12,rax\n  ab676b:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  ab676f:\t48 83 c0 08          \tadd    rax,0x8\n  ab6773:\t48 89 c7             \tmov    rdi,rax\n  ab6776:\te8 2b cc a3 ff       \tcall   4f33a6 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base>\n  ab677b:\t4c 89 e0             \tmov    rax,r12\n  ab677e:\t48 63 d3             \tmovsxd rdx,ebx\n  ab6781:\teb 00                \tjmp    ab6783 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x21915>\n  ab6783:\t89 d3                \tmov    ebx,edx\n  ab6785:\t49 89 c4             \tmov    r12,rax\n  ab6788:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  ab678c:\t48 89 c7             \tmov    rdi,rax\n  ab678f:\te8 50 85 00 00       \tcall   abece4 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x29e76>\n  ab6794:\t4c 89 e0             \tmov    rax,r12\n  ab6797:\t48 63 d3             \tmovsxd rdx,ebx\n  ab679a:\t89 d3                \tmov    ebx,edx\n  ab679c:\t49 89 c4             \tmov    r12,rax\n  ab679f:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  ab67a3:\t48 89 c7             \tmov    rdi,rax\n  ab67a6:\te8 f9 81 00 00       \tcall   abe9a4 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x29b36>\n  ab67ab:\t4c 89 e0             \tmov    rax,r12\n  ab67ae:\t48 63 d3             \tmovsxd rdx,ebx\n  ab67b1:\t89 d3                \tmov    ebx,edx\n  ab67b3:\t49 89 c4             \tmov    r12,rax\n  ab67b6:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  ab67ba:\t48 89 c7             \tmov    rdi,rax\n  ab67bd:\te8 d2 83 00 00       \tcall   abeb94 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x29d26>\n  ab67c2:\t4c 89 e0             \tmov    rax,r12\n  ab67c5:\t48 63 d3             \tmovsxd rdx,ebx\n  ab67c8:\t48 89 c7             \tmov    rdi,rax\n  ab67cb:\te8 58 50 99 ff       \tcall   44b828 <_Unwind_Resume@plt>"
+    },
+    {
+      "start": 11266954,
+      "endExclusive": 11266964,
+      "bytes": 10,
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e",
+      "hex": "554889e548897df8c9c3",
+      "exactSymbols": [],
+      "disassembly": "0000000000abeb8a <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x29d1c>:\n  abeb8a:\t55                   \tpush   rbp\n  abeb8b:\t48 89 e5             \tmov    rbp,rsp\n  abeb8e:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  abeb92:\tc9                   \tleave\n  abeb93:\tc3                   \tret"
+    },
+    {
+      "start": 11266458,
+      "endExclusive": 11266468,
+      "bytes": 10,
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e",
+      "hex": "554889e548897df8c9c3",
+      "exactSymbols": [],
+      "disassembly": "0000000000abe99a <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x29b2c>:\n  abe99a:\t55                   \tpush   rbp\n  abe99b:\t48 89 e5             \tmov    rbp,rsp\n  abe99e:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  abe9a2:\tc9                   \tleave\n  abe9a3:\tc3                   \tret"
+    },
+    {
+      "start": 11267290,
+      "endExclusive": 11267300,
+      "bytes": 10,
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e",
+      "hex": "554889e548897df8c9c3",
+      "exactSymbols": [],
+      "disassembly": "0000000000abecda <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x29e6c>:\n  abecda:\t55                   \tpush   rbp\n  abecdb:\t48 89 e5             \tmov    rbp,rsp\n  abecde:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  abece2:\tc9                   \tleave\n  abece3:\tc3                   \tret"
+    },
+    {
+      "start": 11268232,
+      "endExclusive": 11268258,
+      "bytes": 26,
+      "sha256": "b09dc29b3f3e7cf1101f952255d8908a29f4b0c91078bbb66adedcda44bdc4e3",
+      "hex": "554889e54883ec1048897df8488b45f84889c7e8e4060000c9c3",
+      "exactSymbols": [],
+      "disassembly": "0000000000abf088 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x2a21a>:\n  abf088:\t55                   \tpush   rbp\n  abf089:\t48 89 e5             \tmov    rbp,rsp\n  abf08c:\t48 83 ec 10          \tsub    rsp,0x10\n  abf090:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  abf094:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  abf098:\t48 89 c7             \tmov    rdi,rax\n  abf09b:\te8 e4 06 00 00       \tcall   abf784 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x2a916>\n  abf0a0:\tc9                   \tleave\n  abf0a1:\tc3                   \tret"
+    },
+    {
+      "start": 11270020,
+      "endExclusive": 11270101,
+      "bytes": 81,
+      "sha256": "159f73ab85e1bbae2cc66244c62fada3939e47f2b7bb7f3e638e1453708a7863",
+      "hex": "554889e54154534883ec1048897de8488b45e84889c7e8ab050000488b45e84889c7e8fd000000eb1f89d34989c4488b45e84889c7e8e4f8ffff4c89e04863d34889c7e85cc098ff4883c4105b415cc9c3",
+      "exactSymbols": [],
+      "disassembly": "0000000000abf784 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x2a916>:\n  abf784:\t55                   \tpush   rbp\n  abf785:\t48 89 e5             \tmov    rbp,rsp\n  abf788:\t41 54                \tpush   r12\n  abf78a:\t53                   \tpush   rbx\n  abf78b:\t48 83 ec 10          \tsub    rsp,0x10\n  abf78f:\t48 89 7d e8          \tmov    QWORD PTR [rbp-0x18],rdi\n  abf793:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  abf797:\t48 89 c7             \tmov    rdi,rax\n  abf79a:\te8 ab 05 00 00       \tcall   abfd4a <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x2aedc>\n  abf79f:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  abf7a3:\t48 89 c7             \tmov    rdi,rax\n  abf7a6:\te8 fd 00 00 00       \tcall   abf8a8 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x2aa3a>\n  abf7ab:\teb 1f                \tjmp    abf7cc <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x2a95e>\n  abf7ad:\t89 d3                \tmov    ebx,edx\n  abf7af:\t49 89 c4             \tmov    r12,rax\n  abf7b2:\t48 8b 45 e8          \tmov    rax,QWORD PTR [rbp-0x18]\n  abf7b6:\t48 89 c7             \tmov    rdi,rax\n  abf7b9:\te8 e4 f8 ff ff       \tcall   abf0a2 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x2a234>\n  abf7be:\t4c 89 e0             \tmov    rax,r12\n  abf7c1:\t48 63 d3             \tmovsxd rdx,ebx\n  abf7c4:\t48 89 c7             \tmov    rdi,rax\n  abf7c7:\te8 5c c0 98 ff       \tcall   44b828 <_Unwind_Resume@plt>\n  abf7cc:\t48 83 c4 10          \tadd    rsp,0x10\n  abf7d0:\t5b                   \tpop    rbx\n  abf7d1:\t41 5c                \tpop    r12\n  abf7d3:\tc9                   \tleave\n  abf7d4:\tc3                   \tret"
+    },
+    {
+      "start": 11271498,
+      "endExclusive": 11271547,
+      "bytes": 49,
+      "sha256": "7157377c64175f1d05edf0ada899c947456a4d3b67b33d1bad833ea0afbf3b6c",
+      "hex": "554889e54883ec1048897df8488b45f84889c7e8de030000488b45f848c70000000000488b45f848c7400800000000c9c3",
+      "exactSymbols": [],
+      "disassembly": "0000000000abfd4a <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x2aedc>:\n  abfd4a:\t55                   \tpush   rbp\n  abfd4b:\t48 89 e5             \tmov    rbp,rsp\n  abfd4e:\t48 83 ec 10          \tsub    rsp,0x10\n  abfd52:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  abfd56:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  abfd5a:\t48 89 c7             \tmov    rdi,rax\n  abfd5d:\te8 de 03 00 00       \tcall   ac0140 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x2b2d2>\n  abfd62:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  abfd66:\t48 c7 00 00 00 00 00 \tmov    QWORD PTR [rax],0x0\n  abfd6d:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  abfd71:\t48 c7 40 08 00 00 00 \tmov    QWORD PTR [rax+0x8],0x0\n  abfd78:\t00 \n  abfd79:\tc9                   \tleave\n  abfd7a:\tc3                   \tret"
+    },
+    {
+      "start": 11272512,
+      "endExclusive": 11272538,
+      "bytes": 26,
+      "sha256": "c6b003a043f03a55b7921d18aa748b2fac1b18b6ccf880ff704bcaa8f170e752",
+      "hex": "554889e54883ec1048897df8488b45f84889c7e8bc010000c9c3",
+      "exactSymbols": [],
+      "disassembly": "0000000000ac0140 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x2b2d2>:\n  ac0140:\t55                   \tpush   rbp\n  ac0141:\t48 89 e5             \tmov    rbp,rsp\n  ac0144:\t48 83 ec 10          \tsub    rsp,0x10\n  ac0148:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  ac014c:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  ac0150:\t48 89 c7             \tmov    rdi,rax\n  ac0153:\te8 bc 01 00 00       \tcall   ac0314 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x2b4a6>\n  ac0158:\tc9                   \tleave\n  ac0159:\tc3                   \tret"
+    },
+    {
+      "start": 11272980,
+      "endExclusive": 11272990,
+      "bytes": 10,
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e",
+      "hex": "554889e548897df8c9c3",
+      "exactSymbols": [],
+      "disassembly": "0000000000ac0314 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x2b4a6>:\n  ac0314:\t55                   \tpush   rbp\n  ac0315:\t48 89 e5             \tmov    rbp,rsp\n  ac0318:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  ac031c:\tc9                   \tleave\n  ac031d:\tc3                   \tret"
+    },
+    {
+      "start": 11270312,
+      "endExclusive": 11270345,
+      "bytes": 33,
+      "sha256": "f7b31d7778dc4b0a54c6004506975bf4dcbdd3ce737ac78bf3fb9c9952c6bc41",
+      "hex": "554889e548897df8488b55f8488b45f8488910488b55f8488b45f848895008c9c3",
+      "exactSymbols": [],
+      "disassembly": "0000000000abf8a8 <_ZNSt6vectorIN15KPlayerMomentum18MomentumChangeRuleESaIS1_EED1Ev@@Base+0x2aa3a>:\n  abf8a8:\t55                   \tpush   rbp\n  abf8a9:\t48 89 e5             \tmov    rbp,rsp\n  abf8ac:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  abf8b0:\t48 8b 55 f8          \tmov    rdx,QWORD PTR [rbp-0x8]\n  abf8b4:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  abf8b8:\t48 89 10             \tmov    QWORD PTR [rax],rdx\n  abf8bb:\t48 8b 55 f8          \tmov    rdx,QWORD PTR [rbp-0x8]\n  abf8bf:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  abf8c3:\t48 89 50 08          \tmov    QWORD PTR [rax+0x8],rdx\n  abf8c7:\tc9                   \tleave\n  abf8c8:\tc3                   \tret"
+    },
+    {
+      "start": 7985380,
+      "endExclusive": 7985406,
+      "bytes": 26,
+      "sha256": "ee9439e42160e1bf45fa16c0ab500f0d7cf02e552d30f1621bb3326408a1f098",
+      "hex": "554889e54883ec1048897df8488b45f84889c7e85c000000c9c3",
+      "exactSymbols": [],
+      "disassembly": "000000000079d8e4 <_ZN13KItemTemplateD1Ev@@Base+0x138fa>:\n  79d8e4:\t55                   \tpush   rbp\n  79d8e5:\t48 89 e5             \tmov    rbp,rsp\n  79d8e8:\t48 83 ec 10          \tsub    rsp,0x10\n  79d8ec:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  79d8f0:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  79d8f4:\t48 89 c7             \tmov    rdi,rax\n  79d8f7:\te8 5c 00 00 00       \tcall   79d958 <_ZN13KItemTemplateD1Ev@@Base+0x1396e>\n  79d8fc:\tc9                   \tleave\n  79d8fd:\tc3                   \tret"
+    },
+    {
+      "start": 7985496,
+      "endExclusive": 7985517,
+      "bytes": 21,
+      "sha256": "09ce3bc93c59f96ced04a21447b735918252b8bf7507badbf54fb589f5a25eb6",
+      "hex": "554889e548897df8488b45f848c70000000000c9c3",
+      "exactSymbols": [],
+      "disassembly": "000000000079d958 <_ZN13KItemTemplateD1Ev@@Base+0x1396e>:\n  79d958:\t55                   \tpush   rbp\n  79d959:\t48 89 e5             \tmov    rbp,rsp\n  79d95c:\t48 89 7d f8          \tmov    QWORD PTR [rbp-0x8],rdi\n  79d960:\t48 8b 45 f8          \tmov    rax,QWORD PTR [rbp-0x8]\n  79d964:\t48 c7 00 00 00 00 00 \tmov    QWORD PTR [rax],0x0\n  79d96b:\tc9                   \tleave\n  79d96c:\tc3                   \tret"
+    }
+  ],
+  "callerSpans": [
+    {
+      "start": 5083959,
+      "endExclusive": 5084013,
+      "bytes": 54,
+      "sha256": "d14c3c7986f5735b9757885c1083ce2782f8b417a113863d8c7a44d732051509",
+      "hex": "488b45e84805481009004889c7e83f954a00488b45e84805601009004889c7e883d35d00488b45e84805b81009004889c7e877452c00"
+    },
+    {
+      "start": 5084013,
+      "endExclusive": 5084031,
+      "bytes": 18,
+      "sha256": "1ae84a25f3c77ada190331c6508f223fc869b962a6956833cf2b3ee76be49b8f",
+      "hex": "488b45e84805d01009004889c7e87d3e6f00"
+    }
+  ],
+  "sharedBefore": {
+    "path": "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs",
+    "sha256": "88034d855893caa815e094fbc8aafa6e19fe1db5bef15df859748834464ee2ee"
+  }
+}

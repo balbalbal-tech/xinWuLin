@@ -1,0 +1,50 @@
+[
+  {
+    "check": "Attribute-current-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.20"
+  },
+  {
+    "check": "Attribute-current-Debug",
+    "exit": 0,
+    "tail": "PASS Concrete child mutation stays local\nPASS No cleanup or pool completion facade\nPASS Repeated fresh-state oracle\nPASS 14/14; 713693 assertions",
+    "legacyAssertions": 713693,
+    "legacyTests": 14
+  },
+  {
+    "check": "Attribute-current-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.02"
+  },
+  {
+    "check": "Attribute-current-Release",
+    "exit": 0,
+    "tail": "PASS Concrete child mutation stays local\nPASS No cleanup or pool completion facade\nPASS Repeated fresh-state oracle\nPASS 14/14; 713693 assertions",
+    "legacyAssertions": 713693,
+    "legacyTests": 14
+  },
+  {
+    "check": "Attribute-before-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:10.16"
+  },
+  {
+    "check": "Attribute-before-Debug",
+    "exit": 0,
+    "tail": "PASS Concrete child mutation stays local\nPASS No cleanup or pool completion facade\nPASS Repeated fresh-state oracle\nPASS 14/14; 713693 assertions",
+    "legacyAssertions": 713693,
+    "legacyTests": 14
+  },
+  {
+    "check": "Attribute-before-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:10.15"
+  },
+  {
+    "check": "Attribute-before-Release",
+    "exit": 0,
+    "tail": "PASS Concrete child mutation stays local\nPASS No cleanup or pool completion facade\nPASS Repeated fresh-state oracle\nPASS 14/14; 713693 assertions",
+    "legacyAssertions": 713693,
+    "legacyTests": 14
+  }
+]

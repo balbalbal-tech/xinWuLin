@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "708c16dc2664c2473b5027e377be2c67d1c1142b",
+  "independentMembers": 3,
+  "sourceEntries": [
+    "982888",
+    "ab66de",
+    "79d8e4"
+  ],
+  "playerOffsets": [
+    "91048",
+    "91060",
+    "910b8"
+  ],
+  "representedExtents": [
+    24,
+    84,
+    8
+  ],
+  "sourceWriteCounts": [
+    3,
+    17,
+    1
+  ],
+  "sourceFreshCleanupReadCounts": [
+    5,
+    2,
+    0
+  ],
+  "sourceFreshCleanupWriteCounts": [
+    0,
+    0,
+    0
+  ],
+  "freshNativeAllocatorCalls": 0,
+  "completeEmptyConstructorBases": 3,
+  "completeEmptyThirdCleanup": true,
+  "businessClassNamesProved": false,
+  "nativeSizeClaimed": false,
+  "newRollbackPolicyDistinctFromNativeEh": true,
+  "nonfreshReadsPrecedeNewGuards": true,
+  "failedActualOwnerRetainedForRetry": true,
+  "nonfreshNativeImplementation": false,
+  "prefixModified": false,
+  "nextBoundary": {
+    "site": "4d937a",
+    "entry": "bcd1fc",
+    "playerOffset": "910d0",
+    "implemented": false
+  },
+  "inventory": {
+    "beforeAcceptance": 18,
+    "onlyAfterAcceptance": 15,
+    "compositionReduction": 0
+  },
+  "sharedChange": {
+    "path": "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs",
+    "beforeSha256": "88034d855893caa815e094fbc8aafa6e19fe1db5bef15df859748834464ee2ee",
+    "afterSha256": "453f3f1c7d8e0e2ec3e0e5932ba13298e906f8965628263a8101ec5bd6e09503",
+    "fixedFactoriesAdded": 2,
+    "allOtherSourceBytesPreserved": true
+  },
+  "unchangedDependencies": 21,
+  "newDebugRelease": {
+    "checks": 7,
+    "assertionsPerConfiguration": 5236,
+    "boundedFailureRefusalCasesPerConfiguration": 90,
+    "testGroups": 11,
+    "memberConstructionBoundaries": 17,
+    "memberCleanupCallbacks": 10,
+    "cohortConstructionBoundaries": 7,
+    "cohortReleaseCallbacks": 3,
+    "actualHeaderPoisonCases": 12,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "exactResultJsonByteMatch": true
+  },
+  "affectedAttributeBeforeCurrent": {
+    "checks": 8,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "groupsPerRun": 14,
+    "assertionsPerRun": 713693,
+    "completeStdoutStderrByteMatch": true,
+    "allBuildWarnings": 0,
+    "allBuildErrors": 0
+  },
+  "static": {
+    "completeFdeCodeSymbolSpans": 66,
+    "parentNormalInstructions": 264,
+    "parentNormalJumps": 42,
+    "parentNormalCalls": 52,
+    "negativeCorruptionsRejected": 327,
+    "method": "bounded symbolic analysis of pinned bytes only"
+  },
+  "compiledMutants": {
+    "separateCleanBaselinePassed": true,
+    "baselineGoldenByteMatch": true,
+    "compiledSuccessfullyAndBehaviorRejected": 14,
+    "buildFailures": 0,
+    "onlyExplicitAssertionFailuresAccepted": true,
+    "candidateProductionSourceUntouched": true
+  },
+  "sourceFreeze": {
+    "sourceToolProjectFiles": 30,
+    "sourceSetSha256": "417cdd73b4bc26574b66ba767f08e0e283b24f7c44ab20bdf13100ad868a2b7c",
+    "behaviorInputs": 9,
+    "workerFinalFrozenManagedRun": false,
+    "parentFinalFrozenManagedRequired": true,
+    "finalFrozenManagedPassClaimed": false
+  },
+  "originalElfExecuted": false,
+  "wholePlayerConstructed": false
+}

@@ -1,0 +1,185 @@
+[
+  {
+    "name": "baseline",
+    "buildExit": 0,
+    "testExit": 0,
+    "goldenByteMatch": true,
+    "sourceFileCount": 47
+  },
+  {
+    "name": "wrong actual vector source identity",
+    "path": "server/GS/PlayerCohort91048/Recovered_Player91048Members.cs",
+    "mutatedSha256": "a432c17f876b5e8d39d52bfb07a7976a8daf3ffa3ae01aa02e7af5e06e60ff99",
+    "buildExit": 0,
+    "testExit": 1,
+    "failedTests": [
+      "stepwise source knownness, three empty bases and actual shared-header/inline storage"
+    ],
+    "diagnostic": "stepwise source knownness, three empty bases and actual shared-header/inline storage: System.Exception: FAIL: shared fixed factories retain actual admitted source entries"
+  },
+  {
+    "name": "wrong actual circular source identity",
+    "path": "server/GS/PlayerCohort91048/Recovered_Player91048Members.cs",
+    "mutatedSha256": "4eb55e35ee9f078d7426ee6c16cd373fda65e6d770d7c51ffe174133d33c9a51",
+    "buildExit": 0,
+    "testExit": 1,
+    "failedTests": [
+      "stepwise source knownness, three empty bases and actual shared-header/inline storage"
+    ],
+    "diagnostic": "stepwise source knownness, three empty bases and actual shared-header/inline storage: System.Exception: FAIL: shared fixed factories retain actual admitted source entries"
+  },
+  {
+    "name": "final second scalar nonzero",
+    "path": "server/GS/PlayerCohort91048/Recovered_Player91048Members.cs",
+    "mutatedSha256": "0ff336a4fb5cbba407d5f744dc9accfb86f2d8d9dd806b80ea825bacdc2972c8",
+    "buildExit": 0,
+    "testExit": 1,
+    "failedTests": [
+      "all known bytes, unknown holes, placement gaps and defensive journals",
+      "stepwise source knownness, three empty bases and actual shared-header/inline storage",
+      "all seventeen constructor boundaries and partial NEW rollback",
+      "source-ordered cohort, reverse drain and seven construction faults"
+    ],
+    "diagnostic": "all known bytes, unknown holes, placement gaps and defensive journals: System.Exception: FAIL: normal member 1: complete independent byte oracle"
+  },
+  {
+    "name": "third inline qword nonzero",
+    "path": "server/GS/PlayerCohort91048/Recovered_Player91048Members.cs",
+    "mutatedSha256": "fe5ba134f46e91abaa0a1fa03f31742cca3a9679ebf0009a445396a11685b4ab",
+    "buildExit": 0,
+    "testExit": 1,
+    "failedTests": [
+      "all known bytes, unknown holes, placement gaps and defensive journals",
+      "stepwise source knownness, three empty bases and actual shared-header/inline storage",
+      "all seventeen constructor boundaries and partial NEW rollback",
+      "source-ordered cohort, reverse drain and seven construction faults"
+    ],
+    "diagnostic": "all known bytes, unknown holes, placement gaps and defensive journals: System.Exception: FAIL: normal member 2: complete independent byte oracle"
+  },
+  {
+    "name": "tree unknown holes fabricated zero",
+    "path": "server/GS/PlayerCohort91048/Recovered_Player91048Members.cs",
+    "mutatedSha256": "762f8462dd2a22e320123f86d6011184858e455d3f2bb25bf9b3eaf0581cacef",
+    "buildExit": 0,
+    "testExit": 1,
+    "failedTests": [
+      "all known bytes, unknown holes, placement gaps and defensive journals",
+      "stepwise source knownness, three empty bases and actual shared-header/inline storage",
+      "all seventeen constructor boundaries and partial NEW rollback",
+      "source-ordered cohort, reverse drain and seven construction faults"
+    ],
+    "diagnostic": "all known bytes, unknown holes, placement gaps and defensive journals: System.Exception: FAIL: normal member 1: complete independent byte oracle"
+  },
+  {
+    "name": "actual tree construction trace drops final source write",
+    "path": "server/GS/PlayerCohort91048/Recovered_Player91048Members.cs",
+    "mutatedSha256": "7ecc6ef38bee19512756a4bff8da066cbd6b7432ab5120413df7ffb07e3a736a",
+    "buildExit": 0,
+    "testExit": 1,
+    "failedTests": [
+      "all known bytes, unknown holes, placement gaps and defensive journals",
+      "stepwise source knownness, three empty bases and actual shared-header/inline storage",
+      "all seventeen constructor boundaries and partial NEW rollback"
+    ],
+    "diagnostic": "all known bytes, unknown holes, placement gaps and defensive journals: System.Exception: FAIL: all exact source construction sites, widths, values, self receivers and order"
+  },
+  {
+    "name": "actual vector end read replaced by null",
+    "path": "server/GS/PlayerCohort91048/Recovered_Player91048Members.cs",
+    "mutatedSha256": "ccb76f68c1b0fb5127a9237c45bc06ab1eecff291152736b73363b4df195b36c",
+    "buildExit": 0,
+    "testExit": 1,
+    "failedTests": [
+      "actual vector/list/tree poison, original read order and separate NEW guards"
+    ],
+    "diagnostic": "actual vector/list/tree poison, original read order and separate NEW guards: System.Exception: FAIL missing exception: actual fresh-header violation"
+  },
+  {
+    "name": "actual vector begin read replaced by null",
+    "path": "server/GS/PlayerCohort91048/Recovered_Player91048Members.cs",
+    "mutatedSha256": "8a3437e91c7311ad87e25482f8cd7df02ca8c07c0f02f08bc0eea7082ae8a5c9",
+    "buildExit": 0,
+    "testExit": 1,
+    "failedTests": [
+      "actual vector/list/tree poison, original read order and separate NEW guards"
+    ],
+    "diagnostic": "actual vector/list/tree poison, original read order and separate NEW guards: System.Exception: FAIL: refusal observes actual source fields before NEW guard: exact source read order and actual values"
+  },
+  {
+    "name": "actual vector capacity read replaced by null",
+    "path": "server/GS/PlayerCohort91048/Recovered_Player91048Members.cs",
+    "mutatedSha256": "c2d7289b0155663efdc7376a01656f4c1a3ac8deab6b4e99ebe26d64c9ce49fd",
+    "buildExit": 0,
+    "testExit": 1,
+    "failedTests": [
+      "actual vector/list/tree poison, original read order and separate NEW guards",
+      "mixed cleanup errors preserve order and retain only failed owners"
+    ],
+    "diagnostic": "actual vector/list/tree poison, original read order and separate NEW guards: System.Exception: FAIL missing exception: actual fresh-header violation"
+  },
+  {
+    "name": "actual circular next read replaced by self",
+    "path": "server/GS/PlayerCohort91048/Recovered_Player91048Members.cs",
+    "mutatedSha256": "bff1608b2bffffdc21fb6951df20bfdb7b1d831075cfd82a33956b6b41c19461",
+    "buildExit": 0,
+    "testExit": 1,
+    "failedTests": [
+      "actual vector/list/tree poison, original read order and separate NEW guards"
+    ],
+    "diagnostic": "actual vector/list/tree poison, original read order and separate NEW guards: System.Exception: FAIL missing exception: actual fresh-header violation"
+  },
+  {
+    "name": "actual tree root read replaced by null",
+    "path": "server/GS/PlayerCohort91048/Recovered_Player91048Members.cs",
+    "mutatedSha256": "f979704688c4700584223e1f119c5381fa5164ea2b66111418104181b19a7bd7",
+    "buildExit": 0,
+    "testExit": 1,
+    "failedTests": [
+      "actual vector/list/tree poison, original read order and separate NEW guards"
+    ],
+    "diagnostic": "actual vector/list/tree poison, original read order and separate NEW guards: System.Exception: FAIL missing exception: actual fresh-header violation"
+  },
+  {
+    "name": "NEW reference drop retains actual vector",
+    "path": "server/GS/PlayerCohort91048/Recovered_Player91048Members.cs",
+    "mutatedSha256": "e544ad161260d1399e8925f70caac60a0eb586b80d3baec6788649e8f11ea5cc",
+    "buildExit": 0,
+    "testExit": 1,
+    "failedTests": [
+      "all known bytes, unknown holes, placement gaps and defensive journals",
+      "all seventeen constructor boundaries and partial NEW rollback",
+      "all ten cleanup callbacks preserve real owners and permit retry",
+      "actual vector/list/tree poison, original read order and separate NEW guards",
+      "operation-first retained member failures and real-state restoration",
+      "source-ordered cohort, reverse drain and seven construction faults",
+      "three cohort release faults continue draining in original order",
+      "actual failed middle owner, both retained view kinds and retry",
+      "mixed cleanup errors preserve order and retain only failed owners"
+    ],
+    "diagnostic": "all known bytes, unknown holes, placement gaps and defensive journals: System.Exception: FAIL: released member lifetime"
+  },
+  {
+    "name": "refusal loses actual failed tree owner",
+    "path": "server/GS/PlayerCohort91048/Recovered_Player91048Members.cs",
+    "mutatedSha256": "26e8245c3b94c2769e660d263a3bc25e3c8477d2c170189ce4ffe03a2335d74c",
+    "buildExit": 0,
+    "testExit": 1,
+    "failedTests": [
+      "actual vector/list/tree poison, original read order and separate NEW guards"
+    ],
+    "diagnostic": "actual vector/list/tree poison, original read order and separate NEW guards: System.Exception: FAIL: real poisoned object is retained without repair"
+  },
+  {
+    "name": "cohort reverse drain changed to forward",
+    "path": "server/GS/PlayerCohort91048/New_OwnedPlayer91048Members.cs",
+    "mutatedSha256": "e8886add68d934fbb46742cb16e4b7fb71816eeaf4d108ec3850a412de46118c",
+    "buildExit": 0,
+    "testExit": 1,
+    "failedTests": [
+      "three cohort release faults continue draining in original order",
+      "actual failed middle owner, both retained view kinds and retry",
+      "mixed cleanup errors preserve order and retain only failed owners"
+    ],
+    "diagnostic": "source-ordered cohort, reverse drain and seven construction faults: System.AggregateException: NEW reverse-order cleanup errors (FAIL: release callback follows real member removal) (FAIL: release callback follows real member removal)"
+  }
+]

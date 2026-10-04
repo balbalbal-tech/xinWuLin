@@ -1,0 +1,41 @@
+[
+  {
+    "check": "static",
+    "exit": 0,
+    "tail": "PASS: 66 complete FDE/hash/symbol spans (60 audit functions plus six accepted tree constructor functions); exact three constructor/normal/EH receivers; complete 264-instruction/42-jump/52-call normal parent\nPASS: byte-driven complete called-helper replay; 3/17/1 ordered construction writes; five/two/zero actual fresh cleanup reads; zero object writes or native frees; unknown holes preserved\nSTATIC ONLY: native code never executed; complete native EH, nonfresh cleanup, business class identities, native sizeof and next initializer excluded"
+  },
+  {
+    "check": "static-negative",
+    "exit": 0,
+    "tail": "PASS: 66 complete FDE/hash/symbol spans (60 audit functions plus six accepted tree constructor functions); exact three constructor/normal/EH receivers; complete 264-instruction/42-jump/52-call normal parent\nPASS: byte-driven complete called-helper replay; 3/17/1 ordered construction writes; five/two/zero actual fresh cleanup reads; zero object writes or native frees; unknown holes preserved\nPASS: 327 bounded in-memory corruption negatives\nSTATIC ONLY: native code never executed; complete native EH, nonfresh cleanup, business class identities, native sizeof and next initializer excluded"
+  },
+  {
+    "check": "shared-delta",
+    "exit": 0,
+    "tail": "PASS: exactly two fixed factory additions in one shared file; exact archived before and forward/reverse patch"
+  },
+  {
+    "check": "PlayerCohort91048-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:13.22"
+  },
+  {
+    "check": "PlayerCohort91048-Debug",
+    "exit": 0,
+    "tail": "{\"passed\":true,\"assertions\":5236,\"boundedFailureCases\":90,\"output\":\"<candidate>/runtime/checks-new/managed-debug.json\"}",
+    "goldenByteMatch": true,
+    "resultSha256": "84fdc8d1bda91b13f8268a8d6e1b5a0543bc0ed975db317c6e7f4117d240dfee"
+  },
+  {
+    "check": "PlayerCohort91048-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:12.18"
+  },
+  {
+    "check": "PlayerCohort91048-Release",
+    "exit": 0,
+    "tail": "{\"passed\":true,\"assertions\":5236,\"boundedFailureCases\":90,\"output\":\"<candidate>/runtime/checks-new/managed-release.json\"}",
+    "goldenByteMatch": true,
+    "resultSha256": "84fdc8d1bda91b13f8268a8d6e1b5a0543bc0ed975db317c6e7f4117d240dfee"
+  }
+]
