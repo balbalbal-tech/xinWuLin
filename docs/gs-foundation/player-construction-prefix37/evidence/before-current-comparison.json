@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "3ea66afb53610319ecc7dad50fee660c4238fc66",
+  "legacy33TestUnchanged": true,
+  "legacy34TestSourceUnchanged": false,
+  "legacy34TestChange": "Exactly one API-shape line: two factories before, three specifically named factories current; other lines byte-identical",
+  "historicalArtifactFiguresAreStageSpecific": true,
+  "priorHeaderDeltaPreserved": true,
+  "configurations": [
+    {
+      "suite": "PlayerConstructionPrefix",
+      "configuration": "Debug",
+      "beforePassed": true,
+      "currentPassed": true,
+      "stdoutEqual": true,
+      "originalResultJsonEqual": true,
+      "resultSha256": "9109763a471fd2adc0d589f93e1186919b40b9fabf851a3c6e2b5e65a00a48d2",
+      "beforeDiagnostic": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes",
+      "currentDiagnostic": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes"
+    },
+    {
+      "suite": "PlayerConstructionPrefix34",
+      "configuration": "Debug",
+      "beforePassed": true,
+      "currentPassed": true,
+      "stdoutEqual": true,
+      "originalResultJsonEqual": true,
+      "resultSha256": "1a1763cd2468cb818be0535d37bdf3baa846d46d131b9000157c07c014562a23",
+      "beforeDiagnostic": "PASS: 556796 assertions; 73 managed boundary/cleanup failures; fixed33/fixed34 same owner; warm CLR allocation33=361016, allocation34=361176",
+      "currentDiagnostic": "PASS: 556796 assertions; 73 managed boundary/cleanup failures; fixed33/fixed34 same owner; warm CLR allocation33=361016, allocation34=361176"
+    },
+    {
+      "suite": "PlayerConstructionPrefix",
+      "configuration": "Release",
+      "beforePassed": true,
+      "currentPassed": true,
+      "stdoutEqual": true,
+      "originalResultJsonEqual": true,
+      "resultSha256": "9109763a471fd2adc0d589f93e1186919b40b9fabf851a3c6e2b5e65a00a48d2",
+      "beforeDiagnostic": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes",
+      "currentDiagnostic": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes"
+    },
+    {
+      "suite": "PlayerConstructionPrefix34",
+      "configuration": "Release",
+      "beforePassed": true,
+      "currentPassed": true,
+      "stdoutEqual": true,
+      "originalResultJsonEqual": true,
+      "resultSha256": "1a1763cd2468cb818be0535d37bdf3baa846d46d131b9000157c07c014562a23",
+      "beforeDiagnostic": "PASS: 556796 assertions; 73 managed boundary/cleanup failures; fixed33/fixed34 same owner; warm CLR allocation33=361016, allocation34=361176",
+      "currentDiagnostic": "PASS: 556796 assertions; 73 managed boundary/cleanup failures; fixed33/fixed34 same owner; warm CLR allocation33=361016, allocation34=361176"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("GsFoundation.PlayerConstructionPrefix.Tests")]
 [assembly: InternalsVisibleTo("GsFoundation.PlayerConstructionPrefix34.Tests")]
+[assembly: InternalsVisibleTo("GsFoundation.PlayerConstructionPrefix37.Tests")]
 namespace Jianxia2.Server.GS.PlayerConstructionPrefix;
 public readonly record struct New_PlayerPrefixCall(int Ordinal,int Site,int Entry,int PlayerOffset,int RepresentedExtent);
 internal static class PlayerPrefixSourceFacts
@@ -40,5 +41,8 @@ internal static class PlayerPrefixSourceFacts
  new(31,0x4d926c,0x4f4248,0x87260,48),
  new(32,0x4d927e,0x4f2db6,0x872b0,52),
  new(33,0x4d9290,0x4f42e0,0x872e8,48),
+ new(34,0x4d92a2,0x4f2a98,0x87328,16),
+ new(35,0x4d92b4,0xa2491c,0x874f8,92),
+ new(36,0x4d92c6,0xa3cfa4,0x87558,72),
 ];
 }

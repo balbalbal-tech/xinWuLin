@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "initialSnapshotFileCount": 488,
+  "initialSnapshotManifestSha256": "783a2366922a2034b34ea20532bdf06ceecb2bdb6adebd96b30f6e21ac0c111c",
+  "binObjOrCacheCopied": false,
+  "sourceToolProjectFilesUnchanged": 309,
+  "sourceSetHashAlgorithm": "SHA256 of UTF-8 sorted path + space + manifest SHA256 + newline for .cs/.csproj/.py/.sh/.props/.targets files; candidate and tested copy both match each manifest digest",
+  "sourceSetSha256": "a82dca067bf21de37c6b18550c432ede9454ac25ddb2febe34aaab437506846e",
+  "configurations": [
+    "Debug",
+    "Release"
+  ],
+  "results": [
+    {
+      "check": "static",
+      "exit": 0,
+      "tail": "PASS: fixed37 span699B; immutable first33/34 facts retained; same-self witness and next4d92d8 verified"
+    },
+    {
+      "check": "static-negative",
+      "exit": 0,
+      "tail": "PASS: 45 static negative cases; exact baseline ELF pinned"
+    },
+    {
+      "check": "shared-delta",
+      "exit": 0,
+      "tail": "PASS: exactly4 shared files; preserved before bytes and exact forward/reverse patch"
+    },
+    {
+      "check": "PlayerConstructionPrefix37-build-Debug",
+      "exit": 0,
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:56.91"
+    },
+    {
+      "check": "PlayerConstructionPrefix37-Debug",
+      "exit": 0,
+      "tail": "PASS: 558349 assertions; 80 managed failures; fixed33/34/37 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928"
+    },
+    {
+      "check": "PlayerConstructionPrefix37-build-Release",
+      "exit": 0,
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:55.64"
+    },
+    {
+      "check": "PlayerConstructionPrefix37-Release",
+      "exit": 0,
+      "tail": "PASS: 558349 assertions; 80 managed failures; fixed33/34/37 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928"
+    }
+  ],
+  "postValidationChanges": "Only this evidence, acceptance summary, README and delivery manifest; no source/tool/project changed"
+}

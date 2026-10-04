@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "3ea66afb53610319ecc7dad50fee660c4238fc66",
+  "fixedPublicEntries": [
+    33,
+    34,
+    37
+  ],
+  "oldStageValuesPreserved": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "newStageValue": 5,
+  "sameActualOwnerAt268": true,
+  "last37Call": "4d92c6",
+  "pendingCall": "4d92d8",
+  "pendingEntry": "4f367a",
+  "pendingOffset": "875a8",
+  "newMember875a8Constructed": false,
+  "independentlyUnresolvedMembers": 24,
+  "inventoryReductionFromComposition": 0,
+  "sharedFilesChanged": 4,
+  "unchangedDependencies": 458,
+  "legacy34TestChange": "One strict API shape assertion, fixed3 names and actual globals only",
+  "currentValidationSteps": 15,
+  "newStaticNegativeCases": 45,
+  "assertionsPerConfiguration": {
+    "prefix33": 530409,
+    "prefix34": 556796,
+    "prefix37": 558349
+  },
+  "failureCasesPerConfiguration": {
+    "prefix33": 73,
+    "prefix34": 73,
+    "prefix37": 80
+  },
+  "warmClrAllocatedBytes": {
+    "prefix33": 361016,
+    "prefix34": 361176,
+    "prefix37": 361928,
+    "increase37Versus34": 752
+  },
+  "allocationLimits": "Warm CLR construction+disposal only; not retained/peak/native sizeof/pool capacity",
+  "realRules": 16,
+  "realBindings": 464,
+  "wholePlayerConstructed": false,
+  "fullServerBuildClaimed": false,
+  "baselineValidationSteps": 9,
+  "beforeCurrentComparison": {
+    "legacy33SourceUnchanged": true,
+    "legacy34ApiOnlyLineMigration": true,
+    "oldBehaviorOutputsEqual": true,
+    "oldGoldenJsonEqual": true,
+    "allocationDiagnosticsEqual": true
+  },
+  "compiledMutants": {
+    "baselinePassed": true,
+    "rejected": 10,
+    "compilationFailures": 0
+  },
+  "freshSourceValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "steps": 7,
+    "sourceToolProjectFilesUnchanged": 309,
+    "binObjOrCacheCopied": false,
+    "sourceSetSha256": "a82dca067bf21de37c6b18550c432ede9454ac25ddb2febe34aaab437506846e"
+  }
+}

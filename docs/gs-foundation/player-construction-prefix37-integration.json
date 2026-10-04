@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "2794b8168e9a4e65c44872780571b61035724949",
+  "frozenWhitelistSha256": "d13aa710108ee3ab5752bbfa5eabfa32558c1ca7588c99a5177276b75b0e3281",
+  "payloadFiles": 31,
+  "existingProductionChanges": 3,
+  "existingTestChanges": 1,
+  "newProductionFiles": 0,
+  "unchangedDependencies": 458,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newChecksPerConfiguration": 558349,
+    "failureCasesPerConfiguration": 80,
+    "finiteValidationSteps": 7,
+    "sourceSpanStart": "4d9010",
+    "sourceSpanEndExclusive": "4d92cb",
+    "sourceSpanBytes": 699,
+    "sourceSpanSha256": "c4eeb372b9497b2a5b3f59bc9b1825464b3abd7f5d9d88540ab7da4b7d22aaf2",
+    "staticNegativeChecks": 45,
+    "sharedDeltasExactlyReversible": 4,
+    "sourceOnlySnapshotFiles": 489,
+    "cleanServer": {
+      "committedSourceBase": "2794b8168e9a4e65c44872780571b61035724949",
+      "cleanOwnFiles": 272,
+      "sourceInventorySha256": "190f4b4a7fd517a0012be60ba2a617d0b3c21c0d1e959d3e819c21e1d1a8c03b",
+      "overlays": {
+        "server/GS/PlayerConstructionPrefix/New_PlayerConstructionPrefix.cs": "0674327f7f42e469673687881bca8274ad92f4d0123a417256c9e012e06557d1",
+        "server/GS/PlayerConstructionPrefix/PlayerPrefixSourceFacts.cs": "c1a335da80323ae27934b58dd5664189aefea526c5122ee6eb0b9d75fbf1e778",
+        "server/GS/PlayerConstructionPrefix/Recovered.GsPlayerConstructionPrefix.csproj": "fcb7e879cd2658dc49679487f653fa6aaf62e20336d5d27e0a531d01be3dc5d6"
+      },
+      "mainCompileItems": 168,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "43cc36a962b2d3d10ad5a36b8b4686f3f1fb82b77d1770efd485a4977daa89c0",
+        "GsFoundation.SetupPayload.dll": "cbd383b18b9db5e5d82214eb5fd9e1ee618940ff30792f4619f3b4c895c827dd",
+        "GsFoundation.SetupSend.LinuxX64.dll": "9a774021970b9789d423197cbd9a8b9a136445c4e7486662cf0ba5e225fa2b45",
+        "GsFoundation.SocketStartup.dll": "aa83ff93c1808c2625071d2f02b357bc9057604695f06d849cfcae30d020a303"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverStarted": false,
+      "originalExecuted": false,
+      "worldAssetsCopied": false
+    },
+    "oldBeforeCurrentSuitesRerunByParent": false,
+    "compiledMutantsRerunByParent": false
+  },
+  "workerAdditionalValidation": {
+    "old33BeforeCurrentBothConfigurations": [
+      530409,
+      73
+    ],
+    "old34BeforeCurrentBothConfigurations": [
+      556796,
+      73
+    ],
+    "oldBehaviorPassAndJsonOutputsEqual": true,
+    "old33TestSourceUnchanged": true,
+    "old34TestSourceChange": "One exact API shape assertion; three named fixed factories and the actual globals parameter only",
+    "compiledMutantsKilled": 10,
+    "cleanSourceFiles": 489
+  },
+  "parentEvidenceSha256": {
+    "player-prefix37-parent-tests.txt": "dea880366c2ce4dfe4a10842140c5b13d062bc13c9703310445d26c9771dc804",
+    "player-prefix37-parent-clean.txt": "8823b1cb8325c3335f9717790358eff0213ceb62e9b53e00d6e7675c9ca67442"
+  },
+  "warmClrAllocatedBytes": {
+    "prefix33": 361016,
+    "prefix34": 361176,
+    "prefix37": 361928,
+    "increase37Versus34": 752,
+    "scope": "One warm construction plus disposal; not retained/peak/native-size/pool evidence"
+  },
+  "boundaries": [
+    "Fixed33/34/37 entries each own their actual members; +268 references that same enclosing owner. Existing stage values0..4 are retained and37 uses appended5.",
+    "The37 entry directly holds the already accepted +87328,+874f8,+87558 objects in original call order; no successful callback, token or separate root substitutes for them.",
+    "Stops before4d92d8→4f367a/+875a8. Independent unresolved members remain24; this composition does not reduce that inventory again.",
+    "Native EH, the next member cleanup, remaining Player fields/pool and full ServerReady remain unclosed.",
+    "No original GS/vendor/Lua execution, worlddb authority or continuation of the paused column16 analysis."
+  ],
+  "reviewedWhitespaceDiagnostics": {
+    "frozenPatchContextLines": 2,
+    "frozenVerifierLineTrailingSpace": 1,
+    "policy": "Preserve accepted hash-pinned bytes; no behavioral issue or unstaged generated source change"
+  }
+}

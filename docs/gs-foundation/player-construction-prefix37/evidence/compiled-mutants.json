@@ -1,0 +1,68 @@
+[
+  {
+    "name": "baseline",
+    "buildExit": 0,
+    "testExit": 0,
+    "diagnostic": "PASS: 558349 assertions; 80 managed failures; fixed33/34/37 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928"
+  },
+  {
+    "name": "old34 silently extends to37",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: original34 stop unchanged"
+  },
+  {
+    "name": "new37 incorrectly stops at34",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: 37 returns actual three members and stops before unaccepted +875a8"
+  },
+  {
+    "name": "wrong first added factory",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual correct independent factory held per slot"
+  },
+  {
+    "name": "same-self replaced by another root",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: same actual root owns +268; no wrapped older root"
+  },
+  {
+    "name": "old34 next-site overwritten",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: original34 stop unchanged"
+  },
+  {
+    "name": "37 published as34 stage",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: 37 returns actual three members and stops before unaccepted +875a8"
+  },
+  {
+    "name": "last added member omitted from cleanup",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: all actual returned references drained"
+  },
+  {
+    "name": "failed added member ownership discarded",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL wrong error: actual37 suffix cleanup refusal"
+  },
+  {
+    "name": "new observations fabricated from zero",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: same actual new member observation and preserved old unknowns/gaps"
+  },
+  {
+    "name": "local disposal destroys shared rules",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.ObjectDisposedException: Cannot access a disposed object."
+  }
+]

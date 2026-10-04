@@ -611,6 +611,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The unpublished Async owner](async-unpublished-owner/README.md) constructs the existing real object, then executes its direct destructor and managed ownership drop without source Release or FreshCleanup. Reference count stays1, +98 stays unknown and the source-known byte count stays144. Independent Debug/Release each pass eight scenarios/13,086 checks; four static tests and the latest clean server build pass0/0. [Integration evidence](async-unpublished-owner-integration.json) separately records the unchanged old before/current suite and fifteen worker-killed mutants. This adds one production file with zero existing production edits. Source allocation/deallocation aliases are documented without inferring a unique C++ expression. Init resource cleanup, installed lifetime and epoll ownership remain open.
 
+## Stage 139: fixed37-call Player construction on the same owner
+
+[The37-call entry](player-construction-prefix37/README.md) directly owns the three accepted members after+872e8, preserving fixed33/fixed34 and the same +268 owner identity. Independent Debug/Release each pass558,349 checks/80 failures;45 source negatives, four reversible changes,458 unchanged dependencies and the latest clean server build pass0/0. [Integration evidence](player-construction-prefix37-integration.json) distinguishes worker before/current comparisons and ten killed mutants. The old34 test changes only its strict API-shape assertion; original behavior/PASS/JSON remains equal. One warm37 operation allocates361,928 CLR bytes,752 above34. The path stops before4d92d8→4f367a/+875a8; independent unclosed members remain24 and full Player is not ready.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
