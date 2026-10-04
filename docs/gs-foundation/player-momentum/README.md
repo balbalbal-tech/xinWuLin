@@ -2,7 +2,7 @@
 
 This slice executes the normal `KPlayer +0x871a8 → a8d350` constructor order over real scoped managed resources. One actual General/vector/map owner exists before the first member. The cold member loads the original file through the same-arena INI chain, mutates that same rules owner in source order, releases the INI, stores the attempt byte and writes its own 52-byte logical footprint. Warm members share those rules and skip loading only when the byte equals1.
 
-The original package produces 17 sections/152 keys, then16 rules/464 bindings. Tests construct two local members, including a warm member after the borrowed VFS and INI pool have been disposed, so an accidental re-open would fail. This does not construct a whole Player, initialize a Player pool, change its capacity or automatically reduce the documented29 unresolved-member count.
+The original package produces 17 sections/152 keys, then16 rules/464 bindings. Tests construct two local members, including a warm member after the borrowed VFS and INI pool have been disposed, so an accidental re-open would fail. This slice was accepted in commit5f57162. It closes one independently counted initial Player member, reducing that inventory from29 to28. It does not construct a whole Player, initialize a Player pool or change its capacity. The original pre-acceptance wording and manifest are preserved in [the documentation revision](../player-momentum-documentation-revisions/accepted-stage126/revision.json); the accepted behavior and tests are unchanged.
 
 ## Actual API and lifetime
 
