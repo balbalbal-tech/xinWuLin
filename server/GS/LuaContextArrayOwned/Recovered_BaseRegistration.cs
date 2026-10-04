@@ -63,6 +63,8 @@ public sealed class Recovered_BaseRegistrationPrefix : IDisposable
             Claims.Add(startup, this);
         }
     }
+    internal bool NewReturnedFor(Recovered_ColdStartup startup)
+        => ReferenceEquals(_startup, startup) && OriginalLoopReturnedNormally && CompletedEntries == 35 && _allowFixedRehash;
     private void Step(uint address) => _trace.Add(new(CurrentEntry, address));
     private New_BaseRegistrationPhase Stop(New_BaseRegistrationPhase phase, uint address)
     { UnreachedSourceAddress = address; return Phase = phase; }

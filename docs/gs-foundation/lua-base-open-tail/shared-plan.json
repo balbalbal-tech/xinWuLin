@@ -1,0 +1,34 @@
+{
+  "baseCommit": "0e587862da154ea8a19adce3b59552d847172cfa",
+  "changes": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StackTablePush.cs",
+      "beforeSha256": "d29398c00debcbe1015c6b026d28122e7a9c05a68e8f86386bcd48011d225e71"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+      "beforeSha256": "2631d1e61bd41f1b0ca2ba60baa78398ae00728157545ba0f340a727f8f8478e"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs",
+      "beforeSha256": "64af0646b5baccc4b9a15348a950013b09746fed5062f3debe985741795cf5f7"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_BaseValueCopy.cs",
+      "beforeSha256": "236464d77fb60d56b37e9991353142a90b16bccf7512535874bf9270e63083e6"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_ColdStorage.cs",
+      "beforeSha256": "b654224bb96bdc6de37cd9d945c97e1708190b5f677258afb4a468740907cf30"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_BaseRegistration.cs",
+      "beforeSha256": "5e2eaf052d552eddf8e41bb21aa8fd3846a5ca23a528dce7bf880df610e1f5d2"
+    }
+  ],
+  "newSources": [
+    "server/GS/LuaFreshTable/Recovered_StringValue.cs",
+    "server/GS/LuaContextArrayOwned/Recovered_BaseOpenTail.cs"
+  ],
+  "boundary": "f96b99 before nup=1 closure call"
+}

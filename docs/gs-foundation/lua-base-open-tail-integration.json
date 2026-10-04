@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "01180abfe51c58d6afd576a1f36c4069c010d979",
+  "frozenChecksumsSha256": "b63917de4fe4e4260b37a75c57bd7ecb5c39d02e1bfc393092e3002976dc7d29",
+  "payloadFiles": 40,
+  "existingProductionChanges": 6,
+  "newProductionFiles": 2,
+  "parentIndependentValidation": {
+    "configuration": "Release",
+    "newScenarios": 41,
+    "newChecks": 1352,
+    "sourceGraphModelChecks": 7422,
+    "sourceRanges": 9,
+    "sourceBytes": 1991,
+    "sourceInstructions": 19,
+    "sourceCalls": 15,
+    "vectors": 17,
+    "graphSlots": 64,
+    "compatibilityChecks": 35,
+    "exactBeforeFiles": 457,
+    "reversibleSharedBlocks": 6,
+    "generatedResultsAndVectorsEqualFrozen": true,
+    "cleanServer": {
+      "committedSourceBase": "01180abfe51c58d6afd576a1f36c4069c010d979",
+      "cleanOwnFiles": 274,
+      "sourceInventorySha256": "fc99cc684230b37697ec8c202c3a000e93c5c6e97a55d7b2e6a34007d2aa0a11",
+      "overlays": {
+        "server/GS/LuaContextArrayOwned/Recovered_BaseRegistration.cs": "b2df893dc9412b33d2c1f63b876c30afd0563edf6fe8fdd0cdc140062b0f125e",
+        "server/GS/LuaFreshTable/Recovered_BaseValueCopy.cs": "a2154d9ae08246da13c0f9267747d08cc8bef1cefe71fb63f6bafdd825a52cda",
+        "server/GS/LuaFreshTable/Recovered_ColdStorage.cs": "23a475e02c9a909813a64263c9f159629eb8f9bcc330ba3285938eb2ad10ec68",
+        "server/GS/LuaFreshTable/Recovered_StackTablePush.cs": "58c462781be0286b5afa03bdb5509bd1269c1d66998e1fea6e27033ebdb2a012",
+        "server/GS/LuaFreshTable/Recovered_StartupClosure.cs": "6bc76db98443be66c5b5e4c8ca352aa2308f0290a798a3602d813ef14b95e623",
+        "server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs": "e56f46bf3d6a87d105d41e599c6d8a5c970b0b7d500b1dd6dc8af4d1362e97cd",
+        "server/GS/LuaContextArrayOwned/Recovered_BaseOpenTail.cs": "84644d916c0dad6d7ca76d4f497991ea998e4dc5f3f1848bc4118b11f8702f38",
+        "server/GS/LuaFreshTable/Recovered_StringValue.cs": "2c9241b98d15f2aac3d14e1459cd3416b8db46031b5233bd95768ee5ab71ca0b"
+      },
+      "mainCompileItems": 172,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "15e645b9fd9474944eef37d40448ff780f125ad1b761f6a2696500508ec9a656",
+        "GsFoundation.SetupPayload.dll": "18701b42598ab801121335cf218f04da6e5568fc72613140a200e0d664bac641",
+        "GsFoundation.SetupSend.LinuxX64.dll": "d05430275412aaebb1eb4717e6954ab69657de29d6abf8f4afbaa3734ea0b61e",
+        "GsFoundation.SocketStartup.dll": "30a2d1d60168e99e4eeb980068898a537f9022ccf3288686af6777b130dca3e8"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverStarted": false,
+      "originalExecuted": false,
+      "worldAssetsCopied": false
+    },
+    "debugRun": false,
+    "oldBeforeCurrentMatrixRerunByParent": false
+  },
+  "workerAdditionalValidation": {
+    "releaseBuilds": 14,
+    "oldSuites": 6,
+    "identicalBeforeCurrentJsonOutputs": 15,
+    "priorRehashSourceChecks": 20510,
+    "legacy31And35EntriesUnchanged": true,
+    "nestedHistoricalMatricesRerun": false
+  },
+  "parentEvidenceSha256": {
+    "lua-base-open-tail-parent-build.txt": "ba07fafe8ad6ba6e3a85b4c806860b5072280f336d00c2885768ee0d9cafb202",
+    "lua-base-open-tail-parent-tests.txt": "2c3db47514ee3c243610777ecedd0c292fa523cb9334968a50e211feb98d635e",
+    "lua-base-open-tail-parent-static.txt": "e04df1533dd8b701d191767827c030e5ae36fc416a9c2646862673adc896e316",
+    "lua-base-open-tail-parent-clean.txt": "81996e00a1e719406a1caeef1f9f9fd437ff812eb09ac2cbccf0354249a714e5"
+  },
+  "reachedState": {
+    "versionValue": "Lua 4.0",
+    "versionKey": "_VERSION",
+    "versionNode": 57,
+    "pendingString": "foreachvar",
+    "strings": 56,
+    "closures": 36,
+    "top": 1,
+    "nodeCount": 64,
+    "firstFreeIndex": 56,
+    "sourceB0": 168256,
+    "nextBoundary": "f96b99: f85b35(fn=f96b0c,nup=1)"
+  },
+  "boundaries": [
+    "Actual interned string identity is held in stack/node typed backing; payload reference precedes tag write in string push, and the global value word precedes reference copy. Unknown padding is not upgraded.",
+    "_VERSION chains11→57, stores tag3 and the same Lua4.0 string, then pops once. The first foreachvar string is pushed before the explicit nup1 boundary.",
+    "String/closure overwrite removes the former typed reference at the payload store. NEW backing budgets, early borrowed-prefix disposal and final real-owner disposal are explicit.",
+    "Existing closure-only relocation/rehash accurately refuse unsupported resident string-value paths; no closure sidecar substitutes for a string value.",
+    "The compatibility loop reads table names only and uses f96b0c for its closures; unused table+8 entries are not treated as the new closure functions.",
+    "Base opener return, nup1 closure, native EH/GC, executable functions/hosts and ServerReady remain unclosed. No original GS/vendor/Lua execution or worlddb authority."
+  ],
+  "reviewedWhitespaceDiagnostics": {
+    "frozenAssemblyTrailingWhitespaceLines": 2,
+    "frozenAssemblyFinalBlankLine": 1,
+    "policy": "Preserve exactly regenerated, hash-pinned original-byte witness text"
+  }
+}

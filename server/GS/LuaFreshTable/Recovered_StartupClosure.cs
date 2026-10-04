@@ -68,7 +68,7 @@ public sealed partial class Recovered_StackCells
     { if (_closureReferences is not null) _closureReferences[cell] = null; if (_cellWriteKinds is not null) _cellWriteKinds[cell] &= unchecked((byte)~4); }
     private void NewReleaseStackClosureReferences() => _closureReferences = null;
     internal void Recovered_StoreClosureAtF92445(int cell, Recovered_ClosureAtF89ce4 closure)
-    { _tableReferences![cell] = null; _closureReferences![cell] = closure; _cellWriteKinds![cell] = (byte)((_cellWriteKinds[cell] & ~1) | 4); }
+    { NewDropStringReferenceForOtherWrite(cell); _tableReferences![cell] = null; _closureReferences![cell] = closure; _cellWriteKinds![cell] = (byte)((_cellWriteKinds[cell] & ~1) | 4); }
     internal void Recovered_StoreClosureTypeAtF92450(int cell)
     { BinaryPrimitives.WriteInt32LittleEndian(_bytes!.AsSpan(cell * 16), 5); _cellWriteKinds![cell] |= 2; }
 }

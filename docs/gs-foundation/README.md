@@ -623,6 +623,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The data alias](buffer-data-alias/README.md) exposes the same actual payload backing to trusted friend code through an owned synchronous borrow. It preserves source reference counts, invalidates identity after final Release, and rejects reentrant release/disposal or conflicting borrows. Independent Debug/Release each pass eleven scenarios/1,506 checks, four static tests and the latest clean server build0/0. [Integration evidence](buffer-data-alias-integration.json) separately records twenty necessary old runs and nineteen worker-killed mutants. The sole production change is the Buffer allocator. Already-extracted Span values cannot be remotely revoked; internal callers must use them only within the borrow lifetime. Async Init/resource cleanup and epoll installation remain open.
 
+## Stage 142: real string TValue in the base opener tail
+
+[The string tail](lua-base-open-tail/README.md) interns and pushes `Lua 4.0`, assigns it as a real tag3 value to_VERSION at node57, pops once, then pushes the first foreachvar string. Independent Release acceptance passes41 scenarios/1,352 checks,7,422 source/full-graph checks and35 compatibility checks;457 exact before files and the latest clean server build pass0/0. [Integration evidence](lua-base-open-tail-integration.json) separates the worker’s14 builds/15 unchanged old JSON outputs. Actual string backing, mixed-type overwrites, failure prefixes and final owner cleanup are tested. The result has56 strings,36 closures,top1,firstfree56 and sourceB0=168256. Execution stops before f96b99’s nup1 closure; the base opener and executable functions are still incomplete.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

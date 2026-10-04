@@ -13,7 +13,7 @@ public sealed partial class Recovered_TableNodes
         }
     }
     internal void Recovered_ValueReferenceAtF92cdb(int index, Recovered_ClosureAtF89ce4 closure)
-    { _closureValues![index] = closure; _known!.AsSpan(index * 40 + 24, 8).Fill((byte)New_TableByteKind.ManagedReference); }
+    { NewDropStringValueForClosureWrite(index); _closureValues![index] = closure; _known!.AsSpan(index * 40 + 24, 8).Fill((byte)New_TableByteKind.ManagedReference); }
 }
 public static partial class Recovered_TableNodeStrings
 {

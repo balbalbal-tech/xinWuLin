@@ -1,0 +1,70 @@
+{
+  "changes": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StackTablePush.cs",
+      "beforeSha256": "d29398c00debcbe1015c6b026d28122e7a9c05a68e8f86386bcd48011d225e71",
+      "afterSha256": "58c462781be0286b5afa03bdb5509bd1269c1d66998e1fea6e27033ebdb2a012",
+      "replacements": [
+        {
+          "before": "        if (offset >= 8 && (flags & 5) != 0) return new(null, New_StackCellByteKind.ManagedReference);\n        return new(null, New_StackCellByteKind.Unknown);\n    }\n    private byte? NewObserveWrittenStackByte(int cell, int offset) => NewObserveCellByte(cell, offset).Value;\n    internal bool NewHasTableReferenceBacking => _cellWriteKinds is not null;\n    internal void NewAllocateTableReferenceBacking()\n    {\n        Check(0);\n        if (_cellWriteKinds is not null) return;\n        var references = new Recovered_TableAtF8f6e8?[Capacity];\n        var kinds = new byte[Capacity]; // NEW evidence: zero flags mean unknown; native cell bytes are not initialized.\n        _tableReferences = references; _cellWriteKinds = kinds;\n    }\n    internal void Recovered_StoreTableAtF861d4(int cell, Recovered_TableAtF8f6e8 table)\n    { NewDropClosureReferenceForTableWrite(cell); _tableReferences![cell] = table; _cellWriteKinds![cell] |= 1; }\n    internal void Recovered_StoreTypeAtF861df(int cell)\n    { BinaryPrimitives.WriteInt32LittleEndian(_bytes!.AsSpan(cell * 16), 4); _cellWriteKinds![cell] |= 2; }\n    private void NewReleaseStackTableReferences() { NewReleaseStackClosureReferences(); _tableReferences = null; _cellWriteKinds = null; }\n",
+          "after": "        if (offset >= 8 && (flags & 13) != 0) return new(null, New_StackCellByteKind.ManagedReference);\n        return new(null, New_StackCellByteKind.Unknown);\n    }\n    private byte? NewObserveWrittenStackByte(int cell, int offset) => NewObserveCellByte(cell, offset).Value;\n    internal bool NewHasTableReferenceBacking => _cellWriteKinds is not null;\n    internal void NewAllocateTableReferenceBacking()\n    {\n        Check(0);\n        if (_cellWriteKinds is not null) return;\n        var references = new Recovered_TableAtF8f6e8?[Capacity];\n        var kinds = new byte[Capacity]; // NEW evidence: zero flags mean unknown; native cell bytes are not initialized.\n        _tableReferences = references; _cellWriteKinds = kinds;\n    }\n    internal void Recovered_StoreTableAtF861d4(int cell, Recovered_TableAtF8f6e8 table)\n    { NewDropStringReferenceForOtherWrite(cell); NewDropClosureReferenceForTableWrite(cell); _tableReferences![cell] = table; _cellWriteKinds![cell] |= 1; }\n    internal void Recovered_StoreTypeAtF861df(int cell)\n    { BinaryPrimitives.WriteInt32LittleEndian(_bytes!.AsSpan(cell * 16), 4); _cellWriteKinds![cell] |= 2; }\n    private void NewReleaseStackTableReferences() { NewReleaseStackStringReferences(); NewReleaseStackClosureReferences(); _tableReferences = null; _cellWriteKinds = null; }\n"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+      "beforeSha256": "2631d1e61bd41f1b0ca2ba60baa78398ae00728157545ba0f340a727f8f8478e",
+      "afterSha256": "6bc76db98443be66c5b5e4c8ca352aa2308f0290a798a3602d813ef14b95e623",
+      "replacements": [
+        {
+          "before": "    { _tableReferences![cell] = null; _closureReferences![cell] = closure; _cellWriteKinds![cell] = (byte)((_cellWriteKinds[cell] & ~1) | 4); }\n",
+          "after": "    { NewDropStringReferenceForOtherWrite(cell); _tableReferences![cell] = null; _closureReferences![cell] = closure; _cellWriteKinds![cell] = (byte)((_cellWriteKinds[cell] & ~1) | 4); }\n"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs",
+      "beforeSha256": "64af0646b5baccc4b9a15348a950013b09746fed5062f3debe985741795cf5f7",
+      "afterSha256": "e56f46bf3d6a87d105d41e599c6d8a5c970b0b7d500b1dd6dc8af4d1362e97cd",
+      "replacements": [
+        {
+          "before": "        ((_stringKeys?.LongLength ?? 0) + (_closureValues?.LongLength ?? 0)) * IntPtr.Size;\n    public bool NewStringWriteIncomplete => _stringWriteStopped;\n    public New_TableNodeReferenceObservation<Recovered_StringAtF8ed61> NewObserveStringKey(int index)\n    {\n        _ = GetPosition(index);\n        return PointerKnown(index, 8) && _stringKeys?[index] is { } key ? new(true, key) : new(false, null);\n    }\n    public New_TableNodeReferenceObservation<Recovered_ClosureAtF89ce4> NewObserveClosureValue(int index)\n    {\n        _ = GetPosition(index);\n        return PointerKnown(index, 24) && _closureValues?[index] is { } value ? new(true, value) : new(false, null);\n    }\n    private bool PointerKnown(int index, int offset)\n    {\n        for (int i = 0; i < 8; i++) if (_known![index * 40 + offset + i] != (byte)New_TableByteKind.ManagedReference) return false;\n        return true;\n    }\n    internal bool TryReadNodeType(int index, int offset, out int type)\n    {\n        type = 0;\n        for (int i = 0; i < 4; i++) if (_known![index * 40 + offset + i] != (byte)New_TableByteKind.SourceScalar) return false;\n        type = BinaryPrimitives.ReadInt32LittleEndian(_bytes!.AsSpan(index * 40 + offset)); return true;\n    }\n    internal New_TableNodeOutcome ReadNullNext(int index)\n    {\n        for (int i = 0; i < 8; i++)\n        {\n            var v = ObserveByte(index, 32 + i);\n            if (v.Kind == New_TableByteKind.ManagedReference) return New_TableNodeOutcome.UnsupportedNonNullNext;\n            if (v.Kind != New_TableByteKind.SourceNullPointer || v.Value != 0) return New_TableNodeOutcome.NextPointerUnavailable;\n        }\n        return New_TableNodeOutcome.NilSingletonReturned;\n    }\n    internal bool NewHasStringValueReferences => _stringKeys is not null && _closureValues is not null;\n    internal void NewAllocateStringValueReferences()\n    {\n        if (NewHasStringValueReferences) return;\n        var keys = new Recovered_StringAtF8ed61?[Count];\n        var values = new Recovered_ClosureAtF89ce4?[Count];\n        _stringKeys = keys; _closureValues = values; // publish only after both actual arrays exist\n    }\n    internal void Recovered_KeyWordAtF8fb1d(int index)\n    {\n        int at = index * 40;\n        // The caller's f92d15/f92d20 local key writes type3 and a string reference, not padding.\n        BinaryPrimitives.WriteInt32LittleEndian(_bytes!.AsSpan(at), 3);\n        _known!.AsSpan(at, 4).Fill((byte)New_TableByteKind.SourceScalar);\n        _known.AsSpan(at + 4, 4).Fill((byte)New_TableByteKind.Unknown);\n    }\n    internal void Recovered_KeyReferenceAtF8fb24(int index, Recovered_StringAtF8ed61 key)\n    { _stringKeys![index] = key; _known!.AsSpan(index * 40 + 8, 8).Fill((byte)New_TableByteKind.ManagedReference); }\n    internal void Recovered_ValueWordAtF92d49(int index, New_NodeSourceWord source)\n    {\n        int at = index * 40 + 16;\n        for (int i = 0; i < 8; i++)\n        {\n            bool known = (source.KnownMask & (1 << i)) != 0;\n            if (known) _bytes![at + i] = unchecked((byte)(source.Bits >> (8 * i)));\n            _known![at + i] = (byte)(known ? New_TableByteKind.SourceScalar : New_TableByteKind.Unknown);\n        }\n    }\n    internal void Recovered_ValueReferenceAtF92d50(int index, Recovered_ClosureAtF89ce4 closure)\n    { _closureValues![index] = closure; _known!.AsSpan(index * 40 + 24, 8).Fill((byte)New_TableByteKind.ManagedReference); }\n    internal void NewStopStringWrite() => _stringWriteStopped = true;\n    private void NewReleaseStringValueReferences() { _stringKeys = null; _closureValues = null; NewReleaseNodeLinks(); }\n",
+          "after": "        ((_stringKeys?.LongLength ?? 0) + (_closureValues?.LongLength ?? 0)) * IntPtr.Size + NewStringOnlyValueReferenceBackingBytes;\n    public bool NewStringWriteIncomplete => _stringWriteStopped;\n    public New_TableNodeReferenceObservation<Recovered_StringAtF8ed61> NewObserveStringKey(int index)\n    {\n        _ = GetPosition(index);\n        return PointerKnown(index, 8) && _stringKeys?[index] is { } key ? new(true, key) : new(false, null);\n    }\n    public New_TableNodeReferenceObservation<Recovered_ClosureAtF89ce4> NewObserveClosureValue(int index)\n    {\n        _ = GetPosition(index);\n        return PointerKnown(index, 24) && _closureValues?[index] is { } value ? new(true, value) : new(false, null);\n    }\n    private bool PointerKnown(int index, int offset)\n    {\n        for (int i = 0; i < 8; i++) if (_known![index * 40 + offset + i] != (byte)New_TableByteKind.ManagedReference) return false;\n        return true;\n    }\n    internal bool TryReadNodeType(int index, int offset, out int type)\n    {\n        type = 0;\n        for (int i = 0; i < 4; i++) if (_known![index * 40 + offset + i] != (byte)New_TableByteKind.SourceScalar) return false;\n        type = BinaryPrimitives.ReadInt32LittleEndian(_bytes!.AsSpan(index * 40 + offset)); return true;\n    }\n    internal New_TableNodeOutcome ReadNullNext(int index)\n    {\n        for (int i = 0; i < 8; i++)\n        {\n            var v = ObserveByte(index, 32 + i);\n            if (v.Kind == New_TableByteKind.ManagedReference) return New_TableNodeOutcome.UnsupportedNonNullNext;\n            if (v.Kind != New_TableByteKind.SourceNullPointer || v.Value != 0) return New_TableNodeOutcome.NextPointerUnavailable;\n        }\n        return New_TableNodeOutcome.NilSingletonReturned;\n    }\n    internal bool NewHasStringValueReferences => _stringKeys is not null && _closureValues is not null;\n    internal void NewAllocateStringValueReferences()\n    {\n        if (NewHasStringValueReferences) return;\n        var keys = new Recovered_StringAtF8ed61?[Count];\n        var values = new Recovered_ClosureAtF89ce4?[Count];\n        _stringKeys = keys; _closureValues = values; // publish only after both actual arrays exist\n    }\n    internal void Recovered_KeyWordAtF8fb1d(int index)\n    {\n        int at = index * 40;\n        // The caller's f92d15/f92d20 local key writes type3 and a string reference, not padding.\n        BinaryPrimitives.WriteInt32LittleEndian(_bytes!.AsSpan(at), 3);\n        _known!.AsSpan(at, 4).Fill((byte)New_TableByteKind.SourceScalar);\n        _known.AsSpan(at + 4, 4).Fill((byte)New_TableByteKind.Unknown);\n    }\n    internal void Recovered_KeyReferenceAtF8fb24(int index, Recovered_StringAtF8ed61 key)\n    { _stringKeys![index] = key; _known!.AsSpan(index * 40 + 8, 8).Fill((byte)New_TableByteKind.ManagedReference); }\n    internal void Recovered_ValueWordAtF92d49(int index, New_NodeSourceWord source)\n    {\n        int at = index * 40 + 16;\n        for (int i = 0; i < 8; i++)\n        {\n            bool known = (source.KnownMask & (1 << i)) != 0;\n            if (known) _bytes![at + i] = unchecked((byte)(source.Bits >> (8 * i)));\n            _known![at + i] = (byte)(known ? New_TableByteKind.SourceScalar : New_TableByteKind.Unknown);\n        }\n    }\n    internal void Recovered_ValueReferenceAtF92d50(int index, Recovered_ClosureAtF89ce4 closure)\n    { NewDropStringValueForClosureWrite(index); _closureValues![index] = closure; _known!.AsSpan(index * 40 + 24, 8).Fill((byte)New_TableByteKind.ManagedReference); }\n    internal void NewStopStringWrite() => _stringWriteStopped = true;\n    private void NewReleaseStringValueReferences() { NewReleaseStringOnlyValues(); _stringKeys = null; _closureValues = null; NewReleaseNodeLinks(); }\n"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_BaseValueCopy.cs",
+      "beforeSha256": "236464d77fb60d56b37e9991353142a90b16bccf7512535874bf9270e63083e6",
+      "afterSha256": "a2154d9ae08246da13c0f9267747d08cc8bef1cefe71fb63f6bafdd825a52cda",
+      "replacements": [
+        {
+          "before": "    { _closureValues![index] = closure; _known!.AsSpan(index * 40 + 24, 8).Fill((byte)New_TableByteKind.ManagedReference); }\n",
+          "after": "    { NewDropStringValueForClosureWrite(index); _closureValues![index] = closure; _known!.AsSpan(index * 40 + 24, 8).Fill((byte)New_TableByteKind.ManagedReference); }\n"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_ColdStorage.cs",
+      "beforeSha256": "b654224bb96bdc6de37cd9d945c97e1708190b5f677258afb4a468740907cf30",
+      "afterSha256": "23a475e02c9a909813a64263c9f159629eb8f9bcc330ba3285938eb2ad10ec68",
+      "replacements": [
+        {
+          "before": "        (Stack?.NewStackTableReferenceBackingBytes ?? 0) + (Stack?.NewStackClosureReferenceBackingBytes ?? 0) +\n",
+          "after": "        (Stack?.NewStackTableReferenceBackingBytes ?? 0) + (Stack?.NewStackClosureReferenceBackingBytes ?? 0) + (Stack?.NewStackStringReferenceBackingBytes ?? 0) +\n"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_BaseRegistration.cs",
+      "beforeSha256": "5e2eaf052d552eddf8e41bb21aa8fd3846a5ca23a528dce7bf880df610e1f5d2",
+      "afterSha256": "b2df893dc9412b33d2c1f63b876c30afd0563edf6fe8fdd0cdc140062b0f125e",
+      "replacements": [
+        {
+          "before": "    private void Step(uint address) => _trace.Add(new(CurrentEntry, address));\n",
+          "after": "    internal bool NewReturnedFor(Recovered_ColdStartup startup)\n        => ReferenceEquals(_startup, startup) && OriginalLoopReturnedNormally && CompletedEntries == 35 && _allowFixedRehash;\n    private void Step(uint address) => _trace.Add(new(CurrentEntry, address));\n"
+        }
+      ]
+    }
+  ]
+}

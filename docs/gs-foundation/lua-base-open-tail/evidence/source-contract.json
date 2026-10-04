@@ -1,0 +1,42 @@
+{
+  "mode": "fixed non-null C strings, actual same cold owner, original35 completed prefix",
+  "normalSequence": [
+    "f96c02 -> f85aec: strlen then actual intern",
+    "f85a83 captures top; f85a9d payload; f85aa8 type3; compare limit; f85ae2 advance",
+    "f96c15 -> f86223: capture top; intern _VERSION; actual context/tag dispatch",
+    "f92d36 pure key placement; f92d49 first word; f92d50 actual string reference",
+    "f8626f captured-top pop once",
+    "f96c21 -> f96b4b first foreachvar string push; stop before f96b99"
+  ],
+  "literals": {
+    "0x15805a0": "4c756120342e3000",
+    "0x15805a8": "5f56455253494f4e00",
+    "0x158044b": "666f726561636876617200"
+  },
+  "normalRaw10000": {
+    "strings": 56,
+    "closures": 36,
+    "top": 1,
+    "b0": 168256,
+    "size": 64,
+    "firstfree": 56,
+    "versionNode": 57,
+    "versionMain": 11
+  },
+  "sourceNetCharge": 136,
+  "newReferenceBudget": {
+    "stack": "actual Capacity*8 string reference slots",
+    "nodes": "actual Nodes.Count*8 string value reference slots",
+    "raw10000StackBytes": 80480,
+    "nodeBytes": 512,
+    "exclusions": "runtime object/array headers, diagnostic receipts/traces, JIT and runtime costs are not measured; no total CLR or native heap claim"
+  },
+  "nextMissing": "f85b35(nup=1,fn=f96b0c), 48-byte closure with actual copied string TValue upvalue",
+  "oldEndpointsUnchanged": [
+    "legacy31 pending tinsert rehash",
+    "explicit35 f96c02"
+  ],
+  "unimplementedStringRelocationStop": "f8faae before predecessor write",
+  "unimplementedStringRehashStop": "f8f96c before source key placement after actual new nodes/charge prefix",
+  "nativeExecution": false
+}

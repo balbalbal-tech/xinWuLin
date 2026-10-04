@@ -141,7 +141,7 @@ public sealed class Recovered_ColdStorage : IDisposable
         ThresholdAtA8 = new(unchecked(Tables.LastSourceAccountedAtB0 * 2UL), 0xf8e766);
     }
     public long NewOwnedBackingBytes => (Tables?.NewOwnedBackingBytes ?? 0) + (Stack?.NewOwnedBackingBytes ?? 0) +
-        (Stack?.NewStackTableReferenceBackingBytes ?? 0) + (Stack?.NewStackClosureReferenceBackingBytes ?? 0) +
+        (Stack?.NewStackTableReferenceBackingBytes ?? 0) + (Stack?.NewStackClosureReferenceBackingBytes ?? 0) + (Stack?.NewStackStringReferenceBackingBytes ?? 0) +
         (Buckets?.NewStringDomainBackingBytes ?? 0) + (Tags?.NewOwnedBackingBytes ?? 0) +
         (References?.NewOwnedBackingBytes ?? 0) + (Closures?.NewOwnedBackingBytes ?? 0);
     public void Dispose()
