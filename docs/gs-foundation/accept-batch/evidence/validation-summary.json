@@ -1,0 +1,220 @@
+{
+  "finalNewSuite": {
+    "Debug": {
+      "scenarios": 8,
+      "assertions": 169,
+      "actualOwnLoopbackClients": 42
+    },
+    "Release": {
+      "scenarios": 8,
+      "assertions": 169,
+      "actualOwnLoopbackClients": 42
+    }
+  },
+  "initialNewSuite": {
+    "eachConfiguration": "8 scenarios /161 assertions /40 actual own-loopback clients",
+    "subsequentChange": "Test-only real helper failure plus Release exception cross-case; no production delta or compilation fix"
+  },
+  "historicalRuns": [
+    {
+      "profile": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}"
+    },
+    {
+      "profile": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "--resolver-conflict",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "RESULT isolatedBinding assertions=3"
+    },
+    {
+      "profile": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "--binding-failure",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "RESULT isolatedBinding assertions=3"
+    },
+    {
+      "profile": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}"
+    },
+    {
+      "profile": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "--resolver-conflict",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "RESULT isolatedBinding assertions=3"
+    },
+    {
+      "profile": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "--binding-failure",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "RESULT isolatedBinding assertions=3"
+    },
+    {
+      "profile": "before",
+      "suite": "FormalAccept",
+      "configuration": "Debug",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "PASS 12 scenarios / 460 assertions / 136 actual own-loopback clients"
+    },
+    {
+      "profile": "before",
+      "suite": "FormalAccept",
+      "configuration": "Release",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "PASS 12 scenarios / 460 assertions / 136 actual own-loopback clients"
+    },
+    {
+      "profile": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}"
+    },
+    {
+      "profile": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "--resolver-conflict",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "RESULT isolatedBinding assertions=3"
+    },
+    {
+      "profile": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "--binding-failure",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "RESULT isolatedBinding assertions=3"
+    },
+    {
+      "profile": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}"
+    },
+    {
+      "profile": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "--resolver-conflict",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "RESULT isolatedBinding assertions=3"
+    },
+    {
+      "profile": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "--binding-failure",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "RESULT isolatedBinding assertions=3"
+    },
+    {
+      "profile": "current",
+      "suite": "FormalAccept",
+      "configuration": "Debug",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "PASS 12 scenarios / 460 assertions / 136 actual own-loopback clients"
+    },
+    {
+      "profile": "current",
+      "suite": "FormalAccept",
+      "configuration": "Release",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "PASS 12 scenarios / 460 assertions / 136 actual own-loopback clients"
+    }
+  ],
+  "requiredBuilds": 10,
+  "requiredRuns": 18,
+  "additionalInitialBuildsAndRuns": 2,
+  "warnings": 0,
+  "errors": 0,
+  "compiledMutants": {
+    "compiled": 12,
+    "nonzeroExits": 12,
+    "qualification": "All twelve compiled with0 warnings/errors and exited nonzero. Reviewed actual terminal/inner errors:11 test assertions and1 directly related reserved-slot guard. Build failure, timeout and unrelated environment errors were not counted.",
+    "reviewedResult": {
+      "testAssertionFailures": 11,
+      "relatedResourceGuards": 1,
+      "compileFailures": 0,
+      "timeouts": 0,
+      "unrelatedFailures": 0,
+      "notes": "The stop-on-first-cleanup-error mutation terminates at the actual helper failure/cleanup-record assertion, before the later multi-owner continuation assertions. No earlier masked assertion is inferred. The final mutant has a verified Task-wrapped expected-exception assertion in the full log."
+    }
+  },
+  "static": {
+    "scope": {
+      "beforeFiles": 34,
+      "new": 2,
+      "oldTestsChanged": false,
+      "originalExecuted": false,
+      "shared": 2,
+      "sourceGroups": 6,
+      "staticNegatives": 6
+    },
+    "source": {
+      "directCalls": 12,
+      "dotnetExecuted": false,
+      "evidenceNegativeCases": 4,
+      "functions": 4,
+      "indirectSites": 6,
+      "originalExecuted": false,
+      "ranges": 28,
+      "sourceBytesOnly": true
+    }
+  },
+  "productionShared": 2,
+  "productionNew": 2,
+  "oldTestsChanged": 0,
+  "beforeFiles": 34,
+  "projectReferenceChanges": [],
+  "compileRemoveChanges": [],
+  "workerCleanServerBuild": false,
+  "originalExecuted": false,
+  "limitations": [
+    "Fresh count0, NEW capacity1..32; no arbitrary existing output prefix ABI",
+    "No event reader/combined provider/session admission/receive/cipher execution/authentication",
+    "Original source40 semantic name unknown; actual startup writes0; no fabricated native pointer",
+    "Native Init0 and rare EINTR/fatal errno/close error were not newly runtime forced",
+    "No failed peer wire-byte count without an actual read",
+    "No finalizer/reaper; explicit owning cleanup remains required",
+    "Captured source rows and current owning wrapper slots are separate observations"
+  ]
+}

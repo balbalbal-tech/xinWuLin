@@ -11,7 +11,7 @@ namespace Jianxia2.Server.GS;
 /// Dispose consumes the actual initial source reference through Release to zero.
 /// This API supplies no event reader, data callbacks, authentication or readiness.
 /// Dispose is required; an interrupted cleanup remains bounded and retryable.</summary>
-public sealed class NewLinuxInstalledAsyncOwner : IDisposable
+public sealed partial class NewLinuxInstalledAsyncOwner : IDisposable
 {
     private readonly NewFormalOwnershipState state;
     private NewLinuxInstalledAsyncOwner(NewFormalOwnershipState state) => this.state = state;

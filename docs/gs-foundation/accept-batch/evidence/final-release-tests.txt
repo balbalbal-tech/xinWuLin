@@ -1,0 +1,9 @@
+PASS Known source fields, NEW bounds, active scope and real empty exhaustion
+PASS separate capacity/quota bounds and one-shot owning take
+PASS actual matching field98 store and full DWORD domain
+PASS real later helper failure reverses earlier successful ownership
+PASS actual current-owner retention across all source publication prefixes
+PASS current and reverse cleanup failures preserve roots and continue other owners
+PASS published batch cleanup continuation after completed actual UnInit
+PASS concurrent take, shutdown scope and post-shutdown actual Release
+PASS 8 scenarios / 169 assertions / 42 actual own-loopback clients

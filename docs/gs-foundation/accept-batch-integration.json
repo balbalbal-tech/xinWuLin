@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "stage": 165,
+  "parentBaseline": "bad101d6b8bbab10371d7b2325918e56ac00fd85",
+  "payloadManifestSha256": "881317feb9d7a8856b96017a59fba548705f92f3ab777f45ed77a3adcdb494c7",
+  "frozenFiles": 108,
+  "payloadFiles": 75,
+  "unchangedDependencies": 33,
+  "beforePins": 34,
+  "productionChanges": {
+    "shared": 2,
+    "new": 2,
+    "projectGraphChanged": false
+  },
+  "parentIndependentValidation": {
+    "freshSourceOnly": true,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "perConfiguration": {
+      "scenarios": 8,
+      "assertions": 169,
+      "actualOwnLoopbackClients": 42,
+      "warnings": 0,
+      "errors": 0
+    },
+    "static": {
+      "sourceRanges": 28,
+      "directCalls": 12,
+      "indirectCalls": 6,
+      "functionHashes": 4,
+      "evidenceNegativeCases": 4,
+      "scopeInvariantGroups": 6,
+      "scopeNegativeCases": 6
+    },
+    "cleanServer": {
+      "publishedSourceCommit": "bad101d6b8bbab10371d7b2325918e56ac00fd85",
+      "sourceFiles": 314,
+      "overlays": [
+        {
+          "path": "server/GS/AsyncStream/New_AsyncBatchField98.cs",
+          "sha256": "179004e32cacd8f19b96c49a3817553f67c0dd775f94ba0c16501d4d6db8ab3b"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/New_LinuxAcceptBatch.cs",
+          "sha256": "5f4c1e71fd3c299d61d4e3c59b2664570a745a16e5b4f1aaa28e54fdb7e1f88d"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/New_LinuxInstalledAsyncOwner.cs",
+          "sha256": "722d4adab44b71c26a766dedb2774469988b8f44d55677dec0182ce3dd05a5d8"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+          "sha256": "a2f8a246bc7349b5316fcd1e8d9a9c649b885f998e0896d3a88de39b75e3713c"
+        }
+      ],
+      "mainCompileItems": 193,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/",
+        "GS/AsyncStream/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "ccc7a10e45ad73831878e6a875869f73071c276564ef9757dba209f2d3034252",
+        "GsFoundation.SetupPayload.dll": "6dd1a29548845d3a09fe2c1e3e3484ade4b1caabf19c5613d77834846cc75d18",
+        "GsFoundation.SetupSend.LinuxX64.dll": "e6a9a222dca4f65c24dfb51f6cb0871cf9304268e2bf9bc84153a427dbc9ca10",
+        "GsFoundation.SocketStartup.dll": "c33e29146b5ef94ff2dc1d150d307081e3bf620d21209b789e06751305aba8f8",
+        "GsFoundation.AsyncStream.dll": "f5b40bb06a268fc2ae4cbb8dc5e7757a0fdde971b759df71f72a83212ea5fe36"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverExecuted": false,
+      "originalGsExecuted": false
+    }
+  },
+  "workerValidation": {
+    "historicalBuilds": 8,
+    "historicalRuns": 16,
+    "historicalSuites": [
+      "Startup",
+      "FormalAccept"
+    ],
+    "compiledMutants": 12,
+    "mutationOutcomes": {
+      "assertions": 11,
+      "relatedReservedSlotGuard": 1
+    },
+    "compilerOrTimeoutFailuresCounted": false
+  },
+  "implementedBoundary": "Fresh count0 owning batch, capacity1..32, actual formal helper and same-body +98 setter, source row writes, one-shot transfer, reverse cleanup and retained-owner retry. Source acceptor+08 is a separate successful-item quota; neither is a wall-clock timeout.",
+  "notImplemented": [
+    "Append to an existing source output array",
+    "Packed12 readiness scratch/epoll event consumption",
+    "Combined accept/event provider and its mixed ownership results",
+    "Session admission, cipher execution and authentication"
+  ],
+  "limits": [
+    "Native Init0, rare accept errno and native close failures not newly forced",
+    "NEW explicit Dispose and bounded resource policy, with no finalizer or automatic reclamation",
+    "Only own loopback sockets; no application server or original GS executed"
+  ],
+  "serverReady": false
+}

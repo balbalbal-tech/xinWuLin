@@ -106,7 +106,7 @@ public sealed partial class Recovered_KG_SocketServerAcceptor : IDisposable
     {
         lock (gate)
         {
-            if (newActiveEpollRegistrationSessions != 0) throw new InvalidOperationException("Cannot dispose acceptor while an epoll registration session is active.");
+            if (newActiveEpollRegistrationSessions != 0 || newActiveAcceptBatchScope is not null) throw new InvalidOperationException("Cannot dispose acceptor while a registration or accept-batch scope is active.");
             if (closed) return 1;
             closed = true;
             newEpollRegistrations?.RetireForEpollShutdown();

@@ -1,0 +1,276 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "readerSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+  "baselineCommit": "6d7b5aaa2f8d6cee335ff98ffdaf249389c8c84f",
+  "originalExecuted": false,
+  "dotnetExecuted": false,
+  "regions": [
+    {
+      "address": "0x4ab7c6",
+      "bytes": "837dc4000f8e2c01000048837db8000f842101000048837db0000f8416010000488b45b08b003b45c40f8f07010000",
+      "meaning": "batch requires positive capacity, nonnull array/count, count<=capacity; no negative-count guard"
+    },
+    {
+      "address": "0x4ab7f5",
+      "bytes": "488b45b08b003b45c40f84f1000000488b45c88b40208945ec",
+      "meaning": "already-full batch succeeds before loading epoll fd"
+    },
+    {
+      "address": "0x4ab813",
+      "bytes": "488b45c88b781c488b45c88b4818488b45c88b5010488b45c88b580c488b45c88b4014448b45ec488d75d8488934244589c14189f889de89c7",
+      "meaning": "same helper arguments from source fields14/0c/10/18/1c and saved20"
+    },
+    {
+      "address": "0x4ab854",
+      "bytes": "837de4fe0f8493000000837de4010f8594000000",
+      "meaning": "helper-2 normal break; non1 is batch failure"
+    },
+    {
+      "address": "0x4ab868",
+      "bytes": "488b45d84885c07415488b45c88b5040488b45d889d64889c7e81e080000",
+      "meaning": "copy acceptor+40 into actual accepted stream through4ac0a4"
+    },
+    {
+      "address": "0x4ab886",
+      "bytes": "488b45b08b00489848c1e004480345b8c70000008000488b45b08b00489848c1e004480345b8488b55d84889500848c745d8000000008345e801488b45b08b008d5001488b45b08910",
+      "meaning": "16-byte output row: flags800000, stream at8; local owner cleared; count increments"
+    },
+    {
+      "address": "0x4ab8cf",
+      "bytes": "488b45c88b40083b45e87e19488b45b08b003b45c40f9cc084c00f8524ffffff",
+      "meaning": "per-invocation successful-accept cap atthis+08 and output-capacity condition"
+    },
+    {
+      "address": "0x4ab8f5",
+      "bytes": "c745e001000000",
+      "meaning": "batch success result1"
+    },
+    {
+      "address": "0x4ab913",
+      "bytes": "488b45d8488b004883c010488b00488b55d84889d7ffd048c745d800000000",
+      "meaning": "failure releases pending local through vtable10 then clears local"
+    },
+    {
+      "address": "0x4ab934",
+      "bytes": "488b45b08b008d50ff488b45b08910488b45b08b00489848c1e004480345b8c70000000000488b45b08b00489848c1e004480345b8488b4008488945d8488b45b08b00489848c1e004480345b848c7400800000000",
+      "meaning": "reverse rollback decrements count, clears flags, saves pointer, clears output pointer"
+    },
+    {
+      "address": "0x4ab989",
+      "bytes": "488b45d84885c0741f488b45d8488b004883c010488b00488b55d84889d7ffd048c745d800000000837de8000f95c0836de80184c00f8570ffffff",
+      "meaning": "rollback releases nonnull body throughvtable10; postdecrements local accepted count"
+    },
+    {
+      "address": "0x4aba03",
+      "bytes": "488b45c88b402083f8ff0f8425010000837dc4000f8e1b01000048837db8000f841001000048837db0000f8405010000488b45b08b003b45c40f8ff6000000488b45b08b003b45c40f84e0000000",
+      "meaning": "event input/epoll checks and full-output success"
+    },
+    {
+      "address": "0x4aba51",
+      "bytes": "488b45b08b008b55c489d129c189c88945e448c745d000000000c745d8000000008b45e44898488b55c8488d4a28488b55d0488914248b55d8895424084889c64889cfe849060000488b45c848",
+      "meaning": "remaining capacity and 12-byte-zero resize value for actual scratch vector"
+    },
+    {
+      "address": "0x4abac0",
+      "bytes": "b9000000004889de89c7e829fcf9ff8945e0837de0007860",
+      "meaning": "epoll_wait timeout0; negative result immediately fails"
+    },
+    {
+      "address": "0x4abada",
+      "bytes": "488b45b08b00489848c1e004480345b8488b55e88b128910488b45b08b00489848c1e004480345b8488b55e8488b520448895008488345e80c488b45b08b008d5001488b45b08910",
+      "meaning": "copy kernel packed12 flags@0/data@4 into output stride16 flags@0/body@8; no refcount operation"
+    },
+    {
+      "address": "0x4abb7c",
+      "bytes": "488b45c0c70000000000488b4dc0488b55c88b5dd4488b45d889de4889c7e8ebfbffff8945ec837dec007429488b4dc0488b55c88b5dd4488b45d889de4889c7e80dfeffff8945ec837dec007407",
+      "meaning": "combiner resets count then calls accept and events; failure0 branches skip success"
+    },
+    {
+      "address": "0x4ac0a4",
+      "bytes": "554889e548897df88975f4488b45f88b55f4899098000000c9c3",
+      "meaning": "source setter copies one DWORD into stream+98; return value ignored by caller"
+    },
+    {
+      "address": "0x486491",
+      "bytes": "00488d4db889c64889dfe8a25602008945bc837dbc000f84cf",
+      "meaning": "direct caller argument setup and failure exit"
+    },
+    {
+      "address": "0x4864db",
+      "bytes": "044801d0488945c8e97c030000488b45c08b00250000800085c07426488b45c0488b4808488b4598488d55b44889ce4889c7e8705d010083f00184c00f",
+      "meaning": "accepted-record mask and direct admission call"
+    },
+    {
+      "address": "0x4865c1",
+      "bytes": "08488b004883c010488b00488b55c0488b52084889d7ffd0488b45c048c7400800000000e9",
+      "meaning": "userdata999999 readiness release and record pointer clear"
+    },
+    {
+      "address": "0x49c4d8",
+      "bytes": "89c148c1e1044801c84801c2488b45d048890248",
+      "meaning": "successful session admission stores stream into actual slot without AddRef at this store"
+    },
+    {
+      "address": "0x1c20740",
+      "bytes": "0000000000000000600ac20100000000f8b24a000000000072b44a000000000042bb4a0000000000",
+      "meaning": "acceptor vtable header/RTTI and Init/UnInit/combined entry"
+    },
+    {
+      "address": "0x1c20790",
+      "bytes": "e0bf4a0000000000f8bf4a000000000044a14a00000000007ca64a000000000016c04a0000000000cca64a00000000002ac04a000000000084ab4a000000000030b24a000000000098b24a00000000003ec04a00000000005ec04a0000000000",
+      "meaning": "Async vtable slots identify AddRef/Release/Recv/userdata accessors"
+    },
+    {
+      "address": "0x4ab300",
+      "bytes": "48897de8488975e08955dc894dd8448945d444894dd0",
+      "meaning": "Init argument capture: ECX parameter08, R8D receive, R9D send"
+    },
+    {
+      "address": "0x4ab324",
+      "bytes": "837dd8000f8eee000000837dd4000f8ee4000000837dd0000f8eda000000",
+      "meaning": "source requires three positive integer parameters"
+    },
+    {
+      "address": "0x4ab342",
+      "bytes": "488b45e88b55d8895008488b45e88b55d489500c488b45e88b55d0895010",
+      "meaning": "actual source stores parameter08/0c/10"
+    },
+    {
+      "address": "0x4ab3ed",
+      "bytes": "bf00010000e8d100faff488b55e8894220488b45e88b402083f8ff7412488b45e8c7404000000000c745f801000000",
+      "meaning": "real epoll_create result!=-1 precedes explicit source+40=0 and success"
+    },
+    {
+      "address": "0x48645e",
+      "bytes": "554889e5534883ec6848897d98c745b800000000488b4598488b90f8000000488b45988b8000010000488b4d98488d99b0000000488d4db889c64889dfe8a25602008945bc837dbc000f84cf03",
+      "meaning": "direct combined caller capacity from owner+100 and output array from+f8"
+    }
+  ],
+  "calls": [
+    {
+      "address": "0x4ab84c",
+      "target": "0x4ab4e6"
+    },
+    {
+      "address": "0x4ab881",
+      "target": "0x4ac0a4"
+    },
+    {
+      "address": "0x4aba94",
+      "target": "0x4ac0e2"
+    },
+    {
+      "address": "0x4abaa9",
+      "target": "0x4ac17e"
+    },
+    {
+      "address": "0x4abaca",
+      "target": "0x44b6f8"
+    },
+    {
+      "address": "0x4abb9a",
+      "target": "0x4ab78a"
+    },
+    {
+      "address": "0x4abbbc",
+      "target": "0x4ab9ce"
+    },
+    {
+      "address": "0x48649b",
+      "target": "0x4abb42"
+    },
+    {
+      "address": "0x48650d",
+      "target": "0x49c282"
+    },
+    {
+      "address": "0x486887",
+      "target": "0x49b746"
+    },
+    {
+      "address": "0x45379b",
+      "target": "0x48645e"
+    },
+    {
+      "address": "0x4ab3f2",
+      "target": "0x44b4c8"
+    }
+  ],
+  "functions": [
+    {
+      "address": "0x4ab78a",
+      "size": 580,
+      "name": "batch accept",
+      "sha256": "a681f5a179dcae798d6d4f84e43daa502abea8bec231aa04ac3581ff9084bd5f"
+    },
+    {
+      "address": "0x4ab9ce",
+      "size": 372,
+      "name": "event copy",
+      "sha256": "76e64d0284cab9045637f846643d7963652776a2374dc87427a4527cca0ee0e1"
+    },
+    {
+      "address": "0x4abb42",
+      "size": 153,
+      "name": "combined provider",
+      "sha256": "a8f54e9a9a33add2b6ed07bd211bac1f69865e634f5d705189c647ff955394c1"
+    },
+    {
+      "address": "0x4ac0a4",
+      "size": 26,
+      "name": "stream+98 writer",
+      "sha256": "0ae54385980712fd67305217d3989dad50033f1d63213d3788b868053caa74ef"
+    }
+  ],
+  "indirectCalls": [
+    {
+      "address": "0x4ab928",
+      "bytes": "ffd0",
+      "vtableOffset": "0x10",
+      "role": "release pending local"
+    },
+    {
+      "address": "0x4ab9a7",
+      "bytes": "ffd0",
+      "vtableOffset": "0x10",
+      "role": "release rolled-back accepted row"
+    },
+    {
+      "address": "0x4865d7",
+      "bytes": "ffd0",
+      "vtableOffset": "0x10",
+      "role": "release sentinel-userdata stream"
+    },
+    {
+      "address": "0x486646",
+      "bytes": "ffd0",
+      "vtableOffset": "0x38",
+      "role": "receive buffer"
+    },
+    {
+      "address": "0x49c312",
+      "bytes": "ffd0",
+      "vtableOffset": "0x50",
+      "role": "set sentinel userdata"
+    },
+    {
+      "address": "0x49c50f",
+      "bytes": "ffd0",
+      "vtableOffset": "0x50",
+      "role": "set admitted session id"
+    }
+  ],
+  "limits": [
+    "No original GS/vendor/Lua execution",
+    "No new runtime implementation or dotnet test",
+    "Direct caller scan does not close every possible virtual caller",
+    "Record padding4..7 is not written by these append/clear operations",
+    "Full failed-admission lifetime and session/protocol implementation are not recovered here"
+  ],
+  "sourceField40": {
+    "knownAfter": "real successful epoll_create and explicit4ab40e store",
+    "bytes": "c7404000000000",
+    "managedRepresentation": "nullable int; constructor null/Unknown, explicit field40=0 only after real epoll acquisition",
+    "noDefaultSubstitution": true
+  }
+}

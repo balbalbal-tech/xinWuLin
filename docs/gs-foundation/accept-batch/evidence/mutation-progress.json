@@ -1,0 +1,173 @@
+[
+  {
+    "name": "ignore_source08_quota",
+    "compiled": true,
+    "runExit": -6,
+    "terminalOutput": [
+      "PASS Known source fields, NEW bounds, active scope and real empty exhaustion",
+      "Unhandled exception. System.Exception: actual source+08 limits successes independently of outputcapacity5",
+      "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 9",
+      "   at Program.CapacityQuotaAndTake() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 71",
+      "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 12",
+      "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 275"
+    ]
+  },
+  {
+    "name": "ignore_output_capacity",
+    "compiled": true,
+    "runExit": -6,
+    "terminalOutput": [
+      "PASS Known source fields, NEW bounds, active scope and real empty exhaustion",
+      "Unhandled exception. System.InvalidOperationException: No current actual owner or reserved source slot.",
+      "   at Jianxia2.Server.GS.NewLinuxOwnedAcceptBatch.NewAppendCurrent() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/server/GS/SetupSendLinuxX64/New_LinuxAcceptBatch.cs:line 64",
+      "   at Jianxia2.Server.GS.Recovered_KG_SocketServerAcceptor.NewAcceptFreshBatch(Int32 capacity, NewLinuxOwnedAcceptBatch& published, NewAcceptBatchProbe observation) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/server/GS/SetupSendLinuxX64/New_LinuxAcceptBatch.cs:line 271",
+      "   at Program.Accept(Host host, Int32 capacity, NewAcceptBatchProbe probe) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 36",
+      "   at Program.CapacityQuotaAndTake() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 90",
+      "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 12",
+      "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 275"
+    ]
+  },
+  {
+    "name": "omit_actual_field98_write",
+    "compiled": true,
+    "runExit": -6,
+    "terminalOutput": [
+      "PASS Known source fields, NEW bounds, active scope and real empty exhaustion",
+      "Unhandled exception. System.Exception: batch performs an actual second+98 write after Init, despite both values0",
+      "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 9",
+      "   at Program.CapacityQuotaAndTake() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 79",
+      "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 12",
+      "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 275"
+    ]
+  },
+  {
+    "name": "field98_constant_zero",
+    "compiled": true,
+    "runExit": -6,
+    "terminalOutput": [
+      "PASS Known source fields, NEW bounds, active scope and real empty exhaustion",
+      "PASS separate capacity/quota bounds and one-shot owning take",
+      "Unhandled exception. System.Exception: actual DWORD store preserves all32 source bits",
+      "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 9",
+      "   at Program.ActualSetterAdmission() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 113",
+      "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 12",
+      "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 276"
+    ]
+  },
+  {
+    "name": "row_binds_different_body",
+    "compiled": true,
+    "runExit": -6,
+    "terminalOutput": [
+      "PASS Known source fields, NEW bounds, active scope and real empty exhaustion",
+      "Unhandled exception. System.Exception: source accepted row binds the exact actual body, not scalar0",
+      "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 9",
+      "   at Program.CapacityQuotaAndTake() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 76",
+      "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 12",
+      "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 275"
+    ]
+  },
+  {
+    "name": "uncounted_current_not_released",
+    "compiled": true,
+    "runExit": -6,
+    "terminalOutput": [
+      "PASS Known source fields, NEW bounds, active scope and real empty exhaustion",
+      "PASS separate capacity/quota bounds and one-shot owning take",
+      "PASS actual matching field98 store and full DWORD domain",
+      "PASS real later helper failure reverses earlier successful ownership",
+      "Unhandled exception. System.Exception: NEW exception has no fabricated source result and real cleanup completes",
+      "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 9",
+      "   at Program.FixedPublicationPrefixes() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 167",
+      "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 12",
+      "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 278"
+    ]
+  },
+  {
+    "name": "rollback_runs_forward",
+    "compiled": true,
+    "runExit": -6,
+    "terminalOutput": [
+      "PASS Known source fields, NEW bounds, active scope and real empty exhaustion",
+      "PASS separate capacity/quota bounds and one-shot owning take",
+      "PASS actual matching field98 store and full DWORD domain",
+      "Unhandled exception. System.Exception: actual prior successes Release in reverse order",
+      "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 9",
+      "   at Program.ActualLaterHelperFailure() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 131",
+      "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 12",
+      "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 277"
+    ]
+  },
+  {
+    "name": "cleanup_stops_at_first_failure",
+    "compiled": true,
+    "runExit": -6,
+    "terminalOutput": [
+      "PASS Known source fields, NEW bounds, active scope and real empty exhaustion",
+      "PASS separate capacity/quota bounds and one-shot owning take",
+      "PASS actual matching field98 store and full DWORD domain",
+      "Unhandled exception. System.Exception: actual helper failure remains distinct from NEW uncompleted cleanup and no source0 is fabricated",
+      "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 9",
+      "   at Program.ActualLaterHelperFailure() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 150",
+      "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 12",
+      "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 277"
+    ]
+  },
+  {
+    "name": "take_keeps_disposal_permission",
+    "compiled": true,
+    "runExit": -6,
+    "terminalOutput": [
+      "PASS Known source fields, NEW bounds, active scope and real empty exhaustion",
+      "Unhandled exception. System.Exception: batch releases only untaken owner; taken owner remains real and live",
+      "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 9",
+      "   at Program.CapacityQuotaAndTake() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 85",
+      "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 12",
+      "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 275"
+    ]
+  },
+  {
+    "name": "public_dispose_runs_forward",
+    "compiled": true,
+    "runExit": -6,
+    "terminalOutput": [
+      "PASS actual matching field98 store and full DWORD domain",
+      "PASS real later helper failure reverses earlier successful ownership",
+      "PASS actual current-owner retention across all source publication prefixes",
+      "PASS current and reverse cleanup failures preserve roots and continue other owners",
+      "Unhandled exception. System.Exception: source output history stable while untaken owners actually drain",
+      "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 9",
+      "   at Program.PublishedCleanupRetry() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 218",
+      "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 12",
+      "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 280"
+    ]
+  },
+  {
+    "name": "same_thread_shutdown_not_guarded",
+    "compiled": true,
+    "runExit": -6,
+    "terminalOutput": [
+      "Unhandled exception. System.Exception: Expected InvalidOperationException: same-thread public shutdown explicitly refuses active batch",
+      "   at Program.Throws[T](Action action, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 11",
+      "   at Program.AdmissionsEmptyAndScope() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 55",
+      "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 12",
+      "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 274"
+    ]
+  },
+  {
+    "name": "cleanup_error_minted_as_source0",
+    "compiled": true,
+    "runExit": -6,
+    "terminalOutput": [
+      "   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)",
+      "   --- End of inner exception stack trace ---",
+      "   at System.Threading.Tasks.Task.ThrowIfExceptional(Boolean includeTaskCanceledExceptions)",
+      "   at System.Threading.Tasks.Task.Wait(Int32 millisecondsTimeout, CancellationToken cancellationToken)",
+      "   at System.Threading.Tasks.Task.Wait(TimeSpan timeout, CancellationToken cancellationToken)",
+      "   at System.Threading.Tasks.Task.Wait(TimeSpan timeout)",
+      "   at Program.ActualLaterHelperFailure() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 148",
+      "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 12",
+      "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-accept-batch/runtime/accept-batch-mutants-tvhh8yap/tests/GsFoundation.AcceptBatch/Program.cs:line 277"
+    ]
+  }
+]
