@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "24f6811bf996f107b1cd702bc0782a4e082378d2",
+  "frozenManifestSha256": "b8db95aaf2bc5caae37cbf58f4b7e6bb872af011f2385efd0e8b8471fce28d15",
+  "payloadFilesIncludingManifest": 9,
+  "existingProductionChanges": 0,
+  "parentIndependentValidation": {
+    "status": "READ_ONLY_UPSTREAM_AND_ELF_COMPARISON_PASS",
+    "checks": 266,
+    "officialArchives": 2,
+    "selectedDefinitions": 19,
+    "selectedDefinitionsSameAcrossPatches": 19,
+    "elfFunctionBytes": 3653,
+    "productionFilesChanged": 0,
+    "nativeOrLuaCompiledOrExecuted": false,
+    "wholeProgramEquivalenceClaimed": false,
+    "patchLevelDistinguished": false
+  },
+  "parentLogSha256": "40f856b4d155eac73fe3865bc89a585fd12e66483f3dbc6052cf8a1a54f85691",
+  "boundaries": [
+    "Official Lua 4.0/4.0.1 source archives inspected as bytes only; neither compiled nor executed.",
+    "Nineteen corresponding definitions are identical between the releases; exact GS patch ancestry remains unproved.",
+    "Upstream semantic aliases are not exact exported GS function names; original widths and modified context/protected behavior remain authoritative.",
+    "This is read-only formal evidence and a prerequisite plan, not an executable Lua VM or ServerReady claim."
+  ]
+}

@@ -527,6 +527,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The nonfragment package cache](package-member-cache/README.md) now selects real metadata without decoding, owns decoded backing only when Read is called, and preserves ID/hint/usage/eviction/copy/cursor order. Descriptor disposal leaves cache data alive; replacement and shutdown release the actual backing. Independent Debug/Release each pass602 new assertions and58,025 unchanged Pak assertions over both complete archives:57,585 entries/183,683,341 decoded bytes. Sixty-eight static negatives and the clean full server pass; independent review found no blocker in the exclusive-use profile. [Integration evidence](package-member-cache-integration.json) records the worker's18 killed mutants and21-file fresh snapshot. Whole VFS/KPackFile/INI composition and the original attempt gate remain the next dependencies.
 
+## Stage 118: official Lua 4.0-family source correspondence
+
+[The read-only upstream comparison](lua-upstream-comparison/README.md) pins two official source archives and nineteen function definitions against the fixed GS ELF. Independent verification passes266 checks over3,653 original function bytes, while all production files remain unchanged. The selected definitions are identical in4.0 and4.0.1, so the exact patch baseline remains unresolved. The sequential-byte string hash is confirmed upstream behavior; the context array, hook/layout and protected-context changes remain GS-specific. [Integration evidence](lua-upstream-comparison-integration.json) records this limited correspondence and the concrete next global-table prerequisites. No upstream interpreter or original program was built or run.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

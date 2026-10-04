@@ -1,0 +1,530 @@
+{
+  "status": "STATIC_CORRESPONDENCE_NOT_BINARY_EQUIVALENCE",
+  "archives": [
+    {
+      "version": "4.0",
+      "url": "https://www.lua.org/ftp/lua-4.0.tar.gz",
+      "bytes": 157102,
+      "sha256": "b476abc737bf82781cb215e59a259bf23adbdc82425907b51f37ba29c0e71337"
+    },
+    {
+      "version": "4.0.1",
+      "url": "https://www.lua.org/ftp/lua-4.0.1.tar.gz",
+      "bytes": 158426,
+      "sha256": "df746e149cf6939e90009d2e540eee918d585b4d1bc6d68b19316a050d484d2a"
+    }
+  ],
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "patchVersionConclusion": "ELF declares4.0; selected nineteen definitions identical between4.0 and4.0.1, so this subset does not distinguish patch ancestry",
+  "files": [
+    {
+      "path": "src/lfunc.c",
+      "sameAcrossVersions": true,
+      "versions": {
+        "4.0": {
+          "bytes": 2425,
+          "sha256": "93270ee0b4b1aeb0950ccd9edb88e6be9e73ea029814625f04ad5f67c51aa709"
+        },
+        "4.0.1": {
+          "bytes": 2425,
+          "sha256": "93270ee0b4b1aeb0950ccd9edb88e6be9e73ea029814625f04ad5f67c51aa709"
+        }
+      }
+    },
+    {
+      "path": "src/lapi.c",
+      "sameAcrossVersions": false,
+      "versions": {
+        "4.0": {
+          "bytes": 10968,
+          "sha256": "a74e7218a92f1b9d90374490215d4221fa62dfae633e65d48cc37c3164fce050"
+        },
+        "4.0.1": {
+          "bytes": 10985,
+          "sha256": "7de4e815bf408b8916a71f785aa3aaac047e16edac047cd263eeeeef3ae9d841"
+        }
+      }
+    },
+    {
+      "path": "src/ltable.c",
+      "sameAcrossVersions": true,
+      "versions": {
+        "4.0": {
+          "bytes": 8640,
+          "sha256": "58154fb54cae5dc69c2c055c0466245911f52c830a5b2932b01a994b96d4401d"
+        },
+        "4.0.1": {
+          "bytes": 8640,
+          "sha256": "58154fb54cae5dc69c2c055c0466245911f52c830a5b2932b01a994b96d4401d"
+        }
+      }
+    },
+    {
+      "path": "src/lobject.h",
+      "sameAcrossVersions": true,
+      "versions": {
+        "4.0": {
+          "bytes": 4779,
+          "sha256": "e051401d75cf5793a55eba62c768beec8a401bb0c671ca02bd4d412dd765eb0c"
+        },
+        "4.0.1": {
+          "bytes": 4779,
+          "sha256": "e051401d75cf5793a55eba62c768beec8a401bb0c671ca02bd4d412dd765eb0c"
+        }
+      }
+    },
+    {
+      "path": "src/llex.c",
+      "sameAcrossVersions": true,
+      "versions": {
+        "4.0": {
+          "bytes": 9717,
+          "sha256": "b947617e3adeb104ea90c28354d7ef80abfe6f577efa1972d56675fd80890077"
+        },
+        "4.0.1": {
+          "bytes": 9717,
+          "sha256": "b947617e3adeb104ea90c28354d7ef80abfe6f577efa1972d56675fd80890077"
+        }
+      }
+    },
+    {
+      "path": "src/lstring.c",
+      "sameAcrossVersions": false,
+      "versions": {
+        "4.0": {
+          "bytes": 4181,
+          "sha256": "0fe19449d18d5ec0d6dd79080cf1c4dfbc28c15f9e83884eeb2dacb2c687a755"
+        },
+        "4.0.1": {
+          "bytes": 4174,
+          "sha256": "f6d3c03f0083b0e642d93e6a82e11c0607bf414f85d9d3c33843ce5e11067fbb"
+        }
+      }
+    },
+    {
+      "path": "src/lstate.h",
+      "sameAcrossVersions": true,
+      "versions": {
+        "4.0": {
+          "bytes": 1859,
+          "sha256": "5282ee333b426c7442af3a73108526e5924fcea111407a2bb2ec58c41f7dd47e"
+        },
+        "4.0.1": {
+          "bytes": 1859,
+          "sha256": "5282ee333b426c7442af3a73108526e5924fcea111407a2bb2ec58c41f7dd47e"
+        }
+      }
+    },
+    {
+      "path": "src/lstate.c",
+      "sameAcrossVersions": true,
+      "versions": {
+        "4.0": {
+          "bytes": 3213,
+          "sha256": "c62cbd5854360fdad909ff1bdf5910c3458bc78d12ab279cc0bc5076c5ecdf98"
+        },
+        "4.0.1": {
+          "bytes": 3213,
+          "sha256": "c62cbd5854360fdad909ff1bdf5910c3458bc78d12ab279cc0bc5076c5ecdf98"
+        }
+      }
+    },
+    {
+      "path": "src/lvm.c",
+      "sameAcrossVersions": false,
+      "versions": {
+        "4.0": {
+          "bytes": 19482,
+          "sha256": "d486ec457551832c79cbc124ed2cb2fc44881487502bd1d57ec31a4cede0eba0"
+        },
+        "4.0.1": {
+          "bytes": 19483,
+          "sha256": "e1e717c5bdf2e18b7bc15e15196b33ff4e383b8b3f4cd467b47825077042dc19"
+        }
+      }
+    },
+    {
+      "path": "src/ltm.c",
+      "sameAcrossVersions": true,
+      "versions": {
+        "4.0": {
+          "bytes": 4196,
+          "sha256": "697845eb37e6ba0c9e85f496562116696d4b73707889f869847fc80438509aba"
+        },
+        "4.0.1": {
+          "bytes": 4196,
+          "sha256": "697845eb37e6ba0c9e85f496562116696d4b73707889f869847fc80438509aba"
+        }
+      }
+    },
+    {
+      "path": "src/ltm.h",
+      "sameAcrossVersions": true,
+      "versions": {
+        "4.0": {
+          "bytes": 1058,
+          "sha256": "ef399ca5af756aec4cc701b52cac5afb1f0d265917c54a9817b2ee20df89f9d1"
+        },
+        "4.0.1": {
+          "bytes": 1058,
+          "sha256": "ef399ca5af756aec4cc701b52cac5afb1f0d265917c54a9817b2ee20df89f9d1"
+        }
+      }
+    },
+    {
+      "path": "src/llimits.h",
+      "sameAcrossVersions": true,
+      "versions": {
+        "4.0": {
+          "bytes": 4528,
+          "sha256": "22cf123c846abe6180a53cb14ee52cc92d10f594da1c91dbb0f12960d1f75c68"
+        },
+        "4.0.1": {
+          "bytes": 4528,
+          "sha256": "22cf123c846abe6180a53cb14ee52cc92d10f594da1c91dbb0f12960d1f75c68"
+        }
+      }
+    },
+    {
+      "path": "include/lua.h",
+      "sameAcrossVersions": false,
+      "versions": {
+        "4.0": {
+          "bytes": 7943,
+          "sha256": "85b927cf71497858e74ba8da22322e69b2d58ea689591e8ffcf66d72baffbe5e"
+        },
+        "4.0.1": {
+          "bytes": 7946,
+          "sha256": "ecf14d8b6eb040d337ac52d4b8b39d84e3e0a95afd414206825fd07ad14220e7"
+        }
+      }
+    },
+    {
+      "path": "COPYRIGHT",
+      "sameAcrossVersions": true,
+      "versions": {
+        "4.0": {
+          "bytes": 2410,
+          "sha256": "c1cfb9b1dfefcd570ae07258045f0929ea4500bc9c215d69bcfabf9a665564da"
+        },
+        "4.0.1": {
+          "bytes": 2410,
+          "sha256": "c1cfb9b1dfefcd570ae07258045f0929ea4500bc9c215d69bcfabf9a665564da"
+        }
+      }
+    }
+  ],
+  "functions": [
+    {
+      "upstreamName": "lua_pushcclosure",
+      "upstreamFile": "src/lapi.c",
+      "line4_0": 230,
+      "line4_0_1": 230,
+      "sourceDefinitionSha256": "45eba2019ca6a14146ae3508534ac1da574007f602640eb777e81c4c87b704b8",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "LUA_API void lua_pushcclosure (lua_State *L, lua_CFunction fn, int n) {\n  luaV_Cclosure(L, fn, n);\n}",
+      "elfStart": "0xf85b35",
+      "elfEndExclusive": "0xf85b60",
+      "elfSha256": "39307ef67f7b80f2fcd9245de4b9532af683475288f1da4c233e02b585653710",
+      "elfHex": "554889e54883ec2048897df8488975f08955ec8b55ec488b4df0488b45f84889ce4889c7e83ac90000c9c3",
+      "scope": "wrapper correspondence",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "luaV_Cclosure",
+      "upstreamFile": "src/lvm.c",
+      "line4_0": 100,
+      "line4_0_1": 100,
+      "sourceDefinitionSha256": "f80f483947d34dbfbb01cc2158156a2a92df6a5c1bb06379f3ab6f75c349a871",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "void luaV_Cclosure (lua_State *L, lua_CFunction c, int nelems) {\n  Closure *cl = luaV_closure(L, nelems);\n  cl->f.c = c;\n  cl->isC = 1;\n}",
+      "elfStart": "0xf92498",
+      "elfEndExclusive": "0xf924d7",
+      "elfSha256": "5977f9884d52e5888a5f56939664170c5c65e6be3d157a83d5d4025b5b16fbe1",
+      "elfHex": "554889e54883ec3048897de8488975e08955dc8b55dc488b45e889d64889c7e8f2feffff488945f8488b45f8488b55e0488910488b45f866c740180100c9c3",
+      "scope": "normal field order correspondence",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "luaV_closure",
+      "upstreamFile": "src/lvm.c",
+      "line4_0": 88,
+      "line4_0_1": 88,
+      "sourceDefinitionSha256": "76edc0530d6c8940796190ad72b884b808b56a277689193fdea98f0aa5ec0d20",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "static Closure *luaV_closure (lua_State *L, int nelems) {\n  Closure *c = luaF_newclosure(L, nelems);\n  L->top -= nelems;\n  while (nelems--)\n    c->upvalue[nelems] = *(L->top+nelems);\n  clvalue(L->top) = c;\n  ttype(L->top) = LUA_TFUNCTION;\n  incr_top;\n  return c;\n}",
+      "elfStart": "0xf923ae",
+      "elfEndExclusive": "0xf92498",
+      "elfSha256": "630a76029c48d61631a6f496d996b4b3168b75066a7441f414621ae191ec2436",
+      "elfHex": "554889e5534883ec2848897dd88975d48b55d4488b45d889d64889c7e81579ffff488945e8488b45d8488b008b55d44863d248c1e20448f7da488d1410488b45d8488910eb378b55d4488b45d8488b008b4dd44863c948c1e104488d0c08488b45e84863d24883c20248c1e204488b1948891c02488b490848894c0208837dd4000f95c0836dd40184c075ba488b45d8488b00488b55e848895008488b45d8488b00c70005000000488b45d8488b10488b45d8488b40104839c27511488b45d8be010000004889c7e84f68ffff488b45d8488b00488d5010488b45d8488910488b45e84883c4285bc9c3",
+      "scope": "normal stack and capture correspondence",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "luaF_newclosure",
+      "upstreamFile": "src/lfunc.c",
+      "line4_0": 20,
+      "line4_0_1": 20,
+      "sourceDefinitionSha256": "321e9801ec558fc78727e1025c2e47a8c3c378eb238c03f73e1f69c8ba5d7820",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "Closure *luaF_newclosure (lua_State *L, int nelems) {\n  int size = sizeclosure(nelems);\n  Closure *c = (Closure *)luaM_malloc(L, size);\n  c->next = L->rootcl;\n  L->rootcl = c;\n  c->mark = c;\n  c->nupvalues = nelems;\n  L->nblocks += size;\n  return c;\n}",
+      "elfStart": "0xf89ce4",
+      "elfEndExclusive": "0xf89d75",
+      "elfSha256": "fd2f17627d1526bed541a7d2195c7ff733f020fc332646728c252e90181b519c",
+      "elfHex": "554889e54883ec2048897de88975e48b45e448984883c00248c1e004488945f0488b55f0488b45e8be000000004889c7e8ef120000488945f8488b45e8488b5048488b45f848895008488b45e8488b55f848895048488b45f8488b55f8488950108b45e489c2488b45f86689501a488b45e8488b80b00000004889c2480355f0488b45e8488990b0000000488b45f8c9c3",
+      "scope": "normal allocation/root/mark/accounting correspondence; ELF widths authoritative",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "luaH_new",
+      "upstreamFile": "src/ltable.c",
+      "line4_0": 176,
+      "line4_0_1": 176,
+      "sourceDefinitionSha256": "c0e508c5870c9527765efde19766747e004d9a61b78a66a277d4b29e8eb4fe24",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "Hash *luaH_new (lua_State *L, int size) {\n  Hash *t = luaM_new(L, Hash);\n  t->htag = TagDefault;\n  t->next = L->roottable;\n  L->roottable = t;\n  t->mark = t;\n  t->size = 0;\n  L->nblocks += gcsize(L, 0);\n  t->node = NULL;\n  setnodevector(L, t, luaO_power2(size));\n  return t;\n}",
+      "elfStart": "0xf8f6e8",
+      "elfEndExclusive": "0xf8f79d",
+      "elfSha256": "a6ae11648f8cf96b96505bae642cd50ea567da987f557e20cbe34e74e0aa2ec7",
+      "elfHex": "554889e54883ec2048897de88975e4488b45e8ba28000000be000000004889c7e8fbb8ffff488945f8488b45f8c7400804000000488b45e8488b5050488b45f848895018488b45e8488b55f848895050488b45f8488b55f848895020488b45f8c7400c00000000488b45e8488b80b0000000488d5028488b45e8488990b0000000488b45f848c700000000008b45e448984889c7e81fb9ffff4889c2488b4df8488b45e84889ce4889c7e8f0fdffff488b45f8c9c3",
+      "scope": "normal header and node producer correspondence",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "setnodevector",
+      "upstreamFile": "src/ltable.c",
+      "line4_0": 161,
+      "line4_0_1": 161,
+      "sourceDefinitionSha256": "ca9c6a696e32aae9b75d58838bd3f168dd214531ac0d14e5d6206105c63d98e1",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "static void setnodevector (lua_State *L, Hash *t, lint32 size) {\n  int i;\n  if (size > MAX_INT)\n    lua_error(L, \"table overflow\");\n  t->node = luaM_newvector(L, size, Node);\n  for (i=0; i<(int)size; i++) {\n    ttype(&t->node[i].key) = ttype(&t->node[i].val) = LUA_TNIL;\n    t->node[i].next = NULL;\n  }\n  L->nblocks += gcsize(L, size) - gcsize(L, t->size);\n  t->size = size;\n  t->firstfree = &t->node[size-1];  /* first free position to be used */\n}",
+      "elfStart": "0xf8f587",
+      "elfEndExclusive": "0xf8f6e8",
+      "elfSha256": "b4d203396edf49dbe8b3069e354097958072d02b615fae3fe6965480841651f3",
+      "elfHex": "554889e5534883ec3848897dd8488975d0488955c848817dc8fdffff7f7613488b45d8488d3591025f004889c7e87fa4ffff488b55c84889d048c1e0024801d048c1e0034889c2488b45d8be000000004889c7e829baffff4889c2488b45d0488910c745ec00000000eb74488b45d0488b088b45ec4863d04889d048c1e0024801d048c1e0034801c1488b45d0488b188b45ec4863d04889d048c1e0024801d048c1e003488d0403c74010010000008b40108901488b45d0488b088b45ec4863d04889d048c1e0024801d048c1e003488d040148c74020000000008345ec01488b45c83b45ec7f83488b45d8488b88b0000000488b45d08b400c489848f7d0480345c8488d50014889d048c1e0024801d048c1e003488d1401488b45d8488990b0000000488b45c889c2488b45d089500c488b45d0488b08488b45c8488d50ff4889d048c1e0024801d048c1e003488d1401488b45d0488950104883c4385bc9c3",
+      "scope": "normal type-only initialization and last-free correspondence",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "hash_s",
+      "upstreamFile": "src/lstring.c",
+      "line4_0": 47,
+      "line4_0_1": 47,
+      "sourceDefinitionSha256": "e1086f2c97a0468c07ac1e333a9a64773fb70a029642fb79238abff0c51d5dbb",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "static unsigned long hash_s (const char *s, size_t l) {\n  unsigned long h = l;  /* seed */\n  size_t step = (l>>5)|1;  /* if string is too long, don't hash all its chars */\n  for (; l>=step; l-=step)\n    h = h ^ ((h<<5)+(h>>2)+(unsigned char)*(s++));\n  return h;\n}",
+      "elfStart": "0xf8eacf",
+      "elfEndExclusive": "0xf8eb3a",
+      "elfSha256": "c65f2da89d51953f41ae930a083c0e539fe3cf701fd20ec2544ca8ae147196b6",
+      "elfHex": "554889e548897de8488975e0488b45e0488945f0488b45e048c1e8054883c801488945f8eb35488b45f04889c248c1e205488b45f048c1e8024801c2488b45e80fb6000fb6c0488d0402483145f0488345e801488b45f8482945e0488b45e0483b45f873c1488b45f0c9c3",
+      "scope": "sequential byte cursor is upstream behavior",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "luaS_init",
+      "upstreamFile": "src/lstring.c",
+      "line4_0": 28,
+      "line4_0_1": 28,
+      "sourceDefinitionSha256": "1faca6b9c553e44a0e29137c0a32cac07488d49fc5a0923981a59cb70e440d8c",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "void luaS_init (lua_State *L) {\n  L->strt.hash = luaM_newvector(L, 1, TString *);\n  L->udt.hash = luaM_newvector(L, 1, TString *);\n  L->nblocks += 2*sizeof(TString *);\n  L->strt.size = L->udt.size = 1;\n  L->strt.nuse = L->udt.nuse = 0;\n  L->strt.hash[0] = L->udt.hash[0] = NULL;\n}",
+      "elfStart": "0xf8e994",
+      "elfEndExclusive": "0xf8ea56",
+      "elfSha256": "59c0be95b6607757ace959ae3f6de0fd4895217c2e8dfa48619bd55ebbd51fc8",
+      "elfHex": "554889e54883ec1048897df8488b45f8ba08000000be000000004889c7e852c6ffff4889c2488b45f848895068488b45f8ba08000000be000000004889c7e831c6ffff4889c2488b45f848899080000000488b45f8488b80b0000000488d5010488b45f8488990b0000000488b45f8c7407001000000488b45f88b5070488b45f8895058488b45f848c7407800000000488b45f8488b5078488b45f848895060488b45f8488b5068488b45f8488b808000000048c70000000000488b00488902c9c3",
+      "scope": "two actual bucket allocations and assignment correspondence",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "luaS_newlstr",
+      "upstreamFile": "src/lstring.c",
+      "line4_0": 91,
+      "line4_0_1": 91,
+      "sourceDefinitionSha256": "e57796ec0f0f68d91b464f71de49f9a66ce4dce6ec19db98ff806fa1b8e929ea",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "TString *luaS_newlstr (lua_State *L, const char *str, size_t l) {\n  unsigned long h = hash_s(str, l);\n  int h1 = h & (L->strt.size-1);\n  TString *ts;\n  for (ts = L->strt.hash[h1]; ts; ts = ts->nexthash) {\n    if (ts->len == l && (memcmp(str, ts->str, l) == 0))\n      return ts;\n  }\n  /* not found */\n  ts = (TString *)luaM_malloc(L, sizestring(l));\n  ts->marked = 0;\n  ts->nexthash = NULL;\n  ts->len = l;\n  ts->u.s.hash = h;\n  ts->u.s.constindex = 0;\n  memcpy(ts->str, str, l);\n  ts->str[l] = 0;  /* ending 0 */\n  L->nblocks += sizestring(l);\n  newentry(L, &L->strt, ts, h1);  /* insert it on table */\n  return ts;\n}",
+      "elfStart": "0xf8ed61",
+      "elfEndExclusive": "0xf8eece",
+      "elfSha256": "45247e381f3a172f31a460348fd6a397a153e6e20ed7825b1a3ac55975fd0f84",
+      "elfHex": "554889e5534883ec4848897dc8488975c0488955b8488b55b8488b45c04889d64889c7e846fdffff488945d8488b45d889c2488b45c88b405883e80121d08945e4488b45c8488b40688b55e44863d248c1e2034801d0488b00488945e8eb42488b45e8488b4010483b45b87528488b45e8488d4824488b55b8488b45c04889ce4889c7e8afd24bff85c07509488b45e8e9d1000000488b45e8488b4018488945e848837de80075b7488b45b8488d5025488b45c8be000000004889c7e8e6c1ffff488945e8488b45e8c7402000000000488b45e848c7401800000000488b45e8488b55b848895010488b45e8488b55d8488910488b45e8c7400800000000488b45e8488d4824488b55b8488b45c04889c64889cfe84ed14bff488b45b8488b55e8c644022400488b45c8488b80b0000000480345b8488d5025488b45c8488990b0000000488b45c8488d58588b4de4488b55e8488b45c84889de4889c7e8f6fdffff488b45e84883c4485bc9c3",
+      "scope": "normal intern/object identity and ordering correspondence",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "luaS_new",
+      "upstreamFile": "src/lstring.c",
+      "line4_0": 145,
+      "line4_0_1": 145,
+      "sourceDefinitionSha256": "988aa7a41d9661033c2f3ec6e4dfc7134bb36b776fdcc059217d7b25dde1f703",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "TString *luaS_new (lua_State *L, const char *str) {\n  return luaS_newlstr(L, str, strlen(str));\n}",
+      "elfStart": "0xf8f065",
+      "elfEndExclusive": "0xf8f099",
+      "elfSha256": "799905e095122ee66dfb10a6e3757ca89dc20f67cf115789af8ed68fabcee2a0",
+      "elfHex": "554889e54883ec1048897df8488975f0488b45f04889c7e857c34bff4889c2488b4df0488b45f84889ce4889c7e8cafcffffc9c3",
+      "scope": "strlen then intern correspondence",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "luaX_init",
+      "upstreamFile": "src/llex.c",
+      "line4_0": 37,
+      "line4_0_1": 37,
+      "sourceDefinitionSha256": "fbdca0329cb5c5b1dec84b3a99ec2965b6b2ef21b4d0f5bc6db55b296b73ecf0",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "void luaX_init (lua_State *L) {\n  int i;\n  for (i=0; i<NUM_RESERVED; i++) {\n    TString *ts = luaS_new(L, token2string[i]);\n    ts->marked = (unsigned char)(RESERVEDMARK+i);  /* reserved word */\n  }\n}",
+      "elfStart": "0xf9d5c4",
+      "elfEndExclusive": "0xf9d620",
+      "elfSha256": "8a4f6cb8251bfb8e9dc6d053a8a65754264212bac58160963454cb745c72de95",
+      "elfHex": "554889e54883ec2048897de8c745f400000000eb3f8b45f44898488d14c500000000488d05930ec800488b1402488b45e84889d64889c7e8651affff488945f88b45f483c0030fb6d0488b45f88950208345f401837df4117ebbc9c3",
+      "scope": "eighteen keywords and marks correspondence",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "lua_newtable",
+      "upstreamFile": "src/lapi.c",
+      "line4_0": 302,
+      "line4_0_1": 302,
+      "sourceDefinitionSha256": "ccb0220bc2f8bb70b3ade0e2d5589a559053385fbf6649e4fdea1a6d5c11e2f3",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "LUA_API void lua_newtable (lua_State *L) {\n  hvalue(L->top) = luaH_new(L, 0);\n  ttype(L->top) = LUA_TTABLE;\n  api_incr_top(L);\n}",
+      "elfStart": "0xf861af",
+      "elfEndExclusive": "0xf86223",
+      "elfSha256": "4f37ef111365dafeb5b38c02d54aaf357dcde94018aae97ce406e748534be6b5",
+      "elfHex": "554889e5534883ec1848897de8488b45e8488b18488b45e8be000000004889c7e81495000048894308488b45e8488b00c70004000000488b45e8488b10488b45e8488b40104839c27511488b45e8be010000004889c7e8c02a0000488b45e8488b00488d5010488b45e84889104883c4185bc9c3",
+      "scope": "actual new table then stack correspondence",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "lua_ref",
+      "upstreamFile": "src/lapi.c",
+      "line4_0": 353,
+      "line4_0_1": 353,
+      "sourceDefinitionSha256": "61d43f530520162c57b0bc8268f8e4bbcde457a58ff08a4a58ae002bb8492b23",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "LUA_API int lua_ref (lua_State *L,  int lock) {\n  int ref;\n  if (ttype(L->top-1) == LUA_TNIL)\n    ref = LUA_REFNIL;\n  else {\n    if (L->refFree != NONEXT) {  /* is there a free place? */\n      ref = L->refFree;\n      L->refFree = L->refArray[ref].st;\n    }\n    else {  /* no more free places */\n      luaM_growvector(L, L->refArray, L->refSize, 1, struct Ref,\n                      \"reference table overflow\", MAX_INT);\n      L->nblocks += sizeof(struct Ref);\n      ref = L->refSize++;\n    }\n    L->refArray[ref].o = *(L->top-1);\n    L->refArray[ref].st = lock ? LOCK : HOLD;\n  }\n  L->top--;\n  return ref;\n}",
+      "elfStart": "0xf86477",
+      "elfEndExclusive": "0xf86606",
+      "elfSha256": "011bce9de188bd0286505f497540cfb8ca2c0313660c8b426aaada456e32ed09",
+      "elfHex": "554889e5534883ec3848897dd88975d4488b45d8488b004883e8108b0083f801750cc745ecffffffffe945010000488b45d88b80a400000083f8ff7441488b45d88b80a40000008945ec488b45d8488b88980000008b45ec4863d04889d04801c04801d048c1e003488d04018b5010488b45d88990a4000000e983000000488b45d88b80a00000004863d0488b45d8488b9898000000488b45d848c70424fdffff7f4c8d0d008c5f0041b818000000b9010000004889de4889c7e82a4a00004889c2488b45d848899098000000488b45d8488b80b0000000488d5018488b45d8488990b0000000488b45d88b80a00000008945ec8d5001488b45d88990a0000000488b45d8488b88980000008b45ec4863d04889d04801c04801d048c1e003488d0401488b55d8488b124883ea10488b0a488908488b520848895008488b45d8488b88980000008b45ec4863d04889d04801c04801d048c1e003488d1401837dd4007407b8fcffffffeb05b8feffffff894210488b45d8488b00488d50f0488b45d84889108b45ec4883c4385bc9c3",
+      "scope": "normal record save/free-list/accounting correspondence",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "lua_unref",
+      "upstreamFile": "src/lapi.c",
+      "line4_0": 431,
+      "line4_0_1": 431,
+      "sourceDefinitionSha256": "b4dfbf02739ccf39f8ea5af5b693ebe9238f6209fd29c406fd2ca05b2fc997a4",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "LUA_API void lua_unref (lua_State *L, int ref) {\n  if (ref >= 0) {\n    LUA_ASSERT(ref < L->refSize && L->refArray[ref].st < 0, \"invalid ref\");\n    L->refArray[ref].st = L->refFree;\n    L->refFree = ref;\n  }\n}",
+      "elfStart": "0xf86763",
+      "elfEndExclusive": "0xf867b2",
+      "elfSha256": "304f30a495b335777bd4c9b85c4dd7aff44dde81a619d299d7a22fea6e59d6ba",
+      "elfHex": "554889e548897df88975f4837df400783c488b45f8488b88980000008b45f44863d04889d04801c04801d048c1e003488d1401488b45f88b80a4000000894210488b45f88b55f48990a4000000c9c3",
+      "scope": "negative guard and free-list stores correspondence",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "lua_setglobal",
+      "upstreamFile": "src/lapi.c",
+      "line4_0": 315,
+      "line4_0_1": 315,
+      "sourceDefinitionSha256": "507de0a789220a14cc0b463a84ee667bf43a2c1a9b48b6ef8bc45b3914035bc6",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "LUA_API void lua_setglobal (lua_State *L, const char *name) {\n  StkId top = L->top;\n  luaV_setglobal(L, luaS_new(L, name));\n  L->top = top-1;  /* remove element from the top */\n}",
+      "elfStart": "0xf86223",
+      "elfEndExclusive": "0xf86274",
+      "elfSha256": "7b9a9a5c90490ce47311116d43b6a22f96f5cba6b1a39749468e227bdd8033d7",
+      "elfHex": "554889e54883ec2048897de8488975e0488b45e8488b00488945f8488b55e0488b45e84889d64889c7e8148e00004889c2488b45e84889d64889c7e8dac90000488b45f8488d50f0488b45e8488910c9c3",
+      "scope": "capture top/intern/set/pop wrapper correspondence",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "luaH_getstr",
+      "upstreamFile": "src/ltable.c",
+      "line4_0": 96,
+      "line4_0_1": 96,
+      "sourceDefinitionSha256": "b0427761abda3b7af89a407ab748142ed622817e5f4b4233dd7bcb383e2ea099",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "const TObject *luaH_getstr (const Hash *t, TString *key) {\n  Node *n = &t->node[key->u.s.hash&(t->size-1)];\n  do {\n    if (ttype(&n->key) == LUA_TSTRING && tsvalue(&n->key) == key)\n      return &n->val;\n    n = n->next;\n  } while (n);\n  return &luaO_nilobject;  /* key not found */\n}",
+      "elfStart": "0xf8f2c6",
+      "elfEndExclusive": "0xf8f344",
+      "elfSha256": "4fa051d2845f9f7b1e3bb725660ed3f5f11b056e157f7d85ecab3d56f81d3369",
+      "elfHex": "554889e548897de8488975e0488b45e8488b08488b45e0488b10488b45e88b400c83e80148984821c24889d048c1e0024801d048c1e003488d0401488945f8488b45f88b0083f8037518488b45f8488b4008483b45e0750a488b45f84883c010eb1a488b45f8488b4020488945f848837df80075ca488b05d6d7ef00c9c3",
+      "scope": "interned string identity lookup correspondence",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "luaH_set",
+      "upstreamFile": "src/ltable.c",
+      "line4_0": 240,
+      "line4_0_1": 240,
+      "sourceDefinitionSha256": "85d32e6e60fe5a41a188b39e0f560727b1d66cb09710aacbfc5ffdbc95037298",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "TObject *luaH_set (lua_State *L, Hash *t, const TObject *key) {\n  Node *mp = luaH_mainposition(t, key);\n  Node *n = mp;\n  if (!mp)\n    lua_error(L, \"table index is nil\");\n  do {  /* check whether `key' is somewhere in the chain */\n    if (luaO_equalObj(key, &n->key))\n      return &n->val;  /* that's all */\n    else n = n->next;\n  } while (n);\n  /* `key' not found; must insert it */\n  if (ttype(&mp->key) != LUA_TNIL) {  /* main position is not free? */\n    Node *othern;  /* main position of colliding node */\n    n = t->firstfree;  /* get a free place */\n    /* is colliding node out of its main position? (can only happens if\n       its position is after \"firstfree\") */\n    if (mp > n && (othern=luaH_mainposition(t, &mp->key)) != mp) {\n      /* yes; move colliding node into free position */\n      while (othern->next != mp) othern = othern->next;  /* find previous */\n      othern->next = n;  /* redo the chain with `n' in place of `mp' */\n      *n = *mp;  /* copy colliding node into free pos. (mp->next also goes) */\n      mp->next = NULL;  /* now `mp' is free */\n    }\n    else {  /* colliding node is in its own main position */\n      /* new node will go into free position */\n      n->next = mp->next;  /* chain new position */\n      mp->next = n;\n      mp = n;\n    }\n  }\n  mp->key = *key;\n  for (;;) {  /* correct `firstfree' */\n    if (ttype(&t->firstfree->key) == LUA_TNIL)\n      return &mp->val;  /* OK; table still has a free place */\n    else if (t->firstfree == t->node) break;  /* cannot decrement from here */\n    else (t->firstfree)--;\n  }\n  rehash(L, t);  /* no more free places */\n  return luaH_set(L, t, key);  /* `rehash' invalidates this insertion */\n}",
+      "elfStart": "0xf8f9bc",
+      "elfEndExclusive": "0xf8fb98",
+      "elfSha256": "b9c0fe58e3698f2bb8e162a1c7ab585fcfad8ef95d2b335e1dce92c675aad742",
+      "elfHex": "554889e54883ec4048897dd8488975d0488955c8488b55c8488b45d04889d64889c7e8f9f6ffff488945e8488b45e8488945f048837de8007513488b45d8488d3517fe5e004889c7e82fa0ffff488b55f0488b45c84889d64889c7e8aab6ffff85c0740d488b45f04883c010e969010000488b45f0488b4020488945f048837df00075c9488b45e88b0083f8010f84c3000000488b45d0488b4010488945f0488b45e8483b45f00f8685000000488b55e8488b45d04889d64889c7e860f6ffff488945f8488b45f8483b45e87464eb0c488b45f8488b4020488945f8488b45f8488b4020483b45e875e6488b45f8488b55f048895020488b45f0488b55e8488b0a488908488b4a0848894808488b4a1048894810488b4a1848894818488b522048895020488b45e848c7402000000000eb24488b45e8488b5020488b45f048895020488b45e8488b55f048895020488b45f0488945e8488b45e8488b55c8488b0a488908488b520848895008488b45d0488b40108b0083f801750a488b45e84883c010eb55488b45d0488b5010488b45d0488b004839c27416488b45d0488b4010488d50d8488b45d048895010ebbd90488b55d0488b45d84889d64889c7e8fcfcffff488b55c8488b4dd0488b45d84889ce4889c7e826feffffc9c3",
+      "scope": "source algorithm correspondence; complete implementation not claimed",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "luaT_tag",
+      "upstreamFile": "src/ltm.c",
+      "line4_0": 119,
+      "line4_0_1": 119,
+      "sourceDefinitionSha256": "80d5b7a179288f7e12c719abb024d09cb6727695fbec52bd53bf719947de77f7",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "int luaT_tag (const TObject *o) {\n  int t = ttype(o);\n  switch (t) {\n    case LUA_TUSERDATA: return tsvalue(o)->u.d.tag;\n    case LUA_TTABLE:    return hvalue(o)->htag;\n    default:            return t;\n  }\n}",
+      "elfStart": "0xf900d8",
+      "elfEndExclusive": "0xf90115",
+      "elfSha256": "6541099684b1fb82ea767a22760e9a7cdab8f54abe7ccec83662ddf20c66c3bf",
+      "elfHex": "554889e548897de8488b45e88b008945fc8b45fc85c0740783f804740eeb19488b45e8488b40088b00eb10488b45e8488b40088b4008eb038b45fcc9c3",
+      "scope": "tag dispatch correspondence",
+      "elfExactFunctionSymbol": false
+    },
+    {
+      "upstreamName": "luaV_setglobal",
+      "upstreamFile": "src/lvm.c",
+      "line4_0": 197,
+      "line4_0_1": 197,
+      "sourceDefinitionSha256": "91099d65a6e05ece274ad4cce2ed4d283540995740369bee27bd14853f3ec042",
+      "bothDefinitionsIdentical": true,
+      "source4_0": "void luaV_setglobal (lua_State *L, TString *s) {\n  const TObject *oldvalue = luaH_getstr(L->gt, s);\n  Closure *tm = luaT_gettmbyObj(L, oldvalue, TM_SETGLOBAL);\n  if (tm == NULL) {  /* is there a tag method? */\n    if (oldvalue != &luaO_nilobject) {\n      /* cast to remove `const' is OK, because `oldvalue' != luaO_nilobject */\n      *(TObject *)oldvalue = *(L->top - 1);\n    }\n    else {\n      TObject key;\n      ttype(&key) = LUA_TSTRING;\n      tsvalue(&key) = s;\n      *luaH_set(L, L->gt, &key) = *(L->top - 1);\n    }\n  }\n  else {\n    luaD_checkstack(L, 3);\n    *(L->top+2) = *(L->top-1);  /* new value */\n    *(L->top+1) = *oldvalue;\n    ttype(L->top) = LUA_TSTRING;\n    tsvalue(L->top) = s;\n    clvalue(L->top-1) = tm;\n    ttype(L->top-1) = LUA_TFUNCTION;\n    L->top += 3;\n    luaD_call(L, L->top - 4, 0);\n  }\n}",
+      "elfStart": "0xf92c3d",
+      "elfEndExclusive": "0xf92e23",
+      "elfSha256": "56a03f52994bfb56244fad0e7ea2d76c0bafc5ec7ef1f7e2dc96fc21b517bcd8",
+      "elfHex": "554889e5534883ec4848897db8488975b0c745d400000000488d55d4488b4db0488b45b84889ce4889c7e84efdffff488945d8488b45b8488b9888000000488b45d84889c7e851d4ffff489848c1e007488d0403488b4020488945e048837de0000f85b5000000488b056d9eef00483945d87434488b45b88b90d80000008b45d439c27523488b45b8488b00488d50f0488b45d8488b0a488908488b52084889500890e937010000488b45b8488b88e0000000488b45b88b80d80000004863d04889d04801c04801d048c1e003488d0401488b00488945e8c745c003000000488b45b0488945c8488d55c0488b4de8488b45b84889ce4889c7e881ccffff488b55b8488b124883ea10488b0a488908488b520848895008e9c3000000488b45b8be030000004889c7e8605fffff488b45b8488b004883c020488b55b8488b124883ea10488b0a488908488b520848895008488b45b8488b00488d5010488b45d8488b0848890a488b400848894208488b45b8488b00c70003000000488b45b8488b00488b55b048895008488b45b8488b00488d50f0488b45e048894208488b45b8488b004883e810c70005000000488b45b8488b00488d5030488b45b8488910488b45b8488b00488d48c0488b45b8ba000000004889ce4889c7e8c663ffff4883c4485bc9c3",
+      "scope": "CUSTOMIZED: context-aware lookup and selected-context table, then analogous tag path",
+      "elfExactFunctionSymbol": false
+    }
+  ],
+  "keywords": [
+    "and",
+    "break",
+    "do",
+    "else",
+    "elseif",
+    "end",
+    "for",
+    "function",
+    "if",
+    "local",
+    "nil",
+    "not",
+    "or",
+    "repeat",
+    "return",
+    "then",
+    "until",
+    "while"
+  ],
+  "exactMatchingExportedObjects": [
+    "luaO_nilobject",
+    "luaO_typenames",
+    "luaT_eventname"
+  ],
+  "newExportAbsentUpstream": "lua_settraphook"
+}
