@@ -1,0 +1,127 @@
+{
+  "mutants": [
+    {
+      "name": "epoll_wrong_size",
+      "path": "server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs",
+      "before": "EpollCreate(256)",
+      "after": "EpollCreate(255)",
+      "mutantSha256": "b17864eea725db675010bd3518df833e50c127c2fdd7f61c39daa24e9283d73d",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "Unhandled exception. System.Exception: compiled actual epoll_create argument256\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean value, String why) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 10\n   at Program.<Main>$(String[] args)\n"
+    },
+    {
+      "name": "wrapper_after_acquisition",
+      "path": "server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs",
+      "before": "        var owner = new NewOwnedEpoll(probe);\n        actualResult = EpollCreate(256);",
+      "after": "        actualResult = EpollCreate(256);\n        var owner = new NewOwnedEpoll(probe);",
+      "mutantSha256": "afc21ad88922cccedfa3d68afa93719b7c79010fe5c0997b2931a8fab7c07dcc",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "Unhandled exception. System.Exception: invalid SafeHandle wrapper allocated before real epoll_create\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean value, String why) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 10\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 69\n"
+    },
+    {
+      "name": "fd_zero_invalid",
+      "path": "server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs",
+      "before": "handle == -1",
+      "after": "handle == 0",
+      "mutantSha256": "b3009ee63f9f659a40c3b3a80afeec8c6878ce0b0527d49f930775a3810fbc72",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "Unhandled exception. System.Exception: invalid sentinel exactly -1, not fd0\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean value, String why) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 10\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 75\n"
+    },
+    {
+      "name": "epoll_close_omitted",
+      "path": "server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs",
+      "before": "int result = Close(descriptor);",
+      "after": "int result = 0;",
+      "mutantSha256": "6dae0d6b2a575d6b155a245ccc80560fad3b281c7dee3aa79bb374102c64e326",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "Unhandled exception. System.Exception: compiled handle retirement precedes native close\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean value, String why) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 10\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 72\n"
+    },
+    {
+      "name": "invent_constructor_epoll_value",
+      "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+      "before": "field20, field40;",
+      "after": "field20 = -1, field40;",
+      "mutantSha256": "c75d26110a2b1971c7bd27e4684ecd67549cff4bf27ac149e591911df7e8a439",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS compiled native ABI, epoll size, preallocated owner, -1 sentinel and one-shot close\nUnhandled exception. System.Exception: constructor source scalars Unknown\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean value, String why) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 10\n   at Program.<Main>$(String[] args)\n"
+    },
+    {
+      "name": "clear_drops_storage",
+      "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+      "before": "internal void Clear() => Count = 0;",
+      "after": "internal void Clear() { Storage = []; Count = 0; }",
+      "mutantSha256": "dbf451fd61e1ad0536a3bd11c44d98a7655889e417ffdb70e6175711f1b9a04f",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS compiled native ABI, epoll size, preallocated owner, -1 sentinel and one-shot close\nUnhandled exception. System.Exception: Clear retains capacity: 0 != 4\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean value, String why) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 10\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Equal|1[T](T a, T b, String why) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 11\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 108\n"
+    },
+    {
+      "name": "init_omits_clear",
+      "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+      "before": "candidate.container.Clear();",
+      "after": "// mutant: omitted Clear",
+      "mutantSha256": "3ca3dbc121aaf9b54300e2ca8b2d929c1d9c9dafdd635d5074af314ecace3680",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "Unhandled exception. System.Exception: compiled real Clear then self-status read then epoll acquire\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean value, String why) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 10\n   at Program.<Main>$(String[] args)\n"
+    },
+    {
+      "name": "field40_before_acquisition",
+      "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+      "before": "candidate.epoll = NewOwnedEpoll.Acquire",
+      "after": "candidate.field40 = 0; candidate.epoll = NewOwnedEpoll.Acquire",
+      "mutantSha256": "bdd19e066a87c8e633132d8e2ec66c41a648e48635f51637d6f145e10d8f2540",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS compiled native ABI, epoll size, preallocated owner, -1 sentinel and one-shot close\nPASS private fresh owner, source Unknown, safe empty cleanup and retained-capacity Clear\nPASS actual own loopback and epoll acquisition, source prefix, occupied port, copied endpoint and cleanup\nPASS real listener acquisition and NEW injected factory/nonblock/publication prefixes\nUnhandled exception. System.Exception: field40 only written after acquired epoll, before publication: 0 != \n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean value, String why) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 10\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Equal|1[T](T a, T b, String why) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 11\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 161\n"
+    },
+    {
+      "name": "signal_refusal_bypassed",
+      "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+      "before": "probe?.RejectSigIgn == true || !Recovered_LinuxMode0SetupSender.NewSigIgnHasPipeIgnore(status)",
+      "after": "status.Length < 0",
+      "mutantSha256": "f6bf790315c08242ed06f1ee1c731c5c6b9aeca769cc2d403b86ced09a54b300",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS compiled native ABI, epoll size, preallocated owner, -1 sentinel and one-shot close\nPASS private fresh owner, source Unknown, safe empty cleanup and retained-capacity Clear\nPASS actual own loopback and epoll acquisition, source prefix, occupied port, copied endpoint and cleanup\nPASS real listener acquisition and NEW injected factory/nonblock/publication prefixes\nUnhandled exception. System.Exception: NEW read-only signal refusal exception\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean value, String why) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 10\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 166\n"
+    },
+    {
+      "name": "socket_failure_returns_success",
+      "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+      "before": "return 0; // Actual framework OS",
+      "after": "return 1; // Actual framework OS",
+      "mutantSha256": "216f5efe0d86b8b55d8797333f56646235c00a44d90667cbe6a4b2fba6352cd9",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS compiled native ABI, epoll size, preallocated owner, -1 sentinel and one-shot close\nPASS private fresh owner, source Unknown, safe empty cleanup and retained-capacity Clear\nUnhandled exception. System.Exception: actual occupied bind maps to0: 1 != 0\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean value, String why) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 10\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Equal|1[T](T a, T b, String why) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 11\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 128\n"
+    },
+    {
+      "name": "nonblock_loses_factory_prefix",
+      "path": "server/GS/SocketStartup/Recovered_LinuxX64LoopbackListener.cs",
+      "before": "if (!factoryReturned) sourceSlot.WriteFactoryFailure();",
+      "after": "if (!factoryReturned || sourceSlot.Value.HasValue) sourceSlot.WriteFactoryFailure();",
+      "mutantSha256": "a2ac9299d8a16094c51fbfe380a2b89d4e4a159e9f449de79bbfed7ac54b7128",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS compiled native ABI, epoll size, preallocated owner, -1 sentinel and one-shot close\nPASS private fresh owner, source Unknown, safe empty cleanup and retained-capacity Clear\nPASS actual own loopback and epoll acquisition, source prefix, occupied port, copied endpoint and cleanup\nUnhandled exception. System.Exception: distinct terminal source write reason: FactoryFailureMinusOne != CallerCleanupMinusOne\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean value, String why) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 10\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Equal|1[T](T a, T b, String why) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 11\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 146\n"
+    },
+    {
+      "name": "factory_output_after_nonblock",
+      "path": "server/GS/SocketStartup/Recovered_LinuxX64LoopbackListener.cs",
+      "before": "sourceSlot?.WriteFactoryOutput(checked((int)owned.Handle));",
+      "after": "// mutant: output delayed",
+      "mutantSha256": "f06dd17a4025f5bdc2e7acd6bdb7fbf4635be2f2a9ede8d712e662e52afde881",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS compiled native ABI, epoll size, preallocated owner, -1 sentinel and one-shot close\nPASS private fresh owner, source Unknown, safe empty cleanup and retained-capacity Clear\nUnhandled exception. System.Exception: factory fd output before nonblock exact prefix\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean value, String why) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 10\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptorStartup/Program.cs:line 123\n"
+    }
+  ],
+  "timeoutsCountAsKill": false,
+  "compileErrorsCountAsKill": false,
+  "originalExecuted": false
+}

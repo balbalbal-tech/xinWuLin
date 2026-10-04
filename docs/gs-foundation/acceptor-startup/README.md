@@ -1,0 +1,58 @@
+# Fresh owned KG_SocketServerAcceptor startup
+
+This candidate implements the bounded fresh-owner startup dependency: a real numeric IPv4 loopback listener, the following nonblocking operation, retained-capacity Clear, a read-only self-SigIgn precondition, real `epoll_create(256)`, and ordered UnInit. Successful initialization returns an owner with private listener/epoll resources and a copied endpoint value. It does not accept clients, register descriptors, install Async streams, send setup messages, authenticate peers or publish server readiness.
+
+`Recovered_KG_SocketServerAcceptor.Recovered_Init(address, port, parameter08, parameter0c, parameter10, mode18, mode1c, out owner)` returns 1 only after real listener and epoll acquisition. Actual SocketException failures and native epoll_create=-1 return 0 with no owner publication. NEW parameter, host-profile, signal-observation, managed and injected failures remain exceptions. The three source-positive parameters must be positive; the two selector values are copied as signed32 values without inventing semantics or bounds. Port and address restrictions are the existing explicitly NEW canonical IPv4 loopback profile.
+
+The only public instance operations are endpoint copying, Dispose and Recovered_UnInit. There is no public constructor/reinitialization, descriptor, Socket, SafeHandle, callback, script, replacement listener or ready token. UnInit returns 1 even after repeated disposal, as the bounded source cleanup contract does. All actual close authority comes from resource references acquired by this owner, never from diagnostic source scalar values.
+
+## Static identity and source writes
+
+Pinned original ELF: SHA-256 `ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf`. It is opened only as data. The original GS executable, vendor libraries and Lua are never loaded or run.
+
+Constructor 0x48e976 calls base constructor 0x48e960, writes the derived vptr, and constructs the vector at +0x28. The base and derived vptr writes are 0x135b8f0 and 0x1c20750. Vtable prefix 0x1c20740 contains offset-to-top 0 and RTTI pointer 0x1c20a60; its name pointer is 0x135d580 with `23KG_SocketServerAcceptor`. The first two virtual entries are 0x4ab2f8 and 0x4ab472. The bounded constructor chain initializes vector begin/end/capacity at +0x28/+0x30/+0x38 to zero. It does not initialize fd fields or the +0x40 scalar. Managed nullable diagnostics therefore start Unknown; CLR resource references separately start empty. This is a semantic reconstruction, not an assertion that CLR objects reproduce native vptrs or pointer layout.
+
+Init 0x4ab2f8 checks three positive parameters, writes +0x08/+0x0c/+0x10, writes listener scalar +0x14=0 and copies the two selectors to +0x18/+0x1c. Factory 0x4a7f5d publishes its real descriptor at 0x4a809d before caller 0x4ab3aa runs the nonblocking helper. On factory failure its local descriptor is cleaned first and output -1 follows. A nonblocking failure has already published the real factory output; that source prefix must not be collapsed into the factory-failure prefix.
+
+The existing listener has a new sealed friend-only source slot, with no arbitrary callback. Its public creation path still supplies a null slot. The slot records definite source writes and actual cleanup boundaries without granting ownership. On factory failure it records local cleanup then factory -1; on subsequent nonblock/publication failure it retains the real output until caller cleanup and -1. A source epoll scalar remains Unknown when the listener operation did not complete. The source's attempted cleanup through unknown native storage is deliberately not executed or replaced with invented -1 writes: NEW ownership references govern safe cleanup.
+
+Only after the nonblocking operation has completed does Init write epoll +0x20=-1 and call Clear. Clear 0x4ac0be calls 0x4ac1a8; its trivial-element destruction chain ends at the no-op 0x48ec50, then writes end=begin at 0x4ac1e6. Capacity and element bytes are retained. The managed vector therefore resets its logical count and retains the same storage. Fresh production owners have empty storage; a labelled internal fixture verifies retained capacity and contents on nonempty storage without installing peers.
+
+The source next calls signal(13,1). This implementation explicitly replaces that global mutation with a NEW read of `/proc/self/status`, requiring SigIgn bit 0x1000. It neither sets nor restores signals. As with the existing sender, the supported process must have no concurrent signal-disposition writers. Refusal happens after Clear and before epoll allocation; it is a NEW exception, not the original signal call's return behavior.
+
+At 0x4ab3ed the original supplies 256 to epoll_create; the returned fd is written to +0x20. Only -1 is invalid, so fd0 is valid. Only the success branch writes +0x40=0 and returns 1. Failure cleanup calls plain close for epoll at 0x4ab437, then listener cleanup 0x4a7086 at 0x4ab45c. UnInit 0x4ab472 uses the same order and returns 1. Listener cleanup remains the previously recovered SO_LINGER(1,0) followed by Socket disposal.
+
+## Real native ownership and host binding
+
+The two new native imports are private Cdecl `int epoll_create(int)` and `int close(int)`, with SetLastError and immediate errno capture. They remain inside the existing Linux assembly. The installed Debian glibc profile stays fixed at `/lib/x86_64-linux-gnu/libc.so.6`, SHA-256 `9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92`. The existing process-held verified handle resolves the two additional exports. No new library owner, path selection, download or DllImport resolver is introduced. Actual failed binding frees its newly opened failed reference and refuses before constructing the candidate.
+
+The SafeHandle is allocated invalid before epoll_create. Only that real returned fd is installed, with no public or test path to install an arbitrary integer or fabricated successful syscall result. ReleaseHandle retires its stored integer before one native close, immediately captures returned errno, and records the result in preallocated fields. Any error, including EINTR, consumes that owner permanently; the implementation never retries an integer that Linux may already have reused. Its optional internal probe writes only preallocated scalar/array slots, with no allocating log, external callback or observer that can throw on the cleanup path.
+
+The enclosing owner serializes Dispose/UnInit. Epoll disposal completes before listener linger/close begins, including post-acquisition managed failure. Disposal suppresses finalization; a last-resort finalizer uses the same owned-reference cleanup. Neither modeled source Unknown nor source +0x14=0 can authorize closing stdin. No test closes stdin or forces acquisition of fd0.
+
+## Exact shared scope
+
+Production baseline is `fdba32d8c7a605b24f3d322aa2ba6d86d1a8c491`. The 23 before source/project files and hashes are retained under `before/` and `baseline.json`. Nineteen are unchanged. Exactly four existing files change:
+
+- SocketStartup/Recovered_LinuxX64LoopbackListener.cs: sealed friend-only slot and acceptor entry; real factory-output/nonblock/cleanup write prefixes; original public null-slot behavior retained
+- SetupSendLinuxX64/NewPinnedSystemLibc.cs: resolve epoll_create and close using the existing held handle
+- SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj: project reference to SocketStartup
+- server/Jianxia2.Server.csproj: exclude SocketStartup source from main compilation to avoid duplicate types; main unsafe remains false
+
+Two production files are new: Recovered_KG_SocketServerAcceptor.cs and NewOwnedEpoll.cs, both inside SetupSendLinuxX64. The new tests and this evidence directory are separate. Historical manifests and frozen directories are not rewritten or re-signed. `exact-delta.json` reversibly reconstructs the four permitted changes; the payload whitelist and SHA-256 manifest freeze this candidate. No target repository files were written and no commit was created by this worker.
+
+## Validation and limitations
+
+Independent before-source/before-test and current-source/before-test snapshots pass Debug and Release with identical results: SocketStartup 7 scenarios/2,189 checks; TransportBuffer 11/200,380; SetupPayload 11/79,851; SetupSend 8/147; SetupClock 7/186. The sender's two isolated binding-failure modes retain eight checks each, and clock resolver conflict retains seven, in both snapshots and configurations. These existing regression fixtures perform their established own-peer accepts and sends; the new acceptor suite itself performs zero accepts, registrations or setup sends.
+
+The new suite passes 9 scenarios / 1,338 assertions in both Debug and Release. Its two isolated binding modes each pass three assertions per configuration. The suite verifies compiled ABI/size/owner-allocation ordering, source Unknown state, actual loopback socket and eventpoll identities, occupied-port return0, endpoint copying, exact distinct source-write prefixes, completed-operation faults, signal refusal, cleanup order, repeated/concurrent Dispose, natural descriptor reuse and stable descriptor inventory across 128 real success/failure lifetimes. Source parameter, endpoint and managed refusals remain visibly distinct from actual OS errors. Isolated resolver-conflict and failed-load tests prove no candidate publication before failed binding.
+
+All 12 compiled mutants fail executable assertions: wrong epoll size, late wrapper allocation, fd0 invalidity, omitted close, invented constructor fd, discarded Clear capacity, omitted Clear, early +0x40 write, bypassed signal refusal, false socket-error success, collapsed failure prefix and delayed factory output. Compilation errors and timeouts never count as kills. Static verification checks 38 instruction spans, 18 bounded function hashes, 21 calls, three PLT/GOT bindings, three RTTI regions, three installed headers and the pinned libc. It rejects five independently corrupted evidence categories. The fresh default server build passes with zero warnings/errors from committed main `eb8f3b07b6ecbe957c06d891ad3923c587e1a79d` (258 own input files, 160 main Compile items), plus the six reviewed production overlays; no original binary or world data is copied or executed. The build report records the exact commit, main Compile exclusions, all four dependency DLLs and main unsafe=false.
+
+Actual tests observe ordinary successful native close. Fd0 and rare close-error/EINTR behavior are labelled pure model cases, supplemented by production IL checks. No actual epoll_create=-1, native close error, natural fd0 ownership or abandoned-owner finalizer run is claimed. The original native fcntl quirks, global signal mutation, unknown-field cleanup hazards and historical concurrent races are not reproduced. Column16's original-parser safety block, all world/database/derived inputs, accept/epoll_ctl, accepted-client installation and Async cleanup remain outside this scope.
+
+## Reproduction
+
+Use a separate writable acceptance copy. Source the official shared SDK environment; set DOTNET_GCHeapHardLimit=0x20000000 and DOTNET_PROCESSOR_COUNT=2. Run `bash tests/GsFoundation.AcceptorStartup/run-tests.sh` with GS_ELF and GS_ELF_READER pointing to the authorized pinned data and existing verified reader. Builds are serial with `-m:1 -p:UseSharedCompilation=false` and share the existing SDK/package cache.
+
+For the clean main build run `python3 -B tests/GsFoundation.AcceptorStartup/verify_clean_server.py --target <read-only repository>`. It needs a fresh clean-server evidence directory for the selected commit. It builds but never starts Program.

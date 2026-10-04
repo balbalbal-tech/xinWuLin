@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "eb8f3b07b6ecbe957c06d891ad3923c587e1a79d",
+  "frozenManifestSha256": "e2e86b14c16076b4c15618eedd9d5a12934ff580d6e11c7bb6accd6d5fa63cfd",
+  "payloadFiles": 53,
+  "existingChanges": 4,
+  "unchangedDependencies": 19,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newScenariosEach": 9,
+    "newAssertionsEach": 1338,
+    "newIsolatedBindingCasesEach": 2,
+    "newIsolatedBindingAssertionsEach": 3,
+    "oldBeforeCurrentBothConfigurations": {
+      "listener": [
+        7,
+        2189
+      ],
+      "buffer": [
+        11,
+        200380
+      ],
+      "payload": [
+        11,
+        79851
+      ],
+      "send": [
+        8,
+        147
+      ],
+      "clock": [
+        7,
+        186
+      ]
+    },
+    "sourceInstructionSpans": 38,
+    "boundedFunctionHashes": 18,
+    "directCalls": 21,
+    "importBindings": 3,
+    "rttiRegions": 3,
+    "corruptEvidenceCategoriesRejected": 5,
+    "installedHeaderHashes": 3,
+    "cleanMainCompileItems": 160,
+    "fourTransitiveDllsPresent": true,
+    "mainUnsafeDisabled": true,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "workerEvidence": {
+    "compiledMutantsKilled": 12,
+    "parentDoesNotRepeatMutants": true
+  },
+  "parentEvidenceSha256": {
+    "before-source-before-tests.txt": "11b875881ccafccf2b5f1bdf3a88a71abf8c7d5dcb3d28bb82600ae616bd5e33",
+    "clean-server-build.txt": "b355009a37d4f32866aa0b75a09c9244f2dcb76adb8fb7c7311371a57a7e85f2",
+    "clean-server-validation.json": "18448f5ff817b1ad624fa3ff82c933a98a87ef01b025f40d49fb632c53c4429e",
+    "compiled-mutations.json": "47c765316607fb48636043a1344b8c76fe544a788522998b65208f37e432052e",
+    "current-source-before-tests.txt": "1c2e3bed88cb5fc0fb8c18f89d350def0d046f31a7a927ece598493e9770a694",
+    "current-source-current-tests.txt": "7a699ff565b7d4b980d809812e0993b6b2570d8bac37546c85bf6177ebd9399b",
+    "snapshot-validation.json": "fb89c38b2519f56055f3810fc75e78439e8d42f81de92f4d305ed901c52734c2",
+    "source-validation.json": "ec5367ed3f5ec721f092d822f7ece6c89709333bb9c59793d7db9987a5a03dea"
+  },
+  "review": {
+    "blockingLifetimeDefectFound": false,
+    "readOnlyReviewDidNotRerunSuites": true
+  },
+  "boundaries": [
+    "Actual private loopback listener and epoll descriptor owned independently of source fd scalar/knownness; source constructor unwritten fields remain Unknown.",
+    "Distinct factory/nonblock prefixes and source cleanup order preserved; NEW ownership prevents closing unacquired or recycled descriptors.",
+    "Only actual epoll_create results can install the preallocated SafeHandle; close occurs once then the old descriptor is retired even on returned error.",
+    "Original signal mutation is replaced with explicitly NEW read-only self-SigIgn admission; no system signal or network safety settings changed.",
+    "Actual normal close, occupied-port failure and surrounding injected boundaries tested. Real epoll-create failure, native close error and abandoned-owner finalization were not exercised; fd0 and rare errors are model-only.",
+    "Actual accept, accepted-stream setup/install, epoll_ctl, authentication and full ServerReady remain separate. No original GS/vendor-native/Lua executed."
+  ]
+}

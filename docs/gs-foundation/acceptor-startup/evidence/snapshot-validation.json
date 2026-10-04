@@ -1,0 +1,697 @@
+{
+  "profiles": [
+    {
+      "profile": "before-source-before-tests",
+      "sources": [
+        {
+          "path": "server/GS/SetupPayload/GsFoundation.SetupPayload.csproj",
+          "sha256": "be771113fddd19b04298a014b97d989fed13ea50995be74dbfb511a5535c363f"
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupFields.cs",
+          "sha256": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb"
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+          "sha256": "bf3cd7cd0b8d62ea04208a61dc15696c0b35b147e7c95bda4ab71bb55fb61cbc"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj",
+          "sha256": "6379ba3f1f08f85494a9d55233eb3162ac0e0996a18ce09b49195ec0f6010e7d"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewLinuxProcessMode0Setup.cs",
+          "sha256": "91d7d5e6ae902f1c832d2aa2a3c36ef8040947fd855b39af21698617291c836d"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewLinuxSend44.cs",
+          "sha256": "64a3ddf0d4bf8a828305e23595397b308b993be63cfce19e29b6a85b1c65c3c6"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs",
+          "sha256": "c1a1b5fa794cf98cd85a4927fc5e70886b1364730ab8e7920e726280f5f07803"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/Recovered_LinuxMode0SetupSender.cs",
+          "sha256": "f30fb3792ec698f4bcf316fab89591254a3832d95c934f4e142e59ce8f48a9d9"
+        },
+        {
+          "path": "server/GS/SocketStartup/GsFoundation.SocketStartup.csproj",
+          "sha256": "e9422bfb0a84524be22c2e040d1faf8df18edd7e94dbe502e07dc2261f2798e6"
+        },
+        {
+          "path": "server/GS/SocketStartup/Recovered_LinuxX64LoopbackListener.cs",
+          "sha256": "8cea8598ce3ba9ac30785e99c4a51a941c92eb98ba2a15c71cd2ba6f4b935b2f"
+        },
+        {
+          "path": "server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj",
+          "sha256": "c0fe5b57c4fe13dc1c105aad207c7547ed0f3019e148a5df5fae5b1da32cd30d"
+        },
+        {
+          "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+          "sha256": "de1ca4d1cb3e7b73e2f975b55980e188456443f865eb85fd64c8b54f4b6d71fa"
+        },
+        {
+          "path": "server/Jianxia2.Server.csproj",
+          "sha256": "92fac211bb460b582dd131ddd53cbeebdca15d6721649417e8da9e0a2d20d40f"
+        },
+        {
+          "path": "tests/GsFoundation.SetupClock.LinuxX64/GsFoundation.SetupClock.LinuxX64.Tests.csproj",
+          "sha256": "a78b0c65766a813ef846399435acc9230a44732d537d9a7f7993e8a05b2f1cf3"
+        },
+        {
+          "path": "tests/GsFoundation.SetupClock.LinuxX64/Program.cs",
+          "sha256": "53fd356798821616737a74bab7b57a060a75504c5f9a2b1ed0f6d9ed51529aad"
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/GsFoundation.SetupPayload.Tests.csproj",
+          "sha256": "44800a5840df0edc93d63c68b9138a7f5843af70bab0d5cddad6c48e2f50fb0a"
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/Program.cs",
+          "sha256": "04fdf54c7c9e755bd94e70acd0ae4604bc8b0d732261fb86eb637ef4b0cdcf26"
+        },
+        {
+          "path": "tests/GsFoundation.SetupSend.LinuxX64/GsFoundation.SetupSend.LinuxX64.Tests.csproj",
+          "sha256": "6828f8f05f44d4e2dce91bfd73ddc3032ab240fe9f02c9af404fddf91bd8d613"
+        },
+        {
+          "path": "tests/GsFoundation.SetupSend.LinuxX64/Program.cs",
+          "sha256": "48aeffdaa71be5b9b142e8b7013e6d85a9259844a959b946fb74ac2fb5838cfc"
+        },
+        {
+          "path": "tests/GsFoundation.SocketStartup/GsFoundation.SocketStartup.Tests.csproj",
+          "sha256": "2229ffd5edd93a5d81802063b4580eaa71b11e84b7f4811de9175a33eeebb5cb"
+        },
+        {
+          "path": "tests/GsFoundation.SocketStartup/Program.cs",
+          "sha256": "ab293266f503237c863f0d82dc44e24eeb8dcd52ea5aec9363a53696730446a7"
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/GsFoundation.TransportBuffer.Tests.csproj",
+          "sha256": "6244dc13362bda4a4daadda7dcc83d6e83b32f6b8d710d4400584ee8cd613af1"
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/Program.cs",
+          "sha256": "670fe87bbc8a12a2ddcac5be8df0beb0121d1a0c20ad1a38db49054bdc8921bd"
+        }
+      ],
+      "runs": [
+        {
+          "module": "SocketStartup",
+          "configuration": "Debug",
+          "mode": "normal",
+          "result": {
+            "scenarios": 7,
+            "checks": 2189,
+            "actualInstrumentedSockets": 288,
+            "actualAcceptedOwnPeers": 4,
+            "actualOccupiedPortErrors": 12,
+            "newInjectedFailures": 184,
+            "lingerReadbacksBeforeActualClose": 288,
+            "descriptorCountBefore": 70,
+            "descriptorCountAfter": 70,
+            "SourceListenBacklogArgument": 8,
+            "EffectiveKernelBacklogClaimed": false,
+            "NativeSetupImplemented": false,
+            "NativeExecuted": false
+          }
+        },
+        {
+          "module": "TransportBuffer",
+          "configuration": "Debug",
+          "mode": "normal",
+          "result": {
+            "scenarios": 11,
+            "assertions": 200380
+          }
+        },
+        {
+          "module": "SetupPayload",
+          "configuration": "Debug",
+          "mode": "normal",
+          "result": {
+            "scenarios": 11,
+            "assertions": 79851
+          }
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Debug",
+          "mode": "normal",
+          "result": {
+            "scenarios": 8,
+            "assertions": 147
+          }
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Debug",
+          "mode": "--resolver-conflict",
+          "result": {
+            "assertions": 8
+          }
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Debug",
+          "mode": "--binding-failure",
+          "result": {
+            "assertions": 8
+          }
+        },
+        {
+          "module": "SetupClock.LinuxX64",
+          "configuration": "Debug",
+          "mode": "normal",
+          "result": {
+            "scenarios": 7,
+            "assertions": 186
+          }
+        },
+        {
+          "module": "SetupClock.LinuxX64",
+          "configuration": "Debug",
+          "mode": "--resolver-conflict",
+          "result": {
+            "assertions": 7
+          }
+        },
+        {
+          "module": "SocketStartup",
+          "configuration": "Release",
+          "mode": "normal",
+          "result": {
+            "scenarios": 7,
+            "checks": 2189,
+            "actualInstrumentedSockets": 288,
+            "actualAcceptedOwnPeers": 4,
+            "actualOccupiedPortErrors": 12,
+            "newInjectedFailures": 184,
+            "lingerReadbacksBeforeActualClose": 288,
+            "descriptorCountBefore": 70,
+            "descriptorCountAfter": 70,
+            "SourceListenBacklogArgument": 8,
+            "EffectiveKernelBacklogClaimed": false,
+            "NativeSetupImplemented": false,
+            "NativeExecuted": false
+          }
+        },
+        {
+          "module": "TransportBuffer",
+          "configuration": "Release",
+          "mode": "normal",
+          "result": {
+            "scenarios": 11,
+            "assertions": 200380
+          }
+        },
+        {
+          "module": "SetupPayload",
+          "configuration": "Release",
+          "mode": "normal",
+          "result": {
+            "scenarios": 11,
+            "assertions": 79851
+          }
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Release",
+          "mode": "normal",
+          "result": {
+            "scenarios": 8,
+            "assertions": 147
+          }
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Release",
+          "mode": "--resolver-conflict",
+          "result": {
+            "assertions": 8
+          }
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Release",
+          "mode": "--binding-failure",
+          "result": {
+            "assertions": 8
+          }
+        },
+        {
+          "module": "SetupClock.LinuxX64",
+          "configuration": "Release",
+          "mode": "normal",
+          "result": {
+            "scenarios": 7,
+            "assertions": 186
+          }
+        },
+        {
+          "module": "SetupClock.LinuxX64",
+          "configuration": "Release",
+          "mode": "--resolver-conflict",
+          "result": {
+            "assertions": 7
+          }
+        }
+      ]
+    },
+    {
+      "profile": "current-source-before-tests",
+      "sources": [
+        {
+          "path": "server/GS/SetupPayload/GsFoundation.SetupPayload.csproj",
+          "sha256": "be771113fddd19b04298a014b97d989fed13ea50995be74dbfb511a5535c363f"
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupFields.cs",
+          "sha256": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb"
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+          "sha256": "bf3cd7cd0b8d62ea04208a61dc15696c0b35b147e7c95bda4ab71bb55fb61cbc"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj",
+          "sha256": "34d845ecd9f044d1013379554137e17328ae2b1657cec05ac7d10af0d9584c59"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewLinuxProcessMode0Setup.cs",
+          "sha256": "91d7d5e6ae902f1c832d2aa2a3c36ef8040947fd855b39af21698617291c836d"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewLinuxSend44.cs",
+          "sha256": "64a3ddf0d4bf8a828305e23595397b308b993be63cfce19e29b6a85b1c65c3c6"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs",
+          "sha256": "deaac02b6b2bdcbdca04bc12de4685fbee5dcbd5c176a370635f128186300f33"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/Recovered_LinuxMode0SetupSender.cs",
+          "sha256": "f30fb3792ec698f4bcf316fab89591254a3832d95c934f4e142e59ce8f48a9d9"
+        },
+        {
+          "path": "server/GS/SocketStartup/GsFoundation.SocketStartup.csproj",
+          "sha256": "e9422bfb0a84524be22c2e040d1faf8df18edd7e94dbe502e07dc2261f2798e6"
+        },
+        {
+          "path": "server/GS/SocketStartup/Recovered_LinuxX64LoopbackListener.cs",
+          "sha256": "82e25b196b9e5b9ef170ae87a7d0e394d31fa62d7eef3a31d73e4c9045a6b187"
+        },
+        {
+          "path": "server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj",
+          "sha256": "c0fe5b57c4fe13dc1c105aad207c7547ed0f3019e148a5df5fae5b1da32cd30d"
+        },
+        {
+          "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+          "sha256": "de1ca4d1cb3e7b73e2f975b55980e188456443f865eb85fd64c8b54f4b6d71fa"
+        },
+        {
+          "path": "server/Jianxia2.Server.csproj",
+          "sha256": "ddf00941017c1f88d2443cdfca74c06321a43c5cd91d5a49d867ceb4c0f0e752"
+        },
+        {
+          "path": "tests/GsFoundation.SetupClock.LinuxX64/GsFoundation.SetupClock.LinuxX64.Tests.csproj",
+          "sha256": "a78b0c65766a813ef846399435acc9230a44732d537d9a7f7993e8a05b2f1cf3"
+        },
+        {
+          "path": "tests/GsFoundation.SetupClock.LinuxX64/Program.cs",
+          "sha256": "53fd356798821616737a74bab7b57a060a75504c5f9a2b1ed0f6d9ed51529aad"
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/GsFoundation.SetupPayload.Tests.csproj",
+          "sha256": "44800a5840df0edc93d63c68b9138a7f5843af70bab0d5cddad6c48e2f50fb0a"
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/Program.cs",
+          "sha256": "04fdf54c7c9e755bd94e70acd0ae4604bc8b0d732261fb86eb637ef4b0cdcf26"
+        },
+        {
+          "path": "tests/GsFoundation.SetupSend.LinuxX64/GsFoundation.SetupSend.LinuxX64.Tests.csproj",
+          "sha256": "6828f8f05f44d4e2dce91bfd73ddc3032ab240fe9f02c9af404fddf91bd8d613"
+        },
+        {
+          "path": "tests/GsFoundation.SetupSend.LinuxX64/Program.cs",
+          "sha256": "48aeffdaa71be5b9b142e8b7013e6d85a9259844a959b946fb74ac2fb5838cfc"
+        },
+        {
+          "path": "tests/GsFoundation.SocketStartup/GsFoundation.SocketStartup.Tests.csproj",
+          "sha256": "2229ffd5edd93a5d81802063b4580eaa71b11e84b7f4811de9175a33eeebb5cb"
+        },
+        {
+          "path": "tests/GsFoundation.SocketStartup/Program.cs",
+          "sha256": "ab293266f503237c863f0d82dc44e24eeb8dcd52ea5aec9363a53696730446a7"
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/GsFoundation.TransportBuffer.Tests.csproj",
+          "sha256": "6244dc13362bda4a4daadda7dcc83d6e83b32f6b8d710d4400584ee8cd613af1"
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/Program.cs",
+          "sha256": "670fe87bbc8a12a2ddcac5be8df0beb0121d1a0c20ad1a38db49054bdc8921bd"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+          "sha256": "e2b5ebfe12c6a01caafaa2aaed17f1ef95a8b0f9855b100f00f560504975494e"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs",
+          "sha256": "8c7318004df196062d15c9543d2fc147fc26873acf80206230b67e1d0e9b1b8e"
+        }
+      ],
+      "runs": [
+        {
+          "module": "SocketStartup",
+          "configuration": "Debug",
+          "mode": "normal",
+          "result": {
+            "scenarios": 7,
+            "checks": 2189,
+            "actualInstrumentedSockets": 288,
+            "actualAcceptedOwnPeers": 4,
+            "actualOccupiedPortErrors": 12,
+            "newInjectedFailures": 184,
+            "lingerReadbacksBeforeActualClose": 288,
+            "descriptorCountBefore": 70,
+            "descriptorCountAfter": 70,
+            "SourceListenBacklogArgument": 8,
+            "EffectiveKernelBacklogClaimed": false,
+            "NativeSetupImplemented": false,
+            "NativeExecuted": false
+          }
+        },
+        {
+          "module": "TransportBuffer",
+          "configuration": "Debug",
+          "mode": "normal",
+          "result": {
+            "scenarios": 11,
+            "assertions": 200380
+          }
+        },
+        {
+          "module": "SetupPayload",
+          "configuration": "Debug",
+          "mode": "normal",
+          "result": {
+            "scenarios": 11,
+            "assertions": 79851
+          }
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Debug",
+          "mode": "normal",
+          "result": {
+            "scenarios": 8,
+            "assertions": 147
+          }
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Debug",
+          "mode": "--resolver-conflict",
+          "result": {
+            "assertions": 8
+          }
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Debug",
+          "mode": "--binding-failure",
+          "result": {
+            "assertions": 8
+          }
+        },
+        {
+          "module": "SetupClock.LinuxX64",
+          "configuration": "Debug",
+          "mode": "normal",
+          "result": {
+            "scenarios": 7,
+            "assertions": 186
+          }
+        },
+        {
+          "module": "SetupClock.LinuxX64",
+          "configuration": "Debug",
+          "mode": "--resolver-conflict",
+          "result": {
+            "assertions": 7
+          }
+        },
+        {
+          "module": "SocketStartup",
+          "configuration": "Release",
+          "mode": "normal",
+          "result": {
+            "scenarios": 7,
+            "checks": 2189,
+            "actualInstrumentedSockets": 288,
+            "actualAcceptedOwnPeers": 4,
+            "actualOccupiedPortErrors": 12,
+            "newInjectedFailures": 184,
+            "lingerReadbacksBeforeActualClose": 288,
+            "descriptorCountBefore": 70,
+            "descriptorCountAfter": 70,
+            "SourceListenBacklogArgument": 8,
+            "EffectiveKernelBacklogClaimed": false,
+            "NativeSetupImplemented": false,
+            "NativeExecuted": false
+          }
+        },
+        {
+          "module": "TransportBuffer",
+          "configuration": "Release",
+          "mode": "normal",
+          "result": {
+            "scenarios": 11,
+            "assertions": 200380
+          }
+        },
+        {
+          "module": "SetupPayload",
+          "configuration": "Release",
+          "mode": "normal",
+          "result": {
+            "scenarios": 11,
+            "assertions": 79851
+          }
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Release",
+          "mode": "normal",
+          "result": {
+            "scenarios": 8,
+            "assertions": 147
+          }
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Release",
+          "mode": "--resolver-conflict",
+          "result": {
+            "assertions": 8
+          }
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Release",
+          "mode": "--binding-failure",
+          "result": {
+            "assertions": 8
+          }
+        },
+        {
+          "module": "SetupClock.LinuxX64",
+          "configuration": "Release",
+          "mode": "normal",
+          "result": {
+            "scenarios": 7,
+            "assertions": 186
+          }
+        },
+        {
+          "module": "SetupClock.LinuxX64",
+          "configuration": "Release",
+          "mode": "--resolver-conflict",
+          "result": {
+            "assertions": 7
+          }
+        }
+      ]
+    },
+    {
+      "profile": "current-source-current-tests",
+      "sources": [
+        {
+          "path": "server/GS/SetupPayload/GsFoundation.SetupPayload.csproj",
+          "sha256": "be771113fddd19b04298a014b97d989fed13ea50995be74dbfb511a5535c363f"
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupFields.cs",
+          "sha256": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb"
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+          "sha256": "bf3cd7cd0b8d62ea04208a61dc15696c0b35b147e7c95bda4ab71bb55fb61cbc"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj",
+          "sha256": "34d845ecd9f044d1013379554137e17328ae2b1657cec05ac7d10af0d9584c59"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewLinuxProcessMode0Setup.cs",
+          "sha256": "91d7d5e6ae902f1c832d2aa2a3c36ef8040947fd855b39af21698617291c836d"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewLinuxSend44.cs",
+          "sha256": "64a3ddf0d4bf8a828305e23595397b308b993be63cfce19e29b6a85b1c65c3c6"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs",
+          "sha256": "deaac02b6b2bdcbdca04bc12de4685fbee5dcbd5c176a370635f128186300f33"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/Recovered_LinuxMode0SetupSender.cs",
+          "sha256": "f30fb3792ec698f4bcf316fab89591254a3832d95c934f4e142e59ce8f48a9d9"
+        },
+        {
+          "path": "server/GS/SocketStartup/GsFoundation.SocketStartup.csproj",
+          "sha256": "e9422bfb0a84524be22c2e040d1faf8df18edd7e94dbe502e07dc2261f2798e6"
+        },
+        {
+          "path": "server/GS/SocketStartup/Recovered_LinuxX64LoopbackListener.cs",
+          "sha256": "82e25b196b9e5b9ef170ae87a7d0e394d31fa62d7eef3a31d73e4c9045a6b187"
+        },
+        {
+          "path": "server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj",
+          "sha256": "c0fe5b57c4fe13dc1c105aad207c7547ed0f3019e148a5df5fae5b1da32cd30d"
+        },
+        {
+          "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+          "sha256": "de1ca4d1cb3e7b73e2f975b55980e188456443f865eb85fd64c8b54f4b6d71fa"
+        },
+        {
+          "path": "server/Jianxia2.Server.csproj",
+          "sha256": "ddf00941017c1f88d2443cdfca74c06321a43c5cd91d5a49d867ceb4c0f0e752"
+        },
+        {
+          "path": "tests/GsFoundation.SetupClock.LinuxX64/GsFoundation.SetupClock.LinuxX64.Tests.csproj",
+          "sha256": "a78b0c65766a813ef846399435acc9230a44732d537d9a7f7993e8a05b2f1cf3"
+        },
+        {
+          "path": "tests/GsFoundation.SetupClock.LinuxX64/Program.cs",
+          "sha256": "53fd356798821616737a74bab7b57a060a75504c5f9a2b1ed0f6d9ed51529aad"
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/GsFoundation.SetupPayload.Tests.csproj",
+          "sha256": "44800a5840df0edc93d63c68b9138a7f5843af70bab0d5cddad6c48e2f50fb0a"
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/Program.cs",
+          "sha256": "04fdf54c7c9e755bd94e70acd0ae4604bc8b0d732261fb86eb637ef4b0cdcf26"
+        },
+        {
+          "path": "tests/GsFoundation.SetupSend.LinuxX64/GsFoundation.SetupSend.LinuxX64.Tests.csproj",
+          "sha256": "6828f8f05f44d4e2dce91bfd73ddc3032ab240fe9f02c9af404fddf91bd8d613"
+        },
+        {
+          "path": "tests/GsFoundation.SetupSend.LinuxX64/Program.cs",
+          "sha256": "48aeffdaa71be5b9b142e8b7013e6d85a9259844a959b946fb74ac2fb5838cfc"
+        },
+        {
+          "path": "tests/GsFoundation.SocketStartup/GsFoundation.SocketStartup.Tests.csproj",
+          "sha256": "2229ffd5edd93a5d81802063b4580eaa71b11e84b7f4811de9175a33eeebb5cb"
+        },
+        {
+          "path": "tests/GsFoundation.SocketStartup/Program.cs",
+          "sha256": "ab293266f503237c863f0d82dc44e24eeb8dcd52ea5aec9363a53696730446a7"
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/GsFoundation.TransportBuffer.Tests.csproj",
+          "sha256": "6244dc13362bda4a4daadda7dcc83d6e83b32f6b8d710d4400584ee8cd613af1"
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/Program.cs",
+          "sha256": "670fe87bbc8a12a2ddcac5be8df0beb0121d1a0c20ad1a38db49054bdc8921bd"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+          "sha256": "e2b5ebfe12c6a01caafaa2aaed17f1ef95a8b0f9855b100f00f560504975494e"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs",
+          "sha256": "8c7318004df196062d15c9543d2fc147fc26873acf80206230b67e1d0e9b1b8e"
+        },
+        {
+          "path": "tests/GsFoundation.AcceptorStartup/Program.cs",
+          "sha256": "a831d1b0257f4ec43b6f9aed2f3f70d202cccdba5af4fbecb8f82fb75d0abe55"
+        },
+        {
+          "path": "tests/GsFoundation.AcceptorStartup/GsFoundation.AcceptorStartup.Tests.csproj",
+          "sha256": "c9d8eac41df8be6fa7d4458d25cb0750916bdcfb293eee91d51e8794747d6fcd"
+        }
+      ],
+      "runs": [
+        {
+          "module": "AcceptorStartup",
+          "configuration": "Debug",
+          "mode": "normal",
+          "result": {
+            "scenarios": 9,
+            "assertions": 1338
+          }
+        },
+        {
+          "module": "AcceptorStartup",
+          "configuration": "Debug",
+          "mode": "--resolver-conflict",
+          "result": {
+            "assertions": 3
+          }
+        },
+        {
+          "module": "AcceptorStartup",
+          "configuration": "Debug",
+          "mode": "--binding-failure",
+          "result": {
+            "assertions": 3
+          }
+        },
+        {
+          "module": "AcceptorStartup",
+          "configuration": "Release",
+          "mode": "normal",
+          "result": {
+            "scenarios": 9,
+            "assertions": 1338
+          }
+        },
+        {
+          "module": "AcceptorStartup",
+          "configuration": "Release",
+          "mode": "--resolver-conflict",
+          "result": {
+            "assertions": 3
+          }
+        },
+        {
+          "module": "AcceptorStartup",
+          "configuration": "Release",
+          "mode": "--binding-failure",
+          "result": {
+            "assertions": 3
+          }
+        }
+      ]
+    }
+  ],
+  "ownLoopbackOnly": true,
+  "originalExecuted": false
+}

@@ -1,0 +1,95 @@
+{
+  "status": "FROZEN_CANDIDATE_READY_FOR_PARENT_ACCEPTANCE",
+  "base": "fdba32d8c7a605b24f3d322aa2ba6d86d1a8c491",
+  "cleanServerBase": "eb8f3b07b6ecbe957c06d891ad3923c587e1a79d",
+  "newTests": {
+    "Debug": {
+      "scenarios": 9,
+      "assertions": 1338
+    },
+    "Release": {
+      "scenarios": 9,
+      "assertions": 1338
+    },
+    "eachIsolatedBindingModeAssertions": 3
+  },
+  "oldBeforeAndCurrentBothConfigurations": {
+    "SocketStartup": [
+      7,
+      2189
+    ],
+    "TransportBuffer": [
+      11,
+      200380
+    ],
+    "SetupPayload": [
+      11,
+      79851
+    ],
+    "SetupSendLinuxX64": [
+      8,
+      147
+    ],
+    "SetupClockLinuxX64": [
+      7,
+      186
+    ]
+  },
+  "compiledMutantsKilled": 12,
+  "staticProof": {
+    "instructionSpans": 38,
+    "boundedFunctionHashes": 18,
+    "directCalls": 21,
+    "PLTGOTBindings": 3,
+    "RTTIRegions": 3,
+    "rejectedCorruptEvidence": [
+      "instructions",
+      "calls",
+      "functions",
+      "imports",
+      "identity"
+    ],
+    "systemHeaders": 3,
+    "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "originalExecuted": false
+  },
+  "mainCompileItems": 160,
+  "mainUnsafe": false,
+  "warnings": 0,
+  "errors": 0,
+  "actualTests": [
+    "own-loopback listener",
+    "real eventpoll fd",
+    "occupied-bind OS error",
+    "factory/nonblock completed prefixes",
+    "real-resource acquisition/publication fault cleanup",
+    "read-only signal refusal",
+    "ordered ordinary close",
+    "repeated/concurrent Dispose",
+    "natural fd reuse",
+    "stable inventory after128 real lifetimes"
+  ],
+  "modelOnly": [
+    "fd0 native sentinel semantics",
+    "rare close errors including EINTR"
+  ],
+  "notRuntimeObserved": [
+    "actual epoll_create=-1",
+    "actual native close error",
+    "natural fd0 ownership",
+    "abandoned-owner finalization"
+  ],
+  "originalExecuted": false,
+  "nativeVendorOrLuaExecuted": false,
+  "targetWrittenByWorker": false,
+  "committedByWorker": false,
+  "worldDataOrDerivedInputsRead": false,
+  "column16SafetyBlockUntouched": true,
+  "remainingOutsideScope": [
+    "accept",
+    "epoll_ctl",
+    "Async installation",
+    "authentication",
+    "server readiness"
+  ]
+}

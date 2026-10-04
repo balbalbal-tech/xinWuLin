@@ -20,6 +20,12 @@ internal sealed class NewPinnedSystemLibc
     // Binding/resolving an IFUNC may run its system resolver; this does not call
     // time(NULL) to sample an epoch value. Reuse the existing process-held handle.
     internal static void EnsureTimeExport() => _ = NativeLibrary.GetExport(Bound.Value.handle, "time");
+    // Reuse the successful process-held handle; no second owner or resolver.
+    internal static void EnsureAcceptorExports()
+    {
+        _ = NativeLibrary.GetExport(Bound.Value.handle, "epoll_create");
+        _ = NativeLibrary.GetExport(Bound.Value.handle, "close");
+    }
     private nint Resolve(string name) => name == "libc.so.6" ? handle : 0;
 
     private static NewPinnedSystemLibc Bind()

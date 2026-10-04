@@ -1,0 +1,67 @@
+$ /workspace/scratch/82170c2f696a/shared-game-dev-tools-recovery/dotnet/dotnet build tests/GsFoundation.AcceptorStartup/GsFoundation.AcceptorStartup.Tests.csproj -c Debug -p:UseSharedCompilation=false -m:1
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> <stage>/runtime/gs-foundation/acceptor-startup/current-source-current-tests/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.SetupPayload -> <stage>/runtime/gs-foundation/acceptor-startup/current-source-current-tests/runtime/gs-foundation/setup-payload/bin/module/Debug/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> <stage>/runtime/gs-foundation/acceptor-startup/current-source-current-tests/runtime/gs-foundation/listener-startup/bin/module/Debug/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> <stage>/runtime/gs-foundation/acceptor-startup/current-source-current-tests/runtime/gs-foundation/setup-send-linux-x64/bin/module/Debug/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.AcceptorStartup.Tests -> <stage>/runtime/gs-foundation/acceptor-startup/current-source-current-tests/runtime/gs-foundation/acceptor-startup/bin/tests/Debug/net8.0/GsFoundation.AcceptorStartup.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.76
+
+$ /workspace/scratch/82170c2f696a/shared-game-dev-tools-recovery/dotnet/dotnet runtime/gs-foundation/acceptor-startup/bin/tests/Debug/net8.0/GsFoundation.AcceptorStartup.Tests.dll
+PASS compiled native ABI, epoll size, preallocated owner, -1 sentinel and one-shot close
+PASS private fresh owner, source Unknown, safe empty cleanup and retained-capacity Clear
+PASS actual own loopback and epoll acquisition, source prefix, occupied port, copied endpoint and cleanup
+PASS real listener acquisition and NEW injected factory/nonblock/publication prefixes
+PASS post-Clear signal refusal and epoll acquisition/publication fault cleanup
+PASS NEW parameter and endpoint refusals remain exceptions without descriptor ownership
+PASS concurrent Dispose and actual natural fd reuse preserve new owner's fd
+PASS labelled model-only fd0 and rare close errors; no fabricated live resources
+PASS 128 repeated real resource lifetimes keep descriptor inventory stable
+RESULT scenarios=9 assertions=1338
+{"scenarios":9,"checks":1338,"actualOwners":76,"occupiedErrors":1,"injected":75,"descriptorCountBefore":64,"descriptorCountAfter":64,"naturalDescriptorReuse":true,"ownLoopbackOnly":true,"acceptCalls":0,"epollCtlCalls":0,"signalMutations":0,"originalExecuted":false,"modelOnlyFd0AndCloseErrors":true}
+
+$ /workspace/scratch/82170c2f696a/shared-game-dev-tools-recovery/dotnet/dotnet runtime/gs-foundation/acceptor-startup/bin/tests/Debug/net8.0/GsFoundation.AcceptorStartup.Tests.dll --resolver-conflict
+RESULT isolatedBinding assertions=3
+
+$ /workspace/scratch/82170c2f696a/shared-game-dev-tools-recovery/dotnet/dotnet runtime/gs-foundation/acceptor-startup/bin/tests/Debug/net8.0/GsFoundation.AcceptorStartup.Tests.dll --binding-failure
+RESULT isolatedBinding assertions=3
+
+$ /workspace/scratch/82170c2f696a/shared-game-dev-tools-recovery/dotnet/dotnet build tests/GsFoundation.AcceptorStartup/GsFoundation.AcceptorStartup.Tests.csproj -c Release -p:UseSharedCompilation=false -m:1
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> <stage>/runtime/gs-foundation/acceptor-startup/current-source-current-tests/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.SetupPayload -> <stage>/runtime/gs-foundation/acceptor-startup/current-source-current-tests/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> <stage>/runtime/gs-foundation/acceptor-startup/current-source-current-tests/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> <stage>/runtime/gs-foundation/acceptor-startup/current-source-current-tests/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.AcceptorStartup.Tests -> <stage>/runtime/gs-foundation/acceptor-startup/current-source-current-tests/runtime/gs-foundation/acceptor-startup/bin/tests/Release/net8.0/GsFoundation.AcceptorStartup.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.84
+
+$ /workspace/scratch/82170c2f696a/shared-game-dev-tools-recovery/dotnet/dotnet runtime/gs-foundation/acceptor-startup/bin/tests/Release/net8.0/GsFoundation.AcceptorStartup.Tests.dll
+PASS compiled native ABI, epoll size, preallocated owner, -1 sentinel and one-shot close
+PASS private fresh owner, source Unknown, safe empty cleanup and retained-capacity Clear
+PASS actual own loopback and epoll acquisition, source prefix, occupied port, copied endpoint and cleanup
+PASS real listener acquisition and NEW injected factory/nonblock/publication prefixes
+PASS post-Clear signal refusal and epoll acquisition/publication fault cleanup
+PASS NEW parameter and endpoint refusals remain exceptions without descriptor ownership
+PASS concurrent Dispose and actual natural fd reuse preserve new owner's fd
+PASS labelled model-only fd0 and rare close errors; no fabricated live resources
+PASS 128 repeated real resource lifetimes keep descriptor inventory stable
+RESULT scenarios=9 assertions=1338
+{"scenarios":9,"checks":1338,"actualOwners":76,"occupiedErrors":1,"injected":75,"descriptorCountBefore":64,"descriptorCountAfter":64,"naturalDescriptorReuse":true,"ownLoopbackOnly":true,"acceptCalls":0,"epollCtlCalls":0,"signalMutations":0,"originalExecuted":false,"modelOnlyFd0AndCloseErrors":true}
+
+$ /workspace/scratch/82170c2f696a/shared-game-dev-tools-recovery/dotnet/dotnet runtime/gs-foundation/acceptor-startup/bin/tests/Release/net8.0/GsFoundation.AcceptorStartup.Tests.dll --resolver-conflict
+RESULT isolatedBinding assertions=3
+
+$ /workspace/scratch/82170c2f696a/shared-game-dev-tools-recovery/dotnet/dotnet runtime/gs-foundation/acceptor-startup/bin/tests/Release/net8.0/GsFoundation.AcceptorStartup.Tests.dll --binding-failure
+RESULT isolatedBinding assertions=3

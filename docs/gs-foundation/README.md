@@ -575,6 +575,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The Player construction prefix](player-construction-prefix/README.md) now holds the real base and32 members in original order, including the same shared momentum owner and following three constructors. The +268 child references that same owner; the derived vptr is recorded after the actual base return. Independent Debug/Release each pass530,409 assertions and73 failure boundaries, with seventeen unchanged component suites,42 static negatives and370 exact dependencies. The latest clean full server builds0/0. [Integration evidence](player-construction-prefix-integration.json) distinguishes14 worker-killed mutants and a single warm CLR allocation measurement. Real cleanup preserves failed owned resources for explicit retry. Construction stops before4d9290→4f42e0/+872e8;28 independently unresolved initial members and complete Player/pool/startup remain open.
 
+## Stage 130: actual acceptor startup ownership and epoll lifetime
+
+[KG_SocketServerAcceptor startup](acceptor-startup/README.md) now owns a real loopback listener and epoll descriptor through the proved constructor/Init/Clear sequence. Source fd fields retain their actual write timing; separate NEW ownership prevents cleanup of unacquired descriptors. Explicit cleanup closes epoll before the listener, retiring each old handle once. Independent Debug/Release each pass nine scenarios/1,338 assertions and two isolated binding refusals; all five old before/current suites retain their counts. Thirty-eight instruction spans, eighteen function hashes and the latest clean full server pass, with four dependency DLLs and main unsafe disabled. [Integration evidence](acceptor-startup-integration.json) distinguishes twelve worker-killed mutants and model-only rare errors. No original signal setting is changed. Native accept, setup-to-Async installation and authenticated service startup remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

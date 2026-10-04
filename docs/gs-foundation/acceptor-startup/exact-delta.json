@@ -1,0 +1,120 @@
+{
+  "changes": [
+    {
+      "path": "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj",
+      "beforeSha256": "6379ba3f1f08f85494a9d55233eb3162ac0e0996a18ce09b49195ec0f6010e7d",
+      "afterSha256": "34d845ecd9f044d1013379554137e17328ae2b1657cec05ac7d10af0d9584c59",
+      "edits": [
+        {
+          "beforeStart": 665,
+          "beforeEnd": 770,
+          "afterStart": 665,
+          "afterEnd": 851,
+          "before": "  <ItemGroup><ProjectReference Include=\"../SetupPayload/GsFoundation.SetupPayload.csproj\" /></ItemGroup>\n",
+          "after": "  <ItemGroup><ProjectReference Include=\"../SetupPayload/GsFoundation.SetupPayload.csproj\" /><ProjectReference Include=\"../SocketStartup/GsFoundation.SocketStartup.csproj\" /></ItemGroup>\n"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs",
+      "beforeSha256": "c1a1b5fa794cf98cd85a4927fc5e70886b1364730ab8e7920e726280f5f07803",
+      "afterSha256": "deaac02b6b2bdcbdca04bc12de4685fbee5dcbd5c176a370635f128186300f33",
+      "edits": [
+        {
+          "beforeStart": 1416,
+          "beforeEnd": 1416,
+          "afterStart": 1416,
+          "afterEnd": 1694,
+          "before": "",
+          "after": "    // Reuse the successful process-held handle; no second owner or resolver.\n    internal static void EnsureAcceptorExports()\n    {\n        _ = NativeLibrary.GetExport(Bound.Value.handle, \"epoll_create\");\n        _ = NativeLibrary.GetExport(Bound.Value.handle, \"close\");\n    }\n"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/SocketStartup/Recovered_LinuxX64LoopbackListener.cs",
+      "beforeSha256": "8cea8598ce3ba9ac30785e99c4a51a941c92eb98ba2a15c71cd2ba6f4b935b2f",
+      "afterSha256": "82e25b196b9e5b9ef170ae87a7d0e394d31fa62d7eef3a31d73e4c9045a6b187",
+      "edits": [
+        {
+          "beforeStart": 189,
+          "beforeEnd": 189,
+          "afterStart": 189,
+          "afterEnd": 324,
+          "before": "",
+          "after": "[assembly: InternalsVisibleTo(\"GsFoundation.SetupSend.LinuxX64\")]\n[assembly: InternalsVisibleTo(\"GsFoundation.AcceptorStartup.Tests\")]\n"
+        },
+        {
+          "beforeStart": 3713,
+          "beforeEnd": 3797,
+          "afterStart": 3848,
+          "afterEnd": 3976,
+          "before": "        Action<Socket>? newCreatedObserver, Action<Socket>? newBeforeCloseObserver)\n",
+          "after": "        Action<Socket>? newCreatedObserver, Action<Socket>? newBeforeCloseObserver, NewListenerSourceFdSlot? sourceSlot = null)\n"
+        },
+        {
+          "beforeStart": 4207,
+          "beforeEnd": 4207,
+          "afterStart": 4386,
+          "afterEnd": 4424,
+          "before": "",
+          "after": "        bool factoryReturned = false;\n"
+        },
+        {
+          "beforeStart": 5419,
+          "beforeEnd": 5419,
+          "afterStart": 5636,
+          "afterEnd": 5864,
+          "before": "",
+          "after": "            // Source factory output4a809d precedes caller nonblock4ab3aa.\n            sourceSlot?.WriteFactoryOutput(checked((int)owned.Handle));\n            factoryReturned = true;\n            sourceSlot?.BeforeNonblocking();\n"
+        },
+        {
+          "beforeStart": 5692,
+          "beforeEnd": 5692,
+          "afterStart": 6137,
+          "afterEnd": 6185,
+          "before": "",
+          "after": "            sourceSlot?.NonblockingCompleted();\n"
+        },
+        {
+          "beforeStart": 6106,
+          "beforeEnd": 6190,
+          "afterStart": 6599,
+          "afterEnd": 7180,
+          "before": "            if (owned is not null) CloseOwnedSocket(owned, newBeforeCloseObserver);\n",
+          "after": "            if (owned is not null)\n            {\n                sourceSlot?.RecordBeforeClose(owned);\n                CloseOwnedSocket(owned, newBeforeCloseObserver);\n                sourceSlot?.RecordClosed();\n            }\n            // Factory failure closes local fd before output=-1. A later nonblock\n            // failure preserves the real factory output until caller cleanup.\n            if (sourceSlot is not null)\n            {\n                if (!factoryReturned) sourceSlot.WriteFactoryFailure();\n                else sourceSlot.WriteCallerCleanup();\n            }\n"
+        },
+        {
+          "beforeStart": 7318,
+          "beforeEnd": 7318,
+          "afterStart": 8308,
+          "afterEnd": 8953,
+          "before": "",
+          "after": "    // Sealed source-state slot is friend-only and has no arbitrary callback.\n    internal static Recovered_LinuxX64LoopbackListener New_CreateForAcceptor(string address, int port,\n        NewListenerSourceFdSlot sourceSlot)\n        => CreateCore(address, port, sourceSlot.FactoryFault, null, null, sourceSlot);\n\n    internal void New_DisposeForAcceptor(NewListenerSourceFdSlot sourceSlot)\n    {\n        lock (_gate)\n        {\n            if (_disposed) return;\n            sourceSlot.RecordBeforeClose(_socket);\n            try { Dispose(); }\n            finally { sourceSlot.RecordClosed(); sourceSlot.WriteCallerCleanup(); }\n        }\n    }\n\n"
+        },
+        {
+          "beforeStart": 8369,
+          "beforeEnd": 8369,
+          "afterStart": 10004,
+          "afterEnd": 12088,
+          "before": "",
+          "after": "\n// NEW observation-only source scalar. It never owns or closes a descriptor.\n// Nullable means the constructor did not establish a source value.\ninternal sealed class NewListenerSourceFdSlot\n{\n    internal int? Value;\n    internal NewListenerFailurePoint FactoryFault;\n    internal bool FailBeforeNonblocking;\n    internal bool NonblockingSucceeded;\n    internal int? FactoryOutput;\n    internal int? BeforeCloseValue;\n    internal int? ActualDescriptor;\n    internal bool BeforeCloseBlocking;\n    internal int CloseCount;\n    internal readonly NewListenerSourceStep[] Steps = new NewListenerSourceStep[16];\n    internal int Count;\n    internal void Record(NewListenerSourceStep step) { if (Count < Steps.Length) Steps[Count++] = step; }\n    internal void WriteInitialZero() { Value = 0; Record(NewListenerSourceStep.InitialZero); }\n    internal void WriteFactoryOutput(int actualFd)\n    { Value = actualFd; FactoryOutput = actualFd; ActualDescriptor = actualFd; Record(NewListenerSourceStep.FactoryOutput); }\n    internal void BeforeNonblocking()\n    { Record(NewListenerSourceStep.BeforeNonblocking); if (FailBeforeNonblocking) throw new NewAcceptorListenerInjectedException(); }\n    internal void NonblockingCompleted() { NonblockingSucceeded = true; Record(NewListenerSourceStep.NonblockingCompleted); }\n    internal void RecordBeforeClose(Socket socket)\n    { BeforeCloseValue = Value; ActualDescriptor = checked((int)socket.Handle); BeforeCloseBlocking = socket.Blocking; Record(NewListenerSourceStep.BeforeClose); }\n    internal void RecordClosed() { CloseCount++; Record(NewListenerSourceStep.Closed); }\n    internal void WriteFactoryFailure() { Value = -1; Record(NewListenerSourceStep.FactoryFailureMinusOne); }\n    internal void WriteCallerCleanup() { Value = -1; Record(NewListenerSourceStep.CallerCleanupMinusOne); }\n}\ninternal enum NewListenerSourceStep { InitialZero, FactoryOutput, BeforeNonblocking, NonblockingCompleted, BeforeClose, Closed, FactoryFailureMinusOne, CallerCleanupMinusOne }\ninternal sealed class NewAcceptorListenerInjectedException : Exception { }\n"
+        }
+      ]
+    },
+    {
+      "path": "server/Jianxia2.Server.csproj",
+      "beforeSha256": "92fac211bb460b582dd131ddd53cbeebdca15d6721649417e8da9e0a2d20d40f",
+      "afterSha256": "ddf00941017c1f88d2443cdfca74c06321a43c5cd91d5a49d867ceb4c0f0e752",
+      "edits": [
+        {
+          "beforeStart": 515,
+          "beforeEnd": 620,
+          "afterStart": 515,
+          "afterEnd": 645,
+          "before": "    <Compile Remove=\"GS/TransportBuffer/**/*.cs;GS/SetupPayload/**/*.cs;GS/SetupSendLinuxX64/**/*.cs\" />\n",
+          "after": "    <Compile Remove=\"GS/TransportBuffer/**/*.cs;GS/SetupPayload/**/*.cs;GS/SetupSendLinuxX64/**/*.cs;GS/SocketStartup/**/*.cs\" />\n"
+        }
+      ]
+    }
+  ]
+}

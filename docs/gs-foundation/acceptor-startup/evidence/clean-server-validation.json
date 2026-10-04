@@ -1,0 +1,32 @@
+{
+  "committedSourceBase": "eb8f3b07b6ecbe957c06d891ad3923c587e1a79d",
+  "cleanOwnFiles": 258,
+  "sourceInventorySha256": "2fd59fa2be0bbd7c43bf103f18b83edeb93bb888463f5e647d1ae4e5075f37ec",
+  "overlays": {
+    "server/GS/SocketStartup/Recovered_LinuxX64LoopbackListener.cs": "82e25b196b9e5b9ef170ae87a7d0e394d31fa62d7eef3a31d73e4c9045a6b187",
+    "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs": "deaac02b6b2bdcbdca04bc12de4685fbee5dcbd5c176a370635f128186300f33",
+    "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj": "34d845ecd9f044d1013379554137e17328ae2b1657cec05ac7d10af0d9584c59",
+    "server/Jianxia2.Server.csproj": "ddf00941017c1f88d2443cdfca74c06321a43c5cd91d5a49d867ceb4c0f0e752",
+    "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs": "e2b5ebfe12c6a01caafaa2aaed17f1ef95a8b0f9855b100f00f560504975494e",
+    "server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs": "8c7318004df196062d15c9543d2fc147fc26873acf80206230b67e1d0e9b1b8e"
+  },
+  "mainCompileItems": 160,
+  "mainAllowUnsafeBlocks": false,
+  "excludedDirectories": [
+    "GS/TransportBuffer/",
+    "GS/SetupPayload/",
+    "GS/SetupSendLinuxX64/",
+    "GS/SocketStartup/"
+  ],
+  "dependencyDlls": {
+    "GsFoundation.TransportBuffer.dll": "8996d5ef65e00624971785ec79a9c2d04d98526c90d9807ffad3ec06e97691ba",
+    "GsFoundation.SetupPayload.dll": "b83751b7fbbecbfa63c06e7468bfcfb689e064ab765ab3e1431482738f337107",
+    "GsFoundation.SetupSend.LinuxX64.dll": "e3350195368665fd9985f02009cc6e21ff9ed24cae4dc72ad807a7c7f0b6a4a8",
+    "GsFoundation.SocketStartup.dll": "6b78bdc7373662e686ad524c79c26291a087678042aceb0172eb536191a439bd"
+  },
+  "warnings": 0,
+  "errors": 0,
+  "serverStarted": false,
+  "originalExecuted": false,
+  "worldAssetsCopied": false
+}
