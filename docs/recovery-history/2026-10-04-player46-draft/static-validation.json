@@ -1,0 +1,40 @@
+{
+  "manifestSha256": "c9bf29acbfe1b8eadb1f840f291cee45236c4353037f7997990efcd46686fc4a",
+  "frozenFilesVerified": 654,
+  "checks": [
+    {
+      "argv": [
+        "python",
+        "tools/gs_player_construction_prefix46/check_shared_delta.py"
+      ],
+      "returncode": 0,
+      "stdout": "PASS: exactly7 shared files; immutable before bytes; old34/37 one API line; old40 two API lines; old43 two API lines and bounded old enum/source table; exact forward/reverse patch\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python",
+        "tools/gs_player_construction_prefix46/check_whitelist.py",
+        "--published-root",
+        "<recovery-root>/target"
+      ],
+      "returncode": 0,
+      "stdout": "PASS: 27 new source/evidence files; 7 reversible shared changes; 619 exact unchanged dependencies\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python",
+        "tools/gs_player_construction_prefix46/verify_elf.py",
+        "--elf",
+        "<recovery-root>/analysis-inputs/SO2GameSvrD.unpacked.elf",
+        "--negative"
+      ],
+      "returncode": 0,
+      "stdout": "PASS: 129 static negative cases; exact original ELF pinned\n",
+      "stderr": ""
+    }
+  ],
+  "managedBuilds": 0,
+  "managedRuns": 0
+}
