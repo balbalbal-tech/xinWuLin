@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "stage": 163,
+  "sourceOnly": true,
+  "runtimeImplementationAccepted": false,
+  "parentBaseline": "e84970f8a93187ff16a1c1e90a244a90f5a5920c",
+  "frozenSumsSha256": "0f746d8c6349f96f79762f9786791e3b0e7bd9e4ef32158c0a7e822490744730",
+  "frozenManifestSha256": "1471ad5a3e8835cc8d6caf3a2eac80d9d0a8eafff7d054f08b89234f592f8d7d",
+  "payloadFiles": 12,
+  "parentIndependentValidation": {
+    "status": "NEXT_STDIO_STATIC_VERIFY_PASS",
+    "checks": 630,
+    "sourceRangeBytes": 2080,
+    "sourceRanges": 8,
+    "relativeCalls": 13,
+    "gotLoadDereferencePairs": 4,
+    "cStrings": 4,
+    "reviewedDependencies": 11,
+    "symbolicResidueCases": 64,
+    "globalRowsChecked": 256,
+    "runtimeImplementationWritten": false,
+    "dotnetRun": false,
+    "resourceOpened": false,
+    "originalNativeExecution": false
+  },
+  "findings": [
+    "For distinct stable input/output identities, OUTPUT adds a third userdata and triggers2-to-4 bucket growth; STDIN/STDOUT hit and reuse the existing two resource objects. All use actual tag6 from the held control payload.",
+    "The next three global inserts use nodes12/8/7, ending firstfree2 without userdata relocation or global rehash. Their conditional source b0 endpoint is171335.",
+    "STDERR separately reaches the global rehash boundary while its new key has been written but its value remainsnil;63 non-nil values select128. This later dependency is excluded from the proposed slice.",
+    "A NEW matching resource-group gate is needed before reading/hashing two actual resource-owner identities. Resource ownership/revocation/lease counts must stay independent.",
+    "The verifier uses stdlib ELF reads, fixed source pins,64 symbolic bucket combinations and all256 projected node rows. It has no recovery-index or interactive-session dependency."
+  ],
+  "nextBoundary": "Implement the contiguous OUTPUT/STDIN/STDOUT normal slice throughf9935c, with explicit NEW temporary resources and actual source failure prefixes. STDERR, mixed64-to-128 rehash, GC setup and library return remain separate."
+}

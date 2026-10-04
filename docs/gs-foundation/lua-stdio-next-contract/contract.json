@@ -1,0 +1,249 @@
+{
+  "format": 1,
+  "status": "STATIC_NEXT_STDIO_CONTRACT_ONLY",
+  "runtimeImplementationWritten": false,
+  "dotnetRun": false,
+  "realResourceOpened": false,
+  "originalNativeExecution": false,
+  "originalFilePointerObserved": false,
+  "reviewedFirstInputRevision2ManifestSha256": "9f4d2c6f8046a732ece861add022384a75c68a5cb66d4a9c3f0f87ca43fc93f7",
+  "publicationCommit": "4ce319cfc936204cfdec90251dd59cd5fa742566",
+  "recommendedSlice": {
+    "entry": "0xf992f0",
+    "stopBefore": "0xf9935c",
+    "bindings": [
+      "_OUTPUT",
+      "_STDIN",
+      "_STDOUT"
+    ],
+    "globalRehashRequired": false,
+    "userdataGrowthRequired": "2-to4 on distinct stdout/tag6 miss"
+  },
+  "sourceParameters": {
+    "rdi": "same L from [rbp-0x28]",
+    "rsi": "same original control payload view from [rbp-0x20]",
+    "rdx": "FILE* value from second imported-variable load",
+    "rcx": "actual name C string",
+    "wrapper": "0xf97815",
+    "tagRead": "0xf97831: original control payload+8",
+    "tag": 6,
+    "push": "0xf97842 ->0xf85b60",
+    "global": "0xf97855 ->0xf86223"
+  },
+  "calls": [
+    {
+      "name": "_OUTPUT",
+      "call": "0xf9930f",
+      "return": "0xf99314",
+      "got": "0x1e8b408",
+      "load": "0xf992f7",
+      "deref": "0xf992fe",
+      "namePointerSlot": "0x1c1e068",
+      "nameAddress": "0x1580787"
+    },
+    {
+      "name": "_STDIN",
+      "call": "0xf99333",
+      "return": "0xf99338",
+      "got": "0x1e8e008",
+      "load": "0xf99314",
+      "deref": "0xf9931b",
+      "nameAddress": "0x1580b78"
+    },
+    {
+      "name": "_STDOUT",
+      "call": "0xf99357",
+      "return": "0xf9935c",
+      "got": "0x1e8b408",
+      "load": "0xf99338",
+      "deref": "0xf9933f",
+      "nameAddress": "0x1580b7f"
+    }
+  ],
+  "sourceIdentityConditions": {
+    "importValuesObserved": false,
+    "variablesReloadedEachCall": true,
+    "stdoutDistinctFromStdin": "explicit proposed NEW fixture condition; not established for the original process",
+    "aliasesHit": "current pointer and actual tag must still match; stable NEW bindings proposed",
+    "hitReturn": "0xf8f01e",
+    "hitSkips": [
+      "new header allocation",
+      "body source charge",
+      "mark/tag rewrite",
+      "bucket insert",
+      "count update",
+      "resize"
+    ]
+  },
+  "resize": {
+    "oldSize": 2,
+    "countAfterOutputInsert": 3,
+    "newSize": 4,
+    "guard": "unsigned count>sign-extended size at f8ed34 plus size<=0x3ffffffd",
+    "newRawBucketBytes": 32,
+    "clearOrder": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "oldBucketVisitOrder": [
+      0,
+      1
+    ],
+    "saveOldNext": "0xf8ebc7",
+    "payloadHashRead": "0xf8ebea",
+    "hash": "uint32(payloadIdentity >>3) & uint32(newSize-1)",
+    "writeNext": "0xf8ec19",
+    "publishHead": "0xf8ec2e",
+    "followSavedNext": "0xf8ec35",
+    "freeOldBucket": "0xf8ec6a",
+    "sourceNetCharge": 16,
+    "chargeStore": "0xf8ec96",
+    "sizeStore": "0xf8eca4",
+    "pointerStore": "0xf8ecae",
+    "missTagStoreAfterResize": "0xf8f05d",
+    "symbolicResidueCases": 64
+  },
+  "normalProjections": [
+    {
+      "name": "_OUTPUT",
+      "destination": 12,
+      "firstfree": 8,
+      "b0": 171248,
+      "strings": 80,
+      "userdataCount": 3,
+      "userdataSize": 4,
+      "top": 1
+    },
+    {
+      "name": "_STDIN",
+      "destination": 8,
+      "firstfree": 7,
+      "b0": 171291,
+      "strings": 81,
+      "userdataCount": 3,
+      "userdataSize": 4,
+      "top": 1
+    },
+    {
+      "name": "_STDOUT",
+      "destination": 7,
+      "firstfree": 2,
+      "b0": 171335,
+      "strings": 82,
+      "userdataCount": 3,
+      "userdataSize": 4,
+      "top": 1
+    }
+  ],
+  "nextBarrier": {
+    "binding": "_STDERR",
+    "call": "0xf9937b",
+    "newKeyDestination": 2,
+    "firstfreeAtStop": 0,
+    "valueStillNil": true,
+    "stackTop": 2,
+    "stopAtRehashCall": "0xf8fb7a",
+    "nonNilOldValues": 63,
+    "oldCapacity": 64,
+    "threshold": 48,
+    "requiredNewCapacity": 128,
+    "oldPayloadKinds": {
+      "closure": 58,
+      "string": 1,
+      "userdata": 4
+    },
+    "userdataGrowthOnDistinctStderr": false,
+    "distinctStderrCount": 4,
+    "currentUserdataSize": 4,
+    "newStderrBodySourceChargeIfDistinct": 37,
+    "newKeyStringSourceCharge": 44,
+    "laterGcClosure": "0xf99393 -> nup1 function0xf979e5",
+    "laterGcRegistration": "0xf993af -> f9020f(tag6,gc)"
+  },
+  "prospectiveSharedScope": [
+    {
+      "path": "server/GS/LuaFreshTable/New_TemporaryInputOwner.cs",
+      "sha256": "b11eb2447ae2c23c499d2b7f0e0315cd06ea264ae04669a84de05e5ab2e11678",
+      "bytes": 5828,
+      "allowed": [
+        "preserve input API and allocation cleanup",
+        "common verified resource-group gate and typed output-provider/lease support"
+      ]
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StdioUserdata.cs",
+      "sha256": "8b18826ad92fec7c25043cd6fe50a04ae97b441713c851dd71c94170faf595b4",
+      "bytes": 22097,
+      "allowed": [
+        "preserve first-input API",
+        "real multi-external ownership",
+        "finite2-to4 migration",
+        "positive lookup return",
+        "all held resource gates/lifetimes and exact failed prefixes"
+      ]
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_StdioInputInitialization.cs",
+      "sha256": "4868906f2341ff58c4e152158b7a61917cc8f8cfc0529020efeabb39e4785da9",
+      "bytes": 9700,
+      "allowed": [
+        "internal same-startup completed-f992f0 continuation proof only",
+        "borrow canonical input identity from real owned object rather than a possibly released caller lease"
+      ]
+    }
+  ],
+  "reusableWithoutSharedChanges": [
+    "Recovered_UserdataValue",
+    "Recovered_TableNodeStrings",
+    "Recovered_KeyPlacement",
+    "Recovered_NodeChains",
+    "Recovered_NodeRelocation refusal",
+    "Recovered_TableRehash refusal",
+    "ColdStorage",
+    "StringStorage",
+    "StringReferenceInitialization",
+    "old closure/Capture domains"
+  ],
+  "newAdapterProposal": {
+    "newResource": "distinct real explicitly owned temporary output FileStream; no actual stdout access",
+    "stableIdentity": "real owned pinned backing with bounded offsets; not native FILE*",
+    "groupGate": "same verified resource-group gate for input/output; source identity read/hash/writes and either owner revocation serialize",
+    "physicalOwnership": "each owner retains independent stream/pin/revoke state/borrow count",
+    "locks": "host Dispose takes only group gate; never reverse receiver locking",
+    "aliasBindings": "stable same-owner identities for the fixed calls; no fabricated address equality",
+    "executionApproval": "await next receiving-task scope decision; no resource code or creation in this deliverable"
+  },
+  "plannedBackingArithmetic": {
+    "outputHeaderRaw": 40,
+    "outputHeaderKnownness": 40,
+    "outputLeaseSlot": 8,
+    "externalOwnerArrayOld": 8,
+    "externalOwnerArrayNew": 16,
+    "externalOwnerArrayPeak": 24,
+    "userdataBucketOldTracked": 34,
+    "userdataBucketNewTracked": 68,
+    "userdataBucketPeak": 102,
+    "nodeUserdataArrayAlreadyHeld": 512,
+    "newAliasStringBacking": [
+      86,
+      88
+    ],
+    "plannedReceiverNetIncrease": 304,
+    "sourceB0Increase": 140,
+    "providerPinSeparate": true,
+    "clrTotalAllocationMeasured": false
+  },
+  "outOfScope": [
+    "actual standard streams",
+    "resource content I/O",
+    "stderr wrapper completion",
+    "global64-to128 rehash",
+    "GC closure and callback registration",
+    "original EH/GC/body execution",
+    "library return/full VM"
+  ],
+  "revision": 2,
+  "portableVerifier": "tests/GsFoundation.LuaStdioNextContract/verify-static.py"
+}

@@ -1,0 +1,1874 @@
+{
+  "basis": "accepted first-input graph; distinct stable input/output/error identity scenario",
+  "runtimeExecution": false,
+  "rows": [
+    {
+      "name": "_OUTPUT",
+      "hash": "0x57bd1c2c91",
+      "main": 17,
+      "resident": "rawset",
+      "destination": 12,
+      "mode": "chain",
+      "firstfreeBefore": 12,
+      "firstfreeAfter": 8,
+      "rehashBeforeValue": false,
+      "nonNilValues": 61,
+      "newNodeCapacityRequired": null,
+      "pendingValue": null,
+      "b0": 171248,
+      "strings": 80,
+      "stackTop": 1,
+      "nodes": [
+        {
+          "index": 0,
+          "key": "rawsettable",
+          "next": 28,
+          "kind": 5,
+          "value": "BaseRawSetAtF95807"
+        },
+        {
+          "index": 1,
+          "key": "type",
+          "next": null,
+          "kind": 5,
+          "value": "BaseTypeAtF95a98"
+        },
+        {
+          "index": 2,
+          "key": null,
+          "next": null,
+          "kind": 1,
+          "value": null
+        },
+        {
+          "index": 3,
+          "key": "getn",
+          "next": null,
+          "kind": 5,
+          "value": "BaseGetNAtF962d1"
+        },
+        {
+          "index": 4,
+          "key": "rename",
+          "next": null,
+          "kind": 5,
+          "value": "HostRenameAtF987a8"
+        },
+        {
+          "index": 5,
+          "key": "read",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataReadAtF98157"
+        },
+        {
+          "index": 6,
+          "key": "_ERRORMESSAGE",
+          "next": 23,
+          "kind": 5,
+          "value": "HostErrorMessageAtF98d65"
+        },
+        {
+          "index": 7,
+          "key": null,
+          "next": null,
+          "kind": 1,
+          "value": null
+        },
+        {
+          "index": 8,
+          "key": null,
+          "next": null,
+          "kind": 1,
+          "value": null
+        },
+        {
+          "index": 9,
+          "key": "rawgettable",
+          "next": 34,
+          "kind": 5,
+          "value": "BaseRawGetAtF957bc"
+        },
+        {
+          "index": 10,
+          "key": "print",
+          "next": null,
+          "kind": 5,
+          "value": "BasePrintAtF952cf"
+        },
+        {
+          "index": 11,
+          "key": "globals",
+          "next": 37,
+          "kind": 5,
+          "value": "BaseGlobalsAtF95754"
+        },
+        {
+          "index": 12,
+          "key": "_OUTPUT",
+          "next": null,
+          "kind": 0,
+          "value": "output"
+        },
+        {
+          "index": 13,
+          "key": "write",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataWriteAtF983fa"
+        },
+        {
+          "index": 14,
+          "key": "tag",
+          "next": null,
+          "kind": 5,
+          "value": "BaseTagAtF95620"
+        },
+        {
+          "index": 15,
+          "key": "remove",
+          "next": null,
+          "kind": 5,
+          "value": "HostRemoveAtF98766"
+        },
+        {
+          "index": 16,
+          "key": "dostring",
+          "next": 63,
+          "kind": 5,
+          "value": "BaseDoStringAtF95bdd"
+        },
+        {
+          "index": 17,
+          "key": "rawset",
+          "next": 12,
+          "kind": 5,
+          "value": "BaseRawSetAtF95807"
+        },
+        {
+          "index": 18,
+          "key": "foreach",
+          "next": null,
+          "kind": 5,
+          "value": "BaseForEachAtF96181"
+        },
+        {
+          "index": 19,
+          "key": "sort",
+          "next": 25,
+          "kind": 5,
+          "value": "BaseSortAtF96a7e"
+        },
+        {
+          "index": 20,
+          "key": "dofile",
+          "next": null,
+          "kind": 5,
+          "value": "BaseDoFileAtF95c7e"
+        },
+        {
+          "index": 21,
+          "key": "writeto",
+          "next": 31,
+          "kind": 5,
+          "value": "UserdataWriteToAtF97c71"
+        },
+        {
+          "index": 22,
+          "key": "collectgarbage",
+          "next": 18,
+          "kind": 5,
+          "value": "BaseCollectGarbageAtF95a5a"
+        },
+        {
+          "index": 23,
+          "key": "settagmethod",
+          "next": null,
+          "kind": 5,
+          "value": "BaseSetTagMethodAtF95863"
+        },
+        {
+          "index": 24,
+          "key": "error",
+          "next": null,
+          "kind": 5,
+          "value": "BaseErrorAtF95559"
+        },
+        {
+          "index": 25,
+          "key": "readfrom",
+          "next": 62,
+          "kind": 5,
+          "value": "UserdataReadFromAtF97c4b"
+        },
+        {
+          "index": 26,
+          "key": "setlocale",
+          "next": null,
+          "kind": 5,
+          "value": "HostSetLocaleAtF98bce"
+        },
+        {
+          "index": 27,
+          "key": "settag",
+          "next": null,
+          "kind": 5,
+          "value": "BaseSetTagAtF95665"
+        },
+        {
+          "index": 28,
+          "key": "openfile",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataOpenFileAtF97a65"
+        },
+        {
+          "index": 29,
+          "key": "flush",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataFlushAtF9867e"
+        },
+        {
+          "index": 30,
+          "key": "tostring",
+          "next": null,
+          "kind": 5,
+          "value": "BaseToStringAtF95ebd"
+        },
+        {
+          "index": 31,
+          "key": "closefile",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataCloseFileAtF97973"
+        },
+        {
+          "index": 32,
+          "key": "getglobal",
+          "next": 21,
+          "kind": 5,
+          "value": "BaseGetGlobalAtF955e5"
+        },
+        {
+          "index": 33,
+          "key": "tremove",
+          "next": null,
+          "kind": 5,
+          "value": "BaseTRemoveAtF96428"
+        },
+        {
+          "index": 34,
+          "key": "curpack",
+          "next": null,
+          "kind": 5,
+          "value": "BaseCurPackAtF965c4"
+        },
+        {
+          "index": 35,
+          "key": "rawsetglobal",
+          "next": null,
+          "kind": 5,
+          "value": "CompatibilityDeprecatedAtF96b0c"
+        },
+        {
+          "index": 36,
+          "key": "foreachi",
+          "next": null,
+          "kind": 5,
+          "value": "BaseForEachIAtF9609b"
+        },
+        {
+          "index": 37,
+          "key": "date",
+          "next": 57,
+          "kind": 5,
+          "value": "HostDateAtF98ad8"
+        },
+        {
+          "index": 38,
+          "key": "newtag",
+          "next": null,
+          "kind": 5,
+          "value": "BaseNewTagAtF956c2"
+        },
+        {
+          "index": 39,
+          "key": "tonumber",
+          "next": 59,
+          "kind": 5,
+          "value": "BaseToNumberAtF953e8"
+        },
+        {
+          "index": 40,
+          "key": "rawget",
+          "next": null,
+          "kind": 5,
+          "value": "BaseRawGetAtF957bc"
+        },
+        {
+          "index": 41,
+          "key": "usepack",
+          "next": 29,
+          "kind": 5,
+          "value": "BaseUsePackAtF96539"
+        },
+        {
+          "index": 42,
+          "key": "assert",
+          "next": null,
+          "kind": 5,
+          "value": "BaseAssertAtF9625f"
+        },
+        {
+          "index": 43,
+          "key": "appendto",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataAppendToAtF97c97"
+        },
+        {
+          "index": 44,
+          "key": "_INPUT",
+          "next": null,
+          "kind": 0,
+          "value": "input"
+        },
+        {
+          "index": 45,
+          "key": "copytagmethods",
+          "next": 46,
+          "kind": 5,
+          "value": "BaseCopyTagMethodsAtF956f1"
+        },
+        {
+          "index": 46,
+          "key": "execute",
+          "next": null,
+          "kind": 5,
+          "value": "HostExecuteAtF98725"
+        },
+        {
+          "index": 47,
+          "key": "_ALERT",
+          "next": null,
+          "kind": 5,
+          "value": "BaseAlertAtF950f4"
+        },
+        {
+          "index": 48,
+          "key": "debug",
+          "next": null,
+          "kind": 5,
+          "value": "HostDebugAtF98cb1"
+        },
+        {
+          "index": 49,
+          "key": "tmpname",
+          "next": null,
+          "kind": 5,
+          "value": "HostTmpNameAtF9880c"
+        },
+        {
+          "index": 50,
+          "key": "clock",
+          "next": null,
+          "kind": 5,
+          "value": "HostClockAtF9887e"
+        },
+        {
+          "index": 51,
+          "key": "getenv",
+          "next": null,
+          "kind": 5,
+          "value": "HostGetEnvAtF9883b"
+        },
+        {
+          "index": 52,
+          "key": "setglobal",
+          "next": null,
+          "kind": 5,
+          "value": "BaseSetGlobalAtF95599"
+        },
+        {
+          "index": 53,
+          "key": "seek",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataSeekAtF9855b"
+        },
+        {
+          "index": 54,
+          "key": "gettagmethod",
+          "next": 48,
+          "kind": 5,
+          "value": "BaseGetTagMethodAtF95951"
+        },
+        {
+          "index": 55,
+          "key": "next",
+          "next": null,
+          "kind": 5,
+          "value": "BaseNextAtF95aef"
+        },
+        {
+          "index": 56,
+          "key": "nextvar",
+          "next": 50,
+          "kind": 5,
+          "value": "CompatibilityDeprecatedAtF96b0c"
+        },
+        {
+          "index": 57,
+          "key": "_VERSION",
+          "next": null,
+          "kind": 3,
+          "value": "Lua 4.0"
+        },
+        {
+          "index": 58,
+          "key": "rawgetglobal",
+          "next": null,
+          "kind": 5,
+          "value": "CompatibilityDeprecatedAtF96b0c"
+        },
+        {
+          "index": 59,
+          "key": "tinsert",
+          "next": null,
+          "kind": 5,
+          "value": "BaseTInsertAtF9631b"
+        },
+        {
+          "index": 60,
+          "key": "exit",
+          "next": null,
+          "kind": 5,
+          "value": "HostExitAtF98c7a"
+        },
+        {
+          "index": 61,
+          "key": "foreachvar",
+          "next": null,
+          "kind": 5,
+          "value": "CompatibilityDeprecatedAtF96b0c"
+        },
+        {
+          "index": 62,
+          "key": "call",
+          "next": null,
+          "kind": 5,
+          "value": "BaseCallAtF95ce0"
+        },
+        {
+          "index": 63,
+          "key": "gcinfo",
+          "next": null,
+          "kind": 5,
+          "value": "BaseGcInfoAtF959d5"
+        }
+      ]
+    },
+    {
+      "name": "_STDIN",
+      "hash": "0x2792b60e9",
+      "main": 41,
+      "resident": "usepack",
+      "destination": 8,
+      "mode": "chain",
+      "firstfreeBefore": 8,
+      "firstfreeAfter": 7,
+      "rehashBeforeValue": false,
+      "nonNilValues": 62,
+      "newNodeCapacityRequired": null,
+      "pendingValue": null,
+      "b0": 171291,
+      "strings": 81,
+      "stackTop": 1,
+      "nodes": [
+        {
+          "index": 0,
+          "key": "rawsettable",
+          "next": 28,
+          "kind": 5,
+          "value": "BaseRawSetAtF95807"
+        },
+        {
+          "index": 1,
+          "key": "type",
+          "next": null,
+          "kind": 5,
+          "value": "BaseTypeAtF95a98"
+        },
+        {
+          "index": 2,
+          "key": null,
+          "next": null,
+          "kind": 1,
+          "value": null
+        },
+        {
+          "index": 3,
+          "key": "getn",
+          "next": null,
+          "kind": 5,
+          "value": "BaseGetNAtF962d1"
+        },
+        {
+          "index": 4,
+          "key": "rename",
+          "next": null,
+          "kind": 5,
+          "value": "HostRenameAtF987a8"
+        },
+        {
+          "index": 5,
+          "key": "read",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataReadAtF98157"
+        },
+        {
+          "index": 6,
+          "key": "_ERRORMESSAGE",
+          "next": 23,
+          "kind": 5,
+          "value": "HostErrorMessageAtF98d65"
+        },
+        {
+          "index": 7,
+          "key": null,
+          "next": null,
+          "kind": 1,
+          "value": null
+        },
+        {
+          "index": 8,
+          "key": "_STDIN",
+          "next": 29,
+          "kind": 0,
+          "value": "input"
+        },
+        {
+          "index": 9,
+          "key": "rawgettable",
+          "next": 34,
+          "kind": 5,
+          "value": "BaseRawGetAtF957bc"
+        },
+        {
+          "index": 10,
+          "key": "print",
+          "next": null,
+          "kind": 5,
+          "value": "BasePrintAtF952cf"
+        },
+        {
+          "index": 11,
+          "key": "globals",
+          "next": 37,
+          "kind": 5,
+          "value": "BaseGlobalsAtF95754"
+        },
+        {
+          "index": 12,
+          "key": "_OUTPUT",
+          "next": null,
+          "kind": 0,
+          "value": "output"
+        },
+        {
+          "index": 13,
+          "key": "write",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataWriteAtF983fa"
+        },
+        {
+          "index": 14,
+          "key": "tag",
+          "next": null,
+          "kind": 5,
+          "value": "BaseTagAtF95620"
+        },
+        {
+          "index": 15,
+          "key": "remove",
+          "next": null,
+          "kind": 5,
+          "value": "HostRemoveAtF98766"
+        },
+        {
+          "index": 16,
+          "key": "dostring",
+          "next": 63,
+          "kind": 5,
+          "value": "BaseDoStringAtF95bdd"
+        },
+        {
+          "index": 17,
+          "key": "rawset",
+          "next": 12,
+          "kind": 5,
+          "value": "BaseRawSetAtF95807"
+        },
+        {
+          "index": 18,
+          "key": "foreach",
+          "next": null,
+          "kind": 5,
+          "value": "BaseForEachAtF96181"
+        },
+        {
+          "index": 19,
+          "key": "sort",
+          "next": 25,
+          "kind": 5,
+          "value": "BaseSortAtF96a7e"
+        },
+        {
+          "index": 20,
+          "key": "dofile",
+          "next": null,
+          "kind": 5,
+          "value": "BaseDoFileAtF95c7e"
+        },
+        {
+          "index": 21,
+          "key": "writeto",
+          "next": 31,
+          "kind": 5,
+          "value": "UserdataWriteToAtF97c71"
+        },
+        {
+          "index": 22,
+          "key": "collectgarbage",
+          "next": 18,
+          "kind": 5,
+          "value": "BaseCollectGarbageAtF95a5a"
+        },
+        {
+          "index": 23,
+          "key": "settagmethod",
+          "next": null,
+          "kind": 5,
+          "value": "BaseSetTagMethodAtF95863"
+        },
+        {
+          "index": 24,
+          "key": "error",
+          "next": null,
+          "kind": 5,
+          "value": "BaseErrorAtF95559"
+        },
+        {
+          "index": 25,
+          "key": "readfrom",
+          "next": 62,
+          "kind": 5,
+          "value": "UserdataReadFromAtF97c4b"
+        },
+        {
+          "index": 26,
+          "key": "setlocale",
+          "next": null,
+          "kind": 5,
+          "value": "HostSetLocaleAtF98bce"
+        },
+        {
+          "index": 27,
+          "key": "settag",
+          "next": null,
+          "kind": 5,
+          "value": "BaseSetTagAtF95665"
+        },
+        {
+          "index": 28,
+          "key": "openfile",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataOpenFileAtF97a65"
+        },
+        {
+          "index": 29,
+          "key": "flush",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataFlushAtF9867e"
+        },
+        {
+          "index": 30,
+          "key": "tostring",
+          "next": null,
+          "kind": 5,
+          "value": "BaseToStringAtF95ebd"
+        },
+        {
+          "index": 31,
+          "key": "closefile",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataCloseFileAtF97973"
+        },
+        {
+          "index": 32,
+          "key": "getglobal",
+          "next": 21,
+          "kind": 5,
+          "value": "BaseGetGlobalAtF955e5"
+        },
+        {
+          "index": 33,
+          "key": "tremove",
+          "next": null,
+          "kind": 5,
+          "value": "BaseTRemoveAtF96428"
+        },
+        {
+          "index": 34,
+          "key": "curpack",
+          "next": null,
+          "kind": 5,
+          "value": "BaseCurPackAtF965c4"
+        },
+        {
+          "index": 35,
+          "key": "rawsetglobal",
+          "next": null,
+          "kind": 5,
+          "value": "CompatibilityDeprecatedAtF96b0c"
+        },
+        {
+          "index": 36,
+          "key": "foreachi",
+          "next": null,
+          "kind": 5,
+          "value": "BaseForEachIAtF9609b"
+        },
+        {
+          "index": 37,
+          "key": "date",
+          "next": 57,
+          "kind": 5,
+          "value": "HostDateAtF98ad8"
+        },
+        {
+          "index": 38,
+          "key": "newtag",
+          "next": null,
+          "kind": 5,
+          "value": "BaseNewTagAtF956c2"
+        },
+        {
+          "index": 39,
+          "key": "tonumber",
+          "next": 59,
+          "kind": 5,
+          "value": "BaseToNumberAtF953e8"
+        },
+        {
+          "index": 40,
+          "key": "rawget",
+          "next": null,
+          "kind": 5,
+          "value": "BaseRawGetAtF957bc"
+        },
+        {
+          "index": 41,
+          "key": "usepack",
+          "next": 8,
+          "kind": 5,
+          "value": "BaseUsePackAtF96539"
+        },
+        {
+          "index": 42,
+          "key": "assert",
+          "next": null,
+          "kind": 5,
+          "value": "BaseAssertAtF9625f"
+        },
+        {
+          "index": 43,
+          "key": "appendto",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataAppendToAtF97c97"
+        },
+        {
+          "index": 44,
+          "key": "_INPUT",
+          "next": null,
+          "kind": 0,
+          "value": "input"
+        },
+        {
+          "index": 45,
+          "key": "copytagmethods",
+          "next": 46,
+          "kind": 5,
+          "value": "BaseCopyTagMethodsAtF956f1"
+        },
+        {
+          "index": 46,
+          "key": "execute",
+          "next": null,
+          "kind": 5,
+          "value": "HostExecuteAtF98725"
+        },
+        {
+          "index": 47,
+          "key": "_ALERT",
+          "next": null,
+          "kind": 5,
+          "value": "BaseAlertAtF950f4"
+        },
+        {
+          "index": 48,
+          "key": "debug",
+          "next": null,
+          "kind": 5,
+          "value": "HostDebugAtF98cb1"
+        },
+        {
+          "index": 49,
+          "key": "tmpname",
+          "next": null,
+          "kind": 5,
+          "value": "HostTmpNameAtF9880c"
+        },
+        {
+          "index": 50,
+          "key": "clock",
+          "next": null,
+          "kind": 5,
+          "value": "HostClockAtF9887e"
+        },
+        {
+          "index": 51,
+          "key": "getenv",
+          "next": null,
+          "kind": 5,
+          "value": "HostGetEnvAtF9883b"
+        },
+        {
+          "index": 52,
+          "key": "setglobal",
+          "next": null,
+          "kind": 5,
+          "value": "BaseSetGlobalAtF95599"
+        },
+        {
+          "index": 53,
+          "key": "seek",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataSeekAtF9855b"
+        },
+        {
+          "index": 54,
+          "key": "gettagmethod",
+          "next": 48,
+          "kind": 5,
+          "value": "BaseGetTagMethodAtF95951"
+        },
+        {
+          "index": 55,
+          "key": "next",
+          "next": null,
+          "kind": 5,
+          "value": "BaseNextAtF95aef"
+        },
+        {
+          "index": 56,
+          "key": "nextvar",
+          "next": 50,
+          "kind": 5,
+          "value": "CompatibilityDeprecatedAtF96b0c"
+        },
+        {
+          "index": 57,
+          "key": "_VERSION",
+          "next": null,
+          "kind": 3,
+          "value": "Lua 4.0"
+        },
+        {
+          "index": 58,
+          "key": "rawgetglobal",
+          "next": null,
+          "kind": 5,
+          "value": "CompatibilityDeprecatedAtF96b0c"
+        },
+        {
+          "index": 59,
+          "key": "tinsert",
+          "next": null,
+          "kind": 5,
+          "value": "BaseTInsertAtF9631b"
+        },
+        {
+          "index": 60,
+          "key": "exit",
+          "next": null,
+          "kind": 5,
+          "value": "HostExitAtF98c7a"
+        },
+        {
+          "index": 61,
+          "key": "foreachvar",
+          "next": null,
+          "kind": 5,
+          "value": "CompatibilityDeprecatedAtF96b0c"
+        },
+        {
+          "index": 62,
+          "key": "call",
+          "next": null,
+          "kind": 5,
+          "value": "BaseCallAtF95ce0"
+        },
+        {
+          "index": 63,
+          "key": "gcinfo",
+          "next": null,
+          "kind": 5,
+          "value": "BaseGcInfoAtF959d5"
+        }
+      ]
+    },
+    {
+      "name": "_STDOUT",
+      "hash": "0x577d575646",
+      "main": 6,
+      "resident": "_ERRORMESSAGE",
+      "destination": 7,
+      "mode": "chain",
+      "firstfreeBefore": 7,
+      "firstfreeAfter": 2,
+      "rehashBeforeValue": false,
+      "nonNilValues": 63,
+      "newNodeCapacityRequired": null,
+      "pendingValue": null,
+      "b0": 171335,
+      "strings": 82,
+      "stackTop": 1,
+      "nodes": [
+        {
+          "index": 0,
+          "key": "rawsettable",
+          "next": 28,
+          "kind": 5,
+          "value": "BaseRawSetAtF95807"
+        },
+        {
+          "index": 1,
+          "key": "type",
+          "next": null,
+          "kind": 5,
+          "value": "BaseTypeAtF95a98"
+        },
+        {
+          "index": 2,
+          "key": null,
+          "next": null,
+          "kind": 1,
+          "value": null
+        },
+        {
+          "index": 3,
+          "key": "getn",
+          "next": null,
+          "kind": 5,
+          "value": "BaseGetNAtF962d1"
+        },
+        {
+          "index": 4,
+          "key": "rename",
+          "next": null,
+          "kind": 5,
+          "value": "HostRenameAtF987a8"
+        },
+        {
+          "index": 5,
+          "key": "read",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataReadAtF98157"
+        },
+        {
+          "index": 6,
+          "key": "_ERRORMESSAGE",
+          "next": 7,
+          "kind": 5,
+          "value": "HostErrorMessageAtF98d65"
+        },
+        {
+          "index": 7,
+          "key": "_STDOUT",
+          "next": 23,
+          "kind": 0,
+          "value": "output"
+        },
+        {
+          "index": 8,
+          "key": "_STDIN",
+          "next": 29,
+          "kind": 0,
+          "value": "input"
+        },
+        {
+          "index": 9,
+          "key": "rawgettable",
+          "next": 34,
+          "kind": 5,
+          "value": "BaseRawGetAtF957bc"
+        },
+        {
+          "index": 10,
+          "key": "print",
+          "next": null,
+          "kind": 5,
+          "value": "BasePrintAtF952cf"
+        },
+        {
+          "index": 11,
+          "key": "globals",
+          "next": 37,
+          "kind": 5,
+          "value": "BaseGlobalsAtF95754"
+        },
+        {
+          "index": 12,
+          "key": "_OUTPUT",
+          "next": null,
+          "kind": 0,
+          "value": "output"
+        },
+        {
+          "index": 13,
+          "key": "write",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataWriteAtF983fa"
+        },
+        {
+          "index": 14,
+          "key": "tag",
+          "next": null,
+          "kind": 5,
+          "value": "BaseTagAtF95620"
+        },
+        {
+          "index": 15,
+          "key": "remove",
+          "next": null,
+          "kind": 5,
+          "value": "HostRemoveAtF98766"
+        },
+        {
+          "index": 16,
+          "key": "dostring",
+          "next": 63,
+          "kind": 5,
+          "value": "BaseDoStringAtF95bdd"
+        },
+        {
+          "index": 17,
+          "key": "rawset",
+          "next": 12,
+          "kind": 5,
+          "value": "BaseRawSetAtF95807"
+        },
+        {
+          "index": 18,
+          "key": "foreach",
+          "next": null,
+          "kind": 5,
+          "value": "BaseForEachAtF96181"
+        },
+        {
+          "index": 19,
+          "key": "sort",
+          "next": 25,
+          "kind": 5,
+          "value": "BaseSortAtF96a7e"
+        },
+        {
+          "index": 20,
+          "key": "dofile",
+          "next": null,
+          "kind": 5,
+          "value": "BaseDoFileAtF95c7e"
+        },
+        {
+          "index": 21,
+          "key": "writeto",
+          "next": 31,
+          "kind": 5,
+          "value": "UserdataWriteToAtF97c71"
+        },
+        {
+          "index": 22,
+          "key": "collectgarbage",
+          "next": 18,
+          "kind": 5,
+          "value": "BaseCollectGarbageAtF95a5a"
+        },
+        {
+          "index": 23,
+          "key": "settagmethod",
+          "next": null,
+          "kind": 5,
+          "value": "BaseSetTagMethodAtF95863"
+        },
+        {
+          "index": 24,
+          "key": "error",
+          "next": null,
+          "kind": 5,
+          "value": "BaseErrorAtF95559"
+        },
+        {
+          "index": 25,
+          "key": "readfrom",
+          "next": 62,
+          "kind": 5,
+          "value": "UserdataReadFromAtF97c4b"
+        },
+        {
+          "index": 26,
+          "key": "setlocale",
+          "next": null,
+          "kind": 5,
+          "value": "HostSetLocaleAtF98bce"
+        },
+        {
+          "index": 27,
+          "key": "settag",
+          "next": null,
+          "kind": 5,
+          "value": "BaseSetTagAtF95665"
+        },
+        {
+          "index": 28,
+          "key": "openfile",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataOpenFileAtF97a65"
+        },
+        {
+          "index": 29,
+          "key": "flush",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataFlushAtF9867e"
+        },
+        {
+          "index": 30,
+          "key": "tostring",
+          "next": null,
+          "kind": 5,
+          "value": "BaseToStringAtF95ebd"
+        },
+        {
+          "index": 31,
+          "key": "closefile",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataCloseFileAtF97973"
+        },
+        {
+          "index": 32,
+          "key": "getglobal",
+          "next": 21,
+          "kind": 5,
+          "value": "BaseGetGlobalAtF955e5"
+        },
+        {
+          "index": 33,
+          "key": "tremove",
+          "next": null,
+          "kind": 5,
+          "value": "BaseTRemoveAtF96428"
+        },
+        {
+          "index": 34,
+          "key": "curpack",
+          "next": null,
+          "kind": 5,
+          "value": "BaseCurPackAtF965c4"
+        },
+        {
+          "index": 35,
+          "key": "rawsetglobal",
+          "next": null,
+          "kind": 5,
+          "value": "CompatibilityDeprecatedAtF96b0c"
+        },
+        {
+          "index": 36,
+          "key": "foreachi",
+          "next": null,
+          "kind": 5,
+          "value": "BaseForEachIAtF9609b"
+        },
+        {
+          "index": 37,
+          "key": "date",
+          "next": 57,
+          "kind": 5,
+          "value": "HostDateAtF98ad8"
+        },
+        {
+          "index": 38,
+          "key": "newtag",
+          "next": null,
+          "kind": 5,
+          "value": "BaseNewTagAtF956c2"
+        },
+        {
+          "index": 39,
+          "key": "tonumber",
+          "next": 59,
+          "kind": 5,
+          "value": "BaseToNumberAtF953e8"
+        },
+        {
+          "index": 40,
+          "key": "rawget",
+          "next": null,
+          "kind": 5,
+          "value": "BaseRawGetAtF957bc"
+        },
+        {
+          "index": 41,
+          "key": "usepack",
+          "next": 8,
+          "kind": 5,
+          "value": "BaseUsePackAtF96539"
+        },
+        {
+          "index": 42,
+          "key": "assert",
+          "next": null,
+          "kind": 5,
+          "value": "BaseAssertAtF9625f"
+        },
+        {
+          "index": 43,
+          "key": "appendto",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataAppendToAtF97c97"
+        },
+        {
+          "index": 44,
+          "key": "_INPUT",
+          "next": null,
+          "kind": 0,
+          "value": "input"
+        },
+        {
+          "index": 45,
+          "key": "copytagmethods",
+          "next": 46,
+          "kind": 5,
+          "value": "BaseCopyTagMethodsAtF956f1"
+        },
+        {
+          "index": 46,
+          "key": "execute",
+          "next": null,
+          "kind": 5,
+          "value": "HostExecuteAtF98725"
+        },
+        {
+          "index": 47,
+          "key": "_ALERT",
+          "next": null,
+          "kind": 5,
+          "value": "BaseAlertAtF950f4"
+        },
+        {
+          "index": 48,
+          "key": "debug",
+          "next": null,
+          "kind": 5,
+          "value": "HostDebugAtF98cb1"
+        },
+        {
+          "index": 49,
+          "key": "tmpname",
+          "next": null,
+          "kind": 5,
+          "value": "HostTmpNameAtF9880c"
+        },
+        {
+          "index": 50,
+          "key": "clock",
+          "next": null,
+          "kind": 5,
+          "value": "HostClockAtF9887e"
+        },
+        {
+          "index": 51,
+          "key": "getenv",
+          "next": null,
+          "kind": 5,
+          "value": "HostGetEnvAtF9883b"
+        },
+        {
+          "index": 52,
+          "key": "setglobal",
+          "next": null,
+          "kind": 5,
+          "value": "BaseSetGlobalAtF95599"
+        },
+        {
+          "index": 53,
+          "key": "seek",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataSeekAtF9855b"
+        },
+        {
+          "index": 54,
+          "key": "gettagmethod",
+          "next": 48,
+          "kind": 5,
+          "value": "BaseGetTagMethodAtF95951"
+        },
+        {
+          "index": 55,
+          "key": "next",
+          "next": null,
+          "kind": 5,
+          "value": "BaseNextAtF95aef"
+        },
+        {
+          "index": 56,
+          "key": "nextvar",
+          "next": 50,
+          "kind": 5,
+          "value": "CompatibilityDeprecatedAtF96b0c"
+        },
+        {
+          "index": 57,
+          "key": "_VERSION",
+          "next": null,
+          "kind": 3,
+          "value": "Lua 4.0"
+        },
+        {
+          "index": 58,
+          "key": "rawgetglobal",
+          "next": null,
+          "kind": 5,
+          "value": "CompatibilityDeprecatedAtF96b0c"
+        },
+        {
+          "index": 59,
+          "key": "tinsert",
+          "next": null,
+          "kind": 5,
+          "value": "BaseTInsertAtF9631b"
+        },
+        {
+          "index": 60,
+          "key": "exit",
+          "next": null,
+          "kind": 5,
+          "value": "HostExitAtF98c7a"
+        },
+        {
+          "index": 61,
+          "key": "foreachvar",
+          "next": null,
+          "kind": 5,
+          "value": "CompatibilityDeprecatedAtF96b0c"
+        },
+        {
+          "index": 62,
+          "key": "call",
+          "next": null,
+          "kind": 5,
+          "value": "BaseCallAtF95ce0"
+        },
+        {
+          "index": 63,
+          "key": "gcinfo",
+          "next": null,
+          "kind": 5,
+          "value": "BaseGcInfoAtF959d5"
+        }
+      ]
+    },
+    {
+      "name": "_STDERR",
+      "hash": "0x577d5702ba",
+      "main": 58,
+      "resident": "rawgetglobal",
+      "destination": 2,
+      "mode": "chain",
+      "firstfreeBefore": 2,
+      "firstfreeAfter": 0,
+      "rehashBeforeValue": true,
+      "nonNilValues": 63,
+      "newNodeCapacityRequired": 128,
+      "pendingValue": "error",
+      "b0": 171416,
+      "strings": 83,
+      "stackTop": 2,
+      "nodes": [
+        {
+          "index": 0,
+          "key": "rawsettable",
+          "next": 28,
+          "kind": 5,
+          "value": "BaseRawSetAtF95807"
+        },
+        {
+          "index": 1,
+          "key": "type",
+          "next": null,
+          "kind": 5,
+          "value": "BaseTypeAtF95a98"
+        },
+        {
+          "index": 2,
+          "key": "_STDERR",
+          "next": null,
+          "kind": 1,
+          "value": null
+        },
+        {
+          "index": 3,
+          "key": "getn",
+          "next": null,
+          "kind": 5,
+          "value": "BaseGetNAtF962d1"
+        },
+        {
+          "index": 4,
+          "key": "rename",
+          "next": null,
+          "kind": 5,
+          "value": "HostRenameAtF987a8"
+        },
+        {
+          "index": 5,
+          "key": "read",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataReadAtF98157"
+        },
+        {
+          "index": 6,
+          "key": "_ERRORMESSAGE",
+          "next": 7,
+          "kind": 5,
+          "value": "HostErrorMessageAtF98d65"
+        },
+        {
+          "index": 7,
+          "key": "_STDOUT",
+          "next": 23,
+          "kind": 0,
+          "value": "output"
+        },
+        {
+          "index": 8,
+          "key": "_STDIN",
+          "next": 29,
+          "kind": 0,
+          "value": "input"
+        },
+        {
+          "index": 9,
+          "key": "rawgettable",
+          "next": 34,
+          "kind": 5,
+          "value": "BaseRawGetAtF957bc"
+        },
+        {
+          "index": 10,
+          "key": "print",
+          "next": null,
+          "kind": 5,
+          "value": "BasePrintAtF952cf"
+        },
+        {
+          "index": 11,
+          "key": "globals",
+          "next": 37,
+          "kind": 5,
+          "value": "BaseGlobalsAtF95754"
+        },
+        {
+          "index": 12,
+          "key": "_OUTPUT",
+          "next": null,
+          "kind": 0,
+          "value": "output"
+        },
+        {
+          "index": 13,
+          "key": "write",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataWriteAtF983fa"
+        },
+        {
+          "index": 14,
+          "key": "tag",
+          "next": null,
+          "kind": 5,
+          "value": "BaseTagAtF95620"
+        },
+        {
+          "index": 15,
+          "key": "remove",
+          "next": null,
+          "kind": 5,
+          "value": "HostRemoveAtF98766"
+        },
+        {
+          "index": 16,
+          "key": "dostring",
+          "next": 63,
+          "kind": 5,
+          "value": "BaseDoStringAtF95bdd"
+        },
+        {
+          "index": 17,
+          "key": "rawset",
+          "next": 12,
+          "kind": 5,
+          "value": "BaseRawSetAtF95807"
+        },
+        {
+          "index": 18,
+          "key": "foreach",
+          "next": null,
+          "kind": 5,
+          "value": "BaseForEachAtF96181"
+        },
+        {
+          "index": 19,
+          "key": "sort",
+          "next": 25,
+          "kind": 5,
+          "value": "BaseSortAtF96a7e"
+        },
+        {
+          "index": 20,
+          "key": "dofile",
+          "next": null,
+          "kind": 5,
+          "value": "BaseDoFileAtF95c7e"
+        },
+        {
+          "index": 21,
+          "key": "writeto",
+          "next": 31,
+          "kind": 5,
+          "value": "UserdataWriteToAtF97c71"
+        },
+        {
+          "index": 22,
+          "key": "collectgarbage",
+          "next": 18,
+          "kind": 5,
+          "value": "BaseCollectGarbageAtF95a5a"
+        },
+        {
+          "index": 23,
+          "key": "settagmethod",
+          "next": null,
+          "kind": 5,
+          "value": "BaseSetTagMethodAtF95863"
+        },
+        {
+          "index": 24,
+          "key": "error",
+          "next": null,
+          "kind": 5,
+          "value": "BaseErrorAtF95559"
+        },
+        {
+          "index": 25,
+          "key": "readfrom",
+          "next": 62,
+          "kind": 5,
+          "value": "UserdataReadFromAtF97c4b"
+        },
+        {
+          "index": 26,
+          "key": "setlocale",
+          "next": null,
+          "kind": 5,
+          "value": "HostSetLocaleAtF98bce"
+        },
+        {
+          "index": 27,
+          "key": "settag",
+          "next": null,
+          "kind": 5,
+          "value": "BaseSetTagAtF95665"
+        },
+        {
+          "index": 28,
+          "key": "openfile",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataOpenFileAtF97a65"
+        },
+        {
+          "index": 29,
+          "key": "flush",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataFlushAtF9867e"
+        },
+        {
+          "index": 30,
+          "key": "tostring",
+          "next": null,
+          "kind": 5,
+          "value": "BaseToStringAtF95ebd"
+        },
+        {
+          "index": 31,
+          "key": "closefile",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataCloseFileAtF97973"
+        },
+        {
+          "index": 32,
+          "key": "getglobal",
+          "next": 21,
+          "kind": 5,
+          "value": "BaseGetGlobalAtF955e5"
+        },
+        {
+          "index": 33,
+          "key": "tremove",
+          "next": null,
+          "kind": 5,
+          "value": "BaseTRemoveAtF96428"
+        },
+        {
+          "index": 34,
+          "key": "curpack",
+          "next": null,
+          "kind": 5,
+          "value": "BaseCurPackAtF965c4"
+        },
+        {
+          "index": 35,
+          "key": "rawsetglobal",
+          "next": null,
+          "kind": 5,
+          "value": "CompatibilityDeprecatedAtF96b0c"
+        },
+        {
+          "index": 36,
+          "key": "foreachi",
+          "next": null,
+          "kind": 5,
+          "value": "BaseForEachIAtF9609b"
+        },
+        {
+          "index": 37,
+          "key": "date",
+          "next": 57,
+          "kind": 5,
+          "value": "HostDateAtF98ad8"
+        },
+        {
+          "index": 38,
+          "key": "newtag",
+          "next": null,
+          "kind": 5,
+          "value": "BaseNewTagAtF956c2"
+        },
+        {
+          "index": 39,
+          "key": "tonumber",
+          "next": 59,
+          "kind": 5,
+          "value": "BaseToNumberAtF953e8"
+        },
+        {
+          "index": 40,
+          "key": "rawget",
+          "next": null,
+          "kind": 5,
+          "value": "BaseRawGetAtF957bc"
+        },
+        {
+          "index": 41,
+          "key": "usepack",
+          "next": 8,
+          "kind": 5,
+          "value": "BaseUsePackAtF96539"
+        },
+        {
+          "index": 42,
+          "key": "assert",
+          "next": null,
+          "kind": 5,
+          "value": "BaseAssertAtF9625f"
+        },
+        {
+          "index": 43,
+          "key": "appendto",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataAppendToAtF97c97"
+        },
+        {
+          "index": 44,
+          "key": "_INPUT",
+          "next": null,
+          "kind": 0,
+          "value": "input"
+        },
+        {
+          "index": 45,
+          "key": "copytagmethods",
+          "next": 46,
+          "kind": 5,
+          "value": "BaseCopyTagMethodsAtF956f1"
+        },
+        {
+          "index": 46,
+          "key": "execute",
+          "next": null,
+          "kind": 5,
+          "value": "HostExecuteAtF98725"
+        },
+        {
+          "index": 47,
+          "key": "_ALERT",
+          "next": null,
+          "kind": 5,
+          "value": "BaseAlertAtF950f4"
+        },
+        {
+          "index": 48,
+          "key": "debug",
+          "next": null,
+          "kind": 5,
+          "value": "HostDebugAtF98cb1"
+        },
+        {
+          "index": 49,
+          "key": "tmpname",
+          "next": null,
+          "kind": 5,
+          "value": "HostTmpNameAtF9880c"
+        },
+        {
+          "index": 50,
+          "key": "clock",
+          "next": null,
+          "kind": 5,
+          "value": "HostClockAtF9887e"
+        },
+        {
+          "index": 51,
+          "key": "getenv",
+          "next": null,
+          "kind": 5,
+          "value": "HostGetEnvAtF9883b"
+        },
+        {
+          "index": 52,
+          "key": "setglobal",
+          "next": null,
+          "kind": 5,
+          "value": "BaseSetGlobalAtF95599"
+        },
+        {
+          "index": 53,
+          "key": "seek",
+          "next": null,
+          "kind": 5,
+          "value": "UserdataSeekAtF9855b"
+        },
+        {
+          "index": 54,
+          "key": "gettagmethod",
+          "next": 48,
+          "kind": 5,
+          "value": "BaseGetTagMethodAtF95951"
+        },
+        {
+          "index": 55,
+          "key": "next",
+          "next": null,
+          "kind": 5,
+          "value": "BaseNextAtF95aef"
+        },
+        {
+          "index": 56,
+          "key": "nextvar",
+          "next": 50,
+          "kind": 5,
+          "value": "CompatibilityDeprecatedAtF96b0c"
+        },
+        {
+          "index": 57,
+          "key": "_VERSION",
+          "next": null,
+          "kind": 3,
+          "value": "Lua 4.0"
+        },
+        {
+          "index": 58,
+          "key": "rawgetglobal",
+          "next": 2,
+          "kind": 5,
+          "value": "CompatibilityDeprecatedAtF96b0c"
+        },
+        {
+          "index": 59,
+          "key": "tinsert",
+          "next": null,
+          "kind": 5,
+          "value": "BaseTInsertAtF9631b"
+        },
+        {
+          "index": 60,
+          "key": "exit",
+          "next": null,
+          "kind": 5,
+          "value": "HostExitAtF98c7a"
+        },
+        {
+          "index": 61,
+          "key": "foreachvar",
+          "next": null,
+          "kind": 5,
+          "value": "CompatibilityDeprecatedAtF96b0c"
+        },
+        {
+          "index": 62,
+          "key": "call",
+          "next": null,
+          "kind": 5,
+          "value": "BaseCallAtF95ce0"
+        },
+        {
+          "index": 63,
+          "key": "gcinfo",
+          "next": null,
+          "kind": 5,
+          "value": "BaseGcInfoAtF959d5"
+        }
+      ]
+    }
+  ]
+}

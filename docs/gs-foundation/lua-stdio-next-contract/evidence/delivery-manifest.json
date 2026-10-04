@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "revision": 2,
+  "scope": "next stdio static contract with portable independent verifier",
+  "existingPaths": [],
+  "additions": [
+    "docs/gs-foundation/lua-stdio-next-contract/README.md",
+    "docs/gs-foundation/lua-stdio-next-contract/SHA256SUMS",
+    "docs/gs-foundation/lua-stdio-next-contract/contract.json",
+    "docs/gs-foundation/lua-stdio-next-contract/evidence/delivery-manifest.json",
+    "docs/gs-foundation/lua-stdio-next-contract/evidence/elf-witness.json",
+    "docs/gs-foundation/lua-stdio-next-contract/evidence/global-projection.json",
+    "docs/gs-foundation/lua-stdio-next-contract/evidence/reviewed-dependencies.json",
+    "docs/gs-foundation/lua-stdio-next-contract/evidence/selected-instructions.asm",
+    "docs/gs-foundation/lua-stdio-next-contract/evidence/static-results.json",
+    "docs/gs-foundation/lua-stdio-next-contract/evidence/symbolic-bucket-cases.json",
+    "docs/gs-foundation/lua-stdio-next-contract/evidence/verification-results.json",
+    "tests/GsFoundation.LuaStdioNextContract/verify-static.py"
+  ],
+  "productionSourceChanges": 0,
+  "runtimeImplementationWritten": false,
+  "dotnetRun": false,
+  "resourceOpened": false,
+  "originalNativeExecution": false,
+  "recommendedEntry": "0xf992f0",
+  "recommendedStopBefore": "0xf9935c",
+  "prospectiveSharedFiles": 3,
+  "baselinePublicationCommit": "4ce319cfc936204cfdec90251dd59cd5fa742566",
+  "original10FileSumsSha256": "e6f07db98fc5fb47b5774a9ce20800e3d6c81e832a5ef433af4f1fdbdc86bbc3",
+  "verifierChecks": 630,
+  "files": [
+    {
+      "path": "docs/gs-foundation/lua-stdio-next-contract/README.md",
+      "sha256": "caafaf31d154d922b88577d5ba3115b04f2c37d1d255a69e2e0d500531eea374",
+      "bytes": 13965
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-next-contract/contract.json",
+      "sha256": "a02eeb133bc1deb027b8fedc27c99e942dc04f61bc7c60bc1c627fec772dda14",
+      "bytes": 7606
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-next-contract/evidence/elf-witness.json",
+      "sha256": "c657bbfff362ac11f18c2f27c4da257e8603396ad7e3166214db4c6f2243baa4",
+      "bytes": 8565
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-next-contract/evidence/global-projection.json",
+      "sha256": "5cafd989096c9712449f04c046c04b39aa24cccfde41abf484ef799a9e2fc58e",
+      "bytes": 42083
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-next-contract/evidence/reviewed-dependencies.json",
+      "sha256": "5723451c60752cda6cac052566bdfd7698ab27f7a7b04188754cc1d1a7cfe9bc",
+      "bytes": 2284
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-next-contract/evidence/selected-instructions.asm",
+      "sha256": "ef2e7136cf32b2a2d195c65b311306307c08db1b3d289c95246303763e2cbed3",
+      "bytes": 37370
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-next-contract/evidence/static-results.json",
+      "sha256": "6394d9af62d65bd1536928c437d9c34b5839f546aaa81fa0525486b175d0771a",
+      "bytes": 478
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-next-contract/evidence/symbolic-bucket-cases.json",
+      "sha256": "3bdd49abaa6905030eb92b89b8bf95222e4f375ef753ec41bbfbe09440b19ef7",
+      "bytes": 57304
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-next-contract/evidence/verification-results.json",
+      "sha256": "8ad14c273580861d964f9eb80b68c69b8be06a08ae5c1fc510a58f24627e9859",
+      "bytes": 400
+    },
+    {
+      "path": "tests/GsFoundation.LuaStdioNextContract/verify-static.py",
+      "sha256": "0f6b47c8dbae99004daf5317d08a50e5740cfdb9eceea0a994ca54d29514b0f9",
+      "bytes": 8016
+    }
+  ]
+}
