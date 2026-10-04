@@ -64,6 +64,7 @@ public sealed class New_NpcTemplateQueryFragment : IDisposable
     private Value? fallback;
     private int count, attempted, successful, cumulative, peak, live;
     private bool disposed;
+    private bool firstIntegerField;
     private New_TemplateFragmentImportHistory history;
     private New_NpcTemplateQueryFragment(New_TemplateQueryLimits limits, string sha256, int newMaximumUniqueValues)
     {
@@ -80,6 +81,9 @@ public sealed class New_NpcTemplateQueryFragment : IDisposable
     public bool OriginalLoaderCompleted => false;
     public bool OriginalGlobalStartupCompleted => false;
     public bool FullTemplateFieldsAvailable => false;
+    /// <summary>Knowledge at 5f7122 only: source column 2 stored as a byte at +44.</summary>
+    public bool FirstIntegerFieldAvailable => firstIntegerField;
+    public uint? FirstIntegerContinuationAddress => firstIntegerField ? 0x5f7122u : null;
     public New_TemplateFragmentImportHistory ImportHistory => history;
     public int Count { get { RequireLive(); return count; } }
     public New_TemplateQueryAccounting ReadAccounting() => new(attempted, successful, cumulative, peak, live, index.ReadAccounting());
@@ -97,8 +101,14 @@ public sealed class New_NpcTemplateQueryFragment : IDisposable
     public static New_TemplateQueryBuildResult New_ImportNameRowFragment8192(byte[] confirmedPlainTable,
         Recovered_TableInputForm inputForm, New_TemplateQueryLimits limits)
         => ImportNameRowFragment(confirmedPlainTable, inputForm, limits, 8192);
+    /// <summary>NEW controlled import through the first integer store at 5f711c.
+    /// Continuation 5f7122 and original later map insertion remain pending.
+    /// Every eligible duplicate row also reads column 2 before first-value selection.</summary>
+    public static New_TemplateQueryBuildResult New_ImportFirstIntegerFragment8192(byte[] confirmedPlainTable,
+        Recovered_TableInputForm inputForm, New_TemplateQueryLimits limits)
+        => ImportNameRowFragment(confirmedPlainTable, inputForm, limits, 8192, true);
     private static New_TemplateQueryBuildResult ImportNameRowFragment(byte[] confirmedPlainTable,
-        Recovered_TableInputForm inputForm, New_TemplateQueryLimits limits, int newMaximumUniqueValues)
+        Recovered_TableInputForm inputForm, New_TemplateQueryLimits limits, int newMaximumUniqueValues, bool firstInteger = false)
     {
         ArgumentNullException.ThrowIfNull(confirmedPlainTable); ArgumentNullException.ThrowIfNull(limits);
         if (limits.MaximumUniqueValues < 0 || limits.MaximumUniqueValues > newMaximumUniqueValues
@@ -113,6 +123,7 @@ public sealed class New_NpcTemplateQueryFragment : IDisposable
         if (table.Recovered_RowCount > 100000) throw new ArgumentException("NEW row bound");
         string sha = Convert.ToHexString(SHA256.HashData(ownedInput)).ToLowerInvariant();
         var owner = new New_NpcTemplateQueryFragment(limits, sha, newMaximumUniqueValues);
+        owner.firstIntegerField = firstInteger;
         bool published = false;
         try
         {
@@ -129,6 +140,20 @@ public sealed class New_NpcTemplateQueryFragment : IDisposable
                 if (name.Length == 0) { empty++; continue; }
                 if (name.Length > 63) { longNames++; continue; }
                 accepted++; uint key = Recovered_NpcDefinitions.TemplateNameHash(name);
+                byte sourceFirstField = 0;
+                if (firstInteger)
+                {
+                    try
+                    {
+                        // Source ignores status, then copies AL from the integer
+                        // output temporary. Truncation is low-byte, never clamping.
+                        sourceFirstField = unchecked((byte)table.Recovered_GetInteger(row, 2, 0).Value);
+                    }
+                    catch (Recovered_TabIntegerDomainException error)
+                    {
+                        return owner.Fail($"NEW first integer row {row} column 2: {error.NewReason}; source cell status {error.SourceCellStatus}");
+                    }
+                }
                 if (owner.FindExact(key) is not null) { duplicates++; continue; }
                 if (owner.count == limits.MaximumUniqueValues) return owner.Fail("NEW unique-value bound");
                 failure = owner.AllowValueRequest(); if (failure is not null) return owner.Fail(failure);
@@ -138,6 +163,7 @@ public sealed class New_NpcTemplateQueryFragment : IDisposable
                 // strncpy(name,64) and explicit +0x43 terminator; the remaining
                 // numeric fields are intentionally not transplanted from temp zeroes.
                 for (int i = 0; i < 64; i++) fragment[4 + i] = i < name.Length ? name[i] : (byte)0;
+                if (firstInteger) fragment[0x44] = sourceFirstField;
                 var pair = Recovered_TemplatePairCopy.Recovered_CopyAt5fe23c(key, fragment).Recovered_CopyAt5fe2e4();
                 var value = new Value(owner, pair.CopyValueObservations(), key); owner.CommitValueRequest();
                 var inserted = owner.index.Recovered_GetOrInsertAt4d4c58(key);

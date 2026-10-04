@@ -1,0 +1,85 @@
+Current combination completed 2026-10-04 00:13 UTC.
+Production Query SHA256 56d3ffc059fcc07d0b3923c8bf23d99123a5a71522d1ad3caeb97b194d16d4b9.
+Historical baseline 69c78da01353c67fbccad39e51e192994b7f0b52 preserved; separately published INI dependency 087212d3f55b433747ea8f3fd9f6c5a556489e52 / 247aa751d87165264a44c9ae6f6c70c73dd074a9e849c95b82577a694d10dbd6.
+Final invocation used --current-only after full historical/current aggregate had passed with unchanged historical bytes.
+No original GS/native/Lua execution. No full server integration build claimed by this child.
+
+build-current-NpcTemplateQuery-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-NpcTemplateQuery-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TabIntegerGetter-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TabIntegerGetter-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TemplateQueryCapacity-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TemplateQueryCapacity-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-new-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-new-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+current-NpcTemplateQuery-Debug.log
+Real profile 914d9c983141: 4953 parseable rows / 4672 distinct keys exceed 4096; correctly rejected; 273 duplicate rows
+Real profile 2d61bb7a0cdd: 3811 held fragments, 44 duplicate rows, 7 empty, 0 overlong
+PASS 18 scenarios / 26141 assertions; partial owned template queries; full loader remains pending
+
+current-NpcTemplateQuery-Release.log
+Real profile 914d9c983141: 4953 parseable rows / 4672 distinct keys exceed 4096; correctly rejected; 273 duplicate rows
+Real profile 2d61bb7a0cdd: 3811 held fragments, 44 duplicate rows, 7 empty, 0 overlong
+PASS 18 scenarios / 26141 assertions; partial owned template queries; full loader remains pending
+
+current-TabIntegerGetter-Debug.log
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Name-filter-qualified rows: 3852 successful, 3 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+Name-filter-qualified rows: 4698 successful, 247 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+current-TabIntegerGetter-Release.log
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Name-filter-qualified rows: 3852 successful, 3 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+Name-filter-qualified rows: 4698 successful, 247 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+current-TemplateQueryCapacity-Debug.log
+PASS 11 scenarios / 4063518 assertions; explicit NEW single-tree8192; complete loose4672
+
+current-TemplateQueryCapacity-Release.log
+PASS 11 scenarios / 4063518 assertions; explicit NEW single-tree8192; complete loose4672
+
+new-Debug.log
+Real 2d61bb7a0cdd: complete 3811-key first-integer import succeeded; 3855 column2 calls, 3 defaults; separate twelve-column inventory checked 46260 calls, 9696 defaults, 2 explicit NEW-domain refusals
+Real 914d9c983141: complete 4672-key first-integer import succeeded; 4945 column2 calls, 247 defaults; separate twelve-column inventory checked 59340 calls, 15148 defaults, 1 explicit NEW-domain refusals
+PASS 17 scenarios / 2718597 assertions; held first-integer fragment, no complete loader/template readiness
+
+new-Release.log
+Real 2d61bb7a0cdd: complete 3811-key first-integer import succeeded; 3855 column2 calls, 3 defaults; separate twelve-column inventory checked 46260 calls, 9696 defaults, 2 explicit NEW-domain refusals
+Real 914d9c983141: complete 4672-key first-integer import succeeded; 4945 column2 calls, 247 defaults; separate twelve-column inventory checked 59340 calls, 15148 defaults, 1 explicit NEW-domain refusals
+PASS 17 scenarios / 2718597 assertions; held first-integer fragment, no complete loader/template readiness
+
+prepare.log
+Verified 25 baseline files; one exact query overlay plus separately published INI dependency; historical bytes preserved
+
+static.log
+Ran 19 tests in 0.192s
+OK
+

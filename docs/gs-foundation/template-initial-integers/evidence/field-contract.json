@@ -1,0 +1,250 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceMethodNameUnknown": true,
+  "wholeFunctions": 4,
+  "proof": {
+    "integerCalls": [
+      {
+        "column": 2,
+        "defaultValue": 0,
+        "templateOffset": 68,
+        "width": 1,
+        "call": 6254868,
+        "store": 6254876,
+        "sourceStatusIgnored": true
+      },
+      {
+        "column": 3,
+        "defaultValue": 0,
+        "templateOffset": 76,
+        "width": 1,
+        "call": 6254933,
+        "store": 6254941,
+        "sourceStatusIgnored": true
+      },
+      {
+        "column": 4,
+        "defaultValue": 0,
+        "templateOffset": 77,
+        "width": 1,
+        "call": 6254998,
+        "store": 6255006,
+        "sourceStatusIgnored": true
+      },
+      {
+        "column": 5,
+        "defaultValue": 0,
+        "templateOffset": 72,
+        "width": 4,
+        "call": 6255067,
+        "store": "getter writes through output pointer",
+        "sourceStatusIgnored": true
+      },
+      {
+        "column": 6,
+        "defaultValue": 0,
+        "templateOffset": 78,
+        "width": 1,
+        "call": 6255120,
+        "store": 6255128,
+        "sourceStatusIgnored": true
+      },
+      {
+        "column": 7,
+        "defaultValue": 0,
+        "templateOffset": 79,
+        "width": 1,
+        "call": 6255185,
+        "store": 6255193,
+        "sourceStatusIgnored": true
+      },
+      {
+        "column": 8,
+        "defaultValue": 0,
+        "templateOffset": 80,
+        "width": 1,
+        "call": 6255250,
+        "store": 6255258,
+        "sourceStatusIgnored": true
+      },
+      {
+        "column": 9,
+        "defaultValue": 0,
+        "templateOffset": 81,
+        "width": 1,
+        "call": 6255315,
+        "store": 6255323,
+        "sourceStatusIgnored": true
+      },
+      {
+        "column": 10,
+        "defaultValue": 0,
+        "templateOffset": 84,
+        "width": 4,
+        "call": 6255384,
+        "store": "getter writes through output pointer",
+        "sourceStatusIgnored": true
+      },
+      {
+        "column": 13,
+        "defaultValue": 0,
+        "templateOffset": 96,
+        "width": 2,
+        "call": 6255437,
+        "store": 6255445,
+        "sourceStatusIgnored": true
+      },
+      {
+        "column": 14,
+        "defaultValue": 0,
+        "templateOffset": 98,
+        "width": 2,
+        "call": 6255503,
+        "store": 6255511,
+        "sourceStatusIgnored": true
+      },
+      {
+        "column": 15,
+        "defaultValue": 0,
+        "templateOffset": 100,
+        "width": 2,
+        "call": 6255569,
+        "store": 6255577,
+        "sourceStatusIgnored": true
+      }
+    ],
+    "implementedIntegerCalls": [
+      {
+        "column": 2,
+        "defaultValue": 0,
+        "templateOffset": 68,
+        "width": 1,
+        "call": 6254868,
+        "store": 6254876,
+        "sourceStatusIgnored": true
+      }
+    ],
+    "knownBytesAtPrefix": 69,
+    "unmodeledBytes": 295,
+    "representedValueBytes": 364,
+    "continuation": 6254882,
+    "twelveCallInventoryKnownBytes": 89,
+    "twelveCallInventoryImplemented": false,
+    "nextPendingIntegerCall": {
+      "column": 3,
+      "defaultValue": 0,
+      "templateOffset": 76,
+      "width": 1,
+      "call": 6254933,
+      "store": 6254941,
+      "sourceStatusIgnored": true
+    },
+    "laterStringBoundaryAfterTwelveCalls": {
+      "stringColumn": 16,
+      "site": 6255643,
+      "nextParserSite": 6255665,
+      "nextParser": 4930106,
+      "closed": false
+    },
+    "laterDirectDestinationRanges": [
+      [
+        104,
+        8
+      ],
+      [
+        112,
+        16
+      ],
+      [
+        128,
+        8
+      ],
+      [
+        136,
+        8
+      ],
+      [
+        144,
+        4
+      ],
+      [
+        148,
+        80
+      ],
+      [
+        228,
+        4
+      ],
+      [
+        92,
+        4
+      ],
+      [
+        232,
+        4
+      ],
+      [
+        236,
+        4
+      ],
+      [
+        88,
+        2
+      ],
+      [
+        90,
+        1
+      ],
+      [
+        240,
+        4
+      ],
+      [
+        244,
+        80
+      ],
+      [
+        324,
+        4
+      ],
+      [
+        344,
+        10
+      ],
+      [
+        354,
+        10
+      ],
+      [
+        328,
+        4
+      ],
+      [
+        332,
+        4
+      ],
+      [
+        336,
+        4
+      ],
+      [
+        340,
+        4
+      ]
+    ],
+    "laterUnclosedCalleePreservationProven": false,
+    "originalMapInsertionExecuted": false,
+    "sourceReadiness": false
+  },
+  "dependencyFiles": 25,
+  "separatelyPublishedDependencyUpgrade": {
+    "path": "server/GS/Configuration/KIniFile.cs",
+    "beforeSha256": "a3b3a16ab77b8c7f4176df2f348cc2a1ed5f94b97af87b54139686292ef24564",
+    "afterSha256": "247aa751d87165264a44c9ae6f6c70c73dd074a9e849c95b82577a694d10dbd6",
+    "beforeCopy": "docs/gs-foundation/template-initial-integers/evidence/KIniFile.dependency-before.cs.txt",
+    "publishedCommit": "087212d3f55b433747ea8f3fd9f6c5a556489e52",
+    "ownedByThisSlice": false
+  },
+  "managedBoundary": "NEW private partial value import; full loader/opaque continuation not run; first retained value within this imported fragment only",
+  "originalCodeExecuted": false
+}

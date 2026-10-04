@@ -1,0 +1,54 @@
+{
+  "factory": "New_ImportFirstIntegerFragment8192",
+  "implementedColumn": 2,
+  "templateByteOffset": 68,
+  "sourceContinuation": 6254882,
+  "profiles": [
+    {
+      "source": "Pack settings_s.pak / settings/npcs.txt",
+      "plainSha256": "2d61bb7a0cddbacbc56c52c9dc8982565e6442e7535e544da6412a59b5f2196a",
+      "eligibleNameRows": 3855,
+      "firstFieldDefaultCalls": 3,
+      "heldKeys": 3811,
+      "duplicateKeys": 44,
+      "twelveColumnDiagnosticCalls": 46260,
+      "diagnosticDefaults": 9696,
+      "unsupportedLaterCells": [
+        {
+          "row": 6,
+          "column": 3,
+          "bytesHex": "343d48e161",
+          "reason": "NEW conservative ASCII-only getter domain"
+        },
+        {
+          "row": 6,
+          "column": 4,
+          "bytesHex": "343d48e161",
+          "reason": "NEW conservative ASCII-only getter domain"
+        }
+      ]
+    },
+    {
+      "source": "loose settings/npcs.txt",
+      "plainSha256": "914d9c98314152137be8bb196849efd6bae02d0ce95cbeedba2d60a2f01b8e47",
+      "eligibleNameRows": 4945,
+      "firstFieldDefaultCalls": 247,
+      "heldKeys": 4672,
+      "duplicateKeys": 273,
+      "twelveColumnDiagnosticCalls": 59340,
+      "diagnosticDefaults": 15148,
+      "unsupportedLaterCells": [
+        {
+          "row": 4948,
+          "column": 5,
+          "ascii": "50000000000",
+          "reason": "NEW signed32 parser domain"
+        }
+      ]
+    }
+  ],
+  "knownBytesPerHeldValue": 69,
+  "unmodeledBytesIn364ByteValue": 295,
+  "originalMapInsertionReached": false,
+  "twelveColumnFactoryShipped": false
+}

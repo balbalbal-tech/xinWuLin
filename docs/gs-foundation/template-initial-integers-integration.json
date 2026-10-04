@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "087212d3f55b433747ea8f3fd9f6c5a556489e52",
+  "payloadManifestSha256": "99ef3f2fd813709a91b499debf3e600bfef454b7d47dd39d99f62d362c58cab3",
+  "payloadFilesIncludingManifest": 23,
+  "modifiedSharedSources": 1,
+  "validation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "scenariosEach": 17,
+    "assertionsEach": 2718597,
+    "staticTests": 19,
+    "completePackKeys": 3811,
+    "completeLooseKeys": 4672,
+    "knownBytesPerValue": 69,
+    "remainingUnknownBytesPerValue": 295,
+    "oldSuitesBothHistoricalAndCurrent": [
+      "NpcTemplateQuery",
+      "TemplateQueryCapacity",
+      "TabIntegerGetter"
+    ],
+    "publishedIniDependencyUpgradeVerified": true,
+    "cleanFullServer": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "separateUnimplementedTwelveColumnDiagnosis": {
+    "packCalls": 46260,
+    "packNewDomainRefusals": 2,
+    "looseCalls": 59340,
+    "looseNewDomainRefusals": 1,
+    "firstPackRefusal": "row6 column3 bytes34 3d 48 e1 61; source name is1, not skipped",
+    "looseRefusal": "row4948 column5 decimal50000000000 exceeds strict signed32 conversion domain",
+    "theseTwelveColumnsAreNotImplementedAsAnImport": true
+  },
+  "logSha256": {
+    "build-current-NpcTemplateQuery-Release.log": "ac77cf637ffc6ecdc02e079f66b4bb30ac6b1da95c803fb77a1836977876154f",
+    "build-current-TemplateQueryCapacity-Debug.log": "0a4989ad1f435fe6d49ba9fb5099d665ca3245c5bbfbe44c83eaee586a4abed9",
+    "current-TabIntegerGetter-Release.log": "4a509f0cc93e50c2c1da8ea490a50eb73a7a75686c10460d386b8d954abf9501",
+    "historical-NpcTemplateQuery-Debug.log": "6c9f002a284789221833874a738f8a283115fb1cc4da986e2dde082bb318afe4",
+    "build-current-TemplateQueryCapacity-Release.log": "f3dac0afedfe882004de222bd994fcc260bcff9eaa17edbfa56f95cf7377dc0d",
+    "build-historical-TabIntegerGetter-Release.log": "fe1feb6be261ec2ac1addb74953c76b5e02ea9d0a35ec984588b77b43e06f516",
+    "build-new-Debug.log": "c0ec17d82741104eb93ee9a05aebe88193311b56e797dbe540ee623ea161962e",
+    "current-TemplateQueryCapacity-Release.log": "821f9059463604a1a2a48d0b544e67628462b397f4a92e211bfd9a4d18e4dbee",
+    "build-current-TabIntegerGetter-Debug.log": "a45f807324ff9eb6febc110413f7c0043a8028e357560a1dcba0020fc7c3112e",
+    "historical-TabIntegerGetter-Debug.log": "4a509f0cc93e50c2c1da8ea490a50eb73a7a75686c10460d386b8d954abf9501",
+    "historical-TabIntegerGetter-Release.log": "4a509f0cc93e50c2c1da8ea490a50eb73a7a75686c10460d386b8d954abf9501",
+    "build-historical-TemplateQueryCapacity-Release.log": "9e34d032faecc5fb4203e42afe5ac7a615b24291eaf1ce4e81025aa7d018f4c1",
+    "prepare.log": "33af5e08047e505a4f83f1122030841514a9fa1ddc237a99d48b1cec25d1ad43",
+    "build-historical-TabIntegerGetter-Debug.log": "95f099487599a91329452a6b3a5b610a6e62481a69b6860042fb75e1226225a5",
+    "current-TabIntegerGetter-Debug.log": "4a509f0cc93e50c2c1da8ea490a50eb73a7a75686c10460d386b8d954abf9501",
+    "build-current-NpcTemplateQuery-Debug.log": "de320e8deb920fa2112f38bed73ccc3626d733715aedfa36b63001d1de4d9e6c",
+    "build-historical-TemplateQueryCapacity-Debug.log": "fa84d7d0fda4279cb89cc7cbc5efadbd0742cd5f13e7179299927691195b41cf",
+    "current-TemplateQueryCapacity-Debug.log": "a22a9b6e5f3c98a0017184e99f963ad2a9728ca7849a72bdde0b01908d1b03c8",
+    "new-Debug.log": "86dbed68236411f0bbd436d45f0b48bd3c6cd36f54a7882f96bceb3d07d2484d",
+    "static.log": "68ca7f5a36dee0222d3219c4c5a3fc1746102ffdf3b475a20243459a4dffe0f0",
+    "build-historical-NpcTemplateQuery-Debug.log": "63dbb115e276482ab78f845a5e30de1ab65456ae6bb2c5e58a0c5a3e0af93b31",
+    "historical-TemplateQueryCapacity-Debug.log": "40110c7a3527f5cb4bde775740694087daf84fc451fa642b414556192c857529",
+    "current-NpcTemplateQuery-Release.log": "6c9f002a284789221833874a738f8a283115fb1cc4da986e2dde082bb318afe4",
+    "new-Release.log": "86dbed68236411f0bbd436d45f0b48bd3c6cd36f54a7882f96bceb3d07d2484d",
+    "build-current-TabIntegerGetter-Release.log": "7d90a64db4c7267eafa0e81c6838d11d2bd9c1e3ddc9fa83b0f46516b59b7f4c",
+    "build-historical-NpcTemplateQuery-Release.log": "f4498296733138dae9bed7cb50535c50d0a8cae8cbb3761bfae2e7f88b3426cc",
+    "build-new-Release.log": "d2b698b181866543da3cb5efd5d59ef2e2d014263d003830d48b0636df8d9883",
+    "historical-NpcTemplateQuery-Release.log": "6c9f002a284789221833874a738f8a283115fb1cc4da986e2dde082bb318afe4",
+    "current-NpcTemplateQuery-Debug.log": "6c9f002a284789221833874a738f8a283115fb1cc4da986e2dde082bb318afe4",
+    "historical-TemplateQueryCapacity-Release.log": "3dd0ea57c956f219c2325f97ed8876e04e27a9d2dde7e6bdbc9eb092378fe297"
+  },
+  "serverLogSha256": "5082e60c7d04691da0000860cedb58b3953f4b17d7176908fc383eafc32a9303",
+  "boundaries": [
+    "Only original column2 integer output is low-byte stored at+44, with continuation5f7122 still pending.",
+    "Every name-qualified duplicate row parses before first-value selection; old name-only APIs preserve behavior.",
+    "No later numeric field is silently set from temporary zeros, no HP wrapping/filtering or failed12-column feature shipped.",
+    "Source-prefix knowledge is held in an explicitly NEW partial container, not completed original map insertion, loader or template readiness.",
+    "Original libc/locale remains unresolved; no GS/native/Lua execution or worlddb authority."
+  ]
+}

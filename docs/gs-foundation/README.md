@@ -455,6 +455,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The two INI getters](ini-momentum-getters/README.md) now preserve exact section-hash identity, caller priors,63-byte truncation and partial assignment. A comma writes second before first, including aliased outputs; a later NEW conversion refusal retains the earlier write. Independent Debug/Release each pass16,731 new assertions,953 unchanged Config assertions and39,023 current Tab assertions. Twenty-eight static negatives, ten compiled mutants, a44-file fresh snapshot repeating both configurations, historical frozen/source checks and the clean full server pass. [Integration evidence](ini-momentum-getters-integration.json) records these prerequisites without claiming the momentum loader or preceding Player gap is closed.
 
+## Stage 100: actual first template integer field across both full profiles
+
+[The bounded first-field import](template-initial-integers/README.md) now executes original column2/default/status handling and stores its low byte at+44 in the same held value. Independent Debug/Release each pass seventeen scenarios /2,718,597 assertions, nineteen static checks, unchanged Query/Capacity/Tab suites against historical and current assemblies, and a clean full-server build. All3811 Pack and4672 loose keys are actually held, with69 known bytes and295 still unknown per value. A separate twelve-column diagnostic preserves the Pack high-byte and loose50000000000 refusals; that larger import is not shipped. [Integration evidence](template-initial-integers-integration.json) records the exact5f7122 continuation and remaining libc/loader boundaries.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
