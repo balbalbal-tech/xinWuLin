@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "ddc7e7f8e0b05bcaf171acba61fad55b79d68eb7",
+  "payloadManifestSha256": "4933a41b40313092667c2a37c78fc7487eb77090683f2576a56be3599c3be99d",
+  "payloadFilesIncludingManifest": 21,
+  "parentIndependentAggregate": true,
+  "validation": {
+    "status": "PASS",
+    "sourceBaselineCommit": "d69bf1c8fbc6fb2e3a1fffe8c86c18a145144a7f",
+    "newBehavior": {
+      "scenarios": 18,
+      "checks": 1628,
+      "vectors": 69,
+      "nativeOrLuaExecution": false,
+      "vmReady": false
+    },
+    "sourceAndIndependentModel": {
+      "status": "STACK_TABLE_PUSH_SOURCE_AND_MODEL_PASS",
+      "checks": 1634,
+      "originalCodeRanges": 6,
+      "originalCodeBytes": 772,
+      "originalLiteralBytes": 15,
+      "directCalls": 12,
+      "instructions": 29,
+      "exactHistoricalDependencies": 183,
+      "wholeFileReverseDeltas": 1,
+      "initializerBodyUnchanged": true,
+      "modelVectors": 69,
+      "firstFullBoundaries": 6,
+      "separatePrivateObservedBoundaryFixtures": 1,
+      "nativeOrLuaExecuted": false,
+      "vmReady": false
+    },
+    "compatibilityCases": 17,
+    "historicalProof": {
+      "wholeFilesRestored": 183,
+      "unchangedHistoricalKeywordAggregate": "PASS",
+      "historicalReleaseBuilds": 47,
+      "allBuildWarnings": 0,
+      "allBuildErrors": 0,
+      "priorStrictKeywordVerifierDirectlyRejectsNewSource": true
+    },
+    "integratedBehavior": {
+      "unchangedCSharpSuites": [
+        {
+          "suite": "lua-bucket-storage",
+          "scenarios": 14,
+          "checks": 727,
+          "bucketVectors": 512,
+          "vmReady": false,
+          "nativeExecution": false
+        },
+        {
+          "suite": "lua-context-array",
+          "scenarios": 14,
+          "checks": 193209,
+          "vectors": 780,
+          "contextArrayImplemented": false,
+          "nativeOrLuaExecuted": false
+        },
+        {
+          "suite": "lua-context-array-owned",
+          "scenarios": 18,
+          "checks": 129038,
+          "portableVectors": 120,
+          "fullVmReady": false,
+          "nativeExecution": false
+        },
+        {
+          "suite": "lua-context-selection",
+          "scenarios": 14,
+          "checks": 417538,
+          "originalVmExecuted": false,
+          "registryCreated": false,
+          "vectorCount": 1870
+        },
+        {
+          "suite": "lua-fresh-table",
+          "scenarios": 14,
+          "checks": 67867,
+          "normalVectors": 110,
+          "originalNativeOrLuaExecuted": false,
+          "vmOrRegistryCreated": false,
+          "realClrOomForced": false
+        },
+        {
+          "suite": "lua-keyword-initialization",
+          "scenarios": 14,
+          "checks": 49386,
+          "vectors": 40,
+          "nativeOrLuaExecution": false,
+          "vmReady": false
+        },
+        {
+          "suite": "lua-stack-storage",
+          "scenarios": 14,
+          "checks": 17423,
+          "stackVectors": 80,
+          "arithmeticVectors": 2023,
+          "vmReady": false,
+          "nativeExecution": false
+        },
+        {
+          "suite": "lua-string-hash",
+          "scenarios": 11,
+          "checks": 1319,
+          "vectors": 201,
+          "indexPerturbations": 512,
+          "largestActuallyAllocatedInput": 1048576,
+          "nativeOrLuaExecution": false,
+          "vmReady": false
+        },
+        {
+          "suite": "lua-string-storage",
+          "scenarios": 17,
+          "checks": 13828,
+          "traceEvents": 180,
+          "failureVectors": 3,
+          "arithmeticVectors": 14,
+          "nativeOrLuaExecution": false,
+          "vmReady": false
+        },
+        {
+          "suite": "lua-tag-table",
+          "scenarios": 14,
+          "checks": 138376,
+          "tagVectors": 30,
+          "growVectors": 1200,
+          "vmReady": false,
+          "nativeExecution": false
+        }
+      ],
+      "byteIdenticalPreviousCSharpJsonOutputs": 26,
+      "currentAndDefaultReleaseBuilds": 12,
+      "allBuildWarnings": 0,
+      "allBuildErrors": 0,
+      "defaultProjectReferenceOutputsIdentical": 3,
+      "elfEvidenceRegeneratedIdentically": 2
+    },
+    "sharedChanges": [
+      {
+        "path": "server/GS/LuaFreshTable/Recovered_StackStorage.cs",
+        "beforeSha256": "d147ebbc5f6492fef26dc40baff410580c90b13345197a617ec11c450cf41b36",
+        "afterSha256": "8f297742a885876fbfaa45bb7076f8eb93f55f5ef36909298ba159089b7699cb",
+        "beforeSnapshot": "docs/gs-foundation/lua-stack-table-push/evidence/before/Recovered_StackStorage.cs",
+        "delta": [
+          {
+            "before": "public sealed class Recovered_StackCells\n",
+            "after": "public sealed partial class Recovered_StackCells\n"
+          },
+          {
+            "before": "public sealed class Recovered_StackStorageOwner : IDisposable\n",
+            "after": "public sealed partial class Recovered_StackStorageOwner : IDisposable\n"
+          },
+          {
+            "before": "        return null;\n    }\n    public New_StackPosition GetPosition",
+            "after": "        return NewObserveWrittenStackByte(cell, offset);\n    }\n    public New_StackPosition GetPosition"
+          },
+          {
+            "before": "    internal void NewRelease() => _bytes = null;",
+            "after": "    internal void NewRelease() { _bytes = null; NewReleaseStackTableReferences(); }"
+          },
+          {
+            "before": "    /// <summary>All cell bytes remain unknown; no payload/type/nil is inferred from CLR zeros.</summary>",
+            "after": "    /// <summary>Initializer bytes are unknown; subsequent proved writes supply evidence, never CLR zeros.</summary>"
+          },
+          {
+            "before": "/// This is not a Lua receiver/VM constructor, and contains no instruction execution or push API.",
+            "after": "/// This is not a Lua receiver/VM constructor; finite source stack operations live in separate partials."
+          }
+        ]
+      }
+    ],
+    "actualLimits": [
+      "NEW metadata and fresh-table budget failures tested with actual held resources; no forced OS-wide out-of-memory",
+      "The limit-beyond-logical-end case is an explicitly labeled private observed-state fixture, not public resumed startup",
+      "Original f89a38/f8997e/f89a75 error execution and next f86477 startup call remain unimplemented",
+      "No original GS/native/Lua execution or worlddb input",
+      "No VM/script-registry readiness claim"
+    ],
+    "runtimeArtifactsNotIncluded": true
+  },
+  "cleanFullServer": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "parentLogSha256": {
+    "lua-stack-push-parent-run.txt": "11b3022e686f67bbe00867f1712effbeef9d040df2fc542080f00793480db101",
+    "stack-push-clean-server-build.txt": "a9d7f64394de7b3b59d49b05c76e982f633b7e43d448f360d9f57a49d7dcecff"
+  },
+  "boundaries": [
+    "Actual table object is shared between owner chain and captured stack slot; source top is independently reread in the proved order.",
+    "First full-stack path retains actual table/slot/type and limit+40, then stops before unresolved original error transfer.",
+    "Stack disposal drops its references without releasing tables owned elsewhere; no fake native pointer bytes.",
+    "No full VM creation, script execution, native GS execution or worlddb input."
+  ]
+}

@@ -25,18 +25,18 @@ public readonly record struct New_StackPositionObservation(bool IsKnown, New_Sta
 public readonly record struct New_StackStorageObservation(bool IsKnown, Recovered_StackCells? Storage, uint? SourceStoreAddress);
 public readonly record struct New_StackSizeObservation(int? Value, uint? SourceStoreAddress);
 /// <summary>Actual held 16-byte cells. This source initializer writes no cell byte.</summary>
-public sealed class Recovered_StackCells
+public sealed partial class Recovered_StackCells
 {
     private byte[]? _bytes;
     internal Recovered_StackCells(int capacity) { Capacity = capacity; _bytes = new byte[checked(capacity * 16)]; }
     public int Capacity { get; }
     public bool NewStorageReleased => _bytes is null;
     public long NewOwnedBackingBytes => _bytes?.LongLength ?? 0;
-    /// <summary>All cell bytes remain unknown; no payload/type/nil is inferred from CLR zeros.</summary>
+    /// <summary>Initializer bytes are unknown; subsequent proved writes supply evidence, never CLR zeros.</summary>
     public byte? ObserveByte(int cell, int offset)
     {
         Check(cell); if (offset < 0 || offset >= 16) throw new ArgumentOutOfRangeException(nameof(offset));
-        return null;
+        return NewObserveWrittenStackByte(cell, offset);
     }
     public New_StackPosition GetPosition(int cell) { Check(cell); return new(this, cell); }
     private void Check(int cell)
@@ -44,7 +44,7 @@ public sealed class Recovered_StackCells
         if (_bytes is null) throw new ObjectDisposedException(nameof(Recovered_StackCells));
         if (cell < 0 || cell >= Capacity) throw new ArgumentOutOfRangeException(nameof(cell));
     }
-    internal void NewRelease() => _bytes = null;
+    internal void NewRelease() { _bytes = null; NewReleaseStackTableReferences(); }
 }
 public sealed record New_StackStorageLimits
 {
@@ -74,9 +74,9 @@ public readonly record struct New_StackInitializationResult(New_StackInitializat
 /// <summary>
 /// NEW exclusive owner of one fresh stack-storage fragment. TableOwner is borrowed by identity.
 /// Prior +08 is explicitly observed null; unobserved +00/+10/+20 are not treated as null pointers.
-/// This is not a Lua receiver/VM constructor, and contains no instruction execution or push API.
+/// This is not a Lua receiver/VM constructor; finite source stack operations live in separate partials.
 /// </summary>
-public sealed class Recovered_StackStorageOwner : IDisposable
+public sealed partial class Recovered_StackStorageOwner : IDisposable
 {
     private static readonly object ClaimLock = new();
     private static readonly ConditionalWeakTable<Recovered_TableOwner, Recovered_StackStorageOwner> Claims = new();

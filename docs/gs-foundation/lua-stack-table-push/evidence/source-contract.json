@@ -1,0 +1,86 @@
+{
+  "scope": "Actual same-owner new-table-to-stack effects of f861af, with finite capacity-error prefix and explicit stops",
+  "exactOriginalSymbolsRecovered": false,
+  "normalFunction": {
+    "start": "0xf861af",
+    "endExclusive": "0xf86223",
+    "bytes": 116,
+    "sha256": "4f37ef111365dafeb5b38c02d54aaf357dcde94018aae97ce406e748534be6b5"
+  },
+  "sourceInput": "RDI receiver; ESI=0 passed to f8f6e8; managed stack holds the same borrowed TableOwner",
+  "sourceSequence": [
+    {
+      "address": "0xf861c0",
+      "effect": "Capture current top in RBX"
+    },
+    {
+      "address": "0xf861cf",
+      "effect": "Call original fresh-table helper with request0; existing managed implementation actually creates4 nodes and charges200"
+    },
+    {
+      "address": "0xf861d4",
+      "effect": "Store same actual returned table into captured slot+8"
+    },
+    {
+      "address": "0xf861dc",
+      "effect": "Re-read current top after payload store"
+    },
+    {
+      "address": "0xf861df",
+      "effect": "Store type DWORD4 into re-read current slot+0; no write to +4..7"
+    },
+    {
+      "address": "0xf861e9",
+      "effect": "Re-read top again; read limit at f861f0"
+    },
+    {
+      "address": "0xf861f4",
+      "effect": "Compare pointer equality, only equal invokes f88cca(receiver,1)"
+    },
+    {
+      "address": "0xf8620e",
+      "effect": "Re-read top only after helper normal return/skip"
+    },
+    {
+      "address": "0xf86219",
+      "effect": "Store top+16"
+    }
+  ],
+  "capacityHelper": {
+    "start": "0xf88cca",
+    "endExclusive": "0xf88d78",
+    "bytes": 174,
+    "normalCalls": [
+      "0xf89a75",
+      "0xf89a38"
+    ],
+    "allocationCalls": [],
+    "firstComparison": "QWORD(limit-top), signed SAR4, signed compare to signextended int32 request1; >1 returns",
+    "secondComparison": "QWORD(limit-base), signed SAR4 compared to signextended DWORD(size-1)",
+    "existingReserveBoundary": "If limit index > signextended DWORD(size-1), stop before f88d45 -> f89a75(receiver,5), with no limit store",
+    "firstFullBoundary": "Otherwise f88d5f writes limit+0x280 (40 existing cells), then f88d71 -> f89a38(receiver, source literal stack overflow)",
+    "errorCallNotExecuted": true,
+    "normalReturnAfterErrorNotAssumed": true
+  },
+  "unclosedErrors": [
+    "f89a38 calls f8997e for the non-null message then f89a75(receiver,1)",
+    "f89a75 protected longjmp/diagnostic/host effects remain unimplemented; it is not uniformly no-return"
+  ],
+  "actualOwnedState": [
+    "same TableOwner root and counter, real header/nodes via published FreshTable component",
+    "same actual stack raw16-byte cells and positions",
+    "NEW typed table-reference array plus per-cell evidence flags; numeric native pointer bits remain unknown"
+  ],
+  "NEWBoundaries": [
+    "single-thread exclusive borrowed receiver/stack use",
+    "reference metadata budget and real allocation before source fresh table creation",
+    "only same-allocation bounded positions; no fabricated native addresses or overflowing pointer domain",
+    "failed original call or error boundary makes this stack-push domain terminal, explicit PreviousCallIncomplete on reentry",
+    "only incomplete real fresh-table operation can be explicitly cancelled; cancellation does not resume original push",
+    "stack disposal drops its own raw/reference/evidence backing without releasing completed or pending TableOwner resources"
+  ],
+  "sourceReadyClaims": [],
+  "nextStartupCall": "0xf8e559 -> 0xf86477(receiver,1), not implemented here",
+  "originalGsNativeLuaExecution": false,
+  "worlddbInputs": false
+}

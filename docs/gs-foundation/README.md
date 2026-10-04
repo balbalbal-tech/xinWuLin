@@ -475,6 +475,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The separate NEW getter](tab-ascii-equals-tail/README.md) handles the two actual Pack cells whose ASCII numeric prefix ends at an equals sign before high-byte suffix data. Both return4 with explicit route provenance; the strict getter remains unchanged and the loose50000000000 overflow remains refused. Independent Debug/Release each pass sixteen scenarios /224,854 assertions,24 exact-delta/negative tests, all five unchanged suites against historical/current assemblies,22 clean builds and the clean full server. Parent integration caught and corrected a sparse-directory-only test before the successful full-checkout rerun. [Integration evidence](tab-ascii-equals-tail-integration.json) records the distinction; no native-libc identity, HP wrap or larger template import is claimed.
 
+## Stage 105: actual new-table push with the source full-stack boundary
+
+[The bounded stack operation](lua-stack-table-push/README.md) now creates a real table on the same owner, writes that same identity into the captured slot, re-reads top for the type write and advances only on the normal branch. Independent validation passes eighteen scenarios /1,628 assertions and1,634 source/model checks. The first full path retains the actual writes and limit+40 before stopping at the unresolved error call; it cannot reenter as successful growth.183 historical files,26 outputs from ten unchanged suites, seventeen compatibility cases, twelve current/default builds and the clean full server pass. [Integration evidence](lua-stack-table-push-integration.json) records actual lifetime and unknown-byte boundaries; the next reference-record call and full VM remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

@@ -1,0 +1,32 @@
+{
+  "path": "server/GS/LuaFreshTable/Recovered_StackStorage.cs",
+  "beforeSha256": "d147ebbc5f6492fef26dc40baff410580c90b13345197a617ec11c450cf41b36",
+  "afterSha256": "8f297742a885876fbfaa45bb7076f8eb93f55f5ef36909298ba159089b7699cb",
+  "beforeSnapshot": "docs/gs-foundation/lua-stack-table-push/evidence/before/Recovered_StackStorage.cs",
+  "delta": [
+    {
+      "before": "public sealed class Recovered_StackCells\n",
+      "after": "public sealed partial class Recovered_StackCells\n"
+    },
+    {
+      "before": "public sealed class Recovered_StackStorageOwner : IDisposable\n",
+      "after": "public sealed partial class Recovered_StackStorageOwner : IDisposable\n"
+    },
+    {
+      "before": "        return null;\n    }\n    public New_StackPosition GetPosition",
+      "after": "        return NewObserveWrittenStackByte(cell, offset);\n    }\n    public New_StackPosition GetPosition"
+    },
+    {
+      "before": "    internal void NewRelease() => _bytes = null;",
+      "after": "    internal void NewRelease() { _bytes = null; NewReleaseStackTableReferences(); }"
+    },
+    {
+      "before": "    /// <summary>All cell bytes remain unknown; no payload/type/nil is inferred from CLR zeros.</summary>",
+      "after": "    /// <summary>Initializer bytes are unknown; subsequent proved writes supply evidence, never CLR zeros.</summary>"
+    },
+    {
+      "before": "/// This is not a Lua receiver/VM constructor, and contains no instruction execution or push API.",
+      "after": "/// This is not a Lua receiver/VM constructor; finite source stack operations live in separate partials."
+    }
+  ]
+}
