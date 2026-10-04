@@ -1,0 +1,69 @@
+{
+  "status": "frozen-source-only-candidate",
+  "sharedChanges": [
+    "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+    "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs"
+  ],
+  "existingSharedProductionChanges": 2,
+  "beforeFiles": 16,
+  "unchangedDependencies": 14,
+  "newTests": {
+    "Debug": {
+      "scenarios": 7,
+      "assertions": 186
+    },
+    "Release": {
+      "scenarios": 7,
+      "assertions": 186
+    },
+    "isolatedResolverConflictAssertionsPerConfiguration": 7,
+    "realPairsPerNormalRun": 9,
+    "realSetupsPerNormalRun": 9,
+    "complete44ByteSetups": 8,
+    "actualShutdownFailureSetups": 1,
+    "shutdownPeerByteCount": null,
+    "realTimeReturnObservations": {
+      "allocationWitnessFixture": 1,
+      "productionService": 1
+    },
+    "warmConcurrentOwnPeers": 4,
+    "syntheticLoopCases": 16
+  },
+  "originalRegressionPerConfiguration": {
+    "TransportBuffer": [
+      11,
+      200380
+    ],
+    "SetupPayload": [
+      11,
+      79851
+    ],
+    "SetupSend": [
+      8,
+      147
+    ]
+  },
+  "compiledMutants": 12,
+  "static": {
+    "instructionSpans": 7,
+    "functionHashes": 2,
+    "directCalls": 6,
+    "importBindings": 3,
+    "systemHeaders": 5,
+    "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "originalExecuted": false
+  },
+  "cleanServerBase": "5f57162dd6e56dcc9af276fb341c61e7194b3366",
+  "mainCompileItems": 156,
+  "serverWarnings": 0,
+  "serverErrors": 0,
+  "serverProgramStarted": false,
+  "originalExecuted": false,
+  "externalTraffic": false,
+  "signalChanges": false,
+  "nextDependencies": [
+    "original accept/candidate ownership",
+    "acceptor container and epoll ownership",
+    "Async initialized resource ownership/cleanup"
+  ]
+}

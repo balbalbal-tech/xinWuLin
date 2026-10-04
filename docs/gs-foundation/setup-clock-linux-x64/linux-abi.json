@@ -1,0 +1,14 @@
+{
+  "systemPath": "/lib/x86_64-linux-gnu/libc.so.6",
+  "systemSha256": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+  "profile": "same pinned Debian glibc2.41 Linux x64 little endian",
+  "time_t": "signed64 long; NULL argument; return -1 still narrowed",
+  "export": "time@@GLIBC_2.2.5 IFUNC at0xd05c0; resolving selects an implementation address and does not sample epoch",
+  "headers": {
+    "/usr/include/time.h": "502077dfa1b92bb9d166d69ab07ba536afbc5188ff0ed4e55308845e7ef9752a",
+    "/usr/include/x86_64-linux-gnu/bits/types/time_t.h": "d1cc45e24a80009117f61ee4ae9cae5d12f69f38d691e0a933f989f7a1d27bb0",
+    "/usr/include/x86_64-linux-gnu/bits/typesizes.h": "49656ffcee2a7091ae16f8ad737c63c1d3e06ecdb84c3fa1c6f65b0b6784262a",
+    "/usr/include/x86_64-linux-gnu/bits/types.h": "74d92766725404961cc2908de587aeaf24a5a8ef49a0103c5d3fb9f9fe9dead0",
+    "/usr/include/x86_64-linux-gnu/bits/wordsize.h": "948177c0fc84c4746588f62252029880ec4c6f88b743ba55d952f980303ebfbb"
+  }
+}

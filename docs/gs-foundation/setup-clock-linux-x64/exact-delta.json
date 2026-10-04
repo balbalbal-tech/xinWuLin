@@ -1,0 +1,362 @@
+{
+  "changes": [
+    {
+      "path": "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+      "beforeSha256": "5e2c82a21753f678ec9ded03247f82714745794e8e55d7d7105c0169bde4a50b",
+      "afterSha256": "bf3cd7cd0b8d62ea04208a61dc15696c0b35b147e7c95bda4ab71bb55fb61cbc",
+      "edits": [
+        {
+          "beforeStart": 253,
+          "beforeEnd": 253,
+          "afterStart": 253,
+          "afterEnd": 326,
+          "before": "",
+          "after": ".LinuxX64.Tests\")]\n[assembly: InternalsVisibleTo(\"GsFoundation.SetupClock"
+        },
+        {
+          "beforeStart": 2255,
+          "beforeEnd": 2256,
+          "afterStart": 2328,
+          "afterEnd": 2328,
+          "before": ";",
+          "after": ""
+        },
+        {
+          "beforeStart": 2257,
+          "beforeEnd": 2259,
+          "afterStart": 2329,
+          "afterEnd": 2346,
+          "before": "no",
+          "after": "by default.\n/// A"
+        },
+        {
+          "beforeStart": 2262,
+          "beforeEnd": 2262,
+          "afterStart": 2349,
+          "afterEnd": 2364,
+          "before": "",
+          "after": "stricted intern"
+        },
+        {
+          "beforeStart": 2270,
+          "beforeEnd": 2274,
+          "afterStart": 2372,
+          "afterEnd": 2372,
+          "before": "\n///",
+          "after": ""
+        },
+        {
+          "beforeStart": 2275,
+          "beforeEnd": 2275,
+          "afterStart": 2373,
+          "afterEnd": 2374,
+          "before": "",
+          "after": "b"
+        },
+        {
+          "beforeStart": 2276,
+          "beforeEnd": 2276,
+          "afterStart": 2375,
+          "afterEnd": 2388,
+          "before": "",
+          "after": "nding support"
+        },
+        {
+          "beforeStart": 2278,
+          "beforeEnd": 2278,
+          "afterStart": 2390,
+          "afterEnd": 2394,
+          "before": "",
+          "after": "the "
+        },
+        {
+          "beforeStart": 2279,
+          "beforeEnd": 2279,
+          "afterStart": 2395,
+          "afterEnd": 2397,
+          "before": "",
+          "after": "ep"
+        },
+        {
+          "beforeStart": 2280,
+          "beforeEnd": 2283,
+          "afterStart": 2398,
+          "afterEnd": 2401,
+          "before": "mpl",
+          "after": "rat"
+        },
+        {
+          "beforeStart": 2284,
+          "beforeEnd": 2285,
+          "afterStart": 2402,
+          "afterEnd": 2402,
+          "before": "d",
+          "after": ""
+        },
+        {
+          "beforeStart": 2286,
+          "beforeEnd": 2297,
+          "afterStart": 2403,
+          "afterEnd": 2404,
+          "before": "and no orig",
+          "after": "L"
+        },
+        {
+          "beforeStart": 2299,
+          "beforeEnd": 2301,
+          "afterStart": 2406,
+          "afterEnd": 2408,
+          "before": "al",
+          "after": "ux"
+        },
+        {
+          "beforeStart": 2309,
+          "beforeEnd": 2312,
+          "afterStart": 2416,
+          "afterEnd": 2417,
+          "before": "-gl",
+          "after": " "
+        },
+        {
+          "beforeStart": 2313,
+          "beforeEnd": 2314,
+          "afterStart": 2418,
+          "afterEnd": 2439,
+          "before": "b",
+          "after": "wner;\n/// no historic"
+        },
+        {
+          "beforeStart": 2316,
+          "beforeEnd": 2316,
+          "afterStart": 2441,
+          "afterEnd": 2448,
+          "before": "",
+          "after": " native"
+        },
+        {
+          "beforeStart": 2323,
+          "beforeEnd": 2323,
+          "afterStart": 2455,
+          "afterEnd": 2472,
+          "before": "",
+          "after": "or concurrent nat"
+        },
+        {
+          "beforeStart": 2324,
+          "beforeEnd": 2324,
+          "afterStart": 2473,
+          "afterEnd": 2480,
+          "before": "",
+          "after": "ve race"
+        },
+        {
+          "beforeStart": 2325,
+          "beforeEnd": 2325,
+          "afterStart": 2481,
+          "afterEnd": 2485,
+          "before": "",
+          "after": " are"
+        },
+        {
+          "beforeStart": 2334,
+          "beforeEnd": 2343,
+          "afterStart": 2494,
+          "afterEnd": 2494,
+          "before": "observed/",
+          "after": ""
+        },
+        {
+          "beforeStart": 2765,
+          "beforeEnd": 2765,
+          "afterStart": 2916,
+          "afterEnd": 3124,
+          "before": "",
+          "after": "\n    private readonly Func<long>? newFirstUseClock; // Internal only; the Linux service fixes its concrete provider.\n    private bool newClockObservationActive; // NEW refusal of same-thread provider reentry."
+        },
+        {
+          "beforeStart": 3749,
+          "beforeEnd": 3749,
+          "afterStart": 4108,
+          "afterEnd": 4502,
+          "before": "",
+          "after": "internal static Recovered_Mode0SetupProducer NewWithFirstUseClock(Func<long> clock, int liveOutputLimit = 32)\n    {\n        ArgumentNullException.ThrowIfNull(clock);\n        return new Recovered_Mode0SetupProducer(clock, liveOutputLimit);\n    }\n    private Recovered_Mode0SetupProducer(Func<long> clock, int liveOutputLimit) : this(0, liveOutputLimit)\n        => newFirstUseClock = clock;\n\n    "
+        },
+        {
+          "beforeStart": 4040,
+          "beforeEnd": 4040,
+          "afterStart": 4793,
+          "afterEnd": 4822,
+          "before": "",
+          "after": " || newClockObservationActive"
+        },
+        {
+          "beforeStart": 4660,
+          "beforeEnd": 4660,
+          "afterStart": 5442,
+          "afterEnd": 5576,
+          "before": "",
+          "after": ");\n                if (probe?.CaptureAllocationForClockTest == true) probe.NewCapturedAllocation = buffers.NewBackingForTest(temporary"
+        },
+        {
+          "beforeStart": 7031,
+          "beforeEnd": 7031,
+          "afterStart": 7947,
+          "afterEnd": 7952,
+          "before": "",
+          "after": "long "
+        },
+        {
+          "beforeStart": 7032,
+          "beforeEnd": 7035,
+          "afterStart": 7953,
+          "afterEnd": 7953,
+          "before": "tat",
+          "after": ""
+        },
+        {
+          "beforeStart": 7036,
+          "beforeEnd": 7036,
+          "afterStart": 7954,
+          "afterEnd": 7959,
+          "before": "",
+          "after": "conds"
+        },
+        {
+          "beforeStart": 7039,
+          "beforeEnd": 7055,
+          "afterStart": 7962,
+          "afterEnd": 7962,
+          "before": "unchecked((uint)",
+          "after": ""
+        },
+        {
+          "beforeStart": 7083,
+          "beforeEnd": 7083,
+          "afterStart": 7990,
+          "afterEnd": 8151,
+          "before": "",
+          "after": ";\n            if (newFirstUseClock is not null)\n            {\n                newClockObservationActive = true;\n                try { seconds = newFirstUseClock("
+        },
+        {
+          "beforeStart": 7085,
+          "beforeEnd": 7085,
+          "afterStart": 8153,
+          "afterEnd": 8335,
+          "before": "",
+          "after": " }\n                finally { newClockObservationActive = false; }\n            }\n            state = unchecked((uint)seconds); // Source stores EAX, including time(NULL) returning -1."
+        },
+        {
+          "beforeStart": 7146,
+          "beforeEnd": 7146,
+          "afterStart": 8396,
+          "afterEnd": 8423,
+          "before": "",
+          "after": "newFirstUseClock is null ? "
+        },
+        {
+          "beforeStart": 7184,
+          "beforeEnd": 7184,
+          "afterStart": 8461,
+          "afterEnd": 8498,
+          "before": "",
+          "after": "ed : NewSetupStep.FirstUseClockObserv"
+        },
+        {
+          "beforeStart": 8468,
+          "beforeEnd": 8468,
+          "afterStart": 9782,
+          "afterEnd": 9785,
+          "before": "",
+          "after": "con"
+        },
+        {
+          "beforeStart": 8469,
+          "beforeEnd": 8474,
+          "afterStart": 9786,
+          "afterEnd": 9793,
+          "before": "calar",
+          "after": "umption"
+        },
+        {
+          "beforeStart": 8483,
+          "beforeEnd": 8485,
+          "afterStart": 9802,
+          "afterEnd": 9807,
+          "before": "th",
+          "after": "insid"
+        },
+        {
+          "beforeStart": 8487,
+          "beforeEnd": 8487,
+          "afterStart": 9809,
+          "afterEnd": 9822,
+          "before": "",
+          "after": "actual Produc"
+        },
+        {
+          "beforeStart": 8488,
+          "beforeEnd": 8501,
+          "afterStart": 9823,
+          "afterEnd": 9823,
+          "before": "xisting input",
+          "after": ""
+        },
+        {
+          "beforeStart": 8902,
+          "beforeEnd": 8902,
+          "afterStart": 10224,
+          "afterEnd": 10253,
+          "before": "",
+          "after": " || newClockObservationActive"
+        },
+        {
+          "beforeStart": 12372,
+          "beforeEnd": 12372,
+          "afterStart": 13723,
+          "afterEnd": 13752,
+          "before": "",
+          "after": " || newClockObservationActive"
+        },
+        {
+          "beforeStart": 13275,
+          "beforeEnd": 13275,
+          "afterStart": 14655,
+          "afterEnd": 14684,
+          "before": "",
+          "after": " || newClockObservationActive"
+        },
+        {
+          "beforeStart": 14434,
+          "beforeEnd": 14434,
+          "afterStart": 15843,
+          "afterEnd": 15866,
+          "before": "",
+          "after": ", FirstUseClockObserved"
+        },
+        {
+          "beforeStart": 14711,
+          "beforeEnd": 14711,
+          "afterStart": 16143,
+          "afterEnd": 16236,
+          "before": "",
+          "after": ";\n    internal bool CaptureAllocationForClockTest;\n    internal byte[]? NewCapturedAllocation"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs",
+      "beforeSha256": "7d27ca549c68691c9cc5bf1c84a7fba142d22878ff3660be81f590f6e11f910e",
+      "afterSha256": "c1a1b5fa794cf98cd85a4927fc5e70886b1364730ab8e7920e726280f5f07803",
+      "edits": [
+        {
+          "beforeStart": 1144,
+          "beforeEnd": 1144,
+          "afterStart": 1144,
+          "afterEnd": 1414,
+          "before": "",
+          "after": ";\n    // Binding/resolving an IFUNC may run its system resolver; this does not call\n    // time(NULL) to sample an epoch value. Reuse the existing process-held handle.\n    internal static void EnsureTimeExport() => _ = NativeLibrary.GetExport(Bound.Value.handle, \"time\")"
+        }
+      ]
+    }
+  ]
+}

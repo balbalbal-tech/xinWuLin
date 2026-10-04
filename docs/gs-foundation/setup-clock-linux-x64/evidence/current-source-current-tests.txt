@@ -1,0 +1,53 @@
+$ <workspace>/shared-game-dev-tools-recovery/dotnet/dotnet build tests/GsFoundation.SetupClock.LinuxX64/GsFoundation.SetupClock.LinuxX64.Tests.csproj -c Debug -p:UseSharedCompilation=false -m:1
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> <stage>/runtime/gs-foundation/setup-clock-linux-x64/current-source-current-tests/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.SetupPayload -> <stage>/runtime/gs-foundation/setup-clock-linux-x64/current-source-current-tests/runtime/gs-foundation/setup-payload/bin/module/Debug/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SetupSend.LinuxX64 -> <stage>/runtime/gs-foundation/setup-clock-linux-x64/current-source-current-tests/runtime/gs-foundation/setup-send-linux-x64/bin/module/Debug/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.SetupClock.LinuxX64.Tests -> <stage>/runtime/gs-foundation/setup-clock-linux-x64/current-source-current-tests/runtime/gs-foundation/setup-clock-linux-x64/bin/tests/Debug/net8.0/GsFoundation.SetupClock.LinuxX64.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.11
+
+$ <workspace>/shared-game-dev-tools-recovery/dotnet/dotnet runtime/gs-foundation/setup-clock-linux-x64/bin/tests/Debug/net8.0/GsFoundation.SetupClock.LinuxX64.Tests.dll
+PASS prebinding resolves time without sampling epoch or creating service owner
+PASS synthetic signed64 clocks preserve low32 full recurrence and one observation
+PASS cold allocation and publication faults preserve exact consumed prefix
+PASS clock exception cleanup retry reentry and actual budget refusal
+PASS real installed time is called only after actual storage allocation
+PASS process service shares actual first-use seed across connections and send failure
+PASS concurrent service calls retain one owner and serialize source state sequence
+RESULT scenarios=7 assertions=186 realPairs=9 realSetups=9 syntheticCases=16
+
+$ <workspace>/shared-game-dev-tools-recovery/dotnet/dotnet runtime/gs-foundation/setup-clock-linux-x64/bin/tests/Debug/net8.0/GsFoundation.SetupClock.LinuxX64.Tests.dll --resolver-conflict
+RESULT isolatedBinding assertions=7
+
+$ <workspace>/shared-game-dev-tools-recovery/dotnet/dotnet build tests/GsFoundation.SetupClock.LinuxX64/GsFoundation.SetupClock.LinuxX64.Tests.csproj -c Release -p:UseSharedCompilation=false -m:1
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> <stage>/runtime/gs-foundation/setup-clock-linux-x64/current-source-current-tests/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.SetupPayload -> <stage>/runtime/gs-foundation/setup-clock-linux-x64/current-source-current-tests/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SetupSend.LinuxX64 -> <stage>/runtime/gs-foundation/setup-clock-linux-x64/current-source-current-tests/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.SetupClock.LinuxX64.Tests -> <stage>/runtime/gs-foundation/setup-clock-linux-x64/current-source-current-tests/runtime/gs-foundation/setup-clock-linux-x64/bin/tests/Release/net8.0/GsFoundation.SetupClock.LinuxX64.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.26
+
+$ <workspace>/shared-game-dev-tools-recovery/dotnet/dotnet runtime/gs-foundation/setup-clock-linux-x64/bin/tests/Release/net8.0/GsFoundation.SetupClock.LinuxX64.Tests.dll
+PASS prebinding resolves time without sampling epoch or creating service owner
+PASS synthetic signed64 clocks preserve low32 full recurrence and one observation
+PASS cold allocation and publication faults preserve exact consumed prefix
+PASS clock exception cleanup retry reentry and actual budget refusal
+PASS real installed time is called only after actual storage allocation
+PASS process service shares actual first-use seed across connections and send failure
+PASS concurrent service calls retain one owner and serialize source state sequence
+RESULT scenarios=7 assertions=186 realPairs=9 realSetups=9 syntheticCases=16
+
+$ <workspace>/shared-game-dev-tools-recovery/dotnet/dotnet runtime/gs-foundation/setup-clock-linux-x64/bin/tests/Release/net8.0/GsFoundation.SetupClock.LinuxX64.Tests.dll --resolver-conflict
+RESULT isolatedBinding assertions=7

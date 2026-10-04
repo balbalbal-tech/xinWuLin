@@ -1,0 +1,445 @@
+{
+  "profiles": [
+    {
+      "profile": "before-source-before-tests",
+      "sources": [
+        {
+          "path": "server/GS/SetupPayload/GsFoundation.SetupPayload.csproj",
+          "sha256": "be771113fddd19b04298a014b97d989fed13ea50995be74dbfb511a5535c363f",
+          "fromBefore": true
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupFields.cs",
+          "sha256": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb",
+          "fromBefore": true
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+          "sha256": "5e2c82a21753f678ec9ded03247f82714745794e8e55d7d7105c0169bde4a50b",
+          "fromBefore": true
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj",
+          "sha256": "6379ba3f1f08f85494a9d55233eb3162ac0e0996a18ce09b49195ec0f6010e7d",
+          "fromBefore": true
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewLinuxSend44.cs",
+          "sha256": "64a3ddf0d4bf8a828305e23595397b308b993be63cfce19e29b6a85b1c65c3c6",
+          "fromBefore": true
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs",
+          "sha256": "7d27ca549c68691c9cc5bf1c84a7fba142d22878ff3660be81f590f6e11f910e",
+          "fromBefore": true
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/Recovered_LinuxMode0SetupSender.cs",
+          "sha256": "f30fb3792ec698f4bcf316fab89591254a3832d95c934f4e142e59ce8f48a9d9",
+          "fromBefore": true
+        },
+        {
+          "path": "server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj",
+          "sha256": "c0fe5b57c4fe13dc1c105aad207c7547ed0f3019e148a5df5fae5b1da32cd30d",
+          "fromBefore": true
+        },
+        {
+          "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+          "sha256": "de1ca4d1cb3e7b73e2f975b55980e188456443f865eb85fd64c8b54f4b6d71fa",
+          "fromBefore": true
+        },
+        {
+          "path": "server/Jianxia2.Server.csproj",
+          "sha256": "92fac211bb460b582dd131ddd53cbeebdca15d6721649417e8da9e0a2d20d40f",
+          "fromBefore": true
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/GsFoundation.SetupPayload.Tests.csproj",
+          "sha256": "44800a5840df0edc93d63c68b9138a7f5843af70bab0d5cddad6c48e2f50fb0a",
+          "fromBefore": true
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/Program.cs",
+          "sha256": "04fdf54c7c9e755bd94e70acd0ae4604bc8b0d732261fb86eb637ef4b0cdcf26",
+          "fromBefore": true
+        },
+        {
+          "path": "tests/GsFoundation.SetupSend.LinuxX64/GsFoundation.SetupSend.LinuxX64.Tests.csproj",
+          "sha256": "6828f8f05f44d4e2dce91bfd73ddc3032ab240fe9f02c9af404fddf91bd8d613",
+          "fromBefore": true
+        },
+        {
+          "path": "tests/GsFoundation.SetupSend.LinuxX64/Program.cs",
+          "sha256": "48aeffdaa71be5b9b142e8b7013e6d85a9259844a959b946fb74ac2fb5838cfc",
+          "fromBefore": true
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/GsFoundation.TransportBuffer.Tests.csproj",
+          "sha256": "6244dc13362bda4a4daadda7dcc83d6e83b32f6b8d710d4400584ee8cd613af1",
+          "fromBefore": true
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/Program.cs",
+          "sha256": "670fe87bbc8a12a2ddcac5be8df0beb0121d1a0c20ad1a38db49054bdc8921bd",
+          "fromBefore": true
+        }
+      ],
+      "runs": [
+        {
+          "module": "TransportBuffer",
+          "configuration": "Debug",
+          "mode": "normal",
+          "scenarios": 11,
+          "assertions": 200380
+        },
+        {
+          "module": "SetupPayload",
+          "configuration": "Debug",
+          "mode": "normal",
+          "scenarios": 11,
+          "assertions": 79851
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Debug",
+          "mode": "normal",
+          "scenarios": 8,
+          "assertions": 147
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Debug",
+          "mode": "--resolver-conflict",
+          "assertions": 8
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Debug",
+          "mode": "--binding-failure",
+          "assertions": 8
+        },
+        {
+          "module": "TransportBuffer",
+          "configuration": "Release",
+          "mode": "normal",
+          "scenarios": 11,
+          "assertions": 200380
+        },
+        {
+          "module": "SetupPayload",
+          "configuration": "Release",
+          "mode": "normal",
+          "scenarios": 11,
+          "assertions": 79851
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Release",
+          "mode": "normal",
+          "scenarios": 8,
+          "assertions": 147
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Release",
+          "mode": "--resolver-conflict",
+          "assertions": 8
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Release",
+          "mode": "--binding-failure",
+          "assertions": 8
+        }
+      ]
+    },
+    {
+      "profile": "current-source-before-tests",
+      "sources": [
+        {
+          "path": "server/GS/SetupPayload/GsFoundation.SetupPayload.csproj",
+          "sha256": "be771113fddd19b04298a014b97d989fed13ea50995be74dbfb511a5535c363f",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupFields.cs",
+          "sha256": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+          "sha256": "bf3cd7cd0b8d62ea04208a61dc15696c0b35b147e7c95bda4ab71bb55fb61cbc",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj",
+          "sha256": "6379ba3f1f08f85494a9d55233eb3162ac0e0996a18ce09b49195ec0f6010e7d",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewLinuxSend44.cs",
+          "sha256": "64a3ddf0d4bf8a828305e23595397b308b993be63cfce19e29b6a85b1c65c3c6",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs",
+          "sha256": "c1a1b5fa794cf98cd85a4927fc5e70886b1364730ab8e7920e726280f5f07803",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/Recovered_LinuxMode0SetupSender.cs",
+          "sha256": "f30fb3792ec698f4bcf316fab89591254a3832d95c934f4e142e59ce8f48a9d9",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj",
+          "sha256": "c0fe5b57c4fe13dc1c105aad207c7547ed0f3019e148a5df5fae5b1da32cd30d",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+          "sha256": "de1ca4d1cb3e7b73e2f975b55980e188456443f865eb85fd64c8b54f4b6d71fa",
+          "fromBefore": false
+        },
+        {
+          "path": "server/Jianxia2.Server.csproj",
+          "sha256": "92fac211bb460b582dd131ddd53cbeebdca15d6721649417e8da9e0a2d20d40f",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/GsFoundation.SetupPayload.Tests.csproj",
+          "sha256": "44800a5840df0edc93d63c68b9138a7f5843af70bab0d5cddad6c48e2f50fb0a",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/Program.cs",
+          "sha256": "04fdf54c7c9e755bd94e70acd0ae4604bc8b0d732261fb86eb637ef4b0cdcf26",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.SetupSend.LinuxX64/GsFoundation.SetupSend.LinuxX64.Tests.csproj",
+          "sha256": "6828f8f05f44d4e2dce91bfd73ddc3032ab240fe9f02c9af404fddf91bd8d613",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.SetupSend.LinuxX64/Program.cs",
+          "sha256": "48aeffdaa71be5b9b142e8b7013e6d85a9259844a959b946fb74ac2fb5838cfc",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/GsFoundation.TransportBuffer.Tests.csproj",
+          "sha256": "6244dc13362bda4a4daadda7dcc83d6e83b32f6b8d710d4400584ee8cd613af1",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/Program.cs",
+          "sha256": "670fe87bbc8a12a2ddcac5be8df0beb0121d1a0c20ad1a38db49054bdc8921bd",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewLinuxProcessMode0Setup.cs",
+          "sha256": "91d7d5e6ae902f1c832d2aa2a3c36ef8040947fd855b39af21698617291c836d",
+          "fromBefore": false
+        }
+      ],
+      "runs": [
+        {
+          "module": "TransportBuffer",
+          "configuration": "Debug",
+          "mode": "normal",
+          "scenarios": 11,
+          "assertions": 200380
+        },
+        {
+          "module": "SetupPayload",
+          "configuration": "Debug",
+          "mode": "normal",
+          "scenarios": 11,
+          "assertions": 79851
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Debug",
+          "mode": "normal",
+          "scenarios": 8,
+          "assertions": 147
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Debug",
+          "mode": "--resolver-conflict",
+          "assertions": 8
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Debug",
+          "mode": "--binding-failure",
+          "assertions": 8
+        },
+        {
+          "module": "TransportBuffer",
+          "configuration": "Release",
+          "mode": "normal",
+          "scenarios": 11,
+          "assertions": 200380
+        },
+        {
+          "module": "SetupPayload",
+          "configuration": "Release",
+          "mode": "normal",
+          "scenarios": 11,
+          "assertions": 79851
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Release",
+          "mode": "normal",
+          "scenarios": 8,
+          "assertions": 147
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Release",
+          "mode": "--resolver-conflict",
+          "assertions": 8
+        },
+        {
+          "module": "SetupSend.LinuxX64",
+          "configuration": "Release",
+          "mode": "--binding-failure",
+          "assertions": 8
+        }
+      ]
+    },
+    {
+      "profile": "current-source-current-tests",
+      "sources": [
+        {
+          "path": "server/GS/SetupPayload/GsFoundation.SetupPayload.csproj",
+          "sha256": "be771113fddd19b04298a014b97d989fed13ea50995be74dbfb511a5535c363f",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupFields.cs",
+          "sha256": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+          "sha256": "bf3cd7cd0b8d62ea04208a61dc15696c0b35b147e7c95bda4ab71bb55fb61cbc",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj",
+          "sha256": "6379ba3f1f08f85494a9d55233eb3162ac0e0996a18ce09b49195ec0f6010e7d",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewLinuxSend44.cs",
+          "sha256": "64a3ddf0d4bf8a828305e23595397b308b993be63cfce19e29b6a85b1c65c3c6",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs",
+          "sha256": "c1a1b5fa794cf98cd85a4927fc5e70886b1364730ab8e7920e726280f5f07803",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/Recovered_LinuxMode0SetupSender.cs",
+          "sha256": "f30fb3792ec698f4bcf316fab89591254a3832d95c934f4e142e59ce8f48a9d9",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj",
+          "sha256": "c0fe5b57c4fe13dc1c105aad207c7547ed0f3019e148a5df5fae5b1da32cd30d",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+          "sha256": "de1ca4d1cb3e7b73e2f975b55980e188456443f865eb85fd64c8b54f4b6d71fa",
+          "fromBefore": false
+        },
+        {
+          "path": "server/Jianxia2.Server.csproj",
+          "sha256": "92fac211bb460b582dd131ddd53cbeebdca15d6721649417e8da9e0a2d20d40f",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/GsFoundation.SetupPayload.Tests.csproj",
+          "sha256": "44800a5840df0edc93d63c68b9138a7f5843af70bab0d5cddad6c48e2f50fb0a",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/Program.cs",
+          "sha256": "04fdf54c7c9e755bd94e70acd0ae4604bc8b0d732261fb86eb637ef4b0cdcf26",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.SetupSend.LinuxX64/GsFoundation.SetupSend.LinuxX64.Tests.csproj",
+          "sha256": "6828f8f05f44d4e2dce91bfd73ddc3032ab240fe9f02c9af404fddf91bd8d613",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.SetupSend.LinuxX64/Program.cs",
+          "sha256": "48aeffdaa71be5b9b142e8b7013e6d85a9259844a959b946fb74ac2fb5838cfc",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/GsFoundation.TransportBuffer.Tests.csproj",
+          "sha256": "6244dc13362bda4a4daadda7dcc83d6e83b32f6b8d710d4400584ee8cd613af1",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/Program.cs",
+          "sha256": "670fe87bbc8a12a2ddcac5be8df0beb0121d1a0c20ad1a38db49054bdc8921bd",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewLinuxProcessMode0Setup.cs",
+          "sha256": "91d7d5e6ae902f1c832d2aa2a3c36ef8040947fd855b39af21698617291c836d",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.SetupClock.LinuxX64/GsFoundation.SetupClock.LinuxX64.Tests.csproj",
+          "sha256": "a78b0c65766a813ef846399435acc9230a44732d537d9a7f7993e8a05b2f1cf3",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.SetupClock.LinuxX64/Program.cs",
+          "sha256": "53fd356798821616737a74bab7b57a060a75504c5f9a2b1ed0f6d9ed51529aad",
+          "fromBefore": false
+        }
+      ],
+      "runs": [
+        {
+          "module": "SetupClock.LinuxX64",
+          "configuration": "Debug",
+          "mode": "normal",
+          "scenarios": 7,
+          "assertions": 186
+        },
+        {
+          "module": "SetupClock.LinuxX64",
+          "configuration": "Debug",
+          "mode": "--resolver-conflict",
+          "assertions": 7
+        },
+        {
+          "module": "SetupClock.LinuxX64",
+          "configuration": "Release",
+          "mode": "normal",
+          "scenarios": 7,
+          "assertions": 186
+        },
+        {
+          "module": "SetupClock.LinuxX64",
+          "configuration": "Release",
+          "mode": "--resolver-conflict",
+          "assertions": 7
+        }
+      ]
+    }
+  ],
+  "onlyOwnLoopback": true,
+  "originalExecuted": false
+}

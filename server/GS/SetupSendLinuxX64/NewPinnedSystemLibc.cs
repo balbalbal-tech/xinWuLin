@@ -17,6 +17,9 @@ internal sealed class NewPinnedSystemLibc
     internal static bool NewOtherNamesUseDefaultForTest => Bound.Value.Resolve("NEW_UNRELATED_TEST_NAME") == 0;
     private NewPinnedSystemLibc(nint handle) => this.handle = handle;
     internal static void EnsureBound() => _ = Bound.Value;
+    // Binding/resolving an IFUNC may run its system resolver; this does not call
+    // time(NULL) to sample an epoch value. Reuse the existing process-held handle.
+    internal static void EnsureTimeExport() => _ = NativeLibrary.GetExport(Bound.Value.handle, "time");
     private nint Resolve(string name) => name == "libc.so.6" ? handle : 0;
 
     private static NewPinnedSystemLibc Bind()

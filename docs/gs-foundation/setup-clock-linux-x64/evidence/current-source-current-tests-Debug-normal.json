@@ -1,0 +1,72 @@
+{
+  "scenarios": 7,
+  "assertions": 186,
+  "syntheticCases": 16,
+  "realPairs": 9,
+  "realSetups": 9,
+  "actualReturnedTimeObservations": 2,
+  "observations": [
+    {
+      "kind": "actual-time-with-allocation-witness",
+      "returnedSeconds": 1791101478,
+      "sourceSeed": 1791101478
+    },
+    {
+      "kind": "actual-service-setup",
+      "connection": 0,
+      "setupResult": 1,
+      "states": {
+        "Outgoing": 1761908817,
+        "Incoming": 3330365904
+      },
+      "receivedBytes": 44
+    },
+    {
+      "kind": "actual-service-setup",
+      "connection": 1,
+      "setupResult": 1,
+      "states": {
+        "Outgoing": 367907155,
+        "Incoming": 1576023754
+      },
+      "receivedBytes": 44
+    },
+    {
+      "kind": "actual-service-setup",
+      "connection": 2,
+      "setupResult": 0,
+      "states": {
+        "Outgoing": 1497473637,
+        "Incoming": 1253280660
+      },
+      "receivedBytes": null
+    },
+    {
+      "kind": "actual-service-setup",
+      "connection": 3,
+      "setupResult": 1,
+      "states": {
+        "Outgoing": 1943751687,
+        "Incoming": 3369834158
+      },
+      "receivedBytes": 44
+    },
+    {
+      "kind": "actual-service-setup",
+      "connection": 4,
+      "setupResult": 1,
+      "states": {
+        "Outgoing": 3181646521,
+        "Incoming": 2489223832
+      },
+      "receivedBytes": 44
+    },
+    {
+      "kind": "actual-service-first-use-time",
+      "returnedSeconds": 1791101478,
+      "sourceSeed": 1791101478
+    }
+  ],
+  "concurrency": "four own loopback setup calls; no concurrent socket/signal mutation",
+  "originalExecuted": false
+}

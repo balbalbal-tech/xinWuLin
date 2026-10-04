@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "5f57162dd6e56dcc9af276fb341c61e7194b3366",
+  "frozenManifestSha256": "b347c3cffc12e7804c74b8c8bdeebef9ddd2b31ee8b93c0a2e1a271fe3964640",
+  "payloadFiles": 45,
+  "existingProductionChanges": 2,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newScenariosEach": 7,
+    "newAssertionsEach": 186,
+    "isolatedResolverConflictAssertionsEach": 7,
+    "realOwnLoopbackPairsEach": 9,
+    "actualSetupCallsEach": 9,
+    "complete44ByteSendsEach": 8,
+    "actualShutdownSendFailureEach": 1,
+    "shutdownPeerReadUnobserved": true,
+    "firstUseTimeReturnsPerActualService": 1,
+    "additionalActualAllocationWitnessFixtureTimeReturn": 1,
+    "warmConcurrentCallsEach": 4,
+    "syntheticCasesEach": 16,
+    "threeOldSuitesBeforeCurrentBothConfigurations": {
+      "TransportBuffer": [
+        11,
+        200380
+      ],
+      "SetupPayload": [
+        11,
+        79851
+      ],
+      "SetupSend": [
+        8,
+        147
+      ]
+    },
+    "oldIsolatedBindingCasesAssertionsEach": 8,
+    "sourceInstructionSpans": 7,
+    "functionHashes": 2,
+    "directCalls": 6,
+    "importBindings": 3,
+    "installedHeaderHashes": 5,
+    "cleanMainCompileItems": 156,
+    "mainUnsafeDisabled": true,
+    "allThreeTransitiveDllsPresent": true,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "workerEvidence": {
+    "compiledMutantsKilled": 12,
+    "parentDoesNotRepeatMutants": true
+  },
+  "parentEvidenceSha256": {
+    "before-source-before-tests.txt": "5f5ca641d55f61cde67738df4eacad019b0754a431e3f963246ff38cd2f572e3",
+    "clean-server-build.txt": "1e02e512e23b2a9f020276f9ead642aecd47e5316d0e70a23dd896ff2808c210",
+    "clean-server-validation.json": "4ed0e3f31fcd68766cdf897bf21bb12afb302dcab41e781bdc6971e3443fae57",
+    "compiled-mutations.json": "b30a154c7e128ae2b4ebe01062314523b3aba4a71dfc2493dfaaacc3193f2378",
+    "current-source-before-tests.txt": "61426b1ddaeec8327db2cfb0bd2a9c0e6dba61a04994030e2b3fd701f67f36e6",
+    "current-source-current-tests-Debug-normal.json": "08262d29c897bc6e8191dcdab7af6f4858e07705f8031fb21891c746b53260ed",
+    "current-source-current-tests-Debug-resolver-conflict.json": "26db13e33889a1e2c1af8d159c68287dfe08ed013469c9fd3569cf541e22243c",
+    "current-source-current-tests-Release-normal.json": "0ce109ae3171c2a05b17740764e9a3311abcf3ff69ddaab49e56fe8b115c3347",
+    "current-source-current-tests-Release-resolver-conflict.json": "26db13e33889a1e2c1af8d159c68287dfe08ed013469c9fd3569cf541e22243c",
+    "current-source-current-tests.txt": "71e2eda7b44d661ae5df7a3a98a01cffb236df8ae08dfe9020d622f56ba67267",
+    "snapshot-validation.json": "822e937c2b187cd9fcc5d8e1be55864c76899f111aa0889bc0eb025388f590df",
+    "source-validation.json": "03b158dd473044e11586a323cd65fcc36b034e24f918dd9627dee3bb886ce4d9"
+  },
+  "boundaries": [
+    "Actual pinned existing system time(NULL) called after real allocation only on first Next; signed64 to low32 including -1 retained.",
+    "One private process/module service persists across connections and send failures; explicit scalar API remains independent.",
+    "Installed system IFUNC resolution may execute its system resolver, not an epoch sample; no kernel syscall count claim.",
+    "NEW managed lifetime, serialization, Lazy failure caching and same-thread reentry refusal are not native race/ABI equivalence.",
+    "No original GS/native vendor/Lua execution, public network traffic or signal-setting changes.",
+    "Accept, epoll, Async resource installation and authenticated startup remain unimplemented; ServerReady remains false."
+  ]
+}

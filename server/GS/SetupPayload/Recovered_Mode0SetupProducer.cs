@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("GsFoundation.SetupPayload.Tests")]
 [assembly: InternalsVisibleTo("GsFoundation.SetupSend.LinuxX64")]
 [assembly: InternalsVisibleTo("GsFoundation.SetupSend.LinuxX64.Tests")]
+[assembly: InternalsVisibleTo("GsFoundation.SetupClock.LinuxX64.Tests")]
 
 namespace Jianxia2.Server.GS;
 
@@ -31,8 +32,9 @@ public sealed class Recovered_Mode0SetupPayload : IDisposable
 
 /// <summary>
 /// Source mode0 producer over actual owned KG_Buffer storage. NEW isolated serialized
-/// owner with an explicitly supplied first-use epoch-seconds scalar; no real clock
-/// is sampled and no original process-global state is claimed observed/reproduced.
+/// owner with an explicitly supplied first-use epoch-seconds scalar by default.
+/// A restricted internal clock binding supports the separate Linux process owner;
+/// no historical native state or concurrent native races are claimed reproduced.
 /// Only source-unwritten ranges [2,8),[12,17),[21,42) get the selected NEW zero policy.
 /// A separate fixed mode0 header operation writes the existing buffer headroom.
 /// No wire sender, socket or setup-success token exists here.
@@ -41,6 +43,8 @@ public sealed class Recovered_Mode0SetupProducer : IDisposable
 {
     private readonly object gate = new();
     private readonly long suppliedFirstUseEpochSeconds;
+    private readonly Func<long>? newFirstUseClock; // Internal only; the Linux service fixes its concrete provider.
+    private bool newClockObservationActive; // NEW refusal of same-thread provider reentry.
     private readonly Recovered_KgBufferAllocator buffers;
     private readonly HashSet<Recovered_Mode0SetupPayload> active = new(ReferenceEqualityComparer.Instance);
     private bool disposed, clockConsumed;
@@ -58,13 +62,21 @@ public sealed class Recovered_Mode0SetupProducer : IDisposable
         buffers = new(new(payloadBytes: 42, storageBytes: liveOutputLimit * 50, buffers: liveOutputLimit, references: liveOutputLimit));
     }
 
+    internal static Recovered_Mode0SetupProducer NewWithFirstUseClock(Func<long> clock, int liveOutputLimit = 32)
+    {
+        ArgumentNullException.ThrowIfNull(clock);
+        return new Recovered_Mode0SetupProducer(clock, liveOutputLimit);
+    }
+    private Recovered_Mode0SetupProducer(Func<long> clock, int liveOutputLimit) : this(0, liveOutputLimit)
+        => newFirstUseClock = clock;
+
     public Recovered_Mode0SetupPayload Recovered_ProduceMode0() => Produce(null);
     private Recovered_Mode0SetupPayload Produce(NewSetupTestProbe? probe)
     {
         lock (gate)
         {
             ObjectDisposedException.ThrowIf(disposed, this);
-            if (newActiveSetupBorrows != 0) throw new InvalidOperationException("Cannot produce another payload during a synchronous setup borrow.");
+            if (newActiveSetupBorrows != 0 || newClockObservationActive) throw new InvalidOperationException("Cannot produce another payload during a synchronous setup borrow.");
             if (active.Count >= NewLiveOutputLimit) throw new InvalidOperationException("NEW live setup-buffer budget exhausted.");
             Fail(probe, NewSetupFault.BeforeAllocation);
             Recovered_KgBufferReference? temporary = null;
@@ -73,6 +85,7 @@ public sealed class Recovered_Mode0SetupProducer : IDisposable
             {
                 temporary = buffers.NewAllocate(42); // Actual KG_Buffer allocation precedes any clock/RNG consumption.
                 probe?.Record(NewSetupStep.BufferAllocated);
+                if (probe?.CaptureAllocationForClockTest == true) probe.NewCapturedAllocation = buffers.NewBackingForTest(temporary);
                 Fail(probe, NewSetupFault.AfterAllocation);
                 uint first = Next(probe); probe?.Record(NewSetupStep.FirstAdvanced);
                 Fail(probe, NewSetupFault.AfterFirstAdvance);
@@ -112,9 +125,16 @@ public sealed class Recovered_Mode0SetupProducer : IDisposable
     {
         if (!clockConsumed)
         {
-            state = unchecked((uint)suppliedFirstUseEpochSeconds);
+            long seconds = suppliedFirstUseEpochSeconds;
+            if (newFirstUseClock is not null)
+            {
+                newClockObservationActive = true;
+                try { seconds = newFirstUseClock(); }
+                finally { newClockObservationActive = false; }
+            }
+            state = unchecked((uint)seconds); // Source stores EAX, including time(NULL) returning -1.
             clockConsumed = true;
-            probe?.Record(NewSetupStep.ExplicitClockScalarConsumed);
+            probe?.Record(newFirstUseClock is null ? NewSetupStep.ExplicitClockScalarConsumed : NewSetupStep.FirstUseClockObserved);
             Fail(probe, NewSetupFault.AfterClockScalar);
         }
         state = Recovered_Mode0SetupFields.Recovered_StateStep(state);
@@ -140,7 +160,7 @@ public sealed class Recovered_Mode0SetupProducer : IDisposable
     }
 
     // NEW internal lifetime composition for the actual source order. Explicit
-    // clock scalar remains the existing input. No source setup result is minted.
+    // clock consumption remains inside actual Produce. No source setup result is minted.
     internal NewMode0SetupBorrow NewProduceAndBorrowForSetup(ref Recovered_SetupStatePair outputs, NewSetupBorrowProbe? probe = null)
     {
         Monitor.Enter(gate);
@@ -148,7 +168,7 @@ public sealed class Recovered_Mode0SetupProducer : IDisposable
         Recovered_KgBufferAllocator.NewMode0SetupBufferBorrow? inner = null;
         try
         {
-            if (newActiveSetupBorrows != 0) throw new InvalidOperationException("Nested synchronous setup borrowing is unsupported.");
+            if (newActiveSetupBorrows != 0 || newClockObservationActive) throw new InvalidOperationException("Nested synchronous setup borrowing is unsupported.");
             temporary = Produce(null);
             outputs = temporary.ReadStates(); // Source producer commits before header/send; never rolled back.
             temporary.WriteMode0Header(buffers);
@@ -215,7 +235,7 @@ public sealed class Recovered_Mode0SetupProducer : IDisposable
         lock (gate)
         {
             RequireOwner(payload);
-            if (newActiveSetupBorrows != 0) throw new InvalidOperationException("Cannot release outputs during a synchronous setup borrow.");
+            if (newActiveSetupBorrows != 0 || newClockObservationActive) throw new InvalidOperationException("Cannot release outputs during a synchronous setup borrow.");
             if (!active.Remove(payload)) return false;
             payload.ReleaseBuffer();
             return true;
@@ -237,7 +257,7 @@ public sealed class Recovered_Mode0SetupProducer : IDisposable
         lock (gate)
         {
             if (disposed) return;
-            if (newActiveSetupBorrows != 0) throw new InvalidOperationException("Cannot dispose producer during a synchronous setup borrow.");
+            if (newActiveSetupBorrows != 0 || newClockObservationActive) throw new InvalidOperationException("Cannot dispose producer during a synchronous setup borrow.");
             disposed = true;
             foreach (var payload in active) payload.ReleaseBuffer();
             active.Clear();
@@ -253,11 +273,13 @@ public sealed class Recovered_Mode0SetupProducer : IDisposable
     internal (bool ClockConsumed, uint? State, long Advances) NewGeneratorForTest { get { lock (gate) return (clockConsumed, clockConsumed ? state : null, advances); } }
 }
 
-internal enum NewSetupStep { BufferAllocated, ExplicitClockScalarConsumed, FirstAdvanced, SecondAdvanced, Byte0Written, Byte1Written, FirstAt17Written, SecondAt8Written, NewRange2To8Filled, NewRange12To17Filled, NewRange21To42Filled, OwnershipTransferred, TemporaryReleased }
+internal enum NewSetupStep { BufferAllocated, ExplicitClockScalarConsumed, FirstAdvanced, SecondAdvanced, Byte0Written, Byte1Written, FirstAt17Written, SecondAt8Written, NewRange2To8Filled, NewRange12To17Filled, NewRange21To42Filled, OwnershipTransferred, TemporaryReleased, FirstUseClockObserved }
 internal enum NewSetupFault { None, BeforeAllocation, AfterAllocation, AfterClockScalar, AfterFirstAdvance, AfterSecondAdvance, AfterKnownFields, AfterNewZeros, BeforePublication, AfterMapInsertion }
 internal sealed class NewSetupTestProbe
 {
     internal NewSetupFault Fault;
+    internal bool CaptureAllocationForClockTest;
+    internal byte[]? NewCapturedAllocation;
     internal byte? SyntheticUnreadFill;
     internal byte[]? BeforeZeroCopy;
     internal readonly NewSetupStep[] Steps = new NewSetupStep[32];

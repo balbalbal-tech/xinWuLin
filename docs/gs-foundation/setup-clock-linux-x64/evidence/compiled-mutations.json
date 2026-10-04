@@ -1,0 +1,86 @@
+{
+  "sourceSha256": {
+    "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs": "bf3cd7cd0b8d62ea04208a61dc15696c0b35b147e7c95bda4ab71bb55fb61cbc",
+    "server/GS/SetupSendLinuxX64/NewLinuxProcessMode0Setup.cs": "91d7d5e6ae902f1c832d2aa2a3c36ef8040947fd855b39af21698617291c836d",
+    "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs": "c1a1b5fa794cf98cd85a4927fc5e70886b1364730ab8e7920e726280f5f07803",
+    "tests/GsFoundation.SetupClock.LinuxX64/Program.cs": "53fd356798821616737a74bab7b57a060a75504c5f9a2b1ed0f6d9ed51529aad"
+  },
+  "count": 12,
+  "allCompiledAndKilled": true,
+  "ownLoopbackOnly": true,
+  "originalExecuted": false,
+  "results": [
+    {
+      "name": "clock_sampled_in_constructor",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.NullReferenceException: Object reference not set to an instance of an object."
+    },
+    {
+      "name": "clock_reobserved_every_next",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: allocation event and actual backing precede provider"
+    },
+    {
+      "name": "negative_time_clamped",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: independent full32 oracle"
+    },
+    {
+      "name": "high32_instead_of_low32",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: independent full32 oracle"
+    },
+    {
+      "name": "legacy_rand_mask_invented",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: independent full32 oracle"
+    },
+    {
+      "name": "clock_return_not_committed",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: allocation event and actual backing precede provider"
+    },
+    {
+      "name": "failure_rolls_back_generator",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: failure retains only completed observation/recurrences"
+    },
+    {
+      "name": "clock_fault_leaks_temporary",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: real allocator has no retained payload reference/backing"
+    },
+    {
+      "name": "service_recreates_per_connection",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: service source states continue even after send failure"
+    },
+    {
+      "name": "clock_owner_dispose_reentry_allowed",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: Expected InvalidOperationException"
+    },
+    {
+      "name": "prebinding_samples_epoch",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: export/IFUNC resolver is not time(NULL) observation"
+    },
+    {
+      "name": "missing_time_export_refused",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.EntryPointNotFoundException: Unable to find an entry point named 'NEW_TEST_TIME_EXPORT_ABSENT' in shared library."
+    }
+  ]
+}

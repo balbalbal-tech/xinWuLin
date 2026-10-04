@@ -1,0 +1,32 @@
+{
+  "committedSourceBase": "5f57162dd6e56dcc9af276fb341c61e7194b3366",
+  "cleanOwnSourceFiles": 251,
+  "sourceInventorySha256": "b9003b09281548b4f55eb6e0af2ae882c419b9575d077b5227d6609cb5e3e0f6",
+  "overlays": {
+    "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs": "bf3cd7cd0b8d62ea04208a61dc15696c0b35b147e7c95bda4ab71bb55fb61cbc",
+    "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs": "c1a1b5fa794cf98cd85a4927fc5e70886b1364730ab8e7920e726280f5f07803",
+    "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj": "6379ba3f1f08f85494a9d55233eb3162ac0e0996a18ce09b49195ec0f6010e7d",
+    "server/GS/SetupSendLinuxX64/NewLinuxSend44.cs": "64a3ddf0d4bf8a828305e23595397b308b993be63cfce19e29b6a85b1c65c3c6",
+    "server/GS/SetupSendLinuxX64/Recovered_LinuxMode0SetupSender.cs": "f30fb3792ec698f4bcf316fab89591254a3832d95c934f4e142e59ce8f48a9d9",
+    "server/GS/SetupSendLinuxX64/NewLinuxProcessMode0Setup.cs": "91d7d5e6ae902f1c832d2aa2a3c36ef8040947fd855b39af21698617291c836d"
+  },
+  "mainAllowUnsafeBlocks": false,
+  "mainCompileItems": 156,
+  "excludedDirectories": [
+    "GS/TransportBuffer/",
+    "GS/SetupPayload/",
+    "GS/SetupSendLinuxX64/"
+  ],
+  "mainCompileExcludesAllThree": true,
+  "dependencyDlls": {
+    "GsFoundation.TransportBuffer.dll": "65d95d424611b7b8a78410f45078f5f7283df74b9a9e57f9d72d90f215824f7e",
+    "GsFoundation.SetupPayload.dll": "f61451e7989bcaee26aaeb2c5b60a9acf91c4b59bf01b21ca07482b81236d954",
+    "GsFoundation.SetupSend.LinuxX64.dll": "97de28568069401d1b1e0d920a2f60be55d3a255a29bb4ead79c4c76600f85b5"
+  },
+  "warnings": 0,
+  "errors": 0,
+  "serverProgramStarted": false,
+  "originalCodeExecuted": false,
+  "worldDatabaseOrAssetsCopied": false,
+  "command": "dotnet build server/Jianxia2.Server.csproj -c Release -p:UseSharedCompilation=false -m:1"
+}

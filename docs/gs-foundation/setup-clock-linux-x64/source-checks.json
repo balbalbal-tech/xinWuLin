@@ -1,0 +1,97 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "gsSourcePin": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "readerSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+  "instructions": [
+    {
+      "address": "0x4a7662",
+      "bytes": "bf2a000000",
+      "meaning": "mode0/2/3 payload allocation42"
+    },
+    {
+      "address": "0x4a6f9b",
+      "bytes": "bf00000000",
+      "meaning": "first initialization calls time with null pointer"
+    },
+    {
+      "address": "0x4a6fa5",
+      "bytes": "8905ed0cac01",
+      "meaning": "clock return narrowed to32bit state"
+    },
+    {
+      "address": "0x4a6fbd",
+      "bytes": "69c0fd43030005c39e2600",
+      "meaning": "LCG multiply/add modulo32"
+    },
+    {
+      "address": "0x4a6fc8",
+      "bytes": "8905ca0cac018b05c40cac01",
+      "meaning": "store recurrence then reload full32 result"
+    },
+    {
+      "address": "0x4a766c",
+      "bytes": "488945e048837de0000f8452010000488b45e0488b004883c018488b00488b55e04889d7ffd0488945f048837df0000f842c010000",
+      "meaning": "allocation result and actual GetData null guards before first generator"
+    },
+    {
+      "address": "0x4a6f78",
+      "bytes": "488d05110dac010fb60084c07531488d3d030dac01e86643faff85c00f95c084c0741c",
+      "meaning": "static initialization guard before time call"
+    }
+  ],
+  "calls": [
+    {
+      "address": "0x4a7667",
+      "target": "0x4a2e48"
+    },
+    {
+      "address": "0x4a76a1",
+      "target": "0x4a6f74"
+    },
+    {
+      "address": "0x4a76a9",
+      "target": "0x4a6f74"
+    },
+    {
+      "address": "0x4a6f8d",
+      "target": "0x44b2f8"
+    },
+    {
+      "address": "0x4a6fa0",
+      "target": "0x44b9d8"
+    },
+    {
+      "address": "0x4a6fb2",
+      "target": "0x44b648"
+    }
+  ],
+  "imports": [
+    {
+      "plt": "0x44b2f8",
+      "got": "0x1e8e820",
+      "symbol": "__cxa_guard_acquire"
+    },
+    {
+      "plt": "0x44b9d8",
+      "got": "0x1e8eb90",
+      "symbol": "time"
+    },
+    {
+      "plt": "0x44b648",
+      "got": "0x1e8e9c8",
+      "symbol": "__cxa_guard_release"
+    }
+  ],
+  "functions": [
+    {
+      "start": "0x4a75cb",
+      "endExclusive": "0x4a77fe",
+      "sha256": "a01fd08353c2ff4bba26881b14840d995cf674576da8a0f8faccd068d2b26505"
+    },
+    {
+      "start": "0x4a6f74",
+      "endExclusive": "0x4a6fd6",
+      "sha256": "05ceb85de180d4319a69f069dd34804fb4d8ebc27258df1a7c29b7c5c2920003"
+    }
+  ]
+}
