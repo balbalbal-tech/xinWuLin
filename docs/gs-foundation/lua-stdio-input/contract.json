@@ -1,0 +1,167 @@
+{
+  "format": 1,
+  "status": "FINITE_MANAGED_FIRST_INPUT_IMPLEMENTED_AND_TESTED",
+  "sourceBaselineCommit": "10949494120078b8002107fa65d36751e01cf623",
+  "priorStaticContract": {
+    "path": "docs/gs-foundation/lua-stdio-input-contract/contract.json",
+    "sha256": "0e2e8a1a3143d15591cd573ac38f5b76e3be7a3da1224a9d4d2c1ed4965459b0",
+    "bytes": 17709,
+    "blob": "ab770e98e1ed9cbe7de9c9f96fd8332d9c1c6997"
+  },
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "entry": "0xf992cc",
+  "stopBefore": "0xf992f0",
+  "originalNativeExecution": false,
+  "originalFilePointerObserved": false,
+  "sourceInitializerResourceContentReadWriteClose": false,
+  "newHostTemporaryResourceSetupAndFinalClose": true,
+  "resourceMapping": {
+    "actualTemporaryFileStream": true,
+    "identityArrayBytes": 24,
+    "externalWitness": "real stable host-owned identity pin plus offset0 or8, explicitly NEW",
+    "internalWitness": "real control backing pin plus checked40-byte offset",
+    "originalPointerBytes": "unobserved; typed managed references only",
+    "topology": "only actual NEW witness topology claimed"
+  },
+  "lifecycle": {
+    "ownerRevoke": "immediate logical revocation under its private gate",
+    "physicalRelease": "actual owner after last independent lease releases",
+    "sourceStepAndLookup": "same real host gate held across liveness check, hash, and per-step writes",
+    "lockOrder": "host gate only; host Dispose never takes receiver locks",
+    "receiverDomain": "existing exclusive non-concurrent mutation domain",
+    "prefixDispose": "receipts only",
+    "bucketDispose": "release both actual objects independent of source links; release own lease and control pin",
+    "sourceGcOrFcloseExecuted": false
+  },
+  "budgets": {
+    "externalRaw": 40,
+    "externalKnownness": 40,
+    "externalLeaseArray": 8,
+    "externalOwnerArray": 8,
+    "externalIncrement": 96,
+    "oldUserdataBucket": 17,
+    "newUserdataBucket": 34,
+    "simultaneousBucketPeak": 51,
+    "nodeUserdataReferences": 512,
+    "receiverBackingIncrease": 625,
+    "separateHostIdentityBacking": 24,
+    "sourceBodyCharge": 37,
+    "sourceBucketCharge": 8,
+    "clrObjectHeadersAndRuntimeCostsMeasured": false
+  },
+  "normal": {
+    "raw": 10000,
+    "b0Before": 171150,
+    "b0After": 171195,
+    "userdataCount": 2,
+    "userdataSize": 2,
+    "externalTag": 6,
+    "controlTag": 0,
+    "top": 1,
+    "nodeCapacity": 64,
+    "destination": 44,
+    "relocatedFrom": 44,
+    "relocatedTo": 18,
+    "predecessor": 22,
+    "firstfree": 12,
+    "strings": 80,
+    "closures": 60
+  },
+  "sharedFiles": [
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_StringReferenceInitialization.cs",
+      "beforeSha256": "f640be334190ca4d5e7895b46b2e4e1860c2cc6e4c61c909dcaae6a6c6ad371a",
+      "beforeBytes": 7232,
+      "afterSha256": "afe09e42e90fae801fff22e30f3c3c557d3dc3a07eba3ba682e83020f1792956",
+      "afterBytes": 7582,
+      "patch": "docs/gs-foundation/lua-stdio-input/evidence/patches/Recovered_StringReferenceInitialization.patch",
+      "patchSha256": "8b5be2cecbc4820dd559c023bdf53b74250a643aeb4653ec729afa30a432d1ce"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StringValue.cs",
+      "beforeSha256": "1ba76a53eff99deb9934aaf74e99058ac0d66ce65887ef3c5bb5fbb908223dc1",
+      "beforeBytes": 14402,
+      "afterSha256": "fe60bf39f22fe25fa022189737aa657557825aa34fe5e19caeefef8534d5790a",
+      "afterBytes": 14486,
+      "patch": "docs/gs-foundation/lua-stdio-input/evidence/patches/Recovered_StringValue.patch",
+      "patchSha256": "5de03e72ddf3c5d69732f9818e58b4d7b34675f16a2685d0f0aaaee85c26cd32"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs",
+      "beforeSha256": "e56f46bf3d6a87d105d41e599c6d8a5c970b0b7d500b1dd6dc8af4d1362e97cd",
+      "beforeBytes": 16228,
+      "afterSha256": "068803dcae0184ce061f5374d658e2bb0a0a1c9a8062104faca01e72acd8c801",
+      "afterBytes": 16296,
+      "patch": "docs/gs-foundation/lua-stdio-input/evidence/patches/Recovered_TableNodeStrings.patch",
+      "patchSha256": "af49ff62f4e887fc57975841a43c06ca6bc3292779258f842b127f12bc6b7734"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_Userdata.cs",
+      "beforeSha256": "772f3194b25bdfc4d9249fbbea4ffcd36c61f3e7a79a674e493162ffcf100cfe",
+      "beforeBytes": 18043,
+      "afterSha256": "f114031ed349669abaaa52fd89ad76274d4644ecf216f32bed42cbfe0c7fd6ec",
+      "afterBytes": 18206,
+      "patch": "docs/gs-foundation/lua-stdio-input/evidence/patches/Recovered_Userdata.patch",
+      "patchSha256": "cf471205db865442fec55cfa47c5d4b53896344ee6697869070ffc30e9de4747"
+    }
+  ],
+  "newProductionFiles": [
+    {
+      "path": "server/GS/LuaFreshTable/New_TemporaryInputOwner.cs",
+      "sha256": "b11eb2447ae2c23c499d2b7f0e0315cd06ea264ae04669a84de05e5ab2e11678",
+      "bytes": 5828
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StdioUserdata.cs",
+      "sha256": "8b18826ad92fec7c25043cd6fe50a04ae97b441713c851dd71c94170faf595b4",
+      "bytes": 22097
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_UserdataValue.cs",
+      "sha256": "ce97775e6de957f488e2f6a50b08269179f6f2612c977ad512993c3e688dbd3c",
+      "bytes": 5006
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_StdioInputInitialization.cs",
+      "sha256": "4868906f2341ff58c4e152158b7a61917cc8f8cfc0529020efeabb39e4785da9",
+      "bytes": 9700
+    }
+  ],
+  "validation": {
+    "newScenarios": 62,
+    "newChecks": 1594,
+    "defaultScenarios": 62,
+    "defaultChecks": 1594,
+    "modelChecksPerExecution": 7981,
+    "compatibilityChecks": 124,
+    "serialReleaseBuilds": 2,
+    "warnings": 0,
+    "errors": 0,
+    "identicalOldJsonOutputs": 15,
+    "debugRun": false,
+    "fullServerBuildRun": false,
+    "previousCandidateSerialReleaseBuilds": 12,
+    "legacyMatrixRerunInRevision": false
+  },
+  "nextDependencies": [
+    "f992f0 _OUTPUT setup and separate host binding",
+    "2-to4 userdata bucket growth",
+    "standard aliases",
+    "_STDERR global64-to128 rehash",
+    "GC callback registration",
+    "function bodies/full VM/library return"
+  ],
+  "revision": 2,
+  "allocationFailureContract": {
+    "lease": "construct actual lease before checked borrow-count commit",
+    "producerPreparation": "catch all preparation failures before operation ownership transfer, release unpublished lease",
+    "controlPin": "retained by actual control owner after later NEW allocation failure",
+    "injectionSites": [
+      "Lease",
+      "ProducerResult",
+      "ProducerOperation"
+    ],
+    "extraScenarios": 5,
+    "originalEhExecuted": false
+  }
+}

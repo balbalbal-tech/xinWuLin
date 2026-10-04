@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "stage": 160,
+  "parentBaseline": "6d7b5aaa2f8d6cee335ff98ffdaf249389c8c84f",
+  "candidateRevision": 2,
+  "frozenSumsSha256": "9b78205924e8ab1249462e8d000d0f3a6772521fce309033985e89796eb76da0",
+  "frozenManifestSha256": "9f4d2c6f8046a732ece861add022384a75c68a5cb66d4a9c3f0f87ca43fc93f7",
+  "candidatePayloadFiles": 47,
+  "productionShared": 4,
+  "productionNew": 4,
+  "parentIndependentValidation": {
+    "sourceOnlyFiles": 101,
+    "baselinePins": 58,
+    "configuration": "Release",
+    "managed": {
+      "status": "STDIO_INPUT_PASS",
+      "scenarios": 62,
+      "checks": 1594,
+      "originalNativeExecution": false,
+      "actualOwnedTemporaryResources": true,
+      "originalFilePointerObserved": false
+    },
+    "sourceModel": {
+      "status": "STDIO_INPUT_SOURCE_MODEL_PASS",
+      "checks": 7981,
+      "sourcePins": 58,
+      "normalVectors": 2,
+      "phases": 35,
+      "originalNativeExecution": false,
+      "originalFilePointerObserved": false,
+      "mappedTopologyOnly": true
+    },
+    "compatibility": {
+      "status": "STDIO_INPUT_COMPATIBILITY_PASS",
+      "checks": 124,
+      "sharedFiles": 4,
+      "reversibleDeltas": 4,
+      "sourcePins": 58,
+      "originalNativeExecution": false
+    },
+    "buildLogSha256": "977dc8e968de32b2790882327274f0a0b41e1389e1c42170f0f56a95ee250da0",
+    "testLogSha256": "00623173aedf730c894d1a1c02f576d99fa802d40db1ffcd2c1f1312148f8c6d",
+    "cleanServer": {
+      "publishedSourceCommit": "6d7b5aaa2f8d6cee335ff98ffdaf249389c8c84f",
+      "sourceFiles": 308,
+      "overlays": [
+        {
+          "path": "server/GS/LuaContextArrayOwned/Recovered_StdioInputInitialization.cs",
+          "sha256": "4868906f2341ff58c4e152158b7a61917cc8f8cfc0529020efeabb39e4785da9"
+        },
+        {
+          "path": "server/GS/LuaContextArrayOwned/Recovered_StringReferenceInitialization.cs",
+          "sha256": "afe09e42e90fae801fff22e30f3c3c557d3dc3a07eba3ba682e83020f1792956"
+        },
+        {
+          "path": "server/GS/LuaFreshTable/New_TemporaryInputOwner.cs",
+          "sha256": "b11eb2447ae2c23c499d2b7f0e0315cd06ea264ae04669a84de05e5ab2e11678"
+        },
+        {
+          "path": "server/GS/LuaFreshTable/Recovered_StdioUserdata.cs",
+          "sha256": "8b18826ad92fec7c25043cd6fe50a04ae97b441713c851dd71c94170faf595b4"
+        },
+        {
+          "path": "server/GS/LuaFreshTable/Recovered_StringValue.cs",
+          "sha256": "fe60bf39f22fe25fa022189737aa657557825aa34fe5e19caeefef8534d5790a"
+        },
+        {
+          "path": "server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs",
+          "sha256": "068803dcae0184ce061f5374d658e2bb0a0a1c9a8062104faca01e72acd8c801"
+        },
+        {
+          "path": "server/GS/LuaFreshTable/Recovered_Userdata.cs",
+          "sha256": "f114031ed349669abaaa52fd89ad76274d4644ecf216f32bed42cbfe0c7fd6ec"
+        },
+        {
+          "path": "server/GS/LuaFreshTable/Recovered_UserdataValue.cs",
+          "sha256": "ce97775e6de957f488e2f6a50b08269179f6f2612c977ad512993c3e688dbd3c"
+        }
+      ],
+      "mainCompileItems": 192,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/",
+        "GS/AsyncStream/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "4e20161ab1f053a71a568ce378aafd7d8013193ce5da65779bb5977841688cd2",
+        "GsFoundation.SetupPayload.dll": "343d68df8400bd609d0910630d77f33867fd1e2537d8f0cade4b96cb997769ce",
+        "GsFoundation.SetupSend.LinuxX64.dll": "45664c817f8e9af6f65d3929472a00fd8a4c1f96876ac07f7733cb16139c411f",
+        "GsFoundation.SocketStartup.dll": "97edc81555c60094262bebdcf7543fd3661ba44b5d581503a0a013bb0de26cc3",
+        "GsFoundation.AsyncStream.dll": "272e5128ff7b785d4ec36395eae7448c5188ad015929fc2a342bbe5c37fb98d4"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverExecuted": false,
+      "originalGsExecuted": false
+    },
+    "oldMatrixRepeated": false
+  },
+  "workerAdditionalValidation": {
+    "revision2Acceptance": {
+      "status": "STDIO_INPUT_REVISION2_PASS",
+      "revision": 2,
+      "testedInputs": {
+        "server/GS/LuaContextArrayOwned/GsFoundation.LuaContextArrayOwned.csproj": "b2c512dd424c9f8bcfddb0d275bc48cfd6c7eb2c0408619826e728066276a5c6",
+        "server/GS/LuaContextArrayOwned/Recovered_BaseCompatibility.cs": "d4a4a3c03663648fd1efdc777bf031bfbabd728fe2fafe07d7559996962f42d8",
+        "server/GS/LuaContextArrayOwned/Recovered_BaseOpenTail.cs": "5fb0188c9e321b8d67c28429f30f378650c48bd6365a41c00d2500a084a78062",
+        "server/GS/LuaContextArrayOwned/Recovered_BaseRegistration.cs": "b2df893dc9412b33d2c1f63b876c30afd0563edf6fe8fdd0cdc140062b0f125e",
+        "server/GS/LuaContextArrayOwned/Recovered_ColdStartup.cs": "fe5a3425b1740f745b1cbcaeec76c3a97b26b8e1c5fa97b1e78efc3ae7ce927b",
+        "server/GS/LuaContextArrayOwned/Recovered_ContextArrayOwner.cs": "20a5be997a91b82b70482f72692a89abb88f9656aa18bc2e7f44887c91524c91",
+        "server/GS/LuaContextArrayOwned/Recovered_HostLibraryRegistration.cs": "f6017120bb3f3e3d2677d5331e3496b8e00438d27bea7f4c48c73e58846aa758",
+        "server/GS/LuaContextArrayOwned/Recovered_InitialContext.cs": "434fb50812a74d6b45eb43785b46961fb8c849f4e774eb5c7b0ab2d230f16950",
+        "server/GS/LuaContextArrayOwned/Recovered_InitialContextShared.cs": "11e7eb2c4661bc150234cd27173990d7df70202437d1b82f0dc85b9630c6da3a",
+        "server/GS/LuaContextArrayOwned/Recovered_StdioInputInitialization.cs": "4868906f2341ff58c4e152158b7a61917cc8f8cfc0529020efeabb39e4785da9",
+        "server/GS/LuaContextArrayOwned/Recovered_StringReferenceInitialization.cs": "afe09e42e90fae801fff22e30f3c3c557d3dc3a07eba3ba682e83020f1792956",
+        "server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs": "b4e792302bab786ba562016ab6cb74174cbae89fb58402b59bf193aa166b57fa",
+        "server/GS/LuaContextArrayOwned/Recovered_UserdataLibraryRegistration.cs": "f2410a510c0cedafeeb8952c0fcb916ad15e28052ca0ac5871c287d9eb5d3b96",
+        "server/GS/LuaContextSelection/GsFoundation.LuaContextSelection.csproj": "b1bd5d8e7a52a516a2544ce5b1942de8156385256f9e1267987f06bce0da0df2",
+        "server/GS/LuaContextSelection/Recovered_ColdSelection.cs": "d51c0900320e2e095bf8c9b10f5ce08862be42d031c480b02944b05c581d5bb1",
+        "server/GS/LuaContextSelection/Recovered_ContextProducerWords.cs": "8a61ecde4c8185d3eaef46e4e002fa4a335a057986138908d514038e10ca31d4",
+        "server/GS/LuaContextSelection/Recovered_ContextSelection.cs": "101946084a67933c539e874e26ada1e6b536a0529e361951eb39d1cc361936d1",
+        "server/GS/LuaContextSelection/Recovered_InitialContextWords.cs": "3b7bd00249fac657c64a834635b0de32dbb6cb432beddae799a657ebfc9c0e77",
+        "server/GS/LuaFreshTable/GsFoundation.LuaFreshTable.csproj": "4a7cd56f3f7d90ed21103dfe9538bd6c0975c90bae43aa7de1011a2119546c81",
+        "server/GS/LuaFreshTable/New_TemporaryInputOwner.cs": "b11eb2447ae2c23c499d2b7f0e0315cd06ea264ae04669a84de05e5ab2e11678",
+        "server/GS/LuaFreshTable/Recovered_BaseClosure.cs": "0d15b142ff3ce4618e004e8585c660fec96b69be9db400f76838697e9db389b0",
+        "server/GS/LuaFreshTable/Recovered_BaseValueCopy.cs": "a2154d9ae08246da13c0f9267747d08cc8bef1cefe71fb63f6bafdd825a52cda",
+        "server/GS/LuaFreshTable/Recovered_BucketStorage.cs": "3165723d6065eb4aa50b3578c4f34a081411f0c2f82e88ed8f8055168b7ae911",
+        "server/GS/LuaFreshTable/Recovered_ColdStorage.cs": "69c34549ad05b059ac9fd06bf922c2ead7f759fb760109c82eb08894f880c2c6",
+        "server/GS/LuaFreshTable/Recovered_FreshTable.cs": "9fa2a809339538bfabcdce43947f71b16dee0e818af810b020887a6cbf222da6",
+        "server/GS/LuaFreshTable/Recovered_HostLibraryClosure.cs": "443d8e7e4db7e03f60d5c53375984ceacaa5a574d6120f19f9e244c1763ca423",
+        "server/GS/LuaFreshTable/Recovered_InitialTableFields.cs": "1f353226892c7ff3f9b220253306292ec262a0c6b389ac4d2f5f55d8113025a8",
+        "server/GS/LuaFreshTable/Recovered_KeyPlacement.cs": "ba6ddaadaebb921d35de26c1652df9e4a2106d9d2450f85baf8ee38f0c4d2083",
+        "server/GS/LuaFreshTable/Recovered_KeywordInitialization.cs": "7a0557e2e3f0cfb37b430f72c7b9a7446c3575bf579daebe6ad6072153ca3034",
+        "server/GS/LuaFreshTable/Recovered_NodeChains.cs": "53ebdfda42f6c8ce3137e2e39d5b4c17e6e008bf0e7b44320d1bda0f808dd7d7",
+        "server/GS/LuaFreshTable/Recovered_NodeRelocation.cs": "33024d2d9b685cc6ed1bce08b153fbd05d738f215b7849081dd51e123773d452",
+        "server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs": "7d124864082373fdff0f9b242d7b6ecadd71a01e642b38dfc82d2c5cacab9ecf",
+        "server/GS/LuaFreshTable/Recovered_ReferenceRecords.cs": "cfbaa91bfacc7b626d4aab5c0f6f79063ee6300d9e202b26dc8cd534db647e1e",
+        "server/GS/LuaFreshTable/Recovered_StackStorage.cs": "8f297742a885876fbfaa45bb7076f8eb93f55f5ef36909298ba159089b7699cb",
+        "server/GS/LuaFreshTable/Recovered_StackTablePush.cs": "eacd42128dd2a8f0136d67fb77276c494462e99bbe6e5db82fcd8bcfa7767c79",
+        "server/GS/LuaFreshTable/Recovered_StartupClosure.cs": "c56097284666fb589e73967ddb46edafa2a7027e63ad86b3b370d3ca2f33b818",
+        "server/GS/LuaFreshTable/Recovered_StdioUserdata.cs": "8b18826ad92fec7c25043cd6fe50a04ae97b441713c851dd71c94170faf595b4",
+        "server/GS/LuaFreshTable/Recovered_StringReferences.cs": "3c4dcf6a743efa939f2350eb97333a5f0f9dff8a7456e8200626ea739bf68eea",
+        "server/GS/LuaFreshTable/Recovered_StringStorage.cs": "132be2ad50e349ecdfb0e9adecb70de84baa263fbb96101ff1aac5607bbf70c2",
+        "server/GS/LuaFreshTable/Recovered_StringValue.cs": "fe60bf39f22fe25fa022189737aa657557825aa34fe5e19caeefef8534d5790a",
+        "server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs": "068803dcae0184ce061f5374d658e2bb0a0a1c9a8062104faca01e72acd8c801",
+        "server/GS/LuaFreshTable/Recovered_TableRehash.cs": "67a5c903161500630c71e18e06c0e6f71b0930a5ad4687022de370a2b684e27f",
+        "server/GS/LuaFreshTable/Recovered_TagTable.cs": "e97d0ada2fa4c1e07524fb8d8ad37c1205b58b73106e10041ae9ffea3bb7e774",
+        "server/GS/LuaFreshTable/Recovered_Userdata.cs": "f114031ed349669abaaa52fd89ad76274d4644ecf216f32bed42cbfe0c7fd6ec",
+        "server/GS/LuaFreshTable/Recovered_UserdataClosure.cs": "d60de8e13d46ebfe7d332644396dc0d37f0b4d3c3e5089baafad76e3495f2c2b",
+        "server/GS/LuaFreshTable/Recovered_UserdataValue.cs": "ce97775e6de957f488e2f6a50b08269179f6f2612c977ad512993c3e688dbd3c",
+        "server/GS/LuaStringHash/GsFoundation.LuaStringHash.csproj": "2e855815fd1e9b7124ca42bdb4f719f927a89950cfe51b9d4ba5ab98a6b627e4",
+        "server/GS/LuaStringHash/Recovered_StringHash.cs": "8510e26445b6f107a40d8d4895e8381695bdf931c9b55c6f9fd5a3dc50e86727",
+        "tests/GsFoundation.LuaStdioInput/GsFoundation.LuaStdioInput.Tests.csproj": "8fcf8d92c12ea2f92e50e9bf29527e066a09bb4b0fbf09c27edda96837c4d9f8",
+        "tests/GsFoundation.LuaStdioInput/Program.cs": "545b2c712284e4de5c457b1072f3cb87ab8c435a891e127f9bc6b0150700aaa2",
+        "tests/GsFoundation.LuaStdioInput/prepare-variants.py": "9dcb1cfc504c5350361b869c223b9bcfb68e1ec420227cb1eb4361e4eb98f652",
+        "tests/GsFoundation.LuaStdioInput/run-aggregate.py": "ffeceeb64b87106b6d946b2c03eabd9a96db2c98e2ddac706d043633d58fa0bd",
+        "tests/GsFoundation.LuaStdioInput/run-new.sh": "7bdf4ed0ac9ccb6cab8fce094b447bd81342b32058b238b67fba584e7d28cabb",
+        "tests/GsFoundation.LuaStdioInput/run-revision.py": "dc7bce10796760c28da4b029640732ded4443f468bfc3aa1e6d836960fdc73f8",
+        "tests/GsFoundation.LuaStdioInput/verify-compatibility.py": "56208d7792cf75c7cc8d1835481961e0f9280df5ae4533b0e5ac8ab4aabe85d3",
+        "tests/GsFoundation.LuaStdioInput/verify-model.py": "e9402ebb5737c685c30c9258d90557b52b9e043e3a6d5b6afa164be938c787e6"
+      },
+      "newSuite": {
+        "status": "STDIO_INPUT_PASS",
+        "scenarios": 62,
+        "checks": 1594,
+        "originalNativeExecution": false,
+        "actualOwnedTemporaryResources": true,
+        "originalFilePointerObserved": false
+      },
+      "defaultSuite": {
+        "status": "STDIO_INPUT_PASS",
+        "scenarios": 62,
+        "checks": 1594,
+        "originalNativeExecution": false,
+        "actualOwnedTemporaryResources": true,
+        "originalFilePointerObserved": false
+      },
+      "newModel": {
+        "status": "STDIO_INPUT_SOURCE_MODEL_PASS",
+        "checks": 7981,
+        "sourcePins": 58,
+        "normalVectors": 2,
+        "phases": 35,
+        "originalNativeExecution": false,
+        "originalFilePointerObserved": false,
+        "mappedTopologyOnly": true
+      },
+      "defaultModel": {
+        "status": "STDIO_INPUT_SOURCE_MODEL_PASS",
+        "checks": 7981,
+        "sourcePins": 58,
+        "normalVectors": 2,
+        "phases": 35,
+        "originalNativeExecution": false,
+        "originalFilePointerObserved": false,
+        "mappedTopologyOnly": true
+      },
+      "compatibility": {
+        "status": "STDIO_INPUT_COMPATIBILITY_PASS",
+        "checks": 124,
+        "sharedFiles": 4,
+        "reversibleDeltas": 4,
+        "sourcePins": 58,
+        "originalNativeExecution": false
+      },
+      "releaseBuilds": [
+        "new",
+        "default"
+      ],
+      "warnings": 0,
+      "errors": 0,
+      "sharedFilesChangedInRevision": 0,
+      "oldMatrixRerun": false,
+      "originalNativeExecution": false,
+      "previousCandidate": {
+        "manifestSha256": "b8fa7261be985abe8ea18e3acb25bacfd7692bed850c48f401dd992d09eb6f69",
+        "sumsSha256": "91f49708a3c89e1d12de33a02810a6e3fdaf8c5f42b9fad1ced45d6ccab8e52f",
+        "unchangedSharedFiles": 4,
+        "priorLegacyComparison": "legacy-output-comparison.json",
+        "legacyMatrixRerunInRevision": false
+      }
+    },
+    "oldBeforeCurrent": {
+      "identicalFiles": 15,
+      "comparisons": [
+        {
+          "suite": "lua-userdata-initialization",
+          "file": "phase-vectors.json",
+          "beforeSha256": "7cebfc138bce77c6dc796a2241f11dee5c05faf2a84683bafece40d73b636ebe",
+          "currentSha256": "7cebfc138bce77c6dc796a2241f11dee5c05faf2a84683bafece40d73b636ebe",
+          "bytes": 59028
+        },
+        {
+          "suite": "lua-userdata-initialization",
+          "file": "results.json",
+          "beforeSha256": "14912652b0e4a21e0680a3df4fcef6bcd33ba07f03072a2c83841a51be4a14e4",
+          "currentSha256": "14912652b0e4a21e0680a3df4fcef6bcd33ba07f03072a2c83841a51be4a14e4",
+          "bytes": 94
+        },
+        {
+          "suite": "lua-userdata-initialization",
+          "file": "userdata-vectors.json",
+          "beforeSha256": "e09a78a0af71515ed5a373dcfba24f338a641e3763bdf718341c45a065aae3f9",
+          "currentSha256": "e09a78a0af71515ed5a373dcfba24f338a641e3763bdf718341c45a065aae3f9",
+          "bytes": 34778
+        },
+        {
+          "suite": "lua-userdata-library-registration",
+          "file": "phase-vectors.json",
+          "beforeSha256": "72bcfd3fceffad026c57375b4e2bd49530925f0d2b37b14aa5a7c2724201339b",
+          "currentSha256": "72bcfd3fceffad026c57375b4e2bd49530925f0d2b37b14aa5a7c2724201339b",
+          "bytes": 142115
+        },
+        {
+          "suite": "lua-userdata-library-registration",
+          "file": "registration-vectors.json",
+          "beforeSha256": "72d8d76162a20d2e96f8b040430371b2e16cbc4959c193df1644ab01b839ce55",
+          "currentSha256": "72d8d76162a20d2e96f8b040430371b2e16cbc4959c193df1644ab01b839ce55",
+          "bytes": 539524
+        },
+        {
+          "suite": "lua-userdata-library-registration",
+          "file": "results.json",
+          "beforeSha256": "8bb7a5ea33604dfbd34ae19d9e5c3ac7a8a205d4f4c70d45ca2a66b0c0eaddc9",
+          "currentSha256": "8bb7a5ea33604dfbd34ae19d9e5c3ac7a8a205d4f4c70d45ca2a66b0c0eaddc9",
+          "bytes": 100
+        },
+        {
+          "suite": "lua-string-references",
+          "file": "mixed-vectors.json",
+          "beforeSha256": "00f3c701e3bc57cf572a21665702c6f123c872c05c167aff310a50c5ac4345c9",
+          "currentSha256": "00f3c701e3bc57cf572a21665702c6f123c872c05c167aff310a50c5ac4345c9",
+          "bytes": 79547
+        },
+        {
+          "suite": "lua-string-references",
+          "file": "phase-vectors.json",
+          "beforeSha256": "3ef8b8750845e9c415a7e6228988bd3877846b504b63ecb3554d36cff7996769",
+          "currentSha256": "3ef8b8750845e9c415a7e6228988bd3877846b504b63ecb3554d36cff7996769",
+          "bytes": 110620
+        },
+        {
+          "suite": "lua-string-references",
+          "file": "reference-vectors.json",
+          "beforeSha256": "92e8837a232557c80d3a7fc13790bcb00a673e9b1e2817aab3d9dd6a5a954998",
+          "currentSha256": "92e8837a232557c80d3a7fc13790bcb00a673e9b1e2817aab3d9dd6a5a954998",
+          "bytes": 124575
+        },
+        {
+          "suite": "lua-string-references",
+          "file": "results.json",
+          "beforeSha256": "c949da61efb8fc447cf85f207aac4f0397741e02f969b9d0654274f2e6bbd138",
+          "currentSha256": "c949da61efb8fc447cf85f207aac4f0397741e02f969b9d0654274f2e6bbd138",
+          "bytes": 88
+        },
+        {
+          "suite": "lua-base-open-tail",
+          "file": "results.json",
+          "beforeSha256": "2c3db47514ee3c243610777ecedd0c292fa523cb9334968a50e211feb98d635e",
+          "currentSha256": "2c3db47514ee3c243610777ecedd0c292fa523cb9334968a50e211feb98d635e",
+          "bytes": 86
+        },
+        {
+          "suite": "lua-base-open-tail",
+          "file": "tail-vectors.json",
+          "beforeSha256": "60f74485d53ae087cc541ffb107a15895aad6f80bc111742440f0937cbe2675d",
+          "currentSha256": "60f74485d53ae087cc541ffb107a15895aad6f80bc111742440f0937cbe2675d",
+          "bytes": 208934
+        },
+        {
+          "suite": "lua-node-rehash",
+          "file": "phase-vectors.json",
+          "beforeSha256": "e89b81e97e52c4a3b5f71e244debbdd35580551c9cdab0abb4100947d3eed62b",
+          "currentSha256": "e89b81e97e52c4a3b5f71e244debbdd35580551c9cdab0abb4100947d3eed62b",
+          "bytes": 1167419
+        },
+        {
+          "suite": "lua-node-rehash",
+          "file": "registration-vectors.json",
+          "beforeSha256": "99abed2560c9404746f4885d548bc04853a091430b7de359b889b5ac8b555231",
+          "currentSha256": "99abed2560c9404746f4885d548bc04853a091430b7de359b889b5ac8b555231",
+          "bytes": 1721465
+        },
+        {
+          "suite": "lua-node-rehash",
+          "file": "results.json",
+          "beforeSha256": "e4c6ac51ed3e9187780ea14a16dafc0b588fd2f35c590462e1e56912994fcd8a",
+          "currentSha256": "e4c6ac51ed3e9187780ea14a16dafc0b588fd2f35c590462e1e56912994fcd8a",
+          "bytes": 164
+        }
+      ]
+    }
+  },
+  "reviewCorrections": [
+    "The initial candidate passed its suite but review found a borrow-count leak if lease allocation threw after increment. Revision2 creates the actual lease before committing the count.",
+    "Review also found unpublished producer result/operation allocation could leak the borrowed lease. All preparation after borrowing is now covered by actual failure cleanup until operation publication.",
+    "Five added finite NEW allocation-failure cases verify zero/one existing-borrow counts, release of unpublished leases, retained control-owned pin and eventual physical release. No original allocator/EH execution or source success is fabricated.",
+    "The four shared files remain identical to the first candidate; only two new partials and tests changed. Prior old-suite evidence is retained and not relabelled as rerun."
+  ],
+  "boundaries": [
+    "The first input binding uses an actual temporary resource owner, actual identity pin and typed lease. Its numeric mapped identity is explicitly NEW, not the native stdin FILE value. Initializer performs no input read/write/close.",
+    "The actual userdata owner controls1-to-2 bucket storage and relink, source37+8 charge, tag6, real global TValue/typed reference and captured stack pop in source order.",
+    "Source b0 reaches171195; strings80/closures60/top1 and firstfree12. Receiver tracked backing adds625 bytes, separate host identity24; these are not total CLR/OS/native heap measurements.",
+    "Host revocation and each lookup/hash/step share the real owner gate; both concurrency orders and actual physical ownership cleanup are tested. Original close/GC helpers remain static evidence.",
+    "Stops atf992f0 before_OUTPUT and subsequent aliases/growth. No executable registered functions, native EH/GC, complete VM, full server Ready, worlddb authority, original GS/vendor/Lua execution or paused column16 continuation."
+  ],
+  "recoveryGuideValidation": {
+    "files": [
+      {
+        "name": "settings_s.pak",
+        "bytes": 3532496,
+        "sha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0"
+      },
+      {
+        "name": "maps_s.pak",
+        "bytes": 27162910,
+        "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585"
+      },
+      {
+        "name": "SO2GameSvrD",
+        "bytes": 4940324,
+        "sha256": "882c89f3d328fbfcabe0d80746c3c6ee122270928dcc71a3c1a4ab5e27dbe884"
+      },
+      {
+        "name": "SO2GameSvrD.unpacked.elf",
+        "bytes": 26589960,
+        "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+      }
+    ],
+    "sdkInstallationRecordChecked": true,
+    "remoteDecoderBlob": "55f0604b048c1784be44f3171ec11c60e65fd17f",
+    "systemLibcPinChecked": true,
+    "originalGsExecuted": false
+  }
+}

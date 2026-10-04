@@ -1,0 +1,198 @@
+BUILD new
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/tests/GsFoundation.LuaStdioInput/GsFoundation.LuaStdioInput.Tests.csproj (in 95 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/server/GS/LuaStringHash/GsFoundation.LuaStringHash.csproj (in 87 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/server/GS/LuaContextSelection/GsFoundation.LuaContextSelection.csproj (in 1 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/server/GS/LuaFreshTable/GsFoundation.LuaFreshTable.csproj (in 1 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/server/GS/LuaContextArrayOwned/GsFoundation.LuaContextArrayOwned.csproj (in 1 ms).
+  GsFoundation.LuaStringHash -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-string-hash/bin/module/Release/net8.0/GsFoundation.LuaStringHash.dll
+  GsFoundation.LuaFreshTable -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-fresh-table/bin/module/Release/net8.0/GsFoundation.LuaFreshTable.dll
+  GsFoundation.LuaContextSelection -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-context-selection/bin/module/Release/net8.0/GsFoundation.LuaContextSelection.dll
+  GsFoundation.LuaContextArrayOwned -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-context-array-owned/bin/module/Release/net8.0/GsFoundation.LuaContextArrayOwned.dll
+  GsFoundation.LuaStdioInput.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/bin/tests/Release/net8.0/GsFoundation.LuaStdioInput.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:10.26
+
+BUILD before-lua-userdata-initialization
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/server/GS/LuaFreshTable/GsFoundation.LuaFreshTable.csproj (in 84 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/server/GS/LuaStringHash/GsFoundation.LuaStringHash.csproj (in 76 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/server/GS/LuaContextSelection/GsFoundation.LuaContextSelection.csproj (in 1 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/tests/GsFoundation.LuaUserdataInitialization/GsFoundation.LuaUserdataInitialization.Tests.csproj (in 2 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/server/GS/LuaContextArrayOwned/GsFoundation.LuaContextArrayOwned.csproj (in 1 ms).
+  GsFoundation.LuaStringHash -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-string-hash/bin/module/Release/net8.0/GsFoundation.LuaStringHash.dll
+  GsFoundation.LuaFreshTable -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-fresh-table/bin/module/Release/net8.0/GsFoundation.LuaFreshTable.dll
+  GsFoundation.LuaContextSelection -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-context-selection/bin/module/Release/net8.0/GsFoundation.LuaContextSelection.dll
+  GsFoundation.LuaContextArrayOwned -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-context-array-owned/bin/module/Release/net8.0/GsFoundation.LuaContextArrayOwned.dll
+  GsFoundation.LuaUserdataInitialization.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-userdata-initialization/bin/tests/Release/net8.0/GsFoundation.LuaUserdataInitialization.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.50
+
+BUILD current-lua-userdata-initialization
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/tests/GsFoundation.LuaUserdataInitialization/GsFoundation.LuaUserdataInitialization.Tests.csproj (in 86 ms).
+  4 of 5 projects are up-to-date for restore.
+  GsFoundation.LuaStringHash -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-string-hash/bin/module/Release/net8.0/GsFoundation.LuaStringHash.dll
+  GsFoundation.LuaFreshTable -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-fresh-table/bin/module/Release/net8.0/GsFoundation.LuaFreshTable.dll
+  GsFoundation.LuaContextSelection -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-context-selection/bin/module/Release/net8.0/GsFoundation.LuaContextSelection.dll
+  GsFoundation.LuaContextArrayOwned -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-context-array-owned/bin/module/Release/net8.0/GsFoundation.LuaContextArrayOwned.dll
+  GsFoundation.LuaUserdataInitialization.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-userdata-initialization/bin/tests/Release/net8.0/GsFoundation.LuaUserdataInitialization.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.12
+
+BUILD before-lua-userdata-library-registration
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/tests/GsFoundation.LuaUserdataLibraryRegistration/GsFoundation.LuaUserdataLibraryRegistration.Tests.csproj (in 59 ms).
+  4 of 5 projects are up-to-date for restore.
+  GsFoundation.LuaStringHash -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-string-hash/bin/module/Release/net8.0/GsFoundation.LuaStringHash.dll
+  GsFoundation.LuaFreshTable -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-fresh-table/bin/module/Release/net8.0/GsFoundation.LuaFreshTable.dll
+  GsFoundation.LuaContextSelection -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-context-selection/bin/module/Release/net8.0/GsFoundation.LuaContextSelection.dll
+  GsFoundation.LuaContextArrayOwned -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-context-array-owned/bin/module/Release/net8.0/GsFoundation.LuaContextArrayOwned.dll
+  GsFoundation.LuaUserdataLibraryRegistration.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-userdata-library-registration/bin/tests/Release/net8.0/GsFoundation.LuaUserdataLibraryRegistration.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.16
+
+BUILD current-lua-userdata-library-registration
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/tests/GsFoundation.LuaUserdataLibraryRegistration/GsFoundation.LuaUserdataLibraryRegistration.Tests.csproj (in 87 ms).
+  4 of 5 projects are up-to-date for restore.
+  GsFoundation.LuaStringHash -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-string-hash/bin/module/Release/net8.0/GsFoundation.LuaStringHash.dll
+  GsFoundation.LuaFreshTable -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-fresh-table/bin/module/Release/net8.0/GsFoundation.LuaFreshTable.dll
+  GsFoundation.LuaContextSelection -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-context-selection/bin/module/Release/net8.0/GsFoundation.LuaContextSelection.dll
+  GsFoundation.LuaContextArrayOwned -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-context-array-owned/bin/module/Release/net8.0/GsFoundation.LuaContextArrayOwned.dll
+  GsFoundation.LuaUserdataLibraryRegistration.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-userdata-library-registration/bin/tests/Release/net8.0/GsFoundation.LuaUserdataLibraryRegistration.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.01
+
+BUILD before-lua-string-references
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/tests/GsFoundation.LuaStringReferences/GsFoundation.LuaStringReferences.Tests.csproj (in 88 ms).
+  4 of 5 projects are up-to-date for restore.
+  GsFoundation.LuaStringHash -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-string-hash/bin/module/Release/net8.0/GsFoundation.LuaStringHash.dll
+  GsFoundation.LuaFreshTable -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-fresh-table/bin/module/Release/net8.0/GsFoundation.LuaFreshTable.dll
+  GsFoundation.LuaContextSelection -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-context-selection/bin/module/Release/net8.0/GsFoundation.LuaContextSelection.dll
+  GsFoundation.LuaContextArrayOwned -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-context-array-owned/bin/module/Release/net8.0/GsFoundation.LuaContextArrayOwned.dll
+  GsFoundation.LuaStringReferences.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-string-references/bin/tests/Release/net8.0/GsFoundation.LuaStringReferences.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.10
+
+BUILD current-lua-string-references
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/tests/GsFoundation.LuaStringReferences/GsFoundation.LuaStringReferences.Tests.csproj (in 56 ms).
+  4 of 5 projects are up-to-date for restore.
+  GsFoundation.LuaStringHash -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-string-hash/bin/module/Release/net8.0/GsFoundation.LuaStringHash.dll
+  GsFoundation.LuaFreshTable -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-fresh-table/bin/module/Release/net8.0/GsFoundation.LuaFreshTable.dll
+  GsFoundation.LuaContextSelection -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-context-selection/bin/module/Release/net8.0/GsFoundation.LuaContextSelection.dll
+  GsFoundation.LuaContextArrayOwned -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-context-array-owned/bin/module/Release/net8.0/GsFoundation.LuaContextArrayOwned.dll
+  GsFoundation.LuaStringReferences.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-string-references/bin/tests/Release/net8.0/GsFoundation.LuaStringReferences.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.01
+
+BUILD before-lua-base-open-tail
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/tests/GsFoundation.LuaBaseOpenTail/GsFoundation.LuaBaseOpenTail.Tests.csproj (in 85 ms).
+  4 of 5 projects are up-to-date for restore.
+  GsFoundation.LuaStringHash -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-string-hash/bin/module/Release/net8.0/GsFoundation.LuaStringHash.dll
+  GsFoundation.LuaFreshTable -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-fresh-table/bin/module/Release/net8.0/GsFoundation.LuaFreshTable.dll
+  GsFoundation.LuaContextSelection -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-context-selection/bin/module/Release/net8.0/GsFoundation.LuaContextSelection.dll
+  GsFoundation.LuaContextArrayOwned -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-context-array-owned/bin/module/Release/net8.0/GsFoundation.LuaContextArrayOwned.dll
+  GsFoundation.LuaBaseOpenTail.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-base-open-tail/bin/tests/Release/net8.0/GsFoundation.LuaBaseOpenTail.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.98
+
+BUILD current-lua-base-open-tail
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/tests/GsFoundation.LuaBaseOpenTail/GsFoundation.LuaBaseOpenTail.Tests.csproj (in 86 ms).
+  4 of 5 projects are up-to-date for restore.
+  GsFoundation.LuaStringHash -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-string-hash/bin/module/Release/net8.0/GsFoundation.LuaStringHash.dll
+  GsFoundation.LuaFreshTable -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-fresh-table/bin/module/Release/net8.0/GsFoundation.LuaFreshTable.dll
+  GsFoundation.LuaContextSelection -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-context-selection/bin/module/Release/net8.0/GsFoundation.LuaContextSelection.dll
+  GsFoundation.LuaContextArrayOwned -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-context-array-owned/bin/module/Release/net8.0/GsFoundation.LuaContextArrayOwned.dll
+  GsFoundation.LuaBaseOpenTail.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-base-open-tail/bin/tests/Release/net8.0/GsFoundation.LuaBaseOpenTail.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.98
+
+BUILD before-lua-node-rehash
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/tests/GsFoundation.LuaNodeRehash/GsFoundation.LuaNodeRehash.Tests.csproj (in 57 ms).
+  4 of 5 projects are up-to-date for restore.
+  GsFoundation.LuaStringHash -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-string-hash/bin/module/Release/net8.0/GsFoundation.LuaStringHash.dll
+  GsFoundation.LuaFreshTable -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-fresh-table/bin/module/Release/net8.0/GsFoundation.LuaFreshTable.dll
+  GsFoundation.LuaContextSelection -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-context-selection/bin/module/Release/net8.0/GsFoundation.LuaContextSelection.dll
+  GsFoundation.LuaContextArrayOwned -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-context-array-owned/bin/module/Release/net8.0/GsFoundation.LuaContextArrayOwned.dll
+  GsFoundation.LuaNodeRehash.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/before/runtime/gs-foundation/lua-node-rehash/bin/tests/Release/net8.0/GsFoundation.LuaNodeRehash.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.07
+
+BUILD current-lua-node-rehash
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/tests/GsFoundation.LuaNodeRehash/GsFoundation.LuaNodeRehash.Tests.csproj (in 57 ms).
+  4 of 5 projects are up-to-date for restore.
+  GsFoundation.LuaStringHash -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-string-hash/bin/module/Release/net8.0/GsFoundation.LuaStringHash.dll
+  GsFoundation.LuaFreshTable -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-fresh-table/bin/module/Release/net8.0/GsFoundation.LuaFreshTable.dll
+  GsFoundation.LuaContextSelection -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-context-selection/bin/module/Release/net8.0/GsFoundation.LuaContextSelection.dll
+  GsFoundation.LuaContextArrayOwned -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-context-array-owned/bin/module/Release/net8.0/GsFoundation.LuaContextArrayOwned.dll
+  GsFoundation.LuaNodeRehash.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-node-rehash/bin/tests/Release/net8.0/GsFoundation.LuaNodeRehash.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.12
+
+BUILD default
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/tests/GsFoundation.LuaStdioInput/GsFoundation.LuaStdioInput.Tests.csproj (in 56 ms).
+  4 of 5 projects are up-to-date for restore.
+  GsFoundation.LuaStringHash -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-string-hash/bin/module/Release/net8.0/GsFoundation.LuaStringHash.dll
+  GsFoundation.LuaFreshTable -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-fresh-table/bin/module/Release/net8.0/GsFoundation.LuaFreshTable.dll
+  GsFoundation.LuaContextSelection -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-context-selection/bin/module/Release/net8.0/GsFoundation.LuaContextSelection.dll
+  GsFoundation.LuaContextArrayOwned -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-context-array-owned/bin/module/Release/net8.0/GsFoundation.LuaContextArrayOwned.dll
+  GsFoundation.LuaStdioInput.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-lua-stdio-input/runtime/gs-foundation/lua-stdio-input/variants/current/runtime/gs-foundation/lua-stdio-input/bin/tests/Release/net8.0/GsFoundation.LuaStdioInput.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.13
+

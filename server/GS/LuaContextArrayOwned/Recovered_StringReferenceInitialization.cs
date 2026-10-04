@@ -75,6 +75,9 @@ public sealed class Recovered_StringReferenceInitializationPrefix : IDisposable
         catch (Exception error) when (error is OutOfMemoryException or InvalidOperationException or ArgumentException)
         { NewManagedExceptionType = error.GetType().Name; return Phase = New_StringReferenceInitializationPhase.ManagedExceptionStopped; }
     }
+    internal New_UserdataPayloadView? NewPayloadForStdio(Recovered_ColdStartup startup)
+        => ReferenceEquals(_startup, startup) && Phase == New_StringReferenceInitializationPhase.PendingStdioAtF992cc &&
+           InputPayloadWritten && OutputPayloadWritten && _registration?.NewPayloadForStringReferences(startup) == Payload ? Payload : null;
     public void Dispose()
     {
         if (Phase == New_StringReferenceInitializationPhase.NewDisposed) return;

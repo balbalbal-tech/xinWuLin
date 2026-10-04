@@ -18,18 +18,18 @@ public sealed partial class New_UserdataPayloadView
 }
 public sealed partial class Recovered_UserdataAtF8eece
 {
-    private byte[]? _bytes = new byte[56], _known = new byte[56];
-    private readonly New_UserdataPayloadView _payload;
+    private byte[]? _bytes, _known;
+    private readonly New_UserdataPayloadView? _payload;
     private Recovered_UserdataAtF8eece? _next;
-    internal Recovered_UserdataAtF8eece(Recovered_BucketStorageOwner owner) { Owner = owner; _payload = new(this); }
+    internal Recovered_UserdataAtF8eece(Recovered_BucketStorageOwner owner) { Owner = owner; _bytes = new byte[56]; _known = new byte[56]; _payload = new(this); }
     internal Recovered_BucketStorageOwner Owner { get; }
     public bool NewStorageReleased => _bytes is null;
-    public long NewOwnedBackingBytes => (_bytes?.LongLength ?? 0) + (_known?.LongLength ?? 0);
+    public long NewOwnedBackingBytes => (_bytes?.LongLength ?? 0) + (_known?.LongLength ?? 0) + NewExternalLeaseBackingBytes;
     public New_UserdataPayloadView? PayloadAt08 { get { Live(); return WordKnown(8, New_UserdataByteKind.ManagedReference) ? _payload : null; } }
     public New_UserdataReferenceObservation NextAt18 { get { Live(); return WordKnown(24, _next is null ? New_UserdataByteKind.SourceNullPointer : New_UserdataByteKind.ManagedReference) ? new(true, _next) : new(false, null); } }
     public New_UserdataByteObservation ObserveByte(int offset)
     {
-        Live(); if (offset is < 0 or >= 56) throw new ArgumentOutOfRangeException(nameof(offset)); var kind = (New_UserdataByteKind)_known![offset];
+        Live(); if (offset < 0 || offset >= _bytes!.Length) throw new ArgumentOutOfRangeException(nameof(offset)); var kind = (New_UserdataByteKind)_known![offset];
         return new(kind is New_UserdataByteKind.SourceScalar or New_UserdataByteKind.SourceNullPointer ? _bytes![offset] : null, kind);
     }
     private void Live() { if (_bytes is null) throw new ObjectDisposedException(nameof(Recovered_UserdataAtF8eece)); }
@@ -44,7 +44,7 @@ public sealed partial class Recovered_UserdataAtF8eece
     internal void Recovered_PayloadViewAtF8ef4e() { Live(); _known!.AsSpan(8, 8).Fill((byte)New_UserdataByteKind.ManagedReference); }
     internal void NewWritePayloadTag(New_UserdataPayloadView view, int at, int value)
     { Live(); if (!ReferenceEquals(view, _payload) || PayloadAt08 is null || at is not (8 or 12)) throw new InvalidOperationException("Foreign/unreturned payload view."); Write32(40 + at, value); }
-    internal void NewReleaseBacking() { _bytes = null; _known = null; _next = null; }
+    internal void NewReleaseBacking() { NewReleaseStdioIdentity(); _bytes = null; _known = null; _next = null; }
 }
 public sealed partial class Recovered_SingleBucket
 {
@@ -150,7 +150,7 @@ public sealed partial class Recovered_BucketStorageOwner
 {
     private Recovered_UserdataAtF8eece? _ownedUserdata;
     private New_UserdataOperation? _userdataOperation;
-    public long NewUserdataBackingBytes => (_ownedUserdata?.NewOwnedBackingBytes ?? 0) + (_bucket80?.NewUserdataHeadBackingBytes ?? 0);
+    public long NewUserdataBackingBytes => (_ownedUserdata?.NewOwnedBackingBytes ?? 0) + (_bucket80?.NewUserdataHeadBackingBytes ?? 0) + NewExternalUserdataBackingBytes;
     public Recovered_UserdataAtF8eece? NewOwnedUserdata => _ownedUserdata;
     public New_UserdataProducerResult Recovered_FirstUserdataAtF869de(Recovered_StackStorageOwner stack,
         long maximumBodyBackingBytes = 112, long maximumBucketReferenceBytes = 9, long maximumStackReferenceBytes = 16 * 1024 * 1024)
@@ -223,6 +223,7 @@ public sealed partial class Recovered_BucketStorageOwner
     }
     private void NewReleaseOwnedUserdata()
     {
+        NewReleaseExternalUserdata();
         _ownedUserdata?.NewReleaseBacking(); _ownedUserdata = null;
         if (_userdataOperation is { } operation && operation.Result.Phase is >= New_UserdataPhase.Admitted and <= New_UserdataPhase.StackTypeWritten)
             operation.Result.Phase = New_UserdataPhase.NewOwnerDisposed;

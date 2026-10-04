@@ -1,0 +1,354 @@
+{
+  "sourceCommit": "10949494120078b8002107fa65d36751e01cf623",
+  "files": [
+    {
+      "path": "docs/gs-foundation/lua-stdio-input-contract/contract.json",
+      "sha256": "0e2e8a1a3143d15591cd573ac38f5b76e3be7a3da1224a9d4d2c1ed4965459b0",
+      "bytes": 17709,
+      "blob": "ab770e98e1ed9cbe7de9c9f96fd8332d9c1c6997"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-input-contract/evidence/elf-witness.json",
+      "sha256": "9f8dd612869c2c30ea055616ee4b8d971948b0bebd5e865f18fe4798060be8ba",
+      "bytes": 8486,
+      "blob": "e9cc270e27a40bdfc1c6b65356173f21b1ccc2d1"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-input-contract/evidence/symbolic-cases.json",
+      "sha256": "7c938363caa1e8cca04ffbc62677b67d53de8e14b5d16b9f5b66c2196739e90f",
+      "bytes": 8497,
+      "blob": "565c1c796eb7432d73813eb9bf4b782768ab1c2b"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/elf-witness.json",
+      "sha256": "34a4e5a5ced97218614ed73367082bb90d605e785ad1812ecb1d731a8c1f4ef4",
+      "bytes": 23117,
+      "blob": "7974202091d4d683a2b25b948d436c19287a590b"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/GsFoundation.LuaContextArrayOwned.csproj",
+      "sha256": "b2c512dd424c9f8bcfddb0d275bc48cfd6c7eb2c0408619826e728066276a5c6",
+      "bytes": 1183,
+      "blob": "c1992681ec9fd2b025d3cf9895b7bf1e80c72a8e"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_BaseCompatibility.cs",
+      "sha256": "d4a4a3c03663648fd1efdc777bf031bfbabd728fe2fafe07d7559996962f42d8",
+      "bytes": 11907,
+      "blob": "f3fff64e04a5f26c4e33e1347b96215c3b159abd"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_BaseOpenTail.cs",
+      "sha256": "5fb0188c9e321b8d67c28429f30f378650c48bd6365a41c00d2500a084a78062",
+      "bytes": 10918,
+      "blob": "d3f6e1b1b3f802b714deae9e5e5ad4683cf11a7a"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_BaseRegistration.cs",
+      "sha256": "b2df893dc9412b33d2c1f63b876c30afd0563edf6fe8fdd0cdc140062b0f125e",
+      "bytes": 13740,
+      "blob": "37810160806bd0088cd507d4cd36400b4c3dd341"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_ColdStartup.cs",
+      "sha256": "fe5a3425b1740f745b1cbcaeec76c3a97b26b8e1c5fa97b1e78efc3ae7ce927b",
+      "bytes": 18218,
+      "blob": "48f680e07236467d7810e70239198257027b1558"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_ContextArrayOwner.cs",
+      "sha256": "20a5be997a91b82b70482f72692a89abb88f9656aa18bc2e7f44887c91524c91",
+      "bytes": 18158,
+      "blob": "c358d67f72686e753ec6f72105de891192b195fa"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_HostLibraryRegistration.cs",
+      "sha256": "f6017120bb3f3e3d2677d5331e3496b8e00438d27bea7f4c48c73e58846aa758",
+      "bytes": 10394,
+      "blob": "a3a1026e95f62e723f74358e3a80bb307a812644"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_InitialContext.cs",
+      "sha256": "434fb50812a74d6b45eb43785b46961fb8c849f4e774eb5c7b0ab2d230f16950",
+      "bytes": 11446,
+      "blob": "983f683a0ce7648e5640b762b7804ba3efc62576"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_InitialContextShared.cs",
+      "sha256": "11e7eb2c4661bc150234cd27173990d7df70202437d1b82f0dc85b9630c6da3a",
+      "bytes": 2583,
+      "blob": "2d74a05fd1e50868226b1d665df34c595ad7ba09"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_StringReferenceInitialization.cs",
+      "sha256": "f640be334190ca4d5e7895b46b2e4e1860c2cc6e4c61c909dcaae6a6c6ad371a",
+      "bytes": 7232,
+      "blob": "2be0bd445f79d10ad36e21fea2157346b0a45508"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs",
+      "sha256": "b4e792302bab786ba562016ab6cb74174cbae89fb58402b59bf193aa166b57fa",
+      "bytes": 6475,
+      "blob": "ba344611fcbac16351683e0509a484253d84d3f7"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_UserdataLibraryRegistration.cs",
+      "sha256": "f2410a510c0cedafeeb8952c0fcb916ad15e28052ca0ac5871c287d9eb5d3b96",
+      "bytes": 12086,
+      "blob": "a2d8c816a5bf3cdf878feb77009b38290af32d59"
+    },
+    {
+      "path": "server/GS/LuaContextSelection/GsFoundation.LuaContextSelection.csproj",
+      "sha256": "b1bd5d8e7a52a516a2544ce5b1942de8156385256f9e1267987f06bce0da0df2",
+      "bytes": 720,
+      "blob": "d052ad1766311e250fdb23e65ab0b2f0da7cf1d3"
+    },
+    {
+      "path": "server/GS/LuaContextSelection/Recovered_ColdSelection.cs",
+      "sha256": "d51c0900320e2e095bf8c9b10f5ce08862be42d031c480b02944b05c581d5bb1",
+      "bytes": 538,
+      "blob": "f4191fc123914215e72ac25552413a1a6bb87a7c"
+    },
+    {
+      "path": "server/GS/LuaContextSelection/Recovered_ContextProducerWords.cs",
+      "sha256": "8a61ecde4c8185d3eaef46e4e002fa4a335a057986138908d514038e10ca31d4",
+      "bytes": 3513,
+      "blob": "0f38d239a57239caa3bcd06eb9dcf3936a9511cb"
+    },
+    {
+      "path": "server/GS/LuaContextSelection/Recovered_ContextSelection.cs",
+      "sha256": "101946084a67933c539e874e26ada1e6b536a0529e361951eb39d1cc361936d1",
+      "bytes": 6609,
+      "blob": "bfce5aaacb2efacfb2045ee66c0ceb1066cb86d3"
+    },
+    {
+      "path": "server/GS/LuaContextSelection/Recovered_InitialContextWords.cs",
+      "sha256": "3b7bd00249fac657c64a834635b0de32dbb6cb432beddae799a657ebfc9c0e77",
+      "bytes": 820,
+      "blob": "f050496927447afdd3e54dd124865a6695f37d81"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/GsFoundation.LuaFreshTable.csproj",
+      "sha256": "4a7cd56f3f7d90ed21103dfe9538bd6c0975c90bae43aa7de1011a2119546c81",
+      "bytes": 815,
+      "blob": "2ec3f07297136e2dc09b8384d098cd123ecb1446"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_BaseClosure.cs",
+      "sha256": "0d15b142ff3ce4618e004e8585c660fec96b69be9db400f76838697e9db389b0",
+      "bytes": 6801,
+      "blob": "cd44098f8f6344e1290f5a2b35429d44ca930007"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_BaseValueCopy.cs",
+      "sha256": "a2154d9ae08246da13c0f9267747d08cc8bef1cefe71fb63f6bafdd825a52cda",
+      "bytes": 2533,
+      "blob": "c52c17425e196c303ce23ba2fdedea68e30b4c16"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_BucketStorage.cs",
+      "sha256": "3165723d6065eb4aa50b3578c4f34a081411f0c2f82e88ed8f8055168b7ae911",
+      "bytes": 11691,
+      "blob": "34b61f2252e121efcdcf387879ae49f810d9d13f"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_ColdStorage.cs",
+      "sha256": "69c34549ad05b059ac9fd06bf922c2ead7f759fb760109c82eb08894f880c2c6",
+      "bytes": 9351,
+      "blob": "ed7efd29022ce2b9e5995412d145df104d04459e"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_FreshTable.cs",
+      "sha256": "9fa2a809339538bfabcdce43947f71b16dee0e818af810b020887a6cbf222da6",
+      "bytes": 14838,
+      "blob": "b7e45f0defdc9567c29788f91d45a802fc14be7c"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_HostLibraryClosure.cs",
+      "sha256": "443d8e7e4db7e03f60d5c53375984ceacaa5a574d6120f19f9e244c1763ca423",
+      "bytes": 8288,
+      "blob": "8e653e6c834cb0230397ed1b601af43ed3199d2d"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_InitialTableFields.cs",
+      "sha256": "1f353226892c7ff3f9b220253306292ec262a0c6b389ac4d2f5f55d8113025a8",
+      "bytes": 1193,
+      "blob": "de3ebcc283b0cfc366b4f04272a6326a6ea9c4fb"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_KeyPlacement.cs",
+      "sha256": "ba6ddaadaebb921d35de26c1652df9e4a2106d9d2450f85baf8ee38f0c4d2083",
+      "bytes": 10575,
+      "blob": "d1d4826c5250624497bd24f17b56f62770a6dcc0"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_KeywordInitialization.cs",
+      "sha256": "7a0557e2e3f0cfb37b430f72c7b9a7446c3575bf579daebe6ad6072153ca3034",
+      "bytes": 3612,
+      "blob": "9f0f34f398590dab577b39496a1f9d342f0244fa"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_NodeChains.cs",
+      "sha256": "53ebdfda42f6c8ce3137e2e39d5b4c17e6e008bf0e7b44320d1bda0f808dd7d7",
+      "bytes": 15179,
+      "blob": "b96e8b958969a0910d0022a2146744a5e07ce8cc"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_NodeRelocation.cs",
+      "sha256": "33024d2d9b685cc6ed1bce08b153fbd05d738f215b7849081dd51e123773d452",
+      "bytes": 5990,
+      "blob": "f28bb41682403c4e1a6e71d385ead5adb1b2e696"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs",
+      "sha256": "7d124864082373fdff0f9b242d7b6ecadd71a01e642b38dfc82d2c5cacab9ecf",
+      "bytes": 14042,
+      "blob": "26bdcabc26c5d2f42dc5f5fa8bbbc86caf30808c"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_ReferenceRecords.cs",
+      "sha256": "cfbaa91bfacc7b626d4aab5c0f6f79063ee6300d9e202b26dc8cd534db647e1e",
+      "bytes": 18952,
+      "blob": "84c52c0a17e873c2f8cd8bbc189e6a8933ebe95a"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StackStorage.cs",
+      "sha256": "8f297742a885876fbfaa45bb7076f8eb93f55f5ef36909298ba159089b7699cb",
+      "bytes": 9497,
+      "blob": "7ffead4c6790033f50749c1bcc2223ff8d0dda93"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StackTablePush.cs",
+      "sha256": "eacd42128dd2a8f0136d67fb77276c494462e99bbe6e5db82fcd8bcfa7767c79",
+      "bytes": 10620,
+      "blob": "8f801be633bbd857afae247e3ba2b293201abb0a"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+      "sha256": "c56097284666fb589e73967ddb46edafa2a7027e63ad86b3b370d3ca2f33b818",
+      "bytes": 16763,
+      "blob": "c3ddf3ac15fca85c77814299bc26929a7d263c5b"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StringReferences.cs",
+      "sha256": "3c4dcf6a743efa939f2350eb97333a5f0f9dff8a7456e8200626ea739bf68eea",
+      "bytes": 12724,
+      "blob": "a832944c480b415d0521fb3d326555049832bbc6"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StringStorage.cs",
+      "sha256": "132be2ad50e349ecdfb0e9adecb70de84baa263fbb96101ff1aac5607bbf70c2",
+      "bytes": 21654,
+      "blob": "ba4014e09e596abdc5f5c1d8faefef9ebdbcc90d"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StringValue.cs",
+      "sha256": "1ba76a53eff99deb9934aaf74e99058ac0d66ce65887ef3c5bb5fbb908223dc1",
+      "bytes": 14402,
+      "blob": "3cf290d10de61a2d3d96b9f5b1ef41fd5b6ad044"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs",
+      "sha256": "e56f46bf3d6a87d105d41e599c6d8a5c970b0b7d500b1dd6dc8af4d1362e97cd",
+      "bytes": 16228,
+      "blob": "acaf31bbc827468a978ddc51ef702a8c9686dc0d"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TableRehash.cs",
+      "sha256": "67a5c903161500630c71e18e06c0e6f71b0930a5ad4687022de370a2b684e27f",
+      "bytes": 15434,
+      "blob": "fc645bb893951df04b56abdb6a770279b285831d"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TagTable.cs",
+      "sha256": "e97d0ada2fa4c1e07524fb8d8ad37c1205b58b73106e10041ae9ffea3bb7e774",
+      "bytes": 12604,
+      "blob": "3cb1f616c8e7005c0a638fc4ac2ee1047acb6368"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_Userdata.cs",
+      "sha256": "772f3194b25bdfc4d9249fbbea4ffcd36c61f3e7a79a674e493162ffcf100cfe",
+      "bytes": 18043,
+      "blob": "c0edc09dd2c68caf133065b30ffa25cc95910c8c"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_UserdataClosure.cs",
+      "sha256": "d60de8e13d46ebfe7d332644396dc0d37f0b4d3c3e5089baafad76e3495f2c2b",
+      "bytes": 22477,
+      "blob": "79030ee204238ca97dba833678814b90569742a5"
+    },
+    {
+      "path": "server/GS/LuaStringHash/GsFoundation.LuaStringHash.csproj",
+      "sha256": "2e855815fd1e9b7124ca42bdb4f719f927a89950cfe51b9d4ba5ab98a6b627e4",
+      "bytes": 686,
+      "blob": "a0d01625439773690b3153ca316f9e1d5c3d7022"
+    },
+    {
+      "path": "server/GS/LuaStringHash/Recovered_StringHash.cs",
+      "sha256": "8510e26445b6f107a40d8d4895e8381695bdf931c9b55c6f9fd5a3dc50e86727",
+      "bytes": 802,
+      "blob": "2a208916b158cf89156239913f1d4236e643f442"
+    },
+    {
+      "path": "tests/GsFoundation.LuaBaseOpenTail/GsFoundation.LuaBaseOpenTail.Tests.csproj",
+      "sha256": "f63abbf08fb6d37b85abc1a5ff318fb7285e119e9ded6421c7bab4502f7a33e9",
+      "bytes": 1225,
+      "blob": "bffee901dc12651d2aa76fa35b1490e3129f136a"
+    },
+    {
+      "path": "tests/GsFoundation.LuaBaseOpenTail/Program.cs",
+      "sha256": "0b08f13269e266c3254995b51de86982572eda2c8358a4bfc7f021dface3522b",
+      "bytes": 27509,
+      "blob": "d43550151257c19bd7a6a349ce0530b5c09c44b8"
+    },
+    {
+      "path": "tests/GsFoundation.LuaNodeRehash/GsFoundation.LuaNodeRehash.Tests.csproj",
+      "sha256": "d607883646174e90485f1890d8517cdbb1e803afe6028cf39faa3ea816b542a9",
+      "bytes": 1219,
+      "blob": "72822bf6bf46a202531533de273a01fe3887c275"
+    },
+    {
+      "path": "tests/GsFoundation.LuaNodeRehash/Program.cs",
+      "sha256": "e5e9f729bef33d6328fb6a98cc7683d7ddad3aa54a446ef1c1e4d84ee0a2ec54",
+      "bytes": 29566,
+      "blob": "c0d19c0a1a8dd8958c4f267d8e6789850d61de2e"
+    },
+    {
+      "path": "tests/GsFoundation.LuaStringReferences/GsFoundation.LuaStringReferences.Tests.csproj",
+      "sha256": "d2137ca9cbe2b960b7148e3c5dd23a2199f493216253bd86a372a3716c70dedf",
+      "bytes": 1231,
+      "blob": "43adc12ebf43629a40797d925dc128192cd6a35a"
+    },
+    {
+      "path": "tests/GsFoundation.LuaStringReferences/Program.cs",
+      "sha256": "e75ca79bcd49879d54b79add89433721a41ebcf7f3ca647d4543bfadb4b73316",
+      "bytes": 21225,
+      "blob": "999d58199f7f183d18f97fa088c256f59691bc3b"
+    },
+    {
+      "path": "tests/GsFoundation.LuaUserdataInitialization/GsFoundation.LuaUserdataInitialization.Tests.csproj",
+      "sha256": "5cf6beed15c79bebadc3adf1c946cf006b8edd9b90eae6b0d2735de21a2a2b0c",
+      "bytes": 1243,
+      "blob": "16e4aaf8e4ff4ee0bd02b88316bce41280743cb6"
+    },
+    {
+      "path": "tests/GsFoundation.LuaUserdataInitialization/Program.cs",
+      "sha256": "a46ba7aa60bd74c56c760efbc2b5450d42f91c102fdc61e491505c3720099366",
+      "bytes": 17859,
+      "blob": "4af78d8e0ac3c5246c4bb65ba775133c884c4158"
+    },
+    {
+      "path": "tests/GsFoundation.LuaUserdataLibraryRegistration/GsFoundation.LuaUserdataLibraryRegistration.Tests.csproj",
+      "sha256": "917c10653d83b531c5f101491dba0b23a730c2100245f78800cac9372af10732",
+      "bytes": 1255,
+      "blob": "a61753c8305b94183eda908bbdf0c78b8e0def29"
+    },
+    {
+      "path": "tests/GsFoundation.LuaUserdataLibraryRegistration/Program.cs",
+      "sha256": "fbfb8d8f19d9a16eb919df559cbd33adc957ab36c64ae3aaf4a847554d185308",
+      "bytes": 25055,
+      "blob": "16c85a188dd996da4e32c103562b7e95816fa114"
+    }
+  ],
+  "documentationCommit": "7af4816bb71655537ad0bda1f3b737970af4555c"
+}

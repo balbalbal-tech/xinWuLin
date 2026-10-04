@@ -1,0 +1,110 @@
+{
+  "identicalFiles": 15,
+  "comparisons": [
+    {
+      "suite": "lua-userdata-initialization",
+      "file": "phase-vectors.json",
+      "beforeSha256": "7cebfc138bce77c6dc796a2241f11dee5c05faf2a84683bafece40d73b636ebe",
+      "currentSha256": "7cebfc138bce77c6dc796a2241f11dee5c05faf2a84683bafece40d73b636ebe",
+      "bytes": 59028
+    },
+    {
+      "suite": "lua-userdata-initialization",
+      "file": "results.json",
+      "beforeSha256": "14912652b0e4a21e0680a3df4fcef6bcd33ba07f03072a2c83841a51be4a14e4",
+      "currentSha256": "14912652b0e4a21e0680a3df4fcef6bcd33ba07f03072a2c83841a51be4a14e4",
+      "bytes": 94
+    },
+    {
+      "suite": "lua-userdata-initialization",
+      "file": "userdata-vectors.json",
+      "beforeSha256": "e09a78a0af71515ed5a373dcfba24f338a641e3763bdf718341c45a065aae3f9",
+      "currentSha256": "e09a78a0af71515ed5a373dcfba24f338a641e3763bdf718341c45a065aae3f9",
+      "bytes": 34778
+    },
+    {
+      "suite": "lua-userdata-library-registration",
+      "file": "phase-vectors.json",
+      "beforeSha256": "72bcfd3fceffad026c57375b4e2bd49530925f0d2b37b14aa5a7c2724201339b",
+      "currentSha256": "72bcfd3fceffad026c57375b4e2bd49530925f0d2b37b14aa5a7c2724201339b",
+      "bytes": 142115
+    },
+    {
+      "suite": "lua-userdata-library-registration",
+      "file": "registration-vectors.json",
+      "beforeSha256": "72d8d76162a20d2e96f8b040430371b2e16cbc4959c193df1644ab01b839ce55",
+      "currentSha256": "72d8d76162a20d2e96f8b040430371b2e16cbc4959c193df1644ab01b839ce55",
+      "bytes": 539524
+    },
+    {
+      "suite": "lua-userdata-library-registration",
+      "file": "results.json",
+      "beforeSha256": "8bb7a5ea33604dfbd34ae19d9e5c3ac7a8a205d4f4c70d45ca2a66b0c0eaddc9",
+      "currentSha256": "8bb7a5ea33604dfbd34ae19d9e5c3ac7a8a205d4f4c70d45ca2a66b0c0eaddc9",
+      "bytes": 100
+    },
+    {
+      "suite": "lua-string-references",
+      "file": "mixed-vectors.json",
+      "beforeSha256": "00f3c701e3bc57cf572a21665702c6f123c872c05c167aff310a50c5ac4345c9",
+      "currentSha256": "00f3c701e3bc57cf572a21665702c6f123c872c05c167aff310a50c5ac4345c9",
+      "bytes": 79547
+    },
+    {
+      "suite": "lua-string-references",
+      "file": "phase-vectors.json",
+      "beforeSha256": "3ef8b8750845e9c415a7e6228988bd3877846b504b63ecb3554d36cff7996769",
+      "currentSha256": "3ef8b8750845e9c415a7e6228988bd3877846b504b63ecb3554d36cff7996769",
+      "bytes": 110620
+    },
+    {
+      "suite": "lua-string-references",
+      "file": "reference-vectors.json",
+      "beforeSha256": "92e8837a232557c80d3a7fc13790bcb00a673e9b1e2817aab3d9dd6a5a954998",
+      "currentSha256": "92e8837a232557c80d3a7fc13790bcb00a673e9b1e2817aab3d9dd6a5a954998",
+      "bytes": 124575
+    },
+    {
+      "suite": "lua-string-references",
+      "file": "results.json",
+      "beforeSha256": "c949da61efb8fc447cf85f207aac4f0397741e02f969b9d0654274f2e6bbd138",
+      "currentSha256": "c949da61efb8fc447cf85f207aac4f0397741e02f969b9d0654274f2e6bbd138",
+      "bytes": 88
+    },
+    {
+      "suite": "lua-base-open-tail",
+      "file": "results.json",
+      "beforeSha256": "2c3db47514ee3c243610777ecedd0c292fa523cb9334968a50e211feb98d635e",
+      "currentSha256": "2c3db47514ee3c243610777ecedd0c292fa523cb9334968a50e211feb98d635e",
+      "bytes": 86
+    },
+    {
+      "suite": "lua-base-open-tail",
+      "file": "tail-vectors.json",
+      "beforeSha256": "60f74485d53ae087cc541ffb107a15895aad6f80bc111742440f0937cbe2675d",
+      "currentSha256": "60f74485d53ae087cc541ffb107a15895aad6f80bc111742440f0937cbe2675d",
+      "bytes": 208934
+    },
+    {
+      "suite": "lua-node-rehash",
+      "file": "phase-vectors.json",
+      "beforeSha256": "e89b81e97e52c4a3b5f71e244debbdd35580551c9cdab0abb4100947d3eed62b",
+      "currentSha256": "e89b81e97e52c4a3b5f71e244debbdd35580551c9cdab0abb4100947d3eed62b",
+      "bytes": 1167419
+    },
+    {
+      "suite": "lua-node-rehash",
+      "file": "registration-vectors.json",
+      "beforeSha256": "99abed2560c9404746f4885d548bc04853a091430b7de359b889b5ac8b555231",
+      "currentSha256": "99abed2560c9404746f4885d548bc04853a091430b7de359b889b5ac8b555231",
+      "bytes": 1721465
+    },
+    {
+      "suite": "lua-node-rehash",
+      "file": "results.json",
+      "beforeSha256": "e4c6ac51ed3e9187780ea14a16dafc0b588fd2f35c590462e1e56912994fcd8a",
+      "currentSha256": "e4c6ac51ed3e9187780ea14a16dafc0b588fd2f35c590462e1e56912994fcd8a",
+      "bytes": 164
+    }
+  ]
+}

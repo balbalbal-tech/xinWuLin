@@ -42,7 +42,7 @@ public sealed partial class Recovered_TableNodes
     private Recovered_ClosureAtF89ce4?[]? _closureValues;
     private bool _stringWriteStopped;
     public long NewStringValueReferenceBackingBytes =>
-        ((_stringKeys?.LongLength ?? 0) + (_closureValues?.LongLength ?? 0)) * IntPtr.Size + NewStringOnlyValueReferenceBackingBytes;
+        ((_stringKeys?.LongLength ?? 0) + (_closureValues?.LongLength ?? 0)) * IntPtr.Size + NewStringOnlyValueReferenceBackingBytes + NewUserdataValueReferenceBackingBytes;
     public bool NewStringWriteIncomplete => _stringWriteStopped;
     public New_TableNodeReferenceObservation<Recovered_StringAtF8ed61> NewObserveStringKey(int index)
     {
@@ -106,7 +106,7 @@ public sealed partial class Recovered_TableNodes
     internal void Recovered_ValueReferenceAtF92d50(int index, Recovered_ClosureAtF89ce4 closure)
     { NewDropStringValueForClosureWrite(index); _closureValues![index] = closure; _known!.AsSpan(index * 40 + 24, 8).Fill((byte)New_TableByteKind.ManagedReference); }
     internal void NewStopStringWrite() => _stringWriteStopped = true;
-    private void NewReleaseStringValueReferences() { NewReleaseStringOnlyValues(); _stringKeys = null; _closureValues = null; NewReleaseNodeLinks(); }
+    private void NewReleaseStringValueReferences() { NewReleaseUserdataValues(); NewReleaseStringOnlyValues(); _stringKeys = null; _closureValues = null; NewReleaseNodeLinks(); }
 }
 internal readonly record struct New_NodeSourceWord(ulong Bits, byte KnownMask);
 internal readonly record struct New_NodeClosureSource(New_StackPosition Position, Recovered_ClosureAtF89ce4 Closure, New_NodeSourceWord FirstWord);

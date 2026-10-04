@@ -119,7 +119,7 @@ public sealed partial class Recovered_TableNodes
     public New_TableNodeReferenceObservation<Recovered_StringAtF8ed61> NewObserveStringValue(int index)
     { _ = GetPosition(index); return PointerKnown(index, 24) && _stringValues?[index] is { } value ? new(true, value) : new(false, null); }
     private void NewReleaseStringOnlyValues() => _stringValues = null;
-    private void NewDropStringValueForClosureWrite(int index) { if (_stringValues is not null) _stringValues[index] = null; }
+    private void NewDropStringValueForClosureWrite(int index) { NewDropUserdataValueForOtherWrite(index); if (_stringValues is not null) _stringValues[index] = null; }
     internal void NewAllocateStringOnlyValues() => _stringValues ??= new Recovered_StringAtF8ed61?[Count];
     internal void NewStoreStringValueByte(int index, int offset, byte raw, New_StackCellByteKind kind)
     {
@@ -127,7 +127,7 @@ public sealed partial class Recovered_TableNodes
         _known![index * 40 + 16 + offset] = (byte)(kind == New_StackCellByteKind.SourceScalar ? New_TableByteKind.SourceScalar : New_TableByteKind.Unknown);
     }
     internal void Recovered_StringValueReferenceAtF92d50(int index, Recovered_StringAtF8ed61 value)
-    { _closureValues![index] = null; _stringValues![index] = value; _known!.AsSpan(index * 40 + 24, 8).Fill((byte)New_TableByteKind.ManagedReference); }
+    { NewDropUserdataValueForOtherWrite(index); _closureValues![index] = null; _stringValues![index] = value; _known!.AsSpan(index * 40 + 24, 8).Fill((byte)New_TableByteKind.ManagedReference); }
 }
 
 public static partial class Recovered_TableNodeStrings

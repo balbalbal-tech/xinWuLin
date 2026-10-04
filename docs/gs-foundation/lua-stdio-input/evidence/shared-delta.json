@@ -1,0 +1,41 @@
+{
+  "sharedFiles": 4,
+  "files": [
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_StringReferenceInitialization.cs",
+      "beforeSha256": "f640be334190ca4d5e7895b46b2e4e1860c2cc6e4c61c909dcaae6a6c6ad371a",
+      "beforeBytes": 7232,
+      "afterSha256": "afe09e42e90fae801fff22e30f3c3c557d3dc3a07eba3ba682e83020f1792956",
+      "afterBytes": 7582,
+      "patch": "docs/gs-foundation/lua-stdio-input/evidence/patches/Recovered_StringReferenceInitialization.patch",
+      "patchSha256": "8b5be2cecbc4820dd559c023bdf53b74250a643aeb4653ec729afa30a432d1ce"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StringValue.cs",
+      "beforeSha256": "1ba76a53eff99deb9934aaf74e99058ac0d66ce65887ef3c5bb5fbb908223dc1",
+      "beforeBytes": 14402,
+      "afterSha256": "fe60bf39f22fe25fa022189737aa657557825aa34fe5e19caeefef8534d5790a",
+      "afterBytes": 14486,
+      "patch": "docs/gs-foundation/lua-stdio-input/evidence/patches/Recovered_StringValue.patch",
+      "patchSha256": "5de03e72ddf3c5d69732f9818e58b4d7b34675f16a2685d0f0aaaee85c26cd32"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs",
+      "beforeSha256": "e56f46bf3d6a87d105d41e599c6d8a5c970b0b7d500b1dd6dc8af4d1362e97cd",
+      "beforeBytes": 16228,
+      "afterSha256": "068803dcae0184ce061f5374d658e2bb0a0a1c9a8062104faca01e72acd8c801",
+      "afterBytes": 16296,
+      "patch": "docs/gs-foundation/lua-stdio-input/evidence/patches/Recovered_TableNodeStrings.patch",
+      "patchSha256": "af49ff62f4e887fc57975841a43c06ca6bc3292779258f842b127f12bc6b7734"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_Userdata.cs",
+      "beforeSha256": "772f3194b25bdfc4d9249fbbea4ffcd36c61f3e7a79a674e493162ffcf100cfe",
+      "beforeBytes": 18043,
+      "afterSha256": "f114031ed349669abaaa52fd89ad76274d4644ecf216f32bed42cbfe0c7fd6ec",
+      "afterBytes": 18206,
+      "patch": "docs/gs-foundation/lua-stdio-input/evidence/patches/Recovered_Userdata.patch",
+      "patchSha256": "cf471205db865442fec55cfa47c5d4b53896344ee6697869070ffc30e9de4747"
+    }
+  ]
+}
