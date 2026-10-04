@@ -19,7 +19,7 @@ public sealed record New_FreshTableLimits
 }
 
 /// <summary>Actual owned 40-byte nodes plus byte-level evidence. No default payload bits become known.</summary>
-public sealed class Recovered_TableNodes
+public sealed partial class Recovered_TableNodes
 {
     private byte[]? _bytes;
     private byte[]? _known;
@@ -32,7 +32,7 @@ public sealed class Recovered_TableNodes
         if (_bytes is null) throw new ObjectDisposedException(nameof(Recovered_TableNodes));
         if (index < 0 || index >= Count || offset < 0 || offset >= 40) throw new ArgumentOutOfRangeException();
         int at = checked(index * 40 + offset); var kind = (New_TableByteKind)_known![at];
-        return new(kind == New_TableByteKind.Unknown ? null : _bytes[at], kind);
+        return new(kind is New_TableByteKind.Unknown or New_TableByteKind.ManagedReference ? null : _bytes[at], kind);
     }
     public New_TableNodePosition GetPosition(int index)
     {
@@ -54,7 +54,7 @@ public sealed class Recovered_TableNodes
             Array.Fill(_known!, (byte)New_TableByteKind.SourceNullPointer, at + 32, 8);
         }
     }
-    internal void NewReleaseBacking() { _bytes = null; _known = null; }
+    internal void NewReleaseBacking() { NewReleaseStringValueReferences(); _bytes = null; _known = null; }
 }
 
 /// <summary>Held source table header with real managed next/mark/storage identities, never native addresses.</summary>

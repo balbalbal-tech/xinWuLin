@@ -1,0 +1,48 @@
+{
+  "sourceElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceLookup": "0xf8f2c6..0xf8f344",
+  "sourceSetBranches": "0xf8f9bc..0xf8fb98: keytype3 with actual nil-main or existing same identity only",
+  "sourceValueCopy": "0xf92d3b..0xf92d54",
+  "originalSymbolsRecovered": false,
+  "sharedExistingFile": "server/GS/LuaFreshTable/Recovered_FreshTable.cs",
+  "sharedDeltaCount": 3,
+  "normalOrder": [
+    "NEW owner/liveness/source/budget admission",
+    "actual source main slot/equality/null-next",
+    "new key word0",
+    "new key reference",
+    "actual firstfree key read",
+    "nil branch leaves firstfree unchanged",
+    "independent actual stack reread",
+    "value word0 knowledge",
+    "same actual closure reference"
+  ],
+  "knownness": "type words from source; unwritten padding and nonnull pointer bits unknown",
+  "metadataBytes": "two actual typed arrays, 2*Count*IntPtr.Size; no source b0 charge",
+  "unsupported": [
+    "collision",
+    "nonnull next chain",
+    "other key/value types",
+    "firstfree scan",
+    "rehash",
+    "tag dispatch",
+    "protected wrapper",
+    "global setter and pop"
+  ],
+  "newFailure": "preserve completed source key writes and terminal node-write state; no retry or native error return",
+  "nativeOrLuaExecuted": false,
+  "worlddbUsed": false,
+  "newStringProducerAdmission": {
+    "writes": "key.Owner._pendingStringResize must be null; property reads actual field, no token",
+    "blockedPhases": [
+      "awaiting",
+      "failed",
+      "abandoned"
+    ],
+    "scope": "all keys belonging to that owner, including previously normally returned keys",
+    "success": "actual successful Advance clears pending and permits later node writes",
+    "lookup": "readonly diagnostic may inspect held incomplete object; never a normal intern-return claim",
+    "beforeEffects": true,
+    "existingStringStorageChanged": false
+  }
+}

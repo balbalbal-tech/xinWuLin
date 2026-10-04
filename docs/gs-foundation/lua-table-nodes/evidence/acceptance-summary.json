@@ -1,0 +1,83 @@
+{
+  "status": "FROZEN_ACTUAL_TABLE_NODES_PASS",
+  "baselinePublishedCommit": "dd01b83daf088985bda5fac7cf5e172e42919377",
+  "tests": {
+    "scenarios": 26,
+    "checks": 974,
+    "vectors": 8,
+    "guardVectors": 5,
+    "privateCorruptStateFixtures": true,
+    "nativeOrLuaExecution": false,
+    "globalWriteOrStackPop": false
+  },
+  "sourceAndModel": {
+    "status": "TABLE_NODES_ORIGINAL_AND_MODEL_PASS",
+    "checks": 740,
+    "originalFunctionRanges": 5,
+    "originalBytes": 1125,
+    "instructions": 32,
+    "directCalls": 5,
+    "historicalFullFiles": 265,
+    "prefixVectors": 8,
+    "stringGuardVectors": 5,
+    "nativeOrLuaExecuted": false,
+    "globalOrProtectedInitializationImplemented": false
+  },
+  "compatibility": {
+    "status": "EXACT_NODES_VARIANT_COMPATIBILITY_PASS",
+    "checks": 34
+  },
+  "historicalProof": {
+    "exactFiles": 265,
+    "targetRecheckedUnchanged": true,
+    "exactSourceReconstructionStages": 9,
+    "unchangedStaticVerifiersActuallyRun": 14,
+    "oldStaticChecks": 38302,
+    "earlierHistoricalBuildsReusedNotRerun": true,
+    "originalEnum8BuildReusedFromDd01b83": true,
+    "oldManifestsAndCheckersUnchanged": true
+  },
+  "currentBehavior": {
+    "oldCSharpSuitesActuallyBuiltAndRun": 14,
+    "unchangedOldOutputFiles": 35,
+    "currentAndDefaultReleaseBuilds": 16,
+    "warnings": 0,
+    "errors": 0,
+    "defaultOutputsByteIdentical": 4,
+    "regeneratedEvidenceByteIdentical": 2,
+    "priorStrictCheckerStillRejectsNewSourceSet": true
+  },
+  "production": {
+    "existingFilesChanged": 1,
+    "exactReversibleChanges": 3,
+    "newSourceFiles": 1,
+    "sharedAfterSha256": "24d410b0f48307de9cf1e6ba85d888acf377312e1035a41a38a89a492b77ae8d",
+    "newPartialSha256": "956e5b303570b9ab8c69c25939c3d7938b47b2bbe3b60083b40798218d8e8869"
+  },
+  "boundaries": {
+    "lookupAndNilMainOrExistingKeyOnly": true,
+    "noStackPop": true,
+    "noTagDispatch": true,
+    "noProtectedStartup": true,
+    "noOriginalGsNativeLuaExecution": true,
+    "noWorlddb": true,
+    "fullServerBuildNotRunByWorker": true
+  },
+  "revision": "reviewed-v2-string-pending-admission",
+  "reviewedV1ManifestSha256": "0910f8ce80ae4d8fca5cd7ac9f6dca70bd7b399895d8b31f97e3cdad6132ba3f",
+  "targetV1PayloadVerifiedUnchanged": true,
+  "v2Changes": {
+    "existingStringStorageChanged": false,
+    "newBucketOwnerPartialReadonlyProperty": true,
+    "pendingOwnerBlocksAllNodeWrites": true,
+    "readonlyLookupRemainsDiagnostic": true,
+    "phasesTested": [
+      "awaiting",
+      "failed",
+      "abandoned-after-failure",
+      "abandoned-awaiting",
+      "completed"
+    ],
+    "nativeSourceGuardClaimed": false
+  }
+}

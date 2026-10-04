@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "66fc3f1de84e67dead5bafaf60b976b749460d54",
+  "frozenManifestSha256": "071b8e09e6bddebf7798c3d6a7fa667e784d3268b6c8a3a5dd6445ec890d89c4",
+  "payloadFilesIncludingManifest": 23,
+  "existingProductionChanges": 1,
+  "exactExistingDeltaParts": 3,
+  "newProductionFiles": 1,
+  "parentIndependentValidation": {
+    "newScenarios": 26,
+    "newAssertions": 974,
+    "sourceAndModelChecks": 740,
+    "compatibilityCases": 34,
+    "exactDependencyFiles": 265,
+    "historicalSourceLayers": 9,
+    "oldStaticVerifiersActuallyRun": 14,
+    "oldCurrentCSharpSuitesActuallyRun": 14,
+    "oldBehaviorOutputFilesIdentical": 35,
+    "currentAndDefaultReleaseBuilds": 16,
+    "defaultOutputsIdentical": 4,
+    "regeneratedEvidenceIdentical": 2,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0,
+    "priorHistoricalBuildMatricesReusedNotRerun": true
+  },
+  "reviewAndCorrection": {
+    "actualTypedOwnershipAndSourceOrderReviewed": true,
+    "reviewedV1ManifestSha256": "0910f8ce80ae4d8fca5cd7ac9f6dca70bd7b399895d8b31f97e3cdad6132ba3f",
+    "pendingStringProducerAdmissionGapClosedBeforePublication": true,
+    "newGuardChecksActualPendingField": true,
+    "guardCoversAwaitingFailedAbandonedAndSuccess": true,
+    "lookupRemainsReadonlyDiagnostic": true,
+    "existingStringStorageUnchanged": true,
+    "allocationFailureAndSecondCaptureChangedStateNotDirectRuntimeInjected": true
+  },
+  "parentLogSha256": {
+    "lua-table-nodes-v2-parent-tests.txt": "92e8c92450b66efa327f359b2d7e9ba7fa51024c3a643c1fc08e2560dad94545",
+    "lua-table-nodes-parent-clean-build.txt": "acf938e4bb5f9aa19a2d4c382b76a37350833f855cd1b1b63df54d0792b2998d"
+  },
+  "boundaries": [
+    "Real nodes own actual string/closure references; only nil-main-slot and existing-key branches are complete.",
+    "Collision/firstfree scan/rehash boundaries preserve actual prior writes and block subsequent mutation; no whole generic setter claim.",
+    "NEW admission refuses node writes while the actual string owner retains unfinished resize, including abandoned prefixes.",
+    "Global assignment/context/tag/protected callback and final stack pop remain separate; no VM or ServerReady claim.",
+    "Old source manifests and checkers stay exact; prior 72 historical builds and original enum8 run are explicitly reused."
+  ]
+}

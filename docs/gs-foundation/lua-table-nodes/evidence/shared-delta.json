@@ -1,0 +1,20 @@
+{
+  "path": "server/GS/LuaFreshTable/Recovered_FreshTable.cs",
+  "beforeSha256": "862139b36cd0dab5bb2d18cf22a1dd72022a7da05be71df9abbdae73468c91ad",
+  "afterSha256": "24d410b0f48307de9cf1e6ba85d888acf377312e1035a41a38a89a492b77ae8d",
+  "beforeSnapshot": "docs/gs-foundation/lua-table-nodes/evidence/before/Recovered_FreshTable.cs",
+  "delta": [
+    {
+      "before": "public sealed class Recovered_TableNodes",
+      "after": "public sealed partial class Recovered_TableNodes"
+    },
+    {
+      "before": "return new(kind == New_TableByteKind.Unknown ? null : _bytes[at], kind);",
+      "after": "return new(kind is New_TableByteKind.Unknown or New_TableByteKind.ManagedReference ? null : _bytes[at], kind);"
+    },
+    {
+      "before": "internal void NewReleaseBacking() { _bytes = null; _known = null; }",
+      "after": "internal void NewReleaseBacking() { NewReleaseStringValueReferences(); _bytes = null; _known = null; }"
+    }
+  ]
+}

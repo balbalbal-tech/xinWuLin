@@ -543,6 +543,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The fixed headroom operation](setup-headroom/README.md) now writes2c00 into the last two reserved bytes of the same actual buffer. Payload, sizes, references, budgets and generator state remain unchanged. Independent parent validation builds three separate before/current source/test profiles in both configurations: historical counts remain Buffer200,343/Producer79,796, while new suites pass200,380/79,851. Eleven before hashes, six reversible deltas, six source instruction spans and the clean full server pass. [Integration evidence](setup-headroom-integration.json) records38 worker-killed mutants, including seven new header cases, and the exact test limits. Real send/setup, lazy actual-clock binding and accepted-descriptor integration remain unimplemented; no network is used by this slice.
 
+## Stage 122: actual string-key nodes and closure value copies
+
+[The real table-node slice](lua-table-nodes/README.md) now performs interned identity lookup, nil-main insertion and same-key closure overwrite on the held nodes, preserving firstfree and unknown-pointer semantics. Review found an unfinished-string-producer admission gap; the final NEW guard reads the actual pending resize field and blocks writes until normal completion, while lookup remains diagnostic. Independent acceptance passes26 scenarios/974 assertions,740 source/model checks and34 compatibility cases. All265 historical dependencies, nine source layers, fourteen old static verifiers and fourteen current C# suites/35 outputs remain exact; sixteen current/default builds and the clean full server pass. [Integration evidence](lua-table-nodes-integration.json) records explicit reuse of older historical build matrices. General collisions/rehash, global assignment and protected initialization remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
