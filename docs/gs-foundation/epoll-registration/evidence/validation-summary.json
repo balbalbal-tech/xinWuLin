@@ -1,0 +1,228 @@
+{
+  "baselineCommit": "85582277781e5ed754638bcd5ddcc0b05816bb4e",
+  "newSuite": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "scenariosEach": 8,
+    "assertionsEach": 310,
+    "actualOwnLoopbackCandidatesEach": 42
+  },
+  "historicalRuns": [
+    {
+      "source": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "normal",
+      "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}",
+      "exitCode": 0
+    },
+    {
+      "source": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "--resolver-conflict",
+      "summary": "RESULT isolatedBinding assertions=3",
+      "exitCode": 0
+    },
+    {
+      "source": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "--binding-failure",
+      "summary": "RESULT isolatedBinding assertions=3",
+      "exitCode": 0
+    },
+    {
+      "source": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "normal",
+      "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}",
+      "exitCode": 0
+    },
+    {
+      "source": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "--resolver-conflict",
+      "summary": "RESULT isolatedBinding assertions=3",
+      "exitCode": 0
+    },
+    {
+      "source": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "--binding-failure",
+      "summary": "RESULT isolatedBinding assertions=3",
+      "exitCode": 0
+    },
+    {
+      "source": "before",
+      "suite": "AcceptCandidate",
+      "configuration": "Debug",
+      "mode": "normal",
+      "summary": "{\"scenarios\":9,\"checks\":810,\"realAccepted\":79,\"realWouldBlock\":66,\"newFailures\":9,\"flagsBeforeWrapper\":2,\"flagsAfterWrapper\":2,\"fdFlagsBeforeWrapper\":0,\"fdFlagsAfterWrapper\":0,\"countBefore\":66,\"countAfter\":66,\"sourceHelperCompleted\":false,\"setupSends\":0,\"epollRegistrations\":0,\"asyncInstalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"rareErrorsModelOnly\":true}",
+      "exitCode": 0
+    },
+    {
+      "source": "before",
+      "suite": "AcceptCandidate",
+      "configuration": "Release",
+      "mode": "normal",
+      "summary": "{\"scenarios\":9,\"checks\":810,\"realAccepted\":79,\"realWouldBlock\":66,\"newFailures\":9,\"flagsBeforeWrapper\":2,\"flagsAfterWrapper\":2,\"fdFlagsBeforeWrapper\":0,\"fdFlagsAfterWrapper\":0,\"countBefore\":66,\"countAfter\":66,\"sourceHelperCompleted\":false,\"setupSends\":0,\"epollRegistrations\":0,\"asyncInstalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"rareErrorsModelOnly\":true}",
+      "exitCode": 0
+    },
+    {
+      "source": "before",
+      "suite": "AsyncInitResources",
+      "configuration": "Debug",
+      "mode": "normal",
+      "summary": "{\"scenarios\":9,\"assertions\":492,\"actualCandidates\":51,\"sourceGsExecuted\":false,\"formalEpollRegistration\":false,\"callbackExecution\":false}",
+      "exitCode": 0
+    },
+    {
+      "source": "before",
+      "suite": "AsyncInitResources",
+      "configuration": "Release",
+      "mode": "normal",
+      "summary": "{\"scenarios\":9,\"assertions\":492,\"actualCandidates\":51,\"sourceGsExecuted\":false,\"formalEpollRegistration\":false,\"callbackExecution\":false}",
+      "exitCode": 0
+    },
+    {
+      "source": "before",
+      "suite": "AsyncResourceRelease",
+      "configuration": "Debug",
+      "mode": "normal",
+      "summary": "PASS 8 scenarios / 203 assertions / 21 actual own-loopback candidates",
+      "exitCode": 0
+    },
+    {
+      "source": "before",
+      "suite": "AsyncResourceRelease",
+      "configuration": "Release",
+      "mode": "normal",
+      "summary": "PASS 8 scenarios / 203 assertions / 21 actual own-loopback candidates",
+      "exitCode": 0
+    },
+    {
+      "source": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "normal",
+      "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}",
+      "exitCode": 0
+    },
+    {
+      "source": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "--resolver-conflict",
+      "summary": "RESULT isolatedBinding assertions=3",
+      "exitCode": 0
+    },
+    {
+      "source": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "--binding-failure",
+      "summary": "RESULT isolatedBinding assertions=3",
+      "exitCode": 0
+    },
+    {
+      "source": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "normal",
+      "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}",
+      "exitCode": 0
+    },
+    {
+      "source": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "--resolver-conflict",
+      "summary": "RESULT isolatedBinding assertions=3",
+      "exitCode": 0
+    },
+    {
+      "source": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "--binding-failure",
+      "summary": "RESULT isolatedBinding assertions=3",
+      "exitCode": 0
+    },
+    {
+      "source": "current",
+      "suite": "AcceptCandidate",
+      "configuration": "Debug",
+      "mode": "normal",
+      "summary": "{\"scenarios\":9,\"checks\":810,\"realAccepted\":79,\"realWouldBlock\":66,\"newFailures\":9,\"flagsBeforeWrapper\":2,\"flagsAfterWrapper\":2,\"fdFlagsBeforeWrapper\":0,\"fdFlagsAfterWrapper\":0,\"countBefore\":66,\"countAfter\":66,\"sourceHelperCompleted\":false,\"setupSends\":0,\"epollRegistrations\":0,\"asyncInstalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"rareErrorsModelOnly\":true}",
+      "exitCode": 0
+    },
+    {
+      "source": "current",
+      "suite": "AcceptCandidate",
+      "configuration": "Release",
+      "mode": "normal",
+      "summary": "{\"scenarios\":9,\"checks\":810,\"realAccepted\":79,\"realWouldBlock\":66,\"newFailures\":9,\"flagsBeforeWrapper\":2,\"flagsAfterWrapper\":2,\"fdFlagsBeforeWrapper\":0,\"fdFlagsAfterWrapper\":0,\"countBefore\":66,\"countAfter\":66,\"sourceHelperCompleted\":false,\"setupSends\":0,\"epollRegistrations\":0,\"asyncInstalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"rareErrorsModelOnly\":true}",
+      "exitCode": 0
+    },
+    {
+      "source": "current",
+      "suite": "AsyncInitResources",
+      "configuration": "Debug",
+      "mode": "normal",
+      "summary": "{\"scenarios\":9,\"assertions\":492,\"actualCandidates\":51,\"sourceGsExecuted\":false,\"formalEpollRegistration\":false,\"callbackExecution\":false}",
+      "exitCode": 0
+    },
+    {
+      "source": "current",
+      "suite": "AsyncInitResources",
+      "configuration": "Release",
+      "mode": "normal",
+      "summary": "{\"scenarios\":9,\"assertions\":492,\"actualCandidates\":51,\"sourceGsExecuted\":false,\"formalEpollRegistration\":false,\"callbackExecution\":false}",
+      "exitCode": 0
+    },
+    {
+      "source": "current",
+      "suite": "AsyncResourceRelease",
+      "configuration": "Debug",
+      "mode": "normal",
+      "summary": "PASS 8 scenarios / 203 assertions / 21 actual own-loopback candidates",
+      "exitCode": 0
+    },
+    {
+      "source": "current",
+      "suite": "AsyncResourceRelease",
+      "configuration": "Release",
+      "mode": "normal",
+      "summary": "PASS 8 scenarios / 203 assertions / 21 actual own-loopback candidates",
+      "exitCode": 0
+    }
+  ],
+  "staticGroups": 5,
+  "sourceEvidenceNegativeCases": 27,
+  "successfulBaselineBuilds": 18,
+  "warnings": 0,
+  "errors": 0,
+  "compiledMutations": {
+    "compiled": 14,
+    "nonzeroExits": 14,
+    "criterion": "Successfully compiled mutant exits nonzero. Cleanup refusals may mask earlier assertions; no claim that every intended primary assertion is terminal. Compiler failure and timeout never count."
+  },
+  "workerCleanServerBuild": false,
+  "sharedProductionFiles": 5,
+  "newProductionFiles": 2,
+  "sharedTestsChanged": 0,
+  "originalExecuted": false,
+  "limits": [
+    "Internal unpublished registration only; no complete formal accept or owning installed result",
+    "No production epoll_wait, event dispatch, callable transforms or Ready API",
+    "The independent Init core is not registration-gated; future formal composition must enforce the same actual body",
+    "Native close errors, fd0 acquisition, real identity exhaustion and abandoned-owner finalization were not runtime-observed",
+    "Counter boundary uses only a labelled arithmetic model; the real process sequence is never reset"
+  ]
+}

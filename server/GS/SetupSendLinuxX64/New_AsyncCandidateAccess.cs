@@ -11,7 +11,7 @@ public sealed partial class NewLinuxAcceptedCandidate
     internal NewAsyncCandidateAccess NewBorrowForAsyncResources() => NewAsyncCandidateAccess.Acquire(this);
 
     // Actual private candidate access. No test getter or caller fd supplies authority.
-    internal sealed class NewAsyncCandidateAccess : IDisposable
+    internal sealed partial class NewAsyncCandidateAccess : IDisposable
     {
         private readonly NewLinuxAcceptedCandidate candidate;
         private readonly int threadId = Environment.CurrentManagedThreadId;

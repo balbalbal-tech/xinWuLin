@@ -667,6 +667,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The nine-entry path](lua-userdata-library-registration/README.md) duplicates the actual userdata TValue, creates nine separate one-upvalue closures sharing its head object, performs the real global writes and pushes_INPUT. Independent Release acceptance passes60 scenarios/846 checks,15,317 source/full-graph/byte checks and26 compatibility checks;586 exact dependencies and the latest clean server build pass0/0. [Integration evidence](lua-userdata-library-registration-integration.json) separates the worker’s12 builds and11 identical old JSON outputs. Two actual node relocations retain unrelated string and closure values. Final state is strings79,closures60,top2,firstfree18 and sourceB0=171058. The path stops before f99293 string-reference storage; registered functions, stdio and GC remain unexecuted.
 
+## Stage 153: actual unpublished epoll registration and retirement
+
+[The registration owner](epoll-registration/README.md) now performs real ADD/DEL with an actual body/candidate/epoll binding, non-reused NEW keys and bounded uncertain-retirement records. Independent Debug/Release each pass eight scenarios/310 checks with42 actual candidates, including real kernel event keys, EEXIST/ENOENT, copied-event rejection, descriptor reuse and concurrent closing. Five static groups/27 negatives and the latest clean server build pass0/0. [Integration evidence](epoll-registration-integration.json) separates24 identical old runs and fourteen compiled mutant nonzero exits. Close-return observations remain distinct from IsClosed/default values. The same-body formal install/ownership-transfer helper and production event pump are still unimplemented.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

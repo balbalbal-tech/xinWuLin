@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "7c1e76489768eea9e6166d75bf5bfe88806e2570",
+  "frozenManifestSha256": "7b3acd26f0e0b01bedb8477e37a9d281c4f15bfb5fd4b05a2523b527fcb88b66",
+  "payloadFiles": 66,
+  "privateSnapshotFiles": 94,
+  "unchangedDependencies": 28,
+  "sharedProductionFiles": 5,
+  "newProductionFiles": 2,
+  "oldTestChanges": 0,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newSuite": {
+      "configurations": [
+        "Debug",
+        "Release"
+      ],
+      "scenariosEach": 8,
+      "assertionsEach": 310,
+      "actualOwnLoopbackCandidatesEach": 42
+    },
+    "staticGroups": 5,
+    "sourceEvidence": {
+      "completeFunctions": 4,
+      "regions": 11,
+      "calls": 12,
+      "negativeCases": 27,
+      "pinnedSystemHeaders": [
+        {
+          "path": "/usr/include/x86_64-linux-gnu/sys/epoll.h",
+          "sha256": "866a47b9aa7fd18afa6a5a24d94b76f07fe8c20b8c857b3f732d1fd0e565ed04"
+        },
+        {
+          "path": "/usr/include/x86_64-linux-gnu/bits/epoll.h",
+          "sha256": "0b2d18de68991a191b55662f1e0f6fc3a2ac44b77a8cc53c035b9626cb30cc5d"
+        }
+      ]
+    },
+    "cleanServer": {
+      "committedSourceBase": "7c1e76489768eea9e6166d75bf5bfe88806e2570",
+      "cleanOwnFiles": 297,
+      "sourceInventorySha256": "aa8e62757340cdc54c9e34c8f97628eb843ef5d1ac58aa2cb8513ef1cfdfe8ff",
+      "overlays": {
+        "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs": "845ff4efe74a226fe8f32c291631735adece84c5d2c3b24bf1bf3fbcd9f1d553",
+        "server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs": "edc0105c551adbd914b08ac7d5c3c56bf1f34ba9855bd7933ce6d3e0f1ce61b0",
+        "server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs": "f03251ee46fc6ac902f283991e5d72a1bb06a48109a522168432e6a82353f896",
+        "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs": "db3cfa6f448066479fbeea8486c2ab289f5be1e898dc4fdf6c96a7ad7020dbb3",
+        "server/GS/AsyncStream/New_AsyncResourceSession.cs": "5f868baa13ef3b62279a5dc590691624eedcf6c2d79f640f0de1df2bc4b86bc5",
+        "server/GS/SetupSendLinuxX64/New_EpollRegistration.cs": "bb7da0b5398810b2f5cc68630fc3261640bf49846bb4465f7010b86f4993e316",
+        "server/GS/SetupSendLinuxX64/New_EpollCandidateControl.cs": "2ac820a9f00f9e19dd9478a5cfc56bfa3e1d41d4bbabdd8b752571483a33c6a7"
+      },
+      "mainCompileItems": 183,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/",
+        "GS/AsyncStream/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "32e92c091ada7c28e9e0255cd176ffe8202f1feebb2a886a83c960294b8a733f",
+        "GsFoundation.SetupPayload.dll": "d0993a509ec327e70bb4b099e25a9e344995a1498e30155a59b044f2c2aaa524",
+        "GsFoundation.SetupSend.LinuxX64.dll": "b77d420d4017220f0e07575283df921c7af35124ae2867eefb7ecadc15bfefa3",
+        "GsFoundation.SocketStartup.dll": "85cd6bf17bd1fac70a2d59b0e8ae74104d7dca4090bf3520bc5f1235e9ec0322",
+        "GsFoundation.AsyncStream.dll": "122e964589907fc51419b58bb6afa9042f30cfb712b1fcf974ef1b1db19dc1c6"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverStarted": false,
+      "originalExecuted": false,
+      "worldAssetsCopied": false
+    },
+    "oldBeforeCurrentMatrixRerunByParent": false,
+    "compiledMutantsRerunByParent": false
+  },
+  "workerAdditionalValidation": {
+    "historicalRuns": [
+      {
+        "source": "before",
+        "suite": "AcceptorStartup",
+        "configuration": "Debug",
+        "mode": "normal",
+        "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}",
+        "exitCode": 0
+      },
+      {
+        "source": "before",
+        "suite": "AcceptorStartup",
+        "configuration": "Debug",
+        "mode": "--resolver-conflict",
+        "summary": "RESULT isolatedBinding assertions=3",
+        "exitCode": 0
+      },
+      {
+        "source": "before",
+        "suite": "AcceptorStartup",
+        "configuration": "Debug",
+        "mode": "--binding-failure",
+        "summary": "RESULT isolatedBinding assertions=3",
+        "exitCode": 0
+      },
+      {
+        "source": "before",
+        "suite": "AcceptorStartup",
+        "configuration": "Release",
+        "mode": "normal",
+        "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}",
+        "exitCode": 0
+      },
+      {
+        "source": "before",
+        "suite": "AcceptorStartup",
+        "configuration": "Release",
+        "mode": "--resolver-conflict",
+        "summary": "RESULT isolatedBinding assertions=3",
+        "exitCode": 0
+      },
+      {
+        "source": "before",
+        "suite": "AcceptorStartup",
+        "configuration": "Release",
+        "mode": "--binding-failure",
+        "summary": "RESULT isolatedBinding assertions=3",
+        "exitCode": 0
+      },
+      {
+        "source": "before",
+        "suite": "AcceptCandidate",
+        "configuration": "Debug",
+        "mode": "normal",
+        "summary": "{\"scenarios\":9,\"checks\":810,\"realAccepted\":79,\"realWouldBlock\":66,\"newFailures\":9,\"flagsBeforeWrapper\":2,\"flagsAfterWrapper\":2,\"fdFlagsBeforeWrapper\":0,\"fdFlagsAfterWrapper\":0,\"countBefore\":66,\"countAfter\":66,\"sourceHelperCompleted\":false,\"setupSends\":0,\"epollRegistrations\":0,\"asyncInstalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"rareErrorsModelOnly\":true}",
+        "exitCode": 0
+      },
+      {
+        "source": "before",
+        "suite": "AcceptCandidate",
+        "configuration": "Release",
+        "mode": "normal",
+        "summary": "{\"scenarios\":9,\"checks\":810,\"realAccepted\":79,\"realWouldBlock\":66,\"newFailures\":9,\"flagsBeforeWrapper\":2,\"flagsAfterWrapper\":2,\"fdFlagsBeforeWrapper\":0,\"fdFlagsAfterWrapper\":0,\"countBefore\":66,\"countAfter\":66,\"sourceHelperCompleted\":false,\"setupSends\":0,\"epollRegistrations\":0,\"asyncInstalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"rareErrorsModelOnly\":true}",
+        "exitCode": 0
+      },
+      {
+        "source": "before",
+        "suite": "AsyncInitResources",
+        "configuration": "Debug",
+        "mode": "normal",
+        "summary": "{\"scenarios\":9,\"assertions\":492,\"actualCandidates\":51,\"sourceGsExecuted\":false,\"formalEpollRegistration\":false,\"callbackExecution\":false}",
+        "exitCode": 0
+      },
+      {
+        "source": "before",
+        "suite": "AsyncInitResources",
+        "configuration": "Release",
+        "mode": "normal",
+        "summary": "{\"scenarios\":9,\"assertions\":492,\"actualCandidates\":51,\"sourceGsExecuted\":false,\"formalEpollRegistration\":false,\"callbackExecution\":false}",
+        "exitCode": 0
+      },
+      {
+        "source": "before",
+        "suite": "AsyncResourceRelease",
+        "configuration": "Debug",
+        "mode": "normal",
+        "summary": "PASS 8 scenarios / 203 assertions / 21 actual own-loopback candidates",
+        "exitCode": 0
+      },
+      {
+        "source": "before",
+        "suite": "AsyncResourceRelease",
+        "configuration": "Release",
+        "mode": "normal",
+        "summary": "PASS 8 scenarios / 203 assertions / 21 actual own-loopback candidates",
+        "exitCode": 0
+      },
+      {
+        "source": "current",
+        "suite": "AcceptorStartup",
+        "configuration": "Debug",
+        "mode": "normal",
+        "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}",
+        "exitCode": 0
+      },
+      {
+        "source": "current",
+        "suite": "AcceptorStartup",
+        "configuration": "Debug",
+        "mode": "--resolver-conflict",
+        "summary": "RESULT isolatedBinding assertions=3",
+        "exitCode": 0
+      },
+      {
+        "source": "current",
+        "suite": "AcceptorStartup",
+        "configuration": "Debug",
+        "mode": "--binding-failure",
+        "summary": "RESULT isolatedBinding assertions=3",
+        "exitCode": 0
+      },
+      {
+        "source": "current",
+        "suite": "AcceptorStartup",
+        "configuration": "Release",
+        "mode": "normal",
+        "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}",
+        "exitCode": 0
+      },
+      {
+        "source": "current",
+        "suite": "AcceptorStartup",
+        "configuration": "Release",
+        "mode": "--resolver-conflict",
+        "summary": "RESULT isolatedBinding assertions=3",
+        "exitCode": 0
+      },
+      {
+        "source": "current",
+        "suite": "AcceptorStartup",
+        "configuration": "Release",
+        "mode": "--binding-failure",
+        "summary": "RESULT isolatedBinding assertions=3",
+        "exitCode": 0
+      },
+      {
+        "source": "current",
+        "suite": "AcceptCandidate",
+        "configuration": "Debug",
+        "mode": "normal",
+        "summary": "{\"scenarios\":9,\"checks\":810,\"realAccepted\":79,\"realWouldBlock\":66,\"newFailures\":9,\"flagsBeforeWrapper\":2,\"flagsAfterWrapper\":2,\"fdFlagsBeforeWrapper\":0,\"fdFlagsAfterWrapper\":0,\"countBefore\":66,\"countAfter\":66,\"sourceHelperCompleted\":false,\"setupSends\":0,\"epollRegistrations\":0,\"asyncInstalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"rareErrorsModelOnly\":true}",
+        "exitCode": 0
+      },
+      {
+        "source": "current",
+        "suite": "AcceptCandidate",
+        "configuration": "Release",
+        "mode": "normal",
+        "summary": "{\"scenarios\":9,\"checks\":810,\"realAccepted\":79,\"realWouldBlock\":66,\"newFailures\":9,\"flagsBeforeWrapper\":2,\"flagsAfterWrapper\":2,\"fdFlagsBeforeWrapper\":0,\"fdFlagsAfterWrapper\":0,\"countBefore\":66,\"countAfter\":66,\"sourceHelperCompleted\":false,\"setupSends\":0,\"epollRegistrations\":0,\"asyncInstalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"rareErrorsModelOnly\":true}",
+        "exitCode": 0
+      },
+      {
+        "source": "current",
+        "suite": "AsyncInitResources",
+        "configuration": "Debug",
+        "mode": "normal",
+        "summary": "{\"scenarios\":9,\"assertions\":492,\"actualCandidates\":51,\"sourceGsExecuted\":false,\"formalEpollRegistration\":false,\"callbackExecution\":false}",
+        "exitCode": 0
+      },
+      {
+        "source": "current",
+        "suite": "AsyncInitResources",
+        "configuration": "Release",
+        "mode": "normal",
+        "summary": "{\"scenarios\":9,\"assertions\":492,\"actualCandidates\":51,\"sourceGsExecuted\":false,\"formalEpollRegistration\":false,\"callbackExecution\":false}",
+        "exitCode": 0
+      },
+      {
+        "source": "current",
+        "suite": "AsyncResourceRelease",
+        "configuration": "Debug",
+        "mode": "normal",
+        "summary": "PASS 8 scenarios / 203 assertions / 21 actual own-loopback candidates",
+        "exitCode": 0
+      },
+      {
+        "source": "current",
+        "suite": "AsyncResourceRelease",
+        "configuration": "Release",
+        "mode": "normal",
+        "summary": "PASS 8 scenarios / 203 assertions / 21 actual own-loopback candidates",
+        "exitCode": 0
+      }
+    ],
+    "oldBeforeCurrentSummaryEqual": true,
+    "baselineSuccessfulBuilds": 18,
+    "compiledMutations": {
+      "compiled": 14,
+      "nonzeroExits": 14,
+      "criterion": "Successfully compiled mutant exits nonzero. Cleanup refusals may mask earlier assertions; no claim that every intended primary assertion is terminal. Compiler failure and timeout never count."
+    }
+  },
+  "parentEvidenceSha256": {
+    "epoll-registration-parent-tests.txt": "3c32c382f27d74730743f85256da0a8fc730795521429788469a49f843415a82",
+    "epoll-registration-parent-static.txt": "89e2735d286f46d1714eb4df565a5e3103c19681ae6a195b49d01c977860c048",
+    "epoll-registration-parent-clean.txt": "66a855bb14ca323e252dca90103686a95ed5632d232194005a7a10abdc4b342e"
+  },
+  "boundaries": [
+    "Actual epoll ADD/DEL use the same held epoll and candidate SafeHandles; kernel12-byte event stores flags0x80000001 and a NEW nonzero never-reused key bound to the actual body/owner/generation. No native object pointer is fabricated.",
+    "Default-AssemblyLoadContext restriction and32 active-or-uncertain records are explicit NEW budgets. Real global key sequence is never reset; exhaustion has only labelled arithmetic-model coverage.",
+    "Lookup retirement precedes cleanup. Successful DEL does not revive copied keys; failure/unknown retirement retains actual results and no source-owned reference. Candidate retirement prevents any DEL using a recycled raw descriptor.",
+    "Actual epoll close Started/Returned/result/error are recorded in preallocated owned metadata and remain distinct from IsClosed or zero default fields. Observed normal close precedes listener cleanup; rare native errors/fd0/abandoned finalizers are not claimed.",
+    "Synchronous acquisition order is acceptor→candidate→body→buffer. Public reentrant disposal refuses and concurrent acceptor disposal waits for the real registration scope.",
+    "This is unpublished registration only: no production epoll_wait/event dispatch or Ready API. Independent Init is not registration-gated; future formal composition must enforce the same body and consume/transfer old owner authority.",
+    "The fifth shared change is one explicit friend-test assembly attribute in Async; no reused test-assembly name, Async method changes, project-graph change, original GS/vendor/Lua execution, worlddb authority or paused column16 continuation."
+  ],
+  "reviewedWhitespaceDiagnostics": {
+    "frozenPatchContextLines": 5,
+    "frozenPatchExtraEofBlankLine": 1,
+    "policy": "Preserve exact hash-pinned reversible witness patch"
+  }
+}

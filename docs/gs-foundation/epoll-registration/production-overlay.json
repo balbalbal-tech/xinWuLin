@@ -1,0 +1,53 @@
+{
+  "baseline": "85582277781e5ed754638bcd5ddcc0b05816bb4e",
+  "files": [
+    {
+      "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+      "kind": "shared",
+      "beforeSha256": "9af6b4a4b63a72ac4cf9e20ef745fe4e3c6cf2786e23c4900bce448135351790",
+      "afterSha256": "845ff4efe74a226fe8f32c291631735adece84c5d2c3b24bf1bf3fbcd9f1d553"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs",
+      "kind": "shared",
+      "beforeSha256": "8c7318004df196062d15c9543d2fc147fc26873acf80206230b67e1d0e9b1b8e",
+      "afterSha256": "edc0105c551adbd914b08ac7d5c3c56bf1f34ba9855bd7933ce6d3e0f1ce61b0"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs",
+      "kind": "shared",
+      "beforeSha256": "fdce5cee0012e97289907672c9c7712eb4113364abc08e123f71f866cdee4b8e",
+      "afterSha256": "f03251ee46fc6ac902f283991e5d72a1bb06a48109a522168432e6a82353f896"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs",
+      "kind": "shared",
+      "beforeSha256": "c67ffd75164446293238600dd692bac7614ce70d81bc4c4d304914d03bfe53a9",
+      "afterSha256": "db3cfa6f448066479fbeea8486c2ab289f5be1e898dc4fdf6c96a7ad7020dbb3"
+    },
+    {
+      "path": "server/GS/AsyncStream/New_AsyncResourceSession.cs",
+      "kind": "shared",
+      "beforeSha256": "256fce3e0966ae009259699654ba6c569416373b75b5fb645b465c3eb9d7644b",
+      "afterSha256": "5f868baa13ef3b62279a5dc590691624eedcf6c2d79f640f0de1df2bc4b86bc5"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_EpollRegistration.cs",
+      "kind": "new",
+      "afterSha256": "bb7da0b5398810b2f5cc68630fc3261640bf49846bb4465f7010b86f4993e316"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_EpollCandidateControl.cs",
+      "kind": "new",
+      "afterSha256": "2ac820a9f00f9e19dd9478a5cfc56bfa3e1d41d4bbabdd8b752571483a33c6a7"
+    }
+  ],
+  "projectReferencesChanged": false,
+  "compileRemovesChanged": false,
+  "asyncDelta": "One exact InternalsVisibleTo GsFoundation.EpollRegistration.Tests line; no methods changed",
+  "newNativeImports": [
+    "private Cdecl epoll_ctl with SetLastError"
+  ],
+  "productionEpollWait": false,
+  "publicRegistrationApi": false
+}

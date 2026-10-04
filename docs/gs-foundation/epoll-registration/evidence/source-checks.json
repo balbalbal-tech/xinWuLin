@@ -1,0 +1,147 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "regions": [
+    {
+      "address": "0x4ab53a",
+      "bytes": "c745d400000000",
+      "meaning": "initialized flag starts0"
+    },
+    {
+      "address": "0x4ab66c",
+      "bytes": "c7459001000080",
+      "meaning": "event mask EPOLLIN|EPOLLET"
+    },
+    {
+      "address": "0x4ab673",
+      "bytes": "488b45d848894594",
+      "meaning": "actual body stored at packed offset4"
+    },
+    {
+      "address": "0x4ab67b",
+      "bytes": "488d4d908b",
+      "meaning": "address of packed event"
+    },
+    {
+      "address": "0x4ab688",
+      "bytes": "be01000000",
+      "meaning": "ADD operation1"
+    },
+    {
+      "address": "0x4ab697",
+      "bytes": "837dcc007867",
+      "meaning": "signed negative epoll error branch"
+    },
+    {
+      "address": "0x4ab6e6",
+      "bytes": "c745d0ffffffffc745d401000000",
+      "meaning": "late caller fd transfer and initialized flag"
+    },
+    {
+      "address": "0x4ab70a",
+      "bytes": "837dd4007418",
+      "meaning": "failed Init skips full UnInit"
+    },
+    {
+      "address": "0x4ab750",
+      "bytes": "837dd0ff7411",
+      "meaning": "caller closes only fd other than-1"
+    },
+    {
+      "address": "0x4aa163",
+      "bytes": "837dfc007405",
+      "meaning": "Release zero-count branch"
+    },
+    {
+      "address": "0x4abb06",
+      "bytes": "488b520448895008488345e8",
+      "meaning": "copied epoll userdata at offset4 and stride12"
+    }
+  ],
+  "calls": [
+    {
+      "address": "0x4ab5fd",
+      "target": "0x4a77fe"
+    },
+    {
+      "address": "0x4ab616",
+      "target": "0x4a7086"
+    },
+    {
+      "address": "0x4ab63a",
+      "target": "0x4aa182"
+    },
+    {
+      "address": "0x4ab68f",
+      "target": "0x44ae48"
+    },
+    {
+      "address": "0x4ab6d8",
+      "target": "0x4aa2ca"
+    },
+    {
+      "address": "0x4ab73b",
+      "target": "0x4aa2ae"
+    },
+    {
+      "address": "0x4ab743",
+      "target": "0x13543c0"
+    },
+    {
+      "address": "0x4ab75b",
+      "target": "0x4a7086"
+    },
+    {
+      "address": "0x4aa175",
+      "target": "0x4aa62c"
+    },
+    {
+      "address": "0x4aa64b",
+      "target": "0x4aa50e"
+    },
+    {
+      "address": "0x4aa65e",
+      "target": "0x4aa2ae"
+    },
+    {
+      "address": "0x4abaca",
+      "target": "0x44b6f8"
+    }
+  ],
+  "functions": [
+    {
+      "address": "0x4ab4e6",
+      "size": 676,
+      "name": "per-connection helper",
+      "sha256": "15ff8731f9c2c64f5dcf860220c2078fadc38ac05eae14805f0d7dd25a51dde0"
+    },
+    {
+      "address": "0x4aa50e",
+      "size": 285,
+      "name": "source UnInit",
+      "sha256": "10c660ab2c1fe3fe8a12dd278e8a1958bd9a39d6ff0c3f6a5a93690206c9de62"
+    },
+    {
+      "address": "0x4aa62c",
+      "size": 79,
+      "name": "zero-count cleanup",
+      "sha256": "efe3a6df92870e47c931a33b9fc0ed533941a15e70a62456e6ad78541684aeff"
+    },
+    {
+      "address": "0x4ab9ce",
+      "size": 372,
+      "name": "original batch event copy",
+      "sha256": "76e64d0284cab9045637f846643d7963652776a2374dc87427a4527cca0ee0e1"
+    }
+  ],
+  "headers": [
+    {
+      "path": "/usr/include/x86_64-linux-gnu/sys/epoll.h",
+      "sha256": "866a47b9aa7fd18afa6a5a24d94b76f07fe8c20b8c857b3f732d1fd0e565ed04"
+    },
+    {
+      "path": "/usr/include/x86_64-linux-gnu/bits/epoll.h",
+      "sha256": "0b2d18de68991a191b55662f1e0f6fc3a2ac44b77a8cc53c035b9626cb30cc5d"
+    }
+  ],
+  "readerSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+}

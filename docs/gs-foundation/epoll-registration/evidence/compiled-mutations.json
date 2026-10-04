@@ -1,0 +1,159 @@
+{
+  "criterion": "Successfully compiled mutant exits nonzero. Cleanup refusals may mask earlier assertions; no claim that every intended primary assertion is terminal. Compiler failure and timeout never count.",
+  "results": [
+    {
+      "name": "omit_actual_add",
+      "path": "server/GS/SetupSendLinuxX64/New_EpollCandidateControl.cs",
+      "before": "int result = Control(epoll, 1, descriptor, ref item);",
+      "after": "int result = 0; _ = item;",
+      "replaceFirstOfOccurrences": 1,
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "Unhandled exception. System.Exception: actual system epoll_wait returned an event\n   at Program.Check(Boolean ok, String why) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 13\n   at Program.ReadActualEvent(Host host, Peer peer) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 55\n   at Program.NormalAndSourceOrder() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 74\n   at Program.Run(String name, Action test) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 16\n   at Program.Main() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 271\n"
+    },
+    {
+      "name": "zero_kernel_userdata",
+      "path": "server/GS/SetupSendLinuxX64/New_EpollCandidateControl.cs",
+      "before": "Key = checked((ulong)key)",
+      "after": "Key = 0",
+      "replaceFirstOfOccurrences": 1,
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "Unhandled exception. System.Exception: kernel copied the real packed userdata key\n   at Program.Check(Boolean ok, String why) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 13\n   at Program.NormalAndSourceOrder() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 75\n   at Program.Run(String name, Action test) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 16\n   at Program.Main() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 271\n"
+    },
+    {
+      "name": "omit_edge_trigger",
+      "path": "server/GS/SetupSendLinuxX64/New_EpollCandidateControl.cs",
+      "before": "Events = 0x80000001",
+      "after": "Events = 1",
+      "replaceFirstOfOccurrences": 1,
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "Unhandled exception. System.Exception: actual EPOLLET does not repeat the same unread edge\n   at Program.Check(Boolean ok, String why) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 13\n   at Program.NormalAndSourceOrder() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 76\n   at Program.Run(String name, Action test) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 16\n   at Program.Main() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 271\n"
+    },
+    {
+      "name": "reuse_process_identity",
+      "path": "server/GS/SetupSendLinuxX64/New_EpollRegistration.cs",
+      "before": "return next;",
+      "after": "return 1;",
+      "replaceFirstOfOccurrences": 1,
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "PASS actual ADD, copied kernel identity, Init and source Release order\nUnhandled exception. System.Exception: successful DEL never permits key reuse, even same body/fd\n   at Program.Check(Boolean ok, String why) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 13\n   at Program.StaleAndForeign() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 119\n   at Program.Run(String name, Action test) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 16\n   at Program.Main() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 272\n"
+    },
+    {
+      "name": "omit_body_reservation",
+      "path": "server/GS/SetupSendLinuxX64/New_EpollRegistration.cs",
+      "before": "NewEpollBodyAssociations.Add(record);",
+      "after": "// omitted actual body reservation",
+      "replaceFirstOfOccurrences": 1,
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "PASS actual ADD, copied kernel identity, Init and source Release order\nUnhandled exception. System.Exception: Expected InvalidOperationException: same actual body cannot bind a second candidate\n   at Program.Throws[T](Action work, String why) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 15\n   at Program.StaleAndForeign() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 107\n   at Program.Run(String name, Action test) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 16\n   at Program.Main() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 272\n"
+    },
+    {
+      "name": "omit_actual_delete",
+      "path": "server/GS/SetupSendLinuxX64/New_EpollCandidateControl.cs",
+      "before": "int result = Control(epoll, 2, descriptor, ref unused);",
+      "after": "int result = 0; _ = unused;",
+      "replaceFirstOfOccurrences": 1,
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "PASS actual ADD, copied kernel identity, Init and source Release order\nUnhandled exception. System.InvalidOperationException: Retirement requires the original live three-party binding.\n   at Jianxia2.Server.GS.Recovered_KG_SocketServerAcceptor.NewEpollRegistrationSession.RetireUnpublished(NewEpollRegistration record, NewAsyncResourceSession body, NewAsyncCandidateAccess candidate) in <mutant>/server/GS/SetupSendLinuxX64/New_EpollRegistration.cs:line 276\n   at Program.StaleAndForeign() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 127\n   at Program.Run(String name, Action test) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 16\n   at Program.Main() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 272\n"
+    },
+    {
+      "name": "forget_failed_delete",
+      "path": "server/GS/SetupSendLinuxX64/New_EpollCandidateControl.cs",
+      "before": "record.State = actual.Result == 0 ? NewEpollRegistrationState.RetiredRemoved : NewEpollRegistrationState.RetiredUncertain;",
+      "after": "record.State = NewEpollRegistrationState.RetiredRemoved;",
+      "replaceFirstOfOccurrences": 1,
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "PASS actual ADD, copied kernel identity, Init and source Release order\nPASS successful DEL stale events and foreign actual owners\nUnhandled exception. System.Exception: real ENOENT retained as bounded uncertain diagnostic\n   at Program.Check(Boolean ok, String why) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 13\n   at Program.ActualNativeErrors() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 144\n   at Program.Run(String name, Action test) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 16\n   at Program.Main() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 273\n"
+    },
+    {
+      "name": "use_retired_candidate",
+      "path": "server/GS/SetupSendLinuxX64/New_EpollCandidateControl.cs",
+      "before": "if (closed || handle.IsClosed)",
+      "after": "if (closed && !closed)",
+      "replaceFirstOfOccurrences": 1,
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "PASS actual ADD, copied kernel identity, Init and source Release order\nPASS successful DEL stale events and foreign actual owners\nPASS real EEXIST and ENOENT preserve native provenance\nPASS reentry, wrong thread and acquisition failure prefixes\nUnhandled exception. System.ObjectDisposedException: Cannot access a disposed object.\nObject name: 'System.Net.Sockets.SafeSocketHandle'.\n   at Jianxia2.Server.GS.NewEpollRegistry.RetireAll() in <mutant>/server/GS/SetupSendLinuxX64/New_EpollRegistration.cs:line 180\n   at Jianxia2.Server.GS.Recovered_KG_SocketServerAcceptor.NewEpollRegistrationSession.Dispose() in <mutant>/server/GS/SetupSendLinuxX64/New_EpollRegistration.cs:line 286\n   at Program.SessionExitAndFdReuse() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 200\n   at Program.Run(String name, Action test) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 16\n   at Program.Main() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 275\n"
+    },
+    {
+      "name": "retain_epoll_syscall_borrow",
+      "path": "server/GS/SetupSendLinuxX64/New_EpollCandidateControl.cs",
+      "before": "if (epollHeld) record.Registry.EpollOwner.DangerousRelease();",
+      "after": "// omitted syscall-borrow release",
+      "replaceFirstOfOccurrences": 2,
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "Unhandled exception. System.Exception: actual epoll close returned0 observation retained after owner field cleared\n   at Program.Check(Boolean ok, String why) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 13\n   at Program.NormalAndSourceOrder() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 87\n   at Program.Run(String name, Action test) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 16\n   at Program.Main() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 271\n"
+    },
+    {
+      "name": "false_close_returned",
+      "path": "server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs",
+      "before": "internal bool CloseCallStarted, CloseReturned;",
+      "after": "internal bool CloseCallStarted, CloseReturned = true;",
+      "replaceFirstOfOccurrences": 1,
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "Unhandled exception. System.Exception: default zero is not observed close success\n   at Program.Check(Boolean ok, String why) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 13\n   at Program.NormalAndSourceOrder() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 73\n   at Program.Run(String name, Action test) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 16\n   at Program.Main() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 271\n"
+    },
+    {
+      "name": "decrement_source_on_retire",
+      "path": "server/GS/SetupSendLinuxX64/New_EpollRegistration.cs",
+      "before": "NewLinuxAcceptedCandidate? candidate = record.Candidate;",
+      "after": "if (record.Body is KG_AsyncSocketStream source) source.Recovered_ReferenceCountAt20--;\n        NewLinuxAcceptedCandidate? candidate = record.Candidate;",
+      "replaceFirstOfOccurrences": 1,
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "Unhandled exception. System.Exception: registration retirement neither decrements source reference nor closes candidate\n   at Program.Check(Boolean ok, String why) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 13\n   at Program.NormalAndSourceOrder() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 82\n   at Program.Run(String name, Action test) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 16\n   at Program.Main() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 271\n"
+    },
+    {
+      "name": "permit_foreign_registry",
+      "path": "server/GS/SetupSendLinuxX64/New_EpollRegistration.cs",
+      "before": "if (!ReferenceEquals(record.Registry, this))",
+      "after": "if (ReferenceEquals(record.Registry, null))",
+      "replaceFirstOfOccurrences": 1,
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "PASS actual ADD, copied kernel identity, Init and source Release order\nUnhandled exception. System.Exception: Expected InvalidOperationException: foreign registry cannot DEL another owner\n   at Program.Throws[T](Action work, String why) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 15\n   at Program.StaleAndForeign() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 125\n   at Program.Run(String name, Action test) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 16\n   at Program.Main() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 272\n"
+    },
+    {
+      "name": "permit_reentrant_acceptor_close",
+      "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+      "before": "if (newActiveEpollRegistrationSessions != 0)",
+      "after": "if (newActiveEpollRegistrationSessions < 0)",
+      "replaceFirstOfOccurrences": 1,
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "PASS actual ADD, copied kernel identity, Init and source Release order\nPASS successful DEL stale events and foreign actual owners\nPASS real EEXIST and ENOENT preserve native provenance\nUnhandled exception. System.Exception: Expected InvalidOperationException: same-thread public acceptor Dispose explicitly refuses reentry\n   at Program.Throws[T](Action work, String why) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 15\n   at Program.ReentryThreadAndFaults() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 161\n   at Program.Run(String name, Action test) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 16\n   at Program.Main() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 274\n"
+    },
+    {
+      "name": "omit_session_retirement",
+      "path": "server/GS/SetupSendLinuxX64/New_EpollRegistration.cs",
+      "before": "try { registry.RetireAll(); }",
+      "after": "try { _ = registry.Generation; }",
+      "replaceFirstOfOccurrences": 1,
+      "compiled": true,
+      "exitCode": -6,
+      "nonzeroExit": true,
+      "output": "PASS actual ADD, copied kernel identity, Init and source Release order\nPASS successful DEL stale events and foreign actual owners\nPASS real EEXIST and ENOENT preserve native provenance\nPASS reentry, wrong thread and acquisition failure prefixes\nUnhandled exception. System.Exception: session exit actually retires unpublished registration only\n   at Program.Check(Boolean ok, String why) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 13\n   at Program.SessionExitAndFdReuse() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 183\n   at Program.Run(String name, Action test) in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 16\n   at Program.Main() in <mutant>/tests/GsFoundation.EpollRegistration/Program.cs:line 275\n"
+    }
+  ]
+}

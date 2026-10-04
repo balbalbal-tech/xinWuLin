@@ -1,0 +1,46 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-epoll-registration/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-epoll-registration/runtime/gs-foundation/async-stream/bin/module/Debug/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-epoll-registration/runtime/gs-foundation/setup-payload/bin/module/Debug/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-epoll-registration/runtime/gs-foundation/listener-startup/bin/module/Debug/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-epoll-registration/runtime/gs-foundation/setup-send-linux-x64/bin/module/Debug/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.EpollRegistration.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-epoll-registration/runtime/gs-foundation/epoll-registration/bin/tests/Debug/net8.0/GsFoundation.EpollRegistration.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.94
+PASS actual ADD, copied kernel identity, Init and source Release order
+PASS successful DEL stale events and foreign actual owners
+PASS real EEXIST and ENOENT preserve native provenance
+PASS reentry, wrong thread and acquisition failure prefixes
+PASS session cleanup and natural fd reuse protection
+PASS bounded uncertain records without source owner retention
+PASS internal surface, packed ABI and default-context refusal
+PASS concurrent acceptor close waits for actual registration scope
+PASS 8 scenarios / 310 assertions / 42 actual own-loopback candidates
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-epoll-registration/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-epoll-registration/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-epoll-registration/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-epoll-registration/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-epoll-registration/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.EpollRegistration.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-epoll-registration/runtime/gs-foundation/epoll-registration/bin/tests/Release/net8.0/GsFoundation.EpollRegistration.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.12
+PASS actual ADD, copied kernel identity, Init and source Release order
+PASS successful DEL stale events and foreign actual owners
+PASS real EEXIST and ENOENT preserve native provenance
+PASS reentry, wrong thread and acquisition failure prefixes
+PASS session cleanup and natural fd reuse protection
+PASS bounded uncertain records without source owner retention
+PASS internal surface, packed ABI and default-context refusal
+PASS concurrent acceptor close waits for actual registration scope
+PASS 8 scenarios / 310 assertions / 42 actual own-loopback candidates

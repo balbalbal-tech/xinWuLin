@@ -1,0 +1,144 @@
+{
+  "commit": "85582277781e5ed754638bcd5ddcc0b05816bb4e",
+  "files": [
+    {
+      "path": "server/GS/AsyncStream/GsFoundation.AsyncStream.csproj",
+      "sha256": "1f81c575cbfe1972c0c61876e7c6be0b44076c387ead1b7f84db37642ffb4ee8"
+    },
+    {
+      "path": "server/GS/AsyncStream/KG_AsyncSocketStream.cs",
+      "sha256": "b5e893a0f015564abced43684b31d5d227bdd3d33b8407598e8823a51f962ee9"
+    },
+    {
+      "path": "server/GS/AsyncStream/New_AsyncResourceRelease.cs",
+      "sha256": "825ba249e98f36e682127401bae9b7c791394cb0b538c2fea049b6c90afa63c5"
+    },
+    {
+      "path": "server/GS/AsyncStream/New_AsyncResourceSession.cs",
+      "sha256": "256fce3e0966ae009259699654ba6c569416373b75b5fb645b465c3eb9d7644b"
+    },
+    {
+      "path": "server/GS/AsyncStream/New_UnpublishedAsyncArena.cs",
+      "sha256": "cb399a0374e3d3e1b2c00540372e6043576e5271a49354641c752f55ceab8080"
+    },
+    {
+      "path": "server/GS/AsyncStream/Recovered_AsyncStreamArena.cs",
+      "sha256": "186224219f014981f75b139678ace2d723a0fd7284f77768aa6b5e4f16500f4e"
+    },
+    {
+      "path": "server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj",
+      "sha256": "c0fe5b57c4fe13dc1c105aad207c7547ed0f3019e148a5df5fae5b1da32cd30d"
+    },
+    {
+      "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+      "sha256": "7da58fccd3e83c72403bb07e9b16266e5fe8a6aab0acd72876e64f537174ba6b"
+    },
+    {
+      "path": "server/GS/SetupPayload/GsFoundation.SetupPayload.csproj",
+      "sha256": "be771113fddd19b04298a014b97d989fed13ea50995be74dbfb511a5535c363f"
+    },
+    {
+      "path": "server/GS/SetupPayload/Recovered_Mode0SetupFields.cs",
+      "sha256": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb"
+    },
+    {
+      "path": "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+      "sha256": "bf3cd7cd0b8d62ea04208a61dc15696c0b35b147e7c95bda4ab71bb55fb61cbc"
+    },
+    {
+      "path": "server/GS/SocketStartup/GsFoundation.SocketStartup.csproj",
+      "sha256": "e9422bfb0a84524be22c2e040d1faf8df18edd7e94dbe502e07dc2261f2798e6"
+    },
+    {
+      "path": "server/GS/SocketStartup/Recovered_LinuxX64LoopbackListener.cs",
+      "sha256": "82e25b196b9e5b9ef170ae87a7d0e394d31fa62d7eef3a31d73e4c9045a6b187"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj",
+      "sha256": "7a98a2b240420378327686cd0a1284f7cbda658ee3e4dc50d178c9a4b3a77edc"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "sha256": "1bfef59c43aa009d7505641a38cb3febad83cef97da4a8500da0ac402c105dbc"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs",
+      "sha256": "3b9da7dc3c70e08faa952801f383d29a72c699a34fdafc127b2a8f099541e714"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxProcessMode0Setup.cs",
+      "sha256": "91d7d5e6ae902f1c832d2aa2a3c36ef8040947fd855b39af21698617291c836d"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxSend44.cs",
+      "sha256": "64a3ddf0d4bf8a828305e23595397b308b993be63cfce19e29b6a85b1c65c3c6"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs",
+      "sha256": "8c7318004df196062d15c9543d2fc147fc26873acf80206230b67e1d0e9b1b8e"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs",
+      "sha256": "c67ffd75164446293238600dd692bac7614ce70d81bc4c4d304914d03bfe53a9"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs",
+      "sha256": "fdce5cee0012e97289907672c9c7712eb4113364abc08e123f71f866cdee4b8e"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceCore.cs",
+      "sha256": "9311c2d44f34194c8644a0acf2280d09cce6ccaf27da40369f893738ed6216ff"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs",
+      "sha256": "706c8023c379d05dc60a084d855fbe30bfb4d3389dc90bf0c0198a1ecc6a0be1"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+      "sha256": "9af6b4a4b63a72ac4cf9e20ef745fe4e3c6cf2786e23c4900bce448135351790"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/Recovered_LinuxMode0SetupSender.cs",
+      "sha256": "f30fb3792ec698f4bcf316fab89591254a3832d95c934f4e142e59ce8f48a9d9"
+    },
+    {
+      "path": "tests/GsFoundation.AcceptorStartup/GsFoundation.AcceptorStartup.Tests.csproj",
+      "sha256": "c9d8eac41df8be6fa7d4458d25cb0750916bdcfb293eee91d51e8794747d6fcd"
+    },
+    {
+      "path": "tests/GsFoundation.AcceptorStartup/Program.cs",
+      "sha256": "a831d1b0257f4ec43b6f9aed2f3f70d202cccdba5af4fbecb8f82fb75d0abe55"
+    },
+    {
+      "path": "tests/GsFoundation.AcceptCandidate/GsFoundation.AcceptCandidate.Tests.csproj",
+      "sha256": "197d9644ca816d24e6d6eb633c2feea697d6e82709586fa80a1fe406cf0f97f1"
+    },
+    {
+      "path": "tests/GsFoundation.AcceptCandidate/Program.cs",
+      "sha256": "70bc0ed31e648d9659c1387c68fc82440c7fe3afef8570f4a80d8501d6553f28"
+    },
+    {
+      "path": "tests/GsFoundation.AsyncInitResources/GsFoundation.AsyncInitResources.Tests.csproj",
+      "sha256": "2c4bddc55c950dcc834c69074cb5b88fcef2b159dab5510af5190495971804b9"
+    },
+    {
+      "path": "tests/GsFoundation.AsyncInitResources/Program.cs",
+      "sha256": "98334d44f3f724874e35da321e8e8544fcb32808db3df833a757bd4ff3a786b7"
+    },
+    {
+      "path": "tests/GsFoundation.AsyncResourceRelease/GsFoundation.AsyncResourceRelease.Tests.csproj",
+      "sha256": "8bbd28c52e5178db47378602b2eb5162544d2b41545144de0919551197f99e1b"
+    },
+    {
+      "path": "tests/GsFoundation.AsyncResourceRelease/Program.cs",
+      "sha256": "71c0cddb0da598296c826e4b4ac9849940816468b831e553495372980da14ce1"
+    }
+  ],
+  "permittedProductionEdits": [
+    "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+    "server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs",
+    "server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs",
+    "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs",
+    "server/GS/AsyncStream/New_AsyncResourceSession.cs"
+  ]
+}

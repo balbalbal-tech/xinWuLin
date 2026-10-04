@@ -1,0 +1,67 @@
+--- a/server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs
++++ b/server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs
+@@ -106,8 +106,10 @@
+     {
+         lock (gate)
+         {
++            if (newActiveEpollRegistrationSessions != 0) throw new InvalidOperationException("Cannot dispose acceptor while an epoll registration session is active.");
+             if (closed) return 1;
+             closed = true;
++            newEpollRegistrations?.RetireForEpollShutdown();
+             // Own resource references alone authorize closing. Never interpret
+             // source Unknown/0/-1 as possession of an OS descriptor.
+             try
+--- a/server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs
++++ b/server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs
+@@ -9,6 +9,7 @@
+     private readonly NewAcceptorProbe? probe;
+     private NewOwnedEpoll(NewAcceptorProbe? probe) : base(-1, true) => this.probe = probe;
+     internal int LastCloseResult, LastCloseError;
++    internal bool CloseCallStarted, CloseReturned; // NEW preallocated actual syscall observation.
+     public override bool IsInvalid => handle == -1; // fd0 is valid on Linux.
+ 
+     [DllImport("libc.so.6", EntryPoint = "epoll_create", CallingConvention = CallingConvention.Cdecl, SetLastError = true)]
+@@ -31,10 +32,12 @@
+     {
+         int descriptor = checked((int)handle);
+         handle = -1; // Permanently retire even if close returns EINTR/other error.
++        Volatile.Write(ref CloseCallStarted, true);
+         int result = Close(descriptor);
+         int error = Marshal.GetLastPInvokeError();
+         LastCloseResult = result;
+         LastCloseError = result == -1 ? error : 0;
++        Volatile.Write(ref CloseReturned, true);
+         probe?.RecordClose(descriptor, LastCloseResult, LastCloseError);
+         // Returning false must not imply retry authority. This owner is consumed.
+         return true;
+--- a/server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs
++++ b/server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs
+@@ -11,7 +11,7 @@
+     internal NewAsyncCandidateAccess NewBorrowForAsyncResources() => NewAsyncCandidateAccess.Acquire(this);
+ 
+     // Actual private candidate access. No test getter or caller fd supplies authority.
+-    internal sealed class NewAsyncCandidateAccess : IDisposable
++    internal sealed partial class NewAsyncCandidateAccess : IDisposable
+     {
+         private readonly NewLinuxAcceptedCandidate candidate;
+         private readonly int threadId = Environment.CurrentManagedThreadId;
+--- a/server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs
++++ b/server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs
+@@ -32,6 +32,7 @@
+         _ = NativeLibrary.GetExport(Bound.Value.handle, "fcntl");
+         _ = NativeLibrary.GetExport(Bound.Value.handle, "setsockopt");
+     }
++    internal static void EnsureEpollControlExport() => _ = NativeLibrary.GetExport(Bound.Value.handle, "epoll_ctl");
+     private nint Resolve(string name) => name == "libc.so.6" ? handle : 0;
+ 
+     private static NewPinnedSystemLibc Bind()
+--- a/server/GS/AsyncStream/New_AsyncResourceSession.cs
++++ b/server/GS/AsyncStream/New_AsyncResourceSession.cs
+@@ -1,6 +1,7 @@
+ using System.Runtime.CompilerServices;
+ [assembly: InternalsVisibleTo("GsFoundation.SetupSend.LinuxX64")]
+ [assembly: InternalsVisibleTo("GsFoundation.AsyncInitResources.Tests")]
++[assembly: InternalsVisibleTo("GsFoundation.EpollRegistration.Tests")]
+ 
+ namespace Jianxia2.Server.GS;
+ 

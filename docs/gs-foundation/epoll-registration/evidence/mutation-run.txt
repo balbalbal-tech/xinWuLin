@@ -1,0 +1,15 @@
+omit_actual_add COMPILED -6
+zero_kernel_userdata COMPILED -6
+omit_edge_trigger COMPILED -6
+reuse_process_identity COMPILED -6
+omit_body_reservation COMPILED -6
+omit_actual_delete COMPILED -6
+forget_failed_delete COMPILED -6
+use_retired_candidate COMPILED -6
+retain_epoll_syscall_borrow COMPILED -6
+false_close_returned COMPILED -6
+decrement_source_on_retire COMPILED -6
+permit_foreign_registry COMPILED -6
+permit_reentrant_acceptor_close COMPILED -6
+omit_session_retirement COMPILED -6
+PASS 14 compiled nonzero exits; temporary source/build trees removed

@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("GsFoundation.SetupSend.LinuxX64")]
 [assembly: InternalsVisibleTo("GsFoundation.AsyncInitResources.Tests")]
+[assembly: InternalsVisibleTo("GsFoundation.EpollRegistration.Tests")]
 
 namespace Jianxia2.Server.GS;
 

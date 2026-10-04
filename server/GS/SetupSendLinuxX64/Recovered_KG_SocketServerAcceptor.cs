@@ -106,8 +106,10 @@ public sealed partial class Recovered_KG_SocketServerAcceptor : IDisposable
     {
         lock (gate)
         {
+            if (newActiveEpollRegistrationSessions != 0) throw new InvalidOperationException("Cannot dispose acceptor while an epoll registration session is active.");
             if (closed) return 1;
             closed = true;
+            newEpollRegistrations?.RetireForEpollShutdown();
             // Own resource references alone authorize closing. Never interpret
             // source Unknown/0/-1 as possession of an OS descriptor.
             try
