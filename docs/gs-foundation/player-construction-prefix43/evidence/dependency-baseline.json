@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "16bd514c135e23e1ee1bda4491c8725bf73d430c",
+  "acceptedManifests": [
+    {
+      "path": "docs/gs-foundation/player-construction-prefix40/evidence/delivery-whitelist.json",
+      "sha256": "da900f88f66227c67128be67be5b6b6b170b678dc5243ad5402f24d0dace90ff"
+    },
+    {
+      "path": "docs/gs-foundation/player-cohort-90ec8/evidence/delivery-whitelist.json",
+      "sha256": "cd94b00390798e37d1a05565f82b460201349ef70a2a79b1661535166f6eb18b"
+    }
+  ],
+  "baselineUnionFiles": 568,
+  "changedFiles": 6,
+  "unchangedDependencies": 562,
+  "dependencyInventorySha256": "5a25dd48df9ab1d7a924f889c2ad693173e3eb82baefc38a71886936710a9c5c",
+  "historicalBridge": {
+    "path": "docs/gs-foundation/player-construction-prefix40/evidence/dependency-baseline.json",
+    "sha256": "afaa159d1015f76e57a32df97c75f828726500790beb826b434b3e77e5c663e6",
+    "note": "The accepted fixed40 baseline already records the 875a8 Attribute primitive transition; no additional shared leaf change is introduced by 90ec8."
+  },
+  "oldManifestsPreserved": true,
+  "newLeafSharedChanges": 0
+}

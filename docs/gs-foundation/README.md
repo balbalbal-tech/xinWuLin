@@ -659,6 +659,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The fixed userdata path](lua-userdata-initialization/README.md) now owns a real56-byte object and its16-byte interior view, charges the source53 bytes, publishes the actual bucket/stack references and appends real tags6/7 into the payload. Independent Release acceptance passes43 scenarios/542 checks,1,560 source/byte-model checks and35 compatibility checks;551 exact dependencies and the latest clean server build pass0/0. [Integration evidence](lua-userdata-initialization-integration.json) separates the worker’s14 builds and12 identical old JSON outputs. Unknown bytes, partial stack/limit effects and typed-reference replacement remain explicit. NEW resource disposal does not simulate original GC. The path stops before f99210’s userdata TValue copy; library function execution and standard-stream setup remain open.
 
+## Stage 151: fixed43-call Player construction on the same owner
+
+[The43-call entry](player-construction-prefix43/README.md) directly owns the next three accepted members, preserving the same +268 identity, old capacities and stage values. Independent fresh-source Debug/Release each pass6,562 checks/98 failure cases across88 construction boundaries;64 source negatives, six reversible deltas,562 unchanged dependencies and the latest clean server build pass0/0. [Integration evidence](player-construction-prefix43-integration.json) separates eight exact old before/current output comparisons and fourteen worker-killed behavioral mutants. Strict old API tests have only documented additive migrations. One warm43 operation allocates405,608 CLR bytes,1,424 above40; this is not pool capacity. The path stops before4d9344→982888/+91048, with18 independent positions still unresolved.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

@@ -1,0 +1,156 @@
+--- a/server/GS/PlayerConstructionPrefix/New_PlayerConstructionPrefix.cs
++++ b/server/GS/PlayerConstructionPrefix/New_PlayerConstructionPrefix.cs
+@@ -4,7 +4,7 @@
+ using Jianxia2.Server.GS.PlayerMomentum;
+ namespace Jianxia2.Server.GS.PlayerConstructionPrefix;
+ 
+-public enum New_PlayerPrefixStage { Constructing,PendingMemberAt4d9290,Disposed,CleanupIncomplete,PendingMemberAt4d92a2,PendingMemberAt4d92d8,PendingMemberAt4d930e }
++public enum New_PlayerPrefixStage { Constructing,PendingMemberAt4d9290,Disposed,CleanupIncomplete,PendingMemberAt4d92a2,PendingMemberAt4d92d8,PendingMemberAt4d930e,PendingMemberAt4d9344 }
+ public enum New_PlayerPrefixByteKind { Unknown,Scalar,SymbolicVtable,SelfReference,OwnerReference,SymbolicFunction,NewBackingIdentity }
+ public readonly record struct New_PlayerPrefixByte(New_PlayerPrefixByteKind Kind,byte? Value,int? SymbolicAddress,int? ReferencePlayerOffset,string? Symbol);
+ public readonly record struct New_PlayerPrefixObservation(New_PlayerPrefixStage Stage,int ReturnedCalls,int? LastReturnedSite,int NextCallSite,int LiveHeldObjects,bool PlayerVptrWritten);
+@@ -32,12 +32,12 @@
+  public void New_RetryCleanup()=>owner.Dispose();
+ }
+ 
+-/// <summary>Four fixed source-order prefixes of4d9010: first33, first34, first37 or first40 calls.
++/// <summary>Five fixed source-order prefixes of4d9010: first33, first34, first37, first40 or first43 calls.
+ /// Borrows one actual momentum globals owner. Stops at the selected proved boundary; not Player/pool readiness.
+ /// Managed reference slots are compact and do not allocate the native0x92e90 root layout.</summary>
+ public sealed class New_PlayerConstructionPrefix : IDisposable
+ {
+- private enum FixedPrefix { Calls33,Calls34,Calls37,Calls40 }
++ private enum FixedPrefix { Calls33,Calls34,Calls37,Calls40,Calls43 }
+  readonly object?[] held;
+  readonly New_PlayerPrefixRelease[] releases;
+  New_PlayerMomentumGlobals? globals;
+@@ -45,7 +45,7 @@
+  New_PlayerPrefixStage stage=New_PlayerPrefixStage.Constructing;
+  internal Action<New_PlayerConstructionPrefix,New_PlayerPrefixTestPoint,int>? Fault;
+  private New_PlayerConstructionPrefix(New_PlayerMomentumGlobals globals,FixedPrefix prefix)
+- {this.globals=globals;held=new object?[prefix switch{FixedPrefix.Calls33=>33,FixedPrefix.Calls34=>34,FixedPrefix.Calls37=>37,FixedPrefix.Calls40=>40,_=>throw new ArgumentOutOfRangeException(nameof(prefix))}];releases=new New_PlayerPrefixRelease[held.Length];}
++ {this.globals=globals;held=new object?[prefix switch{FixedPrefix.Calls33=>33,FixedPrefix.Calls34=>34,FixedPrefix.Calls37=>37,FixedPrefix.Calls40=>40,FixedPrefix.Calls43=>43,_=>throw new ArgumentOutOfRangeException(nameof(prefix))}];releases=new New_PlayerPrefixRelease[held.Length];}
+  public static New_PlayerConstructionPrefix New_ConstructPrefixAt4d9010(New_PlayerMomentumGlobals globals)
+  {ArgumentNullException.ThrowIfNull(globals);return Construct(globals,FixedPrefix.Calls33,null);}
+  /// <summary>Fixed first34 calls on this same owner, including the accepted +872e8 member.</summary>
+@@ -57,6 +57,9 @@
+  /// <summary>Fixed first40 calls; directly holds the three accepted875a8 members on this owner.</summary>
+  public static New_PlayerConstructionPrefix New_Construct40CallPrefixAt4d9010(New_PlayerMomentumGlobals globals)
+  {ArgumentNullException.ThrowIfNull(globals);return Construct(globals,FixedPrefix.Calls40,null);}
++ /// <summary>Fixed first43 calls; directly holds the three accepted90ec8 members on this owner.</summary>
++ public static New_PlayerConstructionPrefix New_Construct43CallPrefixAt4d9010(New_PlayerMomentumGlobals globals)
++ {ArgumentNullException.ThrowIfNull(globals);return Construct(globals,FixedPrefix.Calls43,null);}
+  static New_PlayerConstructionPrefix Construct(New_PlayerMomentumGlobals globals,FixedPrefix prefix,Action<New_PlayerConstructionPrefix,New_PlayerPrefixTestPoint,int>? fault)
+  {
+   var s=new New_PlayerConstructionPrefix(globals,prefix){Fault=fault};
+@@ -69,7 +72,7 @@
+     s.held[i]=s.ConstructOne(i);s.completed=i+1;s.At(New_PlayerPrefixTestPoint.AfterCall,i);
+     if(i==0){s.playerVptr=true;s.At(New_PlayerPrefixTestPoint.AfterPlayerVptr,0);} //4d903a, after actual base return
+    }
+-   s.stage=prefix switch{FixedPrefix.Calls33=>New_PlayerPrefixStage.PendingMemberAt4d9290,FixedPrefix.Calls34=>New_PlayerPrefixStage.PendingMemberAt4d92a2,FixedPrefix.Calls37=>New_PlayerPrefixStage.PendingMemberAt4d92d8,FixedPrefix.Calls40=>New_PlayerPrefixStage.PendingMemberAt4d930e,_=>throw new ArgumentOutOfRangeException(nameof(prefix))};s.At(New_PlayerPrefixTestPoint.BeforePublish,s.held.Length);return s;
++   s.stage=prefix switch{FixedPrefix.Calls33=>New_PlayerPrefixStage.PendingMemberAt4d9290,FixedPrefix.Calls34=>New_PlayerPrefixStage.PendingMemberAt4d92a2,FixedPrefix.Calls37=>New_PlayerPrefixStage.PendingMemberAt4d92d8,FixedPrefix.Calls40=>New_PlayerPrefixStage.PendingMemberAt4d930e,FixedPrefix.Calls43=>New_PlayerPrefixStage.PendingMemberAt4d9344,_=>throw new ArgumentOutOfRangeException(nameof(prefix))};s.At(New_PlayerPrefixTestPoint.BeforePublish,s.held.Length);return s;
+   }
+   catch(Exception operation)
+   {
+@@ -119,12 +122,15 @@
+   37=>Recovered_Player875a8Member.Recovered_ConstructAt4f367a(),
+   38=>Recovered_Player875a8Member.Recovered_ConstructAtA83328(),
+   39=>Recovered_Player875a8Member.Recovered_ConstructAt4f2e1e(),
++  40=>Recovered_Player90ec8Member.Recovered_ConstructAt92dba8(),
++  41=>Recovered_Player90ec8Member.Recovered_ConstructAt4f2b8a(),
++  42=>Recovered_Player90ec8Member.Recovered_ConstructAt93c30c(),
+   _=>throw new ArgumentOutOfRangeException(nameof(index))
+  };
+  void At(New_PlayerPrefixTestPoint point,int index)=>Fault?.Invoke(this,point,index);
+  void Live(){if(stage is New_PlayerPrefixStage.Disposed or New_PlayerPrefixStage.CleanupIncomplete||closing)throw new ObjectDisposedException(nameof(New_PlayerConstructionPrefix));}
+  T Required<T>(int i)where T:class{Live();return held[i] as T??throw new InvalidOperationException("Source call has not returned for this held child");}
+- public New_PlayerPrefixObservation Observe()=>new(stage,completed,completed==0?null:PlayerPrefixSourceFacts.Calls[completed-1].Site,completed<PlayerPrefixSourceFacts.Calls.Length?PlayerPrefixSourceFacts.Calls[completed].Site:0x4d930e,held.Count(x=>x is not null),playerVptr);
++ public New_PlayerPrefixObservation Observe()=>new(stage,completed,completed==0?null:PlayerPrefixSourceFacts.Calls[completed-1].Site,completed<PlayerPrefixSourceFacts.Calls.Length?PlayerPrefixSourceFacts.Calls[completed].Site:0x4d9344,held.Count(x=>x is not null),playerVptr);
+  public New_PlayerPrefixCall[] CopyReturnedCalls()=>PlayerPrefixSourceFacts.Calls[..completed];
+  public New_PlayerPrefixRelease[] CopyExecutedReleases()=>releases[..released];
+  public New_PlayerPrefixView BorrowView(){Live();return new(this);}
+@@ -184,6 +190,8 @@
+     var b11=c.ObserveRelativeByte(r);return b11.Kind switch{Recovered_Player87328ByteKind.SymbolicVtable=>Symbol(New_PlayerPrefixByteKind.SymbolicVtable,b11.Address,name:b11.Symbol),Recovered_Player87328ByteKind.SymbolicFunction=>Symbol(New_PlayerPrefixByteKind.SymbolicFunction,b11.Address,name:b11.Symbol),Recovered_Player87328ByteKind.SelfReference=>Symbol(New_PlayerPrefixByteKind.SelfReference,target:call.PlayerOffset+b11.ReferenceOffset),_=>Scalar(b11.Value)};
+    case Recovered_Player875a8Member c:
+     var b12=c.ObserveRelativeByte(r);return b12.Kind switch{Recovered_Player875a8ByteKind.SymbolicFunction=>Symbol(New_PlayerPrefixByteKind.SymbolicFunction,b12.Address,name:b12.Symbol),Recovered_Player875a8ByteKind.SelfReference=>Symbol(New_PlayerPrefixByteKind.SelfReference,target:call.PlayerOffset+b12.ReferenceOffset),_=>Scalar(b12.Value)};
++   case Recovered_Player90ec8Member c:
++    var b13=c.ObserveRelativeByte(r);return b13.Kind==Recovered_Player90ec8ByteKind.SymbolicVtable?Symbol(New_PlayerPrefixByteKind.SymbolicVtable,b13.Address,name:b13.Symbol):Scalar(b13.Value);
+    case Recovered_Player87220Member c:
+     var b9=c.ObserveRelativeByte(r);return b9.Kind switch{Recovered_Player87220ByteKind.SymbolicFunction=>Symbol(New_PlayerPrefixByteKind.SymbolicFunction,b9.SourceFunctionAddress),Recovered_Player87220ByteKind.SelfReference=>Symbol(New_PlayerPrefixByteKind.SelfReference,target:call.PlayerOffset+b9.TargetOffset),_=>Scalar(b9.RawValue)};
+    default:return default;
+@@ -213,6 +221,7 @@
+  internal static New_PlayerConstructionPrefix New_TestConstruct34(New_PlayerMomentumGlobals globals,Action<New_PlayerConstructionPrefix,New_PlayerPrefixTestPoint,int> fault)=>Construct(globals,FixedPrefix.Calls34,fault);
+  internal static New_PlayerConstructionPrefix New_TestConstruct37(New_PlayerMomentumGlobals globals,Action<New_PlayerConstructionPrefix,New_PlayerPrefixTestPoint,int> fault)=>Construct(globals,FixedPrefix.Calls37,fault);
+  internal static New_PlayerConstructionPrefix New_TestConstruct40(New_PlayerMomentumGlobals globals,Action<New_PlayerConstructionPrefix,New_PlayerPrefixTestPoint,int> fault)=>Construct(globals,FixedPrefix.Calls40,fault);
++ internal static New_PlayerConstructionPrefix New_TestConstruct43(New_PlayerMomentumGlobals globals,Action<New_PlayerConstructionPrefix,New_PlayerPrefixTestPoint,int> fault)=>Construct(globals,FixedPrefix.Calls43,fault);
+  internal object? HeldForTest(int index)=>held[index];
+ }
+ internal enum New_PlayerPrefixTestPoint { BeforeCall,AfterCall,AfterPlayerVptr,BeforePublish,AfterRelease }
+--- a/server/GS/PlayerConstructionPrefix/PlayerPrefixSourceFacts.cs
++++ b/server/GS/PlayerConstructionPrefix/PlayerPrefixSourceFacts.cs
+@@ -3,6 +3,7 @@
+ [assembly: InternalsVisibleTo("GsFoundation.PlayerConstructionPrefix34.Tests")]
+ [assembly: InternalsVisibleTo("GsFoundation.PlayerConstructionPrefix37.Tests")]
+ [assembly: InternalsVisibleTo("GsFoundation.PlayerConstructionPrefix40.Tests")]
++[assembly: InternalsVisibleTo("GsFoundation.PlayerConstructionPrefix43.Tests")]
+ namespace Jianxia2.Server.GS.PlayerConstructionPrefix;
+ public readonly record struct New_PlayerPrefixCall(int Ordinal,int Site,int Entry,int PlayerOffset,int RepresentedExtent);
+ internal static class PlayerPrefixSourceFacts
+@@ -48,5 +49,8 @@
+  new(37,0x4d92d8,0x4f367a,0x875a8,38436),
+  new(38,0x4d92ea,0xa83328,0x90be8,668),
+  new(39,0x4d92fc,0x4f2e1e,0x90e88,64),
++ new(40,0x4d930e,0x92dba8,0x90ec8,244),
++ new(41,0x4d9320,0x4f2b8a,0x90fc8,16),
++ new(42,0x4d9332,0x93c30c,0x91008,56),
+ ];
+ }
+--- a/server/GS/PlayerConstructionPrefix/Recovered.GsPlayerConstructionPrefix.csproj
++++ b/server/GS/PlayerConstructionPrefix/Recovered.GsPlayerConstructionPrefix.csproj
+@@ -2,6 +2,6 @@
+  <PropertyGroup><BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/player-construction-prefix/obj/module/</BaseIntermediateOutputPath><BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/player-construction-prefix/bin/module/</BaseOutputPath></PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><AssemblyName>Recovered.GsPlayerConstructionPrefix</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
+- <ItemGroup><ProjectReference Include="../CharacterConstruction/GsFoundation.CharacterConstruction.csproj" /><ProjectReference Include="../PlayerConstructionPrerequisites/GsFoundation.PlayerConstructionPrerequisites.csproj" /><ProjectReference Include="../PlayerChildC0/GsFoundation.PlayerChildC0.csproj" /><ProjectReference Include="../PlayerChild1a0/GsFoundation.PlayerChild1a0.csproj" /><ProjectReference Include="../PlayerChild268/GsFoundation.PlayerChild268.csproj" /><ProjectReference Include="../PlayerChild2e0/GsFoundation.PlayerChild2e0.csproj" /><ProjectReference Include="../OwnedByteString/GsFoundation.OwnedByteString.csproj" /><ProjectReference Include="../PlayerChild3a8/GsFoundation.PlayerChild3a8.csproj" /><ProjectReference Include="../PlayerChild50f8/GsFoundation.PlayerChild50f8.csproj" /><ProjectReference Include="../PlayerCohort5148/GsFoundation.PlayerCohort5148.csproj" /><ProjectReference Include="../PlayerChild52d8/GsFoundation.PlayerChild52d8.csproj" /><ProjectReference Include="../PlayerCohort5b20/GsFoundation.PlayerCohort5b20.csproj" /><ProjectReference Include="../PlayerCohort5f00/GsFoundation.PlayerCohort5f00.csproj" /><ProjectReference Include="../PlayerCohort5fa0/GsFoundation.PlayerCohort5fa0.csproj" /><ProjectReference Include="../PlayerCohort6838/GsFoundation.PlayerCohort6838.csproj" /><ProjectReference Include="../PlayerIndependent87220/GsFoundation.PlayerIndependent87220.csproj" /><ProjectReference Include="../PlayerMomentum/Recovered.GsPlayerMomentum.csproj" /><ProjectReference Include="../PlayerChild872e8/GsFoundation.PlayerChild872e8.csproj" /><ProjectReference Include="../PlayerCohort87328/GsFoundation.PlayerCohort87328.csproj" /><ProjectReference Include="../PlayerCohort875a8/GsFoundation.PlayerCohort875a8.csproj" /></ItemGroup>
++ <ItemGroup><ProjectReference Include="../CharacterConstruction/GsFoundation.CharacterConstruction.csproj" /><ProjectReference Include="../PlayerConstructionPrerequisites/GsFoundation.PlayerConstructionPrerequisites.csproj" /><ProjectReference Include="../PlayerChildC0/GsFoundation.PlayerChildC0.csproj" /><ProjectReference Include="../PlayerChild1a0/GsFoundation.PlayerChild1a0.csproj" /><ProjectReference Include="../PlayerChild268/GsFoundation.PlayerChild268.csproj" /><ProjectReference Include="../PlayerChild2e0/GsFoundation.PlayerChild2e0.csproj" /><ProjectReference Include="../OwnedByteString/GsFoundation.OwnedByteString.csproj" /><ProjectReference Include="../PlayerChild3a8/GsFoundation.PlayerChild3a8.csproj" /><ProjectReference Include="../PlayerChild50f8/GsFoundation.PlayerChild50f8.csproj" /><ProjectReference Include="../PlayerCohort5148/GsFoundation.PlayerCohort5148.csproj" /><ProjectReference Include="../PlayerChild52d8/GsFoundation.PlayerChild52d8.csproj" /><ProjectReference Include="../PlayerCohort5b20/GsFoundation.PlayerCohort5b20.csproj" /><ProjectReference Include="../PlayerCohort5f00/GsFoundation.PlayerCohort5f00.csproj" /><ProjectReference Include="../PlayerCohort5fa0/GsFoundation.PlayerCohort5fa0.csproj" /><ProjectReference Include="../PlayerCohort6838/GsFoundation.PlayerCohort6838.csproj" /><ProjectReference Include="../PlayerIndependent87220/GsFoundation.PlayerIndependent87220.csproj" /><ProjectReference Include="../PlayerMomentum/Recovered.GsPlayerMomentum.csproj" /><ProjectReference Include="../PlayerChild872e8/GsFoundation.PlayerChild872e8.csproj" /><ProjectReference Include="../PlayerCohort87328/GsFoundation.PlayerCohort87328.csproj" /><ProjectReference Include="../PlayerCohort875a8/GsFoundation.PlayerCohort875a8.csproj" /><ProjectReference Include="../PlayerCohort90ec8/GsFoundation.PlayerCohort90ec8.csproj" /></ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+ </Project>
+--- a/tests/GsFoundation.PlayerConstructionPrefix34/Program.cs
++++ b/tests/GsFoundation.PlayerConstructionPrefix34/Program.cs
+@@ -18,7 +18,7 @@
+  }
+  static void BothEntries()
+  {
+-  var api=typeof(P).GetMethods(BindingFlags.Public|BindingFlags.Static|BindingFlags.DeclaredOnly);var names=new[]{nameof(P.New_ConstructPrefixAt4d9010),nameof(P.New_Construct34CallPrefixAt4d9010),nameof(P.New_Construct37CallPrefixAt4d9010),nameof(P.New_Construct40CallPrefixAt4d9010)};C(api.Select(x=>x.Name).Order().SequenceEqual(names.Order())&&api.All(x=>x.GetParameters().Length==1&&x.GetParameters()[0].ParameterType==typeof(New_PlayerMomentumGlobals)),"four explicitly named fixed public factories, no count/Ready/import flag");
++  var api=typeof(P).GetMethods(BindingFlags.Public|BindingFlags.Static|BindingFlags.DeclaredOnly);var names=new[]{nameof(P.New_ConstructPrefixAt4d9010),nameof(P.New_Construct34CallPrefixAt4d9010),nameof(P.New_Construct37CallPrefixAt4d9010),nameof(P.New_Construct40CallPrefixAt4d9010),nameof(P.New_Construct43CallPrefixAt4d9010)};C(api.Select(x=>x.Name).Order().SequenceEqual(names.Order())&&api.All(x=>x.GetParameters().Length==1&&x.GetParameters()[0].ParameterType==typeof(New_PlayerMomentumGlobals)),"five explicitly named fixed public factories, no count/Ready/import flag");
+   C((int)New_PlayerPrefixStage.Constructing==0&&(int)New_PlayerPrefixStage.PendingMemberAt4d9290==1&&(int)New_PlayerPrefixStage.Disposed==2&&(int)New_PlayerPrefixStage.CleanupIncomplete==3&&(int)New_PlayerPrefixStage.PendingMemberAt4d92a2==4,"existing stage values preserved; new value appended");
+   R<ArgumentNullException>(()=>P.New_Construct34CallPrefixAt4d9010(null!),"new fixed factory requires actual globals");
+   foreach(bool newFirst in new[]{false,true})
+--- a/tests/GsFoundation.PlayerConstructionPrefix37/Program.cs
++++ b/tests/GsFoundation.PlayerConstructionPrefix37/Program.cs
+@@ -19,7 +19,7 @@
+  {Recovered_Player87328ByteKind.SymbolicVtable=>new(Kind.SymbolicVtable,null,b.Address,null,b.Symbol),Recovered_Player87328ByteKind.SymbolicFunction=>new(Kind.SymbolicFunction,null,b.Address,null,b.Symbol),Recovered_Player87328ByteKind.SelfReference=>new(Kind.SelfReference,null,null,origin+b.ReferenceOffset,null),Recovered_Player87328ByteKind.Scalar=>new(Kind.Scalar,b.Value,null,null,null),_=>default};
+  static void FixedEntries()
+  {
+-  var names=new[]{nameof(P.New_ConstructPrefixAt4d9010),nameof(P.New_Construct34CallPrefixAt4d9010),nameof(P.New_Construct37CallPrefixAt4d9010),nameof(P.New_Construct40CallPrefixAt4d9010)};var methods=typeof(P).GetMethods(BindingFlags.Public|BindingFlags.Static|BindingFlags.DeclaredOnly);C(methods.Select(x=>x.Name).Order().SequenceEqual(names.Order())&&methods.All(x=>x.GetParameters().Length==1&&x.GetParameters()[0].ParameterType==typeof(New_PlayerMomentumGlobals)),"exact four fixed factories with actual globals only");
++  var names=new[]{nameof(P.New_ConstructPrefixAt4d9010),nameof(P.New_Construct34CallPrefixAt4d9010),nameof(P.New_Construct37CallPrefixAt4d9010),nameof(P.New_Construct40CallPrefixAt4d9010),nameof(P.New_Construct43CallPrefixAt4d9010)};var methods=typeof(P).GetMethods(BindingFlags.Public|BindingFlags.Static|BindingFlags.DeclaredOnly);C(methods.Select(x=>x.Name).Order().SequenceEqual(names.Order())&&methods.All(x=>x.GetParameters().Length==1&&x.GetParameters()[0].ParameterType==typeof(New_PlayerMomentumGlobals)),"exact five fixed factories with actual globals only");
+   C((int)New_PlayerPrefixStage.Constructing==0&&(int)New_PlayerPrefixStage.PendingMemberAt4d9290==1&&(int)New_PlayerPrefixStage.Disposed==2&&(int)New_PlayerPrefixStage.CleanupIncomplete==3&&(int)New_PlayerPrefixStage.PendingMemberAt4d92a2==4&&(int)New_PlayerPrefixStage.PendingMemberAt4d92d8==5,"old stage0-4 preserved; new stage5 appended");R<ArgumentNullException>(()=>P.New_Construct37CallPrefixAt4d9010(null!),"actual globals required");
+   foreach(bool newestFirst in new[]{false,true})
+   {
+--- a/tests/GsFoundation.PlayerConstructionPrefix40/Program.cs
++++ b/tests/GsFoundation.PlayerConstructionPrefix40/Program.cs
+@@ -191,11 +191,11 @@
+     }
+     static void FixedEntries()
+     {
+-        var names = new[] { nameof(P.New_ConstructPrefixAt4d9010), nameof(P.New_Construct34CallPrefixAt4d9010), nameof(P.New_Construct37CallPrefixAt4d9010), nameof(P.New_Construct40CallPrefixAt4d9010) };
++        var names = new[] { nameof(P.New_ConstructPrefixAt4d9010), nameof(P.New_Construct34CallPrefixAt4d9010), nameof(P.New_Construct37CallPrefixAt4d9010), nameof(P.New_Construct40CallPrefixAt4d9010), nameof(P.New_Construct43CallPrefixAt4d9010) };
+         var factories = typeof(P).GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly);
+-        C(factories.Select(method => method.Name).Order().SequenceEqual(names.Order()) && factories.All(method => method.GetParameters().Length == 1 && method.GetParameters()[0].ParameterType == typeof(New_PlayerMomentumGlobals)), "exact four fixed public factories, actual globals only");
++        C(factories.Select(method => method.Name).Order().SequenceEqual(names.Order()) && factories.All(method => method.GetParameters().Length == 1 && method.GetParameters()[0].ParameterType == typeof(New_PlayerMomentumGlobals)), "exact five fixed public factories, actual globals only");
+         C((int)New_PlayerPrefixStage.Constructing == 0 && (int)New_PlayerPrefixStage.PendingMemberAt4d9290 == 1 && (int)New_PlayerPrefixStage.Disposed == 2 && (int)New_PlayerPrefixStage.CleanupIncomplete == 3 && (int)New_PlayerPrefixStage.PendingMemberAt4d92a2 == 4 && (int)New_PlayerPrefixStage.PendingMemberAt4d92d8 == 5 && (int)New_PlayerPrefixStage.PendingMemberAt4d930e == 6, "stages 0 through 5 preserved; pending40 is appended at 6");
+-        C(PlayerPrefixSourceFacts.Calls.SequenceEqual(Calls), "all forty source sites, entries, offsets and extents match independent evidence");
++        C(PlayerPrefixSourceFacts.Calls.Take(40).SequenceEqual(Calls), "all forty source sites, entries, offsets and extents match independent evidence");
+         for (int path = 0; path < 4; path++) { int current = path; R<ArgumentNullException>(() => Construct(current, null!), "each fixed factory requires actual globals"); }
+         // Each fixed entry is exercised first on cold globals and later on warm globals.
+         for (int first = 0; first < 4; first++)

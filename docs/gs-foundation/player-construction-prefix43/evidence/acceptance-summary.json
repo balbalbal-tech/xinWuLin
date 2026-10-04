@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "16bd514c135e23e1ee1bda4491c8725bf73d430c",
+  "sameActualOwnerAndSelfAt268": true,
+  "fixedEntryCallCounts": [
+    33,
+    34,
+    37,
+    40,
+    43
+  ],
+  "priorStageValuesPreserved": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "addedStageValue": 7,
+  "newCallsDirectlyOwned": [
+    {
+      "ordinal": 40,
+      "site": "4d930e",
+      "entry": "92dba8",
+      "playerOffset": "90ec8",
+      "extent": 244
+    },
+    {
+      "ordinal": 41,
+      "site": "4d9320",
+      "entry": "4f2b8a",
+      "playerOffset": "90fc8",
+      "extent": 16
+    },
+    {
+      "ordinal": 42,
+      "site": "4d9332",
+      "entry": "93c30c",
+      "playerOffset": "91008",
+      "extent": 56
+    }
+  ],
+  "nextBoundary": {
+    "site": "4d9344",
+    "entry": "982888",
+    "playerOffset": "91048",
+    "executed": false
+  },
+  "independentlyUnresolvedMembers": 18,
+  "inventoryReductionFromComposition": 0,
+  "source": {
+    "fullPrefixBytes": 807,
+    "addedPrefixBytes": 54,
+    "nextSetupBytes": 18,
+    "staticNegativeCases": 64
+  },
+  "sharedFilesChanged": 6,
+  "exactBaselineFiles": 568,
+  "unchangedDependencies": 562,
+  "legacyTestMigration": {
+    "prefix33": "unchanged",
+    "prefix34": "one strict API line",
+    "prefix37": "one strict API line",
+    "prefix40": "two strict API lines and one exact first40 source-table line",
+    "allOtherBytesUnchanged": true
+  },
+  "newDebugRelease": {
+    "checks": 7,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "assertionsPerConfiguration": 6562,
+    "managedFailureRefusalCasesPerConfiguration": 98,
+    "constructionBoundaries": 88,
+    "newAfterReleaseCallbacks": 3,
+    "originalResultJsonEqual": true
+  },
+  "legacyBeforeCurrent": {
+    "beforeChecks": 17,
+    "currentChecks": 16,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "suites": [
+      "33",
+      "34",
+      "37",
+      "40"
+    ],
+    "assertionCounts": [
+      530409,
+      556796,
+      558349,
+      1981144
+    ],
+    "failureCounts": [
+      73,
+      73,
+      80,
+      87
+    ],
+    "exactManagedStdoutStderrJsonComparisonRows": 8,
+    "exactAllocationDiagnosticsMatch": true,
+    "allBuildWarnings": 0,
+    "allBuildErrors": 0
+  },
+  "warmClrAllocations": {
+    "33": 361016,
+    "34": 361176,
+    "37": 361928,
+    "40": 404184,
+    "43": 405608,
+    "added43Versus40": 1424,
+    "interpretation": "local CLR warm construction/disposal diagnostic only; not native size, retained/peak memory or pool capacity"
+  },
+  "compiledMutants": {
+    "baselinePassed": true,
+    "goldenMatch": true,
+    "rejected": 14,
+    "compilationFailures": 0,
+    "acceptedFailures": "only explicit FAIL assertions",
+    "sourceRestored": true
+  },
+  "sourceFreeze": {
+    "sourceToolProjectFiles": 344,
+    "sourceSetSha256": "17aa3256d7631c25bf9850f8c79c193dfea4434d7a7853f74da217ac9499b6fe",
+    "behaviorInputs": 6,
+    "sourceHashesUnchanged": true,
+    "workerFreshManagedRun": false,
+    "parentFreshManagedRequired": true,
+    "freshPassClaimed": false
+  },
+  "wholePlayerConstructed": false,
+  "originalElfExecuted": false,
+  "unknownCheckMethodsImplemented": false
+}

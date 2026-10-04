@@ -4,7 +4,7 @@ using Jianxia2.Server.GS.Adaptations;
 using Jianxia2.Server.GS.PlayerMomentum;
 namespace Jianxia2.Server.GS.PlayerConstructionPrefix;
 
-public enum New_PlayerPrefixStage { Constructing,PendingMemberAt4d9290,Disposed,CleanupIncomplete,PendingMemberAt4d92a2,PendingMemberAt4d92d8,PendingMemberAt4d930e }
+public enum New_PlayerPrefixStage { Constructing,PendingMemberAt4d9290,Disposed,CleanupIncomplete,PendingMemberAt4d92a2,PendingMemberAt4d92d8,PendingMemberAt4d930e,PendingMemberAt4d9344 }
 public enum New_PlayerPrefixByteKind { Unknown,Scalar,SymbolicVtable,SelfReference,OwnerReference,SymbolicFunction,NewBackingIdentity }
 public readonly record struct New_PlayerPrefixByte(New_PlayerPrefixByteKind Kind,byte? Value,int? SymbolicAddress,int? ReferencePlayerOffset,string? Symbol);
 public readonly record struct New_PlayerPrefixObservation(New_PlayerPrefixStage Stage,int ReturnedCalls,int? LastReturnedSite,int NextCallSite,int LiveHeldObjects,bool PlayerVptrWritten);
@@ -32,12 +32,12 @@ public sealed class New_PlayerPrefixCleanupException : Exception
  public void New_RetryCleanup()=>owner.Dispose();
 }
 
-/// <summary>Four fixed source-order prefixes of4d9010: first33, first34, first37 or first40 calls.
+/// <summary>Five fixed source-order prefixes of4d9010: first33, first34, first37, first40 or first43 calls.
 /// Borrows one actual momentum globals owner. Stops at the selected proved boundary; not Player/pool readiness.
 /// Managed reference slots are compact and do not allocate the native0x92e90 root layout.</summary>
 public sealed class New_PlayerConstructionPrefix : IDisposable
 {
- private enum FixedPrefix { Calls33,Calls34,Calls37,Calls40 }
+ private enum FixedPrefix { Calls33,Calls34,Calls37,Calls40,Calls43 }
  readonly object?[] held;
  readonly New_PlayerPrefixRelease[] releases;
  New_PlayerMomentumGlobals? globals;
@@ -45,7 +45,7 @@ public sealed class New_PlayerConstructionPrefix : IDisposable
  New_PlayerPrefixStage stage=New_PlayerPrefixStage.Constructing;
  internal Action<New_PlayerConstructionPrefix,New_PlayerPrefixTestPoint,int>? Fault;
  private New_PlayerConstructionPrefix(New_PlayerMomentumGlobals globals,FixedPrefix prefix)
- {this.globals=globals;held=new object?[prefix switch{FixedPrefix.Calls33=>33,FixedPrefix.Calls34=>34,FixedPrefix.Calls37=>37,FixedPrefix.Calls40=>40,_=>throw new ArgumentOutOfRangeException(nameof(prefix))}];releases=new New_PlayerPrefixRelease[held.Length];}
+ {this.globals=globals;held=new object?[prefix switch{FixedPrefix.Calls33=>33,FixedPrefix.Calls34=>34,FixedPrefix.Calls37=>37,FixedPrefix.Calls40=>40,FixedPrefix.Calls43=>43,_=>throw new ArgumentOutOfRangeException(nameof(prefix))}];releases=new New_PlayerPrefixRelease[held.Length];}
  public static New_PlayerConstructionPrefix New_ConstructPrefixAt4d9010(New_PlayerMomentumGlobals globals)
  {ArgumentNullException.ThrowIfNull(globals);return Construct(globals,FixedPrefix.Calls33,null);}
  /// <summary>Fixed first34 calls on this same owner, including the accepted +872e8 member.</summary>
@@ -57,6 +57,9 @@ public sealed class New_PlayerConstructionPrefix : IDisposable
  /// <summary>Fixed first40 calls; directly holds the three accepted875a8 members on this owner.</summary>
  public static New_PlayerConstructionPrefix New_Construct40CallPrefixAt4d9010(New_PlayerMomentumGlobals globals)
  {ArgumentNullException.ThrowIfNull(globals);return Construct(globals,FixedPrefix.Calls40,null);}
+ /// <summary>Fixed first43 calls; directly holds the three accepted90ec8 members on this owner.</summary>
+ public static New_PlayerConstructionPrefix New_Construct43CallPrefixAt4d9010(New_PlayerMomentumGlobals globals)
+ {ArgumentNullException.ThrowIfNull(globals);return Construct(globals,FixedPrefix.Calls43,null);}
  static New_PlayerConstructionPrefix Construct(New_PlayerMomentumGlobals globals,FixedPrefix prefix,Action<New_PlayerConstructionPrefix,New_PlayerPrefixTestPoint,int>? fault)
  {
   var s=new New_PlayerConstructionPrefix(globals,prefix){Fault=fault};
@@ -69,7 +72,7 @@ public sealed class New_PlayerConstructionPrefix : IDisposable
     s.held[i]=s.ConstructOne(i);s.completed=i+1;s.At(New_PlayerPrefixTestPoint.AfterCall,i);
     if(i==0){s.playerVptr=true;s.At(New_PlayerPrefixTestPoint.AfterPlayerVptr,0);} //4d903a, after actual base return
    }
-   s.stage=prefix switch{FixedPrefix.Calls33=>New_PlayerPrefixStage.PendingMemberAt4d9290,FixedPrefix.Calls34=>New_PlayerPrefixStage.PendingMemberAt4d92a2,FixedPrefix.Calls37=>New_PlayerPrefixStage.PendingMemberAt4d92d8,FixedPrefix.Calls40=>New_PlayerPrefixStage.PendingMemberAt4d930e,_=>throw new ArgumentOutOfRangeException(nameof(prefix))};s.At(New_PlayerPrefixTestPoint.BeforePublish,s.held.Length);return s;
+   s.stage=prefix switch{FixedPrefix.Calls33=>New_PlayerPrefixStage.PendingMemberAt4d9290,FixedPrefix.Calls34=>New_PlayerPrefixStage.PendingMemberAt4d92a2,FixedPrefix.Calls37=>New_PlayerPrefixStage.PendingMemberAt4d92d8,FixedPrefix.Calls40=>New_PlayerPrefixStage.PendingMemberAt4d930e,FixedPrefix.Calls43=>New_PlayerPrefixStage.PendingMemberAt4d9344,_=>throw new ArgumentOutOfRangeException(nameof(prefix))};s.At(New_PlayerPrefixTestPoint.BeforePublish,s.held.Length);return s;
   }
   catch(Exception operation)
   {
@@ -119,12 +122,15 @@ public sealed class New_PlayerConstructionPrefix : IDisposable
   37=>Recovered_Player875a8Member.Recovered_ConstructAt4f367a(),
   38=>Recovered_Player875a8Member.Recovered_ConstructAtA83328(),
   39=>Recovered_Player875a8Member.Recovered_ConstructAt4f2e1e(),
+  40=>Recovered_Player90ec8Member.Recovered_ConstructAt92dba8(),
+  41=>Recovered_Player90ec8Member.Recovered_ConstructAt4f2b8a(),
+  42=>Recovered_Player90ec8Member.Recovered_ConstructAt93c30c(),
   _=>throw new ArgumentOutOfRangeException(nameof(index))
  };
  void At(New_PlayerPrefixTestPoint point,int index)=>Fault?.Invoke(this,point,index);
  void Live(){if(stage is New_PlayerPrefixStage.Disposed or New_PlayerPrefixStage.CleanupIncomplete||closing)throw new ObjectDisposedException(nameof(New_PlayerConstructionPrefix));}
  T Required<T>(int i)where T:class{Live();return held[i] as T??throw new InvalidOperationException("Source call has not returned for this held child");}
- public New_PlayerPrefixObservation Observe()=>new(stage,completed,completed==0?null:PlayerPrefixSourceFacts.Calls[completed-1].Site,completed<PlayerPrefixSourceFacts.Calls.Length?PlayerPrefixSourceFacts.Calls[completed].Site:0x4d930e,held.Count(x=>x is not null),playerVptr);
+ public New_PlayerPrefixObservation Observe()=>new(stage,completed,completed==0?null:PlayerPrefixSourceFacts.Calls[completed-1].Site,completed<PlayerPrefixSourceFacts.Calls.Length?PlayerPrefixSourceFacts.Calls[completed].Site:0x4d9344,held.Count(x=>x is not null),playerVptr);
  public New_PlayerPrefixCall[] CopyReturnedCalls()=>PlayerPrefixSourceFacts.Calls[..completed];
  public New_PlayerPrefixRelease[] CopyExecutedReleases()=>releases[..released];
  public New_PlayerPrefixView BorrowView(){Live();return new(this);}
@@ -184,6 +190,8 @@ public sealed class New_PlayerConstructionPrefix : IDisposable
     var b11=c.ObserveRelativeByte(r);return b11.Kind switch{Recovered_Player87328ByteKind.SymbolicVtable=>Symbol(New_PlayerPrefixByteKind.SymbolicVtable,b11.Address,name:b11.Symbol),Recovered_Player87328ByteKind.SymbolicFunction=>Symbol(New_PlayerPrefixByteKind.SymbolicFunction,b11.Address,name:b11.Symbol),Recovered_Player87328ByteKind.SelfReference=>Symbol(New_PlayerPrefixByteKind.SelfReference,target:call.PlayerOffset+b11.ReferenceOffset),_=>Scalar(b11.Value)};
    case Recovered_Player875a8Member c:
     var b12=c.ObserveRelativeByte(r);return b12.Kind switch{Recovered_Player875a8ByteKind.SymbolicFunction=>Symbol(New_PlayerPrefixByteKind.SymbolicFunction,b12.Address,name:b12.Symbol),Recovered_Player875a8ByteKind.SelfReference=>Symbol(New_PlayerPrefixByteKind.SelfReference,target:call.PlayerOffset+b12.ReferenceOffset),_=>Scalar(b12.Value)};
+   case Recovered_Player90ec8Member c:
+    var b13=c.ObserveRelativeByte(r);return b13.Kind==Recovered_Player90ec8ByteKind.SymbolicVtable?Symbol(New_PlayerPrefixByteKind.SymbolicVtable,b13.Address,name:b13.Symbol):Scalar(b13.Value);
    case Recovered_Player87220Member c:
     var b9=c.ObserveRelativeByte(r);return b9.Kind switch{Recovered_Player87220ByteKind.SymbolicFunction=>Symbol(New_PlayerPrefixByteKind.SymbolicFunction,b9.SourceFunctionAddress),Recovered_Player87220ByteKind.SelfReference=>Symbol(New_PlayerPrefixByteKind.SelfReference,target:call.PlayerOffset+b9.TargetOffset),_=>Scalar(b9.RawValue)};
    default:return default;
@@ -213,6 +221,7 @@ public sealed class New_PlayerConstructionPrefix : IDisposable
  internal static New_PlayerConstructionPrefix New_TestConstruct34(New_PlayerMomentumGlobals globals,Action<New_PlayerConstructionPrefix,New_PlayerPrefixTestPoint,int> fault)=>Construct(globals,FixedPrefix.Calls34,fault);
  internal static New_PlayerConstructionPrefix New_TestConstruct37(New_PlayerMomentumGlobals globals,Action<New_PlayerConstructionPrefix,New_PlayerPrefixTestPoint,int> fault)=>Construct(globals,FixedPrefix.Calls37,fault);
  internal static New_PlayerConstructionPrefix New_TestConstruct40(New_PlayerMomentumGlobals globals,Action<New_PlayerConstructionPrefix,New_PlayerPrefixTestPoint,int> fault)=>Construct(globals,FixedPrefix.Calls40,fault);
+ internal static New_PlayerConstructionPrefix New_TestConstruct43(New_PlayerMomentumGlobals globals,Action<New_PlayerConstructionPrefix,New_PlayerPrefixTestPoint,int> fault)=>Construct(globals,FixedPrefix.Calls43,fault);
  internal object? HeldForTest(int index)=>held[index];
 }
 internal enum New_PlayerPrefixTestPoint { BeforeCall,AfterCall,AfterPlayerVptr,BeforePublish,AfterRelease }

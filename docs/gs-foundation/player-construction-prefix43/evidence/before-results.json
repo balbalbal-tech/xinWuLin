@@ -1,0 +1,121 @@
+[
+  {
+    "check": "baseline-fixed40-static",
+    "exit": 0,
+    "tail": "PASS: fixed40 span753B; immutable first33/34/37 contracts; same-self witness; next4d930e verified",
+    "stdoutSha256": "6e19de8386b83e9af0b88e9f0590ebd068ba4dad7a591c32c7ef83f9d34d4022",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:58.18",
+    "stdoutSha256": "dae7ee916921f22dfe78e938670b534481086329825846eaed3ab1415867d049",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix-Debug",
+    "exit": 0,
+    "tail": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes",
+    "stdoutSha256": "f61187ef61d9c28f50a6a24ec2861ec75832830ea018a1e1ec0174fbd8993bcd",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix34-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.37",
+    "stdoutSha256": "83921079d70bd3fc2e8d2d0e8601d09ef5962592298f933a7f1c5e20f8006c98",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix34-Debug",
+    "exit": 0,
+    "tail": "PASS: 556796 assertions; 73 managed boundary/cleanup failures; fixed33/fixed34 same owner; warm CLR allocation33=361016, allocation34=361176",
+    "stdoutSha256": "c95e99459ad793cafbf8970c95c6e5d2fb2a2c4767e9f185265e78b7531c33c1",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix37-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.39",
+    "stdoutSha256": "07467689c870c4582f618adbda398fd99bc0baadb7918ef8c3efefe8a0845f43",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix37-Debug",
+    "exit": 0,
+    "tail": "PASS: 558349 assertions; 80 managed failures; fixed33/34/37 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928",
+    "stdoutSha256": "2c25f9b2fccbd89ed22f85660b75917eb5df26ca2f621b3ec74d6e0b87105056",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix40-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.70",
+    "stdoutSha256": "e43cc78fba6ba8d54b9d4d80a862d3af5f073aade96e393ce32aa60d3f7a593d",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix40-Debug",
+    "exit": 0,
+    "tail": "PASS: 1981144 assertions; 87 managed failures; fixed33/34/37/40 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928, allocation40=404184",
+    "stdoutSha256": "dfdf1ce3efff33ed7619f70a61c7f3b846878c0f7b193b404a0a25bd01d88205",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:58.03",
+    "stdoutSha256": "0f2512376e876514d186bbe1e5b488380ec349cbe9400856e5afc95f4793bd32",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix-Release",
+    "exit": 0,
+    "tail": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes",
+    "stdoutSha256": "f61187ef61d9c28f50a6a24ec2861ec75832830ea018a1e1ec0174fbd8993bcd",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix34-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.50",
+    "stdoutSha256": "dda21857cc423a808ca1d9907822e5441afb5b2b6f03d7ccb07f53f47733bf57",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix34-Release",
+    "exit": 0,
+    "tail": "PASS: 556796 assertions; 73 managed boundary/cleanup failures; fixed33/fixed34 same owner; warm CLR allocation33=361016, allocation34=361176",
+    "stdoutSha256": "c95e99459ad793cafbf8970c95c6e5d2fb2a2c4767e9f185265e78b7531c33c1",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix37-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.21",
+    "stdoutSha256": "a9f037c408886f12d47266670e31bcb5677f39966d191c50e7eea9920b15429f",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix37-Release",
+    "exit": 0,
+    "tail": "PASS: 558349 assertions; 80 managed failures; fixed33/34/37 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928",
+    "stdoutSha256": "2c25f9b2fccbd89ed22f85660b75917eb5df26ca2f621b3ec74d6e0b87105056",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix40-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.14",
+    "stdoutSha256": "33ae502d3b76766109a34653837eb248b483608a6c3d6e20e9f496375e932e6b",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix40-Release",
+    "exit": 0,
+    "tail": "PASS: 1981144 assertions; 87 managed failures; fixed33/34/37/40 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928, allocation40=404184",
+    "stdoutSha256": "dfdf1ce3efff33ed7619f70a61c7f3b846878c0f7b193b404a0a25bd01d88205",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

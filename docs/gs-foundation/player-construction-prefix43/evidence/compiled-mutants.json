@@ -1,0 +1,108 @@
+[
+  {
+    "name": "baseline",
+    "buildExit": 0,
+    "testExit": 0,
+    "goldenMatch": true,
+    "resultJsonSha256": "f7ba0f13ab06a16b8da15da1e4b03349ffcdb3d93e463db797e5288a1b562813",
+    "diagnostic": "PASS: 6562 assertions; 98 managed failures; 88 fixed43 operation boundaries; fixed33/34/37/40/43 same owner; warm CLR allocations=361016,361176,361928,404184,405608"
+  },
+  {
+    "name": "old33 silently extends to43",
+    "buildExit": 0,
+    "testExit": -6,
+    "behavioralRejection": true,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: each factory retains its exact fixed stop and pending stage"
+  },
+  {
+    "name": "old34 silently extends to43",
+    "buildExit": 0,
+    "testExit": -6,
+    "behavioralRejection": true,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: each factory retains its exact fixed stop and pending stage"
+  },
+  {
+    "name": "old37 silently extends to43",
+    "buildExit": 0,
+    "testExit": -6,
+    "behavioralRejection": true,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: each factory retains its exact fixed stop and pending stage"
+  },
+  {
+    "name": "old40 silently extends to43",
+    "buildExit": 0,
+    "testExit": -6,
+    "behavioralRejection": true,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: each factory retains its exact fixed stop and pending stage"
+  },
+  {
+    "name": "new43 incorrectly stops at40",
+    "buildExit": 0,
+    "testExit": -6,
+    "behavioralRejection": true,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: each factory retains its exact fixed stop and pending stage"
+  },
+  {
+    "name": "wrong first added factory",
+    "buildExit": 0,
+    "testExit": -6,
+    "behavioralRejection": true,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual accepted leaf identity, extent and bounded naming in exact owner slot"
+  },
+  {
+    "name": "same-self replaced by another root",
+    "buildExit": 0,
+    "testExit": -6,
+    "behavioralRejection": true,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: +268 holds this exact actual prefix owner"
+  },
+  {
+    "name": "old40 next-site overwritten",
+    "buildExit": 0,
+    "testExit": -6,
+    "behavioralRejection": true,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: each factory retains its exact fixed stop and pending stage"
+  },
+  {
+    "name": "43 published as40 stage",
+    "buildExit": 0,
+    "testExit": -6,
+    "behavioralRejection": true,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: each factory retains its exact fixed stop and pending stage"
+  },
+  {
+    "name": "last added member omitted from cleanup",
+    "buildExit": 0,
+    "testExit": -6,
+    "behavioralRejection": true,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: all returned actual references drained"
+  },
+  {
+    "name": "failed added member ownership discarded",
+    "buildExit": 0,
+    "testExit": -6,
+    "behavioralRejection": true,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL wrong error: actual positive or negative count cleanup refusal"
+  },
+  {
+    "name": "new observations fabricated from zero",
+    "buildExit": 0,
+    "testExit": -6,
+    "behavioralRejection": true,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: every new byte and12/48/8-byte placement gap matches independent knownness and actual leaf"
+  },
+  {
+    "name": "unknown unconstructed range fabricated as zero",
+    "buildExit": 0,
+    "testExit": -6,
+    "behavioralRejection": true,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: all old fixed stops leave the new suffix unknown"
+  },
+  {
+    "name": "local disposal destroys shared rules",
+    "buildExit": 0,
+    "testExit": -6,
+    "behavioralRejection": true,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: local prefix disposal must preserve actual shared globals owner"
+  }
+]

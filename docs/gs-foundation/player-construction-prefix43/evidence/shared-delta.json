@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "16bd514c135e23e1ee1bda4491c8725bf73d430c",
+  "changedFiles": [
+    {
+      "path": "server/GS/PlayerConstructionPrefix/New_PlayerConstructionPrefix.cs",
+      "oldSha256": "271261f7d6914f146d6fbc3f6ee226a0117227ce97b1ce1e19a9ffa7606efcfe",
+      "newSha256": "e86e9b7a08908b6f9db824a90de5163c937a294cb962de9bfb6434dd03211b55",
+      "beforePath": "docs/gs-foundation/player-construction-prefix43/evidence/before/server/GS/PlayerConstructionPrefix/New_PlayerConstructionPrefix.cs"
+    },
+    {
+      "path": "server/GS/PlayerConstructionPrefix/PlayerPrefixSourceFacts.cs",
+      "oldSha256": "575a0152443eb777de89367158b823e45dd147b7fd54e618f22164cf1b345254",
+      "newSha256": "c08b3bd54e155e6c3d4cd0ab68999b0c84ee5c3da6de413b07910d07e727f5c4",
+      "beforePath": "docs/gs-foundation/player-construction-prefix43/evidence/before/server/GS/PlayerConstructionPrefix/PlayerPrefixSourceFacts.cs"
+    },
+    {
+      "path": "server/GS/PlayerConstructionPrefix/Recovered.GsPlayerConstructionPrefix.csproj",
+      "oldSha256": "86115ba8af4773b2971e13fd115bc67f4aeca05dd3eab1b635c873b12290f66f",
+      "newSha256": "8a3a9bec54e3cc4652123681689c7a25adefa2ea68d06b5c44434b509334503b",
+      "beforePath": "docs/gs-foundation/player-construction-prefix43/evidence/before/server/GS/PlayerConstructionPrefix/Recovered.GsPlayerConstructionPrefix.csproj"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix34/Program.cs",
+      "oldSha256": "ba3422ed20ffc807d0f3eac52c9f74ca337ae72aebeed665560cb87d0b606b9d",
+      "newSha256": "3e73e4316bc1e132cd2c0691c161a5c9eb82b4f7350ca7202f9ad5e2845cece4",
+      "beforePath": "docs/gs-foundation/player-construction-prefix43/evidence/before/tests/GsFoundation.PlayerConstructionPrefix34/Program.cs"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix37/Program.cs",
+      "oldSha256": "6855def15f6babce5dba3b31b18b5e1e62143152b823dc3ad68da9d8d3dc7daf",
+      "newSha256": "7863e7396c7c10d48cc6f7148742551171844057f648e8f3f2773d2ae646b094",
+      "beforePath": "docs/gs-foundation/player-construction-prefix43/evidence/before/tests/GsFoundation.PlayerConstructionPrefix37/Program.cs"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix40/Program.cs",
+      "oldSha256": "ed9b6cb4d4d436b25a95dd6cbda4b0f0a20f31d1a00a3b64cfa3d72f9656ce33",
+      "newSha256": "1bef23171f9dd51b2dc8e932e319401cc67eb6ea9adea647f76e048cbd8ddb40",
+      "beforePath": "docs/gs-foundation/player-construction-prefix43/evidence/before/tests/GsFoundation.PlayerConstructionPrefix40/Program.cs"
+    }
+  ],
+  "legacyApiMigration": {
+    "old34ChangedLines": 1,
+    "old37ChangedLines": 1,
+    "old40ChangedLines": 3,
+    "old40Changes": [
+      "Add exactly New_Construct43CallPrefixAt4d9010 to fixed factory list",
+      "Update exact API count message from four to five",
+      "Take first40 from appended source facts; compare all40 rows exactly"
+    ],
+    "old33Unchanged": true
+  }
+}

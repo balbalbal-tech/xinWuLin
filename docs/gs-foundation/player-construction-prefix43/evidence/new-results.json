@@ -1,0 +1,51 @@
+[
+  {
+    "check": "static",
+    "exit": 0,
+    "tail": "PASS: fixed43 span807B; added54B; immutable first33/34/37/40 and fresh-leaf witnesses; next4d9344 verified; independent gaps18; composition reduction0",
+    "stdoutSha256": "cff4f1327f7e96eb53cd227f50e8ab53322e7f90ea1cc9aa4cbf8d5e110d066c",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "static-negative",
+    "exit": 0,
+    "tail": "PASS: 64 static negative cases; exact original ELF pinned",
+    "stdoutSha256": "a7c9eadc23c87cc03daede6be4f4828f30b4e546f838527777bd06e880f68c54",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "shared-delta",
+    "exit": 0,
+    "tail": "PASS: exactly6 shared files; immutable before bytes; old34/37 one API line; old40 two API lines and first40 facts bound; exact forward/reverse patch",
+    "stdoutSha256": "2e31829a7e9b7757fb22d4120c685a06be9a0b2614c0e1cdb5fe7d0389446fca",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix43-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:01:01.23",
+    "stdoutSha256": "841caa6f2d48866c0d36bb6efdbdc31f41e16c897faac30ab4894a26bbe0625d",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix43-Debug",
+    "exit": 0,
+    "tail": "PASS: 6562 assertions; 98 managed failures; 88 fixed43 operation boundaries; fixed33/34/37/40/43 same owner; warm CLR allocations=361016,361176,361928,404184,405608",
+    "stdoutSha256": "137166ba365db38c02e9bd6c4e6618310fdce1f84daad2c44992157de4630a63",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix43-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:59.06",
+    "stdoutSha256": "3be229580ced7ac38d6e3c2cdb9de24f1f2444de3353581117d4bf680778ed7a",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "PlayerConstructionPrefix43-Release",
+    "exit": 0,
+    "tail": "PASS: 6562 assertions; 98 managed failures; 88 fixed43 operation boundaries; fixed33/34/37/40/43 same owner; warm CLR allocations=361016,361176,361928,404184,405608",
+    "stdoutSha256": "137166ba365db38c02e9bd6c4e6618310fdce1f84daad2c44992157de4630a63",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]
