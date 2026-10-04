@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "baseTargetCommit": "dd6b024c4276991cf169750bd9903b7b6ad855d4",
+  "dotnetSdk": "8.0.425",
+  "runtime": "8.0.31",
+  "sourceSha256": {
+    "server/GS/AsyncStream/KG_AsyncSocketStream.cs": "110097d8a42604cf6ab651358b09359ab5de7d35593b7afe86af1e966185d22a",
+    "server/GS/AsyncStream/Recovered_AsyncStreamArena.cs": "186224219f014981f75b139678ace2d723a0fd7284f77768aa6b5e4f16500f4e"
+  },
+  "scope": {
+    "newRuntimeProjects": 1,
+    "sharedSourceEdits": 0,
+    "runtimeProjectDependencies": 0,
+    "readOnlySharedVerifierDependencies": 1
+  },
+  "sourceConstruction": {
+    "nativeRequestedObjectBytes": 160,
+    "nativeAbiOrHeapSizeEquivalenceClaimed": false,
+    "managedHierarchy": [
+      "IUnknown",
+      "IKG_SocketStream",
+      "KG_AsyncSocketStream"
+    ],
+    "inertSourceVtableIdentities": [
+      "0x1c20670",
+      "0x1c20990",
+      "0x1c20790"
+    ],
+    "constructorStores": 27,
+    "freshCleanupStores": 13,
+    "destructorStores": 1,
+    "knownSourceBytesAfterConstruction": 144,
+    "knownSourceBytesAfterCleanup": 148,
+    "unknownRangesAfterCleanup": [
+      [
+        44,
+        48
+      ],
+      [
+        100,
+        104
+      ],
+      [
+        156,
+        160
+      ]
+    ],
+    "finalizationPredicate": "post-decrement count equals zero",
+    "nonnullBufferAndDescriptorBranchesImplemented": false,
+    "freshConditionalOwnerAndDescriptorResetStoresSkipped": true
+  },
+  "newLimits": {
+    "actualObjectsProved": 32,
+    "totalReferencesPerArenaProved": 64,
+    "objectAndReferenceExhaustionIndependentlyTested": true,
+    "callerObservationCopiesAndClrOverheadIncludedInNativeSize": false
+  },
+  "debug": {
+    "passed": true,
+    "scenarios": 8,
+    "assertions": 9124,
+    "warnings": 0,
+    "errors": 0
+  },
+  "release": {
+    "passed": true,
+    "scenarios": 8,
+    "assertions": 9124,
+    "warnings": 0,
+    "errors": 0
+  },
+  "perRun": {
+    "explicitlyNewInjectedFailures": 72,
+    "concurrentIterations": 1600,
+    "cleanupObservedBeforeManagedOwnershipRemoval": true,
+    "fullObserverCannotInterruptCleanup": true
+  },
+  "static": {
+    "tests": 7,
+    "negativeByteCases": 108,
+    "negativeDecodedFieldMetadataCases": 123,
+    "instructionSpans": 42,
+    "directCalls": 22,
+    "functionHashes": 10,
+    "virtualSlots": 3,
+    "fieldWritesDecoded": 41
+  },
+  "compiledMutants": {
+    "count": 16,
+    "allCompiled": true,
+    "allKilled": true,
+    "finalSourceMatchesTestedBaselines": true
+  },
+  "freshSourceSnapshot": {
+    "passed": true,
+    "filesCopied": 14,
+    "sharedReaderIncluded": 1,
+    "debugReleaseAndStaticRepeated": true,
+    "binariesAssetsArchivesCopied": false
+  },
+  "frozenKgPredecessorsVerifiedUnchanged": true,
+  "boundaries": {
+    "originalGsNativeLuaExecuted": false,
+    "socketsOpened": false,
+    "ptraceRetried": false,
+    "credentialsInspected": false,
+    "column16Inspected": false,
+    "opaqueProducerBodyInspected": false,
+    "setup4a77feImplemented": false,
+    "asyncInitializer4aa2caImplemented": false,
+    "receiveBufferInstalled": false,
+    "callbackInstalledOrInvoked": false,
+    "descriptorPublished": false,
+    "decodedTrustedPacketsProduced": false,
+    "serverReadyClaimed": false,
+    "nativeAllocatorOrClrVptrEquivalenceClaimed": false
+  },
+  "remaining": [
+    "Parent independent acceptance, clean full-server build and publication",
+    "Actual setup and opaque producer contract must be addressed before accepted-stream initialization"
+  ]
+}

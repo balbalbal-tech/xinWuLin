@@ -519,6 +519,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The initial-context producer](lua-initial-context/README.md) now executes the fixed TableOwner stores, allocates the actual5120-slot array, initializes its24-byte entries, creates the same owner's FreshTable(16), and only then publishes slot0/count/current. Later table-root changes leave the original slot0 identity intact. Independent Release acceptance passes seventeen scenarios /261,197 assertions,411 source/model checks,36 compatibility cases, eight historical-source layers and thirteen old static verifiers. Thirteen current old suites retain33 outputs; fifteen current/default builds, one original enum-guard build and the clean full server pass. [Integration evidence](lua-initial-context-integration.json) records the exact two production deltas and one versioned test assertion. Earlier72 historical builds are explicitly reused. Actual global-name assignment/tag dispatch, protected initialization and full VM remain open.
 
+## Stage 116: actual fresh KG_AsyncSocketStream construction and lifetime
+
+[The fresh-only Async stream](async-stream/README.md) now executes the source-named constructor hierarchy and exact known-field writes, holds real bounded references, and performs fresh cleanup only on the zero-count final path before NEW ownership removal. The unwritten+0x98 remains unknown until cleanup writes it; padding remains unclaimed. Independent Debug/Release each pass eight scenarios /9,124 assertions,72 explicit failures,32 actual objects/64 references and1,600 concurrent lifetime iterations. Seven static tests and the clean full server pass; worker validation kills sixteen compiled mutants. [Integration evidence](async-stream-integration.json) distinguishes field provenance from native ABI and qualifies shutdown-race coverage. No buffer/socket/setup installation was added; original accepted-stream initialization and its opaque producer remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

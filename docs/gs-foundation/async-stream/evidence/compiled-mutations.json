@@ -1,0 +1,108 @@
+{
+  "sourceSha256": {
+    "server/GS/AsyncStream/KG_AsyncSocketStream.cs": "110097d8a42604cf6ab651358b09359ab5de7d35593b7afe86af1e966185d22a",
+    "server/GS/AsyncStream/Recovered_AsyncStreamArena.cs": "186224219f014981f75b139678ace2d723a0fd7284f77768aa6b5e4f16500f4e"
+  },
+  "count": 16,
+  "allCompiledAndKilled": true,
+  "nativeExecuted": false,
+  "results": [
+    {
+      "name": "wrong_descriptor",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: all actual known fields; source98 unknown"
+    },
+    {
+      "name": "wrong_first_sentinel",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: all actual known fields; source98 unknown"
+    },
+    {
+      "name": "wrong_length_width",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: all actual known fields; source98 unknown"
+    },
+    {
+      "name": "constructor_invents_known98",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: all actual known fields; source98 unknown"
+    },
+    {
+      "name": "wrong_initial_vtable_identity",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: actual constructor/cleanup order matches independent source fixture at 0"
+    },
+    {
+      "name": "missing_base_store_witness",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: bounded real write trace count"
+    },
+    {
+      "name": "nonpositive_instead_of_equal_zero",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: source equal-zero branch decision"
+    },
+    {
+      "name": "premature_cleanup",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: no premature cleanup or unknown98 assignment"
+    },
+    {
+      "name": "missing_fresh_cleanup",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: exact final fresh field values, no blanket sentinel/width reset"
+    },
+    {
+      "name": "unknown_tail_marked_known",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: padding and unknown tail stay unknown after cleanup"
+    },
+    {
+      "name": "missing_body_limit",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: Expected InvalidOperationException"
+    },
+    {
+      "name": "per_body_instead_of_total_ref_limit",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: Expected InvalidOperationException"
+    },
+    {
+      "name": "retain_commit_before_failure",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: failed retain leaves actual count and constructor fields intact"
+    },
+    {
+      "name": "missing_failure_cleanup",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: captured real object relinquished after cleanup"
+    },
+    {
+      "name": "missing_cross_owner_guard",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.ObjectDisposedException: Cannot access a disposed object."
+    },
+    {
+      "name": "duplicate_release_fabricates_count",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: duplicate release has no fabricated source count"
+    }
+  ],
+  "labelClarification": "Two test labels distinguish a missing base-store witness and an invented unknown-tail knownness claim; mutation source and executable outcomes are unchanged."
+}

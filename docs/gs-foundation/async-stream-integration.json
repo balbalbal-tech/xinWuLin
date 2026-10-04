@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "dd01b83daf088985bda5fac7cf5e172e42919377",
+  "payloadManifestSha256": "8fcdeaebf4ead7f851fd9a20c2ff1ce9ca9519540900f422151dc261284a9eb9",
+  "payloadFilesIncludingManifest": 19,
+  "existingRuntimeFilesChanged": 0,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "scenariosEach": 8,
+    "assertionsEach": 9124,
+    "newInjectedFailuresEach": 72,
+    "concurrentLifetimeIterationsEach": 1600,
+    "actualObjects": 32,
+    "totalReferences": 64,
+    "staticTests": 7,
+    "negativeInstructionBytes": 108,
+    "negativeDecodedFieldMetadataCases": 123,
+    "decodedSourceFieldWrites": 41,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "independentReview": {
+    "productionBlockers": 0,
+    "sourceConstructorHierarchyAndCleanupOrderVerified": true,
+    "coverageQualification": "Concurrent retain/release and duplicate release were tested; simultaneous arena shutdown versus construction/inspection was assessed by source locking, not separately stress-tested."
+  },
+  "workerAdditionalValidation": {
+    "compiledMutantsKilled": 16,
+    "freshSourceOnlySnapshotPassed": true,
+    "source": "async-stream/validation.json"
+  },
+  "sourceKnownness": {
+    "constructorWrites": 27,
+    "freshCleanupWrites": 13,
+    "destructorWrites": 1,
+    "knownSourceBytesAfterConstruction": 144,
+    "knownSourceBytesAfterCleanup": 148,
+    "nativeObjectRequestBytes": 160,
+    "nativeOrClrAbiEquivalenceClaimed": false
+  },
+  "parentLogSha256": {
+    "async-fresh-parent-tests.txt": "bf35c0d1509de9253ed0404fdb45e44003e7e5b1540f39ffc621a2f732d49c71",
+    "async-fresh-parent-clean-build.txt": "7244cda4f79d9598a8e175ffdf75eb5afbe3e61a39c6fef295c2d8797309dcdc"
+  },
+  "boundaries": [
+    "Actual source-named IUnknown/IKG_SocketStream/KG_AsyncSocketStream constructor hierarchy; inert source-vtable identities are not invoked or CLR vptrs.",
+    "Public arena only accepts actual fresh constructed objects. Finalization uses post-decrement equals zero and source fresh cleanup before NEW ownership removal.",
+    "No buffer/socket/callback/setup installation API; accepted-stream initializer and opaque producer remain unsupported.",
+    "Managed allocation, locks, tokens and shutdown are explicit NEW adaptations; no original GS/native/Lua execution or ServerReady claim."
+  ]
+}
