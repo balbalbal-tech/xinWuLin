@@ -1,0 +1,68 @@
+[
+  {
+    "name": "baseline",
+    "buildExit": 0,
+    "testExit": 0,
+    "diagnostic": "PASS: 881 assertions; 8 managed failure/refusal cases; actual same-header observations and retry; independent +872e8 only"
+  },
+  {
+    "name": "unknown bytes falsely zero",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: independent source-write oracle at 0"
+  },
+  {
+    "name": "observation returns canned zero",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual held dword observation"
+  },
+  {
+    "name": "cleanup never reads actual root",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL missing error: nonfresh real header refusal <RootAt10>k__BackingField"
+  },
+  {
+    "name": "refused cleanup loses held header",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: refusal retains actual owned header without drop"
+  },
+  {
+    "name": "lifetime read guard removed",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL wrong error: retained view invalidated"
+  },
+  {
+    "name": "NEW reference drop mislabeled source store",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: fresh source read and no source write/free; separate NEW drop"
+  },
+  {
+    "name": "repeat dispose overwrites completed source cleanup",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: fresh source read and no source write/free; separate NEW drop"
+  },
+  {
+    "name": "original native call falsely names reused factory",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: exact source call order"
+  },
+  {
+    "name": "retained retry loses partial failure provenance",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: retry preserves NEW partial-failure provenance"
+  },
+  {
+    "name": "placement gap incorrectly represented",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: placement gap remains unknown"
+  }
+]

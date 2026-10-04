@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "sourceEntry": "4f42e0",
+  "reusedRepresentationEntry": "4f3ebe",
+  "sourceCallsReusedRepresentationEntry": false,
+  "representedExtent": 48,
+  "knownBytes": 36,
+  "unknownBytes": 12,
+  "placementGapUnknownBytes": 16,
+  "normalFunctions": 6,
+  "freshCleanupFunctions": 7,
+  "normalWrites": 9,
+  "staticNegativeCases": 35,
+  "managedAssertionsPerConfiguration": 881,
+  "managedFailureOrRefusalCases": 8,
+  "sharedHeaderRegressionAssertionsPerConfiguration": 395186,
+  "configurations": [
+    "Debug",
+    "Release"
+  ],
+  "serialBuilds": true,
+  "sharedChanges": 0,
+  "unchangedDependencies": 12,
+  "frozenPrefixModified": false,
+  "prefixCallCountUnchanged": 33,
+  "inventory": {
+    "acceptedBefore": 28,
+    "onlyAfterIndependentMemberAcceptance": 27
+  },
+  "wholePlayerConstructed": false,
+  "fullServerBuildClaimed": false,
+  "exceptionBoundary": "Full landing-pad bytes/FDE bounds pinned; LSDA callsite selection and complete native EH unclosed",
+  "cleanup": "Actual same-header root read; fresh-only; failed resource retained for explicit retry; NEW reference drop; no source write/free claim",
+  "productionSha256": "7765949bf2560b7dbd39624f38a891bb183a65a18432674cb5bff87511efd040",
+  "testSha256": "6ddaade50402d8f0f192eb240a39e29c6f20a6d6c01f6f892bff89378ba2a6ec",
+  "compiledMutants": {
+    "baselinePassed": true,
+    "rejected": 10,
+    "compilationFailures": 0
+  },
+  "freshSourceValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "steps": 6,
+    "unchangedSourceToolProjectFiles": 21,
+    "binObjOrCacheCopied": false
+  }
+}

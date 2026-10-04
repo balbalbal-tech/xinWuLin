@@ -1,0 +1,52 @@
+[
+  {
+    "check": "static",
+    "exit": 0,
+    "tail": "PASS: 13 full FDE-bounded functions; 9 writes; 6 representation reuse pairs; fresh null branch; exact caller placements"
+  },
+  {
+    "check": "static-negative",
+    "exit": 0,
+    "tail": "PASS: 35 static mutation negatives after exact ELF verification"
+  },
+  {
+    "check": "PlayerChild872e8-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:01.28"
+  },
+  {
+    "check": "PlayerChild872e8-Debug",
+    "exit": 0,
+    "tail": "PASS: 881 assertions; 8 managed failure/refusal cases; actual same-header observations and retry; independent +872e8 only"
+  },
+  {
+    "check": "CharacterConstruction-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.73"
+  },
+  {
+    "check": "CharacterConstruction-Debug",
+    "exit": 0,
+    "tail": "PASS Location extent, overlap and owned snapshots\nPASS No constructor path materializes pool or NPC\nPASS Seeded normal-state oracle\nPASS 12/12; 395186 assertions"
+  },
+  {
+    "check": "PlayerChild872e8-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:08.50"
+  },
+  {
+    "check": "PlayerChild872e8-Release",
+    "exit": 0,
+    "tail": "PASS: 881 assertions; 8 managed failure/refusal cases; actual same-header observations and retry; independent +872e8 only"
+  },
+  {
+    "check": "CharacterConstruction-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.83"
+  },
+  {
+    "check": "CharacterConstruction-Release",
+    "exit": 0,
+    "tail": "PASS Location extent, overlap and owned snapshots\nPASS No constructor path materializes pool or NPC\nPASS Seeded normal-state oracle\nPASS 12/12; 395186 assertions"
+  }
+]

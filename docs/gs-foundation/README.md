@@ -579,6 +579,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [KG_SocketServerAcceptor startup](acceptor-startup/README.md) now owns a real loopback listener and epoll descriptor through the proved constructor/Init/Clear sequence. Source fd fields retain their actual write timing; separate NEW ownership prevents cleanup of unacquired descriptors. Explicit cleanup closes epoll before the listener, retiring each old handle once. Independent Debug/Release each pass nine scenarios/1,338 assertions and two isolated binding refusals; all five old before/current suites retain their counts. Thirty-eight instruction spans, eighteen function hashes and the latest clean full server pass, with four dependency DLLs and main unsafe disabled. [Integration evidence](acceptor-startup-integration.json) distinguishes twelve worker-killed mutants and model-only rare errors. No original signal setting is changed. Native accept, setup-to-Async installation and authenticated service startup remain open.
 
+## Stage 131: independently owned Player+872e8 fresh member
+
+[The next Player member](player-child-872e8/README.md) now owns the same proved fresh header representation and reads its actual root during cleanup. Full normal closures match after only known call displacements are normalized; the original4f42e0 entry is kept distinct from the managed4f3ebe representation reuse. Independent Debug/Release each pass881 assertions/eight refusal or failure cases and395,186 shared-header checks. Thirteen full FDE functions, six equivalence pairs,35 static negatives, twelve unchanged dependencies and the clean full server pass. [Integration evidence](player-child-872e8-integration.json) records ten worker-killed mutants and acceptance of this prerequisite, reducing independently unclosed members from28 to27. The actual prefix remains33 calls until a separate source-order composition extends it; nonempty cleanup, native EH and whole Player remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

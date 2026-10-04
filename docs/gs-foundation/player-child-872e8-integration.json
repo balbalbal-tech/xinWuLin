@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "f3a6220b5788e786cce4bd6bf7df63439c0ede72",
+  "frozenManifestSha256": "f29dcd59ac326c0c65df7b5069bfda47a3828e6e448ec93d01da39ef98229122",
+  "payloadFilesIncludingManifest": 17,
+  "existingChanges": 0,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newAssertionsEach": 881,
+    "newFailureOrRefusalCasesEach": 8,
+    "unchangedHeaderAssertionsEach": 395186,
+    "finiteSteps": 10,
+    "completeFdeFunctions": 13,
+    "normalizedCallDisplacementEquivalencePairs": 6,
+    "staticNegativeChecks": 35,
+    "exactUnchangedDependencies": 12,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "workerEvidence": {
+    "compiledMutantsKilled": 10,
+    "freshSourceFiles": 29,
+    "freshSourceConfigurations": [
+      "Debug",
+      "Release"
+    ],
+    "parentDoesNotRepeatMutants": true
+  },
+  "parentLogSha256": {
+    "player-child-872e8-parent-tests.txt": "cf19f39f453e8f24991f699910aedbe4f24a77b15dab6cb43132432329503e83",
+    "player-child-872e8-parent-clean.txt": "dd83663795f25b2944af6d1d0c660868917a5c1426344afa735197f0d36bcdd3"
+  },
+  "inventory": {
+    "independentlyUnresolvedInitialMembersBefore": 28,
+    "independentlyUnresolvedInitialMembersAfter": 27,
+    "currentComposedPrefixCalls": 33,
+    "newMemberNotYetComposed": true
+  },
+  "boundaries": [
+    "Original entry4f42e0 never calls4f3ebe; managed representation reuse follows exact nine-write closure equivalence with only call displacements normalized.",
+    "Real held header root is read on fresh cleanup; nonfresh refuses and retains ownership for explicit retry. Reference drop is NEW, not a source free/write.",
+    "Twelve unknown logical bytes and sixteen-byte placement gap stay unknown; no native sizeof inferred.",
+    "LSDA selection, complete native EH, nonempty erase/destruction and whole Player remain unsupported.",
+    "Current owned prefix still stops before4d9290; next independently unimplemented member is4d92a2\u21924f2a98/+87328.",
+    "No original GS/vendor-native/Lua executed and no worlddb authority used."
+  ]
+}
