@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "name": "constructor",
+      "start": 16084018,
+      "end": 16084180,
+      "sha256": "003080b86deac5ef6ac3c5ad4d2482a508f4b1d1f9ece1153c8071e5528a504e"
+    },
+    {
+      "name": "destructor",
+      "start": 16084180,
+      "end": 16084348,
+      "sha256": "68e6101deab45585c01ad3ebef2cfdf829dcf5995b3754066b566866cffc48e3"
+    },
+    {
+      "name": "deletingDestructor",
+      "start": 16084348,
+      "end": 16084386,
+      "sha256": "9e934073a676657c72f332a6861817f9da29bece85340634a55e6f60f3d94bfb"
+    },
+    {
+      "name": "factory",
+      "start": 16084386,
+      "end": 16084408,
+      "sha256": "d21411bbc59475eac5455c8842de7382cd7f8f23b46a1cd6d1f22958650c9a62"
+    },
+    {
+      "name": "load",
+      "start": 16084408,
+      "end": 16084594,
+      "sha256": "c8a1fc3575cf0f21cd6b5339dd34a6d0f6b7adb95ab292726419dbf676c7ef9f"
+    },
+    {
+      "name": "clearDispatch",
+      "start": 16085052,
+      "end": 16085078,
+      "sha256": "13c4aa63bf86ffd39b95481df766c86aaf84bea6ca5fda7a62927e73448695d1"
+    },
+    {
+      "name": "lineSplit",
+      "start": 16085078,
+      "end": 16085306,
+      "sha256": "ab7c90ed5d87f94db77aeed4cecf444f418d40cae80aedce787e09b2c92ced94"
+    },
+    {
+      "name": "parse",
+      "start": 16085394,
+      "end": 16085712,
+      "sha256": "6cfebbf2ab810fd3291e3d52b6995292e9d29e1c8d90b6012509a8bd150c6314"
+    },
+    {
+      "name": "clear",
+      "start": 16085712,
+      "end": 16086020,
+      "sha256": "6bcee85c91abb8a9376be91219f2ee5a0cf3257720a5faf190b615d7036174e5"
+    },
+    {
+      "name": "insert",
+      "start": 16087254,
+      "end": 16088082,
+      "sha256": "8c2466936e66dd30bb6e05271bfd35cd6ddfe74a277f33aeabe77636347a51eb"
+    },
+    {
+      "name": "release",
+      "start": 16093730,
+      "end": 16093789,
+      "sha256": "3e16c1030f64b66118528a46150fd0636ecf5b7a29a98cc4cb8e76f8d10f9cd2"
+    },
+    {
+      "name": "baseDestructor",
+      "start": 16093888,
+      "end": 16093942,
+      "sha256": "fecac0f88719216d73a7a68f9589eb1170ce1355a0da30336818d4cc56aace39"
+    },
+    {
+      "name": "poolConstructor",
+      "start": 16094008,
+      "end": 16094072,
+      "sha256": "f7f3bc99ba1af950244c29c68d3120f59aeaee107aa94617a32a6e6a15786406"
+    },
+    {
+      "name": "acquire",
+      "start": 16094072,
+      "end": 16094288,
+      "sha256": "5092851af0aece9aac3c24098f715bdd695b8285c5dd9f5f92dbf572a62e0f81"
+    },
+    {
+      "name": "return",
+      "start": 16094288,
+      "end": 16094508,
+      "sha256": "7a04f0dd5285fc16f822c882c99d17bbe2c5a61dee4df79eacdb8a1bee9907a9"
+    },
+    {
+      "name": "poolDestructor",
+      "start": 16094508,
+      "end": 16094796,
+      "sha256": "f242a84db465b691766c7361d32deaeaa262d12bd7a3b23bd15ed93db42a15a6"
+    },
+    {
+      "name": "xchg",
+      "start": 12400955,
+      "end": 12400988,
+      "sha256": "50af23d8ddd6b39b05864d711c924ff7403a18502744045be6715c8cb26ca5e2"
+    },
+    {
+      "name": "arenaConstructor",
+      "start": 16125164,
+      "end": 16125240,
+      "sha256": "581cc10f1167106152c96ecc6064a385598411f7bbc78672ff699423c888479a"
+    },
+    {
+      "name": "arenaDestructor",
+      "start": 16125240,
+      "end": 16125266,
+      "sha256": "c863ac914fa01a7ba6317564f4b6d2dc3e52925386c2292597fcde2d4351570e"
+    },
+    {
+      "name": "reserve",
+      "start": 16125306,
+      "end": 16125458,
+      "sha256": "290e08bd26314670e84228ab9a6385d51f48e3a48ef23a166c5e89e3b9a3a6ed"
+    },
+    {
+      "name": "nominalFree",
+      "start": 16125458,
+      "end": 16125472,
+      "sha256": "5141bc6b0b06c7332f019cb68642f2b47bded5d3540b9bb0170ce569e3579682"
+    },
+    {
+      "name": "newBlock",
+      "start": 16125472,
+      "end": 16125640,
+      "sha256": "c082192a015d1a0b4d9fc9529caab06238246691e11876547aba50de532c2586"
+    },
+    {
+      "name": "arenaClear",
+      "start": 16125640,
+      "end": 16125758,
+      "sha256": "db8d0190c8fb1cf786d194462474830730575495a581d1fcfb40e14ce5a45127"
+    },
+    {
+      "name": "allocateBlock",
+      "start": 16124226,
+      "end": 16124387,
+      "sha256": "283ee078080be76dca43637362644481e6aff65d25f987deb953930814ab1fff"
+    },
+    {
+      "name": "releaseBlock",
+      "start": 16124387,
+      "end": 16124497,
+      "sha256": "869cc68c44d7569e30df5e722430e604e0dbec5e4ac981a332821bfb26efabe0"
+    },
+    {
+      "name": "copy",
+      "start": 16124497,
+      "end": 16124540,
+      "sha256": "8cf42d7d2fa55dc51a3e02366e437dbd6db98d8e6f138f675a64f6bcbf92f852"
+    },
+    {
+      "name": "zero",
+      "start": 16124767,
+      "end": 16124804,
+      "sha256": "ab77dcfa2f80a3508f9e59fe4d2b44c760133adc085c68f45193f44046a9de5a"
+    },
+    {
+      "name": "track",
+      "start": 16124956,
+      "end": 16124994,
+      "sha256": "8f36b5597c051a3794196548e55257f3af7bcf31e7a2e293af963654ccd90765"
+    },
+    {
+      "name": "insertTracked",
+      "start": 16114158,
+      "end": 16114254,
+      "sha256": "47f4f615294cb2df328417d96f45c7529d788b8f22ee9006ab9bb79474957035"
+    },
+    {
+      "name": "unlinkTracked",
+      "start": 5186372,
+      "end": 5186472,
+      "sha256": "f15b98d23bcd1fd52557140fca89a419c46a42f4d51e72e3bc427807f2b74771"
+    }
+  ],
+  "instructions": [
+    {
+      "address": 16094020,
+      "bytes": "c7402001000000"
+    },
+    {
+      "address": 16094058,
+      "bytes": "837dfc03"
+    },
+    {
+      "address": 16094143,
+      "bytes": "4889c7"
+    },
+    {
+      "address": 16094198,
+      "bytes": "bfa8000000"
+    },
+    {
+      "address": 16094214,
+      "bytes": "bfa8000000"
+    },
+    {
+      "address": 12400975,
+      "bytes": "488702"
+    },
+    {
+      "address": 16094386,
+      "bytes": "837dfc03"
+    },
+    {
+      "address": 16094414,
+      "bytes": "83f801"
+    },
+    {
+      "address": 16094456,
+      "bytes": "480500010000"
+    },
+    {
+      "address": 16125180,
+      "bytes": "be50000000"
+    },
+    {
+      "address": 16125230,
+      "bytes": "c7405c00000100"
+    },
+    {
+      "address": 16125340,
+      "bytes": "89505c"
+    },
+    {
+      "address": 16125492,
+      "bytes": "83f809"
+    },
+    {
+      "address": 16125603,
+      "bytes": "488b45e8c7405000000000"
+    },
+    {
+      "address": 16125693,
+      "bytes": "48c704d000000000"
+    },
+    {
+      "address": 16125726,
+      "bytes": "c7405000000000"
+    },
+    {
+      "address": 16125737,
+      "bytes": "c7405400000000"
+    },
+    {
+      "address": 16125748,
+      "bytes": "c7405800000000"
+    },
+    {
+      "address": 16085994,
+      "bytes": "48c7403800000000"
+    },
+    {
+      "address": 16085485,
+      "bytes": "c7404000000000"
+    },
+    {
+      "address": 16084484,
+      "bytes": "83c004"
+    },
+    {
+      "address": 16087514,
+      "bytes": "be38000000"
+    },
+    {
+      "address": 16087750,
+      "bytes": "be20000000"
+    },
+    {
+      "address": 16124248,
+      "bytes": "83c020"
+    },
+    {
+      "address": 16124347,
+      "bytes": "488b45f8c7401cd2029649"
+    },
+    {
+      "address": 16124433,
+      "bytes": "3dd2029649"
+    },
+    {
+      "address": 16085216,
+      "bytes": "c60000"
+    },
+    {
+      "address": 16085296,
+      "bytes": "895040"
+    }
+  ],
+  "calls": [
+    {
+      "address": 16093782,
+      "target": 16094288
+    },
+    {
+      "address": 16085071,
+      "target": 16085712
+    },
+    {
+      "address": 16085841,
+      "target": 16125458
+    },
+    {
+      "address": 16085868,
+      "target": 16125458
+    },
+    {
+      "address": 16085891,
+      "target": 16125458
+    },
+    {
+      "address": 16085938,
+      "target": 16125458
+    },
+    {
+      "address": 16085961,
+      "target": 16125458
+    },
+    {
+      "address": 16086013,
+      "target": 16125640
+    },
+    {
+      "address": 16125678,
+      "target": 16124387
+    },
+    {
+      "address": 16094146,
+      "target": 12400955
+    },
+    {
+      "address": 16094366,
+      "target": 12400955
+    },
+    {
+      "address": 16094233,
+      "target": 16084018
+    },
+    {
+      "address": 16084367,
+      "target": 16084180
+    },
+    {
+      "address": 16084379,
+      "target": 20267968
+    },
+    {
+      "address": 16084220,
+      "target": 16085052
+    },
+    {
+      "address": 16084267,
+      "target": 16125240
+    },
+    {
+      "address": 16125259,
+      "target": 16125640
+    },
+    {
+      "address": 16124260,
+      "target": 20269824
+    },
+    {
+      "address": 16124372,
+      "target": 16124956
+    },
+    {
+      "address": 16124475,
+      "target": 5186372
+    },
+    {
+      "address": 16124487,
+      "target": 20267968
+    },
+    {
+      "address": 16087988,
+      "target": 16125458
+    }
+  ],
+  "cleanupVtable": {
+    "0x8": 16085052,
+    "0x10": 16093730,
+    "0x100": 16084348
+  },
+  "recycleGlobal": {
+    "symbol": "_ZN8KIniFile10ms_RecycleE",
+    "address": 76538208,
+    "size": 40,
+    "symbolType": 1
+  },
+  "sourceMode": 1,
+  "cacheSlots": 4,
+  "sourceBlockSlots": 10,
+  "initialBlockSize": 65536,
+  "clearRetains": [
+    "KIni.cursor+0x40",
+    "arena.blockSize+0x5c"
+  ],
+  "sectionBytes": 56,
+  "keyBytes": 32,
+  "instanceAllocationBytes": 168,
+  "blockHeaderBytes": 32,
+  "exactEmptyBody": "0xf60e12",
+  "normalBusinessOrder": [
+    "Clear parsed chain",
+    "null section head",
+    "free arena blocks then null each slot",
+    "zero used/capacity/count",
+    "return same instance into four slots"
+  ],
+  "unresolvedNativeProviders": [
+    "1354b00",
+    "1355000",
+    "13543c0",
+    "f5efd3",
+    "4901400 process-global tracking",
+    "44b828 C++ unwind"
+  ],
+  "newLimits": {
+    "aggregateArenaBytes": 16777216,
+    "inUseInstances": 32
+  },
+  "playerGateImplemented": false
+}

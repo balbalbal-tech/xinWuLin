@@ -1,0 +1,29 @@
+--- before/server/GS/Configuration/KIniFile.cs
++++ after/server/GS/Configuration/KIniFile.cs
+@@ -5,7 +5,7 @@
+ /// Recovered_ method names are semantic aliases, not claimed original method names.
+ /// No filesystem, encoding conversion, original code execution, or save operation.
+ /// </summary>
+-public sealed class KIniFile
++public sealed partial class KIniFile : Recovered_IIniRead
+ {
+     private readonly Dictionary<uint, Dictionary<uint, byte[]>> _sections = new();
+ 
+@@ -71,6 +71,7 @@
+     public Recovered_ByteResult Recovered_GetString(ReadOnlySpan<byte> section, ReadOnlySpan<byte> key,
+         byte[]? defaultValue = null, int capacity = 4096)
+     {
++        if (_ownedState is not null) return _ownedState.GetString(section, key, defaultValue, capacity);
+         Recovered_ByteContract.ValidateCapacity(capacity);
+         uint keyHash = Recovered_Hash(key);
+         if (_sections.TryGetValue(SectionHash(section), out var values) && values.TryGetValue(keyHash, out var value))
+@@ -95,7 +96,8 @@
+     /// A heading without an accepted key never creates a section node in this plain parser.
+     /// </summary>
+     public int Recovered_SectionExists(ReadOnlySpan<byte> section)
+-        => _sections.ContainsKey(SectionHash(section)) ? 1 : 0;
++        => _ownedState is not null ? _ownedState.SectionExists(section)
++                                  : _sections.ContainsKey(SectionHash(section)) ? 1 : 0;
+ 
+     /// <summary>
+     /// Vtable +0x60, 0xf57f06. Caller supplies real prior values; no output defaults.

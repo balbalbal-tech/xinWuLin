@@ -1,0 +1,994 @@
+{
+  "observation": {
+    "Identity": 62,
+    "Generation": 1,
+    "Cursor": 10825,
+    "Sections": 17,
+    "Keys": 152,
+    "ArenaBlocks": 1,
+    "Used": 21124,
+    "Capacity": 65536,
+    "BlockSize": 65536,
+    "LiveArenaBytes": 65568,
+    "IsLeased": true,
+    "Destroyed": false,
+    "TerminalClearFailure": false,
+    "ClearCalls": 1,
+    "ArenaClearCalls": 1,
+    "NominalFreeCalls": 0
+  },
+  "queries": [
+    {
+      "section": "General",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "312C32"
+    },
+    {
+      "section": "General",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "312C313030"
+    },
+    {
+      "section": "General",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "312C31"
+    },
+    {
+      "section": "General",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "312C30"
+    },
+    {
+      "section": "General",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "312C30"
+    },
+    {
+      "section": "General",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "312C30"
+    },
+    {
+      "section": "General",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "General",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "General",
+      "key": "WorldID",
+      "status": 0,
+      "hex": ""
+    },
+    {
+      "section": "Specified_0",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_0",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "302C313030"
+    },
+    {
+      "section": "Specified_0",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_0",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_0",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_0",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_0",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "30"
+    },
+    {
+      "section": "Specified_0",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_0",
+      "key": "WorldID",
+      "status": 1,
+      "hex": "3730312D373234"
+    },
+    {
+      "section": "Specified_1",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_1",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "302C313030"
+    },
+    {
+      "section": "Specified_1",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_1",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_1",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_1",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_1",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "30"
+    },
+    {
+      "section": "Specified_1",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_1",
+      "key": "WorldID",
+      "status": 1,
+      "hex": "3830312D383538"
+    },
+    {
+      "section": "Specified_2",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "312C3130"
+    },
+    {
+      "section": "Specified_2",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "312C313030"
+    },
+    {
+      "section": "Specified_2",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "312C31"
+    },
+    {
+      "section": "Specified_2",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "312C33"
+    },
+    {
+      "section": "Specified_2",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_2",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_2",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_2",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_2",
+      "key": "WorldID",
+      "status": 1,
+      "hex": "3838312D383834"
+    },
+    {
+      "section": "Specified_3",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_3",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "302C313030"
+    },
+    {
+      "section": "Specified_3",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_3",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_3",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_3",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_3",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "30"
+    },
+    {
+      "section": "Specified_3",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_3",
+      "key": "WorldID",
+      "status": 1,
+      "hex": "3930312D393139"
+    },
+    {
+      "section": "Specified_4",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_4",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "302C313030"
+    },
+    {
+      "section": "Specified_4",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_4",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_4",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_4",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_4",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "30"
+    },
+    {
+      "section": "Specified_4",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_4",
+      "key": "WorldID",
+      "status": 1,
+      "hex": "3935312D393639"
+    },
+    {
+      "section": "Specified_5",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_5",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "302C313030"
+    },
+    {
+      "section": "Specified_5",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_5",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_5",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_5",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_5",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "30"
+    },
+    {
+      "section": "Specified_5",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_5",
+      "key": "WorldID",
+      "status": 1,
+      "hex": "313031302D31303737"
+    },
+    {
+      "section": "Specified_6",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_6",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "302C313030"
+    },
+    {
+      "section": "Specified_6",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_6",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_6",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_6",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_6",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "30"
+    },
+    {
+      "section": "Specified_6",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_6",
+      "key": "WorldID",
+      "status": 1,
+      "hex": "323031302D32303737"
+    },
+    {
+      "section": "Specified_7",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_7",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "302C313030"
+    },
+    {
+      "section": "Specified_7",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_7",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_7",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_7",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_7",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "30"
+    },
+    {
+      "section": "Specified_7",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_7",
+      "key": "WorldID",
+      "status": 1,
+      "hex": "333031302D33303737"
+    },
+    {
+      "section": "Specified_8",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_8",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "302C313030"
+    },
+    {
+      "section": "Specified_8",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_8",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_8",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_8",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_8",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "30"
+    },
+    {
+      "section": "Specified_8",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_8",
+      "key": "WorldID",
+      "status": 1,
+      "hex": "343031302D34303539"
+    },
+    {
+      "section": "Specified_9",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_9",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "302C313030"
+    },
+    {
+      "section": "Specified_9",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_9",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_9",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_9",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_9",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "30"
+    },
+    {
+      "section": "Specified_9",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_9",
+      "key": "WorldID",
+      "status": 1,
+      "hex": "353031302D35303539"
+    },
+    {
+      "section": "Specified_10",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "312C35"
+    },
+    {
+      "section": "Specified_10",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "302C313030"
+    },
+    {
+      "section": "Specified_10",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_10",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "312C31"
+    },
+    {
+      "section": "Specified_10",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "302C32"
+    },
+    {
+      "section": "Specified_10",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "302C31"
+    },
+    {
+      "section": "Specified_10",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "313230"
+    },
+    {
+      "section": "Specified_10",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_10",
+      "key": "WorldID",
+      "status": 1,
+      "hex": "383835"
+    },
+    {
+      "section": "Specified_11",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_11",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_11",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_11",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_11",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_11",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_11",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_11",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_11",
+      "key": "WorldID",
+      "status": 1,
+      "hex": "313130302D31313036"
+    },
+    {
+      "section": "Specified_12",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_12",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_12",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_12",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_12",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_12",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_12",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_12",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_12",
+      "key": "WorldID",
+      "status": 1,
+      "hex": "313230302D31323036"
+    },
+    {
+      "section": "Specified_13",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_13",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_13",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_13",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_13",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_13",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_13",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_13",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_13",
+      "key": "WorldID",
+      "status": 1,
+      "hex": "313330302D31333036"
+    },
+    {
+      "section": "Specified_14",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_14",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_14",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_14",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_14",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_14",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_14",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_14",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_14",
+      "key": "WorldID",
+      "status": 1,
+      "hex": "313430302D31343036"
+    },
+    {
+      "section": "Specified_15",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_15",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_15",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_15",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_15",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_15",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 1,
+      "hex": "302C30"
+    },
+    {
+      "section": "Specified_15",
+      "key": "IncreaseOnlineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_15",
+      "key": "DecreaseOfflineCycSec",
+      "status": 1,
+      "hex": "333630"
+    },
+    {
+      "section": "Specified_15",
+      "key": "WorldID",
+      "status": 1,
+      "hex": "313530302D31353036"
+    },
+    {
+      "section": "Specified_16",
+      "key": "ChangeWhenKillPlayerTimes",
+      "status": 0,
+      "hex": ""
+    },
+    {
+      "section": "Specified_16",
+      "key": "ChangeWhenKillNpcTimes",
+      "status": 0,
+      "hex": ""
+    },
+    {
+      "section": "Specified_16",
+      "key": "ChangeWhenKillBossTimes",
+      "status": 0,
+      "hex": ""
+    },
+    {
+      "section": "Specified_16",
+      "key": "ChangeWhenKilledByPlayerTimes",
+      "status": 0,
+      "hex": ""
+    },
+    {
+      "section": "Specified_16",
+      "key": "ChangeWhenKilledByNpcTimes",
+      "status": 0,
+      "hex": ""
+    },
+    {
+      "section": "Specified_16",
+      "key": "ChangeWhenKilledByBossTimes",
+      "status": 0,
+      "hex": ""
+    },
+    {
+      "section": "Specified_16",
+      "key": "IncreaseOnlineCycSec",
+      "status": 0,
+      "hex": ""
+    },
+    {
+      "section": "Specified_16",
+      "key": "DecreaseOfflineCycSec",
+      "status": 0,
+      "hex": ""
+    },
+    {
+      "section": "Specified_16",
+      "key": "WorldID",
+      "status": 0,
+      "hex": ""
+    }
+  ]
+}

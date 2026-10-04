@@ -499,6 +499,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The listener factory](listener-startup/README.md) now creates and owns a real socket through precise reuse-address, bind, Listen(8), nonblocking and linger-before-close operations. Independent Debug/Release each pass seven scenarios /2,189 assertions, including288 real sockets,12 occupied-port errors and descriptor-count stability. Eight static test methods, unchanged raw ingress /2,491 assertions, probe subprocess tests and the clean full-server build pass. The actual32-peer/640-envelope output remains byte-identical to the prior raw probe. [Integration evidence](listener-startup-integration.json) records exact Linux raw options and the explicit NEW TCP metadata adaptation. Native accepted-peer setup, opaque payload production, identify/decode/authentication and complete startup remain separate.
 
+## Stage 111: actual owned INI arena cleanup and four-slot same-instance recycling
+
+[The resource-owned INI path](ini-clear-recycle/README.md) now parses into actual held arena blocks, executes source-order Clear, and recycles the same KIniFile body through four real cells. Independent Debug/Release each pass1,564 new assertions and nine unchanged suites;30 function spans and43 static negatives pass. The original momentum resource reproduces17 sections/152 keys/21,124 used bytes, with65,568 backing bytes including its header. Historical102-file Specified and32-file General bridges, the original frozen Config suite and clean full-server build pass. A review-found teardown test gap was corrected: four distinct cached objects are drained after the first deletion fails. [Integration evidence](ini-clear-recycle-integration.json) distinguishes worker's19 compiled mutants and134-file fresh snapshot. Cursor/block-size retention and real same-instance ownership are implemented; delayed file access, loader composition, original attempt flag and whole Player remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

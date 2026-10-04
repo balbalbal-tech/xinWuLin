@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "03eee27f7ce3eaacdd55298b6cf0790bcdd8adf1",
+  "frozenPayloadManifestSha256": "b5e6bcd2b004ab45baf9810909dce0308a2b7041322254359c2a441d95182a40",
+  "newPayloadFiles": 18,
+  "changedExistingSource": [
+    {
+      "path": "server/GS/Configuration/KIniFile.cs",
+      "oldSha256": "247aa751d87165264a44c9ae6f6c70c73dd074a9e849c95b82577a694d10dbd6",
+      "newSha256": "315fb9102882884cc07c9714a2174a770b85b31456758ca24e73f8c68f03955f"
+    }
+  ],
+  "unchangedDependencyCount": 114,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newAssertionsEach": 1564,
+    "unchangedCurrentSuitesEach": 9,
+    "sourceCompleteFunctionSpans": 30,
+    "sourceNegativeChecks": 43,
+    "originalPackageResultByteIdentical": true,
+    "originalData": {
+      "sections": 17,
+      "keys": 152,
+      "blocks": 1,
+      "usedArenaBytes": 21124,
+      "ownedBackingBytesIncludingHeader": 65568
+    },
+    "strictHistoricalSpecifiedFileCount": 102,
+    "strictHistoricalGeneralFileCount": 32,
+    "historicalSpecifiedAndSixSuitesPassed": true,
+    "originalConfigFrozenChecksPassed": true,
+    "originalConfigAssertionsEach": 953,
+    "historicalGeneralAssertionsEach": 2373,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "independentReview": {
+    "productionBlockers": 0,
+    "fixedTestGap": "Four distinct bodies are now acquired before return, and all four cached deletion paths are checked after first deletion fails. Production sources unchanged by this test fix."
+  },
+  "workerAdditionalValidation": {
+    "compiledMutantsRejected": 19,
+    "sourceOnlySnapshotFiles": 134,
+    "poisonPatterns": 6,
+    "source": "ini-clear-recycle/evidence/validation.txt"
+  },
+  "parentLogSha256": {
+    "ini-clear-parent-checks.txt": "63ef2624ae3089742e50250a9a812c96656df93255ebf68ccb7f1e6b6fdd984d",
+    "ini-clear-parent-history.txt": "7f5a2868936ef030635b7f84fed9979a0f420151da4931fbecbe0d9e56aaafb9",
+    "ini-clear-parent-clean-build.txt": "4cdf163972b0a55ad28f28ed92e2df40018e1aca411e86a2eac5e951a88f45f6"
+  },
+  "boundaries": [
+    "The same actual KIniFile body and arena are cleared/recycled; cursor and arena block size retain source values.",
+    "Managed allocator, budget limits, generation-checked leases, emergency cleanup and physical scrubbing are explicit NEW adaptations.",
+    "Original delayed file-open/size/read/release composition, shared attempt gate, actual Player construction and full server startup remain incomplete.",
+    "Immutable getters remain independently regressed; no original GS/native/Lua execution, no worlddb authority."
+  ]
+}

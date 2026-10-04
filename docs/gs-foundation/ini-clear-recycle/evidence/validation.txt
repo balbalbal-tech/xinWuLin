@@ -1,0 +1,396 @@
+INI CLEAR / MODE1 RECYCLE VALIDATION
+Only reconstructed managed code and static ELF bytes were used. Original GS/native/Lua not executed.
+Default .NET8 references with accepted -m:1. No bare parallel build support claim.
+
+static exit0:
+PASS:30 complete function spans, exact empty Free, cleanup/acquire/return/deleting vtable chain, source10/4 limits
+static-negatives exit0:
+PASS:43 static negatives (13 instruction-effect mutations +30 function-span integrity cases)
+resource-build-Debug exit0:
+  Recovered.GsFiles -> <staging>/runtime/gs-foundation/files/bin/module/Debug/net8.0/Recovered.GsFiles.dll
+  GsFoundation.IniClearRecycle.Tests -> <staging>/runtime/gs-foundation/ini-clear-recycle/bin/tests/Debug/net8.0/GsFoundation.IniClearRecycle.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.07
+resource-Debug exit0:
+Original: 17 sections, 152 keys, 1 block, 21124 used, 65568 backing bytes
+PASS: 1552 assertions; original arena and same-instance mode1 lifecycle
+tab-strict-build-Debug exit0:
+  Recovered.GsPak -> <staging>/runtime/gs-foundation/pak/bin/module/Debug/net8.0/Recovered.GsPak.dll
+  GsFoundation.TabIntegerGetter.Tests -> <staging>/runtime/gs-foundation/tab-integer-getter/bin/tests/Debug/net8.0/GsFoundation.TabIntegerGetter.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.00
+tab-strict-Debug exit0:
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Name-filter-qualified rows: 3852 successful, 3 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+Name-filter-qualified rows: 4698 successful, 247 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+tab-ascii-tail-build-Debug exit0:
+  Recovered.GsPak -> <staging>/runtime/gs-foundation/pak/bin/module/Debug/net8.0/Recovered.GsPak.dll
+  GsFoundation.TabAsciiEqualsTail.Tests -> <staging>/runtime/gs-foundation/tab-ascii-equals-tail/bin/tests/Debug/net8.0/GsFoundation.TabAsciiEqualsTail.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.92
+tab-ascii-tail-Debug exit0:
+Real 2d61bb7a0cdd: 46260 eligible diagnostic calls; 2 explicit NEW compatibility conversions, 0 retained domain refusals; source bytes unchanged; no template import added
+Real 914d9c983141: 59340 eligible diagnostic calls; 0 explicit NEW compatibility conversions, 1 retained domain refusals; source bytes unchanged; no template import added
+PASS 16 scenarios / 224854 assertions; explicit NEW digits-equals-tail route, old strict getter unchanged; no overflow/HP policy
+resource-build-Release exit0:
+  Recovered.GsFiles -> <staging>/runtime/gs-foundation/files/bin/module/Release/net8.0/Recovered.GsFiles.dll
+  GsFoundation.IniClearRecycle.Tests -> <staging>/runtime/gs-foundation/ini-clear-recycle/bin/tests/Release/net8.0/GsFoundation.IniClearRecycle.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.22
+resource-Release exit0:
+Original: 17 sections, 152 keys, 1 block, 21124 used, 65568 backing bytes
+PASS: 1552 assertions; original arena and same-instance mode1 lifecycle
+tab-strict-build-Release exit0:
+  Recovered.GsPak -> <staging>/runtime/gs-foundation/pak/bin/module/Release/net8.0/Recovered.GsPak.dll
+  GsFoundation.TabIntegerGetter.Tests -> <staging>/runtime/gs-foundation/tab-integer-getter/bin/tests/Release/net8.0/GsFoundation.TabIntegerGetter.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.76
+tab-strict-Release exit0:
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Name-filter-qualified rows: 3852 successful, 3 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+Name-filter-qualified rows: 4698 successful, 247 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+tab-ascii-tail-build-Release exit0:
+  Recovered.GsPak -> <staging>/runtime/gs-foundation/pak/bin/module/Release/net8.0/Recovered.GsPak.dll
+  GsFoundation.TabAsciiEqualsTail.Tests -> <staging>/runtime/gs-foundation/tab-ascii-equals-tail/bin/tests/Release/net8.0/GsFoundation.TabAsciiEqualsTail.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.83
+tab-ascii-tail-Release exit0:
+Real 2d61bb7a0cdd: 46260 eligible diagnostic calls; 2 explicit NEW compatibility conversions, 0 retained domain refusals; source bytes unchanged; no template import added
+Real 914d9c983141: 59340 eligible diagnostic calls; 0 explicit NEW compatibility conversions, 1 retained domain refusals; source bytes unchanged; no template import added
+PASS 16 scenarios / 224854 assertions; explicit NEW digits-equals-tail route, old strict getter unchanged; no overflow/HP policy
+unchanged-specified-plus-six-suites exit0:
+registry-nodes-Release exit 0:
+PASS live-budget failure consumes only a NEW attempt and release permits another request
+PASS NEW owner disposal releases all live nodes without inventing tree unlink
+PASS invalid NEW policies reject before allocating or granting ownership
+PASS real held NPC identity can supply key while registry publication remains absent
+PASS 10000 random pair copies keep every input bit and all link bytes unknown
+PASS 17 scenarios / 100877 assertions
+PASS: real16 rules/464 bindings exact JSON and six unchanged suites
+PASS: resource plus9 unchanged suites, current KIni after + pinned KTab78ac
+
+
+HISTORICAL SOURCE, SEPARATE FROM AFTER COMPOSITION
+PASS:102-file strict historical Specified with KIni247aa/KTab78ac; original Config FROZEN remains exact; General10d bridge remains inside historical Specified
+historical-specified-seven-suites exit0:
+PASS NEW owner disposal releases all live nodes without inventing tree unlink
+PASS invalid NEW policies reject before allocating or granting ownership
+PASS real held NPC identity can supply key while registry publication remains absent
+PASS 10000 random pair copies keep every input bit and all link bytes unknown
+PASS 17 scenarios / 100877 assertions
+PASS: real16 rules/464 bindings exact JSON and six unchanged suites
+strict-general-32-files exit0:
+PASS: exact32-file historical General snapshot; old KTab10d and current78ac bridge independently pinned
+original-config-build-Debug exit0:
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.40
+original-config-Debug exit0:
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+C# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation
+historical-general-build-Debug exit0:
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.71
+historical-general-Debug exit0:
+Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization
+PASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open
+original-config-build-Release exit0:
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.81
+original-config-Release exit0:
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+C# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation
+historical-general-build-Release exit0:
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.41
+historical-general-Release exit0:
+Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization
+PASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open
+strict-original-config exit0:
+server/GS/Configuration/Recovered.GsConfiguration.csproj: OK
+server/GS/Configuration/Recovered_ByteContract.cs: OK
+tests/GsFoundation.Configuration/Program.cs: OK
+tests/GsFoundation.Configuration/Recovered.GsConfiguration.Tests.csproj: OK
+tests/GsFoundation.Configuration/generate_reference_vectors.py: OK
+tests/GsFoundation.Configuration/reference-vectors.json: OK
+PASS:strict historical manifests and original assertion suites, separate from current source
+
+
+COMPILED MUTANTS
+[
+  {
+    "name": "clear-head",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "clear-cursor",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "clear-block-size",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "drop-without-scrub",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "drop-keeps-array",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "early-reuse-reset",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "recreate-cache-hit",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "cache-three",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "lose-displaced",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "omit-full-delete",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "no-block-growth",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "section-node-size",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "key-node-size",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "duplicate-scrub",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "load-without-clear",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "nominal-releases",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "missing-repeated-arena-clear",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "free-after-slot-null",
+    "buildExit": 0,
+    "testExit": -6
+  }
+]
+
+
+First mutant run exposed an insufficient whole-block old-value search; the final test captures the exact superseded allocation slice. Final18 mutants all compile0 and fail assertions(-6).
+Source-only final snapshot is a separate packaging verification, reported with the final whitelist hash.
+
+REVIEW CORRECTION: FOUR DISTINCT CACHED BODIES
+The former teardown-failure fixture reused one cached body. The final fixture acquires four different leases before returning any, verifies four cache identities, injects exactly one first-deletion failure, then verifies all four actual deletion visits in source slot order. Later three bodies complete the repeated Clear/base-identity deletion path. Production/shared source is unchanged. Earlier1552 results above are superseded only for the modified resource suite by the1564 results below. Prior nine-suite regressions remain applicable to their unchanged production and test sources.
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Recovered.GsConfiguration -> <staging>/runtime/gs-foundation/config/bin/module/Debug/net8.0/Recovered.GsConfiguration.dll
+  Recovered.GsPak -> <staging>/runtime/gs-foundation/pak/bin/module/Debug/net8.0/Recovered.GsPak.dll
+  Recovered.GsFiles -> <staging>/runtime/gs-foundation/files/bin/module/Debug/net8.0/Recovered.GsFiles.dll
+  GsFoundation.IniClearRecycle.Tests -> <staging>/runtime/gs-foundation/ini-clear-recycle/bin/tests/Debug/net8.0/GsFoundation.IniClearRecycle.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.91
+
+Original: 17 sections, 152 keys, 1 block, 21124 used, 65568 backing bytes
+PASS: 1564 assertions; original arena and same-instance mode1 lifecycle
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Recovered.GsConfiguration -> <staging>/runtime/gs-foundation/config/bin/module/Release/net8.0/Recovered.GsConfiguration.dll
+  Recovered.GsPak -> <staging>/runtime/gs-foundation/pak/bin/module/Release/net8.0/Recovered.GsPak.dll
+  Recovered.GsFiles -> <staging>/runtime/gs-foundation/files/bin/module/Release/net8.0/Recovered.GsFiles.dll
+  GsFoundation.IniClearRecycle.Tests -> <staging>/runtime/gs-foundation/ini-clear-recycle/bin/tests/Release/net8.0/GsFoundation.IniClearRecycle.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.73
+
+Original: 17 sections, 152 keys, 1 block, 21124 used, 65568 backing bytes
+PASS: 1564 assertions; original arena and same-instance mode1 lifecycle
+
+STATIC NEGATIVES:43 pass again (13 instruction mutations +30 function-span integrity).
+
+FINAL19 COMPILED MUTANTS
+[
+  {
+    "name": "clear-head",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "clear-cursor",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "clear-block-size",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "drop-without-scrub",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "drop-keeps-array",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "early-reuse-reset",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "recreate-cache-hit",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "cache-three",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "lose-displaced",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "omit-full-delete",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "no-block-growth",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "section-node-size",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "key-node-size",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "duplicate-scrub",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "load-without-clear",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "nominal-releases",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "missing-repeated-arena-clear",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "free-after-slot-null",
+    "buildExit": 0,
+    "testExit": -6
+  },
+  {
+    "name": "stop-drain-after-first-delete-failure",
+    "buildExit": 0,
+    "testExit": -6
+  }
+]
+
+Original query bytes and all resource fields unchanged; diagnostic instance Identity59->62 because the corrected fixture creates three additional distinct bodies. A new source-only134-file snapshot verifies the modified suite; its final outcome is reported with this delivery hash.
