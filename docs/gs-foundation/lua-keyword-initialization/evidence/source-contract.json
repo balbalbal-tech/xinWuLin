@@ -1,0 +1,75 @@
+{
+  "scope": "Exact normal f9d5c4 loop only, owned managed representation of its source effects",
+  "sourceFunction": "0xf9d5c4",
+  "sourceEndExclusive": "0xf9d620",
+  "exactOriginalSymbolRecovered": false,
+  "input": "Original receiver RDI; managed operation requires the same actual bucket owner borrowing its single TableOwner",
+  "normalSequence": [
+    {
+      "address": "0xf9d5d0",
+      "effect": "DWORD loop index=0"
+    },
+    {
+      "address": "0xf9d5d7",
+      "effect": "Jump to signed compare before first iteration"
+    },
+    {
+      "address": "0xf9d5dc",
+      "effect": "Sign-extend DWORD index; index QWORD table at 0x1c1e480 by8"
+    },
+    {
+      "address": "0xf9d5fb",
+      "effect": "Call f8f065 with original receiver and actual static NUL-terminated string"
+    },
+    {
+      "address": "0xf8f07c",
+      "effect": "strlen of literal; f8f092 passes actual length and pointer to f8ed61"
+    },
+    {
+      "address": "0xf9d600",
+      "effect": "Hold returned original intern object; any required resize normally completed inside f8ed61"
+    },
+    {
+      "address": "0xf9d607",
+      "effect": "DWORD index+3 then f9d60a zero-extends AL"
+    },
+    {
+      "address": "0xf9d611",
+      "effect": "Write DWORD at same returned object+0x20"
+    },
+    {
+      "address": "0xf9d614",
+      "effect": "DWORD index++"
+    },
+    {
+      "address": "0xf9d618",
+      "effect": "Compare signed index<=0x11, JLE backedge; exits at18"
+    }
+  ],
+  "managedRepresentation": "Actual existing StringStorage bytes, typed bucket heads and object identities; only internal address-qualified marker writer added",
+  "failure": "No native exception/error return is invented. NEW failed intern/resize receipt stops before current marker; completed prior markers and all actual current insertion/charge/count effects remain. Underlying pending resize may be explicitly abandoned with its original owner, preserving those effects. No automatic retry or rollback.",
+  "nativeErrorBoundary": "Allocator f8b008/f89a75 original protected/unprotected error behavior remains unexecuted and not recovered here",
+  "repeat": "Each actual existing intern object is returned and its marker written again; no extra nodes, charge or resize",
+  "exclusiveDomain": "NEW single-thread exclusive use of bucket owner and its borrowed TableOwner; not a general native concurrency proof",
+  "cstringDomain": "Only the exact18 ELF literal spans including first NUL are admitted internally. Native unbounded strlen, null pointer behavior and arbitrary caller C-string memory are not implemented.",
+  "nextCalls": [
+    {
+      "address": "0xf8e53c",
+      "callee": "0xf8fe40",
+      "status": "Separate existing tag component; not invoked by keyword Apply"
+    },
+    {
+      "address": "0xf8e548",
+      "callee": "0xf861af",
+      "status": "First still-unclosed subsequent startup call"
+    }
+  ],
+  "notEstablished": [
+    "full VM initialization",
+    "protected startup success",
+    "script registry readiness",
+    "keyword execution",
+    "original native allocation/cleanup",
+    "host filesystem or Lua execution"
+  ]
+}

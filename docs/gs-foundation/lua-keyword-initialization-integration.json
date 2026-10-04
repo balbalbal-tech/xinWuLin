@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "b6a4c200d2c6393c7ba38bce0b3e579b9a4d93eb",
+  "payloadManifestSha256": "03bc87cc6ef273da6f6e7e74ccac5482a859dd1bf666b2e4315f1d7aa9c10d30",
+  "payloadFilesIncludingManifest": 21,
+  "parentIndependentAggregate": true,
+  "validation": {
+    "status": "PASS",
+    "sourceBaselineCommit": "7713cbd8724ac5e328a9b74837517c9a698cc8e8",
+    "newBehavior": {
+      "scenarios": 14,
+      "checks": 49386,
+      "vectors": 40,
+      "nativeOrLuaExecution": false,
+      "vmReady": false
+    },
+    "sourceAndIndependentModel": {
+      "status": "KEYWORD_SOURCE_AND_MODEL_PASS",
+      "checks": 660,
+      "originalCodeRanges": 3,
+      "originalCodeBytes": 197,
+      "pointerTableBytes": 144,
+      "originalTerminatedStringBytes": 93,
+      "directCalls": 8,
+      "instructions": 15,
+      "exactHistoricalDependencies": 163,
+      "wholeFileReverseDeltas": 1,
+      "modelVectors": 40,
+      "beforeNodeFailures": 18,
+      "afterInsertFailures": 18,
+      "keywordLoopImplemented": true,
+      "nativeOrLuaExecuted": false,
+      "vmReady": false
+    },
+    "compatibilityCases": 16,
+    "historicalProof": {
+      "wholeFilesRestored": 163,
+      "unchangedHistoricalStringAggregate": "PASS",
+      "historicalReleaseBuilds": 36,
+      "allBuildWarnings": 0,
+      "allBuildErrors": 0,
+      "priorStrictStringVerifierDirectlyRejectsNewSource": true
+    },
+    "integratedBehavior": {
+      "unchangedCSharpSuites": [
+        {
+          "suite": "lua-bucket-storage",
+          "scenarios": 14,
+          "checks": 727,
+          "bucketVectors": 512,
+          "vmReady": false,
+          "nativeExecution": false
+        },
+        {
+          "suite": "lua-context-array",
+          "scenarios": 14,
+          "checks": 193209,
+          "vectors": 780,
+          "contextArrayImplemented": false,
+          "nativeOrLuaExecuted": false
+        },
+        {
+          "suite": "lua-context-array-owned",
+          "scenarios": 18,
+          "checks": 129038,
+          "portableVectors": 120,
+          "fullVmReady": false,
+          "nativeExecution": false
+        },
+        {
+          "suite": "lua-context-selection",
+          "scenarios": 14,
+          "checks": 417538,
+          "originalVmExecuted": false,
+          "registryCreated": false,
+          "vectorCount": 1870
+        },
+        {
+          "suite": "lua-fresh-table",
+          "scenarios": 14,
+          "checks": 67867,
+          "normalVectors": 110,
+          "originalNativeOrLuaExecuted": false,
+          "vmOrRegistryCreated": false,
+          "realClrOomForced": false
+        },
+        {
+          "suite": "lua-stack-storage",
+          "scenarios": 14,
+          "checks": 17423,
+          "stackVectors": 80,
+          "arithmeticVectors": 2023,
+          "vmReady": false,
+          "nativeExecution": false
+        },
+        {
+          "suite": "lua-string-hash",
+          "scenarios": 11,
+          "checks": 1319,
+          "vectors": 201,
+          "indexPerturbations": 512,
+          "largestActuallyAllocatedInput": 1048576,
+          "nativeOrLuaExecution": false,
+          "vmReady": false
+        },
+        {
+          "suite": "lua-string-storage",
+          "scenarios": 17,
+          "checks": 13828,
+          "traceEvents": 180,
+          "failureVectors": 3,
+          "arithmeticVectors": 14,
+          "nativeOrLuaExecution": false,
+          "vmReady": false
+        },
+        {
+          "suite": "lua-tag-table",
+          "scenarios": 14,
+          "checks": 138376,
+          "tagVectors": 30,
+          "growVectors": 1200,
+          "vmReady": false,
+          "nativeExecution": false
+        }
+      ],
+      "byteIdenticalPreviousCSharpJsonOutputs": 24,
+      "currentAndDefaultReleaseBuilds": 11,
+      "allBuildWarnings": 0,
+      "allBuildErrors": 0,
+      "defaultProjectReferenceOutputsIdentical": 3,
+      "elfEvidenceRegeneratedIdentically": 2
+    },
+    "sharedChanges": [
+      {
+        "path": "server/GS/LuaFreshTable/Recovered_StringStorage.cs",
+        "beforeSha256": "f7c27e6f419e892986ed2e2f214698fc0e3c1c5bbd01c84adc9fdda3a165daf7",
+        "afterSha256": "132be2ad50e349ecdfb0e9adecb70de84baa263fbb96101ff1aac5607bbf70c2",
+        "beforeSnapshot": "docs/gs-foundation/lua-keyword-initialization/evidence/before/Recovered_StringStorage.cs",
+        "delta": [
+          {
+            "before": "public sealed class Recovered_StringAtF8ed61\n",
+            "after": "public sealed partial class Recovered_StringAtF8ed61\n"
+          }
+        ]
+      }
+    ],
+    "actualLimits": [
+      "NEW allocation-budget failures are verified with actual held resources; OS-wide out-of-memory is not forced",
+      "Original native error/longjmp and subsequent receiver startup are not executed",
+      "No original GS/native/Lua execution or worlddb input",
+      "No VM or script-registry readiness claim"
+    ],
+    "runtimeArtifactsNotIncluded": true
+  },
+  "cleanFullServer": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "parentLogSha256": {
+    "lua-keyword-parent-run.txt": "6996d2c60011f112bbcc66fc5c908d0c788d217e8295ebc53bc1466f37dbb701",
+    "keyword-clean-server-build.txt": "7bd722fee8ba768ea9f61df1a841b26a2d83115ea29b28d0ed11f12a4291db00"
+  },
+  "boundaries": [
+    "Actual same-owner interned keyword nodes receive original marks 3 through 20 only after each successful intern/resize return.",
+    "Earlier marks and the inserted current string survive incomplete resize without a false normal return.",
+    "No native GS/Lua execution, full VM creation, script execution or worlddb input."
+  ]
+}

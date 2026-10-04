@@ -12,7 +12,7 @@ public enum New_StringByteKind : byte { Unknown, SourceScalar, ManagedReference 
 public readonly record struct New_StringByteObservation(byte? Value, New_StringByteKind Kind);
 public readonly record struct New_StringReferenceObservation(bool IsKnown, Recovered_StringAtF8ed61? Reference);
 /// <summary>Actual len+37 source-shaped backing plus explicit byte evidence; no CLR address is encoded.</summary>
-public sealed class Recovered_StringAtF8ed61
+public sealed partial class Recovered_StringAtF8ed61
 {
     private byte[]? _bytes, _kinds;
     private Recovered_StringAtF8ed61? _next;

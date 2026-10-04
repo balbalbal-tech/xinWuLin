@@ -1,0 +1,178 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "ranges": [
+    {
+      "label": "complete original keyword initializer; no exact function symbol",
+      "address": "0xf9d5c4",
+      "endExclusive": "0xf9d620",
+      "sha256": "8a4f6cb8251bfb8e9dc6d053a8a65754264212bac58160963454cb745c72de95",
+      "hex": "554889e54883ec2048897de8c745f400000000eb3f8b45f44898488d14c500000000488d05930ec800488b1402488b45e84889d64889c7e8651affff488945f88b45f483c0030fb6d0488b45f88950208345f401837df4117ebbc9c3"
+    },
+    {
+      "label": "bounded caller of strlen then actual intern",
+      "address": "0xf8f065",
+      "endExclusive": "0xf8f099",
+      "sha256": "799905e095122ee66dfb10a6e3757ca89dc20f67cf115789af8ed68fabcee2a0",
+      "hex": "554889e54883ec1048897df8488975f0488b45f04889c7e857c34bff4889c2488b4df0488b45f84889ce4889c7e8cafcffffc9c3"
+    },
+    {
+      "label": "startup stack then two buckets then keywords then tag then unclosed f861af",
+      "address": "0xf8e518",
+      "endExclusive": "0xf8e54d",
+      "sha256": "3cdb14fb764cc787b1bb7fca5ab7a4841695ca647544f9233081e843cd452c1d",
+      "hex": "e803a7ffff488b45d84889c7e86b040000488b45d84889c7e88ff00000488b45d84889c7e8ff180000488b45d84889c7e8627cffff"
+    }
+  ],
+  "pointerTable": {
+    "address": "0x1c1e480",
+    "bytes": 144,
+    "sha256": "7ac00ab8429e55a202f9ac83a9868be30b9683f05cfa94925d4c5bb043a70367",
+    "hex": "201358010000000024135801000000002a135801000000002d13580100000000321358010000000039135801000000003d1358010000000041135801000000004a135801000000004d13580100000000531358010000000057135801000000005b135801000000005e1358010000000065135801000000006c1358010000000071135801000000007713580100000000",
+    "rows": [
+      {
+        "index": 0,
+        "entryAddress": "0x1c1e480",
+        "pointerAddress": "0x1581320",
+        "terminatedHex": "616e6400",
+        "sha256": "552baf3c013055fbc91c837a23e05f8d3d957fe730ccb26f3f8bdec7dc50b177",
+        "field20Dword": 3
+      },
+      {
+        "index": 1,
+        "entryAddress": "0x1c1e488",
+        "pointerAddress": "0x1581324",
+        "terminatedHex": "627265616b00",
+        "sha256": "dd489c6beeec1dea219f772fc1cca25fa946574823b5f01a349835312bfcefc3",
+        "field20Dword": 4
+      },
+      {
+        "index": 2,
+        "entryAddress": "0x1c1e490",
+        "pointerAddress": "0x158132a",
+        "terminatedHex": "646f00",
+        "sha256": "418e38487957c52e4c8b3af1f3100c39f466c6ba27219cbf5d9c9f5003ed12fc",
+        "field20Dword": 5
+      },
+      {
+        "index": 3,
+        "entryAddress": "0x1c1e498",
+        "pointerAddress": "0x158132d",
+        "terminatedHex": "656c736500",
+        "sha256": "44ed5c96b1eb8eafe80d003e6a406d047d5d557d704ed61cf0fd49091b737270",
+        "field20Dword": 6
+      },
+      {
+        "index": 4,
+        "entryAddress": "0x1c1e4a0",
+        "pointerAddress": "0x1581332",
+        "terminatedHex": "656c7365696600",
+        "sha256": "9084b30eee3c11826d5a7d1ed4d22953db8510b6390853519aee4b2ac44df417",
+        "field20Dword": 7
+      },
+      {
+        "index": 5,
+        "entryAddress": "0x1c1e4a8",
+        "pointerAddress": "0x1581339",
+        "terminatedHex": "656e6400",
+        "sha256": "191fa741580dd1236ad86a860b4585a4f966a831daaf29a803b0b6de327fac31",
+        "field20Dword": 8
+      },
+      {
+        "index": 6,
+        "entryAddress": "0x1c1e4b0",
+        "pointerAddress": "0x158133d",
+        "terminatedHex": "666f7200",
+        "sha256": "c904929204fb0e3185630f9d0c407a440f70661725f1f80f2c61a3072987611a",
+        "field20Dword": 9
+      },
+      {
+        "index": 7,
+        "entryAddress": "0x1c1e4b8",
+        "pointerAddress": "0x1581341",
+        "terminatedHex": "66756e6374696f6e00",
+        "sha256": "fb212eab68432efccb1a3d96e96b77e89f1f22bc3185487f4d6143d5374fe829",
+        "field20Dword": 10
+      },
+      {
+        "index": 8,
+        "entryAddress": "0x1c1e4c0",
+        "pointerAddress": "0x158134a",
+        "terminatedHex": "696600",
+        "sha256": "ad898fb1c33544b310163d801a48e01628940724ba077d7d4878890e9a0afeba",
+        "field20Dword": 11
+      },
+      {
+        "index": 9,
+        "entryAddress": "0x1c1e4c8",
+        "pointerAddress": "0x158134d",
+        "terminatedHex": "6c6f63616c00",
+        "sha256": "dc4c2d162411123459b181279c754f3c4ca1a589b2acb58305713a6f919c9818",
+        "field20Dword": 12
+      },
+      {
+        "index": 10,
+        "entryAddress": "0x1c1e4d0",
+        "pointerAddress": "0x1581353",
+        "terminatedHex": "6e696c00",
+        "sha256": "febc51c83f89c12d085aa6f2488fb317d1e31ef873aaa248e597aa15f7dc8bd1",
+        "field20Dword": 13
+      },
+      {
+        "index": 11,
+        "entryAddress": "0x1c1e4d8",
+        "pointerAddress": "0x1581357",
+        "terminatedHex": "6e6f7400",
+        "sha256": "e2ab78818f7cad069d670dde55c27e7d3fb05b1ff23cccb1c50b11ee97678f99",
+        "field20Dword": 14
+      },
+      {
+        "index": 12,
+        "entryAddress": "0x1c1e4e0",
+        "pointerAddress": "0x158135b",
+        "terminatedHex": "6f7200",
+        "sha256": "02c0150a0bed6d97c09150bbef4648f9866d5180ebe484a83edeb9d4f33e7351",
+        "field20Dword": 15
+      },
+      {
+        "index": 13,
+        "entryAddress": "0x1c1e4e8",
+        "pointerAddress": "0x158135e",
+        "terminatedHex": "72657065617400",
+        "sha256": "e3a4eebda97432a68a7242b9e36fe3de445a893ff5f4b929283e4c2138f32bf6",
+        "field20Dword": 16
+      },
+      {
+        "index": 14,
+        "entryAddress": "0x1c1e4f0",
+        "pointerAddress": "0x1581365",
+        "terminatedHex": "72657475726e00",
+        "sha256": "b6d36f1f2ca3ef0856b0b3ab3994aa5f125539218e496ceaf1867ac8a14f1953",
+        "field20Dword": 17
+      },
+      {
+        "index": 15,
+        "entryAddress": "0x1c1e4f8",
+        "pointerAddress": "0x158136c",
+        "terminatedHex": "7468656e00",
+        "sha256": "4a5859cd2de7551264a0c73cce59e44ebcba254822719b50a0661772c8f034f6",
+        "field20Dword": 18
+      },
+      {
+        "index": 16,
+        "entryAddress": "0x1c1e500",
+        "pointerAddress": "0x1581371",
+        "terminatedHex": "756e74696c00",
+        "sha256": "0a733ef698ded19380757f7798d00d701f3d2cb51244d85a6fc17f9a85fbb77f",
+        "field20Dword": 19
+      },
+      {
+        "index": 17,
+        "entryAddress": "0x1c1e508",
+        "pointerAddress": "0x1581377",
+        "terminatedHex": "7768696c6500",
+        "sha256": "ddbe4b16563e2c80f3f5883ce5197635174d38cde824831ccb91b105982e76c0",
+        "field20Dword": 20
+      }
+    ]
+  }
+}

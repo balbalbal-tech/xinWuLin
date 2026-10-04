@@ -459,6 +459,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The bounded first-field import](template-initial-integers/README.md) now executes original column2/default/status handling and stores its low byte at+44 in the same held value. Independent Debug/Release each pass seventeen scenarios /2,718,597 assertions, nineteen static checks, unchanged Query/Capacity/Tab suites against historical and current assemblies, and a clean full-server build. All3811 Pack and4672 loose keys are actually held, with69 known bytes and295 still unknown per value. A separate twelve-column diagnostic preserves the Pack high-byte and loose50000000000 refusals; that larger import is not shipped. [Integration evidence](template-initial-integers-integration.json) records the exact5f7122 continuation and remaining libc/loader boundaries.
 
+## Stage 101: actual source keyword initialization on owned strings
+
+[The keyword loop](lua-keyword-initialization/README.md) interns the exact eighteen source literals and writes marks3..20 on their actual held nodes, only after each intern/growth return. Independent validation passes fourteen scenarios /49,386 assertions and660 source/model checks; every keyword has before-allocation and after-insert failure coverage. Nine unchanged suites retain24 identical outputs,163 historical files reconstruct exactly, sixteen compatibility cases and eleven current/default Release builds pass. The clean full server has zero warnings/errors. Partial failure retains earlier marks and the current inserted prefix without inventing a normal return. [Integration evidence](lua-keyword-initialization-integration.json) records the same-owner behavior; full VM creation and script execution remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
