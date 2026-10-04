@@ -1,0 +1,22 @@
+--- before/server/GS/MomentumGeneral/Recovered_MomentumGeneral.cs
++++ after/server/GS/MomentumGeneral/Recovered_MomentumGeneral.cs
+@@ -93,7 +93,9 @@
+     public Recovered_MomentumGeneralObservation Recovered_ObserveLastAttempt()=>
+         new(outcome,completed,current,statuses,origin,openedBytes,openedSha,failure);
+     public Recovered_MomentumGeneralObservation Recovered_ApplyGeneralAtA8d446(KIniFile ini)=>Apply(ini,null);
+-    internal Recovered_MomentumGeneralObservation Apply(KIniFile ini,MomentumGeneralFaults? faults)
++    public Recovered_MomentumGeneralObservation Recovered_ApplyGeneralAtA8d446(Recovered_IIniRead ini)=>Apply(ini,null);
++    internal Recovered_MomentumGeneralObservation Apply(KIniFile ini,MomentumGeneralFaults? faults)=>Apply((Recovered_IIniRead)ini,faults);
++    internal Recovered_MomentumGeneralObservation Apply(Recovered_IIniRead ini,MomentumGeneralFaults? faults)
+     {
+         ArgumentNullException.ThrowIfNull(ini);Begin();
+         try { ExecuteQueries(ini,faults);return Recovered_ObserveLastAttempt(); }
+@@ -131,7 +133,7 @@
+             // no physical clearing of those shared-module internals or native INI Release is claimed.
+         }
+     }
+-    private void ExecuteQueries(KIniFile ini,MomentumGeneralFaults? faults)
++    private void ExecuteQueries(Recovered_IIniRead ini,MomentumGeneralFaults? faults)
+     {
+         try
+         {

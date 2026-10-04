@@ -1,0 +1,136 @@
+Owned parsed INI reader composition validation
+Production sources finalized before aggregate validation; two exact shared deltas only.
+Default net8.0 project references; all builds use accepted serial -m:1.
+No original GS/native/Lua/worlddb execution.
+
+Current final new tests: Debug 857 assertions, Release 857 assertions, exit0.
+Original input: 16 rules / 464 bindings; every DWORD and mapped index matches frozen prior oracle and old entry.
+Actual Release before return: arena backing scrub/drop, cached same KIniFile body, fresh generation on reuse.
+No file origin or input digest is attributed by the parsed-reader entry.
+
+Current unchanged suite matrix (Debug / Release), all exit0:
+INI resources 1564 / 1564
+Specified 943 / 943
+General 2373 / 2373
+INI getters 16731 / 16731
+Configuration 953 / 953
+Files 49 / 49
+Identity registry 2036600 / 2036487
+Identity registry nodes 100884 / 100877
+Tab integer getter 39023 / 39023
+Tab ASCII-tail 224854 / 224854
+Existing real original-resource, General and Specified JSON outputs agree byte-for-byte.
+Existing resource 43 static negatives and Specified 27 negatives /6 patterns pass.
+
+This slice: 19 static call/span/exact-delta negatives, exit0.
+Full exact original ELF digest recorded, including the normal/unwind holder Release call chain.
+First mutant pass exposed that a section-index-before-WorldID mutation preserved final values.
+Only the new test was strengthened to assert the actual first-section index at each fault boundary.
+Final 12 mutants all compile exit0 and are assertion-killed exit-6; no production change was needed.
+
+Strict original 134-file resource snapshot reconstructed with exact General/Specified before images.
+Its unchanged checker passes and all ten prior behavior suites pass in both configurations.
+Earlier strict102-file Specified, strict32-file General and original Config FROZEN identity bridges pass.
+Those older102/32/Config identity-only bridges are distinct from the newly run134-file behavior matrix.
+No previous strict manifest or checker is rewritten.
+
+Coverage limit: constructor-allocation failure is structurally inside finally, but there is no
+new deterministic constructor-allocation failure case and no claim of a real OOM test.
+Unexpected loop and eight real Release partial-failure positions are executed; Release exception
+wins under the documented NEW CLR policy, unpublished result backing is cleared/dropped,
+and terminal reader cleanup remains an actual caller-owned responsibility.
+The separately recorded bare parallel Restore exit1/zero-diagnostic issue is not claimed fixed.
+
+A source-only snapshot is prepared after this frozen record. Its run_checks invocation reruns
+these current tests from fresh outputs; runtime logs report that independent outcome and do not
+modify this delivery record or claim that native file/gate composition has been completed.
+
+Final mutant results:
+[
+  {
+    "name": "real Release omitted",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: real cleanup operations executed"
+  },
+  {
+    "name": "stopped loop leaks lease",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual Release clears arena and transfers body out of leased set"
+  },
+  {
+    "name": "Release error swallowed",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: Expected New_IniResourceRefusal: Release failure prevents publication"
+  },
+  {
+    "name": "unpublished owner survives Release error",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: release exception is propagated and owner destroyed"
+  },
+  {
+    "name": "unexpected loop leaves owned result live",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: unpublished owner actually destroyed on unexpected error"
+  },
+  {
+    "name": "query loop omitted only for owned entry",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: real shared loop completes two rows and duplicate map overwrite"
+  },
+  {
+    "name": "owned General second pair write lost",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: repeated Apply retains actual missing/no-comma priors"
+  },
+  {
+    "name": "Specified first fallback skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: retained independent owner is unchanged by same-body reuse"
+  },
+  {
+    "name": "map overwrite successful noop",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: later original-order duplicate overwrite"
+  },
+  {
+    "name": "next section before mapping",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: first section index advances only after WorldID and NextSection boundary"
+  },
+  {
+    "name": "vector Dispose drops without scrub",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: owner lifetime actually clears vector"
+  },
+  {
+    "name": "false full native completion",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: owned reader entry makes no file/gate provenance claim"
+  }
+]
+
+Exact shared hashes:
+{
+  "General": {
+    "path": "server/GS/MomentumGeneral/Recovered_MomentumGeneral.cs",
+    "beforeSha256": "991f7225dbb5b3bc738cae1627617a24b5298930b2a91a2417cfbc4ff4b95b7b",
+    "afterSha256": "8f0a83a04956bdfcb7c98e15e2eb501d23bf39e9f151987655f6ce1ed60b74e2"
+  },
+  "Specified": {
+    "path": "server/GS/MomentumSpecified/New_MomentumSpecified.cs",
+    "beforeSha256": "63a4b7092410bf5f79b5490e2d9f264ba852708b7ebaed316b6f266141ef9336",
+    "afterSha256": "db95b1b9b00a18c1a2315ab1c9cb859494a018aa5fd4133ddb1d75634f3d81eb"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "start": 4569320,
+      "end": 4569346,
+      "sha256": "42d6178fbbd51760d27034ea0edb1984259fe7fa8171fb9f3468579394d99c38"
+    },
+    {
+      "start": 4569822,
+      "end": 4569888,
+      "sha256": "a7de224ac57d27eb880cbd49acc67905ebc181fc32a825627a0f651f555bc0ba"
+    },
+    {
+      "start": 11066325,
+      "end": 11066380,
+      "sha256": "b402a89ee9e53719e71cbbe418086b32d926815ef39faa176fc529133f9b4f2a"
+    }
+  ],
+  "calls": [
+    {
+      "address": 4569339,
+      "target": 4569822
+    },
+    {
+      "address": 11066337,
+      "target": 4569320
+    },
+    {
+      "address": 11066351,
+      "target": 4503592
+    },
+    {
+      "address": 11066363,
+      "target": 4569320
+    }
+  ],
+  "instructions": [
+    {
+      "address": 4569844,
+      "bytes": "7428"
+    },
+    {
+      "address": 4569856,
+      "bytes": "4883c010"
+    },
+    {
+      "address": 4569873,
+      "bytes": "ffd0"
+    },
+    {
+      "address": 4569879,
+      "bytes": "48c70000000000"
+    }
+  ],
+  "originalOrder": [
+    "same IIni reads General",
+    "section query / temporary / append / WorldID / next section",
+    "holder destructor",
+    "nonnull virtual slot0x10 Release",
+    "holder null after returned Release"
+  ],
+  "actualComposition": [
+    "existing Recovered_KIniLease live check",
+    "same owned General/vector/map loop",
+    "real Dispose -> KIni Clear -> same body mode1 recycle",
+    "return independent owner only after Release returns"
+  ],
+  "exceptionPolicy": "NEW CLR finally: Release exception wins; unpublished rules destroyed; caller retains terminal lease/pool for cleanup",
+  "boundaries": [
+    "input is already parsed; no native file-open/get-length/read/file-release claim",
+    "no full native global initialization or attempt flag",
+    "CLR/provider/global tracking/unwind differences remain explicit"
+  ]
+}

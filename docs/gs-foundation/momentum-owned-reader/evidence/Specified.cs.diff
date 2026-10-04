@@ -1,0 +1,157 @@
+--- before/server/GS/MomentumSpecified/New_MomentumSpecified.cs
++++ after/server/GS/MomentumSpecified/New_MomentumSpecified.cs
+@@ -6,6 +6,7 @@
+ using Jianxia2.Server.GS.MomentumGeneral;
+ using Recovered.GS.Configuration;
+ [assembly: InternalsVisibleTo("GsFoundation.MomentumSpecified.Tests")]
++[assembly: InternalsVisibleTo("GsFoundation.IniClearRecycle.Tests")]
+ namespace Jianxia2.Server.GS.MomentumSpecified;
+ 
+ public sealed record New_MomentumSpecifiedLimits(int MaxRules=256,int MaxUniqueWorldIds=8192,
+@@ -152,6 +153,40 @@
+         catch{owner.Dispose();throw;}
+         return owner;
+     }
++    /// <summary>
++    /// NEW composition of an already parsed, live resource-owned reader with the existing rule loop.
++    /// Arguments and lease liveness are checked before ownership transfers. After that point this method
++    /// always attempts the real lease Release, including rule-construction and loop failures.
++    /// Returned owners hold independent rule/vector/map state; they never retain the reader.
++    /// Release failure destroys any unpublished owner and wins over an in-flight loop exception,
++    /// as with a CLR finally. The caller retains the lease/pool for terminal resource cleanup.
++    /// This does not perform or claim native Open/Length/Read/FileRelease or the attempt flag.
++    /// </summary>
++    public static New_OwnedMomentumSpecified New_LoadParsedOwnedReaderAndRelease(Recovered_KIniLease lease,New_MomentumSpecifiedLimits? limits=null)
++        =>LoadParsedOwnedReaderAndRelease(lease,limits??new(),null);
++    internal static New_OwnedMomentumSpecified LoadParsedOwnedReaderAndRelease(Recovered_KIniLease lease,New_MomentumSpecifiedLimits limits,MomentumSpecifiedFaults? faults)
++    {
++        ArgumentNullException.ThrowIfNull(lease);Validate(limits);_ = lease.Observe();
++        New_OwnedMomentumSpecified? owner=null; // Ownership transfers after the checks above.
++        try
++        {
++            try
++            {
++                owner=new(limits);faults?.CaptureOwner(owner);
++                owner.RunParsedReader(lease,limits,faults);
++            }
++            catch(MomentumSpecifiedRefusal error) when(owner is not null){owner.failure=error.Message;owner.stage=New_MomentumSpecifiedStage.Stopped;}
++            catch(MomentumSpecifiedInjectedFailure) when(owner is not null){owner.failure="NEW injected managed failure";owner.stage=New_MomentumSpecifiedStage.Stopped;}
++            catch(OutOfMemoryException) when(owner is not null){owner.failure="NEW CLR allocation failure; retained actual owned prefix";owner.stage=New_MomentumSpecifiedStage.Stopped;}
++            catch{owner?.Dispose();throw;}
++            return owner!;
++        }
++        finally
++        {
++            try{lease.Dispose();}
++            catch{owner?.Dispose();throw;} // No result escapes a failed real Release.
++        }
++    }
+     private void At(New_MomentumSpecifiedStage point,MomentumSpecifiedFaults? faults)
+     {stage=point;lastBoundary=point;faults?.At(point,this);}
+     private void Run(Recovered_GsFileSource source,New_MomentumSpecifiedLimits limits,MomentumSpecifiedFaults? faults)
+@@ -166,48 +201,52 @@
+             inputSha=Convert.ToHexString(SHA256.HashData(input.Bytes)).ToLowerInvariant();
+             KIniFile ini;
+             try{ini=new(input.Bytes);}catch(ArgumentException error){throw new MomentumSpecifiedRefusal("NEW selected INI refused: "+error.Message);}
+-            At(New_MomentumSpecifiedStage.ApplyGeneral,faults);
+-            var g=general!.Recovered_ApplyGeneralAtA8d446(ini);
+-            if(g.Outcome!=New_MomentumGeneralOutcome.GeneralStageCompleted)throw new MomentumSpecifiedRefusal("NEW General stopped: "+g.NewFailure);
+-            Span<byte> sectionName=stackalloc byte[64];
+-            while(true)
++            RunParsedReader(ini,limits,faults);
++        }
++        finally{if(input is not null)Array.Clear(input.Bytes);}
++    }
++    private void RunParsedReader(Recovered_IIniRead ini,New_MomentumSpecifiedLimits limits,MomentumSpecifiedFaults? faults)
++    {
++        At(New_MomentumSpecifiedStage.ApplyGeneral,faults);
++        var g=general!.Recovered_ApplyGeneralAtA8d446(ini);
++        if(g.Outcome!=New_MomentumGeneralOutcome.GeneralStageCompleted)throw new MomentumSpecifiedRefusal("NEW General stopped: "+g.NewFailure);
++        Span<byte> sectionName=stackalloc byte[64];
++        while(true)
++        {
++            int length=MomentumSpecifiedNumbers.SectionName(section,sectionName);
++            At(New_MomentumSpecifiedStage.CheckSection,faults);
++            if(ini.Recovered_SectionExists(sectionName[..length])==0){stage=lastBoundary=New_MomentumSpecifiedStage.LoopEnded;return;}
++            if(section>=limits.MaxRules)throw new MomentumSpecifiedRefusal("NEW Specified rule budget; present next section refused");
++            temporary=new int[14];temporaryKnown=0;faults?.CaptureTemporary(temporary);
++            for(int clear=0;clear<3;clear++)
++            {Array.Clear(temporary,clear*6,clear==2?2:6);temporaryKnown|=(ushort)((clear==2?3:63)<<(clear*6));At(New_MomentumSpecifiedStage.ClearTemporary,faults);}
++            for(query=0;query<8;query++)
+             {
+-                int length=MomentumSpecifiedNumbers.SectionName(section,sectionName);
+-                At(New_MomentumSpecifiedStage.CheckSection,faults);
+-                if(ini.Recovered_SectionExists(sectionName[..length])==0){stage=lastBoundary=New_MomentumSpecifiedStage.LoopEnded;return;}
+-                if(section>=limits.MaxRules)throw new MomentumSpecifiedRefusal("NEW Specified rule budget; present next section refused");
+-                temporary=new int[14];temporaryKnown=0;faults?.CaptureTemporary(temporary);
+-                for(int clear=0;clear<3;clear++)
+-                {Array.Clear(temporary,clear*6,clear==2?2:6);temporaryKnown|=(ushort)((clear==2?3:63)<<(clear*6));At(New_MomentumSpecifiedStage.ClearTemporary,faults);}
+-                for(query=0;query<8;query++)
++                if(query<6)
+                 {
+-                    if(query<6)
++                    At(New_MomentumSpecifiedStage.PairQuery,faults);int status;
++                    try{status=ini.Recovered_GetIntegerPair(sectionName[..length],MomentumSpecifiedNumbers.Key(query),ref temporary[query],ref temporary[query+6]);}
++                    catch(ArgumentException error){throw new MomentumSpecifiedRefusal("NEW Specified pair refused: "+error.Message);}
++                    if(status==0)
+                     {
+-                        At(New_MomentumSpecifiedStage.PairQuery,faults);int status;
+-                        try{status=ini.Recovered_GetIntegerPair(sectionName[..length],MomentumSpecifiedNumbers.Key(query),ref temporary[query],ref temporary[query+6]);}
+-                        catch(ArgumentException error){throw new MomentumSpecifiedRefusal("NEW Specified pair refused: "+error.Message);}
+-                        if(status==0)
+-                        {
+-                            temporary[query]=general.Recovered_ReadDword(query*4);At(New_MomentumSpecifiedStage.FallbackFirst,faults);
+-                            temporary[query+6]=general.Recovered_ReadDword((query+6)*4);At(New_MomentumSpecifiedStage.FallbackSecond,faults);
+-                        }
+-                    }
+-                    else
+-                    {
+-                        At(New_MomentumSpecifiedStage.ScalarQuery,faults);
+-                        try{var scalar=ini.Recovered_GetInteger(sectionName[..length],MomentumSpecifiedNumbers.Key(query),general.Recovered_ReadDword((query+6)*4));temporary[query+6]=scalar.Value;}
+-                        catch(ArgumentException error){throw new MomentumSpecifiedRefusal("NEW Specified scalar refused: "+error.Message);}
++                        temporary[query]=general.Recovered_ReadDword(query*4);At(New_MomentumSpecifiedStage.FallbackFirst,faults);
++                        temporary[query+6]=general.Recovered_ReadDword((query+6)*4);At(New_MomentumSpecifiedStage.FallbackSecond,faults);
+                     }
+                 }
+-                query=-1;At(New_MomentumSpecifiedStage.AppendRule,faults);vector!.Append(temporary,limits.MaxRules,faults);
+-                At(New_MomentumSpecifiedStage.ReadWorldId,faults);
+-                worldBytes=ini.Recovered_GetString(sectionName[..length],"WorldID"u8,[],512).Recovered_CopyBytes();faults?.CaptureWorld(worldBytes);
+-                ParseWorldIds(limits,faults);
+-                Array.Clear(worldBytes);worldBytes=null;Array.Clear(temporary);temporary=null;temporaryKnown=0;
+-                At(New_MomentumSpecifiedStage.NextSection,faults);section++;
++                else
++                {
++                    At(New_MomentumSpecifiedStage.ScalarQuery,faults);
++                    try{var scalar=ini.Recovered_GetInteger(sectionName[..length],MomentumSpecifiedNumbers.Key(query),general.Recovered_ReadDword((query+6)*4));temporary[query+6]=scalar.Value;}
++                    catch(ArgumentException error){throw new MomentumSpecifiedRefusal("NEW Specified scalar refused: "+error.Message);}
++                }
+             }
+-        }
+-        finally{if(input is not null)Array.Clear(input.Bytes);}
++            query=-1;At(New_MomentumSpecifiedStage.AppendRule,faults);vector!.Append(temporary,limits.MaxRules,faults);
++            At(New_MomentumSpecifiedStage.ReadWorldId,faults);
++            worldBytes=ini.Recovered_GetString(sectionName[..length],"WorldID"u8,[],512).Recovered_CopyBytes();faults?.CaptureWorld(worldBytes);
++            ParseWorldIds(limits,faults);
++            Array.Clear(worldBytes);worldBytes=null;Array.Clear(temporary);temporary=null;temporaryKnown=0;
++            At(New_MomentumSpecifiedStage.NextSection,faults);section++;
++        }
+     }
+     private void ParseWorldIds(New_MomentumSpecifiedLimits limits,MomentumSpecifiedFaults? faults)
+     {
+@@ -301,6 +340,7 @@
+ {
+     internal New_MomentumSpecifiedStage? StopStage;
+     internal int StopOccurrence=1,seen;
++    internal bool ThrowUnexpectedAtStop;
+     internal int VectorStopPhase=-1,VectorStopOrdinal=-1;
+     internal int[]? PendingBacking,OldBacking,InitialTemporary,VectorSnapshot;
+     internal byte[]? InputBytes,WorldBytes;
+@@ -313,7 +353,7 @@
+     internal void CapturePending(int[] data)=>PendingBacking=data;
+     internal void CaptureOld(int[] data)=>OldBacking=data;
+     internal void At(New_MomentumSpecifiedStage stage,New_OwnedMomentumSpecified owner)
+-    {if(stage==StopStage&&++seen==StopOccurrence)throw new MomentumSpecifiedInjectedFailure();}
++    {if(stage==StopStage&&++seen==StopOccurrence){if(ThrowUnexpectedAtStop)throw new InvalidOperationException("NEW unexpected loop test failure");throw new MomentumSpecifiedInjectedFailure();}}
+     internal void VectorPoint(int phase,int ordinal,int[]? data)
+     {if(phase==VectorStopPhase&&ordinal==VectorStopOrdinal){VectorSnapshot=data is null?null:(int[])data.Clone();throw new MomentumSpecifiedInjectedFailure();}}
+ }

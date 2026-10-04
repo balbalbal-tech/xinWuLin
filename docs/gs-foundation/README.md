@@ -511,6 +511,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The bounded KG_Buffer adapter](transport-buffer/README.md) now holds shared private bytes across real references, returns post-decrement counts and releases its backing only after the last reference. Independent Debug/Release each pass nine scenarios /200,343 assertions, including84 explicit failures,64 captured-backing scrub checks and2,000 concurrent per-operation iterations. Seven static tests verify50 instruction spans/28 calls/20 function hashes/five virtual slots; the clean full server passes. Independent review prompted an isolated body-limit test with spare byte/reference capacity; worker validation kills all14 mutants. [Integration evidence](transport-buffer-integration.json) records the exact source-class rename and NEW allocator/initialization/budget boundaries. Native KG_Memory, Async setup, callbacks, descriptor publication and full startup remain separate.
 
+## Stage 114: same owned INI reader through momentum rules and real Release
+
+[The owned-reader composition](momentum-owned-reader/README.md) now sends one actual resource lease through General and the unchanged Specified/vector/world-map loop, then performs real Release before returning an independent result. Original input still produces16 rules/464 bindings; the cached body can be reacquired under a new generation without reviving the old lease or changing earlier results. Independent Debug/Release each pass857 new assertions and ten old suites; nineteen static negatives, exact134/102/32 historical source bridges and the clean full-server build pass. [Integration evidence](momentum-owned-reader-integration.json) separately records the worker's12 killed mutants and154-file fresh snapshot. Release failures cannot publish a successful result. Actual file Open/Length/Read/FileRelease and the original attempt flag remain the next dependencies; constructor-allocation failure has structural coverage only.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

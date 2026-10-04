@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "dd6b024c4276991cf169750bd9903b7b6ad855d4",
+  "frozenPayloadManifestSha256": "791a9f0f0d72d2550d3480d5d787d7055e7651a6c638e0a4797550c5582fd676",
+  "newFiles": 19,
+  "changedExistingSources": [
+    {
+      "path": "server/GS/MomentumGeneral/Recovered_MomentumGeneral.cs",
+      "oldSha256": "991f7225dbb5b3bc738cae1627617a24b5298930b2a91a2417cfbc4ff4b95b7b",
+      "newSha256": "8f0a83a04956bdfcb7c98e15e2eb501d23bf39e9f151987655f6ce1ed60b74e2"
+    },
+    {
+      "path": "server/GS/MomentumSpecified/New_MomentumSpecified.cs",
+      "oldSha256": "63a4b7092410bf5f79b5490e2d9f264ba852708b7ebaed316b6f266141ef9336",
+      "newSha256": "db95b1b9b00a18c1a2315ab1c9cb859494a018aa5fd4133ddb1d75634f3d81eb"
+    }
+  ],
+  "unchangedDependencies": 132,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newAssertionsEach": 857,
+    "oldCurrentSuitesEach": 10,
+    "staticNegativeChecks": 19,
+    "originalPackageRules": 16,
+    "originalPackageWorldBindings": 464,
+    "originalResultByteIdenticalEach": true,
+    "strictHistoricalSourceSnapshots": [
+      134,
+      102,
+      32
+    ],
+    "originalConfigurationFrozenIdentityPassed": true,
+    "historicalBinariesRerunInThisParentSlice": false,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "independentReview": {
+    "productionBlockers": 0,
+    "exactOldLoopStatementComparisonPassed": true,
+    "constructorAllocationFailure": "finally structure reviewed; no deterministic constructor-allocation refusal or real OOM test claimed"
+  },
+  "workerAdditionalValidation": {
+    "compiledMutantsRejected": 12,
+    "freshSourceOnlyFiles": 154,
+    "freshSnapshotBothConfigurationsPassed": true,
+    "historical134FileBothConfigurationsPassed": true,
+    "source": "momentum-owned-reader/evidence/validation.txt"
+  },
+  "parentLogSha256": {
+    "owned-reader-parent-checks.txt": "e83dd0028456881523871a9b151cec89bfc288aefd04a6d390e2b3eb57e1fdbe",
+    "owned-reader-parent-history/identity-checks.txt": "d33c0107a869f1ca43a89f52255d7976dd86f1d6a8f27b140c66a95e990cae80",
+    "owned-reader-parent-clean-build.txt": "dd053d1c858bf4a494ba814fa9b1ccfb3ae93a77335b75a8a8767dbc623876c3"
+  },
+  "boundaries": [
+    "The exact held parsed INI lease supplies General and Specified; actual Release occurs before a result can escape.",
+    "Returned rules/vector/world map own independent state; stale lease and same-body generation/reuse tested.",
+    "Failed Release prevents result publication; terminal INI cleanup remains explicitly owned by caller/pool.",
+    "Native Open/Length/Read/FileRelease and original attempt gate are not implemented by this parsed-reader composition.",
+    "No original GS/native/Lua execution or worlddb authority; whole service remains unready."
+  ]
+}
