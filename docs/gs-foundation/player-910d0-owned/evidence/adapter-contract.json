@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "authority": "PROVED_CONSTRUCTION_AND_EXPLICIT_NEW_MANAGED_LIFETIME",
+  "sourceContract": "docs/gs-foundation/player-910d0-contract/evidence/contract.json",
+  "sourceContractSha256": "bcd7bbc373980ecd17bf9ca81a7f8e4518d7c0b0393e143be5d8207e00729a3b",
+  "sourceEntry": 12374524,
+  "sourcePlayerOffset": 594128,
+  "representedExtent": 92,
+  "nativeSize": null,
+  "provedClassName": null,
+  "sourceWrites": [
+    {
+      "site": 12374540,
+      "offset": 0,
+      "width": 8,
+      "value": 0
+    },
+    {
+      "site": 12374551,
+      "offset": 12,
+      "width": 4,
+      "value": 0
+    },
+    {
+      "site": 12374562,
+      "offset": 16,
+      "width": 8,
+      "value": 0
+    },
+    {
+      "site": 12374574,
+      "offset": 8,
+      "width": 4,
+      "value": 0
+    },
+    {
+      "site": 12374602,
+      "offset": 24,
+      "width": 68,
+      "value": 0
+    }
+  ],
+  "sourceKnownnessPrefixes": [
+    [],
+    [
+      [
+        0,
+        8
+      ]
+    ],
+    [
+      [
+        0,
+        8
+      ],
+      [
+        12,
+        16
+      ]
+    ],
+    [
+      [
+        0,
+        8
+      ],
+      [
+        12,
+        24
+      ]
+    ],
+    [
+      [
+        0,
+        24
+      ]
+    ],
+    [
+      [
+        0,
+        92
+      ]
+    ]
+  ],
+  "unknownPlacementRanges": [
+    [
+      92,
+      96
+    ]
+  ],
+  "sourceCleanupEntry": null,
+  "sourceCleanupBehavior": "Unknown",
+  "sourceCleanupExecuted": false,
+  "sourceCleanupOperationCounts": null,
+  "normalParentFact": "CompleteNormalFreshParentEmitsNoMemberCall",
+  "newStorage": {
+    "arrayBytes": 92,
+    "ownsActualArray": true,
+    "publicMutableStorage": false
+  },
+  "newLifetime": {
+    "guardOnlyCompletedSourceWrites": true,
+    "dirtyKnownBytes": "refuse and retain same owner",
+    "guardReadsAreNew": true,
+    "clearAndReferenceDropAreNew": true,
+    "automaticRepair": false,
+    "invalidatesViewsBeforeCleanup": true,
+    "idempotentSuccessfulRelease": true,
+    "retainsSourceWriteHistory": true,
+    "successfulRollback": "rethrow original exception",
+    "failedRollback": "original exception then retained same owner cleanup exception"
+  },
+  "newFaultPoints": [
+    [
+      "BeforeAllocation",
+      0
+    ],
+    [
+      "AfterAllocation",
+      0
+    ],
+    [
+      "AfterSourceWrite",
+      0
+    ],
+    [
+      "AfterSourceWrite",
+      1
+    ],
+    [
+      "AfterSourceWrite",
+      2
+    ],
+    [
+      "AfterSourceWrite",
+      3
+    ],
+    [
+      "AfterSourceWrite",
+      4
+    ],
+    [
+      "BeforePublication",
+      0
+    ]
+  ],
+  "newCleanupFaultPoint": [
+    "BeforeManagedDrop",
+    0
+  ],
+  "nextBoundary": {
+    "site": 5084044,
+    "entry": 5194916,
+    "playerOffset": 594224,
+    "implemented": false
+  },
+  "limits": {
+    "nativeCleanupRecovered": false,
+    "nonfreshNativeCleanupClosed": false,
+    "nativeEhClosed": false,
+    "transitiveNativeFootprintsClosed": false,
+    "sharedFilesChanged": 0,
+    "fixed46Modified": false,
+    "independentUnresolvedBefore": 15,
+    "independentUnresolvedAfter": 15,
+    "wholePlayerConstructed": false,
+    "originalCodeExecuted": false,
+    "worlddbUsed": false,
+    "pausedColumn16Touched": false
+  }
+}

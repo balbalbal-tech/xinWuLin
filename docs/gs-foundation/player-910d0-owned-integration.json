@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "stage": 161,
+  "parentBaseline": "4ce319cfc936204cfdec90251dd59cd5fa742566",
+  "frozenWhitelistSha256": "d2e6b28ae5ef41a3654dca1d67dc31b9bc9eea6298e438721820d2ad713f6ef5",
+  "candidatePayloadFiles": 16,
+  "newProductionFiles": 2,
+  "sharedFilesChanged": 0,
+  "unchangedPublishedEvidenceFiles": 8,
+  "parentIndependentValidation": {
+    "sourceOnlyFiles": 24,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "result": {
+      "schemaVersion": 1,
+      "status": "passed",
+      "assertionCount": 18404,
+      "knownnessPrefixCount": 6,
+      "constructorFaultPointCount": 8,
+      "rollbackDropFaultCaseCount": 7,
+      "rollbackGuardFaultCaseCount": 1,
+      "directGuardFaultCaseCount": 92,
+      "directDropFaultCaseCount": 1,
+      "faultCaseCount": 109,
+      "sourceConstructorEntry": "bcd1fc",
+      "sourcePlayerOffset": "910d0",
+      "sourceWriteCount": 5,
+      "representedExtent": 92,
+      "knownByteCount": 92,
+      "unknownPlacementGapByteCount": 4,
+      "actualBackingPoison": "a5",
+      "actualOrderedSourceWritesVerified": true,
+      "originalCleanupBehavior": "Unknown",
+      "originalCleanupExecuted": false,
+      "newCleanupSummaryMode": "LatestAttempt",
+      "nativeCleanupKnown": false,
+      "nativeSizeKnown": false,
+      "provedClassNameKnown": false,
+      "fullPlayer": false,
+      "independentUnresolvedBefore": 15,
+      "independentUnresolvedAfter": 15,
+      "originalCodeExecuted": false,
+      "next91130Expanded": false,
+      "worlddbUsed": false,
+      "pausedColumn16Touched": false,
+      "pakRequired": false
+    },
+    "checks": [
+      {
+        "check": "published-static-proof",
+        "exit": 0,
+        "stdoutSha256": "af28d94181bb4be728105a6e929e0c63ad8ca0e3274874a50e09720886c87024",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": "  \"status\": \"PASS\",\n  \"thisMemberCleanupCalls\": 0,\n  \"unknownPlacementBytes\": 4\n}"
+      },
+      {
+        "check": "adapter-contract",
+        "exit": 0,
+        "stdoutSha256": "a3824be34e14a70c7c7325c906c367c4e3c9903ba77bf542b8a9aacaa7d4e887",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": "PASS: exact five source writes/92 bytes; NEW lifetime only; native cleanup Unknown; gap4 and inventory15 preserved; 43 contract negatives"
+      },
+      {
+        "check": "build-Debug",
+        "exit": 0,
+        "stdoutSha256": "f01516d8f8e5ad5953b28b53a315e3104325a18480d0a514ba386c1235e7dd20",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:04.09"
+      },
+      {
+        "check": "managed-Debug",
+        "exit": 0,
+        "stdoutSha256": "4d1c1ead05937624c88cf07fec3ae2518883dcc56b627d6e58220ca11bba42aa",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": "PASS: 18404 assertions; 109 fault cases; 6 knownness prefixes; native cleanup Unknown; unresolved 15"
+      },
+      {
+        "check": "build-Release",
+        "exit": 0,
+        "stdoutSha256": "aee92766c840e68f7be12b5b11e1d2ff997f75e9105cdf8732ef40869ccba736",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:04.08"
+      },
+      {
+        "check": "managed-Release",
+        "exit": 0,
+        "stdoutSha256": "4d1c1ead05937624c88cf07fec3ae2518883dcc56b627d6e58220ca11bba42aa",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": "PASS: 18404 assertions; 109 fault cases; 6 knownness prefixes; native cleanup Unknown; unresolved 15"
+      }
+    ],
+    "exactDebugReleaseStdoutStderrJson": true,
+    "cleanServer": {
+      "publishedSourceCommit": "4ce319cfc936204cfdec90251dd59cd5fa742566",
+      "sourceFiles": 312,
+      "overlays": [
+        {
+          "path": "server/GS/PlayerChild910d0/GsFoundation.PlayerChild910d0.csproj",
+          "sha256": "22f3ba6dfbc79b15324680c8af88dfbe86072ac68dcc4eae9432f1534f2054b7"
+        },
+        {
+          "path": "server/GS/PlayerChild910d0/Recovered_PlayerChild910d0.cs",
+          "sha256": "1101040c7616252d58f1b395ad6bb8e5a711a61b9abbd95dcc6193be2012b06a"
+        }
+      ],
+      "mainCompileItems": 193,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/",
+        "GS/AsyncStream/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "044a772b81885486c72a1f9407505db5f563803c12f424f10e20ea2672c749d5",
+        "GsFoundation.SetupPayload.dll": "2f1208b322ddb2f02e7c9134f78da36ae3e1d97763b49a86d26511b7b97303b7",
+        "GsFoundation.SetupSend.LinuxX64.dll": "8dcba03cf7bf4f94fada34fa99629e32ae2edac7e6e624387a48022ee95d7dc8",
+        "GsFoundation.SocketStartup.dll": "f5247c095bcd2e0675dfcb316f8966459930f1eb7db0961e8d5a19e2939766f5",
+        "GsFoundation.AsyncStream.dll": "9a5f7de080dbf53bd86aa5e793150d45ed241d66790d3bb0a072df4649d44553"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverExecuted": false,
+      "originalGsExecuted": false
+    },
+    "compiledMutantsRepeated": false
+  },
+  "workerAdditionalValidation": {
+    "schemaVersion": 1,
+    "authority": "NEW_MANAGED_CONSTRUCTION_ONLY",
+    "newSuite": {
+      "configurations": [
+        "Debug",
+        "Release"
+      ],
+      "assertionsPerConfiguration": 18404,
+      "faultCasesPerConfiguration": 109,
+      "knownnessPrefixes": 6,
+      "constructorFaultPoints": 8,
+      "checks": 6,
+      "byteIdenticalManagedJsonAndStdout": true
+    },
+    "static": {
+      "publishedFullFdes": 6,
+      "publishedNegatives": 203,
+      "adapterContractNegatives": 43
+    },
+    "compiledMutants": {
+      "passingBaseline": 1,
+      "compiledBehavioralRejections": 14
+    },
+    "all17BuildsZeroWarningsZeroErrors": true,
+    "unchangedTestedSourceInputs": 12,
+    "testedSourceInputDigest": "57c817e1e05f40e2a64ed06c2b2f9865b2ce9f1e56b0e10d43e4de477a30f090",
+    "unchangedPublishedDependencies": 8,
+    "sharedSourceFilesChanged": 0,
+    "sourceCleanupEntry": null,
+    "sourceCleanupBehavior": "Unknown",
+    "sourceCleanupExecuted": false,
+    "nativeCleanupRecovered": false,
+    "independentUnresolvedBefore": 15,
+    "independentUnresolvedAfter": 15,
+    "fixed46Modified": false,
+    "next91130Implemented": false,
+    "originalCodeExecuted": false,
+    "worlddbUsed": false,
+    "pausedColumn16Touched": false,
+    "workerSourceOnlyManagedRun": false,
+    "parentFreshManagedValidationPending": true,
+    "productionAcceptanceCompleted": false,
+    "buildCaches": [
+      {
+        "name": "candidate",
+        "buildCacheBytes": 882289
+      },
+      {
+        "name": "mutants",
+        "buildCacheBytes": 447295
+      }
+    ],
+    "totalBuildCacheBytes": 1329584
+  },
+  "workerMutants": {
+    "schemaVersion": 1,
+    "authority": "ACTUAL_OWN_MANAGED_BASELINE_AND_FOURTEEN_COMPILED_MUTANTS",
+    "passingBaseline": 1,
+    "rejectedMutants": 14,
+    "all15BuildsZeroWarningsZeroErrors": true,
+    "environmentFailuresCountedAsRejection": false,
+    "sourceRestored": true,
+    "goldenUnchanged": true,
+    "records": [
+      {
+        "name": "baseline",
+        "buildExit": 0,
+        "testExit": 0,
+        "goldenMatch": true,
+        "resultSha256": "94cb7bcf8632590f6bdc1794a28bdd97f745ac7d428525b28b54232e342ddc65",
+        "diagnostic": "PASS: 18404 assertions; 109 fault cases; 6 knownness prefixes; native cleanup Unknown; unresolved 15"
+      },
+      {
+        "name": "omit first actual qword",
+        "buildExit": 0,
+        "testExit": 1,
+        "behavioralRejection": true,
+        "diagnostic": "System.Exception: FAIL: prefix 1 observation 0 nullable byte value"
+      },
+      {
+        "name": "omit actual dword at12",
+        "buildExit": 0,
+        "testExit": 1,
+        "behavioralRejection": true,
+        "diagnostic": "System.Exception: FAIL: prefix 2 observation 12 nullable byte value"
+      },
+      {
+        "name": "omit actual qword at16",
+        "buildExit": 0,
+        "testExit": 1,
+        "behavioralRejection": true,
+        "diagnostic": "System.Exception: FAIL: prefix 3 observation 16 nullable byte value"
+      },
+      {
+        "name": "omit actual dword at8",
+        "buildExit": 0,
+        "testExit": 1,
+        "behavioralRejection": true,
+        "diagnostic": "System.Exception: FAIL: prefix 4 observation 8 nullable byte value"
+      },
+      {
+        "name": "omit actual68-byte fill",
+        "buildExit": 0,
+        "testExit": 1,
+        "behavioralRejection": true,
+        "diagnostic": "System.Exception: FAIL: prefix 5 observation 24 nullable byte value"
+      },
+      {
+        "name": "claim96-byte extent",
+        "buildExit": 0,
+        "testExit": 1,
+        "behavioralRejection": true,
+        "diagnostic": "System.Exception: FAIL: represented extent is exactly 92"
+      },
+      {
+        "name": "wrong completed-write prefix",
+        "buildExit": 0,
+        "testExit": 1,
+        "behavioralRejection": true,
+        "diagnostic": "System.Exception: FAIL: lifetime exact completed source-write count"
+      },
+      {
+        "name": "fabricate live observations",
+        "buildExit": 0,
+        "testExit": 1,
+        "behavioralRejection": true,
+        "diagnostic": "System.Exception: FAIL: owner observes actual backing mutation nullable byte value"
+      },
+      {
+        "name": "claim original cleanup executed",
+        "buildExit": 0,
+        "testExit": 1,
+        "behavioralRejection": true,
+        "diagnostic": "System.Exception: FAIL: original cleanup is never executed or credited"
+      },
+      {
+        "name": "drop without actual NEW clear",
+        "buildExit": 0,
+        "testExit": 1,
+        "behavioralRejection": true,
+        "diagnostic": "System.Exception: FAIL: rollback actually clears all allocated bytes, including unknown poison"
+      },
+      {
+        "name": "skip fresh-known-byte guard",
+        "buildExit": 0,
+        "testExit": 1,
+        "behavioralRejection": true,
+        "diagnostic": "System.Exception: FAIL: constructor and real guard failure are aggregated: expected AggregateException, received ApplicationException"
+      },
+      {
+        "name": "replace retained failed owner",
+        "buildExit": 0,
+        "testExit": 1,
+        "behavioralRejection": true,
+        "diagnostic": "System.Exception: FAIL: cleanup exception retains the actual owner, not a reconstructed clone"
+      },
+      {
+        "name": "allow stale byte views",
+        "buildExit": 0,
+        "testExit": 1,
+        "behavioralRejection": true,
+        "diagnostic": "System.Exception: FAIL: expected an exception"
+      },
+      {
+        "name": "repeat disposed cleanup",
+        "buildExit": 0,
+        "testExit": 1,
+        "behavioralRejection": true,
+        "diagnostic": "System.Exception: FAIL: lifetime exact NEW cleanup attempt count"
+      }
+    ]
+  },
+  "boundaries": [
+    "One actual92-byte managed array performs five proved writes in source order; knownness and copied history are recorded only after each actual write. Four placement-gap bytes remain unallocated and Unknown.",
+    "Original business class name, native size and original cleanup entry/behavior remain Unknown. SourceCleanupExecuted=false; there are no invented native cleanup success callbacks or zero-counter substitutions.",
+    "NEW managed guard/clear/drop and rollback act on the same real owner. Allocation failures, poisoned known bytes and failed cleanup preserve reached state; retries do not replace that owner.",
+    "Original direct-parent no-member-call evidence is limited to its proved normal fresh path. Transitive/nonfresh/EH behavior is not inferred.",
+    "This leaf is not integrated into fixed46, does not follow91130 and does not reduce the15 independent unresolved positions. Full Player and ServerReady remain incomplete.",
+    "No original GS/native/Lua execution, worlddb authority, PAK requirement or paused column16 continuation."
+  ]
+}

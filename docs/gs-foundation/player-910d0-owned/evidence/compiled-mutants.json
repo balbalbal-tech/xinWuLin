@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "authority": "ACTUAL_OWN_MANAGED_BASELINE_AND_FOURTEEN_COMPILED_MUTANTS",
+  "passingBaseline": 1,
+  "rejectedMutants": 14,
+  "all15BuildsZeroWarningsZeroErrors": true,
+  "environmentFailuresCountedAsRejection": false,
+  "sourceRestored": true,
+  "goldenUnchanged": true,
+  "records": [
+    {
+      "name": "baseline",
+      "buildExit": 0,
+      "testExit": 0,
+      "goldenMatch": true,
+      "resultSha256": "94cb7bcf8632590f6bdc1794a28bdd97f745ac7d428525b28b54232e342ddc65",
+      "diagnostic": "PASS: 18404 assertions; 109 fault cases; 6 knownness prefixes; native cleanup Unknown; unresolved 15"
+    },
+    {
+      "name": "omit first actual qword",
+      "buildExit": 0,
+      "testExit": 1,
+      "behavioralRejection": true,
+      "diagnostic": "System.Exception: FAIL: prefix 1 observation 0 nullable byte value"
+    },
+    {
+      "name": "omit actual dword at12",
+      "buildExit": 0,
+      "testExit": 1,
+      "behavioralRejection": true,
+      "diagnostic": "System.Exception: FAIL: prefix 2 observation 12 nullable byte value"
+    },
+    {
+      "name": "omit actual qword at16",
+      "buildExit": 0,
+      "testExit": 1,
+      "behavioralRejection": true,
+      "diagnostic": "System.Exception: FAIL: prefix 3 observation 16 nullable byte value"
+    },
+    {
+      "name": "omit actual dword at8",
+      "buildExit": 0,
+      "testExit": 1,
+      "behavioralRejection": true,
+      "diagnostic": "System.Exception: FAIL: prefix 4 observation 8 nullable byte value"
+    },
+    {
+      "name": "omit actual68-byte fill",
+      "buildExit": 0,
+      "testExit": 1,
+      "behavioralRejection": true,
+      "diagnostic": "System.Exception: FAIL: prefix 5 observation 24 nullable byte value"
+    },
+    {
+      "name": "claim96-byte extent",
+      "buildExit": 0,
+      "testExit": 1,
+      "behavioralRejection": true,
+      "diagnostic": "System.Exception: FAIL: represented extent is exactly 92"
+    },
+    {
+      "name": "wrong completed-write prefix",
+      "buildExit": 0,
+      "testExit": 1,
+      "behavioralRejection": true,
+      "diagnostic": "System.Exception: FAIL: lifetime exact completed source-write count"
+    },
+    {
+      "name": "fabricate live observations",
+      "buildExit": 0,
+      "testExit": 1,
+      "behavioralRejection": true,
+      "diagnostic": "System.Exception: FAIL: owner observes actual backing mutation nullable byte value"
+    },
+    {
+      "name": "claim original cleanup executed",
+      "buildExit": 0,
+      "testExit": 1,
+      "behavioralRejection": true,
+      "diagnostic": "System.Exception: FAIL: original cleanup is never executed or credited"
+    },
+    {
+      "name": "drop without actual NEW clear",
+      "buildExit": 0,
+      "testExit": 1,
+      "behavioralRejection": true,
+      "diagnostic": "System.Exception: FAIL: rollback actually clears all allocated bytes, including unknown poison"
+    },
+    {
+      "name": "skip fresh-known-byte guard",
+      "buildExit": 0,
+      "testExit": 1,
+      "behavioralRejection": true,
+      "diagnostic": "System.Exception: FAIL: constructor and real guard failure are aggregated: expected AggregateException, received ApplicationException"
+    },
+    {
+      "name": "replace retained failed owner",
+      "buildExit": 0,
+      "testExit": 1,
+      "behavioralRejection": true,
+      "diagnostic": "System.Exception: FAIL: cleanup exception retains the actual owner, not a reconstructed clone"
+    },
+    {
+      "name": "allow stale byte views",
+      "buildExit": 0,
+      "testExit": 1,
+      "behavioralRejection": true,
+      "diagnostic": "System.Exception: FAIL: expected an exception"
+    },
+    {
+      "name": "repeat disposed cleanup",
+      "buildExit": 0,
+      "testExit": 1,
+      "behavioralRejection": true,
+      "diagnostic": "System.Exception: FAIL: lifetime exact NEW cleanup attempt count"
+    }
+  ]
+}

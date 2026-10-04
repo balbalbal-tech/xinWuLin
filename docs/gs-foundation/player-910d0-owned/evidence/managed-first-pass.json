@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "authority": "ACTUAL_OWN_MANAGED_TESTS_ONLY",
+  "sdk": "8.0.425",
+  "runtime": "8.0.31",
+  "checks": [
+    {
+      "check": "published-static-proof",
+      "exit": 0,
+      "stdoutSha256": "af28d94181bb4be728105a6e929e0c63ad8ca0e3274874a50e09720886c87024",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "  \"status\": \"PASS\",\n  \"thisMemberCleanupCalls\": 0,\n  \"unknownPlacementBytes\": 4\n}"
+    },
+    {
+      "check": "adapter-contract",
+      "exit": 0,
+      "stdoutSha256": "a3824be34e14a70c7c7325c906c367c4e3c9903ba77bf542b8a9aacaa7d4e887",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "PASS: exact five source writes/92 bytes; NEW lifetime only; native cleanup Unknown; gap4 and inventory15 preserved; 43 contract negatives"
+    },
+    {
+      "check": "build-Debug",
+      "exit": 0,
+      "stdoutSha256": "25d6235b1884563cb605856fa8b63456dadb2bcf9ebbd16ba6a4793a0f5d6d74",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:04.33"
+    },
+    {
+      "check": "managed-Debug",
+      "exit": 0,
+      "stdoutSha256": "4d1c1ead05937624c88cf07fec3ae2518883dcc56b627d6e58220ca11bba42aa",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "PASS: 18404 assertions; 109 fault cases; 6 knownness prefixes; native cleanup Unknown; unresolved 15"
+    },
+    {
+      "check": "build-Release",
+      "exit": 0,
+      "stdoutSha256": "0629b8aa05576bd87901bb3983a60167ea30a95c589160310bf4779ffef79827",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:04.46"
+    },
+    {
+      "check": "managed-Release",
+      "exit": 0,
+      "stdoutSha256": "4d1c1ead05937624c88cf07fec3ae2518883dcc56b627d6e58220ca11bba42aa",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "PASS: 18404 assertions; 109 fault cases; 6 knownness prefixes; native cleanup Unknown; unresolved 15"
+    }
+  ],
+  "result": {
+    "schemaVersion": 1,
+    "status": "passed",
+    "assertionCount": 18404,
+    "knownnessPrefixCount": 6,
+    "constructorFaultPointCount": 8,
+    "rollbackDropFaultCaseCount": 7,
+    "rollbackGuardFaultCaseCount": 1,
+    "directGuardFaultCaseCount": 92,
+    "directDropFaultCaseCount": 1,
+    "faultCaseCount": 109,
+    "sourceConstructorEntry": "bcd1fc",
+    "sourcePlayerOffset": "910d0",
+    "sourceWriteCount": 5,
+    "representedExtent": 92,
+    "knownByteCount": 92,
+    "unknownPlacementGapByteCount": 4,
+    "actualBackingPoison": "a5",
+    "actualOrderedSourceWritesVerified": true,
+    "originalCleanupBehavior": "Unknown",
+    "originalCleanupExecuted": false,
+    "newCleanupSummaryMode": "LatestAttempt",
+    "nativeCleanupKnown": false,
+    "nativeSizeKnown": false,
+    "provedClassNameKnown": false,
+    "fullPlayer": false,
+    "independentUnresolvedBefore": 15,
+    "independentUnresolvedAfter": 15,
+    "originalCodeExecuted": false,
+    "next91130Expanded": false,
+    "worlddbUsed": false,
+    "pausedColumn16Touched": false,
+    "pakRequired": false
+  },
+  "debugReleaseJsonAndStdoutEqual": true,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "originalCleanupBehavior": "Unknown",
+  "originalCleanupExecuted": false,
+  "independentUnresolved": 15,
+  "sourceInputs": [
+    {
+      "path": "server/GS/PlayerChild910d0/GsFoundation.PlayerChild910d0.csproj",
+      "sha256": "22f3ba6dfbc79b15324680c8af88dfbe86072ac68dcc4eae9432f1534f2054b7"
+    },
+    {
+      "path": "server/GS/PlayerChild910d0/Recovered_PlayerChild910d0.cs",
+      "sha256": "1101040c7616252d58f1b395ad6bb8e5a711a61b9abbd95dcc6193be2012b06a"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild910d0/GsFoundation.PlayerChild910d0.Tests.csproj",
+      "sha256": "33f3ce7b984a0892fbf219b6bf9097a40af9e695d8a295680ae1438752c2e3df"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild910d0/Program.cs",
+      "sha256": "4c18e542f46d0db583c7a88c40123a8c3ebdf4f8c0bfe807b7c0e92c82328926"
+    },
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    },
+    {
+      "path": "tools/gs_player_910d0_contract/check_whitelist.py",
+      "sha256": "535f26499d31cd4880a234e2a98c03b07e655ddd477cf9ad2d796973aca316c9"
+    },
+    {
+      "path": "tools/gs_player_910d0_contract/verify_elf.py",
+      "sha256": "76b47e34291de2290871d3ac9485352abc703d5bdbefa46c5b02028c0826b60b"
+    },
+    {
+      "path": "tools/gs_player_910d0_owned/check_contract.py",
+      "sha256": "9ab14a71b32f9b948b29e7ec0feb8a52ab100bc432e03feeb5ac01c53f602784"
+    },
+    {
+      "path": "tools/gs_player_910d0_owned/check_whitelist.py",
+      "sha256": "bf68191abf9434270f697d32fe6531cb340ab3a31c52f794e62790d27081bf8a"
+    },
+    {
+      "path": "tools/gs_player_910d0_owned/prepare_isolated_validation.py",
+      "sha256": "cf620d362922dd00c6625b090f13294f37217ce02722f580b7074b46e0e99605"
+    },
+    {
+      "path": "tools/gs_player_910d0_owned/run_checks.py",
+      "sha256": "d45fa85884abc6b3a7e54c34162accea1b312cc79674c543d3e7f2af33d0fa37"
+    },
+    {
+      "path": "tools/gs_player_910d0_owned/test_compiled_mutants.py",
+      "sha256": "413218a3c0edc1386de34a9c095b549af7d8f2906870fe8ce90ef46b71a324bd"
+    }
+  ],
+  "sourceInputDigest": "57c817e1e05f40e2a64ed06c2b2f9865b2ce9f1e56b0e10d43e4de477a30f090",
+  "compiledMutantsCompleted": false,
+  "finalSourceOnlyCompleted": false
+}

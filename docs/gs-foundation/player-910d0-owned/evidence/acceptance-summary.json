@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "authority": "NEW_MANAGED_CONSTRUCTION_ONLY",
+  "newSuite": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "assertionsPerConfiguration": 18404,
+    "faultCasesPerConfiguration": 109,
+    "knownnessPrefixes": 6,
+    "constructorFaultPoints": 8,
+    "checks": 6,
+    "byteIdenticalManagedJsonAndStdout": true
+  },
+  "static": {
+    "publishedFullFdes": 6,
+    "publishedNegatives": 203,
+    "adapterContractNegatives": 43
+  },
+  "compiledMutants": {
+    "passingBaseline": 1,
+    "compiledBehavioralRejections": 14
+  },
+  "all17BuildsZeroWarningsZeroErrors": true,
+  "unchangedTestedSourceInputs": 12,
+  "testedSourceInputDigest": "57c817e1e05f40e2a64ed06c2b2f9865b2ce9f1e56b0e10d43e4de477a30f090",
+  "unchangedPublishedDependencies": 8,
+  "sharedSourceFilesChanged": 0,
+  "sourceCleanupEntry": null,
+  "sourceCleanupBehavior": "Unknown",
+  "sourceCleanupExecuted": false,
+  "nativeCleanupRecovered": false,
+  "independentUnresolvedBefore": 15,
+  "independentUnresolvedAfter": 15,
+  "fixed46Modified": false,
+  "next91130Implemented": false,
+  "originalCodeExecuted": false,
+  "worlddbUsed": false,
+  "pausedColumn16Touched": false,
+  "workerSourceOnlyManagedRun": false,
+  "parentFreshManagedValidationPending": true,
+  "productionAcceptanceCompleted": false,
+  "buildCaches": [
+    {
+      "name": "candidate",
+      "buildCacheBytes": 882289
+    },
+    {
+      "name": "mutants",
+      "buildCacheBytes": 447295
+    }
+  ],
+  "totalBuildCacheBytes": 1329584
+}
