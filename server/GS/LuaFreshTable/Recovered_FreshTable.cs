@@ -176,7 +176,7 @@ public sealed partial class Recovered_TableOwner : IDisposable
     public New_FreshTableBeginResult NewBeginFreshAtF8f6e8(int requestedSize)
     {
         RequireLive();
-        if (_active is not null) return new(New_FreshTableAdmission.AnotherOperationPending, null);
+        if (_active is not null || _pendingRehash is not null) return new(New_FreshTableAdmission.AnotherOperationPending, null);
         // NEW preflight. Negative int32 CDQE->uint64 enters a nonterminating source rounding loop.
         if (requestedSize < 0) return new(New_FreshTableAdmission.NegativeRequestWouldNotTerminateOriginalRounding, null);
         ulong nodes = 4;
@@ -253,6 +253,7 @@ public sealed partial class Recovered_TableOwner : IDisposable
     {
         if (_disposed) return;
         if (_active is not null) _active.Phase = New_FreshTablePhase.CancelledByNewOwnerDisposal;
+        NewDisposePendingRehash();
         var current = _root;
         while (current is not null)
         {

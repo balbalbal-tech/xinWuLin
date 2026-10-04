@@ -6,7 +6,7 @@ public enum New_BaseRegistrationPhase
 {
     NotEntered, Running, BorrowedStartupUnavailable, ClosureStopped, InternStopped,
     ContextUnsupported, LookupUnsupported, TagUnsupported, NodeStopped, PopStopped,
-    PendingCollisionAtF8fa4f, UnsupportedLaterEntry, ManagedExceptionStopped, NewDisposed, PendingRelocationAtF8fa8a, PendingRehashAtF8fb7a
+    PendingCollisionAtF8fa4f, UnsupportedLaterEntry, ManagedExceptionStopped, NewDisposed, PendingRelocationAtF8fa8a, PendingRehashAtF8fb7a, RegistrationLoopEffectsCompleted
 }
 public readonly record struct New_BaseRegistrationStep(int Entry, uint Address);
 public readonly record struct New_BaseEntryReceipt(int Index, Recovered_ClosureAtF89ce4? Closure,
@@ -24,7 +24,9 @@ public sealed class Recovered_BaseRegistrationPrefix : IDisposable
     private static readonly object ClaimLock = new();
     private static readonly ConditionalWeakTable<Recovered_ColdStartup, Recovered_BaseRegistrationPrefix> Claims = new();
     private Recovered_ColdStartup? _startup;
-    private readonly New_BaseEntryReceipt[] _entries = new New_BaseEntryReceipt[32];
+    private readonly New_BaseEntryReceipt[] _entries;
+    private readonly bool _allowFixedRehash;
+    private readonly long _rehashPeakBudget;
     private readonly List<New_BaseRegistrationStep> _trace = new(400);
     private readonly long _nodeReferenceBudget, _nodeLinkBudget;
     private bool _entered;
@@ -33,14 +35,25 @@ public sealed class Recovered_BaseRegistrationPrefix : IDisposable
     public int CurrentEntry { get; private set; }
     public uint? UnreachedSourceAddress { get; private set; }
     public string? NewManagedExceptionType { get; private set; }
-    public bool OriginalLoopReturnedNormally => false;
+    public bool OriginalLoopReturnedNormally => Phase == New_BaseRegistrationPhase.RegistrationLoopEffectsCompleted;
+    public New_TableRehashOperation? NodeRehashOperation { get; private set; }
     public bool NativeFunctionBodyExecuted => false;
     public New_StringResizeOperation? PendingInternOperation { get; private set; }
     public New_BaseEntryReceipt ObserveEntry(int index)
-    { if (Phase == New_BaseRegistrationPhase.NewDisposed) throw new ObjectDisposedException(nameof(Recovered_BaseRegistrationPrefix)); if (index is < 0 or > 31) throw new ArgumentOutOfRangeException(nameof(index)); return _entries[index]; }
+    { if (Phase == New_BaseRegistrationPhase.NewDisposed) throw new ObjectDisposedException(nameof(Recovered_BaseRegistrationPrefix)); if (index < 0 || index >= _entries.Length) throw new ArgumentOutOfRangeException(nameof(index)); return _entries[index]; }
     public New_BaseRegistrationStep[] NewCopyTrace() => _trace.ToArray();
     public Recovered_BaseRegistrationPrefix(Recovered_ColdStartup startup, long maximumNodeReferenceBytes = 4 * 1024 * 1024, long maximumNodeLinkBytes = 4 * 1024 * 1024)
+        : this(startup, maximumNodeReferenceBytes, maximumNodeLinkBytes, false, 8 * 1024 * 1024) { }
+    public static Recovered_BaseRegistrationPrefix NewWithFixedNodeRehash(Recovered_ColdStartup startup,
+        long maximumNodeReferenceBytes = 4 * 1024 * 1024, long maximumNodeLinkBytes = 4 * 1024 * 1024,
+        long maximumRehashPeakBytes = 8 * 1024 * 1024)
+        => new(startup, maximumNodeReferenceBytes, maximumNodeLinkBytes, true, maximumRehashPeakBytes);
+    private Recovered_BaseRegistrationPrefix(Recovered_ColdStartup startup, long maximumNodeReferenceBytes,
+        long maximumNodeLinkBytes, bool allowFixedRehash, long maximumRehashPeakBytes)
     {
+        if (maximumRehashPeakBytes is < 0 or > 64 * 1024 * 1024) throw new ArgumentOutOfRangeException(nameof(maximumRehashPeakBytes));
+        _allowFixedRehash = allowFixedRehash; _rehashPeakBudget = maximumRehashPeakBytes;
+        _entries = new New_BaseEntryReceipt[allowFixedRehash ? 35 : 32];
         ArgumentNullException.ThrowIfNull(startup);
         if (maximumNodeReferenceBytes is < 0 or > 64 * 1024 * 1024 || maximumNodeLinkBytes is < 0 or > 64 * 1024 * 1024) throw new ArgumentOutOfRangeException(nameof(maximumNodeReferenceBytes));
         _nodeReferenceBudget = maximumNodeReferenceBytes; _nodeLinkBudget = maximumNodeLinkBytes; _startup = startup;
@@ -69,7 +82,7 @@ public sealed class Recovered_BaseRegistrationPrefix : IDisposable
             {
                 Step(0xf9fbbd);
                 // Later source entries are not silently skipped if edited state avoids the proved entry31 rehash.
-                if (CurrentEntry >= 32) return Stop(New_BaseRegistrationPhase.UnsupportedLaterEntry, 0xf9fb7c);
+                if (CurrentEntry >= _entries.Length) return Stop(New_BaseRegistrationPhase.UnsupportedLaterEntry, 0xf9fb7c);
                 ref var receipt = ref _entries[CurrentEntry]; receipt = new(CurrentEntry, null, null, null, null, null, null, null, null, false);
                 var push = startup.Storage.Closures.Recovered_PushBaseFunctionAtF9fb8f(CurrentEntry);
                 receipt = receipt with { Closure = push.Closure, Push = push }; Step(0xf9fb8f);
@@ -78,7 +91,9 @@ public sealed class Recovered_BaseRegistrationPrefix : IDisposable
                 if (!AssignGlobal(startup, ref receipt)) return Phase;
                 CompletedEntries++; Step(0xf9fbb3);
             }
-            return Stop(New_BaseRegistrationPhase.UnsupportedLaterEntry, 0xf9fbbf);
+            Step(0xf9fbbf); Step(0xf9fbc0);
+            UnreachedSourceAddress = 0xf96c02; // caller wrapper next pushes the _VERSION string TValue; still unimplemented
+            return Phase = New_BaseRegistrationPhase.RegistrationLoopEffectsCompleted;
         }
         catch (Exception error) when (error is OutOfMemoryException or InvalidOperationException or ArgumentException)
         { NewManagedExceptionType = error.GetType().Name; return Phase = New_BaseRegistrationPhase.ManagedExceptionStopped; }
@@ -140,11 +155,17 @@ public sealed class Recovered_BaseRegistrationPrefix : IDisposable
         }
         else
         {
-            write = Recovered_TableNodeStrings.Recovered_WriteChainClosureAtF8f9bc(storage.Tables, global, key, storage.Closures, _nodeReferenceBudget, _nodeLinkBudget);
+            if (_allowFixedRehash)
+            {
+                var result = Recovered_TableNodeStrings.Recovered_WriteWithRehashAtF92d36(storage.Tables, global, key, storage.Closures, _nodeReferenceBudget, _nodeLinkBudget, _rehashPeakBudget);
+                write = result.Result;
+                if (result.Rehash is not null) NodeRehashOperation = result.Rehash;
+            }
+            else write = Recovered_TableNodeStrings.Recovered_WriteChainClosureAtF8f9bc(storage.Tables, global, key, storage.Closures, _nodeReferenceBudget, _nodeLinkBudget);
             Step(0xf92d36);
         }
         receipt = receipt with { Write = write };
-        if (write.Outcome is not (New_TableNodeOutcome.NormalExistingValueCopied or New_TableNodeOutcome.NormalNilMainValueCopied or New_TableNodeOutcome.NormalChainValueCopied or New_TableNodeOutcome.NormalRelocatedValueCopied))
+        if (write.Outcome is not (New_TableNodeOutcome.NormalExistingValueCopied or New_TableNodeOutcome.NormalNilMainValueCopied or New_TableNodeOutcome.NormalChainValueCopied or New_TableNodeOutcome.NormalRelocatedValueCopied or New_TableNodeOutcome.NormalRehashedValueCopied))
         {
             Stop(write.Outcome == New_TableNodeOutcome.RehashUnimplementedAfterKey ? New_BaseRegistrationPhase.PendingRehashAtF8fb7a :
                 write.Outcome == New_TableNodeOutcome.RelocationBranchUnimplemented ? New_BaseRegistrationPhase.PendingRelocationAtF8fa8a :
@@ -160,7 +181,7 @@ public sealed class Recovered_BaseRegistrationPrefix : IDisposable
         if (Phase == New_BaseRegistrationPhase.NewDisposed) return;
         // NEW metadata disposal only. All produced backing belongs to the borrowed cold receiver.
         // Its actual prefix remains, including pending intern/closure/node state; no source rollback or GC is claimed.
-        Array.Clear(_entries); PendingInternOperation = null; _startup = null; Phase = New_BaseRegistrationPhase.NewDisposed;
+        Array.Clear(_entries); PendingInternOperation = null; NodeRehashOperation = null; _startup = null; Phase = New_BaseRegistrationPhase.NewDisposed;
         // Keep the one-shot claim attached to the receiver until that receiver becomes unreachable.
     }
 }

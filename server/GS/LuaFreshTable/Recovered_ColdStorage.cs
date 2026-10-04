@@ -35,7 +35,7 @@ public sealed partial class Recovered_StackStorageOwner
     /// <summary>Only the actual captured-top store after normal global-set return. The old cell is not cleared.</summary>
     public bool Recovered_GlobalPopAtF8626f(New_StackPosition capturedTop)
     {
-        if (_disposed || _newStackPushStopped || !TryOwnStackPosition(_position00, out var actual) || actual != capturedTop || capturedTop.CellIndex <= 0)
+        if (_disposed || Tables.NewHasPendingTableRehash || _newStackPushStopped || !TryOwnStackPosition(_position00, out var actual) || actual != capturedTop || capturedTop.CellIndex <= 0)
             return false; // NEW exclusive/range admission before this operation's effects.
         _position00 = new(true, capturedTop.Storage.GetPosition(capturedTop.CellIndex - 1), 0xf8626f);
         return true;

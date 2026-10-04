@@ -11,7 +11,9 @@ public enum New_TableNodeOutcome
     ForeignClosureOwner, ClosureUnavailable, StackValueUnavailable, MetadataBudgetRejected,
     ManagedMetadataAllocationFailed, StackValueChangedAfterKey, StringProducerIncomplete, NormalChainValueCopied, NewCyclicChainRejected,
     NewCollisionFirstFreeUnavailable, RelocationBranchUnimplemented, NewLinkMetadataBudgetRejected, NormalRelocatedValueCopied,
-    NewRelocationSourceUnavailable, NewRelocationPredecessorUnavailable
+    NewRelocationSourceUnavailable, NewRelocationPredecessorUnavailable, NewKeyPositionReturned, NewRehashPending,
+    NewRehashCapacityOutsideDomain, NewRehashOldValueUnavailable, NewRehashNodeBudgetRejected,
+    NewRehashPeakBudgetRejected, NewRehashManagedStop, NewNestedRehashUnsupported, NormalRehashedValueCopied
 }
 public readonly record struct New_TableNodeReferenceObservation<T>(bool IsKnown, T? Reference) where T : class;
 public readonly record struct New_TableNodeResult(New_TableNodeOutcome Outcome, New_TableNodePosition? Node,
@@ -21,7 +23,7 @@ public readonly record struct New_TableNodeResult(New_TableNodeOutcome Outcome, 
     bool PredecessorNextWritten = false, int RelocatedWordMask = 0, bool OldMainNextCleared = false,
     int? RelocatedFrom = null, int? RelocatedTo = null, int? RelocationPredecessor = null)
 {
-    public int? ValueByteOffset => Outcome is New_TableNodeOutcome.ValuePositionReturned or New_TableNodeOutcome.NormalNilMainValueCopied or New_TableNodeOutcome.NormalExistingValueCopied or New_TableNodeOutcome.NormalChainValueCopied or New_TableNodeOutcome.NormalRelocatedValueCopied ? 16 : null;
+    public int? ValueByteOffset => Outcome is New_TableNodeOutcome.ValuePositionReturned or New_TableNodeOutcome.NormalNilMainValueCopied or New_TableNodeOutcome.NormalExistingValueCopied or New_TableNodeOutcome.NormalChainValueCopied or New_TableNodeOutcome.NormalRelocatedValueCopied or New_TableNodeOutcome.NewKeyPositionReturned or New_TableNodeOutcome.NormalRehashedValueCopied ? 16 : null;
     public bool ReturnsOriginalNilSingleton => Outcome == New_TableNodeOutcome.NilSingletonReturned;
     public ulong? OriginalPointerReturn => null;
     public bool NativeExecutionOccurred => false;

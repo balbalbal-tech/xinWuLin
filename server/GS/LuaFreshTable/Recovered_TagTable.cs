@@ -4,7 +4,7 @@ namespace Jianxia2.Server.GS.LuaFreshTable;
 public sealed partial class Recovered_TableOwner
 {
     // NEW exclusive-fragment admission only, not a runtime-ready predicate.
-    internal bool NewTagMutationUnavailable => _disposed || _active is not null;
+    internal bool NewTagMutationUnavailable => _disposed || _active is not null || _pendingRehash is not null;
     // Only the two proved tag operations call these exact source stores; no arbitrary charge API.
     internal void Recovered_TagInitChargeAtF8feaa() => _b0 = unchecked(_b0 + 768UL);
     internal void Recovered_TagAppendChargeAtF8ff65() => _b0 = unchecked(_b0 + 128UL);

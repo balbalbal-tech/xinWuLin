@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "1ffcf4843591b4cbf8d8c0f03ccaa0c6ea448fd3",
+  "frozenChecksumsSha256": "78873170dc330b6251545523fbec9083642797727b2651f1b29927fe424ada89",
+  "payloadFiles": 49,
+  "existingProductionChanges": 10,
+  "newProductionFiles": 2,
+  "parentIndependentValidation": {
+    "configuration": "Release",
+    "newScenarios": 143,
+    "newChecks": 7027,
+    "sourceGraphPhaseModelChecks": 20510,
+    "sourceRanges": 14,
+    "sourceBytes": 3000,
+    "sourceInstructions": 28,
+    "sourceCalls": 10,
+    "registrationRecords": 35,
+    "registrationVectors": 90,
+    "phaseVectors": 42,
+    "compatibilityChecks": 47,
+    "exactBeforeFiles": 418,
+    "reversibleSharedBlocks": 10,
+    "generatedResultsAndVectorsEqualFrozen": true,
+    "cleanServer": {
+      "committedSourceBase": "1ffcf4843591b4cbf8d8c0f03ccaa0c6ea448fd3",
+      "cleanOwnFiles": 272,
+      "sourceInventorySha256": "6cd5d5bf5baed4209a3dbd1fc0d16eb148ba6d78a560ca0d86007a87bc0d4952",
+      "overlays": {
+        "server/GS/LuaContextArrayOwned/Recovered_BaseRegistration.cs": "5e2eaf052d552eddf8e41bb21aa8fd3846a5ca23a528dce7bf880df610e1f5d2",
+        "server/GS/LuaContextArrayOwned/Recovered_ColdStartup.cs": "fe5a3425b1740f745b1cbcaeec76c3a97b26b8e1c5fa97b1e78efc3ae7ce927b",
+        "server/GS/LuaContextArrayOwned/Recovered_ContextArrayOwner.cs": "20a5be997a91b82b70482f72692a89abb88f9656aa18bc2e7f44887c91524c91",
+        "server/GS/LuaFreshTable/Recovered_BaseClosure.cs": "0d15b142ff3ce4618e004e8585c660fec96b69be9db400f76838697e9db389b0",
+        "server/GS/LuaFreshTable/Recovered_ColdStorage.cs": "b654224bb96bdc6de37cd9d945c97e1708190b5f677258afb4a468740907cf30",
+        "server/GS/LuaFreshTable/Recovered_FreshTable.cs": "9fa2a809339538bfabcdce43947f71b16dee0e818af810b020887a6cbf222da6",
+        "server/GS/LuaFreshTable/Recovered_NodeChains.cs": "53ebdfda42f6c8ce3137e2e39d5b4c17e6e008bf0e7b44320d1bda0f808dd7d7",
+        "server/GS/LuaFreshTable/Recovered_StartupClosure.cs": "2631d1e61bd41f1b0ca2ba60baa78398ae00728157545ba0f340a727f8f8478e",
+        "server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs": "64af0646b5baccc4b9a15348a950013b09746fed5062f3debe985741795cf5f7",
+        "server/GS/LuaFreshTable/Recovered_TagTable.cs": "e97d0ada2fa4c1e07524fb8d8ad37c1205b58b73106e10041ae9ffea3bb7e774",
+        "server/GS/LuaFreshTable/Recovered_KeyPlacement.cs": "ba6ddaadaebb921d35de26c1652df9e4a2106d9d2450f85baf8ee38f0c4d2083",
+        "server/GS/LuaFreshTable/Recovered_TableRehash.cs": "67a5c903161500630c71e18e06c0e6f71b0930a5ad4687022de370a2b684e27f"
+      },
+      "mainCompileItems": 170,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "5cd49d0e5754be0fa89d8ad457239a8f1a9a38971f5aa3af9156172a60ea3d80",
+        "GsFoundation.SetupPayload.dll": "037ace0baac0479fe86042722191f715684dc4465147eb03455d6ed73a62b36e",
+        "GsFoundation.SetupSend.LinuxX64.dll": "f4032f995f87b38865ffac2bd90a75f232ce9acd4f00343503f1dceb101113ef",
+        "GsFoundation.SocketStartup.dll": "e0098692c627ed6f0b5d5e4b4b8af5278d2bdf8fa93a1ca857f0f9d4c90d131a"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverStarted": false,
+      "originalExecuted": false,
+      "worldAssetsCopied": false
+    },
+    "debugRun": false,
+    "oldBeforeCurrentMatrixRerunByParent": false
+  },
+  "workerAdditionalValidation": {
+    "releaseBuilds": 14,
+    "oldSuites": 6,
+    "identicalBeforeCurrentJsonOutputs": 15,
+    "legacy31EntrySuite": [
+      116,
+      4842
+    ],
+    "nestedHistoricalMatricesRerun": false
+  },
+  "parentEvidenceSha256": {
+    "lua-node-rehash-parent-build.txt": "80bdc99c6791e8a0ff63061abf95261f24f2c161bd507bd44323ec36d90bac61",
+    "lua-node-rehash-parent-tests.txt": "85938d213abdb04a1ec062323d95404241a58bc022cb0bfa5f33b7b0db85168b",
+    "lua-node-rehash-parent-static.txt": "59962229e30d1d7f147dba5c6e3754c6cbe16c788a840a22d026e960b4a16f07",
+    "lua-node-rehash-parent-clean.txt": "3ad95ddd3a21685789f4fef00af142cbcb84364e155f426d6c9bf21011008a58"
+  },
+  "reachedState": {
+    "completedBaseRegistrations": 35,
+    "nodeCount": 64,
+    "firstFreeIndex": 57,
+    "strings": 53,
+    "closures": 36,
+    "top": 0,
+    "sourceB0": 168120,
+    "nextBoundary": "f96c02: _VERSION string TValue push"
+  },
+  "budgetEvidence": {
+    "sourceNetB0Growth": 1280,
+    "trackedBackingAndReferenceLinkSlotPeak": 10080,
+    "totalClrPeakMeasured": false
+  },
+  "boundaries": [
+    "Same Table publishes actual64-node backing before initialization/accounting/size/firstfree in proved source order. Old32-node backing remains separately owned until f8f9b5.",
+    "Thirty-one old non-nil values are reinserted by pure key placement then their own value words/references; old nil tinsert slot is skipped. Caller pending tinsert value is copied and popped only once after key relocation.",
+    "NEW failed growth retains actual prefixes and both live blocks until disposal. Source net accounting is separate from NEW simultaneous-backing budget.",
+    "Public Pop and context creation refuse before mutation while this same owner has pending rehash. Legacy31-entry API remains compatible; no foreign receipt bypass exists.",
+    "Only the fixed32→64 string-key/closure-value growth is implemented; shrink/same-capacity/nested growth remain explicit unsupported boundaries.",
+    "Base opener tail, native EH/GC, executable library/host functions and full ServerReady remain unclosed. No original GS/vendor/Lua or worlddb authority."
+  ],
+  "reviewedWhitespaceDiagnostics": {
+    "frozenAssemblyTrailingWhitespaceLines": 6,
+    "frozenAssemblyFinalBlankLine": 1,
+    "policy": "Preserve exactly regenerated, hash-pinned original-byte witness text"
+  }
+}

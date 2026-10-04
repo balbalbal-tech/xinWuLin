@@ -615,6 +615,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The37-call entry](player-construction-prefix37/README.md) directly owns the three accepted members after+872e8, preserving fixed33/fixed34 and the same +268 owner identity. Independent Debug/Release each pass558,349 checks/80 failures;45 source negatives, four reversible changes,458 unchanged dependencies and the latest clean server build pass0/0. [Integration evidence](player-construction-prefix37-integration.json) distinguishes worker before/current comparisons and ten killed mutants. The old34 test changes only its strict API-shape assertion; original behavior/PASS/JSON remains equal. One warm37 operation allocates361,928 CLR bytes,752 above34. The path stops before4d92d8→4f367a/+875a8; independent unclosed members remain24 and full Player is not ready.
 
+## Stage 140: actual64-node rehash and all35 base registrations
+
+[The fixed rehash path](lua-node-rehash/README.md) owns both actual node blocks, publishes and initializes64 nodes in original order, reinserts each old non-nil value, then releases the old block before completing pending tinsert. All35 registration entries now finish. Independent Release acceptance passes143 scenarios/7,027 checks,20,510 source/graph/phase checks and47 compatibility checks;418 before files reconstruct exactly and the latest clean server builds0/0. [Integration evidence](lua-node-rehash-integration.json) distinguishes the worker’s14 builds/15 identical old outputs. NEW public Pop/context gates protect pending rehash. Final state is64 nodes,firstfree57,53 strings,36 closures,top0 and sourceB0=168120. The10,080-byte tracked backing/slot budget is not total CLR peak; source net growth is1,280. The base opener still stops before_VERSION string insertion and executable libraries remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

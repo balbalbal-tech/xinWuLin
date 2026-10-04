@@ -157,3 +157,41 @@ public static partial class Recovered_TableNodeStrings
             nodes.GetPosition(destination), inserted, inserted, true, true, ChainTailWritten: linked, ChainHeadWritten: linked, FirstFreeMoves: moves, PredecessorNextWritten: relocation.PredecessorWritten, RelocatedWordMask: relocation.WordMask, OldMainNextCleared: relocation.MainNextCleared, RelocatedFrom: relocation.From, RelocatedTo: relocation.To, RelocationPredecessor: relocation.Predecessor);
     }
 }
+
+public static partial class Recovered_TableNodeStrings
+{
+    // NEW explicit wider domain. The historical seven-argument setter above stays intact.
+    internal static New_GlobalRehashWriteResult Recovered_WriteWithRehashAtF92d36(Recovered_TableOwner owner,
+        Recovered_TableAtF8f6e8 table, Recovered_StringAtF8ed61 key, Recovered_StartupClosureOwner closures,
+        long referenceBudget, long linkBudget, long peakBudget)
+    {
+        var admission = Capture(owner, closures, out var before);
+        if (admission.HasValue) return new(new(admission.Value, null), null);
+        var sourceKey = New_RehashKeySource.Global(key);
+        var placement = PlaceKeyAtF8f9bc(owner, table, sourceKey, closures, referenceBudget, linkBudget, peakBudget);
+        var rehash = placement.Rehash;
+        if (rehash is not null)
+        {
+            while (rehash.Phase is not (New_TableRehashPhase.Completed or New_TableRehashPhase.Stopped or New_TableRehashPhase.CancelledByNewOwnerDisposal))
+                rehash.NewAdvance(owner);
+            if (rehash.Phase != New_TableRehashPhase.Completed)
+                return new(placement.Result with { Outcome = rehash.StopOutcome ?? New_TableNodeOutcome.NewRehashManagedStop, StoppedBeforeAddress = rehash.StoppedBeforeAddress }, rehash);
+            // f8fb91: retry the CALLER'S still-live key after old nodes are actually released.
+            placement = PlaceKeyAtF8f9bc(owner, table, sourceKey, closures, referenceBudget, linkBudget, peakBudget);
+            if (placement.Rehash is not null) throw new InvalidOperationException("NEW second growth is outside the fixed domain.");
+        }
+        if (placement.Result.Outcome != New_TableNodeOutcome.NewKeyPositionReturned) return new(placement.Result, rehash);
+        admission = Capture(owner, closures, out var source);
+        var destination = placement.Result.Node!.Value;
+        if (admission.HasValue || source.Position != before.Position || !ReferenceEquals(source.Closure, before.Closure))
+        { destination.Storage.NewStopStringWrite(); return new(placement.Result with { Outcome = New_TableNodeOutcome.StackValueChangedAfterKey, StoppedBeforeAddress = 0xf92d3b }, rehash); }
+        // Only this global layer copies the pending stack closure, exactly once after key placement completes.
+        destination.Storage.Recovered_ValueWordAtF92d49(destination.Index, source.FirstWord);
+        destination.Storage.Recovered_ValueReferenceAtF92d50(destination.Index, source.Closure);
+        var outcome = rehash is not null ? New_TableNodeOutcome.NormalRehashedValueCopied :
+            placement.Result.RelocatedWordMask != 0 ? New_TableNodeOutcome.NormalRelocatedValueCopied :
+            placement.Result.ChainHeadWritten ? New_TableNodeOutcome.NormalChainValueCopied :
+            placement.Result.KeyReferenceWritten ? New_TableNodeOutcome.NormalNilMainValueCopied : New_TableNodeOutcome.NormalExistingValueCopied;
+        return new(placement.Result with { Outcome = outcome, ValueFirstWordWritten = true, ValueReferenceWritten = true }, rehash);
+    }
+}

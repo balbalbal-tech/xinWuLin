@@ -193,7 +193,7 @@ public sealed partial class Recovered_ContextArrayOwner : IDisposable
         RequireLive();
         if (_active is not null) return new(New_ContextArrayAdmission.AnotherOperationPending, null);
         if (_terminal) return new(New_ContextArrayAdmission.TerminalPrefixCannotRetry, null);
-        if (Tables.NewDisposed || (Tables.RootAt50 is not null && !Tables.RootAt50.FirstFreeAt10.IsKnown))
+        if (Tables.NewDisposed || Tables.NewHasPendingTableRehash || (Tables.RootAt50 is not null && !Tables.RootAt50.FirstFreeAt10.IsKnown))
             return new(New_ContextArrayAdmission.BorrowedTableOwnerUnavailable, null);
         if (AliasesReceiver(newIndexOutput) || AliasesReceiver(oldSelectionOutput))
             return new(New_ContextArrayAdmission.AliasedReceiverOutput, null);

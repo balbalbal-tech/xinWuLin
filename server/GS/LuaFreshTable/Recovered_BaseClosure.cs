@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("GsFoundation.LuaContextArrayOwned")]
 namespace Jianxia2.Server.GS.LuaFreshTable;
 
-/// <summary>The first thirty-two actual entries of the fixed 35-entry table at 1c1dd80. No function is executable here.</summary>
+/// <summary>The fixed thirty-five actual entries of the fixed 35-entry table at 1c1dd80. No function is executable here.</summary>
 internal static class Recovered_BaseEntriesAt1c1dd80
 {
     internal static Recovered_StartupFunctionIdentity Identity(int index) => index switch
@@ -37,6 +37,9 @@ internal static class Recovered_BaseEntriesAt1c1dd80
         29 => Recovered_StartupFunctionIdentity.BaseGetNAtF962d1,
         30 => Recovered_StartupFunctionIdentity.BaseSortAtF96a7e,
         31 => Recovered_StartupFunctionIdentity.BaseTInsertAtF9631b,
+        32 => Recovered_StartupFunctionIdentity.BaseTRemoveAtF96428,
+        33 => Recovered_StartupFunctionIdentity.BaseUsePackAtF96539,
+        34 => Recovered_StartupFunctionIdentity.BaseCurPackAtF965c4,
         _ => throw new ArgumentOutOfRangeException(nameof(index))
     };
     internal static ReadOnlySpan<byte> Name(int index) => index switch
@@ -48,13 +51,13 @@ internal static class Recovered_BaseEntriesAt1c1dd80
         17 => "rawget"u8, 18 => "rawset"u8, 19 => "rawgettable"u8, 20 => "rawsettable"u8,
         21 => "setglobal"u8, 22 => "settag"u8, 23 => "settagmethod"u8, 24 => "tag"u8, 25 => "tonumber"u8,
         26 => "tostring"u8, 27 => "type"u8, 28 => "assert"u8, 29 => "getn"u8,
-        30 => "sort"u8, 31 => "tinsert"u8,
+        30 => "sort"u8, 31 => "tinsert"u8, 32 => "tremove"u8, 33 => "usepack"u8, 34 => "curpack"u8,
         _ => throw new ArgumentOutOfRangeException(nameof(index))
     };
 }
 public sealed partial class Recovered_ClosureAtF89ce4
 {
-    internal bool NewHasProvedZeroUpvalueFunctionIdentity => _function is >= Recovered_StartupFunctionIdentity.ErrorReporterAtF8e328 and <= Recovered_StartupFunctionIdentity.BaseTInsertAtF9631b;
+    internal bool NewHasProvedZeroUpvalueFunctionIdentity => _function is >= Recovered_StartupFunctionIdentity.ErrorReporterAtF8e328 and <= Recovered_StartupFunctionIdentity.BaseCurPackAtF965c4;
     private void Recovered_BaseFunctionAtF924c8(Recovered_StartupFunctionIdentity identity)
     { _function = identity; Array.Fill(_known!, (byte)New_ClosureByteKind.SymbolicFunction, 0, 8); }
     internal void Recovered_FinishBaseFunctionAtF924c8(int index)
