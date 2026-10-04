@@ -90,7 +90,7 @@ public readonly record struct New_TagResult(New_TagOutcome Outcome, int? Origina
 }
 
 /// <summary>Owned raw tag rows, borrowing the same TableOwner accounting state. No VM/callback/registry state.</summary>
-public sealed class Recovered_TagTableOwner : IDisposable
+public sealed partial class Recovered_TagTableOwner : IDisposable
 {
     private static readonly object ClaimLock = new();
     private static readonly ConditionalWeakTable<Recovered_TableOwner, Recovered_TagTableOwner> Claims = new();

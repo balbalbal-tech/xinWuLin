@@ -1,0 +1,196 @@
+{
+  "source": "published table-node v2 worker aggregate and parent independent acceptance; 0f360cad",
+  "reuse": "Exact historical source reconstructions/verifiers rerun; previously accepted historical builds reused. Current affected old C# really rebuilt/run.",
+  "outputs": [
+    {
+      "suite": "lua-bucket-storage",
+      "file": "bucket-vectors.json",
+      "sha256": "56c1dc0d17af89f9d425e91cefc8aaf8a362ca4beb703d300c7b7998c073c473"
+    },
+    {
+      "suite": "lua-bucket-storage",
+      "file": "results.json",
+      "sha256": "f97f18ac0a326c751060edad71f97317bc60b2f9e7d2250d3de59f4b64aae343"
+    },
+    {
+      "suite": "lua-context-array",
+      "file": "results.json",
+      "sha256": "b112ab78f0f69cea488ee74a8fffd8d21b30303110ba158b06fc752ede73f7f2"
+    },
+    {
+      "suite": "lua-context-array",
+      "file": "word-vectors.json",
+      "sha256": "104f6fd53c7613b5eb9f39bc237cba14e9cb458f051f3db820ea29669ff76227"
+    },
+    {
+      "suite": "lua-context-array-owned",
+      "file": "array-vectors.json",
+      "sha256": "d84e86a7b5d02533e4cea193105d783ce6cf78a685feb1222fd522c366ee9654"
+    },
+    {
+      "suite": "lua-context-array-owned",
+      "file": "failure-vectors.json",
+      "sha256": "08cfac58eaeebb3424a626e0eaead8d5c006ff96cd9928468dc12c8353dd491e"
+    },
+    {
+      "suite": "lua-context-array-owned",
+      "file": "results.json",
+      "sha256": "98108380a0309fae4b13a1d753d0ea773c5f7565f1acb1f19e520f8077339f6e"
+    },
+    {
+      "suite": "lua-context-selection",
+      "file": "results.json",
+      "sha256": "1e94cac0bd98ef111792f118cc913e83c37f20a070a3b905647d056e5f2ee5c2"
+    },
+    {
+      "suite": "lua-context-selection",
+      "file": "selection-vectors.json",
+      "sha256": "58efeacaef134c5f311f386a44d5f4efce43a6c242363beed605576491040e16"
+    },
+    {
+      "suite": "lua-fresh-table",
+      "file": "results.json",
+      "sha256": "bf7c2d4733612eb4b3eb43e583f11ac7337754752f4200dd9807103aff4f6749"
+    },
+    {
+      "suite": "lua-fresh-table",
+      "file": "table-vectors.json",
+      "sha256": "8aca5792b3e922f9ab891bc25f6317edf0fb74a82b5c8d8d5754ef367d2a6681"
+    },
+    {
+      "suite": "lua-keyword-initialization",
+      "file": "keyword-vectors.json",
+      "sha256": "e49135885702143387634c3d6b397858e5af6f11a429b8acfd229e789ba62104"
+    },
+    {
+      "suite": "lua-keyword-initialization",
+      "file": "results.json",
+      "sha256": "2356bb2bdda82960af155ed8a0cdf04eb57c206d872940f72d6cf8c70989de80"
+    },
+    {
+      "suite": "lua-reference-records",
+      "file": "failure-vectors.json",
+      "sha256": "26d8f1add19667a2a74a21e8faf8ec751c127d573c6af7eff57eba9bbb8d1575"
+    },
+    {
+      "suite": "lua-reference-records",
+      "file": "reference-trace.json",
+      "sha256": "8f3288541eb0cc68df1b328897001859b87baa63658d40a454ac842901098c21"
+    },
+    {
+      "suite": "lua-reference-records",
+      "file": "results.json",
+      "sha256": "af66b8c854710c0a2d76b0528051b8acf13db0b82d3d83b68de0b77b5863b97a"
+    },
+    {
+      "suite": "lua-stack-storage",
+      "file": "arithmetic-vectors.json",
+      "sha256": "f238d1179d8d32c0907efee5d1ccaa738b9db32cc9f0177f9cf148eddc7b40b6"
+    },
+    {
+      "suite": "lua-stack-storage",
+      "file": "results.json",
+      "sha256": "1bc06c01d4d2b10bcb687b4982285266ec5728d461eec0ab3aa9c373f6317f60"
+    },
+    {
+      "suite": "lua-stack-storage",
+      "file": "stack-vectors.json",
+      "sha256": "5894874ae631bc50963d7e28abfa5f98f2f7cc1fd843fee82ebe1cd79da23b3c"
+    },
+    {
+      "suite": "lua-stack-table-push",
+      "file": "push-vectors.json",
+      "sha256": "bda6b237114bb97bf7fc9259bd5487ec44272872ad2224068e3e467dd1fbe778"
+    },
+    {
+      "suite": "lua-stack-table-push",
+      "file": "results.json",
+      "sha256": "f0570fc11a8ff44aa019341350b1c69f89747fcf30db79d288556bb0a84f1f21"
+    },
+    {
+      "suite": "lua-string-hash",
+      "file": "hash-vectors.json",
+      "sha256": "35fb412ff7b885c8407e37da8b7b5839d1fb80ec22f8dc1fb7e4f0b49ac24b63"
+    },
+    {
+      "suite": "lua-string-hash",
+      "file": "index-probes.json",
+      "sha256": "8922ae78f9089d7470871390ef864a8ddee9afda9f57db7cb658f9fd0ba84c6e"
+    },
+    {
+      "suite": "lua-string-hash",
+      "file": "results.json",
+      "sha256": "5b703bb8e0e300b2f0a8ab51b9fccf6d350d007565ea85d78040cb4f855ecd2d"
+    },
+    {
+      "suite": "lua-string-storage",
+      "file": "arithmetic-vectors.json",
+      "sha256": "10d1e429312dbd415cf389c7ea7dded306ceab1a92a55a130e84cbca07cd93b8"
+    },
+    {
+      "suite": "lua-string-storage",
+      "file": "failure-vectors.json",
+      "sha256": "590f8d73e51b391fc4f39b1e76bb5ee6f460b57eed4b288fb45d25d94da9dec5"
+    },
+    {
+      "suite": "lua-string-storage",
+      "file": "results.json",
+      "sha256": "3325897d0192c291cb00f781cd22444a1976b87f95ad0991170e82a990e23259"
+    },
+    {
+      "suite": "lua-string-storage",
+      "file": "string-trace.json",
+      "sha256": "cc0cec6301ab4165b85c08a7725e1be98084dee2ad41ddacbbe8b3dca80adc80"
+    },
+    {
+      "suite": "lua-tag-table",
+      "file": "grow-vectors.json",
+      "sha256": "fd71a112024a8d722473b7f7c243bff971b3aa1a2299ac855242013a132f9c3c"
+    },
+    {
+      "suite": "lua-tag-table",
+      "file": "results.json",
+      "sha256": "0d0cace0508bdbb6ae5acfcadc4f631ce5ad8c064af8f59fa010b6f5158d43b5"
+    },
+    {
+      "suite": "lua-tag-table",
+      "file": "tag-vectors.json",
+      "sha256": "fbfb41a969908870aad46d37ec17c674d3b72834dfaa4606f1b981a77d71faf4"
+    },
+    {
+      "suite": "lua-startup-closure",
+      "file": "results.json",
+      "sha256": "e036a63cac5a0fdadf051944657e27d51d05b0ac64809233a3ff3479a0c53262"
+    },
+    {
+      "suite": "lua-startup-closure",
+      "file": "closure-vectors.json",
+      "sha256": "ff6e336b9e691f52b560b734797c5f85a43a5fcba9b30e945a9f94652a044d96"
+    },
+    {
+      "suite": "lua-initial-context",
+      "file": "results.json",
+      "sha256": "57dca62f6e53b632ac4d61479b746c8c24d3dca29f26214db2c55342cbb04734"
+    },
+    {
+      "suite": "lua-initial-context",
+      "file": "initial-context-vectors.json",
+      "sha256": "12f4be6594a6ab079478ea42570a231be7abdb135df48a6d819e0e5a94c76e22"
+    },
+    {
+      "suite": "lua-table-nodes",
+      "file": "results.json",
+      "sha256": "e64259179b024010f86ebcc5eb3d72b561e08957ccce6f63c1dc867a8cb68340"
+    },
+    {
+      "suite": "lua-table-nodes",
+      "file": "node-vectors.json",
+      "sha256": "37bd0048e0b4b98719598f45ac584a73f1b8894a3956251ce89bd55448efad4c"
+    },
+    {
+      "suite": "lua-table-nodes",
+      "file": "guard-vectors.json",
+      "sha256": "bf14668551ab0cbbe0e938072eecec6a282999a832389f10af162df1b7c8c7c8"
+    }
+  ]
+}

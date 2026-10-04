@@ -1,0 +1,56 @@
+{
+  "changes": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TagTable.cs",
+      "beforeSha256": "bc8007485f7e1c500c4d81b9fd05839a879d1bf9b1be43b51ebc0fce0ff88b6e",
+      "afterSha256": "c06a156bc4d2190df08bf8aa97be23bc8b6c285df586a5e89ba5a325f417fc06",
+      "beforeSnapshot": "docs/gs-foundation/lua-cold-startup/baseline/server/GS/LuaFreshTable/Recovered_TagTable.cs",
+      "delta": [
+        {
+          "before": "public sealed class Recovered_TagTableOwner :",
+          "after": "public sealed partial class Recovered_TagTableOwner :"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/LuaContextSelection/Recovered_ContextSelection.cs",
+      "beforeSha256": "475f69096ea6cfea08817c2e7b67a73fafbfe1c5a83fec3be62da9ac77777413",
+      "afterSha256": "101946084a67933c539e874e26ada1e6b536a0529e361951eb39d1cc361936d1",
+      "beforeSnapshot": "docs/gs-foundation/lua-cold-startup/baseline/server/GS/LuaContextSelection/Recovered_ContextSelection.cs",
+      "delta": [
+        {
+          "before": "SourceInitialContextSelectionStoreAtF8e502\n",
+          "after": "SourceInitialContextSelectionStoreAtF8e502,\n    SourceColdSelectionStoreAtF8e71b\n"
+        },
+        {
+          "before": "public sealed class Recovered_ContextSelectionFragment",
+          "after": "public sealed partial class Recovered_ContextSelectionFragment"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_InitialContext.cs",
+      "beforeSha256": "a54130577fe1481a5778878f066c7e497e5ce9ae5efb4101dc7037d88f62737d",
+      "afterSha256": "434fb50812a74d6b45eb43785b46961fb8c849f4e774eb5c7b0ab2d230f16950",
+      "beforeSnapshot": "docs/gs-foundation/lua-cold-startup/baseline/server/GS/LuaContextArrayOwned/Recovered_InitialContext.cs",
+      "delta": [
+        {
+          "before": "public sealed class New_InitialContextOperation :",
+          "after": "public sealed partial class New_InitialContextOperation :"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsFoundation.LuaContextArray/Program.cs",
+      "beforeSha256": "d314cd03d7a0494f9d38e9871dd676faf9e4bbe4112135664475fc040565f142",
+      "afterSha256": "c7ee183341e696401516bdb0f68f628f96069d352883c283e62ddd828b9752b8",
+      "beforeSnapshot": "docs/gs-foundation/lua-cold-startup/baseline/tests/GsFoundation.LuaContextArray/Program.cs",
+      "delta": [
+        {
+          "before": "Enum.GetValues<New_WordEvidence>().Length == 10 &&",
+          "after": "Enum.GetValues<New_WordEvidence>().Length == 11 && (int)New_WordEvidence.SourceColdSelectionStoreAtF8e71b == 10 &&"
+        }
+      ]
+    }
+  ]
+}

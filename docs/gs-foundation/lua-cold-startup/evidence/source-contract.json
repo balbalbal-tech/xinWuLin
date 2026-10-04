@@ -1,0 +1,45 @@
+{
+  "scope": "fixed cold receiver normal effects; NEW managed control boundary; no original setjmp/longjmp/runtime execution",
+  "fixedCallback": "0xf8e38b",
+  "storedNotExecutedFunction": "0xf8e328",
+  "coldUnwritten": [
+    "+00 top",
+    "+10 limit",
+    "+18 stack size",
+    "+20 Cbase",
+    "+d4 context count",
+    "+dc capacity",
+    "+e0 array"
+  ],
+  "originalCallOrder": [
+    "0xf8e4e8",
+    "0xf8e518",
+    "0xf8e524",
+    "0xf8e530",
+    "0xf8e53c",
+    "0xf8e548",
+    "0xf8e559",
+    "0xf8e571",
+    "0xf8e584"
+  ],
+  "managedBoundary": "At original f89c55, directly invoke only implemented fixed initializer through owned managed control. Do not manufacture native setjmp zero or error status.",
+  "errorBoundary": "Original f89c7d restores hooks/Cbase/top; f88d78 is a97B no-callee leaf, but cold saved pointers are unknown. NEW stops retain prefix/frame/e8; disposal frees actual ownership without native EH/GC/accounting decrement.",
+  "normalTail": [
+    "0xf8626f captured-top pop; old cell retained",
+    "0xf89cc4 previous recovery frame restored",
+    "0xf89cd5 reset aux to -1 if this frame copied current",
+    "0xf8e766 a8=actual same b0*2 modulo2^64"
+  ],
+  "excluded": [
+    "collision/firstfree scan/rehash",
+    "nonnull tag dispatch",
+    "context dependency recursion",
+    "original error reporter execution",
+    "VM/registry-ready",
+    "host/Lua script execution"
+  ],
+  "resourceLimits": "Existing per-module actual backing budgets plus explicit context/stack-reference/node-reference budgets; CLR object/list metadata and total process heap are separate. Original240B receiver request is data, not alleged CLR size.",
+  "sharedDelta": "3 existing production files declarative/enum;1 exact prior enum test version; projects and old executable bodies unchanged",
+  "failureCoverage": "Actual budget/partial-prefix/ownership runtime cases; two actual managed ArgumentOutOfRangeException branches via private corrupt-limit fixtures, including after real buffers published. No deliberate process OOM or native longjmp test.",
+  "publicPostStartupLifecycle": "A real later context operation can be pending. Aggregate disposal verifies its actual table backing was released, then clears its owned array/pending state/claims without calling the historical borrowed-owner Cancel on disposed Tables."
+}

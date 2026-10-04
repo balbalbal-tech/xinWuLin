@@ -555,6 +555,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The Linux sender](setup-send-linux-x64/README.md) now composes real Produce, ref-state commit, same-buffer header, pinned44-byte libc poll/send and temporary Release. Independent Debug/Release each pass8 scenarios/147 assertions with eight own socket pairs: four full44-byte deliveries and two actual shutdown/reset failures. Binding-conflict/load-failure child processes verify pre-Produce refusal and native-reference cleanup; eleven exceptional syscall sequences remain explicitly modeled. Exact old core tests retain200,380/79,851 assertions. Source/ABI witnesses and the latest clean server build pass; its151 Compile items exclude all three component directories and unsafe remains confined to the Linux assembly. [Integration evidence](setup-send-linux-x64-integration.json) records18 worker-killed mutants and the earlier149-item worker baseline. Clock, original accept and Async/decoder/authentication integration remain open.
 
+## Stage 125: actual fixed cold Lua initialization normal chain
+
+[The fixed cold initializer](lua-cold-startup/README.md) now composes actual cold fields, one recovery frame and shared selection, context0, stack/buckets/keywords/tags, reference table/record, closure, real_ERRORMESSAGE assignment and captured-top pop. Its protected-control replacement and disposal are explicitly NEW; original setjmp/EH/GC and scripts are not executed. Review found and fixed public pending-context cleanup after normal startup and early Tables disposal. Independent acceptance passes72 scenarios/26,208 assertions,941 source/model checks and41 compatibility cases. All287 historical files, ten source layers, fifteen current old suites/38 JSON outputs, seventeen current/default builds and the clean full server pass. [Integration evidence](lua-cold-startup-integration.json) records actual managed-exception prefix preservation. Library registration and complete VM/host execution remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

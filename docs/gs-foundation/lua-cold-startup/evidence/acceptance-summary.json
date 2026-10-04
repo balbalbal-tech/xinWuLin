@@ -1,0 +1,66 @@
+{
+  "status": "FROZEN_WORKER_PASS",
+  "baselineCommit": "0f360cad66e349d9f60434274b459457caf64900",
+  "newBehavior": {
+    "scenarios": 72,
+    "checks": 26208,
+    "vectors": 44,
+    "actualNormalStartup": true,
+    "managedExceptionPolicy": true,
+    "originalSetjmpLongjmpOrLuaExecution": false,
+    "vmOrRegistryReady": false,
+    "privateCorruptFixtures": true
+  },
+  "originalAndModel": {
+    "status": "COLD_STARTUP_ORIGINAL_AND_MODEL_PASS",
+    "checks": 941,
+    "ranges": 8,
+    "originalBytes": 2602,
+    "instructions": 31,
+    "sourceCalls": 18,
+    "historicalFullFiles": 287,
+    "vectors": 44,
+    "originalGsLuaOrSetjmpExecution": false
+  },
+  "compatibility": {
+    "status": "EXACT_COLD_STARTUP_VARIANT_COMPATIBILITY_PASS",
+    "checks": 41
+  },
+  "currentOldSuites": 15,
+  "currentOldJsonOutputsIdentical": 38,
+  "currentAndDefaultReleaseBuilds": 17,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "defaultOutputsIdentical": 3,
+  "regeneratedEvidenceIdentical": 2,
+  "strictHistoricalReconstructionLayers": 10,
+  "unchangedHistoricalStaticModelVerifiersRerun": 15,
+  "priorStrictRunnerRejectsNewVariant": true,
+  "historicalBuildReuse": "Earlier72 nested builds and original enum8/enum10 runs reused from accepted publications; not rerun or counted above. All15 current old C# suites rebuilt and executed.",
+  "sourceOnlySnapshots": true,
+  "targetModifiedByWorker": false,
+  "sharedExistingProductionFiles": 3,
+  "sharedExistingTestFiles": 1,
+  "exactReverseIncrements": 5,
+  "newProductionFiles": 4,
+  "allocationCoverage": "Real budget/partial/lifetime failures and two directed ArgumentOutOfRangeException branches; process OOM not induced.",
+  "fullServerBuildByWorker": false,
+  "artifacts": [
+    {
+      "path": "results.json",
+      "sha256": "0b89556f86161cc1b1c2a1f114a20c0bcbf774cf4b9850303ef9db3d3ef4ec24"
+    },
+    {
+      "path": "startup-vectors.json",
+      "sha256": "3104ea8e6f87090da8f84d04f2d3db4195e6cfd2b3f345db487a422ed25e7746"
+    },
+    {
+      "path": "original-evidence.json",
+      "sha256": "b3768f7e2397d5e73177173cb42db0ecbdcd72d3012f506f198b397189021727"
+    },
+    {
+      "path": "compatibility/results.json",
+      "sha256": "0509ee1ff0f890475e47b0bcf50882950500e13928d42e1a2aecfaaa4a45beb4"
+    }
+  ]
+}

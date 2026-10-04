@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "2adc906514bbc9d4b111fe73bc9c6e94ad3301f6",
+  "frozenManifestSha256": "a64c714ce3376e6dcc4d726739ca2502f26f1449521bd69f353914fe24e33d91",
+  "payloadFilesIncludingManifest": 32,
+  "existingProductionChanges": 3,
+  "existingTestVersionChanges": 1,
+  "parentIndependentValidation": {
+    "newScenarios": 72,
+    "newAssertions": 26208,
+    "sourceAndIndependentModelChecks": 941,
+    "compatibilityCases": 41,
+    "exactHistoricalFiles": 287,
+    "historicalSourceLayers": 10,
+    "oldStaticModelVerifiersActuallyRun": 15,
+    "oldCurrentCSharpSuitesActuallyRun": 15,
+    "oldBehaviorJsonOutputsIdentical": 38,
+    "currentAndDefaultReleaseBuilds": 17,
+    "defaultOutputsIdentical": 3,
+    "regeneratedEvidenceIdentical": 2,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0,
+    "oldNestedHistoricalBuildsExplicitlyReused": true
+  },
+  "reviewCorrections": {
+    "pendingPublicContextCleanupAfterNormalStartupFixed": true,
+    "earlyTableOwnerDisposalAndRepeatedAggregateDisposalTested": true,
+    "twoActualManagedArgumentExceptionsPreserveFrameAndPrefix": true,
+    "integerBoundaryAdmissionCommentCorrected": true,
+    "oldContextDisposeAndCancelBodiesUnchanged": true
+  },
+  "parentLogSha256": {
+    "lua-cold-startup-parent-tests.txt": "2112cc1f586826f3c6a777b724a0dea86564b950d2d954ea2bd1bfb9c55b8ce2",
+    "lua-cold-startup-parent-clean-build.txt": "2cfafa76742faf182e33ba606b54aaa71452631cb53fba9abcb8b375830d3555"
+  },
+  "boundaries": [
+    "Actual same-owner cold stores, context0, stack, strings/keywords, tags, reference table/record, closure, global assignment and captured-top pop are composed in original normal order.",
+    "A distinctly NEW managed control boundary replaces the unexecuted setjmp operation; no original zero/error return is manufactured.",
+    "Failed components and managed exceptions retain actual preceding storage/frame/e8 effects; normal tail occurs only after actual completion.",
+    "NEW disposal releases owned resources and claims, including publicly reachable pending context after startup; it does not execute original native GC/unwind.",
+    "No original GS/native/Lua, error reporter or script execution; library registration, generic dispatch and full VM/ServerReady remain unimplemented."
+  ]
+}

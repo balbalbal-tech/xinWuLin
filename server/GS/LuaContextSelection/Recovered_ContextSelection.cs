@@ -12,7 +12,8 @@ public enum New_WordEvidence
     SourceContextCountStoreAtF86bd6,
     SourceNewContextOutputStoreAtF86cbf,
     SourceInitialContextCountStoreAtF8e4f4,
-    SourceInitialContextSelectionStoreAtF8e502
+    SourceInitialContextSelectionStoreAtF8e502,
+    SourceColdSelectionStoreAtF8e71b
 }
 
 public readonly record struct New_WordObservation(int? Value, New_WordEvidence Evidence);
@@ -47,7 +48,7 @@ public sealed class New_ObservedContextWord
 /// NEW observation import, not f8e38b, f86a67, lua_open, a KLua constructor or a registry producer.
 /// No table, Lua state, pointer, runtime token, or hidden default words are manufactured.
 /// </summary>
-public sealed class Recovered_ContextSelectionFragment
+public sealed partial class Recovered_ContextSelectionFragment
 {
     private Recovered_ContextSelectionFragment(int? observedD4, int? observedD8)
     {

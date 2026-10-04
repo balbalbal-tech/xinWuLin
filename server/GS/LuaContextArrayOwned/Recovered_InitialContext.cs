@@ -20,7 +20,7 @@ public readonly record struct New_InitialContextEffectTrace(bool CapacityWritten
 /// NEW held initialization operation for f8e3bf..f8e50c. Its private actual ArrayOwner is exposed only
 /// after source tail writes; partial capacity/array/table states remain independently inspectable.
 /// </summary>
-public sealed class New_InitialContextOperation : IDisposable
+public sealed partial class New_InitialContextOperation : IDisposable
 {
     private readonly New_ContextArrayLimits _limits;
     private Recovered_ContextArrayOwner? _arrayOwner;

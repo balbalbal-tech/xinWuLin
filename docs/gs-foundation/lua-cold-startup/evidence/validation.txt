@@ -1,0 +1,11 @@
+New: 72 scenarios / 26208 checks
+Original/model: 941 checks;8 ranges/2602 bytes;31 instructions/18 direct calls
+Compatibility:41 exact before/after and rejection cases
+287 original dependency full files;10 strict source reconstruction layers;15 original static/model verifiers rerun
+15 current old C# suites /38 JSON outputs identical
+17 current/default Release builds:0 warnings/0 errors
+Default3 outputs and regenerated2 evidence files identical
+Public pending-context lifecycle and early TableOwner disposal: actual arrays/claims released, repeated disposal verified
+Two directed managed argument-exception paths, one after actual backing publication: prefix/frame/e8 retained, actual cleanup verified
+No process-level OOM/native GS/Lua/setjmp/longjmp execution. Earlier historical builds explicitly reused.
+Reproduce: source <tools>/env.sh; GS_ELF=<input> GS_FOUNDATION_REPO=<repo> bash tests/GsFoundation.LuaColdStartup/run-tests.sh
