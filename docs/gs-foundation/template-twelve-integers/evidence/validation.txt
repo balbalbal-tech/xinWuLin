@@ -1,0 +1,215 @@
+Final installed-layout aggregate completed 2026-10-04 01:35 UTC, exit 0.
+Production comments/README boundaries were finalized before this aggregate; no production changes during/after it.
+Candidate ROOT: runtime/managed-checkout-candidate under this slice (test-only, not delivery).
+Candidate scope: complete current target managed server source/project snapshot, 203 files / 135 C# sources excluding bin/obj; exact necessary old tests and source-proof files; original Pack/loose/ELF supplied externally read-only.
+No Godot artwork or unrelated multi-GB resource tree copied. Candidate was about 17 MiB during the completed test window, including generated test builds.
+40 exact dependency files verified against published ddc7e7f8e0b05bcaf171acba61fad55b79d68eb7; only approved Query after bytes overlaid.
+Managed snapshot inventory SHA256: 6a0eb3b8de24a62c7a1faf576ca309988969468a9c4b3f21d46f3bdf0677dc09
+
+Executed from the installed candidate layout:
+python -B tools/gs_template_twelve_integers/run_checks.py --dependency-root "$GS_MANAGED_CANDIDATE" --elf "$GS_ELF" --settings "$GS_SETTINGS_PAK" --loose-npcs "$GS_LOOSE_NPCS"
+All 22 builds: 0 warnings / 0 errors.
+New Debug/Release: 21 scenarios / 1638488 assertions each.
+Static decoded-source/delta/negative checks: 32 passed.
+Five unchanged old suites passed against both exact before/current assemblies in both configurations.
+No original executable/library/Lua or full legacy server process was run; no claim of a full-parent-server build by this slice.
+
+build-current-NpcTemplateQuery-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-NpcTemplateQuery-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TabAsciiEqualsTail-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TabAsciiEqualsTail-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TabIntegerGetter-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TabIntegerGetter-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TemplateInitialIntegers-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TemplateInitialIntegers-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TemplateQueryCapacity-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TemplateQueryCapacity-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-NpcTemplateQuery-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-NpcTemplateQuery-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-TabAsciiEqualsTail-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-TabAsciiEqualsTail-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-TabIntegerGetter-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-TabIntegerGetter-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-TemplateInitialIntegers-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-TemplateInitialIntegers-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-TemplateQueryCapacity-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-TemplateQueryCapacity-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-new-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-new-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+current-NpcTemplateQuery-Debug.log
+Real profile 914d9c983141: 4953 parseable rows / 4672 distinct keys exceed 4096; correctly rejected; 273 duplicate rows
+Real profile 2d61bb7a0cdd: 3811 held fragments, 44 duplicate rows, 7 empty, 0 overlong
+PASS 18 scenarios / 26141 assertions; partial owned template queries; full loader remains pending
+
+current-NpcTemplateQuery-Release.log
+Real profile 914d9c983141: 4953 parseable rows / 4672 distinct keys exceed 4096; correctly rejected; 273 duplicate rows
+Real profile 2d61bb7a0cdd: 3811 held fragments, 44 duplicate rows, 7 empty, 0 overlong
+PASS 18 scenarios / 26141 assertions; partial owned template queries; full loader remains pending
+
+current-TabAsciiEqualsTail-Debug.log
+Real 2d61bb7a0cdd: 46260 eligible diagnostic calls; 2 explicit NEW compatibility conversions, 0 retained domain refusals; source bytes unchanged; no template import added
+Real 914d9c983141: 59340 eligible diagnostic calls; 0 explicit NEW compatibility conversions, 1 retained domain refusals; source bytes unchanged; no template import added
+PASS 16 scenarios / 224854 assertions; explicit NEW digits-equals-tail route, old strict getter unchanged; no overflow/HP policy
+
+current-TabAsciiEqualsTail-Release.log
+Real 2d61bb7a0cdd: 46260 eligible diagnostic calls; 2 explicit NEW compatibility conversions, 0 retained domain refusals; source bytes unchanged; no template import added
+Real 914d9c983141: 59340 eligible diagnostic calls; 0 explicit NEW compatibility conversions, 1 retained domain refusals; source bytes unchanged; no template import added
+PASS 16 scenarios / 224854 assertions; explicit NEW digits-equals-tail route, old strict getter unchanged; no overflow/HP policy
+
+current-TabIntegerGetter-Debug.log
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+current-TabIntegerGetter-Release.log
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+current-TemplateInitialIntegers-Debug.log
+Real 2d61bb7a0cdd: complete 3811-key first-integer import succeeded; 3855 column2 calls, 3 defaults; separate twelve-column inventory checked 46260 calls, 9696 defaults, 2 explicit NEW-domain refusals
+Real 914d9c983141: complete 4672-key first-integer import succeeded; 4945 column2 calls, 247 defaults; separate twelve-column inventory checked 59340 calls, 15148 defaults, 1 explicit NEW-domain refusals
+PASS 17 scenarios / 2718597 assertions; held first-integer fragment, no complete loader/template readiness
+
+current-TemplateInitialIntegers-Release.log
+Real 2d61bb7a0cdd: complete 3811-key first-integer import succeeded; 3855 column2 calls, 3 defaults; separate twelve-column inventory checked 46260 calls, 9696 defaults, 2 explicit NEW-domain refusals
+Real 914d9c983141: complete 4672-key first-integer import succeeded; 4945 column2 calls, 247 defaults; separate twelve-column inventory checked 59340 calls, 15148 defaults, 1 explicit NEW-domain refusals
+PASS 17 scenarios / 2718597 assertions; held first-integer fragment, no complete loader/template readiness
+
+current-TemplateQueryCapacity-Debug.log
+PASS 11 scenarios / 4063518 assertions; explicit NEW single-tree8192; complete loose4672
+
+current-TemplateQueryCapacity-Release.log
+PASS 11 scenarios / 4063518 assertions; explicit NEW single-tree8192; complete loose4672
+
+historical-NpcTemplateQuery-Debug.log
+Real profile 914d9c983141: 4953 parseable rows / 4672 distinct keys exceed 4096; correctly rejected; 273 duplicate rows
+Real profile 2d61bb7a0cdd: 3811 held fragments, 44 duplicate rows, 7 empty, 0 overlong
+PASS 18 scenarios / 26141 assertions; partial owned template queries; full loader remains pending
+
+historical-NpcTemplateQuery-Release.log
+Real profile 914d9c983141: 4953 parseable rows / 4672 distinct keys exceed 4096; correctly rejected; 273 duplicate rows
+Real profile 2d61bb7a0cdd: 3811 held fragments, 44 duplicate rows, 7 empty, 0 overlong
+PASS 18 scenarios / 26141 assertions; partial owned template queries; full loader remains pending
+
+historical-TabAsciiEqualsTail-Debug.log
+Real 2d61bb7a0cdd: 46260 eligible diagnostic calls; 2 explicit NEW compatibility conversions, 0 retained domain refusals; source bytes unchanged; no template import added
+Real 914d9c983141: 59340 eligible diagnostic calls; 0 explicit NEW compatibility conversions, 1 retained domain refusals; source bytes unchanged; no template import added
+PASS 16 scenarios / 224854 assertions; explicit NEW digits-equals-tail route, old strict getter unchanged; no overflow/HP policy
+
+historical-TabAsciiEqualsTail-Release.log
+Real 2d61bb7a0cdd: 46260 eligible diagnostic calls; 2 explicit NEW compatibility conversions, 0 retained domain refusals; source bytes unchanged; no template import added
+Real 914d9c983141: 59340 eligible diagnostic calls; 0 explicit NEW compatibility conversions, 1 retained domain refusals; source bytes unchanged; no template import added
+PASS 16 scenarios / 224854 assertions; explicit NEW digits-equals-tail route, old strict getter unchanged; no overflow/HP policy
+
+historical-TabIntegerGetter-Debug.log
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+historical-TabIntegerGetter-Release.log
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+historical-TemplateInitialIntegers-Debug.log
+Real 2d61bb7a0cdd: complete 3811-key first-integer import succeeded; 3855 column2 calls, 3 defaults; separate twelve-column inventory checked 46260 calls, 9696 defaults, 2 explicit NEW-domain refusals
+Real 914d9c983141: complete 4672-key first-integer import succeeded; 4945 column2 calls, 247 defaults; separate twelve-column inventory checked 59340 calls, 15148 defaults, 1 explicit NEW-domain refusals
+PASS 17 scenarios / 2718597 assertions; held first-integer fragment, no complete loader/template readiness
+
+historical-TemplateInitialIntegers-Release.log
+Real 2d61bb7a0cdd: complete 3811-key first-integer import succeeded; 3855 column2 calls, 3 defaults; separate twelve-column inventory checked 46260 calls, 9696 defaults, 2 explicit NEW-domain refusals
+Real 914d9c983141: complete 4672-key first-integer import succeeded; 4945 column2 calls, 247 defaults; separate twelve-column inventory checked 59340 calls, 15148 defaults, 1 explicit NEW-domain refusals
+PASS 17 scenarios / 2718597 assertions; held first-integer fragment, no complete loader/template readiness
+
+historical-TemplateQueryCapacity-Debug.log
+PASS 11 scenarios / 4063518 assertions; explicit NEW single-tree8192; complete loose4672
+
+historical-TemplateQueryCapacity-Release.log
+PASS 11 scenarios / 4063518 assertions; explicit NEW single-tree8192; complete loose4672
+
+new-Debug.log
+Full Pack: 3811 held keys; 46260 reads; 2 NEW conversions; 89 known bytes/value; observation payload 1280496 bytes
+Full loose refusal: row 4948 column 5; 4666 earlier unique values/arrays and fallback released; no returned owner, no HP wrap or row filtering
+Memory: NEW observation payload 1280496; actual 12-entry CLR array 360 bytes; whole factory allocations 48518288; measured held managed delta 5404624
+PASS 21 scenarios / 1638488 assertions; actual held twelve-field fragment, explicit NEW getter provenance, full Pack success and full loose refusal cleanup
+
+new-Release.log
+Full Pack: 3811 held keys; 46260 reads; 2 NEW conversions; 89 known bytes/value; observation payload 1280496 bytes
+Full loose refusal: row 4948 column 5; 4666 earlier unique values/arrays and fallback released; no returned owner, no HP wrap or row filtering
+Memory: NEW observation payload 1280496; actual 12-entry CLR array 360 bytes; whole factory allocations 36675728; measured held managed delta 5404624
+PASS 21 scenarios / 1638488 assertions; actual held twelve-field fragment, explicit NEW getter provenance, full Pack success and full loose refusal cleanup
+
+prepare.log
+Verified 40 baseline files; one exact query additive compatibility entry; KTab/INI/ByteContract unchanged
+
+static.log
+Ran 32 tests in 0.121s
+OK
+

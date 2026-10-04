@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "f12a225c5d0650e99ffda2ba6598062c34645e5c",
+  "payloadManifestSha256": "df5a813325733f10fb17b3be9254829febff78bdbec383768253e030fbaebf13",
+  "payloadFilesIncludingManifest": 20,
+  "sharedChanges": 1,
+  "parentIndependentValidation": {
+    "newScenariosPerConfiguration": 21,
+    "newAssertionsPerConfiguration": 1638488,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "staticAndNegativeTests": 32,
+    "builds": 22,
+    "warnings": 0,
+    "errors": 0,
+    "unchangedOldSuitesBothHistoricalAndCurrent": {
+      "NpcTemplateQuery": 26141,
+      "TemplateQueryCapacity": 4063518,
+      "TemplateInitialIntegers": 2718597,
+      "TabIntegerGetter": 39023,
+      "TabAsciiEqualsTail": 224854
+    }
+  },
+  "parentReleaseMemorySample": {
+    "runtime": "8.0.31",
+    "knownValueBytes": 89,
+    "representedValueBytes": 364,
+    "uniqueValues": 3811,
+    "newObservationStructBytes": 28,
+    "newObservationPayloadBytesPerValue": 336,
+    "measuredClrArrayBytesPerValue": 360,
+    "sourceLogicalValueBytes": 1387568,
+    "privateIndexLogicalBytes": 152440,
+    "newObservationPayloadBytes": 1280496,
+    "measuredWholeFactoryAllocatedBytes": 36675728,
+    "measuredWholeHeldManagedDeltaBytes": 5404624,
+    "note": "CLR measurements include runtime effects, source value bytes and NEW observation payload are separate budgets; no native allocation equivalence or absolute heap bound"
+  },
+  "cleanFullServer": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "parentLogSha256": {
+    "template-twelve-parent-run.txt": "14f7731418f448b8771d7d8caa441b50ee9a28425a87dd8e9576b9e274040609",
+    "template-twelve-clean-server-build.txt": "262c81978eca2bde17f886255d683e1ef37a4892299b1dbb6223e1c55266c47f"
+  },
+  "boundaries": [
+    "Actual complete Pack input yields3811 held keys,89 known bytes per364-byte value and explicit per-field conversion provenance.",
+    "Every duplicate row is parsed before retaining first value; failing loose row4948 column5 preserves unchanged50000000000 input and releases all4666 preceding values/observations without publishing an owner.",
+    "NEW observation payload336 bytes per value is distinct from source logical bytes and measured CLR allocations.",
+    "Column16/parser4b3a3a, complete template loading, actor application and native runtime remain unimplemented; no worlddb input."
+  ]
+}

@@ -479,6 +479,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The bounded stack operation](lua-stack-table-push/README.md) now creates a real table on the same owner, writes that same identity into the captured slot, re-reads top for the type write and advances only on the normal branch. Independent validation passes eighteen scenarios /1,628 assertions and1,634 source/model checks. The first full path retains the actual writes and limit+40 before stopping at the unresolved error call; it cannot reenter as successful growth.183 historical files,26 outputs from ten unchanged suites, seventeen compatibility cases, twelve current/default builds and the clean full server pass. [Integration evidence](lua-stack-table-push-integration.json) records actual lifetime and unknown-byte boundaries; the next reference-record call and full VM remain separate.
 
+## Stage 106: twelve actual template fields with bounded conversion provenance
+
+[The explicit twelve-field fragment](template-twelve-integers/README.md) now holds all3811 Pack keys with89 known bytes per364-byte value and twelve owned getter observations. Independent Debug/Release each pass twenty-one scenarios /1,638,488 assertions,32 static/negative checks, five unchanged suites on historical/current assemblies and22 clean builds; the clean full server passes. The full loose input still refuses unchanged50000000000 at row4948/column5, releasing4666 preceding values/observations and all private indices without returning a partial owner. Parent held managed increment is5,404,624 bytes in this bounded local sample. [Integration evidence](template-twelve-integers-integration.json) records explicit NEW conversion and memory categories; column16 and complete template initialization remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

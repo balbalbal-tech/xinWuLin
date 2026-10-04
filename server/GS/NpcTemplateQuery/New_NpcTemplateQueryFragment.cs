@@ -17,6 +17,16 @@ public readonly record struct New_TemplateFragmentImportHistory(int TableRows, i
 public readonly record struct Recovered_TemplateQueryResult(bool FoundInFragment, New_NpcTemplateQueryFragment.Value HeldValue);
 public readonly record struct Recovered_KnownTemplateDword(bool Known, uint? Value);
 
+/// <summary>NEW bounded observation payload budget. Each owned twelve-entry
+/// array carries 336 value-type payload bytes; CLR headers/alignment are separate.</summary>
+public sealed record New_TemplateObservationLimits(int MaximumPayloadBytes, int FailBeforeRequest = 0);
+public readonly record struct New_TemplateIntegerObservation(int SourceRow, int SourceColumn,
+    int TemplateOffset, int StoreWidth, int SourceCellStatus, int ParsedValue, New_TabIntegerReferenceRoute Route);
+public readonly record struct New_TemplateObservationAccounting(int AttemptedRequests, int SuccessfulRequests,
+    int CumulativePayloadBytes, int PeakPayloadBytes, int LivePayloadBytes, int NewCompatibilityReads);
+public readonly record struct New_TemplateIntegerBuildResult(New_NpcTemplateQueryFragment? Owner, string? NewFailure,
+    New_TemplateQueryAccounting StorageAfterNormalCleanup, New_TemplateObservationAccounting ObservationsAfterNormalCleanup);
+
 /// <summary>NEW owned, immutable key/name/row fragment imported from explicitly
 /// confirmed plaintext. Source unique-insert/find/fallback semantics are executable;
 /// the rest of 5f6eec, original global startup, and 5ad3f6 are not completed.
@@ -27,11 +37,21 @@ public sealed class New_NpcTemplateQueryFragment : IDisposable
     {
         private readonly New_NpcTemplateQueryFragment owner;
         private byte?[]? bytes;
-        internal Value(New_NpcTemplateQueryFragment owner, byte?[] owned, uint? key)
-        { this.owner = owner; bytes = owned; SourceKey = key; }
+        private New_TemplateIntegerObservation[]? integerObservations;
+        internal Value(New_NpcTemplateQueryFragment owner, byte?[] owned, uint? key, New_TemplateIntegerObservation[]? observations = null)
+        { this.owner = owner; bytes = owned; SourceKey = key; integerObservations = observations; }
         public uint? SourceKey { get; }
         public bool IsZeroFallback => SourceKey is null;
-        internal void Release() { bytes = null; }
+        internal void Release()
+        {
+            if (integerObservations is not null) { owner.ReleaseObservationPayload(); integerObservations = null; }
+            bytes = null;
+        }
+        /// <summary>Owned copy of this retained value's twelve observations.
+        /// Legacy fragments and the specific zero fallback have no getter history.
+        /// A caller may edit the copy without changing this held value.</summary>
+        public New_TemplateIntegerObservation[] New_CopyInitialIntegerObservations()
+        { RequireOwner(owner); return integerObservations is null ? [] : (New_TemplateIntegerObservation[])integerObservations.Clone(); }
         internal void RequireOwner(New_NpcTemplateQueryFragment expected)
         {
             expected.RequireLive();
@@ -65,6 +85,12 @@ public sealed class New_NpcTemplateQueryFragment : IDisposable
     private int count, attempted, successful, cumulative, peak, live;
     private bool disposed;
     private bool firstIntegerField;
+    private bool twelveIntegerFields;
+    private int observationAttempted, observationSuccessful, observationCumulative, observationPeak, observationLive, compatibilityReads;
+    public const int New_ObservationPayloadBytesPerValue = 12 * 7 * 4;
+    private static ReadOnlySpan<int> IntegerColumns => [2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15];
+    private static ReadOnlySpan<int> IntegerOffsets => [0x44, 0x4c, 0x4d, 0x48, 0x4e, 0x4f, 0x50, 0x51, 0x54, 0x60, 0x62, 0x64];
+    private static ReadOnlySpan<int> IntegerWidths => [1, 1, 1, 4, 1, 1, 1, 1, 4, 2, 2, 2];
     private New_TemplateFragmentImportHistory history;
     private New_NpcTemplateQueryFragment(New_TemplateQueryLimits limits, string sha256, int newMaximumUniqueValues)
     {
@@ -81,9 +107,16 @@ public sealed class New_NpcTemplateQueryFragment : IDisposable
     public bool OriginalLoaderCompleted => false;
     public bool OriginalGlobalStartupCompleted => false;
     public bool FullTemplateFieldsAvailable => false;
-    /// <summary>Knowledge at 5f7122 only: source column 2 stored as a byte at +44.</summary>
+    /// <summary>The first integer store executed. The following address records its
+    /// historical boundary, not the endpoint of a larger twelve-field fragment.</summary>
     public bool FirstIntegerFieldAvailable => firstIntegerField;
     public uint? FirstIntegerContinuationAddress => firstIntegerField ? 0x5f7122u : null;
+    /// <summary>Knowledge through the twelve local stores only: 89 of the bounded
+    /// 364 bytes are known. Later original callees and map insertion remain pending.</summary>
+    public bool TwelveIntegerFragmentAvailable => twelveIntegerFields;
+    public uint? TwelveIntegerContinuationAddress => twelveIntegerFields ? 0x5f73e0u : null;
+    public New_TemplateObservationAccounting New_ReadObservationAccounting() => new(observationAttempted,
+        observationSuccessful, observationCumulative, observationPeak, observationLive, compatibilityReads);
     public New_TemplateFragmentImportHistory ImportHistory => history;
     public int Count { get { RequireLive(); return count; } }
     public New_TemplateQueryAccounting ReadAccounting() => new(attempted, successful, cumulative, peak, live, index.ReadAccounting());
@@ -178,6 +211,112 @@ public sealed class New_NpcTemplateQueryFragment : IDisposable
         }
         finally { if (!published && !owner.disposed) owner.Dispose(); }
     }
+    /// <summary>NEW explicit managed twelve-integer fragment. This selects the
+    /// separately named digits-equals-tail reference conversion, recording its route
+    /// per retained field. It stops before column 16 / parser 4b3a3a. No full loader,
+    /// original map insertion, native atoi equivalence or HP overflow policy is claimed.</summary>
+    public static New_TemplateIntegerBuildResult New_ImportTwelveIntegerFragmentWithAsciiEqualsTail8192(
+        byte[] confirmedPlainTable, Recovered_TableInputForm inputForm, New_TemplateQueryLimits limits,
+        New_TemplateObservationLimits observationLimits)
+    {
+        ArgumentNullException.ThrowIfNull(confirmedPlainTable); ArgumentNullException.ThrowIfNull(limits);
+        ArgumentNullException.ThrowIfNull(observationLimits);
+        if (limits.MaximumUniqueValues < 0 || limits.MaximumUniqueValues > 8192
+            || limits.MaximumValueLogicalBytes < 0 || limits.MaximumValueLogicalBytes > 8193 * Recovered_TemplatePairCopy.ValueLength
+            || limits.FailBeforeValueRequest < 0 || limits.FailBeforeValueRequest > limits.MaximumUniqueValues + 1
+            || limits.FailBeforeIndexRequest < 0 || limits.FailBeforeIndexRequest > limits.MaximumUniqueValues
+            || observationLimits.MaximumPayloadBytes < 0 || observationLimits.MaximumPayloadBytes > 8192 * New_ObservationPayloadBytesPerValue
+            || observationLimits.FailBeforeRequest < 0 || observationLimits.FailBeforeRequest > limits.MaximumUniqueValues)
+            throw new ArgumentOutOfRangeException(nameof(limits));
+        if (confirmedPlainTable.Length > 8 * 1024 * 1024) throw new ArgumentException("NEW input-size bound");
+        var ownedInput = (byte[])confirmedPlainTable.Clone();
+        var table = new KTabFile(ownedInput, inputForm);
+        if (table.Recovered_RowCount > 100000) throw new ArgumentException("NEW row bound");
+        string sha = Convert.ToHexString(SHA256.HashData(ownedInput)).ToLowerInvariant();
+        var owner = new New_NpcTemplateQueryFragment(limits, sha, 8192);
+        owner.firstIntegerField = owner.twelveIntegerFields = true;
+        bool published = false;
+        try
+        {
+            string? failure = owner.AllowValueRequest(); if (failure is not null) return owner.FailInteger(failure);
+            var zero = new byte?[Recovered_TemplatePairCopy.ValueLength]; Array.Fill<byte?>(zero, 0);
+            owner.fallback = new(owner, zero, null); owner.CommitValueRequest();
+            int empty = 0, longNames = 0, accepted = 0, duplicates = 0;
+            Span<byte> sourceRow = stackalloc byte[4];
+            Span<New_TemplateIntegerObservation> parsed = stackalloc New_TemplateIntegerObservation[12];
+            for (int row = 2; row <= table.Recovered_RowCount; row++)
+            {
+                byte[] name = table.Recovered_GetString(row, 1, capacity: 128).Recovered_CopyBytes();
+                if (name.Length == 0) { empty++; continue; }
+                if (name.Length > 63) { longNames++; continue; }
+                accepted++; uint key = Recovered_NpcDefinitions.TemplateNameHash(name);
+                // All twelve reads occur even on duplicate keys, before first-value
+                // selection. The bounded stack holds only this row, never a growing log.
+                for (int i = 0; i < 12; i++)
+                {
+                    try
+                    {
+                        var read = table.New_GetIntegerWithAsciiEqualsTail(row, IntegerColumns[i], 0);
+                        if (read.Route == New_TabIntegerReferenceRoute.NewAsciiDigitEqualsTail) owner.compatibilityReads++;
+                        parsed[i] = new(row, IntegerColumns[i], IntegerOffsets[i], IntegerWidths[i], read.CellStatus, read.Value, read.Route);
+                    }
+                    catch (Recovered_TabIntegerDomainException error)
+                    { return owner.FailInteger($"NEW twelve integers row {row} column {IntegerColumns[i]}: {error.NewReason}; source cell status {error.SourceCellStatus}"); }
+                }
+                if (owner.FindExact(key) is not null) { duplicates++; continue; }
+                if (owner.count == limits.MaximumUniqueValues) return owner.FailInteger("NEW unique-value bound");
+                failure = owner.AllowValueRequest(); if (failure is not null) return owner.FailInteger(failure);
+                failure = owner.AllowObservationRequest(observationLimits); if (failure is not null) return owner.FailInteger(failure);
+                var fragment = new byte?[Recovered_TemplatePairCopy.ValueLength];
+                BinaryPrimitives.WriteInt32LittleEndian(sourceRow, row);
+                for (int i = 0; i < 4; i++) fragment[i] = sourceRow[i];
+                for (int i = 0; i < 64; i++) fragment[4 + i] = i < name.Length ? name[i] : (byte)0;
+                foreach (var read in parsed)
+                    for (int n = 0; n < read.StoreWidth; n++)
+                        fragment[read.TemplateOffset + n] = unchecked((byte)((uint)read.ParsedValue >> (8 * n)));
+                var pair = Recovered_TemplatePairCopy.Recovered_CopyAt5fe23c(key, fragment).Recovered_CopyAt5fe2e4();
+                // Necessary array and Value metadata allocations precede publication.
+                // Failure before these local objects are held leaves managed GC-owned
+                // temporaries only; no native allocator/unwind equivalence is claimed.
+                var value = new Value(owner, pair.CopyValueObservations(), key, parsed.ToArray());
+                owner.CommitValueRequest(); owner.CommitObservationRequest();
+                Recovered_RegistryResult inserted;
+                try { inserted = owner.index.Recovered_GetOrInsertAt4d4c58(key); }
+                catch
+                {
+                    // This value is not yet in owner.values; drop its owned storage
+                    // before outer cleanup, then propagate the actual exception.
+                    value.Release(); owner.live -= Recovered_TemplatePairCopy.ValueLength;
+                    throw;
+                }
+                if (inserted.Entry is null)
+                {
+                    value.Release(); owner.live -= Recovered_TemplatePairCopy.ValueLength;
+                    return owner.FailInteger(inserted.NewFailure!);
+                }
+                owner.index.Recovered_StoreMappedValueAt4caaf3(inserted.Entry, owner.count);
+                owner.values[owner.count++] = value;
+            }
+            owner.history = new(table.Recovered_RowCount, empty, longNames, accepted, duplicates, owner.count);
+            published = true; return new(owner, null, default, default);
+        }
+        finally { if (!published && !owner.disposed) owner.Dispose(); }
+    }
+    private string? AllowObservationRequest(New_TemplateObservationLimits limits)
+    {
+        observationAttempted++;
+        if (observationAttempted == limits.FailBeforeRequest) return "NEW deterministic observation request failure";
+        if (observationLive > limits.MaximumPayloadBytes - New_ObservationPayloadBytesPerValue) return "NEW observation payload-byte bound";
+        return null;
+    }
+    private void CommitObservationRequest()
+    {
+        observationSuccessful++; observationLive += New_ObservationPayloadBytesPerValue;
+        observationCumulative += New_ObservationPayloadBytesPerValue; observationPeak = Math.Max(observationPeak, observationLive);
+    }
+    private void ReleaseObservationPayload() { observationLive -= New_ObservationPayloadBytesPerValue; }
+    private New_TemplateIntegerBuildResult FailInteger(string why)
+    { Dispose(); return new(null, why, ReadAccounting(), New_ReadObservationAccounting()); }
     private string? AllowValueRequest()
     {
         attempted++;
