@@ -1,0 +1,52 @@
+--- before/server/GS/Configuration/KTabFile.cs
++++ after/server/GS/Configuration/KTabFile.cs
+@@ -74,6 +74,37 @@
+         { throw new Recovered_TabIntegerDomainException("SignedDecimalOverflow", error); }
+     }
+ 
++    // BEGIN NEW ASCII digits-equals-tail compatibility entry.
++    /// <summary>NEW reference-compatible domain, not recovered original libc.
++    /// Pure ASCII observations use the unchanged strict getter. With observed
++    /// high bytes, accept only one or more ASCII digits from byte zero followed
++    /// immediately by '='; ignore the remaining observed suffix. No new sign,
++    /// whitespace, locale or signed32-overflow behavior is introduced.</summary>
++    public New_TabReferenceIntegerResult New_GetIntegerWithAsciiEqualsTail(int row, int column, int defaultValue)
++    {
++        var observation = Recovered_GetString(row, column, capacity: 32);
++        byte[] bytes = observation.Recovered_CopyBytes();
++        bool highByte = false;
++        foreach (byte value in bytes) highByte |= value >= 128;
++        if (!highByte)
++        {
++            // The table is immutable. This intentional second observation keeps
++            // the old getter as the exact authority for its already defined domain.
++            var strict = Recovered_GetInteger(row, column, defaultValue);
++            return new(strict.Status, strict.Value, New_TabIntegerReferenceRoute.ExistingStrictGetter);
++        }
++        int digits = 0;
++        while (digits < bytes.Length && bytes[digits] is >= 48 and <= 57) digits++;
++        if (digits == 0 || digits >= bytes.Length || bytes[digits] != (byte)'=')
++            throw new Recovered_TabIntegerDomainException("NonAsciiBuffer");
++        int parsed;
++        try { parsed = Recovered_ByteContract.AtoiDefined(bytes.AsSpan(0, digits)); }
++        catch (ArgumentException error)
++        { throw new Recovered_TabIntegerDomainException("SignedDecimalOverflow", error); }
++        return new(observation.Status, parsed, New_TabIntegerReferenceRoute.NewAsciiDigitEqualsTail);
++    }
++    // END NEW ASCII digits-equals-tail compatibility entry.
++
+     /// <summary>Vtable +0x10, 0xf5b876. First matching first-column value, 127-byte candidate limit.</summary>
+     public int Recovered_FindRow(ReadOnlySpan<byte> name)
+     {
+@@ -108,3 +139,11 @@
+     internal Recovered_TabIntegerDomainException(string reason, Exception? inner = null)
+         : base("NEW Tab integer domain refusal: " + reason, inner) { NewReason = reason; }
+ }
++
++// BEGIN NEW ASCII digits-equals-tail result types.
++/// <summary>Explicit provenance of the managed conversion path, not native runtime identity.</summary>
++public enum New_TabIntegerReferenceRoute { ExistingStrictGetter, NewAsciiDigitEqualsTail }
++/// <summary>CellStatus belongs to the cell read. Value on the NEW route is a
++/// managed reference-compatible value, not a claim about original atoi execution.</summary>
++public readonly record struct New_TabReferenceIntegerResult(int CellStatus, int Value, New_TabIntegerReferenceRoute Route);
++// END NEW ASCII digits-equals-tail result types.

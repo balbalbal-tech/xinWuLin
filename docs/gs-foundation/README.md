@@ -471,6 +471,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The owned General rule](momentum-general/README.md) now executes the three source clears and eight ordered queries on one real56-byte backing through Files/PAK/INI. Independent Debug/Release each pass2,373 new assertions and unchanged INI/Config/Files regressions;26 static negatives and six prior-byte patterns pass. The original package produces all fourteen expected integers byte-for-byte. Worker validation also kills fourteen compiled mutants and reproduces a fresh32-file snapshot; the parent clean full server passes without warnings/errors. Repeated calls preserve actual priors and partial writes. [Integration evidence](momentum-general-integration.json) records the limited NEW resource adaptation; Specified rules, world mapping, shared flag and the earliest whole-Player gap remain open.
 
+## Stage 104: explicit bounded ASCII-digit / equals-tail conversion adapter
+
+[The separate NEW getter](tab-ascii-equals-tail/README.md) handles the two actual Pack cells whose ASCII numeric prefix ends at an equals sign before high-byte suffix data. Both return4 with explicit route provenance; the strict getter remains unchanged and the loose50000000000 overflow remains refused. Independent Debug/Release each pass sixteen scenarios /224,854 assertions,24 exact-delta/negative tests, all five unchanged suites against historical/current assemblies,22 clean builds and the clean full server. Parent integration caught and corrected a sparse-directory-only test before the successful full-checkout rerun. [Integration evidence](tab-ascii-equals-tail-integration.json) records the distinction; no native-libc identity, HP wrap or larger template import is claimed.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

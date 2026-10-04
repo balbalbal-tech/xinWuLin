@@ -1,0 +1,405 @@
+Full-checkout reproduction correction completed 2026-10-04 01:09 UTC.
+Parent found the former payload assertion incorrectly enumerated all checkout server/**/*.cs.
+The earlier 00:58 run below was a sparse-staging aggregate; it did not establish full-checkout reproducibility.
+Corrected test validates only manifest-selected delivery paths/hashes and exactly one production payload, KTab.
+Seven added tests cover extra production, missing KTab, duplicate path, tampered hash, noncanonical paths, malformed entry, and unrelated checkout-source tolerance.
+No production, shared dependency, C# assertion, prepare tool or aggregate runner changed.
+
+Actual final aggregate ROOT was an isolated complete published checkout 52c9f229018204924e50ea61e6006b64a3247ca2,
+plus this delivery and a byte-exact snapshot of all current target server C# files.
+All 137 server C# paths and SHA256 values matched target before running: 134 non-generated plus 3 generated files.
+This snapshot includes existing unrelated frozen UnitySkills WIP only as test context, never as delivery content.
+The test script itself ran inside that complete candidate, not sparse staging pointing at target dependencies.
+Target was read-only throughout; only private runtime candidate outputs were built.
+Current target-server snapshot inventory SHA256: d87790f2b8d75d2f06b81e17384fdb69f7f93084308fe266a5e3bc080a0352ee
+
+Reproduction in the full candidate used the unchanged packaged command:
+python -B tools/gs_tab_ascii_equals_tail/run_checks.py --dependency-root "$GS_FULL_CANDIDATE" --settings "$GS_SETTINGS_PAK" --loose-npcs "$GS_LOOSE_NPCS"
+Dependency snapshot: the same 30 exactly pinned source/test files; KTab 78ac8cde59d278f823709b9b2ca2ff6e94db40fc969d7f5012f6a4042799e1a2.
+Result: exit 0; 24 delta/negative checks, all 22 builds zero warnings/errors, all new and unchanged historical/current suites in Debug/Release passed.
+
+build-current-Configuration-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-Configuration-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-IniMomentumGetters-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-IniMomentumGetters-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-MomentumGeneral-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-MomentumGeneral-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TabIntegerGetter-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TabIntegerGetter-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TemplateInitialIntegers-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TemplateInitialIntegers-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-Configuration-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-Configuration-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-IniMomentumGetters-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-IniMomentumGetters-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-MomentumGeneral-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-MomentumGeneral-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-TabIntegerGetter-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-TabIntegerGetter-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-TemplateInitialIntegers-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-TemplateInitialIntegers-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-new-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-new-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+current-Configuration-Debug.log
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+
+current-Configuration-Release.log
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+
+current-IniMomentumGetters-Debug.log
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+current-IniMomentumGetters-Release.log
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+current-MomentumGeneral-Debug.log
+Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization
+PASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open
+
+current-MomentumGeneral-Release.log
+Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization
+PASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open
+
+current-TabIntegerGetter-Debug.log
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+current-TabIntegerGetter-Release.log
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+current-TemplateInitialIntegers-Debug.log
+Real 2d61bb7a0cdd: complete 3811-key first-integer import succeeded; 3855 column2 calls, 3 defaults; separate twelve-column inventory checked 46260 calls, 9696 defaults, 2 explicit NEW-domain refusals
+Real 914d9c983141: complete 4672-key first-integer import succeeded; 4945 column2 calls, 247 defaults; separate twelve-column inventory checked 59340 calls, 15148 defaults, 1 explicit NEW-domain refusals
+PASS 17 scenarios / 2718597 assertions; held first-integer fragment, no complete loader/template readiness
+
+current-TemplateInitialIntegers-Release.log
+Real 2d61bb7a0cdd: complete 3811-key first-integer import succeeded; 3855 column2 calls, 3 defaults; separate twelve-column inventory checked 46260 calls, 9696 defaults, 2 explicit NEW-domain refusals
+Real 914d9c983141: complete 4672-key first-integer import succeeded; 4945 column2 calls, 247 defaults; separate twelve-column inventory checked 59340 calls, 15148 defaults, 1 explicit NEW-domain refusals
+PASS 17 scenarios / 2718597 assertions; held first-integer fragment, no complete loader/template readiness
+
+delta.log
+Ran 24 tests in 0.015s
+OK
+
+historical-Configuration-Debug.log
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+
+historical-Configuration-Release.log
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+
+historical-IniMomentumGetters-Debug.log
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+historical-IniMomentumGetters-Release.log
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+historical-MomentumGeneral-Debug.log
+Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization
+PASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open
+
+historical-MomentumGeneral-Release.log
+Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization
+PASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open
+
+historical-TabIntegerGetter-Debug.log
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+historical-TabIntegerGetter-Release.log
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+historical-TemplateInitialIntegers-Debug.log
+Real 2d61bb7a0cdd: complete 3811-key first-integer import succeeded; 3855 column2 calls, 3 defaults; separate twelve-column inventory checked 46260 calls, 9696 defaults, 2 explicit NEW-domain refusals
+Real 914d9c983141: complete 4672-key first-integer import succeeded; 4945 column2 calls, 247 defaults; separate twelve-column inventory checked 59340 calls, 15148 defaults, 1 explicit NEW-domain refusals
+PASS 17 scenarios / 2718597 assertions; held first-integer fragment, no complete loader/template readiness
+
+historical-TemplateInitialIntegers-Release.log
+Real 2d61bb7a0cdd: complete 3811-key first-integer import succeeded; 3855 column2 calls, 3 defaults; separate twelve-column inventory checked 46260 calls, 9696 defaults, 2 explicit NEW-domain refusals
+Real 914d9c983141: complete 4672-key first-integer import succeeded; 4945 column2 calls, 247 defaults; separate twelve-column inventory checked 59340 calls, 15148 defaults, 1 explicit NEW-domain refusals
+PASS 17 scenarios / 2718597 assertions; held first-integer fragment, no complete loader/template readiness
+
+new-Debug.log
+Real 2d61bb7a0cdd: 46260 eligible diagnostic calls; 2 explicit NEW compatibility conversions, 0 retained domain refusals; source bytes unchanged; no template import added
+Real 914d9c983141: 59340 eligible diagnostic calls; 0 explicit NEW compatibility conversions, 1 retained domain refusals; source bytes unchanged; no template import added
+PASS 16 scenarios / 224854 assertions; explicit NEW digits-equals-tail route, old strict getter unchanged; no overflow/HP policy
+
+new-Release.log
+Real 2d61bb7a0cdd: 46260 eligible diagnostic calls; 2 explicit NEW compatibility conversions, 0 retained domain refusals; source bytes unchanged; no template import added
+Real 914d9c983141: 59340 eligible diagnostic calls; 0 explicit NEW compatibility conversions, 1 retained domain refusals; source bytes unchanged; no template import added
+PASS 16 scenarios / 224854 assertions; explicit NEW digits-equals-tail route, old strict getter unchanged; no overflow/HP policy
+
+prepare.log
+Verified 30 baseline files; one exact Tab additive compatibility entry; INI/ByteContract unchanged
+
+--- Preserved earlier sparse-staging verification record ---
+Final aggregate completed 2026-10-04 00:58 UTC.
+Executed packaged run_checks.py after General regression was added.
+Dependency source/test bytes verified against published 2b0247815ca27d89ee9970692a6312fc0f35fa12.
+Only KTab production delta; after SHA 78ac8cde59d278f823709b9b2ca2ff6e94db40fc969d7f5012f6a4042799e1a2.
+No original GS/native/Lua execution; no full parent server build claimed.
+
+build-current-Configuration-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-Configuration-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-IniMomentumGetters-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-IniMomentumGetters-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-MomentumGeneral-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-MomentumGeneral-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TabIntegerGetter-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TabIntegerGetter-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TemplateInitialIntegers-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-current-TemplateInitialIntegers-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-Configuration-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-Configuration-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-IniMomentumGetters-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-IniMomentumGetters-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-MomentumGeneral-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-MomentumGeneral-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-TabIntegerGetter-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-TabIntegerGetter-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-TemplateInitialIntegers-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-historical-TemplateInitialIntegers-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+build-new-Debug.log
+    0 Warning(s)
+    0 Error(s)
+
+build-new-Release.log
+    0 Warning(s)
+    0 Error(s)
+
+current-Configuration-Debug.log
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+
+current-Configuration-Release.log
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+
+current-IniMomentumGetters-Debug.log
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+current-IniMomentumGetters-Release.log
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+current-MomentumGeneral-Debug.log
+Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization
+PASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open
+
+current-MomentumGeneral-Release.log
+Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization
+PASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open
+
+current-TabIntegerGetter-Debug.log
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Name-filter-qualified rows: 3852 successful, 3 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+Name-filter-qualified rows: 4698 successful, 247 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+current-TabIntegerGetter-Release.log
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Name-filter-qualified rows: 3852 successful, 3 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+Name-filter-qualified rows: 4698 successful, 247 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+current-TemplateInitialIntegers-Debug.log
+Real 2d61bb7a0cdd: complete 3811-key first-integer import succeeded; 3855 column2 calls, 3 defaults; separate twelve-column inventory checked 46260 calls, 9696 defaults, 2 explicit NEW-domain refusals
+Real 914d9c983141: complete 4672-key first-integer import succeeded; 4945 column2 calls, 247 defaults; separate twelve-column inventory checked 59340 calls, 15148 defaults, 1 explicit NEW-domain refusals
+PASS 17 scenarios / 2718597 assertions; held first-integer fragment, no complete loader/template readiness
+
+current-TemplateInitialIntegers-Release.log
+Real 2d61bb7a0cdd: complete 3811-key first-integer import succeeded; 3855 column2 calls, 3 defaults; separate twelve-column inventory checked 46260 calls, 9696 defaults, 2 explicit NEW-domain refusals
+Real 914d9c983141: complete 4672-key first-integer import succeeded; 4945 column2 calls, 247 defaults; separate twelve-column inventory checked 59340 calls, 15148 defaults, 1 explicit NEW-domain refusals
+PASS 17 scenarios / 2718597 assertions; held first-integer fragment, no complete loader/template readiness
+
+delta.log
+Ran 17 tests in 0.011s
+OK
+
+historical-Configuration-Debug.log
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+
+historical-Configuration-Release.log
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+
+historical-IniMomentumGetters-Debug.log
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+historical-IniMomentumGetters-Release.log
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+historical-MomentumGeneral-Debug.log
+Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization
+PASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open
+
+historical-MomentumGeneral-Release.log
+Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization
+PASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open
+
+historical-TabIntegerGetter-Debug.log
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Name-filter-qualified rows: 3852 successful, 3 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+Name-filter-qualified rows: 4698 successful, 247 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+historical-TabIntegerGetter-Release.log
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Name-filter-qualified rows: 3852 successful, 3 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+Name-filter-qualified rows: 4698 successful, 247 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+historical-TemplateInitialIntegers-Debug.log
+Real 2d61bb7a0cdd: complete 3811-key first-integer import succeeded; 3855 column2 calls, 3 defaults; separate twelve-column inventory checked 46260 calls, 9696 defaults, 2 explicit NEW-domain refusals
+Real 914d9c983141: complete 4672-key first-integer import succeeded; 4945 column2 calls, 247 defaults; separate twelve-column inventory checked 59340 calls, 15148 defaults, 1 explicit NEW-domain refusals
+PASS 17 scenarios / 2718597 assertions; held first-integer fragment, no complete loader/template readiness
+
+historical-TemplateInitialIntegers-Release.log
+Real 2d61bb7a0cdd: complete 3811-key first-integer import succeeded; 3855 column2 calls, 3 defaults; separate twelve-column inventory checked 46260 calls, 9696 defaults, 2 explicit NEW-domain refusals
+Real 914d9c983141: complete 4672-key first-integer import succeeded; 4945 column2 calls, 247 defaults; separate twelve-column inventory checked 59340 calls, 15148 defaults, 1 explicit NEW-domain refusals
+PASS 17 scenarios / 2718597 assertions; held first-integer fragment, no complete loader/template readiness
+
+new-Debug.log
+Real 2d61bb7a0cdd: 46260 eligible diagnostic calls; 2 explicit NEW compatibility conversions, 0 retained domain refusals; source bytes unchanged; no template import added
+Real 914d9c983141: 59340 eligible diagnostic calls; 0 explicit NEW compatibility conversions, 1 retained domain refusals; source bytes unchanged; no template import added
+PASS 16 scenarios / 224854 assertions; explicit NEW digits-equals-tail route, old strict getter unchanged; no overflow/HP policy
+
+new-Release.log
+Real 2d61bb7a0cdd: 46260 eligible diagnostic calls; 2 explicit NEW compatibility conversions, 0 retained domain refusals; source bytes unchanged; no template import added
+Real 914d9c983141: 59340 eligible diagnostic calls; 0 explicit NEW compatibility conversions, 1 retained domain refusals; source bytes unchanged; no template import added
+PASS 16 scenarios / 224854 assertions; explicit NEW digits-equals-tail route, old strict getter unchanged; no overflow/HP policy
+
+prepare.log
+Verified 30 baseline files; one exact Tab additive compatibility entry; INI/ByteContract unchanged
+

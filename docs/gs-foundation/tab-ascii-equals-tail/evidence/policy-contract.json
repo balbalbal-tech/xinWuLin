@@ -1,0 +1,39 @@
+{
+  "api": "New_TabReferenceIntegerResult KTabFile.New_GetIntegerWithAsciiEqualsTail(int row,int column,int defaultValue)",
+  "classification": "NEW explicitly bounded reference-compatible conversion, separate from original libc recovery",
+  "observedLogicalDataMaximum": 31,
+  "pureAsciiRoute": "unchanged Recovered_GetInteger, same statuses/defaults/value/refusal",
+  "highByteAcceptance": "one or more ASCII digits from index0 immediately followed by ASCII =; only the digits are converted; remaining observed suffix ignored",
+  "highBytePrefixWhitespaceOrSignAllowed": false,
+  "highByteOtherTerminatorAllowed": false,
+  "numericDomain": "nonnegative signed32 for new route; existing signed32 domain for strict route",
+  "sourceCellStatusDistinctFromNativeGetterReturn": true,
+  "originalLibcIdentified": false,
+  "originalOverflowRecovered": false,
+  "twelveColumnImporterAdded": false,
+  "sourceDataModified": false,
+  "realPackCells": [
+    {
+      "row": 6,
+      "column": 3,
+      "rawHex": "343d48e161",
+      "newValue": 4,
+      "route": "NewAsciiDigitEqualsTail",
+      "strictGetterStillRefuses": true
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "rawHex": "343d48e161",
+      "newValue": 4,
+      "route": "NewAsciiDigitEqualsTail",
+      "strictGetterStillRefuses": true
+    }
+  ],
+  "realLooseRefusal": {
+    "row": 4948,
+    "column": 5,
+    "ascii": "50000000000",
+    "reason": "SignedDecimalOverflow"
+  }
+}

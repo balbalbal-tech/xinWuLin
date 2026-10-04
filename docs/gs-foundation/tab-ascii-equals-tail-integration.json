@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "52c9f229018204924e50ea61e6006b64a3247ca2",
+  "payloadManifestSha256": "d09269795104f7bc81cab298de3e20d7138fb71ef62bb06cbd4fe30b2249a624",
+  "sharedChanges": 1,
+  "parentIndependentValidation": {
+    "newScenariosPerConfiguration": 16,
+    "newAssertionsPerConfiguration": 224854,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "exactDeltaAndNegativeTests": 24,
+    "builds": 22,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "oldSuitesBothHistoricalAndCurrent": {
+      "TabIntegerGetter": 39023,
+      "Configuration": 953,
+      "IniMomentumGetters": 16731,
+      "TemplateInitialIntegers": 2718597,
+      "MomentumGeneral": 2373
+    },
+    "fullCheckoutReproduction": "PASS"
+  },
+  "initialIntegrationFinding": "Original test enumerated all production files as if the checkout were a sparse delivery. Corrected to validate manifest-selected payload and reject extra/tampered paths; original source code unchanged.",
+  "cleanFullServer": {
+    "warnings": 0,
+    "errors": 0,
+    "sourceSha256": "78ac8cde59d278f823709b9b2ca2ff6e94db40fc969d7f5012f6a4042799e1a2"
+  },
+  "parentLogSha256": {
+    "tab-equals-parent-run.txt": "52bcf286c91e26dc63ab8ddcde47e1c65e15e1e34acfe40f25e7435381cfe30f",
+    "tab-equals-parent-run-revised.txt": "8afe8d9120e27a7a112a243e229f285c3388728b18fbe3be02ad3d182da0e661",
+    "tab-equals-clean-server-build.txt": "e8d5deb37b32ee4ff716ca2c0c01e497fcc5ea27380cbed15f7277881067db81"
+  },
+  "boundaries": [
+    "Explicit NEW digits then equals sign route applies to only two actual Pack diagnostic cells, yielding4.",
+    "Strict existing getter retains identical behavior; original General manifest and historical KTab pin remain unchanged.",
+    "Loose50000000000 remains a refusal; no HP wrap, native locale/libc equivalence or twelve-column importer."
+  ]
+}
