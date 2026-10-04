@@ -12,8 +12,10 @@ The existing source data, proved earlier fields, conversion-provenance records a
 
 ## Independent work can continue
 
-- Momentum General and the [bounded Specified loop](../gs-foundation/momentum-specified/README.md) are tested, including16 actual rules and464 world mappings; native global publication, attempt flag and whole-Player construction remain open
-- Actual Lua stack/table/string/keyword effects are tested; reference records and later receiver startup remain separate from full VM readiness
-- Raw connection ownership can be developed against already established pool/framing evidence, without authenticating a session or treating undecoded payload as trusted
+- The [shared momentum member](../gs-foundation/player-momentum/README.md) now composes General/Specified rules, actual16-rule/464-binding mapping, same-arena file/INI/Release and the original cold/warm attempt gate; the enclosing Player construction remains incomplete
+- Actual Lua reference records, cold receiver initialization, the base opener and eleven-entry host registration are accepted; remaining host setup and executable functions still do not establish a complete VM
+- Owned raw ingress, listener/candidate setup and internal Async Init/UnInit resources are accepted; formal installation, event handling and authentication remain separate
+
+These are broad accepted areas, not a second live milestone list. The [startup readiness checklist](STARTUP_READINESS.md) and [foundation index](../gs-foundation/README.md) identify the latest exact boundaries and evidence.
 
 These lines distinguish the current accepted boundary from ongoing work. They do not certify incomplete features. Each completed feature is independently tested and published through the [foundation index](../gs-foundation/README.md). Original GS/native/Lua execution and worlddb-derived authority remain outside this work.
