@@ -467,6 +467,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The read-only atoi contract](atoi-runtime-contract/README.md) now pins imported symbol versions/relocations, the GS four-byte result store and all three direct setlocale callsites. Independent validation passes nineteen source/negative tests, a full executable-section reference scan and nine bounded input metadata queries. The supplied inputs do not identify the old libc build or actual locale. [Integration evidence](atoi-runtime-contract-integration.json) therefore preserves the50000000000 overflow and high-byte-tail boundaries without inventing HP values or changing production conversion behavior.
 
+## Stage 103: actual momentum General rule from original package data
+
+[The owned General rule](momentum-general/README.md) now executes the three source clears and eight ordered queries on one real56-byte backing through Files/PAK/INI. Independent Debug/Release each pass2,373 new assertions and unchanged INI/Config/Files regressions;26 static negatives and six prior-byte patterns pass. The original package produces all fourteen expected integers byte-for-byte. Worker validation also kills fourteen compiled mutants and reproduces a fresh32-file snapshot; the parent clean full server passes without warnings/errors. Repeated calls preserve actual priors and partial writes. [Integration evidence](momentum-general-integration.json) records the limited NEW resource adaptation; Specified rules, world mapping, shared flag and the earliest whole-Player gap remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

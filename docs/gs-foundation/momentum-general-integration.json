@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "06532a64ea8c2d4ad998d7ac2a847cb1180c1ec1",
+  "payloadManifestSha256": "04062c5f1106667d180452f554a4b58c04e0e87a26f9da7ddebed2c7bb3c63f5",
+  "newPayloadFilesIncludingManifest": 15,
+  "sharedEdits": 0,
+  "unchangedDependencies": 17,
+  "parentIndependentValidation": [
+    {
+      "check": "static",
+      "exit": 0,
+      "tail": "PASS: complete 3-clear constructor and actual General 8-query operands/order; direct global constructor binding; no runtime global/flag claim"
+    },
+    {
+      "check": "static-negative",
+      "exit": 0,
+      "tail": "PASS: 26 static negatives / 6 incoming patterns; exact constructor and ordered General operands"
+    },
+    {
+      "check": "new-general-build-Debug",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:09.45"
+    },
+    {
+      "check": "new-general-Debug",
+      "exit": 0,
+      "tail": "Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization\nPASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open"
+    },
+    {
+      "check": "old-getters-build-Debug",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.53"
+    },
+    {
+      "check": "old-getters-Debug",
+      "exit": 0,
+      "tail": "PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented"
+    },
+    {
+      "check": "old-config-build-Debug",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.65"
+    },
+    {
+      "check": "old-config-Debug",
+      "exit": 0,
+      "tail": "PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs\nC# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation"
+    },
+    {
+      "check": "old-files-build-Debug",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.74"
+    },
+    {
+      "check": "old-files-Debug",
+      "exit": 0,
+      "tail": "PASS 21 source identifiers and unavailable content guards\nPASS 22 source snapshots have no cross-package cache history\nPASS 23 exactly 32 successful mounts accepted\nPASS 24 original settings/maps subset yields traced package origin\nPASS 25 complete pinned input inventory includes rejected PACK variant\nPASS 49 assertions in 25 categories"
+    },
+    {
+      "check": "new-general-build-Release",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:09.26"
+    },
+    {
+      "check": "new-general-Release",
+      "exit": 0,
+      "tail": "Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization\nPASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open"
+    },
+    {
+      "check": "old-getters-build-Release",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.64"
+    },
+    {
+      "check": "old-getters-Release",
+      "exit": 0,
+      "tail": "PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented"
+    },
+    {
+      "check": "old-config-build-Release",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.55"
+    },
+    {
+      "check": "old-config-Release",
+      "exit": 0,
+      "tail": "PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs\nC# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation"
+    },
+    {
+      "check": "old-files-build-Release",
+      "exit": 0,
+      "tail": "\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.83"
+    },
+    {
+      "check": "old-files-Release",
+      "exit": 0,
+      "tail": "PASS 21 source identifiers and unavailable content guards\nPASS 22 source snapshots have no cross-package cache history\nPASS 23 exactly 32 successful mounts accepted\nPASS 24 original settings/maps subset yields traced package origin\nPASS 25 complete pinned input inventory includes rejected PACK variant\nPASS 49 assertions in 25 categories"
+    }
+  ],
+  "workerAdditionalValidation": {
+    "compiledMutantsKilled": 14,
+    "freshWhitelistSnapshotFiles": 32,
+    "snapshotDebugReleaseRepeated": true,
+    "source": "momentum-general/evidence/validation.txt"
+  },
+  "cleanFullServer": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "parentLogSha256": {
+    "momentum-general-parent-run.txt": "0629545c4175a6260d0918a7d5e2f09da5565e669623eba067cc21f027fc0b14",
+    "momentum-general-clean-server-build.txt": "de318bbf3e7003ca1079807f89a861605cda12b0a82e9fb4e0220081d42938b3"
+  },
+  "boundaries": [
+    "Actual 56B owner executes the three clears and eight General queries on the same held array.",
+    "Original settings package result reproduced exactly in both configurations.",
+    "Partial first-value conversion failure preserves the already-written second value.",
+    "No complete momentum loader, shared flag, Player construction, GS/native/Lua execution or worlddb input."
+  ]
+}

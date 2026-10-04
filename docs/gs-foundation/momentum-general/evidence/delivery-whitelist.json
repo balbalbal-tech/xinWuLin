@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "scopedDirectories": [
+    "server/GS/MomentumGeneral",
+    "tests/GsFoundation.MomentumGeneral",
+    "tools/gs_momentum_general",
+    "docs/gs-foundation/momentum-general"
+  ],
+  "newFiles": [
+    {
+      "path": "docs/gs-foundation/momentum-general/README.md",
+      "sha256": "ffe42fb33299b62be42aea2ffaf21a3d6167b442f52e168a37ec43129d2866ff"
+    },
+    {
+      "path": "docs/gs-foundation/momentum-general/evidence/general-contract.json",
+      "sha256": "ca13fc637c02e1d99eee2ead0d974dbaf963dc25e8b014e51c6d08990857a3fb"
+    },
+    {
+      "path": "docs/gs-foundation/momentum-general/evidence/original-general-result.json",
+      "sha256": "4434848f91d8e8508c96eccf4861b8e12d5e1acf472d694e74873e026be87d9f"
+    },
+    {
+      "path": "docs/gs-foundation/momentum-general/evidence/validation.txt",
+      "sha256": "9727a450cc9646f04c093505a397283186026d07035dcdb030a1d3cba4647827"
+    },
+    {
+      "path": "server/GS/MomentumGeneral/Recovered.GsMomentumGeneral.csproj",
+      "sha256": "1a65a4e39ecdfce5194c85ce2601befdc4aff2db14fc9c9825363ad10671f043"
+    },
+    {
+      "path": "server/GS/MomentumGeneral/Recovered_MomentumGeneral.cs",
+      "sha256": "991f7225dbb5b3bc738cae1627617a24b5298930b2a91a2417cfbc4ff4b95b7b"
+    },
+    {
+      "path": "tests/GsFoundation.MomentumGeneral/GsFoundation.MomentumGeneral.Tests.csproj",
+      "sha256": "3d84fac93eddac4d6dd0396282cd5ac4af7a48d423f4a77194c054bbb94d4fa9"
+    },
+    {
+      "path": "tests/GsFoundation.MomentumGeneral/Program.cs",
+      "sha256": "399a8113e312f886aeb9729049b2eb0dcc13bbe2f114dfb42b7e8e91a23fcd0b"
+    },
+    {
+      "path": "tools/gs_momentum_general/check_whitelist.py",
+      "sha256": "2d2344d1a3d19a041d918da5d6eeae1dbdbffaf3e4946d35f5106059118dc29c"
+    },
+    {
+      "path": "tools/gs_momentum_general/prepare_isolated_validation.py",
+      "sha256": "ddce8f3e528cf2106a30dbbf2dca5faf5611276e11f3611a48c28efc9329eb05"
+    },
+    {
+      "path": "tools/gs_momentum_general/run_checks.py",
+      "sha256": "6dabcf5a8d8e3cad70b02a88fa7ce578c34cec04857256473dbbec33692202b7"
+    },
+    {
+      "path": "tools/gs_momentum_general/test_compiled_mutants.py",
+      "sha256": "e721cc839431269b93628f8b76e78063a0e42cf42fa58a45b2a995fdbeb24fbb"
+    },
+    {
+      "path": "tools/gs_momentum_general/test_static_contract.py",
+      "sha256": "ae1d35acd9078c5f76dd3767f9ff30bda1a72264c53feb2d8acf2e838d8250fb"
+    },
+    {
+      "path": "tools/gs_momentum_general/verify_elf.py",
+      "sha256": "59aecb6df317c4cb254222399ee96426d85c12289e03aa2edbf6889cd50e1561"
+    }
+  ],
+  "changedFiles": [],
+  "dependencies": [
+    {
+      "path": "server/GS/Configuration/KIniFile.cs",
+      "sha256": "247aa751d87165264a44c9ae6f6c70c73dd074a9e849c95b82577a694d10dbd6",
+      "oldSha256": "247aa751d87165264a44c9ae6f6c70c73dd074a9e849c95b82577a694d10dbd6",
+      "newSha256": "247aa751d87165264a44c9ae6f6c70c73dd074a9e849c95b82577a694d10dbd6"
+    },
+    {
+      "path": "server/GS/Configuration/KTabFile.cs",
+      "sha256": "10d452271091e10eb580d31321f4a938656bb056b132ba6d028a3d6999a26d4d",
+      "oldSha256": "10d452271091e10eb580d31321f4a938656bb056b132ba6d028a3d6999a26d4d",
+      "newSha256": "10d452271091e10eb580d31321f4a938656bb056b132ba6d028a3d6999a26d4d"
+    },
+    {
+      "path": "server/GS/Configuration/Recovered.GsConfiguration.csproj",
+      "sha256": "e642a7c23e84357c431a4b7ad47819227090f0591f9498315c4de48d032deb7d",
+      "oldSha256": "e642a7c23e84357c431a4b7ad47819227090f0591f9498315c4de48d032deb7d",
+      "newSha256": "e642a7c23e84357c431a4b7ad47819227090f0591f9498315c4de48d032deb7d"
+    },
+    {
+      "path": "server/GS/Configuration/Recovered_ByteContract.cs",
+      "sha256": "16a1ac4e7cc88f8f8a7c4aa0cd19ee96337f0bc8a2e6e4998b5bebfd1dc5b3b0",
+      "oldSha256": "16a1ac4e7cc88f8f8a7c4aa0cd19ee96337f0bc8a2e6e4998b5bebfd1dc5b3b0",
+      "newSha256": "16a1ac4e7cc88f8f8a7c4aa0cd19ee96337f0bc8a2e6e4998b5bebfd1dc5b3b0"
+    },
+    {
+      "path": "server/GS/Files/Recovered.GsFiles.csproj",
+      "sha256": "580ea09bc84062d0372351f24104a46e894143ba743ec20bf30f745a08f23032",
+      "oldSha256": "580ea09bc84062d0372351f24104a46e894143ba743ec20bf30f745a08f23032",
+      "newSha256": "580ea09bc84062d0372351f24104a46e894143ba743ec20bf30f745a08f23032"
+    },
+    {
+      "path": "server/GS/Files/Recovered_GsFileSource.cs",
+      "sha256": "824ccd1a8284e4a74b771d466f5858fa8bb501759609da6a4056e2e6c82f52e6",
+      "oldSha256": "824ccd1a8284e4a74b771d466f5858fa8bb501759609da6a4056e2e6c82f52e6",
+      "newSha256": "824ccd1a8284e4a74b771d466f5858fa8bb501759609da6a4056e2e6c82f52e6"
+    },
+    {
+      "path": "server/GS/Pak/Recovered.GsPak.csproj",
+      "sha256": "399d48fe23c85b9e4f6062d23ee8f41c6c0e322a8485fa9fc626da866a44d09c",
+      "oldSha256": "399d48fe23c85b9e4f6062d23ee8f41c6c0e322a8485fa9fc626da866a44d09c",
+      "newSha256": "399d48fe23c85b9e4f6062d23ee8f41c6c0e322a8485fa9fc626da866a44d09c"
+    },
+    {
+      "path": "server/GS/Pak/Recovered_KapkArchive.cs",
+      "sha256": "30dcb26ceda531dab4d1dccefe6becfbdc24255ef0b4e56403b81c402c6d7170",
+      "oldSha256": "30dcb26ceda531dab4d1dccefe6becfbdc24255ef0b4e56403b81c402c6d7170",
+      "newSha256": "30dcb26ceda531dab4d1dccefe6becfbdc24255ef0b4e56403b81c402c6d7170"
+    },
+    {
+      "path": "tests/GsFoundation.Configuration/Program.cs",
+      "sha256": "2fe09330d8754236c2df9555d7818f4b6da99e8a5b7e4b5a579156966ff3f5b6",
+      "oldSha256": "2fe09330d8754236c2df9555d7818f4b6da99e8a5b7e4b5a579156966ff3f5b6",
+      "newSha256": "2fe09330d8754236c2df9555d7818f4b6da99e8a5b7e4b5a579156966ff3f5b6"
+    },
+    {
+      "path": "tests/GsFoundation.Configuration/Recovered.GsConfiguration.Tests.csproj",
+      "sha256": "390b4420b611dc9c347a764c07eb3b9a173843e5ee725fad48fb7dbc5fb703f4",
+      "oldSha256": "390b4420b611dc9c347a764c07eb3b9a173843e5ee725fad48fb7dbc5fb703f4",
+      "newSha256": "390b4420b611dc9c347a764c07eb3b9a173843e5ee725fad48fb7dbc5fb703f4"
+    },
+    {
+      "path": "tests/GsFoundation.Configuration/reference-vectors.json",
+      "sha256": "cf25330df45306f8d3c6313797194bb8a56a3f0075066f5ab5be141503ce7dec",
+      "oldSha256": "cf25330df45306f8d3c6313797194bb8a56a3f0075066f5ab5be141503ce7dec",
+      "newSha256": "cf25330df45306f8d3c6313797194bb8a56a3f0075066f5ab5be141503ce7dec"
+    },
+    {
+      "path": "tests/GsFoundation.Files/Program.cs",
+      "sha256": "81b32a6bee7e2f0896aa107cac53abd2d3d38ccff8f89a448792ade2cd521a7f",
+      "oldSha256": "81b32a6bee7e2f0896aa107cac53abd2d3d38ccff8f89a448792ade2cd521a7f",
+      "newSha256": "81b32a6bee7e2f0896aa107cac53abd2d3d38ccff8f89a448792ade2cd521a7f"
+    },
+    {
+      "path": "tests/GsFoundation.Files/Recovered.GsFiles.Tests.csproj",
+      "sha256": "ef24e2583d314e5a5bcfb92319cbb9c359b81e20663d05796c9b96d76891205e",
+      "oldSha256": "ef24e2583d314e5a5bcfb92319cbb9c359b81e20663d05796c9b96d76891205e",
+      "newSha256": "ef24e2583d314e5a5bcfb92319cbb9c359b81e20663d05796c9b96d76891205e"
+    },
+    {
+      "path": "tests/GsFoundation.IniMomentumGetters/GsFoundation.IniMomentumGetters.Tests.csproj",
+      "sha256": "7385918f4400bf3ce25ceae7f95dda305ff9e35bc80bec0b17aa1f746d4b890c",
+      "oldSha256": "7385918f4400bf3ce25ceae7f95dda305ff9e35bc80bec0b17aa1f746d4b890c",
+      "newSha256": "7385918f4400bf3ce25ceae7f95dda305ff9e35bc80bec0b17aa1f746d4b890c"
+    },
+    {
+      "path": "tests/GsFoundation.IniMomentumGetters/Program.cs",
+      "sha256": "d8473d93ff5c87cb6c9ea06bccf54e1891bd266f2b8dc0aeeb9e4d577f6527eb",
+      "oldSha256": "d8473d93ff5c87cb6c9ea06bccf54e1891bd266f2b8dc0aeeb9e4d577f6527eb",
+      "newSha256": "d8473d93ff5c87cb6c9ea06bccf54e1891bd266f2b8dc0aeeb9e4d577f6527eb"
+    },
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+      "oldSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+      "newSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    },
+    {
+      "path": "tools/gs_player_independent_87220/bounded.py",
+      "sha256": "9c2ebe8f3ef630b25aa02f48d41e9616ac188bf62cb46179eb5b44bbd00ce1a9",
+      "oldSha256": "9c2ebe8f3ef630b25aa02f48d41e9616ac188bf62cb46179eb5b44bbd00ce1a9",
+      "newSha256": "9c2ebe8f3ef630b25aa02f48d41e9616ac188bf62cb46179eb5b44bbd00ce1a9"
+    }
+  ]
+}
