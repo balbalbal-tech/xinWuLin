@@ -1,0 +1,104 @@
+{
+  "schema": "gs-player-cohort-90ec8-managed-result-v1",
+  "passed": true,
+  "assertions": 6241,
+  "boundedFailureCases": 54,
+  "memberConstructionBoundaries": 13,
+  "memberCleanupCallbacks": 8,
+  "cohortConstructionBoundaries": 7,
+  "cohortReleaseCallbacks": 3,
+  "sourceWriteCounts": [
+    3,
+    1,
+    2
+  ],
+  "sourceCleanupReadCounts": [
+    1,
+    0,
+    0
+  ],
+  "sourceCleanupWriteCounts": [
+    2,
+    2,
+    0
+  ],
+  "actualMembers": 3,
+  "actualRawStorageBytes": 240,
+  "placementGaps": [
+    12,
+    48,
+    8
+  ],
+  "thirdUnknownPrefixBytes": 40,
+  "nonzeroCountGuardIsNewScope": true,
+  "negativeNativePredicateNotReimplemented": true,
+  "sourceExecution": false,
+  "nativeExecution": false,
+  "sourcePointerReadsOnFreshPath": 0,
+  "sourceDeleteCallsOnFreshPath": 0,
+  "nativeEhClosed": false,
+  "unknownCheckMethodsImplemented": false,
+  "prefixModified": false,
+  "tests": [
+    {
+      "name": "independent contract and fixed public surface",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "all known bytes, unknown bytes, gaps, names, and defensive copies",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "stepwise knownness and real 160/80/count construction writes",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "actual inline words, anti-bot literal-zero skip, complete empty cleanup",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "all thirteen construction failures and NEW-only unknown-count cleanup",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "all eight cleanup callback failures and retained source effects",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "actual signed count ordering and explicit NEW nonzero guard",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "operation-first retained member aggregates and retry",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "cohort source order, reverse drain, and all construction failures",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "cohort release callbacks, continued drain, and error order",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "failed count cohort retention, both view kinds, explicit restoration",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "mixed cohort cleanup errors retain only failed actual owners",
+      "passed": true,
+      "error": null
+    }
+  ]
+}

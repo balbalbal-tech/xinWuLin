@@ -1,0 +1,7 @@
+<Project>
+ <PropertyGroup><BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/player-cohort-90ec8/obj/tests/</BaseIntermediateOutputPath><BaseOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/player-cohort-90ec8/bin/tests/</BaseOutputPath></PropertyGroup>
+ <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+ <PropertyGroup><TargetFramework>net8.0</TargetFramework><AssemblyName>GsFoundation.PlayerCohort90ec8.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><OutputType>Exe</OutputType></PropertyGroup>
+ <ItemGroup><ProjectReference Include="../../server/GS/PlayerCohort90ec8/GsFoundation.PlayerCohort90ec8.csproj" /><None Include="../../docs/gs-foundation/player-cohort-90ec8/evidence/contract.json" Link="contract.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+ <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "authority": "STATIC_ORIGINAL_ELF_AND_OWN_MANAGED_TESTS",
+  "baseCommit": "a1ec12fba6870e8974b76afafebb787e2b9bbd6d",
+  "scopedDirectories": [
+    "server/GS/PlayerCohort90ec8",
+    "tests/GsFoundation.PlayerCohort90ec8",
+    "tools/gs_player_cohort_90ec8",
+    "docs/gs-foundation/player-cohort-90ec8"
+  ],
+  "newFiles": [
+    {
+      "path": "docs/gs-foundation/player-cohort-90ec8/README.md",
+      "sha256": "c9586c3030ed23d7979ddb504791d4176e92a18916283b586d91b8d9264b1472"
+    },
+    {
+      "path": "docs/gs-foundation/player-cohort-90ec8/evidence/acceptance-summary.json",
+      "sha256": "e334ae8c503081be7fd1d46d5697c48aaff2866013b6a74cb14c6a14ae402611"
+    },
+    {
+      "path": "docs/gs-foundation/player-cohort-90ec8/evidence/compiled-mutants.json",
+      "sha256": "4e4945ede08b3adc373e530e33f48e706ad1f32a34eb8305d77d605e128e7d6c"
+    },
+    {
+      "path": "docs/gs-foundation/player-cohort-90ec8/evidence/contract.json",
+      "sha256": "aa7adcc08ec602eb49af1637feb207edeeea1972293ae38333ecd4bb62f046d1"
+    },
+    {
+      "path": "docs/gs-foundation/player-cohort-90ec8/evidence/current-results.json",
+      "sha256": "7970621d6484a81bcb69acd06cc3d56cfba67e85ad72e5a8b3adc45649777e66"
+    },
+    {
+      "path": "docs/gs-foundation/player-cohort-90ec8/evidence/mutant-harness-correction.json",
+      "sha256": "c21b73735a7a5264e3a25b63f813c8a834fb07ce50d0adab30147e10bcadbb66"
+    },
+    {
+      "path": "docs/gs-foundation/player-cohort-90ec8/evidence/original-result.json",
+      "sha256": "852f9ca8405451d31a4019def3349983735a43b70fd7d69b058b700ee26a14c0"
+    },
+    {
+      "path": "docs/gs-foundation/player-cohort-90ec8/evidence/worker-source-freeze.json",
+      "sha256": "c4354f0d423353b9062703eb0611fa7c3ad3537c1f068007cc0caff2e8c37498"
+    },
+    {
+      "path": "server/GS/PlayerCohort90ec8/GsFoundation.PlayerCohort90ec8.csproj",
+      "sha256": "606884620bfb2732a3c412618c29e40f22a70465d9816c29a20eba8850de4bb5"
+    },
+    {
+      "path": "server/GS/PlayerCohort90ec8/New_OwnedPlayer90ec8Members.cs",
+      "sha256": "6a113cce8258fda3a0cb116b875ba5edc4cc2e4664769757ce72254670e1c583"
+    },
+    {
+      "path": "server/GS/PlayerCohort90ec8/Player90ec8Facts.cs",
+      "sha256": "167f8be5ff88515146490d7edab133a68065ac04fa6565cacc47301052802cc5"
+    },
+    {
+      "path": "server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs",
+      "sha256": "ef8bf8cc53d19ffd6a8bbb45c15c1b4506bd0386d537263236b5ee86efd267f7"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort90ec8/GsFoundation.PlayerCohort90ec8.Tests.csproj",
+      "sha256": "ce5500cac34c6dfb7863a9296529c3898fb5923738cddb1cbcfc2c50fd9e4263"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort90ec8/Program.cs",
+      "sha256": "8b41d01ee02ea2b96b01f88b1e3a49e67ba42fbf3d32eaea16f3adc21c3cfb1d"
+    },
+    {
+      "path": "tools/gs_player_cohort_90ec8/check_whitelist.py",
+      "sha256": "5d7b3588bfbe391e1612dda57f39103a327e3f85923eead41a6ae80f61939d49"
+    },
+    {
+      "path": "tools/gs_player_cohort_90ec8/prepare_isolated_validation.py",
+      "sha256": "39fe995060aaa5be353c9c77f71343a2b7b0f0a9fb1354bdd4afb9f4ec88f56c"
+    },
+    {
+      "path": "tools/gs_player_cohort_90ec8/run_checks.py",
+      "sha256": "3ce7bbbcc33ace1539c58d489446b0671c84169ca0bcecdd353a09d99317a0f9"
+    },
+    {
+      "path": "tools/gs_player_cohort_90ec8/test_compiled_mutants.py",
+      "sha256": "c210e3e526722a530f0c7727ca6ddccf0faae626e6191328b64850c7b4647e87"
+    },
+    {
+      "path": "tools/gs_player_cohort_90ec8/verify_elf.py",
+      "sha256": "f93a6da4b29c7bbf6236d5169b701427fe59aea696ed1bb31f52ab60c158e5de"
+    }
+  ],
+  "changedFiles": [],
+  "dependencies": [
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+      "oldSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+      "newSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    },
+    {
+      "path": "docs/gs-foundation/player-cohort-875a8/evidence/parent-cleanup-audit.json",
+      "sha256": "9de69f302a066d29a3f6cad8ca00227261225d3325211fd6cac62137f0a5e4bb",
+      "oldSha256": "9de69f302a066d29a3f6cad8ca00227261225d3325211fd6cac62137f0a5e4bb",
+      "newSha256": "9de69f302a066d29a3f6cad8ca00227261225d3325211fd6cac62137f0a5e4bb"
+    }
+  ],
+  "independentMemberCount": 3,
+  "inventory": {
+    "acceptedBefore": 21,
+    "onlyAfterIndependentAcceptance": 18
+  },
+  "prefixModified": false,
+  "next91048Implemented": false,
+  "unknownCheckMethodsImplemented": false,
+  "wholePlayerConstructed": false
+}

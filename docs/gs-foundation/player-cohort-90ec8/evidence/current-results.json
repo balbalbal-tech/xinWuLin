@@ -1,0 +1,34 @@
+[
+  {
+    "check": "static",
+    "exit": 0,
+    "tail": "PASS: seven complete member FDEs; exact spans, hashes and explicit calls; complete 264-instruction/42-jump/52-call normal parent; three normal receiver mappings; three bounded direct EH mappings\nPASS: 160/80/DWORD constructor zeroes; cleanup clears 160 then reads signed count at +f0; fresh zero skips pointers/deletes then writes final DWORD zero; exact KAntiBotMan GOT/vtable/RTTI and literal-zero delete skip; whole empty third cleanup\nSTATIC ONLY: original code never executed; no complete native EH, nonfresh cleanup, inferred first/third class identity, unknown check method or next initializer implementation claim"
+  },
+  {
+    "check": "static-negative",
+    "exit": 0,
+    "tail": "PASS: seven complete member FDEs; exact spans, hashes and explicit calls; complete 264-instruction/42-jump/52-call normal parent; three normal receiver mappings; three bounded direct EH mappings\nPASS: 160/80/DWORD constructor zeroes; cleanup clears 160 then reads signed count at +f0; fresh zero skips pointers/deletes then writes final DWORD zero; exact KAntiBotMan GOT/vtable/RTTI and literal-zero delete skip; whole empty third cleanup\nPASS: 155 bounded in-memory corruption negatives\nSTATIC ONLY: original code never executed; no complete native EH, nonfresh cleanup, inferred first/third class identity, unknown check method or next initializer implementation claim"
+  },
+  {
+    "check": "PlayerCohort90ec8-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:04.78"
+  },
+  {
+    "check": "PlayerCohort90ec8-Debug",
+    "exit": 0,
+    "tail": "{\"passed\":true,\"assertions\":6241,\"boundedFailureCases\":54,\"output\":\"<candidate>/runtime/checks/managed-debug.json\"}",
+    "goldenMatch": true
+  },
+  {
+    "check": "PlayerCohort90ec8-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:04.47"
+  },
+  {
+    "check": "PlayerCohort90ec8-Release",
+    "exit": 0,
+    "tail": "{\"passed\":true,\"assertions\":6241,\"boundedFailureCases\":54,\"output\":\"<candidate>/runtime/checks/managed-release.json\"}",
+    "goldenMatch": true
+  }
+]

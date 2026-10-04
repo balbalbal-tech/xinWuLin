@@ -647,6 +647,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The internal resource core](async-init-resources/README.md) now performs real candidate/nonblocking setup, Buffer allocation/GetSize/same-backing GetData and ordered cleanup through the matching owned Socket. Reentrant or foreign cleanup refuses before changing ownership, and natural descriptor reuse is tested. Independent Debug/Release each pass nine scenarios/492 checks with51 actual candidates; twelve static tests and the latest clean server build pass0/0 with one Async type identity and five foundation DLLs. [Integration evidence](async-init-resources-integration.json) separately records44 matching old runs and eighteen compiled mutant nonzero exits, including cleanup refusals that may obscure the first assertion. The formal construct→epoll ADD→Init→transfer accept path remains unimplemented; callback identities are inert and full ServerReady remains false.
 
+## Stage 148: three actual Player members after+90ec8
+
+[The+90ec8/+90fc8/+91008 members](player-cohort-90ec8/README.md) preserve the actual clear/count cleanup prefix, proved KAntiBotMan metadata and the third complete empty cleanup. Nonfresh count rejection retains the actual owner and completed clear; constructor-failure rollback is explicitly NEW. Independent fresh-source Debug/Release each pass6,241 checks/54 failure cases; seven complete member FDEs,155 static negatives and the latest clean server build pass0/0. [Integration evidence](player-cohort-90ec8-integration.json) distinguishes fourteen worker-compiled mutants and their corrected structured-failure recognizer. No shared production files change. Independent unresolved positions reduce21→18; actual Player construction remains40 calls until these members are composed. The next following member+91048 and full Player remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

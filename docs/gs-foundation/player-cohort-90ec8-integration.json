@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "e802c991286db13c88443f6b392effce1bd0e1e5",
+  "frozenWhitelistSha256": "cd94b00390798e37d1a05565f82b460201349ef70a2a79b1661535166f6eb18b",
+  "payloadFiles": 20,
+  "newProductionFilesIncludingProject": 4,
+  "sharedFilesChanged": 0,
+  "unchangedStaticDependencies": 2,
+  "parentIndependentValidation": {
+    "freshSourceOnlySnapshotFiles": 22,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "assertionsPerConfiguration": 6241,
+    "failureRefusalCasesPerConfiguration": 54,
+    "finiteChecks": 6,
+    "completeMemberFdes": 7,
+    "completeNormalParentInstructions": 264,
+    "completeNormalParentJumps": 42,
+    "completeNormalParentCalls": 52,
+    "staticNegativeCases": 155,
+    "cleanServer": {
+      "committedSourceBase": "e802c991286db13c88443f6b392effce1bd0e1e5",
+      "cleanOwnFiles": 287,
+      "sourceInventorySha256": "e789374ceddf603c012a01550844687acd0d9b3f19ed9a7949c6361c73cc158b",
+      "overlays": {
+        "server/GS/PlayerCohort90ec8/GsFoundation.PlayerCohort90ec8.csproj": "606884620bfb2732a3c412618c29e40f22a70465d9816c29a20eba8850de4bb5",
+        "server/GS/PlayerCohort90ec8/New_OwnedPlayer90ec8Members.cs": "6a113cce8258fda3a0cb116b875ba5edc4cc2e4664769757ce72254670e1c583",
+        "server/GS/PlayerCohort90ec8/Player90ec8Facts.cs": "167f8be5ff88515146490d7edab133a68065ac04fa6565cacc47301052802cc5",
+        "server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs": "ef8bf8cc53d19ffd6a8bbb45c15c1b4506bd0386d537263236b5ee86efd267f7"
+      },
+      "mainCompileItems": 179,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/",
+        "GS/AsyncStream/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "aa97697846cf0474574dbe70d9fd8ed03396e7732ee75807b9c8ebdffdfc0db1",
+        "GsFoundation.SetupPayload.dll": "5f874346e3771b49c9daa891e1626afde0733ee1789dc72ba14020fd474a5711",
+        "GsFoundation.SetupSend.LinuxX64.dll": "6c1f975f231e32753544551b336b13a09cf750c851bc50278c476c8dd1cddb84",
+        "GsFoundation.SocketStartup.dll": "8f0089008e1e1e916c28b473fae5b36d21e5d394ddadd532754e988e3134c403",
+        "GsFoundation.AsyncStream.dll": "eb8a8a836635372b64a6c3aa23c1854c0eeb91408e29a644e2ebf14fe7af7f03"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverStarted": false,
+      "originalExecuted": false,
+      "worldAssetsCopied": false
+    },
+    "compiledMutantsRerunByParent": false
+  },
+  "workerAdditionalValidation": {
+    "firstDebugReleaseChecksPerConfiguration": 6241,
+    "compiledMutants": {
+      "baselinePassed": true,
+      "rejected": 14,
+      "compilationFailures": 0,
+      "recognizedByStructuredAssertionResults": true,
+      "harnessCorrectionEvidence": "mutant-harness-correction.json"
+    },
+    "freshSourceOnlyCopyWasHashCheckedButNotExecutedByWorker": true,
+    "mutantHarnessCorrection": "Required successfully built mutant, exit1 and one of actual structured Check/missing-exception/wrong-exception assertion reports; no production/test-behavior changes."
+  },
+  "parentEvidenceSha256": {
+    "player-90ec8-parent-tests.txt": "b3779b42ab499bc135d13970d2410b444dececa0979988a116ed88de4f1333f4",
+    "player-90ec8-parent-clean.txt": "2b80f2dcc7873e202fe66f0b9cd61d261f7d820ae7e129881b685b8ae627b139"
+  },
+  "boundaries": [
+    "The92dba8 member executes160B/80B clears and tail DWORD initialization; normal fresh cleanup actually clears160B before reading the signed count and writing zero. Unsupported nonzero count retains that real prefix and owner; negative-count rejection is NEW fresh-only scope.",
+    "Only the second member has the proved KAntiBotMan class identity; no detection/check methods are implemented. The third initializer has two QWORD stores and a complete proved empty normal cleanup.",
+    "Constructor-failure rollback reuses normal fresh cleanup as a NEW policy, not the original native EH sequence. Unknown holes and unproved first/third names remain unknown.",
+    "Independent unresolved positions21→18. Actual Player prefix remains40 until a separate same-owner composition of these three accepted objects; following call4d9344→982888/+91048 is not implemented.",
+    "No original GS/vendor/Lua execution, worlddb authority, paused column16 continuation, full Player/pool or ServerReady claim."
+  ]
+}

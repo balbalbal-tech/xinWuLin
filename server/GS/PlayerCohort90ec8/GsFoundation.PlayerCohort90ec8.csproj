@@ -1,0 +1,6 @@
+<Project>
+ <PropertyGroup><BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/player-cohort-90ec8/obj/module/</BaseIntermediateOutputPath><BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/player-cohort-90ec8/bin/module/</BaseOutputPath></PropertyGroup>
+ <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+ <PropertyGroup><TargetFramework>net8.0</TargetFramework><AssemblyName>GsFoundation.PlayerCohort90ec8</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
+ <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

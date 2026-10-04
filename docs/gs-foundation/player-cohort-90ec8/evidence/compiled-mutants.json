@@ -1,0 +1,121 @@
+[
+  {
+    "name": "baseline",
+    "buildExit": 0,
+    "testExit": 0,
+    "goldenMatch": true,
+    "diagnostic": "{\"passed\":true,\"assertions\":6241,\"boundedFailureCases\":54,\"output\":\"/workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-player-cohort-90ec8/runtime/mutants-complete/source/runtime/baseline-managed-result.json\"}"
+  },
+  {
+    "name": "first constructor clear shortened",
+    "path": "server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs",
+    "mutatedSha256": "7d27ed8db469171b20dad4c00b7ddf06ab44fce4275b678e948c02030a58fa31",
+    "buildExit": 0,
+    "testExit": 1,
+    "diagnostic": "stepwise knownness and real 160/80/count construction writes: System.Exception: FAIL: first actual clear stops exactly at 160"
+  },
+  {
+    "name": "second constructor clear shortened",
+    "path": "server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs",
+    "mutatedSha256": "fed396990e1b180c5b3ef1df6739ea75c55ea0dafafa80c3a7f511df1daa0c1c",
+    "buildExit": 0,
+    "testExit": 1,
+    "diagnostic": "stepwise knownness and real 160/80/count construction writes: System.Exception: FAIL: second actual clear covers exactly 80 bytes and preserves first segment"
+  },
+  {
+    "name": "second interval prematurely known",
+    "path": "server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs",
+    "mutatedSha256": "853f9df368ef86606603e7a87623d1839276d6996606a6db745ff806836d47bb",
+    "buildExit": 0,
+    "testExit": 1,
+    "diagnostic": "stepwise knownness and real 160/80/count construction writes: System.Exception: FAIL: construction prefix 0/Construction/1: complete independent byte oracle"
+  },
+  {
+    "name": "constructed count nonzero",
+    "path": "server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs",
+    "mutatedSha256": "28b696a77d9777f457da8540eac97610b8c39a05c2aa3ee429a60fe8dc9008f7",
+    "buildExit": 0,
+    "testExit": 1,
+    "diagnostic": "all known bytes, unknown bytes, gaps, names, and defensive copies: System.Exception: FAIL: fresh profile 0: complete independent byte oracle"
+  },
+  {
+    "name": "placement gap fabricated zero",
+    "path": "server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs",
+    "mutatedSha256": "e022d259455244f73f5e6f6954445805ca37e6bbf6023840d919746e9253c3b2",
+    "buildExit": 0,
+    "testExit": 1,
+    "diagnostic": "all known bytes, unknown bytes, gaps, names, and defensive copies: System.Exception: FAIL: unwritten placement gap stays fully unknown"
+  },
+  {
+    "name": "wrong constructor symbolic vtable",
+    "path": "server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs",
+    "mutatedSha256": "63f55dbf88866f1396f7d1aca7296524af834cbe32d536740ae55d54a28f9cbc",
+    "buildExit": 0,
+    "testExit": 1,
+    "diagnostic": "all known bytes, unknown bytes, gaps, names, and defensive copies: System.Exception: FAIL: fresh profile 1: complete independent byte oracle"
+  },
+  {
+    "name": "third constructor final qword nonzero",
+    "path": "server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs",
+    "mutatedSha256": "b6e5934016c9218cb133f1f3f624f78deb0ef77bb7ba449bf90fcd82a831aaaf",
+    "buildExit": 0,
+    "testExit": 1,
+    "diagnostic": "all known bytes, unknown bytes, gaps, names, and defensive copies: System.Exception: FAIL: fresh profile 2: complete independent byte oracle"
+  },
+  {
+    "name": "cleanup first clear shortened",
+    "path": "server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs",
+    "mutatedSha256": "21f644d1bbbfd973d10a352403c8e8f879e1bc28197dbf084d881260a408f101",
+    "buildExit": 0,
+    "testExit": 1,
+    "diagnostic": "all eight cleanup callback failures and retained source effects: System.Exception: FAIL: failed cleanup retains exact 160-byte source clear and untouched 80-byte suffix"
+  },
+  {
+    "name": "actual count read replaced by zero",
+    "path": "server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs",
+    "mutatedSha256": "00ce55383c86a459f1589a54f9320bdf87a7bb9914fd30ac62d891bbf547b3e8",
+    "buildExit": 0,
+    "testExit": 1,
+    "diagnostic": "actual signed count ordering and explicit NEW nonzero guard: System.Exception: FAIL missing exception: NEW nonzero-count scope refusal"
+  },
+  {
+    "name": "negative count allowed outside fresh scope",
+    "path": "server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs",
+    "mutatedSha256": "a944636ba6ca3184dfb15b8233394bddfe58f697ae9d0cfbe1b6ce1666f92e5d",
+    "buildExit": 0,
+    "testExit": 1,
+    "diagnostic": "actual signed count ordering and explicit NEW nonzero guard: System.Exception: FAIL missing exception: NEW nonzero-count scope refusal"
+  },
+  {
+    "name": "scope refusal moved before source clear",
+    "path": "server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs",
+    "mutatedSha256": "b6cde2efdb92f8dc06e11f90ca434e01f1773ae0467f3cd63b779bee94b0e243",
+    "buildExit": 0,
+    "testExit": 1,
+    "diagnostic": "actual signed count ordering and explicit NEW nonzero guard: System.Exception: FAIL: positive and negative counts stop only at explicit NEW scope guard"
+  },
+  {
+    "name": "cleanup final count nonzero",
+    "path": "server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs",
+    "mutatedSha256": "364fa6a907bc48fc90d750a27bb380e9719570af94a4d5d3c43893891f5b861f",
+    "buildExit": 0,
+    "testExit": 1,
+    "diagnostic": "all eight cleanup callback failures and retained source effects: System.InvalidOperationException: NEW fresh-zero-count cleanup only; actual owner retained after source clear"
+  },
+  {
+    "name": "NEW release does not clear actual backing bytes",
+    "path": "server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs",
+    "mutatedSha256": "14ec149dd0d1e87b2f7b0d72926fe3f2de983b861b798abd9afe6537b96e0eb0",
+    "buildExit": 0,
+    "testExit": 1,
+    "diagnostic": "stepwise knownness and real 160/80/count construction writes: System.Exception: FAIL: retained actual raw buffer fully NEW-cleared before drop"
+  },
+  {
+    "name": "cohort cleanup order forwards",
+    "path": "server/GS/PlayerCohort90ec8/New_OwnedPlayer90ec8Members.cs",
+    "mutatedSha256": "d1da4394b622ce7e6fa38ce7a1ee826b6ec7c089e3b531c911c9583576c8970c",
+    "buildExit": 0,
+    "testExit": 1,
+    "diagnostic": "cohort source order, reverse drain, and all construction failures: System.AggregateException: NEW reverse-order cleanup errors (FAIL: reverse drain holds exactly unreleased predecessors) (FAIL: reverse drain holds exactly unreleased predecessors)"
+  }
+]

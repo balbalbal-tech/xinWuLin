@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "authority": "STATIC_ORIGINAL_ELF_AND_FRESH_PATHS_ONLY",
+  "baseCommit": "a1ec12fba6870e8974b76afafebb787e2b9bbd6d",
+  "members": [
+    {
+      "entry": 9624488,
+      "playerOffset": 593608,
+      "representedExtent": 244,
+      "provedClassName": null,
+      "writes": [
+        {
+          "site": 9624517,
+          "offset": 0,
+          "width": 160,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 9624545,
+          "offset": 160,
+          "width": 80,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 9624554,
+          "offset": 240,
+          "width": 4,
+          "kind": "Scalar",
+          "value": 0
+        }
+      ],
+      "cleanupEntry": 9624566,
+      "cleanupReads": [
+        {
+          "site": 9624737,
+          "offset": 240,
+          "width": 4
+        }
+      ],
+      "cleanupWrites": [
+        {
+          "site": 9624621,
+          "offset": 0,
+          "width": 160,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 9624757,
+          "offset": 240,
+          "width": 4,
+          "kind": "Scalar",
+          "value": 0
+        }
+      ],
+      "placementGap": 12
+    },
+    {
+      "entry": 5188490,
+      "playerOffset": 593864,
+      "representedExtent": 16,
+      "provedClassName": "KAntiBotMan",
+      "writes": [
+        {
+          "site": 5188513,
+          "offset": 0,
+          "width": 8,
+          "kind": "SymbolicVtable",
+          "value": 29494608
+        }
+      ],
+      "cleanupEntry": 5188518,
+      "cleanupReads": [],
+      "cleanupWrites": [
+        {
+          "site": 5188545,
+          "offset": 0,
+          "width": 8,
+          "kind": "SymbolicVtable",
+          "value": 29494608
+        },
+        {
+          "site": 5188552,
+          "offset": 8,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        }
+      ],
+      "placementGap": 48
+    },
+    {
+      "entry": 9683724,
+      "playerOffset": 593928,
+      "representedExtent": 56,
+      "provedClassName": null,
+      "writes": [
+        {
+          "site": 9683736,
+          "offset": 40,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 9683748,
+          "offset": 48,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        }
+      ],
+      "cleanupEntry": 9683758,
+      "cleanupReads": [],
+      "cleanupWrites": [],
+      "placementGap": 8
+    }
+  ],
+  "functions": [
+    {
+      "start": 9624488,
+      "endExclusive": 9624566,
+      "hex": "554889e54883ec1048897df8488b45f8baa0000000be000000004889c7e89ed6b1ff488b45f84805a0000000ba50000000be000000004889c7e882d6b1ff488b45f8c780f000000000000000c9c3",
+      "sha256": "1330bb990d637276de0998da7d0f21485da0c195d246924d2c6b509cbfc238f0",
+      "exactOriginalSymbols": []
+    },
+    {
+      "start": 9624566,
+      "endExclusive": 9624592,
+      "hex": "554889e54883ec1048897df8488b45f84889c7e802000000c9c3",
+      "sha256": "9692e60f17fc9ec4b53bb8c4ea45654060f09b0fc8a49918bab3804153ac50b8",
+      "exactOriginalSymbols": []
+    },
+    {
+      "start": 9624592,
+      "endExclusive": 9624769,
+      "hex": "554889e54883ec2048897de8488b45e8baa0000000be000000004889c7e836d6b1ffc745fc00000000eb628b55fc488b45e84863d24883c214488b04d04885c074478b55fc488b45e84863d24883c214488b04d04885c0741a8b55fc488b45e84863d24883c214488b04d04889c7e83d67a2008b55fc488b45e84863d24883c21448c704d0000000008345fc01488b45e88b80f00000003b45fc0f9fc084c0758a488b45e8c780f000000000000000c9c3",
+      "sha256": "8d5d27bcc84bf220b4c942e060379f287dd63c71eacacd31c3d9d4ff74e8f406",
+      "exactOriginalSymbols": []
+    },
+    {
+      "start": 5188490,
+      "endExclusive": 5188518,
+      "hex": "554889e548897df8488b45f8488b15bbac9901488d5210488910c9c3",
+      "sha256": "ba9788867eaf74dba4ece37483bf0abdee20e6a6c9ed21cecabb5e201400e807",
+      "exactOriginalSymbols": []
+    },
+    {
+      "start": 5188518,
+      "endExclusive": 5188583,
+      "hex": "554889e54883ec1048897df8488b45f8488b159bac9901488d5210488910488b45f848c7400800000000b80000000084c0740c488b45f84889c7e8db17e600c9c3",
+      "sha256": "813361756eef41685cc679572d45a3306d2a813a95e4f00dd8bb5c6010bd3979",
+      "exactOriginalSymbols": []
+    },
+    {
+      "start": 9683724,
+      "endExclusive": 9683758,
+      "hex": "554889e548897df8488b45f848c7402800000000488b45f848c7403000000000c9c3",
+      "sha256": "ae65e4a6bf09f1e3add8f1ebae1bd467bad557cccdd53f27540f6057334a1326",
+      "exactOriginalSymbols": []
+    },
+    {
+      "start": 9683758,
+      "endExclusive": 9683768,
+      "hex": "554889e548897df8c9c3",
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e",
+      "exactOriginalSymbols": []
+    }
+  ],
+  "callerSpans": [
+    {
+      "start": 5083905,
+      "endExclusive": 5083977,
+      "hex": "488b45e84805c80e09004889c7e895484500488b45e84805c80f09004889c7e865980100488b45e84805081009004889c7e8d52f4600488b45e84805481009004889c7e83f954a00",
+      "sha256": "ff7c82bf872f4fb18d41a3b23d7837a506b5b8b9d3d951bb2d053a699e45a9a2"
+    },
+    {
+      "start": 5088749,
+      "endExclusive": 5088867,
+      "hex": "488b45e84805081009004889c7e82f1d4600eb3c89d34989c4488b45e84805c80f09004889c7e88e8501004c89e04863d389d34989c4488b45e84805c80e09004889c7e8c13545004c89e04863d3eb26488b45e84805c80f09004889c7e857850100488b45e84805c80e09004889c7e895354500eb1f",
+      "sha256": "b3ce0cdd4d75b9fae3c48867be2eabca23a5ed78e73f52f1c81646a5755a07a3"
+    },
+    {
+      "start": 5086794,
+      "endExclusive": 5086885,
+      "hex": "89d34989c4488b45e84805081009004889c7e8cd2446004c89e04863d3eb0089d34989c4488b45e84805c80f09004889c7e8268d01004c89e04863d389d34989c4488b45e84805c80e09004889c7e8593d45004c89e04863d3eb00",
+      "sha256": "f3868a127fe238e8ac2719e3424706eca80a32ed297bd931adb8521566e1c23b"
+    }
+  ],
+  "sourceCalls": [
+    {
+      "site": 5083918,
+      "target": 9624488,
+      "hex": "e895484500",
+      "thisOffset": 593608
+    },
+    {
+      "site": 5083936,
+      "target": 5188490,
+      "hex": "e865980100",
+      "thisOffset": 593864
+    },
+    {
+      "site": 5083954,
+      "target": 9683724,
+      "hex": "e8d52f4600",
+      "thisOffset": 593928
+    }
+  ],
+  "normalParentCleanupCalls": [
+    {
+      "site": 5088762,
+      "target": 9683758,
+      "hex": "e82f1d4600",
+      "thisOffset": 593928
+    },
+    {
+      "site": 5088842,
+      "target": 5188518,
+      "hex": "e857850100",
+      "thisOffset": 593864
+    },
+    {
+      "site": 5088860,
+      "target": 9624566,
+      "hex": "e895354500",
+      "thisOffset": 593608
+    }
+  ],
+  "constructorEhCalls": [
+    {
+      "site": 5086812,
+      "target": 9683758,
+      "hex": "e8cd244600",
+      "thisOffset": 593928
+    },
+    {
+      "site": 5086843,
+      "target": 5188518,
+      "hex": "e8268d0100",
+      "thisOffset": 593864
+    },
+    {
+      "site": 5086872,
+      "target": 9624566,
+      "hex": "e8593d4500",
+      "thisOffset": 593608
+    }
+  ],
+  "internalCalls": [
+    {
+      "site": 9624517,
+      "target": 4502120,
+      "hex": "e89ed6b1ff"
+    },
+    {
+      "site": 9624545,
+      "target": 4502120,
+      "hex": "e882d6b1ff"
+    },
+    {
+      "site": 9624585,
+      "target": 9624592,
+      "hex": "e802000000"
+    },
+    {
+      "site": 9624621,
+      "target": 4502120,
+      "hex": "e836d6b1ff"
+    }
+  ],
+  "antiBotManProof": {
+    "got": 32036952,
+    "relocation": {
+      "type": 6,
+      "addend": 0,
+      "symbol": "_ZTV11KAntiBotMan",
+      "address": 29494592,
+      "size": 32,
+      "symbolType": 1
+    },
+    "vtableBytes": "0000000000000000400ec20100000000a62b4f0000000000e82b4f0000000000",
+    "addressPoint": 29494608,
+    "typeInfo": 29494848,
+    "typeInfoBytes": "70aff50100000000725b360100000000",
+    "typeName": 20339570,
+    "typeNameBytes": "31314b416e7469426f744d616e00",
+    "nonDeletingCleanup": 5188518
+  },
+  "freshCleanupConditions": {
+    "firstMemberCountOffset": 240,
+    "countReadAfterFirst160ByteClear": true,
+    "sourcePredicate": "signed count > loopIndex, initially0",
+    "freshCount": 0,
+    "freshLoopIterations": 0,
+    "freshPointerReads": 0,
+    "freshDeleteCalls": 0,
+    "nonzeroCountsRefusedAsNewFreshScopeGuard": true,
+    "negativeWouldAlsoSkipNativeLoopButRemainsOutsideManagedFreshScope": true,
+    "antiLiteralZeroSkip": {
+      "site": 5188560,
+      "hex": "b80000000084c0740c",
+      "skippedCall": 5188576
+    },
+    "lastCleanupIsCompleteEmptyFde": true
+  },
+  "stopBefore": {
+    "site": 5083972,
+    "entry": 9971848,
+    "playerOffset": 593992,
+    "implemented": false
+  },
+  "sameNormalParentProof": "docs/gs-foundation/player-cohort-875a8/evidence/parent-cleanup-audit.json",
+  "nativeEhClosed": false,
+  "nonfreshCleanupImplemented": false,
+  "unknownCheckMethodsImplemented": false,
+  "independentUnresolvedBeforeAcceptance": 21,
+  "independentUnresolvedAfterAcceptance": 18,
+  "prefixModified": false
+}

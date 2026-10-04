@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "a1ec12fba6870e8974b76afafebb787e2b9bbd6d",
+  "newDebugReleasePassed": true,
+  "validationSteps": 6,
+  "assertionsPerConfiguration": 6241,
+  "boundedFailureRefusalCasesPerConfiguration": 54,
+  "testGroups": 12,
+  "memberConstructionBoundaries": 13,
+  "memberCleanupCallbacks": 8,
+  "sharedFilesChanged": 0,
+  "unchangedStaticDependencies": 2,
+  "sourceWrites": [
+    3,
+    1,
+    2
+  ],
+  "freshSourceCleanupReads": [
+    1,
+    0,
+    0
+  ],
+  "freshSourceCleanupWrites": [
+    2,
+    2,
+    0
+  ],
+  "freshPointerReads": 0,
+  "freshDeleteCalls": 0,
+  "nonzeroCountGuardIsNewFreshScope": true,
+  "knownSourceClearPrefixRetainedOnRefusal": true,
+  "constructorFailureCleanupPolicy": "NEW rollback; not original native EH sequence",
+  "unknownCheckMethodsImplemented": false,
+  "prefixModified": false,
+  "independentInventory": {
+    "beforeAcceptance": 21,
+    "onlyAfterIndependentAcceptance": 18
+  },
+  "wholePlayerClaimed": false,
+  "static": {
+    "completeMemberFdes": 7,
+    "fullParentNormalInstructions": 264,
+    "fullParentNormalJumps": 42,
+    "fullParentNormalCalls": 52,
+    "negativeCases": 155
+  },
+  "compiledMutants": {
+    "baselinePassed": true,
+    "rejected": 14,
+    "compilationFailures": 0,
+    "recognizedByStructuredAssertionResults": true,
+    "harnessCorrectionEvidence": "mutant-harness-correction.json"
+  },
+  "workerSourceFreeze": {
+    "sourceToolProjectFiles": 12,
+    "sourceSetSha256": "e659a6353c45dcde87bc139075c738664ecd7a040eb1a744c821c51d7963bbab"
+  },
+  "freshSourceValidation": {
+    "workerRun": false,
+    "parentAcceptanceRequired": true,
+    "preparedCopyOnly": true,
+    "passedClaimed": false
+  }
+}

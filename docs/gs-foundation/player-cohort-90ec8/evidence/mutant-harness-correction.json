@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "scope": "New mutant runner only; no production or managed test changes",
+  "reason": "Suite catches Check failures and returns exit1 plus structured failed-result JSON; old runner expected an unhandled-exception marker",
+  "oldRunnerSha256": "b98402e6a78a156ab5eaf4c9f5ba9962b69cc0214c33f0ec72b644d998eb81e5",
+  "newRunnerSha256": "c210e3e526722a530f0c7727ca6ddccf0faae626e6191328b64850c7b4647e87",
+  "observedFirstMutation": {
+    "name": "first constructor clear shortened",
+    "exit": 1,
+    "reportPassed": false,
+    "assertion": "FAIL: first actual clear stops exactly at 160"
+  },
+  "newAcceptance": "exit1, exact result schema, passed=false, failed group beginning with one of the three exact Check/Throws assertion prefixes and matching stderr; compile and baseline/golden checks unchanged",
+  "assertionFormats": [
+    "System.Exception: FAIL: ",
+    "System.Exception: FAIL missing exception: ",
+    "System.Exception: FAIL wrong exception: "
+  ],
+  "secondObservedMutation": {
+    "name": "negative count allowed outside fresh scope",
+    "exit": 1,
+    "reportPassed": false,
+    "assertion": "FAIL missing exception: NEW nonzero-count scope refusal"
+  }
+}
