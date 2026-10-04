@@ -1,0 +1,48 @@
+{
+  "status": "PROPOSAL_ONLY_NO_PRODUCTION_EDITS",
+  "baselineCommit": "6d7b5aaa2f8d6cee335ff98ffdaf249389c8c84f",
+  "recommendedSlice": "fresh owning batch at4ab78a plus actual4ac0a4 store; no epoll_wait/combined facade yet",
+  "proposedShared": [
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxInstalledAsyncOwner.cs",
+      "beforeSha256": "1fb4b04642bb1ca1108e08f9290dbbbd4dd9cd0c81ce5487ddb4ab50382ed56a",
+      "role": "Make installed owner partial only; new same-class code accesses actual private state, never NewStateForTest"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+      "beforeSha256": "845ff4efe74a226fe8f32c291631735adece84c5d2c3b24bf1bf3fbcd9f1d553",
+      "role": "NEW active-batch public shutdown/reentrancy refusal; preserve native close order"
+    }
+  ],
+  "proposedNew": [
+    {
+      "path": "server/GS/AsyncStream/New_AsyncBatchField98.cs",
+      "role": "Actual same-body source+98 store and matched installed session admission; exact Batch test IVT"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAcceptBatch.cs",
+      "role": "Bounded fresh batch, fixed real helper loop, private owner field98 bridge, source rollback and NEW pending cleanup policy; exact Batch test IVT"
+    }
+  ],
+  "readOnlyDependencies": [
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs",
+      "sha256": "01e6d907db361099c6a7f0897f14cf5665be6dca85aabbfa924b43f692bd206e"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_EpollRegistration.cs",
+      "sha256": "156e0959b11a8343b7e768d0996822643416e545d1df0e201867934133e1cc52"
+    },
+    {
+      "path": "server/GS/AsyncStream/New_InstalledAsyncOwnership.cs",
+      "sha256": "fe5a7a69a13c6f60322544e681df979d54529f2e9c0ec50efe6779de59c8d777"
+    },
+    {
+      "path": "server/GS/AsyncStream/New_AsyncResourceSession.cs",
+      "sha256": "894ce735cca8f8ee0a9e26960fd714b59a7e443899ecaf63595c1f60ed4b48e2"
+    }
+  ],
+  "projectGraphChanges": [],
+  "existingOperationBodyChanges": [],
+  "noSourceReturnForNewExceptions": true
+}

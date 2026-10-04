@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "stage": 162,
+  "sourceOnly": true,
+  "runtimeImplementationAccepted": false,
+  "parentBaseline": "7f927f9c3759e208c98535b2328af08051413d56",
+  "manifestSha256": "62324421c46541cbab55081da3ff9615f710b959aa2ee0416aa32809cc29bbdc",
+  "payloadFiles": 7,
+  "parentIndependentValidation": {
+    "ranges": 28,
+    "directCalls": 12,
+    "indirectCallSites": 6,
+    "functions": 4,
+    "evidenceNegativeCases": 4,
+    "managedSourcePins": 6,
+    "originalExecuted": false,
+    "dotnetExecuted": false
+  },
+  "findings": [
+    "4ab78a uses actual helper4ab4e6, then4ac0a4 stores acceptor+40 into the same stream+98. Field40 is nullable Unknown until actual epoll succeeds and explicitly writes0.",
+    "Output capacity and acceptor+08 success limit are separate source inputs. Helper-2 ends successfully; other helper failure reverses newly accepted rows and calls actual virtual Release.",
+    "New accepted records carry an owning reference. Packed readiness events copy borrowed pointers without AddRef, so they require different lifetime handling.",
+    "4abb42 resets count and calls accept then event copy. Event-copy failure can leave accepted owning rows; return0 is not proof of no resources.",
+    "The application caller performs actual session admission and receive/dispatch. No application callback placeholder is needed or permitted to claim recovery of those operations."
+  ],
+  "nextBoundary": "A fresh owned batch can be implemented with explicit bounded NEW ownership/cleanup policy. Packed12 event storage, safe installed-event lookup, combined partial results and application sessions remain unimplemented."
+}
