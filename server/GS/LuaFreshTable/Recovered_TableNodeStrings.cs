@@ -9,14 +9,16 @@ public enum New_TableNodeOutcome
     UnsupportedNonNullNext, CollisionBranchUnimplemented, FirstFreeUnavailableAfterKey,
     FirstFreeScanUnimplementedAfterKey, RehashUnimplementedAfterKey, PreviousWriteIncomplete,
     ForeignClosureOwner, ClosureUnavailable, StackValueUnavailable, MetadataBudgetRejected,
-    ManagedMetadataAllocationFailed, StackValueChangedAfterKey, StringProducerIncomplete
+    ManagedMetadataAllocationFailed, StackValueChangedAfterKey, StringProducerIncomplete, NormalChainValueCopied, NewCyclicChainRejected,
+    NewCollisionFirstFreeUnavailable, RelocationBranchUnimplemented, NewLinkMetadataBudgetRejected
 }
 public readonly record struct New_TableNodeReferenceObservation<T>(bool IsKnown, T? Reference) where T : class;
 public readonly record struct New_TableNodeResult(New_TableNodeOutcome Outcome, New_TableNodePosition? Node,
     bool KeyFirstWordWritten = false, bool KeyReferenceWritten = false,
-    bool ValueFirstWordWritten = false, bool ValueReferenceWritten = false, uint? StoppedBeforeAddress = null)
+    bool ValueFirstWordWritten = false, bool ValueReferenceWritten = false, uint? StoppedBeforeAddress = null,
+    bool ChainTailWritten = false, bool ChainHeadWritten = false, int FirstFreeMoves = 0)
 {
-    public int? ValueByteOffset => Outcome is New_TableNodeOutcome.ValuePositionReturned or New_TableNodeOutcome.NormalNilMainValueCopied or New_TableNodeOutcome.NormalExistingValueCopied ? 16 : null;
+    public int? ValueByteOffset => Outcome is New_TableNodeOutcome.ValuePositionReturned or New_TableNodeOutcome.NormalNilMainValueCopied or New_TableNodeOutcome.NormalExistingValueCopied or New_TableNodeOutcome.NormalChainValueCopied ? 16 : null;
     public bool ReturnsOriginalNilSingleton => Outcome == New_TableNodeOutcome.NilSingletonReturned;
     public ulong? OriginalPointerReturn => null;
     public bool NativeExecutionOccurred => false;
@@ -99,7 +101,7 @@ public sealed partial class Recovered_TableNodes
     internal void Recovered_ValueReferenceAtF92d50(int index, Recovered_ClosureAtF89ce4 closure)
     { _closureValues![index] = closure; _known!.AsSpan(index * 40 + 24, 8).Fill((byte)New_TableByteKind.ManagedReference); }
     internal void NewStopStringWrite() => _stringWriteStopped = true;
-    private void NewReleaseStringValueReferences() { _stringKeys = null; _closureValues = null; }
+    private void NewReleaseStringValueReferences() { _stringKeys = null; _closureValues = null; NewReleaseNodeLinks(); }
 }
 internal readonly record struct New_NodeSourceWord(ulong Bits, byte KnownMask);
 internal readonly record struct New_NodeClosureSource(New_StackPosition Position, Recovered_ClosureAtF89ce4 Closure, New_NodeSourceWord FirstWord);
@@ -137,6 +139,7 @@ public static partial class Recovered_TableNodeStrings
         if (lookup.Outcome is not (New_TableNodeOutcome.NilSingletonReturned or New_TableNodeOutcome.ValuePositionReturned))
         { nodes.NewStopStringWrite(); return lookup; }
         bool inserted = lookup.Outcome == New_TableNodeOutcome.NilSingletonReturned;
+        if (!inserted) index = lookup.Node!.Value.Index; // actual chain hit, not necessarily the main slot
         if (inserted)
         {
             // Lookup already read the actual key type. A different string in the same main slot reaches collision handling.
@@ -166,19 +169,7 @@ public static partial class Recovered_TableNodeStrings
     private static New_TableNodeResult StopAfterKey(Recovered_TableNodes nodes, int index, New_TableNodeOutcome outcome, uint address)
     { nodes.NewStopStringWrite(); return new(outcome, nodes.GetPosition(index), true, true, StoppedBeforeAddress: address); }
     private static New_TableNodeResult Lookup(Recovered_TableNodes nodes, int index, Recovered_StringAtF8ed61 key)
-    {
-        if (!nodes.TryReadNodeType(index, 0, out int type)) return new(New_TableNodeOutcome.KeyTypeUnavailable, nodes.GetPosition(index), StoppedBeforeAddress: 0xf8f309);
-        if (type == 3)
-        {
-            var existing = nodes.NewObserveStringKey(index);
-            if (!existing.IsKnown || existing.Reference is null || existing.Reference.NewStorageReleased)
-                return new(New_TableNodeOutcome.KeyIdentityUnavailable, nodes.GetPosition(index), StoppedBeforeAddress: 0xf8f314);
-            if (ReferenceEquals(existing.Reference, key)) return new(New_TableNodeOutcome.ValuePositionReturned, nodes.GetPosition(index));
-        }
-        else if (type != 1) return new(New_TableNodeOutcome.UnsupportedKeyType, nodes.GetPosition(index), StoppedBeforeAddress: 0xf8f30b);
-        var next = nodes.ReadNullNext(index);
-        return new(next, nodes.GetPosition(index), StoppedBeforeAddress: next == New_TableNodeOutcome.NilSingletonReturned ? null : 0xf8f32cU);
-    }
+        => LookupChain(nodes, index, key);
     private static New_TableNodeOutcome? Admit(Recovered_TableOwner owner, Recovered_TableAtF8f6e8 table,
         Recovered_StringAtF8ed61 key, out Recovered_TableNodes? nodes, out int index)
     {

@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("GsFoundation.LuaContextArrayOwned")]
 namespace Jianxia2.Server.GS.LuaFreshTable;
 
-/// <summary>The first nine actual entries of the fixed 35-entry table at 1c1dd80. No function is executable here.</summary>
+/// <summary>The first twenty-three actual entries of the fixed 35-entry table at 1c1dd80. No function is executable here.</summary>
 internal static class Recovered_BaseEntriesAt1c1dd80
 {
     internal static Recovered_StartupFunctionIdentity Identity(int index) => index switch
@@ -16,18 +16,34 @@ internal static class Recovered_BaseEntriesAt1c1dd80
         6 => Recovered_StartupFunctionIdentity.BaseDoStringAtF95bdd,
         7 => Recovered_StartupFunctionIdentity.BaseErrorAtF95559,
         8 => Recovered_StartupFunctionIdentity.BaseForEachAtF96181,
+        9 => Recovered_StartupFunctionIdentity.BaseForEachIAtF9609b,
+        10 => Recovered_StartupFunctionIdentity.BaseGcInfoAtF959d5,
+        11 => Recovered_StartupFunctionIdentity.BaseGetGlobalAtF955e5,
+        12 => Recovered_StartupFunctionIdentity.BaseGetTagMethodAtF95951,
+        13 => Recovered_StartupFunctionIdentity.BaseGlobalsAtF95754,
+        14 => Recovered_StartupFunctionIdentity.BaseNewTagAtF956c2,
+        15 => Recovered_StartupFunctionIdentity.BaseNextAtF95aef,
+        16 => Recovered_StartupFunctionIdentity.BasePrintAtF952cf,
+        17 or 19 => Recovered_StartupFunctionIdentity.BaseRawGetAtF957bc,
+        18 or 20 => Recovered_StartupFunctionIdentity.BaseRawSetAtF95807,
+        21 => Recovered_StartupFunctionIdentity.BaseSetGlobalAtF95599,
+        22 => Recovered_StartupFunctionIdentity.BaseSetTagAtF95665,
         _ => throw new ArgumentOutOfRangeException(nameof(index))
     };
     internal static ReadOnlySpan<byte> Name(int index) => index switch
     {
         0 => "_ALERT"u8, 1 => "_ERRORMESSAGE"u8, 2 => "call"u8, 3 => "collectgarbage"u8,
         4 => "copytagmethods"u8, 5 => "dofile"u8, 6 => "dostring"u8, 7 => "error"u8, 8 => "foreach"u8,
+        9 => "foreachi"u8, 10 => "gcinfo"u8, 11 => "getglobal"u8, 12 => "gettagmethod"u8,
+        13 => "globals"u8, 14 => "newtag"u8, 15 => "next"u8, 16 => "print"u8,
+        17 => "rawget"u8, 18 => "rawset"u8, 19 => "rawgettable"u8, 20 => "rawsettable"u8,
+        21 => "setglobal"u8, 22 => "settag"u8,
         _ => throw new ArgumentOutOfRangeException(nameof(index))
     };
 }
 public sealed partial class Recovered_ClosureAtF89ce4
 {
-    internal bool NewHasProvedZeroUpvalueFunctionIdentity => _function is >= Recovered_StartupFunctionIdentity.ErrorReporterAtF8e328 and <= Recovered_StartupFunctionIdentity.BaseForEachAtF96181;
+    internal bool NewHasProvedZeroUpvalueFunctionIdentity => _function is >= Recovered_StartupFunctionIdentity.ErrorReporterAtF8e328 and <= Recovered_StartupFunctionIdentity.BaseSetTagAtF95665;
     private void Recovered_BaseFunctionAtF924c8(Recovered_StartupFunctionIdentity identity)
     { _function = identity; Array.Fill(_known!, (byte)New_ClosureByteKind.SymbolicFunction, 0, 8); }
     internal void Recovered_FinishBaseFunctionAtF924c8(int index)

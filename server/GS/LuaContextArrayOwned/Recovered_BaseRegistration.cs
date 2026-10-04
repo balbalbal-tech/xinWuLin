@@ -6,7 +6,7 @@ public enum New_BaseRegistrationPhase
 {
     NotEntered, Running, BorrowedStartupUnavailable, ClosureStopped, InternStopped,
     ContextUnsupported, LookupUnsupported, TagUnsupported, NodeStopped, PopStopped,
-    PendingCollisionAtF8fa4f, UnsupportedLaterEntry, ManagedExceptionStopped, NewDisposed
+    PendingCollisionAtF8fa4f, UnsupportedLaterEntry, ManagedExceptionStopped, NewDisposed, PendingRelocationAtF8fa8a
 }
 public readonly record struct New_BaseRegistrationStep(int Entry, uint Address);
 public readonly record struct New_BaseEntryReceipt(int Index, Recovered_ClosureAtF89ce4? Closure,
@@ -17,16 +17,16 @@ public readonly record struct New_BaseEntryReceipt(int Index, Recovered_ClosureA
 /// <summary>
 /// Actual fixed f9fb53 loop prefix from f96bd0, borrowing one completed cold receiver.
 /// NEW one-shot, same-thread exclusive admission; native library bodies/EH/GC are not executed.
-/// The original loop count is35. Entries0..8 are evidenced here; collision stops entry8 before source return.
+/// The original loop count is35. Entries0..22 are evidenced here; relocation stops entry22 before source return.
 /// </summary>
 public sealed class Recovered_BaseRegistrationPrefix : IDisposable
 {
     private static readonly object ClaimLock = new();
     private static readonly ConditionalWeakTable<Recovered_ColdStartup, Recovered_BaseRegistrationPrefix> Claims = new();
     private Recovered_ColdStartup? _startup;
-    private readonly New_BaseEntryReceipt[] _entries = new New_BaseEntryReceipt[9];
-    private readonly List<New_BaseRegistrationStep> _trace = new(160);
-    private readonly long _nodeReferenceBudget;
+    private readonly New_BaseEntryReceipt[] _entries = new New_BaseEntryReceipt[23];
+    private readonly List<New_BaseRegistrationStep> _trace = new(400);
+    private readonly long _nodeReferenceBudget, _nodeLinkBudget;
     private bool _entered;
     public New_BaseRegistrationPhase Phase { get; private set; }
     public int CompletedEntries { get; private set; }
@@ -37,13 +37,13 @@ public sealed class Recovered_BaseRegistrationPrefix : IDisposable
     public bool NativeFunctionBodyExecuted => false;
     public New_StringResizeOperation? PendingInternOperation { get; private set; }
     public New_BaseEntryReceipt ObserveEntry(int index)
-    { if (Phase == New_BaseRegistrationPhase.NewDisposed) throw new ObjectDisposedException(nameof(Recovered_BaseRegistrationPrefix)); if (index is < 0 or > 8) throw new ArgumentOutOfRangeException(nameof(index)); return _entries[index]; }
+    { if (Phase == New_BaseRegistrationPhase.NewDisposed) throw new ObjectDisposedException(nameof(Recovered_BaseRegistrationPrefix)); if (index is < 0 or > 22) throw new ArgumentOutOfRangeException(nameof(index)); return _entries[index]; }
     public New_BaseRegistrationStep[] NewCopyTrace() => _trace.ToArray();
-    public Recovered_BaseRegistrationPrefix(Recovered_ColdStartup startup, long maximumNodeReferenceBytes = 4 * 1024 * 1024)
+    public Recovered_BaseRegistrationPrefix(Recovered_ColdStartup startup, long maximumNodeReferenceBytes = 4 * 1024 * 1024, long maximumNodeLinkBytes = 4 * 1024 * 1024)
     {
         ArgumentNullException.ThrowIfNull(startup);
-        if (maximumNodeReferenceBytes is < 0 or > 64 * 1024 * 1024) throw new ArgumentOutOfRangeException(nameof(maximumNodeReferenceBytes));
-        _nodeReferenceBudget = maximumNodeReferenceBytes; _startup = startup;
+        if (maximumNodeReferenceBytes is < 0 or > 64 * 1024 * 1024 || maximumNodeLinkBytes is < 0 or > 64 * 1024 * 1024) throw new ArgumentOutOfRangeException(nameof(maximumNodeReferenceBytes));
+        _nodeReferenceBudget = maximumNodeReferenceBytes; _nodeLinkBudget = maximumNodeLinkBytes; _startup = startup;
         lock (ClaimLock)
         {
             if (Claims.TryGetValue(startup, out _)) throw new InvalidOperationException("NEW one-shot fixed library prefix already claimed.");
@@ -68,8 +68,8 @@ public sealed class Recovered_BaseRegistrationPrefix : IDisposable
             for (CurrentEntry = 0; CurrentEntry < 35; CurrentEntry++)
             {
                 Step(0xf9fbbd);
-                // Later source entries are not silently skipped if edited state avoids the proved entry8 collision.
-                if (CurrentEntry >= 9) return Stop(New_BaseRegistrationPhase.UnsupportedLaterEntry, 0xf9fb7c);
+                // Later source entries are not silently skipped if edited state avoids the proved entry22 relocation.
+                if (CurrentEntry >= 23) return Stop(New_BaseRegistrationPhase.UnsupportedLaterEntry, 0xf9fb7c);
                 ref var receipt = ref _entries[CurrentEntry]; receipt = new(CurrentEntry, null, null, null, null, null, null, null, null, false);
                 var push = startup.Storage.Closures.Recovered_PushBaseFunctionAtF9fb8f(CurrentEntry);
                 receipt = receipt with { Closure = push.Closure, Push = push }; Step(0xf9fb8f);
@@ -140,13 +140,14 @@ public sealed class Recovered_BaseRegistrationPrefix : IDisposable
         }
         else
         {
-            write = Recovered_TableNodeStrings.Recovered_WriteClosureAtF8f9bc(storage.Tables, global, key, storage.Closures, _nodeReferenceBudget);
+            write = Recovered_TableNodeStrings.Recovered_WriteChainClosureAtF8f9bc(storage.Tables, global, key, storage.Closures, _nodeReferenceBudget, _nodeLinkBudget);
             Step(0xf92d36);
         }
         receipt = receipt with { Write = write };
-        if (write.Outcome is not (New_TableNodeOutcome.NormalExistingValueCopied or New_TableNodeOutcome.NormalNilMainValueCopied))
+        if (write.Outcome is not (New_TableNodeOutcome.NormalExistingValueCopied or New_TableNodeOutcome.NormalNilMainValueCopied or New_TableNodeOutcome.NormalChainValueCopied))
         {
-            Stop(write.Outcome == New_TableNodeOutcome.CollisionBranchUnimplemented ? New_BaseRegistrationPhase.PendingCollisionAtF8fa4f : New_BaseRegistrationPhase.NodeStopped,
+            Stop(write.Outcome == New_TableNodeOutcome.RelocationBranchUnimplemented ? New_BaseRegistrationPhase.PendingRelocationAtF8fa8a :
+                write.Outcome == New_TableNodeOutcome.CollisionBranchUnimplemented ? New_BaseRegistrationPhase.PendingCollisionAtF8fa4f : New_BaseRegistrationPhase.NodeStopped,
                 write.StoppedBeforeAddress ?? 0xf92d3b); return false;
         }
         if (!storage.Stack.Recovered_GlobalPopAtF8626f(captured))

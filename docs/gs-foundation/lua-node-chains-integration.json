@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "fd66e39ad0b89ab6be6d40a93a65f18b3321c064",
+  "frozenChecksumsSha256": "972e8af6c67f4147790efb34e5759b4c66573e4567aae70cc11aedcafcb941c7",
+  "payloadFiles": 42,
+  "existingProductionChanges": 6,
+  "newProductionFiles": 1,
+  "parentIndependentValidation": {
+    "configuration": "Release",
+    "newScenarios": 88,
+    "newChecks": 3473,
+    "nodeAndSourceModelChecks": 4997,
+    "sourceRanges": 11,
+    "sourceBytes": 2079,
+    "registrationRecords": 35,
+    "type3JumpTables": 2,
+    "exactBaselineFiles": 346,
+    "compatibilityChecks": 33,
+    "releaseBuilds": 9,
+    "oldBeforeCurrentJsonOutputsIdentical": 7,
+    "oldStartupClosure": [
+      18,
+      13980
+    ],
+    "oldTableNodes": [
+      26,
+      974
+    ],
+    "oldColdStartup": [
+      72,
+      26208
+    ],
+    "oldEightEntryBaseActuallyRunOnBefore": [
+      45,
+      1364
+    ],
+    "oldBaseSourceModelChecks": 598,
+    "oldColdSourceModelChecks": 941,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0,
+    "debugRun": false,
+    "historicalNestedMatricesRerun": false
+  },
+  "parentLogSha256": {
+    "lua-node-chains-parent-clean.txt": "26c31bfd89492ff3ac5ed359f151a62595ae42a28b04170660574ff3ecb873c2",
+    "lua-node-chains-parent-tests.txt": "97ea3cd10f1230f30723eb3e63b999aa2d53d0609d57a453423671eedc3babb5"
+  },
+  "reachedDefaultState": {
+    "completedEntries": 22,
+    "pendingEntryIndex": 22,
+    "pendingName": "settag",
+    "stopBeforeAddress": "f8fa8a",
+    "strings": 41,
+    "closures": 24,
+    "top": 1,
+    "firstFreeIndex": 25,
+    "sourceB0": 165935
+  },
+  "boundaries": [
+    "Actual same-owner chain lookup, chain-head insertion, key writes, firstfree scan, final value copy and captured-top pop execute in source order.",
+    "Node positions are same-storage managed identities, not fabricated native pointer values; only same-array index order substitutes the proved address comparison.",
+    "New backing budgets/lifetime are separate from source B0; failed writes retain actual reached prefixes and cleanup frees held backing.",
+    "The old bounded public setter keeps its documented narrow contract; registration uses the new proved internal chain path.",
+    "Old eight-entry base behavior changes intentionally to22; its original executable outputs are preserved and rerun on the exact before graph, not claimed unchanged on the new graph.",
+    "Resident-node relocation, node rehash, remaining registration tail, library function bodies, native EH/GC and full server readiness remain unimplemented.",
+    "No original GS/vendor-native/Lua execution or worlddb authority."
+  ]
+}

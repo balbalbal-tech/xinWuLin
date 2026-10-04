@@ -88,7 +88,7 @@ public sealed class Recovered_ColdStartup : IDisposable
     public bool GlobalPopped { get; private set; }
     public New_StartupStep[] NewCopyTrace() => _trace.ToArray();
     public long NewOwnedBackingBytes => Storage.NewOwnedBackingBytes + (Context?.NewOwnedArrayBackingBytes ?? InitialContext?.NewOwnedArrayBackingBytes ?? 0) +
-        (GlobalTable is { NewStorageReleased: false } table ? table.NodesAt00?.NewStringValueReferenceBackingBytes ?? 0 : 0);
+        (GlobalTable is { NewStorageReleased: false } table ? (table.NodesAt00?.NewStringValueReferenceBackingBytes ?? 0) + (table.NodesAt00?.NewNodeLinkBackingBytes ?? 0) : 0);
 
     private Recovered_ColdStartup(int rawStackArgument, New_ColdStartupLimits limits)
     {

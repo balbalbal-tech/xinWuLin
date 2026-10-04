@@ -583,6 +583,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The next Player member](player-child-872e8/README.md) now owns the same proved fresh header representation and reads its actual root during cleanup. Full normal closures match after only known call displacements are normalized; the original4f42e0 entry is kept distinct from the managed4f3ebe representation reuse. Independent Debug/Release each pass881 assertions/eight refusal or failure cases and395,186 shared-header checks. Thirteen full FDE functions, six equivalence pairs,35 static negatives, twelve unchanged dependencies and the clean full server pass. [Integration evidence](player-child-872e8-integration.json) records ten worker-killed mutants and acceptance of this prerequisite, reducing independently unclosed members from28 to27. The actual prefix remains33 calls until a separate source-order composition extends it; nonempty cleanup, native EH and whole Player remain open.
 
+## Stage 132: real Lua node chains and22 completed base registrations
+
+[The node-chain path](lua-node-chains/README.md) now follows actual same-owner links, inserts at a chain head, scans the real firstfree field, and copies into the actual lookup slot. Base registration completes22 entries, including the existing string-bucket growth, then retains the settag push/intern prefix before unimplemented resident-node relocation. Independent Release acceptance passes88 scenarios/3,473 checks,4,997 source/model checks and33 compatibility cases. Nine clean builds preserve seven unaffected old JSON outputs; the original eight-entry base is separately rerun on its before graph. All346 baseline files reconstruct exactly and the clean full server builds0/0. [Integration evidence](lua-node-chains-integration.json) records41 strings,24 closures,top1,firstfree25 and sourceB0=165935. Relocation, node rehash and executable libraries remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

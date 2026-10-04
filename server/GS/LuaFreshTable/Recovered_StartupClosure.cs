@@ -8,7 +8,7 @@ public sealed partial class Recovered_TableOwner
 }
 public enum New_ClosureByteKind : byte { Unknown, SourceScalar, SourceNullPointer, ManagedReference, SymbolicFunction }
 public readonly record struct New_ClosureByteObservation(byte? Value, New_ClosureByteKind Kind);
-public enum Recovered_StartupFunctionIdentity { ErrorReporterAtF8e328, BaseAlertAtF950f4, BaseErrorMessageAtF95143, BaseCallAtF95ce0, BaseCollectGarbageAtF95a5a, BaseCopyTagMethodsAtF956f1, BaseDoFileAtF95c7e, BaseDoStringAtF95bdd, BaseErrorAtF95559, BaseForEachAtF96181 }
+public enum Recovered_StartupFunctionIdentity { ErrorReporterAtF8e328, BaseAlertAtF950f4, BaseErrorMessageAtF95143, BaseCallAtF95ce0, BaseCollectGarbageAtF95a5a, BaseCopyTagMethodsAtF956f1, BaseDoFileAtF95c7e, BaseDoStringAtF95bdd, BaseErrorAtF95559, BaseForEachAtF96181, BaseForEachIAtF9609b, BaseGcInfoAtF959d5, BaseGetGlobalAtF955e5, BaseGetTagMethodAtF95951, BaseGlobalsAtF95754, BaseNewTagAtF956c2, BaseNextAtF95aef, BasePrintAtF952cf, BaseRawGetAtF957bc, BaseRawSetAtF95807, BaseSetGlobalAtF95599, BaseSetTagAtF95665 }
 public readonly record struct New_ClosureRootObservation(bool IsKnown, Recovered_ClosureAtF89ce4? Closure, uint? SourceStoreAddress);
 public readonly record struct New_StackClosureObservation(bool IsKnown, Recovered_ClosureAtF89ce4? Closure);
 

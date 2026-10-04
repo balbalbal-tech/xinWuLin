@@ -26,10 +26,12 @@ public static partial class Recovered_TableNodeStrings
         if (admission.HasValue) return new(admission.Value, null);
         if (key.Owner.NewHasPendingStringResizeForNodeWrite) return new(New_TableNodeOutcome.StringProducerIncomplete, null);
         if (nodes!.NewStringWriteIncomplete) return new(New_TableNodeOutcome.PreviousWriteIncomplete, expected);
-        if (expected.Storage != nodes || expected.Index != index || !nodes.NewHasStringValueReferences)
+        if (expected.Storage != nodes || expected.Index < 0 || expected.Index >= nodes.Count || !nodes.NewHasStringValueReferences)
             return new(New_TableNodeOutcome.TableStateUnavailable, null);
         var lookup = Lookup(nodes, index, key);
         if (lookup.Outcome != New_TableNodeOutcome.ValuePositionReturned) return lookup;
+        if (lookup.Node != expected) return new(New_TableNodeOutcome.TableStateUnavailable, null);
+        index = expected.Index;
         var unavailable = Capture(owner, closures, out var source);
         if (unavailable.HasValue) return new(unavailable.Value, expected);
         nodes.Recovered_ValueWordAtF92cd4(index, source.FirstWord);
