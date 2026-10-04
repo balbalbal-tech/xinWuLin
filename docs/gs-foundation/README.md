@@ -451,6 +451,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The owned string path](lua-string-storage/README.md) now uses the same actual bucket owner for full-byte lookup, node creation, linking/count updates and source-ordered resizing. Independent validation passes seventeen scenarios /13,828 assertions and2,069 source/model checks; eight old suites retain twenty identical outputs. Thirty-six builds, seventeen compatibility cases, exact reconstruction of143 historical files, default references and the clean full server pass. Same-hash strings with different tails remain distinct. Failed growth preserves the actual inserted prefix; old arrays expire while existing string identities survive successful growth. [Integration evidence](lua-string-storage-integration.json) records the explicit managed-reference adaptation; keywords, GC and full VM creation remain separate.
 
+## Stage 99: section existence and source-ordered INI integer pairs
+
+[The two INI getters](ini-momentum-getters/README.md) now preserve exact section-hash identity, caller priors,63-byte truncation and partial assignment. A comma writes second before first, including aliased outputs; a later NEW conversion refusal retains the earlier write. Independent Debug/Release each pass16,731 new assertions,953 unchanged Config assertions and39,023 current Tab assertions. Twenty-eight static negatives, ten compiled mutants, a44-file fresh snapshot repeating both configurations, historical frozen/source checks and the clean full server pass. [Integration evidence](ini-momentum-getters-integration.json) records these prerequisites without claiming the momentum loader or preceding Player gap is closed.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

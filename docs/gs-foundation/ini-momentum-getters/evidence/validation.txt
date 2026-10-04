@@ -1,0 +1,256 @@
+Original input code was never executed. Official .NET8 SDK; default references; serial -m:1.
+
+getter-static exit 0
+PASS: two getter bodies, complete query/hash/parser ranges, 3 concrete slots and 5 import identities; static bytes only
+
+getter-static-negatives exit 0
+PASS: 28 static contract negatives; full frozen instruction/byte evidence reproduced
+
+historical-frozen exit 0
+server/GS/Configuration/Recovered.GsConfiguration.csproj: OK
+server/GS/Configuration/Recovered_ByteContract.cs: OK
+tests/GsFoundation.Configuration/Program.cs: OK
+tests/GsFoundation.Configuration/Recovered.GsConfiguration.Tests.csproj: OK
+tests/GsFoundation.Configuration/generate_reference_vectors.py: OK
+tests/GsFoundation.Configuration/reference-vectors.json: OK
+
+historical-static exit 0
+PASS: 193 static evidence checks; elf=verified; source backups=not supplied
+Scope: exact static bytes plus our transcription tests; original GS/Lua never executed
+
+getters-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.26
+
+getters-Debug exit 0
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+old-config-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.71
+
+old-config-Debug exit 0
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+C# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation
+
+current-tab-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.47
+
+current-tab-Debug exit 0
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Name-filter-qualified rows: 3852 successful, 3 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+Name-filter-qualified rows: 4698 successful, 247 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+getters-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.03
+
+getters-Release exit 0
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+old-config-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.55
+
+old-config-Release exit 0
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+C# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation
+
+current-tab-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.29
+
+current-tab-Release exit 0
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Name-filter-qualified rows: 3852 successful, 3 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+Name-filter-qualified rows: 4698 successful, 247 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+Compiled managed mutants:
+[
+  {
+    "name": "missing invents zero prior",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: missing preserves both real priors"
+  },
+  {
+    "name": "wrong capacity",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: 64 buffer comma boundary 30"
+  },
+  {
+    "name": "last comma replaces first",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: pair case 1,2,3"
+  },
+  {
+    "name": "second write missing",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: pair collision shares existing slot"
+  },
+  {
+    "name": "first write missing",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: pair collision shares existing slot"
+  },
+  {
+    "name": "no comma falsely successful",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: pair case "
+  },
+  {
+    "name": "high bytes silently accepted",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: Expected rejection: first conversion rejection after second"
+  },
+  {
+    "name": "overflow silently succeeds",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: Expected rejection: first conversion rejection after second"
+  },
+  {
+    "name": "eager first validation erases partial semantics",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: partial second write retained"
+  },
+  {
+    "name": "section existence inverted",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: empty heading is no node"
+  }
+]
+
+Fresh whitelist-only 44-file candidate snapshot:
+getter-static exit 0
+PASS: two getter bodies, complete query/hash/parser ranges, 3 concrete slots and 5 import identities; static bytes only
+
+getter-static-negatives exit 0
+PASS: 28 static contract negatives; full frozen instruction/byte evidence reproduced
+
+historical-frozen exit 0
+server/GS/Configuration/Recovered.GsConfiguration.csproj: OK
+server/GS/Configuration/Recovered_ByteContract.cs: OK
+tests/GsFoundation.Configuration/Program.cs: OK
+tests/GsFoundation.Configuration/Recovered.GsConfiguration.Tests.csproj: OK
+tests/GsFoundation.Configuration/generate_reference_vectors.py: OK
+tests/GsFoundation.Configuration/reference-vectors.json: OK
+
+historical-static exit 0
+PASS: 193 static evidence checks; elf=verified; source backups=not supplied
+Scope: exact static bytes plus our transcription tests; original GS/Lua never executed
+
+getters-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.08
+
+getters-Debug exit 0
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+old-config-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.68
+
+old-config-Debug exit 0
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+C# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation
+
+current-tab-build-Debug exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.80
+
+current-tab-Debug exit 0
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Name-filter-qualified rows: 3852 successful, 3 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+Name-filter-qualified rows: 4698 successful, 247 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+getters-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.15
+
+getters-Release exit 0
+PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented
+
+old-config-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.70
+
+old-config-Release exit 0
+PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs
+C# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation
+
+current-tab-build-Release exit 0
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.48
+
+current-tab-Release exit 0
+Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered
+Name-filter-qualified rows: 3852 successful, 3 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+Real 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered
+Name-filter-qualified rows: 4698 successful, 247 default, 0 domain refusals; these are column-2 getter calls only, not complete loader
+PASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment
+
+Full server build is reserved for parent integration. No bare parallel build was claimed.

@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "scopedDirectories": [
+    "tests/GsFoundation.IniMomentumGetters",
+    "tools/gs_ini_momentum_getters",
+    "docs/gs-foundation/ini-momentum-getters"
+  ],
+  "newFiles": [
+    {
+      "path": "docs/gs-foundation/ini-momentum-getters/README.md",
+      "sha256": "cc10ce5a5fd4ba84eef3dc29579f681c74064a793272b015d7cc3250d405a13f"
+    },
+    {
+      "path": "docs/gs-foundation/ini-momentum-getters/evidence/KIniFile.before.cs.txt",
+      "sha256": "a3b3a16ab77b8c7f4176df2f348cc2a1ed5f94b97af87b54139686292ef24564"
+    },
+    {
+      "path": "docs/gs-foundation/ini-momentum-getters/evidence/KIniFile.cs.diff",
+      "sha256": "8ad1ede0dbc842b5cb051a3edaf51dd4477d23e312164cd382fc238ff0d13f21"
+    },
+    {
+      "path": "docs/gs-foundation/ini-momentum-getters/evidence/getter-contract.json",
+      "sha256": "c6a3dae9574e6b3592b7fcae5caa4dde48b5e010ec49760ad7a005fc6b8eae03"
+    },
+    {
+      "path": "docs/gs-foundation/ini-momentum-getters/evidence/shared-delta.json",
+      "sha256": "4f9cffd319e0ebee9d605ca98971dbe42c08a4c4120153245d3374e6bd96700f"
+    },
+    {
+      "path": "docs/gs-foundation/ini-momentum-getters/evidence/validation.txt",
+      "sha256": "1a4aef7cb5213f88371bc674348ed449789407cf29af65471bd6ed564cdbd514"
+    },
+    {
+      "path": "tests/GsFoundation.IniMomentumGetters/GsFoundation.IniMomentumGetters.Tests.csproj",
+      "sha256": "7385918f4400bf3ce25ceae7f95dda305ff9e35bc80bec0b17aa1f746d4b890c"
+    },
+    {
+      "path": "tests/GsFoundation.IniMomentumGetters/Program.cs",
+      "sha256": "d8473d93ff5c87cb6c9ea06bccf54e1891bd266f2b8dc0aeeb9e4d577f6527eb"
+    },
+    {
+      "path": "tools/gs_ini_momentum_getters/check_whitelist.py",
+      "sha256": "e9b7b8f75d88b5d79a079ee52756c4b6be50da542c70b4bca478fbdb1878ef2d"
+    },
+    {
+      "path": "tools/gs_ini_momentum_getters/prepare_isolated_validation.py",
+      "sha256": "043db4be808939efa88086dd6ff6d69860d7e87526932986d1fba38730b44fff"
+    },
+    {
+      "path": "tools/gs_ini_momentum_getters/run_checks.py",
+      "sha256": "1d07aa47629335379dd4cc2c86c76c8d9caad044d3793e7b6cfa0821f709aed3"
+    },
+    {
+      "path": "tools/gs_ini_momentum_getters/test_compiled_mutants.py",
+      "sha256": "f5481ab9a590dd9e30eab37ad522a02a225b20b412278e83f905b20c00e87c7f"
+    },
+    {
+      "path": "tools/gs_ini_momentum_getters/test_static_contract.py",
+      "sha256": "e4fdc4772ac68bd7e832e94beb79730beaea3545e40c8afa7e5c1b6423224a89"
+    },
+    {
+      "path": "tools/gs_ini_momentum_getters/verify_elf.py",
+      "sha256": "2d8d92160cee64d755bdf2e7e154e2258ed013537058cd9ced2e8936ead5183b"
+    }
+  ],
+  "changedFiles": [
+    {
+      "path": "server/GS/Configuration/KIniFile.cs",
+      "oldSha256": "a3b3a16ab77b8c7f4176df2f348cc2a1ed5f94b97af87b54139686292ef24564",
+      "newSha256": "247aa751d87165264a44c9ae6f6c70c73dd074a9e849c95b82577a694d10dbd6"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "docs/gs-foundation/config-dotnet/API.md",
+      "sha256": "06c96a14071d46a660c47230e4ac1bbf2db50d1d744ca380ae4c30735abd1c83",
+      "oldSha256": "06c96a14071d46a660c47230e4ac1bbf2db50d1d744ca380ae4c30735abd1c83",
+      "newSha256": "06c96a14071d46a660c47230e4ac1bbf2db50d1d744ca380ae4c30735abd1c83"
+    },
+    {
+      "path": "docs/gs-foundation/config-dotnet/FROZEN.sha256",
+      "sha256": "09436b75dda0384280f1c3356bd22c848570de1d2db5b2f0c6efeb405a990da9",
+      "oldSha256": "09436b75dda0384280f1c3356bd22c848570de1d2db5b2f0c6efeb405a990da9",
+      "newSha256": "09436b75dda0384280f1c3356bd22c848570de1d2db5b2f0c6efeb405a990da9"
+    },
+    {
+      "path": "docs/gs-foundation/config-dotnet/README.md",
+      "sha256": "9bb34122ac07a5b4708d1752ac752637e51fd73ef3504601ab9a3c3e6479b966",
+      "oldSha256": "9bb34122ac07a5b4708d1752ac752637e51fd73ef3504601ab9a3c3e6479b966",
+      "newSha256": "9bb34122ac07a5b4708d1752ac752637e51fd73ef3504601ab9a3c3e6479b966"
+    },
+    {
+      "path": "docs/gs-foundation/config-dotnet/integration-verification.json",
+      "sha256": "faa41f752d9f936752432db8055a2d075f93acb2ef1651eca6b35c69164248d3",
+      "oldSha256": "faa41f752d9f936752432db8055a2d075f93acb2ef1651eca6b35c69164248d3",
+      "newSha256": "faa41f752d9f936752432db8055a2d075f93acb2ef1651eca6b35c69164248d3"
+    },
+    {
+      "path": "docs/gs-foundation/config-dotnet/validation.txt",
+      "sha256": "b951d40d790c7351289d9c6d4c639e75333151d7016bd352aa8c707272c6cd93",
+      "oldSha256": "b951d40d790c7351289d9c6d4c639e75333151d7016bd352aa8c707272c6cd93",
+      "newSha256": "b951d40d790c7351289d9c6d4c639e75333151d7016bd352aa8c707272c6cd93"
+    },
+    {
+      "path": "docs/gs-foundation/tab-integer-getter/evidence/KTabFile.before.cs.txt",
+      "sha256": "c2b140fe53e443be6c1e07e7c9b216da4077ee3fd8a94fe07118b02364e150cf",
+      "oldSha256": "c2b140fe53e443be6c1e07e7c9b216da4077ee3fd8a94fe07118b02364e150cf",
+      "newSha256": "c2b140fe53e443be6c1e07e7c9b216da4077ee3fd8a94fe07118b02364e150cf"
+    },
+    {
+      "path": "docs/gs-server-authority/config-loading/CONTRACT.md",
+      "sha256": "a6492666f52ceeec315901bb1fc59d5b10961c0d188c0eb4fb1d69b037e52a59",
+      "oldSha256": "a6492666f52ceeec315901bb1fc59d5b10961c0d188c0eb4fb1d69b037e52a59",
+      "newSha256": "a6492666f52ceeec315901bb1fc59d5b10961c0d188c0eb4fb1d69b037e52a59"
+    },
+    {
+      "path": "docs/gs-server-authority/config-loading/FROZEN.sha256",
+      "sha256": "1a379b19c39e0af70eeed407bf78f34571a598b79d8bc54fa15ac9aa9132d065",
+      "oldSha256": "1a379b19c39e0af70eeed407bf78f34571a598b79d8bc54fa15ac9aa9132d065",
+      "newSha256": "1a379b19c39e0af70eeed407bf78f34571a598b79d8bc54fa15ac9aa9132d065"
+    },
+    {
+      "path": "docs/gs-server-authority/config-loading/README.md",
+      "sha256": "35a4955c5a9ae084fdb0733d3f3b6f6b0bb3b083db8bd71478a468a82d928861",
+      "oldSha256": "35a4955c5a9ae084fdb0733d3f3b6f6b0bb3b083db8bd71478a468a82d928861",
+      "newSha256": "35a4955c5a9ae084fdb0733d3f3b6f6b0bb3b083db8bd71478a468a82d928861"
+    },
+    {
+      "path": "docs/gs-server-authority/config-loading/config_reference.py",
+      "sha256": "b07c8b768615f6d22ed45d273975fd0d91ab8e716cf0472998f13a5d1909a9c1",
+      "oldSha256": "b07c8b768615f6d22ed45d273975fd0d91ab8e716cf0472998f13a5d1909a9c1",
+      "newSha256": "b07c8b768615f6d22ed45d273975fd0d91ab8e716cf0472998f13a5d1909a9c1"
+    },
+    {
+      "path": "docs/gs-server-authority/config-loading/evidence/elf-witness.json",
+      "sha256": "f485abf5c32f20745dd817b3ab7182a8346ef800e0f057b501fdbced3477a9c5",
+      "oldSha256": "f485abf5c32f20745dd817b3ab7182a8346ef800e0f057b501fdbced3477a9c5",
+      "newSha256": "f485abf5c32f20745dd817b3ab7182a8346ef800e0f057b501fdbced3477a9c5"
+    },
+    {
+      "path": "docs/gs-server-authority/config-loading/evidence/source-fixtures.json",
+      "sha256": "d8744a9b3443bb4a73aec2f50323d56ee51021fb4ea5e6f45ce60577f5b9089b",
+      "oldSha256": "d8744a9b3443bb4a73aec2f50323d56ee51021fb4ea5e6f45ce60577f5b9089b",
+      "newSha256": "d8744a9b3443bb4a73aec2f50323d56ee51021fb4ea5e6f45ce60577f5b9089b"
+    },
+    {
+      "path": "docs/gs-server-authority/config-loading/integration-verification.json",
+      "sha256": "fbc50d8ab98ff7a70ae3ac7ad973959e053de503f02b238cf02473ec5f740266",
+      "oldSha256": "fbc50d8ab98ff7a70ae3ac7ad973959e053de503f02b238cf02473ec5f740266",
+      "newSha256": "fbc50d8ab98ff7a70ae3ac7ad973959e053de503f02b238cf02473ec5f740266"
+    },
+    {
+      "path": "docs/gs-server-authority/config-loading/test_reference.py",
+      "sha256": "824620b460e9d9976cce84847846ca707cfdb3edb1ef5e0239351366c686acdf",
+      "oldSha256": "824620b460e9d9976cce84847846ca707cfdb3edb1ef5e0239351366c686acdf",
+      "newSha256": "824620b460e9d9976cce84847846ca707cfdb3edb1ef5e0239351366c686acdf"
+    },
+    {
+      "path": "docs/gs-server-authority/config-loading/validation.txt",
+      "sha256": "d2938e0ef68099e28873a93c0ff9d5c6080dd5b5b69536389f119d6290168d7a",
+      "oldSha256": "d2938e0ef68099e28873a93c0ff9d5c6080dd5b5b69536389f119d6290168d7a",
+      "newSha256": "d2938e0ef68099e28873a93c0ff9d5c6080dd5b5b69536389f119d6290168d7a"
+    },
+    {
+      "path": "docs/gs-server-authority/config-loading/verify_evidence.py",
+      "sha256": "1532436d5bc889583be34297f450a4a605c0ec64fa33d5459cdead8e1d4c6246",
+      "oldSha256": "1532436d5bc889583be34297f450a4a605c0ec64fa33d5459cdead8e1d4c6246",
+      "newSha256": "1532436d5bc889583be34297f450a4a605c0ec64fa33d5459cdead8e1d4c6246"
+    },
+    {
+      "path": "server/GS/Configuration/KTabFile.cs",
+      "sha256": "10d452271091e10eb580d31321f4a938656bb056b132ba6d028a3d6999a26d4d",
+      "oldSha256": "10d452271091e10eb580d31321f4a938656bb056b132ba6d028a3d6999a26d4d",
+      "newSha256": "10d452271091e10eb580d31321f4a938656bb056b132ba6d028a3d6999a26d4d"
+    },
+    {
+      "path": "server/GS/Configuration/Recovered.GsConfiguration.csproj",
+      "sha256": "e642a7c23e84357c431a4b7ad47819227090f0591f9498315c4de48d032deb7d",
+      "oldSha256": "e642a7c23e84357c431a4b7ad47819227090f0591f9498315c4de48d032deb7d",
+      "newSha256": "e642a7c23e84357c431a4b7ad47819227090f0591f9498315c4de48d032deb7d"
+    },
+    {
+      "path": "server/GS/Configuration/Recovered_ByteContract.cs",
+      "sha256": "16a1ac4e7cc88f8f8a7c4aa0cd19ee96337f0bc8a2e6e4998b5bebfd1dc5b3b0",
+      "oldSha256": "16a1ac4e7cc88f8f8a7c4aa0cd19ee96337f0bc8a2e6e4998b5bebfd1dc5b3b0",
+      "newSha256": "16a1ac4e7cc88f8f8a7c4aa0cd19ee96337f0bc8a2e6e4998b5bebfd1dc5b3b0"
+    },
+    {
+      "path": "server/GS/Pak/Recovered.GsPak.csproj",
+      "sha256": "399d48fe23c85b9e4f6062d23ee8f41c6c0e322a8485fa9fc626da866a44d09c",
+      "oldSha256": "399d48fe23c85b9e4f6062d23ee8f41c6c0e322a8485fa9fc626da866a44d09c",
+      "newSha256": "399d48fe23c85b9e4f6062d23ee8f41c6c0e322a8485fa9fc626da866a44d09c"
+    },
+    {
+      "path": "server/GS/Pak/Recovered_KapkArchive.cs",
+      "sha256": "30dcb26ceda531dab4d1dccefe6becfbdc24255ef0b4e56403b81c402c6d7170",
+      "oldSha256": "30dcb26ceda531dab4d1dccefe6becfbdc24255ef0b4e56403b81c402c6d7170",
+      "newSha256": "30dcb26ceda531dab4d1dccefe6becfbdc24255ef0b4e56403b81c402c6d7170"
+    },
+    {
+      "path": "tests/GsFoundation.Configuration/Program.cs",
+      "sha256": "2fe09330d8754236c2df9555d7818f4b6da99e8a5b7e4b5a579156966ff3f5b6",
+      "oldSha256": "2fe09330d8754236c2df9555d7818f4b6da99e8a5b7e4b5a579156966ff3f5b6",
+      "newSha256": "2fe09330d8754236c2df9555d7818f4b6da99e8a5b7e4b5a579156966ff3f5b6"
+    },
+    {
+      "path": "tests/GsFoundation.Configuration/Recovered.GsConfiguration.Tests.csproj",
+      "sha256": "390b4420b611dc9c347a764c07eb3b9a173843e5ee725fad48fb7dbc5fb703f4",
+      "oldSha256": "390b4420b611dc9c347a764c07eb3b9a173843e5ee725fad48fb7dbc5fb703f4",
+      "newSha256": "390b4420b611dc9c347a764c07eb3b9a173843e5ee725fad48fb7dbc5fb703f4"
+    },
+    {
+      "path": "tests/GsFoundation.Configuration/generate_reference_vectors.py",
+      "sha256": "02c9db86971535619b52bf394a743cb0d4905ff35257f784e1432a321902fe50",
+      "oldSha256": "02c9db86971535619b52bf394a743cb0d4905ff35257f784e1432a321902fe50",
+      "newSha256": "02c9db86971535619b52bf394a743cb0d4905ff35257f784e1432a321902fe50"
+    },
+    {
+      "path": "tests/GsFoundation.Configuration/reference-vectors.json",
+      "sha256": "cf25330df45306f8d3c6313797194bb8a56a3f0075066f5ab5be141503ce7dec",
+      "oldSha256": "cf25330df45306f8d3c6313797194bb8a56a3f0075066f5ab5be141503ce7dec",
+      "newSha256": "cf25330df45306f8d3c6313797194bb8a56a3f0075066f5ab5be141503ce7dec"
+    },
+    {
+      "path": "tests/GsFoundation.TabIntegerGetter/GsFoundation.TabIntegerGetter.Tests.csproj",
+      "sha256": "f0c1de97d11c674964c3290083daabe4281017b78d3a1e6f654bd480026e2148",
+      "oldSha256": "f0c1de97d11c674964c3290083daabe4281017b78d3a1e6f654bd480026e2148",
+      "newSha256": "f0c1de97d11c674964c3290083daabe4281017b78d3a1e6f654bd480026e2148"
+    },
+    {
+      "path": "tests/GsFoundation.TabIntegerGetter/Program.cs",
+      "sha256": "a4a0dceece10952230bb33864efba991ea0b981b3ad55d2ec68e79a6472cd72c",
+      "oldSha256": "a4a0dceece10952230bb33864efba991ea0b981b3ad55d2ec68e79a6472cd72c",
+      "newSha256": "a4a0dceece10952230bb33864efba991ea0b981b3ad55d2ec68e79a6472cd72c"
+    },
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+      "oldSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+      "newSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    }
+  ]
+}

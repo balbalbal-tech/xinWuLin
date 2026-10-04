@@ -1,0 +1,53 @@
+--- before/server/GS/Configuration/KIniFile.cs
++++ after/server/GS/Configuration/KIniFile.cs
+@@ -88,4 +88,50 @@
+             ? new(1, Recovered_ByteContract.AtoiDefined(result.Recovered_CopyBytes()))
+             : new(0, defaultValue);
+     }
++
++    // BEGIN recovered momentum getter additions (0xf574d0 / 0xf57f06).
++    /// <summary>
++    /// Vtable +0x30, 0xf574d0. Compare section hash identities; return 1 or 0.
++    /// A heading without an accepted key never creates a section node in this plain parser.
++    /// </summary>
++    public int Recovered_SectionExists(ReadOnlySpan<byte> section)
++        => _sections.ContainsKey(SectionHash(section)) ? 1 : 0;
++
++    /// <summary>
++    /// Vtable +0x60, 0xf57f06. Caller supplies real prior values; no output defaults.
++    /// Found data is limited to 63 bytes. Missing preserves both and returns 0.
++    /// No comma writes only first and returns 0. A comma writes second, then first, and returns 1.
++    /// Equal output references are supported; first is the final value. Unsafe partial overlap is not.
++    /// NEW ASCII/signed-32 guards execute per conversion: an earlier second write survives a
++    /// rejected first conversion. An exception is not an original function return.
++    /// No required managed allocation follows an output write on a successful path.
++    /// </summary>
++    public int Recovered_GetIntegerPair(ReadOnlySpan<byte> section, ReadOnlySpan<byte> key,
++        ref int first, ref int second)
++    {
++        var result = Recovered_GetString(section, key, null, 64);
++        if (result.Status != 1) return 0;
++        ReadOnlySpan<byte> bytes = result.Recovered_CopyBytes();
++        int comma = bytes.IndexOf((byte)',');
++        if (comma >= 0)
++            second = Recovered_ParsePairIntegerAtF57f06(bytes[(comma + 1)..],
++                "NEW second conversion (0xf57f81) rejected before either output write");
++        first = Recovered_ParsePairIntegerAtF57f06(comma >= 0 ? bytes[..comma] : bytes,
++            comma >= 0 ? "NEW first conversion (0xf57f96) rejected after second output write (0xf57f8d)"
++                       : "NEW first conversion (0xf57f96) rejected before either output write");
++        return comma >= 0 ? 1 : 0;
++    }
++
++    private static int Recovered_ParsePairIntegerAtF57f06(ReadOnlySpan<byte> bytes, string rejectionContext)
++    {
++        // NEW narrow domain: do not infer the original process locale/provider for high bytes.
++        foreach (byte value in bytes)
++            if (value >= 128) throw new ArgumentException(rejectionContext + ": non-ASCII numeric segment.");
++        try { return Recovered_ByteContract.AtoiDefined(bytes); }
++        catch (ArgumentException error)
++        {
++            throw new ArgumentException(rejectionContext + ": signed-32 atoi domain exceeded.", error);
++        }
++    }
++    // END recovered momentum getter additions.
+ }

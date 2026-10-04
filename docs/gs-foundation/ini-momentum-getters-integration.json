@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "7713cbd8724ac5e328a9b74837517c9a698cc8e8",
+  "payloadManifestSha256": "11a4c597a12378d608dae9fb3d2db2f5925ca4f83dd5c7ae19ba1e1eeb3cff5e",
+  "payloadFilesIncludingManifest": 16,
+  "modifiedSharedSources": 1,
+  "unchangedDependencies": 28,
+  "validation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newAssertionsEach": 16731,
+    "oldConfigAssertionsEach": 953,
+    "currentTabAssertionsEach": 39023,
+    "staticNegativeCases": 28,
+    "compiledMutantsRejected": 10,
+    "freshSnapshotFiles": 44,
+    "snapshotRepeatsBothConfigurations": true,
+    "historicalFrozenHashesVerified": true,
+    "historicalSourceChecks": 193,
+    "cleanFullServer": {
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "logSha256": {
+    "snapshot-aggregate.txt": "27ed691f4107028a5fdab7c80cf6e1446baa32bfff1c8d425e9c5654ab135649",
+    "aggregate.txt": "881b969de6af52e92a038fdd18f6bd47a1e529d904c573bfa1adf6f8009f64c6",
+    "snapshot.txt": "ef295cfdb2137fa3eb860f7f4ccb7938811056cdda11a3026bc1626bf7ae36d3",
+    "server-build.txt": "d94f446e4de8602575f370b32a11bc6f8533b4aa1e22337bef2d7222332e20de",
+    "whitelist.txt": "e329dbc6a01e419727b302b5e0da1d6b59d54bb652adce3d66f31b4791c450af",
+    "mutants.txt": "85ff1962106e33d0d4d704bb8b72b2f3cc52a6d67db2d7a837872fc681c2cd42"
+  },
+  "boundaries": [
+    "Section existence uses original hash identity and does not invent nodes for headings without accepted keys.",
+    "Pair getter preserves priors on missing input, writes only first without comma, and writes second before first with comma; same-location ref aliasing is tested.",
+    "NEW per-conversion refusal retains a prior second write, never pretends an original completed return or silently supplies zero.",
+    "Existing KIni methods, current KTab and shared byte parser remain unchanged; historical static evidence is reconstructed separately.",
+    "Getters alone do not complete momentum rules, its shared flag, Player+871a8, or any original GS/native/Lua execution."
+  ]
+}
