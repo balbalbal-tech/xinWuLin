@@ -1,0 +1,83 @@
+{
+  "baselineTargetCommit": "ebc72e7b945e0588849ee6af724858bb168ff12a",
+  "producerPublishedCommit": "daabe6f1d1e647e3e741326179313bd62ddc616b",
+  "files": [
+    {
+      "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+      "sha256": "0c53b25594df2b52b5635bdbcd6272661f7c9605da41924066475b1174b5c602",
+      "bytes": 13456,
+      "scope": "exact-reversible-change",
+      "beforePath": "docs/gs-foundation/setup-headroom/before/server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs"
+    },
+    {
+      "path": "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+      "sha256": "8fecd0172f11b5cb516fd7bf6c2ed780caacea49d1ca63006d9cdca58dd17dd1",
+      "bytes": 10029,
+      "scope": "exact-reversible-change",
+      "beforePath": "docs/gs-foundation/setup-headroom/before/server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs"
+    },
+    {
+      "path": "tests/GsFoundation.TransportBuffer/Program.cs",
+      "sha256": "bfedc8ae05c6fec03aa77a770c46c8756353b41e5f02a5fb07abb1ac015977da",
+      "bytes": 17270,
+      "scope": "exact-reversible-change",
+      "beforePath": "docs/gs-foundation/setup-headroom/before/tests/GsFoundation.TransportBuffer/Program.cs"
+    },
+    {
+      "path": "tests/GsFoundation.TransportBuffer/run_mutations.py",
+      "sha256": "4fbd911ac1e962225de4d510e0921ce3b3ac6c1fc127e87d72e788e7750b7513",
+      "bytes": 4317,
+      "scope": "exact-reversible-change",
+      "beforePath": "docs/gs-foundation/setup-headroom/before/tests/GsFoundation.TransportBuffer/run_mutations.py"
+    },
+    {
+      "path": "tests/GsFoundation.SetupPayload/Program.cs",
+      "sha256": "2c4067ad516e89e431bf91584042e0287670c4e57009471d298497bb4c454ba2",
+      "bytes": 12532,
+      "scope": "exact-reversible-change",
+      "beforePath": "docs/gs-foundation/setup-headroom/before/tests/GsFoundation.SetupPayload/Program.cs"
+    },
+    {
+      "path": "tests/GsFoundation.SetupPayload/run_mutations.py",
+      "sha256": "037b22dd4692c9ff6350910a5362c5269ff006042a5f5668024660bb9b709115",
+      "bytes": 4692,
+      "scope": "exact-reversible-change",
+      "beforePath": "docs/gs-foundation/setup-headroom/before/tests/GsFoundation.SetupPayload/run_mutations.py"
+    },
+    {
+      "path": "server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj",
+      "sha256": "c0fe5b57c4fe13dc1c105aad207c7547ed0f3019e148a5df5fae5b1da32cd30d",
+      "bytes": 684,
+      "scope": "unchanged-build-dependency",
+      "beforePath": "docs/gs-foundation/setup-headroom/before/server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj"
+    },
+    {
+      "path": "server/GS/SetupPayload/GsFoundation.SetupPayload.csproj",
+      "sha256": "be771113fddd19b04298a014b97d989fed13ea50995be74dbfb511a5535c363f",
+      "bytes": 789,
+      "scope": "unchanged-build-dependency",
+      "beforePath": "docs/gs-foundation/setup-headroom/before/server/GS/SetupPayload/GsFoundation.SetupPayload.csproj"
+    },
+    {
+      "path": "server/GS/SetupPayload/Recovered_Mode0SetupFields.cs",
+      "sha256": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb",
+      "bytes": 1491,
+      "scope": "unchanged-build-dependency",
+      "beforePath": "docs/gs-foundation/setup-headroom/before/server/GS/SetupPayload/Recovered_Mode0SetupFields.cs"
+    },
+    {
+      "path": "tests/GsFoundation.TransportBuffer/GsFoundation.TransportBuffer.Tests.csproj",
+      "sha256": "6244dc13362bda4a4daadda7dcc83d6e83b32f6b8d710d4400584ee8cd613af1",
+      "bytes": 828,
+      "scope": "unchanged-build-dependency",
+      "beforePath": "docs/gs-foundation/setup-headroom/before/tests/GsFoundation.TransportBuffer/GsFoundation.TransportBuffer.Tests.csproj"
+    },
+    {
+      "path": "tests/GsFoundation.SetupPayload/GsFoundation.SetupPayload.Tests.csproj",
+      "sha256": "44800a5840df0edc93d63c68b9138a7f5843af70bab0d5cddad6c48e2f50fb0a",
+      "bytes": 816,
+      "scope": "unchanged-build-dependency",
+      "beforePath": "docs/gs-foundation/setup-headroom/before/tests/GsFoundation.SetupPayload/GsFoundation.SetupPayload.Tests.csproj"
+    }
+  ]
+}

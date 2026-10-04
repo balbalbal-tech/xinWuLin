@@ -1,0 +1,306 @@
+{
+  "sharedProductionFiles": 2,
+  "sharedTestFiles": 4,
+  "unchangedBuildDependencies": 5,
+  "beforeSnapshotFiles": 11,
+  "debugRelease": [
+    {
+      "profile": "before-source-before-tests",
+      "copiedSources": [
+        {
+          "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+          "sha256": "0c53b25594df2b52b5635bdbcd6272661f7c9605da41924066475b1174b5c602",
+          "fromBefore": true
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+          "sha256": "8fecd0172f11b5cb516fd7bf6c2ed780caacea49d1ca63006d9cdca58dd17dd1",
+          "fromBefore": true
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/Program.cs",
+          "sha256": "bfedc8ae05c6fec03aa77a770c46c8756353b41e5f02a5fb07abb1ac015977da",
+          "fromBefore": true
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/run_mutations.py",
+          "sha256": "4fbd911ac1e962225de4d510e0921ce3b3ac6c1fc127e87d72e788e7750b7513",
+          "fromBefore": true
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/Program.cs",
+          "sha256": "2c4067ad516e89e431bf91584042e0287670c4e57009471d298497bb4c454ba2",
+          "fromBefore": true
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/run_mutations.py",
+          "sha256": "037b22dd4692c9ff6350910a5362c5269ff006042a5f5668024660bb9b709115",
+          "fromBefore": true
+        },
+        {
+          "path": "server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj",
+          "sha256": "c0fe5b57c4fe13dc1c105aad207c7547ed0f3019e148a5df5fae5b1da32cd30d",
+          "fromBefore": true
+        },
+        {
+          "path": "server/GS/SetupPayload/GsFoundation.SetupPayload.csproj",
+          "sha256": "be771113fddd19b04298a014b97d989fed13ea50995be74dbfb511a5535c363f",
+          "fromBefore": true
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupFields.cs",
+          "sha256": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb",
+          "fromBefore": true
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/GsFoundation.TransportBuffer.Tests.csproj",
+          "sha256": "6244dc13362bda4a4daadda7dcc83d6e83b32f6b8d710d4400584ee8cd613af1",
+          "fromBefore": true
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/GsFoundation.SetupPayload.Tests.csproj",
+          "sha256": "44800a5840df0edc93d63c68b9138a7f5843af70bab0d5cddad6c48e2f50fb0a",
+          "fromBefore": true
+        }
+      ],
+      "runs": [
+        {
+          "module": "TransportBuffer",
+          "configuration": "Debug",
+          "scenarios": 9,
+          "assertions": 200343,
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "module": "SetupPayload",
+          "configuration": "Debug",
+          "scenarios": 8,
+          "assertions": 79796,
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "module": "TransportBuffer",
+          "configuration": "Release",
+          "scenarios": 9,
+          "assertions": 200343,
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "module": "SetupPayload",
+          "configuration": "Release",
+          "scenarios": 8,
+          "assertions": 79796,
+          "warnings": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "profile": "current-source-before-tests",
+      "copiedSources": [
+        {
+          "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+          "sha256": "55dc3b887d7f22e0a83ae243ef9340741985b424e0d35718e259ce48dfdc2269",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+          "sha256": "087a26b1d91609efd42009cd0c4c56bd82b7140b34730ab3c68b6293751a0ff9",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/Program.cs",
+          "sha256": "bfedc8ae05c6fec03aa77a770c46c8756353b41e5f02a5fb07abb1ac015977da",
+          "fromBefore": true
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/run_mutations.py",
+          "sha256": "4fbd911ac1e962225de4d510e0921ce3b3ac6c1fc127e87d72e788e7750b7513",
+          "fromBefore": true
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/Program.cs",
+          "sha256": "2c4067ad516e89e431bf91584042e0287670c4e57009471d298497bb4c454ba2",
+          "fromBefore": true
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/run_mutations.py",
+          "sha256": "037b22dd4692c9ff6350910a5362c5269ff006042a5f5668024660bb9b709115",
+          "fromBefore": true
+        },
+        {
+          "path": "server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj",
+          "sha256": "c0fe5b57c4fe13dc1c105aad207c7547ed0f3019e148a5df5fae5b1da32cd30d",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupPayload/GsFoundation.SetupPayload.csproj",
+          "sha256": "be771113fddd19b04298a014b97d989fed13ea50995be74dbfb511a5535c363f",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupFields.cs",
+          "sha256": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/GsFoundation.TransportBuffer.Tests.csproj",
+          "sha256": "6244dc13362bda4a4daadda7dcc83d6e83b32f6b8d710d4400584ee8cd613af1",
+          "fromBefore": true
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/GsFoundation.SetupPayload.Tests.csproj",
+          "sha256": "44800a5840df0edc93d63c68b9138a7f5843af70bab0d5cddad6c48e2f50fb0a",
+          "fromBefore": true
+        }
+      ],
+      "runs": [
+        {
+          "module": "TransportBuffer",
+          "configuration": "Debug",
+          "scenarios": 9,
+          "assertions": 200343,
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "module": "SetupPayload",
+          "configuration": "Debug",
+          "scenarios": 8,
+          "assertions": 79796,
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "module": "TransportBuffer",
+          "configuration": "Release",
+          "scenarios": 9,
+          "assertions": 200343,
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "module": "SetupPayload",
+          "configuration": "Release",
+          "scenarios": 8,
+          "assertions": 79796,
+          "warnings": 0,
+          "errors": 0
+        }
+      ]
+    },
+    {
+      "profile": "current-source-current-tests",
+      "copiedSources": [
+        {
+          "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+          "sha256": "55dc3b887d7f22e0a83ae243ef9340741985b424e0d35718e259ce48dfdc2269",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+          "sha256": "087a26b1d91609efd42009cd0c4c56bd82b7140b34730ab3c68b6293751a0ff9",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/Program.cs",
+          "sha256": "670fe87bbc8a12a2ddcac5be8df0beb0121d1a0c20ad1a38db49054bdc8921bd",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/run_mutations.py",
+          "sha256": "5f8c74f726ab646013e9b459e9164aaef587d95668f8573e892d2303a99e14b9",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/Program.cs",
+          "sha256": "04fdf54c7c9e755bd94e70acd0ae4604bc8b0d732261fb86eb637ef4b0cdcf26",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/run_mutations.py",
+          "sha256": "c8f18b01f960edc5364418a744010d076ed57e031f0ca3bc9893576f8c03e573",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj",
+          "sha256": "c0fe5b57c4fe13dc1c105aad207c7547ed0f3019e148a5df5fae5b1da32cd30d",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupPayload/GsFoundation.SetupPayload.csproj",
+          "sha256": "be771113fddd19b04298a014b97d989fed13ea50995be74dbfb511a5535c363f",
+          "fromBefore": false
+        },
+        {
+          "path": "server/GS/SetupPayload/Recovered_Mode0SetupFields.cs",
+          "sha256": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.TransportBuffer/GsFoundation.TransportBuffer.Tests.csproj",
+          "sha256": "6244dc13362bda4a4daadda7dcc83d6e83b32f6b8d710d4400584ee8cd613af1",
+          "fromBefore": false
+        },
+        {
+          "path": "tests/GsFoundation.SetupPayload/GsFoundation.SetupPayload.Tests.csproj",
+          "sha256": "44800a5840df0edc93d63c68b9138a7f5843af70bab0d5cddad6c48e2f50fb0a",
+          "fromBefore": false
+        }
+      ],
+      "runs": [
+        {
+          "module": "TransportBuffer",
+          "configuration": "Debug",
+          "scenarios": 11,
+          "assertions": 200380,
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "module": "SetupPayload",
+          "configuration": "Debug",
+          "scenarios": 11,
+          "assertions": 79851,
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "module": "TransportBuffer",
+          "configuration": "Release",
+          "scenarios": 11,
+          "assertions": 200380,
+          "warnings": 0,
+          "errors": 0
+        },
+        {
+          "module": "SetupPayload",
+          "configuration": "Release",
+          "scenarios": 11,
+          "assertions": 79851,
+          "warnings": 0,
+          "errors": 0
+        }
+      ]
+    }
+  ],
+  "compiledMutants": 38,
+  "allMutantsCompiledAndKilled": true,
+  "staticByteSpans": 6,
+  "staticFullFunctionHashes": 1,
+  "newBackingStorageAllocationsByHeader": 0,
+  "targetSourceChanged": false,
+  "oldManifestsChanged": false,
+  "originalGsNativeLuaExecuted": false,
+  "networkOperations": false,
+  "actualClockSampling": false,
+  "remainingSetupImplemented": false,
+  "reviewLimits": [
+    "normal construction sets both size fields equally; single guard operands not independently faulted",
+    "post-header explicit exception tests caller finally cleanup only",
+    "no adversarial simultaneous owner-dispose and observation claim"
+  ]
+}

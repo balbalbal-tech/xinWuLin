@@ -187,6 +187,45 @@ static class Program
             }
             Reject<ObjectDisposedException>(() => a.NewAllocate(0));
         });
+        // BEGIN SETUP_HEADROOM_TESTS
+        Test("mode0 header writes the same backing and survives a real retained reference", () =>
+        {
+            using var a = new A(); var first = a.NewAllocate(42); var physical = a.NewBackingForTest(first);
+            Array.Fill(physical, (byte)0xa5, 0, 8); // NEW synthetic headroom poison, never native contents.
+            byte[] payload = Enumerable.Range(0, 42).Select(i => (byte)(i * 5 + 1)).ToArray(); a.NewWrite(first, 0, payload);
+            var second = a.NewRetain(first, out int count); var usage = a.NewUsage; long allocations = a.NewStorageAllocationsForTest;
+            a.Recovered_WriteMode0SetupHeader(first);
+            Check(ReferenceEquals(physical, a.NewBackingForTest(first)) && ReferenceEquals(physical, a.NewBackingForTest(second)), "header uses original shared physical backing");
+            Check(physical.AsSpan(0, 6).SequenceEqual(Enumerable.Repeat((byte)0xa5, 6).ToArray()) && physical[6] == 44 && physical[7] == 0, "only last two headroom bytes become little-endian44");
+            Check(physical.AsSpan(8).SequenceEqual(payload) && a.NewCopyPayload(second).SequenceEqual(payload), "all42 payload bytes remain exact");
+            Check(a.NewGetRequestedSize(second) == 42 && a.Recovered_GetSize(second) == 42 && count == 2 && a.NewReferenceCount(second) == 2, "independent size fields and actual two references unchanged");
+            Check(a.NewUsage == usage && a.NewStorageAllocationsForTest == allocations, "header does not allocate backing or change any budget");
+            byte[] prepared = (byte[])physical.Clone(); a.Recovered_WriteMode0SetupHeader(second);
+            Check(physical.SequenceEqual(prepared), "repeated same header write is idempotent");
+            Check(a.NewRelease(first).RemainingReferences == 1 && physical.SequenceEqual(prepared), "early dispose preserves header and payload held by second reference");
+            Reject<ObjectDisposedException>(() => a.Recovered_WriteMode0SetupHeader(first)); Check(physical.SequenceEqual(prepared), "stale header refusal cannot affect surviving alias");
+            second.Dispose(); Cleared(physical); Empty(a);
+        });
+        Test("fixed42 header domain and owner lifetime refuse before any write", () =>
+        {
+            using var a = new A();
+            foreach (int size in new[] { 0, 1, 32, 41, 43, 65536 })
+            {
+                var r = a.NewAllocate(size); var bytes = a.NewBackingForTest(r); Array.Fill(bytes, (byte)0xa5);
+                byte[] before = (byte[])bytes.Clone(); var usage = a.NewUsage; long allocations = a.NewStorageAllocationsForTest;
+                Reject<InvalidOperationException>(() => a.Recovered_WriteMode0SetupHeader(r));
+                Check(bytes.SequenceEqual(before) && a.NewUsage == usage && a.NewStorageAllocationsForTest == allocations, "wrong-size refusal preserves every byte and ownership counter");
+                r.Dispose(); Cleared(bytes);
+            }
+            Reject<ArgumentNullException>(() => a.Recovered_WriteMode0SetupHeader(null!));
+            using var b = new A(); var live = a.NewAllocate(42); byte[] physical = a.NewBackingForTest(live); Array.Fill(physical, (byte)0xa5);
+            Reject<ArgumentException>(() => b.Recovered_WriteMode0SetupHeader(live));
+            Check(physical.All(x => x == 0xa5) && a.NewReferenceCount(live) == 1, "foreign writer does not alter actual owner"); Empty(b);
+            b.Dispose(); Reject<ArgumentException>(() => b.Recovered_WriteMode0SetupHeader(live));
+            a.Recovered_WriteMode0SetupHeader(live); a.Dispose(); Cleared(physical);
+            Reject<ObjectDisposedException>(() => a.Recovered_WriteMode0SetupHeader(live)); Empty(a);
+        });
+        // END SETUP_HEADROOM_TESTS
         Console.WriteLine($"RESULT scenarios={scenarios} assertions={checks} injectedFailures={failureCases} capturedBackingScrubs={capturedArrays} concurrentIterations={concurrentOperations}; original GS/native/Lua never executed; no sockets opened");
     }
 }

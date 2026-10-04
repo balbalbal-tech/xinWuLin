@@ -24,6 +24,11 @@ MUTANTS=[
  ('failed_map_entry_retained',PRODUCER,'if (result is not null) active.Remove(result);','// MUTANT keeps a ghost active entry after publication failure.'),
  ('foreign_owner_guard_missing',PRODUCER,'if (!payload.BelongsTo(this))','if (payload is null)'),
  ('peer_state_directions_not_reversed',FIELDS,'payload[8..12]','payload[17..21]'),
+ # BEGIN SETUP_HEADROOM_MUTANTS
+ ('header_forward_omitted',PRODUCER,'payload.WriteMode0Header(buffers);','/* MUTANT omits actual header write. */'),
+ ('header_consumes_rng',PRODUCER,'payload.WriteMode0Header(buffers);','_ = Next(null); payload.WriteMode0Header(buffers);'),
+ ('header_releases_private_buffer',PRODUCER,'payload.WriteMode0Header(buffers);','payload.WriteMode0Header(buffers); payload.ReleaseBuffer();'),
+ # END SETUP_HEADROOM_MUTANTS
 ]
 def main():
     output=ROOT/'runtime/gs-foundation/setup-payload/mutations';output.mkdir(parents=True,exist_ok=True)
@@ -40,5 +45,5 @@ def main():
         if run.returncode==0:raise RuntimeError('SURVIVED '+name)
         diagnostic=next((s.strip() for s in (run.stdout+run.stderr).splitlines() if 'Exception:' in s),'nonzero executable result')
         results.append(dict(name=name,compiled=True,exitCode=run.returncode,diagnostic=diagnostic));print('KILLED '+name,flush=True)
-    (ROOT/'docs/gs-foundation/setup-payload/evidence/compiled-mutations.json').write_text(json.dumps({'sourceSha256':{str(p):hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in [PRODUCER,FIELDS]},'count':len(results),'allCompiledAndKilled':True,'nativeExecuted':False,'results':results},indent=2)+'\n')
+    (ROOT/'docs/gs-foundation/setup-headroom/evidence/setup-payload-mutations.json').write_text(json.dumps({'sourceSha256':{str(p):hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in [PRODUCER,FIELDS]},'count':len(results),'allCompiledAndKilled':True,'nativeExecuted':False,'results':results},indent=2)+'\n')
 if __name__=='__main__':main()

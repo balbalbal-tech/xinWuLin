@@ -1,0 +1,286 @@
+{
+  "changes": [
+    {
+      "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+      "beforeSha256": "0c53b25594df2b52b5635bdbcd6272661f7c9605da41924066475b1174b5c602",
+      "afterSha256": "55dc3b887d7f22e0a83ae243ef9340741985b424e0d35718e259ce48dfdc2269",
+      "edits": [
+        {
+          "beforeStart": 10567,
+          "beforeEnd": 10567,
+          "afterStart": 10567,
+          "afterEnd": 11450,
+          "before": "",
+          "after": "/// <summary>\n    /// Fixed mode0 subset of source0x4a78ca..0x4a78dc: write total length44\n    /// in the last two existing headroom bytes. NEW valid-domain restriction:\n    /// both independent size fields must be42. No allocation, size/reference\n    /// mutation, payload write, socket operation or setup completion occurs.\n    /// Repeating this same write is idempotent.\n    /// </summary>\n    public void Recovered_WriteMode0SetupHeader(Recovered_KgBufferReference reference)\n    {\n        lock (gate)\n        {\n            KG_Buffer body = RequireLive(reference);\n            if (body.RequestedSize != 42 || body.ReportedSize != 42)\n                throw new InvalidOperationException(\"Mode0 setup header requires both KG_Buffer sizes to be42.\");\n            body.Bytes![SourceHeadroomBytes - 2] = 44;\n            body.Bytes![SourceHeadroomBytes - 1] = 0;\n        }\n    }\n\n    "
+        }
+      ]
+    },
+    {
+      "path": "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+      "beforeSha256": "8fecd0172f11b5cb516fd7bf6c2ed780caacea49d1ca63006d9cdca58dd17dd1",
+      "afterSha256": "087a26b1d91609efd42009cd0c4c56bd82b7140b34730ab3c68b6293751a0ff9",
+      "edits": [
+        {
+          "beforeStart": 1417,
+          "beforeEnd": 1417,
+          "afterStart": 1417,
+          "afterEnd": 1655,
+          "before": "",
+          "after": "    internal void WriteMode0Header(Recovered_KgBufferAllocator allocator) => allocator.Recovered_WriteMode0SetupHeader(buffer);\n    internal byte[] CopyHeadroom(Recovered_KgBufferAllocator allocator) => allocator.NewCopyHeadroom(buffer);\n"
+        },
+        {
+          "beforeStart": 1782,
+          "beforeEnd": 1783,
+          "afterStart": 2020,
+          "afterEnd": 2038,
+          "before": "N",
+          "after": "A separate fixed m"
+        },
+        {
+          "beforeStart": 1784,
+          "beforeEnd": 1784,
+          "afterStart": 2039,
+          "afterEnd": 2086,
+          "before": "",
+          "after": "de0 header operation writes the existing buffer"
+        },
+        {
+          "beforeStart": 1793,
+          "beforeEnd": 1793,
+          "afterStart": 2095,
+          "afterEnd": 2100,
+          "before": "",
+          "after": ".\n///"
+        },
+        {
+          "beforeStart": 1794,
+          "beforeEnd": 1800,
+          "afterStart": 2101,
+          "afterEnd": 2103,
+          "before": "write,",
+          "after": "No"
+        },
+        {
+          "beforeStart": 6957,
+          "beforeEnd": 6957,
+          "afterStart": 7260,
+          "afterEnd": 7717,
+          "before": "",
+          "after": "/// <summary>\n    /// Source0x4a78ca..0x4a78dc on this producer's actual privately held buffer.\n    /// Does not consume clock/RNG state or transfer/release the owned reference.\n    /// This memory operation alone does not perform or complete setup/send.\n    /// </summary>\n    public void Recovered_WriteMode0SetupHeader(Recovered_Mode0SetupPayload payload)\n    {\n        lock (gate) { RequireLive(payload); payload.WriteMode0Header(buffers); }\n    }\n\n    "
+        },
+        {
+          "beforeStart": 8849,
+          "beforeEnd": 8849,
+          "afterStart": 9609,
+          "afterEnd": 9769,
+          "before": "",
+          "after": "byte[] NewCopyHeadroomForTest(Recovered_Mode0SetupPayload payload) { lock (gate) { RequireLive(payload); return payload.CopyHeadroom(buffers); } }\n    internal "
+        }
+      ]
+    },
+    {
+      "path": "tests/GsFoundation.TransportBuffer/Program.cs",
+      "beforeSha256": "bfedc8ae05c6fec03aa77a770c46c8756353b41e5f02a5fb07abb1ac015977da",
+      "afterSha256": "670fe87bbc8a12a2ddcac5be8df0beb0121d1a0c20ad1a38db49054bdc8921bd",
+      "edits": [
+        {
+          "beforeStart": 17017,
+          "beforeEnd": 17017,
+          "afterStart": 17017,
+          "afterEnd": 20793,
+          "before": "",
+          "after": "// BEGIN SETUP_HEADROOM_TESTS\n        Test(\"mode0 header writes the same backing and survives a real retained reference\", () =>\n        {\n            using var a = new A(); var first = a.NewAllocate(42); var physical = a.NewBackingForTest(first);\n            Array.Fill(physical, (byte)0xa5, 0, 8); // NEW synthetic headroom poison, never native contents.\n            byte[] payload = Enumerable.Range(0, 42).Select(i => (byte)(i * 5 + 1)).ToArray(); a.NewWrite(first, 0, payload);\n            var second = a.NewRetain(first, out int count); var usage = a.NewUsage; long allocations = a.NewStorageAllocationsForTest;\n            a.Recovered_WriteMode0SetupHeader(first);\n            Check(ReferenceEquals(physical, a.NewBackingForTest(first)) && ReferenceEquals(physical, a.NewBackingForTest(second)), \"header uses original shared physical backing\");\n            Check(physical.AsSpan(0, 6).SequenceEqual(Enumerable.Repeat((byte)0xa5, 6).ToArray()) && physical[6] == 44 && physical[7] == 0, \"only last two headroom bytes become little-endian44\");\n            Check(physical.AsSpan(8).SequenceEqual(payload) && a.NewCopyPayload(second).SequenceEqual(payload), \"all42 payload bytes remain exact\");\n            Check(a.NewGetRequestedSize(second) == 42 && a.Recovered_GetSize(second) == 42 && count == 2 && a.NewReferenceCount(second) == 2, \"independent size fields and actual two references unchanged\");\n            Check(a.NewUsage == usage && a.NewStorageAllocationsForTest == allocations, \"header does not allocate backing or change any budget\");\n            byte[] prepared = (byte[])physical.Clone(); a.Recovered_WriteMode0SetupHeader(second);\n            Check(physical.SequenceEqual(prepared), \"repeated same header write is idempotent\");\n            Check(a.NewRelease(first).RemainingReferences == 1 && physical.SequenceEqual(prepared), \"early dispose preserves header and payload held by second reference\");\n            Reject<ObjectDisposedException>(() => a.Recovered_WriteMode0SetupHeader(first)); Check(physical.SequenceEqual(prepared), \"stale header refusal cannot affect surviving alias\");\n            second.Dispose(); Cleared(physical); Empty(a);\n        });\n        Test(\"fixed42 header domain and owner lifetime refuse before any write\", () =>\n        {\n            using var a = new A();\n            foreach (int size in new[] { 0, 1, 32, 41, 43, 65536 })\n            {\n                var r = a.NewAllocate(size); var bytes = a.NewBackingForTest(r); Array.Fill(bytes, (byte)0xa5);\n                byte[] before = (byte[])bytes.Clone(); var usage = a.NewUsage; long allocations = a.NewStorageAllocationsForTest;\n                Reject<InvalidOperationException>(() => a.Recovered_WriteMode0SetupHeader(r));\n                Check(bytes.SequenceEqual(before) && a.NewUsage == usage && a.NewStorageAllocationsForTest == allocations, \"wrong-size refusal preserves every byte and ownership counter\");\n                r.Dispose(); Cleared(bytes);\n            }\n            Reject<ArgumentNullException>(() => a.Recovered_WriteMode0SetupHeader(null!));\n            using var b = new A(); var live = a.NewAllocate(42); byte[] physical = a.NewBackingForTest(live); Array.Fill(physical, (byte)0xa5);\n            Reject<ArgumentException>(() => b.Recovered_WriteMode0SetupHeader(live));\n            Check(physical.All(x => x == 0xa5) && a.NewReferenceCount(live) == 1, \"foreign writer does not alter actual owner\"); Empty(b);\n            b.Dispose(); Reject<ArgumentException>(() => b.Recovered_WriteMode0SetupHeader(live));\n            a.Recovered_WriteMode0SetupHeader(live); a.Dispose(); Cleared(physical);\n            Reject<ObjectDisposedException>(() => a.Recovered_WriteMode0SetupHeader(live)); Empty(a);\n        });\n        // END SETUP_HEADROOM_TESTS\n        "
+        }
+      ]
+    },
+    {
+      "path": "tests/GsFoundation.TransportBuffer/run_mutations.py",
+      "beforeSha256": "4fbd911ac1e962225de4d510e0921ce3b3ac6c1fc127e87d72e788e7750b7513",
+      "afterSha256": "5f8c74f726ab646013e9b459e9164aaef587d95668f8573e892d2303a99e14b9",
+      "edits": [
+        {
+          "beforeStart": 2404,
+          "beforeEnd": 2404,
+          "afterStart": 2404,
+          "afterEnd": 2976,
+          "before": "",
+          "after": " # BEGIN SETUP_HEADROOM_MUTANTS\n ('header_wrong_start', 'body.Bytes![SourceHeadroomBytes - 2] = 44;', 'body.Bytes![SourceHeadroomBytes - 1] = 44;'),\n ('header_wrong_total', 'body.Bytes![SourceHeadroomBytes - 2] = 44;', 'body.Bytes![SourceHeadroomBytes - 2] = 42;'),\n ('header_high_byte_not_written', 'body.Bytes![SourceHeadroomBytes - 1] = 0;', '// MUTANT preserves the poisoned high byte.'),\n ('header_wrong_size_accepted', 'if (body.RequestedSize != 42 || body.ReportedSize != 42)', 'if (body.RequestedSize < 0 || body.ReportedSize < 0)'),\n # END SETUP_HEADROOM_MUTANTS\n"
+        },
+        {
+          "beforeStart": 4182,
+          "beforeEnd": 4182,
+          "afterStart": 4754,
+          "afterEnd": 4778,
+          "before": "",
+          "after": "setup-headroom/evidence/"
+        },
+        {
+          "beforeStart": 4198,
+          "beforeEnd": 4216,
+          "afterStart": 4794,
+          "afterEnd": 4794,
+          "before": "/evidence/compiled",
+          "after": ""
+        }
+      ]
+    },
+    {
+      "path": "tests/GsFoundation.SetupPayload/Program.cs",
+      "beforeSha256": "2c4067ad516e89e431bf91584042e0287670c4e57009471d298497bb4c454ba2",
+      "afterSha256": "04fdf54c7c9e755bd94e70acd0ae4604bc8b0d732261fb86eb637ef4b0cdcf26",
+      "edits": [
+        {
+          "beforeStart": 6766,
+          "beforeEnd": 6768,
+          "afterStart": 6766,
+          "afterEnd": 6774,
+          "before": "no",
+          "after": "detached"
+        },
+        {
+          "beforeStart": 6772,
+          "beforeEnd": 6774,
+          "afterStart": 6778,
+          "afterEnd": 6780,
+          "before": "du",
+          "after": "je"
+        },
+        {
+          "beforeStart": 6779,
+          "beforeEnd": 6779,
+          "afterStart": 6785,
+          "afterEnd": 6786,
+          "before": "",
+          "after": ";"
+        },
+        {
+          "beforeStart": 6780,
+          "beforeEnd": 6781,
+          "afterStart": 6787,
+          "afterEnd": 6789,
+          "before": "w",
+          "after": "th"
+        },
+        {
+          "beforeStart": 6782,
+          "beforeEnd": 6783,
+          "afterStart": 6790,
+          "afterEnd": 6793,
+          "before": "r",
+          "after": "s t"
+        },
+        {
+          "beforeStart": 6784,
+          "beforeEnd": 6785,
+          "afterStart": 6794,
+          "afterEnd": 6824,
+          "before": "/",
+          "after": "st does not invoke the actual "
+        },
+        {
+          "beforeStart": 6793,
+          "beforeEnd": 6798,
+          "afterStart": 6832,
+          "afterEnd": 6837,
+          "before": "/send",
+          "after": " writ"
+        },
+        {
+          "beforeStart": 6800,
+          "beforeEnd": 6811,
+          "afterStart": 6839,
+          "afterEnd": 6839,
+          "before": " API exists",
+          "after": ""
+        },
+        {
+          "beforeStart": 12295,
+          "beforeEnd": 12295,
+          "afterStart": 12323,
+          "afterEnd": 16797,
+          "before": "",
+          "after": "// BEGIN SETUP_HEADROOM_TESTS\n        Test(\"actual producer headroom write preserves payload states sizes ownership and RNG\",()=>\n        {\n            using var p=new P(0x01020304); var initial=p.NewGeneratorForTest;\n            Reject<ArgumentNullException>(()=>p.Recovered_WriteMode0SetupHeader(null!)); Check(p.NewGeneratorForTest==initial,\"invalid header input cannot consume first clock scalar\");\n            var output=p.Recovered_ProduceMode0(); byte[] payload=output.NewCopyPayload(); var states=output.SourceStateOutputs;\n            var generator=p.NewGeneratorForTest; var usage=p.NewBufferUsage;\n            Check(p.NewCopyHeadroomForTest(output).SequenceEqual(new byte[8]),\"existing allocation's headroom is NEW initialized before explicit writer\");\n            p.Recovered_WriteMode0SetupHeader(output);\n            Check(p.NewCopyHeadroomForTest(output).SequenceEqual(new byte[]{0,0,0,0,0,0,44,0}),\"real private buffer's final two headroom bytes now contain44\");\n            Check(output.NewCopyPayload().SequenceEqual(payload)&&output.SourceStateOutputs==states&&output.ReportedPayloadBytes==42,\"all producer fields and payload remain unchanged\");\n            Check(p.NewGeneratorForTest==generator&&p.NewBufferUsage==usage,\"no clock/RNG advance or new reference/backing allocation\");\n            p.Recovered_WriteMode0SetupHeader(output); Check(p.NewGeneratorForTest==generator&&p.NewBufferUsage==usage,\"repeat header write remains a memory-only operation\");\n            byte[] copiedHeadroom=p.NewCopyHeadroomForTest(output);Array.Fill(copiedHeadroom,(byte)0xff);\n            Check(p.NewCopyHeadroomForTest(output)[6]==44&&p.NewCopyHeadroomForTest(output)[7]==0,\"friend observation is a detached copy, not backing access\");\n            try { throw new InvalidOperationException(\"NEW test-only failure after actual headroom write\"); }\n            catch(InvalidOperationException){ Check(output.SourceStateOutputs==states,\"a later NEW failure does not roll back published source outputs\"); }\n            finally { output.Dispose(); }\n            Empty(p); Check(p.NewGeneratorForTest==generator,\"actual temporary release retains consumed RNG prefix\");\n        });\n        Test(\"producer header refuses foreign stale and disposed ownership\",()=>\n        {\n            using var a=new P(3);using var b=new P(9);var output=a.Recovered_ProduceMode0();var generator=a.NewGeneratorForTest;var usage=a.NewBufferUsage;\n            Reject<ArgumentException>(()=>b.Recovered_WriteMode0SetupHeader(output));\n            Check(a.NewCopyHeadroomForTest(output).All(x=>x==0)&&a.NewGeneratorForTest==generator&&a.NewBufferUsage==usage,\"foreign header refused without affecting owner\");Empty(b);\n            a.Recovered_WriteMode0SetupHeader(output);output.Dispose();Reject<ObjectDisposedException>(()=>a.Recovered_WriteMode0SetupHeader(output));Empty(a);\n            using var replacement=a.Recovered_ProduceMode0();Reject<ObjectDisposedException>(()=>a.Recovered_WriteMode0SetupHeader(output));\n            Check(a.NewCopyHeadroomForTest(replacement).All(x=>x==0),\"stale header cannot target a replacement allocation\");\n            b.Dispose();Reject<ArgumentException>(()=>b.Recovered_WriteMode0SetupHeader(replacement));\n            a.Recovered_WriteMode0SetupHeader(replacement);a.Dispose();Reject<ObjectDisposedException>(()=>a.Recovered_WriteMode0SetupHeader(replacement));Empty(a);\n        });\n        Test(\"all32 actual live outputs receive independent headers without new RNG work\",()=>\n        {\n            using var p=new P(5);var outputs=Enumerable.Range(0,32).Select(_=>p.Recovered_ProduceMode0()).ToArray();\n            var payloads=outputs.Select(x=>x.NewCopyPayload()).ToArray();var states=outputs.Select(x=>x.SourceStateOutputs).ToArray();var generator=p.NewGeneratorForTest;\n            Parallel.For(0,32,i=>p.Recovered_WriteMode0SetupHeader(outputs[i]));\n            for(int i=0;i<outputs.Length;i++)Check(p.NewCopyHeadroomForTest(outputs[i]).SequenceEqual(new byte[]{0,0,0,0,0,0,44,0})&&outputs[i].NewCopyPayload().SequenceEqual(payloads[i])&&outputs[i].SourceStateOutputs==states[i],\"each real body keeps its exact payload and states\");\n            Check(p.NewGeneratorForTest==generator&&p.NewBufferUsage==new Recovered_KgBufferUsage(32,32,1600),\"all32 header writes leave total budget and64 generator advances unchanged\");\n            foreach(var output in outputs)output.Dispose();Empty(p);\n        });\n        // END SETUP_HEADROOM_TESTS\n        "
+        },
+        {
+          "beforeStart": 12492,
+          "beforeEnd": 12502,
+          "afterStart": 16994,
+          "afterEnd": 16996,
+          "before": "no send/se",
+          "after": "ac"
+        },
+        {
+          "beforeStart": 12504,
+          "beforeEnd": 12504,
+          "afterStart": 16998,
+          "afterEnd": 17004,
+          "before": "",
+          "after": "al in-"
+        },
+        {
+          "beforeStart": 12505,
+          "beforeEnd": 12506,
+          "afterStart": 17005,
+          "afterEnd": 17010,
+          "before": "/",
+          "after": "lace "
+        },
+        {
+          "beforeStart": 12520,
+          "beforeEnd": 12520,
+          "afterStart": 17024,
+          "afterEnd": 17057,
+          "before": "",
+          "after": " tested; no send/setup completion"
+        }
+      ]
+    },
+    {
+      "path": "tests/GsFoundation.SetupPayload/run_mutations.py",
+      "beforeSha256": "037b22dd4692c9ff6350910a5362c5269ff006042a5f5668024660bb9b709115",
+      "afterSha256": "c8f18b01f960edc5364418a744010d076ed57e031f0ca3bc9893576f8c03e573",
+      "edits": [
+        {
+          "beforeStart": 2907,
+          "beforeEnd": 2907,
+          "afterStart": 2907,
+          "afterEnd": 3356,
+          "before": "",
+          "after": " # BEGIN SETUP_HEADROOM_MUTANTS\n ('header_forward_omitted',PRODUCER,'payload.WriteMode0Header(buffers);','/* MUTANT omits actual header write. */'),\n ('header_consumes_rng',PRODUCER,'payload.WriteMode0Header(buffers);','_ = Next(null); payload.WriteMode0Header(buffers);'),\n ('header_releases_private_buffer',PRODUCER,'payload.WriteMode0Header(buffers);','payload.WriteMode0Header(buffers); payload.ReleaseBuffer();'),\n # END SETUP_HEADROOM_MUTANTS\n"
+        },
+        {
+          "beforeStart": 4387,
+          "beforeEnd": 4392,
+          "afterStart": 4836,
+          "afterEnd": 4838,
+          "before": "paylo",
+          "after": "he"
+        },
+        {
+          "beforeStart": 4394,
+          "beforeEnd": 4394,
+          "afterStart": 4840,
+          "afterEnd": 4844,
+          "before": "",
+          "after": "room"
+        },
+        {
+          "beforeStart": 4404,
+          "beforeEnd": 4405,
+          "afterStart": 4854,
+          "afterEnd": 4864,
+          "before": "c",
+          "after": "setup-payl"
+        },
+        {
+          "beforeStart": 4406,
+          "beforeEnd": 4411,
+          "afterStart": 4865,
+          "afterEnd": 4866,
+          "before": "mpile",
+          "after": "a"
+        }
+      ]
+    }
+  ]
+}

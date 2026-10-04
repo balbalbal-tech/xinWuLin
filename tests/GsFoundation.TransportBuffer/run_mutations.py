@@ -21,6 +21,12 @@ MUTANTS = [
  ('missing_cross_owner_guard', 'if (!ReferenceEquals(reference.Owner, this))', 'if (ReferenceEquals(reference.Owner, null))'),
  ('duplicate_release_fabricates_count', 'new(Recovered_KgBufferReleaseStatus.AlreadyReleased, null)', 'new(Recovered_KgBufferReleaseStatus.AlreadyReleased, 0)'),
  ('missing_failed_body_rollback', 'bodies.Remove(body); body.Bytes = null;', 'body.Bytes = null;'),
+ # BEGIN SETUP_HEADROOM_MUTANTS
+ ('header_wrong_start', 'body.Bytes![SourceHeadroomBytes - 2] = 44;', 'body.Bytes![SourceHeadroomBytes - 1] = 44;'),
+ ('header_wrong_total', 'body.Bytes![SourceHeadroomBytes - 2] = 44;', 'body.Bytes![SourceHeadroomBytes - 2] = 42;'),
+ ('header_high_byte_not_written', 'body.Bytes![SourceHeadroomBytes - 1] = 0;', '// MUTANT preserves the poisoned high byte.'),
+ ('header_wrong_size_accepted', 'if (body.RequestedSize != 42 || body.ReportedSize != 42)', 'if (body.RequestedSize < 0 || body.ReportedSize < 0)'),
+ # END SETUP_HEADROOM_MUTANTS
 ]
 
 def main():
@@ -40,6 +46,6 @@ def main():
         results.append(dict(name=name, compiled=True, executableExitCode=run.returncode, diagnostic=diagnostic))
         print('KILLED ' + name, flush=True)
     artifact = dict(sourceSha256=hashlib.sha256((ROOT/SOURCE).read_bytes()).hexdigest(), count=len(results), allCompiledAndKilled=True, nativeExecuted=False, results=results)
-    (ROOT/'docs/gs-foundation/transport-buffer/evidence/compiled-mutations.json').write_text(json.dumps(artifact, indent=2)+'\n')
+    (ROOT/'docs/gs-foundation/setup-headroom/evidence/transport-buffer-mutations.json').write_text(json.dumps(artifact, indent=2)+'\n')
 
 if __name__ == '__main__': main()

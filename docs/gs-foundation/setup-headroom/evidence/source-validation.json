@@ -1,0 +1,42 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "readerSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+  "function": {
+    "start": "0x4a77fe",
+    "endExclusive": "0x4a793c",
+    "sha256": "2a3a18ca1bad69f42f53acbb713519cea33ee052a5d3cdb70042ffc96e40ddae"
+  },
+  "spans": [
+    {
+      "address": "0x4a7662",
+      "bytes": "bf2a000000",
+      "meaning": "mode0 producer requests payload42"
+    },
+    {
+      "address": "0x4a7899",
+      "bytes": "488b004883c018488b00",
+      "meaning": "setup obtains actual data via virtual+18"
+    },
+    {
+      "address": "0x4a78b4",
+      "bytes": "488b004883c020488b00",
+      "meaning": "setup obtains reported size via virtual+20"
+    },
+    {
+      "address": "0x4a78ca",
+      "bytes": "48836de8028345e402",
+      "meaning": "local data pointer minus2; local total size plus2"
+    },
+    {
+      "address": "0x4a78d3",
+      "bytes": "488b45e88b55e4668910",
+      "meaning": "WORD low16 total written to actual data-minus2"
+    },
+    {
+      "address": "0x4a7917",
+      "bytes": "488b004883c010488b00",
+      "meaning": "later source common exit selects buffer Release; not invoked by the new header-only operation"
+    }
+  ],
+  "originalExecuted": false
+}

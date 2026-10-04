@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "ebc72e7b945e0588849ee6af724858bb168ff12a",
+  "frozenManifestSha256": "3eea8d03ca031b56d4274d74f1645298957b176a22739792a0a5b40c9ecf7f92",
+  "payloadFiles": 33,
+  "existingProductionChanges": 2,
+  "existingTestChanges": 4,
+  "parentIndependentValidation": {
+    "profiles": [
+      {
+        "profile": "before-source-before-tests",
+        "runs": [
+          {
+            "module": "TransportBuffer",
+            "configuration": "Debug",
+            "scenarios": 9,
+            "assertions": 200343,
+            "warnings": 0,
+            "errors": 0
+          },
+          {
+            "module": "SetupPayload",
+            "configuration": "Debug",
+            "scenarios": 8,
+            "assertions": 79796,
+            "warnings": 0,
+            "errors": 0
+          },
+          {
+            "module": "TransportBuffer",
+            "configuration": "Release",
+            "scenarios": 9,
+            "assertions": 200343,
+            "warnings": 0,
+            "errors": 0
+          },
+          {
+            "module": "SetupPayload",
+            "configuration": "Release",
+            "scenarios": 8,
+            "assertions": 79796,
+            "warnings": 0,
+            "errors": 0
+          }
+        ]
+      },
+      {
+        "profile": "current-source-before-tests",
+        "runs": [
+          {
+            "module": "TransportBuffer",
+            "configuration": "Debug",
+            "scenarios": 9,
+            "assertions": 200343,
+            "warnings": 0,
+            "errors": 0
+          },
+          {
+            "module": "SetupPayload",
+            "configuration": "Debug",
+            "scenarios": 8,
+            "assertions": 79796,
+            "warnings": 0,
+            "errors": 0
+          },
+          {
+            "module": "TransportBuffer",
+            "configuration": "Release",
+            "scenarios": 9,
+            "assertions": 200343,
+            "warnings": 0,
+            "errors": 0
+          },
+          {
+            "module": "SetupPayload",
+            "configuration": "Release",
+            "scenarios": 8,
+            "assertions": 79796,
+            "warnings": 0,
+            "errors": 0
+          }
+        ]
+      },
+      {
+        "profile": "current-source-current-tests",
+        "runs": [
+          {
+            "module": "TransportBuffer",
+            "configuration": "Debug",
+            "scenarios": 11,
+            "assertions": 200380,
+            "warnings": 0,
+            "errors": 0
+          },
+          {
+            "module": "SetupPayload",
+            "configuration": "Debug",
+            "scenarios": 11,
+            "assertions": 79851,
+            "warnings": 0,
+            "errors": 0
+          },
+          {
+            "module": "TransportBuffer",
+            "configuration": "Release",
+            "scenarios": 11,
+            "assertions": 200380,
+            "warnings": 0,
+            "errors": 0
+          },
+          {
+            "module": "SetupPayload",
+            "configuration": "Release",
+            "scenarios": 11,
+            "assertions": 79851,
+            "warnings": 0,
+            "errors": 0
+          }
+        ]
+      }
+    ],
+    "completeBeforeHashes": 11,
+    "reversibleDeltas": 6,
+    "unchangedDependencies": 5,
+    "sourceInstructionSpans": 6,
+    "fullSetupFunctionHashVerified": true,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "independentReview": {
+    "productionBlockers": 0,
+    "sizeFieldsNormallyEqualSoSingleGuardRemovalNotIndependentlyCovered": true,
+    "postWriteTestExceptionOnlyProvesCallerFinallyCleanup": true
+  },
+  "workerAdditionalValidation": {
+    "compiledMutantsKilled": 38,
+    "newHeaderMutants": 7,
+    "freshSnapshotPassed": true,
+    "source": "setup-headroom/validation.json"
+  },
+  "parentLogSha256": {
+    "setup-headroom-parent-tests.txt": "4dc65bf844d24d671574238420b6abf99b3a6a5a32b7d9e0cd819a4df6fecd08",
+    "setup-headroom-parent-clean-build.txt": "4ee0993157c2a26b3eba23c6b860aed0fb2b03afd8fbd7f8c725c82a2468325e"
+  },
+  "boundaries": [
+    "Actual backing[6..8) changes to 2c00 while the original 42-byte payload, sizes, references, budgets and generator remain unchanged.",
+    "The source source-common-exit Release and real full-send/setup composition are not implemented by this memory operation.",
+    "Linux poll/send ABI, actual clock/process-global binding and accepted-descriptor/Async integration remain separate.",
+    "Parent tests ran in private source snapshots so frozen evidence and all historical manifests remain unchanged. No native GS/Lua execution or networking occurred."
+  ]
+}

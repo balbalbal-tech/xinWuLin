@@ -1,0 +1,116 @@
+{
+  "sourceSha256": "55dc3b887d7f22e0a83ae243ef9340741985b424e0d35718e259ce48dfdc2269",
+  "count": 18,
+  "allCompiledAndKilled": true,
+  "nativeExecuted": false,
+  "results": [
+    {
+      "name": "zero_size_refused",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.ArgumentOutOfRangeException: Specified argument was out of the range of valid values. (Parameter 'requestedSize')"
+    },
+    {
+      "name": "wrong_headroom",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: headroom counted, CLR object overhead excluded"
+    },
+    {
+      "name": "wrong_reported_size",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: separate source size values initialized"
+    },
+    {
+      "name": "missing_aggregate_byte_budget",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: Expected InvalidOperationException"
+    },
+    {
+      "name": "missing_body_count_budget",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: Expected InvalidOperationException"
+    },
+    {
+      "name": "per_body_instead_of_total_reference_budget",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: Expected InvalidOperationException"
+    },
+    {
+      "name": "missing_retain_increment",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: distinct tokens and post-increment count"
+    },
+    {
+      "name": "premature_final_cleanup",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: surviving real reference retains data"
+    },
+    {
+      "name": "missing_final_scrub",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: actual captured backing scrubbed"
+    },
+    {
+      "name": "missing_unpublished_scrub",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: actual captured backing scrubbed"
+    },
+    {
+      "name": "retain_count_commits_before_failure",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: failed retain cannot lose or invent ownership"
+    },
+    {
+      "name": "missing_cross_owner_guard",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.ObjectDisposedException: Cannot access a disposed object."
+    },
+    {
+      "name": "duplicate_release_fabricates_count",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: duplicate release is visibly NEW no decrement"
+    },
+    {
+      "name": "missing_failed_body_rollback",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: no owned backing/references"
+    },
+    {
+      "name": "header_wrong_start",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: only last two headroom bytes become little-endian44"
+    },
+    {
+      "name": "header_wrong_total",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: only last two headroom bytes become little-endian44"
+    },
+    {
+      "name": "header_high_byte_not_written",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: only last two headroom bytes become little-endian44"
+    },
+    {
+      "name": "header_wrong_size_accepted",
+      "compiled": true,
+      "executableExitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: Expected InvalidOperationException"
+    }
+  ]
+}

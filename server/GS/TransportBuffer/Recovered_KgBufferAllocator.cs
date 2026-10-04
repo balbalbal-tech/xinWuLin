@@ -200,6 +200,25 @@ public sealed class Recovered_KgBufferAllocator : IDisposable
     {
         lock (gate) return RequireLive(reference).Bytes!.AsSpan(0, SourceHeadroomBytes).ToArray();
     }
+    /// <summary>
+    /// Fixed mode0 subset of source0x4a78ca..0x4a78dc: write total length44
+    /// in the last two existing headroom bytes. NEW valid-domain restriction:
+    /// both independent size fields must be42. No allocation, size/reference
+    /// mutation, payload write, socket operation or setup completion occurs.
+    /// Repeating this same write is idempotent.
+    /// </summary>
+    public void Recovered_WriteMode0SetupHeader(Recovered_KgBufferReference reference)
+    {
+        lock (gate)
+        {
+            KG_Buffer body = RequireLive(reference);
+            if (body.RequestedSize != 42 || body.ReportedSize != 42)
+                throw new InvalidOperationException("Mode0 setup header requires both KG_Buffer sizes to be42.");
+            body.Bytes![SourceHeadroomBytes - 2] = 44;
+            body.Bytes![SourceHeadroomBytes - 1] = 0;
+        }
+    }
+
     private static void CheckRange(KG_Buffer body, int offset, int length)
     {
         if (offset < 0 || offset > body.ReportedSize || length > body.ReportedSize - offset)

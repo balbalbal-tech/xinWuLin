@@ -1,0 +1,23 @@
+{
+  "operation": "literal workspace path normalization only, after tests",
+  "records": [
+    {
+      "path": "docs/gs-foundation/setup-headroom/evidence/before-source-before-tests.txt",
+      "beforeSha256": "fcb9578d2b20f4cd331d85c0c3e937ec1764aa1a36fccdbb0e87ccda593e635a",
+      "afterSha256": "b5d06ebf81cb5e7baa5ae90d568e5e513b5c3ed3992b2726b2f51aae97b0886f",
+      "changedOnlyLiteralPath": true
+    },
+    {
+      "path": "docs/gs-foundation/setup-headroom/evidence/current-source-before-tests.txt",
+      "beforeSha256": "8167e8ab5f79c25e5ac4f6be991f383f36ba2334f3286b10fc62522accf7a46b",
+      "afterSha256": "d3a3308a6ba99ac9fca4a0d38b61c57c1e5bfde4801c27345c9d6f3892659692",
+      "changedOnlyLiteralPath": true
+    },
+    {
+      "path": "docs/gs-foundation/setup-headroom/evidence/current-source-current-tests.txt",
+      "beforeSha256": "4fe2193208561e334d414ab799a5bb1ff3496e34dbbb8654136416e44c68541a",
+      "afterSha256": "f603c8a6316b69d4c82953b31a1dcaf6e7cd37c600d66a425ace89c75ac958f4",
+      "changedOnlyLiteralPath": true
+    }
+  ]
+}

@@ -539,6 +539,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The normal-stream VFS](vfs-pack-open/README.md) now performs exact/lowercase loose selection and package lookup, moves real temporary state into four-slot file owners, reads through the same descriptor/cursor, and releases actual handles while preserving decoded cache backing. Independent Debug/Release each pass419 new assertions/72 exceptional prefixes and the unchanged Cache602, Files49, PackFileRelease30,096 and Pak58,025 suites. All143 static negatives, the21-file original cache reconstruction and clean full server pass. The original momentum resource remains undecoded through Open/Length, reads10,824 exact bytes, and reopens the same body under a new generation. [Integration evidence](vfs-pack-open-integration.json) records24 worker-killed mutants and the76-file clean snapshot. Same-arena INI loading and the original attempt gate remain the next concrete dependencies.
 
+## Stage 121: actual mode-0 header in the held KG_Buffer headroom
+
+[The fixed headroom operation](setup-headroom/README.md) now writes2c00 into the last two reserved bytes of the same actual buffer. Payload, sizes, references, budgets and generator state remain unchanged. Independent parent validation builds three separate before/current source/test profiles in both configurations: historical counts remain Buffer200,343/Producer79,796, while new suites pass200,380/79,851. Eleven before hashes, six reversible deltas, six source instruction spans and the clean full server pass. [Integration evidence](setup-headroom-integration.json) records38 worker-killed mutants, including seven new header cases, and the exact test limits. Real send/setup, lazy actual-clock binding and accepted-descriptor integration remain unimplemented; no network is used by this slice.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

@@ -21,6 +21,8 @@ public sealed class Recovered_Mode0SetupPayload : IDisposable
     internal uint Size(Recovered_KgBufferAllocator allocator) => allocator.Recovered_GetSize(buffer);
     internal Recovered_SetupStatePair ReadStates() => states;
     internal void ReleaseBuffer() => buffer.Dispose();
+    internal void WriteMode0Header(Recovered_KgBufferAllocator allocator) => allocator.Recovered_WriteMode0SetupHeader(buffer);
+    internal byte[] CopyHeadroom(Recovered_KgBufferAllocator allocator) => allocator.NewCopyHeadroom(buffer);
 }
 
 /// <summary>
@@ -28,7 +30,8 @@ public sealed class Recovered_Mode0SetupPayload : IDisposable
 /// owner with an explicitly supplied first-use epoch-seconds scalar; no real clock
 /// is sampled and no original process-global state is claimed observed/reproduced.
 /// Only source-unwritten ranges [2,8),[12,17),[21,42) get the selected NEW zero policy.
-/// No headroom write, wire sender, socket or setup-success token exists here.
+/// A separate fixed mode0 header operation writes the existing buffer headroom.
+/// No wire sender, socket or setup-success token exists here.
 /// </summary>
 public sealed class Recovered_Mode0SetupProducer : IDisposable
 {
@@ -120,6 +123,16 @@ public sealed class Recovered_Mode0SetupProducer : IDisposable
         buffers.NewWrite(buffer, 21, bytes); probe?.Record(NewSetupStep.NewRange21To42Filled);
     }
 
+    /// <summary>
+    /// Source0x4a78ca..0x4a78dc on this producer's actual privately held buffer.
+    /// Does not consume clock/RNG state or transfer/release the owned reference.
+    /// This memory operation alone does not perform or complete setup/send.
+    /// </summary>
+    public void Recovered_WriteMode0SetupHeader(Recovered_Mode0SetupPayload payload)
+    {
+        lock (gate) { RequireLive(payload); payload.WriteMode0Header(buffers); }
+    }
+
     public byte[] NewCopyPayload(Recovered_Mode0SetupPayload payload) { lock (gate) { RequireLive(payload); return payload.Copy(buffers); } }
     public Recovered_SetupStatePair NewReadStateOutputs(Recovered_Mode0SetupPayload payload) { lock (gate) { RequireLive(payload); return payload.ReadStates(); } }
     public uint NewReadSize(Recovered_Mode0SetupPayload payload) { lock (gate) { RequireLive(payload); return payload.Size(buffers); } }
@@ -161,6 +174,7 @@ public sealed class Recovered_Mode0SetupProducer : IDisposable
         if (probe?.Fault == boundary) throw new NewSetupInjectedException(boundary);
     }
     internal Recovered_Mode0SetupPayload NewProduceForTest(NewSetupTestProbe probe) => Produce(probe);
+    internal byte[] NewCopyHeadroomForTest(Recovered_Mode0SetupPayload payload) { lock (gate) { RequireLive(payload); return payload.CopyHeadroom(buffers); } }
     internal (bool ClockConsumed, uint? State, long Advances) NewGeneratorForTest { get { lock (gate) return (clockConsumed, clockConsumed ? state : null, advances); } }
 }
 
