@@ -595,6 +595,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The extended Player prefix](player-construction-prefix34/README.md) now includes the actual +872e8 member while preserving the fixed33 entry and same +268 owner identity. Independent Debug/Release each pass556,796 new checks/73 failures and the unchanged33 suite at530,409/73. Three reversible source deltas,404 dependencies,407 reconstructed historical files,39 static negatives and the clean full server pass. Prior independently measured33 PASS output/JSON and361,016-byte allocation match the current33 path; the34 path measures361,176 bytes for that one warm operation. [Integration evidence](player-construction-prefix34-integration.json) separates ten worker-killed mutants and the NEW cleanup rules. The new prefix stops at4d92a2→4f2a98/+87328; the independent-member gap remains27 and full Player/pool/startup remains open.
 
+## Stage 135: actual resident-node relocation and31 base registrations
+
+[The relocation path](lua-node-relocation/README.md) repairs the real predecessor link, moves five8-byte words with their raw/known/reference state, and clears only the old main-slot next pointer before writing the new key. Both actual relocations complete; registration then reaches tinsert, publishes its key and7→2 link, and stops before node rehash with the value still source nil. Independent Release acceptance passes116 scenarios/4,842 checks,9,226 source/graph/word-copy checks and30 compatibility cases. Nine clean builds preserve seven unaffected old outputs; the22-entry suite runs on its exact before graph. All382 baseline files reconstruct and the clean full server builds0/0. [Integration evidence](lua-node-relocation-integration.json) records50 strings,33 closures,top1,firstfree0 and sourceB0=166612. Rehash and remaining library/host execution remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

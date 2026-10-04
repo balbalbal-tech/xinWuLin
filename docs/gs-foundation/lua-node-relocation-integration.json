@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "448af9a6d12ae44a61925c2ad701688089471194",
+  "frozenChecksumsSha256": "543b88b90e70233d6bd3b6e43bf5eb081dc4273ff044dc3cb502144d633f4e25",
+  "payloadFiles": 41,
+  "existingProductionChanges": 5,
+  "newProductionFiles": 1,
+  "parentIndependentValidation": {
+    "configuration": "Release",
+    "newScenarios": 116,
+    "newChecks": 4842,
+    "sourceGraphAndWordCopyChecks": 9226,
+    "sourceRanges": 11,
+    "sourceBytes": 2079,
+    "registrationRecords": 35,
+    "jumpTables": 2,
+    "relocationWordVectors": 2,
+    "exactBaselineFiles": 382,
+    "compatibilityChecks": 30,
+    "releaseBuilds": 9,
+    "oldBeforeCurrentJsonOutputsIdentical": 7,
+    "originalClosureSuite": [
+      18,
+      13980
+    ],
+    "originalNodeSuite": [
+      26,
+      974
+    ],
+    "originalColdSuite": [
+      72,
+      26208
+    ],
+    "previous22EntrySuiteActuallyRunOnBefore": [
+      88,
+      3473
+    ],
+    "previous22EntrySourceChecks": 4997,
+    "historicalColdSourceChecks": 941,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0,
+    "debugRun": false,
+    "historicalNestedMatricesRerun": false
+  },
+  "parentLogSha256": {
+    "lua-node-relocation-parent-clean.txt": "0159dec93f22c364a78aeade6376d0f11503ec077091f7641114edf627aecf89",
+    "lua-node-relocation-parent-tests.txt": "9c032dc18d71656314f5a51b35e4b080e8075070ba23540d8dabbfca9c806101"
+  },
+  "reachedDefaultState": {
+    "completedEntries": 31,
+    "pendingEntryIndex": 31,
+    "pendingName": "tinsert",
+    "stopBeforeAddress": "f8fb7a",
+    "strings": 50,
+    "closures": 33,
+    "top": 1,
+    "firstFreeIndex": 0,
+    "sourceB0": 166612,
+    "pendingKeySlot": 2,
+    "pendingChain": "7\u21922",
+    "pendingValueType": 1,
+    "pendingValuePayloadKnown": false,
+    "pendingClosureValueCopied": false
+  },
+  "boundaries": [
+    "Actual predecessor repair precedes five8-byte node transfers of raw backing, knownness and typed references; only old-main next is cleared before the new key is written.",
+    "Old-main value remains through intermediate failure until the actual final value-copy stores; source unknown padding never becomes known.",
+    "Two real registration relocations execute; actual node rehash is not implemented and tinsert stops after key publication before value copy/pop.",
+    "No new backing/ColdStartup/FreshTable/BaseValueCopy changes; historical exact-byte reconstruction scripts use their corresponding restored snapshots.",
+    "The original22-entry behavior is rerun on its before graph; expanded31-entry behavior is an intentional change, not claimed byte-identical.",
+    "Library bodies, node rehash, native EH/GC, full host execution and ServerReady remain incomplete; no original GS/vendor-native/Lua or worlddb authority."
+  ]
+}
