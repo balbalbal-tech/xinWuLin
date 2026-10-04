@@ -1,0 +1,83 @@
+{
+  "assemblyDirectory": "server/GS/LuaFreshTable",
+  "baselineSources": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_BucketStorage.cs",
+      "sha256": "a307b4c7ebb59134340817331c14312006d48c7d9fe4a3ae3ed3776733eac1da"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_FreshTable.cs",
+      "sha256": "862139b36cd0dab5bb2d18cf22a1dd72022a7da05be71df9abbdae73468c91ad"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StackStorage.cs",
+      "sha256": "d147ebbc5f6492fef26dc40baff410580c90b13345197a617ec11c450cf41b36"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TagTable.cs",
+      "sha256": "bc8007485f7e1c500c4d81b9fd05839a879d1bf9b1be43b51ebc0fce0ff88b6e"
+    }
+  ],
+  "changes": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_BucketStorage.cs",
+      "beforeSha256": "a307b4c7ebb59134340817331c14312006d48c7d9fe4a3ae3ed3776733eac1da",
+      "afterSha256": "b24e8c39fb5320ba554346655f0d8533c4ab5124f51a2b35143e7444ebaf1807",
+      "beforeSnapshot": "docs/gs-foundation/lua-string-storage/evidence/before/Recovered_BucketStorage.cs",
+      "delta": [
+        {
+          "before": "public sealed class Recovered_SingleBucket",
+          "after": "public sealed partial class Recovered_SingleBucket"
+        },
+        {
+          "before": "private byte[]? _bytes = new byte[8];",
+          "after": "private byte[]? _bytes;\n    public Recovered_SingleBucket() { _bytes = new byte[8]; }"
+        },
+        {
+          "before": "internal void NewRelease() => _bytes = null;",
+          "after": "internal void NewRelease() { _bytes = null; NewReleaseStringHeadBacking(); }"
+        },
+        {
+          "before": "public sealed class Recovered_BucketStorageOwner : IDisposable",
+          "after": "public sealed partial class Recovered_BucketStorageOwner : IDisposable"
+        },
+        {
+          "before": "        _bucket68?.NewRelease(); _bucket68 = null; _bucket80?.NewRelease(); _bucket80 = null;",
+          "after": "        NewReleaseOwnedStrings();\n        _bucket68?.NewRelease(); _bucket68 = null; _bucket80?.NewRelease(); _bucket80 = null;"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/LuaFreshTable/GsFoundation.LuaFreshTable.csproj",
+      "beforeSha256": "67813069bcdd176a8b320a39307b7ad9e7db1638d73732693b7eb1495e29ffe3",
+      "afterSha256": "4a7cd56f3f7d90ed21103dfe9538bd6c0975c90bae43aa7de1011a2119546c81",
+      "beforeSnapshot": "docs/gs-foundation/lua-string-storage/evidence/before/GsFoundation.LuaFreshTable.csproj",
+      "delta": [
+        {
+          "before": "  <Import Project=\"Sdk.targets\" Sdk=\"Microsoft.NET.Sdk\" />",
+          "after": "  <ItemGroup><ProjectReference Include=\"../LuaStringHash/GsFoundation.LuaStringHash.csproj\" /></ItemGroup>\n  <Import Project=\"Sdk.targets\" Sdk=\"Microsoft.NET.Sdk\" />"
+        }
+      ]
+    }
+  ],
+  "requiredNewSources": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StringStorage.cs",
+      "sha256": "f7c27e6f419e892986ed2e2f214698fc0e3c1c5bbd01c84adc9fdda3a165daf7"
+    }
+  ],
+  "requiredEvidence": [
+    {
+      "path": "docs/gs-foundation/lua-string-storage/evidence/shared-delta.json",
+      "sha256": "7f458d2fb73f955466719d6bca7bd843d5539dfecfb074ba81ecd9b472d2cfc6"
+    },
+    {
+      "path": "docs/gs-foundation/lua-string-storage/evidence/before/Recovered_BucketStorage.cs",
+      "sha256": "a307b4c7ebb59134340817331c14312006d48c7d9fe4a3ae3ed3776733eac1da"
+    },
+    {
+      "path": "docs/gs-foundation/lua-string-storage/evidence/before/GsFoundation.LuaFreshTable.csproj",
+      "sha256": "67813069bcdd176a8b320a39307b7ad9e7db1638d73732693b7eb1495e29ffe3"
+    }
+  ]
+}

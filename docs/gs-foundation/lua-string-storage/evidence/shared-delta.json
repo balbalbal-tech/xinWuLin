@@ -1,0 +1,56 @@
+{
+  "changes": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_BucketStorage.cs",
+      "beforeSha256": "a307b4c7ebb59134340817331c14312006d48c7d9fe4a3ae3ed3776733eac1da",
+      "afterSha256": "b24e8c39fb5320ba554346655f0d8533c4ab5124f51a2b35143e7444ebaf1807",
+      "beforeSnapshot": "docs/gs-foundation/lua-string-storage/evidence/before/Recovered_BucketStorage.cs",
+      "delta": [
+        {
+          "before": "public sealed class Recovered_SingleBucket",
+          "after": "public sealed partial class Recovered_SingleBucket"
+        },
+        {
+          "before": "private byte[]? _bytes = new byte[8];",
+          "after": "private byte[]? _bytes;\n    public Recovered_SingleBucket() { _bytes = new byte[8]; }"
+        },
+        {
+          "before": "internal void NewRelease() => _bytes = null;",
+          "after": "internal void NewRelease() { _bytes = null; NewReleaseStringHeadBacking(); }"
+        },
+        {
+          "before": "public sealed class Recovered_BucketStorageOwner : IDisposable",
+          "after": "public sealed partial class Recovered_BucketStorageOwner : IDisposable"
+        },
+        {
+          "before": "        _bucket68?.NewRelease(); _bucket68 = null; _bucket80?.NewRelease(); _bucket80 = null;",
+          "after": "        NewReleaseOwnedStrings();\n        _bucket68?.NewRelease(); _bucket68 = null; _bucket80?.NewRelease(); _bucket80 = null;"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/LuaFreshTable/GsFoundation.LuaFreshTable.csproj",
+      "beforeSha256": "67813069bcdd176a8b320a39307b7ad9e7db1638d73732693b7eb1495e29ffe3",
+      "afterSha256": "4a7cd56f3f7d90ed21103dfe9538bd6c0975c90bae43aa7de1011a2119546c81",
+      "beforeSnapshot": "docs/gs-foundation/lua-string-storage/evidence/before/GsFoundation.LuaFreshTable.csproj",
+      "delta": [
+        {
+          "before": "  <Import Project=\"Sdk.targets\" Sdk=\"Microsoft.NET.Sdk\" />",
+          "after": "  <ItemGroup><ProjectReference Include=\"../LuaStringHash/GsFoundation.LuaStringHash.csproj\" /></ItemGroup>\n  <Import Project=\"Sdk.targets\" Sdk=\"Microsoft.NET.Sdk\" />"
+        }
+      ]
+    }
+  ],
+  "existingFunctionBodiesPreserved": [
+    "NewBeginAtF8e994",
+    "Advance",
+    "Cancel",
+    "Recovered_ClearAtF8ea47",
+    "Recovered_ReadAtF8ea4e",
+    "Recovered_CopyAtF8ea51"
+  ],
+  "onlyCleanupBodyAdditions": [
+    "NewReleaseStringHeadBacking",
+    "NewReleaseOwnedStrings"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "completeNormalFunctions": [
+    "0xf8ed61..0xf8eecd",
+    "0xf8ecb9..0xf8ed60",
+    "0xf8eb3a..0xf8ecb8: original receiver+58 branch only"
+  ],
+  "exactExportedNames": [],
+  "calleeSet": [
+    "published f8eacf",
+    "f8b008 normal allocation/free adapted with actual owned managed resources",
+    "memcmp equality",
+    "memcpy into distinct new backing",
+    "finite insertion/resize helpers"
+  ],
+  "stringNodeLayout": {
+    "0x00": "hash QWORD",
+    "0x08": "source DWORD0",
+    "0x0c..0x0f": "unknown",
+    "0x10": "length QWORD",
+    "0x18": "actual next reference, numerical nonnull bits unknown",
+    "0x20": "source DWORD0, keywords not applied",
+    "0x24": "actual length bytes followed by NUL"
+  },
+  "sourceNodeAllocationBytes": "length+37",
+  "sourceNodeAccounting": "actual same TableOwner b0 += length+37 mod2^64",
+  "sourceResizePredicate": "unsigned countAfter > sign_extend32(size), then signed size <= 0x3ffffffd",
+  "sourceResizeAccounting": "b0 += sign_extend32(DWORD(newSize-oldSize))*8 mod2^64",
+  "normalOrder": [
+    "hash",
+    "chain length/byte equality lookup",
+    "new body allocation and actual copy",
+    "string charge",
+    "next",
+    "head",
+    "count++",
+    "conditional new bucket allocation",
+    "explicit clear",
+    "old bucket index/chain order; save old next then prepend",
+    "free only old bucket allocation",
+    "resize charge",
+    "size",
+    "pointer",
+    "same string object return"
+  ],
+  "newReferenceRepresentation": "actual typed managed refs plus per-slot/byte knowledge, no numerical CLR addresses",
+  "newSplit": "after source insertion before resize allocation",
+  "newFailure": "retain insertion/count/charge; no normal return or retry",
+  "newAbandon": "retain actual inserted prefix, continuation stays blocked until own disposal",
+  "newDispose": "release only this BucketStorageOwner string/bucket raw/evidence/reference arrays, preserve borrowed state and historical charge",
+  "sharedFilesChanged": 2,
+  "oldCheckerChanges": 0,
+  "keywordInitialization": false,
+  "gcImplemented": false,
+  "vmReady": false,
+  "nativeOrLuaExecuted": false,
+  "worlddbUsed": false
+}

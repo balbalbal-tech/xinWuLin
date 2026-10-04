@@ -12,9 +12,10 @@ public readonly record struct New_BucketWord64(ulong? Value, uint? SourceStoreAd
 public readonly record struct New_BucketStorageObservation(bool IsKnown, Recovered_SingleBucket? Storage, uint? SourceStoreAddress);
 public readonly record struct New_BucketPriorWords(int? Field58, ulong? Field60, int? Field70, ulong? Field78);
 /// <summary>One actual eight-byte backing. Allocation zeros remain unknown until a source write.</summary>
-public sealed class Recovered_SingleBucket
+public sealed partial class Recovered_SingleBucket
 {
-    private byte[]? _bytes = new byte[8];
+    private byte[]? _bytes;
+    public Recovered_SingleBucket() { _bytes = new byte[8]; }
     private bool _known;
     public long NewOwnedBackingBytes => _bytes?.LongLength ?? 0;
     public bool NewStorageReleased => _bytes is null;
@@ -35,7 +36,7 @@ public sealed class Recovered_SingleBucket
     internal void Recovered_CopyAtF8ea51(ulong actualSecondBucketWord)
     { RequireLive(); BinaryPrimitives.WriteUInt64LittleEndian(_bytes!, actualSecondBucketWord); _known = true; LastSourceWriteAddress = 0xf8ea51; }
     private void RequireLive() { if (_bytes is null) throw new ObjectDisposedException(nameof(Recovered_SingleBucket)); }
-    internal void NewRelease() => _bytes = null;
+    internal void NewRelease() { _bytes = null; NewReleaseStringHeadBacking(); }
 }
 public sealed record New_BucketStorageLimits
 {
@@ -79,7 +80,7 @@ public sealed class New_BucketInitialization
 /// Prior numeric words may be unknown: they are preserved until their individual source writes.
 /// No string/userdata elements, VM, registry, callbacks or native allocation are created.
 /// </summary>
-public sealed class Recovered_BucketStorageOwner : IDisposable
+public sealed partial class Recovered_BucketStorageOwner : IDisposable
 {
     private static readonly object ClaimLock = new();
     private static readonly ConditionalWeakTable<Recovered_TableOwner, Recovered_BucketStorageOwner> Claims = new();
@@ -177,6 +178,7 @@ public sealed class Recovered_BucketStorageOwner : IDisposable
     {
         if (_disposed) return;
         if (_operation is not null && _operation.Phase is not (New_BucketOperationPhase.NormalInitializationEffectsCompleted or New_BucketOperationPhase.NewCancelled)) Cancel(_operation);
+        NewReleaseOwnedStrings();
         _bucket68?.NewRelease(); _bucket68 = null; _bucket80?.NewRelease(); _bucket80 = null;
         _disposed = true; lock (ClaimLock) Claims.Remove(Tables);
         // NEW own-resource lifetime only. Historical source accounting and every borrowed object survive.

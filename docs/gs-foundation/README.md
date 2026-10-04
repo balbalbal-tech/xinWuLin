@@ -447,6 +447,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The f5afd8 getter](tab-integer-getter/README.md) preserves raw cell status, caller defaults and the fixed31-data-byte truncation boundary. Independent Debug/Release each pass fourteen scenarios / 39,023 assertions and the953 unchanged Configuration assertions;24 new static checks,193 historical source checks, frozen hashes and the clean full server also pass. NEW non-ASCII/overflow refusals retain the prior cell observation rather than fabricating an original return. Direct calls on explanatory rows are separated from source-name-qualified rows, which have no refusals in the tested original column2. [Integration evidence](tab-integer-getter-integration.json) records this getter only; no NPC numeric fields are assigned yet.
 
+## Stage 98: actual Lua string lookup, insertion and bucket growth
+
+[The owned string path](lua-string-storage/README.md) now uses the same actual bucket owner for full-byte lookup, node creation, linking/count updates and source-ordered resizing. Independent validation passes seventeen scenarios /13,828 assertions and2,069 source/model checks; eight old suites retain twenty identical outputs. Thirty-six builds, seventeen compatibility cases, exact reconstruction of143 historical files, default references and the clean full server pass. Same-hash strings with different tails remain distinct. Failed growth preserves the actual inserted prefix; old arrays expire while existing string identities survive successful growth. [Integration evidence](lua-string-storage-integration.json) records the explicit managed-reference adaptation; keywords, GC and full VM creation remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
