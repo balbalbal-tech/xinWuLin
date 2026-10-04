@@ -1,0 +1,102 @@
+{
+  "status": "FROZEN_ACTUAL_INITIAL_CONTEXT_PASS",
+  "baselinePublishedCommit": "aa35c95631d52c89e73c5e55874c7b8d397d72cd",
+  "tests": {
+    "scenarios": 17,
+    "checks": 261197,
+    "vectors": 7,
+    "nativeOrLuaExecution": false,
+    "vmReady": false
+  },
+  "sourceAndModel": {
+    "status": "INITIAL_CONTEXT_SOURCE_AND_MODEL_PASS",
+    "checks": 411,
+    "ranges": 8,
+    "originalCodeBytes": 1194,
+    "instructions": 23,
+    "directCalls": 3,
+    "historicalDependencyFiles": 240,
+    "sharedProductionFilesChanged": 2,
+    "sharedTestVersionAdaptations": 1,
+    "newImplementationFiles": 3,
+    "prefixVectors": 7,
+    "sourceSlots": 5120,
+    "sourceArrayRequestBytes": 122880,
+    "normalSourceCounter": 1560,
+    "nextIndexOnly": true,
+    "nativeOrLuaExecuted": false,
+    "vmReady": false
+  },
+  "compatibilityCases": 36,
+  "historicalSources": {
+    "exactBaselineFiles": 240,
+    "targetRecheckedUnchanged": true,
+    "unchangedStrictSourceReconstructionStages": 8,
+    "unchangedSourceModelVerifiersRun": 13,
+    "oldStaticChecks": 37891,
+    "historicalManifestsUnchanged": true
+  },
+  "currentBehavior": {
+    "priorSuitesReallyBuiltAndRun": 13,
+    "unchangedPriorTestSources": 12,
+    "exactEnumArchitectureGuardAdaptation": 1,
+    "priorJsonOutputsIdentical": 33,
+    "currentAndDefaultReleaseBuilds": 15,
+    "separateOriginal8MemberEnumTestBuild": 1,
+    "allBuildsZeroWarningsAndErrors": true,
+    "original8AndAdapted10GuardOutputsIdentical": true,
+    "defaultJsonOutputsIdentical": 3,
+    "regeneratedEvidenceFilesIdentical": 2,
+    "oldStrictVerifierStillRejectsUnreviewedSourceSet": true
+  },
+  "historicalBuildReuse": {
+    "prior72BuildsReusedNotRerun": true,
+    "provenance": "prior-behavior.json; published StartupClosure source and previously executed worker aggregate"
+  },
+  "scope": {
+    "changedExistingProductionFiles": [
+      "server/GS/LuaContextArrayOwned/Recovered_ContextArrayOwner.cs",
+      "server/GS/LuaContextSelection/Recovered_ContextSelection.cs"
+    ],
+    "changedExistingTestFiles": [
+      "tests/GsFoundation.LuaContextArray/Program.cs"
+    ],
+    "newProductionFiles": [
+      "server/GS/LuaContextArrayOwned/Recovered_InitialContext.cs",
+      "server/GS/LuaContextSelection/Recovered_InitialContextWords.cs",
+      "server/GS/LuaFreshTable/Recovered_InitialTableFields.cs"
+    ],
+    "originalProductionBodiesAndProjectsUnchanged": true
+  },
+  "initialBlockedAggregate": "Stopped on original fixed8-member enum assertion; explicit approved exact10/ordinal8/9 test version adaptation, complete before/reverse delta retained; no runtime assertion weakened.",
+  "notRun": [
+    "parent clean full-server build",
+    "original GS/native/Lua",
+    "whole native240B receiver allocation",
+    "protected initialization/global table writes/tag dispatch",
+    "real process OOM injection"
+  ],
+  "vmReady": false,
+  "resultFiles": [
+    {
+      "path": "runtime/gs-foundation/lua-initial-context/acceptance/results.json",
+      "sha256": "57dca62f6e53b632ac4d61479b746c8c24d3dca29f26214db2c55342cbb04734"
+    },
+    {
+      "path": "runtime/gs-foundation/lua-initial-context/acceptance/initial-context-vectors.json",
+      "sha256": "12f4be6594a6ab079478ea42570a231be7abdb135df48a6d819e0e5a94c76e22"
+    },
+    {
+      "path": "runtime/gs-foundation/lua-initial-context/acceptance/original-evidence.json",
+      "sha256": "bca7aeb4586c90970e411eb517b8f3f0030460da1bdd769ae6d85376def87617"
+    },
+    {
+      "path": "runtime/gs-foundation/lua-initial-context/acceptance/compatibility/results.json",
+      "sha256": "946f1f24ac4626f98e04ccb061c05d47edc21fc918e7834799a760555d35cad8"
+    },
+    {
+      "path": "runtime/gs-foundation/lua-initial-context/acceptance/prior-strict-rejection.json",
+      "sha256": "194c211b0e29b6354ada792fd5e6e22e785a121e22a805d9fb012a154830c820"
+    }
+  ]
+}

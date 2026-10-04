@@ -10,7 +10,9 @@ public enum New_WordEvidence
     SourceOldSelectionStoreAtF86bb9,
     SourceNewContextSelectionStoreAtF86bc9,
     SourceContextCountStoreAtF86bd6,
-    SourceNewContextOutputStoreAtF86cbf
+    SourceNewContextOutputStoreAtF86cbf,
+    SourceInitialContextCountStoreAtF8e4f4,
+    SourceInitialContextSelectionStoreAtF8e502
 }
 
 public readonly record struct New_WordObservation(int? Value, New_WordEvidence Evidence);

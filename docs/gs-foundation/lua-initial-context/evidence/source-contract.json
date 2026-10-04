@@ -1,0 +1,46 @@
+{
+  "scope": "Finite actual source initial context array and slot0 block f8e3bf..f8e50c plus the exact root50/b0 field producer subset",
+  "normalSequence": [
+    "source root50=null at f8e654 then b0=0xf0 at f8e6a8 on actual owned TableOwner field fragment; no observed root/counter argument",
+    "f8e3c3 capacity dc=0x1400",
+    "f8e3f6 actual raw allocation request122880, f8e402 publish e0",
+    "5120 slots: f8e437 DWORD+14 zero, f8e460 DWORD+10 zero, f8e489 QWORD+8 zero, f8e4b3 QWORD+0 null",
+    "f8e4d5 capture same actual array/slot0",
+    "f8e4e8 same TableOwner FreshTable16 -> strict32 nodes",
+    "f8e4ed publish actual returned table identity into captured slot0",
+    "f8e4f4 count d4=1, then f8e502 selection d8=0"
+  ],
+  "accounting": {
+    "initialB0": 240,
+    "arrayNativeRequest": 122880,
+    "arraySourceCharge": 0,
+    "freshHeaderCharge": 40,
+    "freshNodeCharge": 1280,
+    "normalB0": 1560,
+    "managedArrayBacking": 286720,
+    "managedArrayFormula": "5120*(48+IntPtr.Size); raw/evidence/table-reference arrays. Object headers and bookkeeping separately bounded by fixed object/count domain."
+  },
+  "identity": "The context slot0 table is the actual global table source. Subsequent reference0 FreshTable0 or appended contexts can change TableOwner.RootAt50 without changing slot0. No observed-array import or current-list-root substitution creates globals.",
+  "knownness": "Count/current initially unknown in this finite field subset; only the actual tail stores establish1/0. All initial24-byte entries have explicit source writes. Slot0 pointer bytes become numerically unknown ManagedTable after real publication, retaining exact object identity. Cancelled/released source array stays an identifiable released object, not a known null.",
+  "failure": "Capacity store precedes NEW allocation-budget admission. Missing allocation stops with dc5120, e0 unobserved. Array/table admission and node failure preserve actual published array/zero slots and any table header/charge; slot0 and d4/d8 wait for normal table completion. No original error result or protected return is synthesized. Same operation cannot retry.",
+  "newLifetime": "Operation owns incomplete array through a private actual ContextArrayOwner; successful source tail transfers that same owner to caller. TableOwner is borrowed. Cancel first really cancels pending fresh table then releases own array/claims; preserves unrelated field changes and source-effect history. If borrowed TableOwner already disposed and actually released pending header, Dispose has an explicit own-array-only recovery outcome, not successful native/Cancel execution. All profiles are exclusive single-thread and checked drift is not a security proof.",
+  "notRestored": [
+    "complete native240B receiver allocation/other initial fields",
+    "protected initialization/setjmp/longjmp/cleanup",
+    "context selector e8 producer composition",
+    "global string lookup/insertion/tag dispatch",
+    "f86223 stack pop",
+    "VM or registry readiness"
+  ],
+  "sharedChanges": [
+    "ContextArrayOwner class declaration -> partial only",
+    "append two source-evidence enum members for f8e4f4 and f8e502; old bodies unchanged"
+  ],
+  "compatibility": "Old manifests/checkers remain unchanged. Exact historical source variants reconstructed and hash-checked, their source/model verifiers run with current unchanged old C# outputs. Earlier unchanged historical builds are explicitly reused from published StartupClosure acceptance; current assemblies and affected old suites really rebuilt.",
+  "sharedTestVersionAdaptation": {
+    "path": "tests/GsFoundation.LuaContextArray/Program.cs",
+    "beforeSha256": "4db07368da985acdda810eb1cd56c585c8bda05968140110195ad95b617135b6",
+    "afterSha256": "d314cd03d7a0494f9d38e9871dd676faf9e4bbe4112135664475fc040565f142",
+    "scope": "Only enum architecture assertion: exact10 with new ordinals8/9, all old members/behavior assertions preserved. Original8 assertion run on exact historical source once."
+  }
+}

@@ -1,0 +1,15 @@
+<Project>
+ <PropertyGroup>
+  <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/lua-initial-context/obj/tests/</BaseIntermediateOutputPath>
+  <BaseOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/lua-initial-context/bin/tests/</BaseOutputPath>
+ </PropertyGroup>
+ <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+ <PropertyGroup>
+  <TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><OutputType>Exe</OutputType>
+  <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  <GsFreshTableProjectPath Condition="'$(GsFreshTableProjectPath)'==''">../../server/GS/LuaFreshTable/GsFoundation.LuaFreshTable.csproj</GsFreshTableProjectPath>
+  <GsContextArrayOwnedProjectPath Condition="'$(GsContextArrayOwnedProjectPath)'==''">../../server/GS/LuaContextArrayOwned/GsFoundation.LuaContextArrayOwned.csproj</GsContextArrayOwnedProjectPath>
+ </PropertyGroup>
+ <ItemGroup><ProjectReference Include="$(GsFreshTableProjectPath)" /><ProjectReference Include="$(GsContextArrayOwnedProjectPath)" /></ItemGroup>
+ <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

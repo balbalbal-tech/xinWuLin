@@ -125,7 +125,7 @@ public sealed class New_ContextArrayOperation
 /// table-root/accounting owner. It is neither a Lua receiver constructor nor a VM/registry.
 /// External mutation of borrowed dependencies while this fragment is active is unsupported.
 /// </summary>
-public sealed class Recovered_ContextArrayOwner : IDisposable
+public sealed partial class Recovered_ContextArrayOwner : IDisposable
 {
     private static readonly object ClaimLock = new();
     private static readonly ConditionalWeakTable<Recovered_ContextSelectionFragment, Recovered_ContextArrayOwner> WordClaims = new();

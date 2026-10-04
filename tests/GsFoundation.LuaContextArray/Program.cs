@@ -16,7 +16,7 @@ static class Program
         Scenario("original provenance enum values preserved", () => {
             Check((int)New_WordEvidence.Unobserved == 0 && (int)New_WordEvidence.ExplicitPriorObservation == 1 &&
                 (int)New_WordEvidence.SourceOldSelectionStoreAtF86d21 == 2 && (int)New_WordEvidence.SourceRequestedSelectionStoreAtF86d2a == 3, "prior values unchanged");
-            Check(Enum.GetValues<New_WordEvidence>().Length == 8, "only four approved values appended");
+            Check(Enum.GetValues<New_WordEvidence>().Length == 10 && (int)New_WordEvidence.SourceInitialContextCountStoreAtF8e4f4 == 8 && (int)New_WordEvidence.SourceInitialContextSelectionStoreAtF8e502 == 9, "exact reviewed producer and initial-context evidence values");
         });
         Scenario("normal publication writes the same held words in source order", () => {
             var f = Fragment.NewFromObservedWords(7, 2); var count = f.CountAtD4; var current = f.SelectionAtD8; var outputWord = Word.NewFromObservation(null);

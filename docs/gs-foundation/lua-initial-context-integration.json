@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "aad1d4b207e3d8a6c1eda52e39ffd51c5fc9a940",
+  "payloadManifestSha256": "0de45ab55ce93b244411c0764b0260b9bb632a9f58e8de0e976203e140fa5e1c",
+  "payloadFilesIncludingManifest": 28,
+  "sharedProductionFilesChanged": 2,
+  "exactPriorTestVersionChanges": 1,
+  "parentIndependentValidation": {
+    "configuration": "Release",
+    "newScenarios": 17,
+    "newAssertions": 261197,
+    "sourceAndModelChecks": 411,
+    "strictCompatibilityCases": 36,
+    "historicalSourceFiles": 240,
+    "historicalSourceReconstructionLayers": 8,
+    "unchangedStaticVerifiers": 13,
+    "unchangedStaticVerifierChecks": 37891,
+    "priorCurrentCSharpSuites": 13,
+    "unchangedPriorJsonOutputs": 33,
+    "currentDefaultBuilds": 15,
+    "originalEightEnumGuardBuilds": 1,
+    "originalAndAdaptedEnumTestOutputsIdentical": true,
+    "defaultOutputsIdentical": 3,
+    "regeneratedEvidenceIdentical": 2,
+    "earlier72HistoricalBuildsRerun": false,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "independentReview": {
+    "productionBlockers": 0,
+    "actualOwnedProducerAndSameSlotIdentityVerified": true,
+    "exactTwoProductionAndOneTestDeltasVerified": true
+  },
+  "sourceEffects": {
+    "initialSourceContextSlots": 5120,
+    "sourceArrayAllocationBytes": 122880,
+    "freshTableRequestedSize": 16,
+    "actualFreshTableNodes": 32,
+    "sourceTableCharge": 1320,
+    "initialSourceAccountedBytes": 240,
+    "normalSourceCounter": 1560
+  },
+  "parentLogSha256": {
+    "lua-initial-parent-tests.txt": "5e78f23d6ff250a2fddddf506e080d6f6486c026daa67312943cfee5979d6aee",
+    "lua-initial-parent-clean-build.txt": "89f9a55f7beea0239facd6f4214b14ea05c0caad8e0559d3fd2cc0e0b8ec0f0d"
+  },
+  "boundaries": [
+    "TableOwner executes fixed root50=null and b0=240 stores; this does not allocate/initialize a complete native receiver.",
+    "Actual source array/slot0/table/count/current writes and same-object ownership are implemented; failures retain source prefixes.",
+    "The approved test enum version change is exact10 with new ordinals8/9; original8-member test and all other old behavior remain independently validated.",
+    "Protected receiver initialization, global name assignment/tag dispatch and full VM remain incomplete.",
+    "No original GS/native/Lua execution, no worlddb authority, no ServerReady claim."
+  ]
+}
