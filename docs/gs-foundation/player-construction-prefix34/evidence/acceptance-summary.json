@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "fd66e39ad0b89ab6be6d40a93a65f18b3321c064",
+  "fixedPublicEntryCallCounts": [
+    33,
+    34
+  ],
+  "sameActualOwnerAt268": true,
+  "stageValuesOriginal": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "newStageValue": 4,
+  "originalEntry": {
+    "stopBefore": "4d9290",
+    "nextEntry": "4f42e0",
+    "nextOffset": "872e8"
+  },
+  "extendedEntry": {
+    "stopBefore": "4d92a2",
+    "nextEntry": "4f2a98",
+    "nextOffset": "87328"
+  },
+  "independentlyUnresolvedMembers": 27,
+  "inventoryReductionFromComposition": 0,
+  "sharedFilesChanged": 3,
+  "unchangedDependencies": 404,
+  "currentValidationSteps": 11,
+  "beforeValidationSteps": 6,
+  "currentAssertionsPerConfiguration": {
+    "original33": 530409,
+    "extended34": 556796
+  },
+  "failureCasesPerConfiguration": {
+    "original33": 73,
+    "extended34": 73
+  },
+  "newStaticNegativeCases": 39,
+  "realRules": 16,
+  "realBindings": 464,
+  "warmAllocatedClrBytes": {
+    "before33": 361016,
+    "current33": 361016,
+    "current34": 361176,
+    "measuredIncreaseFor34": 160
+  },
+  "allocationLimits": "One warm CLR construction+disposal, not retained/peak/native sizeof/pool capacity",
+  "historicalTestSourceUnchanged": true,
+  "historicalManifestsRepinned": false,
+  "arbitraryPublicCompletionCount": false,
+  "wholePlayerConstructed": false,
+  "poolMaterialized": false,
+  "fullServerBuildClaimed": false,
+  "productionSha256": "226a6bc76ed4c312d323d35aa6abe7214c9b7df5aa0e3f929a4ea1a58573bbff",
+  "compiledMutants": {
+    "baselinePassed": true,
+    "rejected": 10,
+    "compilationFailures": 0
+  },
+  "freshSourceValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "steps": 11,
+    "unchangedSourceToolProjectFiles": 277,
+    "binObjOrCacheCopied": false
+  }
+}

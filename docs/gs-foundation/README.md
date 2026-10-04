@@ -591,6 +591,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The native accept segment](accept-candidate/README.md) now accepts real own-loopback peers into one preallocated owning SafeSocketHandle, preserves source errno branches and validates the actual address/Socket metadata. Native accepted descriptors stay blocking across wrapping; the listening descriptor alone is nonblocking. Independent Debug/Release each pass nine scenarios/810 assertions and six current old suites; exact before-source runs and fourteen compiled mutants are separately recorded from worker validation. Twenty-six source spans, two installed framework assemblies/IL contracts and the clean full server pass. [Integration evidence](accept-candidate-integration.json) records the corrected exact-once disposal counter and fd-reuse coverage. A candidate is a NEW ownership segment; setup, epoll registration, Async installation and authenticated service startup remain open.
 
+## Stage 134: fixed34-call Player prefix on the same owner
+
+[The extended Player prefix](player-construction-prefix34/README.md) now includes the actual +872e8 member while preserving the fixed33 entry and same +268 owner identity. Independent Debug/Release each pass556,796 new checks/73 failures and the unchanged33 suite at530,409/73. Three reversible source deltas,404 dependencies,407 reconstructed historical files,39 static negatives and the clean full server pass. Prior independently measured33 PASS output/JSON and361,016-byte allocation match the current33 path; the34 path measures361,176 bytes for that one warm operation. [Integration evidence](player-construction-prefix34-integration.json) separates ten worker-killed mutants and the NEW cleanup rules. The new prefix stops at4d92a2→4f2a98/+87328; the independent-member gap remains27 and full Player/pool/startup remains open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

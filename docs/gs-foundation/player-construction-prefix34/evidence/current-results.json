@@ -1,0 +1,57 @@
+[
+  {
+    "check": "static",
+    "exit": 0,
+    "tail": "PASS: fixed34 span645B; immutable first33 facts/bytes retained; same-self witness and next4d92a2 verified"
+  },
+  {
+    "check": "static-negative",
+    "exit": 0,
+    "tail": "PASS: 39 static negative cases; exact baseline ELF pinned"
+  },
+  {
+    "check": "shared-delta",
+    "exit": 0,
+    "tail": "PASS: exactly3 shared files; preserved before bytes and exact forward/reverse patch"
+  },
+  {
+    "check": "PlayerConstructionPrefix-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.23"
+  },
+  {
+    "check": "PlayerConstructionPrefix-Debug",
+    "exit": 0,
+    "tail": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes"
+  },
+  {
+    "check": "PlayerConstructionPrefix34-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:05.12"
+  },
+  {
+    "check": "PlayerConstructionPrefix34-Debug",
+    "exit": 0,
+    "tail": "PASS: 556796 assertions; 73 managed boundary/cleanup failures; fixed33/fixed34 same owner; warm CLR allocation33=361016, allocation34=361176"
+  },
+  {
+    "check": "PlayerConstructionPrefix-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:53.39"
+  },
+  {
+    "check": "PlayerConstructionPrefix-Release",
+    "exit": 0,
+    "tail": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes"
+  },
+  {
+    "check": "PlayerConstructionPrefix34-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:06.87"
+  },
+  {
+    "check": "PlayerConstructionPrefix34-Release",
+    "exit": 0,
+    "tail": "PASS: 556796 assertions; 73 managed boundary/cleanup failures; fixed33/fixed34 same owner; warm CLR allocation33=361016, allocation34=361176"
+  }
+]

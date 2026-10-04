@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "initialSnapshotFileCount": 430,
+  "binObjOrCacheCopied": false,
+  "sourceToolProjectFilesUnchanged": 277,
+  "sourceToolProjectSetHashAlgorithm": "SHA256 of sorted UTF-8 path + space + sha256 + newline records",
+  "sourceToolProjectSetSha256": "f0dc0b6b65aa8153ceaf36ca0d8570705b6ef9a5247e095291d98155b74e4e8b",
+  "results": [
+    {
+      "check": "static",
+      "exit": 0,
+      "tail": "PASS: fixed34 span645B; immutable first33 facts/bytes retained; same-self witness and next4d92a2 verified"
+    },
+    {
+      "check": "static-negative",
+      "exit": 0,
+      "tail": "PASS: 39 static negative cases; exact baseline ELF pinned"
+    },
+    {
+      "check": "shared-delta",
+      "exit": 0,
+      "tail": "PASS: exactly3 shared files; preserved before bytes and exact forward/reverse patch"
+    },
+    {
+      "check": "PlayerConstructionPrefix-build-Debug",
+      "exit": 0,
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:53.27"
+    },
+    {
+      "check": "PlayerConstructionPrefix-Debug",
+      "exit": 0,
+      "tail": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes"
+    },
+    {
+      "check": "PlayerConstructionPrefix34-build-Debug",
+      "exit": 0,
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.01"
+    },
+    {
+      "check": "PlayerConstructionPrefix34-Debug",
+      "exit": 0,
+      "tail": "PASS: 556796 assertions; 73 managed boundary/cleanup failures; fixed33/fixed34 same owner; warm CLR allocation33=361016, allocation34=361176"
+    },
+    {
+      "check": "PlayerConstructionPrefix-build-Release",
+      "exit": 0,
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:54.63"
+    },
+    {
+      "check": "PlayerConstructionPrefix-Release",
+      "exit": 0,
+      "tail": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes"
+    },
+    {
+      "check": "PlayerConstructionPrefix34-build-Release",
+      "exit": 0,
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.60"
+    },
+    {
+      "check": "PlayerConstructionPrefix34-Release",
+      "exit": 0,
+      "tail": "PASS: 556796 assertions; 73 managed boundary/cleanup failures; fixed33/fixed34 same owner; warm CLR allocation33=361016, allocation34=361176"
+    }
+  ]
+}

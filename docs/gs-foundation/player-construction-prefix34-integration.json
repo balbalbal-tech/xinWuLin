@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "c214269ffeaf9ea8f72edfbb77cc673dea82a83a",
+  "frozenManifestSha256": "172ca8c61e31a036c287440e450dc7177c76d5003d8c2aad672f190fb4143256",
+  "payloadFilesIncludingManifest": 27,
+  "existingChanges": 3,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "original33AssertionsEach": 530409,
+    "extended34AssertionsEach": 556796,
+    "original33FaultCasesEach": 73,
+    "extended34FaultCasesEach": 73,
+    "currentFiniteSteps": 11,
+    "staticNegativeCases": 39,
+    "exactUnchangedDependencies": 404,
+    "exactHistoricalFilesReconstructed": 407,
+    "oldManifestsValidatedWithoutRepinning": 2,
+    "priorParent33AndCurrent33PassTextAndJsonIdentical": true,
+    "beforeBehaviorResultsReusedFromPriorIndependentStage": true,
+    "warmClrAllocatedBefore33": 361016,
+    "warmClrAllocatedCurrent33": 361016,
+    "warmClrAllocatedCurrent34": 361176,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "workerEvidence": {
+    "freshBeforeAndCurrentBothConfigurations": true,
+    "compiledMutantsKilled": 10,
+    "freshSourceFiles": 431,
+    "parentDoesNotRepeatMutants": true
+  },
+  "parentLogSha256": {
+    "player-prefix34-parent-clean.txt": "2e5d468b4f4dd748288bb3ae8d67590f2873ccbc2ca22b36d41ff9124d4da139",
+    "player-prefix34-parent-tests.txt": "29f4c2f55111d32dd127bdee9b3f3f4fcf1c9d9175282a02b03d607bfae0dc60"
+  },
+  "boundaries": [
+    "Two fixed public entries execute33 or34 actual calls on one owner; no caller supplied completion count or Ready token.",
+    "Original stage values0..3, same-self association, old33 output and measured allocation are preserved; new stage is appended4.",
+    "The new34 path owns the actual accepted872e8 member and stops before4d92a2\u21924f2a98/+87328.",
+    "Disposal preserves failed actual resources for explicit retry and never disposes the borrowed shared rules owner.",
+    "Independent unresolved initial-member count stays27; composition is not counted again as member recovery.",
+    "CLR allocation diagnostics describe one warm local operation, not native sizeof, peak memory or pool capacity.",
+    "Whole Player, native EH, pool materialization and server readiness remain incomplete; no original GS/vendor-native/Lua or worlddb authority."
+  ]
+}

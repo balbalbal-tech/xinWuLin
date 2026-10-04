@@ -1,0 +1,68 @@
+[
+  {
+    "name": "baseline",
+    "buildExit": 0,
+    "testExit": 0,
+    "diagnostic": "PASS: 556796 assertions; 73 managed boundary/cleanup failures; fixed33/fixed34 same owner; warm CLR allocation33=361016, allocation34=361176"
+  },
+  {
+    "name": "old factory silently extended",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: old fixed entry observation unchanged"
+  },
+  {
+    "name": "new factory incorrectly stops at33",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: new fixed entry holds actual34 and stops at next source call"
+  },
+  {
+    "name": "new source call skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.InvalidCastException: Unable to cast object of type 'Jianxia2.Server.GS.Actors.Recovered_Player87220Member' to type 'Jianxia2.Server.GS.Actors.Recovered_PlayerChild872e8'."
+  },
+  {
+    "name": "same-self replaced by separate root",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: same actual prefix root is +268 owner"
+  },
+  {
+    "name": "old call history next site upgraded incorrectly",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: old fixed entry observation unchanged"
+  },
+  {
+    "name": "new pending stage claims old stop",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: new fixed entry holds actual34 and stops at next source call"
+  },
+  {
+    "name": "last held member never cleaned",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual owned references drained"
+  },
+  {
+    "name": "failed last resource reference discarded",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL wrong error: actual new child refuses cleanup"
+  },
+  {
+    "name": "new member observation fabricates source zero",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: new view routes held child and retains all unknown bytes/gap"
+  },
+  {
+    "name": "borrowed rules destroyed by local dispose",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.ObjectDisposedException: Cannot access a disposed object."
+  }
+]
