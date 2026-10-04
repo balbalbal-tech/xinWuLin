@@ -1,0 +1,75 @@
+{
+  "scope": "Actual +98/+a0/+a4 reference record save/release for table-valued owned stack inputs, plus independently known type1 branch",
+  "originalNamesRecovered": false,
+  "functions": [
+    {
+      "address": "0xf86477",
+      "endExclusive": "0xf86606",
+      "bytes": 399,
+      "sha256": "011bce9de188bd0286505f497540cfb8ca2c0313660c8b426aaada456e32ed09"
+    },
+    {
+      "address": "0xf86763",
+      "endExclusive": "0xf867b2",
+      "bytes": 79,
+      "sha256": "304f30a495b335777bd4c9b85c4dd7aff44dde81a619d299d7a22fea6e59d6ba"
+    }
+  ],
+  "initialization": [
+    {
+      "address": "0xf8e67d",
+      "effect": "receiver+98 null pointer"
+    },
+    {
+      "address": "0xf8e68c",
+      "effect": "receiver+a0 DWORD0"
+    },
+    {
+      "address": "0xf8e69a",
+      "effect": "receiver+a4 DWORD-1"
+    }
+  ],
+  "saveSequence": [
+    "f86492 reads DWORD type at top-16; type1 stores local return-1 then skips reference-field reads to final pop",
+    "f864a9 reads free head; reuse reads record+10 at f864e3 then stores next head at f864ea",
+    "empty head: f86531 calls growvector(oldCount signextended int32,increment1,element24,limit7ffffffd,error literal reference table overflow)",
+    "f8653d publishes actual array, f86557 adds24 to same b0, f86562 re-reads count, f86572 writes count+1 DWORD",
+    "f8659e re-reads top; f865a5/f865a8 copy first QWORD; f865ab/f865af copy second QWORD",
+    "f865e7 writes raw record status-4 for any nonzero mode, -2 for zero mode",
+    "f865ee re-reads top; f865f9 stores top-16; f865fc returns original record index or -1"
+  ],
+  "releaseSequence": [
+    "f86772 negative index branch precedes all receiver reads",
+    "f867a0 stores old free head into actual selected record+10",
+    "f867aa stores index into receiver+a4; payload/count/b0 unchanged"
+  ],
+  "recordLayout": {
+    "stride": 24,
+    "offset0to7": "first copied QWORD; type bytes known, original padding stays unknown",
+    "offset8to15": "second copied QWORD plus same managed table identity; numeric native pointer bits unknown",
+    "offset16to19": "known source status or next-free-index DWORD",
+    "offset20to23": "never written by these operations, unknown"
+  },
+  "allocation": "Reuse uses actual existing row. Append uses already proved f8af60 strict rounding and NEW moving-realloc adaptation; first request1 allocates4 rows96 native-request bytes but charges only24. Managed raw/evidence/reference arrays are separately budgeted.",
+  "sameOwner": "Actual StackStorageOwner and its actual TableOwner; no independent accounting copy or fabricated native pointer",
+  "NEWGuards": [
+    "exclusive managed fragment per TableOwner",
+    "range, active-status, and finite free-chain cycle validation before own writes",
+    "bounded actual row/evidence/reference bytes and moving-reallocation peak",
+    "unknown/unavailable/unsupported stack values never become zero/nil/table",
+    "post-publication loss of stack knowledge retains completed array/count/accounting/head prefix and blocks replay",
+    "disposed borrowed stack/TableOwner rejects initialization, save and nonnegative release before own writes; original negative release fast path remains first"
+  ],
+  "failure": "Preallocation NEW rejections leave reference and stack state unchanged; a table already produced by preceding push remains actual and held. No original allocator/error success is fabricated.",
+  "nil": "Private tests supply explicitly observed type1 in real held stack memory; no public nil producer or arbitrary state setter is added. This does not prove source producer reachability.",
+  "notRestored": [
+    "other value types",
+    "GC meaning of status-4/-2 beyond exact stores",
+    "original error calls f89a38/f89a75 and allocation error transfers",
+    "VM construction or runtime script registry",
+    "next f85b35 startup callback"
+  ],
+  "productionExistingFilesChanged": [],
+  "rawModeZeroBoundary": "Marker-2 only; typed CLR retention does not restore native weak-reference/GC semantics",
+  "separateDisposal": "The caller must dispose this independent reference-array owner; StackStorage.Dispose does not own these arrays"
+}

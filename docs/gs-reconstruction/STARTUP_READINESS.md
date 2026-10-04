@@ -1,0 +1,32 @@
+# Shortest evidence-backed route to a running GS-compatible server
+
+The full reconstructed service is **not ready to start and accept a game client**. Building `server/Jianxia2.Server.csproj` proves code integration; its existing Program remains the historical fixture. Executable inspection tools and component tests are distinct from a recovered startup.
+
+## Actual original startup ordering, still requiring implementations
+
+The [lifecycle contract](../gs-foundation/lifecycle/README.md) captures package/log/version/configuration, service/client setup, the unidentified `0x10c8290` category, core/shell setup, database/relay/gateway connections and timer/version requests before ordinary Breathe. `StartupBoundary` labels are not implementations. Returning true from those injected callbacks cannot establish readiness.
+
+The work below closes dependencies within that sequence. It is not permission to reorder or skip it.
+
+| Gate | Already executable and independently tested | Remaining before an honest end-to-end claim |
+|---|---|---|
+| Configuration and resource ownership | KAPK/source priority, byte-based INI/Tab, actual required version309, map queries, General and ordered Specified momentum rules | Original Init composition, INI arena bulk-clear/four-slot same-instance recycle, relevant original cold/warm gate behavior and unresolved configuration/provider paths |
+| Runtime and scripts | Actual table/context/tag/stack/bucket/string/keyword/reference-record components | Protected receiver initialization, libraries/host registration, genuine KLua construction and script loading/execution; a filename catalog is insufficient |
+| Entities and worlds | Actual1990 usable NPC roots under the2000-slot profile, source identity/registry/creation prefix, twelve-field Pack template fragment, held map/region parsing and partial Player members | Complete template initialization; column16 continuation is paused;29 initial Player positions remain unresolved; actual spawn-to-world registration and positive entity heartbeat bodies |
+| Client transport and sessions | Source local pool, raw-envelope parser, frame-format checks and handler directory | Original listener/accept/setup chain, identify/decode, authenticated gateway/role association and actual handler execution. Separate owned-loopback probing does not grant this status |
+| Running simulation and persistence | Normal18Hz gate and proved world/region phase order | Actual services/entities wired into the loop, remaining timing/cleanup boundaries, saving and required database/relay/gateway behavior |
+
+## Concrete completion test
+
+A new real service entry must use actual implementations through Init, Breathe and Cleanup. It must load the authorized original inputs, complete required dependencies without successful empty callbacks, create and register actual entities, establish only proven transport/session states, process a supported client request against the correct held player/actor, and release/save the real owned state. Missing required files or unsupported behavior must stop that path accurately. No fake service acknowledgments, default authenticated players, invented decoder success or unconditional readiness flags qualify.
+
+Current published commands are the [configuration inspector](../gs-foundation/bootstrap/README.md) and [real pool-lifetime probe](../gs-foundation/npc-pool-cli/README.md). Their narrower results are useful and remain explicit. The [foundation index](../gs-foundation/README.md) records each independently tested stage; the [current boundaries](CURRENT_BOUNDARIES.md) records the paused template branch.
+
+## Immediate dependency priorities
+
+1. Close original INI owned-state cleanup and four-slot recycling, then preserve original gate order/failure behavior rather than introduce a parallel successful-load gate
+2. Continue the actual Lua receiver startup prerequisites after the tested reference records, without treating them as full interpreter or registry readiness
+3. Close source listener/accepted-stream setup dependencies and retain raw payloads as unverified until the real next stage exists
+4. Compose those completed pieces into the original startup sequence; keep the NPC template pause visible and do not route around it
+
+There is no completion percentage or promised date here. Original GS/native/Lua code remains unexecuted, and worlddb-derived authority remains excluded.

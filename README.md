@@ -5,6 +5,7 @@
 当前主线是静态分析旧 GS，并让自有 .NET 服务端读取其配套配置：先恢复启动/配置与 KAPK、连接与会话/协议分发，再恢复地图和 NPC/玩家心跳，之后接玩法。尽量沿用有符号或直接证据的原类名、函数名；未知字段明确标注推断。原 GS 程序不执行。
 
 - [基础模块计划与边界](docs/gs-reconstruction/README.md)
+- [完整服务端启动尚缺哪些真实依赖](docs/gs-reconstruction/STARTUP_READINESS.md)
 - [已实现的 GS 基础代码、查询入口与逐项测试](docs/gs-foundation/README.md)
 - [已保存的 GS 静态分析报告、转写与测试](docs/gs-static-recovery/README.md)
 - [worlddb 依赖审计与来源纠正](docs/native-runtime/WORLDDB_DEPENDENCY_AUDIT.md)

@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "1f9bf1297f04263a194f64262ff28850ebf242ec",
+  "payloadManifestSha256": "78a73b6017e9e3474e79b6fbc1fa18ffdbbd06c6c6e719fe76c7e5852ad31393",
+  "payloadFilesIncludingManifest": 18,
+  "existingProductionFilesChanged": 0,
+  "parentIndependentAggregate": true,
+  "validation": {
+    "status": "PASS",
+    "sourceBaselineCommit": "f12a225c5d0650e99ffda2ba6598062c34645e5c",
+    "newBehavior": {
+      "scenarios": 19,
+      "checks": 6274,
+      "traceEvents": 120,
+      "failureVectors": 3,
+      "privateObservedTypeFixtures": 4,
+      "privateMalformedLinkFixtures": 1,
+      "nativeOrLuaExecution": false,
+      "vmReady": false
+    },
+    "sourceAndIndependentModel": {
+      "status": "REFERENCE_RECORDS_SOURCE_AND_MODEL_PASS",
+      "checks": 1509,
+      "originalCodeRanges": 7,
+      "originalCodeBytes": 976,
+      "literalBytes": 25,
+      "instructions": 45,
+      "directCalls": 6,
+      "exactHistoricalDependencies": 203,
+      "existingProductionFilesChanged": 0,
+      "traceEvents": 120,
+      "modelFreshTables": 80,
+      "modelReferenceCount": 41,
+      "modelGrowthEvents": 5,
+      "modelReuseEvents": 39,
+      "growthFailureFixtures": 3,
+      "nativeOrLuaExecuted": false,
+      "vmReady": false
+    },
+    "compatibilityCases": 17,
+    "historicalProof": {
+      "wholeFilesPreserved": 203,
+      "unchangedHistoricalStackPushAggregate": "PASS",
+      "releaseBuildsCountedFromRawLogs": 59,
+      "zeroWarningReports": 59,
+      "zeroErrorReports": 59,
+      "priorStrictStackPushVerifierDirectlyRejectsNewSource": true
+    },
+    "integratedBehavior": {
+      "unchangedCSharpSuites": [
+        {
+          "suite": "lua-bucket-storage",
+          "scenarios": 14,
+          "checks": 727,
+          "bucketVectors": 512,
+          "vmReady": false,
+          "nativeExecution": false
+        },
+        {
+          "suite": "lua-context-array",
+          "scenarios": 14,
+          "checks": 193209,
+          "vectors": 780,
+          "contextArrayImplemented": false,
+          "nativeOrLuaExecuted": false
+        },
+        {
+          "suite": "lua-context-array-owned",
+          "scenarios": 18,
+          "checks": 129038,
+          "portableVectors": 120,
+          "fullVmReady": false,
+          "nativeExecution": false
+        },
+        {
+          "suite": "lua-context-selection",
+          "scenarios": 14,
+          "checks": 417538,
+          "originalVmExecuted": false,
+          "registryCreated": false,
+          "vectorCount": 1870
+        },
+        {
+          "suite": "lua-fresh-table",
+          "scenarios": 14,
+          "checks": 67867,
+          "normalVectors": 110,
+          "originalNativeOrLuaExecuted": false,
+          "vmOrRegistryCreated": false,
+          "realClrOomForced": false
+        },
+        {
+          "suite": "lua-keyword-initialization",
+          "scenarios": 14,
+          "checks": 49386,
+          "vectors": 40,
+          "nativeOrLuaExecution": false,
+          "vmReady": false
+        },
+        {
+          "suite": "lua-stack-storage",
+          "scenarios": 14,
+          "checks": 17423,
+          "stackVectors": 80,
+          "arithmeticVectors": 2023,
+          "vmReady": false,
+          "nativeExecution": false
+        },
+        {
+          "suite": "lua-stack-table-push",
+          "scenarios": 18,
+          "checks": 1628,
+          "vectors": 69,
+          "nativeOrLuaExecution": false,
+          "vmReady": false
+        },
+        {
+          "suite": "lua-string-hash",
+          "scenarios": 11,
+          "checks": 1319,
+          "vectors": 201,
+          "indexPerturbations": 512,
+          "largestActuallyAllocatedInput": 1048576,
+          "nativeOrLuaExecution": false,
+          "vmReady": false
+        },
+        {
+          "suite": "lua-string-storage",
+          "scenarios": 17,
+          "checks": 13828,
+          "traceEvents": 180,
+          "failureVectors": 3,
+          "arithmeticVectors": 14,
+          "nativeOrLuaExecution": false,
+          "vmReady": false
+        },
+        {
+          "suite": "lua-tag-table",
+          "scenarios": 14,
+          "checks": 138376,
+          "tagVectors": 30,
+          "growVectors": 1200,
+          "vmReady": false,
+          "nativeExecution": false
+        }
+      ],
+      "byteIdenticalPreviousCSharpJsonOutputs": 28,
+      "currentAndDefaultReleaseBuilds": 13,
+      "allBuildWarnings": 0,
+      "allBuildErrors": 0,
+      "defaultProjectReferenceOutputsIdentical": 4,
+      "elfEvidenceRegeneratedIdentically": 2
+    },
+    "existingProductionFilesChanged": [],
+    "actualLimits": [
+      "Mode0 marker-2 is restored, but typed CLR retention is not original weak-reference/GC semantics",
+      "Type1 and unsupported types use separately identified private observed-state fixtures; no public producer is claimed",
+      "Reference-array owner requires its own Dispose; borrowed early-disposal refusal and independent cleanup tested",
+      "NEW allocation budget failures tested with actual held input tables and arrays; OS-wide out-of-memory not forced",
+      "Original GS/native/Lua/error-callback execution and worlddb inputs excluded",
+      "No VM or runtime script-registry readiness claim"
+    ],
+    "runtimeArtifactsNotIncluded": true
+  },
+  "cleanFullServer": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "parentLogSha256": {
+    "lua-reference-parent-run.txt": "3d406ce52ea8c0c927ffd7f26898b4a7983bdb2a2cd61f31f821d5f3de28d9ec",
+    "lua-reference-clean-server-build.txt": "746fab3de17434680a068d1e7c258e88299bf4653eea445142c32fa4f7fedf9f"
+  },
+  "boundaries": [
+    "Actual same-owner table values enter owned24-byte records, source count/charge and final stack pop preserve the proved order.",
+    "Actual release builds the free chain without clearing payload, freeing tables or decrementing original charge; reuse retains same table identities.",
+    "Mode0 marker-2 is not a weak-reference/GC implementation. The independent reference owner requires its own disposal.",
+    "No protected receiver startup, full VM, script execution, native GS or worlddb authority."
+  ]
+}

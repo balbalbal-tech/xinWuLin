@@ -487,6 +487,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The owned Specified loop](momentum-specified/README.md) now reads the same original INI into General and then processes each rule, real vector append and WorldID mapping before advancing. Independent Debug/Release each pass943 new assertions and six unchanged suites;27 static negatives and six prior-byte patterns pass. All16 rules and464 actual tree bindings reproduce the independent source oracle exactly. The32-file historical General bridge and clean full-server build pass; worker validation also covers sixteen compiled mutants and a fresh102-file snapshot. [Integration evidence](momentum-specified-integration.json) records explicit NEW resource limits, private RB adaptation and terminal partial effects. Native global publication, attempt flag, INI release and whole Player remain separate.
 
+## Stage 108: actual Lua reference records, release and reuse
+
+[The independent reference owner](lua-reference-records/README.md) now saves actual stack values into real24-byte records, preserves original charge/count/pop order and builds a real free chain on release. Independent validation passes nineteen scenarios /6,274 assertions and1,509 source/model checks;120 actual operations cover80 tables,41 records and39 reuses.203 historical files,28 outputs from eleven unchanged suites, seventeen compatibility cases, thirteen current/default builds and the clean full server pass. [Integration evidence](lua-reference-records-integration.json) records lifetime and unknown-pointer limits. The -2 marker does not implement weak-reference/GC behavior; protected initialization and full VM remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
