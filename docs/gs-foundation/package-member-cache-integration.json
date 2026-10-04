@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "5b3ec92b7dbeaaf6dce56ba73cecd4ea0aa101b4",
+  "frozenManifestSha256": "f465c8bb6c1016c5619ee7b74bd261aa6747573eadaa188e11776290ebae4ec9",
+  "newPayloadFiles": 15,
+  "existingSourceChanges": 0,
+  "unchangedDependencies": 5,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newAssertionsEach": 602,
+    "unchangedPakAssertionsEach": 58025,
+    "staticNegativeChecks": 68,
+    "originalPackageEntriesEach": 57585,
+    "originalDecodedBytesEach": 183683341,
+    "originalMomentumLength": 10824,
+    "originalMomentumResultsByteIdentical": true,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "independentReview": {
+    "productionBlockers": 0,
+    "exclusiveUseNonfragmentDomainReviewed": true,
+    "sourceOrderOwnershipAndFailurePrefixesVerified": true
+  },
+  "workerAdditionalValidation": {
+    "compiledMutantsRejected": 18,
+    "freshSourceOnlyFiles": 21,
+    "freshSnapshotBothConfigurationsPassed": true,
+    "source": "package-member-cache/evidence/validation.txt"
+  },
+  "parentLogSha256": {
+    "package-cache-parent-tests.txt": "19dda3bdaef8f7127a82e85cdcbd6bddd4d7ae63fd62bc4ae01d3f6e8edbd844",
+    "package-cache-parent-clean-build.txt": "546cfd0c8a3461765116cb7daa432d13a4fd96da76991e33c1758d6917ca2d30"
+  },
+  "boundaries": [
+    "Ten actual cache slots; metadata selection performs no decode; successful returned decoder backing is really owned until replacement/shutdown.",
+    "Descriptor disposal leaves cached data intact. ID-only lookup, usage decay/earliest-minimum tie, copy-before-cursor and partial terminal publication are preserved.",
+    "Strict decoder checks, limits, locks, emergency cleanup and scrubbing are NEW adaptations; decoder-internal failed allocations retain its documented GC boundary.",
+    "Whole VFS Open, KPackFile lifecycle, same-arena INI wrapper and original attempt gate remain incomplete.",
+    "No original GS/native/Lua execution, no worlddb authority and no ServerReady claim."
+  ]
+}

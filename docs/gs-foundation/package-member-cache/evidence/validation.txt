@@ -1,0 +1,148 @@
+Owned nonfragment package-cache validation
+Default net8.0 project references; accepted serial build -m:1, no source GS/native/Lua execution.
+No shared source changes. Only the new module/tests/tools/docs are delivered.
+
+Final current checks:
+PASS: 602 assertions; actual ten-slot cache, deferred reads, source-order replacement and resource cleanup
+PASS: 602 assertions; actual ten-slot cache, deferred reads, source-order replacement and resource cleanup
+Both builds exit0, zero warnings/errors.
+68 static negatives: complete call/operand/span integrity and PT_LOAD zero-fill producer checks.
+12 complete source function spans are pinned; native provider/fragment branches remain explicit.
+
+Unchanged Pak suite: Debug58025 / Release58025 assertions,26 guard categories, exit0.
+Both original archives:57585 entries,183683341 decoded bytes.
+settings digest ae35a4e2b57fc017b92c223128ec014de0bc73deef5a166bcec3aa79e3bb5a8d
+maps digest 2c1bba6c99e8fbc68d616b0afc47df1be36743a2212f1f666e6202fd99d246f5
+Original momentum metadata before decode: ID92f8b031, directory842, length10824.
+Actual reads13+10811, tail poison retained; hot reuse performs no second decode.
+Exact original decoded SHA9d1979ed76068258772b3281fd8a074772365bbb533a24775219a6e5fb60b72e.
+
+The first mutant run exposed a missing immediate short-read cursor assertion:
+a later EOF call could mask an incorrect requested-count increment.
+That assertion was added. The final18 mutants all build exit0 and assertion-fail exit-6.
+The fragment-table pointer is an actual typed slot field with an executed null store;
+observations no longer use a constant in place of that field.
+
+Allocation budget and injected operation failures are deterministic NEW tests.
+No real OOM, native malloc-null, pthread failure or original unwind test is claimed.
+Failed strict-decoder private temporary allocations retain the existing decoder GC boundary.
+Every successfully returned backing adopted by this cache is actual owned state and is
+scrubbed/dropped on replacement, failed pending publication or disposal.
+The cache source state records its actual partial prefix on terminal failures.
+The bare parallel Restore issue from earlier slices is not claimed resolved.
+
+A final source-only snapshot is prepared from the frozen whitelist and reruns run_checks
+with fresh outputs. Its execution logs remain under runtime, outside this frozen payload.
+No VFS, KPackFile or INI wrapper completion is claimed by this cache component.
+
+Final compiled-mutant results:
+[
+  {
+    "name": "metadata selection decodes before Read",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: selected metadata must not decode content"
+  },
+  {
+    "name": "initial flag store omitted",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual BSS-derived count then init flag"
+  },
+  {
+    "name": "initial package index invented minus1",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: all ten actual initial slots zero"
+  },
+  {
+    "name": "warm cache keyed by requested archive instead of ID",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: ID-only lookup returns actual cached package metadata"
+  },
+  {
+    "name": "hit usage reset missing",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: EOF lookup still refreshes usage"
+  },
+  {
+    "name": "full-cache ties choose later slot",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: equal post-decay minima choose first slot"
+  },
+  {
+    "name": "usage decrement wraps zero",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: zero-usage hole is first minimum; decrement saturates at zero"
+  },
+  {
+    "name": "source Clear destroys retained directory ordinal",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: source clear retains directory ordinal and source count"
+  },
+  {
+    "name": "decoded pending backing leaked on insertion failure",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: failure disposal drains actual buffers and archive refs"
+  },
+  {
+    "name": "partial publication accepted as reusable",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: only partial cache publication becomes terminal"
+  },
+  {
+    "name": "package mismatch ignored",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: metadata checks precede negative cursor normalization: package"
+  },
+  {
+    "name": "cursor advances by request instead of copied count",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: short read advances cursor by actual returned/copied count before a later EOF call"
+  },
+  {
+    "name": "unread target tail silently zero filled",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: only requested prefix written"
+  },
+  {
+    "name": "package EOF uses local-buffer requested-count behavior",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: package EOF zero with no writes"
+  },
+  {
+    "name": "member release wrongly clears cache",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: member release leaves actual cache backing alive"
+  },
+  {
+    "name": "freed backing not physically cleared",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual backing scrub/drop on shutdown"
+  },
+  {
+    "name": "shutdown leaves actual count",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: source shutdown count/flag and NEW archive refs dropped"
+  },
+  {
+    "name": "shutdown leaves actual initialized flag",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: source shutdown count/flag and NEW archive refs dropped"
+  }
+]

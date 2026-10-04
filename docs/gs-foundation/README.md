@@ -523,6 +523,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The fresh-only Async stream](async-stream/README.md) now executes the source-named constructor hierarchy and exact known-field writes, holds real bounded references, and performs fresh cleanup only on the zero-count final path before NEW ownership removal. The unwritten+0x98 remains unknown until cleanup writes it; padding remains unclaimed. Independent Debug/Release each pass eight scenarios /9,124 assertions,72 explicit failures,32 actual objects/64 references and1,600 concurrent lifetime iterations. Seven static tests and the clean full server pass; worker validation kills sixteen compiled mutants. [Integration evidence](async-stream-integration.json) distinguishes field provenance from native ABI and qualifies shutdown-race coverage. No buffer/socket/setup installation was added; original accepted-stream initialization and its opaque producer remain separate.
 
+## Stage 117: actual ten-slot package cache and delayed member reads
+
+[The nonfragment package cache](package-member-cache/README.md) now selects real metadata without decoding, owns decoded backing only when Read is called, and preserves ID/hint/usage/eviction/copy/cursor order. Descriptor disposal leaves cache data alive; replacement and shutdown release the actual backing. Independent Debug/Release each pass602 new assertions and58,025 unchanged Pak assertions over both complete archives:57,585 entries/183,683,341 decoded bytes. Sixty-eight static negatives and the clean full server pass; independent review found no blocker in the exclusive-use profile. [Integration evidence](package-member-cache-integration.json) records the worker's18 killed mutants and21-file fresh snapshot. Whole VFS/KPackFile/INI composition and the original attempt gate remain the next dependencies.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

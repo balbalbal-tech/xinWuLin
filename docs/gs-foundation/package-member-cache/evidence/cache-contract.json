@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceGlobals": [
+    {
+      "symbol": "_ZN9XPackFile16ms_ElemFileCacheE",
+      "address": 76562912,
+      "size": 400,
+      "symbolType": 1
+    },
+    {
+      "symbol": "_ZN9XPackFile20ms_nNumElemFileCacheE",
+      "address": 76563312,
+      "size": 4,
+      "symbolType": 1
+    },
+    {
+      "symbol": "_ZN9XPackFile16ms_HasInitializeE",
+      "address": 76563316,
+      "size": 4,
+      "symbolType": 1
+    },
+    {
+      "symbol": "_ZN9XPackFile15ms_ReadCriticalE",
+      "address": 76563328,
+      "size": 40,
+      "symbolType": 1
+    }
+  ],
+  "zeroFillProducer": [
+    {
+      "symbol": "_ZN9XPackFile16ms_ElemFileCacheE",
+      "address": 76562912,
+      "bytes": 400,
+      "fileBackedEnd": 32878400,
+      "memoryEnd": 79289128,
+      "initialByte": 0
+    },
+    {
+      "symbol": "_ZN9XPackFile20ms_nNumElemFileCacheE",
+      "address": 76563312,
+      "bytes": 4,
+      "fileBackedEnd": 32878400,
+      "memoryEnd": 79289128,
+      "initialByte": 0
+    },
+    {
+      "symbol": "_ZN9XPackFile16ms_HasInitializeE",
+      "address": 76563316,
+      "bytes": 4,
+      "fileBackedEnd": 32878400,
+      "memoryEnd": 79289128,
+      "initialByte": 0
+    },
+    {
+      "symbol": "_ZN9XPackFile15ms_ReadCriticalE",
+      "address": 76563328,
+      "bytes": 40,
+      "fileBackedEnd": 32878400,
+      "memoryEnd": 79289128,
+      "initialByte": 0
+    }
+  ],
+  "functions": [
+    {
+      "name": "init",
+      "start": 16259684,
+      "end": 16259746,
+      "sha256": "bdf54ae7a8db4f3e757cbf7683a2e741bd1c45e894fa286d860ac0237a0bde3c"
+    },
+    {
+      "name": "shutdown",
+      "start": 16259746,
+      "end": 16259882,
+      "sha256": "8873339ea2116401c393e02473d3c05259210016805e6beb6d4c4f8cbe5a8245"
+    },
+    {
+      "name": "clearSlot",
+      "start": 16261502,
+      "end": 16261952,
+      "sha256": "0f53761242bd6c8155e7299d30579195e6b06a9498f37c7887596e13e14a8865"
+    },
+    {
+      "name": "rawRead",
+      "start": 16261952,
+      "end": 16262084,
+      "sha256": "bfd838d0ba889c1b1b0d625cffb3f4583d8c9e7efd2093f9747417f72af9d700"
+    },
+    {
+      "name": "decodeDispatch",
+      "start": 16262084,
+      "end": 16262324,
+      "sha256": "5208771ec7d936420bb1e82767b7d1749db105fb2eb563a886b56642d3198085"
+    },
+    {
+      "name": "directorySearch",
+      "start": 16263312,
+      "end": 16263480,
+      "sha256": "162334177708bc7438744702475e2f7eef9367fb7db4e3043a27928d06c71834"
+    },
+    {
+      "name": "metadata",
+      "start": 16263480,
+      "end": 16263892,
+      "sha256": "e718342c8a64acb21162be3481cc6b854552dc48d3eb827aa15a8a7183d56e93"
+    },
+    {
+      "name": "allocateDecode",
+      "start": 16263892,
+      "end": 16264162,
+      "sha256": "8adab7d778e57170caff6ba84f48d74293cb99d75e154607dcc8ad06b03baa75"
+    },
+    {
+      "name": "findCache",
+      "start": 16264162,
+      "end": 16264412,
+      "sha256": "1931741c37c637648f415fe353cd73ad3db956600f4cecd2ed5097ee21e1e54b"
+    },
+    {
+      "name": "insertCache",
+      "start": 16264412,
+      "end": 16265648,
+      "sha256": "898a0a16eb0e74a4c8494f2038cb2f21aef96452d5fdda4c1aa14e8e6e651e6b"
+    },
+    {
+      "name": "read",
+      "start": 16265648,
+      "end": 16266526,
+      "sha256": "3ac09112d73b88a010f3ebe80333e856495361b50ca78796c9fb67ee47876e16"
+    },
+    {
+      "name": "packageIndexGuard",
+      "start": 16117026,
+      "end": 16117146,
+      "sha256": "309e84f78810f106d8addf766dee21d99e7e9c85867257f0ef8dab5176721165"
+    }
+  ],
+  "calls": [
+    {
+      "address": 16259716,
+      "target": 4502408
+    },
+    {
+      "address": 16259777,
+      "target": 4502008
+    },
+    {
+      "address": 16259796,
+      "target": 16261502
+    },
+    {
+      "address": 16259847,
+      "target": 4501848
+    },
+    {
+      "address": 16259862,
+      "target": 4501336
+    },
+    {
+      "address": 16261583,
+      "target": 20267968
+    },
+    {
+      "address": 16261707,
+      "target": 20267968
+    },
+    {
+      "address": 16263548,
+      "target": 16264162
+    },
+    {
+      "address": 16263769,
+      "target": 16263312
+    },
+    {
+      "address": 16263945,
+      "target": 20269824
+    },
+    {
+      "address": 16264117,
+      "target": 16262084
+    },
+    {
+      "address": 16264138,
+      "target": 20267968
+    },
+    {
+      "address": 16264761,
+      "target": 16261502
+    },
+    {
+      "address": 16265745,
+      "target": 16264162
+    },
+    {
+      "address": 16265846,
+      "target": 16263892
+    },
+    {
+      "address": 16265883,
+      "target": 16264412
+    },
+    {
+      "address": 16266302,
+      "target": 4505544
+    },
+    {
+      "address": 16266370,
+      "target": 16267466
+    },
+    {
+      "address": 16266450,
+      "target": 4505544
+    },
+    {
+      "address": 16266511,
+      "target": 4501848
+    },
+    {
+      "address": 16117127,
+      "target": 16265648
+    },
+    {
+      "address": 16262160,
+      "target": 16261952
+    },
+    {
+      "address": 16262224,
+      "target": 16261952
+    },
+    {
+      "address": 16262281,
+      "target": 16268408
+    },
+    {
+      "address": 16262062,
+      "target": 16257692
+    }
+  ],
+  "instructions": [
+    {
+      "address": 16259699,
+      "bytes": "7521"
+    },
+    {
+      "address": 16259728,
+      "bytes": "c70001000000"
+    },
+    {
+      "address": 16259831,
+      "bytes": "c70000000000"
+    },
+    {
+      "address": 16259874,
+      "bytes": "c70000000000"
+    },
+    {
+      "address": 16264443,
+      "bytes": "83f809"
+    },
+    {
+      "address": 16264470,
+      "bytes": "8910"
+    },
+    {
+      "address": 16264508,
+      "bytes": "8d50ff"
+    },
+    {
+      "address": 16264741,
+      "bytes": "837de809"
+    },
+    {
+      "address": 16264729,
+      "bytes": "7306"
+    },
+    {
+      "address": 16264267,
+      "bytes": "c74008ffffffff"
+    },
+    {
+      "address": 16264369,
+      "bytes": "c74008ffffffff"
+    },
+    {
+      "address": 16265756,
+      "bytes": "66895004"
+    },
+    {
+      "address": 16265894,
+      "bytes": "66895004"
+    },
+    {
+      "address": 16266103,
+      "bytes": "c7400c00000000"
+    },
+    {
+      "address": 16266323,
+      "bytes": "89500c"
+    },
+    {
+      "address": 16266498,
+      "bytes": "89500c"
+    },
+    {
+      "address": 16266516,
+      "bytes": "8b45e4"
+    },
+    {
+      "address": 16265030,
+      "bytes": "c74008ffffffff"
+    },
+    {
+      "address": 16265072,
+      "bytes": "c7400c00000000"
+    },
+    {
+      "address": 16265114,
+      "bytes": "48c70000000000"
+    },
+    {
+      "address": 16265152,
+      "bytes": "7508"
+    },
+    {
+      "address": 16265154,
+      "bytes": "8b45e4"
+    },
+    {
+      "address": 16265157,
+      "bytes": "e9dc010000"
+    },
+    {
+      "address": 16261901,
+      "bytes": "c700ffffffff"
+    },
+    {
+      "address": 16261942,
+      "bytes": "c7400c00000000"
+    },
+    {
+      "address": 16263858,
+      "bytes": "895010"
+    },
+    {
+      "address": 16263865,
+      "bytes": "c7400c00000000"
+    }
+  ],
+  "init": {
+    "entry": 16259684,
+    "onlyMutexThenFlag": true,
+    "doesNotClearSlots": true,
+    "shutdown": 16259746,
+    "countReset": 16259831,
+    "flagReset": 16259874
+  },
+  "slots": {
+    "count": 10,
+    "logicalBytesPerSlot": 40,
+    "fields": {
+      "0": "typed data pointer",
+      "8": "id:uint32",
+      "12": "length:uint32",
+      "16": "package:int32",
+      "20": "directory index:int32 retained by clear",
+      "24": "usage:uint32",
+      "28": "fragment count:uint32",
+      "32": "typed fragment table pointer"
+    },
+    "match": "hint then ascending ID-only scan",
+    "hitUsage": 4294967295,
+    "fullPolicy": "decrement each nonzero usage once; unsigned minimum; ties keep earliest; free victim then publish"
+  },
+  "insertionStoreOrder": [
+    16264797,
+    16264851,
+    16264906,
+    16264952,
+    16264992,
+    16265030,
+    16265072,
+    16265114
+  ],
+  "readOrder": [
+    "hint lookup/usage mutation",
+    "hint store",
+    "miss decode into separate backing",
+    "insert cache then update hint",
+    "validate package then directory then length",
+    "negative cursor to0",
+    "EOF cursor=length return0",
+    "clamp count",
+    "copy target prefix",
+    "advance cursor",
+    "return copied count"
+  ],
+  "normalDestinationCopies": [
+    16266302,
+    16266450
+  ],
+  "nonFragmentCopy": 16266302,
+  "fragmentedBranchExcluded": 16267466,
+  "metadataDecodedLengthStore": 16263858,
+  "newProfile": {
+    "maxPackages": 32,
+    "maxMemberBytes": 8388608,
+    "maxOwnedAndPendingBytes": 67108864,
+    "strictExistingDecoder": true,
+    "decodedBackingOwner": "cache, not member descriptor"
+  },
+  "remainingNativeProviders": [
+    "pthread init/lock/unlock/destroy",
+    "1354b00 malloc",
+    "13543c0 delete",
+    "f8129c/host seek/read provider",
+    "original process globals/unwind"
+  ],
+  "wholeVfsOrIniWrapperImplemented": false
+}

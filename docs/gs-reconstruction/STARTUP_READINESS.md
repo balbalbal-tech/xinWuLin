@@ -10,7 +10,7 @@ The work below closes dependencies within that sequence. It is not permission to
 
 | Gate | Already executable and independently tested | Remaining before an honest end-to-end claim |
 |---|---|---|
-| Configuration and resource ownership | KAPK/source priority, byte-based INI/Tab, actual required version309, map queries, General and ordered Specified momentum rules, actual owned INI arena bulk-clear/four-slot same-instance recycle, and same-lease General/Specified/Release composition | Original Init composition, delayed file-open/size/read/release composition, relevant original cold/warm gate behavior and unresolved configuration/provider paths |
+| Configuration and resource ownership | KAPK/source priority, byte-based INI/Tab, actual required version309, map queries, General and ordered Specified momentum rules, actual owned INI arena bulk-clear/four-slot same-instance recycle, same-lease General/Specified/Release composition, and actual ten-slot nonfragment package cache/deferred reads | Original Init composition, delayed file-open/size/read/release composition, relevant original cold/warm gate behavior and unresolved configuration/provider paths |
 | Runtime and scripts | Actual table/context/tag/stack/bucket/string/keyword/reference-record, fixed zero-upvalue closure and actual initial context0 array/table components | Protected receiver initialization, libraries/host registration, genuine KLua construction and script loading/execution; a filename catalog is insufficient |
 | Entities and worlds | Actual1990 usable NPC roots under the2000-slot profile, source identity/registry/creation prefix, twelve-field Pack template fragment, held map/region parsing and partial Player members | Complete template initialization; column16 continuation is paused;29 initial Player positions remain unresolved; actual spawn-to-world registration and positive entity heartbeat bodies |
 | Client transport and sessions | Source local pool, raw-envelope parser, frame-format checks/handler directory, tested owned-loopback raw ingress, an actual owned Linux-x64 listener factory and bounded KG_Buffer backing/reference lifetime, and actual fresh Async construction/cleanup | Original full listener/event-pump and accept/setup chain, identify/decode, authenticated gateway/role association and actual handler execution. Separate owned-loopback probing does not grant this status |
@@ -24,7 +24,7 @@ Current published commands are the [configuration inspector](../gs-foundation/bo
 
 ## Immediate dependency priorities
 
-1. Close actual delayed file-open/size/read/file-release before the tested same-lease General/Specified composition, then preserve original gate order/failure behavior rather than introduce a parallel successful-load gate
+1. Connect the tested package cache through real source-ordered VFS/KPackFile Open/Length/Read/Release and the same INI arena before the tested rule composition, then preserve original gate order/failure behavior rather than introduce a parallel successful-load gate
 2. Continue actual Lua global-table assignment using the tested initial context0 table and startup closure, without treating these fragments as full interpreter or registry readiness
 3. Continue from the tested listener/KG_Buffer/fresh Async objects into the original accepted-stream setup/initializer dependencies and retain raw payloads as unverified until the real next stage exists
 4. Compose those completed pieces into the original startup sequence; keep the NPC template pause visible and do not route around it
