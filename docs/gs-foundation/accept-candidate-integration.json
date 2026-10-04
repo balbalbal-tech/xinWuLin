@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "b9dc434144cd03958d93a9efa5f7dbf60eca6b2c",
+  "frozenManifestSha256": "d429d9df8371e2647674fb654b247bb6d8d50a4b293e7aae0a461a4c90fe28fb",
+  "payloadFiles": 60,
+  "existingChanges": 2,
+  "unchangedDependencies": 25,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newScenariosEach": 9,
+    "newAssertionsEach": 810,
+    "currentOriginalRegressionSuitesEach": 6,
+    "currentOriginalRegressionCounts": {
+      "listener": [
+        7,
+        2189
+      ],
+      "buffer": [
+        11,
+        200380
+      ],
+      "payload": [
+        11,
+        79851
+      ],
+      "send": [
+        8,
+        147
+      ],
+      "clock": [
+        7,
+        186
+      ],
+      "acceptor": [
+        9,
+        1338
+      ]
+    },
+    "oldIsolatedBindingModesActuallyRun": true,
+    "beforeSourceBehaviorRunsReusedFromWorker": true,
+    "exactBeforeFilesChecked": 27,
+    "sourceInstructionSpans": 26,
+    "boundedFunctionHashes": 5,
+    "directCalls": 16,
+    "importBindings": 4,
+    "installedHeaderHashes": 5,
+    "frameworkAssembliesIndependentlyHashAndIlVerified": 2,
+    "cleanMainCompileItems": 163,
+    "mainUnsafeDisabled": true,
+    "fourTransitiveDllsPresent": true,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "workerEvidence": {
+    "beforeCurrentAllSixSuitesBothConfigurations": true,
+    "compiledMutantsKilled": 14,
+    "parentDoesNotRepeatMutants": true
+  },
+  "reviewCorrection": {
+    "disposeTransitionsNowActuallyIncrement": true,
+    "removedClosedGuardMutantDetected": true,
+    "noDemonstratedProductionDoubleCloseDefect": true
+  },
+  "parentEvidenceSha256": {
+    "before-source-before-tests.txt": "8bb935c0cefc77eca86db9475dc2732bab00fad4ea2194d93803fb091c2aaed5",
+    "clean-server-build.txt": "aa8251550f734c3bf220c2ee9a9c16431ddb9e03bd26b24962de15ef83b03f36",
+    "clean-server-validation.json": "295be801add26d6bbf90a5dab76ef9da41a6ae7a47dce3a439aad7c1e3404036",
+    "compiled-mutations.json": "3d17a380d6be9fba30118fa71c788284a455cf6b51bd268da9cbfd9e86f551cb",
+    "current-source-before-tests.txt": "5eae2d5a235d14230bd23b5812ee5532bb606e7acd7efd7ee16d1d795ca32554",
+    "current-source-current-tests.txt": "d7b77120b31face559f9e6ecaf1d07bdb91c4a080e6b8a5a4634f0b213047573",
+    "framework-contract.json": "5356c9a11f3bb763523e6362170ca7ceed872055df5f70ac57c3857eec5aee17",
+    "framework-il.txt": "dccc4b85b370834571a2cfc626947ccdbe3620bfa71f4036fa9601a59bb7d167",
+    "snapshot-validation.json": "68874102a4dc3e94d37bbe1b3f46b20d1881220622b41d32dd77e4f42cb82056",
+    "source-validation.json": "d429ef5da77aca1a7c926844b8607aea27558ba64ec7cffa6c65dfbfc0acfdae"
+  },
+  "boundaries": [
+    "Actual native accept preserves blocking accepted fd across same SafeSocketHandle Socket wrapping; F_GETFL is2 before/after and F_GETFD is0 in these tests.",
+    "One owning invalid handle is allocated before accept and installed immediately after errno capture; all later refusals converge on that same owner.",
+    "Listener gate and retained SafeHandle cover accept/retry/metadata/publication; published candidates are independently owned NEW segmented results.",
+    "Actual EAGAIN, endpoint metadata, deliberate wrapper rejection of a retired handle and natural descriptor reuse are tested; EINTR/rare native errors are model-only.",
+    "No real fd0 acquisition, native close/linger error or abandoned-owner finalization is claimed tested.",
+    "The candidate result is not original4ab4e6 success, setup completion, epoll registration, Async installation, authentication or ServerReady.",
+    "No original GS/vendor-native/Lua execution, worlddb authority or signal/network-safety setting changes."
+  ]
+}

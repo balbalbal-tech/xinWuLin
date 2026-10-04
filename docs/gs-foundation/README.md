@@ -587,6 +587,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The node-chain path](lua-node-chains/README.md) now follows actual same-owner links, inserts at a chain head, scans the real firstfree field, and copies into the actual lookup slot. Base registration completes22 entries, including the existing string-bucket growth, then retains the settag push/intern prefix before unimplemented resident-node relocation. Independent Release acceptance passes88 scenarios/3,473 checks,4,997 source/model checks and33 compatibility cases. Nine clean builds preserve seven unaffected old JSON outputs; the original eight-entry base is separately rerun on its before graph. All346 baseline files reconstruct exactly and the clean full server builds0/0. [Integration evidence](lua-node-chains-integration.json) records41 strings,24 closures,top1,firstfree25 and sourceB0=165935. Relocation, node rehash and executable libraries remain open.
 
+## Stage 133: actual native accept and one owned connection candidate
+
+[The native accept segment](accept-candidate/README.md) now accepts real own-loopback peers into one preallocated owning SafeSocketHandle, preserves source errno branches and validates the actual address/Socket metadata. Native accepted descriptors stay blocking across wrapping; the listening descriptor alone is nonblocking. Independent Debug/Release each pass nine scenarios/810 assertions and six current old suites; exact before-source runs and fourteen compiled mutants are separately recorded from worker validation. Twenty-six source spans, two installed framework assemblies/IL contracts and the clean full server pass. [Integration evidence](accept-candidate-integration.json) records the corrected exact-once disposal counter and fd-reuse coverage. A candidate is a NEW ownership segment; setup, epoll registration, Async installation and authenticated service startup remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

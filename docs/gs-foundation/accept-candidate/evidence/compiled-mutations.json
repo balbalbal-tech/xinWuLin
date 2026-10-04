@@ -1,0 +1,147 @@
+{
+  "mutants": [
+    {
+      "name": "repeat_candidate_retirement",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "before": "if (closed) return;",
+      "after": "// mutant omits the closed guard",
+      "sha256": "94a941a9afb5a43d479a2d9e4dc6dfa51ac3aa359c481eb73d8b50afc38cd2c5",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS native ABI, allocation/install IL sequence and private ownership surface\nPASS actual EAGAIN with no accepted owner, listener state and borrowing preserved\nUnhandled exception. System.Exception: one candidate retirement decision: 2 != 1\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean v, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 10\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Equal|1[T](T a, T b, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 11\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__AssertClosed|8(NewAcceptCandidateProbe p) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 23\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 81\n"
+    },
+    {
+      "name": "missing_install",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "before": "if (descriptor != -1) Marshal.InitHandle(owned.handle, (nint)descriptor);",
+      "after": "// mutant omits installation",
+      "sha256": "f2a0865bd4b1dc6e4c5fcec537dc4c2a861b4718188ab1394e0802aa06c74387",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "Unhandled exception. System.Exception: real acquisition before same-handle install\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean v, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 10\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 42\n"
+    },
+    {
+      "name": "observer_before_install",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "before": "if (descriptor != -1) Marshal.InitHandle(owned.handle, (nint)descriptor);",
+      "after": "if (descriptor != -1) { observation?.AfterInstallation(owned.handle, address, length); Marshal.InitHandle(owned.handle, (nint)descriptor); }",
+      "sha256": "60f7d5f752afcd424a58193a27ed1a55bb7333e64e4c7ac94b33a7778b3574de",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "Unhandled exception. System.Exception: only immediate errno capture can be called before installation\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean v, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 10\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 45\n"
+    },
+    {
+      "name": "nonowning_wrapper",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "before": "private readonly SafeSocketHandle handle = new();",
+      "after": "private readonly SafeSocketHandle handle = new(-1, false);",
+      "sha256": "89c19cdc69be4ca894f245e076d74f84377a92855c36fbb7ed1492153ddfaf63",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "Unhandled exception. System.Exception: preallocated default owning SafeSocketHandle\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean v, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 10\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 50\n"
+    },
+    {
+      "name": "second_owning_wrapper",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "before": "owned.socket = new Socket(owned.handle);",
+      "after": "owned.socket = new Socket(new SafeSocketHandle(owned.handle.DangerousGetHandle(), true));",
+      "sha256": "5c10080812b0a2c496499790c8c71da93d44136bb07d07eff04579e7b4d88238",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "Unhandled exception. System.Exception: no second SafeSocketHandle created around accepted integer\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean v, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 10\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 47\n"
+    },
+    {
+      "name": "wrapper_forces_nonblocking",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "before": "owned.socket = new Socket(owned.handle);",
+      "after": "owned.socket = new Socket(owned.handle); owned.socket.Blocking = false;",
+      "sha256": "49218bb517d4340210328fea5faf9800f3ed22a0b7583132ff6b1df5c9465ad8",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS native ABI, allocation/install IL sequence and private ownership surface\nPASS actual EAGAIN with no accepted owner, listener state and borrowing preserved\nUnhandled exception. System.Exception: F_GETFL unchanged by real Socket wrapper: 2050 != 2\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean v, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 10\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Equal|1[T](T a, T b, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 11\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 74\n"
+    },
+    {
+      "name": "omit_handle_disposal",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "before": "                handle.Dispose();",
+      "after": "                // mutant omits same-handle disposal",
+      "sha256": "83ccb203bcc074b1c50a459d701f98de2a8778cf9968d75e3d1133af29d355ba",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS native ABI, allocation/install IL sequence and private ownership surface\nUnhandled exception. System.Exception: single SafeSocketHandle disposed\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean v, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 10\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__AssertClosed|8(NewAcceptCandidateProbe p) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 23\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 60\n"
+    },
+    {
+      "name": "accepts_bad_length",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "before": "length != 16 || address.Family != 2",
+      "after": "length == uint.MaxValue || address.Family != 2",
+      "sha256": "03d1a6cf93e41aa98e525a0bb5f960e2a64a85729767f4d36a13a80530e0469c",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS native ABI, allocation/install IL sequence and private ownership surface\nPASS actual EAGAIN with no accepted owner, listener state and borrowing preserved\nPASS actual wrapper preserves blocking flags and owns exact TCP peer without setup bytes\nPASS five actual own clients and NEW independent candidate lifetime after acceptor disposal\nUnhandled exception. System.Exception: labelled NEW malformed metadata refusal\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean v, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 10\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 113\n"
+    },
+    {
+      "name": "accepts_bad_family",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "before": "length != 16 || address.Family != 2",
+      "after": "length != 16 || address.Family == ushort.MaxValue",
+      "sha256": "ed98d46031ce2832369aea56196d36f23bf367119897f7bdeb4f7d34d0fdcbfb",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS native ABI, allocation/install IL sequence and private ownership surface\nPASS actual EAGAIN with no accepted owner, listener state and borrowing preserved\nPASS actual wrapper preserves blocking flags and owns exact TCP peer without setup bytes\nPASS five actual own clients and NEW independent candidate lifetime after acceptor disposal\nUnhandled exception. System.Exception: labelled NEW malformed metadata refusal\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean v, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 10\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 113\n"
+    },
+    {
+      "name": "wouldblock_is_fatal",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "before": "error == 11 ? NewAcceptErrorDisposition.WouldBlock",
+      "after": "error == 12 ? NewAcceptErrorDisposition.WouldBlock",
+      "sha256": "8f58bdb4e5f9e6286cd3f7ef091813c590b4b1e51dc3d8cbdbdb24b6c8d93417",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS native ABI, allocation/install IL sequence and private ownership surface\nUnhandled exception. System.Exception: real empty native accept: NativeError != WouldBlock\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean v, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 10\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Equal|1[T](T a, T b, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 11\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 59\n"
+    },
+    {
+      "name": "eintr_is_fatal",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "before": "error == 4 ? NewAcceptErrorDisposition.Retry",
+      "after": "error == 5 ? NewAcceptErrorDisposition.Retry",
+      "sha256": "d07b803b927f5744a8e8e870698c7816c26ea93b2af2071535221546d3c13aa2",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS native ABI, allocation/install IL sequence and private ownership surface\nPASS actual EAGAIN with no accepted owner, listener state and borrowing preserved\nPASS actual wrapper preserves blocking flags and owns exact TCP peer without setup bytes\nPASS five actual own clients and NEW independent candidate lifetime after acceptor disposal\nPASS managed installation/wrapper/publication faults and explicit NEW metadata refusals close real candidates\nPASS actual Socket wrapper failure and naturally reused fd avoid double close\nPASS outer gate and handle borrow serialize acceptor disposal; candidate disposal is independent\nUnhandled exception. System.Exception: labelled error model preserves source retry distinction: Fatal != Retry\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean v, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 10\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Equal|1[T](T a, T b, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 11\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 148\n"
+    },
+    {
+      "name": "wrong_native_buffer_length",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "before": "address = default; length = 16;",
+      "after": "address = default; length = 8;",
+      "sha256": "0cd1af99f23504f517f922c4c98874190b1bed0d996a7a44be68ce51d6b25a78",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS native ABI, allocation/install IL sequence and private ownership surface\nUnhandled exception. System.Exception: actual attempted sockaddr zeroed/length16\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean v, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 10\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 60\n"
+    },
+    {
+      "name": "nonzero_native_buffer",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "before": "address = default; length = 16;",
+      "after": "address = new NewNativePeer { Zero = 1 }; length = 16;",
+      "sha256": "454e2f2a509bb75cbdefee8fb9ec8be5fc414b8d0c120a08090688c1d35b8f5a",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS native ABI, allocation/install IL sequence and private ownership surface\nUnhandled exception. System.Exception: actual attempted sockaddr zeroed/length16\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean v, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 10\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 60\n"
+    },
+    {
+      "name": "different_acceptor_lock",
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "before": "lock (gate)\n        {\n            ObjectDisposedException.ThrowIf(closed, this);",
+      "after": "lock (new object())\n        {\n            ObjectDisposedException.ThrowIf(closed, this);",
+      "sha256": "3e88a606764c9a50c152d5bb3f2f91e8e21316c54f64ed7edfd2147f38717ad6",
+      "compiled": true,
+      "killedByAssertion": true,
+      "result": "PASS native ABI, allocation/install IL sequence and private ownership surface\nPASS actual EAGAIN with no accepted owner, listener state and borrowing preserved\nPASS actual wrapper preserves blocking flags and owns exact TCP peer without setup bytes\nPASS five actual own clients and NEW independent candidate lifetime after acceptor disposal\nPASS managed installation/wrapper/publication faults and explicit NEW metadata refusals close real candidates\nPASS actual Socket wrapper failure and naturally reused fd avoid double close\nUnhandled exception. System.Exception: real acceptor gate is held across candidate acquisition/publication\n   at Program.<>c__DisplayClass0_0.<<Main>$>g__Check|0(Boolean v, String reason) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 10\n   at Program.<Main>$(String[] args) in <mutant>/tests/GsFoundation.AcceptCandidate/Program.cs:line 138\n"
+    }
+  ],
+  "compileErrorsCountAsKill": false,
+  "timeoutsCountAsKill": false,
+  "originalExecuted": false
+}

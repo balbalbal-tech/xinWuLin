@@ -1,0 +1,136 @@
+{
+  "status": "FROZEN_CANDIDATE_READY_FOR_PARENT_ACCEPTANCE",
+  "baseline": "f3a6220b5788e786cce4bd6bf7df63439c0ede72",
+  "existingDeltas": 2,
+  "unchangedDependencies": 25,
+  "newSuite": {
+    "Debug": {
+      "scenarios": 9,
+      "assertions": 810
+    },
+    "Release": {
+      "scenarios": 9,
+      "assertions": 810
+    },
+    "perRunPublishedCandidates": 79,
+    "perRunRealWouldBlock": 66,
+    "perRunNewFaultRefusals": 9,
+    "F_GETFLBeforeWrapper": 2,
+    "F_GETFLAfterWrapper": 2,
+    "F_GETFDBeforeWrapper": 0,
+    "F_GETFDAfterWrapper": 0,
+    "fdCountBefore": 64,
+    "fdCountAfter": 64,
+    "noSetupOrOtherCandidateBytes": true
+  },
+  "regressionBothBeforeAndCurrentBothConfigurations": {
+    "SocketStartup": [
+      7,
+      2189
+    ],
+    "TransportBuffer": [
+      11,
+      200380
+    ],
+    "SetupPayload": [
+      11,
+      79851
+    ],
+    "SetupSend": [
+      8,
+      147
+    ],
+    "SetupClock": [
+      7,
+      186
+    ],
+    "AcceptorStartup": [
+      9,
+      1338
+    ]
+  },
+  "compiledMutantsKilled": 14,
+  "frameworkContract": {
+    "assemblies": {
+      "System.Net.Sockets.dll": {
+        "version": "8.0.31+1219a42122cf5190c7f512850557e38c422430dc",
+        "sha256": "28582b9c67b1fc870c4dee09dbabcf8f135e4ec9dc44dd91e625bd21331b8bea"
+      },
+      "System.Private.CoreLib.dll": {
+        "version": "8.0.31+1219a42122cf5190c7f512850557e38c422430dc",
+        "sha256": "1f6ae40a2fa4e568b047960527056c5ff771dc3286c419f0a1082adb6e915740"
+      }
+    },
+    "contracts": {
+      "defaultOwning": true,
+      "initialMinusOne": true,
+      "zeroValid": true,
+      "initHandleOnlyCallsSetHandle": true,
+      "setHandleOnlyStoresField": true,
+      "socketConstructorFailureClearsReferenceSuppressesFinalizerRethrows": true,
+      "socketConstructorDoesNotClosePassedHandle": true,
+      "socketMetadataReadsNativeBlocking": true,
+      "owningSafeHandleReleaseSelectsAbortiveCleanup": true,
+      "frameworkCloseAndLingerFailuresNotRuntimeObserved": true
+    },
+    "socketConstructed": false,
+    "nativeAcceptCalled": false,
+    "originalExecuted": false
+  },
+  "sourceProof": {
+    "instructionSpans": 26,
+    "boundedFunctionHashes": 5,
+    "directCalls": 16,
+    "PLTGOTBindings": 4,
+    "systemHeaders": 5,
+    "rejectedCorruptEvidence": [
+      "instructions",
+      "functions",
+      "calls",
+      "imports"
+    ],
+    "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "originalExecuted": false
+  },
+  "cleanServer": {
+    "commit": "b9dc434144cd03958d93a9efa5f7dbf60eca6b2c",
+    "ownInputFiles": 264,
+    "mainCompileItems": 163,
+    "warnings": 0,
+    "errors": 0,
+    "unsafe": false
+  },
+  "actualObserved": [
+    "blocking native accepted fd",
+    "no wrapper flag changes",
+    "actual TCP/endpoints",
+    "real EAGAIN",
+    "five queued clients",
+    "metadata fault cleanup after real accept",
+    "Socket constructor rejection of retired owning handle",
+    "natural fd reuse preserved",
+    "outer gate exclusion",
+    "independent published lifetime",
+    "concurrent and repeated retirement",
+    "stable fd inventory"
+  ],
+  "modelOnly": [
+    "EINTR4",
+    "rare accept errno categories"
+  ],
+  "notRuntimeObserved": [
+    "natural fd0 ownership",
+    "native linger or close errors",
+    "abandoned-candidate finalization"
+  ],
+  "setupSendsInNewSlice": 0,
+  "epollRegistrationsInNewSlice": 0,
+  "asyncInstallsInNewSlice": 0,
+  "signalMutations": 0,
+  "originalExecuted": false,
+  "nativeVendorOrLuaExecuted": false,
+  "targetWrittenByWorker": false,
+  "committedByWorker": false,
+  "worldOrDerivedInputsRead": false,
+  "column16SafetyBlockUntouched": true
+}

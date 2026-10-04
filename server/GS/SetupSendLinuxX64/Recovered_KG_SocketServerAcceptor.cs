@@ -13,7 +13,7 @@ namespace Jianxia2.Server.GS;
 /// registration, Async installation, setup send, authentication or readiness.
 /// Parameter names retain source offsets whose full semantics are not established.
 /// </summary>
-public sealed class Recovered_KG_SocketServerAcceptor : IDisposable
+public sealed partial class Recovered_KG_SocketServerAcceptor : IDisposable
 {
     private readonly object gate = new();
     private readonly NewListenerSourceFdSlot listenerSlot;

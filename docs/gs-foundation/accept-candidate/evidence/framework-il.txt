@@ -1,0 +1,576 @@
+ASSEMBLY <official-sdk>/shared/Microsoft.NETCore.App/8.0.31/System.Net.Sockets.dll 8.0.31+1219a42122cf5190c7f512850557e38c422430dc SHA256=28582b9c67b1fc870c4dee09dbabcf8f135e4ec9dc44dd91e625bd21331b8bea
+ASSEMBLY <official-sdk>/shared/Microsoft.NETCore.App/8.0.31/System.Private.CoreLib.dll 8.0.31+1219a42122cf5190c7f512850557e38c422430dc SHA256=1f6ae40a2fa4e568b047960527056c5ff771dc3286c419f0a1082adb6e915740
+METHOD System.Net.Sockets.SafeSocketHandle Void .ctor()
+0000 ldarg.0 
+0001 ldc.i4.m1 
+0002 stfld Int32 _receiveTimeout
+0007 ldarg.0 
+0008 ldc.i4.m1 
+0009 stfld Int32 _sendTimeout
+000e ldarg.0 
+000f ldsfld Boolean InlineSocketCompletionsEnabled
+0014 stfld Boolean <PreferInlineCompletions>k__BackingField
+0019 ldarg.0 
+001a ldc.i4.1 
+001b stfld Boolean <IsSocket>k__BackingField
+0020 ldarg.0 
+0021 ldc.i4.1 
+0022 call Void .ctor(Boolean)
+0027 ldarg.0 
+0028 ldc.i4.1 
+0029 stfld Boolean <OwnsHandle>k__BackingField
+002e ret 
+METHOD Microsoft.Win32.SafeHandles.SafeHandleMinusOneIsInvalid Void .ctor(Boolean)
+0000 ldarg.0 
+0001 ldc.i4.m1 
+0002 newobj Void .ctor(Int32)
+0007 ldarg.1 
+0008 call Void .ctor(IntPtr, Boolean)
+000d ret 
+METHOD System.Runtime.InteropServices.SafeHandle Void .ctor(IntPtr, Boolean)
+0000 ldarg.0 
+0001 call Void .ctor()
+0006 ldarg.0 
+0007 ldarg.1 
+0008 stfld IntPtr handle
+000d ldarg.0 
+000e ldc.i4.4 
+000f volatile. 
+0011 stfld Int32 _state
+0016 ldarg.0 
+0017 ldarg.2 
+0018 stfld Boolean _ownsHandle
+001d ldarg.2 
+001e brtrue.s 6
+0020 ldarg.0 
+0021 call Void SuppressFinalize(System.Object)
+0026 ldarg.0 
+0027 ldflda Boolean _fullyInitialized
+002c ldc.i4.1 
+002d call Void Write(Boolean ByRef, Boolean)
+0032 ret 
+METHOD Microsoft.Win32.SafeHandles.SafeHandleMinusOneIsInvalid Boolean get_IsInvalid()
+0000 ldarg.0 
+0001 ldfld IntPtr handle
+0006 ldc.i4.m1 
+0007 newobj Void .ctor(Int32)
+000c ceq 
+000e ret 
+METHOD System.Net.Sockets.SafeSocketHandle Boolean get_IsInvalid()
+0000 ldarg.0 
+0001 call Boolean get_IsClosed()
+0006 brtrue.s 7
+0008 ldarg.0 
+0009 call Boolean get_IsInvalid()
+000e ret 
+000f ldc.i4.1 
+0010 ret 
+METHOD System.Runtime.InteropServices.Marshal Void InitHandle(System.Runtime.InteropServices.SafeHandle, IntPtr)
+0000 ldarg.0 
+0001 ldarg.1 
+0002 callvirt Void SetHandle(IntPtr)
+0007 ret 
+METHOD System.Runtime.InteropServices.SafeHandle Void SetHandle(IntPtr)
+0000 ldarg.0 
+0001 ldarg.1 
+0002 stfld IntPtr handle
+0007 ret 
+METHOD System.Net.Sockets.Socket Void LoadSocketTypeFromHandle(System.Net.Sockets.SafeSocketHandle, System.Net.Sockets.AddressFamily ByRef, System.Net.Sockets.SocketType ByRef, System.Net.Sockets.ProtocolType ByRef, Boolean ByRef, Boolean ByRef, Boolean ByRef)
+0000 ldarg.0 
+0001 ldloca.s 0
+0003 call Int32 FStat(System.Runtime.InteropServices.SafeHandle, FileStatus ByRef)
+0008 ldc.i4.m1 
+0009 bne.un.s 11
+000b ldc.i4 10038
+0010 newobj Void .ctor(Int32)
+0015 throw 
+0016 ldarg.s 6
+0018 ldloc.0 
+0019 ldfld Int32 Mode
+001e ldc.i4 49152
+0023 and 
+0024 ldc.i4 49152
+0029 ceq 
+002b stind.i1 
+002c ldarg.0 
+002d ldarg.s 6
+002f ldind.u1 
+0030 callvirt Void set_IsSocket(Boolean)
+0035 ldarg.s 6
+0037 ldind.u1 
+0038 brfalse.s 14
+003a ldarg.0 
+003b ldarg.1 
+003c ldarg.2 
+003d ldarg.3 
+003e ldarg.s 5
+0040 call Error GetSocketType(System.Net.Sockets.SafeSocketHandle, System.Net.Sockets.AddressFamily ByRef, System.Net.Sockets.SocketType ByRef, System.Net.Sockets.ProtocolType ByRef, Boolean ByRef)
+0045 stloc.3 
+0046 br.s 13
+0048 ldarg.1 
+0049 ldc.i4.m1 
+004a stind.i4 
+004b ldarg.2 
+004c ldc.i4.m1 
+004d stind.i4 
+004e ldarg.3 
+004f ldc.i4.m1 
+0050 stind.i4 
+0051 ldarg.s 5
+0053 ldc.i4.0 
+0054 stind.i1 
+0055 ldarg.0 
+0056 ldloca.s 1
+0058 call Int32 GetIsNonBlocking(System.Runtime.InteropServices.SafeHandle, Boolean ByRef)
+005d stloc.2 
+005e ldarg.s 4
+0060 ldloc.1 
+0061 ldc.i4.0 
+0062 ceq 
+0064 stind.i1 
+0065 ret 
+METHOD System.Net.Sockets.Socket Void .ctor(System.Net.Sockets.SafeSocketHandle, Boolean)
+0000 ldarg.0 
+0001 ldc.i4.1 
+0002 stfld Boolean _willBlock
+0007 ldarg.0 
+0008 ldc.i4.1 
+0009 stfld Boolean _willBlockInternal
+000e ldarg.0 
+000f ldc.i4.m1 
+0010 stfld Int32 _closeTimeout
+0015 ldarg.0 
+0016 call Void .ctor()
+001b ldarg.0 
+001c ldarg.1 
+001d stfld System.Net.Sockets.SafeSocketHandle _handle
+0022 ldarg.0 
+0023 ldc.i4.m1 
+0024 stfld System.Net.Sockets.AddressFamily _addressFamily
+0029 ldarg.0 
+002a ldc.i4.m1 
+002b stfld System.Net.Sockets.SocketType _socketType
+0030 ldarg.0 
+0031 ldc.i4.m1 
+0032 stfld System.Net.Sockets.ProtocolType _protocolType
+0037 ldarg.2 
+0038 brtrue.s 1
+003a ret 
+003b nop 
+003c ldarg.1 
+003d ldarg.0 
+003e ldflda System.Net.Sockets.AddressFamily _addressFamily
+0043 ldarg.0 
+0044 ldflda System.Net.Sockets.SocketType _socketType
+0049 ldarg.0 
+004a ldflda System.Net.Sockets.ProtocolType _protocolType
+004f ldarg.0 
+0050 ldflda Boolean _willBlockInternal
+0055 ldarg.0 
+0056 ldflda Boolean _isListening
+005b ldloca.s 0
+005d call Void LoadSocketTypeFromHandle(System.Net.Sockets.SafeSocketHandle, System.Net.Sockets.AddressFamily ByRef, System.Net.Sockets.SocketType ByRef, System.Net.Sockets.ProtocolType ByRef, Boolean ByRef, Boolean ByRef, Boolean ByRef)
+0062 ldloc.0 
+0063 brfalse 
+0068 ldsfld Int32 MaximumAddressSize
+006d stloc.3 
+006e ldloc.3 
+006f conv.u 
+0070 localloc 
+0072 ldloc.3 
+0073 newobj Void .ctor(Void*, Int32)
+0078 stloc.s 4
+007a ldloc.s 4
+007c stloc.1 
+007d ldloca.s 1
+007f call Int32 get_Length()
+0084 stloc.2 
+0085 ldloca.s 1
+0087 call Byte& GetPinnableReference()
+008c stloc.s 6
+008e ldloc.s 6
+0090 conv.u 
+0091 stloc.s 5
+0093 ldarg.1 
+0094 ldloc.s 5
+0096 ldloca.s 2
+0098 conv.u 
+0099 call System.Net.Sockets.SocketError GetSockName(System.Net.Sockets.SafeSocketHandle, Byte*, Int32*)
+009e brfalse.s 5
+00a0 leave 
+00a5 leave.s 5
+00a7 ldc.i4.0 
+00a8 conv.u 
+00a9 stloc.s 6
+00ab endfinally 
+00ac ldarg.0 
+00ad ldfld System.Net.Sockets.AddressFamily _addressFamily
+00b2 stloc.s 9
+00b4 ldloc.s 9
+00b6 ldc.i4.1 
+00b7 beq 
+00bc ldloc.s 9
+00be ldc.i4.2 
+00bf beq.s 11
+00c1 ldloc.s 9
+00c3 ldc.i4.s 23
+00c5 beq.s 57
+00c7 br 
+00cc ldarg.0 
+00cd ldloca.s 1
+00cf ldc.i4.0 
+00d0 ldloc.2 
+00d1 call System.Span`1[System.Byte] Slice(Int32, Int32)
+00d6 call System.ReadOnlySpan`1[System.Byte] op_Implicit(System.Span`1[System.Byte])
+00db call UInt32 GetIPv4Address(System.ReadOnlySpan`1[System.Byte])
+00e0 conv.u8 
+00e1 ldc.i4.m1 
+00e2 conv.u8 
+00e3 and 
+00e4 newobj Void .ctor(Int64)
+00e9 ldloc.1 
+00ea call System.ReadOnlySpan`1[System.Byte] op_Implicit(System.Span`1[System.Byte])
+00ef call UInt16 GetPort(System.ReadOnlySpan`1[System.Byte])
+00f4 newobj Void .ctor(System.Net.IPAddress, Int32)
+00f9 stfld System.Net.EndPoint _rightEndPoint
+00fe br.s 105
+0100 ldc.i4.s 16
+0102 conv.u 
+0103 localloc 
+0105 ldc.i4.s 16
+0107 newobj Void .ctor(Void*, Int32)
+010c stloc.s 4
+010e ldloc.s 4
+0110 stloc.s 7
+0112 ldloca.s 1
+0114 ldc.i4.0 
+0115 ldloc.2 
+0116 call System.Span`1[System.Byte] Slice(Int32, Int32)
+011b call System.ReadOnlySpan`1[System.Byte] op_Implicit(System.Span`1[System.Byte])
+0120 ldloc.s 7
+0122 ldloca.s 8
+0124 call Void GetIPv6Address(System.ReadOnlySpan`1[System.Byte], System.Span`1[System.Byte], UInt32 ByRef)
+0129 ldarg.0 
+012a ldloc.s 7
+012c call System.ReadOnlySpan`1[System.Byte] op_Implicit(System.Span`1[System.Byte])
+0131 ldloc.s 8
+0133 conv.u8 
+0134 newobj Void .ctor(System.ReadOnlySpan`1[System.Byte], Int64)
+0139 ldloc.1 
+013a call System.ReadOnlySpan`1[System.Byte] op_Implicit(System.Span`1[System.Byte])
+013f call UInt16 GetPort(System.ReadOnlySpan`1[System.Byte])
+0144 newobj Void .ctor(System.Net.IPAddress, Int32)
+0149 stfld System.Net.EndPoint _rightEndPoint
+014e br.s 25
+0150 ldarg.0 
+0151 ldloca.s 1
+0153 ldc.i4.0 
+0154 ldloc.2 
+0155 call System.Span`1[System.Byte] Slice(Int32, Int32)
+015a call System.ReadOnlySpan`1[System.Byte] op_Implicit(System.Span`1[System.Byte])
+015f newobj Void .ctor(System.ReadOnlySpan`1[System.Byte])
+0164 stfld System.Net.EndPoint _rightEndPoint
+0169 ldarg.0 
+016a ldfld System.Net.EndPoint _rightEndPoint
+016f brfalse 
+0174 ldloca.s 1
+0176 call Int32 get_Length()
+017b stloc.2 
+017c ldarg.1 
+017d ldloc.1 
+017e ldloca.s 2
+0180 call System.Net.Sockets.SocketError GetPeerName(System.Net.Sockets.SafeSocketHandle, System.Span`1[System.Byte], Int32 ByRef)
+0185 stloc.s 10
+0187 ldloc.s 10
+0189 brfalse.s 17
+018b ldloc.s 10
+018d ldc.i4 10022
+0192 beq 
+0197 br 
+019c ldarg.0 
+019d ldfld System.Net.Sockets.AddressFamily _addressFamily
+01a2 stloc.s 13
+01a4 ldloc.s 13
+01a6 ldc.i4.1 
+01a7 beq 
+01ac ldloc.s 13
+01ae ldc.i4.2 
+01af beq.s 11
+01b1 ldloc.s 13
+01b3 ldc.i4.s 23
+01b5 beq.s 57
+01b7 br 
+01bc ldarg.0 
+01bd ldloca.s 1
+01bf ldc.i4.0 
+01c0 ldloc.2 
+01c1 call System.Span`1[System.Byte] Slice(Int32, Int32)
+01c6 call System.ReadOnlySpan`1[System.Byte] op_Implicit(System.Span`1[System.Byte])
+01cb call UInt32 GetIPv4Address(System.ReadOnlySpan`1[System.Byte])
+01d0 conv.u8 
+01d1 ldc.i4.m1 
+01d2 conv.u8 
+01d3 and 
+01d4 newobj Void .ctor(Int64)
+01d9 ldloc.1 
+01da call System.ReadOnlySpan`1[System.Byte] op_Implicit(System.Span`1[System.Byte])
+01df call UInt16 GetPort(System.ReadOnlySpan`1[System.Byte])
+01e4 newobj Void .ctor(System.Net.IPAddress, Int32)
+01e9 stfld System.Net.EndPoint _remoteEndPoint
+01ee br.s 105
+01f0 ldc.i4.s 16
+01f2 conv.u 
+01f3 localloc 
+01f5 ldc.i4.s 16
+01f7 newobj Void .ctor(Void*, Int32)
+01fc stloc.s 4
+01fe ldloc.s 4
+0200 stloc.s 11
+0202 ldloca.s 1
+0204 ldc.i4.0 
+0205 ldloc.2 
+0206 call System.Span`1[System.Byte] Slice(Int32, Int32)
+020b call System.ReadOnlySpan`1[System.Byte] op_Implicit(System.Span`1[System.Byte])
+0210 ldloc.s 11
+0212 ldloca.s 12
+0214 call Void GetIPv6Address(System.ReadOnlySpan`1[System.Byte], System.Span`1[System.Byte], UInt32 ByRef)
+0219 ldarg.0 
+021a ldloc.s 11
+021c call System.ReadOnlySpan`1[System.Byte] op_Implicit(System.Span`1[System.Byte])
+0221 ldloc.s 12
+0223 conv.u8 
+0224 newobj Void .ctor(System.ReadOnlySpan`1[System.Byte], Int64)
+0229 ldloc.1 
+022a call System.ReadOnlySpan`1[System.Byte] op_Implicit(System.Span`1[System.Byte])
+022f call UInt16 GetPort(System.ReadOnlySpan`1[System.Byte])
+0234 newobj Void .ctor(System.Net.IPAddress, Int32)
+0239 stfld System.Net.EndPoint _remoteEndPoint
+023e br.s 25
+0240 ldarg.0 
+0241 ldloca.s 1
+0243 ldc.i4.0 
+0244 ldloc.2 
+0245 call System.Span`1[System.Byte] Slice(Int32, Int32)
+024a call System.ReadOnlySpan`1[System.Byte] op_Implicit(System.Span`1[System.Byte])
+024f newobj Void .ctor(System.ReadOnlySpan`1[System.Byte])
+0254 stfld System.Net.EndPoint _remoteEndPoint
+0259 ldarg.0 
+025a ldc.i4.1 
+025b stfld Boolean _isConnected
+0260 br.s 7
+0262 ldarg.0 
+0263 ldc.i4.1 
+0264 stfld Boolean _isConnected
+0269 leave.s 3
+026b pop 
+026c leave.s 0
+026e leave.s 16
+0270 pop 
+0271 ldarg.0 
+0272 ldnull 
+0273 stfld System.Net.Sockets.SafeSocketHandle _handle
+0278 ldarg.0 
+0279 call Void SuppressFinalize(System.Object)
+027e rethrow 
+0280 ret 
+EH Finally try=85+22 handler=a7+5
+EH Clause try=174+f7 handler=26b+3
+EH Clause try=3c+234 handler=270+10
+METHOD System.Net.Sockets.SafeSocketHandle Boolean ReleaseHandle()
+0000 ldarg.0 
+0001 ldc.i4.1 
+0002 volatile. 
+0004 stfld Boolean _released
+0009 ldarg.0 
+000a call Boolean TryOwnClose()
+000f stloc.0 
+0010 ldsfld System.Net.NetEventSource Log
+0015 callvirt Boolean IsEnabled()
+001a brfalse.s 36
+001c ldarg.0 
+001d ldstr shouldClose={0}
+0022 ldc.i4.1 
+0023 newarr System.Object
+0028 dup 
+0029 ldc.i4.0 
+002a ldloc.0 
+002b box System.Boolean
+0030 stelem.ref 
+0031 call System.FormattableString Create(System.String, System.Object[])
+0036 ldstr ReleaseHandle
+003b call Void Info(System.Object, System.FormattableString, System.String)
+0040 ldloc.0 
+0041 brfalse.s 9
+0043 ldarg.0 
+0044 ldc.i4.1 
+0045 ldc.i4.0 
+0046 call Boolean CloseHandle(Boolean, Boolean)
+004b pop 
+004c ldc.i4.1 
+004d ret 
+METHOD System.Net.Sockets.SafeSocketHandle Boolean CloseHandle(Boolean, Boolean)
+0000 ldc.i4.0 
+0001 stloc.0 
+0002 ldsfld System.Net.NetEventSource Log
+0007 callvirt Boolean IsEnabled()
+000c brfalse.s 41
+000e ldarg.0 
+000f ldstr handle:{0}
+0014 ldc.i4.1 
+0015 newarr System.Object
+001a dup 
+001b ldc.i4.0 
+001c ldarg.0 
+001d ldfld IntPtr handle
+0022 box System.IntPtr
+0027 stelem.ref 
+0028 call System.FormattableString Create(System.String, System.Object[])
+002d ldstr CloseHandle
+0032 call Void Info(System.Object, System.FormattableString, System.String)
+0037 ldarg.2 
+0038 ldarg.0 
+0039 call Boolean OnHandleClose()
+003e or 
+003f starg.s 2
+0041 ldarg.2 
+0042 brfalse.s 11
+0044 ldarg.0 
+0045 ldfld Boolean _hasShutdownSend
+004a brtrue.s 3
+004c ldc.i4.1 
+004d starg.s 1
+004f ldarg.0 
+0050 call Boolean get_OwnsHandle()
+0055 brfalse.s 12
+0057 ldarg.0 
+0058 ldarg.1 
+0059 call System.Net.Sockets.SocketError DoCloseHandle(Boolean)
+005e ldc.i4.0 
+005f ceq 
+0061 br.s 1
+0063 ldc.i4.1 
+0064 stloc.0 
+0065 ldloc.0 
+0066 ret 
+METHOD System.Net.Sockets.SafeSocketHandle Boolean OnHandleClose()
+0000 ldarg.0 
+0001 ldfld System.Net.Sockets.SocketAsyncContext _asyncContext
+0006 dup 
+0007 brtrue.s 3
+0009 pop 
+000a ldc.i4.0 
+000b ret 
+000c call Boolean StopAndAbort()
+0011 ret 
+METHOD System.Net.Sockets.SafeSocketHandle System.Net.Sockets.SocketError DoCloseHandle(Boolean)
+0000 ldc.i4.0 
+0001 stloc.0 
+0002 ldarg.0 
+0003 call Boolean get_IsSocket()
+0008 brtrue.s 18
+000a ldarg.0 
+000b ldarg.0 
+000c ldfld IntPtr handle
+0011 call Error CloseHandle(IntPtr)
+0016 call System.Net.Sockets.SocketError GetSocketErrorForErrorCode(Error)
+001b ret 
+001c ldarg.1 
+001d brtrue.s 113
+001f ldsfld System.Net.NetEventSource Log
+0024 callvirt Boolean IsEnabled()
+0029 brfalse.s 41
+002b ldarg.0 
+002c ldstr handle:{0} Following 'non-abortive' branch.
+0031 ldc.i4.1 
+0032 newarr System.Object
+0037 dup 
+0038 ldc.i4.0 
+0039 ldarg.0 
+003a ldfld IntPtr handle
+003f box System.IntPtr
+0044 stelem.ref 
+0045 call System.FormattableString Create(System.String, System.Object[])
+004a ldstr DoCloseHandle
+004f call Void Info(System.Object, System.FormattableString, System.String)
+0054 ldarg.0 
+0055 ldarg.0 
+0056 ldfld IntPtr handle
+005b call Error CloseHandle(IntPtr)
+0060 stloc.0 
+0061 ldloc.0 
+0062 ldc.i4 65542
+0067 beq.s 7
+0069 ldloc.0 
+006a call System.Net.Sockets.SocketError GetSocketErrorForErrorCode(Error)
+006f ret 
+0070 ldarg.0 
+0071 ldfld IntPtr handle
+0076 ldc.i4.0 
+0077 call Int32 DangerousSetIsNonBlocking(IntPtr, Int32)
+007c brtrue.s 18
+007e ldarg.0 
+007f ldarg.0 
+0080 ldfld IntPtr handle
+0085 call Error CloseHandle(IntPtr)
+008a call System.Net.Sockets.SocketError GetSocketErrorForErrorCode(Error)
+008f ret 
+0090 ldloca.s 2
+0092 initobj Interop+Sys+LingerOption
+0098 ldloca.s 2
+009a ldc.i4.1 
+009b stfld Int32 OnOff
+00a0 ldloca.s 2
+00a2 ldc.i4.0 
+00a3 stfld Int32 Seconds
+00a8 ldloc.2 
+00a9 stloc.1 
+00aa ldarg.0 
+00ab ldfld IntPtr handle
+00b0 ldloca.s 1
+00b2 conv.u 
+00b3 call Error SetLingerOption(IntPtr, LingerOption*)
+00b8 stloc.0 
+00b9 ldsfld System.Net.NetEventSource Log
+00be callvirt Boolean IsEnabled()
+00c3 brfalse.s 50
+00c5 ldarg.0 
+00c6 ldstr handle:{0}, setsockopt():{1}
+00cb ldc.i4.2 
+00cc newarr System.Object
+00d1 dup 
+00d2 ldc.i4.0 
+00d3 ldarg.0 
+00d4 ldfld IntPtr handle
+00d9 box System.IntPtr
+00de stelem.ref 
+00df dup 
+00e0 ldc.i4.1 
+00e1 ldloc.0 
+00e2 box Interop+Error
+00e7 stelem.ref 
+00e8 call System.FormattableString Create(System.String, System.Object[])
+00ed ldstr DoCloseHandle
+00f2 call Void Info(System.Object, System.FormattableString, System.String)
+00f7 ldloc.0 
+00f8 ldc.i4 65564
+00fd bgt.s 13
+00ff ldloc.0 
+0100 brfalse.s 26
+0102 ldloc.0 
+0103 ldc.i4 65564
+0108 beq.s 18
+010a br.s 29
+010c ldloc.0 
+010d ldc.i4 65587
+0112 beq.s 8
+0114 ldloc.0 
+0115 ldc.i4 65596
+011a bne.un.s 13
+011c ldarg.0 
+011d ldarg.0 
+011e ldfld IntPtr handle
+0123 call Error CloseHandle(IntPtr)
+0128 stloc.0 
+0129 ldloc.0 
+012a call System.Net.Sockets.SocketError GetSocketErrorForErrorCode(Error)
+012f ret 

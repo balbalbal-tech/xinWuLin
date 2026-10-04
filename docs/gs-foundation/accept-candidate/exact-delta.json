@@ -1,0 +1,34 @@
+{
+  "changes": [
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs",
+      "beforeSha256": "deaac02b6b2bdcbdca04bc12de4685fbee5dcbd5c176a370635f128186300f33",
+      "afterSha256": "fa4d0b69cf228514e856e3c2b587384f6ab269f3eac7f75a4d3c2a58d853c98d",
+      "edits": [
+        {
+          "beforeStart": 1694,
+          "beforeEnd": 1694,
+          "afterStart": 1694,
+          "afterEnd": 1802,
+          "before": "",
+          "after": "    internal static void EnsureAcceptExport() => _ = NativeLibrary.GetExport(Bound.Value.handle, \"accept\");\n"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+      "beforeSha256": "e2b5ebfe12c6a01caafaa2aaed17f1ef95a8b0f9855b100f00f560504975494e",
+      "afterSha256": "9af6b4a4b63a72ac4cf9e20ef745fe4e3c6cf2786e23c4900bce448135351790",
+      "edits": [
+        {
+          "beforeStart": 655,
+          "beforeEnd": 723,
+          "afterStart": 655,
+          "afterEnd": 731,
+          "before": "public sealed class Recovered_KG_SocketServerAcceptor : IDisposable\n",
+          "after": "public sealed partial class Recovered_KG_SocketServerAcceptor : IDisposable\n"
+        }
+      ]
+    }
+  ]
+}

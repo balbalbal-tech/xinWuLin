@@ -1,0 +1,55 @@
+$ /workspace/scratch/82170c2f696a/shared-game-dev-tools-recovery/dotnet/dotnet build tests/GsFoundation.AcceptCandidate/GsFoundation.AcceptCandidate.Tests.csproj -c Debug -p:UseSharedCompilation=false -m:1
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> <stage>/runtime/gs-foundation/accept-candidate/current-source-current-tests/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.SetupPayload -> <stage>/runtime/gs-foundation/accept-candidate/current-source-current-tests/runtime/gs-foundation/setup-payload/bin/module/Debug/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> <stage>/runtime/gs-foundation/accept-candidate/current-source-current-tests/runtime/gs-foundation/listener-startup/bin/module/Debug/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> <stage>/runtime/gs-foundation/accept-candidate/current-source-current-tests/runtime/gs-foundation/setup-send-linux-x64/bin/module/Debug/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.AcceptCandidate.Tests -> <stage>/runtime/gs-foundation/accept-candidate/current-source-current-tests/runtime/gs-foundation/accept-candidate/bin/tests/Debug/net8.0/GsFoundation.AcceptCandidate.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.20
+
+$ /workspace/scratch/82170c2f696a/shared-game-dev-tools-recovery/dotnet/dotnet runtime/gs-foundation/accept-candidate/bin/tests/Debug/net8.0/GsFoundation.AcceptCandidate.Tests.dll
+PASS native ABI, allocation/install IL sequence and private ownership surface
+PASS actual EAGAIN with no accepted owner, listener state and borrowing preserved
+PASS actual wrapper preserves blocking flags and owns exact TCP peer without setup bytes
+PASS five actual own clients and NEW independent candidate lifetime after acceptor disposal
+PASS managed installation/wrapper/publication faults and explicit NEW metadata refusals close real candidates
+PASS actual Socket wrapper failure and naturally reused fd avoid double close
+PASS outer gate and handle borrow serialize acceptor disposal; candidate disposal is independent
+PASS labelled model-only EINTR/rare native errors and per-attempt reset
+PASS real lifetime repetition keeps fd inventory and held libc ownership stable
+RESULT scenarios=9 assertions=810
+{"scenarios":9,"checks":810,"realAccepted":79,"realWouldBlock":66,"newFailures":9,"flagsBeforeWrapper":2,"flagsAfterWrapper":2,"fdFlagsBeforeWrapper":0,"fdFlagsAfterWrapper":0,"countBefore":64,"countAfter":64,"sourceHelperCompleted":false,"setupSends":0,"epollRegistrations":0,"asyncInstalls":0,"signalMutations":0,"originalExecuted":false,"rareErrorsModelOnly":true}
+
+$ /workspace/scratch/82170c2f696a/shared-game-dev-tools-recovery/dotnet/dotnet build tests/GsFoundation.AcceptCandidate/GsFoundation.AcceptCandidate.Tests.csproj -c Release -p:UseSharedCompilation=false -m:1
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> <stage>/runtime/gs-foundation/accept-candidate/current-source-current-tests/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.SetupPayload -> <stage>/runtime/gs-foundation/accept-candidate/current-source-current-tests/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> <stage>/runtime/gs-foundation/accept-candidate/current-source-current-tests/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> <stage>/runtime/gs-foundation/accept-candidate/current-source-current-tests/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.AcceptCandidate.Tests -> <stage>/runtime/gs-foundation/accept-candidate/current-source-current-tests/runtime/gs-foundation/accept-candidate/bin/tests/Release/net8.0/GsFoundation.AcceptCandidate.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.50
+
+$ /workspace/scratch/82170c2f696a/shared-game-dev-tools-recovery/dotnet/dotnet runtime/gs-foundation/accept-candidate/bin/tests/Release/net8.0/GsFoundation.AcceptCandidate.Tests.dll
+PASS native ABI, allocation/install IL sequence and private ownership surface
+PASS actual EAGAIN with no accepted owner, listener state and borrowing preserved
+PASS actual wrapper preserves blocking flags and owns exact TCP peer without setup bytes
+PASS five actual own clients and NEW independent candidate lifetime after acceptor disposal
+PASS managed installation/wrapper/publication faults and explicit NEW metadata refusals close real candidates
+PASS actual Socket wrapper failure and naturally reused fd avoid double close
+PASS outer gate and handle borrow serialize acceptor disposal; candidate disposal is independent
+PASS labelled model-only EINTR/rare native errors and per-attempt reset
+PASS real lifetime repetition keeps fd inventory and held libc ownership stable
+RESULT scenarios=9 assertions=810
+{"scenarios":9,"checks":810,"realAccepted":79,"realWouldBlock":66,"newFailures":9,"flagsBeforeWrapper":2,"flagsAfterWrapper":2,"fdFlagsBeforeWrapper":0,"fdFlagsAfterWrapper":0,"countBefore":64,"countAfter":64,"sourceHelperCompleted":false,"setupSends":0,"epollRegistrations":0,"asyncInstalls":0,"signalMutations":0,"originalExecuted":false,"rareErrorsModelOnly":true}

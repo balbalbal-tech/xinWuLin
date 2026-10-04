@@ -1,0 +1,27 @@
+{
+  "assemblies": {
+    "System.Net.Sockets.dll": {
+      "version": "8.0.31+1219a42122cf5190c7f512850557e38c422430dc",
+      "sha256": "28582b9c67b1fc870c4dee09dbabcf8f135e4ec9dc44dd91e625bd21331b8bea"
+    },
+    "System.Private.CoreLib.dll": {
+      "version": "8.0.31+1219a42122cf5190c7f512850557e38c422430dc",
+      "sha256": "1f6ae40a2fa4e568b047960527056c5ff771dc3286c419f0a1082adb6e915740"
+    }
+  },
+  "contracts": {
+    "defaultOwning": true,
+    "initialMinusOne": true,
+    "zeroValid": true,
+    "initHandleOnlyCallsSetHandle": true,
+    "setHandleOnlyStoresField": true,
+    "socketConstructorFailureClearsReferenceSuppressesFinalizerRethrows": true,
+    "socketConstructorDoesNotClosePassedHandle": true,
+    "socketMetadataReadsNativeBlocking": true,
+    "owningSafeHandleReleaseSelectsAbortiveCleanup": true,
+    "frameworkCloseAndLingerFailuresNotRuntimeObserved": true
+  },
+  "socketConstructed": false,
+  "nativeAcceptCalled": false,
+  "originalExecuted": false
+}

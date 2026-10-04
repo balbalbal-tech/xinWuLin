@@ -1,0 +1,19 @@
+{
+  "systemPath": "/lib/x86_64-linux-gnu/libc.so.6",
+  "systemSha256": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+  "headers": {
+    "/usr/include/x86_64-linux-gnu/sys/socket.h": "83cb65658f6285eb4cfa947d36de830d432609f11be940261318fb751e9a5324",
+    "/usr/include/x86_64-linux-gnu/bits/socket.h": "54658ef138fe725785e8458253497fe894ec17456324b1731e75fe80fd20b856",
+    "/usr/include/x86_64-linux-gnu/bits/types.h": "74d92766725404961cc2908de587aeaf24a5a8ef49a0103c5d3fb9f9fe9dead0",
+    "/usr/include/asm-generic/errno-base.h": "2c148e92b8318deeb767fabd60822113e575ee664ff09a1873aed8f7a495793c",
+    "/usr/include/asm-generic/errno.h": "fb7b5a504015f3a9074c641e7371b250d867d751d90e4a22a8ac17fced3d50af"
+  },
+  "nativeImport": "private Cdecl int accept(int, ref sockaddr_in16, ref uint socklen_t32)",
+  "EINTR": 4,
+  "EAGAIN": 11,
+  "EWOULDBLOCK": 11,
+  "testOnlyFcntlCommands": {
+    "F_GETFD": 1,
+    "F_GETFL": 3
+  }
+}
