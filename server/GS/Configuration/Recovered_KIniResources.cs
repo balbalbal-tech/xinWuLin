@@ -2,6 +2,8 @@ using System.Buffers.Binary;
 using System.Runtime.CompilerServices;
 using System.Threading;
 [assembly: InternalsVisibleTo("GsFoundation.IniClearRecycle.Tests")]
+[assembly: InternalsVisibleTo("Recovered.GsIniFileLoad")]
+[assembly: InternalsVisibleTo("GsFoundation.IniFileLoad.Tests")]
 namespace Recovered.GS.Configuration;
 
 public interface Recovered_IIniRead
@@ -60,6 +62,13 @@ public sealed class Recovered_KIniLease : Recovered_IIniRead,IDisposable
     public int Recovered_GetIntegerPair(ReadOnlySpan<byte> section,ReadOnlySpan<byte> key,ref int first,ref int second)
     {Live();return body.Recovered_GetIntegerPair(section,key,ref first,ref second);}
     public void Dispose(){if(returned)return;if(body.ResourceState.Destroyed&&!body.ResourceState.Leased){returned=true;return;}pool.Return(body,generation);returned=true;}
+    // NEW same-arena bridge; the caller cannot import a ready state or bypass generation checks.
+    internal IniResourceState New_StateForFileLoad()=>Live();
+    internal void New_DrainUnpublishedLease(Recovered_KIniRecycle expectedOwner)
+    {
+        if(!ReferenceEquals(pool,expectedOwner))throw new InvalidOperationException("NEW foreign INI cleanup owner");
+        pool.New_DrainUnpublishedBody(body,generation);returned=true;
+    }
     internal KIniFile BodyForTest=>body;
 }
 
@@ -121,6 +130,16 @@ public sealed class Recovered_KIniRecycle : IDisposable
     }
     private void EmergencyDestroy(KIniFile body)
     {var s=body.ResourceState;s.EmergencyDispose();if(!s.Destroyed){s.Destroyed=true;s.Leased=false;destroyed++;}}
+    // NEW exception cleanup, including a current-generation body already returned to a slot.
+    // Generation is checked before touching any backing or slot; a later borrow is never drained.
+    internal void New_DrainUnpublishedBody(KIniFile body,long generation)
+    {
+        var s=body.ResourceState;
+        if(!ReferenceEquals(s.Memory,memory))throw new InvalidOperationException("NEW foreign INI body");
+        if(s.Generation!=generation)throw new ObjectDisposedException("NEW stale INI cleanup generation");
+        for(int i=0;i<4;i++)if(ReferenceEquals(slots[i],body))slots[i]=null;
+        leased.Remove(body);EmergencyDestroy(body);
+    }
     public Recovered_IniRecycleObservation Observe()=>new(slots.Count(s=>s is not null),leased.Count,created,destroyed,memory.LiveBytes,memory.PeakBytes);
     public void Dispose()
     {
@@ -277,11 +296,15 @@ internal sealed class IniResourceState
         if(input.Length>8*1024*1024)throw new New_IniResourceRefusal("NEW input domain","Existing 8MiB input bound");
         Recovered_ByteContract.ValidateRaw(input); // NEW pre-entry exclusion, not a native parse result.
         Clear();var raw=Arena.Allocate(checked(input.Length+4));raw.Write(input);Memory.At("after-input-copy",this);
+        ParseFilledSlice(raw,input.Length);
+    }
+    internal void ParseFilledSlice(IniResourceSlice raw,int length)
+    {
         Cursor=0;Span<byte> section=stackalloc byte[64];section.Clear();"[MAIN]"u8.CopyTo(section);int sectionLength=6;
-        while(Cursor<input.Length)
+        while(Cursor<length)
         {
             int begin=Cursor;
-            while(Cursor<input.Length&&raw.Span[Cursor] is not (10 or 13))Cursor++;
+            while(Cursor<length&&raw.Span[Cursor] is not (10 or 13))Cursor++;
             raw.Byte(Cursor,0);Cursor++; // Source re-reads its overwritten delimiter; CRLF second byte becomes an empty line.
             var line=raw.Span.Slice(begin,Cursor-begin-1);if(line.IsEmpty)continue;
             byte first=line[0];

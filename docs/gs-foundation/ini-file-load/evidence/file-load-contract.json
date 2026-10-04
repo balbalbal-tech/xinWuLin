@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "name": "wrapper",
+      "start": 16083752,
+      "end": 16083943,
+      "sha256": "3aa0687358a09303516e02fc40e1640ff6bab8d0739c5ae960c10cc1dba3560e"
+    },
+    {
+      "name": "factory",
+      "start": 16084386,
+      "end": 16084408,
+      "sha256": "d21411bbc59475eac5455c8842de7382cd7f8f23b46a1cd6d1f22958650c9a62"
+    },
+    {
+      "name": "loadFile",
+      "start": 16084408,
+      "end": 16084594,
+      "sha256": "c8a1fc3575cf0f21cd6b5339dd34a6d0f6b7adb95ab292726419dbf676c7ef9f"
+    },
+    {
+      "name": "parse",
+      "start": 16085394,
+      "end": 16085712,
+      "sha256": "6cfebbf2ab810fd3291e3d52b6995292e9d29e1c8d90b6012509a8bd150c6314"
+    },
+    {
+      "name": "lineSplit",
+      "start": 16085078,
+      "end": 16085306,
+      "sha256": "ab7c90ed5d87f94db77aeed4cecf444f418d40cae80aedce787e09b2c92ced94"
+    },
+    {
+      "name": "clearDispatch",
+      "start": 16085052,
+      "end": 16085078,
+      "sha256": "13c4aa63bf86ffd39b95481df766c86aaf84bea6ca5fda7a62927e73448695d1"
+    },
+    {
+      "name": "release",
+      "start": 16093730,
+      "end": 16093789,
+      "sha256": "3e16c1030f64b66118528a46150fd0636ecf5b7a29a98cc4cb8e76f8d10f9cd2"
+    },
+    {
+      "name": "reserve",
+      "start": 16125306,
+      "end": 16125458,
+      "sha256": "290e08bd26314670e84228ab9a6385d51f48e3a48ef23a166c5e89e3b9a3a6ed"
+    },
+    {
+      "name": "momentumOpenPrefix",
+      "start": 11064276,
+      "end": 11064390,
+      "sha256": "7e138e8f0fcaacac305faea2e8c5c916dbc9130c34faacce76d7d4674c0f1b7e"
+    }
+  ],
+  "calls": [
+    {
+      "address": 16083793,
+      "target": 16079495
+    },
+    {
+      "address": 16083809,
+      "target": 16084386
+    },
+    {
+      "address": 16083839,
+      "target": 16084408
+    },
+    {
+      "address": 16083928,
+      "target": 16084386
+    },
+    {
+      "address": 16084400,
+      "target": 16094072
+    },
+    {
+      "address": 16084500,
+      "target": 16125306
+    },
+    {
+      "address": 16084572,
+      "target": 16085394
+    },
+    {
+      "address": 16085534,
+      "target": 16085078
+    },
+    {
+      "address": 16085630,
+      "target": 16087254
+    },
+    {
+      "address": 16085071,
+      "target": 16085712
+    },
+    {
+      "address": 16093782,
+      "target": 16094288
+    },
+    {
+      "address": 11064319,
+      "target": 16083752
+    }
+  ],
+  "instructions": [
+    {
+      "address": 16083807,
+      "bytes": "746a"
+    },
+    {
+      "address": 16083823,
+      "bytes": "743b"
+    },
+    {
+      "address": 16083851,
+      "bytes": "741f"
+    },
+    {
+      "address": 16083860,
+      "bytes": "4883c010"
+    },
+    {
+      "address": 16083874,
+      "bytes": "ffd0"
+    },
+    {
+      "address": 16083876,
+      "bytes": "48c745f000000000"
+    },
+    {
+      "address": 16083891,
+      "bytes": "4883c060"
+    },
+    {
+      "address": 16083905,
+      "bytes": "ffd0"
+    },
+    {
+      "address": 16083907,
+      "bytes": "48c745f800000000"
+    },
+    {
+      "address": 16083922,
+      "bytes": "837de000"
+    },
+    {
+      "address": 16083926,
+      "bytes": "7409"
+    },
+    {
+      "address": 16084432,
+      "bytes": "4883c008"
+    },
+    {
+      "address": 16084446,
+      "bytes": "ffd0"
+    },
+    {
+      "address": 16084462,
+      "bytes": "4883c028"
+    },
+    {
+      "address": 16084476,
+      "bytes": "ffd0"
+    },
+    {
+      "address": 16084484,
+      "bytes": "83c004"
+    },
+    {
+      "address": 16084491,
+      "bytes": "4883c248"
+    },
+    {
+      "address": 16084514,
+      "bytes": "7444"
+    },
+    {
+      "address": 16084523,
+      "bytes": "488b00"
+    },
+    {
+      "address": 16084543,
+      "bytes": "ffd0"
+    },
+    {
+      "address": 16084545,
+      "bytes": "3b45e4"
+    },
+    {
+      "address": 16084553,
+      "bytes": "741d"
+    },
+    {
+      "address": 16084577,
+      "bytes": "c745e001000000"
+    },
+    {
+      "address": 16085485,
+      "bytes": "c7404000000000"
+    },
+    {
+      "address": 11064302,
+      "bytes": "ba00000000"
+    },
+    {
+      "address": 11064307,
+      "bytes": "be00000000"
+    }
+  ],
+  "virtualSlots": [
+    {
+      "address": 29517272,
+      "target": 16085052
+    },
+    {
+      "address": 29517280,
+      "target": 16093730
+    },
+    {
+      "address": 29517904,
+      "target": 16095206
+    },
+    {
+      "address": 29517944,
+      "target": 16096044
+    },
+    {
+      "address": 29518000,
+      "target": 16096160
+    },
+    {
+      "address": 29541904,
+      "target": 16257692
+    },
+    {
+      "address": 29541944,
+      "target": 16258292
+    },
+    {
+      "address": 29542000,
+      "target": 16258466
+    }
+  ],
+  "factoryRecycleRelocation": {
+    "type": 6,
+    "addend": 0,
+    "symbol": "_ZN8KIniFile10ms_RecycleE",
+    "address": 76538208,
+    "size": 40,
+    "symbolType": 1
+  },
+  "originalOrder": [
+    "Open path,0,0",
+    "nonnull file: actual INI acquire",
+    "INI Clear",
+    "file Length",
+    "same INI arena Allocate(length+4)",
+    "file Read(raw,length)",
+    "only count==length: Parse same raw slice, then return1",
+    "normal false: INI Release then local null",
+    "file Release then local null",
+    "return surviving INI or null"
+  ],
+  "newProfile": [
+    "closed VFS actual Missing only; observed missing input remains Unobserved elsewhere",
+    "8MiB bounded length, overflow/provider/allocator differences remain NEW",
+    "normal Read count marks only physical written prefix; extra4 unknown until parser writes",
+    "throwing Read has Unobserved count; physical writes retained, Parse not called",
+    "single exception identity preserved; multiple errors ordered operation/INI/file",
+    "generation-checked targeted emergency drain only for unpublished leases"
+  ],
+  "excluded": [
+    "nonzero file modes / third-argument fallback",
+    "original host/global initialization and native allocator/null/OOM/unwind equivalence",
+    "Player attempt gate and remaining member construction"
+  ]
+}

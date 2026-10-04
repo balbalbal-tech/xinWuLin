@@ -547,6 +547,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The real table-node slice](lua-table-nodes/README.md) now performs interned identity lookup, nil-main insertion and same-key closure overwrite on the held nodes, preserving firstfree and unknown-pointer semantics. Review found an unfinished-string-producer admission gap; the final NEW guard reads the actual pending resize field and blocks writes until normal completion, while lookup remains diagnostic. Independent acceptance passes26 scenarios/974 assertions,740 source/model checks and34 compatibility cases. All265 historical dependencies, nine source layers, fourteen old static verifiers and fourteen current C# suites/35 outputs remain exact; sixteen current/default builds and the clean full server pass. [Integration evidence](lua-table-nodes-integration.json) records explicit reuse of older historical build matrices. General collisions/rehash, global assignment and protected initialization remain open.
 
+## Stage 123: actual same-arena file-to-INI load and rule consumption
+
+[The real INI file loader](ini-file-load/README.md) now connects Open, actual INI acquisition, Clear, Length, one length+4 arena allocation and direct Read to the same parser. Full count alone enters Parse; empty, missing, short reads and exceptions preserve their distinct effects. Independent Debug/Release each pass1,126 assertions/52 exceptional prefixes and fifteen unchanged behavioral suites;56 new static negatives and all three original strict historical checkers pass. The supplied momentum produces17 sections/152 keys, then16 rules/464 bindings, followed by real Release and same-body generation reuse. The clean full server passes. [Integration evidence](ini-file-load-integration.json) distinguishes22 worker-killed mutants and the251-file fresh snapshot. Shared global rule publication, original attempt gate and52-byte Player constructor remain the next composition.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

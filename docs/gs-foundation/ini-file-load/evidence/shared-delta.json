@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "server/GS/Configuration/Recovered_KIniResources.cs",
+      "beforeFile": "docs/gs-foundation/ini-file-load/evidence/ini-resources.before.cs.txt",
+      "beforeSha256": "49c73598a516b89943b56df792dc9c48683ced4722bf372df9f475504217a183",
+      "afterSha256": "34528d4c40c7899cf2881031e366c093d24e8dcb1ff36132dd1b7660771b74a3",
+      "replacements": [
+        {
+          "before": "[assembly: InternalsVisibleTo(\"GsFoundation.IniClearRecycle.Tests\")]",
+          "after": "[assembly: InternalsVisibleTo(\"GsFoundation.IniClearRecycle.Tests\")]\n[assembly: InternalsVisibleTo(\"Recovered.GsIniFileLoad\")]\n[assembly: InternalsVisibleTo(\"GsFoundation.IniFileLoad.Tests\")]"
+        },
+        {
+          "before": "    internal KIniFile BodyForTest=>body;",
+          "after": "    // NEW same-arena bridge; the caller cannot import a ready state or bypass generation checks.\n    internal IniResourceState New_StateForFileLoad()=>Live();\n    internal void New_DrainUnpublishedLease(Recovered_KIniRecycle expectedOwner)\n    {\n        if(!ReferenceEquals(pool,expectedOwner))throw new InvalidOperationException(\"NEW foreign INI cleanup owner\");\n        pool.New_DrainUnpublishedBody(body,generation);returned=true;\n    }\n    internal KIniFile BodyForTest=>body;"
+        },
+        {
+          "before": "    public Recovered_IniRecycleObservation Observe()=>",
+          "after": "    // NEW exception cleanup, including a current-generation body already returned to a slot.\n    // Generation is checked before touching any backing or slot; a later borrow is never drained.\n    internal void New_DrainUnpublishedBody(KIniFile body,long generation)\n    {\n        var s=body.ResourceState;\n        if(!ReferenceEquals(s.Memory,memory))throw new InvalidOperationException(\"NEW foreign INI body\");\n        if(s.Generation!=generation)throw new ObjectDisposedException(\"NEW stale INI cleanup generation\");\n        for(int i=0;i<4;i++)if(ReferenceEquals(slots[i],body))slots[i]=null;\n        leased.Remove(body);EmergencyDestroy(body);\n    }\n    public Recovered_IniRecycleObservation Observe()=>"
+        },
+        {
+          "before": "        Cursor=0;Span<byte> section=stackalloc byte[64];section.Clear();\"[MAIN]\"u8.CopyTo(section);int sectionLength=6;\n        while(Cursor<input.Length)\n        {\n            int begin=Cursor;\n            while(Cursor<input.Length&&raw.Span[Cursor] is not (10 or 13))Cursor++;\n            raw.Byte(Cursor,0);Cursor++; // Source re-reads its overwritten delimiter; CRLF second byte becomes an empty line.\n            var line=raw.Span.Slice(begin,Cursor-begin-1);if(line.IsEmpty)continue;\n            byte first=line[0];\n            if(first is >=65 and <=90 or >=97 and <=122 or >=48 and <=57 or 36 or 46 or 95 or 45)\n            {\n                int eq=line.IndexOf((byte)'=');\n                if(eq<0)throw new New_IniResourceRefusal(\"f57404 unsafe missing equals\",\"NEW refused before native pointer-past-NUL value access; parsed prefix retained\");\n                var key=line[..eq];var value=line[(eq+1)..];raw.Byte(begin+eq,0);Insert(section[..sectionLength],key,value);\n            }\n            else if(first==91){sectionLength=Math.Min(63,line.Length);line[..sectionLength].CopyTo(section);section[sectionLength]=0;}\n        }\n        Memory.At(\"after-parse\",this);\n    }\n",
+          "after": "        ParseFilledSlice(raw,input.Length);\n    }\n    internal void ParseFilledSlice(IniResourceSlice raw,int length)\n    {\n        Cursor=0;Span<byte> section=stackalloc byte[64];section.Clear();\"[MAIN]\"u8.CopyTo(section);int sectionLength=6;\n        while(Cursor<length)\n        {\n            int begin=Cursor;\n            while(Cursor<length&&raw.Span[Cursor] is not (10 or 13))Cursor++;\n            raw.Byte(Cursor,0);Cursor++; // Source re-reads its overwritten delimiter; CRLF second byte becomes an empty line.\n            var line=raw.Span.Slice(begin,Cursor-begin-1);if(line.IsEmpty)continue;\n            byte first=line[0];\n            if(first is >=65 and <=90 or >=97 and <=122 or >=48 and <=57 or 36 or 46 or 95 or 45)\n            {\n                int eq=line.IndexOf((byte)'=');\n                if(eq<0)throw new New_IniResourceRefusal(\"f57404 unsafe missing equals\",\"NEW refused before native pointer-past-NUL value access; parsed prefix retained\");\n                var key=line[..eq];var value=line[(eq+1)..];raw.Byte(begin+eq,0);Insert(section[..sectionLength],key,value);\n            }\n            else if(first==91){sectionLength=Math.Min(63,line.Length);line[..sectionLength].CopyTo(section);section[sectionLength]=0;}\n        }\n        Memory.At(\"after-parse\",this);\n    }\n"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/VfsPackOpen/New_ClosedGsVfs.cs",
+      "beforeFile": "docs/gs-foundation/ini-file-load/evidence/vfs.before.cs.txt",
+      "beforeSha256": "88c9a48d47be184691f54c15122370b6b4ba0571ad043f1595854de0bf7d6cdd",
+      "afterSha256": "bff7bfb47545bb0284bb21f29de68b0d58be17f9945b660d289dae11c1410c78",
+      "replacements": [
+        {
+          "before": "[assembly: InternalsVisibleTo(\"GsFoundation.VfsPackOpen.Tests\")]",
+          "after": "[assembly: InternalsVisibleTo(\"GsFoundation.VfsPackOpen.Tests\")]\n[assembly: InternalsVisibleTo(\"Recovered.GsIniFileLoad\")]\n[assembly: InternalsVisibleTo(\"GsFoundation.IniFileLoad.Tests\")]"
+        },
+        {
+          "before": " (VfsStreamBody body,int? slot,Recovered_StreamFileObservation before) Acquire(bool package)",
+          "after": " // NEW cleanup of a loader-owned unpublished lease after a failed normal Release.\n // Released/retired/current-cache states are accepted; later generations and foreign owners are not.\n internal void New_DrainUnpublishedLease(Recovered_NormalFileLease lease)\n {\n  ArgumentNullException.ThrowIfNull(lease);\n  lock(sync)\n  {\n   if(!ReferenceEquals(lease.Owner,this))throw new InvalidOperationException(\"NEW foreign file cleanup owner\");\n   var b=lease.Body;\n   if(b.Generation!=lease.Generation)throw new ObjectDisposedException(\"NEW stale file cleanup generation\");\n   if(active.TryGetValue(b,out var current)&&!ReferenceEquals(current,lease))throw new InvalidOperationException(\"NEW different active file lease\");\n   EmergencyRetire(b);\n   // Destroy may have marked retired before its diagnostic boundary threw.\n   for(int i=0;i<4;i++){if(ReferenceEquals(packSlots[i],b))packSlots[i]=null;if(ReferenceEquals(looseSlots[i],b))looseSlots[i]=null;}\n   active.Remove(b);lease.Released=true;\n  }\n }\n (VfsStreamBody body,int? slot,Recovered_StreamFileObservation before) Acquire(bool package)"
+        }
+      ]
+    }
+  ]
+}

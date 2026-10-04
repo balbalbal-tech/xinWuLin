@@ -1,0 +1,7 @@
+<Project>
+ <PropertyGroup><BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/ini-file-load/obj/module/</BaseIntermediateOutputPath><BaseOutputPath>$(MSBuildThisFileDirectory)../../../runtime/gs-foundation/ini-file-load/bin/module/</BaseOutputPath></PropertyGroup>
+ <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+ <PropertyGroup><TargetFramework>net8.0</TargetFramework><AssemblyName>Recovered.GsIniFileLoad</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
+ <ItemGroup><ProjectReference Include="../Configuration/Recovered.GsConfiguration.csproj" /><ProjectReference Include="../VfsPackOpen/Recovered.GsVfsPackOpen.csproj" /></ItemGroup>
+ <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

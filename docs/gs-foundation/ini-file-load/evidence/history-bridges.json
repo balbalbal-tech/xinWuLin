@@ -1,0 +1,48 @@
+[
+  {
+    "stage": "vfs-pack-open",
+    "files": 76,
+    "manifestSha256": "52d0a210ce8a971a4deb959c5a7576f12cba24f0ed1920944bb8a25251a83c4a",
+    "restored": [
+      {
+        "path": "server/GS/VfsPackOpen/New_ClosedGsVfs.cs",
+        "fromFile": "docs/gs-foundation/ini-file-load/evidence/vfs.before.cs.txt",
+        "sha256": "88c9a48d47be184691f54c15122370b6b4ba0571ad043f1595854de0bf7d6cdd"
+      }
+    ]
+  },
+  {
+    "stage": "ini-clear-recycle",
+    "files": 134,
+    "manifestSha256": "b5e6bcd2b004ab45baf9810909dce0308a2b7041322254359c2a441d95182a40",
+    "restored": [
+      {
+        "path": "server/GS/Configuration/Recovered_KIniResources.cs",
+        "fromFile": "docs/gs-foundation/ini-file-load/evidence/ini-resources.before.cs.txt",
+        "sha256": "49c73598a516b89943b56df792dc9c48683ced4722bf372df9f475504217a183"
+      },
+      {
+        "path": "server/GS/MomentumGeneral/Recovered_MomentumGeneral.cs",
+        "fromFile": "docs/gs-foundation/momentum-owned-reader/evidence/General.before.cs.txt",
+        "sha256": "991f7225dbb5b3bc738cae1627617a24b5298930b2a91a2417cfbc4ff4b95b7b"
+      },
+      {
+        "path": "server/GS/MomentumSpecified/New_MomentumSpecified.cs",
+        "fromFile": "docs/gs-foundation/momentum-owned-reader/evidence/Specified.before.cs.txt",
+        "sha256": "63a4b7092410bf5f79b5490e2d9f264ba852708b7ebaed316b6f266141ef9336"
+      }
+    ]
+  },
+  {
+    "stage": "momentum-owned-reader",
+    "files": 154,
+    "manifestSha256": "791a9f0f0d72d2550d3480d5d787d7055e7651a6c638e0a4797550c5582fd676",
+    "restored": [
+      {
+        "path": "server/GS/Configuration/Recovered_KIniResources.cs",
+        "fromFile": "docs/gs-foundation/ini-file-load/evidence/ini-resources.before.cs.txt",
+        "sha256": "49c73598a516b89943b56df792dc9c48683ced4722bf372df9f475504217a183"
+      }
+    ]
+  }
+]

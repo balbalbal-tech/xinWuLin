@@ -1,0 +1,26 @@
+FROZEN same-arena INI file-load validation
+
+Current and source-only snapshot each passed73 steps with exit0:
+- Debug and Release:1126 new assertions /52 deterministic exceptional prefixes each
+- Fifteen unchanged behavioral suites in both configurations
+- New static:9 whole spans,12 direct calls,26 instruction witnesses,8 virtual slots;56 independent negative checks
+- Historical/current source checks:owned-reader19, INI resource43, VFS143 static negatives unchanged
+- All7 original JSON oracles agree byte-for-byte per configuration; the new original result is identical in all4 runs
+
+Compiled mutants:22/22 built successfully, all rejected by managed behavior with exit-6; no compiler/loader failure counted.
+Exact historical snapshots:VFS76 files/resource134 files/owned-reader154 files, unchanged original manifest/checker identities.
+Historical core Debug/Release and static checks:15 steps exit0; original419/1564/857 assertions respectively in each configuration.
+
+New source-only snapshot:251 whitelist files, no copied bin/obj, actual default project references and accepted serial -m:1.
+All159 compiled/tool source inputs matched the final source hashes throughout validation.
+Result-report/manifest metadata was filled after execution; the final snapshot's report metadata was reconciled and its final whitelist rechecked.
+No production code, test code, static contract or test oracle changed after the complete current matrix began.
+
+Actual original settings_s.pak SHA256:3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0
+Actual momentum raw SHA256:9d1979ed76068258772b3281fd8a074772365bbb533a24775219a6e5fb60b72e
+Actual path:metadata Length10824 -> arena Allocate10828 -> delayed method2 Read -> same arena Parse17 sections/152 keys -> unchanged General/Specified16 rules/464 bindings -> real Release/same body new generation.
+
+Known limitations:bare parallel restore/build remains the previously unexplained exit1; not claimed fixed/tested here.
+NEW managed provider/allocation/bounds/exception aggregation and emergency draining are not native allocator/null/EH equivalence.
+No real asynchronous OOM/concurrency/native hooks claimed tested. Player gate/global publication remain unimplemented,29 member gaps unchanged.
+No original GS/native/Lua execution,worlddb,source input mutation,shared target edits,Git,or full-server/publication claim by this worker.

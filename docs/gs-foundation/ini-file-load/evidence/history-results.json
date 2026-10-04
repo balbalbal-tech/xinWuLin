@@ -1,0 +1,77 @@
+[
+  {
+    "check": "vfs-pack-open-static",
+    "exit": 0,
+    "tail": "PASS: 38 full spans, 40 calls, 45 stores/branches, virtual/GOT identities"
+  },
+  {
+    "check": "vfs-pack-open-build-Debug",
+    "exit": 0,
+    "tail": "    0 Error(s)\n\nTime Elapsed 00:00:09.61"
+  },
+  {
+    "check": "vfs-pack-open-Debug",
+    "exit": 0,
+    "tail": "PASS: 419 assertions; 72 deterministic exceptional prefixes; original delayed Open/Length/Read/Release and actual reuse"
+  },
+  {
+    "check": "vfs-pack-open-build-Release",
+    "exit": 0,
+    "tail": "    0 Error(s)\n\nTime Elapsed 00:00:09.36"
+  },
+  {
+    "check": "vfs-pack-open-Release",
+    "exit": 0,
+    "tail": "PASS: 419 assertions; 72 deterministic exceptional prefixes; original delayed Open/Length/Read/Release and actual reuse"
+  },
+  {
+    "check": "ini-clear-recycle-static",
+    "exit": 0,
+    "tail": "PASS:30 complete function spans, exact empty Free, cleanup/acquire/return/deleting vtable chain, source10/4 limits"
+  },
+  {
+    "check": "ini-clear-recycle-build-Debug",
+    "exit": 0,
+    "tail": "    0 Error(s)\n\nTime Elapsed 00:00:07.77"
+  },
+  {
+    "check": "ini-clear-recycle-Debug",
+    "exit": 0,
+    "tail": "Original: 17 sections, 152 keys, 1 block, 21124 used, 65568 backing bytes\nPASS: 1564 assertions; original arena and same-instance mode1 lifecycle"
+  },
+  {
+    "check": "ini-clear-recycle-build-Release",
+    "exit": 0,
+    "tail": "    0 Error(s)\n\nTime Elapsed 00:00:08.26"
+  },
+  {
+    "check": "ini-clear-recycle-Release",
+    "exit": 0,
+    "tail": "Original: 17 sections, 152 keys, 1 block, 21124 used, 65568 backing bytes\nPASS: 1564 assertions; original arena and same-instance mode1 lifecycle"
+  },
+  {
+    "check": "momentum-owned-reader-static",
+    "exit": 0,
+    "tail": "PASS: original normal/unwind Release callsites and exact two-source composition delta"
+  },
+  {
+    "check": "momentum-owned-reader-build-Debug",
+    "exit": 0,
+    "tail": "    0 Error(s)\n\nTime Elapsed 00:00:14.29"
+  },
+  {
+    "check": "momentum-owned-reader-Debug",
+    "exit": 0,
+    "tail": "PASS: 857 assertions; same owned INI reader General/Specified; real Release and same-body reuse"
+  },
+  {
+    "check": "momentum-owned-reader-build-Release",
+    "exit": 0,
+    "tail": "    0 Error(s)\n\nTime Elapsed 00:00:13.50"
+  },
+  {
+    "check": "momentum-owned-reader-Release",
+    "exit": 0,
+    "tail": "PASS: 857 assertions; same owned INI reader General/Specified; real Release and same-body reuse"
+  }
+]

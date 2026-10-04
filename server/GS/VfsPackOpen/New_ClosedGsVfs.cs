@@ -5,6 +5,8 @@ using Jianxia2.GS;
 using Jianxia2.Server.GS.Files;
 using Jianxia2.Server.GS.PackageMemberCache;
 [assembly: InternalsVisibleTo("GsFoundation.VfsPackOpen.Tests")]
+[assembly: InternalsVisibleTo("Recovered.GsIniFileLoad")]
+[assembly: InternalsVisibleTo("GsFoundation.IniFileLoad.Tests")]
 namespace Jianxia2.Server.GS.VfsPackOpen;
 
 public sealed record New_VfsLimits(int MaximumLooseFiles=1024,int MaximumLooseBytes=8*1024*1024,long MaximumNamespaceBytes=64L*1024*1024,int MaximumActiveFiles=1024);
@@ -164,6 +166,23 @@ public sealed class New_ClosedGsVfs : IDisposable
   b.Descriptor?.Dispose();b.Retired=true;b.Open=false;held.Remove(b);
   for(int i=0;i<4;i++){if(ReferenceEquals(packSlots[i],b))packSlots[i]=null;if(ReferenceEquals(looseSlots[i],b))looseSlots[i]=null;}
   if(active.Remove(b,out var lease))lease.Released=true;
+ }
+ // NEW cleanup of a loader-owned unpublished lease after a failed normal Release.
+ // Released/retired/current-cache states are accepted; later generations and foreign owners are not.
+ internal void New_DrainUnpublishedLease(Recovered_NormalFileLease lease)
+ {
+  ArgumentNullException.ThrowIfNull(lease);
+  lock(sync)
+  {
+   if(!ReferenceEquals(lease.Owner,this))throw new InvalidOperationException("NEW foreign file cleanup owner");
+   var b=lease.Body;
+   if(b.Generation!=lease.Generation)throw new ObjectDisposedException("NEW stale file cleanup generation");
+   if(active.TryGetValue(b,out var current)&&!ReferenceEquals(current,lease))throw new InvalidOperationException("NEW different active file lease");
+   EmergencyRetire(b);
+   // Destroy may have marked retired before its diagnostic boundary threw.
+   for(int i=0;i<4;i++){if(ReferenceEquals(packSlots[i],b))packSlots[i]=null;if(ReferenceEquals(looseSlots[i],b))looseSlots[i]=null;}
+   active.Remove(b);lease.Released=true;
+  }
  }
  (VfsStreamBody body,int? slot,Recovered_StreamFileObservation before) Acquire(bool package)
  {

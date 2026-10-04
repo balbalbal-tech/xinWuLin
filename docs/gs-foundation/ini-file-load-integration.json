@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "0f360cad66e349d9f60434274b459457caf64900",
+  "frozenWhitelistSha256": "21c4b81fa4ed10665d0395b80c2828dc4236edc4cf36b353e790fc6add3129ac",
+  "newPayloadFiles": 27,
+  "existingProductionChanges": 2,
+  "unchangedDependencies": 221,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newAssertionsEach": 1126,
+    "exceptionPrefixesEach": 52,
+    "unchangedBehaviorSuitesEach": 15,
+    "newStaticNegativeChecks": 56,
+    "oldStaticNegativeChecks": [
+      19,
+      43,
+      143
+    ],
+    "originalSections": 17,
+    "originalKeys": 152,
+    "sameRawAllocationBytes": 10828,
+    "inputClears": 1,
+    "rules": 16,
+    "bindings": 464,
+    "originalResultsByteIdentical": true,
+    "historicalSourceSnapshotFiles": [
+      76,
+      134,
+      154
+    ],
+    "historicalStrictCheckersPassed": true,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "independentReview": {
+    "productionBlockers": 0,
+    "sourceOrderAndTargetedCleanupReviewed": true,
+    "packageReadExceptionAndCrossOwnerDirectCasesAddedAndRetested": true,
+    "originalExceptionAbiNotClaimed": true
+  },
+  "workerAdditionalValidation": {
+    "compiledMutantsKilled": 22,
+    "freshSourceOnlyFiles": 251,
+    "bothConfigurationsAndFifteenOldSuitesPassed": true,
+    "threeHistoricalCoreSuitesBothConfigurationsPassed": true,
+    "source": "ini-file-load/evidence/validation.txt"
+  },
+  "parentLogSha256": {
+    "ini-file-load-parent-tests.txt": "d972ff38d633517961ccd6770ae7e59050a8873919c975705a043a4f7fe08ffb",
+    "ini-file-load-parent-history.txt": "92e4d9e981971259c593e4472768c052bd8318b9a70010b8afa78f05b20c5084",
+    "ini-file-load-parent-clean-build.txt": "84c8e4eb5f0885f03a87fe1894265f33b22f568086005900329b644826e47360"
+  },
+  "boundaries": [
+    "File reads directly into the actual parser arena; no copied intermediate input, second Clear or second raw allocation.",
+    "Normal Missing, empty, short reads and NEW exceptions remain distinct. Exceptional physical writes survive with unobserved returned count.",
+    "Normal failure releases INI then file; success releases file before returning the live INI. Targeted NEW emergency drains validate real owner/generation.",
+    "Global shared momentum publication, original attempt flag and 52-byte Player member construction remain uncomposed. The 29 initial-member gap count is unchanged.",
+    "No original GS/native/Lua execution, no worlddb authority, and no complete Init/ServerReady claim."
+  ]
+}

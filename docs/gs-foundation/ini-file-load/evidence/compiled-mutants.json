@@ -1,0 +1,134 @@
+[
+  {
+    "name": "skip actual Clear",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: single Clear and raw allocation before Read"
+  },
+  {
+    "name": "premature parser cursor reset",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: Clear retained old cursor until parser entry"
+  },
+  {
+    "name": "wrong arena extent",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: single Clear and raw allocation before Read"
+  },
+  {
+    "name": "Read writes a separate array",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.ArgumentException: Embedded NUL is outside the supported safe subset."
+  },
+  {
+    "name": "claim entire allocation known",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: extra4 bytes remain unknown before parser"
+  },
+  {
+    "name": "omit last known written byte",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual Read writes same backing, returned count marks all input bytes"
+  },
+  {
+    "name": "parse a real short read",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.ArgumentException: Embedded NUL is outside the supported safe subset."
+  },
+  {
+    "name": "skip actual empty Parse",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: empty is real4B allocation, Read0 and actual empty Parse"
+  },
+  {
+    "name": "second Clear and allocation through LoadPlain",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: no LoadPlain double clear"
+  },
+  {
+    "name": "empty file becomes false",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.NullReferenceException: Object reference not set to an instance of an object."
+  },
+  {
+    "name": "skip normal file release",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: file released before live parsed INI publication"
+  },
+  {
+    "name": "skip normal short-read INI release",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: normal short read releases actual INI before file"
+  },
+  {
+    "name": "skip actual emergency INI cleanup",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: NEW targeted emergency drain after actual partial Clear"
+  },
+  {
+    "name": "skip actual emergency file cleanup",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: targeted cleanup handles active/slot/released/retired prefixes"
+  },
+  {
+    "name": "INI stale cleanup generation accepted",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL expected ObjectDisposedException stale INI cleanup generation"
+  },
+  {
+    "name": "file stale cleanup generation accepted",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL wrong exception stale file generation drain: InvalidOperationException"
+  },
+  {
+    "name": "released current-generation file drain skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: released current file removed from actual slot"
+  },
+  {
+    "name": "current cached INI body not removed",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: current returned generation can be drained"
+  },
+  {
+    "name": "exception falsely reports returned count",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: exception write count explicitly Unobserved, zero known bits are not untouched claim"
+  },
+  {
+    "name": "single exception wrapped rather than preserved",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: single wrapper error remains exact original object"
+  },
+  {
+    "name": "multiple error order reversed",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: explicit operation/INI/file ordering"
+  },
+  {
+    "name": "direct live foreign owner refused",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.InvalidOperationException: foreign direct owner"
+  }
+]
