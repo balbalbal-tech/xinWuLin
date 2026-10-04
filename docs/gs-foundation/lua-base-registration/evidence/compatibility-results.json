@@ -1,0 +1,31 @@
+{
+  "status": "EXACT_COMPATIBILITY_PASS",
+  "checks": 25,
+  "cases": [
+    "exact before foundation accepted",
+    "exact current foundation accepted",
+    "whole before recovered server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+    "mixed before/current rejected server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+    "unknown shared mutation rejected server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+    "whole before recovered server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs",
+    "mixed before/current rejected server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs",
+    "unknown shared mutation rejected server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs",
+    "payload drift rejected server/GS/LuaFreshTable/Recovered_BaseClosure.cs",
+    "payload drift rejected server/GS/LuaFreshTable/Recovered_BaseValueCopy.cs",
+    "payload drift rejected server/GS/LuaContextArrayOwned/Recovered_BaseRegistration.cs",
+    "payload drift rejected docs/gs-foundation/lua-base-registration/evidence/dependency-baseline.json",
+    "payload drift rejected docs/gs-foundation/lua-base-registration/evidence/elf-witness.json",
+    "payload drift rejected docs/gs-foundation/lua-base-registration/evidence/selected-instructions.asm",
+    "payload drift rejected docs/gs-foundation/lua-base-registration/evidence/shared-delta.json",
+    "payload drift rejected docs/gs-foundation/lua-base-registration/evidence/source-contract.json",
+    "extra assembly source rejected",
+    "nested assembly source rejected",
+    "modified manifest bytes rejected",
+    "missing companion rejected docs/gs-foundation/lua-base-registration/evidence/base-registration-compatibility.json",
+    "missing companion rejected server/GS/LuaFreshTable/Recovered_BaseClosure.cs",
+    "missing companion rejected server/GS/LuaFreshTable/Recovered_BaseValueCopy.cs",
+    "missing companion rejected server/GS/LuaContextArrayOwned/Recovered_BaseRegistration.cs",
+    "missing companion rejected docs/gs-foundation/lua-base-registration/baseline/server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+    "dependency project drift rejected"
+  ]
+}

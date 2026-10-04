@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "changes": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+      "beforeSha256": "7e7efb4b0f5c38fab74a98420a74d0cdd6f0f84db21fe83a062684f5d200ce44",
+      "afterSha256": "7cc33618b41e3151235355994d2c8995e4a761a61b1375b78a415e62831588d5",
+      "replacements": [
+        {
+          "before": "public enum Recovered_StartupFunctionIdentity { ErrorReporterAtF8e328 }",
+          "after": "public enum Recovered_StartupFunctionIdentity { ErrorReporterAtF8e328, BaseAlertAtF950f4, BaseErrorMessageAtF95143, BaseCallAtF95ce0, BaseCollectGarbageAtF95a5a, BaseCopyTagMethodsAtF956f1, BaseDoFileAtF95c7e, BaseDoStringAtF95bdd, BaseErrorAtF95559, BaseForEachAtF96181 }"
+        },
+        {
+          "before": "public sealed class Recovered_ClosureAtF89ce4",
+          "after": "public sealed partial class Recovered_ClosureAtF89ce4"
+        },
+        {
+          "before": "public sealed class Recovered_StartupClosureOwner",
+          "after": "public sealed partial class Recovered_StartupClosureOwner"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs",
+      "beforeSha256": "956e5b303570b9ab8c69c25939c3d7938b47b2bbe3b60083b40798218d8e8869",
+      "afterSha256": "72a809c4ca87380649b102a58aa175b72ca9fcb098ce25b9558b3118feb660bb",
+      "replacements": [
+        {
+          "before": "public static class Recovered_TableNodeStrings",
+          "after": "public static partial class Recovered_TableNodeStrings"
+        },
+        {
+          "before": "closure.FunctionAt00 != Recovered_StartupFunctionIdentity.ErrorReporterAtF8e328",
+          "after": "!closure.NewHasProvedZeroUpvalueFunctionIdentity"
+        }
+      ]
+    }
+  ],
+  "newSources": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_BaseClosure.cs",
+      "sha256": "265372b4ccbfe6539e506187fa88ccae35b2f4e0e4fa95dd6bf66acac59f46ef"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_BaseValueCopy.cs",
+      "sha256": "f30e228692db17386fca397e63c235e2315cc2891e2e4c47db5c2ee08bd8c55a"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_BaseRegistration.cs",
+      "sha256": "42b2ad9b949423ee0e5a4be2dad28a45414dcff49227cc1e1acb49c72b4f6fdb"
+    }
+  ],
+  "requiredEvidence": [
+    {
+      "path": "docs/gs-foundation/lua-base-registration/evidence/dependency-baseline.json",
+      "sha256": "50c4c46a6f4de9925eaf2a1a2407bf10627ad8bdccc76049aaf9b4a7c9561059"
+    },
+    {
+      "path": "docs/gs-foundation/lua-base-registration/evidence/elf-witness.json",
+      "sha256": "a9ba01fa0860e796d217d4b17775e6794397f07e497a10ee59e2eaf344378377"
+    },
+    {
+      "path": "docs/gs-foundation/lua-base-registration/evidence/selected-instructions.asm",
+      "sha256": "83dc6cf1691f061254e59b3a2bc546d763863d79f8f5ed1084c9ac489316e02b"
+    },
+    {
+      "path": "docs/gs-foundation/lua-base-registration/evidence/shared-delta.json",
+      "sha256": "c4023ed883f23d45038cdf54166bd0cbc34524c17ad768f48b8fc21b1e8c7814"
+    },
+    {
+      "path": "docs/gs-foundation/lua-base-registration/evidence/source-contract.json",
+      "sha256": "dbdd6419f04e46524e2ba5e079b739775b0bdbf7902932f4e1507d885928a6e2"
+    }
+  ]
+}

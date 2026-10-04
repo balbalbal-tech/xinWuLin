@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "c17d7434834672fd447caa5e1c680e6adbe27005",
+  "frozenChecksumsSha256": "d42cd540efd6127675dbf1933b5f664dabca54b66f3b7e54376c382cc588cbd0",
+  "payloadFiles": 33,
+  "existingProductionChanges": 2,
+  "newProductionFiles": 3,
+  "parentIndependentValidation": {
+    "configuration": "Release",
+    "newScenarios": 45,
+    "newAssertions": 1364,
+    "reversibleIncrements": 5,
+    "sourceBaselineFiles": 315,
+    "releaseBuilds": 8,
+    "oldRegressionJsonOutputsIdentical": 7,
+    "oldClosureScenariosAssertions": [
+      18,
+      13980
+    ],
+    "oldNodeScenariosAssertions": [
+      26,
+      974
+    ],
+    "oldColdScenariosAssertions": [
+      72,
+      26208
+    ],
+    "sourceModelChecks": 598,
+    "coldSourceModelChecks": 941,
+    "compatibilityChecks": 25,
+    "staticWitnessRegeneratedIdentically": true,
+    "defaultReferenceOutputsIdentical": true,
+    "wholeBeforeReimportIdentical": true,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0,
+    "debugBuildRun": false,
+    "historicalNestedMatricesRerun": false
+  },
+  "parentEvidenceSha256": {
+    "aggregate-results.json": "8f6e539c5edc050e4f219339d1515bdc98d9c02641545051dd910128a27dbb55",
+    "lua-base-parent-clean.txt": "9007d0dfa4e6aaa78c6ea8fc45bc5b9bd0c69b23a8272d8a176d8096a61811ca",
+    "lua-base-parent-tests.txt": "80c1329aa909cba1c4fc54b321c47f917a26b8b507b120446cb0ada048746788"
+  },
+  "boundaries": [
+    "Actual first8 source registration entries complete; ninth foreach has real closure/string/stack prefix then stops at collision f8fa4f.",
+    "Original e8=-1 and actual context0 remain; _ERRORMESSAGE replacement reads tag5 and copies the real value, preserving older closure ownership.",
+    "All35 table entries are statically checked, not all registered or executable.",
+    "NEW one-shot ownership/metadata disposal does not execute native functions, GC, original EH or Lua scripts.",
+    "Remaining collision/rehash, library tail and host registration remain mandatory startup gaps; ServerReady is false."
+  ]
+}

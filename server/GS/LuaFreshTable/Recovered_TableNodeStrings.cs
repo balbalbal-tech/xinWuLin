@@ -108,7 +108,7 @@ internal readonly record struct New_NodeClosureSource(New_StackPosition Position
 /// Finite source branches on real held nodes, with NEW exclusive owner/knownness/budget admission.
 /// No context selection, tag dispatch, stack pop, protected call or whole luaH_set is claimed.
 /// </summary>
-public static class Recovered_TableNodeStrings
+public static partial class Recovered_TableNodeStrings
 {
     /// <summary>Read-only diagnostics may inspect a live inserted object whose intern operation has not returned normally.</summary>
     public static New_TableNodeResult Recovered_LookupAtF8f2c6(Recovered_TableOwner owner,
@@ -215,7 +215,7 @@ public static class Recovered_TableNodeStrings
             return New_TableNodeOutcome.StackValueUnavailable;
         var source = position.Storage.GetPosition(position.CellIndex - 1);
         var reference = source.Storage.NewObserveClosureReference(source.CellIndex);
-        if (!reference.IsKnown || reference.Closure is not { } closure || closure.NewStorageReleased || closure.KindAt18 != 1 || closure.UpvalueCountAt1A != 0 || closure.FunctionAt00 != Recovered_StartupFunctionIdentity.ErrorReporterAtF8e328)
+        if (!reference.IsKnown || reference.Closure is not { } closure || closure.NewStorageReleased || closure.KindAt18 != 1 || closure.UpvalueCountAt1A != 0 || !closure.NewHasProvedZeroUpvalueFunctionIdentity)
             return New_TableNodeOutcome.ClosureUnavailable;
         bool found = false; var node = closures.RootAt48.Closure;
         for (int i = 0; i < closures.NewHeldClosureCount && node is not null; i++, node = node.NextAt08)

@@ -1,0 +1,49 @@
+{
+  "scope": "Fixed base-registration loop prefix, entries0..7 completed; entry8 stops at original collision branch after real push and intern.",
+  "originalCount": 35,
+  "actualContext": 0,
+  "actualAuxiliaryAfterCold": -1,
+  "auxiliaryBranch": "f929fd signed <=0 skips the additional context; e8 is never changed by this slice.",
+  "normalPrefix": [
+    "same actual completed cold receiver",
+    "fixed original entry function identity",
+    "real zero-upvalue closure allocate/publish/charge/push/function/kind",
+    "capture actual stack top",
+    "real name intern and required resize",
+    "same context0 lookup",
+    "actual source-cleared tag1 or tag5 +20",
+    "nil main insertion or existing-value direct copy",
+    "captured top minus16",
+    "source loop increment"
+  ],
+  "firstUnclosed": {
+    "index": 8,
+    "name": "foreach",
+    "function": "0xf96181",
+    "mainIndex": 22,
+    "existingName": "collectgarbage",
+    "stop": "0xf8fa4f",
+    "keyOrValueWritten": false,
+    "popped": false,
+    "loopIncremented": false
+  },
+  "managedRepresentation": "Fixed enum identities are data, never native/CLR function addresses or delegates. Same held closure/table/string identities and source b0.",
+  "newBoundaries": [
+    "fixed first9 source entries only",
+    "one-shot weak-key claim prevents retry, including after adapter metadata disposal",
+    "same-thread exclusive borrowed state; not a synchronization guarantee",
+    "bounded result/trace metadata frontloaded",
+    "source-shaped buffers remain owned by the existing cold receiver",
+    "managed failures preserve source prefix; no original error code or EH equivalence",
+    "Dispose drops adapter receipt references only; actual borrowed receiver disposal owns all produced resources"
+  ],
+  "notImplemented": [
+    "collision/firstfree scanning/rehash",
+    "remaining registration entries",
+    "_VERSION string TValue and4 one-upvalue compatibility closures",
+    "IO/string/math library opening",
+    "KLua host50-byte instance and registry",
+    "registered C function body execution",
+    "original setjmp/longjmp/EH/GC"
+  ]
+}

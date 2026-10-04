@@ -8,12 +8,12 @@ public sealed partial class Recovered_TableOwner
 }
 public enum New_ClosureByteKind : byte { Unknown, SourceScalar, SourceNullPointer, ManagedReference, SymbolicFunction }
 public readonly record struct New_ClosureByteObservation(byte? Value, New_ClosureByteKind Kind);
-public enum Recovered_StartupFunctionIdentity { ErrorReporterAtF8e328 }
+public enum Recovered_StartupFunctionIdentity { ErrorReporterAtF8e328, BaseAlertAtF950f4, BaseErrorMessageAtF95143, BaseCallAtF95ce0, BaseCollectGarbageAtF95a5a, BaseCopyTagMethodsAtF956f1, BaseDoFileAtF95c7e, BaseDoStringAtF95bdd, BaseErrorAtF95559, BaseForEachAtF96181 }
 public readonly record struct New_ClosureRootObservation(bool IsKnown, Recovered_ClosureAtF89ce4? Closure, uint? SourceStoreAddress);
 public readonly record struct New_StackClosureObservation(bool IsKnown, Recovered_ClosureAtF89ce4? Closure);
 
 /// <summary>Actual 32-byte zero-upvalue closure. Source function identity is data; no executable delegate exists.</summary>
-public sealed class Recovered_ClosureAtF89ce4
+public sealed partial class Recovered_ClosureAtF89ce4
 {
     private byte[]? _bytes = new byte[32], _known = new byte[32];
     private Recovered_ClosureAtF89ce4? _next, _mark;
@@ -102,7 +102,7 @@ public sealed record New_StartupClosureLimits
 }
 
 /// <summary>NEW exclusive ownership of the actual +48 chain. It borrows the same stack/TableOwner accounting.</summary>
-public sealed class Recovered_StartupClosureOwner : IDisposable
+public sealed partial class Recovered_StartupClosureOwner : IDisposable
 {
     private static readonly object ClaimLock = new();
     private static readonly ConditionalWeakTable<Recovered_TableOwner, Recovered_StartupClosureOwner> Claims = new();

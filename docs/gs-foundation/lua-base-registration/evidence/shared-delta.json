@@ -1,0 +1,38 @@
+{
+  "changes": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+      "beforeSha256": "7e7efb4b0f5c38fab74a98420a74d0cdd6f0f84db21fe83a062684f5d200ce44",
+      "afterSha256": "7cc33618b41e3151235355994d2c8995e4a761a61b1375b78a415e62831588d5",
+      "replacements": [
+        {
+          "before": "public enum Recovered_StartupFunctionIdentity { ErrorReporterAtF8e328 }",
+          "after": "public enum Recovered_StartupFunctionIdentity { ErrorReporterAtF8e328, BaseAlertAtF950f4, BaseErrorMessageAtF95143, BaseCallAtF95ce0, BaseCollectGarbageAtF95a5a, BaseCopyTagMethodsAtF956f1, BaseDoFileAtF95c7e, BaseDoStringAtF95bdd, BaseErrorAtF95559, BaseForEachAtF96181 }"
+        },
+        {
+          "before": "public sealed class Recovered_ClosureAtF89ce4",
+          "after": "public sealed partial class Recovered_ClosureAtF89ce4"
+        },
+        {
+          "before": "public sealed class Recovered_StartupClosureOwner",
+          "after": "public sealed partial class Recovered_StartupClosureOwner"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TableNodeStrings.cs",
+      "beforeSha256": "956e5b303570b9ab8c69c25939c3d7938b47b2bbe3b60083b40798218d8e8869",
+      "afterSha256": "72a809c4ca87380649b102a58aa175b72ca9fcb098ce25b9558b3118feb660bb",
+      "replacements": [
+        {
+          "before": "public static class Recovered_TableNodeStrings",
+          "after": "public static partial class Recovered_TableNodeStrings"
+        },
+        {
+          "before": "closure.FunctionAt00 != Recovered_StartupFunctionIdentity.ErrorReporterAtF8e328",
+          "after": "!closure.NewHasProvedZeroUpvalueFunctionIdentity"
+        }
+      ]
+    }
+  ]
+}

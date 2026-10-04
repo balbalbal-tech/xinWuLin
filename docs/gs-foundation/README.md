@@ -567,6 +567,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The Linux setup clock](setup-clock-linux-x64/README.md) now samples the pinned existing system time function only after actual buffer allocation, keeps the low32 value and retains the generator across connections and real send failures. Independent Debug/Release each pass seven scenarios/186 assertions, nine actual own-loopback setup calls and isolated resolver refusal. Eight calls deliver44 bytes; the failure branch leaves peer byte count unobserved. Three original suites retain exact counts in separate before/current source snapshots, seven instruction spans and five installed-header hashes verify, and the latest clean full server builds0/0 with156 main Compile items. [Integration evidence](setup-clock-linux-x64-integration.json) separately records twelve worker-killed mutants. Original accept/event ownership and initialized Async cleanup remain the next concrete dependencies; the callable operation does not establish server readiness.
 
+## Stage 128: actual base-library registration prefix
+
+[The fixed base registration](lua-base-registration/README.md) now executes eight original entries over the actual cold receiver, retaining e8=-1 and context0. It replaces the initial error closure through the proved tag5/value-copy path, then stops at the ninth foreach collision with the real pushed closure and interned string still owned. Independent Release acceptance passes45 scenarios/1,364 checks,598 source/model checks,941 cold checks and25 compatibility cases. Eight clean builds preserve seven original closure/node/cold JSON outputs across before/current graphs;315 dependency files reconstruct exactly, and the clean full server builds0/0. [Integration evidence](lua-base-registration-integration.json) records the actual ownership and failure boundaries. The35-entry table is statically verified; complete library registration, function execution and server startup remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
