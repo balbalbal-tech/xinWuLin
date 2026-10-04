@@ -1,0 +1,223 @@
+{
+  "status": "STATIC ONLY; draft has never been compiled or executed",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "reader_sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+  "regions": [
+    {
+      "address": "0x4ab510",
+      "bytes": "c745c8ffffffff",
+      "meaning": "helper result starts -1"
+    },
+    {
+      "address": "0x4ab51e",
+      "bytes": "c745d0ffffffff",
+      "meaning": "caller descriptor starts -1"
+    },
+    {
+      "address": "0x4ab53a",
+      "bytes": "c745d400000000",
+      "meaning": "initialized local starts 0"
+    },
+    {
+      "address": "0x4ab57f",
+      "bytes": "c745c410000000488d45a0ba10000000be000000004889c7e8ccfcf9ff488d4da0488d",
+      "meaning": "each attempt clears 16-byte peer and sets length16"
+    },
+    {
+      "address": "0x4ab5ac",
+      "bytes": "e87706faff8945d0837dd0ff7531e884baffff8945cc837dcc007405e931010000e887baffff8945cc837dcc000f8424010000c745c8feffffffe919010000488d4dbc488d55c08b5d808b",
+      "meaning": "accept/EINTR/EAGAIN/fatal branches"
+    },
+    {
+      "address": "0x4a7043",
+      "bytes": "554889e5e8ec4efaff8b0083f8040f94c00fb6c0c9c3",
+      "meaning": "EINTR predicate compares errno4"
+    },
+    {
+      "address": "0x4a7059",
+      "bytes": "554889e5e8d64efaff8b0083f80b740ce8ca4efaff8b0083f80b7507b801000000eb05b8000000000fb6c0c9c3",
+      "meaning": "would-block predicate compares errno11"
+    },
+    {
+      "address": "0x4ab602",
+      "bytes": "8945cc837dcc01741c837dd0ff74118b45d089c7e86bbaffffc745d0ffffffffe9d7000000bfa00000",
+      "meaning": "setup non1 closes, resets fd and retries"
+    },
+    {
+      "address": "0x4ab627",
+      "bytes": "bfa0000000",
+      "meaning": "actual allocation request0xa0"
+    },
+    {
+      "address": "0x4ab66c",
+      "bytes": "c7459001000080488b45d848894594488d4d908b55d08b8578ffffffbe010000",
+      "meaning": "packed events mask80000001 and actual body userdata; ADD1"
+    },
+    {
+      "address": "0x4ab697",
+      "bytes": "837dcc007867",
+      "meaning": "negative ADD failure branch"
+    },
+    {
+      "address": "0x4ab6dd",
+      "bytes": "8945cc837dcc00",
+      "meaning": "actual Init zero fails"
+    },
+    {
+      "address": "0x4ab6e6",
+      "bytes": "c745d0ffffffffc745d40100000090c745c801000000",
+      "meaning": "late source fd=-1/initialized1/result1"
+    },
+    {
+      "address": "0x4ab6fe",
+      "bytes": "e97cfeffff",
+      "meaning": "setup failure loop back to4ab57f"
+    },
+    {
+      "address": "0x4ab704",
+      "bytes": "837dc8ff7546837dd4007418488b45d8be000000004889c7e8ededffffc745d40000000048837dd8007421488b5d",
+      "meaning": "failure branch and initialized-controlled UnInit"
+    },
+    {
+      "address": "0x4ab728",
+      "bytes": "48837dd8007421488b5dd84885db74104889dfe86eebffff4889dfe8788cea0048c745d800000000837dd0ff74118b45d089c7e826b9ffffc745d0ffffffff48837d1000740b488b4510488b55d84889",
+      "meaning": "direct destruction/deallocation/caller close/out pointer"
+    },
+    {
+      "address": "0x4aa15b",
+      "bytes": "e87a98ffff8945fc837dfc0074058b45fceb11488b45e84889c7e8b2040000b8",
+      "meaning": "actual decrement then zero/nonzero return branch"
+    },
+    {
+      "address": "0x4aa62c",
+      "bytes": "554889e54883ec2048897de8c745fc00000000488b45e8be000000004889c7e8befeffff48837de8007418488b45e84889c7e84bfcffff488b45e84889c7e8519dea00c745fc010000008b45fcc9c3",
+      "meaning": "zero-count UnInit/Destructor/deallocation chain"
+    },
+    {
+      "address": "0x1c20790",
+      "bytes": "e0bf4a0000000000f8bf4a000000000044a14a0000000000",
+      "meaning": "source vtable Release slot10"
+    }
+  ],
+  "calls": [
+    {
+      "address": "0x4ab5ac",
+      "target": "0x44bc28"
+    },
+    {
+      "address": "0x4ab5ba",
+      "target": "0x4a7043"
+    },
+    {
+      "address": "0x4ab5cd",
+      "target": "0x4a7059"
+    },
+    {
+      "address": "0x4ab5fd",
+      "target": "0x4a77fe"
+    },
+    {
+      "address": "0x4ab616",
+      "target": "0x4a7086"
+    },
+    {
+      "address": "0x4ab62c",
+      "target": "0x1355000"
+    },
+    {
+      "address": "0x4ab63a",
+      "target": "0x4aa182"
+    },
+    {
+      "address": "0x4ab68f",
+      "target": "0x44ae48"
+    },
+    {
+      "address": "0x4ab6d8",
+      "target": "0x4aa2ca"
+    },
+    {
+      "address": "0x4ab71c",
+      "target": "0x4aa50e"
+    },
+    {
+      "address": "0x4ab73b",
+      "target": "0x4aa2ae"
+    },
+    {
+      "address": "0x4ab743",
+      "target": "0x13543c0"
+    },
+    {
+      "address": "0x4ab75b",
+      "target": "0x4a7086"
+    },
+    {
+      "address": "0x4aa15b",
+      "target": "0x4a39da"
+    },
+    {
+      "address": "0x4aa175",
+      "target": "0x4aa62c"
+    },
+    {
+      "address": "0x4aa64b",
+      "target": "0x4aa50e"
+    },
+    {
+      "address": "0x4aa65e",
+      "target": "0x4aa2ae"
+    },
+    {
+      "address": "0x4aa66a",
+      "target": "0x13543c0"
+    }
+  ],
+  "functions": [
+    {
+      "address": "0x4ab4e6",
+      "size": 676,
+      "sha256": "15ff8731f9c2c64f5dcf860220c2078fadc38ac05eae14805f0d7dd25a51dde0",
+      "name": "per-connection helper"
+    },
+    {
+      "address": "0x4aa144",
+      "size": 63,
+      "sha256": "03398fcf641722f67d59b27cc6133086bb15d49bf267180007e0c487f1517eaa",
+      "name": "source Release"
+    },
+    {
+      "address": "0x4aa50e",
+      "size": 285,
+      "sha256": "10c660ab2c1fe3fe8a12dd278e8a1958bd9a39d6ff0c3f6a5a93690206c9de62",
+      "name": "source UnInit"
+    },
+    {
+      "address": "0x4aa62c",
+      "size": 79,
+      "sha256": "efe3a6df92870e47c931a33b9fc0ed533941a15e70a62456e6ad78541684aeff",
+      "name": "source zero-count cleanup"
+    }
+  ],
+  "aliases": {
+    "0x13543c0": [
+      "_ZdaPv",
+      "_ZdaPvRKSt9nothrow_t",
+      "_ZdlPv",
+      "_ZdlPvRKSt9nothrow_t",
+      "__libc_free",
+      "cfree",
+      "free"
+    ],
+    "0x1355000": [
+      "_Znam",
+      "_Znwm"
+    ]
+  },
+  "limits": [
+    "No native source execution",
+    "No candidate compilation/runtime tests",
+    "No event pump/callback implementation/authentication",
+    "Direct allocation/deallocation addresses have aliases; no unique new[]/delete[] assertion"
+  ]
+}

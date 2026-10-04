@@ -1,0 +1,24 @@
+{
+  "status": "PASS_STATIC_ONLY_DRAFT",
+  "baseline_files": 27,
+  "shared": 5,
+  "new": 3,
+  "code_check_groups": 6,
+  "static_negative_cases_rejected": 6,
+  "elf_regions": 19,
+  "direct_calls": 18,
+  "function_hashes": 4,
+  "compiled": false,
+  "dotnet_executed": false,
+  "original_executed": false,
+  "production_accepted": false,
+  "scope": "Exact in-memory patch reconstruction, baseline/after hashes, static source invariants, pinned original ELF only",
+  "not_run": [
+    "C# compilation",
+    "new formal runtime suite",
+    "affected old before/current regressions",
+    "compiled mutants",
+    "clean latest-main server build"
+  ],
+  "review": "Independent read-only source review; no concrete double-release/repeated-decrement finding in the fixed intended chain; no runtime conclusion"
+}

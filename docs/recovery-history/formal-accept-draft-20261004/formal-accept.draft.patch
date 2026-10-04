@@ -1,0 +1,720 @@
+--- a/server/GS/AsyncStream/New_AsyncResourceSession.cs
++++ b/server/GS/AsyncStream/New_AsyncResourceSession.cs
+@@ -123,12 +123,13 @@
+         private bool ended;
+         private NewAsyncResourceSession(NewUnpublishedAsyncArena arena, NewUnpublishedAsyncObject owner, KG_AsyncSocketStream body, Recovered_KgBufferAllocator buffers)
+         { this.arena = arena; this.owner = owner; this.body = body; this.buffers = buffers; }
+-        internal static NewAsyncResourceSession Acquire(NewUnpublishedAsyncArena arena, NewUnpublishedAsyncObject owner)
++        internal static NewAsyncResourceSession Acquire(NewUnpublishedAsyncArena arena, NewUnpublishedAsyncObject owner, NewInstalledAsyncOwnership? authority = null)
+         {
+             Monitor.Enter(arena.gate);
+             try
+             {
+                 KG_AsyncSocketStream body = arena.RequireLive(owner);
++                NewRequireOwnership(body, arena, owner, authority);
+                 if (arena.newActiveResourceSessions != 0) throw new InvalidOperationException("Only one synchronous resource session per arena.");
+                 arena.newResourceBuffers ??= new(new(payloadBytes: 65536, storageBytes: 2 * 1024 * 1024,
+                     buffers: arena.ObjectLimit, references: arena.ObjectLimit));
+@@ -139,7 +140,7 @@
+             catch { Monitor.Exit(arena.gate); throw; }
+         }
+         private void RequireThread()
+-        { if (Environment.CurrentManagedThreadId != threadId) throw new InvalidOperationException("Resource session belongs to its creating thread."); }
++        { NewRequireCreatingThread(); if (newTransferredAway) throw new InvalidOperationException("Resource session transferred its authority."); }
+         private void RequireActive()
+         { RequireThread(); ObjectDisposedException.ThrowIf(ended || body.NewOwnershipDropped, this); }
+         internal object ActualBodyIdentity { get { RequireActive(); return body; } }
+@@ -182,7 +183,7 @@
+         internal void FinishUnInit(bool actualRetirement) { RequireActive(); body.NewFinishSourceUnInit(actualRetirement); }
+         public void Dispose()
+         {
+-            RequireThread(); if (ended) return;
++            NewRequireCreatingThread(); if (ended) return;
+             ended = true; arena.newActiveResourceSessions--; Monitor.Exit(arena.gate);
+         }
+         // Observation only. No production initializer uses any test getter.
+--- /dev/null
++++ b/server/GS/AsyncStream/New_InstalledAsyncOwnership.cs
+@@ -0,0 +1,96 @@
++using System.Runtime.CompilerServices;
++using Session = Jianxia2.Server.GS.NewUnpublishedAsyncArena.NewAsyncResourceSession;
++
++[assembly: InternalsVisibleTo("GsFoundation.FormalAccept.Tests")]
++
++namespace Jianxia2.Server.GS;
++
++// NEW one-way authority for the same actual arena member. This record owns the
++// sole original reference after transfer; event records do not add references.
++// Its inert binding identity never points back to the public installed wrapper.
++internal sealed class NewInstalledAsyncOwnership
++{
++    internal readonly NewUnpublishedAsyncArena Arena;
++    internal readonly NewUnpublishedAsyncObject PreviousOwner;
++    internal readonly object BodyIdentity, CandidateIdentity;
++    internal readonly object BindingIdentity = new();
++    internal bool Committed { get; private set; }
++    private NewInstalledAsyncOwnership(NewUnpublishedAsyncArena arena, NewUnpublishedAsyncObject owner,
++        object body, object candidate)
++    { Arena = arena; PreviousOwner = owner; BodyIdentity = body; CandidateIdentity = candidate; }
++    internal static NewInstalledAsyncOwnership Prepare(Session actualSession, object candidate)
++        => actualSession.NewPrepareInstalledOwnership(candidate);
++    internal static NewInstalledAsyncOwnership NewCreateFromActualSession(NewUnpublishedAsyncArena arena,
++        NewUnpublishedAsyncObject owner, object body, object candidate) => new(arena, owner, body, candidate);
++    internal Session Borrow()
++    {
++        if (!Committed) throw new InvalidOperationException("Installed ownership was not committed.");
++        return Session.Acquire(Arena, PreviousOwner, this);
++    }
++    internal void NewCommit() => Committed = true;
++}
++
++internal sealed partial class KG_AsyncSocketStream
++{
++    internal NewInstalledAsyncOwnership? NewInstalledOwnership;
++}
++
++public sealed partial class NewUnpublishedAsyncArena
++{
++    internal sealed partial class NewAsyncResourceSession
++    {
++        private bool newTransferredAway;
++        private void NewRequireCreatingThread()
++        { if (Environment.CurrentManagedThreadId != threadId) throw new InvalidOperationException("Resource session belongs to its creating thread."); }
++        private static void NewRequireOwnership(KG_AsyncSocketStream body, NewUnpublishedAsyncArena arena,
++            NewUnpublishedAsyncObject owner, NewInstalledAsyncOwnership? authority)
++        {
++            if (body.NewInstalledOwnership is null)
++            {
++                if (authority is not null) throw new InvalidOperationException("This body has no installed authority.");
++                return;
++            }
++            if (authority is null || !authority.Committed || !ReferenceEquals(body.NewInstalledOwnership, authority) ||
++                !ReferenceEquals(authority.Arena, arena) || !ReferenceEquals(authority.PreviousOwner, owner) ||
++                !ReferenceEquals(authority.BodyIdentity, body))
++                throw new InvalidOperationException("The old owner cannot borrow a transferred body.");
++        }
++        internal NewInstalledAsyncOwnership NewPrepareInstalledOwnership(object candidate)
++        {
++            RequireFresh(); ArgumentNullException.ThrowIfNull(candidate);
++            return NewInstalledAsyncOwnership.NewCreateFromActualSession(arena, owner, body, candidate);
++        }
++        internal void NewValidateInstalledTransfer(NewInstalledAsyncOwnership authority, object candidate, int descriptor, NewAsyncInitInputs input)
++        {
++            RequireActive();
++            if (authority.Committed || body.NewInstalledOwnership is not null ||
++                !ReferenceEquals(authority.Arena, arena) || !ReferenceEquals(authority.PreviousOwner, owner) ||
++                !ReferenceEquals(authority.BodyIdentity, body) || !ReferenceEquals(authority.CandidateIdentity, candidate) ||
++                !ReferenceEquals(body.NewInitCandidateIdentity, candidate) || !ReferenceEquals(arena.RequireLive(owner), body) ||
++                body.NewResourcePhase != NewAsyncResourcePhase.Initialized || body.NewResourceRelease != NewAsyncReleaseProgress.None ||
++                body.Recovered_ReferenceCountAt20 != 1 || body.NewOwnedReceiveBuffer is null ||
++                !ReferenceEquals(body.Recovered_BufferAt58, body.NewOwnedReceiveBuffer) || body.Recovered_DataAt68 is null ||
++                body.Recovered_DescriptorAt28 != descriptor || descriptor == -1 || body.Recovered_ValueAt98 != 0 ||
++                body.Recovered_PeerLowAt40 != input.PeerLow || body.Recovered_PeerHighAt48 != input.PeerHigh ||
++                body.Recovered_ValueAt30 != -1 || body.Recovered_ValueAt38 != -1 ||
++                body.Recovered_ConsumedAt70 != 0 || body.Recovered_ReceivedAt74 != 0 ||
++                body.Recovered_TransformOutStateAt78 != input.Outgoing || body.Recovered_TransformInStateAt7c != input.Incoming ||
++                body.Recovered_IdentifyOutStateAt18 != input.Outgoing || body.Recovered_IdentifyInStateAt1c != input.Incoming ||
++                body.m_uRecvBufferSize != buffers.Recovered_GetSize(body.NewOwnedReceiveBuffer) ||
++                !ReferenceEquals(body.Recovered_DataAt68, buffers.NewGetDataIdentity(body.NewOwnedReceiveBuffer)) ||
++                input.Mode != 0 || input.Identify != 2 ||
++                !ReferenceEquals(body.Recovered_TransformOutAt80, NewOriginalSymbolIdentity.Encode) ||
++                !ReferenceEquals(body.Recovered_TransformInAt88, NewOriginalSymbolIdentity.Decode) ||
++                body.Recovered_IdentifyOutAt08 is not null || !ReferenceEquals(body.Recovered_IdentifyInAt10, NewOriginalSymbolIdentity.Verify))
++                throw new InvalidOperationException("Transfer requires this actual initialized body, candidate, resource and source prefix.");
++        }
++        // All ownership checks and allocation finish before the fixed joint tail.
++        // Keep the arena entry for actual Release; revoke only the old authority.
++        internal void NewCommitInstalledTransfer(NewInstalledAsyncOwnership authority)
++        {
++            body.NewInstalledOwnership = authority;
++            authority.NewCommit();
++            newTransferredAway = true;
++        }
++    }
++}
+--- a/server/GS/AsyncStream/New_UnpublishedAsyncArena.cs
++++ b/server/GS/AsyncStream/New_UnpublishedAsyncArena.cs
+@@ -90,7 +90,8 @@
+     }
+     private static void RequireResourceEmpty(KG_AsyncSocketStream body)
+     {
+-        if (body.NewResourceRelease is NewAsyncReleaseProgress.Pending or NewAsyncReleaseProgress.UnInitCompleted ||
++        if (body.NewInstalledOwnership is not null ||
++            body.NewResourceRelease is NewAsyncReleaseProgress.Pending or NewAsyncReleaseProgress.UnInitCompleted ||
+             body.Recovered_BufferAt58 is not null || body.Recovered_DataAt68 is not null || body.Recovered_DescriptorAt28 != -1 || body.NewOwnedReceiveBuffer is not null ||
+             body.NewResourcePhase is NewAsyncResourcePhase.Initialized or NewAsyncResourcePhase.Uninitializing)
+             throw new InvalidOperationException("NEW direct destruction requires no owned buffer/data or descriptor.");
+@@ -102,7 +103,12 @@
+     /// <summary>NEW independent copy of source-byte knownness, including unknown +0x98.</summary>
+     public byte[] NewCopySourceKnownness(NewUnpublishedAsyncObject owner)
+     {
+-        lock (gate) return RequireLive(owner).NewCopyKnownness();
++        lock (gate)
++        {
++            KG_AsyncSocketStream body = RequireLive(owner);
++            if (body.NewInstalledOwnership is not null) throw new InvalidOperationException("Old owner observation authority has transferred.");
++            return body.NewCopyKnownness();
++        }
+     }
+     private void RequireOwner(NewUnpublishedAsyncObject owner)
+     {
+--- a/server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs
++++ b/server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs
+@@ -133,6 +133,7 @@
+         lock (gate)
+         {
+             if (newActiveAsyncAccess != 0) throw new InvalidOperationException("Cannot dispose candidate while Async resource access is active.");
++            if (!closed && newInstalledOwnership is not null) throw new InvalidOperationException("Candidate public close authority has transferred.");
+             NewDisposeOwnedUnderGate();
+         }
+     }
+--- a/server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs
++++ b/server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs
+@@ -17,11 +17,12 @@
+         private readonly int threadId = Environment.CurrentManagedThreadId;
+         private bool ended;
+         private NewAsyncCandidateAccess(NewLinuxAcceptedCandidate candidate) => this.candidate = candidate;
+-        internal static NewAsyncCandidateAccess Acquire(NewLinuxAcceptedCandidate candidate)
++        internal static NewAsyncCandidateAccess Acquire(NewLinuxAcceptedCandidate candidate, NewInstalledAsyncOwnership? authority = null)
+         {
+             Monitor.Enter(candidate.gate);
+             try
+             {
++                NewRequireInstalledOwnership(candidate, authority);
+                 // A paired, already-retired candidate remains usable only for matched cleanup.
+                 ObjectDisposedException.ThrowIf(candidate.closed && candidate.newAsyncBodyIdentity is null, candidate);
+                 if (candidate.newActiveAsyncAccess != 0) throw new InvalidOperationException("One synchronous Async access per candidate.");
+@@ -38,7 +39,7 @@
+         private void RequireThread()
+         { if (Environment.CurrentManagedThreadId != threadId) throw new InvalidOperationException("Async candidate access belongs to its creating thread."); }
+         internal void RequireActive()
+-        { RequireThread(); ObjectDisposedException.ThrowIf(ended, this); }
++        { RequireThread(); ObjectDisposedException.ThrowIf(ended, this); if (newTransferredAway) throw new InvalidOperationException("Candidate access transferred its authority."); }
+         internal object ActualCandidateIdentity { get { RequireActive(); return candidate; } }
+         internal NewAsyncInitInputs Inputs
+         {
+--- a/server/GS/SetupSendLinuxX64/New_EpollRegistration.cs
++++ b/server/GS/SetupSendLinuxX64/New_EpollRegistration.cs
+@@ -7,7 +7,7 @@
+ 
+ namespace Jianxia2.Server.GS;
+ 
+-internal enum NewEpollRegistrationState { Prepared, AddedUnpublished, AddFailed, RetiredWithoutAdd, RetiredRemoved, RetiredUncertain }
++internal enum NewEpollRegistrationState { Prepared, AddedUnpublished, Installed, AddFailed, RetiredWithoutAdd, RetiredRemoved, RetiredUncertain }
+ internal enum NewEpollRetirementReason { None, NotAdded, DeleteReturnedZero, DeleteFailed, CandidateRetired, EpollRetired, ManagedFailure, EpollShutdown }
+ internal enum NewEpollKeyObservation { Unknown, ForeignGeneration, Retired, WrongBinding, BoundButUnpublished }
+ internal readonly record struct NewEpollCloseObservation(bool CallStarted, bool Returned, int? Result, int? Error);
+@@ -70,6 +70,7 @@
+     internal bool AddCallStarted, AddReturned, DeleteCallStarted, DeleteReturned;
+     internal int AddResult, AddError, DeleteResult, DeleteError;
+     internal Exception? CleanupException;
++    internal object? InstalledBindingIdentity;
+     private NewEpollRegistration(NewEpollRegistry registry, object body, NewLinuxAcceptedCandidate candidate)
+     { Registry = registry; Body = body; Candidate = candidate; Key = NewEpollIdentitySequence.Next(); }
+     internal static NewEpollRegistration Bind(NewEpollRegistry registry, BodySession body, CandidateAccess candidate)
+@@ -174,7 +175,7 @@
+         Exception? first = null;
+         foreach (var record in entries)
+         {
+-            if (record is null || record.IsRetired) continue;
++            if (record is null || record.IsRetired || record.State == NewEpollRegistrationState.Installed) continue;
+             try { Retire(record); } catch (Exception error) { first ??= error; }
+         }
+         if (first is not null) throw first;
+@@ -219,7 +220,7 @@
+     private int newActiveEpollRegistrationSessions;
+     internal NewEpollRegistrationSession New_BorrowEpollRegistrationSession() => NewEpollRegistrationSession.Acquire(this, null);
+     internal NewEpollRegistrationSession New_BorrowEpollRegistrationForTest(NewEpollRegistrationProbe probe) => NewEpollRegistrationSession.Acquire(this, probe);
+-    internal sealed class NewEpollRegistrationSession : IDisposable
++    internal sealed partial class NewEpollRegistrationSession : IDisposable
+     {
+         private readonly Recovered_KG_SocketServerAcceptor acceptor;
+         private readonly NewEpollRegistry registry;
+@@ -246,10 +247,10 @@
+         }
+         private void RequireThread()
+         { if (Environment.CurrentManagedThreadId != threadId) throw new InvalidOperationException("Registration session belongs to its creating thread."); }
+-        private void RequireActive() { RequireThread(); ObjectDisposedException.ThrowIf(ended, this); }
++        private void RequireActive() { RequireThread(); ObjectDisposedException.ThrowIf(ended, this); if (newPublicationCommitted) throw new InvalidOperationException("Registration session transferred its authority."); }
+         internal NewEpollRegistration AddUnpublished(BodySession body, CandidateAccess candidate)
+         {
+-            RequireActive(); ArgumentNullException.ThrowIfNull(body); ArgumentNullException.ThrowIfNull(candidate);
++            RequireActive(); NewRequireAdmissionRole(); ArgumentNullException.ThrowIfNull(body); ArgumentNullException.ThrowIfNull(candidate);
+             probe?.Inject(NewEpollRegistrationFault.BeforeReserve);
+             var record = registry.Reserve(body, candidate);
+             try
+@@ -283,7 +284,7 @@
+         public void Dispose()
+         {
+             RequireThread(); if (ended) return;
+-            try { registry.RetireAll(); }
++            try { if (newCleanupState is null && !newPublicationCommitted) registry.RetireAll(); }
+             finally { ended = true; acceptor.newActiveEpollRegistrationSessions--; Monitor.Exit(acceptor.gate); }
+         }
+     }
+--- /dev/null
++++ b/server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs
+@@ -0,0 +1,297 @@
++using System.Net;
++using BodySession = Jianxia2.Server.GS.NewUnpublishedAsyncArena.NewAsyncResourceSession;
++using CandidateAccess = Jianxia2.Server.GS.NewLinuxAcceptedCandidate.NewAsyncCandidateAccess;
++
++namespace Jianxia2.Server.GS;
++
++/// <summary>Fixed composition of source helper 0x4ab4e6 for the already-supported
++/// own-loopback mode0/identify2 domain. Source returns are 1, -2 and -1. NEW
++/// budget, platform, allocation and managed failures throw. Installation does
++/// not implement batch acceptance, an event pump, source callbacks or authentication.</summary>
++public static class NewLinuxFormalAccept
++{
++    public static int Recovered_AcceptOne(Recovered_KG_SocketServerAcceptor acceptor,
++        out NewLinuxInstalledAsyncOwner? owner)
++    {
++        ArgumentNullException.ThrowIfNull(acceptor);
++        return acceptor.NewAcceptFormal(out owner, null);
++    }
++    /// <summary>NEW explicit retry of bounded retained cleanup. Returns the number
++    /// still pending, never a source accept/Release result. No raw fd is retried.</summary>
++    public static int NewRetryPendingCleanup(Recovered_KG_SocketServerAcceptor acceptor)
++    {
++        ArgumentNullException.ThrowIfNull(acceptor);
++        return acceptor.NewRetryFormalCleanup();
++    }
++}
++
++public sealed partial class Recovered_KG_SocketServerAcceptor
++{
++    private const int NewFormalOwnerLimit = 32;
++    private NewFormalOwnershipState?[]? newFormalStates;
++    private NewUnpublishedAsyncArena? newFormalArena;
++
++    private NewFormalOwnershipState NewReserveFormalState(NewFormalAcceptProbe? inspection)
++    {
++        newFormalStates ??= new NewFormalOwnershipState[NewFormalOwnerLimit];
++        int slot = Array.IndexOf(newFormalStates, null);
++        if (slot < 0) throw new InvalidOperationException("NEW formal active/pending owner budget exhausted before accept.");
++        var state = new NewFormalOwnershipState(this, slot, inspection);
++        newFormalStates[slot] = state;
++        return state;
++    }
++    private void NewRequireFormalState(NewFormalOwnershipState state)
++    {
++        if (!ReferenceEquals(state.Acceptor, this) || state.Released || newFormalStates is null ||
++            state.Slot < 0 || state.Slot >= newFormalStates.Length || !ReferenceEquals(newFormalStates[state.Slot], state))
++            throw new InvalidOperationException("Foreign, released or unretained formal ownership.");
++    }
++    private void NewCompleteFormalState(NewFormalOwnershipState state)
++    {
++        // The private root and slot were checked before cleanup. No source-field
++        // read or fallible diagnostic after actual Drop, and no new allocation.
++        state.Released = true; state.PendingFailure = false;
++        newFormalStates![state.Slot] = null;
++    }
++    internal int NewAcceptFormal(out NewLinuxInstalledAsyncOwner? owner, NewFormalAcceptProbe? inspection)
++    {
++        owner = null;
++        lock (gate)
++        {
++            ObjectDisposedException.ThrowIf(closed, this);
++            if (field18 != 0 || field1c != 2) throw new InvalidOperationException("NEW formal helper supports source mode0/identify2 only.");
++            if (newActiveEpollRegistrationSessions != 0) throw new InvalidOperationException("Formal acceptance cannot nest inside a registration session.");
++            var state = NewReserveFormalState(inspection);
++            bool transferred = false;
++            NewEpollRegistrationSession? registration = null;
++            try
++            {
++                // Reserve the public wrapper and all failure retention before any
++                // accepted resource. It has no authority and is not published yet.
++                var preparedOutput = NewLinuxInstalledAsyncOwner.NewPrepare(state);
++                registration = New_BorrowEpollRegistrationSession();
++                while (true)
++                {
++                    inspection?.Inject(NewFormalAcceptFault.BeforeAccept);
++                    var accepted = New_AcceptCandidate(out var candidate, out int error, inspection?.Accept);
++                    inspection?.RecordAccept(accepted, error);
++                    if (accepted != NewAcceptCandidateStatus.Candidate)
++                    {
++                        NewCompleteFormalState(state);
++                        return accepted == NewAcceptCandidateStatus.WouldBlock ? -2 : -1;
++                    }
++                    state.Candidate = candidate!;
++                    state.SourceCallerDescriptor = candidate!.NewObserveActualCallerDescriptor();
++                    inspection?.AfterAccept(candidate!);
++                    int setup = candidate!.New_SendMode0SetupOnce(out _, inspection?.Setup);
++                    inspection?.RecordSetup(setup);
++                    if (setup != 1)
++                    {
++                        // 0x4ab616 close, then 0x4ab622 -> 0x4ab57f. Setup0
++                        // is not the outer helper return; the next accept is real.
++                        candidate.Dispose(); state.SourceCallerDescriptor = -1; state.Candidate = null;
++                        continue;
++                    }
++                    inspection?.Inject(NewFormalAcceptFault.AfterSetup);
++                    newFormalArena ??= new NewUnpublishedAsyncArena(NewFormalOwnerLimit);
++                    state.Arena = newFormalArena;
++                    state.BodyOwner = inspection is null ? newFormalArena.NewConstruct() : newFormalArena.NewConstructForTest(inspection.Construction);
++                    inspection?.Inject(NewFormalAcceptFault.AfterConstruction);
++                    // Fixed lock order: acceptor -> candidate -> body -> buffer.
++                    using var access = candidate.NewBorrowForAsyncResources();
++                    using var stream = newFormalArena.NewBorrowForResources(state.BodyOwner);
++                    state.Ownership = NewInstalledAsyncOwnership.Prepare(stream, candidate);
++                    state.Registration = registration.AddUnpublished(stream, access);
++                    inspection?.RecordAdd(state.Registration);
++                    if (state.Registration.AddResult != 0) return -1;
++                    inspection?.Inject(NewFormalAcceptFault.AfterAdd);
++                    int init = NewLinuxAsyncResourceCore.Recovered_Init(stream, access);
++                    // Immediate, nonallocating journal before observations/faults.
++                    if (init == 1) state.Kind = NewFormalCleanupKind.InitializedCallerOwned;
++                    inspection?.RecordInit(init);
++                    if (init != 1) return -1;
++                    inspection?.Inject(NewFormalAcceptFault.AfterInit);
++
++                    int actualDescriptor = access.NewValidateInstalledTransfer(state.Ownership, stream.ActualBodyIdentity);
++                    stream.NewValidateInstalledTransfer(state.Ownership, candidate, actualDescriptor, access.Inputs);
++                    if (state.SourceCallerDescriptor != actualDescriptor || state.SourceInitializedLocal)
++                        throw new InvalidOperationException("Source helper local prefix differs before handoff.");
++                    registration.NewValidateTransfer(state.Registration, stream, access, state.Ownership);
++                    inspection?.BeforeCommit(state, stream, access, registration);
++                    inspection?.Inject(NewFormalAcceptFault.BeforeCommit);
++
++                    // JOINT COMMIT: all records and authority were reserved and
++                    // validated while the actual three owners remained locked.
++                    // No callbacks, probes, allocation, syscall or validation here.
++                    state.SourceCallerDescriptor = -1;
++                    state.SourceInitializedLocal = true;
++                    stream.NewCommitInstalledTransfer(state.Ownership);
++                    access.NewCommitInstalledTransfer(state.Ownership);
++                    registration.NewCommitTransfer(state.Registration, state.Ownership);
++                    state.Kind = NewFormalCleanupKind.Installed;
++                    transferred = true;
++                    owner = preparedOutput;
++                    return 1;
++                    // The two revoked using sessions only unlock on this thread.
++                    // The registration epilogue explicitly skips all retirement.
++                }
++            }
++            catch (Exception failure)
++            { state.InitiatingFailure = failure; throw; }
++            finally
++            {
++                // Keep the initiating error if ordinary unpublished retirement
++                // itself fails, but still attempt real caller-owned cleanup.
++                Exception? cleanupFailure = null;
++                try { registration?.Dispose(); }
++                catch (Exception failure) { cleanupFailure = failure; }
++                if (!transferred && !state.Released)
++                {
++                    try { NewCleanupCallerState(state); }
++                    catch (Exception failure) { cleanupFailure ??= failure; }
++                }
++                if (cleanupFailure is not null)
++                {
++                    state.CleanupFailure = cleanupFailure;
++                    state.PendingFailure = !state.Released;
++                    if (state.InitiatingFailure is null) throw cleanupFailure;
++                }
++            }
++        }
++    }
++
++    private void NewCleanupCallerState(NewFormalOwnershipState state)
++    {
++        NewRequireFormalState(state);
++        if (state.Kind == NewFormalCleanupKind.Installed) throw new InvalidOperationException("Installed resources require source Release.");
++        // DEL is an explicit NEW policy, before the source resource cleanup.
++        // If a session already retired this record, this does not repeat the fd.
++        if (state.Registration is not null) state.Registration.Registry.Retire(state.Registration);
++        state.Probe?.InjectCleanup(NewFormalCleanupFault.BeforeSourceCleanup);
++        if (state.BodyOwner is not null)
++        {
++            using (var access = state.Candidate!.NewBorrowForAsyncResources())
++            using (var stream = state.Arena!.NewBorrowForResources(state.BodyOwner))
++            {
++                if (state.Kind == NewFormalCleanupKind.InitializedCallerOwned && state.Rollback == NewFormalRollbackProgress.NotStarted)
++                {
++                    // NEW managed pretransfer exception policy. A finally may
++                    // have changed the generic phase even when UnInit threw;
++                    // only this actual return authorizes skipping it on retry.
++                    NewLinuxAsyncResourceCore.Recovered_UnInit(stream, access);
++                    state.Rollback = NewFormalRollbackProgress.UnInitReturned;
++                    state.Probe?.RecordRollbackUnInit();
++                    state.Probe?.InjectCleanup(NewFormalCleanupFault.AfterUnInit);
++                }
++                else if (state.Kind == NewFormalCleanupKind.CallerOwned && stream.Phase == NewAsyncResourcePhase.Attempting)
++                    stream.FailInit(); // Resume only the actual acquired-buffer cleanup.
++            }
++            state.Probe?.InjectCleanup(NewFormalCleanupFault.BeforeDirectDestructor);
++            state.BodyOwner.Dispose(); // Actual Destructor/Drop; source refcount stays1.
++            state.Rollback = NewFormalRollbackProgress.DirectDestroyed;
++            state.BodyOwner = null;
++        }
++        state.Candidate?.Dispose(); state.SourceCallerDescriptor = -1; state.Candidate = null;
++        NewCompleteFormalState(state);
++    }
++
++    internal void NewReleaseInstalled(NewFormalOwnershipState state)
++    {
++        lock (gate)
++        {
++            if (!ReferenceEquals(state.Acceptor, this)) throw new InvalidOperationException("Foreign installed owner.");
++            if (state.Released) return; // NEW wrapper idempotence, no freed source reads.
++            NewRequireFormalState(state); state.RequireInstalled();
++            try
++            {
++                using var registration = NewBorrowInstalledRetirement(state);
++                registration.NewRetireInstalled(state);
++                state.Probe?.InjectCleanup(NewFormalCleanupFault.BeforeSourceCleanup);
++                using var access = state.Candidate!.NewBorrowInstalledResources(state.Ownership!);
++                using var stream = state.Ownership!.Borrow();
++                // Unchanged core decrements the same body once, journals actual
++                // UnInit completion, and resumes zero-count cleanup when required.
++                _ = NewLinuxAsyncResourceRelease.Recovered_Release(stream, access);
++                NewCompleteFormalState(state);
++            }
++            catch (Exception failure)
++            { state.CleanupFailure = failure; state.PendingFailure = true; throw; }
++        }
++    }
++    internal IPEndPoint NewCopyInstalledEndpoint(NewFormalOwnershipState state, bool peer)
++    {
++        lock (gate)
++        {
++            ObjectDisposedException.ThrowIf(state.Released, state);
++            NewRequireFormalState(state); state.RequireInstalled();
++            return peer ? state.Candidate!.CopyPeerEndPoint() : state.Candidate!.CopyLocalEndPoint();
++        }
++    }
++    internal int NewRetryFormalCleanup()
++    {
++        lock (gate)
++        {
++            if (newActiveEpollRegistrationSessions != 0) throw new InvalidOperationException("Cleanup retry cannot nest inside a registration session.");
++            if (newFormalStates is null) return 0;
++            foreach (var state in newFormalStates)
++            {
++                if (state is null || !state.PendingFailure) continue;
++                try
++                {
++                    if (state.Kind == NewFormalCleanupKind.Installed) NewReleaseInstalled(state);
++                    else NewCleanupCallerState(state);
++                }
++                catch (Exception failure) { state.CleanupFailure = failure; state.PendingFailure = true; }
++            }
++            int remaining = 0;
++            foreach (var state in newFormalStates) if (state is not null && state.PendingFailure) remaining++;
++            return remaining;
++        }
++    }
++    internal int NewFormalOccupiedForTest
++    { get { lock (gate) { int n = 0; if (newFormalStates is not null) foreach (var state in newFormalStates) if (state is not null) n++; return n; } } }
++    internal NewFormalOwnershipState? NewFormalStateForTest(int slot)
++    { lock (gate) return newFormalStates?[slot]; }
++}
++
++internal enum NewFormalAcceptFault { None, BeforeAccept, AfterSetup, AfterConstruction, AfterAdd, AfterInit, BeforeCommit }
++internal enum NewFormalCleanupFault { None, BeforeSourceCleanup, AfterUnInit, BeforeDirectDestructor }
++internal sealed class NewFormalAcceptProbe
++{
++    internal NewFormalAcceptFault Fault;
++    internal NewFormalCleanupFault CleanupFault;
++    internal readonly NewAcceptCandidateProbe Accept = new();
++    internal readonly NewCandidateSetupProbe Setup = new();
++    internal readonly NewUnpublishedAsyncProbe Construction = new();
++    internal int Accepts, Setups, Adds, Inits, RollbackUnInitReturns;
++    internal int NativeError, LastSetup, LastInit;
++    internal NewAcceptCandidateStatus LastAccept;
++    internal NewEpollRegistration? LastRegistration;
++    internal NewFormalOwnershipState? CapturedState;
++    internal BodySession? OldBodySession;
++    internal CandidateAccess? OldCandidateAccess;
++    internal Recovered_KG_SocketServerAcceptor.NewEpollRegistrationSession? OldRegistrationSession;
++    internal bool PauseFirstAccepted;
++    internal readonly ManualResetEventSlim FirstAccepted = new(), ContinueFirst = new();
++    internal NewLinuxAcceptedCandidate? FirstCandidate;
++    internal void RecordAccept(NewAcceptCandidateStatus result, int error)
++    { unchecked { Accepts++; } LastAccept = result; NativeError = error; }
++    internal void AfterAccept(NewLinuxAcceptedCandidate candidate)
++    {
++        if (FirstCandidate is not null) return;
++        FirstCandidate = candidate;
++        if (PauseFirstAccepted) { FirstAccepted.Set(); if (!ContinueFirst.Wait(TimeSpan.FromSeconds(10))) throw new TimeoutException("NEW fixed first-accept observation barrier"); }
++    }
++    internal void RecordSetup(int result) { unchecked { Setups++; } LastSetup = result; }
++    internal void RecordAdd(NewEpollRegistration record) { unchecked { Adds++; } LastRegistration = record; }
++    internal void RecordInit(int result) { unchecked { Inits++; } LastInit = result; }
++    internal void RecordRollbackUnInit() { unchecked { RollbackUnInitReturns++; } }
++    internal void BeforeCommit(NewFormalOwnershipState state, BodySession body, CandidateAccess candidate,
++        Recovered_KG_SocketServerAcceptor.NewEpollRegistrationSession registration)
++    { CapturedState = state; OldBodySession = body; OldCandidateAccess = candidate; OldRegistrationSession = registration; }
++    internal void Inject(NewFormalAcceptFault point)
++    { if (Fault == point) throw new NewFormalInjectedException("accept " + point); }
++    internal void InjectCleanup(NewFormalCleanupFault point)
++    { if (CleanupFault == point) throw new NewFormalInjectedException("cleanup " + point); }
++}
++internal sealed class NewFormalInjectedException(string point) : Exception("NEW formal fault: " + point);
+--- /dev/null
++++ b/server/GS/SetupSendLinuxX64/New_LinuxInstalledAsyncOwner.cs
+@@ -0,0 +1,163 @@
++using System.Net;
++using System.Runtime.CompilerServices;
++using BodySession = Jianxia2.Server.GS.NewUnpublishedAsyncArena.NewAsyncResourceSession;
++using CandidateAccess = Jianxia2.Server.GS.NewLinuxAcceptedCandidate.NewAsyncCandidateAccess;
++
++[assembly: InternalsVisibleTo("GsFoundation.FormalAccept.Tests")]
++
++namespace Jianxia2.Server.GS;
++
++/// <summary>NEW explicit ownership returned only after real ADD and same-body Init.
++/// Dispose consumes the actual initial source reference through Release to zero.
++/// This API supplies no event reader, data callbacks, authentication or readiness.
++/// Dispose is required; an interrupted cleanup remains bounded and retryable.</summary>
++public sealed class NewLinuxInstalledAsyncOwner : IDisposable
++{
++    private readonly NewFormalOwnershipState state;
++    private NewLinuxInstalledAsyncOwner(NewFormalOwnershipState state) => this.state = state;
++    internal static NewLinuxInstalledAsyncOwner NewPrepare(NewFormalOwnershipState state) => new(state);
++    public IPEndPoint CopyLocalEndPoint() => state.Acceptor.NewCopyInstalledEndpoint(state, false);
++    public IPEndPoint CopyPeerEndPoint() => state.Acceptor.NewCopyInstalledEndpoint(state, true);
++    public void Dispose() => state.Acceptor.NewReleaseInstalled(state);
++    internal NewFormalOwnershipState NewStateForTest => state;
++    // No finalizer or background source-lifecycle execution.
++}
++
++internal enum NewFormalCleanupKind { CallerOwned, InitializedCallerOwned, Installed }
++internal enum NewFormalRollbackProgress { NotStarted, UnInitReturned, DirectDestroyed }
++
++// Reserved before acquisition. All failure fields are simple stores into this
++// bounded record. It never points to the public wrapper and never allocates logs.
++internal sealed class NewFormalOwnershipState
++{
++    internal readonly Recovered_KG_SocketServerAcceptor Acceptor;
++    internal readonly int Slot;
++    internal readonly NewFormalAcceptProbe? Probe;
++    internal NewLinuxAcceptedCandidate? Candidate;
++    internal NewUnpublishedAsyncArena? Arena;
++    internal NewUnpublishedAsyncObject? BodyOwner;
++    internal NewInstalledAsyncOwnership? Ownership;
++    internal NewEpollRegistration? Registration;
++    internal NewFormalCleanupKind Kind;
++    internal NewFormalRollbackProgress Rollback;
++    // Source helper locals are observations only, never closing authority.
++    internal int SourceCallerDescriptor = -1;
++    internal bool SourceInitializedLocal;
++    internal bool PendingFailure, Released;
++    internal Exception? InitiatingFailure, CleanupFailure;
++    internal NewFormalOwnershipState(Recovered_KG_SocketServerAcceptor acceptor, int slot, NewFormalAcceptProbe? probe)
++    { Acceptor = acceptor; Slot = slot; Probe = probe; }
++    internal void RequireInstalled()
++    {
++        if (Released || Kind != NewFormalCleanupKind.Installed || Ownership is null || !Ownership.Committed ||
++            Candidate is null || BodyOwner is null || Registration is null ||
++            !ReferenceEquals(Ownership.CandidateIdentity, Candidate) || !ReferenceEquals(Ownership.PreviousOwner, BodyOwner) ||
++            !ReferenceEquals(Registration.InstalledBindingIdentity, Ownership.BindingIdentity))
++            throw new InvalidOperationException("No matching actual installed ownership.");
++    }
++}
++
++public sealed partial class NewLinuxAcceptedCandidate
++{
++    private NewInstalledAsyncOwnership? newInstalledOwnership;
++    internal int NewObserveActualCallerDescriptor()
++    {
++        lock (gate)
++        {
++            ObjectDisposedException.ThrowIf(closed || handle.IsClosed, this);
++            return checked((int)handle.DangerousGetHandle());
++        }
++    }
++    internal NewAsyncCandidateAccess NewBorrowInstalledResources(NewInstalledAsyncOwnership authority)
++        => NewAsyncCandidateAccess.Acquire(this, authority);
++    internal sealed partial class NewAsyncCandidateAccess
++    {
++        private bool newTransferredAway;
++        private static void NewRequireInstalledOwnership(NewLinuxAcceptedCandidate candidate, NewInstalledAsyncOwnership? authority)
++        {
++            if (candidate.newInstalledOwnership is null)
++            {
++                if (authority is not null) throw new InvalidOperationException("Candidate has no installed authority.");
++                return;
++            }
++            if (authority is null || !authority.Committed || !ReferenceEquals(candidate.newInstalledOwnership, authority) ||
++                !ReferenceEquals(authority.CandidateIdentity, candidate) ||
++                !ReferenceEquals(authority.BodyIdentity, candidate.newAsyncBodyIdentity))
++                throw new InvalidOperationException("The old candidate owner cannot borrow transferred resources.");
++        }
++        internal int NewValidateInstalledTransfer(NewInstalledAsyncOwnership authority, object actualBody)
++        {
++            RequireActive();
++            if (candidate.closed || candidate.handle.IsClosed || candidate.handle.IsInvalid || authority.Committed ||
++                candidate.newInstalledOwnership is not null || !ReferenceEquals(authority.CandidateIdentity, candidate) ||
++                !ReferenceEquals(authority.BodyIdentity, actualBody) || !ReferenceEquals(candidate.newAsyncBodyIdentity, actualBody) ||
++                candidate.newSetupResult != 1 || !candidate.newSetupAttempted)
++                throw new InvalidOperationException("Transfer requires the actual live candidate with setup and matching Init.");
++            // The candidate gate excludes Dispose. No DangerousAddRef spans cleanup.
++            return checked((int)candidate.handle.DangerousGetHandle());
++        }
++        internal void NewCommitInstalledTransfer(NewInstalledAsyncOwnership authority)
++        { candidate.newInstalledOwnership = authority; newTransferredAway = true; }
++    }
++}
++
++public sealed partial class Recovered_KG_SocketServerAcceptor
++{
++    private NewEpollRegistrationSession NewBorrowInstalledRetirement(NewFormalOwnershipState state)
++        => NewEpollRegistrationSession.NewAcquireCleanup(this, state);
++
++    internal sealed partial class NewEpollRegistrationSession
++    {
++        private NewFormalOwnershipState? newCleanupState;
++        private bool newPublicationCommitted;
++        private void NewRequireAdmissionRole()
++        { if (newCleanupState is not null) throw new InvalidOperationException("Installed cleanup cannot admit registrations."); }
++        internal static NewEpollRegistrationSession NewAcquireCleanup(Recovered_KG_SocketServerAcceptor acceptor, NewFormalOwnershipState state)
++        {
++            Monitor.Enter(acceptor.gate);
++            try
++            {
++                acceptor.NewRequireFormalState(state); state.RequireInstalled();
++                if (acceptor.newActiveEpollRegistrationSessions != 0)
++                    throw new InvalidOperationException("Only one synchronous registration or installed cleanup session.");
++                var registry = acceptor.newEpollRegistrations;
++                if (registry is null || !ReferenceEquals(state.Registration!.Registry, registry))
++                    throw new InvalidOperationException("Installed cleanup belongs to another epoll owner.");
++                // A closed acceptor remains valid for its exact retained owner.
++                // No ordinary admission, export preflight, fd reopen or new key.
++                var result = new NewEpollRegistrationSession(acceptor, registry, null) { newCleanupState = state };
++                acceptor.newActiveEpollRegistrationSessions++;
++                return result;
++            }
++            catch { Monitor.Exit(acceptor.gate); throw; }
++        }
++        internal void NewValidateTransfer(NewEpollRegistration record, BodySession body, CandidateAccess candidate,
++            NewInstalledAsyncOwnership authority)
++        {
++            RequireActive(); NewRequireAdmissionRole(); registry.RequireOwned(record);
++            if (record.State != NewEpollRegistrationState.AddedUnpublished || !record.AddReturned || record.AddResult != 0 ||
++                record.InstalledBindingIdentity is not null || authority.Committed ||
++                !ReferenceEquals(record.Body, body.ActualBodyIdentity) || !ReferenceEquals(record.Candidate, candidate.ActualCandidateIdentity) ||
++                !ReferenceEquals(authority.BodyIdentity, record.Body) || !ReferenceEquals(authority.CandidateIdentity, record.Candidate) ||
++                !candidate.NewEpollBindingIsLive(record))
++                throw new InvalidOperationException("Transfer requires one actual ADD, body, candidate and epoll generation.");
++        }
++        // The session is exclusive and all validation has completed. Its using
++        // epilogue now only unlocks: it cannot scan records, DEL or throw a probe.
++        internal void NewCommitTransfer(NewEpollRegistration record, NewInstalledAsyncOwnership authority)
++        {
++            record.InstalledBindingIdentity = authority.BindingIdentity;
++            record.State = NewEpollRegistrationState.Installed;
++            newPublicationCommitted = true;
++        }
++        internal void NewRetireInstalled(NewFormalOwnershipState state)
++        {
++            RequireActive();
++            if (!ReferenceEquals(newCleanupState, state)) throw new InvalidOperationException("Foreign installed cleanup authority.");
++            state.RequireInstalled(); registry.RequireOwned(state.Registration!);
++            // Shutdown may already have invalidated the key. Retire then returns
++            // without DEL against any closed or reused integer; diagnostics remain.
++            registry.Retire(state.Registration!);
++        }
++    }
++}
