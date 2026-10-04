@@ -19,11 +19,11 @@ try
     int accepted=0,observed=0,peak=0;bool listenerClosed=false,allStreamsClosed=false,localPoolReleased=false;
     var pairs=new List<(Socket Client,Socket Server,Recovered_RawIngressLease Lease)>();
     using var deadline=new CancellationTokenSource(TimeSpan.FromSeconds(seconds));
-    var listener=new Socket(AddressFamily.InterNetwork,SocketType.Stream,ProtocolType.Tcp);
+    using var listenerOwner=Recovered_LinuxX64LoopbackListener.Recovered_Create("127.0.0.1",0);
+    var listener=listenerOwner.NewBorrowedSocket;
     var owner=new Recovered_RawIngressOwner(profile);
     try
     {
-        listener.Bind(new IPEndPoint(IPAddress.Loopback,0));listener.Listen(count);
         var endpoint=(IPEndPoint)listener.LocalEndPoint!;
         for(int i=0;i<count;i++)
         {
@@ -62,7 +62,7 @@ try
     }
     finally
     {
-        owner.Dispose();listener.Dispose();foreach(var pair in pairs){pair.Client.Dispose();pair.Server.Dispose();}
+        owner.Dispose();listenerOwner.Dispose();foreach(var pair in pairs){pair.Client.Dispose();pair.Server.Dispose();}
         listenerClosed=listener.SafeHandle.IsClosed;allStreamsClosed=pairs.All(p=>p.Client.SafeHandle.IsClosed&&p.Server.SafeHandle.IsClosed);localPoolReleased=owner.ActiveConnectionCount==0;
     }
     // No external payloads are logged. Cleanup is complete before writing even if output subsequently fails.

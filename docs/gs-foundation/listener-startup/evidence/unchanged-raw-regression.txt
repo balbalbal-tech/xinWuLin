@@ -1,0 +1,14 @@
+PASS profile refusals precede pool allocation; sentinel excluded by small profile
+PASS 32 actual loopback connections, full refusal, dense reuse, receive and cleanup
+PASS identity/generation ownership gates precede reads; cancellation and no fabricated response
+PASS private-generation/pool-identity corruption fails closed before receive; no public mutation API
+PASS all16 split positions, every header boundary, interleaved peers, copied output lifetime
+PASS coalesced stream exceeds parser capacity; count/byte backpressure and exact retention
+PASS malformed unsigned totals, oversize rejection and full-pool recovery
+PASS partial-header/payload EOF drops only locally buffered bytes and retires lease
+PASS dispose during pending read and post-dispose accepted-stream rejection
+PASS invalid stream kind/state refusal consumes no slots
+PASS actual minimum and maximum supported envelope capacities
+PASS retained actual parser/scratch views clear and private owner map drops references
+PASS 420 randomized envelopes and all queue limits against independent concatenated-byte oracle
+{"scenarios":13,"checks":2491,"actualSocketPairs":109,"maximumSimultaneousOwnedConnections":32,"NativeExecuted":false,"AuthenticationEstablished":false,"NativeDisconnectCompleted":false,"ServerReady":false}

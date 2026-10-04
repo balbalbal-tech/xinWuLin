@@ -1,0 +1,53 @@
+{
+  "frameworkDescription": ".NET 8.0.31",
+  "platform": "Linux x64 little-endian only",
+  "localReferenceXml": {
+    "filename": "System.Net.Sockets.xml",
+    "sha256": "0018a24909f25644a47fb8f861260d479e9ad06544165996c24834eea184a502",
+    "presentMethods": [
+      "Socket.SetRawSocketOption(Int32,Int32,ReadOnlySpan<Byte>)",
+      "Socket.GetRawSocketOption(Int32,Int32,Span<Byte>)"
+    ]
+  },
+  "installedOfficialShim": {
+    "filename": "libSystem.Native.so",
+    "sha256": "0367d630ff3c8704e323587fd7ea06eeff425b55c6a19aa5186783cc643181ea",
+    "symbol": "SystemNative_SetRawSockOpt",
+    "start": "0x116a0",
+    "size": 45,
+    "codeSha256": "6d3075f9185df30b337416d167c3e5422db051bba94e72f426d9ad31a5073720",
+    "directSetsockoptCall": {
+      "site": "0x116b3",
+      "bytes": "e8d8440000",
+      "plt": "0x15b90"
+    },
+    "optionTranslationBeforeCall": false
+  },
+  "primaryApiDocumentation": "https://learn.microsoft.com/en-us/dotnet/api/system.net.sockets.socket.setrawsocketoption?view=net-10.0",
+  "observedMappedOption": {
+    "SocketOptionName.ReuseAddressTrue": {
+      "SO_REUSEADDR": 1,
+      "SO_REUSEPORT": 1
+    }
+  },
+  "usedRawOption": {
+    "level": 1,
+    "option": 2,
+    "bytes": "01000000",
+    "readbackSO_REUSEADDR": 1,
+    "readbackSO_REUSEPORT": 0
+  },
+  "managedProtocolNormalization": {
+    "sourceSocketProtocolArgument": 0,
+    "newManagedSocketProtocolArgument": 6,
+    "bothActualKernelSO_PROTOCOL": 6,
+    "reason": "Unspecified persists in managed accepted-socket metadata; explicit TCP keeps the unchanged raw-owner guard truthful."
+  },
+  "tracing": {
+    "attempt": "strace of our own managed probe",
+    "result": "OS PTRACE_TRACEME/SETOPTIONS denied: Operation not permitted",
+    "retried": false,
+    "traceBasedClaims": false
+  },
+  "originalGSOrNativeLibraryExecuted": false
+}

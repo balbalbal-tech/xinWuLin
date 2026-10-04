@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "slice": "Actual Linux-x64 loopback listener factory and local cleanup",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "gsSourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "domain": {
+    "platform": "Linux x64 little-endian",
+    "address": "Canonical four-part ASCII decimal IPv4,127.0.0.0/8 only",
+    "port": [
+      0,
+      65535
+    ],
+    "sourceListenArgument": 8,
+    "effectiveKernelBacklogClaimed": false
+  },
+  "managedValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "scenariosPerRun": 7,
+    "assertionsPerRun": 2189,
+    "instrumentedActualSocketCount": 288,
+    "ownPeersAccepted": 4,
+    "actualOccupiedPortErrors": 12,
+    "newInjectedFailureCases": 184,
+    "actualLingerReadbacksBeforeClose": 288,
+    "descriptorCountBefore": 70,
+    "descriptorCountAfter": 70,
+    "compiledBehavioralMutantsRejected": 13,
+    "freshSnapshotPassed": true
+  },
+  "staticValidation": {
+    "instructionSpans": 32,
+    "directCalls": 21,
+    "verifiedImportBindings": 10,
+    "boundedFunctionFingerprints": 7,
+    "pythonTestMethods": 8,
+    "negativeByteCases": 70,
+    "exactProbeBeforeHashReverseCheck": true,
+    "unchangedDependencyCount": 14
+  },
+  "unchangedIntegration": {
+    "rawManagedScenarios": 13,
+    "rawManagedAssertions": 2491,
+    "rawManagedSocketPairs": 109,
+    "probeSubprocessSuitePassed": true,
+    "probeActualPeers": 32,
+    "probeRawEnvelopes": 640,
+    "probeOutputByteIdenticalToPrior": true
+  },
+  "explicitManagedAdaptations": [
+    "Linux-x64-only official raw socket-option API avoids broader mapped SO_REUSEPORT behavior",
+    "Explicit ProtocolType.Tcp preserves accepted-Socket metadata; both source-default0 and explicitTCP read actual kernel SO_PROTOCOL6",
+    "Managed owner and exceptions replace native fd output/return0; only valid-domain effects are claimed",
+    "Framework nonblocking effect is verified; exact fcntl/syscall sequence is not reproduced",
+    "NEW friend-only deterministic fault/observation seam never fabricates a successful OS operation"
+  ],
+  "remainingBoundaries": {
+    "originalGSOrLibrariesExecuted": false,
+    "credentialsInspected": false,
+    "publicBindOrExternalTraffic": false,
+    "sourceSetup4a77feImplemented": false,
+    "sourceAsyncInit4aa2caImplemented": false,
+    "epollEventPumpImplemented": false,
+    "nopDecodePromoted": false,
+    "authenticationEstablished": false,
+    "fullServerReady": false,
+    "allocatorOrDescriptorExhaustionTested": false,
+    "parentCleanServerBuildPerformedByThisWorker": false
+  },
+  "tracing": {
+    "attemptDeniedByOs": true,
+    "retried": false,
+    "traceBasedClaims": false
+  },
+  "changedExistingFiles": [
+    "tools/GsRawIngressInspect/Program.cs",
+    "tools/GsRawIngressInspect/GsRawIngressInspect.csproj"
+  ],
+  "frozenRawStageModified": false,
+  "logsPathNormalizedOnly": true
+}

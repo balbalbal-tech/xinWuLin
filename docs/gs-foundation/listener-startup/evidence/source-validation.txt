@@ -1,0 +1,14 @@
+{"NativeExecuted": false, "calls": 21, "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf", "functions": 7, "imports": 10, "instructions": 32}
+test_each_function (__main__.Evidence.test_each_function) ... ok
+test_each_import (__main__.Evidence.test_each_import) ... ok
+test_each_instruction_and_call (__main__.Evidence.test_each_instruction_and_call) ... ok
+test_exact_primary_input (__main__.Evidence.test_exact_primary_input) ... ok
+test_probe_exact_two_file_delta (__main__.Evidence.test_probe_exact_two_file_delta) ... ok
+test_scope_and_explicit_linux_options (__main__.Evidence.test_scope_and_explicit_linux_options) ... ok
+test_unchanged_dependencies (__main__.Evidence.test_unchanged_dependencies) ... ok
+test_wrong_elf (__main__.Evidence.test_wrong_elf) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.045s
+
+OK

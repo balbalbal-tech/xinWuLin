@@ -495,6 +495,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The bounded raw ingress](raw-ingress/README.md) now binds each actually accepted managed loopback socket to one private pool lease/generation, raw parser and bounded queue. Independent Debug/Release each pass thirteen scenarios /2,491 assertions using109 actual socket pairs; old pool/parser/network and callback/session regressions pass. The separate CLI actually owns32 simultaneous peers and observes640 copied unverified envelopes, then closes listener/streams/pool before output. Static/CLI negatives, worker's ten compiled mutants and a fresh snapshot, plus the parent clean full-server build pass. [Integration evidence](raw-ingress-integration.json) records this NEW composition. It does not perform original accept/setup, identify/decode, login, native disconnect or application dispatch; ServerReady remains false.
 
+## Stage 110: actual owned Linux-x64 loopback listener factory
+
+[The listener factory](listener-startup/README.md) now creates and owns a real socket through precise reuse-address, bind, Listen(8), nonblocking and linger-before-close operations. Independent Debug/Release each pass seven scenarios /2,189 assertions, including288 real sockets,12 occupied-port errors and descriptor-count stability. Eight static test methods, unchanged raw ingress /2,491 assertions, probe subprocess tests and the clean full-server build pass. The actual32-peer/640-envelope output remains byte-identical to the prior raw probe. [Integration evidence](listener-startup-integration.json) records exact Linux raw options and the explicit NEW TCP metadata adaptation. Native accepted-peer setup, opaque payload production, identify/decode/authentication and complete startup remain separate.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

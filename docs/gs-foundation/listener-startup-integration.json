@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "4870ffe3311f9840f1042ce38040619fb00cde43",
+  "frozenPayloadManifestSha256": "59724dbecb12083b925897ff45b331aa50ed0adc67c3b0dd9cfd8df7984b33a5",
+  "payloadFileCount": 29,
+  "changedExistingFiles": [
+    "tools/GsRawIngressInspect/Program.cs",
+    "tools/GsRawIngressInspect/GsRawIngressInspect.csproj"
+  ],
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "listenerScenariosEach": 7,
+    "listenerAssertionsEach": 2189,
+    "actualSocketsEach": 288,
+    "occupiedPortErrorsEach": 12,
+    "actualLingerReadbacksEach": 288,
+    "descriptorCountBeforeAndAfter": 70,
+    "sourceTestMethods": 8,
+    "unchangedRawScenarios": 13,
+    "unchangedRawAssertions": 2491,
+    "unchangedRawSocketPairs": 109,
+    "unchangedProbeCliTestMethods": 3,
+    "actualProbe": {
+      "Probe": "NEW_LOOPBACK_RAW_INGRESS_ONLY",
+      "Profile": {
+        "ConnectionLimit": 32,
+        "EnvelopeCapacity": 64,
+        "QueuedEnvelopeLimit": 2,
+        "MaximumQueuedBytesPerConnection": 128,
+        "MaximumOwnedByteArrayPayload": 8192
+      },
+      "ActualAcceptedConnections": 32,
+      "PeakActualOwnedConnections": 32,
+      "UnverifiedEnvelopesObserved": 640,
+      "ListenerClosed": true,
+      "AllOwnedStreamsClosed": true,
+      "LocalPoolReleased": true,
+      "NativeExecuted": false,
+      "AuthenticationEstablished": false,
+      "NativeDisconnectCompleted": false,
+      "ServerReady": false
+    },
+    "probeOutputEqualsPublishedRawStage": true
+  },
+  "workerAdditionalValidation": {
+    "compiledMutantsKilled": 13,
+    "freshSnapshotPassed": true,
+    "source": "listener-startup/validation.json"
+  },
+  "cleanFullServer": {
+    "warnings": 0,
+    "errors": 0,
+    "basis": "git archive parent HEAD server/shared plus exact SocketStartup source only"
+  },
+  "parentLogSha256": {
+    "listener-parent-tests.txt": "2d6f5734f541959606278c247bad5601981b8f27701034e09d26d091731624ad",
+    "listener-parent-clean-build.txt": "f480a4ece57c65d82621dac9fcc1c385d9d0710712d2b6ca7b6aad4e96767632",
+    "listener-parent-32-peers.json": "110b7bb596c6adf07a2c33b305de89d28b0cab5510308624b39b69fbb2aeabaf"
+  },
+  "boundaries": [
+    "Actual Linux-x64 owned loopback listener uses exact raw SO_REUSEADDR and SO_LINGER; explicit managed TCP metadata normalization.",
+    "Accepted-peer setup, payload producer, identify/decode/authentication, event pump and full original startup remain incomplete.",
+    "No original GS/native/Lua execution, public bind, external traffic or worlddb authority."
+  ],
+  "independentReview": {
+    "productionBlockers": 0,
+    "testOnlyLimitation": "If both factory operation and friend-only close observer throw, the observer exception replaces the earlier exception; production has null observers. The preservation claim is limited to the production path and nonthrowing observers. This combined injected case is not asserted as preserved."
+  }
+}

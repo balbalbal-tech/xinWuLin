@@ -1,0 +1,9 @@
+PASS compiled Listen(8) argument and raw-linger-before-close order
+{"Framework":".NET 8.0.31","MappedReuseAddress":1,"MappedReusePort":1,"ObservationOnly":true}
+PASS actual IPv4 socket/options/bind/listen/nonblocking, own accept and post-close rebind
+PASS strict bounded address/port domain with no DNS, numeric reinterpretation or all-interface fallback
+PASS 84 visibly NEW injected failures after real completed operations, exact cleanup and retry
+PASS 12 actual occupied-port OS errors preserve original listener and dispose failed descriptors
+PASS NEW observation callback failure still closes in finally and cannot replay disposal
+PASS 200 real success/failure lifetimes leave descriptor inventory unchanged
+{"scenarios":7,"checks":2189,"actualInstrumentedSockets":288,"actualAcceptedOwnPeers":4,"actualOccupiedPortErrors":12,"newInjectedFailures":184,"lingerReadbacksBeforeActualClose":288,"descriptorCountBefore":70,"descriptorCountAfter":70,"SourceListenBacklogArgument":8,"EffectiveKernelBacklogClaimed":false,"NativeSetupImplemented":false,"NativeExecuted":false}

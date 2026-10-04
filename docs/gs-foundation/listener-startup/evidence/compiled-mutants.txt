@@ -1,0 +1,106 @@
+KILLED mapped_enum_broadens_port_sharing
+KILLED unspecified_metadata
+KILLED blocking_listener
+KILLED wrong_backlog
+KILLED wrong_actual_listen_argument
+KILLED reuse_disabled
+KILLED linger_disabled
+KILLED missing_close
+KILLED close_before_linger
+KILLED missing_failure_cleanup
+KILLED all_interface_guard
+KILLED port_range_guard
+KILLED post_dispose_borrow
+[
+  {
+    "mutant": "mapped_enum_broadens_port_sharing",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "error": "Unhandled exception. System.Exception: SO_REUSEPORT remains off; no guessed extra option written: 1 != 0"
+  },
+  {
+    "mutant": "unspecified_metadata",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "error": "Unhandled exception. System.Exception: managed accepted-stream metadata normalization: IP != Tcp"
+  },
+  {
+    "mutant": "blocking_listener",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "error": "Unhandled exception. System.Exception: nonblocking public state"
+  },
+  {
+    "mutant": "wrong_backlog",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "error": "Unhandled exception. System.Exception: source listen argument constant: 7 != 8"
+  },
+  {
+    "mutant": "wrong_actual_listen_argument",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "error": "Unhandled exception. System.Exception: actual compiled Listen argument is8: ldc.i4.s != ldc.i4.8"
+  },
+  {
+    "mutant": "reuse_disabled",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "error": "Unhandled exception. System.Exception: source reuse option is already enabled at this operation boundary: 0 != 1"
+  },
+  {
+    "mutant": "linger_disabled",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "error": "Unhandled exception. System.Exception: actual raw SO_LINGER(1,0) readback before close"
+  },
+  {
+    "mutant": "missing_close",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "error": "Unhandled exception. System.Exception: compiled raw linger call precedes actual Dispose finally"
+  },
+  {
+    "mutant": "close_before_linger",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "error": "Unhandled exception. System.Exception: compiled raw linger call precedes actual Dispose finally"
+  },
+  {
+    "mutant": "missing_failure_cleanup",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "error": "Unhandled exception. System.Exception: same actual partially constructed socket is closed"
+  },
+  {
+    "mutant": "all_interface_guard",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "error": "Unhandled exception. Jianxia2.Server.GS.NewInjectedListenerFailure: NEW deterministic listener test failure at BeforeSocketCreate"
+  },
+  {
+    "mutant": "port_range_guard",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "error": "Unhandled exception. Jianxia2.Server.GS.NewInjectedListenerFailure: NEW deterministic listener test failure at BeforeSocketCreate"
+  },
+  {
+    "mutant": "post_dispose_borrow",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "error": "Unhandled exception. System.Exception: no post-dispose borrowing"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "replacements": [
+    {
+      "before": "gs-listener-factory",
+      "after": "<STAGING_ROOT>",
+      "kind": "absolute execution-root path"
+    },
+    {
+      "before": "dotnet",
+      "after": "<OFFICIAL_DOTNET_ROOT>",
+      "kind": "absolute execution-root path"
+    },
+    {
+      "before": "target",
+      "after": "<TARGET_REFERENCE_ROOT>",
+      "kind": "absolute execution-root path"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/gs-foundation/listener-startup/evidence/Debug-build.txt",
+      "beforeSha256": "21d884d8ed6fd9283227b1e43ff4c200974a6301a1f4bf67f2385710c058989c",
+      "afterSha256": "74c07a38f2fc318c2183af6458dfc8724ca68764d80b75fb2666ae2594080829",
+      "change": "Exact absolute execution-root text replacement only; source, counts, outcomes and code unchanged"
+    },
+    {
+      "path": "docs/gs-foundation/listener-startup/evidence/Release-build.txt",
+      "beforeSha256": "cc23bbe9adf1be3021efbf0e4d7ad3cc6e3330d733ebd0f160e51161c895924b",
+      "afterSha256": "ee9baa36d88abf5d9637543ed8e6d70add3e02513dd302e512699bc2fc2f3c84",
+      "change": "Exact absolute execution-root text replacement only; source, counts, outcomes and code unchanged"
+    },
+    {
+      "path": "docs/gs-foundation/listener-startup/evidence/fresh-snapshot-validation.txt",
+      "beforeSha256": "8204e3a20bcb8f598b4a0bb721895b2e17282a14b756a0c059ea1bda474b34aa",
+      "afterSha256": "98ac532f1199f87df98b1d6ceb5441425bb94fd8d8713235f64236a240de8dce",
+      "change": "Exact absolute execution-root text replacement only; source, counts, outcomes and code unchanged"
+    },
+    {
+      "path": "docs/gs-foundation/listener-startup/evidence/probe-build.txt",
+      "beforeSha256": "24d99da418c329a720d24eef69ea69dd6de0adc6f6e7066dae25cd3259a81bee",
+      "afterSha256": "e801181ea45e7e1986678af07278179a29414843f8c9c6c3b2dc8e3856dd4fa6",
+      "change": "Exact absolute execution-root text replacement only; source, counts, outcomes and code unchanged"
+    },
+    {
+      "path": "docs/gs-foundation/listener-startup/evidence/raw-regression-build.txt",
+      "beforeSha256": "58dfb0af75879fe1b3ca44b2d77e94ae44f49518a6f919c35578e5164ed5484a",
+      "afterSha256": "edc72ab851a46fa7861a0929602de527767f07db60dfecc62ec442bb4be2280d",
+      "change": "Exact absolute execution-root text replacement only; source, counts, outcomes and code unchanged"
+    }
+  ]
+}
