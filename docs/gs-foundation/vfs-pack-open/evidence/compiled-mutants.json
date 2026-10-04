@@ -1,0 +1,146 @@
+[
+  {
+    "name": "all-miss hint not stored",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: all directory miss writes hint-1 retained through failed close and dtor"
+  },
+  {
+    "name": "warm origin incorrectly uses requested archive",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: first loop iteration warm ID-only hit has actual other archive origin"
+  },
+  {
+    "name": "cold cursor cleared before length",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: exact partial cursor, no early reset"
+  },
+  {
+    "name": "hot cursor cleared before directory",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: exact partial cursor, no early reset"
+  },
+  {
+    "name": "metadata decodes too early",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. Jianxia2.GS.Recovered_KapkException: truncated compressed stream"
+  },
+  {
+    "name": "origin uses first mount instead of selected descriptor",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: first loop iteration warm ID-only hit has actual other archive origin"
+  },
+  {
+    "name": "package copy overwrites unwritten target padding",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: move preserves destination padding prior"
+  },
+  {
+    "name": "moved source hint retained instead of cleared",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual moved-from temp clearing and destructor"
+  },
+  {
+    "name": "moved source directory not cleared",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual moved-from temp clearing and destructor"
+  },
+  {
+    "name": "Close clears retained directory",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual moved-from temp clearing and destructor"
+  },
+  {
+    "name": "Read substitutes materialized requested count",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: short read actual cursor immediately updated"
+  },
+  {
+    "name": "release incorrectly disposes global cache",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: Release retains cache-owned decoded backing"
+  },
+  {
+    "name": "lowercase matching disabled",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: ASCII lowercase fallback"
+  },
+  {
+    "name": "same-byte lowercase retry skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: source order loose-lowercase-attempt"
+  },
+  {
+    "name": "Length does not restore prior position",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: namespace owns defensive input copy and actual stream cursor"
+  },
+  {
+    "name": "loose unread target tail zero-filled",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: loose fread normal EOF short read has untouched tail"
+  },
+  {
+    "name": "loose cursor moves by requested length",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: loose fread normal EOF short read has untouched tail"
+  },
+  {
+    "name": "shared uncommitted handle counted twice",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: partial move shared handle freed once: loose-move-handle"
+  },
+  {
+    "name": "namespace does not scrub retained backing",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: namespace actual backing scrub/drop distinct from handle close"
+  },
+  {
+    "name": "namespace does not drop retained entry backing",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: namespace actual backing scrub/drop distinct from handle close"
+  },
+  {
+    "name": "retained views ignore generation",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: expected ObjectDisposedException retained view cannot revive on same body"
+  },
+  {
+    "name": "package mode initializer omitted",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual source mode stores"
+  },
+  {
+    "name": "full recycle skips deleting destructor",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: fifth full-pool body closes twice then retires"
+  },
+  {
+    "name": "partial popped destination leaks",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: unpublished partial pack state actually retired: acquire-constructed"
+  }
+]

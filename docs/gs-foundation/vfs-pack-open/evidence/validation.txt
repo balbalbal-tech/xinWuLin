@@ -1,0 +1,194 @@
+Current candidate, official .NET8 SDK, default ProjectReferences, serial -m:1.
+static exit0:
+PASS: 38 full spans, 40 calls, 45 stores/branches, virtual/GOT identities
+static-negatives exit0:
+PASS: 143 static negative checks (call/store/full-span/virtual-slot/GOT/symbol)
+shared-delta exit0:
+PASS: exact approved cache delta reconstructs complete original source; one directory lookup core
+vfs-build-Debug exit0:
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.65
+vfs-Debug exit0:
+PASS: 419 assertions; 72 deterministic exceptional prefixes; original delayed Open/Length/Read/Release and actual reuse
+cache-build-Debug exit0:
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.76
+cache-Debug exit0:
+PASS: 602 assertions; actual ten-slot cache, deferred reads, source-order replacement and resource cleanup
+files-build-Debug exit0:
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.73
+files-Debug exit0:
+PASS 22 source snapshots have no cross-package cache history
+PASS 23 exactly 32 successful mounts accepted
+PASS 24 original settings/maps subset yields traced package origin
+PASS 25 complete pinned input inventory includes rejected PACK variant
+PASS 49 assertions in 25 categories
+pack-release-build-Debug exit0:
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.52
+pack-release-Debug exit0:
+PASS NEW generation bound rejects before exchange
+PASS 5000 exclusive lifecycle operations against independent identity model
+PASS NEW serialized callers have no simultaneously shared live identity
+PASS actual original PAK member copy closes without changing immutable source
+PACKFILE_RELEASE_PASS scenarios=18 checks=30096
+pak-build-Debug exit0:
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.87
+pak-Debug exit0:
+PASS 25 long-offset length threshold at 0xd00/0xd01
+PASS 26 oversized match-offset prefix
+PASS settings_s.pak: 1517 entries, 24863158 bytes, digest ae35a4e2b57fc017b92c223128ec014de0bc73deef5a166bcec3aa79e3bb5a8d
+PASS maps_s.pak: 56068 entries, 158820183 bytes, digest 2c1bba6c99e8fbc68d616b0afc47df1be36743a2212f1f666e6202fd99d246f5
+PASS 58025 assertions, 26 guard categories, both complete original archives
+vfs-build-Release exit0:
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.47
+vfs-Release exit0:
+PASS: 419 assertions; 72 deterministic exceptional prefixes; original delayed Open/Length/Read/Release and actual reuse
+cache-build-Release exit0:
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.05
+cache-Release exit0:
+PASS: 602 assertions; actual ten-slot cache, deferred reads, source-order replacement and resource cleanup
+files-build-Release exit0:
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.81
+files-Release exit0:
+PASS 22 source snapshots have no cross-package cache history
+PASS 23 exactly 32 successful mounts accepted
+PASS 24 original settings/maps subset yields traced package origin
+PASS 25 complete pinned input inventory includes rejected PACK variant
+PASS 49 assertions in 25 categories
+pack-release-build-Release exit0:
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.35
+pack-release-Release exit0:
+PASS NEW generation bound rejects before exchange
+PASS 5000 exclusive lifecycle operations against independent identity model
+PASS NEW serialized callers have no simultaneously shared live identity
+PASS actual original PAK member copy closes without changing immutable source
+PACKFILE_RELEASE_PASS scenarios=18 checks=30096
+pak-build-Release exit0:
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.59
+pak-Release exit0:
+PASS 25 long-offset length threshold at 0xd00/0xd01
+PASS 26 oversized match-offset prefix
+PASS settings_s.pak: 1517 entries, 24863158 bytes, digest ae35a4e2b57fc017b92c223128ec014de0bc73deef5a166bcec3aa79e3bb5a8d
+PASS maps_s.pak: 56068 entries, 158820183 bytes, digest 2c1bba6c99e8fbc68d616b0afc47df1be36743a2212f1f666e6202fd99d246f5
+PASS 58025 assertions, 26 guard categories, both complete original archives
+PASS: current VFS and four unchanged behavioral suites with default references
+
+Compiled behavior mutations:
+PASS mutant: all-miss hint not stored -6
+PASS mutant: warm origin incorrectly uses requested archive -6
+PASS mutant: cold cursor cleared before length -6
+PASS mutant: hot cursor cleared before directory -6
+PASS mutant: metadata decodes too early -6
+PASS mutant: origin uses first mount instead of selected descriptor -6
+PASS mutant: package copy overwrites unwritten target padding -6
+PASS mutant: moved source hint retained instead of cleared -6
+PASS mutant: moved source directory not cleared -6
+PASS mutant: Close clears retained directory -6
+PASS mutant: Read substitutes materialized requested count -6
+PASS mutant: release incorrectly disposes global cache -6
+PASS mutant: lowercase matching disabled -6
+PASS mutant: same-byte lowercase retry skipped -6
+PASS mutant: Length does not restore prior position -6
+PASS mutant: loose unread target tail zero-filled -6
+PASS mutant: loose cursor moves by requested length -6
+PASS mutant: shared uncommitted handle counted twice -6
+PASS mutant: namespace does not scrub retained backing -6
+PASS mutant: namespace does not drop retained entry backing -6
+PASS mutant: retained views ignore generation -6
+PASS mutant: package mode initializer omitted -6
+PASS mutant: full recycle skips deleting destructor -6
+PASS mutant: partial popped destination leaks -6
+PASS: 24 compiled mutants rejected by managed behavior tests
+
+Historical cache source-only21-file snapshot (original source, manifest, checker):
+static exit0:
+PASS:12 source spans, PT_LOAD zero-fill/init/shutdown, exact ID-only ten-slot cache and final destination copy ordering
+static-negatives exit0:
+PASS: 68 static negatives: call/operand/span integrity plus actual global zero-fill producers
+cache-build-Debug exit0:
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.83
+cache-Debug exit0:
+PASS: 602 assertions; actual ten-slot cache, deferred reads, source-order replacement and resource cleanup
+unchanged-pak-build-Debug exit0:
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.89
+unchanged-pak-Debug exit0:
+PASS 24 absolute path member query/missing result
+PASS 25 long-offset length threshold at 0xd00/0xd01
+PASS 26 oversized match-offset prefix
+PASS settings_s.pak: 1517 entries, 24863158 bytes, digest ae35a4e2b57fc017b92c223128ec014de0bc73deef5a166bcec3aa79e3bb5a8d
+PASS maps_s.pak: 56068 entries, 158820183 bytes, digest 2c1bba6c99e8fbc68d616b0afc47df1be36743a2212f1f666e6202fd99d246f5
+PASS 58025 assertions, 26 guard categories, both complete original archives
+cache-build-Release exit0:
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.92
+cache-Release exit0:
+PASS: 602 assertions; actual ten-slot cache, deferred reads, source-order replacement and resource cleanup
+unchanged-pak-build-Release exit0:
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.61
+unchanged-pak-Release exit0:
+PASS 24 absolute path member query/missing result
+PASS 25 long-offset length threshold at 0xd00/0xd01
+PASS 26 oversized match-offset prefix
+PASS settings_s.pak: 1517 entries, 24863158 bytes, digest ae35a4e2b57fc017b92c223128ec014de0bc73deef5a166bcec3aa79e3bb5a8d
+PASS maps_s.pak: 56068 entries, 158820183 bytes, digest 2c1bba6c99e8fbc68d616b0afc47df1be36743a2212f1f666e6202fd99d246f5
+PASS 58025 assertions, 26 guard categories, both complete original archives
+PASS: new package cache and unchanged complete two-archive Pak regressions
+
+Limits: no bare parallel build success claim; native code not run; no whole-server/push claim in this worker. The final whitelist-only snapshot is independently run after this frozen log.

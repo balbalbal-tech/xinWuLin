@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "daabe6f1d1e647e3e741326179313bd62ddc616b",
+  "frozenWhitelistSha256": "52d0a210ce8a971a4deb959c5a7576f12cba24f0ed1920944bb8a25251a83c4a",
+  "newPayloadFiles": 21,
+  "sharedSourceChanges": 1,
+  "unchangedDependencies": 53,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newAssertionsEach": 419,
+    "exceptionPrefixesEach": 72,
+    "oldCacheAssertionsEach": 602,
+    "oldFilesAssertionsEach": 49,
+    "oldPackReleaseAssertionsEach": 30096,
+    "oldPakAssertionsEach": 58025,
+    "staticNegativeChecks": 143,
+    "originalMomentumBytes": 10824,
+    "originalResultsByteIdentical": true,
+    "historicalSourceFiles": 21,
+    "originalStrictManifestCheckerPassed": true,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "independentReview": {
+    "productionBlockers": 0,
+    "reviewedProductionHashesUnchanged": true,
+    "foreignOwnerCopyRetryCacheTerminalTestGapsClosed": true
+  },
+  "workerAdditionalValidation": {
+    "compiledMutantsKilled": 24,
+    "freshSourceOnlyFiles": 76,
+    "bothConfigurationsPassed": true,
+    "historicalCacheBothConfigurationsPassed": true,
+    "source": "vfs-pack-open/evidence/validation.txt"
+  },
+  "parentLogSha256": {
+    "vfs-pack-open-parent-tests.txt": "308c8ea7e1cf2a5cf1ba91fff37c7e87b2570b1b75088501ea54803eb610f027",
+    "vfs-pack-open-parent-history.txt": "cf5c4fc9a20016788d4789489257b527da00884378ddb36b52711990b8115fa8",
+    "vfs-pack-open-parent-clean-build.txt": "444e76dd69ce6aa26196dc49038eb273d306d0cf9a63f4a3fa1a5551afdedbda"
+  },
+  "boundaries": [
+    "NEW closed owned namespace has actual Missing within that namespace only; old observation API missing stays Unobserved.",
+    "Actual same-descriptor metadata/cursor, original temporary/move/clear/destructor order, four-slot reuse and delayed ten-slot cache ownership.",
+    "Loose FILE behavior is a declared immutable owned-memory stream adaptation, not original libc behavior.",
+    "Open/Release partial exceptions are terminal; Length/Read retain prefixes and allow subsequent operations unless the underlying cache itself becomes terminal.",
+    "INI same-arena file read/parse/release and original attempt gate remain separate; no full Init or ServerReady claim."
+  ]
+}

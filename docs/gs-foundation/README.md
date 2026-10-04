@@ -535,6 +535,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The memory-only setup producer](setup-payload/README.md) now owns a real42-byte KG_Buffer, consumes the supplied first-use scalar and exact two uint32 advances, then writes the ten original bytes in order. Only the32 bytes proved unread by the same-ELF consumer receive NEW deterministic zeros. Independent Debug/Release each pass eight scenarios /79,796 assertions,37 failure cases and800 concurrent outputs; the unchanged buffer suite passes200,343 assertions. Direct source witnesses,101,791 pure arithmetic checks and the clean full server pass. Review found and closed a one-slot failed-publication regression gap; worker validation kills seventeen mutants. [Integration evidence](setup-payload-integration.json) distinguishes tested concurrent outputs from untested shutdown races. Actual headroom/send/setup, process-global clock binding and Async initialization remain separate.
 
+## Stage 120: actual closed VFS and normal KPackFile/KAloneFile lifetime
+
+[The normal-stream VFS](vfs-pack-open/README.md) now performs exact/lowercase loose selection and package lookup, moves real temporary state into four-slot file owners, reads through the same descriptor/cursor, and releases actual handles while preserving decoded cache backing. Independent Debug/Release each pass419 new assertions/72 exceptional prefixes and the unchanged Cache602, Files49, PackFileRelease30,096 and Pak58,025 suites. All143 static negatives, the21-file original cache reconstruction and clean full server pass. The original momentum resource remains undecoded through Open/Length, reads10,824 exact bytes, and reopens the same body under a new generation. [Integration evidence](vfs-pack-open-integration.json) records24 worker-killed mutants and the76-file clean snapshot. Same-arena INI loading and the original attempt gate remain the next concrete dependencies.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

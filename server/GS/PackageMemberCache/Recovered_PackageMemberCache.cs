@@ -1,6 +1,10 @@
 using System.Runtime.CompilerServices;
 using Jianxia2.GS;
 [assembly: InternalsVisibleTo("GsFoundation.PackageMemberCache.Tests")]
+// VFS_DESCRIPTOR_BRIDGE_BEGIN
+[assembly: InternalsVisibleTo("Recovered.GsVfsPackOpen")]
+[assembly: InternalsVisibleTo("GsFoundation.VfsPackOpen.Tests")]
+// VFS_DESCRIPTOR_BRIDGE_END
 namespace Jianxia2.Server.GS.PackageMemberCache;
 
 public sealed record New_PackageCacheLimits(int MaxMemberBytes=8*1024*1024,long MaxOwnedAndPendingBytes=64L*1024*1024);
@@ -48,7 +52,7 @@ internal sealed class PackageCacheSlot
 /// <summary>Instance-owned ten-item specialization of the source package member cache.
 /// Actual owned decoded buffers survive member-handle disposal. No VFS/open/Player readiness is implied.
 /// NEW managed monitor and bounded allocation replace original globals/pthread/provider behavior.</summary>
-public sealed class New_OwnedPackageMemberCache : IDisposable
+public sealed partial class New_OwnedPackageMemberCache : IDisposable
 {
  object? gate;Recovered_KapkArchive[]? archives;
  readonly PackageCacheSlot[] slots;
@@ -95,12 +99,9 @@ public sealed class New_OwnedPackageMemberCache : IDisposable
   lock(Gate)
   {
    Live();if(packageIndex<0||packageIndex>=archives!.Length)throw new ArgumentOutOfRangeException(nameof(packageIndex));if(id==0)return null;
-   int hint=Find(id,-1);At("metadata-lookup");
-   if(hint>=0){var s=slots[hint];return new(this,id,checked((short)hint),checked((short)s.PackageIndex),s.DirectoryIndex,s.Length);}
-   var archive=archives[packageIndex];if(!archive.TryFind(id,out var entry))return null;
-   // Directory IDs are unique in the unchanged strict parser; IndexOf obtains the real stored ordinal.
-   int directory=archive.Entries.IndexOf(entry);
-   return new(this,id,-1,checked((short)packageIndex),directory,entry.DecodedSize);
+   // VFS_DESCRIPTOR_LOOKUP_BEGIN: original lookup/allocation order is in the shared core.
+   return FindMemberCore(packageIndex,id,null);
+   // VFS_DESCRIPTOR_LOOKUP_END
   }
  }
  public Recovered_PackageMemberObservation ObserveMember(Recovered_CachedPackageMember m)

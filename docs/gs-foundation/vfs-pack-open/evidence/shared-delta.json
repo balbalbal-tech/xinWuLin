@@ -1,0 +1,41 @@
+{
+  "path": "server/GS/PackageMemberCache/Recovered_PackageMemberCache.cs",
+  "beforeSha256": "6b2be3e32f8569abab763fc0c590b0021c53b8817defd65416592c5436f7538d",
+  "afterSha256": "5d81354f44f6faee10efc1776e3c2231edf474c2578a11bd8b32e77f7f315c46",
+  "legacyOrder": [
+    "same lock",
+    "same Live/package-index/ID0 guards",
+    "Find with actual usage effects",
+    "metadata-lookup observation",
+    "hot cached selection or cold directory lookup",
+    "only then allocate legacy descriptor"
+  ],
+  "newSameInstanceOrder": {
+    "common": [
+      "Find/usage",
+      "Hint store including miss",
+      "metadata-lookup observation"
+    ],
+    "hot": [
+      "Id",
+      "PackageIndex",
+      "DirectoryIndex",
+      "Length",
+      "Cursor"
+    ],
+    "cold": [
+      "DirectoryIndex",
+      "Id",
+      "PackageIndex",
+      "Length",
+      "Cursor"
+    ]
+  },
+  "unchangedBodies": [
+    "Read",
+    "Insert",
+    "ClearSlot",
+    "Dispose"
+  ],
+  "nativeAllocationEquivalenceClaimed": false
+}
