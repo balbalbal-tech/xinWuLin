@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "stage": 159,
+  "parentBaseline": "7518855d1b1f35ded2bd90433a5495ee00a96b52",
+  "frozenManifestSha256": "59fef845a511c60914e783c2e712caf8cf41af7a520b505905bc709c558fc118",
+  "candidatePayloadFiles": 78,
+  "sourceOnlyFiles": 114,
+  "productionShared": 5,
+  "productionNew": 3,
+  "oldTestChanges": 0,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "scenariosEach": 12,
+    "assertionsEach": 460,
+    "actualOwnLoopbackClientsEach": 136,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "testLogSha256": "bdfbaa65fcf7a2cb8cf4ff4543ed1c9c71c9d1d36752dbd1959415449e74761c",
+    "staticGroups": 7,
+    "staticNegativeCases": 6,
+    "sourceRanges": 19,
+    "sourceCalls": 18,
+    "sourceFunctions": 4,
+    "beforeFilesVerifiedAgainstCurrentMain": 40,
+    "cleanServer": {
+      "publishedSourceCommit": "7518855d1b1f35ded2bd90433a5495ee00a96b52",
+      "sourceFiles": 305,
+      "overlays": [
+        {
+          "path": "server/GS/AsyncStream/New_AsyncResourceSession.cs",
+          "sha256": "894ce735cca8f8ee0a9e26960fd714b59a7e443899ecaf63595c1f60ed4b48e2"
+        },
+        {
+          "path": "server/GS/AsyncStream/New_InstalledAsyncOwnership.cs",
+          "sha256": "fe5a7a69a13c6f60322544e681df979d54529f2e9c0ec50efe6779de59c8d777"
+        },
+        {
+          "path": "server/GS/AsyncStream/New_UnpublishedAsyncArena.cs",
+          "sha256": "9b466dc9cdf95d9f99c95e1d12c208648a973ae7d8f11f0b3d1cda29131e23e8"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+          "sha256": "40300f4288cca8b4d4b00a3950f273e1f88c13dd0785d729fb7bc4f6b43cb406"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs",
+          "sha256": "68ec2c6ee284d61eeb84259482647d5775d8f14b9401ac665c645f9cf1e5e91e"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/New_EpollRegistration.cs",
+          "sha256": "156e0959b11a8343b7e768d0996822643416e545d1df0e201867934133e1cc52"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs",
+          "sha256": "01e6d907db361099c6a7f0897f14cf5665be6dca85aabbfa924b43f692bd206e"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/New_LinuxInstalledAsyncOwner.cs",
+          "sha256": "1fb4b04642bb1ca1108e08f9290dbbbd4dd9cd0c81ce5487ddb4ab50382ed56a"
+        }
+      ],
+      "mainCompileItems": 188,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/",
+        "GS/AsyncStream/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "16b2c09c08149d16640d1d174d814378a02e0400823bf982d36ebac5fbf70a36",
+        "GsFoundation.SetupPayload.dll": "87684b6e53765c91e7087bc2367d30f845d5ac0e888e42d84b1aa9dea82bd745",
+        "GsFoundation.SetupSend.LinuxX64.dll": "564b6b70b87ee4a116c19319cf4f1a9da224d17a2f64edc409ac2fc7934480d3",
+        "GsFoundation.SocketStartup.dll": "1ddbc7ec1cc2eebd8a4f4059af5bc6e7a2094e32ba587d86bd4d2a8f586fd28e",
+        "GsFoundation.AsyncStream.dll": "e1cc7d36bc93b2fa0996dbb953b3ecfdffd14ce546bf334b77512d01d464f775"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverExecuted": false,
+      "originalGsExecuted": false
+    },
+    "oldMatrixOrCompiledMutantsRepeated": false
+  },
+  "workerAdditionalValidation": {
+    "newSuite": {
+      "Debug": {
+        "scenarios": 12,
+        "assertions": 460,
+        "actualOwnLoopbackClients": 136
+      },
+      "Release": {
+        "scenarios": 12,
+        "assertions": 460,
+        "actualOwnLoopbackClients": 136
+      }
+    },
+    "historicalRuns": [
+      {
+        "profile": "before",
+        "suite": "AcceptorStartup",
+        "configuration": "Debug",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}"
+      },
+      {
+        "profile": "before",
+        "suite": "AcceptorStartup",
+        "configuration": "Debug",
+        "mode": "--resolver-conflict",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "RESULT isolatedBinding assertions=3"
+      },
+      {
+        "profile": "before",
+        "suite": "AcceptorStartup",
+        "configuration": "Debug",
+        "mode": "--binding-failure",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "RESULT isolatedBinding assertions=3"
+      },
+      {
+        "profile": "before",
+        "suite": "AcceptorStartup",
+        "configuration": "Release",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}"
+      },
+      {
+        "profile": "before",
+        "suite": "AcceptorStartup",
+        "configuration": "Release",
+        "mode": "--resolver-conflict",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "RESULT isolatedBinding assertions=3"
+      },
+      {
+        "profile": "before",
+        "suite": "AcceptorStartup",
+        "configuration": "Release",
+        "mode": "--binding-failure",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "RESULT isolatedBinding assertions=3"
+      },
+      {
+        "profile": "before",
+        "suite": "AcceptCandidate",
+        "configuration": "Debug",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "{\"scenarios\":9,\"checks\":810,\"realAccepted\":79,\"realWouldBlock\":66,\"newFailures\":9,\"flagsBeforeWrapper\":2,\"flagsAfterWrapper\":2,\"fdFlagsBeforeWrapper\":0,\"fdFlagsAfterWrapper\":0,\"countBefore\":66,\"countAfter\":66,\"sourceHelperCompleted\":false,\"setupSends\":0,\"epollRegistrations\":0,\"asyncInstalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"rareErrorsModelOnly\":true}"
+      },
+      {
+        "profile": "before",
+        "suite": "AcceptCandidate",
+        "configuration": "Release",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "{\"scenarios\":9,\"checks\":810,\"realAccepted\":79,\"realWouldBlock\":66,\"newFailures\":9,\"flagsBeforeWrapper\":2,\"flagsAfterWrapper\":2,\"fdFlagsBeforeWrapper\":0,\"fdFlagsAfterWrapper\":0,\"countBefore\":66,\"countAfter\":66,\"sourceHelperCompleted\":false,\"setupSends\":0,\"epollRegistrations\":0,\"asyncInstalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"rareErrorsModelOnly\":true}"
+      },
+      {
+        "profile": "before",
+        "suite": "AsyncUnpublished",
+        "configuration": "Debug",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "{\"scenarios\":8,\"assertions\":13086,\"nativeExecuted\":false}"
+      },
+      {
+        "profile": "before",
+        "suite": "AsyncUnpublished",
+        "configuration": "Release",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "{\"scenarios\":8,\"assertions\":13086,\"nativeExecuted\":false}"
+      },
+      {
+        "profile": "before",
+        "suite": "AsyncInitResources",
+        "configuration": "Debug",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "{\"scenarios\":9,\"assertions\":492,\"actualCandidates\":51,\"sourceGsExecuted\":false,\"formalEpollRegistration\":false,\"callbackExecution\":false}"
+      },
+      {
+        "profile": "before",
+        "suite": "AsyncInitResources",
+        "configuration": "Release",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "{\"scenarios\":9,\"assertions\":492,\"actualCandidates\":51,\"sourceGsExecuted\":false,\"formalEpollRegistration\":false,\"callbackExecution\":false}"
+      },
+      {
+        "profile": "before",
+        "suite": "AsyncResourceRelease",
+        "configuration": "Debug",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "PASS 8 scenarios / 203 assertions / 21 actual own-loopback candidates"
+      },
+      {
+        "profile": "before",
+        "suite": "AsyncResourceRelease",
+        "configuration": "Release",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "PASS 8 scenarios / 203 assertions / 21 actual own-loopback candidates"
+      },
+      {
+        "profile": "before",
+        "suite": "EpollRegistration",
+        "configuration": "Debug",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "PASS 8 scenarios / 310 assertions / 42 actual own-loopback candidates"
+      },
+      {
+        "profile": "before",
+        "suite": "EpollRegistration",
+        "configuration": "Release",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "PASS 8 scenarios / 310 assertions / 42 actual own-loopback candidates"
+      },
+      {
+        "profile": "current",
+        "suite": "AcceptorStartup",
+        "configuration": "Debug",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}"
+      },
+      {
+        "profile": "current",
+        "suite": "AcceptorStartup",
+        "configuration": "Debug",
+        "mode": "--resolver-conflict",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "RESULT isolatedBinding assertions=3"
+      },
+      {
+        "profile": "current",
+        "suite": "AcceptorStartup",
+        "configuration": "Debug",
+        "mode": "--binding-failure",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "RESULT isolatedBinding assertions=3"
+      },
+      {
+        "profile": "current",
+        "suite": "AcceptorStartup",
+        "configuration": "Release",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}"
+      },
+      {
+        "profile": "current",
+        "suite": "AcceptorStartup",
+        "configuration": "Release",
+        "mode": "--resolver-conflict",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "RESULT isolatedBinding assertions=3"
+      },
+      {
+        "profile": "current",
+        "suite": "AcceptorStartup",
+        "configuration": "Release",
+        "mode": "--binding-failure",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "RESULT isolatedBinding assertions=3"
+      },
+      {
+        "profile": "current",
+        "suite": "AcceptCandidate",
+        "configuration": "Debug",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "{\"scenarios\":9,\"checks\":810,\"realAccepted\":79,\"realWouldBlock\":66,\"newFailures\":9,\"flagsBeforeWrapper\":2,\"flagsAfterWrapper\":2,\"fdFlagsBeforeWrapper\":0,\"fdFlagsAfterWrapper\":0,\"countBefore\":68,\"countAfter\":68,\"sourceHelperCompleted\":false,\"setupSends\":0,\"epollRegistrations\":0,\"asyncInstalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"rareErrorsModelOnly\":true}"
+      },
+      {
+        "profile": "current",
+        "suite": "AcceptCandidate",
+        "configuration": "Release",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "{\"scenarios\":9,\"checks\":810,\"realAccepted\":79,\"realWouldBlock\":66,\"newFailures\":9,\"flagsBeforeWrapper\":2,\"flagsAfterWrapper\":2,\"fdFlagsBeforeWrapper\":0,\"fdFlagsAfterWrapper\":0,\"countBefore\":68,\"countAfter\":68,\"sourceHelperCompleted\":false,\"setupSends\":0,\"epollRegistrations\":0,\"asyncInstalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"rareErrorsModelOnly\":true}"
+      },
+      {
+        "profile": "current",
+        "suite": "AsyncUnpublished",
+        "configuration": "Debug",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "{\"scenarios\":8,\"assertions\":13086,\"nativeExecuted\":false}"
+      },
+      {
+        "profile": "current",
+        "suite": "AsyncUnpublished",
+        "configuration": "Release",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "{\"scenarios\":8,\"assertions\":13086,\"nativeExecuted\":false}"
+      },
+      {
+        "profile": "current",
+        "suite": "AsyncInitResources",
+        "configuration": "Debug",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "{\"scenarios\":9,\"assertions\":492,\"actualCandidates\":51,\"sourceGsExecuted\":false,\"formalEpollRegistration\":false,\"callbackExecution\":false}"
+      },
+      {
+        "profile": "current",
+        "suite": "AsyncInitResources",
+        "configuration": "Release",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "{\"scenarios\":9,\"assertions\":492,\"actualCandidates\":51,\"sourceGsExecuted\":false,\"formalEpollRegistration\":false,\"callbackExecution\":false}"
+      },
+      {
+        "profile": "current",
+        "suite": "AsyncResourceRelease",
+        "configuration": "Debug",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "PASS 8 scenarios / 203 assertions / 21 actual own-loopback candidates"
+      },
+      {
+        "profile": "current",
+        "suite": "AsyncResourceRelease",
+        "configuration": "Release",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "PASS 8 scenarios / 203 assertions / 21 actual own-loopback candidates"
+      },
+      {
+        "profile": "current",
+        "suite": "EpollRegistration",
+        "configuration": "Debug",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "PASS 8 scenarios / 310 assertions / 42 actual own-loopback candidates"
+      },
+      {
+        "profile": "current",
+        "suite": "EpollRegistration",
+        "configuration": "Release",
+        "mode": "normal",
+        "buildExit": 0,
+        "runExit": 0,
+        "summary": "PASS 8 scenarios / 310 assertions / 42 actual own-loopback candidates"
+      }
+    ],
+    "successfulBaselineBuilds": 26,
+    "finalWarnings": 0,
+    "finalErrors": 0,
+    "initialBuildFailure": "One test-only nullable dereference, corrected without production change; preserved separately",
+    "compiledMutants": {
+      "compiled": 14,
+      "nonzeroExits": 14,
+      "qualification": "Compiled nonzero exits; terminal errors may be cleanup refusals masking an earlier assertion. No compile failure or timeout counts as detection.",
+      "reviewedResult": {
+        "compiled": 14,
+        "explicitAssertionFailures": 12,
+        "relatedSourceOwnershipOrRefcountGuardRefusals": 2,
+        "buildFailuresCounted": 0,
+        "timeoutsCounted": 0,
+        "unrelatedEnvironmentFailuresCounted": 0
+      }
+    },
+    "static": {
+      "beforeFiles": 40,
+      "shared": 5,
+      "new": 3,
+      "staticGroups": 7,
+      "staticNegativeCases": 6,
+      "regions": 19,
+      "calls": 18,
+      "functions": 4,
+      "originalExecuted": false
+    },
+    "productionShared": 5,
+    "productionNew": 3,
+    "oldTestsChanged": 0,
+    "dependencies": 40,
+    "workerCleanServerBuild": false,
+    "originalExecuted": false,
+    "limits": [
+      "Native Init0 not runtime forced; actual resource steps/NEW failures are tested",
+      "Rare EINTR/fatal accept and native close errors remain labelled model/static/component evidence",
+      "No installed event reader, batch accept, cipher execution, authentication or Ready API",
+      "No new finalizer/reaper; lost wrapper before Dispose remains retained outside pending retry",
+      "Candidate process baseline fd counts differ between before/current; only each process before/after equality is asserted"
+    ]
+  },
+  "boundaries": [
+    "Supported composition is source helper4ab4e6 mode0/identify2 over actual owned loopback candidates. Setup failure closes the same candidate and retries actual accept. Return domain1/-2/-1; NEW policy failures throw.",
+    "Real ADD precedes same-body Init. Output and joint body/candidate/registration authority transfer occur only after completed Init and no-fail prepared commit stores.",
+    "Pre-Init failure uses direct destruction without reference decrement; NEW pre-transfer failure after Init journals actual UnInit return before direct destruction; installed cleanup uses actual Release1-to-0 continuation.",
+    "Old ordinary sessions are revoked on transfer. Matching cleanup remains available after acceptor shutdown without retrying a stale raw descriptor. NEW retirement invalidates the key before DEL.",
+    "Native Init0 and rare errno/close outcomes remain static/model/component evidence where runtime forcing was unavailable. Callback symbols remain inert.",
+    "No batch acceptance/event pump, cipher execution, authenticated session, full server Ready, original GS/vendor/Lua execution, worlddb authority or paused column16 work.",
+    "Explicit Dispose is required. Losing the public wrapper before cleanup is not automatically recovered; the bounded retained slot remains occupied."
+  ],
+  "oldRecoveryArchive": "0742d6b81a231d23ddd7273d6436a7aed46585ce remains an accurate uncompiled historical checkpoint"
+}

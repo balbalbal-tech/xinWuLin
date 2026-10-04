@@ -1,0 +1,265 @@
+{
+  "qualification": "Compiled nonzero exits; terminal errors may be cleanup refusals masking an earlier assertion. No compile failure or timeout counts as detection.",
+  "rows": [
+    {
+      "name": "setup_stops_instead_of_retry",
+      "changedFile": "server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs",
+      "compiled": true,
+      "runExit": -6,
+      "sourceSha256": "1ec407a362db05df54e1b78ea8d3429c1c53183c5552b77147593a15f97f2fcc",
+      "terminalOutput": [
+        "PASS real EAGAIN and labelled rare errno models / NEW profile admission",
+        "PASS public and observed real setup/construct/ADD/Init/transfer/Release",
+        "Unhandled exception. System.Exception: setup failure closed first candidate and performed next real accept",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 12",
+        "   at Program.SetupFailureRetries() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 135",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 401"
+      ],
+      "observedUnhandled": "Unhandled exception. System.Exception: setup failure closed first candidate and performed next real accept",
+      "observedFailureKind": "explicit test assertion"
+    },
+    {
+      "name": "native_add_operation_changed",
+      "changedFile": "server/GS/SetupSendLinuxX64/New_EpollCandidateControl.cs",
+      "compiled": true,
+      "runExit": -6,
+      "sourceSha256": "620441162c3133cc531f56b6cf6bdd523bd149bd6e2b0d3bb4276ce22511d28f",
+      "terminalOutput": [
+        "PASS real EAGAIN and labelled rare errno models / NEW profile admission",
+        "Unhandled exception. System.Exception: public no-probe path executes actual chain",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 12",
+        "   at Program.NormalPublicAndObserved() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 85",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 400"
+      ],
+      "observedUnhandled": "Unhandled exception. System.Exception: public no-probe path executes actual chain",
+      "observedFailureKind": "explicit test assertion"
+    },
+    {
+      "name": "body_authority_marker_omitted",
+      "changedFile": "server/GS/AsyncStream/New_InstalledAsyncOwnership.cs",
+      "compiled": true,
+      "runExit": -6,
+      "sourceSha256": "72130cdf85f39632826a644e27be72cd3226a9d103fe98373913fbd4350ceac0",
+      "terminalOutput": [
+        "   at Jianxia2.Server.GS.NewUnpublishedAsyncArena.NewAsyncResourceSession.NewRequireOwnership(KG_AsyncSocketStream body, NewUnpublishedAsyncArena arena, NewUnpublishedAsyncObject owner, NewInstalledAsyncOwnership authority) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/AsyncStream/New_InstalledAsyncOwnership.cs:line 50",
+        "   at Jianxia2.Server.GS.NewUnpublishedAsyncArena.NewAsyncResourceSession.Acquire(NewUnpublishedAsyncArena arena, NewUnpublishedAsyncObject owner, NewInstalledAsyncOwnership authority) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/AsyncStream/New_AsyncResourceSession.cs:line 132",
+        "   at Jianxia2.Server.GS.NewInstalledAsyncOwnership.Borrow() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/AsyncStream/New_InstalledAsyncOwnership.cs:line 28",
+        "   at Jianxia2.Server.GS.Recovered_KG_SocketServerAcceptor.NewReleaseInstalled(NewFormalOwnershipState state) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs:line 214",
+        "   at Jianxia2.Server.GS.NewLinuxInstalledAsyncOwner.Dispose() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/SetupSendLinuxX64/New_LinuxInstalledAsyncOwner.cs:line 21",
+        "   at Program.NormalPublicAndObserved() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 86",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 400"
+      ],
+      "observedUnhandled": "Unhandled exception. System.InvalidOperationException: This body has no installed authority.",
+      "observedFailureKind": "source ownership/refcount guard"
+    },
+    {
+      "name": "old_candidate_public_close_allowed",
+      "changedFile": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "compiled": true,
+      "runExit": -6,
+      "sourceSha256": "8eb8324812590c8876050f75aaf61061b1261b23f012ecf1ed70d9e8a7adf3dc",
+      "terminalOutput": [
+        "PASS real EAGAIN and labelled rare errno models / NEW profile admission",
+        "Unhandled exception. System.Exception: Expected InvalidOperationException: old public candidate close authority consumed",
+        "   at Program.Throws[T](Action work, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 14",
+        "   at Program.NormalPublicAndObserved() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 105",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 400"
+      ],
+      "observedUnhandled": "Unhandled exception. System.Exception: Expected InvalidOperationException: old public candidate close authority consumed",
+      "observedFailureKind": "explicit test assertion"
+    },
+    {
+      "name": "old_live_body_session_allowed",
+      "changedFile": "server/GS/AsyncStream/New_AsyncResourceSession.cs",
+      "compiled": true,
+      "runExit": -6,
+      "sourceSha256": "0108edaf481473b3bc13990e3802593dc6e3afa3623d6dba4763670ac0a94d11",
+      "terminalOutput": [
+        "PASS actual fixed acquisition/constructor/Init failure prefixes",
+        "PASS partial versus returned UnInit rollback journals",
+        "PASS actual source Release interruption and real allocator-borrow refusal",
+        "Unhandled exception. System.Exception: Expected InvalidOperationException: live old body session is revoked before Dispose",
+        "   at Program.Throws[T](Action work, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 14",
+        "   at Program.LiveTransferRevocationFixture() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 268",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 406"
+      ],
+      "observedUnhandled": "Unhandled exception. System.Exception: Expected InvalidOperationException: live old body session is revoked before Dispose",
+      "observedFailureKind": "explicit test assertion"
+    },
+    {
+      "name": "old_live_candidate_access_allowed",
+      "changedFile": "server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs",
+      "compiled": true,
+      "runExit": -6,
+      "sourceSha256": "79dcd9a448d2d6dfc76bf88daa0d7e3516af557833e6c24f2d8668d35c396252",
+      "terminalOutput": [
+        "PASS actual fixed acquisition/constructor/Init failure prefixes",
+        "PASS partial versus returned UnInit rollback journals",
+        "PASS actual source Release interruption and real allocator-borrow refusal",
+        "Unhandled exception. System.Exception: Expected InvalidOperationException: live old candidate access is revoked before Dispose",
+        "   at Program.Throws[T](Action work, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 14",
+        "   at Program.LiveTransferRevocationFixture() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 269",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 406"
+      ],
+      "observedUnhandled": "Unhandled exception. System.Exception: Expected InvalidOperationException: live old candidate access is revoked before Dispose",
+      "observedFailureKind": "explicit test assertion"
+    },
+    {
+      "name": "old_live_registration_allowed",
+      "changedFile": "server/GS/SetupSendLinuxX64/New_EpollRegistration.cs",
+      "compiled": true,
+      "runExit": -6,
+      "sourceSha256": "0919dc670eb5b6bf1ae4e00af710c9297d60deecfe30c15fe6900d35aeb91471",
+      "terminalOutput": [
+        "PASS actual fixed acquisition/constructor/Init failure prefixes",
+        "PASS partial versus returned UnInit rollback journals",
+        "PASS actual source Release interruption and real allocator-borrow refusal",
+        "Unhandled exception. System.Exception: Expected InvalidOperationException: live old registration session is revoked before Dispose",
+        "   at Program.Throws[T](Action work, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 14",
+        "   at Program.LiveTransferRevocationFixture() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 270",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 406"
+      ],
+      "observedUnhandled": "Unhandled exception. System.Exception: Expected InvalidOperationException: live old registration session is revoked before Dispose",
+      "observedFailureKind": "explicit test assertion"
+    },
+    {
+      "name": "success_epilogue_retires_installed",
+      "changedFile": "server/GS/SetupSendLinuxX64/New_EpollRegistration.cs",
+      "compiled": true,
+      "runExit": -6,
+      "sourceSha256": "9e7e57c2c9aed1636b02ab0dde280f0dcad8b50e0f0e8fbf86f66068220ae3ad",
+      "terminalOutput": [
+        "PASS real EAGAIN and labelled rare errno models / NEW profile admission",
+        "Unhandled exception. System.Exception: successful session exit did not retire registration",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 12",
+        "   at Program.NormalPublicAndObserved() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 93",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 400"
+      ],
+      "observedUnhandled": "Unhandled exception. System.Exception: successful session exit did not retire registration",
+      "observedFailureKind": "explicit test assertion"
+    },
+    {
+      "name": "rollback_return_journal_lost",
+      "changedFile": "server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs",
+      "compiled": true,
+      "runExit": -6,
+      "sourceSha256": "7e4534d07764845c1ae776c105d02e21a6c69420e1d2fce76c21ab4605cd63af",
+      "terminalOutput": [
+        "PASS real failed first setup closes then accepts successful second connection",
+        "PASS actual ADD EEXIST returns-1 and uses unpublished direct cleanup",
+        "PASS actual fixed acquisition/constructor/Init failure prefixes",
+        "Unhandled exception. System.Exception: journal records actual return only",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 12",
+        "   at Program.RollbackReturnJournal() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 207",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 404"
+      ],
+      "observedUnhandled": "Unhandled exception. System.Exception: journal records actual return only",
+      "observedFailureKind": "explicit test assertion"
+    },
+    {
+      "name": "installed_lifetime_skips_release",
+      "changedFile": "server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs",
+      "compiled": true,
+      "runExit": -6,
+      "sourceSha256": "78d79c6ca604bc3ef46c9d32027fcd3a632021d133c1e7e13105a361bd7bcab9",
+      "terminalOutput": [
+        "PASS real EAGAIN and labelled rare errno models / NEW profile admission",
+        "Unhandled exception. System.Exception: same body completed actual Release1->0/UnInit/Destructor/Drop",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 12",
+        "   at Program.NormalPublicAndObserved() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 115",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 400"
+      ],
+      "observedUnhandled": "Unhandled exception. System.Exception: same body completed actual Release1->0/UnInit/Destructor/Drop",
+      "observedFailureKind": "explicit test assertion"
+    },
+    {
+      "name": "closed_acceptor_refuses_matching_cleanup",
+      "changedFile": "server/GS/SetupSendLinuxX64/New_LinuxInstalledAsyncOwner.cs",
+      "compiled": true,
+      "runExit": -6,
+      "sourceSha256": "cc2d74645e26f6152ee10c90eccfa6882ea55f35372f3a6708e6b41f1ac7ec06",
+      "terminalOutput": [
+        "PASS actual ADD EEXIST returns-1 and uses unpublished direct cleanup",
+        "PASS actual fixed acquisition/constructor/Init failure prefixes",
+        "PASS partial versus returned UnInit rollback journals",
+        "Unhandled exception. System.Exception: shutdown-compatible continuation decrements once and returns once",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 12",
+        "   at Program.InstalledReleaseRetries() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 239",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 405"
+      ],
+      "observedUnhandled": "Unhandled exception. System.Exception: shutdown-compatible continuation decrements once and returns once",
+      "observedFailureKind": "explicit test assertion"
+    },
+    {
+      "name": "source_reference_not_decremented",
+      "changedFile": "server/GS/AsyncStream/New_AsyncResourceRelease.cs",
+      "compiled": true,
+      "runExit": -6,
+      "sourceSha256": "bcd228b59c8cc8aa878cde5d455e309ca063edbc9c5672177078da19ec838a4c",
+      "terminalOutput": [
+        "   at Jianxia2.Server.GS.NewUnpublishedAsyncArena.NewAsyncResourceSession.NewCommitInitialRelease() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/AsyncStream/New_AsyncResourceRelease.cs:line 72",
+        "   at Jianxia2.Server.GS.NewLinuxAsyncResourceRelease.Release(NewAsyncResourceSession stream, NewAsyncCandidateAccess accepted, NewAsyncReleaseProbe probe) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs:line 29",
+        "   at Jianxia2.Server.GS.NewLinuxAsyncResourceRelease.Recovered_Release(NewAsyncResourceSession stream, NewAsyncCandidateAccess accepted) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs:line 16",
+        "   at Jianxia2.Server.GS.Recovered_KG_SocketServerAcceptor.NewReleaseInstalled(NewFormalOwnershipState state) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs:line 217",
+        "   at Jianxia2.Server.GS.NewLinuxInstalledAsyncOwner.Dispose() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/SetupSendLinuxX64/New_LinuxInstalledAsyncOwner.cs:line 21",
+        "   at Program.NormalPublicAndObserved() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 86",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 400"
+      ],
+      "observedUnhandled": "Unhandled exception. System.InvalidOperationException: Initial resource reference did not reach zero.",
+      "observedFailureKind": "source ownership/refcount guard"
+    },
+    {
+      "name": "completed_root_budget_not_returned",
+      "changedFile": "server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs",
+      "compiled": true,
+      "runExit": -6,
+      "sourceSha256": "7c8436f3fe2fb91a959e911ec91e38cd72ccb1e14ede94ac5559657022236db1",
+      "terminalOutput": [
+        "Unhandled exception. System.Exception: empty accept acquired no body or slot",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 12",
+        "   at Program.EmptyAndDomains() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 71",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 399"
+      ],
+      "observedUnhandled": "Unhandled exception. System.Exception: empty accept acquired no body or slot",
+      "observedFailureKind": "explicit test assertion"
+    },
+    {
+      "name": "native_key_not_actual_binding",
+      "changedFile": "server/GS/SetupSendLinuxX64/New_EpollCandidateControl.cs",
+      "compiled": true,
+      "runExit": -6,
+      "sourceSha256": "2b34b3af6175ae67897cd4b035f2e74504d37f72dc0f9858d45efcb8548d8d43",
+      "terminalOutput": [
+        "PASS real EAGAIN and labelled rare errno models / NEW profile admission",
+        "Unhandled exception. System.Exception: kernel copied installed key after formal out",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 12",
+        "   at Program.NormalPublicAndObserved() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 113",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 400"
+      ],
+      "observedUnhandled": "Unhandled exception. System.Exception: kernel copied installed key after formal out",
+      "observedFailureKind": "explicit test assertion"
+    }
+  ],
+  "reviewedResult": {
+    "compiled": 14,
+    "explicitAssertionFailures": 12,
+    "relatedSourceOwnershipOrRefcountGuardRefusals": 2,
+    "buildFailuresCounted": 0,
+    "timeoutsCounted": 0,
+    "unrelatedEnvironmentFailuresCounted": 0
+  }
+}

@@ -14,7 +14,7 @@ The existing source data, proved earlier fields, conversion-provenance records a
 
 - The [shared momentum member](../gs-foundation/player-momentum/README.md) now composes General/Specified rules, actual16-rule/464-binding mapping, same-arena file/INI/Release and the original cold/warm attempt gate; the enclosing Player construction remains incomplete
 - Actual Lua reference records, cold receiver initialization, the base opener and eleven-entry host registration are accepted; remaining host setup and executable functions still do not establish a complete VM
-- Owned raw ingress, listener/candidate setup and internal Async Init/UnInit resources are accepted; formal installation, event handling and authentication remain separate
+- Owned raw ingress, listener/candidate setup, internal Async Init/UnInit resources and fixed mode0/identify2 formal installation/ownership transfer are accepted; batch acceptance, event handling and authentication remain separate
 
 These are broad accepted areas, not a second live milestone list. The [startup readiness checklist](STARTUP_READINESS.md) and [foundation index](../gs-foundation/README.md) identify the latest exact boundaries and evidence.
 

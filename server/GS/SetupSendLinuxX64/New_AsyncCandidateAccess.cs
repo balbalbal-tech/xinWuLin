@@ -17,11 +17,12 @@ public sealed partial class NewLinuxAcceptedCandidate
         private readonly int threadId = Environment.CurrentManagedThreadId;
         private bool ended;
         private NewAsyncCandidateAccess(NewLinuxAcceptedCandidate candidate) => this.candidate = candidate;
-        internal static NewAsyncCandidateAccess Acquire(NewLinuxAcceptedCandidate candidate)
+        internal static NewAsyncCandidateAccess Acquire(NewLinuxAcceptedCandidate candidate, NewInstalledAsyncOwnership? authority = null)
         {
             Monitor.Enter(candidate.gate);
             try
             {
+                NewRequireInstalledOwnership(candidate, authority);
                 // A paired, already-retired candidate remains usable only for matched cleanup.
                 ObjectDisposedException.ThrowIf(candidate.closed && candidate.newAsyncBodyIdentity is null, candidate);
                 if (candidate.newActiveAsyncAccess != 0) throw new InvalidOperationException("One synchronous Async access per candidate.");
@@ -38,7 +39,7 @@ public sealed partial class NewLinuxAcceptedCandidate
         private void RequireThread()
         { if (Environment.CurrentManagedThreadId != threadId) throw new InvalidOperationException("Async candidate access belongs to its creating thread."); }
         internal void RequireActive()
-        { RequireThread(); ObjectDisposedException.ThrowIf(ended, this); }
+        { RequireThread(); ObjectDisposedException.ThrowIf(ended, this); if (newTransferredAway) throw new InvalidOperationException("Candidate access transferred its authority."); }
         internal object ActualCandidateIdentity { get { RequireActive(); return candidate; } }
         internal NewAsyncInitInputs Inputs
         {

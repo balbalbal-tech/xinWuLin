@@ -1,0 +1,334 @@
+setup_stops_instead_of_retry
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/GsFoundation.FormalAccept.Tests.csproj (in 81 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj (in 72 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/SocketStartup/GsFoundation.SocketStartup.csproj (in 1 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj (in 1 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/SetupPayload/GsFoundation.SetupPayload.csproj (in 0.7 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/AsyncStream/GsFoundation.AsyncStream.csproj (in 0.6 ms).
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.FormalAccept.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/formal-accept/bin/tests/Release/net8.0/GsFoundation.FormalAccept.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:10.78
+PASS real EAGAIN and labelled rare errno models / NEW profile admission
+PASS public and observed real setup/construct/ADD/Init/transfer/Release
+Unhandled exception. System.Exception: setup failure closed first candidate and performed next real accept
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 12
+   at Program.SetupFailureRetries() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 135
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 401
+native_add_operation_changed
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.FormalAccept.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/formal-accept/bin/tests/Release/net8.0/GsFoundation.FormalAccept.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.44
+PASS real EAGAIN and labelled rare errno models / NEW profile admission
+Unhandled exception. System.Exception: public no-probe path executes actual chain
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 12
+   at Program.NormalPublicAndObserved() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 85
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 400
+body_authority_marker_omitted
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.FormalAccept.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/formal-accept/bin/tests/Release/net8.0/GsFoundation.FormalAccept.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.07
+PASS real EAGAIN and labelled rare errno models / NEW profile admission
+Unhandled exception. System.InvalidOperationException: This body has no installed authority.
+   at Jianxia2.Server.GS.NewUnpublishedAsyncArena.NewAsyncResourceSession.NewRequireOwnership(KG_AsyncSocketStream body, NewUnpublishedAsyncArena arena, NewUnpublishedAsyncObject owner, NewInstalledAsyncOwnership authority) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/AsyncStream/New_InstalledAsyncOwnership.cs:line 50
+   at Jianxia2.Server.GS.NewUnpublishedAsyncArena.NewAsyncResourceSession.Acquire(NewUnpublishedAsyncArena arena, NewUnpublishedAsyncObject owner, NewInstalledAsyncOwnership authority) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/AsyncStream/New_AsyncResourceSession.cs:line 132
+   at Jianxia2.Server.GS.NewInstalledAsyncOwnership.Borrow() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/AsyncStream/New_InstalledAsyncOwnership.cs:line 28
+   at Jianxia2.Server.GS.Recovered_KG_SocketServerAcceptor.NewReleaseInstalled(NewFormalOwnershipState state) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs:line 214
+   at Jianxia2.Server.GS.NewLinuxInstalledAsyncOwner.Dispose() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/SetupSendLinuxX64/New_LinuxInstalledAsyncOwner.cs:line 21
+   at Program.NormalPublicAndObserved() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 86
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 400
+old_candidate_public_close_allowed
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.FormalAccept.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/formal-accept/bin/tests/Release/net8.0/GsFoundation.FormalAccept.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.19
+PASS real EAGAIN and labelled rare errno models / NEW profile admission
+Unhandled exception. System.Exception: Expected InvalidOperationException: old public candidate close authority consumed
+   at Program.Throws[T](Action work, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 14
+   at Program.NormalPublicAndObserved() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 105
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 400
+old_live_body_session_allowed
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.FormalAccept.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/formal-accept/bin/tests/Release/net8.0/GsFoundation.FormalAccept.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.78
+PASS real EAGAIN and labelled rare errno models / NEW profile admission
+PASS public and observed real setup/construct/ADD/Init/transfer/Release
+PASS real failed first setup closes then accepts successful second connection
+PASS actual ADD EEXIST returns-1 and uses unpublished direct cleanup
+PASS actual fixed acquisition/constructor/Init failure prefixes
+PASS partial versus returned UnInit rollback journals
+PASS actual source Release interruption and real allocator-borrow refusal
+Unhandled exception. System.Exception: Expected InvalidOperationException: live old body session is revoked before Dispose
+   at Program.Throws[T](Action work, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 14
+   at Program.LiveTransferRevocationFixture() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 268
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 406
+old_live_candidate_access_allowed
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.FormalAccept.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/formal-accept/bin/tests/Release/net8.0/GsFoundation.FormalAccept.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.14
+PASS real EAGAIN and labelled rare errno models / NEW profile admission
+PASS public and observed real setup/construct/ADD/Init/transfer/Release
+PASS real failed first setup closes then accepts successful second connection
+PASS actual ADD EEXIST returns-1 and uses unpublished direct cleanup
+PASS actual fixed acquisition/constructor/Init failure prefixes
+PASS partial versus returned UnInit rollback journals
+PASS actual source Release interruption and real allocator-borrow refusal
+Unhandled exception. System.Exception: Expected InvalidOperationException: live old candidate access is revoked before Dispose
+   at Program.Throws[T](Action work, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 14
+   at Program.LiveTransferRevocationFixture() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 269
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 406
+old_live_registration_allowed
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.FormalAccept.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/formal-accept/bin/tests/Release/net8.0/GsFoundation.FormalAccept.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.13
+PASS real EAGAIN and labelled rare errno models / NEW profile admission
+PASS public and observed real setup/construct/ADD/Init/transfer/Release
+PASS real failed first setup closes then accepts successful second connection
+PASS actual ADD EEXIST returns-1 and uses unpublished direct cleanup
+PASS actual fixed acquisition/constructor/Init failure prefixes
+PASS partial versus returned UnInit rollback journals
+PASS actual source Release interruption and real allocator-borrow refusal
+Unhandled exception. System.Exception: Expected InvalidOperationException: live old registration session is revoked before Dispose
+   at Program.Throws[T](Action work, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 14
+   at Program.LiveTransferRevocationFixture() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 270
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 406
+success_epilogue_retires_installed
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.FormalAccept.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/formal-accept/bin/tests/Release/net8.0/GsFoundation.FormalAccept.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.05
+PASS real EAGAIN and labelled rare errno models / NEW profile admission
+Unhandled exception. System.Exception: successful session exit did not retire registration
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 12
+   at Program.NormalPublicAndObserved() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 93
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 400
+rollback_return_journal_lost
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.FormalAccept.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/formal-accept/bin/tests/Release/net8.0/GsFoundation.FormalAccept.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.07
+PASS real EAGAIN and labelled rare errno models / NEW profile admission
+PASS public and observed real setup/construct/ADD/Init/transfer/Release
+PASS real failed first setup closes then accepts successful second connection
+PASS actual ADD EEXIST returns-1 and uses unpublished direct cleanup
+PASS actual fixed acquisition/constructor/Init failure prefixes
+Unhandled exception. System.Exception: journal records actual return only
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 12
+   at Program.RollbackReturnJournal() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 207
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 404
+installed_lifetime_skips_release
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.FormalAccept.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/formal-accept/bin/tests/Release/net8.0/GsFoundation.FormalAccept.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.13
+PASS real EAGAIN and labelled rare errno models / NEW profile admission
+Unhandled exception. System.Exception: same body completed actual Release1->0/UnInit/Destructor/Drop
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 12
+   at Program.NormalPublicAndObserved() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 115
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 400
+closed_acceptor_refuses_matching_cleanup
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.FormalAccept.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/formal-accept/bin/tests/Release/net8.0/GsFoundation.FormalAccept.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.11
+PASS real EAGAIN and labelled rare errno models / NEW profile admission
+PASS public and observed real setup/construct/ADD/Init/transfer/Release
+PASS real failed first setup closes then accepts successful second connection
+PASS actual ADD EEXIST returns-1 and uses unpublished direct cleanup
+PASS actual fixed acquisition/constructor/Init failure prefixes
+PASS partial versus returned UnInit rollback journals
+Unhandled exception. System.Exception: shutdown-compatible continuation decrements once and returns once
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 12
+   at Program.InstalledReleaseRetries() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 239
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 405
+source_reference_not_decremented
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.FormalAccept.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/formal-accept/bin/tests/Release/net8.0/GsFoundation.FormalAccept.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.81
+PASS real EAGAIN and labelled rare errno models / NEW profile admission
+Unhandled exception. System.InvalidOperationException: Initial resource reference did not reach zero.
+   at Jianxia2.Server.GS.NewUnpublishedAsyncArena.NewAsyncResourceSession.NewCommitInitialRelease() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/AsyncStream/New_AsyncResourceRelease.cs:line 72
+   at Jianxia2.Server.GS.NewLinuxAsyncResourceRelease.Release(NewAsyncResourceSession stream, NewAsyncCandidateAccess accepted, NewAsyncReleaseProbe probe) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs:line 29
+   at Jianxia2.Server.GS.NewLinuxAsyncResourceRelease.Recovered_Release(NewAsyncResourceSession stream, NewAsyncCandidateAccess accepted) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs:line 16
+   at Jianxia2.Server.GS.Recovered_KG_SocketServerAcceptor.NewReleaseInstalled(NewFormalOwnershipState state) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs:line 217
+   at Jianxia2.Server.GS.NewLinuxInstalledAsyncOwner.Dispose() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/server/GS/SetupSendLinuxX64/New_LinuxInstalledAsyncOwner.cs:line 21
+   at Program.NormalPublicAndObserved() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 86
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 400
+completed_root_budget_not_returned
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.FormalAccept.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/formal-accept/bin/tests/Release/net8.0/GsFoundation.FormalAccept.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.82
+Unhandled exception. System.Exception: empty accept acquired no body or slot
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 12
+   at Program.EmptyAndDomains() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 71
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 399
+native_key_not_actual_binding
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.FormalAccept.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/runtime/gs-foundation/formal-accept/bin/tests/Release/net8.0/GsFoundation.FormalAccept.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.33
+PASS real EAGAIN and labelled rare errno models / NEW profile admission
+Unhandled exception. System.Exception: kernel copied installed key after formal out
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 12
+   at Program.NormalPublicAndObserved() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 113
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 16
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-formal-accept-validation/runtime/formal-mutants-sdnurxbc/tests/GsFoundation.FormalAccept/Program.cs:line 400

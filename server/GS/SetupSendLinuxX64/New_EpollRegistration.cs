@@ -7,7 +7,7 @@ using CandidateAccess = Jianxia2.Server.GS.NewLinuxAcceptedCandidate.NewAsyncCan
 
 namespace Jianxia2.Server.GS;
 
-internal enum NewEpollRegistrationState { Prepared, AddedUnpublished, AddFailed, RetiredWithoutAdd, RetiredRemoved, RetiredUncertain }
+internal enum NewEpollRegistrationState { Prepared, AddedUnpublished, Installed, AddFailed, RetiredWithoutAdd, RetiredRemoved, RetiredUncertain }
 internal enum NewEpollRetirementReason { None, NotAdded, DeleteReturnedZero, DeleteFailed, CandidateRetired, EpollRetired, ManagedFailure, EpollShutdown }
 internal enum NewEpollKeyObservation { Unknown, ForeignGeneration, Retired, WrongBinding, BoundButUnpublished }
 internal readonly record struct NewEpollCloseObservation(bool CallStarted, bool Returned, int? Result, int? Error);
@@ -70,6 +70,7 @@ internal sealed class NewEpollRegistration
     internal bool AddCallStarted, AddReturned, DeleteCallStarted, DeleteReturned;
     internal int AddResult, AddError, DeleteResult, DeleteError;
     internal Exception? CleanupException;
+    internal object? InstalledBindingIdentity;
     private NewEpollRegistration(NewEpollRegistry registry, object body, NewLinuxAcceptedCandidate candidate)
     { Registry = registry; Body = body; Candidate = candidate; Key = NewEpollIdentitySequence.Next(); }
     internal static NewEpollRegistration Bind(NewEpollRegistry registry, BodySession body, CandidateAccess candidate)
@@ -174,7 +175,7 @@ internal sealed class NewEpollRegistry
         Exception? first = null;
         foreach (var record in entries)
         {
-            if (record is null || record.IsRetired) continue;
+            if (record is null || record.IsRetired || record.State == NewEpollRegistrationState.Installed) continue;
             try { Retire(record); } catch (Exception error) { first ??= error; }
         }
         if (first is not null) throw first;
@@ -219,7 +220,7 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
     private int newActiveEpollRegistrationSessions;
     internal NewEpollRegistrationSession New_BorrowEpollRegistrationSession() => NewEpollRegistrationSession.Acquire(this, null);
     internal NewEpollRegistrationSession New_BorrowEpollRegistrationForTest(NewEpollRegistrationProbe probe) => NewEpollRegistrationSession.Acquire(this, probe);
-    internal sealed class NewEpollRegistrationSession : IDisposable
+    internal sealed partial class NewEpollRegistrationSession : IDisposable
     {
         private readonly Recovered_KG_SocketServerAcceptor acceptor;
         private readonly NewEpollRegistry registry;
@@ -246,10 +247,10 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
         }
         private void RequireThread()
         { if (Environment.CurrentManagedThreadId != threadId) throw new InvalidOperationException("Registration session belongs to its creating thread."); }
-        private void RequireActive() { RequireThread(); ObjectDisposedException.ThrowIf(ended, this); }
+        private void RequireActive() { RequireThread(); ObjectDisposedException.ThrowIf(ended, this); if (newPublicationCommitted) throw new InvalidOperationException("Registration session transferred its authority."); }
         internal NewEpollRegistration AddUnpublished(BodySession body, CandidateAccess candidate)
         {
-            RequireActive(); ArgumentNullException.ThrowIfNull(body); ArgumentNullException.ThrowIfNull(candidate);
+            RequireActive(); NewRequireAdmissionRole(); ArgumentNullException.ThrowIfNull(body); ArgumentNullException.ThrowIfNull(candidate);
             probe?.Inject(NewEpollRegistrationFault.BeforeReserve);
             var record = registry.Reserve(body, candidate);
             try
@@ -283,7 +284,7 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
         public void Dispose()
         {
             RequireThread(); if (ended) return;
-            try { registry.RetireAll(); }
+            try { if (newCleanupState is null && !newPublicationCommitted) registry.RetireAll(); }
             finally { ended = true; acceptor.newActiveEpollRegistrationSessions--; Monitor.Exit(acceptor.gate); }
         }
     }

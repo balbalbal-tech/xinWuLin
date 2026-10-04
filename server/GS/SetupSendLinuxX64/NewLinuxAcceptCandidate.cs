@@ -133,6 +133,7 @@ public sealed partial class NewLinuxAcceptedCandidate : IDisposable
         lock (gate)
         {
             if (newActiveAsyncAccess != 0) throw new InvalidOperationException("Cannot dispose candidate while Async resource access is active.");
+            if (!closed && newInstalledOwnership is not null) throw new InvalidOperationException("Candidate public close authority has transferred.");
             NewDisposeOwnedUnderGate();
         }
     }

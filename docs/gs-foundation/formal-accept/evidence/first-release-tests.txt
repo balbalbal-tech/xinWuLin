@@ -1,0 +1,13 @@
+PASS real EAGAIN and labelled rare errno models / NEW profile admission
+PASS public and observed real setup/construct/ADD/Init/transfer/Release
+PASS real failed first setup closes then accepts successful second connection
+PASS actual ADD EEXIST returns-1 and uses unpublished direct cleanup
+PASS actual fixed acquisition/constructor/Init failure prefixes
+PASS partial versus returned UnInit rollback journals
+PASS actual source Release interruption and real allocator-borrow refusal
+PASS actual live sessions lose authority before their Dispose
+PASS shutdown/concurrent Dispose and natural descriptor reuse
+PASS actual copied stale key and foreign installed-owner refusal
+PASS actual bounded owner and receive backing budgets
+PASS bounded retained cleanup failure and post-shutdown retry
+PASS 12 scenarios / 460 assertions / 136 actual own-loopback clients

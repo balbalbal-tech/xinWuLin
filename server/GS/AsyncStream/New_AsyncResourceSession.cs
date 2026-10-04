@@ -123,12 +123,13 @@ public sealed partial class NewUnpublishedAsyncArena
         private bool ended;
         private NewAsyncResourceSession(NewUnpublishedAsyncArena arena, NewUnpublishedAsyncObject owner, KG_AsyncSocketStream body, Recovered_KgBufferAllocator buffers)
         { this.arena = arena; this.owner = owner; this.body = body; this.buffers = buffers; }
-        internal static NewAsyncResourceSession Acquire(NewUnpublishedAsyncArena arena, NewUnpublishedAsyncObject owner)
+        internal static NewAsyncResourceSession Acquire(NewUnpublishedAsyncArena arena, NewUnpublishedAsyncObject owner, NewInstalledAsyncOwnership? authority = null)
         {
             Monitor.Enter(arena.gate);
             try
             {
                 KG_AsyncSocketStream body = arena.RequireLive(owner);
+                NewRequireOwnership(body, arena, owner, authority);
                 if (arena.newActiveResourceSessions != 0) throw new InvalidOperationException("Only one synchronous resource session per arena.");
                 arena.newResourceBuffers ??= new(new(payloadBytes: 65536, storageBytes: 2 * 1024 * 1024,
                     buffers: arena.ObjectLimit, references: arena.ObjectLimit));
@@ -139,7 +140,7 @@ public sealed partial class NewUnpublishedAsyncArena
             catch { Monitor.Exit(arena.gate); throw; }
         }
         private void RequireThread()
-        { if (Environment.CurrentManagedThreadId != threadId) throw new InvalidOperationException("Resource session belongs to its creating thread."); }
+        { NewRequireCreatingThread(); if (newTransferredAway) throw new InvalidOperationException("Resource session transferred its authority."); }
         private void RequireActive()
         { RequireThread(); ObjectDisposedException.ThrowIf(ended || body.NewOwnershipDropped, this); }
         internal object ActualBodyIdentity { get { RequireActive(); return body; } }
@@ -182,7 +183,7 @@ public sealed partial class NewUnpublishedAsyncArena
         internal void FinishUnInit(bool actualRetirement) { RequireActive(); body.NewFinishSourceUnInit(actualRetirement); }
         public void Dispose()
         {
-            RequireThread(); if (ended) return;
+            NewRequireCreatingThread(); if (ended) return;
             ended = true; arena.newActiveResourceSessions--; Monitor.Exit(arena.gate);
         }
         // Observation only. No production initializer uses any test getter.

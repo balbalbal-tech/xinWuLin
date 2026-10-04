@@ -90,7 +90,8 @@ public sealed partial class NewUnpublishedAsyncArena : IDisposable
     }
     private static void RequireResourceEmpty(KG_AsyncSocketStream body)
     {
-        if (body.NewResourceRelease is NewAsyncReleaseProgress.Pending or NewAsyncReleaseProgress.UnInitCompleted ||
+        if (body.NewInstalledOwnership is not null ||
+            body.NewResourceRelease is NewAsyncReleaseProgress.Pending or NewAsyncReleaseProgress.UnInitCompleted ||
             body.Recovered_BufferAt58 is not null || body.Recovered_DataAt68 is not null || body.Recovered_DescriptorAt28 != -1 || body.NewOwnedReceiveBuffer is not null ||
             body.NewResourcePhase is NewAsyncResourcePhase.Initialized or NewAsyncResourcePhase.Uninitializing)
             throw new InvalidOperationException("NEW direct destruction requires no owned buffer/data or descriptor.");
@@ -102,7 +103,12 @@ public sealed partial class NewUnpublishedAsyncArena : IDisposable
     /// <summary>NEW independent copy of source-byte knownness, including unknown +0x98.</summary>
     public byte[] NewCopySourceKnownness(NewUnpublishedAsyncObject owner)
     {
-        lock (gate) return RequireLive(owner).NewCopyKnownness();
+        lock (gate)
+        {
+            KG_AsyncSocketStream body = RequireLive(owner);
+            if (body.NewInstalledOwnership is not null) throw new InvalidOperationException("Old owner observation authority has transferred.");
+            return body.NewCopyKnownness();
+        }
     }
     private void RequireOwner(NewUnpublishedAsyncObject owner)
     {
