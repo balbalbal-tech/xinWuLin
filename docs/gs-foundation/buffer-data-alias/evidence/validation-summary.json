@@ -1,0 +1,179 @@
+{
+  "newSuite": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "scenarios": 11,
+    "assertions": 1506
+  },
+  "oldSuiteRuns": [
+    {
+      "scenarios": 11,
+      "assertions": 200380,
+      "profile": "before-source-before-tests",
+      "configuration": "Debug",
+      "module": "TransportBuffer",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 79851,
+      "profile": "before-source-before-tests",
+      "configuration": "Debug",
+      "module": "SetupPayload",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 8,
+      "assertions": 147,
+      "profile": "before-source-before-tests",
+      "configuration": "Debug",
+      "module": "SetupSend.LinuxX64",
+      "mode": "normal"
+    },
+    {
+      "assertions": 8,
+      "profile": "before-source-before-tests",
+      "configuration": "Debug",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--resolver-conflict"
+    },
+    {
+      "assertions": 8,
+      "profile": "before-source-before-tests",
+      "configuration": "Debug",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--binding-failure"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 200380,
+      "profile": "before-source-before-tests",
+      "configuration": "Release",
+      "module": "TransportBuffer",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 79851,
+      "profile": "before-source-before-tests",
+      "configuration": "Release",
+      "module": "SetupPayload",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 8,
+      "assertions": 147,
+      "profile": "before-source-before-tests",
+      "configuration": "Release",
+      "module": "SetupSend.LinuxX64",
+      "mode": "normal"
+    },
+    {
+      "assertions": 8,
+      "profile": "before-source-before-tests",
+      "configuration": "Release",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--resolver-conflict"
+    },
+    {
+      "assertions": 8,
+      "profile": "before-source-before-tests",
+      "configuration": "Release",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--binding-failure"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 200380,
+      "profile": "current-source-before-tests",
+      "configuration": "Debug",
+      "module": "TransportBuffer",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 79851,
+      "profile": "current-source-before-tests",
+      "configuration": "Debug",
+      "module": "SetupPayload",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 8,
+      "assertions": 147,
+      "profile": "current-source-before-tests",
+      "configuration": "Debug",
+      "module": "SetupSend.LinuxX64",
+      "mode": "normal"
+    },
+    {
+      "assertions": 8,
+      "profile": "current-source-before-tests",
+      "configuration": "Debug",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--resolver-conflict"
+    },
+    {
+      "assertions": 8,
+      "profile": "current-source-before-tests",
+      "configuration": "Debug",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--binding-failure"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 200380,
+      "profile": "current-source-before-tests",
+      "configuration": "Release",
+      "module": "TransportBuffer",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 79851,
+      "profile": "current-source-before-tests",
+      "configuration": "Release",
+      "module": "SetupPayload",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 8,
+      "assertions": 147,
+      "profile": "current-source-before-tests",
+      "configuration": "Release",
+      "module": "SetupSend.LinuxX64",
+      "mode": "normal"
+    },
+    {
+      "assertions": 8,
+      "profile": "current-source-before-tests",
+      "configuration": "Release",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--resolver-conflict"
+    },
+    {
+      "assertions": 8,
+      "profile": "current-source-before-tests",
+      "configuration": "Release",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--binding-failure"
+    }
+  ],
+  "builds": 14,
+  "warnings": 0,
+  "errors": 0,
+  "mutantsCompiledAndKilled": 19,
+  "newStaticTests": 4,
+  "oldStaticTests": 7,
+  "onlyProductionChange": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+  "afterSha256": "7da58fccd3e83c72403bb07e9b16266e5fe8a6aab0acd72876e64f537174ba6b",
+  "originalGsExecuted": false,
+  "cleanLatestMain": "parent-owned validation; not claimed here",
+  "limits": [
+    "already-extracted Span values cannot be revoked; internal callers must obey synchronous lease lifetime",
+    "counter-wrap fixtures are observation-only models",
+    "this slice does not execute Async Init or source GetData machine code"
+  ]
+}

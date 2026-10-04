@@ -1,0 +1,158 @@
+{
+  "runs": [
+    {
+      "scenarios": 11,
+      "assertions": 200380,
+      "profile": "before-source-before-tests",
+      "configuration": "Debug",
+      "module": "TransportBuffer",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 79851,
+      "profile": "before-source-before-tests",
+      "configuration": "Debug",
+      "module": "SetupPayload",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 8,
+      "assertions": 147,
+      "profile": "before-source-before-tests",
+      "configuration": "Debug",
+      "module": "SetupSend.LinuxX64",
+      "mode": "normal"
+    },
+    {
+      "assertions": 8,
+      "profile": "before-source-before-tests",
+      "configuration": "Debug",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--resolver-conflict"
+    },
+    {
+      "assertions": 8,
+      "profile": "before-source-before-tests",
+      "configuration": "Debug",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--binding-failure"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 200380,
+      "profile": "before-source-before-tests",
+      "configuration": "Release",
+      "module": "TransportBuffer",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 79851,
+      "profile": "before-source-before-tests",
+      "configuration": "Release",
+      "module": "SetupPayload",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 8,
+      "assertions": 147,
+      "profile": "before-source-before-tests",
+      "configuration": "Release",
+      "module": "SetupSend.LinuxX64",
+      "mode": "normal"
+    },
+    {
+      "assertions": 8,
+      "profile": "before-source-before-tests",
+      "configuration": "Release",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--resolver-conflict"
+    },
+    {
+      "assertions": 8,
+      "profile": "before-source-before-tests",
+      "configuration": "Release",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--binding-failure"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 200380,
+      "profile": "current-source-before-tests",
+      "configuration": "Debug",
+      "module": "TransportBuffer",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 79851,
+      "profile": "current-source-before-tests",
+      "configuration": "Debug",
+      "module": "SetupPayload",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 8,
+      "assertions": 147,
+      "profile": "current-source-before-tests",
+      "configuration": "Debug",
+      "module": "SetupSend.LinuxX64",
+      "mode": "normal"
+    },
+    {
+      "assertions": 8,
+      "profile": "current-source-before-tests",
+      "configuration": "Debug",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--resolver-conflict"
+    },
+    {
+      "assertions": 8,
+      "profile": "current-source-before-tests",
+      "configuration": "Debug",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--binding-failure"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 200380,
+      "profile": "current-source-before-tests",
+      "configuration": "Release",
+      "module": "TransportBuffer",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 11,
+      "assertions": 79851,
+      "profile": "current-source-before-tests",
+      "configuration": "Release",
+      "module": "SetupPayload",
+      "mode": "normal"
+    },
+    {
+      "scenarios": 8,
+      "assertions": 147,
+      "profile": "current-source-before-tests",
+      "configuration": "Release",
+      "module": "SetupSend.LinuxX64",
+      "mode": "normal"
+    },
+    {
+      "assertions": 8,
+      "profile": "current-source-before-tests",
+      "configuration": "Release",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--resolver-conflict"
+    },
+    {
+      "assertions": 8,
+      "profile": "current-source-before-tests",
+      "configuration": "Release",
+      "module": "SetupSend.LinuxX64",
+      "mode": "--binding-failure"
+    }
+  ],
+  "originalGsExecuted": false,
+  "network": "existing own-loopback send tests only"
+}

@@ -619,6 +619,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The fixed rehash path](lua-node-rehash/README.md) owns both actual node blocks, publishes and initializes64 nodes in original order, reinserts each old non-nil value, then releases the old block before completing pending tinsert. All35 registration entries now finish. Independent Release acceptance passes143 scenarios/7,027 checks,20,510 source/graph/phase checks and47 compatibility checks;418 before files reconstruct exactly and the latest clean server builds0/0. [Integration evidence](lua-node-rehash-integration.json) distinguishes the worker’s14 builds/15 identical old outputs. NEW public Pop/context gates protect pending rehash. Final state is64 nodes,firstfree57,53 strings,36 closures,top0 and sourceB0=168120. The10,080-byte tracked backing/slot budget is not total CLR peak; source net growth is1,280. The base opener still stops before_VERSION string insertion and executable libraries remain open.
 
+## Stage 141: actual KG_Buffer data identity and synchronous alias
+
+[The data alias](buffer-data-alias/README.md) exposes the same actual payload backing to trusted friend code through an owned synchronous borrow. It preserves source reference counts, invalidates identity after final Release, and rejects reentrant release/disposal or conflicting borrows. Independent Debug/Release each pass eleven scenarios/1,506 checks, four static tests and the latest clean server build0/0. [Integration evidence](buffer-data-alias-integration.json) separately records twenty necessary old runs and nineteen worker-killed mutants. The sole production change is the Buffer allocator. Already-extracted Span values cannot be remotely revoked; internal callers must use them only within the borrow lifetime. Async Init/resource cleanup and epoll installation remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

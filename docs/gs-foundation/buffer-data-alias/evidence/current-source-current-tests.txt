@@ -1,0 +1,51 @@
+{"instructionRegions": 21, "originalGsExecuted": false, "virtualSlots": 4}
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.040s
+
+OK
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/tests/GsFoundation.BufferDataAlias/GsFoundation.BufferDataAlias.Tests.csproj (in 88 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj (in 80 ms).
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.BufferDataAlias.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/runtime/gs-foundation/buffer-data-alias/bin/tests/Debug/net8.0/GsFoundation.BufferDataAlias.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.60
+PASS same real backing and bounded payload alias
+PASS retained source reference preserves data identity
+PASS last release and forced shutdown never resurrect
+PASS reentrant allocator guards preserve state
+PASS mode0 borrowed storage conflict
+PASS thread-affine shared disposal
+PASS cross-thread lifetime and independent allocators
+PASS all injected identity and borrow prefixes
+PASS concurrent cached identity reuse
+PASS friend-only live owner admission
+PASS nonthrowing fixed observations
+{"scenarios":11,"assertions":1506,"sourceAddRefsByIdentityOrBorrow":0,"originalGsExecuted":false}
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.BufferDataAlias.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/runtime/gs-foundation/buffer-data-alias/bin/tests/Release/net8.0/GsFoundation.BufferDataAlias.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.47
+PASS same real backing and bounded payload alias
+PASS retained source reference preserves data identity
+PASS last release and forced shutdown never resurrect
+PASS reentrant allocator guards preserve state
+PASS mode0 borrowed storage conflict
+PASS thread-affine shared disposal
+PASS cross-thread lifetime and independent allocators
+PASS all injected identity and borrow prefixes
+PASS concurrent cached identity reuse
+PASS friend-only live owner admission
+PASS nonthrowing fixed observations
+{"scenarios":11,"assertions":1506,"sourceAddRefsByIdentityOrBorrow":0,"originalGsExecuted":false}

@@ -1,0 +1,141 @@
+{
+  "sourceSha256": "7da58fccd3e83c72403bb07e9b16266e5fe8a6aab0acd72876e64f537174ba6b",
+  "count": 19,
+  "mutants": [
+    {
+      "name": "copied-payload-array",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: Cannot dispose allocator during a synchronous setup/data borrow."
+    },
+    {
+      "name": "wrong-payload-offset",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: Cannot dispose allocator during a synchronous setup/data borrow."
+    },
+    {
+      "name": "implicit-source-addref",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: Cannot dispose allocator during a synchronous setup/data borrow."
+    },
+    {
+      "name": "identity-not-cached",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.Exception: same actual body caches one identity"
+    },
+    {
+      "name": "failed-identity-left-published",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: Cannot dispose allocator during a synchronous setup/data borrow."
+    },
+    {
+      "name": "unpublished-identity-admitted",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: Cannot dispose allocator during a synchronous setup/data borrow."
+    },
+    {
+      "name": "released-body-keeps-data",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: Cannot dispose allocator during a synchronous setup/data borrow."
+    },
+    {
+      "name": "release-ignores-data-borrow",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.Exception: Expected InvalidOperationException: same-thread same-body Release is refused"
+    },
+    {
+      "name": "dispose-ignores-data-borrow",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.Exception: Expected InvalidOperationException: same-thread forced Dispose is refused"
+    },
+    {
+      "name": "ordinary-write-ignores-data-borrow",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.Exception: Expected InvalidOperationException: same-body write conflicts"
+    },
+    {
+      "name": "header-write-ignores-data-borrow",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.Exception: Expected InvalidOperationException: header write conflicts"
+    },
+    {
+      "name": "mode0-ignores-data-borrow",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: Cannot dispose allocator during a synchronous setup/data borrow."
+    },
+    {
+      "name": "data-ignores-mode0-borrow",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: Cannot dispose allocator during a synchronous setup/data borrow."
+    },
+    {
+      "name": "data-allows-reentrant-borrow",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: Cannot dispose allocator during a synchronous setup/data borrow."
+    },
+    {
+      "name": "wrong-thread-check-removed",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: Cannot dispose allocator during a synchronous setup/data borrow."
+    },
+    {
+      "name": "failed-borrow-not-retired",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.Exception: actual borrow allocation retired"
+    },
+    {
+      "name": "registration-never-returned",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.InvalidOperationException: Cannot dispose allocator during a synchronous setup/data borrow."
+    },
+    {
+      "name": "constant-retirement-observation",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.Exception: shared probe accumulates four real retirements"
+    },
+    {
+      "name": "throwing-retirement-observation",
+      "compiled": true,
+      "killed": true,
+      "exitCode": 1,
+      "failure": "System.OverflowException: Arithmetic operation resulted in an overflow."
+    }
+  ],
+  "timeoutIsKill": false,
+  "compileFailureIsKill": false
+}

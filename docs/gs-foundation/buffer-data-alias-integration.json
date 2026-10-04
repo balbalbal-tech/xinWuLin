@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "0e587862da154ea8a19adce3b59552d847172cfa",
+  "frozenChecksumsSha256": "5eee1ecfb1c3183ea265a753972304295bc2c73e329a4dd4c6d3ca28269532f9",
+  "payloadFiles": 64,
+  "existingProductionChanges": 1,
+  "newProductionFiles": 0,
+  "unchangedDependencies": 25,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newScenariosPerConfiguration": 11,
+    "newChecksPerConfiguration": 1506,
+    "newStaticTests": 4,
+    "sourceInstructionRegions": 21,
+    "virtualSlots": 4,
+    "cleanServer": {
+      "committedSourceBase": "0e587862da154ea8a19adce3b59552d847172cfa",
+      "cleanOwnFiles": 274,
+      "sourceInventorySha256": "645e7233b6bd5cc9a80a9762772b1c1c162fc7e6631ed6afc4277aca21679540",
+      "overlays": {
+        "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs": "7da58fccd3e83c72403bb07e9b16266e5fe8a6aab0acd72876e64f537174ba6b"
+      },
+      "mainCompileItems": 170,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "2bacbc09cc3ebd7cc7e9ea9f5aadbc6cccdbf7e474c46f7bb29490f05ca6a97a",
+        "GsFoundation.SetupPayload.dll": "5056d87a48a7a993e6054f14c25e6f362073495c69ee9cf213f6b71451cc9eea",
+        "GsFoundation.SetupSend.LinuxX64.dll": "ae78e250c660aaeff8e44ac6ab5aef8ce32c91006d999c66b13c9cf3d0b55faa",
+        "GsFoundation.SocketStartup.dll": "dcd094d4db4805d0fbdc9eb06e85f6e365b70ab8b2e38c28056dd93e9eaddd03"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverStarted": false,
+      "originalExecuted": false,
+      "worldAssetsCopied": false
+    },
+    "oldBeforeCurrentMatrixRerunByParent": false,
+    "mutantsRerunByParent": false
+  },
+  "workerAdditionalValidation": {
+    "builds": 14,
+    "oldNecessaryRuns": 20,
+    "bufferSuite": [
+      11,
+      200380
+    ],
+    "setupPayloadSuite": [
+      11,
+      79851
+    ],
+    "setupSenderSuite": [
+      8,
+      147
+    ],
+    "isolatedSenderBindingModesChecks": 8,
+    "compiledMutantsKilled": 19,
+    "oldStaticTests": 7
+  },
+  "parentEvidenceSha256": {
+    "buffer-data-alias-parent-tests.txt": "9df7ca570c677e53ad5fae581564bc36e7079460ed4a9c0a936356ec2d4c1535",
+    "buffer-data-alias-parent-clean.txt": "04adc9e28f357349c781294ee2405c0ecfd6a41d4b8f5aa97c47325c096977a4"
+  },
+  "boundaries": [
+    "Same-body cached data identity maps to the actual KG_Buffer payload backing at managed offset8; Span overlap tests prove aliasing without copying or additional source AddRef.",
+    "The opaque identity keeps the actual body, not a persistent array. Last Release clears/drops body storage and old identity remains invalid across later allocations; a different live source reference retains the same body.",
+    "NEW synchronous, creating-thread borrow holds the allocator gate and explicitly rejects reentrant Release/Dispose and conflicting data/mode0 writes or borrows. Wrong-thread calls leave state unchanged.",
+    "Borrow property access after disposal is rejected, but already-extracted Span values cannot be revoked by CLR; trusted internal users must obey the synchronous lifetime. Future Async stores identity rather than Span/array.",
+    "Friend factories require actual live references/identities and cannot wrap caller arrays. Observation counter wrap does not interrupt actual retirement/unlock.",
+    "This does not execute or establish Async Init, epoll installation, authentication or ServerReady. Original GS/vendor/Lua, worlddb authority and paused column16 remain excluded."
+  ],
+  "reviewedWhitespaceDiagnostics": {
+    "frozenPatchContextLines": 3,
+    "policy": "Preserve exact hash-pinned reversible source delta"
+  }
+}

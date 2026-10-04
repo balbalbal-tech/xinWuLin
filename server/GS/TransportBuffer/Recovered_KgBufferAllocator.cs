@@ -1,6 +1,8 @@
 using System.Runtime.CompilerServices;
 
 [assembly: InternalsVisibleTo("GsFoundation.TransportBuffer.Tests")]
+[assembly: InternalsVisibleTo("GsFoundation.BufferDataAlias.Tests")]
+[assembly: InternalsVisibleTo("GsFoundation.AsyncStream")]
 [assembly: InternalsVisibleTo("GsFoundation.SetupPayload")]
 [assembly: InternalsVisibleTo("GsFoundation.SetupSend.LinuxX64.Tests")]
 
@@ -58,6 +60,7 @@ public sealed class Recovered_KgBufferAllocator : IDisposable
     private long ownedBytes;
     private bool disposed;
     private long storageAllocations;
+    private int newActiveDataBorrows; // NEW exclusive synchronous mutable borrow, no source AddRef.
     private int newActiveMode0Borrows; // NEW synchronous lifetime guard, not native refcount.
     // Proven source class name; managed source-role representation, not native ABI.
     private sealed class KG_Buffer
@@ -65,6 +68,7 @@ public sealed class Recovered_KgBufferAllocator : IDisposable
         internal byte[]? Bytes;
         internal readonly int RequestedSize; // source object+0x18
         internal readonly int ReportedSize;  // source object+0x1c, separately initialized
+        internal NewBufferDataIdentity? DataIdentity; // NEW cached identity, not a source field.
         internal int References = 1;        // source object+0x10
         internal KG_Buffer(byte[] bytes, int size) { Bytes = bytes; RequestedSize = size; ReportedSize = size; }
     }
@@ -163,7 +167,7 @@ public sealed class Recovered_KgBufferAllocator : IDisposable
         {
             RequireOwner(reference);
             if (disposed) return new(Recovered_KgBufferReleaseStatus.AllocatorDisposed, null);
-            if (newActiveMode0Borrows != 0) throw new InvalidOperationException("Cannot release buffer references during a synchronous mode0 borrow.");
+            if (newActiveMode0Borrows != 0 || newActiveDataBorrows != 0) throw new InvalidOperationException("Cannot release buffer references during a synchronous setup/data borrow.");
             if (!references.Remove(reference, out KG_Buffer? body)) return new(Recovered_KgBufferReleaseStatus.AlreadyReleased, null);
             int remaining = --body.References;
             if (remaining == 0) { ClearStorage(body); bodies.Remove(body); }
@@ -181,7 +185,7 @@ public sealed class Recovered_KgBufferAllocator : IDisposable
         lock (gate)
         {
             KG_Buffer body = RequireLive(reference);
-            if (newActiveMode0Borrows != 0) throw new InvalidOperationException("Cannot write while this allocator has a synchronous mode0 borrow.");
+            if (newActiveMode0Borrows != 0 || newActiveDataBorrows != 0) throw new InvalidOperationException("Cannot write while this allocator has a synchronous setup/data borrow.");
             CheckRange(body, offset, input.Length);
             input.CopyTo(body.Bytes!.AsSpan(SourceHeadroomBytes + offset, input.Length));
         }
@@ -217,7 +221,7 @@ public sealed class Recovered_KgBufferAllocator : IDisposable
         lock (gate)
         {
             KG_Buffer body = RequireLive(reference);
-            if (newActiveMode0Borrows != 0) throw new InvalidOperationException("Cannot rewrite a header while this allocator has a synchronous mode0 borrow.");
+            if (newActiveMode0Borrows != 0 || newActiveDataBorrows != 0) throw new InvalidOperationException("Cannot rewrite a header while this allocator has a synchronous setup/data borrow.");
             if (body.RequestedSize != 42 || body.ReportedSize != 42)
                 throw new InvalidOperationException("Mode0 setup header requires both KG_Buffer sizes to be42.");
             body.Bytes![SourceHeadroomBytes - 2] = 44;
@@ -233,6 +237,7 @@ public sealed class Recovered_KgBufferAllocator : IDisposable
         try
         {
             KG_Buffer body = RequireLive(reference);
+            if (newActiveDataBorrows != 0) throw new InvalidOperationException("Cannot start a mode0 borrow during an exclusive data borrow.");
             if (body.RequestedSize != 42 || body.ReportedSize != 42 || body.Bytes![6] != 44 || body.Bytes[7] != 0)
                 throw new InvalidOperationException("Actual mode0 buffer and header are required for synchronous borrowing.");
             if (newActiveMode0Borrows >= Budget.Buffers) throw new InvalidOperationException("NEW synchronous borrow budget exhausted.");
@@ -270,6 +275,131 @@ public sealed class Recovered_KgBufferAllocator : IDisposable
         }
     }
 
+    // NEW managed identity corresponding to GetData's stored payload address.
+    // Same actual KG_Buffer/backing; no copy or source AddRef. Future Async state
+    // may retain this identity, never an array or a Span from an expired borrow.
+    internal NewBufferDataIdentity NewGetDataIdentity(Recovered_KgBufferReference reference)
+        => NewBufferDataIdentity.FromReference(this, reference, null);
+
+    internal sealed class NewBufferDataIdentity
+    {
+        private readonly Recovered_KgBufferAllocator owner;
+        private readonly KG_Buffer body;
+        private NewBufferDataIdentity(Recovered_KgBufferAllocator owner, KG_Buffer body)
+        { this.owner = owner; this.body = body; }
+
+        // Even this friend-visible factory must prove a real live reference.
+        internal static NewBufferDataIdentity FromReference(Recovered_KgBufferAllocator owner,
+            Recovered_KgBufferReference reference, NewBufferDataProbe? probe)
+        {
+            ArgumentNullException.ThrowIfNull(owner);
+            lock (owner.gate)
+            {
+                KG_Buffer body = owner.RequireLive(reference);
+                if (body.DataIdentity is not null) return body.DataIdentity;
+                FailData(probe, NewBufferDataFault.BeforeIdentityAllocation);
+                var identity = new NewBufferDataIdentity(owner, body);
+                probe?.IdentityAllocated(identity);
+                FailData(probe, NewBufferDataFault.AfterIdentityAllocation);
+                body.DataIdentity = identity;
+                try
+                {
+                    FailData(probe, NewBufferDataFault.BeforeIdentityPublication);
+                    return identity;
+                }
+                catch { body.DataIdentity = null; throw; }
+            }
+        }
+        internal NewBufferDataBorrow NewBorrow() => NewBufferDataBorrow.Acquire(this, null);
+        internal NewBufferDataBorrow NewBorrowForTest(NewBufferDataProbe probe) => NewBufferDataBorrow.Acquire(this, probe);
+
+        // NEW thread-affine, synchronous, exclusive alias of the real payload.
+        // Bytes is not a copy. Previously extracted Span values cannot be revoked
+        // by CLR; trusted callers must use them only while this lease is live.
+        internal sealed class NewBufferDataBorrow : IDisposable
+        {
+            private readonly Recovered_KgBufferAllocator owner;
+            private readonly int threadId = Environment.CurrentManagedThreadId;
+            private readonly int payloadSize;
+            private readonly NewBufferDataProbe? probe;
+            private byte[]? bytes;
+            private bool registered;
+            private NewBufferDataBorrow(Recovered_KgBufferAllocator owner, byte[] bytes, int size, NewBufferDataProbe? probe)
+            { this.owner = owner; this.bytes = bytes; payloadSize = size; this.probe = probe; }
+
+            internal static NewBufferDataBorrow Acquire(NewBufferDataIdentity identity, NewBufferDataProbe? probe)
+            {
+                ArgumentNullException.ThrowIfNull(identity);
+                Recovered_KgBufferAllocator owner = identity.owner;
+                Monitor.Enter(owner.gate);
+                NewBufferDataBorrow? borrow = null;
+                try
+                {
+                    ObjectDisposedException.ThrowIf(owner.disposed, owner);
+                    if (identity.body.Bytes is null || !ReferenceEquals(identity.body.DataIdentity, identity))
+                        throw new ObjectDisposedException(nameof(NewBufferDataIdentity));
+                    if (owner.newActiveDataBorrows != 0 || owner.newActiveMode0Borrows != 0)
+                        throw new InvalidOperationException("NEW data borrowing requires an exclusive synchronous allocator borrow.");
+                    FailData(probe, NewBufferDataFault.BeforeBorrowAllocation);
+                    borrow = new(owner, identity.body.Bytes, identity.body.ReportedSize, probe);
+                    probe?.BorrowAllocated(borrow);
+                    FailData(probe, NewBufferDataFault.AfterBorrowAllocation);
+                    owner.newActiveDataBorrows++;
+                    borrow.registered = true;
+                    probe?.BorrowRegistered();
+                    FailData(probe, NewBufferDataFault.BeforeBorrowPublication);
+                    return borrow;
+                }
+                catch
+                {
+                    borrow?.RetireUnderGate();
+                    Monitor.Exit(owner.gate);
+                    throw;
+                }
+            }
+            private void RequireThread()
+            {
+                if (Environment.CurrentManagedThreadId != threadId)
+                    throw new InvalidOperationException("Data borrow belongs to its creating thread.");
+            }
+            internal Span<byte> Bytes
+            {
+                get
+                {
+                    RequireThread();
+                    ObjectDisposedException.ThrowIf(bytes is null || !registered, this);
+                    return bytes.AsSpan(SourceHeadroomBytes, payloadSize);
+                }
+            }
+            private void RetireUnderGate()
+            {
+                if (bytes is null) return;
+                bytes = null;
+                if (registered)
+                {
+                    registered = false;
+                    owner.newActiveDataBorrows--;
+                    probe?.BorrowUnregistered();
+                }
+                probe?.BorrowRetired();
+            }
+            public void Dispose()
+            {
+                RequireThread();
+                if (bytes is null) return;
+                RetireUnderGate();
+                Monitor.Exit(owner.gate);
+            }
+        }
+    }
+    private static void FailData(NewBufferDataProbe? probe, NewBufferDataFault point)
+    {
+        if (probe?.Fault == point) throw new NewBufferDataInjectedException(point);
+    }
+    internal NewBufferDataIdentity NewGetDataIdentityForTest(Recovered_KgBufferReference reference, NewBufferDataProbe probe)
+        => NewBufferDataIdentity.FromReference(this, reference, probe);
+    internal int NewActiveDataBorrowsForTest { get { lock (gate) return newActiveDataBorrows; } }
+
     private static void CheckRange(KG_Buffer body, int offset, int length)
     {
         if (offset < 0 || offset > body.ReportedSize || length > body.ReportedSize - offset)
@@ -301,7 +431,7 @@ public sealed class Recovered_KgBufferAllocator : IDisposable
         lock (gate)
         {
             if (disposed) return;
-            if (newActiveMode0Borrows != 0) throw new InvalidOperationException("Cannot dispose allocator during a synchronous mode0 borrow.");
+            if (newActiveMode0Borrows != 0 || newActiveDataBorrows != 0) throw new InvalidOperationException("Cannot dispose allocator during a synchronous setup/data borrow.");
             disposed = true;
             foreach (KG_Buffer body in bodies) ClearStorage(body);
             bodies.Clear();
@@ -324,3 +454,18 @@ public sealed class Recovered_KgBufferAllocator : IDisposable
 internal enum NewBufferFault { None, BeforeStorageAllocation, AfterStorageAllocation, AfterBodyConstruction, AfterBodyInsertion, BeforeAllocationPublication, BeforeRetainAllocation, BeforeRetainPublication }
 internal sealed class NewBufferTestProbe { internal NewBufferFault Fault; internal bool FillForCleanupTest; internal byte[]? CapturedStorage; }
 internal sealed class NewBufferInjectedException(NewBufferFault boundary) : Exception("NEW injected managed buffer fault: " + boundary);
+
+internal enum NewBufferDataFault { None, BeforeIdentityAllocation, AfterIdentityAllocation, BeforeIdentityPublication, BeforeBorrowAllocation, AfterBorrowAllocation, BeforeBorrowPublication }
+internal sealed class NewBufferDataProbe
+{
+    internal NewBufferDataFault Fault;
+    internal Recovered_KgBufferAllocator.NewBufferDataIdentity? Identity;
+    internal Recovered_KgBufferAllocator.NewBufferDataIdentity.NewBufferDataBorrow? Borrow;
+    internal int IdentityAllocations, BorrowAllocations, BorrowRegistrations, BorrowUnregistrations, BorrowRetirements;
+    internal void IdentityAllocated(Recovered_KgBufferAllocator.NewBufferDataIdentity value) { Identity = value; unchecked { IdentityAllocations++; } }
+    internal void BorrowAllocated(Recovered_KgBufferAllocator.NewBufferDataIdentity.NewBufferDataBorrow value) { Borrow = value; unchecked { BorrowAllocations++; } }
+    internal void BorrowRegistered() { unchecked { BorrowRegistrations++; } }
+    internal void BorrowUnregistered() { unchecked { BorrowUnregistrations++; } }
+    internal void BorrowRetired() { unchecked { BorrowRetirements++; } }
+}
+internal sealed class NewBufferDataInjectedException(NewBufferDataFault point) : Exception("NEW data identity/borrow fault: " + point);

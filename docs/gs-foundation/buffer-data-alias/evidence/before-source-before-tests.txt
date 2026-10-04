@@ -1,0 +1,159 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/tests/GsFoundation.TransportBuffer/GsFoundation.TransportBuffer.Tests.csproj (in 83 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj (in 77 ms).
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.TransportBuffer.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/transport-buffer/bin/tests/Debug/net8.0/GsFoundation.TransportBuffer.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.70
+
+PASS zero and boundary sizes own exact initialized backing and independent size fields
+PASS two real references retain shared bytes until final release
+PASS cross-owner and stale capabilities reject without mutation
+PASS aggregate backing buffer and reference budgets refuse before allocation
+PASS negative overflow and malformed budgets refuse before byte allocation
+PASS NEW injected failures clear unpublished bytes and preserve retained count
+PASS randomized real aliases agree with independent reference identities
+PASS concurrent per-operation retain write read and release remain coherent
+PASS forced disposal invalidates remaining leases and clears every actual body
+PASS mode0 header writes the same backing and survives a real retained reference
+PASS fixed42 header domain and owner lifetime refuse before any write
+RESULT scenarios=11 assertions=200380 injectedFailures=84 capturedBackingScrubs=72 concurrentIterations=2000; original GS/native/Lua never executed; no sockets opened
+
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/tests/GsFoundation.SetupPayload/GsFoundation.SetupPayload.Tests.csproj (in 105 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/server/GS/SetupPayload/GsFoundation.SetupPayload.csproj (in 105 ms).
+  1 of 3 projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/setup-payload/bin/module/Debug/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SetupPayload.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/setup-payload/bin/tests/Debug/net8.0/GsFoundation.SetupPayload.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.65
+
+PASS real buffer allocation before first explicit clock scalar and exact source write order
+PASS NEW poison fixture proves exact unread clearing without changing any source field
+PASS same-ELF field consumer exact lengths markers inverses and unread-byte invariance
+PASS NEW copied44-byte test projection adds header without mutating owned headroom
+PASS actual32-output budget rejects before consuming further RNG prefix
+PASS all NEW failure boundaries release buffers and retain exactly consumed clock/RNG prefix
+PASS opaque ownership refuses stale and foreign access and disposes actual buffers
+PASS serialized concurrent producers keep pairs coherent and observer overflow cannot lose ownership
+PASS actual producer headroom write preserves payload states sizes ownership and RNG
+PASS producer header refuses foreign stale and disposed ownership
+PASS all32 actual live outputs receive independent headers without new RNG work
+RESULT scenarios=11 assertions=79851 injectedFailures=37 concurrentOutputs=800; explicit clock scalars only; original GS/native/Lua never executed; actual in-place headroom write tested; no send/setup completion
+
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/server/GS/SocketStartup/GsFoundation.SocketStartup.csproj (in 33 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/tests/GsFoundation.SetupSend.LinuxX64/GsFoundation.SetupSend.LinuxX64.Tests.csproj (in 81 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj (in 4 ms).
+  2 of 5 projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/setup-payload/bin/module/Debug/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/listener-startup/bin/module/Debug/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/setup-send-linux-x64/bin/module/Debug/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.SetupSend.LinuxX64.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/setup-send-linux-x64/bin/tests/Debug/net8.0/GsFoundation.SetupSend.LinuxX64.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.25
+
+PASS SIGPIPE parser and explicit refusal precede Produce
+PASS real loopback receives actual same-backing44 bytes and continued generator states
+PASS real shutdown and peer reset fail without output rollback or buffer leaks
+PASS sealed borrow aliases and wrong threads cannot double-release or steal ownership
+PASS allocator borrow rejects reentrant writers cleanup and incorrect-thread aliases
+PASS held synchronous borrow blocks owner disposal until actual release
+PASS fallible lease work preserves committed ref outputs and releases real temporaries
+PASS NEW deterministic syscall models preserve exact partial EINTR timeout and errno branches
+RESULT scenarios=8 assertions=147 ownLoopbackPairs=8 realSetupCalls=6 modeledSequences=11 newInjectedFailures=5; original GS/native/Lua unexecuted; no external traffic or signal mutation; explicit clock scalars
+
+RESULT isolatedBindingMode=--resolver-conflict assertions=8; no send executed; original code unexecuted
+
+RESULT isolatedBindingMode=--binding-failure assertions=8; no send executed; original code unexecuted
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.TransportBuffer.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/transport-buffer/bin/tests/Release/net8.0/GsFoundation.TransportBuffer.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.13
+
+PASS zero and boundary sizes own exact initialized backing and independent size fields
+PASS two real references retain shared bytes until final release
+PASS cross-owner and stale capabilities reject without mutation
+PASS aggregate backing buffer and reference budgets refuse before allocation
+PASS negative overflow and malformed budgets refuse before byte allocation
+PASS NEW injected failures clear unpublished bytes and preserve retained count
+PASS randomized real aliases agree with independent reference identities
+PASS concurrent per-operation retain write read and release remain coherent
+PASS forced disposal invalidates remaining leases and clears every actual body
+PASS mode0 header writes the same backing and survives a real retained reference
+PASS fixed42 header domain and owner lifetime refuse before any write
+RESULT scenarios=11 assertions=200380 injectedFailures=84 capturedBackingScrubs=72 concurrentIterations=2000; original GS/native/Lua never executed; no sockets opened
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SetupPayload.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/setup-payload/bin/tests/Release/net8.0/GsFoundation.SetupPayload.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.24
+
+PASS real buffer allocation before first explicit clock scalar and exact source write order
+PASS NEW poison fixture proves exact unread clearing without changing any source field
+PASS same-ELF field consumer exact lengths markers inverses and unread-byte invariance
+PASS NEW copied44-byte test projection adds header without mutating owned headroom
+PASS actual32-output budget rejects before consuming further RNG prefix
+PASS all NEW failure boundaries release buffers and retain exactly consumed clock/RNG prefix
+PASS opaque ownership refuses stale and foreign access and disposes actual buffers
+PASS serialized concurrent producers keep pairs coherent and observer overflow cannot lose ownership
+PASS actual producer headroom write preserves payload states sizes ownership and RNG
+PASS producer header refuses foreign stale and disposed ownership
+PASS all32 actual live outputs receive independent headers without new RNG work
+RESULT scenarios=11 assertions=79851 injectedFailures=37 concurrentOutputs=800; explicit clock scalars only; original GS/native/Lua never executed; actual in-place headroom write tested; no send/setup completion
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.SetupSend.LinuxX64.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261003/analysis-staging/gs-buffer-data-alias/docs/gs-foundation/buffer-data-alias/before/runtime/gs-foundation/setup-send-linux-x64/bin/tests/Release/net8.0/GsFoundation.SetupSend.LinuxX64.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.24
+
+PASS SIGPIPE parser and explicit refusal precede Produce
+PASS real loopback receives actual same-backing44 bytes and continued generator states
+PASS real shutdown and peer reset fail without output rollback or buffer leaks
+PASS sealed borrow aliases and wrong threads cannot double-release or steal ownership
+PASS allocator borrow rejects reentrant writers cleanup and incorrect-thread aliases
+PASS held synchronous borrow blocks owner disposal until actual release
+PASS fallible lease work preserves committed ref outputs and releases real temporaries
+PASS NEW deterministic syscall models preserve exact partial EINTR timeout and errno branches
+RESULT scenarios=8 assertions=147 ownLoopbackPairs=8 realSetupCalls=6 modeledSequences=11 newInjectedFailures=5; original GS/native/Lua unexecuted; no external traffic or signal mutation; explicit clock scalars
+
+RESULT isolatedBindingMode=--resolver-conflict assertions=8; no send executed; original code unexecuted
+
+RESULT isolatedBindingMode=--binding-failure assertions=8; no send executed; original code unexecuted
