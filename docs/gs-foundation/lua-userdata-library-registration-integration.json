@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "708c16dc2664c2473b5027e377be2c67d1c1142b",
+  "frozenManifestSha256": "b10876573dac7171ba6045d8d8363a401c0559f1e324704bbca2684eda989226",
+  "frozenChecksumsSha256": "f558607eac0a34b2a9321e30b6ce0f3b0ccd3d987ff7f32a4bc97132d65372d8",
+  "payloadFiles": 36,
+  "sharedProductionFiles": 3,
+  "newProductionFiles": 2,
+  "unchangedDependencies": 586,
+  "parentIndependentValidation": {
+    "configuration": "Release",
+    "newSuite": {
+      "status": "USERDATA_LIBRARY_REGISTRATION_PASS",
+      "scenarios": 60,
+      "checks": 846,
+      "nativeExecution": false
+    },
+    "sourceModel": {
+      "status": "USERDATA_LIBRARY_SOURCE_MODEL_PASS",
+      "checks": 15317,
+      "vectors": 19,
+      "phaseVectors": 19,
+      "ranges": 11,
+      "sourceBytes": 2036,
+      "instructions": 32,
+      "calls": 11,
+      "wholeGraphSlots": 64,
+      "sourceChargeDelta": 866,
+      "trackedBackingDelta": 1804,
+      "nextStop": "0xf99293",
+      "nativeExecution": false
+    },
+    "compatibility": {
+      "status": "EXACT_COMPATIBILITY_PASS",
+      "checks": 26,
+      "cases": [
+        "exact before foundation accepted",
+        "exact current foundation accepted",
+        "whole before recovered server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+        "mixed before/current rejected server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+        "unknown shared mutation rejected server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+        "whole before recovered server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs",
+        "mixed before/current rejected server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs",
+        "unknown shared mutation rejected server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs",
+        "whole before recovered server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs",
+        "mixed before/current rejected server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs",
+        "unknown shared mutation rejected server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs",
+        "payload drift rejected server/GS/LuaFreshTable/Recovered_UserdataClosure.cs",
+        "payload drift rejected server/GS/LuaContextArrayOwned/Recovered_UserdataLibraryRegistration.cs",
+        "payload drift rejected docs/gs-foundation/lua-userdata-library-registration/evidence/shared-delta.json",
+        "payload drift rejected docs/gs-foundation/lua-userdata-library-registration/evidence/dependency-baseline.json",
+        "payload drift rejected docs/gs-foundation/lua-userdata-library-registration/evidence/source-contract.json",
+        "payload drift rejected docs/gs-foundation/lua-userdata-library-registration/evidence/elf-witness.json",
+        "payload drift rejected docs/gs-foundation/lua-userdata-library-registration/evidence/selected-instructions.asm",
+        "extra assembly source rejected",
+        "nested assembly source rejected",
+        "modified manifest bytes rejected",
+        "missing companion rejected docs/gs-foundation/lua-userdata-library-registration/evidence/userdata-library-registration-compatibility.json",
+        "missing companion rejected server/GS/LuaFreshTable/Recovered_UserdataClosure.cs",
+        "missing companion rejected server/GS/LuaContextArrayOwned/Recovered_UserdataLibraryRegistration.cs",
+        "missing companion rejected docs/gs-foundation/lua-userdata-library-registration/baseline/server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+        "dependency project drift rejected"
+      ]
+    },
+    "frozenResultsAndBothVectorSetsEqual": true,
+    "cleanServer": {
+      "committedSourceBase": "708c16dc2664c2473b5027e377be2c67d1c1142b",
+      "cleanOwnFiles": 295,
+      "sourceInventorySha256": "71f89113e9bea532c77d37f8318da4e0f62d3c6a25e74b8510e2928f6422e1e7",
+      "overlays": {
+        "server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs": "b4e792302bab786ba562016ab6cb74174cbae89fb58402b59bf193aa166b57fa",
+        "server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs": "7d124864082373fdff0f9b242d7b6ecadd71a01e642b38dfc82d2c5cacab9ecf",
+        "server/GS/LuaFreshTable/Recovered_StartupClosure.cs": "c56097284666fb589e73967ddb46edafa2a7027e63ad86b3b370d3ca2f33b818",
+        "server/GS/LuaContextArrayOwned/Recovered_UserdataLibraryRegistration.cs": "bcc760008624c9057439a0720f775d95d666f4dad1b5acb0a5532073c82f22d7",
+        "server/GS/LuaFreshTable/Recovered_UserdataClosure.cs": "d60de8e13d46ebfe7d332644396dc0d37f0b4d3c3e5089baafad76e3495f2c2b"
+      },
+      "mainCompileItems": 183,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/",
+        "GS/AsyncStream/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "3576dfcaf0bd4f451459519e81171180b461a88232f65bf47675ebb643c28d33",
+        "GsFoundation.SetupPayload.dll": "06377c29bb97fb981927343a4bdadb15a6796fc06cea1b876f0e094e26f6df42",
+        "GsFoundation.SetupSend.LinuxX64.dll": "9fea45bf8716924a10cef745827c80fa225e2e4a8e7605a43a0efbbd4fe33aee",
+        "GsFoundation.SocketStartup.dll": "5b5857a7794d09af68559e51cad6c0e962a6ee938dd498cdd2576fc88ccb1ca4",
+        "GsFoundation.AsyncStream.dll": "3b52ed585fd2216c1e52c3983019c54902eb0cedf5a15bb01fb95e44a92c1255"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverStarted": false,
+      "originalExecuted": false,
+      "worldAssetsCopied": false
+    },
+    "oldBeforeCurrentMatrixRerunByParent": false
+  },
+  "workerAdditionalValidation": {
+    "releaseBuilds": [
+      "new",
+      "before-lua-startup-closure",
+      "current-lua-startup-closure",
+      "before-lua-base-compatibility-loop",
+      "current-lua-base-compatibility-loop",
+      "before-lua-host-library-registration",
+      "current-lua-host-library-registration",
+      "before-lua-userdata-initialization",
+      "current-lua-userdata-initialization",
+      "before-lua-cold-startup",
+      "current-lua-cold-startup",
+      "default"
+    ],
+    "identicalOriginalOutputs": [
+      "lua-startup-closure/closure-vectors.json",
+      "lua-startup-closure/results.json",
+      "lua-base-compatibility-loop/compatibility-vectors.json",
+      "lua-base-compatibility-loop/results.json",
+      "lua-host-library-registration/registration-vectors.json",
+      "lua-host-library-registration/results.json",
+      "lua-userdata-initialization/phase-vectors.json",
+      "lua-userdata-initialization/results.json",
+      "lua-userdata-initialization/userdata-vectors.json",
+      "lua-cold-startup/results.json",
+      "lua-cold-startup/startup-vectors.json"
+    ],
+    "regressions": [
+      {
+        "suite": "lua-startup-closure",
+        "before": {
+          "scenarios": 18,
+          "checks": 13980,
+          "traceEvents": 180,
+          "privateObservedPositionFixtures": 1,
+          "privateAdvancedLimitFixtures": 1,
+          "nativeOrLuaExecution": false,
+          "vmReady": false
+        },
+        "current": {
+          "scenarios": 18,
+          "checks": 13980,
+          "traceEvents": 180,
+          "privateObservedPositionFixtures": 1,
+          "privateAdvancedLimitFixtures": 1,
+          "nativeOrLuaExecution": false,
+          "vmReady": false
+        }
+      },
+      {
+        "suite": "lua-base-compatibility-loop",
+        "before": {
+          "status": "BASE_COMPATIBILITY_PASS",
+          "scenarios": 45,
+          "checks": 383,
+          "nativeExecution": false
+        },
+        "current": {
+          "status": "BASE_COMPATIBILITY_PASS",
+          "scenarios": 45,
+          "checks": 383,
+          "nativeExecution": false
+        }
+      },
+      {
+        "suite": "lua-host-library-registration",
+        "before": {
+          "status": "HOST_LIBRARY_REGISTRATION_PASS",
+          "scenarios": 54,
+          "checks": 562,
+          "nativeExecution": false
+        },
+        "current": {
+          "status": "HOST_LIBRARY_REGISTRATION_PASS",
+          "scenarios": 54,
+          "checks": 562,
+          "nativeExecution": false
+        }
+      },
+      {
+        "suite": "lua-userdata-initialization",
+        "before": {
+          "status": "USERDATA_INITIALIZATION_PASS",
+          "scenarios": 43,
+          "checks": 542,
+          "nativeExecution": false
+        },
+        "current": {
+          "status": "USERDATA_INITIALIZATION_PASS",
+          "scenarios": 43,
+          "checks": 542,
+          "nativeExecution": false
+        }
+      },
+      {
+        "suite": "lua-cold-startup",
+        "before": {
+          "scenarios": 72,
+          "checks": 26208,
+          "vectors": 44,
+          "actualNormalStartup": true,
+          "managedExceptionPolicy": true,
+          "originalSetjmpLongjmpOrLuaExecution": false,
+          "vmOrRegistryReady": false,
+          "privateCorruptFixtures": true
+        },
+        "current": {
+          "scenarios": 72,
+          "checks": 26208,
+          "vectors": 44,
+          "actualNormalStartup": true,
+          "managedExceptionPolicy": true,
+          "originalSetjmpLongjmpOrLuaExecution": false,
+          "vmOrRegistryReady": false,
+          "privateCorruptFixtures": true
+        }
+      }
+    ],
+    "priorUserdataSourceEvidence": {
+      "status": "USERDATA_SOURCE_MODEL_PASS",
+      "checks": 1560,
+      "vectors": 10,
+      "phaseVectors": 14,
+      "ranges": 10,
+      "sourceBytes": 2135,
+      "instructions": 32,
+      "calls": 11,
+      "allocation": 56,
+      "sourceCharge": 53,
+      "payload": 16,
+      "countOneDoesNotResize": true,
+      "gcEvidenceOnly": true,
+      "nextStop": "0xf99210",
+      "nativeExecution": false
+    }
+  },
+  "parentEvidenceSha256": {
+    "lua-userdata-library-parent-build.txt": "ba93cf8bc8e43f76970ffffe4b08622ffc4c5b310f63b44726ecf5f2c8f07513",
+    "lua-userdata-library-parent-tests.txt": "8bb7a5ea33604dfbd34ae19d9e5c3ac7a8a205d4f4c70d45ca2a66b0c0eaddc9",
+    "lua-userdata-library-parent-static.txt": "cf93119e9c6a4bdba1d648e3cc71c3be688002630983073c5d4f2e5728d0cfc3",
+    "lua-userdata-library-parent-clean.txt": "3bf2da72be79cda2486c0b473e3a56e88b134860c8bdddd2cda791361fcd9923"
+  },
+  "boundaries": [
+    "Each original loop first duplicates the actual head-object TValue in two word/reference steps, then creates a distinct48-byte closure with one real userdata upvalue. All nine share the same original head object, never its interior payload view.",
+    "Source closure publication/accounting/top decrement/upvalue copies/stack replacement and late function/kind writes retain their actual partial effects. String-upvalue backing is separate; the old string observer returns unknown when that backing does not exist.",
+    "Nine global writes/pop preserve the original userdata at cell0. Actual curpack43→34 and settagmethod53→23 relocations use existing machinery, without node rehash or bucket growth.",
+    "The following actual _INPUT string push reaches top2, strings79,closures60,global59,nodes64,firstfree18,sourceB0=171058. Source growth866 differs from NEW tracked backing/reference growth1804; neither is total CLR memory.",
+    "Stops before f99293→f86477(1), whose string reference save is not yet implemented. No stdio/GC or registered function execution, original GS/vendor/Lua execution, worlddb authority, paused column16 continuation or ServerReady claim."
+  ],
+  "reviewedWhitespaceDiagnostics": {
+    "frozenAsmTrailingSpaceLines": 1,
+    "frozenAsmExtraEofBlankLine": 1,
+    "policy": "Preserve exact regenerated hash-pinned disassembly witness"
+  }
+}

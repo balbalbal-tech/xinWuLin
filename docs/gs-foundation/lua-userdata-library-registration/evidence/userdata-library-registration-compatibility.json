@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "changes": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+      "beforeSha256": "2c1020cb6e8ab23ccb456283847c668a10bf265044da9ca161154e8803606865",
+      "afterSha256": "c56097284666fb589e73967ddb46edafa2a7027e63ad86b3b370d3ca2f33b818",
+      "replacements": [
+        {
+          "before": "public enum Recovered_StartupFunctionIdentity { ErrorReporterAtF8e328, BaseAlertAtF950f4, BaseErrorMessageAtF95143, BaseCallAtF95ce0, BaseCollectGarbageAtF95a5a, BaseCopyTagMethodsAtF956f1, BaseDoFileAtF95c7e, BaseDoStringAtF95bdd, BaseErrorAtF95559, BaseForEachAtF96181, BaseForEachIAtF9609b, BaseGcInfoAtF959d5, BaseGetGlobalAtF955e5, BaseGetTagMethodAtF95951, BaseGlobalsAtF95754, BaseNewTagAtF956c2, BaseNextAtF95aef, BasePrintAtF952cf, BaseRawGetAtF957bc, BaseRawSetAtF95807, BaseSetGlobalAtF95599, BaseSetTagAtF95665, BaseSetTagMethodAtF95863, BaseTagAtF95620, BaseToNumberAtF953e8, BaseToStringAtF95ebd, BaseTypeAtF95a98, BaseAssertAtF9625f, BaseGetNAtF962d1, BaseSortAtF96a7e, BaseTInsertAtF9631b, BaseTRemoveAtF96428, BaseUsePackAtF96539, BaseCurPackAtF965c4, CompatibilityDeprecatedAtF96b0c, HostErrorMessageAtF98d65, HostClockAtF9887e, HostDateAtF98ad8, HostDebugAtF98cb1, HostExecuteAtF98725, HostExitAtF98c7a, HostGetEnvAtF9883b, HostRemoveAtF98766, HostRenameAtF987a8, HostSetLocaleAtF98bce, HostTmpNameAtF9880c }\npublic readonly record struct New_ClosureRootObservation(bool IsKnown, Recovered_ClosureAtF89ce4? Closure, uint? SourceStoreAddress);\npublic readonly record struct New_StackClosureObservation(bool IsKnown, Recovered_ClosureAtF89ce4? Closure);\n\n/// <summary>Actual 32-byte zero-upvalue closure. Source function identity is data; no executable delegate exists.</summary>\npublic sealed partial class Recovered_ClosureAtF89ce4\n{\n    private byte[]? _bytes, _known;\n    private Recovered_ClosureAtF89ce4? _next, _mark;\n    private Recovered_StartupFunctionIdentity? _function;\n    internal Recovered_ClosureAtF89ce4() { _bytes = new byte[32]; _known = new byte[32]; }\n    public bool NewStorageReleased => _bytes is null;\n    public long NewOwnedBackingBytes => (_bytes?.LongLength ?? 0) + (_known?.LongLength ?? 0) + NewOneUpvalueReferenceBackingBytes;\n    public Recovered_ClosureAtF89ce4? NextAt08 { get { RequireLive(); return _next; } }\n    public Recovered_ClosureAtF89ce4? MarkAt10 { get { RequireLive(); return _mark; } }\n    public Recovered_StartupFunctionIdentity? FunctionAt00 { get { RequireLive(); return _function; } }\n    public ushort? KindAt18 => ReadWord(24);\n    public ushort? UpvalueCountAt1A => ReadWord(26);\n    public New_ClosureByteObservation ObserveByte(int offset)\n    {\n        RequireLive(); if (offset < 0 || offset >= _bytes!.Length) throw new ArgumentOutOfRangeException(nameof(offset));\n        var kind = (New_ClosureByteKind)_known![offset];\n        return new(kind is New_ClosureByteKind.SourceScalar or New_ClosureByteKind.SourceNullPointer ? _bytes![offset] : null, kind);\n    }\n    private ushort? ReadWord(int offset)\n    { RequireLive(); return _known![offset] == (byte)New_ClosureByteKind.SourceScalar ? BinaryPrimitives.ReadUInt16LittleEndian(_bytes!.AsSpan(offset)) : null; }\n    internal void Recovered_SetNextAtF89d29(Recovered_ClosureAtF89ce4? next)\n    {\n        _next = next;\n        if (next is null) _bytes!.AsSpan(8, 8).Clear();\n        Array.Fill(_known!, (byte)(next is null ? New_ClosureByteKind.SourceNullPointer : New_ClosureByteKind.ManagedReference), 8, 8);\n    }\n    internal void Recovered_MarkAtF89d41() { _mark = this; Array.Fill(_known!, (byte)New_ClosureByteKind.ManagedReference, 16, 8); }\n    internal void Recovered_ZeroUpvaluesAtF89d4e() => WriteWord(26, 0);\n    internal void Recovered_FunctionAtF924c8()\n    { _function = Recovered_StartupFunctionIdentity.ErrorReporterAtF8e328; Array.Fill(_known!, (byte)New_ClosureByteKind.SymbolicFunction, 0, 8); }\n    internal void Recovered_KindAtF924cf() => WriteWord(24, 1);\n    private void WriteWord(int offset, ushort value)\n    { BinaryPrimitives.WriteUInt16LittleEndian(_bytes!.AsSpan(offset), value); Array.Fill(_known!, (byte)New_ClosureByteKind.SourceScalar, offset, 2); }\n    private void RequireLive() { if (_bytes is null) throw new ObjectDisposedException(nameof(Recovered_ClosureAtF89ce4)); }\n    internal void NewRelease() { NewReleaseOneUpvalue(); _bytes = null; _known = null; _next = null; _mark = null; _function = null; }\n",
+          "after": "public enum Recovered_StartupFunctionIdentity { ErrorReporterAtF8e328, BaseAlertAtF950f4, BaseErrorMessageAtF95143, BaseCallAtF95ce0, BaseCollectGarbageAtF95a5a, BaseCopyTagMethodsAtF956f1, BaseDoFileAtF95c7e, BaseDoStringAtF95bdd, BaseErrorAtF95559, BaseForEachAtF96181, BaseForEachIAtF9609b, BaseGcInfoAtF959d5, BaseGetGlobalAtF955e5, BaseGetTagMethodAtF95951, BaseGlobalsAtF95754, BaseNewTagAtF956c2, BaseNextAtF95aef, BasePrintAtF952cf, BaseRawGetAtF957bc, BaseRawSetAtF95807, BaseSetGlobalAtF95599, BaseSetTagAtF95665, BaseSetTagMethodAtF95863, BaseTagAtF95620, BaseToNumberAtF953e8, BaseToStringAtF95ebd, BaseTypeAtF95a98, BaseAssertAtF9625f, BaseGetNAtF962d1, BaseSortAtF96a7e, BaseTInsertAtF9631b, BaseTRemoveAtF96428, BaseUsePackAtF96539, BaseCurPackAtF965c4, CompatibilityDeprecatedAtF96b0c, HostErrorMessageAtF98d65, HostClockAtF9887e, HostDateAtF98ad8, HostDebugAtF98cb1, HostExecuteAtF98725, HostExitAtF98c7a, HostGetEnvAtF9883b, HostRemoveAtF98766, HostRenameAtF987a8, HostSetLocaleAtF98bce, HostTmpNameAtF9880c, UserdataAppendToAtF97c97, UserdataCloseFileAtF97973, UserdataFlushAtF9867e, UserdataOpenFileAtF97a65, UserdataReadAtF98157, UserdataReadFromAtF97c4b, UserdataSeekAtF9855b, UserdataWriteAtF983fa, UserdataWriteToAtF97c71 }\npublic readonly record struct New_ClosureRootObservation(bool IsKnown, Recovered_ClosureAtF89ce4? Closure, uint? SourceStoreAddress);\npublic readonly record struct New_StackClosureObservation(bool IsKnown, Recovered_ClosureAtF89ce4? Closure);\n\n/// <summary>Actual 32-byte zero-upvalue closure. Source function identity is data; no executable delegate exists.</summary>\npublic sealed partial class Recovered_ClosureAtF89ce4\n{\n    private byte[]? _bytes, _known;\n    private Recovered_ClosureAtF89ce4? _next, _mark;\n    private Recovered_StartupFunctionIdentity? _function;\n    internal Recovered_ClosureAtF89ce4() { _bytes = new byte[32]; _known = new byte[32]; }\n    public bool NewStorageReleased => _bytes is null;\n    public long NewOwnedBackingBytes => (_bytes?.LongLength ?? 0) + (_known?.LongLength ?? 0) + NewOneUpvalueReferenceBackingBytes + NewUserdataUpvalueReferenceBackingBytes;\n    public Recovered_ClosureAtF89ce4? NextAt08 { get { RequireLive(); return _next; } }\n    public Recovered_ClosureAtF89ce4? MarkAt10 { get { RequireLive(); return _mark; } }\n    public Recovered_StartupFunctionIdentity? FunctionAt00 { get { RequireLive(); return _function; } }\n    public ushort? KindAt18 => ReadWord(24);\n    public ushort? UpvalueCountAt1A => ReadWord(26);\n    public New_ClosureByteObservation ObserveByte(int offset)\n    {\n        RequireLive(); if (offset < 0 || offset >= _bytes!.Length) throw new ArgumentOutOfRangeException(nameof(offset));\n        var kind = (New_ClosureByteKind)_known![offset];\n        return new(kind is New_ClosureByteKind.SourceScalar or New_ClosureByteKind.SourceNullPointer ? _bytes![offset] : null, kind);\n    }\n    private ushort? ReadWord(int offset)\n    { RequireLive(); return _known![offset] == (byte)New_ClosureByteKind.SourceScalar ? BinaryPrimitives.ReadUInt16LittleEndian(_bytes!.AsSpan(offset)) : null; }\n    internal void Recovered_SetNextAtF89d29(Recovered_ClosureAtF89ce4? next)\n    {\n        _next = next;\n        if (next is null) _bytes!.AsSpan(8, 8).Clear();\n        Array.Fill(_known!, (byte)(next is null ? New_ClosureByteKind.SourceNullPointer : New_ClosureByteKind.ManagedReference), 8, 8);\n    }\n    internal void Recovered_MarkAtF89d41() { _mark = this; Array.Fill(_known!, (byte)New_ClosureByteKind.ManagedReference, 16, 8); }\n    internal void Recovered_ZeroUpvaluesAtF89d4e() => WriteWord(26, 0);\n    internal void Recovered_FunctionAtF924c8()\n    { _function = Recovered_StartupFunctionIdentity.ErrorReporterAtF8e328; Array.Fill(_known!, (byte)New_ClosureByteKind.SymbolicFunction, 0, 8); }\n    internal void Recovered_KindAtF924cf() => WriteWord(24, 1);\n    private void WriteWord(int offset, ushort value)\n    { BinaryPrimitives.WriteUInt16LittleEndian(_bytes!.AsSpan(offset), value); Array.Fill(_known!, (byte)New_ClosureByteKind.SourceScalar, offset, 2); }\n    private void RequireLive() { if (_bytes is null) throw new ObjectDisposedException(nameof(Recovered_ClosureAtF89ce4)); }\n    internal void NewRelease() { NewReleaseOneUpvalue(); NewReleaseUserdataUpvalue(); _bytes = null; _known = null; _next = null; _mark = null; _function = null; }\n"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs",
+      "beforeSha256": "aef602015aa7da27a3625b1afb8c4f0be128c54aceb08268afc4b32f65ce0957",
+      "afterSha256": "7d124864082373fdff0f9b242d7b6ecadd71a01e642b38dfc82d2c5cacab9ecf",
+      "replacements": [
+        {
+          "before": "        for (int i = 40; i < 48; i++) if (_known!.Length <= i || _known[i] != (byte)New_ClosureByteKind.ManagedReference) return new(false, null);\n",
+          "after": "        if (_oneUpvalue is null) return new(false, null);\n        for (int i = 40; i < 48; i++) if (_known!.Length <= i || _known[i] != (byte)New_ClosureByteKind.ManagedReference) return new(false, null);\n"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs",
+      "beforeSha256": "0dc0d4852c5d0cf410658b543b8172d4d696e7a979dceee5ce7d00f4657f2be0",
+      "afterSha256": "b4e792302bab786ba562016ab6cb74174cbae89fb58402b59bf193aa166b57fa",
+      "replacements": [
+        {
+          "before": "    private New_UserdataInitializationPhase Stop(New_UserdataInitializationPhase phase, uint at)\n",
+          "after": "    internal bool NewStoppedForUserdataLibrary(Recovered_ColdStartup startup)\n        => ReferenceEquals(_startup, startup) && _registration is not null && _registration.NewStoppedForUserdata(startup) &&\n           Phase == New_UserdataInitializationPhase.PendingUserdataCopyAtF99210 && FirstTagStored && SecondTagStored &&\n           Producer is { Phase: New_UserdataPhase.NormalProducerReturn } && Payload is not null && ReferenceEquals(Payload.Object, Producer.Object);\n    private New_UserdataInitializationPhase Stop(New_UserdataInitializationPhase phase, uint at)\n"
+        }
+      ]
+    }
+  ],
+  "newSources": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_UserdataClosure.cs",
+      "sha256": "d60de8e13d46ebfe7d332644396dc0d37f0b4d3c3e5089baafad76e3495f2c2b"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_UserdataLibraryRegistration.cs",
+      "sha256": "bcc760008624c9057439a0720f775d95d666f4dad1b5acb0a5532073c82f22d7"
+    }
+  ],
+  "requiredEvidence": [
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/shared-delta.json",
+      "sha256": "450673c496324e5012b583d51dd71c2efa411742f642be130d7275420e9785eb"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/dependency-baseline.json",
+      "sha256": "4da20253c6e34df4bef8d3b8e132ccf1d3d9aa13886762c816eec401adb716a9"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/source-contract.json",
+      "sha256": "be4dafb6e54c729306255d3d9baf9dd614a8902edc7edf403d71c3afbe7406dd"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/elf-witness.json",
+      "sha256": "34a4e5a5ced97218614ed73367082bb90d605e785ad1812ecb1d731a8c1f4ef4"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/selected-instructions.asm",
+      "sha256": "bee84ad1f001c133f4aeb2d7d9a26f4ac46c0c8dfb23b79b01e7bd745a14c1ca"
+    }
+  ]
+}

@@ -14,6 +14,7 @@ public sealed partial class Recovered_ClosureAtF89ce4
     public New_StringReferenceObservation NewObserveUpvalueString()
     {
         RequireLive();
+        if (_oneUpvalue is null) return new(false, null);
         for (int i = 40; i < 48; i++) if (_known!.Length <= i || _known[i] != (byte)New_ClosureByteKind.ManagedReference) return new(false, null);
         return new(true, _oneUpvalue![0]);
     }

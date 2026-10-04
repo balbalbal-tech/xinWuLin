@@ -1,0 +1,48 @@
+{
+  "scope": "fixed nine userdata-upvalue registrations then actual _INPUT string push",
+  "entry": "0xf99210",
+  "stopBefore": "0xf99293",
+  "functionBodiesExecuted": false,
+  "sourceAllocationPerClosure": 48,
+  "newHeldBackingPerClosure": 104,
+  "userdataOwnership": "original same bucket; closures retain original header object, never payload view",
+  "sourceOrder": [
+    "capture duplicate destination",
+    "resolve current top minus1",
+    "copy first8 raw/knownness",
+    "copy real header reference",
+    "limit/top",
+    "allocate48",
+    "next/root/mark/count",
+    "charge48",
+    "reduce top1",
+    "copy upvalue word",
+    "copy header reference",
+    "stack payload/type",
+    "limit/top",
+    "function/kind",
+    "intern key",
+    "actual context/tag lookup",
+    "place key",
+    "copy closure value",
+    "captured pop"
+  ],
+  "normalModel": {
+    "strings": 79,
+    "closures": 60,
+    "globalKeys": 59,
+    "nodeCapacity": 64,
+    "firstfree": 18,
+    "stackTop": 2,
+    "b0AtRaw10000": 171058,
+    "sourceChargeDelta": 866,
+    "trackedBackingDelta": 1804
+  },
+  "unrecovered": [
+    "string reference records",
+    "stdio and FILE resource userdata",
+    "gc method install and execution",
+    "registered function bodies"
+  ],
+  "sharedFiles": 3
+}

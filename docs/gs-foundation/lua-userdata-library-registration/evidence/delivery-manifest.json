@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "scope": "gs-lua-userdata-library-registration frozen staged delivery",
+  "baselineTargetHead": "c280b8c8db0797e17be19f9e258ee2b8d25492c1",
+  "targetUntouchedByThisStage": true,
+  "existingPaths": [
+    "server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs",
+    "server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs",
+    "server/GS/LuaFreshTable/Recovered_StartupClosure.cs"
+  ],
+  "additions": [
+    "docs/gs-foundation/lua-userdata-library-registration/README.md",
+    "docs/gs-foundation/lua-userdata-library-registration/SHA256SUMS",
+    "docs/gs-foundation/lua-userdata-library-registration/baseline/server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs",
+    "docs/gs-foundation/lua-userdata-library-registration/baseline/server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs",
+    "docs/gs-foundation/lua-userdata-library-registration/baseline/server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+    "docs/gs-foundation/lua-userdata-library-registration/evidence/acceptance-summary.json",
+    "docs/gs-foundation/lua-userdata-library-registration/evidence/baseline-final-check.json",
+    "docs/gs-foundation/lua-userdata-library-registration/evidence/build-results.txt",
+    "docs/gs-foundation/lua-userdata-library-registration/evidence/compatibility-results.json",
+    "docs/gs-foundation/lua-userdata-library-registration/evidence/delivery-manifest.json",
+    "docs/gs-foundation/lua-userdata-library-registration/evidence/dependency-baseline.json",
+    "docs/gs-foundation/lua-userdata-library-registration/evidence/elf-witness.json",
+    "docs/gs-foundation/lua-userdata-library-registration/evidence/managed-results.json",
+    "docs/gs-foundation/lua-userdata-library-registration/evidence/phase-vectors.json",
+    "docs/gs-foundation/lua-userdata-library-registration/evidence/prior-userdata-source-model-results.json",
+    "docs/gs-foundation/lua-userdata-library-registration/evidence/registration-vectors.json",
+    "docs/gs-foundation/lua-userdata-library-registration/evidence/selected-instructions.asm",
+    "docs/gs-foundation/lua-userdata-library-registration/evidence/shared-delta.json",
+    "docs/gs-foundation/lua-userdata-library-registration/evidence/source-contract.json",
+    "docs/gs-foundation/lua-userdata-library-registration/evidence/source-model-results.json",
+    "docs/gs-foundation/lua-userdata-library-registration/evidence/userdata-library-registration-compatibility.json",
+    "docs/gs-foundation/lua-userdata-library-registration/shared-plan.json",
+    "server/GS/LuaContextArrayOwned/Recovered_UserdataLibraryRegistration.cs",
+    "server/GS/LuaFreshTable/Recovered_UserdataClosure.cs",
+    "tests/GsFoundation.LuaUserdataLibraryRegistration/GsFoundation.LuaUserdataLibraryRegistration.Tests.csproj",
+    "tests/GsFoundation.LuaUserdataLibraryRegistration/Program.cs",
+    "tests/GsFoundation.LuaUserdataLibraryRegistration/collect-evidence.py",
+    "tests/GsFoundation.LuaUserdataLibraryRegistration/compatibility.py",
+    "tests/GsFoundation.LuaUserdataLibraryRegistration/prepare-dependencies.py",
+    "tests/GsFoundation.LuaUserdataLibraryRegistration/run-aggregate.py",
+    "tests/GsFoundation.LuaUserdataLibraryRegistration/run-tests.sh",
+    "tests/GsFoundation.LuaUserdataLibraryRegistration/test-compatibility.py",
+    "tests/GsFoundation.LuaUserdataLibraryRegistration/verify-original.py"
+  ],
+  "files": [
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/README.md",
+      "sha256": "5906b78a5099aac24ed0fd64e9d887757fea3dfc08833c3cca47fbc4b1951052"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/baseline/server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs",
+      "sha256": "0dc0d4852c5d0cf410658b543b8172d4d696e7a979dceee5ce7d00f4657f2be0"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/baseline/server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs",
+      "sha256": "aef602015aa7da27a3625b1afb8c4f0be128c54aceb08268afc4b32f65ce0957"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/baseline/server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+      "sha256": "2c1020cb6e8ab23ccb456283847c668a10bf265044da9ca161154e8803606865"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/acceptance-summary.json",
+      "sha256": "87a323d2af002990da2f862f14a002b92a24882e958c895ced6d04216fc4224a"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/baseline-final-check.json",
+      "sha256": "0ac1414953bcb0a8cf7568f17f42587009e5cd778ad173e2ee0b3e397a3dfb82"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/build-results.txt",
+      "sha256": "76fdc4f62c218ebb0beb03d350949827ced50046e9cad5341f44c3ce58815224"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/compatibility-results.json",
+      "sha256": "e2f98820a98b808f0c9090ed8badec006974303548d6c9269c4c4f5e662287a4"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/dependency-baseline.json",
+      "sha256": "4da20253c6e34df4bef8d3b8e132ccf1d3d9aa13886762c816eec401adb716a9"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/elf-witness.json",
+      "sha256": "34a4e5a5ced97218614ed73367082bb90d605e785ad1812ecb1d731a8c1f4ef4"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/managed-results.json",
+      "sha256": "8bb7a5ea33604dfbd34ae19d9e5c3ac7a8a205d4f4c70d45ca2a66b0c0eaddc9"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/phase-vectors.json",
+      "sha256": "72bcfd3fceffad026c57375b4e2bd49530925f0d2b37b14aa5a7c2724201339b"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/prior-userdata-source-model-results.json",
+      "sha256": "33353ef63a43a546b5b8bdafe3fb28a847ff1d706a94b29ab742af671aa207ed"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/registration-vectors.json",
+      "sha256": "72d8d76162a20d2e96f8b040430371b2e16cbc4959c193df1644ab01b839ce55"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/selected-instructions.asm",
+      "sha256": "bee84ad1f001c133f4aeb2d7d9a26f4ac46c0c8dfb23b79b01e7bd745a14c1ca"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/shared-delta.json",
+      "sha256": "450673c496324e5012b583d51dd71c2efa411742f642be130d7275420e9785eb"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/source-contract.json",
+      "sha256": "be4dafb6e54c729306255d3d9baf9dd614a8902edc7edf403d71c3afbe7406dd"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/source-model-results.json",
+      "sha256": "d0d5e29e023789ed5e4e5bc7018e844653056c5bd5d0ccf606bd05b172d14feb"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/evidence/userdata-library-registration-compatibility.json",
+      "sha256": "deecb70ea7d05586c2d1638519255495541a06d2ccf2f61172c504d1224aaae9"
+    },
+    {
+      "path": "docs/gs-foundation/lua-userdata-library-registration/shared-plan.json",
+      "sha256": "3859b8024e3175fd8a7a82289e5f7c50f0a40278c822228aa3b9360a43b6c381"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs",
+      "sha256": "b4e792302bab786ba562016ab6cb74174cbae89fb58402b59bf193aa166b57fa"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_UserdataLibraryRegistration.cs",
+      "sha256": "bcc760008624c9057439a0720f775d95d666f4dad1b5acb0a5532073c82f22d7"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs",
+      "sha256": "7d124864082373fdff0f9b242d7b6ecadd71a01e642b38dfc82d2c5cacab9ecf"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+      "sha256": "c56097284666fb589e73967ddb46edafa2a7027e63ad86b3b370d3ca2f33b818"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_UserdataClosure.cs",
+      "sha256": "d60de8e13d46ebfe7d332644396dc0d37f0b4d3c3e5089baafad76e3495f2c2b"
+    },
+    {
+      "path": "tests/GsFoundation.LuaUserdataLibraryRegistration/GsFoundation.LuaUserdataLibraryRegistration.Tests.csproj",
+      "sha256": "917c10653d83b531c5f101491dba0b23a730c2100245f78800cac9372af10732"
+    },
+    {
+      "path": "tests/GsFoundation.LuaUserdataLibraryRegistration/Program.cs",
+      "sha256": "fbfb8d8f19d9a16eb919df559cbd33adc957ab36c64ae3aaf4a847554d185308"
+    },
+    {
+      "path": "tests/GsFoundation.LuaUserdataLibraryRegistration/collect-evidence.py",
+      "sha256": "074438745fdbd80b4b0920bc42655801fd4410ecdada018418cbc4762f9435f3"
+    },
+    {
+      "path": "tests/GsFoundation.LuaUserdataLibraryRegistration/compatibility.py",
+      "sha256": "7d7cfc35c9740696bca0c3e48e0893e6c5de1b41170c5d1517b72e5cf3848ce8"
+    },
+    {
+      "path": "tests/GsFoundation.LuaUserdataLibraryRegistration/prepare-dependencies.py",
+      "sha256": "ffb1cf7340c300fe17d1762c532e2726b3ffb9ef40e23f4b44e4cdfeb355d6e9"
+    },
+    {
+      "path": "tests/GsFoundation.LuaUserdataLibraryRegistration/run-aggregate.py",
+      "sha256": "2d0cb1da211115b335dafc78c4369b77d30aef8fed739e4207c8df4131ad0fbe"
+    },
+    {
+      "path": "tests/GsFoundation.LuaUserdataLibraryRegistration/run-tests.sh",
+      "sha256": "6b97b478c90ac57419a68da3f6d5481230846d6fc40065e539f7d583be190ce7"
+    },
+    {
+      "path": "tests/GsFoundation.LuaUserdataLibraryRegistration/test-compatibility.py",
+      "sha256": "d18453878f0918a70698aa2d4a2a07f01511aa6e3cbb8570a46c66c88d921a6f"
+    },
+    {
+      "path": "tests/GsFoundation.LuaUserdataLibraryRegistration/verify-original.py",
+      "sha256": "d4e8fc70bd36a5435d854da7270aa099f2647c7898eebe60ad9783c74a7370b0"
+    }
+  ],
+  "excluded": [
+    "runtime/**",
+    "**/bin/**",
+    "**/obj/**",
+    "**/__pycache__/**"
+  ],
+  "sharedDeltaManifest": "docs/gs-foundation/lua-userdata-library-registration/evidence/shared-delta.json",
+  "checksums": "docs/gs-foundation/lua-userdata-library-registration/SHA256SUMS"
+}

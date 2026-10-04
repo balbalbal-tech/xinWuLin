@@ -35,6 +35,10 @@ public sealed class Recovered_UserdataInitializationPrefix : IDisposable
         _startup = startup; _registration = registration; _bodyBudget = maximumBodyBackingBytes; _bucketBudget = maximumBucketReferenceBytes; _stackBudget = maximumStackReferenceBytes;
         lock (ClaimLock) { if (Claims.TryGetValue(startup, out _)) throw new InvalidOperationException("NEW one-shot userdata initialization already claimed."); Claims.Add(startup, this); }
     }
+    internal bool NewStoppedForUserdataLibrary(Recovered_ColdStartup startup)
+        => ReferenceEquals(_startup, startup) && _registration is not null && _registration.NewStoppedForUserdata(startup) &&
+           Phase == New_UserdataInitializationPhase.PendingUserdataCopyAtF99210 && FirstTagStored && SecondTagStored &&
+           Producer is { Phase: New_UserdataPhase.NormalProducerReturn } && Payload is not null && ReferenceEquals(Payload.Object, Producer.Object);
     private New_UserdataInitializationPhase Stop(New_UserdataInitializationPhase phase, uint at)
     { StoppedBeforeAddress = at; return Phase = phase; }
     public New_UserdataInitializationPhase Run()

@@ -1,0 +1,32 @@
+{
+  "status": "EXACT_COMPATIBILITY_PASS",
+  "checks": 26,
+  "cases": [
+    "exact before foundation accepted",
+    "exact current foundation accepted",
+    "whole before recovered server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+    "mixed before/current rejected server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+    "unknown shared mutation rejected server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+    "whole before recovered server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs",
+    "mixed before/current rejected server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs",
+    "unknown shared mutation rejected server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs",
+    "whole before recovered server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs",
+    "mixed before/current rejected server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs",
+    "unknown shared mutation rejected server/GS/LuaContextArrayOwned/Recovered_UserdataInitialization.cs",
+    "payload drift rejected server/GS/LuaFreshTable/Recovered_UserdataClosure.cs",
+    "payload drift rejected server/GS/LuaContextArrayOwned/Recovered_UserdataLibraryRegistration.cs",
+    "payload drift rejected docs/gs-foundation/lua-userdata-library-registration/evidence/shared-delta.json",
+    "payload drift rejected docs/gs-foundation/lua-userdata-library-registration/evidence/dependency-baseline.json",
+    "payload drift rejected docs/gs-foundation/lua-userdata-library-registration/evidence/source-contract.json",
+    "payload drift rejected docs/gs-foundation/lua-userdata-library-registration/evidence/elf-witness.json",
+    "payload drift rejected docs/gs-foundation/lua-userdata-library-registration/evidence/selected-instructions.asm",
+    "extra assembly source rejected",
+    "nested assembly source rejected",
+    "modified manifest bytes rejected",
+    "missing companion rejected docs/gs-foundation/lua-userdata-library-registration/evidence/userdata-library-registration-compatibility.json",
+    "missing companion rejected server/GS/LuaFreshTable/Recovered_UserdataClosure.cs",
+    "missing companion rejected server/GS/LuaContextArrayOwned/Recovered_UserdataLibraryRegistration.cs",
+    "missing companion rejected docs/gs-foundation/lua-userdata-library-registration/baseline/server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+    "dependency project drift rejected"
+  ]
+}

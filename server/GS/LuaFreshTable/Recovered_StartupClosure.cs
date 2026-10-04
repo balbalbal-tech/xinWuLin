@@ -8,7 +8,7 @@ public sealed partial class Recovered_TableOwner
 }
 public enum New_ClosureByteKind : byte { Unknown, SourceScalar, SourceNullPointer, ManagedReference, SymbolicFunction }
 public readonly record struct New_ClosureByteObservation(byte? Value, New_ClosureByteKind Kind);
-public enum Recovered_StartupFunctionIdentity { ErrorReporterAtF8e328, BaseAlertAtF950f4, BaseErrorMessageAtF95143, BaseCallAtF95ce0, BaseCollectGarbageAtF95a5a, BaseCopyTagMethodsAtF956f1, BaseDoFileAtF95c7e, BaseDoStringAtF95bdd, BaseErrorAtF95559, BaseForEachAtF96181, BaseForEachIAtF9609b, BaseGcInfoAtF959d5, BaseGetGlobalAtF955e5, BaseGetTagMethodAtF95951, BaseGlobalsAtF95754, BaseNewTagAtF956c2, BaseNextAtF95aef, BasePrintAtF952cf, BaseRawGetAtF957bc, BaseRawSetAtF95807, BaseSetGlobalAtF95599, BaseSetTagAtF95665, BaseSetTagMethodAtF95863, BaseTagAtF95620, BaseToNumberAtF953e8, BaseToStringAtF95ebd, BaseTypeAtF95a98, BaseAssertAtF9625f, BaseGetNAtF962d1, BaseSortAtF96a7e, BaseTInsertAtF9631b, BaseTRemoveAtF96428, BaseUsePackAtF96539, BaseCurPackAtF965c4, CompatibilityDeprecatedAtF96b0c, HostErrorMessageAtF98d65, HostClockAtF9887e, HostDateAtF98ad8, HostDebugAtF98cb1, HostExecuteAtF98725, HostExitAtF98c7a, HostGetEnvAtF9883b, HostRemoveAtF98766, HostRenameAtF987a8, HostSetLocaleAtF98bce, HostTmpNameAtF9880c }
+public enum Recovered_StartupFunctionIdentity { ErrorReporterAtF8e328, BaseAlertAtF950f4, BaseErrorMessageAtF95143, BaseCallAtF95ce0, BaseCollectGarbageAtF95a5a, BaseCopyTagMethodsAtF956f1, BaseDoFileAtF95c7e, BaseDoStringAtF95bdd, BaseErrorAtF95559, BaseForEachAtF96181, BaseForEachIAtF9609b, BaseGcInfoAtF959d5, BaseGetGlobalAtF955e5, BaseGetTagMethodAtF95951, BaseGlobalsAtF95754, BaseNewTagAtF956c2, BaseNextAtF95aef, BasePrintAtF952cf, BaseRawGetAtF957bc, BaseRawSetAtF95807, BaseSetGlobalAtF95599, BaseSetTagAtF95665, BaseSetTagMethodAtF95863, BaseTagAtF95620, BaseToNumberAtF953e8, BaseToStringAtF95ebd, BaseTypeAtF95a98, BaseAssertAtF9625f, BaseGetNAtF962d1, BaseSortAtF96a7e, BaseTInsertAtF9631b, BaseTRemoveAtF96428, BaseUsePackAtF96539, BaseCurPackAtF965c4, CompatibilityDeprecatedAtF96b0c, HostErrorMessageAtF98d65, HostClockAtF9887e, HostDateAtF98ad8, HostDebugAtF98cb1, HostExecuteAtF98725, HostExitAtF98c7a, HostGetEnvAtF9883b, HostRemoveAtF98766, HostRenameAtF987a8, HostSetLocaleAtF98bce, HostTmpNameAtF9880c, UserdataAppendToAtF97c97, UserdataCloseFileAtF97973, UserdataFlushAtF9867e, UserdataOpenFileAtF97a65, UserdataReadAtF98157, UserdataReadFromAtF97c4b, UserdataSeekAtF9855b, UserdataWriteAtF983fa, UserdataWriteToAtF97c71 }
 public readonly record struct New_ClosureRootObservation(bool IsKnown, Recovered_ClosureAtF89ce4? Closure, uint? SourceStoreAddress);
 public readonly record struct New_StackClosureObservation(bool IsKnown, Recovered_ClosureAtF89ce4? Closure);
 
@@ -20,7 +20,7 @@ public sealed partial class Recovered_ClosureAtF89ce4
     private Recovered_StartupFunctionIdentity? _function;
     internal Recovered_ClosureAtF89ce4() { _bytes = new byte[32]; _known = new byte[32]; }
     public bool NewStorageReleased => _bytes is null;
-    public long NewOwnedBackingBytes => (_bytes?.LongLength ?? 0) + (_known?.LongLength ?? 0) + NewOneUpvalueReferenceBackingBytes;
+    public long NewOwnedBackingBytes => (_bytes?.LongLength ?? 0) + (_known?.LongLength ?? 0) + NewOneUpvalueReferenceBackingBytes + NewUserdataUpvalueReferenceBackingBytes;
     public Recovered_ClosureAtF89ce4? NextAt08 { get { RequireLive(); return _next; } }
     public Recovered_ClosureAtF89ce4? MarkAt10 { get { RequireLive(); return _mark; } }
     public Recovered_StartupFunctionIdentity? FunctionAt00 { get { RequireLive(); return _function; } }
@@ -48,7 +48,7 @@ public sealed partial class Recovered_ClosureAtF89ce4
     private void WriteWord(int offset, ushort value)
     { BinaryPrimitives.WriteUInt16LittleEndian(_bytes!.AsSpan(offset), value); Array.Fill(_known!, (byte)New_ClosureByteKind.SourceScalar, offset, 2); }
     private void RequireLive() { if (_bytes is null) throw new ObjectDisposedException(nameof(Recovered_ClosureAtF89ce4)); }
-    internal void NewRelease() { NewReleaseOneUpvalue(); _bytes = null; _known = null; _next = null; _mark = null; _function = null; }
+    internal void NewRelease() { NewReleaseOneUpvalue(); NewReleaseUserdataUpvalue(); _bytes = null; _known = null; _next = null; _mark = null; _function = null; }
 }
 
 public sealed partial class Recovered_StackCells

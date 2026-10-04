@@ -663,6 +663,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The43-call entry](player-construction-prefix43/README.md) directly owns the next three accepted members, preserving the same +268 identity, old capacities and stage values. Independent fresh-source Debug/Release each pass6,562 checks/98 failure cases across88 construction boundaries;64 source negatives, six reversible deltas,562 unchanged dependencies and the latest clean server build pass0/0. [Integration evidence](player-construction-prefix43-integration.json) separates eight exact old before/current output comparisons and fourteen worker-killed behavioral mutants. Strict old API tests have only documented additive migrations. One warm43 operation allocates405,608 CLR bytes,1,424 above40; this is not pool capacity. The path stops before4d9344→982888/+91048, with18 independent positions still unresolved.
 
+## Stage 152: real userdata upvalues and nine library registrations
+
+[The nine-entry path](lua-userdata-library-registration/README.md) duplicates the actual userdata TValue, creates nine separate one-upvalue closures sharing its head object, performs the real global writes and pushes_INPUT. Independent Release acceptance passes60 scenarios/846 checks,15,317 source/full-graph/byte checks and26 compatibility checks;586 exact dependencies and the latest clean server build pass0/0. [Integration evidence](lua-userdata-library-registration-integration.json) separates the worker’s12 builds and11 identical old JSON outputs. Two actual node relocations retain unrelated string and closure values. Final state is strings79,closures60,top2,firstfree18 and sourceB0=171058. The path stops before f99293 string-reference storage; registered functions, stdio and GC remain unexecuted.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits
