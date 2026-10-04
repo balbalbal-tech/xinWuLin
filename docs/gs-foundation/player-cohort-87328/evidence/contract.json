@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "authority": "STATIC_ORIGINAL_ELF_AND_FRESH_PATHS_ONLY",
+  "members": [
+    {
+      "entry": 5188248,
+      "playerOffset": 553768,
+      "representedExtent": 16,
+      "constructorKnownBytes": 8,
+      "placementWidth": 464,
+      "provedClassName": "KAntiPlugin",
+      "normalCalls": [],
+      "writes": [
+        {
+          "site": 5188271,
+          "offset": 0,
+          "width": 8,
+          "kind": "SymbolicVtable",
+          "value": 29494640
+        }
+      ],
+      "cleanupEntry": 5188276,
+      "cleanupReads": 0,
+      "cleanupWrites": [
+        {
+          "site": 5188303,
+          "offset": 0,
+          "width": 8,
+          "kind": "SymbolicVtable",
+          "value": 29494640
+        },
+        {
+          "site": 5188310,
+          "offset": 8,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        }
+      ],
+      "freshCleanupCalls": []
+    },
+    {
+      "entry": 10635548,
+      "playerOffset": 554232,
+      "representedExtent": 92,
+      "constructorKnownBytes": 92,
+      "placementWidth": 96,
+      "provedClassName": null,
+      "normalCalls": [
+        {
+          "site": 10635571,
+          "target": 10666442,
+          "hex": "e892780000"
+        },
+        {
+          "site": 10666461,
+          "target": 10666878,
+          "hex": "e89c010000"
+        },
+        {
+          "site": 10666900,
+          "target": 10667238,
+          "hex": "e84d010000"
+        },
+        {
+          "site": 10667257,
+          "target": 10667478,
+          "hex": "e8d8000000"
+        },
+        {
+          "site": 10667497,
+          "target": 10667604,
+          "hex": "e866000000"
+        },
+        {
+          "site": 10666912,
+          "target": 10667204,
+          "hex": "e81f010000"
+        },
+        {
+          "site": 10635593,
+          "target": 4502120,
+          "hex": "e81a69a2ff"
+        }
+      ],
+      "writes": [
+        {
+          "site": 10667266,
+          "offset": 72,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 10667277,
+          "offset": 80,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 10667220,
+          "offset": 72,
+          "width": 8,
+          "kind": "SelfReference",
+          "value": 72
+        },
+        {
+          "site": 10667231,
+          "offset": 80,
+          "width": 8,
+          "kind": "SelfReference",
+          "value": 72
+        },
+        {
+          "site": 10635593,
+          "offset": 0,
+          "width": 72,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 10635602,
+          "offset": 88,
+          "width": 4,
+          "kind": "Scalar",
+          "value": 0
+        }
+      ],
+      "cleanupEntry": 5188406,
+      "cleanupReads": 1,
+      "cleanupWrites": [],
+      "freshCleanupCalls": [
+        {
+          "site": 5188429,
+          "target": 5188380,
+          "hex": "e8caffffff"
+        },
+        {
+          "site": 5188399,
+          "target": 5192004,
+          "hex": "e8100e0000"
+        },
+        {
+          "site": 5192026,
+          "target": 5200622,
+          "hex": "e88f210000"
+        },
+        {
+          "site": 5192071,
+          "target": 5191978,
+          "hex": "e89effffff"
+        },
+        {
+          "site": 5191997,
+          "target": 5200596,
+          "hex": "e892210000"
+        },
+        {
+          "site": 5200615,
+          "target": 5215458,
+          "hex": "e8f6390000"
+        }
+      ]
+    },
+    {
+      "entry": 10735524,
+      "playerOffset": 554328,
+      "representedExtent": 72,
+      "constructorKnownBytes": 72,
+      "placementWidth": 80,
+      "provedClassName": null,
+      "normalCalls": [
+        {
+          "site": 10735569,
+          "target": 4502120,
+          "hex": "e892e2a0ff"
+        },
+        {
+          "site": 10735581,
+          "target": 10735758,
+          "hex": "e8ac000000"
+        }
+      ],
+      "writes": [
+        {
+          "site": 10735540,
+          "offset": 32,
+          "width": 8,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 10735569,
+          "offset": 40,
+          "width": 32,
+          "kind": "Scalar",
+          "value": 0
+        },
+        {
+          "site": 10735777,
+          "offset": 0,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": 10761218
+        },
+        {
+          "site": 10735791,
+          "offset": 8,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": 10843830
+        },
+        {
+          "site": 10735806,
+          "offset": 16,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": 10763024
+        },
+        {
+          "site": 10735821,
+          "offset": 24,
+          "width": 8,
+          "kind": "SymbolicFunction",
+          "value": 10764076
+        }
+      ],
+      "cleanupEntry": 10735588,
+      "cleanupReads": 4,
+      "cleanupWrites": [],
+      "freshCleanupCalls": []
+    }
+  ],
+  "functions": [
+    {
+      "start": 5188248,
+      "endExclusive": 5188276,
+      "hex": "554889e548897df8488b45f8488b154d779901488d5210488910c9c3",
+      "sha256": "24abc582b67fa06c2d10ece3e57842dd865b4f0a75183e15e046c8e4bea8b03a"
+    },
+    {
+      "start": 5188276,
+      "endExclusive": 5188341,
+      "hex": "554889e54883ec1048897df8488b45f8488b152d779901488d5210488910488b45f848c7400800000000b80000000084c0740c488b45f84889c7e8cd18e600c9c3",
+      "sha256": "0489754488969df93194e6d0e37a31c6821d73ae9221aca76d2ad2b0fae27566"
+    },
+    {
+      "start": 10635548,
+      "endExclusive": 10635611,
+      "hex": "554889e54883ec1048897df8488b45f84883c0484889c7e892780000488b45f8ba48000000be000000004889c7e81a69a2ff488b45f8c7405800000000c9c3",
+      "sha256": "3111bf820a979f612e126cc4015a81b6dd4f65e2650ee289a0e80f10949b7ea5"
+    },
+    {
+      "start": 10666442,
+      "endExclusive": 10666468,
+      "hex": "554889e54883ec1048897df8488b45f84889c7e89c010000c9c3",
+      "sha256": "3bfe49a93bbb9a6a487f87a29832c4b19af3a2fe437555ba792220e5d25cfb0d"
+    },
+    {
+      "start": 10666878,
+      "endExclusive": 10666959,
+      "hex": "554889e54154534883ec1048897de8488b45e84889c7e84d010000488b45e84889c7e81f010000eb1f89d34989c4488b45e84889c7e87275acff4c89e04863d34889c7e862f4a1ff4883c4105b415cc9c3",
+      "sha256": "e0a33b6fcecfded52a76aea08cac197df17bf7fff71ec7e0470d20f5c2e98de8"
+    },
+    {
+      "start": 10667238,
+      "endExclusive": 10667287,
+      "hex": "554889e54883ec1048897df8488b45f84889c7e8d8000000488b45f848c70000000000488b45f848c7400800000000c9c3",
+      "sha256": "3b94226543d3eb6e6815aeda2089e8f51ffce07769d0e7651c79b3313753c1e4"
+    },
+    {
+      "start": 10667478,
+      "endExclusive": 10667504,
+      "hex": "554889e54883ec1048897df8488b45f84889c7e866000000c9c3",
+      "sha256": "ceab9edb228505233de7e4d2a9550eb4eee40c8c4a7f5cd7f9887b5c2ada6b97"
+    },
+    {
+      "start": 10667604,
+      "endExclusive": 10667614,
+      "hex": "554889e548897df8c9c3",
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e"
+    },
+    {
+      "start": 10667204,
+      "endExclusive": 10667237,
+      "hex": "554889e548897df8488b55f8488b45f8488910488b55f8488b45f848895008c9c3",
+      "sha256": "f7b31d7778dc4b0a54c6004506975bf4dcbdd3ce737ac78bf3fb9c9952c6bc41"
+    },
+    {
+      "start": 5188406,
+      "endExclusive": 5188436,
+      "hex": "554889e54883ec1048897df8488b45f84883c0484889c7e8caffffffc9c3",
+      "sha256": "b3a579d7222cef5240a30ee5840f1a1fd843b39c319e178cbb67bf52b0308c8c"
+    },
+    {
+      "start": 5188380,
+      "endExclusive": 5188406,
+      "hex": "554889e54883ec1048897df8488b45f84889c7e8100e0000c9c3",
+      "sha256": "bc3882cf61b73bdf1ed3919f449498e2861f851e6370c035fc2a2da4b451e85c"
+    },
+    {
+      "start": 5192004,
+      "endExclusive": 5192085,
+      "hex": "554889e54154534883ec1048897de8488b45e84889c7e88f210000eb1f89d34989c4488b45e84889c7e8b8ffffff4c89e04863d34889c7e8a87ef5ff488b45e84889c7e89effffff4883c4105b415cc9c3",
+      "sha256": "04a4a892f7b35c2bd34070e607d292635920a339d18f36eccc8e47709b463515"
+    },
+    {
+      "start": 5200622,
+      "endExclusive": 5200806,
+      "hex": "554889e54154534883ec3048897dc8488b45c8488b00488945e0eb7d488b45e0488945e8488b45e0488b00488945e0488b45e8488d5810488d45df488b55c84889d64889c7e8b4390000488d45df4889de4889c7e8053a0000eb1f89d34989c4488d45df4889c7e8ce3900004c89e04863d34889c7e8c05cf5ff488d45df4889c7e8b4390000488b55e8488b45c84889d64889c7e8e3390000488b55c8488b45e04839c20f95c084c00f856dffffff4883c4305b415cc9c3",
+      "sha256": "5049e1a66d961992ded76960d79afca21eda318873aec228657d0e964bb8b909"
+    },
+    {
+      "start": 5191978,
+      "endExclusive": 5192004,
+      "hex": "554889e54883ec1048897df8488b45f84889c7e892210000c9c3",
+      "sha256": "eb59fc5351cd9b2bda0c448ac6f6283188a29018e70ce751f714c91da2f139d1"
+    },
+    {
+      "start": 5200596,
+      "endExclusive": 5200622,
+      "hex": "554889e54883ec1048897df8488b45f84889c7e8f6390000c9c3",
+      "sha256": "c2da602fa3b6c0587ad489f37b91ed6600b029a9334392659adbf7f5f0f0b903"
+    },
+    {
+      "start": 5215458,
+      "endExclusive": 5215468,
+      "hex": "554889e548897df8c9c3",
+      "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e"
+    },
+    {
+      "start": 10735524,
+      "endExclusive": 10735588,
+      "hex": "554889e54883ec1048897df8488b45f848c7402000000000488b45f84883c028ba20000000be000000004889c7e892e2a0ff488b45f84889c7e8ac000000c9c3",
+      "sha256": "2b741455d09d5629072e5b56a61df23de638ead2199105e951e9b994c4097035"
+    },
+    {
+      "start": 10735758,
+      "endExclusive": 10735827,
+      "hex": "554889e548897df8488b45f8488b15efca4401488910488b45f8488b1591fb440148895008488b45f8488b1582f1440148895010488b45f8488b1523df440148895018c9c3",
+      "sha256": "429acac37c377a021b5e5f9fe75c4ca14c49176806bf957a3cddd5fa41e981dd"
+    },
+    {
+      "start": 10735588,
+      "endExclusive": 10735757,
+      "hex": "554889e54883ec2048897de8c745fc00000000e9800000008b55fc488b45e84863d24883c204488b44d0084885c074648b55fc488b45e84863d24883c204488b44d0084885c074358b55fc488b45e84863d24883c204488b44d008488b004883c008488b008b4dfc488b55e84863c94883c104488b54ca084889d7ffd08b55fc488b45e84863d24883c20448c744d008000000008345fc01837dfc030f9ec084c00f8571ffffffc9c3",
+      "sha256": "a71fee466a7d874640e9b5f83b2332ac32e4540999203a63e5912b7fabe87724"
+    }
+  ],
+  "antiPluginTypeProof": {
+    "got": 32023032,
+    "relocation": {
+      "type": 6,
+      "addend": 0,
+      "symbol": "_ZTV11KAntiPlugin",
+      "address": 29494624,
+      "size": 32,
+      "symbolType": 1
+    },
+    "vtable": {
+      "symbol": "_ZTV11KAntiPlugin",
+      "address": 29494624,
+      "size": 32,
+      "symbolType": 1
+    },
+    "typeInfo": {
+      "address": 29494864,
+      "exactDynamicSymbol": null
+    },
+    "typeName": {
+      "address": 20339584,
+      "size": 14,
+      "exactDynamicSymbol": null
+    },
+    "typeNameBytes": "31314b416e7469506c7567696e00",
+    "vtableBytes": "0000000000000000500ec20100000000b42a4f0000000000f62a4f0000000000",
+    "addressPoint": 29494640,
+    "nonDeletingDestructor": 5188276,
+    "constantZeroBranch": {
+      "site": 5188318,
+      "hex": "b80000000084c0740c",
+      "skipsCall": 5188334
+    }
+  },
+  "functionIdentities": [
+    {
+      "got": 32021392,
+      "type": 6,
+      "addend": 0,
+      "symbol": "_ZN14KPlayerXclData9CreateInsEv",
+      "address": 10761218,
+      "size": 114,
+      "symbolType": 2
+    },
+    {
+      "got": 32033856,
+      "type": 6,
+      "addend": 0,
+      "symbol": "_ZN16KPlayerTitleData9CreateInsEv",
+      "address": 10843830,
+      "size": 81,
+      "symbolType": 2
+    },
+    {
+      "got": 32031296,
+      "type": 6,
+      "addend": 0,
+      "symbol": "_ZN13KPlayerLsData9CreateInsEv",
+      "address": 10763024,
+      "size": 66,
+      "symbolType": 2
+    },
+    {
+      "got": 32026608,
+      "type": 6,
+      "addend": 0,
+      "symbol": "_ZN13KPlayerSqData9CreateInsEv",
+      "address": 10764076,
+      "size": 66,
+      "symbolType": 2
+    }
+  ],
+  "reusePairs": [
+    {
+      "source": [
+        10666442,
+        10666468
+      ],
+      "approved": [
+        11659600,
+        11659626
+      ],
+      "relativeCallOffsets": [
+        19
+      ]
+    },
+    {
+      "source": [
+        10666878,
+        10666959
+      ],
+      "approved": [
+        11660556,
+        11660637
+      ],
+      "relativeCallOffsets": [
+        22,
+        34,
+        53,
+        67
+      ]
+    },
+    {
+      "source": [
+        10667238,
+        10667287
+      ],
+      "approved": [
+        11661598,
+        11661647
+      ],
+      "relativeCallOffsets": [
+        19
+      ]
+    },
+    {
+      "source": [
+        10667478,
+        10667504
+      ],
+      "approved": [
+        11661990,
+        11662016
+      ],
+      "relativeCallOffsets": [
+        19
+      ]
+    },
+    {
+      "source": [
+        10667604,
+        10667614
+      ],
+      "approved": [
+        11662198,
+        11662208
+      ],
+      "relativeCallOffsets": []
+    },
+    {
+      "source": [
+        10667204,
+        10667237
+      ],
+      "approved": [
+        11660874,
+        11660907
+      ],
+      "relativeCallOffsets": []
+    }
+  ],
+  "callerSpans": [
+    {
+      "start": 5083797,
+      "endExclusive": 5083869,
+      "hex": "488b45e84805287308004889c7e8f1970100488b45e84805f87408004889c7e863b65400488b45e84805587508004889c7e8d93c5600488b45e84805a87508004889c7e89da30100",
+      "sha256": "86eef705470eedc26e6627892182a89b6a6d68d4574fb606bd8e3fa5e8927c9d"
+    },
+    {
+      "start": 5086952,
+      "endExclusive": 5087032,
+      "hex": "488b45e84805587508004889c7e8ea3056004c89e04863d3eb0089d34989c4488b45e84805f87408004889c7e81d8c01004c89e04863d3eb0089d34989c4488b45e84805287308004889c7e87c8b0100",
+      "sha256": "37ccc531302b006c9eddf217914fead9d0fc5cfd5ef041678abde98745b9a289"
+    }
+  ],
+  "sourceCalls": [
+    {
+      "site": 5083810,
+      "target": 5188248,
+      "hex": "e8f1970100"
+    },
+    {
+      "site": 5083828,
+      "target": 10635548,
+      "hex": "e863b65400"
+    },
+    {
+      "site": 5083846,
+      "target": 10735524,
+      "hex": "e8d93c5600"
+    }
+  ],
+  "sourceCleanupCalls": [
+    {
+      "site": 5087027,
+      "target": 5188276,
+      "hex": "e87c8b0100"
+    },
+    {
+      "site": 5086996,
+      "target": 5188406,
+      "hex": "e81d8c0100"
+    },
+    {
+      "site": 5086965,
+      "target": 10735588,
+      "hex": "e8ea305600"
+    }
+  ],
+  "stopBefore": {
+    "site": 5083864,
+    "entry": 5191290,
+    "playerOffset": 554408,
+    "constructorKnown": true,
+    "cleanupProved": false,
+    "implemented": false
+  },
+  "creatorFunctionsInvoked": false,
+  "unknownCheckMethodsImplemented": false,
+  "nativeEhClosed": false,
+  "nonfreshCleanupImplemented": false
+}

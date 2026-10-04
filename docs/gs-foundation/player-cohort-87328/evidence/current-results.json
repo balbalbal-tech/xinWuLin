@@ -1,0 +1,62 @@
+[
+  {
+    "check": "static",
+    "exit": 0,
+    "tail": "PASS:19 full FDE functions;3 actual ctor/fresh-cleanup closures;6 header reuse pairs; exact vtable/creator identities"
+  },
+  {
+    "check": "static-negative",
+    "exit": 0,
+    "tail": "PASS: 44 static mutation negatives after original ELF identity verification"
+  },
+  {
+    "check": "shared-delta",
+    "exit": 0,
+    "tail": "PASS: exactly1 shared file; preserved before bytes and exact forward/reverse patch"
+  },
+  {
+    "check": "unchanged-attribute-static",
+    "exit": 0,
+    "tail": "PASS 80 normal paths, closed call graph and symbolic local-write proof; 26 disjoint children plus final scalar writes"
+  },
+  {
+    "check": "PlayerCohort87328-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:01.50"
+  },
+  {
+    "check": "PlayerCohort87328-Debug",
+    "exit": 0,
+    "tail": "PASS: 7560 assertions; 35 bounded failure/refusal cases;3 actual members; no creator/check callbacks; retained actual owner retry"
+  },
+  {
+    "check": "AttributeConstruction-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.11"
+  },
+  {
+    "check": "AttributeConstruction-Debug",
+    "exit": 0,
+    "tail": "PASS Concrete child mutation stays local\nPASS No cleanup or pool completion facade\nPASS Repeated fresh-state oracle\nPASS 14/14; 713693 assertions"
+  },
+  {
+    "check": "PlayerCohort87328-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:11.65"
+  },
+  {
+    "check": "PlayerCohort87328-Release",
+    "exit": 0,
+    "tail": "PASS: 7560 assertions; 35 bounded failure/refusal cases;3 actual members; no creator/check callbacks; retained actual owner retry"
+  },
+  {
+    "check": "AttributeConstruction-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.00"
+  },
+  {
+    "check": "AttributeConstruction-Release",
+    "exit": 0,
+    "tail": "PASS Concrete child mutation stays local\nPASS No cleanup or pool completion facade\nPASS Repeated fresh-state oracle\nPASS 14/14; 713693 assertions"
+  }
+]

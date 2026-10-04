@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "448af9a6d12ae44a61925c2ad701688089471194",
+  "members": [
+    {
+      "entry": "4f2a98",
+      "offset": "87328",
+      "provedClass": "KAntiPlugin",
+      "constructorKnownBytes": 8,
+      "lifetimeRepresentedBytes": 16
+    },
+    {
+      "entry": "a2491c",
+      "offset": "874f8",
+      "representedBytes": 92
+    },
+    {
+      "entry": "a3cfa4",
+      "offset": "87558",
+      "representedBytes": 72
+    }
+  ],
+  "sourceFunctionSpans": 19,
+  "headerReusePairs": 6,
+  "staticNegativeChecks": 44,
+  "managedAssertionsPerConfiguration": 7560,
+  "failureCases": 35,
+  "attributeRegressionAssertionsPerConfiguration": 713693,
+  "currentValidationSteps": 12,
+  "compiledMutants": {
+    "baselinePassed": true,
+    "rejected": 10,
+    "compilationFailures": 0
+  },
+  "configs": [
+    "Debug",
+    "Release"
+  ],
+  "serialBuilds": true,
+  "sharedFilesChanged": 1,
+  "unchangedDependencies": 19,
+  "inventory": {
+    "acceptedBefore": 27,
+    "onlyAfterIndependentAcceptance": 24
+  },
+  "prefixCallCountUnchanged": 34,
+  "next875a8Implemented": false,
+  "unknownCheckMethodsImplemented": false,
+  "creatorCallbacksImplemented": false,
+  "nonfreshCleanupImplemented": false,
+  "fullNativeEhClaimed": false,
+  "wholePlayerConstructed": false,
+  "fullServerBuildClaimed": false,
+  "attributeBeforeCurrent": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "beforeAndCurrentStdoutEqual": true,
+    "assertionsPerConfiguration": 713693,
+    "originalTestSourceUnchanged": true
+  },
+  "freshSourceValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "steps": 7,
+    "unchangedSourceToolProjectFiles": 32,
+    "binObjOrCacheCopied": false
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "originalTestSha256": "e531d047f7f62bbd3ddbac1387af2ba8cb4b0c34757ce1c68484ace285a434b4",
+  "sharedBeforeSha256": "01e3a7e73e0fa6ab6643de53eb6e7a338f528b0eaf06ae2efb06c75b8f2c9829",
+  "historicalSourceRepinned": false,
+  "configurations": [
+    {
+      "configuration": "Debug",
+      "beforePassed": true,
+      "currentPassed": true,
+      "stdoutEqual": true,
+      "assertions": 713693,
+      "stdoutSha256": "1bebd2517a596445f2e5a5b883e8d617402eafcfa148a80fbf04b8e98e2ac89a"
+    },
+    {
+      "configuration": "Release",
+      "beforePassed": true,
+      "currentPassed": true,
+      "stdoutEqual": true,
+      "assertions": 713693,
+      "stdoutSha256": "1bebd2517a596445f2e5a5b883e8d617402eafcfa148a80fbf04b8e98e2ac89a"
+    }
+  ]
+}

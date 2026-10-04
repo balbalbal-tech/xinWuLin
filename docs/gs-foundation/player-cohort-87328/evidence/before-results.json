@@ -1,0 +1,22 @@
+[
+  {
+    "check": "build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:10.16"
+  },
+  {
+    "check": "test-Debug",
+    "exit": 0,
+    "tail": "PASS Concrete child mutation stays local\nPASS No cleanup or pool completion facade\nPASS Repeated fresh-state oracle\nPASS 14/14; 713693 assertions"
+  },
+  {
+    "check": "build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:09.78"
+  },
+  {
+    "check": "test-Release",
+    "exit": 0,
+    "tail": "PASS Concrete child mutation stays local\nPASS No cleanup or pool completion facade\nPASS Repeated fresh-state oracle\nPASS 14/14; 713693 assertions"
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "name": "baseline",
+    "buildExit": 0,
+    "testExit": 0,
+    "diagnostic": "PASS: 7560 assertions; 35 bounded failure/refusal cases;3 actual members; no creator/check callbacks; retained actual owner retry"
+  },
+  {
+    "name": "unknown KAntiPlugin+08 falsely initialized",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual known/scalar/self/symbol/unknown byte 8"
+  },
+  {
+    "name": "wrong source vptr identity",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual known/scalar/self/symbol/unknown byte 0"
+  },
+  {
+    "name": "original cleanup null write omitted",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual +08 null source write"
+  },
+  {
+    "name": "circular cleanup reads canned self",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL missing error: nonfresh circular refusal"
+  },
+  {
+    "name": "failed header ownership discarded",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: source cleanup separated from actual NEW resource drop"
+  },
+  {
+    "name": "nonfresh instances accepted without actual cleanup",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL missing error: unknown nonfresh virtual cleanup refusal"
+  },
+  {
+    "name": "creator identity falsely declared callable",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: real held creator identity, never callback implementation"
+  },
+  {
+    "name": "actual byte cleanup skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: retained actual backing physically cleared and dropped"
+  },
+  {
+    "name": "reference array cleanup skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual reference arrays cleared and dropped"
+  },
+  {
+    "name": "cohort cleanup order forward",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual reverse-order cohort cleanup"
+  }
+]

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "03e0145b49c3c4d6b8d03a97cd10e958ff1043e4",
+  "frozenWhitelistSha256": "05d9b19c2d92d4fc9326f6c55748f9e7adb14c681a1d6ce30614ec6139312586",
+  "payloadFiles": 26,
+  "existingProductionChanges": 1,
+  "newProductionFiles": 4,
+  "unchangedDependencies": 19,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newAssertionsPerConfiguration": 7560,
+    "failureRefusalCases": 35,
+    "fullSourceFunctions": 19,
+    "headerReusePairs": 6,
+    "staticNegativeChecks": 44,
+    "exactSharedPatchBothDirections": true,
+    "sourceOnlySnapshotFiles": 45,
+    "validationSteps": 7,
+    "cleanServer": {
+      "committedSourceBase": "03e0145b49c3c4d6b8d03a97cd10e958ff1043e4",
+      "cleanOwnFiles": 267,
+      "sourceInventorySha256": "820b0a965bfcee6afd69d1fbe5fc450f221f85c8232b7e92d6b8892e2a7ba3cd",
+      "overlays": {
+        "server/GS/PlayerCohort87328/GsFoundation.PlayerCohort87328.csproj": "71d6da497ae9440a56bec2c67c28d5ce486ba0b330b13ac7f6573d41dcfcf423",
+        "server/GS/PlayerCohort87328/New_OwnedPlayer87328Members.cs": "7265fd3fc5dfeb0fcb9d3ce4dc3c0884a34d3777b9df205ad024949d5e29ad8f",
+        "server/GS/PlayerCohort87328/Player87328Facts.cs": "341c3d7ab932a9a1ff6b80b1352e1300b03ce5c36497b6efddfbac08d778bcf0",
+        "server/GS/PlayerCohort87328/Recovered_Player87328Members.cs": "e06b3c22af954279e696933de89bcef5bb97535797a5f5b1f36a0e2d2807a256",
+        "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs": "02b6d6d5be6d04c9789b59edefbbc5ef330d6a063b7b833ced1b62510c24e8a1"
+      },
+      "mainCompileItems": 167,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "5b1d4e4ea63736ff774ebd663d8431a427524bb6f34cd5bf94d3b5b13b7c8835",
+        "GsFoundation.SetupPayload.dll": "3f00b9064a6fa80f4db8eae3462096914b00ec996dc785707c07f272588361de",
+        "GsFoundation.SetupSend.LinuxX64.dll": "e70e81c5fd173ffbc856dc8a22e306c85627d23b1c3c96ab41e0c5df8ae86d5b",
+        "GsFoundation.SocketStartup.dll": "3e2e3e6fec43a6d8290753f774bc7c7128137a5a1297cf4f754377502fea7285"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverStarted": false,
+      "originalExecuted": false,
+      "worldAssetsCopied": false
+    },
+    "attributeBeforeCurrentRerunByParent": false,
+    "compiledMutantsRerunByParent": false
+  },
+  "workerAdditionalValidation": {
+    "attributeBeforeAndCurrentConfigurations": [
+      "Debug",
+      "Release"
+    ],
+    "attributeAssertionsPerRun": 713693,
+    "attributePassOutputIdentical": true,
+    "existingAttributeStaticCases": 80,
+    "compiledMutantsKilled": 10
+  },
+  "parentEvidenceSha256": {
+    "player-cohort-87328-parent-tests.txt": "48c0423283a08e576470d93f48289ea84ac7958f91962511ef470a820c527c90",
+    "player-cohort-87328-parent-clean.txt": "09e212db9c60dfe2d26b0277f0ae29345a1e146cbd310084001e4e5fbcbc83f1"
+  },
+  "inventory": {
+    "independentUnclosedBefore": 27,
+    "independentUnclosedAfter": 24,
+    "actualPlayerPrefixStill": 34
+  },
+  "boundaries": [
+    "Exactly three independent members at Player+87328,+874f8,+87558 are accepted; the separate actual Player prefix remains34 calls.",
+    "KAntiPlugin initialization/cleanup names and writes are proved; no unknown check method or bypass is implemented.",
+    "Four CreateIns entries are actual non-callable source identities; constructors never invoke them and no success callbacks are supplied.",
+    "Fresh cleanup reads the actual held header/instance slots; nonfresh refusal preserves the same owner. NEW managed backing clearing and reference disposal remain distinct from source writes.",
+    "The next4d92d8→4f367a/+875a8 member is excluded because its original cleanup is unresolved. Native EH/nonfresh destruction/full Player/pool/ServerReady remain open.",
+    "No original GS/vendor-native/Lua execution, worlddb authority, paused column16 analysis or signal/security changes."
+  ]
+}

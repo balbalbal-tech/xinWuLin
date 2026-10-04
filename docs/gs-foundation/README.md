@@ -603,6 +603,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The candidate setup composition](candidate-mode0-setup/README.md) captures the actual acceptor selector and sends through the existing persistent process service with the candidate’s real state pair. First-attempt failure closes that owner while preserving committed outputs; successful and concurrent repeat admission preserves the prepared connection. Independent Debug/Release each pass nine scenarios/467 checks and seven current old suites, with39 actual candidates,24 complete44-byte envelopes and nine real shutdown-send failures per run. Twenty-eight source spans and the latest clean server build pass0/0. [Integration evidence](candidate-mode0-setup-integration.json) distinguishes fifteen worker-killed mutants and worker before-source runs. This closes the setup segment only; Async construction, epoll ADD, Async Init and authenticated startup remain open.
 
+## Stage 137: three independently owned Player members after+872e8
+
+[The next three members](player-cohort-87328/README.md) now execute their actual constructor/fresh-cleanup behavior in source order, including proved KAntiPlugin metadata, a real circular header and four non-callable creator identities. Nonfresh cleanup refuses and retains the affected owner while the group drains its other members. Independent Debug/Release each pass7,560 checks and35 failure/refusal cases;19 complete source functions, six header reuse pairs,44 static negatives and the latest clean server build pass0/0. [Integration evidence](player-cohort-87328-integration.json) separately records unchanged Attribute before/current output at713,693 checks per configuration and ten worker-killed mutants. Independent unclosed members reduce27→24; the actual Player prefix remains34 calls until a separate composition. The next+875a8 cleanup and full Player remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "initialSnapshotFileCount": 44,
+  "binObjOrCacheCopied": false,
+  "sourceToolProjectFilesUnchanged": 32,
+  "sourceToolProjectSetHashAlgorithm": "SHA256 of sorted UTF-8 path + space + sha256 + newline records",
+  "sourceToolProjectSetSha256": "141a37a2a7800a24f799ece6f8d783fba0f526b410f3ac999372becb603db57e",
+  "results": [
+    {
+      "check": "static",
+      "exit": 0,
+      "tail": "PASS:19 full FDE functions;3 actual ctor/fresh-cleanup closures;6 header reuse pairs; exact vtable/creator identities"
+    },
+    {
+      "check": "static-negative",
+      "exit": 0,
+      "tail": "PASS: 44 static mutation negatives after original ELF identity verification"
+    },
+    {
+      "check": "shared-delta",
+      "exit": 0,
+      "tail": "PASS: exactly1 shared file; preserved before bytes and exact forward/reverse patch"
+    },
+    {
+      "check": "PlayerCohort87328-build-Debug",
+      "exit": 0,
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:11.45"
+    },
+    {
+      "check": "PlayerCohort87328-Debug",
+      "exit": 0,
+      "tail": "PASS: 7560 assertions; 35 bounded failure/refusal cases;3 actual members; no creator/check callbacks; retained actual owner retry"
+    },
+    {
+      "check": "PlayerCohort87328-build-Release",
+      "exit": 0,
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:11.78"
+    },
+    {
+      "check": "PlayerCohort87328-Release",
+      "exit": 0,
+      "tail": "PASS: 7560 assertions; 35 bounded failure/refusal cases;3 actual members; no creator/check callbacks; retained actual owner retry"
+    }
+  ]
+}

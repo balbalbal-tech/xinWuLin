@@ -7,6 +7,8 @@ public sealed class Recovered_CircularSentinel { internal Recovered_CircularSent
 /// Does not implement list insertion, destruction or the contained value's ownership.</summary>
 public sealed class Recovered_FreshCircularHeader
 {
+    /// <summary>Fixed a2c1ca closure: independently matched null/null/self/self writes.</summary>
+    public static Recovered_FreshCircularHeader Recovered_ConstructAtA2c1ca() => new(0xa2c1ca);
     public int SourceConstructorEntry { get; }
     public Recovered_CircularSentinel Sentinel { get; }
     private readonly Recovered_CircularSentinel? linkAt00;
