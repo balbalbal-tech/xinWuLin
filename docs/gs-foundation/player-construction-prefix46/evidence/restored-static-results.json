@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "workspace": "jianxia2-recovery-20261004",
+  "recoveredSourceCommit": "10949494120078b8002107fa65d36751e01cf623",
+  "staticOnly": true,
+  "newManagedValidation": false,
+  "pythonAsts": 8,
+  "testProjectXmlValid": true,
+  "checks": [
+    {
+      "check": "source-bytes",
+      "exit": 0,
+      "stdout": "PASS: fixed46 span861B; added54B; immutable first33/34/37/40/43 and fresh-leaf witnesses; next4d937a verified; independent gaps15; composition reduction0\n",
+      "stderr": "",
+      "nativeExecuted": false,
+      "dotnetInvoked": false
+    },
+    {
+      "check": "source-negative",
+      "exit": 0,
+      "stdout": "PASS: 129 static negative cases; exact original ELF pinned\n",
+      "stderr": "",
+      "nativeExecuted": false,
+      "dotnetInvoked": false
+    },
+    {
+      "check": "shared-forward-reverse",
+      "exit": 0,
+      "stdout": "PASS: exactly7 shared files; immutable before bytes; old34/37 one API line; old40 two API lines; old43 two API lines and bounded old enum/source table; exact forward/reverse patch\n",
+      "stderr": "",
+      "nativeExecuted": false,
+      "dotnetInvoked": false
+    },
+    {
+      "check": "selector-preflight",
+      "exit": 0,
+      "stdout": "PASS: fourteen unique bounded source selectors; no build or execution\n",
+      "stderr": "",
+      "nativeExecuted": false,
+      "dotnetInvoked": false
+    },
+    {
+      "check": "whitelist-pre-checkpoint",
+      "exit": 0,
+      "stdout": "PASS: 24 new source/evidence files; 7 reversible shared changes; 619 exact unchanged dependencies\n",
+      "stderr": "",
+      "nativeExecuted": false,
+      "dotnetInvoked": false
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "195caabc32d637e7a6fd64bc1e1eefe9d6692285",
+  "legacy33SourceUnchanged": true,
+  "legacy34And37OnlyOneStrictApiAssertionLineChanged": true,
+  "legacy40OnlyTwoStrictApiLinesChanged": true,
+  "legacy43OnlyTwoApiLinesAndFirst8StagesAndFirst43RowsBounded": true,
+  "allOtherLegacyTestLinesByteIdentical": true,
+  "notClaimingWholeMigratedTestArtifactsUnchanged": true,
+  "comparisons": [
+    {
+      "suite": "PlayerConstructionPrefix",
+      "configuration": "Debug",
+      "managedStdoutEqual": true,
+      "managedStdoutSha256": "f61187ef61d9c28f50a6a24ec2861ec75832830ea018a1e1ec0174fbd8993bcd",
+      "commonExactManagedStdout": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes\n",
+      "managedStderrEqual": true,
+      "managedStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resultJsonEqual": true,
+      "resultJsonSha256": "9109763a471fd2adc0d589f93e1186919b40b9fabf851a3c6e2b5e65a00a48d2"
+    },
+    {
+      "suite": "PlayerConstructionPrefix34",
+      "configuration": "Debug",
+      "managedStdoutEqual": true,
+      "managedStdoutSha256": "c95e99459ad793cafbf8970c95c6e5d2fb2a2c4767e9f185265e78b7531c33c1",
+      "commonExactManagedStdout": "PASS: 556796 assertions; 73 managed boundary/cleanup failures; fixed33/fixed34 same owner; warm CLR allocation33=361016, allocation34=361176\n",
+      "managedStderrEqual": true,
+      "managedStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resultJsonEqual": true,
+      "resultJsonSha256": "1a1763cd2468cb818be0535d37bdf3baa846d46d131b9000157c07c014562a23"
+    },
+    {
+      "suite": "PlayerConstructionPrefix37",
+      "configuration": "Debug",
+      "managedStdoutEqual": true,
+      "managedStdoutSha256": "2c25f9b2fccbd89ed22f85660b75917eb5df26ca2f621b3ec74d6e0b87105056",
+      "commonExactManagedStdout": "PASS: 558349 assertions; 80 managed failures; fixed33/34/37 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928\n",
+      "managedStderrEqual": true,
+      "managedStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resultJsonEqual": true,
+      "resultJsonSha256": "8018b4f6731ec573ec34c26e068911d6c0259f73ce3f2689a56c3467f5129721"
+    },
+    {
+      "suite": "PlayerConstructionPrefix40",
+      "configuration": "Debug",
+      "managedStdoutEqual": true,
+      "managedStdoutSha256": "dfdf1ce3efff33ed7619f70a61c7f3b846878c0f7b193b404a0a25bd01d88205",
+      "commonExactManagedStdout": "PASS: 1981144 assertions; 87 managed failures; fixed33/34/37/40 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928, allocation40=404184\n",
+      "managedStderrEqual": true,
+      "managedStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resultJsonEqual": true,
+      "resultJsonSha256": "cc7703ec2af6b81e5d93d0bd0f2fc982ff0d5c31281d8a5688bceacf16fe940e"
+    },
+    {
+      "suite": "PlayerConstructionPrefix43",
+      "configuration": "Debug",
+      "managedStdoutEqual": true,
+      "managedStdoutSha256": "137166ba365db38c02e9bd6c4e6618310fdce1f84daad2c44992157de4630a63",
+      "commonExactManagedStdout": "PASS: 6562 assertions; 98 managed failures; 88 fixed43 operation boundaries; fixed33/34/37/40/43 same owner; warm CLR allocations=361016,361176,361928,404184,405608\n",
+      "managedStderrEqual": true,
+      "managedStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resultJsonEqual": true,
+      "resultJsonSha256": "f7ba0f13ab06a16b8da15da1e4b03349ffcdb3d93e463db797e5288a1b562813"
+    },
+    {
+      "suite": "PlayerConstructionPrefix",
+      "configuration": "Release",
+      "managedStdoutEqual": true,
+      "managedStdoutSha256": "f61187ef61d9c28f50a6a24ec2861ec75832830ea018a1e1ec0174fbd8993bcd",
+      "commonExactManagedStdout": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes\n",
+      "managedStderrEqual": true,
+      "managedStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resultJsonEqual": true,
+      "resultJsonSha256": "9109763a471fd2adc0d589f93e1186919b40b9fabf851a3c6e2b5e65a00a48d2"
+    },
+    {
+      "suite": "PlayerConstructionPrefix34",
+      "configuration": "Release",
+      "managedStdoutEqual": true,
+      "managedStdoutSha256": "c95e99459ad793cafbf8970c95c6e5d2fb2a2c4767e9f185265e78b7531c33c1",
+      "commonExactManagedStdout": "PASS: 556796 assertions; 73 managed boundary/cleanup failures; fixed33/fixed34 same owner; warm CLR allocation33=361016, allocation34=361176\n",
+      "managedStderrEqual": true,
+      "managedStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resultJsonEqual": true,
+      "resultJsonSha256": "1a1763cd2468cb818be0535d37bdf3baa846d46d131b9000157c07c014562a23"
+    },
+    {
+      "suite": "PlayerConstructionPrefix37",
+      "configuration": "Release",
+      "managedStdoutEqual": true,
+      "managedStdoutSha256": "2c25f9b2fccbd89ed22f85660b75917eb5df26ca2f621b3ec74d6e0b87105056",
+      "commonExactManagedStdout": "PASS: 558349 assertions; 80 managed failures; fixed33/34/37 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928\n",
+      "managedStderrEqual": true,
+      "managedStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resultJsonEqual": true,
+      "resultJsonSha256": "8018b4f6731ec573ec34c26e068911d6c0259f73ce3f2689a56c3467f5129721"
+    },
+    {
+      "suite": "PlayerConstructionPrefix40",
+      "configuration": "Release",
+      "managedStdoutEqual": true,
+      "managedStdoutSha256": "dfdf1ce3efff33ed7619f70a61c7f3b846878c0f7b193b404a0a25bd01d88205",
+      "commonExactManagedStdout": "PASS: 1981144 assertions; 87 managed failures; fixed33/34/37/40 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928, allocation40=404184\n",
+      "managedStderrEqual": true,
+      "managedStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resultJsonEqual": true,
+      "resultJsonSha256": "cc7703ec2af6b81e5d93d0bd0f2fc982ff0d5c31281d8a5688bceacf16fe940e"
+    },
+    {
+      "suite": "PlayerConstructionPrefix43",
+      "configuration": "Release",
+      "managedStdoutEqual": true,
+      "managedStdoutSha256": "137166ba365db38c02e9bd6c4e6618310fdce1f84daad2c44992157de4630a63",
+      "commonExactManagedStdout": "PASS: 6562 assertions; 98 managed failures; 88 fixed43 operation boundaries; fixed33/34/37/40/43 same owner; warm CLR allocations=361016,361176,361928,404184,405608\n",
+      "managedStderrEqual": true,
+      "managedStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resultJsonEqual": true,
+      "resultJsonSha256": "f7ba0f13ab06a16b8da15da1e4b03349ffcdb3d93e463db797e5288a1b562813"
+    }
+  ]
+}

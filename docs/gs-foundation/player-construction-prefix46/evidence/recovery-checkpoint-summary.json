@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "checkpointKind": "UNCOMPILED_RECOVERY_SOURCE_ONLY",
+  "logicalBaseline": "195caabc32d637e7a6fd64bc1e1eefe9d6692285",
+  "recoveredSourceCommit": "10949494120078b8002107fa65d36751e01cf623",
+  "partialCheckout": true,
+  "gitClone": false,
+  "sourceRecoveryManifestSha256": "b776e9678ef36e5b1a309d97dff1e2a45b230b5c7b4274ffabd42622f197f7fc",
+  "baselineUnionFiles": 626,
+  "unchangedDependencies": 619,
+  "sharedFiles": 7,
+  "legacyTestChangedLines": {
+    "33": 0,
+    "34": 1,
+    "37": 1,
+    "40": 2,
+    "43": 4
+  },
+  "newTestAndToolFiles": 10,
+  "sourceToolProjectFiles": 366,
+  "sourceSetSha256": "2f29b7c7a5c3a7f16afcb40a2d5f42c1e50c43d5c68ec043da49429e97b22f33",
+  "testProgramOriginalShaMatched": true,
+  "testProjectOriginalShaMatched": true,
+  "restoredPythonStatic": {
+    "prefixBytes": 861,
+    "addedBytes": 54,
+    "nextBytes": 18,
+    "negativeCases": 129,
+    "sharedPatchBothDirections": true,
+    "uniqueMutantSelectors": 14,
+    "pythonAsts": 8,
+    "whitelistBeforeFinalIndex": true
+  },
+  "managedBuildsHere": 0,
+  "managedTestRunsHere": 0,
+  "newGoldenGenerated": false,
+  "compiledMutantsHere": 0,
+  "oldBeforeMatrixManagedOutcome": "unknown after executor replacement",
+  "productionAcceptanceCompleted": false,
+  "missingRequirements": [
+    "Approved .NET SDK reinstall",
+    "Original settings_s.pak bytes with exact recorded SHA256"
+  ],
+  "targetModified": false,
+  "pushPerformed": false,
+  "originalElfExecuted": false,
+  "wholePlayerConstructed": false
+}

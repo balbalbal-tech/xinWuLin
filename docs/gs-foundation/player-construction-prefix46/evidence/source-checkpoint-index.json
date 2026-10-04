@@ -1,0 +1,1570 @@
+{
+  "schemaVersion": 1,
+  "checkpointKind": "UNCOMPILED_RECOVERY_SOURCE_ONLY",
+  "managedValidationHere": false,
+  "newTestAndToolFiles": [
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix46/GsFoundation.PlayerConstructionPrefix46.Tests.csproj",
+      "sha256": "0fe7b00fce39c6b86b551130850ba9f2ff0fcad04345ffd1a5c27e8f723f4ee5"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix46/Program.cs",
+      "sha256": "10b85e15a6696bc5130b8d9213b046a63b0986d02fb645346fd9d03bae712531"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix46/check_shared_delta.py",
+      "sha256": "d823e97bdd69c06e825aa7229f702a2bb3ee5017adf9b011b8b0558062fd2d24"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix46/check_whitelist.py",
+      "sha256": "429f38cb183e1e14bec826cb6d10c5fd1d69c313edfa84d991ec4a06c7ec401b"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix46/prepare_history.py",
+      "sha256": "39ee560aeabd7cb6b78493687d483015737a8e14d6a9dac9b867bef04ef39291"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix46/prepare_isolated_validation.py",
+      "sha256": "b5de7ab0281fd0b4119909112cd3fb549f7967314edf24c88684f7d82dabfcf1"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix46/run_before.py",
+      "sha256": "96241659a1be2d160f8be8f2cb58deb0fd803613e875ec8b17994406a618459a"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix46/run_checks.py",
+      "sha256": "7ef69751100974fe9a388002c13b4641cb69abc9dde60e2cdcfc69ad3964a59d"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix46/test_compiled_mutants.py",
+      "sha256": "e36a316d0dcb1c322b5590beba7a8202db1dd67f4dbdf20c979126684e4f2ba4"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix46/verify_elf.py",
+      "sha256": "08a1caa66a97139ee7aa9a6ec86ec238fe9de7a2fc70505c2f181cbdb5c57e84"
+    }
+  ],
+  "newTestAndToolFilesCount": 10,
+  "allSourceToolProjectFiles": [
+    {
+      "path": "server/GS/ActorCommands/GsFoundation.ActorCommands.csproj",
+      "sha256": "5d2d69295b1de75b841ef35e88e7f0e698bc361161fed4b53ff8dce70a0f8683"
+    },
+    {
+      "path": "server/GS/ActorCommands/Recovered_RawNpcCommand.cs",
+      "sha256": "4a448275182cd6f0bc3d0301ef7b6c42cc60fcbfea3de58cc7373b5b5e90c2ae"
+    },
+    {
+      "path": "server/GS/ActorCommands/Recovered_RawNpcCommandQueue.cs",
+      "sha256": "9cdd387c66d5f310e89ddb2ab690eaa1f9e61f1a759d50967194a0be4883699a"
+    },
+    {
+      "path": "server/GS/ActorInitialization/GsFoundation.ActorInitialization.csproj",
+      "sha256": "64f93460a2a11e5bc300fbcc48d9b4681c4f76b8039f31e8f7b7617a926e57da"
+    },
+    {
+      "path": "server/GS/ActorInitialization/Recovered_CharacterResetFragment.cs",
+      "sha256": "efd3014785d8c36bfa9ca0eed55b35b1e220b2b8c392036fa3202b4704f1710a"
+    },
+    {
+      "path": "server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj",
+      "sha256": "82c53cafe721a7a6333adab3ee7360f8b4cc59314ddd42ff0800b2c5b1460f05"
+    },
+    {
+      "path": "server/GS/ActorSubobjects/Recovered_NpcIndexSetupFragment.cs",
+      "sha256": "58ce159ca3270a1f50235b78dff24ba838c9b4b96bda0fd4307f2e21cd2d8800"
+    },
+    {
+      "path": "server/GS/ActorSubobjects/Recovered_OwnerSubobject.cs",
+      "sha256": "0cfabec20671e41b94ac290f1d3c9e999f84975d0cce0f12de242d6a6e013a07"
+    },
+    {
+      "path": "server/GS/AllocationArithmetic/GsFoundation.AllocationArithmetic.csproj",
+      "sha256": "45df01c6418a87bdeb7d49094844752f1a35853d973dfe8a6ac43caee7308804"
+    },
+    {
+      "path": "server/GS/AllocationArithmetic/Recovered_BufferElementCount.cs",
+      "sha256": "cc421f5749b371b7b367777f2d6bfa1986c9f986f4220f65c6243d1daaf2b619"
+    },
+    {
+      "path": "server/GS/AttributeConstruction/GsFoundation.AttributeConstruction.csproj",
+      "sha256": "58cfa56daade1b422ba1380b8e1d3208ab042489915e2f94dd8fb4b4c3f6157d"
+    },
+    {
+      "path": "server/GS/AttributeConstruction/Recovered_AttributeConstruction.cs",
+      "sha256": "7ee257a8bf963e673f455f26600cfb61c0f8c8506279ab031cf799f6fcb528de"
+    },
+    {
+      "path": "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs",
+      "sha256": "453f3f1c7d8e0e2ec3e0e5932ba13298e906f8965628263a8101ec5bd6e09503"
+    },
+    {
+      "path": "server/GS/AttributeFreshReset/GsFoundation.AttributeFreshReset.csproj",
+      "sha256": "a15ff9db7b4370b6d88933fc2cdc2583235078c6569490ac7e8499d56bc12bad"
+    },
+    {
+      "path": "server/GS/AttributeFreshReset/NpcFreshConstructionFriend.cs",
+      "sha256": "028b44f55531ac07a85cb4fc767889f5c7012be3aa4ef56249b7b0b5eefbb936"
+    },
+    {
+      "path": "server/GS/AttributeFreshReset/Recovered_FreshAttributeReset.cs",
+      "sha256": "7cd0a9102d0a0ac5ec317971d675125465adc8a048e1b3306ebc955d16ab9230"
+    },
+    {
+      "path": "server/GS/CharacterConstruction/GsFoundation.CharacterConstruction.csproj",
+      "sha256": "60d1f90f10f72b639ea6fb9d718246c17aae440ed0dbc405fd5a82aad3bbbfbb"
+    },
+    {
+      "path": "server/GS/CharacterConstruction/Recovered_CoreCharacterConstruction.cs",
+      "sha256": "a9149ead6755c62057e2c63a5028a71cd0b8da43cc2ba91fbda1659466f43bbf"
+    },
+    {
+      "path": "server/GS/CharacterConstruction/Recovered_FreshConstructionParts.cs",
+      "sha256": "24269f9fe7f708308547f7a2cb1f9443e27701400badcf7349aa6eb07e5916bb"
+    },
+    {
+      "path": "server/GS/Configuration/KIniFile.cs",
+      "sha256": "315fb9102882884cc07c9714a2174a770b85b31456758ca24e73f8c68f03955f"
+    },
+    {
+      "path": "server/GS/Configuration/KTabFile.cs",
+      "sha256": "78ac8cde59d278f823709b9b2ca2ff6e94db40fc969d7f5012f6a4042799e1a2"
+    },
+    {
+      "path": "server/GS/Configuration/Recovered.GsConfiguration.csproj",
+      "sha256": "e642a7c23e84357c431a4b7ad47819227090f0591f9498315c4de48d032deb7d"
+    },
+    {
+      "path": "server/GS/Configuration/Recovered_ByteContract.cs",
+      "sha256": "16a1ac4e7cc88f8f8a7c4aa0cd19ee96337f0bc8a2e6e4998b5bebfd1dc5b3b0"
+    },
+    {
+      "path": "server/GS/Configuration/Recovered_KIniResources.cs",
+      "sha256": "aaf4eec6b0d41dcbf3f16d26751611cd68a5575d5e60abf68acfcea4a2ac3bca"
+    },
+    {
+      "path": "server/GS/Ef8ManagedStorage/GsFoundation.Ef8ManagedStorage.csproj",
+      "sha256": "295d61bb7af5553dc719c6d01d4ccea99c5ddd6dbfef09583c0cd2c2dc972567"
+    },
+    {
+      "path": "server/GS/Ef8ManagedStorage/Recovered_Ef8ManagedStorage.cs",
+      "sha256": "860164a611dcc2db1628da4768abcf0fc739f6699311c94a7410d7bbf8bd1b48"
+    },
+    {
+      "path": "server/GS/Ef8ManagedStorage/Recovered_Ef8OwnedArena.cs",
+      "sha256": "4265aea84a2ddd05b5fb2e3fb0e2231d4bb4e53e1fed014dec2fcfa5d2ca6372"
+    },
+    {
+      "path": "server/GS/Ef8ManagedStorage/Recovered_Ef8StorageTypes.cs",
+      "sha256": "f65313280a7e4a9ee2fd30a99f458ffd8fae748911a4f6b73146c52f5ae0a722"
+    },
+    {
+      "path": "server/GS/Files/Recovered.GsFiles.csproj",
+      "sha256": "580ea09bc84062d0372351f24104a46e894143ba743ec20bf30f745a08f23032"
+    },
+    {
+      "path": "server/GS/Files/Recovered_GsFileSource.cs",
+      "sha256": "824ccd1a8284e4a74b771d466f5858fa8bb501759609da6a4056e2e6c82f52e6"
+    },
+    {
+      "path": "server/GS/IdentityRegistry/GsFoundation.IdentityRegistry.csproj",
+      "sha256": "7a0d4fbf122edfd31847440d87ec7f232d7e3058e341a526df5cc16c83315bdf"
+    },
+    {
+      "path": "server/GS/IdentityRegistry/Recovered_IdentityRegistry.cs",
+      "sha256": "9aaad0f139214e1a57575796157ce0c8da39edb661bc32bb24ae0d9c1ce241ab"
+    },
+    {
+      "path": "server/GS/IdentityRegistryNodes/GsFoundation.IdentityRegistryNodes.csproj",
+      "sha256": "4be5a1ec98fcaa5418435775f77b8196036c458690f9c0360929bcc39bdf630a"
+    },
+    {
+      "path": "server/GS/IdentityRegistryNodes/Recovered_IdentityRegistryNodes.cs",
+      "sha256": "0782b643091cbf9f4c302deab711fb6b394e452bc2cef219e292bf789d8c2589"
+    },
+    {
+      "path": "server/GS/IniFileLoad/New_IniFileLoad.cs",
+      "sha256": "0e3edfb72da5fbe068d3bc2266d697baa1fc49025bbf829f4c85b51924a16541"
+    },
+    {
+      "path": "server/GS/IniFileLoad/Recovered.GsIniFileLoad.csproj",
+      "sha256": "69254eec3b34a499388de2e0c20b8813d484ac734d15fd6400063f2fe0dcf41b"
+    },
+    {
+      "path": "server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj",
+      "sha256": "35a7563697db28f08dd4c0fe55d74020ec23099f442fbe6afd6aee0094add187"
+    },
+    {
+      "path": "server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+      "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5"
+    },
+    {
+      "path": "server/GS/MomentumGeneral/Recovered.GsMomentumGeneral.csproj",
+      "sha256": "1a65a4e39ecdfce5194c85ce2601befdc4aff2db14fc9c9825363ad10671f043"
+    },
+    {
+      "path": "server/GS/MomentumGeneral/Recovered_MomentumGeneral.cs",
+      "sha256": "8f0a83a04956bdfcb7c98e15e2eb501d23bf39e9f151987655f6ce1ed60b74e2"
+    },
+    {
+      "path": "server/GS/MomentumSpecified/New_MomentumSpecified.cs",
+      "sha256": "57a066b4b5e3aa4e5b1d77c98a486927bfca6e8eeee9d6d711100d78d2595ce9"
+    },
+    {
+      "path": "server/GS/MomentumSpecified/Recovered.GsMomentumSpecified.csproj",
+      "sha256": "fa1246ccb20a3026f58979758430969780ec12aa95128379147f46774e2d7479"
+    },
+    {
+      "path": "server/GS/NpcChild1240/GsFoundation.NpcChild1240.csproj",
+      "sha256": "e39df5ed837d4a9f7b8d0b0bc4661ce122d1c545613b3f7bba4c22014e3e53a4"
+    },
+    {
+      "path": "server/GS/NpcChild1240/Recovered_NpcChild1240.cs",
+      "sha256": "a2b44ff767c11d14290f28c0c8cffcf971df65a0cf1ecce6b373a0a11545db38"
+    },
+    {
+      "path": "server/GS/NpcChild1388/GsFoundation.NpcChild1388.csproj",
+      "sha256": "e700ec6178770e328006fc60d260bd70af5b7f6692f7076b40b5e20caf216484"
+    },
+    {
+      "path": "server/GS/NpcChild1388/Recovered_NpcChild1388.cs",
+      "sha256": "cf2fb3304d654fab963d8d3d849e67c978dd0f05f65cc4b4a1e101b64135fce2"
+    },
+    {
+      "path": "server/GS/NpcChild14d8/GsFoundation.NpcChild14d8.csproj",
+      "sha256": "3b1001c2864728e7d0010a8afbb0bedc272453b2cf5623f2122c27302dcbed71"
+    },
+    {
+      "path": "server/GS/NpcChild14d8/Recovered_NpcChild14d8.cs",
+      "sha256": "4af6a36cd050289c02ce53b9af58ca5a54fb226750bc4b91114fc6e4b35ca6e0"
+    },
+    {
+      "path": "server/GS/NpcConstructionPrerequisites/GsFoundation.NpcConstructionPrerequisites.csproj",
+      "sha256": "47b9c8d1780181be8676945bd67e592c576e0596743c9608c8112cd3d1a2b407"
+    },
+    {
+      "path": "server/GS/NpcConstructionPrerequisites/Recovered_NpcChild1058.cs",
+      "sha256": "cff2821b7d56f4197d0d0d94c4abad56c6aa7ce24ef80f30dd0ea68ef432bd1d"
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/GsFoundation.NpcFreshConstruction.csproj",
+      "sha256": "6b7f6253896c7fcb33c07bc1b138604bc37e26d3283c43bfb02b37e7c5762be0"
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/New_CompactNpcFacts.cs",
+      "sha256": "cd0f8cc160f43f2a3cb3aebac7a8509ef3e0a0dcaaca6aacb0caac0227629115"
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcFreshConstruction.cs",
+      "sha256": "6862bee70a39a78b7f664723b55787e828cfbc94a5c78c689413358f2cf9083c"
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcHeartbeatEntry.cs",
+      "sha256": "2cab9a5a7423e25b24ec7e6730a4cdad191599bce6c6da399e73ec294b41f3ae"
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcIdentityStore.cs",
+      "sha256": "9231c264ac2f2bc69e97193f3fbb6cfadeb8b1d632d9e0961eeb25aeecf97ca0"
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcIndexSetup.cs",
+      "sha256": "8595acd74fc0526b7366f386a752079b9f5995aca2dc8a68b76bfc1edcbb3538"
+    },
+    {
+      "path": "server/GS/NpcFreshConstruction/Recovered_NpcInitializationPlan.g.cs",
+      "sha256": "a142cdb588083028da91205a54434214f551f8e3b70da30d8caebb18c80aaab4"
+    },
+    {
+      "path": "server/GS/NpcLateChildren/GsFoundation.NpcLateChildren.csproj",
+      "sha256": "cb6ac2d8fe46e4b0eedcaa09b15dc1f699fb40d92b72a24fbfa18573f88b645a"
+    },
+    {
+      "path": "server/GS/NpcLateChildren/Recovered_NpcChild1928.cs",
+      "sha256": "f27145095127d29b410e126c495a65c9988f33ae42a39702e66130ed593761fe"
+    },
+    {
+      "path": "server/GS/OwnedByteString/GsFoundation.OwnedByteString.csproj",
+      "sha256": "b1f7a47da0fd60a2670b8198450c0cfaec5d5dd955a7af2b8c4acef48b9066a9"
+    },
+    {
+      "path": "server/GS/OwnedByteString/New_ByteStringProfile.cs",
+      "sha256": "3444ac0f54bee8ed833a2b88e56a9794c6183fb9af772c6dca022ca8e2d1b294"
+    },
+    {
+      "path": "server/GS/OwnedByteString/New_OwnedByteString.cs",
+      "sha256": "93c2688794237fe492aed69fa976ab2aa354a04183729ad2a00ede0e186cd64a"
+    },
+    {
+      "path": "server/GS/PackFileRelease/GsFoundation.PackFileRelease.csproj",
+      "sha256": "be4d20272ff67300ec6a18b379975bdd0c566c18b3ae116b19be93b2c07481e5"
+    },
+    {
+      "path": "server/GS/PackFileRelease/Recovered_PackFileRelease.cs",
+      "sha256": "0a7975bfe5323929a7cba988014f74d4a9e62f575f4679b3850e2489a271b637"
+    },
+    {
+      "path": "server/GS/PackageMemberCache/Recovered.GsPackageMemberCache.csproj",
+      "sha256": "d7c18671cdd5fdad73ba6141d7b76772ea8bb9070c212ccc7f84ac373252fc3a"
+    },
+    {
+      "path": "server/GS/PackageMemberCache/Recovered_PackageMemberCache.cs",
+      "sha256": "5d81354f44f6faee10efc1776e3c2231edf474c2578a11bd8b32e77f7f315c46"
+    },
+    {
+      "path": "server/GS/PackageMemberCache/Recovered_PackageMemberDescriptorBridge.cs",
+      "sha256": "44c42fa69cdeff284e77253e18147e3f38e4dd13f2f2a146c6ba626a4e82a02d"
+    },
+    {
+      "path": "server/GS/Pak/Recovered.GsPak.csproj",
+      "sha256": "399d48fe23c85b9e4f6062d23ee8f41c6c0e322a8485fa9fc626da866a44d09c"
+    },
+    {
+      "path": "server/GS/Pak/Recovered_KapkArchive.cs",
+      "sha256": "30dcb26ceda531dab4d1dccefe6becfbdc24255ef0b4e56403b81c402c6d7170"
+    },
+    {
+      "path": "server/GS/PlayerChild1a0/GsFoundation.PlayerChild1a0.csproj",
+      "sha256": "552d3521adb91004201b177286ac18ac5f9b4ed8015e7085eda6b5da63698db0"
+    },
+    {
+      "path": "server/GS/PlayerChild1a0/Recovered_CMemberTongInfoConstruction.cs",
+      "sha256": "aa020b21c3581d9f13ebc857e10a8d5034cc0a79e1af00a999cac85fa3a67a07"
+    },
+    {
+      "path": "server/GS/PlayerChild268/GsFoundation.PlayerChild268.csproj",
+      "sha256": "b6826be70675649e2d3fd75cf9c984fee27433a201b7f0119ae5a1ad13568fd7"
+    },
+    {
+      "path": "server/GS/PlayerChild268/Recovered_PlayerChild268.cs",
+      "sha256": "eb2708b66700915291cf30f09557f1e50204a7b7fa2c027e3288ded31b141fc1"
+    },
+    {
+      "path": "server/GS/PlayerChild2e0/GsFoundation.PlayerChild2e0.csproj",
+      "sha256": "1f899444b243075ac5aa516cf71d6fa6d63f2ecb80ef6fb167728f0927bab07b"
+    },
+    {
+      "path": "server/GS/PlayerChild2e0/Recovered_PlayerChild2e0.cs",
+      "sha256": "6993eaf63913f9c6d9f50eccb966613014a328653cbf3b85b5ec4d9a63d8827f"
+    },
+    {
+      "path": "server/GS/PlayerChild3a8/GsFoundation.PlayerChild3a8.csproj",
+      "sha256": "6a05be2c6c79ceeae5b8de5f8c1b3696f85cf4b4724a0fc0336ad23082eec470"
+    },
+    {
+      "path": "server/GS/PlayerChild3a8/Recovered_PlayerChild3a8.cs",
+      "sha256": "d137ec3f5e9e1e1c1a1458d974ce54a654dfd336d331481f72a7d72be8498c16"
+    },
+    {
+      "path": "server/GS/PlayerChild50f8/GsFoundation.PlayerChild50f8.csproj",
+      "sha256": "523b11a2404dc098b3d363a42eaa7ff0e729b445d7ca4f60ee494c5cab0a8950"
+    },
+    {
+      "path": "server/GS/PlayerChild50f8/Recovered_PlayerChild50f8.cs",
+      "sha256": "10b451dd177e5a5186b10fe16504ff78f4d6ca27aadd9271cb41f96572ceee7f"
+    },
+    {
+      "path": "server/GS/PlayerChild52d8/GsFoundation.PlayerChild52d8.csproj",
+      "sha256": "6d133724b53e26fd84a34f4b5d6d1b7a548a03176bc1cfdab265b7c271753be0"
+    },
+    {
+      "path": "server/GS/PlayerChild52d8/New_OwnedPlayer52d8.cs",
+      "sha256": "1d6e4d8bc8dbc67fa64246ffe14dd6da8998e6dad926b55959add79352b2db17"
+    },
+    {
+      "path": "server/GS/PlayerChild52d8/New_Player52d8Profile.cs",
+      "sha256": "32c985c71c2915739c7a5786475966672027c308988db7d827611ecd32d209d5"
+    },
+    {
+      "path": "server/GS/PlayerChild52d8/Player52d8SourceFacts.cs",
+      "sha256": "240c33e26683e51c075bc9f04321c08a521f177032cb7c3d90dbdec25699f175"
+    },
+    {
+      "path": "server/GS/PlayerChild872e8/GsFoundation.PlayerChild872e8.csproj",
+      "sha256": "862047c3814dd5246f3359d623b5ed4b45d1280a33fa060c36fe479f4afb99f0"
+    },
+    {
+      "path": "server/GS/PlayerChild872e8/Player872e8Facts.cs",
+      "sha256": "d59210ef23a9583764af807bcdc59b5d792672308f4415738a2b88d44c51cf4c"
+    },
+    {
+      "path": "server/GS/PlayerChild872e8/Recovered_PlayerChild872e8.cs",
+      "sha256": "7765949bf2560b7dbd39624f38a891bb183a65a18432674cb5bff87511efd040"
+    },
+    {
+      "path": "server/GS/PlayerChildC0/GsFoundation.PlayerChildC0.csproj",
+      "sha256": "5efab957a90eb157d281bc01d3a09dd99b463233050272770b37b320d04a8334"
+    },
+    {
+      "path": "server/GS/PlayerChildC0/Recovered_PlayerChildC0.cs",
+      "sha256": "e037476aada5f4610749a498b2ddaaa9f40417383eb5382d0f9c65def9f8e05f"
+    },
+    {
+      "path": "server/GS/PlayerCohort5148/GsFoundation.PlayerCohort5148.csproj",
+      "sha256": "d0ee4da2a6d80be3569d3de966518e8273913eab4c56247369acc99963e8b653"
+    },
+    {
+      "path": "server/GS/PlayerCohort5148/Recovered_PlayerCohort5148.cs",
+      "sha256": "3d93d68af15a2cbf302df019e068785097df1a91f7ba1a4a457d1574f418435c"
+    },
+    {
+      "path": "server/GS/PlayerCohort5148/SourceFacts.cs",
+      "sha256": "475e757b037c002aaaac5e1d987dc10d4d797dae280749e01e521b170f2c59e7"
+    },
+    {
+      "path": "server/GS/PlayerCohort5b20/GsFoundation.PlayerCohort5b20.csproj",
+      "sha256": "e73cb30328b57a174ab8113b0d3980eb903ae521edce76f070732125a6d3466e"
+    },
+    {
+      "path": "server/GS/PlayerCohort5b20/Player5b20Facts.cs",
+      "sha256": "669b675b1a0c3a425db817549ecab77bb1ae5a3584f91b2c45e839aa7792e544"
+    },
+    {
+      "path": "server/GS/PlayerCohort5b20/Recovered_Player5b20Members.cs",
+      "sha256": "19a2feca352ce41c8ec5689b0cc091f42de171c509605149c19abf4a43145b5f"
+    },
+    {
+      "path": "server/GS/PlayerCohort5f00/GsFoundation.PlayerCohort5f00.csproj",
+      "sha256": "ee794b80a3d5da066fa8178709a92f384998a28767802418eb3b35ec88736ca6"
+    },
+    {
+      "path": "server/GS/PlayerCohort5f00/Player5f00Facts.cs",
+      "sha256": "5a0c1143ff91f72527dcde26e0f2104507c231b53ba1bf905fa8205050a36f56"
+    },
+    {
+      "path": "server/GS/PlayerCohort5f00/Recovered_Player5f00Members.cs",
+      "sha256": "c9f851032b21492597d0ed51e9d8af5107dccd7fe8b911c4f8fa0f7958c960b2"
+    },
+    {
+      "path": "server/GS/PlayerCohort5fa0/GsFoundation.PlayerCohort5fa0.csproj",
+      "sha256": "e402153a6fcd4a3fc7105ef04133940eaae51d3aba602cf2dc8c08cefd1e3642"
+    },
+    {
+      "path": "server/GS/PlayerCohort5fa0/Player5fa0Facts.cs",
+      "sha256": "c2426287683791128e34071e70b7cd9068194df008124165fff8de3959abd23d"
+    },
+    {
+      "path": "server/GS/PlayerCohort5fa0/Recovered_Player5fa0Members.cs",
+      "sha256": "fc1af8b0a90f2c930d0dfb77ba058ced87f73d0c5737e1c0af42c10f85c46537"
+    },
+    {
+      "path": "server/GS/PlayerCohort6838/GsFoundation.PlayerCohort6838.csproj",
+      "sha256": "e7d85960a3217041a9675232aef246692bc2bd83edc3e69164f7ff59fb994843"
+    },
+    {
+      "path": "server/GS/PlayerCohort6838/Player6838Facts.cs",
+      "sha256": "15b4c3e8805dfdc00008c20115571a41b758f229e12eac7b3ad283613c12fc02"
+    },
+    {
+      "path": "server/GS/PlayerCohort6838/Recovered_Player6838Members.cs",
+      "sha256": "db199b99bfe46bc9da9c7259adc2134ee3ac5c00ab1e8a729f3dfb95ac161d0d"
+    },
+    {
+      "path": "server/GS/PlayerCohort87328/GsFoundation.PlayerCohort87328.csproj",
+      "sha256": "71d6da497ae9440a56bec2c67c28d5ce486ba0b330b13ac7f6573d41dcfcf423"
+    },
+    {
+      "path": "server/GS/PlayerCohort87328/New_OwnedPlayer87328Members.cs",
+      "sha256": "7265fd3fc5dfeb0fcb9d3ce4dc3c0884a34d3777b9df205ad024949d5e29ad8f"
+    },
+    {
+      "path": "server/GS/PlayerCohort87328/Player87328Facts.cs",
+      "sha256": "341c3d7ab932a9a1ff6b80b1352e1300b03ce5c36497b6efddfbac08d778bcf0"
+    },
+    {
+      "path": "server/GS/PlayerCohort87328/Recovered_Player87328Members.cs",
+      "sha256": "e06b3c22af954279e696933de89bcef5bb97535797a5f5b1f36a0e2d2807a256"
+    },
+    {
+      "path": "server/GS/PlayerCohort875a8/GsFoundation.PlayerCohort875a8.csproj",
+      "sha256": "55fa7ebe6f794bb7979a69264b6e1ec56087d8bb72b31bfcee67c6358ec27fb8"
+    },
+    {
+      "path": "server/GS/PlayerCohort875a8/New_OwnedPlayer875a8Members.cs",
+      "sha256": "69a20143dfc9796a43bb71e7f48e8161857b0009ba302c8a4d84b9c3c70436a3"
+    },
+    {
+      "path": "server/GS/PlayerCohort875a8/Player875a8Facts.cs",
+      "sha256": "a0cc931fc0a1273b0ef27cc4f25cb8c9d2436848f4560be11fe7c35f5b4662a8"
+    },
+    {
+      "path": "server/GS/PlayerCohort875a8/Recovered_Player875a8Members.cs",
+      "sha256": "cdfd71585569cd25e433f03784814ac57753ee0b2eb3919abc8df877c84245d9"
+    },
+    {
+      "path": "server/GS/PlayerCohort90ec8/GsFoundation.PlayerCohort90ec8.csproj",
+      "sha256": "606884620bfb2732a3c412618c29e40f22a70465d9816c29a20eba8850de4bb5"
+    },
+    {
+      "path": "server/GS/PlayerCohort90ec8/New_OwnedPlayer90ec8Members.cs",
+      "sha256": "6a113cce8258fda3a0cb116b875ba5edc4cc2e4664769757ce72254670e1c583"
+    },
+    {
+      "path": "server/GS/PlayerCohort90ec8/Player90ec8Facts.cs",
+      "sha256": "167f8be5ff88515146490d7edab133a68065ac04fa6565cacc47301052802cc5"
+    },
+    {
+      "path": "server/GS/PlayerCohort90ec8/Recovered_Player90ec8Members.cs",
+      "sha256": "ef8bf8cc53d19ffd6a8bbb45c15c1b4506bd0386d537263236b5ee86efd267f7"
+    },
+    {
+      "path": "server/GS/PlayerCohort91048/GsFoundation.PlayerCohort91048.csproj",
+      "sha256": "97cc428120febde3f40a9fad27530082a64227697589b0263b0a37c84e6d514c"
+    },
+    {
+      "path": "server/GS/PlayerCohort91048/New_OwnedPlayer91048Members.cs",
+      "sha256": "85542c94a04286267bafc4f4773454c696dbcf29100cfb890f7c8be10a4ea641"
+    },
+    {
+      "path": "server/GS/PlayerCohort91048/Player91048Facts.cs",
+      "sha256": "8c316ad4f8d2ddac3aecd07409802020ff2fbc33579d81b01335b8d373a51c80"
+    },
+    {
+      "path": "server/GS/PlayerCohort91048/Recovered_Player91048Members.cs",
+      "sha256": "971388b37bf78aa0c6fea2199ed22a731f3b694442c0808fc584565049b01673"
+    },
+    {
+      "path": "server/GS/PlayerConstructionPrefix/New_PlayerConstructionPrefix.cs",
+      "sha256": "04ba8d1d1b50103ad0b74ebf9881cf8642490733472474da3bdbfe96bda70d19"
+    },
+    {
+      "path": "server/GS/PlayerConstructionPrefix/PlayerPrefixSourceFacts.cs",
+      "sha256": "192841cd38150a780e5818f571347524500812b5713c9e84a2f5237c0493141a"
+    },
+    {
+      "path": "server/GS/PlayerConstructionPrefix/Recovered.GsPlayerConstructionPrefix.csproj",
+      "sha256": "c20495efb9771921d5438ec546d7218cd1d1241bd0e07a1f8178441754e188ba"
+    },
+    {
+      "path": "server/GS/PlayerConstructionPrerequisites/GsFoundation.PlayerConstructionPrerequisites.csproj",
+      "sha256": "27a2258bb67d3de2e0e54625f0adff69388949b48ff0d720dad26f6cfe686842"
+    },
+    {
+      "path": "server/GS/PlayerConstructionPrerequisites/Recovered_PlayerChild35c.cs",
+      "sha256": "65fc8725232a7659c927e0e89e3e7d1876428e86b950f991ee99aa1d321f8a1e"
+    },
+    {
+      "path": "server/GS/PlayerIndependent87220/GsFoundation.PlayerIndependent87220.csproj",
+      "sha256": "c029b3c67042f8dd11848fb9852eaa217e6bdb48f539046c40b1f2b17628fe29"
+    },
+    {
+      "path": "server/GS/PlayerIndependent87220/Player87220Facts.cs",
+      "sha256": "fa3d6839163168d6bc05664e8bc4188e65db69f61a33177267d0776691d4629b"
+    },
+    {
+      "path": "server/GS/PlayerIndependent87220/Recovered_Player87220Members.cs",
+      "sha256": "491adc396cd67d645495a32e82af06275f5df065120da73dba643566debe2ea6"
+    },
+    {
+      "path": "server/GS/PlayerMomentum/Recovered.GsPlayerMomentum.csproj",
+      "sha256": "503f32ad972874ad4781e598b58620bae90f423ad362820cd8fcb62a13e76acb"
+    },
+    {
+      "path": "server/GS/PlayerMomentum/Recovered_PlayerMomentum.cs",
+      "sha256": "23994281945d22f29ce2304a4456939c4d15885598040dd105b0a9311a1a0c77"
+    },
+    {
+      "path": "server/GS/VfsPackOpen/New_ClosedGsVfs.cs",
+      "sha256": "bff7bfb47545bb0284bb21f29de68b0d58be17f9945b660d289dae11c1410c78"
+    },
+    {
+      "path": "server/GS/VfsPackOpen/Recovered.GsVfsPackOpen.csproj",
+      "sha256": "07b112ee9d4838f50ca327a7835bd24be2f185698bfad7aefbc0a79582c8cd96"
+    },
+    {
+      "path": "tests/GsFoundation.AttributeConstruction/GsFoundation.AttributeConstruction.Tests.csproj",
+      "sha256": "f655f853658cfd9c4a828ff25205b202d0f808be690c1bb28a57a0da7043249e"
+    },
+    {
+      "path": "tests/GsFoundation.AttributeConstruction/Program.cs",
+      "sha256": "e531d047f7f62bbd3ddbac1387af2ba8cb4b0c34757ce1c68484ace285a434b4"
+    },
+    {
+      "path": "tests/GsFoundation.AttributeConstruction/test_elf_verifier.py",
+      "sha256": "11418f432b1e0d03b1d7046a98df1f2790638820906cd07146a4ca066e15493b"
+    },
+    {
+      "path": "tests/GsFoundation.CharacterConstruction/GsFoundation.CharacterConstruction.Tests.csproj",
+      "sha256": "7ed0ea442e12f250bb1f7af0e50d1fec3040dc7ce5b0533736a77a354b72a39f"
+    },
+    {
+      "path": "tests/GsFoundation.CharacterConstruction/Program.cs",
+      "sha256": "c930ffc822230200a4c6d461cf198b526ee3ded91a8f20fe6038fa27ac452ea0"
+    },
+    {
+      "path": "tests/GsFoundation.Configuration/Program.cs",
+      "sha256": "2fe09330d8754236c2df9555d7818f4b6da99e8a5b7e4b5a579156966ff3f5b6"
+    },
+    {
+      "path": "tests/GsFoundation.Configuration/Recovered.GsConfiguration.Tests.csproj",
+      "sha256": "390b4420b611dc9c347a764c07eb3b9a173843e5ee725fad48fb7dbc5fb703f4"
+    },
+    {
+      "path": "tests/GsFoundation.Configuration/generate_reference_vectors.py",
+      "sha256": "02c9db86971535619b52bf394a743cb0d4905ff35257f784e1432a321902fe50"
+    },
+    {
+      "path": "tests/GsFoundation.Files/Program.cs",
+      "sha256": "81b32a6bee7e2f0896aa107cac53abd2d3d38ccff8f89a448792ade2cd521a7f"
+    },
+    {
+      "path": "tests/GsFoundation.Files/Recovered.GsFiles.Tests.csproj",
+      "sha256": "ef24e2583d314e5a5bcfb92319cbb9c359b81e20663d05796c9b96d76891205e"
+    },
+    {
+      "path": "tests/GsFoundation.IdentityRegistry/GsFoundation.IdentityRegistry.Tests.csproj",
+      "sha256": "691a483935ba0cf1da7d2d7e9f15bc46b9ee18d786735dc11ea4be778cddffaf"
+    },
+    {
+      "path": "tests/GsFoundation.IdentityRegistry/Program.cs",
+      "sha256": "38fe9e3aa55df312495fea140674199b83a046d68aaeea39bda86ef8b8d07388"
+    },
+    {
+      "path": "tests/GsFoundation.IdentityRegistryNodes/GsFoundation.IdentityRegistryNodes.Tests.csproj",
+      "sha256": "6d3d1619e9f0085855a10358d0d61f19db489e7ebb47c8f344f3f12ab1ec04b1"
+    },
+    {
+      "path": "tests/GsFoundation.IdentityRegistryNodes/Program.cs",
+      "sha256": "343ba81bbeab78b8a5cd8a5f854a30ddedec233559461dba332b929042476831"
+    },
+    {
+      "path": "tests/GsFoundation.IniClearRecycle/GsFoundation.IniClearRecycle.Tests.csproj",
+      "sha256": "39ffd114c51888a5b303ac23b86769fcb33d359437c6c30485956e55b786f2be"
+    },
+    {
+      "path": "tests/GsFoundation.IniClearRecycle/Program.cs",
+      "sha256": "1c81c49ab0f07c324f8661b56e3463ad522dd588533bb7b0d210597fe1cf1d77"
+    },
+    {
+      "path": "tests/GsFoundation.IniFileLoad/GsFoundation.IniFileLoad.Tests.csproj",
+      "sha256": "d5f025729c009d35ddfebbdf7b61ab99157def73da8eb81c02dc407444aedbae"
+    },
+    {
+      "path": "tests/GsFoundation.IniFileLoad/Program.cs",
+      "sha256": "021bf775ccfaf61a19e0d49578496d8eb66805d0c109e22ad4e7353d3075aca2"
+    },
+    {
+      "path": "tests/GsFoundation.IniMomentumGetters/GsFoundation.IniMomentumGetters.Tests.csproj",
+      "sha256": "7385918f4400bf3ce25ceae7f95dda305ff9e35bc80bec0b17aa1f746d4b890c"
+    },
+    {
+      "path": "tests/GsFoundation.IniMomentumGetters/Program.cs",
+      "sha256": "d8473d93ff5c87cb6c9ea06bccf54e1891bd266f2b8dc0aeeb9e4d577f6527eb"
+    },
+    {
+      "path": "tests/GsFoundation.MomentumGeneral/GsFoundation.MomentumGeneral.Tests.csproj",
+      "sha256": "3d84fac93eddac4d6dd0396282cd5ac4af7a48d423f4a77194c054bbb94d4fa9"
+    },
+    {
+      "path": "tests/GsFoundation.MomentumGeneral/Program.cs",
+      "sha256": "399a8113e312f886aeb9729049b2eb0dcc13bbe2f114dfb42b7e8e91a23fcd0b"
+    },
+    {
+      "path": "tests/GsFoundation.MomentumOwnedReader/GsFoundation.MomentumOwnedReader.Tests.csproj",
+      "sha256": "ec8a4a8df6afc8f1f989bc11c859acb3e51d1eb757e755a7f8faebee44bdb625"
+    },
+    {
+      "path": "tests/GsFoundation.MomentumOwnedReader/Program.cs",
+      "sha256": "de2209c5d0a867ff3ee2230b0164f2b6c3796656d07a2a1418c61c3be6041a75"
+    },
+    {
+      "path": "tests/GsFoundation.MomentumSpecified/GsFoundation.MomentumSpecified.Tests.csproj",
+      "sha256": "17720520468000bb302b7342302bec469fa7186259427798f5e2022ffdbda2c5"
+    },
+    {
+      "path": "tests/GsFoundation.MomentumSpecified/Program.cs",
+      "sha256": "119a0aa9af3ce2bdba666d3e49d1b8a271bc847e0bc583a0f4f9113b35356ab1"
+    },
+    {
+      "path": "tests/GsFoundation.OwnedByteString/GsFoundation.OwnedByteString.Tests.csproj",
+      "sha256": "8db8d09af7529630fb7fb515539cae054a0f9e903462544fa5ab830adeea4d1b"
+    },
+    {
+      "path": "tests/GsFoundation.OwnedByteString/Program.cs",
+      "sha256": "e043f4a31f9c3114d1bf2d093c6d915141259cf329b72ec7796fb55f8e454d1b"
+    },
+    {
+      "path": "tests/GsFoundation.PackFileRelease/GsFoundation.PackFileRelease.Tests.csproj",
+      "sha256": "ee9ebfd9040884702bb3f1597832dd3d12908a1f0fe2da5c50dc6f39f37a60b9"
+    },
+    {
+      "path": "tests/GsFoundation.PackFileRelease/Program.cs",
+      "sha256": "71a1d36806eb108fc74a645c9e7f5581b30d1003366a4dcd1d9d9f5c81867b1f"
+    },
+    {
+      "path": "tests/GsFoundation.PackFileRelease/verify-original.py",
+      "sha256": "6500f871c6740b9dc9501214f74816ea1c5f3b2702127410dc1b8981f9120ee8"
+    },
+    {
+      "path": "tests/GsFoundation.PackageMemberCache/GsFoundation.PackageMemberCache.Tests.csproj",
+      "sha256": "3cde8d8a897a8f27fe69920e748aa45266055d899c0c553e6cf1c9602851909f"
+    },
+    {
+      "path": "tests/GsFoundation.PackageMemberCache/Program.cs",
+      "sha256": "2513eca312558f91a2fe53edc40621061b8c99dc1d796d5d0852a71c04ac2ac1"
+    },
+    {
+      "path": "tests/GsFoundation.Pak/Program.cs",
+      "sha256": "2f4481d5292f9dded91c68d711ba951409e292cea770a695b80c87249a960c4c"
+    },
+    {
+      "path": "tests/GsFoundation.Pak/Recovered.GsPak.Tests.csproj",
+      "sha256": "58c59d8c54bd6248db28e1d01d5d7aa51ccf3adc52992a5784ec06de59c1b39a"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild1a0/GsFoundation.PlayerChild1a0.Tests.csproj",
+      "sha256": "283f05ab5a1d6dafc81b5f87c6fc9f30f498209cee5d7906a0ae40ddee99b630"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild1a0/Program.cs",
+      "sha256": "8e26a38fd2a0c3e4c51a430cd703754f0462a44dce372913c97d068396d376ec"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild268/GsFoundation.PlayerChild268.Tests.csproj",
+      "sha256": "ff142d0222f8aa9e1db3a473290cdd7858a9e60315f5a32e4681645066cf4c6a"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild268/Program.cs",
+      "sha256": "84d7a43c9d9f974075ed8c23dcf882faebb97fe1b1a236e8f14191886a1b17a9"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild2e0/GsFoundation.PlayerChild2e0.Tests.csproj",
+      "sha256": "d1ab673ca120c572219770ed90af2d412b48345b14890da36a9f6606bc5da4ba"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild2e0/Program.cs",
+      "sha256": "e998a250742cdf3736b081240cd2de5b437b16e4d67f66b996ebf1c0915c5a0e"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild3a8/GsFoundation.PlayerChild3a8.Tests.csproj",
+      "sha256": "9c9538c9d54127541dc691665740fee8cec90b2be283b0c472d516eab84a8d44"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild3a8/Program.cs",
+      "sha256": "a8d79bd51ae1cf2c43038cb5fcf4e95799122724f2f9610b702fd3ca907efe43"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild50f8/GsFoundation.PlayerChild50f8.Tests.csproj",
+      "sha256": "339b9cd43e0ec4c7f331756c3a5bacae4341fd28bff1b1d5970049e38ee08840"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild50f8/Program.cs",
+      "sha256": "0b3fd701c14140491c8b7c2e5b11335575448d55f725f8543b97dce1d9cbcc99"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild52d8/GsFoundation.PlayerChild52d8.Tests.csproj",
+      "sha256": "00b78773bb4c563c2b86f1cedc664f932195f2d230ff3f581cf86b9ae5e295d3"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild52d8/Program.cs",
+      "sha256": "edce6a29eb9804df4b82c202ea878e44a92ae6d3ba66031a8c15d9118df9b960"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild872e8/GsFoundation.PlayerChild872e8.Tests.csproj",
+      "sha256": "0807fdbf384211020ec9cc55c3f0e5f698069649d18856cef3cf08de7c7dcae5"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild872e8/Program.cs",
+      "sha256": "6ddaade50402d8f0f192eb240a39e29c6f20a6d6c01f6f892bff89378ba2a6ec"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChildC0/GsFoundation.PlayerChildC0.Tests.csproj",
+      "sha256": "79f6d5dfe64da04356eca8671cc14f4df1955a4d59b9a236aacedc8555e83b23"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChildC0/Program.cs",
+      "sha256": "1c3a5f2958fd92d4eb3b5d85924cd0f0f9cc037de140d3808fcd249803cda1ce"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort5148/GsFoundation.PlayerCohort5148.Tests.csproj",
+      "sha256": "2beea1ab071535ae214609bc84845655ec27fdd5af5ffb07fc4f8b5b5d9bc09f"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort5148/Program.cs",
+      "sha256": "b54faa2f1517a232834ab0a271e3937178f51ac21410be3e65234e5242200f3f"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort5b20/GsFoundation.PlayerCohort5b20.Tests.csproj",
+      "sha256": "19b6bc6f8bdbdb9ac7d46ea2db9f9212112d7a2a37d16e36f3b39d78b443fcba"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort5b20/Program.cs",
+      "sha256": "26e60851982b66ab6edc91ec78c5f2352564f768e60b4fbaadd372703d1510b2"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort5f00/GsFoundation.PlayerCohort5f00.Tests.csproj",
+      "sha256": "74d5eee8b919ba9257bcb12f33f7087b1c2038dcaca265909bace18a4bdfc7c2"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort5f00/Program.cs",
+      "sha256": "13ca90d93c30dc5429105805cd6d19559a2193644f5e1f16c409eda9b619525c"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort5fa0/GsFoundation.PlayerCohort5fa0.Tests.csproj",
+      "sha256": "0d46c493e9d12ffdd70b0b419a1da9386b3e72ae2bd898be8a0639a9e3cb4ceb"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort5fa0/Program.cs",
+      "sha256": "4de8ebe2d08b092847ec37e1300ae8f7b9e1ca82157dbe7165b91f3173c60371"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort6838/GsFoundation.PlayerCohort6838.Tests.csproj",
+      "sha256": "e726f59f4bf3b9fefec22553f8e4678ef61e0ef9dd827cbacc873e9365103af8"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort6838/Program.cs",
+      "sha256": "c882f47c71f3df5c32df88025968783f38dd68328cdaa2ebb827620d4ef903f0"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort87328/GsFoundation.PlayerCohort87328.Tests.csproj",
+      "sha256": "835fa3e1bc42646dfd3ce053c5200cd812f883f9921f216ebe6b93bcf1fc3364"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort87328/Program.cs",
+      "sha256": "2ed66b1985abe9b17d6f28e066e70404807d479803e55c361120805ab11d6bf2"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort875a8/GsFoundation.PlayerCohort875a8.Tests.csproj",
+      "sha256": "bc5622f3587fed8ba5a0429f9083206bf3a1a5b632b332759d1b9a1229b28a38"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort875a8/Program.cs",
+      "sha256": "9db28f63d13f1fbd83ce1219b5c6b37987ee6d18a9b3b8b86e0f471e271befe7"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort90ec8/GsFoundation.PlayerCohort90ec8.Tests.csproj",
+      "sha256": "ce5500cac34c6dfb7863a9296529c3898fb5923738cddb1cbcfc2c50fd9e4263"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort90ec8/Program.cs",
+      "sha256": "8b41d01ee02ea2b96b01f88b1e3a49e67ba42fbf3d32eaea16f3adc21c3cfb1d"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort91048/GsFoundation.PlayerCohort91048.Tests.csproj",
+      "sha256": "aae910e91288841b82673633701dbaeec30ee51377cc6820e0478b06d94cdd2f"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerCohort91048/Program.cs",
+      "sha256": "77f4e47c43578c87c024b3dca126d547aafda4af401a0774f063ab7debec0950"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix/GsFoundation.PlayerConstructionPrefix.Tests.csproj",
+      "sha256": "7a354c2ad4741352f5b28e5c9c9701dbb62cb70f746daff68eae2eccf39d0d49"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix/Program.cs",
+      "sha256": "ffc6852a838059d230611e36ceb5c05e05a2c500137f357fa94453fef982146b"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix34/GsFoundation.PlayerConstructionPrefix34.Tests.csproj",
+      "sha256": "b3e7a9ab723182a0990448d4679539bb5b00caaa1f8bb9b686eade33a299fedb"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix34/Program.cs",
+      "sha256": "6a19ce0dd07ffff1239e59a1fb00e662b336788c3fc195219319348b8cb35353"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix37/GsFoundation.PlayerConstructionPrefix37.Tests.csproj",
+      "sha256": "3ba80d4f0e2341637625854e8519d8714749fb984a066ebf58f0ff90692e4edc"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix37/Program.cs",
+      "sha256": "3723d19b955f77aaeb374ef80be9adb11193980c2d9a2c9c06bb5fd9fdecd54a"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix40/GsFoundation.PlayerConstructionPrefix40.Tests.csproj",
+      "sha256": "3a70f037a51b569a2c0fce8fa4bbe3182fbc6470f3bf1de8e47e3a0654859039"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix40/Program.cs",
+      "sha256": "63379c0109a6e73023ea5b96b84bc5a54c2cb6e483a04fef207263a4f98e1229"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix43/GsFoundation.PlayerConstructionPrefix43.Tests.csproj",
+      "sha256": "d2464288cfa657f9a42173827d38eab24175e1d40824b3cbc4e70fba70ab837e"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix43/Program.cs",
+      "sha256": "8000847b0eb007fc40a48e82ab46fa9b9770addb8d9f8a4e33708bffc91806c0"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix46/GsFoundation.PlayerConstructionPrefix46.Tests.csproj",
+      "sha256": "0fe7b00fce39c6b86b551130850ba9f2ff0fcad04345ffd1a5c27e8f723f4ee5"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix46/Program.cs",
+      "sha256": "10b85e15a6696bc5130b8d9213b046a63b0986d02fb645346fd9d03bae712531"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrerequisites/GsFoundation.PlayerConstructionPrerequisites.Tests.csproj",
+      "sha256": "8891e9588036dd7cffb72a9b908790d5b6bb953eeae67a6b41f6b620fbaf2750"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrerequisites/Program.cs",
+      "sha256": "0cf34bffae902021ce7aea9d7882770bbb111aa05e20f7d2bff3cc3e335d8bfd"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerIndependent87220/GsFoundation.PlayerIndependent87220.Tests.csproj",
+      "sha256": "620dac4bc7f6e78b6b5ebae40113051cf591066080e7c30a2f5d9d6c96e6b733"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerIndependent87220/Program.cs",
+      "sha256": "b2a59d24a144010c982015bb78d6631cbe7a4867a490653efaa8a61183852055"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerMomentum/GsFoundation.PlayerMomentum.Tests.csproj",
+      "sha256": "7ea3be2ecd6268369987d3e3380b7b06868cc4241f739144e6bb84bdf769882e"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerMomentum/Program.cs",
+      "sha256": "62f8682e0525a77adfee5e24a8e449a481e9b06a97339f24ba88267f402b5119"
+    },
+    {
+      "path": "tests/GsFoundation.TabAsciiEqualsTail/GsFoundation.TabAsciiEqualsTail.Tests.csproj",
+      "sha256": "875f9be5954c56c11636a973bea988e77e309d703728817b5f537fdcc8ca6740"
+    },
+    {
+      "path": "tests/GsFoundation.TabAsciiEqualsTail/Program.cs",
+      "sha256": "e722680a475e6fb8c5eb98af9dbddf021031c11fbc179929aeefaf54e98b77e5"
+    },
+    {
+      "path": "tests/GsFoundation.TabAsciiEqualsTail/test_delta.py",
+      "sha256": "0db324a922ae59c89e42618f2767c59c72d1ce5248ac9ba52c2027dae868612e"
+    },
+    {
+      "path": "tests/GsFoundation.TabIntegerGetter/GsFoundation.TabIntegerGetter.Tests.csproj",
+      "sha256": "f0c1de97d11c674964c3290083daabe4281017b78d3a1e6f654bd480026e2148"
+    },
+    {
+      "path": "tests/GsFoundation.TabIntegerGetter/Program.cs",
+      "sha256": "a4a0dceece10952230bb33864efba991ea0b981b3ad55d2ec68e79a6472cd72c"
+    },
+    {
+      "path": "tests/GsFoundation.TabIntegerGetter/test_elf_verifier.py",
+      "sha256": "0c9d88fb242d51c8e58c143c115a7a1368648a13393d2aaa91454bee47a123e9"
+    },
+    {
+      "path": "tests/GsFoundation.VfsPackOpen/GsFoundation.VfsPackOpen.Tests.csproj",
+      "sha256": "04a7a540fe59ae8863d47df70b8ea0f13d05d654fd0a904f9ba83b8d8784fbc5"
+    },
+    {
+      "path": "tests/GsFoundation.VfsPackOpen/Program.cs",
+      "sha256": "2bc761e20221581814033a967befd9228e004db7c9e5a4fa63fe320ac34730cc"
+    },
+    {
+      "path": "tools/gs_attribute_construction/verify_elf.py",
+      "sha256": "87c6419c9e6b2e6b76a63f3d5d649cae51a541e0ccc4d696b662c51459287782"
+    },
+    {
+      "path": "tools/gs_ini_clear_recycle/check_whitelist.py",
+      "sha256": "92cb52dc615df40525674c1b028771ae2bf164a2cab9751ea49f39fd51ab06a2"
+    },
+    {
+      "path": "tools/gs_ini_clear_recycle/prepare_history.py",
+      "sha256": "edebdd0b99f7c1688c804cf3a6824ce8ce267a1e5dcbe3e3cedb81611145f141"
+    },
+    {
+      "path": "tools/gs_ini_clear_recycle/prepare_isolated_validation.py",
+      "sha256": "53c1fdb42938fcb70e44daa88cced1c00e6cfa1f0e0c9ef36556a020804bc23e"
+    },
+    {
+      "path": "tools/gs_ini_clear_recycle/run_checks.py",
+      "sha256": "ec1261a30de7a6a71d6350bdc3b7c1d6c3d2d0b3611b61169858ed3ad59286cf"
+    },
+    {
+      "path": "tools/gs_ini_clear_recycle/run_history.py",
+      "sha256": "d215da7235b5e0e9b01a592fa0134bead2da37c608faa2ed13a5adae494d84e8"
+    },
+    {
+      "path": "tools/gs_ini_clear_recycle/test_compiled_mutants.py",
+      "sha256": "4884daaaca804a04e3f10a6643274d46d8a1ac38a8af322e4b5cc82b6c1eca8d"
+    },
+    {
+      "path": "tools/gs_ini_clear_recycle/test_static_contract.py",
+      "sha256": "0fd897607432af9549beb852931417909480c88e51d2d4ea6fb3953a2b8d080d"
+    },
+    {
+      "path": "tools/gs_ini_clear_recycle/verify_elf.py",
+      "sha256": "127bcfbfa59145c34eea7c61c2b77c55e20864f712520b686532fd83f8d506e8"
+    },
+    {
+      "path": "tools/gs_ini_file_load/check_shared_delta.py",
+      "sha256": "e02fb8fab2e653c1678056dd6cf34a927585098cc099c79605e40b0eb3fb0ba2"
+    },
+    {
+      "path": "tools/gs_ini_file_load/check_whitelist.py",
+      "sha256": "394c9a34999608654b583118c02f0bb25f234657311334a2a37599cd27205abf"
+    },
+    {
+      "path": "tools/gs_ini_file_load/prepare_history.py",
+      "sha256": "987f4e8de2e2ab0e1e0dacae1305ac8534a7045f5eff8cabcdb7355b05b4d7cd"
+    },
+    {
+      "path": "tools/gs_ini_file_load/prepare_isolated_validation.py",
+      "sha256": "3097897f3cd2745d23224971a10abc22a8f4acefc0aba62a4790f20c4136c617"
+    },
+    {
+      "path": "tools/gs_ini_file_load/run_checks.py",
+      "sha256": "c296499739290ee074ed0f025235eb10038c1d65de9170571044b8c46a5fc219"
+    },
+    {
+      "path": "tools/gs_ini_file_load/run_history.py",
+      "sha256": "c8fcea1b4f0ff2ab781399913151d0c08edc70ecddd6781a2a8d6e0d0f681d8a"
+    },
+    {
+      "path": "tools/gs_ini_file_load/test_compiled_mutants.py",
+      "sha256": "41ac3c4e00322896695cf7340240004dcafb1f1b87dbc0e6d2758091f56c44b4"
+    },
+    {
+      "path": "tools/gs_ini_file_load/test_static_contract.py",
+      "sha256": "9542035e73046ffd382b2b87f78ad176db94d9a9356cb4e961d54a08825fdee6"
+    },
+    {
+      "path": "tools/gs_ini_file_load/verify_elf.py",
+      "sha256": "262a59099ad402cb88c0ca78e13711730ee2486ada126f1eba2a84bbf2083ed7"
+    },
+    {
+      "path": "tools/gs_momentum_general/check_whitelist.py",
+      "sha256": "2d2344d1a3d19a041d918da5d6eeae1dbdbffaf3e4946d35f5106059118dc29c"
+    },
+    {
+      "path": "tools/gs_momentum_general/prepare_isolated_validation.py",
+      "sha256": "ddce8f3e528cf2106a30dbbf2dca5faf5611276e11f3611a48c28efc9329eb05"
+    },
+    {
+      "path": "tools/gs_momentum_general/run_checks.py",
+      "sha256": "6dabcf5a8d8e3cad70b02a88fa7ce578c34cec04857256473dbbec33692202b7"
+    },
+    {
+      "path": "tools/gs_momentum_general/test_compiled_mutants.py",
+      "sha256": "e721cc839431269b93628f8b76e78063a0e42cf42fa58a45b2a995fdbeb24fbb"
+    },
+    {
+      "path": "tools/gs_momentum_general/test_static_contract.py",
+      "sha256": "ae1d35acd9078c5f76dd3767f9ff30bda1a72264c53feb2d8acf2e838d8250fb"
+    },
+    {
+      "path": "tools/gs_momentum_general/verify_elf.py",
+      "sha256": "59aecb6df317c4cb254222399ee96426d85c12289e03aa2edbf6889cd50e1561"
+    },
+    {
+      "path": "tools/gs_momentum_owned_reader/check_whitelist.py",
+      "sha256": "aab3e4258be0220fb0021c038db31f33f8e554dcf9aecb334cc7c3556d4c4450"
+    },
+    {
+      "path": "tools/gs_momentum_owned_reader/delta.py",
+      "sha256": "e5475065cb4921119787ddf42113e2dbe3431479bfbe48eb987f2889f6c573b3"
+    },
+    {
+      "path": "tools/gs_momentum_owned_reader/prepare_isolated_validation.py",
+      "sha256": "6e05bf3d48f36faa3d72ee2de5429d3ff722b962c6f2201c03190cbf5889c932"
+    },
+    {
+      "path": "tools/gs_momentum_owned_reader/run_checks.py",
+      "sha256": "b3b2fc2aaec88075cab258cce976fe73065ccdfd02542e7f52dd984c49b53538"
+    },
+    {
+      "path": "tools/gs_momentum_owned_reader/run_history.py",
+      "sha256": "89974d77c7ee4b17e81d51f9f65d3cc66916d9991514c3549111363f0b051488"
+    },
+    {
+      "path": "tools/gs_momentum_owned_reader/test_compiled_mutants.py",
+      "sha256": "0ad088ceb026c7ab8116e07b4c63e3fd0fee3483850205f1e0fd653f686ccc01"
+    },
+    {
+      "path": "tools/gs_momentum_owned_reader/test_static_contract.py",
+      "sha256": "e2f46ccc5aa7c1a73bded4a59c19eb74226947e380124456d452ed984d0bd0a9"
+    },
+    {
+      "path": "tools/gs_momentum_owned_reader/verify_elf.py",
+      "sha256": "a87f27e9ba8e0b091d0f724fec1b3c077937a676e59a901adbc750925a7cebcf"
+    },
+    {
+      "path": "tools/gs_momentum_specified/check_whitelist.py",
+      "sha256": "5729a90a6629bd86c8e6f29d8b3ad61034ea0e766f0e033c35bad14548ac3e54"
+    },
+    {
+      "path": "tools/gs_momentum_specified/prepare_historical_general.py",
+      "sha256": "4a168924f39d47b7697e4d866c5a18e1a527b59ee696650fa20815867eb7dad0"
+    },
+    {
+      "path": "tools/gs_momentum_specified/prepare_isolated_validation.py",
+      "sha256": "ddce8f3e528cf2106a30dbbf2dca5faf5611276e11f3611a48c28efc9329eb05"
+    },
+    {
+      "path": "tools/gs_momentum_specified/run_checks.py",
+      "sha256": "4d6a97523b633f6aed9e5402560096b78bb9837d0811d6ce28922097411428c9"
+    },
+    {
+      "path": "tools/gs_momentum_specified/test_compiled_mutants.py",
+      "sha256": "50070cb2f8ecfe34e467aaa5276c4b86ed4c34b29cde4bffbae33c9a73f3886d"
+    },
+    {
+      "path": "tools/gs_momentum_specified/test_static_contract.py",
+      "sha256": "d7770f8fe17fc305a5a297cc983879e2920d6ba2f1aa801301e70b9f251b256a"
+    },
+    {
+      "path": "tools/gs_momentum_specified/verify_elf.py",
+      "sha256": "7b878b4b206795a328253105f437e449b518eeea507a71e2f93bf1656877a168"
+    },
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    },
+    {
+      "path": "tools/gs_package_member_cache/check_whitelist.py",
+      "sha256": "0e2e5c3eae40f2a51a7a2dec3df9f9b22de395fa232ebdcc50f137b9fd866121"
+    },
+    {
+      "path": "tools/gs_package_member_cache/prepare_isolated_validation.py",
+      "sha256": "6c9ae51ba189d3e492b9146d9480d8efefadd4cb5b8e296fb933c7e8efe89a6d"
+    },
+    {
+      "path": "tools/gs_package_member_cache/run_checks.py",
+      "sha256": "658e1b5594d4c24c03db265d728574fb44d965a116f426a8a5e11430fa6cc0e2"
+    },
+    {
+      "path": "tools/gs_package_member_cache/test_compiled_mutants.py",
+      "sha256": "a6de48968a29c2c208c4d37be67b2fc18b8584f8806f76afa4195eec7b25a94d"
+    },
+    {
+      "path": "tools/gs_package_member_cache/test_static_contract.py",
+      "sha256": "5b7070ddc9f5b994c719100c55c511ed29c3ba58763917c735145864ee04222f"
+    },
+    {
+      "path": "tools/gs_package_member_cache/verify_elf.py",
+      "sha256": "49557cf63fcd5af2a9318face5b2375ef30f58deaff1ed877b9db8edd8f41bd1"
+    },
+    {
+      "path": "tools/gs_player_child_872e8/check_whitelist.py",
+      "sha256": "c0be4c396585bd2ba451554f2402996d404e1db1eb6a3608fb865ef7647ddff3"
+    },
+    {
+      "path": "tools/gs_player_child_872e8/prepare_isolated_validation.py",
+      "sha256": "d976cb322c453c6fee423a7421dc600624eec1c89c1bf3622e09080345521ba9"
+    },
+    {
+      "path": "tools/gs_player_child_872e8/run_checks.py",
+      "sha256": "04fdbb95a324077c7379e920ff163416ca19d3a36d3ae9fecc7000e269c860c9"
+    },
+    {
+      "path": "tools/gs_player_child_872e8/test_compiled_mutants.py",
+      "sha256": "738d6e3f27ce4c2e901a4c26f0405881653a87b547c2b56ba17678ea3e76b1d1"
+    },
+    {
+      "path": "tools/gs_player_child_872e8/verify_elf.py",
+      "sha256": "56f008a614df09c1184fcf894fb6b6fde9b2815c72915bdd044a709fa13d7552"
+    },
+    {
+      "path": "tools/gs_player_cohort_87328/check_shared_delta.py",
+      "sha256": "77d338a48bb8d9b64ad3a2d794587ad802b52901653168a969515c17ed24d591"
+    },
+    {
+      "path": "tools/gs_player_cohort_87328/check_whitelist.py",
+      "sha256": "fd7fb373ee08cbfea504ddc7c42a86c66ce36a17a8d066314c16605401adc5f2"
+    },
+    {
+      "path": "tools/gs_player_cohort_87328/prepare_history.py",
+      "sha256": "0d89aed9c994ed5f5e5a5c43b3dbffa3eaaf63e0b588f0f1d496d17c44e188fa"
+    },
+    {
+      "path": "tools/gs_player_cohort_87328/prepare_isolated_validation.py",
+      "sha256": "c5ff1adaf6a9c8155a662fcbb20a66337c2537e4ef5c8466220ffe02ac42a817"
+    },
+    {
+      "path": "tools/gs_player_cohort_87328/run_checks.py",
+      "sha256": "39c2c616764789909febff9ce5ee11ee512b74490880707b025ca921e9f90023"
+    },
+    {
+      "path": "tools/gs_player_cohort_87328/test_compiled_mutants.py",
+      "sha256": "9b64a962564d6db713ca2bb1fbcd0bfc18dd509d65be6340c591869176866470"
+    },
+    {
+      "path": "tools/gs_player_cohort_87328/verify_elf.py",
+      "sha256": "1c68135ba4d96610a4ac0e0470d73706abb23758da391f5c9b02186923d0a92c"
+    },
+    {
+      "path": "tools/gs_player_cohort_875a8/check_shared_delta.py",
+      "sha256": "890d5a6804e92246cc777efa30ae4a1023cb5478394a912b74fe6fcef739a224"
+    },
+    {
+      "path": "tools/gs_player_cohort_875a8/check_whitelist.py",
+      "sha256": "e72ee03ea1b9b6ecc3f915f7cd74b5ce1d3d7fbdfbd95a9cbf1f1f52d76cf9fc"
+    },
+    {
+      "path": "tools/gs_player_cohort_875a8/prepare_history.py",
+      "sha256": "0d89aed9c994ed5f5e5a5c43b3dbffa3eaaf63e0b588f0f1d496d17c44e188fa"
+    },
+    {
+      "path": "tools/gs_player_cohort_875a8/prepare_isolated_validation.py",
+      "sha256": "c5ff1adaf6a9c8155a662fcbb20a66337c2537e4ef5c8466220ffe02ac42a817"
+    },
+    {
+      "path": "tools/gs_player_cohort_875a8/run_before.py",
+      "sha256": "fef6d26efe6758d4a899e38a5f055577bd2af37dba81f37c69417262a3bf31fc"
+    },
+    {
+      "path": "tools/gs_player_cohort_875a8/run_checks.py",
+      "sha256": "0ff8b7781793c62de768283e37baffa9a25e5df2e06ebc392f3c2b9a9c6b322b"
+    },
+    {
+      "path": "tools/gs_player_cohort_875a8/test_compiled_mutants.py",
+      "sha256": "d76e748855128ebe385dd5f128c74deb9dca8d7ed1a93cbdb83382076be07fbb"
+    },
+    {
+      "path": "tools/gs_player_cohort_875a8/verify_elf.py",
+      "sha256": "c947707e5ee5eff2424145accf5f75ceaeaaa9b7202d1966b615b13d7f0c9bc5"
+    },
+    {
+      "path": "tools/gs_player_cohort_90ec8/check_whitelist.py",
+      "sha256": "5d7b3588bfbe391e1612dda57f39103a327e3f85923eead41a6ae80f61939d49"
+    },
+    {
+      "path": "tools/gs_player_cohort_90ec8/prepare_isolated_validation.py",
+      "sha256": "39fe995060aaa5be353c9c77f71343a2b7b0f0a9fb1354bdd4afb9f4ec88f56c"
+    },
+    {
+      "path": "tools/gs_player_cohort_90ec8/run_checks.py",
+      "sha256": "3ce7bbbcc33ace1539c58d489446b0671c84169ca0bcecdd353a09d99317a0f9"
+    },
+    {
+      "path": "tools/gs_player_cohort_90ec8/test_compiled_mutants.py",
+      "sha256": "c210e3e526722a530f0c7727ca6ddccf0faae626e6191328b64850c7b4647e87"
+    },
+    {
+      "path": "tools/gs_player_cohort_90ec8/verify_elf.py",
+      "sha256": "f93a6da4b29c7bbf6236d5169b701427fe59aea696ed1bb31f52ab60c158e5de"
+    },
+    {
+      "path": "tools/gs_player_cohort_91048/check_shared_delta.py",
+      "sha256": "162ed0f569dde247a1b5a5a60fa3e0ff94d5fa6bb08c8a467492ff1c4b9d190b"
+    },
+    {
+      "path": "tools/gs_player_cohort_91048/check_whitelist.py",
+      "sha256": "94b7bfea7b4dcd7da8ab5578802ec8a0fa5abf48781a7db9f4035cffc742b3ca"
+    },
+    {
+      "path": "tools/gs_player_cohort_91048/prepare_isolated_validation.py",
+      "sha256": "a5543f2f45893f0ed13f3b7e6813ffb0b4942deda69396fabeee3f8e34e3c1b0"
+    },
+    {
+      "path": "tools/gs_player_cohort_91048/run_checks.py",
+      "sha256": "046d0e629a102624096ac6c3f5008ee4e7e6aaca4147482cd06d91b5a52de24e"
+    },
+    {
+      "path": "tools/gs_player_cohort_91048/test_compiled_mutants.py",
+      "sha256": "fb9a9ba183403e3bd4ca96744616ca6bfde91ec6e2b0ae545cf49d0291d1c989"
+    },
+    {
+      "path": "tools/gs_player_cohort_91048/verify_elf.py",
+      "sha256": "889c54c7dc0f3882ebc2b3ae905a0f9f19266a0ace88f0f0932e8c3a567415a8"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix/check_whitelist.py",
+      "sha256": "97c3ad90d1232bff67fe18f0822082e91103741f8565bfa623ca0de409a07d18"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix/prepare_isolated_validation.py",
+      "sha256": "d976cb322c453c6fee423a7421dc600624eec1c89c1bf3622e09080345521ba9"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix/run_checks.py",
+      "sha256": "36e378fef110a7d19e9d39daf8f24dcca84072bad80b0a5972744e6af8bdace7"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix/test_compiled_mutants.py",
+      "sha256": "c6ef538331191dc6adba725a7e18ce79a3612f8335bc45871a51be01cbd106f4"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix/test_static_contract.py",
+      "sha256": "d1f7ff3b25207073db201c442c8ad1c07417346c11bfbb575dba9a002573f1d4"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix/verify_elf.py",
+      "sha256": "3676a2c725245c5a38274eb1f6ed8ea10c449a7b4544ccd4f444ba8cbdfa3c57"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix34/check_shared_delta.py",
+      "sha256": "38b896cc9d4a96b991b7e6f2b1cda80ffb45bb0b04d6ad64dc2dec8af6301820"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix34/check_whitelist.py",
+      "sha256": "15635050e8be18e3baf3cbac88f116b724a798727e969c5661fe35706b2655c9"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix34/prepare_history.py",
+      "sha256": "963a32880b51751c067552d1840f051fef540f50a12f7d0894774f5e8e27cd9b"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix34/prepare_isolated_validation.py",
+      "sha256": "c5ff1adaf6a9c8155a662fcbb20a66337c2537e4ef5c8466220ffe02ac42a817"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix34/run_checks.py",
+      "sha256": "c78adcb038c34e998fab8a558ff9ede94c289c151e22fb21a820584fe4ff9425"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix34/test_compiled_mutants.py",
+      "sha256": "6791846c8403676368e9adb5e5df57bac1e74b3ff143e7381dca910a5a7c94be"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix34/verify_elf.py",
+      "sha256": "b761aa5d57e378949c4dd7b268554730efd24d896175c594b174129c04b92850"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix37/check_shared_delta.py",
+      "sha256": "ac2f03fe8edef00f60b4257cdb708ec90bf8da42f281df6fe01f140fd0cd5f50"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix37/check_whitelist.py",
+      "sha256": "8791b4832052838e2b58755a5bb972737a33952d4f601916adc19457ff941e82"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix37/prepare_history.py",
+      "sha256": "020cedccac1b26e3a50beee9ee8e41d2c5b4b95820cdb0dc11f18ed6503154c2"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix37/prepare_isolated_validation.py",
+      "sha256": "c5ff1adaf6a9c8155a662fcbb20a66337c2537e4ef5c8466220ffe02ac42a817"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix37/run_before.py",
+      "sha256": "e412ef47373394a24509191e4a7d67ae5b75a10c404f35d74fad19ce111f2003"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix37/run_checks.py",
+      "sha256": "53b9778ae18f7f293e9bc5dd56172d69f0c5f9fd36715800fa3447d64b4ab8bb"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix37/test_compiled_mutants.py",
+      "sha256": "c066c86338ec498c4d1694a6c1e934318ed3df5ff2c3eb1658888f735604a0f4"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix37/verify_elf.py",
+      "sha256": "92db92d30c962adcaffc62b3eacabb73bb04a02114557e00de0e62db560e12f1"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix40/check_shared_delta.py",
+      "sha256": "fd4766ca9c065c3f9dd4a9defcc100177ec0474b1784ed8caf042ad2f1d2b4a6"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix40/check_whitelist.py",
+      "sha256": "8e8880ece5fe238a70114c4af5518f8c96be74f42544630c558ee446a1245b69"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix40/prepare_history.py",
+      "sha256": "602b3ce602ff5bb3e2a65b0f778ed94b759be94ab912fb66df29cac7b84d4538"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix40/prepare_isolated_validation.py",
+      "sha256": "2d4974506d98b4e319ab3e854c76a7db14270b5c2838425399e06dd8a2c7a05c"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix40/run_before.py",
+      "sha256": "9bdbb96a22a355cf85888fba3e0297119a7f6523519c850f9c74a2fb4b1d364e"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix40/run_checks.py",
+      "sha256": "54038a81d4d4c1853db3da431fd6923ccef0f3d25908508a8f473cde9970d791"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix40/test_compiled_mutants.py",
+      "sha256": "72440f96454e7e2bcc654e09b251942ff6d67d0d1c7ffb28c02a82108411365d"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix40/verify_elf.py",
+      "sha256": "335c81bbbccc7f159c472ba6bbf128f51404dbac50ca6bff4732619e5f4cf006"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix43/check_shared_delta.py",
+      "sha256": "6a9d9f5aba23a7451b508316318a9086a194d78dea77e8592bbc025c526f05fc"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix43/check_whitelist.py",
+      "sha256": "cdf14a6bbb34fa8e00b82ac79c1b22531d2346ed57143575e794bbe102cddb03"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix43/prepare_history.py",
+      "sha256": "0f73f1c2ec92d502ba4eb3e2ba8a70f9ad14393fecd8dc8b4b0f2a13e1b012cf"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix43/prepare_isolated_validation.py",
+      "sha256": "b5de7ab0281fd0b4119909112cd3fb549f7967314edf24c88684f7d82dabfcf1"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix43/run_before.py",
+      "sha256": "6fb4a85b787845ab62ddac9088ae29fd309003521444990be87111ec247b29a7"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix43/run_checks.py",
+      "sha256": "334dcf533c0b09937d208e00ca67ccfef05911c3c4c59fe8235c33a11caffd0d"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix43/test_compiled_mutants.py",
+      "sha256": "ef56faad18a70a27884b4e6c7ba83912337431daa02f659afae1d67ef88fd67e"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix43/verify_elf.py",
+      "sha256": "9497d94e1d5600ac5bc5b304928ba10b2c3ef65f33c4a42cefd008400db5b7af"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix46/check_shared_delta.py",
+      "sha256": "d823e97bdd69c06e825aa7229f702a2bb3ee5017adf9b011b8b0558062fd2d24"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix46/check_whitelist.py",
+      "sha256": "429f38cb183e1e14bec826cb6d10c5fd1d69c313edfa84d991ec4a06c7ec401b"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix46/prepare_history.py",
+      "sha256": "39ee560aeabd7cb6b78493687d483015737a8e14d6a9dac9b867bef04ef39291"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix46/prepare_isolated_validation.py",
+      "sha256": "b5de7ab0281fd0b4119909112cd3fb549f7967314edf24c88684f7d82dabfcf1"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix46/run_before.py",
+      "sha256": "96241659a1be2d160f8be8f2cb58deb0fd803613e875ec8b17994406a618459a"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix46/run_checks.py",
+      "sha256": "7ef69751100974fe9a388002c13b4641cb69abc9dde60e2cdcfc69ad3964a59d"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix46/test_compiled_mutants.py",
+      "sha256": "e36a316d0dcb1c322b5590beba7a8202db1dd67f4dbdf20c979126684e4f2ba4"
+    },
+    {
+      "path": "tools/gs_player_construction_prefix46/verify_elf.py",
+      "sha256": "08a1caa66a97139ee7aa9a6ec86ec238fe9de7a2fc70505c2f181cbdb5c57e84"
+    },
+    {
+      "path": "tools/gs_player_independent_87220/bounded.py",
+      "sha256": "9c2ebe8f3ef630b25aa02f48d41e9616ac188bf62cb46179eb5b44bbd00ce1a9"
+    },
+    {
+      "path": "tools/gs_player_momentum/check_shared_delta.py",
+      "sha256": "622d01af2d843f6714eab80acc871d48368f822baa09f329bd1fbddc377f7967"
+    },
+    {
+      "path": "tools/gs_player_momentum/check_whitelist.py",
+      "sha256": "192b781e64c16c4dae346d2dc9991d4523e1385ec905e9ed5158450ca485d685"
+    },
+    {
+      "path": "tools/gs_player_momentum/prepare_history.py",
+      "sha256": "22ffcf20034dabb87ec821d9c789a976b6617563b8b7ca61434f2846b2454e57"
+    },
+    {
+      "path": "tools/gs_player_momentum/prepare_isolated_validation.py",
+      "sha256": "3097897f3cd2745d23224971a10abc22a8f4acefc0aba62a4790f20c4136c617"
+    },
+    {
+      "path": "tools/gs_player_momentum/run_checks.py",
+      "sha256": "2b31e1172110e3cfbab1c43a81794f0ec02aeba2fb5343b8243a6d71cc5f5632"
+    },
+    {
+      "path": "tools/gs_player_momentum/run_history.py",
+      "sha256": "966ef16eb6a088d15edf5eeb169ea432c269df810e967ff0b9d4f095d92f969d"
+    },
+    {
+      "path": "tools/gs_player_momentum/test_compiled_mutants.py",
+      "sha256": "257d51154dcc561bffeb6ee265beb77786c7bf1f9c02e34f96e8338c916d0e7b"
+    },
+    {
+      "path": "tools/gs_player_momentum/test_static_contract.py",
+      "sha256": "1531a3ad3e56e7147208934e98a25052346358adab99593f9f3bef78532d89af"
+    },
+    {
+      "path": "tools/gs_player_momentum/verify_elf.py",
+      "sha256": "98b298bf96b4baddd2dc7f2453483210a90d994a6fb1199f852943dd848ea9d4"
+    },
+    {
+      "path": "tools/gs_vfs_pack_open/check_shared_delta.py",
+      "sha256": "d401629301170bf8c9aa39ee435615c5474ec3059412f2c35a552cd5661ab365"
+    },
+    {
+      "path": "tools/gs_vfs_pack_open/check_whitelist.py",
+      "sha256": "7bffb370ac35e4a2afce0d94aed4d3125ebac93b1f7e88c683ad07140b799cef"
+    },
+    {
+      "path": "tools/gs_vfs_pack_open/prepare_historical_cache.py",
+      "sha256": "379b1ff276fd1b0392d82e76a3fcf2aa5ef42734167a7113e633825023db4cd1"
+    },
+    {
+      "path": "tools/gs_vfs_pack_open/prepare_isolated_validation.py",
+      "sha256": "f8b14a6ccb2f3f3cc4b8581865df73183b9e705aa00edea44f274f4d47998351"
+    },
+    {
+      "path": "tools/gs_vfs_pack_open/run_checks.py",
+      "sha256": "2cd25ea54f3b30048be67fbc5a36c7c0e9b94f2b2e59b6d77e442dd09465bb1a"
+    },
+    {
+      "path": "tools/gs_vfs_pack_open/test_compiled_mutants.py",
+      "sha256": "eebe39e685e4cedb083d070e0c71279e679137ef119736de6232bac4c2a17e5e"
+    },
+    {
+      "path": "tools/gs_vfs_pack_open/test_static_contract.py",
+      "sha256": "fe4f0e88e0ba1f82d16320e514dd50a61c6fea54818d7690ef2a5779927d082d"
+    },
+    {
+      "path": "tools/gs_vfs_pack_open/verify_elf.py",
+      "sha256": "b5ab8a705675ecfd371e12abe9caa1369b8f94d2850c611042d917f7f1c95405"
+    }
+  ],
+  "allSourceToolProjectFilesCount": 366,
+  "sourceSetSha256": "2f29b7c7a5c3a7f16afcb40a2d5f42c1e50c43d5c68ec043da49429e97b22f33",
+  "sharedPatch": {
+    "path": "docs/gs-foundation/player-construction-prefix46/evidence/shared.patch",
+    "sha256": "1c2234dc80fc04ccc6951d9944f097984c70e6f7bf15e3d6ed6ef35722a34aa2"
+  },
+  "sharedChanges": [
+    {
+      "path": "server/GS/PlayerConstructionPrefix/New_PlayerConstructionPrefix.cs",
+      "oldSha256": "e86e9b7a08908b6f9db824a90de5163c937a294cb962de9bfb6434dd03211b55",
+      "newSha256": "04ba8d1d1b50103ad0b74ebf9881cf8642490733472474da3bdbfe96bda70d19",
+      "beforePath": "docs/gs-foundation/player-construction-prefix46/evidence/before/server/GS/PlayerConstructionPrefix/New_PlayerConstructionPrefix.cs"
+    },
+    {
+      "path": "server/GS/PlayerConstructionPrefix/PlayerPrefixSourceFacts.cs",
+      "oldSha256": "c08b3bd54e155e6c3d4cd0ab68999b0c84ee5c3da6de413b07910d07e727f5c4",
+      "newSha256": "192841cd38150a780e5818f571347524500812b5713c9e84a2f5237c0493141a",
+      "beforePath": "docs/gs-foundation/player-construction-prefix46/evidence/before/server/GS/PlayerConstructionPrefix/PlayerPrefixSourceFacts.cs"
+    },
+    {
+      "path": "server/GS/PlayerConstructionPrefix/Recovered.GsPlayerConstructionPrefix.csproj",
+      "oldSha256": "8a3a9bec54e3cc4652123681689c7a25adefa2ea68d06b5c44434b509334503b",
+      "newSha256": "c20495efb9771921d5438ec546d7218cd1d1241bd0e07a1f8178441754e188ba",
+      "beforePath": "docs/gs-foundation/player-construction-prefix46/evidence/before/server/GS/PlayerConstructionPrefix/Recovered.GsPlayerConstructionPrefix.csproj"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix34/Program.cs",
+      "oldSha256": "3e73e4316bc1e132cd2c0691c161a5c9eb82b4f7350ca7202f9ad5e2845cece4",
+      "newSha256": "6a19ce0dd07ffff1239e59a1fb00e662b336788c3fc195219319348b8cb35353",
+      "beforePath": "docs/gs-foundation/player-construction-prefix46/evidence/before/tests/GsFoundation.PlayerConstructionPrefix34/Program.cs"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix37/Program.cs",
+      "oldSha256": "7863e7396c7c10d48cc6f7148742551171844057f648e8f3f2773d2ae646b094",
+      "newSha256": "3723d19b955f77aaeb374ef80be9adb11193980c2d9a2c9c06bb5fd9fdecd54a",
+      "beforePath": "docs/gs-foundation/player-construction-prefix46/evidence/before/tests/GsFoundation.PlayerConstructionPrefix37/Program.cs"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix40/Program.cs",
+      "oldSha256": "1bef23171f9dd51b2dc8e932e319401cc67eb6ea9adea647f76e048cbd8ddb40",
+      "newSha256": "63379c0109a6e73023ea5b96b84bc5a54c2cb6e483a04fef207263a4f98e1229",
+      "beforePath": "docs/gs-foundation/player-construction-prefix46/evidence/before/tests/GsFoundation.PlayerConstructionPrefix40/Program.cs"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix43/Program.cs",
+      "oldSha256": "3183f4afbc722051aa56e9ac0e7a244886b78b904e96bd5c0a5996015f8d008c",
+      "newSha256": "8000847b0eb007fc40a48e82ab46fa9b9770addb8d9f8a4e33708bffc91806c0",
+      "beforePath": "docs/gs-foundation/player-construction-prefix46/evidence/before/tests/GsFoundation.PlayerConstructionPrefix43/Program.cs"
+    }
+  ],
+  "historicalTestsRestoredExactly": {
+    "Program.cs": "10b85e15a6696bc5130b8d9213b046a63b0986d02fb645346fd9d03bae712531",
+    "csproj": "0fe7b00fce39c6b86b551130850ba9f2ff0fcad04345ffd1a5c27e8f723f4ee5"
+  },
+  "oldCompleteToolHashSetUnavailable": true,
+  "revalidationRequiredBeforeProduction": true
+}

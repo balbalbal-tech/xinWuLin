@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "authority": "ACTUAL_NEW_VOLUME_SOURCE_ONLY_VALIDATION",
+  "inputPin": {
+    "schemaVersion": 1,
+    "testedSourceOnlyFileCount": 659,
+    "testedSourceOnlyManifestSha256": "b2baa37542240b82d05cdd6b2464c4daf3534d734a24147e54e206745ba4f27f",
+    "all366SourceToolProjectInputsExact": true,
+    "sourceSetSha256": "2f29b7c7a5c3a7f16afcb40a2d5f42c1e50c43d5c68ec043da49429e97b22f33",
+    "appBinObjCopied": false
+  },
+  "checks": [
+    {
+      "check": "static",
+      "exit": 0,
+      "tail": "PASS: fixed46 span861B; added54B; immutable first33/34/37/40/43 and fresh-leaf witnesses; next4d937a verified; independent gaps15; composition reduction0",
+      "stdoutSha256": "0f4945be0fd870a0982e1584ef36c1a4f86ad7afad5c8e054a281c01db6b2e70",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "static-negative",
+      "exit": 0,
+      "tail": "PASS: 129 static negative cases; exact original ELF pinned",
+      "stdoutSha256": "de32c0d030f08ce6e711266c7ea528c92dae53ec657c03c2712ca524b374d0fd",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "shared-delta",
+      "exit": 0,
+      "tail": "PASS: exactly7 shared files; immutable before bytes; old34/37 one API line; old40 two API lines; old43 two API lines and bounded old enum/source table; exact forward/reverse patch",
+      "stdoutSha256": "e1b00702e699a96580ac7038abdc4d5d1e3053af0e343f2ce7213d197afc4bea",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "PlayerConstructionPrefix46-build-Debug",
+      "exit": 0,
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:58.94",
+      "stdoutSha256": "7603eadf9def41260c5217ba499861560913e2ee4c6a1aeee7fda35cfd4c0619",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "PlayerConstructionPrefix46-Debug",
+      "exit": 0,
+      "tail": "PASS: 11779 assertions; 142 managed failures; 94 fixed46 operation boundaries; fixed33/34/37/40/43/46 same owner; warm CLR allocations=361016,361176,361928,404184,405608,407496",
+      "stdoutSha256": "e2517f7010819416bcbee075ea22d7517ca660935d93cfc6d2f3a0a97aeff83f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "PlayerConstructionPrefix46-build-Release",
+      "exit": 0,
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:59.04",
+      "stdoutSha256": "3b0375f43c4468873e3f1473f8ddb70b8c51a3b2192d2f9317b9e210de272f48",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "PlayerConstructionPrefix46-Release",
+      "exit": 0,
+      "tail": "PASS: 11779 assertions; 142 managed failures; 94 fixed46 operation boundaries; fixed33/34/37/40/43/46 same owner; warm CLR allocations=361016,361176,361928,404184,405608,407496",
+      "stdoutSha256": "e2517f7010819416bcbee075ea22d7517ca660935d93cfc6d2f3a0a97aeff83f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "resultHashes": {
+    "Debug": {
+      ".json": "ed5b3743156680c1745583325af035d1db0c842989352e0913988c21cd00d6ba",
+      ".stdout.txt": "e2517f7010819416bcbee075ea22d7517ca660935d93cfc6d2f3a0a97aeff83f",
+      ".stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Release": {
+      ".json": "ed5b3743156680c1745583325af035d1db0c842989352e0913988c21cd00d6ba",
+      ".stdout.txt": "e2517f7010819416bcbee075ea22d7517ca660935d93cfc6d2f3a0a97aeff83f",
+      ".stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "debugReleaseExactInitialStdoutStderrJson": true,
+  "allBuildsZeroWarningsZeroErrors": true,
+  "all366SourceToolProjectInputsExactAfterTests": true,
+  "sourceSetSha256": "2f29b7c7a5c3a7f16afcb40a2d5f42c1e50c43d5c68ec043da49429e97b22f33",
+  "postTestChangesOnly": [
+    "README.md records completed validation",
+    "source-only-validation.json records this result",
+    "delivery-whitelist.json records final evidence hashes and status"
+  ],
+  "buildCaches": [
+    {
+      "name": "candidate",
+      "buildCacheBytes": 37017454
+    },
+    {
+      "name": "before",
+      "buildCacheBytes": 32507083
+    },
+    {
+      "name": "mutants",
+      "buildCacheBytes": 10256316
+    },
+    {
+      "name": "fresh",
+      "buildCacheBytes": 19820050
+    }
+  ],
+  "buildCacheTotalBytes": 99600903,
+  "original654FileCheckpointReverifiedUnchanged": true,
+  "originalCheckpointManifestSha256": "c9bf29acbfe1b8eadb1f840f291cee45236c4353037f7997990efcd46686fc4a",
+  "targetModified": false,
+  "productionAcceptanceCompleted": false,
+  "nextMemberImplemented": false
+}

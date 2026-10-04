@@ -191,9 +191,9 @@ static class Program
     }
     static void FixedEntries()
     {
-        var names = new[] { nameof(P.New_ConstructPrefixAt4d9010), nameof(P.New_Construct34CallPrefixAt4d9010), nameof(P.New_Construct37CallPrefixAt4d9010), nameof(P.New_Construct40CallPrefixAt4d9010), nameof(P.New_Construct43CallPrefixAt4d9010) };
+        var names = new[] { nameof(P.New_ConstructPrefixAt4d9010), nameof(P.New_Construct34CallPrefixAt4d9010), nameof(P.New_Construct37CallPrefixAt4d9010), nameof(P.New_Construct40CallPrefixAt4d9010), nameof(P.New_Construct43CallPrefixAt4d9010), nameof(P.New_Construct46CallPrefixAt4d9010) };
         var factories = typeof(P).GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly);
-        C(factories.Select(method => method.Name).Order().SequenceEqual(names.Order()) && factories.All(method => method.GetParameters().Length == 1 && method.GetParameters()[0].ParameterType == typeof(New_PlayerMomentumGlobals)), "exact five fixed public factories, actual globals only");
+        C(factories.Select(method => method.Name).Order().SequenceEqual(names.Order()) && factories.All(method => method.GetParameters().Length == 1 && method.GetParameters()[0].ParameterType == typeof(New_PlayerMomentumGlobals)), "exact six fixed public factories, actual globals only");
         C((int)New_PlayerPrefixStage.Constructing == 0 && (int)New_PlayerPrefixStage.PendingMemberAt4d9290 == 1 && (int)New_PlayerPrefixStage.Disposed == 2 && (int)New_PlayerPrefixStage.CleanupIncomplete == 3 && (int)New_PlayerPrefixStage.PendingMemberAt4d92a2 == 4 && (int)New_PlayerPrefixStage.PendingMemberAt4d92d8 == 5 && (int)New_PlayerPrefixStage.PendingMemberAt4d930e == 6, "stages 0 through 5 preserved; pending40 is appended at 6");
         C(PlayerPrefixSourceFacts.Calls.Take(40).SequenceEqual(Calls), "all forty source sites, entries, offsets and extents match independent evidence");
         for (int path = 0; path < 4; path++) { int current = path; R<ArgumentNullException>(() => Construct(current, null!), "each fixed factory requires actual globals"); }

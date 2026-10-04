@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "recoveredSourceCommit": "10949494120078b8002107fa65d36751e01cf623",
+  "partialCheckout": true,
+  "gitClone": false,
+  "logicalCompositionBaseline": "195caabc32d637e7a6fd64bc1e1eefe9d6692285",
+  "verifiedSourceRecoveryManifestSha256": "b776e9678ef36e5b1a309d97dff1e2a45b230b5c7b4274ffabd42622f197f7fc",
+  "baselineUnionFilesVerified": 626,
+  "sharedBeforeFilesVerified": 7,
+  "unchangedDependencies": 619,
+  "dependencyInventorySha256": "7bc1a4723ddfdc14e739c120b67c0d9c73f8a4311751b42df9a5c5f3177bd3f4",
+  "productionAndLegacyChanges": "replayed exact prior transformation against matching before bytes",
+  "tools": "restored from accepted prefix43 tools and recorded adaptations; no old complete tool-hash set available",
+  "newGoldenPresent": false,
+  "newManagedBuildOrTestRun": false,
+  "blockedRequirements": [
+    "User approval for .NET SDK reinstall",
+    "Exact settings_s.pak bytes with SHA256 3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0"
+  ],
+  "originalElfExecuted": false,
+  "testSourcesExactToHistoricalHashes": true,
+  "testSourceHashes": {
+    "tests/GsFoundation.PlayerConstructionPrefix46/Program.cs": "10b85e15a6696bc5130b8d9213b046a63b0986d02fb645346fd9d03bae712531",
+    "tests/GsFoundation.PlayerConstructionPrefix46/GsFoundation.PlayerConstructionPrefix46.Tests.csproj": "0fe7b00fce39c6b86b551130850ba9f2ff0fcad04345ffd1a5c27e8f723f4ee5"
+  },
+  "nativeBuildOrRuntimeTestsRepeatedHere": false
+}
