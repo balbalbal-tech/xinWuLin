@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "authority": "STATIC_CONTRACT_ONLY",
+  "newFiles": [
+    {
+      "path": "docs/gs-foundation/player-910d0-contract/README.md",
+      "sha256": "9cd5d9b5b365d9c7508f996eccf49d1457e62948e98d70a94c5ec1fc3d6e45fa",
+      "bytes": 6271
+    },
+    {
+      "path": "docs/gs-foundation/player-910d0-contract/evidence/contract.json",
+      "sha256": "bcd7bbc373980ecd17bf9ca81a7f8e4518d7c0b0393e143be5d8207e00729a3b",
+      "bytes": 5153
+    },
+    {
+      "path": "docs/gs-foundation/player-910d0-contract/evidence/verification-summary.json",
+      "sha256": "af28d94181bb4be728105a6e929e0c63ad8ca0e3274874a50e09720886c87024",
+      "bytes": 773
+    },
+    {
+      "path": "tools/gs_player_910d0_contract/check_whitelist.py",
+      "sha256": "535f26499d31cd4880a234e2a98c03b07e655ddd477cf9ad2d796973aca316c9",
+      "bytes": 3119
+    },
+    {
+      "path": "tools/gs_player_910d0_contract/verify_elf.py",
+      "sha256": "76b47e34291de2290871d3ac9485352abc703d5bdbefa46c5b02028c0826b60b",
+      "bytes": 19254
+    }
+  ],
+  "unchangedDependencies": [
+    {
+      "path": "docs/gs-foundation/player-cohort-875a8/evidence/parent-cleanup-audit.json",
+      "sha256": "9de69f302a066d29a3f6cad8ca00227261225d3325211fd6cac62137f0a5e4bb",
+      "bytes": 324416
+    },
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+      "bytes": 9839
+    }
+  ],
+  "changedSharedFiles": [],
+  "limits": {
+    "managedImplementation": false,
+    "managedBuilds": 0,
+    "managedTestRuns": 0,
+    "independentUnresolved": 15,
+    "nextMemberFollowed": false
+  }
+}

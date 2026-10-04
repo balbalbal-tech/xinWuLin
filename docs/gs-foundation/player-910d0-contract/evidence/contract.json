@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "authority": "STATIC_ORIGINAL_ELF_AND_NORMAL_FRESH_PARENT_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "implementationStatus": "StaticContractOnly",
+  "dependencies": {
+    "tools/gs_network/verify_elf.py": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+    "docs/gs-foundation/player-cohort-875a8/evidence/parent-cleanup-audit.json": "9de69f302a066d29a3f6cad8ca00227261225d3325211fd6cac62137f0a5e4bb"
+  },
+  "functions": [
+    {
+      "start": 4962966,
+      "endExclusive": 4963242,
+      "sha256": "32b837e910951af61a55577b96a4d1de30caff04be0a4a7ff15c0863a3f51896",
+      "exactSymbols": []
+    },
+    {
+      "start": 4963242,
+      "endExclusive": 4963638,
+      "sha256": "013f52fb788409467903a62bbd9d90dc3f8c73e8de2e8bbc8a126a0284b3819a",
+      "exactSymbols": []
+    },
+    {
+      "start": 4970800,
+      "endExclusive": 4971155,
+      "sha256": "90f0748088a87c8f62d357a5683df217ce26caa849db6c577b58be24dfdb3102",
+      "exactSymbols": []
+    },
+    {
+      "start": 5083152,
+      "endExclusive": 5087900,
+      "sha256": "45674c2ef751810efd6b120f822b7c082377d4d183e447fd5741fb8102f9fc5c",
+      "exactSymbols": []
+    },
+    {
+      "start": 5087900,
+      "endExclusive": 5090518,
+      "sha256": "b833f698955bd56b55ce09fe2f1a68532071dc6fc41d3d3bdb85d9d8668823e4",
+      "exactSymbols": []
+    },
+    {
+      "start": 12374524,
+      "endExclusive": 12374609,
+      "sha256": "20b48a1d471f12dd61461500ab6eb3c888920177941038834dfeb26e93951b07",
+      "exactSymbols": []
+    }
+  ],
+  "constructor": {
+    "entry": 12374524,
+    "endExclusive": 12374609,
+    "byteCount": 85,
+    "hex": "554889e54883ec1048897df8488b45f848c70000000000488b45f8c7400c00000000488b45f848c7401000000000488b45f8c7400800000000488b45f84883c018ba44000000be000000004889c7e819e087ffc9c3",
+    "instructionCount": 20,
+    "sourceCall": [
+      5084026,
+      12374524,
+      594128
+    ],
+    "provedClassName": null,
+    "nativeSize": null,
+    "representedExtent": 92,
+    "orderedWrites": [
+      {
+        "site": 12374540,
+        "offset": 0,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "site": 12374551,
+        "offset": 12,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "site": 12374562,
+        "offset": 16,
+        "width": 8,
+        "value": 0
+      },
+      {
+        "site": 12374574,
+        "offset": 8,
+        "width": 4,
+        "value": 0
+      },
+      {
+        "site": 12374602,
+        "offset": 24,
+        "width": 68,
+        "value": 0
+      }
+    ],
+    "objectReads": [],
+    "conditionalBranches": [],
+    "sourceAllocations": 0,
+    "knownRanges": [
+      [
+        0,
+        92
+      ]
+    ],
+    "unknownPlacementRanges": [
+      [
+        92,
+        96
+      ]
+    ],
+    "onlyCall": {
+      "site": 12374602,
+      "entry": 4502120,
+      "symbol": "memset",
+      "receiverOffset": 24,
+      "value": 0,
+      "length": 68,
+      "pltHex": "ff256a35a401684c000000e920fbffff",
+      "got": 32040920,
+      "relocation": {
+        "type": 7,
+        "addend": 0,
+        "symbol": "memset",
+        "address": 0,
+        "size": 0,
+        "symbolType": 2
+      }
+    }
+  },
+  "parentCleanup": {
+    "proof": "docs/gs-foundation/player-cohort-875a8/evidence/parent-cleanup-audit.json",
+    "entry": 5087900,
+    "endExclusive": 5090518,
+    "ret": 5090517,
+    "completeFunctionInstructionCount": 714,
+    "normalInstructionCount": 264,
+    "normalDirectCallCount": 52,
+    "normalUnconditionalJumpCount": 42,
+    "normalConditionalBranchCount": 0,
+    "sourceCleanupEntry": null,
+    "cleanupBasis": "CompleteNormalFreshParentEmitsNoMemberCall",
+    "thisMemberDirectCalls": [],
+    "thisMemberDirectReads": [],
+    "thisMemberDirectWrites": [],
+    "neighboringNormalCalls": [
+      [
+        5088558,
+        5194942,
+        594224
+      ],
+      [
+        5088609,
+        7985406,
+        594104
+      ]
+    ],
+    "bypassJump": [
+      5088563,
+      5088596
+    ],
+    "vtableGot": 32037344,
+    "vtableRelocation": {
+      "type": 6,
+      "addend": 0,
+      "symbol": "_ZTV7KPlayer",
+      "address": 29494496,
+      "size": 48,
+      "symbolType": 1
+    },
+    "normalPoolCallChain": [
+      [
+        4963128,
+        4970800
+      ],
+      [
+        4971041,
+        5087900
+      ]
+    ],
+    "sourceArrayStride": 601744
+  },
+  "nextBoundary": {
+    "site": 5084044,
+    "entry": 5194916,
+    "playerOffset": 594224,
+    "followed": false,
+    "callerStart": 5084031,
+    "callerEndExclusive": 5084049,
+    "sha256": "851d40a265ff3195031cb1cfcccc5c498d0137a97c4cb1e958325402797e5f99"
+  },
+  "limits": {
+    "allStateTrivialDestructibilityProved": false,
+    "allCalleeTransitiveFootprintsClosed": false,
+    "nativeEhClosed": false,
+    "nonfreshCleanupClosed": false,
+    "managedImplementationWritten": false,
+    "originalCodeExecuted": false,
+    "worlddbUsed": false,
+    "pausedColumn16Touched": false,
+    "sharedProductionDeltaFiles": 0,
+    "independentUnresolvedBefore": 15,
+    "independentUnresolvedAfter": 15,
+    "newManagedClearAndReferenceDropWouldBeSeparate": true
+  }
+}

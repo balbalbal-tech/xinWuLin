@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "publishedParent": "7af4816bb71655537ad0bda1f3b737970af4555c",
+  "fixedSourceBaseline": "10949494120078b8002107fa65d36751e01cf623",
+  "frozenManifestSha256": "4fd7681a4b80edf6485123f07ebcf2eb1aec632a6bd07fdbd32440b650e09be0",
+  "newPayloadFiles": 6,
+  "unchangedDependencies": 2,
+  "parentIndependentValidation": {
+    "strictStandaloneWhitelistPassed": true,
+    "publishedDependenciesMatched": true,
+    "frozenResultEqual": true,
+    "sourceResult": {
+      "constructorBytes": 85,
+      "constructorInstructions": 20,
+      "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+      "fullFdes": 6,
+      "independentUnresolved": 15,
+      "knownBytes": 92,
+      "managedBuilds": 0,
+      "managedTestRuns": 0,
+      "negativeGroups": {
+        "callBoundary": 4,
+        "completeFde": 6,
+        "constructorBytePins": 85,
+        "constructorSemantic": 14,
+        "contract": 26,
+        "memsetBinding": 7,
+        "parentSemanticCall": 52,
+        "parentSemanticFlow": 5,
+        "poolRole": 4
+      },
+      "negativeTests": 203,
+      "normalParentDirectCalls": 52,
+      "normalParentInstructions": 264,
+      "normalParentJumps": 42,
+      "orderedSourceWrites": 5,
+      "productionFilesChanged": 0,
+      "status": "PASS",
+      "thisMemberCleanupCalls": 0,
+      "unknownPlacementBytes": 4
+    }
+  },
+  "boundaries": [
+    "No C# implementation or source integration is included. This is a bounded static contract and its independent Python/ELF verifier.",
+    "The complete85-byte constructor has20 instructions and five ordered zero writes covering92 bytes; the4-byte placement gap remains unknown and is not a native sizeof claim.",
+    "The only external call is bound by exact PLT/GOT/JUMP_SLOT metadata to memset. The Python model uses its identified standard fill semantics without loading or executing native code.",
+    "The complete normal fresh-parent path contains264 instructions,42 jumps and52 direct calls. It emits no direct receiver/read/write/free for this member; this is not proof of every transitive callee footprint, exceptional path, nonfresh state or all-state trivial destruction.",
+    "Exact original class/method names are unproved. Existing fixed43 runtime and uncompiled fixed46 draft are unchanged; independent unresolved count remains15. Next4d938c→4f44a4/+91130 is a caller boundary only.",
+    "No original GS/native/Lua code, worlddb input or paused column16 analysis was executed."
+  ]
+}
