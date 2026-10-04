@@ -49,6 +49,10 @@ public sealed class Recovered_BaseOpenTailPrefix : IDisposable
             Claims.Add(startup, this);
         }
     }
+    internal bool NewStoppedForOneUpvalue(Recovered_ColdStartup startup)
+        => ReferenceEquals(_startup, startup) && _registration is not null && _registration.NewReturnedFor(startup) &&
+           Phase == New_BaseOpenTailPhase.PendingOneUpvalueClosureAtF96b99 && VersionPopped &&
+           CompatibilityNamePush is { Outcome: New_StringPushOutcome.NormalStringPushEffectsCompleted };
     private New_BaseOpenTailPhase Stop(New_BaseOpenTailPhase phase, uint address)
     { StoppedBeforeAddress = address; return Phase = phase; }
     public New_BaseOpenTailPhase Run()

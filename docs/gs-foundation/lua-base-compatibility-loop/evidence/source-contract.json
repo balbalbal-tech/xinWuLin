@@ -1,0 +1,68 @@
+{
+  "fixedDomain": "four original f96b4b rows; each nup1, fn f96b0c, actual string TValue from current stack",
+  "sourceOrder": [
+    "f89d14 allocate48",
+    "f89d29 next",
+    "f89d35 root",
+    "f89d41 mark self",
+    "f89d4e count1",
+    "f89d68 charge48",
+    "f923ef top minus1",
+    "f9241e first upvalue word at+20",
+    "f92426 real string reference at+28",
+    "f92445 stack closure payload replaces string",
+    "f92450 tag5",
+    "f9248a top plus1 after limit check",
+    "f924c8 function f96b0c",
+    "f924cf kind1",
+    "f86223 actual global lookup/place/copy/pop"
+  ],
+  "normal": {
+    "strings": 59,
+    "closures": 40,
+    "top": 0,
+    "b0": 168590,
+    "size": 64,
+    "firstfree": 50,
+    "valueNodes": [
+      61,
+      56,
+      58,
+      35
+    ],
+    "relocations": [
+      [
+        61,
+        56,
+        6
+      ],
+      [
+        56,
+        53,
+        6
+      ],
+      [
+        58,
+        51,
+        9
+      ]
+    ],
+    "sourceIncrement": 334,
+    "newTrackedBackingIncrement": 700
+  },
+  "closureShape": {
+    "raw": 48,
+    "knownness": 48,
+    "actualStringReferenceSlot": 8,
+    "sourceAllocationAndCharge": 48,
+    "newTrackedCharge": 104,
+    "exclusions": "array/object headers, diagnostics, JIT/runtime costs and total CLR/native heap unmeasured"
+  },
+  "returns": [
+    "f96bcf",
+    "f96c27"
+  ],
+  "nextStop": "host f67f8c before f993bb",
+  "oldCaptureDomain": "unchanged nup0 only",
+  "nativeExecution": false
+}

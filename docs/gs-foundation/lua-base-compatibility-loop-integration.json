@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "2e27d28cafbeb082a083931acef80bfdfadacb38",
+  "frozenChecksumsSha256": "e5193fbb26f07e630534d31ba1e528624b4028177387e9206d5da1753a583e0e",
+  "payloadFiles": 32,
+  "existingProductionChanges": 2,
+  "newProductionFiles": 2,
+  "parentIndependentValidation": {
+    "configuration": "Release",
+    "newScenarios": 45,
+    "newChecks": 383,
+    "sourceGraphModelChecks": 11552,
+    "sourceRanges": 11,
+    "sourceBytes": 2166,
+    "sourceInstructions": 26,
+    "sourceCalls": 17,
+    "vectors": 24,
+    "graphSlots": 64,
+    "compatibilityEntries": 4,
+    "compatibilityChecks": 23,
+    "exactBeforeFiles": 491,
+    "reversibleSharedBlocks": 2,
+    "generatedResultsAndVectorsEqualFrozen": true,
+    "cleanServer": {
+      "committedSourceBase": "2e27d28cafbeb082a083931acef80bfdfadacb38",
+      "cleanOwnFiles": 280,
+      "sourceInventorySha256": "1dab0ebf936b1277dd056600d7bb0e2b8fafe1069c651263ae4a4f176dd45bee",
+      "overlays": {
+        "server/GS/LuaContextArrayOwned/Recovered_BaseOpenTail.cs": "5fb0188c9e321b8d67c28429f30f378650c48bd6365a41c00d2500a084a78062",
+        "server/GS/LuaFreshTable/Recovered_StartupClosure.cs": "4a4236170fcf8f18986dca76ff3c1be99388f115d72cfac9098173a3567e512a",
+        "server/GS/LuaContextArrayOwned/Recovered_BaseCompatibility.cs": "4235874ec8f1f85b579aa2e20bf151c1be0a382731a4c62a3f8df15512f081d4",
+        "server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs": "aef602015aa7da27a3625b1afb8c4f0be128c54aceb08268afc4b32f65ce0957"
+      },
+      "mainCompileItems": 177,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "b32399c3f240944e334c6d3084d432622f11bbb5f411474d43e354368b1558d0",
+        "GsFoundation.SetupPayload.dll": "878f17d84b95ee07aaeead16a4197a938046bce34109b062ea87c92a87708cbc",
+        "GsFoundation.SetupSend.LinuxX64.dll": "cf24d6a48e13cfcdecb2085831ef5e45d8363dca584d3996e63b2e0dfafc84c1",
+        "GsFoundation.SocketStartup.dll": "9e2132e9683d5abd724fd202cf20d600b145d5fd0cf8c1902079171da61ec6f8"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverStarted": false,
+      "originalExecuted": false,
+      "worldAssetsCopied": false
+    },
+    "debugRun": false,
+    "oldBeforeCurrentMatrixRerunByParent": false
+  },
+  "workerAdditionalValidation": {
+    "releaseBuilds": 12,
+    "oldSuites": 5,
+    "identicalBeforeCurrentJsonOutputs": 12,
+    "priorTailSourceChecks": 7422,
+    "legacy31And35AndTailEntriesUnchanged": true,
+    "nestedHistoricalMatricesRerun": false
+  },
+  "parentEvidenceSha256": {
+    "lua-base-compatibility-parent-build.txt": "fddc3a27ab0733307e9955cb1e4beef08a46f518603a271fecf44411b6024158",
+    "lua-base-compatibility-parent-tests.txt": "1d27c74819e0b0479c5b4e2b0d494aa94ca8492acef4c7185691992a3b4d5035",
+    "lua-base-compatibility-parent-static.txt": "7e021d6cfa3763b3e0b5651fbf364e5f4a99b621a26655ca4aa6800138622b6a",
+    "lua-base-compatibility-parent-clean.txt": "e7be387421270cb22a1fd4e92e3211a649dd43cfe8b11bc613a4980ead20620e"
+  },
+  "reachedState": {
+    "strings": 59,
+    "closures": 40,
+    "top": 0,
+    "nodeCount": 64,
+    "firstFreeIndex": 50,
+    "sourceB0": 168590,
+    "baseOpenerReturn": "f96c27",
+    "nextBoundary": "host f67f8c→f993bb"
+  },
+  "budgetEvidence": {
+    "sourceBytesPerOneUpvalueClosure": 48,
+    "trackedRawKnownnessAndReferenceBytesPerObject": 104,
+    "sourceB0IncreaseAcrossSlice": 334,
+    "trackedBackingIncreaseAcrossSlice": 700,
+    "totalClrPeakMeasured": false
+  },
+  "boundaries": [
+    "Each nup1 closure is directly allocated as48-byte raw plus48-byte knownness and one real string reference slot. It is not a resized nup0 object.",
+    "Actual publication/mark/count/source accounting precede top decrement and two separate upvalue copies. Closure stack payload/type and top update occur before final function/kind writes; failures preserve those real prefixes.",
+    "Four distinct closures own the corresponding actual name string references and use the fixed f96b0c identity. The pure key-placement path performs three actual relocations of old nup0 nodes; the version string value is not moved.",
+    "Fourth global assignment/pop and loop exit reach the proved base opener return. This is completed base-opening effects, not execution of registered native function bodies, scripts or host libraries.",
+    "Old31/35/tail APIs and old nup0 Capture domain remain unchanged. Native EH/GC, host f993bb onward and full ServerReady remain unclosed. No original GS/vendor/Lua execution or worlddb authority."
+  ],
+  "reviewedWhitespaceDiagnostics": {
+    "frozenAssemblyTrailingWhitespaceLines": 2,
+    "frozenAssemblyFinalBlankLine": 1,
+    "policy": "Preserve exactly regenerated, hash-pinned original-byte witness text"
+  }
+}

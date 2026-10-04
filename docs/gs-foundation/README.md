@@ -631,6 +631,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The+875a8/+90be8/+90e88 members](player-cohort-875a8/README.md) now own their actual initialized storage and header representations. The first executes four clears plus a DWORD store; complete normal-parent evidence proves no extra member cleanup call there. The other two read their actual fresh headers before separately labeled managed release. Independent Debug/Release each pass813,357 checks/223 failures,968 source negatives and the latest clean server build0/0. [Integration evidence](player-cohort-875a8-integration.json) distinguishes the unchanged Attribute matrix and fourteen worker-killed mutants. Unknown holes and22 non-callable identities remain explicit. Independent unclosed members reduce24→21; the actual Player prefix stays37 until a separate composition.
 
+## Stage 144: real one-upvalue closures and base opener return
+
+[The compatibility loop](lua-base-compatibility-loop/README.md) constructs four separate48-byte closures with real string upvalues, completes the actual global writes/pop and reaches the base opener return. Independent Release acceptance passes45 scenarios/383 checks,11,552 source/full-graph checks and23 compatibility checks;491 exact before files and the latest clean server build pass0/0. [Integration evidence](lua-base-compatibility-loop-integration.json) separates the worker’s12 builds/12 identical old outputs. Publication/accounting, top decrement, separate value-word/reference copies and late function/kind writes retain their real failure prefixes. Final state is59 strings,40 closures,top0,firstfree50 and sourceB0=168590. Host f67f8c→f993bb and registered function execution remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

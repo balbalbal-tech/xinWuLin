@@ -1,0 +1,29 @@
+{
+  "status": "EXACT_COMPATIBILITY_PASS",
+  "checks": 23,
+  "cases": [
+    "exact before foundation accepted",
+    "exact current foundation accepted",
+    "whole before recovered server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+    "mixed before/current rejected server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+    "unknown shared mutation rejected server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+    "whole before recovered server/GS/LuaContextArrayOwned/Recovered_BaseOpenTail.cs",
+    "mixed before/current rejected server/GS/LuaContextArrayOwned/Recovered_BaseOpenTail.cs",
+    "unknown shared mutation rejected server/GS/LuaContextArrayOwned/Recovered_BaseOpenTail.cs",
+    "payload drift rejected server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs",
+    "payload drift rejected server/GS/LuaContextArrayOwned/Recovered_BaseCompatibility.cs",
+    "payload drift rejected docs/gs-foundation/lua-base-compatibility-loop/evidence/shared-delta.json",
+    "payload drift rejected docs/gs-foundation/lua-base-compatibility-loop/evidence/dependency-baseline.json",
+    "payload drift rejected docs/gs-foundation/lua-base-compatibility-loop/evidence/source-contract.json",
+    "payload drift rejected docs/gs-foundation/lua-base-compatibility-loop/evidence/elf-witness.json",
+    "payload drift rejected docs/gs-foundation/lua-base-compatibility-loop/evidence/selected-instructions.asm",
+    "extra assembly source rejected",
+    "nested assembly source rejected",
+    "modified manifest bytes rejected",
+    "missing companion rejected docs/gs-foundation/lua-base-compatibility-loop/evidence/base-compatibility-loop-compatibility.json",
+    "missing companion rejected server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs",
+    "missing companion rejected server/GS/LuaContextArrayOwned/Recovered_BaseCompatibility.cs",
+    "missing companion rejected docs/gs-foundation/lua-base-compatibility-loop/baseline/server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+    "dependency project drift rejected"
+  ]
+}

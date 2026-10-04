@@ -1,0 +1,18 @@
+{
+  "baseCommit": "00ae4b7ba2ce35de76b9b0faad2b95ab3de59a20",
+  "changes": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+      "beforeSha256": "6bc76db98443be66c5b5e4c8ca352aa2308f0290a798a3602d813ef14b95e623"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_BaseOpenTail.cs",
+      "beforeSha256": "84644d916c0dad6d7ca76d4f497991ea998e4dc5f3f1848bc4118b11f8702f38"
+    }
+  ],
+  "newSources": [
+    "server/GS/LuaFreshTable/Recovered_OneUpvalueClosure.cs",
+    "server/GS/LuaContextArrayOwned/Recovered_BaseCompatibility.cs"
+  ],
+  "boundary": "base return f96c27, next host call f67f8c unentered"
+}
