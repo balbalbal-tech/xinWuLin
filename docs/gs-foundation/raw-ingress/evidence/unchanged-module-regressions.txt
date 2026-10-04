@@ -1,0 +1,32 @@
+PASS ELF evidence and explicit diagnostic labels: 24 assertions
+PASS initialization, original positive-capacity boundary and NEW budget: 11 assertions
+PASS instruction-derived dense permutation release/reuse sequence: 16 assertions
+PASS OnConnected raw logical-frame fields and explicit modular arithmetic: 28 assertions
+PASS null and duplicate opaque references without invoking user code: 7 assertions
+PASS generation, cross-pool and out-of-bounds safety: 19 assertions
+PASS reinit/clear invalidate handles and never reset generation: 8 assertions
+PASS NEW generation exhaustion refuses without slot mutation: 4 assertions
+PASS 20,000 random steps against independent dense-order model: 69,438 assertions
+PASS NEW synchronized local pool under concurrent allocation/release: 322 assertions
+PASS 10/10 scenarios; 69,877 assertions. In-memory bookkeeping only; no native GS, port, authentication, role attach or worlddb.
+PASS ELF evidence, exact identify positions and raw-only boundary: 11 assertions
+PASS explicit mode and NEW bounded allocation guards: 69 assertions
+PASS every header truncation, including a complete prefix without identify: 350 assertions
+PASS all 65,536 u16 lengths and u32 unsigned/overflow boundaries: 262,284 assertions
+PASS every split point and every three-way split for all four shapes: 36,286 assertions
+PASS multiple frames, tail half-frame and exact cursor progression: 1,218 assertions
+PASS bounded append backpressure, compaction and caller retry: 41 assertions
+PASS NEW sticky fault, no resynchronization, explicit discard/reset: 187 assertions
+PASS NEW mode switching only while empty/unfaulted and capacity permits: 273 assertions
+PASS input/output ownership and retained spans survive all parser mutations: 36 assertions
+PASS all 256 identify/payload first-byte values remain unverified: 6,144 assertions
+PASS 100,000 mixed random operations against independent list oracle: 326,249 assertions
+PASS 5,000 randomly fragmented valid streams with independent expected envelopes: 71,468 assertions
+PASS 13/13 scenarios; 704,616 assertions. Raw envelope boundaries only; no socket, transform, identify verification, application dispatch, authentication or original GS execution.
+PASS ELF-extracted table and complete handler metadata: 833 assertions
+PASS all byte opcodes, empty frame, fixed lengths and every truncation: 38,637 assertions
+PASS all variable opcodes, all 65536 u16 fields, wrap boundary: 4,522,030 assertions
+PASS variable truncation/trailing bytes, little endian and immutable input: 3,130,852 assertions
+PASS 71 unimplemented bindings and 13 intentionally empty gameplay slots: 266 assertions
+PASS deterministic random input and independent validation oracle: 75,000 assertions
+PASS 6/6 scenarios; 7,767,618 assertions. No socket, original GS execution, client database or legacy runtime dependency.

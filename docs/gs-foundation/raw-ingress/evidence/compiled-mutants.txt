@@ -1,0 +1,82 @@
+KILLED cross_stream_guard
+KILLED generation_guard
+KILLED backpressure
+KILLED parser_clear
+KILLED socket_close
+KILLED authentication_flag
+KILLED raw_mode
+KILLED queue_bound
+KILLED local_release
+KILLED origin
+[
+  {
+    "mutant": "cross_stream_guard",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "lastError": "Unhandled exception. System.Exception: cross stream refused: UnverifiedEnvelopesAvailable != CrossStreamLease"
+  },
+  {
+    "mutant": "generation_guard",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "lastError": "Unhandled exception. System.Exception: actual pool generation checked before read: UnverifiedEnvelopesAvailable != InvalidLease"
+  },
+  {
+    "mutant": "backpressure",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "lastError": "Unhandled exception. System.Exception: queue blocks subsequent reads: UnverifiedEnvelopesAvailable != Backpressure"
+  },
+  {
+    "mutant": "parser_clear",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "lastError": "Unhandled exception. System.Exception: held parser/scratch arrays cleared on local disposal"
+  },
+  {
+    "mutant": "socket_close",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "lastError": "Unhandled exception. System.OperationCanceledException: The operation was canceled."
+  },
+  {
+    "mutant": "authentication_flag",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "lastError": "Unhandled exception. System.Exception: all trust flags false"
+  },
+  {
+    "mutant": "raw_mode",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "lastError": "Unhandled exception. System.Exception: bad total rejected: UnverifiedEnvelopesAvailable != MalformedClosed"
+  },
+  {
+    "mutant": "queue_bound",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "lastError": "Unhandled exception. System.Exception: queue count budget"
+  },
+  {
+    "mutant": "local_release",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "lastError": "Unhandled exception. System.Exception: local take: PoolFull != LocallyOwned"
+  },
+  {
+    "mutant": "origin",
+    "compiled": true,
+    "rejected": true,
+    "exitCode": -6,
+    "lastError": "Unhandled exception. System.Exception: different local origins"
+  }
+]

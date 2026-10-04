@@ -1,0 +1,328 @@
+{
+  "status": "STATIC_SOURCE_WITNESSES_FOR_OWNED_RAW_INGRESS",
+  "targetCommit": "f12a225c5d0650e99ffda2ba6598062c34645e5c",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "checkedInstructions": [
+    {
+      "address": "0x4ab605",
+      "bytes": "837dcc01",
+      "meaning": "setup result must be one before concrete stream construction"
+    },
+    {
+      "address": "0x4ab6e6",
+      "bytes": "c745d0ffffffff",
+      "meaning": "successful initializer transfers native descriptor out of local cleanup owner"
+    },
+    {
+      "address": "0x4ab896",
+      "bytes": "c70000008000",
+      "meaning": "new event has flag0x800000"
+    },
+    {
+      "address": "0x4ab8b0",
+      "bytes": "48895008",
+      "meaning": "publish same accepted stream at event+8"
+    },
+    {
+      "address": "0x4ab8b4",
+      "bytes": "48c745d800000000",
+      "meaning": "clear local after event publication"
+    },
+    {
+      "address": "0x4864ee",
+      "bytes": "2500008000",
+      "meaning": "pump tests new-connection bit"
+    },
+    {
+      "address": "0x486523",
+      "bytes": "83e001",
+      "meaning": "pump tests readable bit"
+    },
+    {
+      "address": "0x49c321",
+      "bytes": "8d50ff",
+      "meaning": "pool one-based allocation to zero-based link ID"
+    },
+    {
+      "address": "0x49c4e8",
+      "bytes": "488902",
+      "meaning": "store same accepted stream in link record"
+    },
+    {
+      "address": "0x49c4f2",
+      "bytes": "4883c050",
+      "meaning": "native stream link association slot"
+    },
+    {
+      "address": "0x49c30a",
+      "bytes": "be3f420f00",
+      "meaning": "full pool writes999999 sentinel"
+    },
+    {
+      "address": "0x4ac052",
+      "bytes": "48895050",
+      "meaning": "native stream association is a QWORD store at+0x50"
+    },
+    {
+      "address": "0x4ac06a",
+      "bytes": "488b4050",
+      "meaning": "native stream association is a QWORD load at+0x50"
+    },
+    {
+      "address": "0x486588",
+      "bytes": "4883c058",
+      "meaning": "pump obtains link association from same stream"
+    },
+    {
+      "address": "0x48659c",
+      "bytes": "8945b4",
+      "meaning": "pump narrows association to32-bit raw link ID"
+    },
+    {
+      "address": "0x4865a2",
+      "bytes": "3d3f420f00",
+      "meaning": "sentinel check before link range and receive"
+    },
+    {
+      "address": "0x4865c5",
+      "bytes": "4883c010",
+      "meaning": "sentinel path releases native stream"
+    },
+    {
+      "address": "0x4865dd",
+      "bytes": "48c7400800000000",
+      "meaning": "sentinel path clears event stream pointer"
+    },
+    {
+      "address": "0x48e93d",
+      "bytes": "837df4007813",
+      "meaning": "native readable range helper rejects signed negative ID"
+    },
+    {
+      "address": "0x48e947",
+      "bytes": "8b40083b45f47e07",
+      "meaning": "native readable range helper requires ID less than capacity"
+    },
+    {
+      "address": "0x48662d",
+      "bytes": "4883c038",
+      "meaning": "receive slot selected only after range predicate"
+    },
+    {
+      "address": "0x48664b",
+      "bytes": "837dbcfe",
+      "meaning": "pump tests no-complete-result code minus2"
+    },
+    {
+      "address": "0x486655",
+      "bytes": "837dbcff",
+      "meaning": "pump tests error code minus1"
+    },
+    {
+      "address": "0x48668c",
+      "bytes": "837dbcfd",
+      "meaning": "pump tests identify failure code minus3"
+    },
+    {
+      "address": "0x49c20f",
+      "bytes": "488b00488945e0",
+      "meaning": "disconnect captures connection before clearing record"
+    },
+    {
+      "address": "0x49c25e",
+      "bytes": "48c70000000000",
+      "meaning": "disconnect clears record connection pointer"
+    },
+    {
+      "address": "0x49c276",
+      "bytes": "488b45e0",
+      "meaning": "disconnect returns previously captured connection"
+    },
+    {
+      "address": "0x486416",
+      "bytes": "4883c010",
+      "meaning": "wrapper chooses returned stream release slot"
+    },
+    {
+      "address": "0x4aa154",
+      "bytes": "4883c020",
+      "meaning": "Async release passes reference count at stream+0x20"
+    },
+    {
+      "address": "0x4a39e9",
+      "bytes": "b8fffffffff00fc101ffc8",
+      "meaning": "actual atomic decrement returns decremented count"
+    },
+    {
+      "address": "0x4aa163",
+      "bytes": "837dfc007405",
+      "meaning": "release destruction only when decremented count is zero"
+    },
+    {
+      "address": "0x4aa611",
+      "bytes": "c74028ffffffff",
+      "meaning": "cleanup marks descriptor invalid after close helper"
+    }
+  ],
+  "checkedDirectCalls": [
+    {
+      "address": "0x4ab5ac",
+      "target": "0x44bc28"
+    },
+    {
+      "address": "0x4ab5fd",
+      "target": "0x4a77fe"
+    },
+    {
+      "address": "0x4ab63a",
+      "target": "0x4aa182"
+    },
+    {
+      "address": "0x4ab6d8",
+      "target": "0x4aa2ca"
+    },
+    {
+      "address": "0x48650d",
+      "target": "0x49c282"
+    },
+    {
+      "address": "0x4865f6",
+      "target": "0x48e932"
+    },
+    {
+      "address": "0x486682",
+      "target": "0x4863e4"
+    },
+    {
+      "address": "0x486746",
+      "target": "0x4863e4"
+    },
+    {
+      "address": "0x4863ff",
+      "target": "0x49c00e"
+    },
+    {
+      "address": "0x49c04d",
+      "target": "0xf6108e"
+    },
+    {
+      "address": "0x4aa15b",
+      "target": "0x4a39da"
+    },
+    {
+      "address": "0x4aa175",
+      "target": "0x4aa62c"
+    },
+    {
+      "address": "0x4aa64b",
+      "target": "0x4aa50e"
+    },
+    {
+      "address": "0x4aa608",
+      "target": "0x4a7086"
+    }
+  ],
+  "asyncVtableSlots": [
+    {
+      "offset": "0x10",
+      "target": "0x4aa144"
+    },
+    {
+      "offset": "0x38",
+      "target": "0x4aab84"
+    },
+    {
+      "offset": "0x50",
+      "target": "0x4ac03e"
+    },
+    {
+      "offset": "0x58",
+      "target": "0x4ac05e"
+    }
+  ],
+  "boundedFunctions": [
+    {
+      "start": "0x48645e",
+      "endExclusive": "0x486894",
+      "sha256": "d04fa33a8e6a7863e90977c9cc7594d60ceed4ea733f5a0fb19d114a17a17275"
+    },
+    {
+      "start": "0x49c282",
+      "endExclusive": "0x49c552",
+      "sha256": "83e05485bc18cd7bf3ce76af1215673ea4353995070b1bdf83b28e02dc5cb413"
+    },
+    {
+      "start": "0x4ac03e",
+      "endExclusive": "0x4ac070",
+      "sha256": "b8126ac039d9818f4a426f1d2b766b28054d64d5cbc91bbe6ef938ad15e0ba78"
+    },
+    {
+      "start": "0x48e932",
+      "endExclusive": "0x48e960",
+      "sha256": "d1bbac4c256057d8048f6c51eb3dcc726a0f4b12a4b29a3e500a5c946a812ea8"
+    },
+    {
+      "start": "0x4ab4e6",
+      "endExclusive": "0x4ab78a",
+      "sha256": "15ff8731f9c2c64f5dcf860220c2078fadc38ac05eae14805f0d7dd25a51dde0"
+    },
+    {
+      "start": "0x4ab78a",
+      "endExclusive": "0x4ab9ce",
+      "sha256": "a681f5a179dcae798d6d4f84e43daa502abea8bec231aa04ac3581ff9084bd5f"
+    },
+    {
+      "start": "0x49c00e",
+      "endExclusive": "0x49c282",
+      "sha256": "5a4d97546d72caa0f34eb31c6c75c5978eb69424ec57d8aa2f74b71c8d98f1e9"
+    },
+    {
+      "start": "0x4aa144",
+      "endExclusive": "0x4aa182",
+      "sha256": "2874b70f9ce878cb670c56e4acdd6fd893302c35cc1a4ab844c03f15013eb4a2"
+    },
+    {
+      "start": "0x4a39da",
+      "endExclusive": "0x4a39fe",
+      "sha256": "d3b6094c9f9f80796b9bc0bda5804fd8dc3c18d893c3bd5cc29d14ce6f744258"
+    },
+    {
+      "start": "0x4aa50e",
+      "endExclusive": "0x4aa67c",
+      "sha256": "2d92b42df3daedbb5d36b547859d34287de729b8bf84c529516aad0c8878a2a0"
+    }
+  ],
+  "currentModuleFiles": [
+    {
+      "path": "server/GS/Connections/Recovered_LinkPool.cs",
+      "sha256": "fa1b11a1f05b0256082efe52e01286198b68cfc788d4439646144a9bf7caf154"
+    },
+    {
+      "path": "server/GS/Connections/GsFoundation.Connections.csproj",
+      "sha256": "d8ca1d2e78dd43283cb1139375193f92bfdb8837f8079b29d85d2bfaa93c62c4"
+    },
+    {
+      "path": "server/GS/Transport/Recovered_EnvelopeBuffer.cs",
+      "sha256": "95fd35fb1c7babf0aae1712ca788268b105f0427136937961f2803b16a1723a0"
+    },
+    {
+      "path": "server/GS/Transport/Recovered_EnvelopeMode.cs",
+      "sha256": "0953784576dc7e991d60f9c668baa1a196cb3693c0070b31bda1934ba41c21cb"
+    },
+    {
+      "path": "server/GS/Transport/Recovered_UnverifiedRawEnvelope.cs",
+      "sha256": "4d7618aea8b0405a41784cef8847fc31be1d53b98d3effeda74b59968d1012dd"
+    },
+    {
+      "path": "server/GS/Transport/GsFoundation.Transport.csproj",
+      "sha256": "4214cf21b7b48fac62b5123b774092e997a03c629ab890c21abd6e70349fdf0f"
+    }
+  ],
+  "boundaries": {
+    "nativeExecuted": false,
+    "portsOpened": false,
+    "targetModified": false,
+    "authenticationEstablished": false,
+    "decodeEstablished": false
+  }
+}

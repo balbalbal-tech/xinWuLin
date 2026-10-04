@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "f8f2661cccda7e21aa8ca595f7000da57ccfb752",
+  "payloadManifestSha256": "83b7919e57a626ce3e6d80d5d8a094639fa3a2dc48c3c6ccf708c6b4a5b39ed2",
+  "newPayloadFilesIncludingManifest": 31,
+  "sharedProductionEdits": 0,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "scenariosEach": 13,
+    "assertionsEach": 2491,
+    "actualSocketPairsEach": 109,
+    "sourceTestMethods": 7,
+    "cliTestMethods": 3,
+    "cliSuccessProfiles": 4,
+    "cliArgumentRefusals": 16,
+    "cliBrokenOutputPassed": true,
+    "unchangedConnectionsAssertions": 69877,
+    "unchangedTransportAssertions": 704616,
+    "unchangedNetworkAssertions": 7767618,
+    "transportCallbackEvidenceTests": 12,
+    "sessionRoutingEvidenceTests": 19
+  },
+  "parentActualProbe": {
+    "Probe": "NEW_LOOPBACK_RAW_INGRESS_ONLY",
+    "Profile": {
+      "ConnectionLimit": 32,
+      "EnvelopeCapacity": 64,
+      "QueuedEnvelopeLimit": 2,
+      "MaximumQueuedBytesPerConnection": 128,
+      "MaximumOwnedByteArrayPayload": 8192
+    },
+    "ActualAcceptedConnections": 32,
+    "PeakActualOwnedConnections": 32,
+    "UnverifiedEnvelopesObserved": 640,
+    "ListenerClosed": true,
+    "AllOwnedStreamsClosed": true,
+    "LocalPoolReleased": true,
+    "NativeExecuted": false,
+    "AuthenticationEstablished": false,
+    "NativeDisconnectCompleted": false,
+    "ServerReady": false
+  },
+  "workerAdditionalValidation": {
+    "compiledMutantsKilled": 10,
+    "freshSnapshotPassed": true,
+    "source": "raw-ingress/validation.json"
+  },
+  "cleanFullServer": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "parentLogSha256": {
+    "raw-ingress-parent-run.txt": "cff63ed5f05f47edaae054512fa50b0860d99d094aa951e131de52b4a4a7785d",
+    "raw-ingress-parent-regressions.txt": "14894512b6480197770b940770520804fd553970f54ec971c59e910c370ada06",
+    "raw-ingress-parent-32-peers.json": "110b7bb596c6adf07a2c33b305de89d28b0cab5510308624b39b69fbb2aeabaf",
+    "raw-ingress-clean-server-build.txt": "83611f801f77868df46f101edd0b5f4b144a2d41bbf7d3ba12c532314022db3c"
+  },
+  "boundaries": [
+    "Actual owned loopback sockets/private pool handles/generations/parsers; caller must supply its own accepted socket and exclusive transfer.",
+    "Bounded NEW queues/backpressure/local cleanup do not implement native accept/setup/disconnect.",
+    "Identify/decode/authentication/dispatch/world startup remain unimplemented; every output stays unverified and ServerReady=false.",
+    "Original GS/native/Lua not executed; no external/public listener or worlddb authority."
+  ],
+  "originalWorkerPayloadManifestSha256": "7cf06d4813c2d0d54f692d6fe7e9d4bdd2e531f8fe8dade807e784b597f42202",
+  "publicationLogNormalization": {
+    "change": "Exact controlled absolute build-root prefix replaced with <repo>; no source, assertions, results or counts changed.",
+    "files": [
+      {
+        "path": "docs/gs-foundation/raw-ingress/evidence/Debug-build.txt",
+        "beforeSha256": "a4ca64a0fc94ed95443a899d9bc20f084cf6de5c43ec67b4bed1e548292a31ff",
+        "afterSha256": "a760a4c726b65f6c1982d6e4d15932434bbb59b9d6e83704a0e8e492956b8af8",
+        "absoluteBuildRootOccurrences": 4
+      },
+      {
+        "path": "docs/gs-foundation/raw-ingress/evidence/Release-build.txt",
+        "beforeSha256": "f4fbb3532ce28e7718ac0f22a2c9614f0d798bb083bbdd5a07609184f737c40b",
+        "afterSha256": "8dd24c6470a5d252b949429f1885f48476a70aa962a6f81e686634a30ef3417f",
+        "absoluteBuildRootOccurrences": 4
+      },
+      {
+        "path": "docs/gs-foundation/raw-ingress/evidence/cli-build.txt",
+        "beforeSha256": "9d03cbfbccd73b195cfac7a18c20fde6e46a658df5e376d24e7518f92cb9221f",
+        "afterSha256": "35fbb43853813a23f36a922c7259f284164b2bf665e322752342c16d224af9e8",
+        "absoluteBuildRootOccurrences": 4
+      },
+      {
+        "path": "docs/gs-foundation/raw-ingress/evidence/fresh-snapshot-validation.txt",
+        "beforeSha256": "8fcf6ea4a31f5ccf4b1eb808a411a315c4f7b851804f80a9cda8ae770fba28ce",
+        "afterSha256": "28d86ac9e42f38940715688a0a6f41503f1baea7042dc80c2b84cb7634ae2519",
+        "absoluteBuildRootOccurrences": 17
+      }
+    ]
+  }
+}

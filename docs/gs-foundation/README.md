@@ -491,6 +491,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The independent reference owner](lua-reference-records/README.md) now saves actual stack values into real24-byte records, preserves original charge/count/pop order and builds a real free chain on release. Independent validation passes nineteen scenarios /6,274 assertions and1,509 source/model checks;120 actual operations cover80 tables,41 records and39 reuses.203 historical files,28 outputs from eleven unchanged suites, seventeen compatibility cases, thirteen current/default builds and the clean full server pass. [Integration evidence](lua-reference-records-integration.json) records lifetime and unknown-pointer limits. The -2 marker does not implement weak-reference/GC behavior; protected initialization and full VM remain open.
 
+## Stage 109: actual owned loopback raw ingress and lifetime probe
+
+[The bounded raw ingress](raw-ingress/README.md) now binds each actually accepted managed loopback socket to one private pool lease/generation, raw parser and bounded queue. Independent Debug/Release each pass thirteen scenarios /2,491 assertions using109 actual socket pairs; old pool/parser/network and callback/session regressions pass. The separate CLI actually owns32 simultaneous peers and observes640 copied unverified envelopes, then closes listener/streams/pool before output. Static/CLI negatives, worker's ten compiled mutants and a fresh snapshot, plus the parent clean full-server build pass. [Integration evidence](raw-ingress-integration.json) records this NEW composition. It does not perform original accept/setup, identify/decode, login, native disconnect or application dispatch; ServerReady remains false.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

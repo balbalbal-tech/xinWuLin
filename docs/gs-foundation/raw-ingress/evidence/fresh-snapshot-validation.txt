@@ -1,0 +1,89 @@
+{"NativeExecuted": false, "asyncSlots": 4, "boundedFunctionFingerprints": 10, "directCalls": 14, "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf", "instructionSites": 32}
+test_dependency_pins (__main__.Evidence.test_dependency_pins) ... ok
+test_exact_source (__main__.Evidence.test_exact_source) ... ok
+test_mutated_function_boundary (__main__.Evidence.test_mutated_function_boundary) ... ok
+test_mutated_instruction_and_calls (__main__.Evidence.test_mutated_instruction_and_calls) ... ok
+test_mutated_vtable (__main__.Evidence.test_mutated_vtable) ... ok
+test_no_application_reference (__main__.Evidence.test_no_application_reference) ... ok
+test_wrong_input (__main__.Evidence.test_wrong_input) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.039s
+
+OK
+  Determining projects to restore...
+  Restored <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/server/GS/Ingress/GsFoundation.RawIngress.csproj (in 96 ms).
+  Restored <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/server/GS/Transport/GsFoundation.Transport.csproj (in 90 ms).
+  Restored <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/tests/GsFoundation.RawIngress/GsFoundation.RawIngress.Tests.csproj (in 96 ms).
+  Restored <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/server/GS/Connections/GsFoundation.Connections.csproj (in 90 ms).
+  GsFoundation.Connections -> <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/runtime/gs-foundation/connections/bin/module/Debug/net8.0/GsFoundation.Connections.dll
+  GsFoundation.Transport -> <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/runtime/gs-foundation/envelope/bin/module/Debug/net8.0/GsFoundation.Transport.dll
+  GsFoundation.RawIngress -> <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/runtime/gs-foundation/raw-ingress/bin/module/Debug/net8.0/GsFoundation.RawIngress.dll
+  GsFoundation.RawIngress.Tests -> <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/runtime/gs-foundation/raw-ingress/bin/tests/Debug/net8.0/GsFoundation.RawIngress.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.44
+PASS profile refusals precede pool allocation; sentinel excluded by small profile
+PASS 32 actual loopback connections, full refusal, dense reuse, receive and cleanup
+PASS identity/generation ownership gates precede reads; cancellation and no fabricated response
+PASS private-generation/pool-identity corruption fails closed before receive; no public mutation API
+PASS all16 split positions, every header boundary, interleaved peers, copied output lifetime
+PASS coalesced stream exceeds parser capacity; count/byte backpressure and exact retention
+PASS malformed unsigned totals, oversize rejection and full-pool recovery
+PASS partial-header/payload EOF drops only locally buffered bytes and retires lease
+PASS dispose during pending read and post-dispose accepted-stream rejection
+PASS invalid stream kind/state refusal consumes no slots
+PASS actual minimum and maximum supported envelope capacities
+PASS retained actual parser/scratch views clear and private owner map drops references
+PASS 420 randomized envelopes and all queue limits against independent concatenated-byte oracle
+{"scenarios":13,"checks":2491,"actualSocketPairs":109,"maximumSimultaneousOwnedConnections":32,"NativeExecuted":false,"AuthenticationEstablished":false,"NativeDisconnectCompleted":false,"ServerReady":false}
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.Connections -> <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/runtime/gs-foundation/connections/bin/module/Release/net8.0/GsFoundation.Connections.dll
+  GsFoundation.Transport -> <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/runtime/gs-foundation/envelope/bin/module/Release/net8.0/GsFoundation.Transport.dll
+  GsFoundation.RawIngress -> <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/runtime/gs-foundation/raw-ingress/bin/module/Release/net8.0/GsFoundation.RawIngress.dll
+  GsFoundation.RawIngress.Tests -> <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/runtime/gs-foundation/raw-ingress/bin/tests/Release/net8.0/GsFoundation.RawIngress.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:07.28
+PASS profile refusals precede pool allocation; sentinel excluded by small profile
+PASS 32 actual loopback connections, full refusal, dense reuse, receive and cleanup
+PASS identity/generation ownership gates precede reads; cancellation and no fabricated response
+PASS private-generation/pool-identity corruption fails closed before receive; no public mutation API
+PASS all16 split positions, every header boundary, interleaved peers, copied output lifetime
+PASS coalesced stream exceeds parser capacity; count/byte backpressure and exact retention
+PASS malformed unsigned totals, oversize rejection and full-pool recovery
+PASS partial-header/payload EOF drops only locally buffered bytes and retires lease
+PASS dispose during pending read and post-dispose accepted-stream rejection
+PASS invalid stream kind/state refusal consumes no slots
+PASS actual minimum and maximum supported envelope capacities
+PASS retained actual parser/scratch views clear and private owner map drops references
+PASS 420 randomized envelopes and all queue limits against independent concatenated-byte oracle
+{"scenarios":13,"checks":2491,"actualSocketPairs":109,"maximumSimultaneousOwnedConnections":32,"NativeExecuted":false,"AuthenticationEstablished":false,"NativeDisconnectCompleted":false,"ServerReady":false}
+  Determining projects to restore...
+  Restored <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/tools/GsRawIngressInspect/GsRawIngressInspect.csproj (in 104 ms).
+  3 of 4 projects are up-to-date for restore.
+  GsFoundation.Connections -> <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/runtime/gs-foundation/connections/bin/module/Release/net8.0/GsFoundation.Connections.dll
+  GsFoundation.Transport -> <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/runtime/gs-foundation/envelope/bin/module/Release/net8.0/GsFoundation.Transport.dll
+  GsFoundation.RawIngress -> <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/runtime/gs-foundation/raw-ingress/bin/module/Release/net8.0/GsFoundation.RawIngress.dll
+  GsRawIngressInspect -> <repo>/runtime/gs-foundation/raw-ingress/fresh-snapshot/runtime/gs-foundation/raw-ingress/bin/cli/Release/net8.0/GsRawIngressInspect.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.90
+test_output_failure (__main__.Cli.test_output_failure) ... ok
+test_refusals (__main__.Cli.test_refusals) ... ok
+test_success_profiles (__main__.Cli.test_success_profiles) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.818s
+
+OK

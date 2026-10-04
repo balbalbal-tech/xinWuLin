@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "slice": "Owned raw loopback ingress",
+  "targetBaseCommit": "f12a225c5d0650e99ffda2ba6598062c34645e5c",
+  "gsSourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "profile": {
+    "connections": [
+      1,
+      32
+    ],
+    "envelopeCapacity": [
+      6,
+      65536
+    ],
+    "queueCount": [
+      1,
+      8
+    ],
+    "lengthFieldBytes": 4,
+    "unverifiedIdentifyByte": true,
+    "sourceRejectedLinkSentinel": 999999,
+    "maximumOwnedByteArrayPayload": 20971520
+  },
+  "managedValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "scenariosPerRun": 13,
+    "recordedAssertionsPerRun": 2491,
+    "actualSocketPairsPerRun": 109,
+    "maximumSimultaneouslyOwnedConnections": 32,
+    "freshSnapshotPassed": true,
+    "compiledBehavioralMutantsRejected": 10
+  },
+  "cliValidation": {
+    "successProfiles": 4,
+    "argumentRefusals": 16,
+    "brokenOutputRefusal": true,
+    "largeActualProbe": {
+      "accepted": 32,
+      "peak": 32,
+      "unverifiedEnvelopes": 640,
+      "listenerClosed": true,
+      "allOwnedStreamsClosed": true,
+      "localPoolReleased": true
+    }
+  },
+  "sourceValidation": {
+    "instructionSites": 32,
+    "directCalls": 14,
+    "asyncVtableSlots": 4,
+    "functionFingerprints": 10,
+    "negativeByteCases": 60,
+    "pythonTestMethods": 7
+  },
+  "unchangedRegressions": {
+    "ConnectionsAssertions": 69877,
+    "TransportAssertions": 704616,
+    "NetworkAssertions": 7767618,
+    "TransportCallbackEvidenceTests": 12,
+    "SessionRoutingEvidenceTests": 19
+  },
+  "boundaries": {
+    "targetEditedByThisWorker": false,
+    "originalInputsModified": false,
+    "nativeExecuted": false,
+    "originalLuaExecuted": false,
+    "worlddbAuthorityUsed": false,
+    "applicationPayloadVerified": false,
+    "payloadDecoded": false,
+    "authenticationEstablished": false,
+    "nativeDisconnectCompleted": false,
+    "serverReady": false,
+    "fullParentServerBuildRunByWorker": false,
+    "allocatorOrDescriptorExhaustionInjected": false
+  },
+  "notes": [
+    "All production dependencies are unchanged and pinned. Only the loopback-owned module/probe and tests/docs are new.",
+    "The socket-taking API requires exclusive transfer of a socket from the caller own accept operation; it does not establish accept provenance from endpoints alone.",
+    "The driver and tests perform actual AcceptAsync and compare both endpoints with their own connected peer.",
+    "Native full disconnect and startup/session prerequisites remain unresolved.",
+    "The first sparse regression run lacked original evidence fixtures; unchanged fixtures were supplied and the recorded complete regression passes."
+  ]
+}

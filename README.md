@@ -19,6 +19,8 @@
 
 `tools/GsNpcPoolInspect/` 另提供[实际池生命周期入口](docs/gs-foundation/npc-pool-cli/README.md)：显式读取 2000 槽部署配置，构造首块 199 个真实对象，或验证全部 1990 个可用槽及释放。模板首字段、Momentum General 和 Lua 栈/字符串/关键字等独立模块的完成范围见基础阶段索引。
 
+另有[实际回环连接入口探针](docs/gs-foundation/raw-ingress/README.md)，能打开自己的临时回环监听器并验证真实流、连接池和原始帧的生命周期；不会验证或解码应用消息。
+
 这些入口尚不启动登录、世界实体或 Lua 脚本，`ServerReady` 始终为 false。原文件绑定、运行命令和完整回归见 [配置入口](docs/gs-foundation/bootstrap/README.md)、[NPC 查询](docs/gs-foundation/npc-inspection/README.md) 、[脚本配置查询](docs/gs-foundation/script-inspection/README.md) 和 [原坐标点查询](docs/gs-foundation/point-inspection/README.md)。包、原 GS 可执行文件及凭据不在这些新模块的提交中。
 
 ## 历史 Godot 联机基线
