@@ -61,6 +61,8 @@
 
 ## 历史基线启动
 
+`server/Program.cs` 及下面的启动脚本运行的是历史演示（legacy demo）fixture。其 `ready:` 日志只表示该演示入口已启动，不表示当前 GS 静态重建达到 Ready；完整 GS 尚未就绪。帮助与运行日志均明确标注 legacy demo，原有参数、默认值和启动行为保持不变。
+
 需要 .NET 8 SDK 和 Godot 4.6.3 **.NET 版**。普通 Godot 编辑器不能运行此 C# 工程。首次扫描/导入数万个原始资源可能需要十几分钟，取决于磁盘与 CPU；之后启动会快得多。
 
 Linux（实际验收平台）：

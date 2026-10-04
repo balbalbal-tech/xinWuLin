@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "b9de09d1cb1692c1dcab2839a74c59d71ce4b2e7",
+  "sourceBaselineRuntimeUnchangedSince": "7f927f9c3759e208c98535b2328af08051413d56",
+  "scope": "Clarify historical demo messages without changing its startup contract",
+  "changes": [
+    {
+      "path": "README.md",
+      "beforeSha256": "bf4b15e2f738ae5fcf7aeb27656906d2c98a2a3489162d5b9659e1603f2c34f3",
+      "beforeGitBlob": "6bdd6617c1d538f3576f662c8dcbeaf2825782cd",
+      "afterSha256": "ea98c67475b596513e538195b32389d30c7a135f2ba409372b4a7fa859148ac1",
+      "afterGitBlob": "2d43b7ffb1de37f37ae51ab5d6a467efaf81253b",
+      "bytes": 8856
+    },
+    {
+      "path": "server/Program.cs",
+      "beforeSha256": "cbb0e9bd038717610ff756321362e99324f166c46ba82a8e8897828cb83938cd",
+      "beforeGitBlob": "f78641f31c398c17a5ebea5400825980b60ea8f7",
+      "afterSha256": "16247841a16ed5dba29b1324c4d19778eb0ce151d326efc338158c37a3826895",
+      "afterGitBlob": "e1825e9969eadac4404430fb3b49bb967aeea373",
+      "bytes": 2649
+    },
+    {
+      "path": "tests/LegacyServerCli/test_help.py",
+      "beforeSha256": null,
+      "beforeGitBlob": null,
+      "afterSha256": "e3672825394d1bb42d110b8872cd08efb7627dba749db5a257fcb1cd2e9562c4",
+      "afterGitBlob": "b07bc9ca886b7f32cf2af7af31775fdcc2cdeccc",
+      "bytes": 4415
+    }
+  ],
+  "parentReview": {
+    "baseline": "db7ff9c8d323146a311828ec5938c47862306d1f",
+    "sourceFiles": 314,
+    "unchangedOtherSources": 313,
+    "changedOutputLiterals": 5,
+    "allOtherProgramBytesIdentical": true,
+    "allInterpolationExpressionsIdentical": true,
+    "workerBuildAndCliLogsHashVerified": true,
+    "workerActualCliInvocations": 2,
+    "parentRepeatedCliOrBuild": false,
+    "normalStartupExecuted": false
+  },
+  "workerRuntimeValidation": {
+    "sourceCatalogFiles": 314,
+    "sdk": "8.0.425",
+    "configuration": "Release",
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "cleanBuildSeconds": 14.446,
+    "actualCliHelpInvocations": 2,
+    "helpExitCodes": [
+      0,
+      0
+    ],
+    "helpStderrEmpty": true,
+    "runtimeFilesCreated": false,
+    "normalStartupExecuted": false,
+    "listenerStarted": false,
+    "originalGsExecuted": false,
+    "serverDllSha256": "463462190eb369c4d7a4b4f410d2161bdd0ff86c1a4c40019e7936d99d2ce015",
+    "buildStdoutSha256": "9808a2b9ccfc20a40e7e5ee792612730617e0b43286fd5884953801b05265715",
+    "cliStdoutSha256": "90ad8f28e548e7560c276101143c9ca5a3f1e0c43bed0307c74d61fc04e082e5"
+  },
+  "behaviorPreserved": [
+    "All non-output-literal Program bytes and interpolation expressions are identical.",
+    "No new legacy flag/gate, changed defaults, signal logic or runtime options.",
+    "The existing scripts/run-local.sh ready: 127.0.0.1: matching substring remains intact.",
+    "The ready wording describes only the historical demo. It is not a newly calculated GS readiness flag.",
+    "Both runtime test invocations return through the actual early help branch, including invalid port and missing rules/data arguments. Normal startup was not exercised."
+  ]
+}
