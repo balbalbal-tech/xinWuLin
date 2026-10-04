@@ -3,6 +3,8 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 [assembly: InternalsVisibleTo("GsFoundation.IniClearRecycle.Tests")]
 [assembly: InternalsVisibleTo("Recovered.GsIniFileLoad")]
+[assembly: InternalsVisibleTo("Recovered.GsPlayerMomentum")]
+[assembly: InternalsVisibleTo("GsFoundation.PlayerMomentum.Tests")]
 [assembly: InternalsVisibleTo("GsFoundation.IniFileLoad.Tests")]
 namespace Recovered.GS.Configuration;
 

@@ -1,0 +1,58 @@
+[
+  {
+    "stage": "ini-file-load",
+    "files": 251,
+    "manifestSha256": "21c4b81fa4ed10665d0395b80c2828dc4236edc4cf36b353e790fc6add3129ac",
+    "restored": [
+      {
+        "path": "server/GS/Configuration/Recovered_KIniResources.cs",
+        "fromFile": "docs/gs-foundation/player-momentum/evidence/ini-resources.before.cs.txt",
+        "sha256": "34528d4c40c7899cf2881031e366c093d24e8dcb1ff36132dd1b7660771b74a3"
+      },
+      {
+        "path": "server/GS/MomentumSpecified/New_MomentumSpecified.cs",
+        "fromFile": "docs/gs-foundation/player-momentum/evidence/specified.before.cs.txt",
+        "sha256": "db95b1b9b00a18c1a2315ab1c9cb859494a018aa5fd4133ddb1d75634f3d81eb"
+      }
+    ]
+  },
+  {
+    "stage": "momentum-owned-reader",
+    "files": 154,
+    "manifestSha256": "791a9f0f0d72d2550d3480d5d787d7055e7651a6c638e0a4797550c5582fd676",
+    "restored": [
+      {
+        "path": "server/GS/MomentumSpecified/New_MomentumSpecified.cs",
+        "fromFile": "docs/gs-foundation/player-momentum/evidence/specified.before.cs.txt",
+        "sha256": "db95b1b9b00a18c1a2315ab1c9cb859494a018aa5fd4133ddb1d75634f3d81eb"
+      },
+      {
+        "path": "server/GS/Configuration/Recovered_KIniResources.cs",
+        "fromFile": "docs/gs-foundation/ini-file-load/evidence/ini-resources.before.cs.txt",
+        "sha256": "49c73598a516b89943b56df792dc9c48683ced4722bf372df9f475504217a183"
+      }
+    ]
+  },
+  {
+    "stage": "momentum-specified",
+    "files": 102,
+    "manifestSha256": "e129f3c5f1420efaa2a91fb2b64e58989de0a9fd6a736b99659d7685579f2e9d",
+    "restored": [
+      {
+        "path": "server/GS/MomentumSpecified/New_MomentumSpecified.cs",
+        "fromFile": "docs/gs-foundation/momentum-owned-reader/evidence/Specified.before.cs.txt",
+        "sha256": "63a4b7092410bf5f79b5490e2d9f264ba852708b7ebaed316b6f266141ef9336"
+      },
+      {
+        "path": "server/GS/Configuration/KIniFile.cs",
+        "fromFile": "docs/gs-foundation/ini-clear-recycle/evidence/KIniFile.before.cs.txt",
+        "sha256": "247aa751d87165264a44c9ae6f6c70c73dd074a9e849c95b82577a694d10dbd6"
+      },
+      {
+        "path": "server/GS/MomentumGeneral/Recovered_MomentumGeneral.cs",
+        "fromFile": "docs/gs-foundation/momentum-owned-reader/evidence/General.before.cs.txt",
+        "sha256": "991f7225dbb5b3bc738cae1627617a24b5298930b2a91a2417cfbc4ff4b95b7b"
+      }
+    ]
+  }
+]

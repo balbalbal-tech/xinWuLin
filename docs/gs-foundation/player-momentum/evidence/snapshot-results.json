@@ -1,0 +1,387 @@
+[
+  {
+    "check": "shared-delta",
+    "exit": 0,
+    "tail": "PASS: two exact shared changes; unchanged old fresh load bodies; one real query loop"
+  },
+  {
+    "check": "gs_player_momentum-verify_elf.py",
+    "exit": 0,
+    "tail": "PASS: 11 spans, 16 calls, 31 instructions, exact global/BSS/import/diagnostic identities"
+  },
+  {
+    "check": "gs_player_momentum-test_static_contract.py",
+    "exit": 0,
+    "tail": "PASS: 63 source-byte/import/path/zero-fill negative checks"
+  },
+  {
+    "check": "gs_ini_file_load-verify_elf.py",
+    "exit": 0,
+    "tail": "PASS: 9 full spans, 12 direct calls, 26 branch/store/call-site witnesses, 8 virtual slots"
+  },
+  {
+    "check": "gs_ini_file_load-test_static_contract.py",
+    "exit": 0,
+    "tail": "PASS: 56 independent source-byte/slot/path negative checks"
+  },
+  {
+    "check": "gs_ini_clear_recycle-verify_elf.py",
+    "exit": 0,
+    "tail": "PASS:30 complete function spans, exact empty Free, cleanup/acquire/return/deleting vtable chain, source10/4 limits"
+  },
+  {
+    "check": "gs_ini_clear_recycle-test_static_contract.py",
+    "exit": 0,
+    "tail": "PASS:43 static negatives (13 instruction-effect mutations +30 function-span integrity cases)"
+  },
+  {
+    "check": "gs_vfs_pack_open-verify_elf.py",
+    "exit": 0,
+    "tail": "PASS: 38 full spans, 40 calls, 45 stores/branches, virtual/GOT identities"
+  },
+  {
+    "check": "gs_vfs_pack_open-test_static_contract.py",
+    "exit": 0,
+    "tail": "PASS: 143 static negative checks (call/store/full-span/virtual-slot/GOT/symbol)"
+  },
+  {
+    "check": "player-momentum-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:20.78"
+  },
+  {
+    "check": "player-momentum-Debug",
+    "exit": 0,
+    "tail": "PASS: 3453 assertions; 37 deterministic failure prefixes; actual shared momentum gate/local52B and real16/464 input"
+  },
+  {
+    "check": "ini-file-load-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:04.31"
+  },
+  {
+    "check": "ini-file-load-Debug",
+    "exit": 0,
+    "tail": "PASS: 1126 assertions; 52 deterministic exceptional prefixes; same-arena file load and original17/152 ->16/464 ->Release/reuse"
+  },
+  {
+    "check": "momentum-owned-reader-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.52"
+  },
+  {
+    "check": "momentum-owned-reader-Debug",
+    "exit": 0,
+    "tail": "PASS: 857 assertions; same owned INI reader General/Specified; real Release and same-body reuse"
+  },
+  {
+    "check": "ini-clear-recycle-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.19"
+  },
+  {
+    "check": "ini-clear-recycle-Debug",
+    "exit": 0,
+    "tail": "Original: 17 sections, 152 keys, 1 block, 21124 used, 65568 backing bytes\nPASS: 1564 assertions; original arena and same-instance mode1 lifecycle"
+  },
+  {
+    "check": "vfs-pack-open-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.33"
+  },
+  {
+    "check": "vfs-pack-open-Debug",
+    "exit": 0,
+    "tail": "PASS: 419 assertions; 72 deterministic exceptional prefixes; original delayed Open/Length/Read/Release and actual reuse"
+  },
+  {
+    "check": "package-member-cache-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.99"
+  },
+  {
+    "check": "package-member-cache-Debug",
+    "exit": 0,
+    "tail": "PASS: 602 assertions; actual ten-slot cache, deferred reads, source-order replacement and resource cleanup"
+  },
+  {
+    "check": "packfile-release-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:04.64"
+  },
+  {
+    "check": "packfile-release-Debug",
+    "exit": 0,
+    "tail": "PASS NEW generation bound rejects before exchange\nPASS 5000 exclusive lifecycle operations against independent identity model\nPASS NEW serialized callers have no simultaneously shared live identity\nPASS actual original PAK member copy closes without changing immutable source\nPACKFILE_RELEASE_PASS scenarios=18 checks=30096"
+  },
+  {
+    "check": "pak-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.74"
+  },
+  {
+    "check": "pak-Debug",
+    "exit": 0,
+    "tail": "PASS 25 long-offset length threshold at 0xd00/0xd01\nPASS 26 oversized match-offset prefix\nPASS settings_s.pak: 1517 entries, 24863158 bytes, digest ae35a4e2b57fc017b92c223128ec014de0bc73deef5a166bcec3aa79e3bb5a8d\nPASS maps_s.pak: 56068 entries, 158820183 bytes, digest 2c1bba6c99e8fbc68d616b0afc47df1be36743a2212f1f666e6202fd99d246f5\nPASS 58025 assertions, 26 guard categories, both complete original archives"
+  },
+  {
+    "check": "tab-integer-getter-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.94"
+  },
+  {
+    "check": "tab-integer-getter-Debug",
+    "exit": 0,
+    "tail": "Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered\nName-filter-qualified rows: 3852 successful, 3 default, 0 domain refusals; these are column-2 getter calls only, not complete loader\nReal 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered\nName-filter-qualified rows: 4698 successful, 247 default, 0 domain refusals; these are column-2 getter calls only, not complete loader\nPASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment"
+  },
+  {
+    "check": "tab-ascii-equals-tail-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.83"
+  },
+  {
+    "check": "tab-ascii-equals-tail-Debug",
+    "exit": 0,
+    "tail": "Real 2d61bb7a0cdd: 46260 eligible diagnostic calls; 2 explicit NEW compatibility conversions, 0 retained domain refusals; source bytes unchanged; no template import added\nReal 914d9c983141: 59340 eligible diagnostic calls; 0 explicit NEW compatibility conversions, 1 retained domain refusals; source bytes unchanged; no template import added\nPASS 16 scenarios / 224854 assertions; explicit NEW digits-equals-tail route, old strict getter unchanged; no overflow/HP policy"
+  },
+  {
+    "check": "momentum-specified-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.56"
+  },
+  {
+    "check": "momentum-specified-Debug",
+    "exit": 0,
+    "tail": "Real input: 16 rules / 464 mappings, NEW allocated bytes for file+INI+General+vector+registry=210240; no Player pool\nPASS: 943 assertions; actual original-order Specified vector and world map; NEW registry profile"
+  },
+  {
+    "check": "momentum-general-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.16"
+  },
+  {
+    "check": "momentum-general-Debug",
+    "exit": 0,
+    "tail": "Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization\nPASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open"
+  },
+  {
+    "check": "ini-momentum-getters-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.68"
+  },
+  {
+    "check": "ini-momentum-getters-Debug",
+    "exit": 0,
+    "tail": "PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented"
+  },
+  {
+    "check": "config-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.71"
+  },
+  {
+    "check": "config-Debug",
+    "exit": 0,
+    "tail": "PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs\nC# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation"
+  },
+  {
+    "check": "files-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.98"
+  },
+  {
+    "check": "files-Debug",
+    "exit": 0,
+    "tail": "PASS 22 source snapshots have no cross-package cache history\nPASS 23 exactly 32 successful mounts accepted\nPASS 24 original settings/maps subset yields traced package origin\nPASS 25 complete pinned input inventory includes rejected PACK variant\nPASS 49 assertions in 25 categories"
+  },
+  {
+    "check": "identity-registry-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:27.10"
+  },
+  {
+    "check": "identity-registry-Debug",
+    "exit": 0,
+    "tail": "PASS same actual compact held NPC maps current identity and index without mutating root\nPASS invalid constructor limits and empty cleanup have no usable partial tree\nPASS public linked entry has no key setter raw storage disposal or external constructor\nPASS emitted balance and publication paths have no required reference allocation\nPASS 18 scenarios / 2036600 assertions"
+  },
+  {
+    "check": "identity-registry-nodes-build-Debug",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:04.86"
+  },
+  {
+    "check": "identity-registry-nodes-Debug",
+    "exit": 0,
+    "tail": "PASS NEW owner disposal releases all live nodes without inventing tree unlink\nPASS invalid NEW policies reject before allocating or granting ownership\nPASS real held NPC identity can supply key while registry publication remains absent\nPASS 10000 random pair copies keep every input bit and all link bytes unknown\nPASS 17 scenarios / 100884 assertions"
+  },
+  {
+    "check": "player-momentum-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:20.76"
+  },
+  {
+    "check": "player-momentum-Release",
+    "exit": 0,
+    "tail": "PASS: 3453 assertions; 37 deterministic failure prefixes; actual shared momentum gate/local52B and real16/464 input"
+  },
+  {
+    "check": "ini-file-load-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:04.03"
+  },
+  {
+    "check": "ini-file-load-Release",
+    "exit": 0,
+    "tail": "PASS: 1126 assertions; 52 deterministic exceptional prefixes; same-arena file load and original17/152 ->16/464 ->Release/reuse"
+  },
+  {
+    "check": "momentum-owned-reader-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.29"
+  },
+  {
+    "check": "momentum-owned-reader-Release",
+    "exit": 0,
+    "tail": "PASS: 857 assertions; same owned INI reader General/Specified; real Release and same-body reuse"
+  },
+  {
+    "check": "ini-clear-recycle-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.96"
+  },
+  {
+    "check": "ini-clear-recycle-Release",
+    "exit": 0,
+    "tail": "Original: 17 sections, 152 keys, 1 block, 21124 used, 65568 backing bytes\nPASS: 1564 assertions; original arena and same-instance mode1 lifecycle"
+  },
+  {
+    "check": "vfs-pack-open-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.03"
+  },
+  {
+    "check": "vfs-pack-open-Release",
+    "exit": 0,
+    "tail": "PASS: 419 assertions; 72 deterministic exceptional prefixes; original delayed Open/Length/Read/Release and actual reuse"
+  },
+  {
+    "check": "package-member-cache-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.77"
+  },
+  {
+    "check": "package-member-cache-Release",
+    "exit": 0,
+    "tail": "PASS: 602 assertions; actual ten-slot cache, deferred reads, source-order replacement and resource cleanup"
+  },
+  {
+    "check": "packfile-release-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:04.36"
+  },
+  {
+    "check": "packfile-release-Release",
+    "exit": 0,
+    "tail": "PASS NEW generation bound rejects before exchange\nPASS 5000 exclusive lifecycle operations against independent identity model\nPASS NEW serialized callers have no simultaneously shared live identity\nPASS actual original PAK member copy closes without changing immutable source\nPACKFILE_RELEASE_PASS scenarios=18 checks=30096"
+  },
+  {
+    "check": "pak-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.52"
+  },
+  {
+    "check": "pak-Release",
+    "exit": 0,
+    "tail": "PASS 25 long-offset length threshold at 0xd00/0xd01\nPASS 26 oversized match-offset prefix\nPASS settings_s.pak: 1517 entries, 24863158 bytes, digest ae35a4e2b57fc017b92c223128ec014de0bc73deef5a166bcec3aa79e3bb5a8d\nPASS maps_s.pak: 56068 entries, 158820183 bytes, digest 2c1bba6c99e8fbc68d616b0afc47df1be36743a2212f1f666e6202fd99d246f5\nPASS 58025 assertions, 26 guard categories, both complete original archives"
+  },
+  {
+    "check": "tab-integer-getter-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.65"
+  },
+  {
+    "check": "tab-integer-getter-Release",
+    "exit": 0,
+    "tail": "Real 2d61bb7a0cdd: 3852 nonempty column-2 calls, 6 empty/default calls, 4 explicit domain refusals (rows 2,3,4,5); all source rows covered\nName-filter-qualified rows: 3852 successful, 3 default, 0 domain refusals; these are column-2 getter calls only, not complete loader\nReal 914d9c983141: 4698 nonempty column-2 calls, 252 empty/default calls, 2 explicit domain refusals (rows 2,3); all source rows covered\nName-filter-qualified rows: 4698 successful, 247 default, 0 domain refusals; these are column-2 getter calls only, not complete loader\nPASS 14 scenarios / 39023 assertions; exact Tab statuses, ASCII defined numeric domain; no NPC-field assignment"
+  },
+  {
+    "check": "tab-ascii-equals-tail-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.72"
+  },
+  {
+    "check": "tab-ascii-equals-tail-Release",
+    "exit": 0,
+    "tail": "Real 2d61bb7a0cdd: 46260 eligible diagnostic calls; 2 explicit NEW compatibility conversions, 0 retained domain refusals; source bytes unchanged; no template import added\nReal 914d9c983141: 59340 eligible diagnostic calls; 0 explicit NEW compatibility conversions, 1 retained domain refusals; source bytes unchanged; no template import added\nPASS 16 scenarios / 224854 assertions; explicit NEW digits-equals-tail route, old strict getter unchanged; no overflow/HP policy"
+  },
+  {
+    "check": "momentum-specified-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.60"
+  },
+  {
+    "check": "momentum-specified-Release",
+    "exit": 0,
+    "tail": "Real input: 16 rules / 464 mappings, NEW allocated bytes for file+INI+General+vector+registry=210240; no Player pool\nPASS: 943 assertions; actual original-order Specified vector and world map; NEW registry profile"
+  },
+  {
+    "check": "momentum-general-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.91"
+  },
+  {
+    "check": "momentum-general-Release",
+    "exit": 0,
+    "tail": "Measured warm NEW constructor/dispose allocation: 160 CLR bytes per rule; no Player/pool materialization\nPASS: 2373 assertions; actual 56B General rule, constructor/resource failures, 16 query fault prefixes, old-prior retention; whole loader remains open"
+  },
+  {
+    "check": "ini-momentum-getters-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.38"
+  },
+  {
+    "check": "ini-momentum-getters-Release",
+    "exit": 0,
+    "tail": "PASS: 16731 assertions; actual ref writes, missing/partial/alias/truncation/domain failures, hash identities; momentum loader remains unimplemented"
+  },
+  {
+    "check": "config-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.59"
+  },
+  {
+    "check": "config-Release",
+    "exit": 0,
+    "tail": "PASS: 953 checks; 65 Python-oracle cases, 605 operations, 6810 matrix cells, 72 hash vectors, 4 original source blobs\nC# runs standalone: no Python subprocess, no GS/Lua/server execution, no filesystem backend or pre-transformation"
+  },
+  {
+    "check": "files-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.74"
+  },
+  {
+    "check": "files-Release",
+    "exit": 0,
+    "tail": "PASS 22 source snapshots have no cross-package cache history\nPASS 23 exactly 32 successful mounts accepted\nPASS 24 original settings/maps subset yields traced package origin\nPASS 25 complete pinned input inventory includes rejected PACK variant\nPASS 49 assertions in 25 categories"
+  },
+  {
+    "check": "identity-registry-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:26.11"
+  },
+  {
+    "check": "identity-registry-Release",
+    "exit": 0,
+    "tail": "PASS same actual compact held NPC maps current identity and index without mutating root\nPASS invalid constructor limits and empty cleanup have no usable partial tree\nPASS public linked entry has no key setter raw storage disposal or external constructor\nPASS emitted balance and publication paths have no required reference allocation\nPASS 18 scenarios / 2036487 assertions"
+  },
+  {
+    "check": "identity-registry-nodes-build-Release",
+    "exit": 0,
+    "tail": "Build succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:05.26"
+  },
+  {
+    "check": "identity-registry-nodes-Release",
+    "exit": 0,
+    "tail": "PASS NEW owner disposal releases all live nodes without inventing tree unlink\nPASS invalid NEW policies reject before allocating or granting ownership\nPASS real held NPC identity can supply key while registry publication remains absent\nPASS 10000 random pair copies keep every input bit and all link bytes unknown\nPASS 17 scenarios / 100877 assertions"
+  }
+]

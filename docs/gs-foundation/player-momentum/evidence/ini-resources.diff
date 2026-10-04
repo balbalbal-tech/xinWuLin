@@ -1,0 +1,11 @@
+--- before/server/GS/Configuration/Recovered_KIniResources.cs
++++ after/server/GS/Configuration/Recovered_KIniResources.cs
+@@ -3,6 +3,8 @@
+ using System.Threading;
+ [assembly: InternalsVisibleTo("GsFoundation.IniClearRecycle.Tests")]
+ [assembly: InternalsVisibleTo("Recovered.GsIniFileLoad")]
++[assembly: InternalsVisibleTo("Recovered.GsPlayerMomentum")]
++[assembly: InternalsVisibleTo("GsFoundation.PlayerMomentum.Tests")]
+ [assembly: InternalsVisibleTo("GsFoundation.IniFileLoad.Tests")]
+ namespace Recovered.GS.Configuration;
+ 

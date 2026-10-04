@@ -1,0 +1,31 @@
+FROZEN Player momentum validation
+
+Current and source-only snapshot each passed77 steps with exit0:
+- Debug/Release new suite:3453 assertions /37 deterministic injected failure prefixes each
+- Sixteen unchanged behavioral suites in both configurations
+- New static:11 spans,16 direct calls,31 instruction witnesses, exact BSS/global/import/path identities;63 negative checks
+- Previous file-load56, resource43, VFS143 static negatives unchanged
+- All8 original JSON oracles agree byte for byte per configuration; gate original result identical in all4 current/fresh runs
+
+Compiled mutants:22/22 built successfully; all rejected by managed behavioral failure with exit-6. No compiler/loader failure counted.
+Historical exact manifests:IniFileLoad251/owned-reader154/Specified102 files; original manifest/checker hashes preserved.
+Historical15 core/static steps exit0; original1126/857/943 assertions respectively in each Debug/Release run.
+
+New source-only snapshot:279 whitelist files; no previous bin/obj copied; normal default references and accepted serial -m:1.
+All172 compiled/tool source inputs remained identical throughout current/fresh testing.
+Only result-report/manifest metadata was filled after testing; final snapshot report metadata reconciled and final whitelist rechecked.
+No production/test code, static contract or original oracle changed after the full current matrix began.
+
+Original settings_s.pak SHA256:3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0
+Actual cold path:same-arena INI17 sections/152 keys -> SAME shared General/vector/map16 rules/464 bindings -> real INI Release -> attempt byte1 ->52B ordered member stores.
+Warm second member succeeds with borrowed VFS and INI pool already disposed:only the actual attempt byte gates loading.
+Normal missing and real short-read-null still emit actual50B/no-newline NEW diagnostic and store1 after normal return.
+Exceptions preserve shared prefixes, do not write the flag/local tail, and actually clean unpublished local/INI resources.
+Retry beginsGeneral/Specified0 on the SAME rule owner and uses actual vector.Count-1 for map overwrites; scratch is really scrubbed/drop.
+Member disposal does not dispose shared rules; retained aliases invalidate at their actual owner lifetime boundaries.
+
+Known limitations:bare parallel restore/build retains previously unexplained exit1; not claimed fixed or newly tested.
+NEW scoped globals/managed backing/diagnostic destination/budgets/exception cleanup are not original process/global/allocator/stdout/libc/unwind/atexit equivalence.
+Only52B constructor-write footprint is represented; native sizeof/later bytes/member destructor remain unproved.
+Real asynchronous OOM/concurrent access/native hooks are not claimed tested. Whole Player/pool unconstructed;29 unresolved-member statistic unchanged.
+No original GS/native/Lua execution, worlddb, original input mutation, target/shared writes, Git or full-server/publication claim by this worker.

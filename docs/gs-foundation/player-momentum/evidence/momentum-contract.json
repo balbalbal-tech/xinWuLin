@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "functions": [
+    {
+      "name": "constructor",
+      "start": 11064144,
+      "end": 11064276,
+      "sha256": "5c01b3cef12cf6e72ce2c27204f0349ec7760f68cfacce3921267982edc5917c"
+    },
+    {
+      "name": "loaderOpenPrefix",
+      "start": 11064276,
+      "end": 11064390,
+      "sha256": "7e138e8f0fcaacac305faea2e8c5c916dbc9130c34faacce76d7d4674c0f1b7e"
+    },
+    {
+      "name": "loaderFull",
+      "start": 11064276,
+      "end": 11066380,
+      "sha256": "c220d425d6540af8b43475d206dc8797b49f32d0c49691afc38a81b2f4174931"
+    },
+    {
+      "name": "holderConstruct",
+      "start": 4569298,
+      "end": 4569320,
+      "sha256": "6621edb9d7f83da939049bed31d858aa9434ac84ada6140fd0aff75ff3b8aeb0"
+    },
+    {
+      "name": "holderDestroy",
+      "start": 4569320,
+      "end": 4569346,
+      "sha256": "42d6178fbbd51760d27034ea0edb1984259fe7fa8171fb9f3468579394d99c38"
+    },
+    {
+      "name": "holderAssign",
+      "start": 4569346,
+      "end": 4569394,
+      "sha256": "cb0993eb7a67ea82634e6fda37b62d8bf7362720795db952befb146e07d30584"
+    },
+    {
+      "name": "holderNonnull",
+      "start": 4569394,
+      "end": 4569418,
+      "sha256": "6116cc170263ba6111e9c65d85c78230004e569c9e2934f513c02b6a74966232"
+    },
+    {
+      "name": "holderRead",
+      "start": 4569418,
+      "end": 4569436,
+      "sha256": "e1a329e48d5f4eb21008e9d194013ee2d9d676d50410b50d788975e95025abb2"
+    },
+    {
+      "name": "holderClear",
+      "start": 4569822,
+      "end": 4569888,
+      "sha256": "a7de224ac57d27eb880cbd49acc67905ebc181fc32a825627a0f651f555bc0ba"
+    },
+    {
+      "name": "globalConstructorBindings",
+      "start": 11091967,
+      "end": 11092076,
+      "sha256": "c8ada48cd38aa19ccae200f86a918fb2edf8ab298161e9d93220d16ba6f3177a"
+    },
+    {
+      "name": "playerCallsite",
+      "start": 5083707,
+      "end": 5083725,
+      "sha256": "2cda84ba35abacd2676385c048b8f550ba9a8f8deb4d905a7b47273665b08fa5"
+    }
+  ],
+  "calls": [
+    {
+      "address": 5083720,
+      "target": 11064144
+    },
+    {
+      "address": 11064170,
+      "target": 11064276
+    },
+    {
+      "address": 11064269,
+      "target": 4502120
+    },
+    {
+      "address": 11064297,
+      "target": 4569298
+    },
+    {
+      "address": 11064319,
+      "target": 16083752
+    },
+    {
+      "address": 11064337,
+      "target": 4569346
+    },
+    {
+      "address": 11064349,
+      "target": 4569394
+    },
+    {
+      "address": 11064380,
+      "target": 4501096
+    },
+    {
+      "address": 11066337,
+      "target": 4569320
+    },
+    {
+      "address": 11066351,
+      "target": 4503592
+    },
+    {
+      "address": 11066363,
+      "target": 4569320
+    },
+    {
+      "address": 4569339,
+      "target": 4569822
+    },
+    {
+      "address": 4569369,
+      "target": 4569822
+    },
+    {
+      "address": 11091977,
+      "target": 11092176
+    },
+    {
+      "address": 11091992,
+      "target": 11092264
+    },
+    {
+      "address": 11092039,
+      "target": 5193406
+    }
+  ],
+  "instructions": [
+    {
+      "address": 5083711,
+      "bytes": "4805a8710800"
+    },
+    {
+      "address": 11064156,
+      "bytes": "0fb6055ddec002"
+    },
+    {
+      "address": 11064163,
+      "bytes": "83f001"
+    },
+    {
+      "address": 11064168,
+      "bytes": "740c"
+    },
+    {
+      "address": 11064175,
+      "bytes": "c6054adec00201"
+    },
+    {
+      "address": 11064186,
+      "bytes": "48c70000000000"
+    },
+    {
+      "address": 11064197,
+      "bytes": "c7400800000000"
+    },
+    {
+      "address": 11064208,
+      "bytes": "c7400c0a000000"
+    },
+    {
+      "address": 11064219,
+      "bytes": "c7401000000000"
+    },
+    {
+      "address": 11064230,
+      "bytes": "c7401400000000"
+    },
+    {
+      "address": 11064241,
+      "bytes": "c7401800000000"
+    },
+    {
+      "address": 11064252,
+      "bytes": "4883c01c"
+    },
+    {
+      "address": 11064256,
+      "bytes": "ba18000000"
+    },
+    {
+      "address": 11064261,
+      "bytes": "be00000000"
+    },
+    {
+      "address": 11064302,
+      "bytes": "ba00000000"
+    },
+    {
+      "address": 11064307,
+      "bytes": "be00000000"
+    },
+    {
+      "address": 11064354,
+      "bytes": "83f001"
+    },
+    {
+      "address": 11064359,
+      "bytes": "741d"
+    },
+    {
+      "address": 11064385,
+      "bytes": "e9ae070000"
+    },
+    {
+      "address": 11064881,
+      "bytes": "c745cc00000000"
+    },
+    {
+      "address": 4569310,
+      "bytes": "48c70000000000"
+    },
+    {
+      "address": 4569382,
+      "bytes": "488910"
+    },
+    {
+      "address": 4569409,
+      "bytes": "4885c0"
+    },
+    {
+      "address": 4569844,
+      "bytes": "7428"
+    },
+    {
+      "address": 4569856,
+      "bytes": "4883c010"
+    },
+    {
+      "address": 4569873,
+      "bytes": "ffd0"
+    },
+    {
+      "address": 4569879,
+      "bytes": "48c70000000000"
+    },
+    {
+      "address": 11066106,
+      "bytes": "83e801"
+    },
+    {
+      "address": 11066109,
+      "bytes": "8903"
+    },
+    {
+      "address": 11066197,
+      "bytes": "83e801"
+    },
+    {
+      "address": 11066200,
+      "bytes": "8903"
+    }
+  ],
+  "globals": [
+    {
+      "symbol": "_ZN15KPlayerMomentum29ms_sGeneralMomentumChangeRuleE",
+      "address": 57125152,
+      "size": 56,
+      "symbolType": 1
+    },
+    {
+      "symbol": "_ZN15KPlayerMomentum34ms_vecSpecifiedMomentumChangeRulesE",
+      "address": 57125216,
+      "size": 24,
+      "symbolType": 1
+    },
+    {
+      "symbol": "_ZN15KPlayerMomentum32ms_mapWorldID2SpecifiedRuleIndexE",
+      "address": 57125248,
+      "size": 48,
+      "symbolType": 1
+    }
+  ],
+  "zeroFill": [
+    {
+      "address": 57258432,
+      "size": 1,
+      "zeroStart": 32878400,
+      "zeroEnd": 79289128
+    },
+    {
+      "address": 57125152,
+      "size": 56,
+      "zeroStart": 32878400,
+      "zeroEnd": 79289128
+    },
+    {
+      "address": 57125216,
+      "size": 24,
+      "zeroStart": 32878400,
+      "zeroEnd": 79289128
+    },
+    {
+      "address": 57125248,
+      "size": 48,
+      "zeroStart": 32878400,
+      "zeroEnd": 79289128
+    }
+  ],
+  "normalOrder": [
+    "read actual attempt byte",
+    "only byte1 skips helper",
+    "holder null, same-arena file loader",
+    "nonnull INI: in-place General then each temp/append/WorldID mapping",
+    "null INI: printf exact fixed diagnostic",
+    "actual holder Release, null only after normal return",
+    "helper normal return",
+    "store attempt byte1 including normal null input",
+    "null8B,+8zero,+c10,+10/+14/+18zero,memset+1c length24"
+  ],
+  "localLogicalExtent": 52,
+  "nativeSizeofProved": false,
+  "laterBytes": "unrepresented/unknown",
+  "diagnostic": {
+    "formatAddress": 21538494,
+    "pathAddress": 21538464,
+    "formattedHex": "4661696c656420746f206c6f61642066696c653a205c73657474696e67735c706c617965725c6d6f6d656e74756d2e696e69",
+    "bytes": 50,
+    "newline": false,
+    "nativeReturnIgnored": true
+  },
+  "newBoundaries": [
+    "scoped actual managed global objects; no process native memory imported",
+    "same owner strict retries retain shared prefix; old fresh APIs unchanged",
+    "owned50B diagnostic destination is NEW, not libc/stdout equivalence",
+    "actual managed allocation/disposal/exception adapters, no native unwind or atexit equivalence",
+    "whole Player and source pool remain unconstructed"
+  ]
+}

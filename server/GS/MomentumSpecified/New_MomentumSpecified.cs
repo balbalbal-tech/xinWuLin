@@ -7,6 +7,8 @@ using Jianxia2.Server.GS.MomentumGeneral;
 using Recovered.GS.Configuration;
 [assembly: InternalsVisibleTo("GsFoundation.MomentumSpecified.Tests")]
 [assembly: InternalsVisibleTo("GsFoundation.IniClearRecycle.Tests")]
+[assembly: InternalsVisibleTo("Recovered.GsPlayerMomentum")]
+[assembly: InternalsVisibleTo("GsFoundation.PlayerMomentum.Tests")]
 namespace Jianxia2.Server.GS.MomentumSpecified;
 
 public sealed record New_MomentumSpecifiedLimits(int MaxRules=256,int MaxUniqueWorldIds=8192,
@@ -112,8 +114,8 @@ internal sealed class MomentumSpecifiedVector : IDisposable
     public void Dispose(){if(backing is not null){Array.Clear(backing);backing=null;}Count=Capacity=0;}
 }
 
-/// <summary>One same-input NEW owned load attempt. Terminal refusal retains the actual prefix.
-/// No retry/resume/acknowledgment can skip a section's nonempty WorldID work.</summary>
+/// <summary>Public fresh-load APIs keep their terminal-attempt behavior. The internal shared-global
+/// profile reruns the whole helper on the same actual rules; no entry skips nonempty WorldID work.</summary>
 public sealed class New_OwnedMomentumSpecified : IDisposable
 {
     private New_OwnedMomentumGeneralRule? general;
@@ -123,6 +125,8 @@ public sealed class New_OwnedMomentumSpecified : IDisposable
     private ushort temporaryKnown;
     private byte[]? worldBytes;
     private bool disposed;
+    private New_MomentumSpecifiedLimits? sharedLimits;
+    private bool sharedBusy;
     private New_MomentumSpecifiedStage stage,lastBoundary;
     private int section,query=-1,attempts,writes;
     private int? lastWorld;
@@ -132,6 +136,26 @@ public sealed class New_OwnedMomentumSpecified : IDisposable
     {
         try{general=New_OwnedMomentumGeneralRule.Recovered_ConstructAtA940d0();vector=new();worlds=new(limits);}
         catch{vector?.Dispose();general?.Dispose();throw;}
+    }
+    // NEW scoped managed global ownership. This is the same real constructor, not imported readiness.
+    internal static New_OwnedMomentumSpecified New_ConstructSharedRules(New_MomentumSpecifiedLimits limits)
+    {Validate(limits);var owner=new New_OwnedMomentumSpecified(limits);owner.sharedLimits=limits;return owner;}
+    internal void New_ApplySharedReader(Recovered_IIniRead ini,MomentumSpecifiedFaults? faults=null)
+    {
+        ArgumentNullException.ThrowIfNull(ini);Live();
+        var limits=sharedLimits??throw new InvalidOperationException("Only the actual shared-profile factory enables this entry");
+        if(sharedBusy)throw new InvalidOperationException("NEW exclusive shared rule use required");
+        sharedBusy=true;section=-1;query=-1;attempts=writes=0;lastWorld=null;failure=null;origin=null;inputSha=null;
+        // -1 is a NEW unobserved local-index diagnostic before source a8d631, not a native store.
+        try{faults?.CaptureOwner(this);RunParsedReader(ini,limits,faults);}
+        catch(Exception error){failure=error.Message;stage=New_MomentumSpecifiedStage.Stopped;throw;}
+        finally
+        {
+            // NEW real lifetime end for per-call stack substitutes; shared General/vector/map survive.
+            if(worldBytes is not null){Array.Clear(worldBytes);worldBytes=null;}
+            if(temporary is not null){Array.Clear(temporary);temporary=null;temporaryKnown=0;}
+            sharedBusy=false;
+        }
     }
     private static void Validate(New_MomentumSpecifiedLimits limits)
     {
@@ -210,6 +234,7 @@ public sealed class New_OwnedMomentumSpecified : IDisposable
         At(New_MomentumSpecifiedStage.ApplyGeneral,faults);
         var g=general!.Recovered_ApplyGeneralAtA8d446(ini);
         if(g.Outcome!=New_MomentumGeneralOutcome.GeneralStageCompleted)throw new MomentumSpecifiedRefusal("NEW General stopped: "+g.NewFailure);
+        section=0; // a8d631: every actual helper call starts the section loop at zero after General.
         Span<byte> sectionName=stackalloc byte[64];
         while(true)
         {

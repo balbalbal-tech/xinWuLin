@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "path": "server/GS/Configuration/Recovered_KIniResources.cs",
+      "beforeFile": "docs/gs-foundation/player-momentum/evidence/ini-resources.before.cs.txt",
+      "beforeSha256": "34528d4c40c7899cf2881031e366c093d24e8dcb1ff36132dd1b7660771b74a3",
+      "afterSha256": "aaf4eec6b0d41dcbf3f16d26751611cd68a5575d5e60abf68acfcea4a2ac3bca",
+      "replacements": [
+        {
+          "before": "[assembly: InternalsVisibleTo(\"Recovered.GsIniFileLoad\")]",
+          "after": "[assembly: InternalsVisibleTo(\"Recovered.GsIniFileLoad\")]\n[assembly: InternalsVisibleTo(\"Recovered.GsPlayerMomentum\")]\n[assembly: InternalsVisibleTo(\"GsFoundation.PlayerMomentum.Tests\")]"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/MomentumSpecified/New_MomentumSpecified.cs",
+      "beforeFile": "docs/gs-foundation/player-momentum/evidence/specified.before.cs.txt",
+      "beforeSha256": "db95b1b9b00a18c1a2315ab1c9cb859494a018aa5fd4133ddb1d75634f3d81eb",
+      "afterSha256": "57a066b4b5e3aa4e5b1d77c98a486927bfca6e8eeee9d6d711100d78d2595ce9",
+      "replacements": [
+        {
+          "before": "[assembly: InternalsVisibleTo(\"GsFoundation.IniClearRecycle.Tests\")]",
+          "after": "[assembly: InternalsVisibleTo(\"GsFoundation.IniClearRecycle.Tests\")]\n[assembly: InternalsVisibleTo(\"Recovered.GsPlayerMomentum\")]\n[assembly: InternalsVisibleTo(\"GsFoundation.PlayerMomentum.Tests\")]"
+        },
+        {
+          "before": "/// <summary>One same-input NEW owned load attempt. Terminal refusal retains the actual prefix.\n/// No retry/resume/acknowledgment can skip a section's nonempty WorldID work.</summary>",
+          "after": "/// <summary>Public fresh-load APIs keep their terminal-attempt behavior. The internal shared-global\n/// profile reruns the whole helper on the same actual rules; no entry skips nonempty WorldID work.</summary>"
+        },
+        {
+          "before": "    private bool disposed;",
+          "after": "    private bool disposed;\n    private New_MomentumSpecifiedLimits? sharedLimits;\n    private bool sharedBusy;"
+        },
+        {
+          "before": "    private static void Validate(New_MomentumSpecifiedLimits limits)",
+          "after": "    // NEW scoped managed global ownership. This is the same real constructor, not imported readiness.\n    internal static New_OwnedMomentumSpecified New_ConstructSharedRules(New_MomentumSpecifiedLimits limits)\n    {Validate(limits);var owner=new New_OwnedMomentumSpecified(limits);owner.sharedLimits=limits;return owner;}\n    internal void New_ApplySharedReader(Recovered_IIniRead ini,MomentumSpecifiedFaults? faults=null)\n    {\n        ArgumentNullException.ThrowIfNull(ini);Live();\n        var limits=sharedLimits??throw new InvalidOperationException(\"Only the actual shared-profile factory enables this entry\");\n        if(sharedBusy)throw new InvalidOperationException(\"NEW exclusive shared rule use required\");\n        sharedBusy=true;section=-1;query=-1;attempts=writes=0;lastWorld=null;failure=null;origin=null;inputSha=null;\n        // -1 is a NEW unobserved local-index diagnostic before source a8d631, not a native store.\n        try{faults?.CaptureOwner(this);RunParsedReader(ini,limits,faults);}\n        catch(Exception error){failure=error.Message;stage=New_MomentumSpecifiedStage.Stopped;throw;}\n        finally\n        {\n            // NEW real lifetime end for per-call stack substitutes; shared General/vector/map survive.\n            if(worldBytes is not null){Array.Clear(worldBytes);worldBytes=null;}\n            if(temporary is not null){Array.Clear(temporary);temporary=null;temporaryKnown=0;}\n            sharedBusy=false;\n        }\n    }\n    private static void Validate(New_MomentumSpecifiedLimits limits)"
+        },
+        {
+          "before": "        Span<byte> sectionName=stackalloc byte[64];",
+          "after": "        section=0; // a8d631: every actual helper call starts the section loop at zero after General.\n        Span<byte> sectionName=stackalloc byte[64];"
+        }
+      ]
+    }
+  ]
+}

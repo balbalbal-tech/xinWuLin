@@ -1,0 +1,134 @@
+[
+  {
+    "name": "gate compares only zero",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: exact byte==1 gate, internal poison is not public warm-state import"
+  },
+  {
+    "name": "flag written before helper",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual shared writes already visible before INI release/flag"
+  },
+  {
+    "name": "normal null does not set flag",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: normal missing logs and returns before flag1, no INI acquire"
+  },
+  {
+    "name": "local write precedes gate",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: flag follows real Release and precedes all local writes"
+  },
+  {
+    "name": "actual INI Release skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: flag follows real Release and precedes all local writes"
+  },
+  {
+    "name": "failed INI emergency drain skipped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: targeted emergency cleanup physically drains only failed INI"
+  },
+  {
+    "name": "shared strict refusal swallowed",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL expected MomentumSpecifiedInjectedFailure strict shared-loop fault CheckSection"
+  },
+  {
+    "name": "source section reset omitted",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.ArgumentOutOfRangeException: Specified argument was out of the range of valid values. (Parameter 'index')"
+  },
+  {
+    "name": "old section index used for mapping",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: retry map stores use actual global vector.Count-1"
+  },
+  {
+    "name": "General reconstructed instead of retained",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.ObjectDisposedException: Cannot access a disposed object."
+  },
+  {
+    "name": "shared prefix vector reset on retry",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: retry startsSpecified0 and appends to SAME existing vector"
+  },
+  {
+    "name": "terminal old policy incorrectly forbids shared retry",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.InvalidOperationException: wrong terminal shared profile"
+  },
+  {
+    "name": "failed per-call temporary retained physically",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: failed per-attempt temporary is physically cleared/drop"
+  },
+  {
+    "name": "diagnostic records facts without prefix copy",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: exact50B owned diagnostic/no newline"
+  },
+  {
+    "name": "diagnostic extent changed",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: exact50B owned diagnostic/no newline"
+  },
+  {
+    "name": "local plusC loses ten",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual source byte 12"
+  },
+  {
+    "name": "memset incorrectly covers whole local object",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual source byte 12"
+  },
+  {
+    "name": "CLR zeros incorrectly become source known",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: flag follows real Release and precedes all local writes"
+  },
+  {
+    "name": "failed local allocation not actually disposed",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: loop exception never returns normally or writes local tail"
+  },
+  {
+    "name": "local member incorrectly owns shared state",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.ObjectDisposedException: Cannot access a disposed object."
+  },
+  {
+    "name": "shared diagnostic backing not dropped",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: shared owner really clears/drop rules and diagnostic backing"
+  },
+  {
+    "name": "cleanup error incorrectly becomes normal return",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL expected Exception actual INI Release fault"
+  }
+]

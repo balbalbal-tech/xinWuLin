@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "1a452dd8415213dba2c82a8d664ca7ba4ba878ec",
+  "frozenManifestSha256": "14eaa3c667584db58bdea540569886a3a5aee0ea51c80e84907e68a0d08d63a8",
+  "payloadFilesIncludingManifest": 30,
+  "existingProductionChanges": 2,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newAssertionsEach": 3453,
+    "injectedFailurePrefixes": 37,
+    "unchangedCurrentBehavioralSuitesEach": 16,
+    "newStaticNegativeChecks": 63,
+    "exactHistoricalSourceSnapshots": [
+      251,
+      154,
+      102
+    ],
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0,
+    "priorWorkerHistoricalBuildsExplicitlyReused": true
+  },
+  "workerEvidence": {
+    "compiledMutantsKilled": 22,
+    "freshSnapshotFiles": 279
+  },
+  "parentLogSha256": {
+    "player-momentum-parent-tests.txt": "37f25bc88fe074e7cee92a6b0dfcc5626640acb6cb29338cf687c412f08f1d91",
+    "player-momentum-parent-clean-final.txt": "e32f1b78bf2f3f267acea7dd6e7a4ef02a705fbcb67e16e4cd8a8ebff1e77b8e"
+  },
+  "boundaries": [
+    "Actual shared General/vector/map owner is updated in source order before real INI Release; retries preserve prior effects.",
+    "Attempt byte becomes1 after normal helper return, including actual Missing and short-read null; exceptions do not fabricate that return.",
+    "Local52-byte footprint follows gate; global rules and local lifetime remain separate.",
+    "NEW raw50-byte diagnostic destination and targeted managed cleanup do not claim stdout/libc/native unwind equivalence.",
+    "Exclusive-use guards are inspected; direct reentrant and concurrent use is not certified by this slice.",
+    "No complete KPlayer, entity-pool materialization, original GS/native/Lua execution or ServerReady claim.",
+    "Initial-member inventory29 to28 reflects independent momentum closure; complete composition remains unimplemented."
+  ]
+}

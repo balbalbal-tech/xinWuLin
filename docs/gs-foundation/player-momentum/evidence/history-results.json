@@ -1,0 +1,77 @@
+[
+  {
+    "check": "ini-file-load-static",
+    "exit": 0,
+    "tail": "PASS: 9 full spans, 12 direct calls, 26 branch/store/call-site witnesses, 8 virtual slots"
+  },
+  {
+    "check": "ini-file-load-build-Debug",
+    "exit": 0,
+    "tail": "    0 Error(s)\n\nTime Elapsed 00:00:19.27"
+  },
+  {
+    "check": "ini-file-load-Debug",
+    "exit": 0,
+    "tail": "PASS: 1126 assertions; 52 deterministic exceptional prefixes; same-arena file load and original17/152 ->16/464 ->Release/reuse"
+  },
+  {
+    "check": "ini-file-load-build-Release",
+    "exit": 0,
+    "tail": "    0 Error(s)\n\nTime Elapsed 00:00:19.29"
+  },
+  {
+    "check": "ini-file-load-Release",
+    "exit": 0,
+    "tail": "PASS: 1126 assertions; 52 deterministic exceptional prefixes; same-arena file load and original17/152 ->16/464 ->Release/reuse"
+  },
+  {
+    "check": "momentum-owned-reader-static",
+    "exit": 0,
+    "tail": "PASS: original normal/unwind Release callsites and exact two-source composition delta"
+  },
+  {
+    "check": "momentum-owned-reader-build-Debug",
+    "exit": 0,
+    "tail": "    0 Error(s)\n\nTime Elapsed 00:00:14.21"
+  },
+  {
+    "check": "momentum-owned-reader-Debug",
+    "exit": 0,
+    "tail": "PASS: 857 assertions; same owned INI reader General/Specified; real Release and same-body reuse"
+  },
+  {
+    "check": "momentum-owned-reader-build-Release",
+    "exit": 0,
+    "tail": "    0 Error(s)\n\nTime Elapsed 00:00:14.15"
+  },
+  {
+    "check": "momentum-owned-reader-Release",
+    "exit": 0,
+    "tail": "PASS: 857 assertions; same owned INI reader General/Specified; real Release and same-body reuse"
+  },
+  {
+    "check": "momentum-specified-static",
+    "exit": 0,
+    "tail": "PASS: exact Specified caller order, temporary writes, bounded append/source allocator boundaries and WorldID primitives; NEW map profile distinct"
+  },
+  {
+    "check": "momentum-specified-build-Debug",
+    "exit": 0,
+    "tail": "    0 Error(s)\n\nTime Elapsed 00:00:13.64"
+  },
+  {
+    "check": "momentum-specified-Debug",
+    "exit": 0,
+    "tail": "Real input: 16 rules / 464 mappings, NEW allocated bytes for file+INI+General+vector+registry=210224; no Player pool\nPASS: 943 assertions; actual original-order Specified vector and world map; NEW registry profile"
+  },
+  {
+    "check": "momentum-specified-build-Release",
+    "exit": 0,
+    "tail": "    0 Error(s)\n\nTime Elapsed 00:00:14.33"
+  },
+  {
+    "check": "momentum-specified-Release",
+    "exit": 0,
+    "tail": "Real input: 16 rules / 464 mappings, NEW allocated bytes for file+INI+General+vector+registry=210224; no Player pool\nPASS: 943 assertions; actual original-order Specified vector and world map; NEW registry profile"
+  }
+]
