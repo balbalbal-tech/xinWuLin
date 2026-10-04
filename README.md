@@ -1,6 +1,6 @@
 # 新武林 · GS 静态重建与 Godot 客户端
 
-## 当前方向（2026-10-03）
+## 当前方向（2026-10-04）
 
 当前主线是静态分析旧 GS，并让自有 .NET 服务端读取其配套配置：先恢复启动/配置与 KAPK、连接与会话/协议分发，再恢复地图和 NPC/玩家心跳，之后接玩法。尽量沿用有符号或直接证据的原类名、函数名；未知字段明确标注推断。原 GS 程序不执行。
 
@@ -16,7 +16,9 @@
 
 `server/GS/` 是当前逐项恢复的独立 .NET 基础模块；`tools/GsConfigInspect/` 是可运行的原配置查询入口。它可读取显式提供的原 PAK/INI、泉州 region、NPC 定义及脚本启动表，显示来源、哈希与未恢复边界。修改显式 loose 配置会改变实际查询结果。
 
-这是只读输入与状态查询，尚不启动登录、世界实体或 Lua，`ServerReady` 始终为 false。原文件绑定、运行命令和完整回归见 [配置入口](docs/gs-foundation/bootstrap/README.md)、[NPC 查询](docs/gs-foundation/npc-inspection/README.md) 、[脚本配置查询](docs/gs-foundation/script-inspection/README.md) 和 [原坐标点查询](docs/gs-foundation/point-inspection/README.md)。包、原 GS 可执行文件及凭据不在这些新模块的提交中。
+`tools/GsNpcPoolInspect/` 另提供[实际池生命周期入口](docs/gs-foundation/npc-pool-cli/README.md)：显式读取 2000 槽部署配置，构造首块 199 个真实对象，或验证全部 1990 个可用槽及释放。模板首字段、Momentum General 和 Lua 栈/字符串/关键字等独立模块的完成范围见基础阶段索引。
+
+这些入口尚不启动登录、世界实体或 Lua 脚本，`ServerReady` 始终为 false。原文件绑定、运行命令和完整回归见 [配置入口](docs/gs-foundation/bootstrap/README.md)、[NPC 查询](docs/gs-foundation/npc-inspection/README.md) 、[脚本配置查询](docs/gs-foundation/script-inspection/README.md) 和 [原坐标点查询](docs/gs-foundation/point-inspection/README.md)。包、原 GS 可执行文件及凭据不在这些新模块的提交中。
 
 ## 历史 Godot 联机基线
 
