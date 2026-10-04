@@ -42,6 +42,9 @@ public sealed class Recovered_BaseCompatibilityPrefix : IDisposable
         _startup = startup; _tail = tail; _stackStringBudget = maximumStackStringReferenceBytes; _nodeReferenceBudget = maximumNodeReferenceBytes; _nodeLinkBudget = maximumNodeLinkBytes;
         lock (ClaimLock) { if (Claims.TryGetValue(startup, out _)) throw new InvalidOperationException("NEW one-shot compatibility loop already claimed."); Claims.Add(startup, this); }
     }
+    internal bool NewBaseReturnedFor(Recovered_ColdStartup startup)
+        => ReferenceEquals(_startup, startup) && _tail is not null && _tail.NewStoppedForOneUpvalue(startup) &&
+           OriginalBaseLibraryReturnedNormally && CompletedEntries == 4;
     private static ReadOnlySpan<byte> Name(int index) => index switch
     { 0 => "foreachvar"u8, 1 => "nextvar"u8, 2 => "rawgetglobal"u8, 3 => "rawsetglobal"u8, _ => throw new ArgumentOutOfRangeException(nameof(index)) };
     private static ReadOnlySpan<byte> CString(int index) => index switch

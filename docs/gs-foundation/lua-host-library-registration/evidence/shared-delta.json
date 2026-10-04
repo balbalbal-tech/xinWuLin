@@ -1,0 +1,26 @@
+{
+  "changes": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+      "beforeSha256": "4a4236170fcf8f18986dca76ff3c1be99388f115d72cfac9098173a3567e512a",
+      "afterSha256": "0e0e6e4b6b1770fd3a9b9c81ac8577d49ae6ba6ed56a4b7efbde80aa86a8c0e9",
+      "replacements": [
+        {
+          "before": "public enum Recovered_StartupFunctionIdentity { ErrorReporterAtF8e328, BaseAlertAtF950f4, BaseErrorMessageAtF95143, BaseCallAtF95ce0, BaseCollectGarbageAtF95a5a, BaseCopyTagMethodsAtF956f1, BaseDoFileAtF95c7e, BaseDoStringAtF95bdd, BaseErrorAtF95559, BaseForEachAtF96181, BaseForEachIAtF9609b, BaseGcInfoAtF959d5, BaseGetGlobalAtF955e5, BaseGetTagMethodAtF95951, BaseGlobalsAtF95754, BaseNewTagAtF956c2, BaseNextAtF95aef, BasePrintAtF952cf, BaseRawGetAtF957bc, BaseRawSetAtF95807, BaseSetGlobalAtF95599, BaseSetTagAtF95665, BaseSetTagMethodAtF95863, BaseTagAtF95620, BaseToNumberAtF953e8, BaseToStringAtF95ebd, BaseTypeAtF95a98, BaseAssertAtF9625f, BaseGetNAtF962d1, BaseSortAtF96a7e, BaseTInsertAtF9631b, BaseTRemoveAtF96428, BaseUsePackAtF96539, BaseCurPackAtF965c4, CompatibilityDeprecatedAtF96b0c }\n",
+          "after": "public enum Recovered_StartupFunctionIdentity { ErrorReporterAtF8e328, BaseAlertAtF950f4, BaseErrorMessageAtF95143, BaseCallAtF95ce0, BaseCollectGarbageAtF95a5a, BaseCopyTagMethodsAtF956f1, BaseDoFileAtF95c7e, BaseDoStringAtF95bdd, BaseErrorAtF95559, BaseForEachAtF96181, BaseForEachIAtF9609b, BaseGcInfoAtF959d5, BaseGetGlobalAtF955e5, BaseGetTagMethodAtF95951, BaseGlobalsAtF95754, BaseNewTagAtF956c2, BaseNextAtF95aef, BasePrintAtF952cf, BaseRawGetAtF957bc, BaseRawSetAtF95807, BaseSetGlobalAtF95599, BaseSetTagAtF95665, BaseSetTagMethodAtF95863, BaseTagAtF95620, BaseToNumberAtF953e8, BaseToStringAtF95ebd, BaseTypeAtF95a98, BaseAssertAtF9625f, BaseGetNAtF962d1, BaseSortAtF96a7e, BaseTInsertAtF9631b, BaseTRemoveAtF96428, BaseUsePackAtF96539, BaseCurPackAtF965c4, CompatibilityDeprecatedAtF96b0c, HostErrorMessageAtF98d65, HostClockAtF9887e, HostDateAtF98ad8, HostDebugAtF98cb1, HostExecuteAtF98725, HostExitAtF98c7a, HostGetEnvAtF9883b, HostRemoveAtF98766, HostRenameAtF987a8, HostSetLocaleAtF98bce, HostTmpNameAtF9880c }\n"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_BaseCompatibility.cs",
+      "beforeSha256": "4235874ec8f1f85b579aa2e20bf151c1be0a382731a4c62a3f8df15512f081d4",
+      "afterSha256": "d4a4a3c03663648fd1efdc777bf031bfbabd728fe2fafe07d7559996962f42d8",
+      "replacements": [
+        {
+          "before": "    private static ReadOnlySpan<byte> Name(int index) => index switch\n",
+          "after": "    internal bool NewBaseReturnedFor(Recovered_ColdStartup startup)\n        => ReferenceEquals(_startup, startup) && _tail is not null && _tail.NewStoppedForOneUpvalue(startup) &&\n           OriginalBaseLibraryReturnedNormally && CompletedEntries == 4;\n    private static ReadOnlySpan<byte> Name(int index) => index switch\n"
+        }
+      ]
+    }
+  ]
+}

@@ -639,6 +639,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The40-call entry](player-construction-prefix40/README.md) directly holds the three accepted +875a8/+90be8/+90e88 members in the actual Player owner, preserving fixed33/34/37 and the same +268 identity. Independent Debug/Release each pass1,981,144 checks/87 failure cases;51 source negatives, five reversible changes,514 unchanged dependencies and the latest clean server build pass0/0. [Integration evidence](player-construction-prefix40-integration.json) distinguishes the worker’s before/current comparison and fourteen killed compiled mutants. Two old tests change only their strict API-shape assertion. One warm40 operation allocates404,184 CLR bytes,42,256 above37; this is not native size or pool capacity. The path stops before4d930e→92dba8/+90ec8;21 independent positions and full Player remain unresolved.
 
+## Stage 146: actual eleven-entry host registration
+
+[The fixed host table](lua-host-library-registration/README.md) creates eleven actual zero-upvalue closures on the same receiver, replaces the original error entry, preserves mixed string/upvalue values and performs three real relocations plus64→128 string-bucket growth. Independent Release acceptance passes54 scenarios/562 checks,24,897 source/full-graph checks and23 compatibility checks;521 exact dependencies and the latest clean server build pass0/0. [Integration evidence](lua-host-library-registration-integration.json) distinguishes the worker’s12 builds and12 identical old JSON outputs. Final state has69 strings,51 closures,top0,firstfree34 and sourceB0=169883. Function identities remain inert; execution stops before f991cc→f869de(16), so userdata, standard streams and host return remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

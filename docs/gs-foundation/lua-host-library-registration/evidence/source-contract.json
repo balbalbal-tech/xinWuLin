@@ -1,0 +1,63 @@
+{
+  "fixedDomain": "actual11 records at1c1e080 via f9fb53; each nup0 closure has fixed non-executable symbol identity",
+  "sourceCalls": [
+    "host f67f8c -> f993bb",
+    "f993da -> f9fb53 count11",
+    "each f9fb8f -> f85b35 nup0",
+    "each f9fbae -> f86223 global assign/pop",
+    "f9fbc0 returns",
+    "f993e6 enters f991b3",
+    "stop before f991cc -> f869de(16)"
+  ],
+  "normal": {
+    "strings": 69,
+    "closures": 51,
+    "top": 0,
+    "b0": 169883,
+    "nodes": 64,
+    "firstfree": 34,
+    "stringBuckets": 128,
+    "valueSlots": [
+      6,
+      50,
+      49,
+      48,
+      46,
+      60,
+      51,
+      15,
+      4,
+      26,
+      49
+    ],
+    "relocations": [
+      [
+        60,
+        44,
+        22
+      ],
+      [
+        51,
+        43,
+        9
+      ],
+      [
+        49,
+        37,
+        11
+      ]
+    ],
+    "sourceIncrement": 1293,
+    "newTrackedBackingIncrement": 2650
+  },
+  "duplicate": "entry0 _ERRORMESSAGE hits same actual key object and replaces old owned closure atnode6; prior closure remains owned",
+  "stringGrowth": "entry6 getenv inserts string65 before real64-to128 bucket growth; failure retains pushed closure/interned string and stops before lookup",
+  "oldCaptureDomain": "unchanged original zero-upvalue identity set",
+  "nextGap": "real userdata producer for16-byte payload; no userdata placeholder or FILE pointer supplied",
+  "forbiddenEffects": [
+    "native function execution",
+    "environment reads by registered functions",
+    "userdata or stream creation"
+  ],
+  "nativeExecution": false
+}

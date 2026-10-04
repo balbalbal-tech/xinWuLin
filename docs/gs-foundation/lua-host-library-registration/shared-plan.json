@@ -1,0 +1,18 @@
+{
+  "baseCommit": "df9d0cfbfb6c003c4517e7958f15147c2d43843c",
+  "changes": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+      "beforeSha256": "4a4236170fcf8f18986dca76ff3c1be99388f115d72cfac9098173a3567e512a"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_BaseCompatibility.cs",
+      "beforeSha256": "4235874ec8f1f85b579aa2e20bf151c1be0a382731a4c62a3f8df15512f081d4"
+    }
+  ],
+  "newSources": [
+    "server/GS/LuaFreshTable/Recovered_HostLibraryClosure.cs",
+    "server/GS/LuaContextArrayOwned/Recovered_HostLibraryRegistration.cs"
+  ],
+  "boundary": "f991cc before f869de(16); no userdata/std stream operation"
+}

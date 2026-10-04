@@ -1,0 +1,59 @@
+{
+  "format": 1,
+  "changes": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+      "beforeSha256": "4a4236170fcf8f18986dca76ff3c1be99388f115d72cfac9098173a3567e512a",
+      "afterSha256": "0e0e6e4b6b1770fd3a9b9c81ac8577d49ae6ba6ed56a4b7efbde80aa86a8c0e9",
+      "replacements": [
+        {
+          "before": "public enum Recovered_StartupFunctionIdentity { ErrorReporterAtF8e328, BaseAlertAtF950f4, BaseErrorMessageAtF95143, BaseCallAtF95ce0, BaseCollectGarbageAtF95a5a, BaseCopyTagMethodsAtF956f1, BaseDoFileAtF95c7e, BaseDoStringAtF95bdd, BaseErrorAtF95559, BaseForEachAtF96181, BaseForEachIAtF9609b, BaseGcInfoAtF959d5, BaseGetGlobalAtF955e5, BaseGetTagMethodAtF95951, BaseGlobalsAtF95754, BaseNewTagAtF956c2, BaseNextAtF95aef, BasePrintAtF952cf, BaseRawGetAtF957bc, BaseRawSetAtF95807, BaseSetGlobalAtF95599, BaseSetTagAtF95665, BaseSetTagMethodAtF95863, BaseTagAtF95620, BaseToNumberAtF953e8, BaseToStringAtF95ebd, BaseTypeAtF95a98, BaseAssertAtF9625f, BaseGetNAtF962d1, BaseSortAtF96a7e, BaseTInsertAtF9631b, BaseTRemoveAtF96428, BaseUsePackAtF96539, BaseCurPackAtF965c4, CompatibilityDeprecatedAtF96b0c }\n",
+          "after": "public enum Recovered_StartupFunctionIdentity { ErrorReporterAtF8e328, BaseAlertAtF950f4, BaseErrorMessageAtF95143, BaseCallAtF95ce0, BaseCollectGarbageAtF95a5a, BaseCopyTagMethodsAtF956f1, BaseDoFileAtF95c7e, BaseDoStringAtF95bdd, BaseErrorAtF95559, BaseForEachAtF96181, BaseForEachIAtF9609b, BaseGcInfoAtF959d5, BaseGetGlobalAtF955e5, BaseGetTagMethodAtF95951, BaseGlobalsAtF95754, BaseNewTagAtF956c2, BaseNextAtF95aef, BasePrintAtF952cf, BaseRawGetAtF957bc, BaseRawSetAtF95807, BaseSetGlobalAtF95599, BaseSetTagAtF95665, BaseSetTagMethodAtF95863, BaseTagAtF95620, BaseToNumberAtF953e8, BaseToStringAtF95ebd, BaseTypeAtF95a98, BaseAssertAtF9625f, BaseGetNAtF962d1, BaseSortAtF96a7e, BaseTInsertAtF9631b, BaseTRemoveAtF96428, BaseUsePackAtF96539, BaseCurPackAtF965c4, CompatibilityDeprecatedAtF96b0c, HostErrorMessageAtF98d65, HostClockAtF9887e, HostDateAtF98ad8, HostDebugAtF98cb1, HostExecuteAtF98725, HostExitAtF98c7a, HostGetEnvAtF9883b, HostRemoveAtF98766, HostRenameAtF987a8, HostSetLocaleAtF98bce, HostTmpNameAtF9880c }\n"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_BaseCompatibility.cs",
+      "beforeSha256": "4235874ec8f1f85b579aa2e20bf151c1be0a382731a4c62a3f8df15512f081d4",
+      "afterSha256": "d4a4a3c03663648fd1efdc777bf031bfbabd728fe2fafe07d7559996962f42d8",
+      "replacements": [
+        {
+          "before": "    private static ReadOnlySpan<byte> Name(int index) => index switch\n",
+          "after": "    internal bool NewBaseReturnedFor(Recovered_ColdStartup startup)\n        => ReferenceEquals(_startup, startup) && _tail is not null && _tail.NewStoppedForOneUpvalue(startup) &&\n           OriginalBaseLibraryReturnedNormally && CompletedEntries == 4;\n    private static ReadOnlySpan<byte> Name(int index) => index switch\n"
+        }
+      ]
+    }
+  ],
+  "newSources": [
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_HostLibraryClosure.cs",
+      "sha256": "443d8e7e4db7e03f60d5c53375984ceacaa5a574d6120f19f9e244c1763ca423"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_HostLibraryRegistration.cs",
+      "sha256": "4a09f5b6f64309a21bfffe8e35d4b2397189c192cde527a8314784b2f3bc5e9e"
+    }
+  ],
+  "requiredEvidence": [
+    {
+      "path": "docs/gs-foundation/lua-host-library-registration/evidence/shared-delta.json",
+      "sha256": "216663202034bd9e461e88cf0957856358b095b74bfbcee080d41848f1d9f00f"
+    },
+    {
+      "path": "docs/gs-foundation/lua-host-library-registration/evidence/dependency-baseline.json",
+      "sha256": "68aec0e78e505640ce0e00f96d7142b7fac7c1dd847a98ccd3be892b68ef69fd"
+    },
+    {
+      "path": "docs/gs-foundation/lua-host-library-registration/evidence/source-contract.json",
+      "sha256": "e5f1eb0199c28ff4bc92d65a19376c3f340f81aae50d18c245e31f6d91f541ac"
+    },
+    {
+      "path": "docs/gs-foundation/lua-host-library-registration/evidence/elf-witness.json",
+      "sha256": "c8f61b7657b731f6f8ba3d356cac96ef4eff41ad1d4b2073511ab140e538feb0"
+    },
+    {
+      "path": "docs/gs-foundation/lua-host-library-registration/evidence/selected-instructions.asm",
+      "sha256": "14422540d0b536bc3dce5f2b4c4d0cacc8f1efffe3afad7e0c6d369ba8a20133"
+    }
+  ]
+}
