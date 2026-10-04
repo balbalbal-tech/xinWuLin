@@ -1,0 +1,191 @@
+using System.Runtime.ExceptionServices;
+using Jianxia2.Server.GS.Actors;
+using Jianxia2.Server.GS.Adaptations;
+using Jianxia2.Server.GS.PlayerMomentum;
+namespace Jianxia2.Server.GS.PlayerConstructionPrefix;
+
+public enum New_PlayerPrefixStage { Constructing,PendingMemberAt4d9290,Disposed,CleanupIncomplete }
+public enum New_PlayerPrefixByteKind { Unknown,Scalar,SymbolicVtable,SelfReference,OwnerReference,SymbolicFunction,NewBackingIdentity }
+public readonly record struct New_PlayerPrefixByte(New_PlayerPrefixByteKind Kind,byte? Value,int? SymbolicAddress,int? ReferencePlayerOffset,string? Symbol);
+public readonly record struct New_PlayerPrefixObservation(New_PlayerPrefixStage Stage,int ReturnedCalls,int? LastReturnedSite,int NextCallSite,int LiveHeldObjects,bool PlayerVptrWritten);
+public enum New_PlayerPrefixReleaseKind { NewReferenceDrop,ExistingComponentDispose }
+public readonly record struct New_PlayerPrefixRelease(int Ordinal,int PlayerOffset,New_PlayerPrefixReleaseKind Kind);
+
+/// <summary>Guarded view routes every read to the same held objects. It retains no raw child/backing.</summary>
+public sealed class New_PlayerPrefixView
+{
+ readonly New_PlayerConstructionPrefix owner;
+ internal New_PlayerPrefixView(New_PlayerConstructionPrefix owner){this.owner=owner;}
+ public New_PlayerPrefixByte ObserveByte(int offset)=>owner.ObserveByte(offset);
+ public int StringByteLength=>owner.ReadStringLength();
+ public bool Child268ReferencesThisOwner=>owner.CheckSelfOwner();
+ public int ReadGeneralDword(int offset)=>owner.ReadGeneral(offset);
+ public int ReadRuleDword(int rule,int offset)=>owner.ReadRule(rule,offset);
+ public bool TryGetWorldRuleIndex(int id,out int index)=>owner.FindWorld(id,out index);
+}
+/// <summary>NEW cleanup error retains the private partial owner solely for retrying actual cleanup.
+/// It grants no constructed Player, active slot, identity or native completion.</summary>
+public sealed class New_PlayerPrefixCleanupException : Exception
+{
+ readonly New_PlayerConstructionPrefix owner;
+ internal New_PlayerPrefixCleanupException(New_PlayerConstructionPrefix owner,Exception error):base("NEW prefix cleanup incomplete; actual held references retained",error){this.owner=owner;}
+ public void New_RetryCleanup()=>owner.Dispose();
+}
+
+/// <summary>Actual finite source-order composition of the first33 calls of4d9010.
+/// Borrows the one existing momentum globals owner. Stops before4d9290; not KPlayer/pool readiness.
+/// Managed reference slots are compact and do not allocate the native0x92e90 root layout.</summary>
+public sealed class New_PlayerConstructionPrefix : IDisposable
+{
+ readonly object?[] held=new object?[33];
+ readonly New_PlayerPrefixRelease[] releases=new New_PlayerPrefixRelease[33];
+ New_PlayerMomentumGlobals? globals;
+ int completed,released;bool playerVptr,closing;
+ New_PlayerPrefixStage stage=New_PlayerPrefixStage.Constructing;
+ internal Action<New_PlayerConstructionPrefix,New_PlayerPrefixTestPoint,int>? Fault;
+ private New_PlayerConstructionPrefix(New_PlayerMomentumGlobals globals){this.globals=globals;}
+ public static New_PlayerConstructionPrefix New_ConstructPrefixAt4d9010(New_PlayerMomentumGlobals globals)
+ {ArgumentNullException.ThrowIfNull(globals);return Construct(globals,null);}
+ static New_PlayerConstructionPrefix Construct(New_PlayerMomentumGlobals globals,Action<New_PlayerConstructionPrefix,New_PlayerPrefixTestPoint,int>? fault)
+ {
+  var s=new New_PlayerConstructionPrefix(globals){Fault=fault};
+  try
+  {
+   for(int i=0;i<33;i++)
+   {
+    s.At(New_PlayerPrefixTestPoint.BeforeCall,i);
+    // One explicit direct managed factory per actual source call. No supplied-success callback.
+    s.held[i]=s.ConstructOne(i);s.completed=i+1;s.At(New_PlayerPrefixTestPoint.AfterCall,i);
+    if(i==0){s.playerVptr=true;s.At(New_PlayerPrefixTestPoint.AfterPlayerVptr,0);} //4d903a, after actual base return
+   }
+   s.stage=New_PlayerPrefixStage.PendingMemberAt4d9290;s.At(New_PlayerPrefixTestPoint.BeforePublish,33);return s;
+  }
+  catch(Exception operation)
+  {
+   try{s.Dispose();}catch(Exception cleanup){throw new AggregateException("NEW prefix operation then cleanup errors",operation,cleanup);}
+   ExceptionDispatchInfo.Capture(operation).Throw();throw;
+  }
+ }
+ object ConstructOne(int index)=>index switch
+ {
+  0=>Recovered_CoreCharacterConstruction.Recovered_ConstructCoreAt4f3376(),
+  1=>Recovered_FreshTreeHeader.Recovered_ConstructAt4f3ebe(),
+  2=>Recovered_PlayerChildC0.Recovered_ConstructAt63016c(),
+  3=>Recovered_CMemberTongInfoConstruction.Recovered_ConstructAt828760(),
+  4=>Recovered_PlayerChild268<New_PlayerConstructionPrefix>.Recovered_ConstructAtAdd244(this),
+  5=>Recovered_PlayerChild2e0.Recovered_ConstructAt4f4032(),
+  6=>New_OwnedByteString.New_DefaultAt4d90aa(),
+  7=>Recovered_PlayerChild35c.Recovered_ConstructAt4f2ce2(),
+  8=>Recovered_PlayerChild3a8.Recovered_ConstructAt761718(),
+  9=>Recovered_PlayerChild50f8.Recovered_ConstructAt4f3438(),
+  10=>Recovered_PlayerChild5148.Recovered_ConstructAt54180c(),
+  11=>Recovered_PlayerChild51c8.Recovered_ConstructAt80133c(),
+  12=>New_OwnedPlayer52d8.New_ConstructWithManagedBacking(),
+  13=>Recovered_Player5b20Member.Recovered_ConstructAt5100ac(),
+  14=>Recovered_Player5b20Member.Recovered_ConstructAtA6396c(),
+  15=>Recovered_Player5b20Member.Recovered_ConstructAt52f1e4(),
+  16=>Recovered_Player5b20Member.Recovered_ConstructAtDb8ddc(),
+  17=>Recovered_Player5f00Member.Recovered_ConstructAt4ffd78(),
+  18=>Recovered_Player5f00Member.Recovered_ConstructAt4f247e(),
+  19=>Recovered_Player5f00Member.Recovered_ConstructAt4f24a4(),
+  20=>Recovered_Player5f00Member.Recovered_ConstructAt4b9cfa(),
+  21=>Recovered_Player5fa0Member.Recovered_ConstructAt4f3598(),
+  22=>Recovered_Player5fa0Member.Recovered_ConstructAt517060(),
+  23=>Recovered_Player5fa0Member.Recovered_ConstructAt4b9cfa(),
+  24=>Recovered_Player5fa0Member.Recovered_ConstructAt4f283c(),
+  25=>Recovered_Player6838Member.Recovered_ConstructAtAaa044(),
+  26=>Recovered_Player6838Member.Recovered_ConstructAt4f41c0(),
+  27=>Recovered_Player6838Member.Recovered_ConstructAt7e6104(),
+  28=>Recovered_Player6838Member.Recovered_ConstructAt51eba8(),
+  29=>globals!.Recovered_ConstructAtA8d350(),
+  30=>Recovered_Player87220Member.Recovered_ConstructAt4e8970(),
+  31=>Recovered_Player87220Member.Recovered_ConstructAt4f4248(),
+  32=>Recovered_Player87220Member.Recovered_ConstructAt4f2db6(),
+  _=>throw new ArgumentOutOfRangeException(nameof(index))
+ };
+ void At(New_PlayerPrefixTestPoint point,int index)=>Fault?.Invoke(this,point,index);
+ void Live(){if(stage is New_PlayerPrefixStage.Disposed or New_PlayerPrefixStage.CleanupIncomplete||closing)throw new ObjectDisposedException(nameof(New_PlayerConstructionPrefix));}
+ T Required<T>(int i)where T:class{Live();return held[i] as T??throw new InvalidOperationException("Source call has not returned for this held child");}
+ public New_PlayerPrefixObservation Observe()=>new(stage,completed,completed==0?null:PlayerPrefixSourceFacts.Calls[completed-1].Site,completed<33?PlayerPrefixSourceFacts.Calls[completed].Site:0x4d9290,held.Count(x=>x is not null),playerVptr);
+ public New_PlayerPrefixCall[] CopyReturnedCalls()=>PlayerPrefixSourceFacts.Calls[..completed];
+ public New_PlayerPrefixRelease[] CopyExecutedReleases()=>releases[..released];
+ public New_PlayerPrefixView BorrowView(){Live();return new(this);}
+ internal int ReadStringLength()=>Required<New_OwnedByteString>(6).ByteLength;
+ internal bool CheckSelfOwner(){var x=Required<Recovered_PlayerChild268<New_PlayerConstructionPrefix>>(4);return x.OwnerAt08.IsKnown&&ReferenceEquals(x.OwnerAt08.Value,this);}
+ internal int ReadGeneral(int offset)=>Required<Recovered_KPlayerMomentum>(29).BorrowGeneralView().ReadDword(offset);
+ internal int ReadRule(int rule,int offset)=>Required<Recovered_KPlayerMomentum>(29).BorrowRule(rule).ReadDword(offset);
+ internal bool FindWorld(int id,out int index)=>Required<Recovered_KPlayerMomentum>(29).TryGetWorldRuleIndex(id,out index);
+ static New_PlayerPrefixByte Scalar(byte? b)=>b.HasValue?new(New_PlayerPrefixByteKind.Scalar,b,null,null,null):default;
+ static New_PlayerPrefixByte Symbol(New_PlayerPrefixByteKind kind,int? address=null,int? target=null,string? name=null)=>new(kind,null,address,target,name);
+ static New_PlayerPrefixByte Tree(Recovered_FreshTreeHeader t,int rel,int origin)
+ {
+  if(rel>=8&&rel<12)return Scalar(unchecked((byte)((uint)t.DwordAt08>>(8*(rel-8)))));
+  if(rel>=16&&rel<24)return t.RootAt10 is null?Scalar(0):default;
+  if(rel>=24&&rel<40)return ReferenceEquals(rel<32?t.LeftAt18:t.RightAt20,t.HeaderAt08)?Symbol(New_PlayerPrefixByteKind.SelfReference,target:origin+8):default;
+  if(rel>=40&&rel<48)return Scalar(unchecked((byte)(t.CountAt28>>(8*(rel-40)))));return default;
+ }
+ public New_PlayerPrefixByte ObserveByte(int offset)
+ {
+  Live();if(offset<0)throw new ArgumentOutOfRangeException(nameof(offset));
+  int index=-1;for(int i=0;i<completed;i++)if(offset>=PlayerPrefixSourceFacts.Calls[i].PlayerOffset)index=i;
+  if(index<0||held[index] is not {} value)return default;
+  var call=PlayerPrefixSourceFacts.Calls[index];int r=offset-call.PlayerOffset;if(r>=call.RepresentedExtent)return default;
+  switch(value)
+  {
+   case Recovered_CoreCharacterConstruction core:
+    if(r<8)return Symbol(New_PlayerPrefixByteKind.SymbolicVtable,playerVptr?0x1c20cf0:null,name:playerVptr?"_ZTV7KPlayer+16":"KCoreObject");
+    if(r>=16&&r<64)return Tree(core.CoreChildAt10.TreeAt00,r-16,16);
+    if(r>=64)return Tree(core.CoreChildAt10.TreeAt30,r-64,64);return default;
+   case Recovered_FreshTreeHeader t:return Tree(t,r,call.PlayerOffset);
+   case Recovered_PlayerChildC0 c:return Scalar(c.Recovered_ObserveRelativeByte(r));
+   case Recovered_CMemberTongInfoConstruction c:
+    var b1=c.Recovered_ObserveRelativeByte(r);return b1.Kind==Recovered_PlayerChild1a0ByteKind.SymbolicVtable?Symbol(New_PlayerPrefixByteKind.SymbolicVtable,name:c.SourceVtable.Symbol):Scalar(b1.RawSourceByte);
+   case Recovered_PlayerChild268<New_PlayerConstructionPrefix> c:
+    var b2=c.Recovered_ObserveRelativeByte(r);return b2.Kind==Recovered_PlayerChild268ByteKind.OwnerReference?CheckSelfOwner()?Symbol(New_PlayerPrefixByteKind.OwnerReference,target:0):default:Scalar(b2.RawSourceByte);
+   case Recovered_PlayerChild2e0 c:return Scalar(c.Recovered_ObserveRelativeByte(r));
+   case Recovered_PlayerChild35c c:return Scalar(c.Recovered_ObserveRelativeByte(r));
+   case Recovered_PlayerChild3a8 c:
+    var b3=c.ObserveRelativeByte(r);return b3.Kind==Recovered_Player3a8ByteKind.SelfReference?Symbol(New_PlayerPrefixByteKind.SelfReference,target:call.PlayerOffset+b3.ReferenceOffset):Scalar(b3.RawValue);
+   case Recovered_PlayerChild50f8 c:
+    var b4=c.ObserveRelativeByte(r);return b4.Kind==Recovered_Player50f8ByteKind.SelfReference?Symbol(New_PlayerPrefixByteKind.SelfReference,target:call.PlayerOffset+b4.ReferenceOffset):Scalar(b4.RawValue);
+   case Recovered_PlayerChild5148 c:return Cohort(c.ObserveRelativeByte(r),call.PlayerOffset);
+   case Recovered_PlayerChild51c8 c:return Cohort(c.ObserveRelativeByte(r),call.PlayerOffset);
+   case New_OwnedPlayer52d8 c:
+    var b5=c.ObserveRelativeByte(r);return b5.Kind==New_Player52d8ByteKind.NewManagedBackingIdentity?Symbol(New_PlayerPrefixByteKind.NewBackingIdentity):Scalar(b5.RawValue);
+   case Recovered_Player5b20Member c:
+    var b6=c.ObserveRelativeByte(r);return b6.Kind==Recovered_Player5b20ByteKind.FunctionIdentity?Symbol(New_PlayerPrefixByteKind.SymbolicFunction,b6.Function!.SourceAddress,name:b6.Function.OriginalSymbol):Scalar(b6.RawValue);
+   case Recovered_Player5f00Member c:
+    var b7=c.ObserveRelativeByte(r);return b7.Kind switch{Recovered_Player5f00ByteKind.SymbolicVtable=>Symbol(New_PlayerPrefixByteKind.SymbolicVtable,b7.SourceAddress),Recovered_Player5f00ByteKind.SelfReference=>Symbol(New_PlayerPrefixByteKind.SelfReference,target:call.PlayerOffset+b7.TargetOffset),_=>Scalar(b7.RawValue)};
+   case Recovered_Player5fa0Member c:
+    var b8=c.ObserveRelativeByte(r);return b8.Kind switch{Recovered_Player5fa0ByteKind.SymbolicVtable=>Symbol(New_PlayerPrefixByteKind.SymbolicVtable,b8.SourceAddress),Recovered_Player5fa0ByteKind.SelfReference=>Symbol(New_PlayerPrefixByteKind.SelfReference,target:call.PlayerOffset+b8.TargetOffset),_=>Scalar(b8.RawValue)};
+   case Recovered_Player6838Member c:return Scalar(c.ObserveRelativeByte(r));
+   case Recovered_KPlayerMomentum c:return Scalar(c.ObserveLogicalByte(r).Value);
+   case Recovered_Player87220Member c:
+    var b9=c.ObserveRelativeByte(r);return b9.Kind switch{Recovered_Player87220ByteKind.SymbolicFunction=>Symbol(New_PlayerPrefixByteKind.SymbolicFunction,b9.SourceFunctionAddress),Recovered_Player87220ByteKind.SelfReference=>Symbol(New_PlayerPrefixByteKind.SelfReference,target:call.PlayerOffset+b9.TargetOffset),_=>Scalar(b9.RawValue)};
+   default:return default;
+  }
+ }
+ static New_PlayerPrefixByte Cohort(Recovered_CohortByte b,int origin)=>b.Kind switch{Recovered_CohortByteKind.SymbolicVtable=>Symbol(New_PlayerPrefixByteKind.SymbolicVtable,b.SymbolicValue),Recovered_CohortByteKind.SelfReference=>Symbol(New_PlayerPrefixByteKind.SelfReference,target:origin+b.SymbolicValue),_=>Scalar(b.RawValue)};
+ public void Dispose()
+ {
+  if(stage==New_PlayerPrefixStage.Disposed)return;if(closing)throw new InvalidOperationException("NEW exclusive prefix cleanup required");closing=true;
+  List<Exception>? errors=null;
+  for(int i=completed-1;i>=0;i--)
+  {
+   if(held[i] is not {} child)continue;
+   try
+   {
+    bool resource=child is IDisposable;if(child is IDisposable d)d.Dispose();
+    held[i]=null;releases[released++]=new(i,PlayerPrefixSourceFacts.Calls[i].PlayerOffset,resource?New_PlayerPrefixReleaseKind.ExistingComponentDispose:New_PlayerPrefixReleaseKind.NewReferenceDrop);
+    At(New_PlayerPrefixTestPoint.AfterRelease,i);
+   }
+   catch(Exception e){(errors??=[]).Add(e);} // continue draining later actual owned resources
+  }
+  globals=null;closing=false;stage=held.Any(x=>x is not null)?New_PlayerPrefixStage.CleanupIncomplete:New_PlayerPrefixStage.Disposed;
+  Fault=null;
+  if(errors is not null){Exception e=errors.Count==1?errors[0]:new AggregateException("NEW reverse-order cleanup errors",errors);if(stage==New_PlayerPrefixStage.CleanupIncomplete)throw new New_PlayerPrefixCleanupException(this,e);ExceptionDispatchInfo.Capture(e).Throw();}
+ }
+ internal static New_PlayerConstructionPrefix New_TestConstruct(New_PlayerMomentumGlobals globals,Action<New_PlayerConstructionPrefix,New_PlayerPrefixTestPoint,int> fault)=>Construct(globals,fault);
+ internal object? HeldForTest(int index)=>held[index];
+}
+internal enum New_PlayerPrefixTestPoint { BeforeCall,AfterCall,AfterPlayerVptr,BeforePublish,AfterRelease }

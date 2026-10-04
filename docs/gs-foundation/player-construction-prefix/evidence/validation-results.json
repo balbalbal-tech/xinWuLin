@@ -1,0 +1,372 @@
+[
+  {
+    "check": "verify_elf.py",
+    "exit": 0,
+    "tail": "PASS: 3 source spans,33 actual prefix calls,next call and7 witnesses"
+  },
+  {
+    "check": "test_static_contract.py",
+    "exit": 0,
+    "tail": "PASS: 42 local static negative checks after exact baseline identity verification"
+  },
+  {
+    "check": "PlayerConstructionPrefix-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:04.90"
+  },
+  {
+    "check": "PlayerConstructionPrefix-Debug",
+    "exit": 0,
+    "tail": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes"
+  },
+  {
+    "check": "CharacterConstruction-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:01.14"
+  },
+  {
+    "check": "CharacterConstruction-Debug",
+    "exit": 0,
+    "tail": "PASS Location extent, overlap and owned snapshots\nPASS No constructor path materializes pool or NPC\nPASS Seeded normal-state oracle\nPASS 12/12; 395186 assertions"
+  },
+  {
+    "check": "PlayerConstructionPrerequisites-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.39"
+  },
+  {
+    "check": "PlayerConstructionPrerequisites-Debug",
+    "exit": 0,
+    "tail": "PASS: 601896 assertions; exact 8 stores/32 owned bytes, independent sentinels, copy mutation isolation, bounds/alignment, exhaustive placement knownness, no Player materialization"
+  },
+  {
+    "check": "PlayerChildC0-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.09"
+  },
+  {
+    "check": "PlayerChildC0-Debug",
+    "exit": 0,
+    "tail": "PASS: 831 assertions; complete +c0 owned state, 2 typed vector headers, 15 exact stores, 100 known/8 unknown bytes, source ordering, mutation/instance isolation and guards"
+  },
+  {
+    "check": "PlayerChild1a0-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.02"
+  },
+  {
+    "check": "PlayerChild1a0-Debug",
+    "exit": 0,
+    "tail": "PASS: 643 assertions; typed CMemberTongInfo constructor state, symbolic vptr, exact stores, 149 scalar/24 null-pointer/8 symbolic/7 unknown bytes, source ordering, ownership and guards"
+  },
+  {
+    "check": "PlayerChild268-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.69"
+  },
+  {
+    "check": "PlayerChild268-Debug",
+    "exit": 0,
+    "tail": "PASS: 90 assertions; same typed owner identity, known-null versus unknown, two exact scalar bytes, six unknown bytes, no owner calls, source order, snapshots and guards"
+  },
+  {
+    "check": "PlayerChild2e0-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.99"
+  },
+  {
+    "check": "PlayerChild2e0-Debug",
+    "exit": 0,
+    "tail": "PASS: 92 assertions; exact typed header state, 24 known source bytes, unknown surroundings, ownership/guards and explicit next +350 std::string boundary"
+  },
+  {
+    "check": "OwnedByteString-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.54"
+  },
+  {
+    "check": "OwnedByteString-Debug",
+    "exit": 0,
+    "tail": "PASS: 4324 assertions; concrete NEW owned default/independent empty assignment, identity/defensive copies, atomic failures, guards/lifetime, native unknowns retained"
+  },
+  {
+    "check": "PlayerChild3a8-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.89"
+  },
+  {
+    "check": "PlayerChild3a8-Debug",
+    "exit": 0,
+    "tail": "PASS: 94760 assertions; actual 25 small/950 partial objects, full knownness/source mapping, fresh cleanup, guarded lifetimes and every bounded NEW construction failure stage"
+  },
+  {
+    "check": "PlayerChild50f8-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.89"
+  },
+  {
+    "check": "PlayerChild50f8-Debug",
+    "exit": 0,
+    "tail": "PASS: 405 assertions; independently matched owned tree, exact sparse knownness, guarded fresh cleanup/lifetime, NEW failure boundaries and separate owner initializer"
+  },
+  {
+    "check": "PlayerCohort5148-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.95"
+  },
+  {
+    "check": "PlayerCohort5148-Debug",
+    "exit": 0,
+    "tail": "PASS: 10497 assertions; two independently owned source-order prerequisites, bounded knownness, fresh cleanup and NEW atomic failure/lifetime policy"
+  },
+  {
+    "check": "PlayerChild52d8-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.51"
+  },
+  {
+    "check": "PlayerChild52d8-Debug",
+    "exit": 0,
+    "tail": "PASS: 122012 assertions; owned 40x8B NEW backing, source-order initialization, current provenance, 87 failure boundaries and actual clear/drop lifetime"
+  },
+  {
+    "check": "PlayerCohort5b20-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.54"
+  },
+  {
+    "check": "PlayerCohort5b20-Debug",
+    "exit": 0,
+    "tail": "PASS: 139713 assertions; four owned source-order members; 1424 NEW allocated bytes/cohort in measured serial loop; no full Player/pool allocation"
+  },
+  {
+    "check": "PlayerCohort5f00-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.98"
+  },
+  {
+    "check": "PlayerCohort5f00-Debug",
+    "exit": 0,
+    "tail": "PASS: 14861 assertions; four held prerequisites, exact factory reuse, explicit 5f28 NEW-only disposal, source/null guards and 12 failure boundaries"
+  },
+  {
+    "check": "PlayerCohort5fa0-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.19"
+  },
+  {
+    "check": "PlayerCohort5fa0-Debug",
+    "exit": 0,
+    "tail": "PASS: 227158 assertions; four held prerequisites; 33 failure boundaries x8; NEW allocation 3392 bytes/cohort (warm construction+disposal, not retained/peak/native size)"
+  },
+  {
+    "check": "PlayerCohort6838-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.79"
+  },
+  {
+    "check": "PlayerCohort6838-Debug",
+    "exit": 0,
+    "tail": "PASS: 2371467 assertions; 20 failure boundaries x4; warm construction+disposal CLR allocated bytes/cohort=264888; not retained/peak/native sizeof"
+  },
+  {
+    "check": "PlayerIndependent87220-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.16"
+  },
+  {
+    "check": "PlayerIndependent87220-Debug",
+    "exit": 0,
+    "tail": "PASS: 28285 assertions; 18 failure boundaries x16; independent later prerequisites only; warm CLR construction+disposal bytes/set=752"
+  },
+  {
+    "check": "PlayerMomentum-build-Debug",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:04.14"
+  },
+  {
+    "check": "PlayerMomentum-Debug",
+    "exit": 0,
+    "tail": "PASS: 3453 assertions; 37 deterministic failure prefixes; actual shared momentum gate/local52B and real16/464 input"
+  },
+  {
+    "check": "PlayerConstructionPrefix-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:53.16"
+  },
+  {
+    "check": "PlayerConstructionPrefix-Release",
+    "exit": 0,
+    "tail": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes"
+  },
+  {
+    "check": "CharacterConstruction-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.79"
+  },
+  {
+    "check": "CharacterConstruction-Release",
+    "exit": 0,
+    "tail": "PASS Location extent, overlap and owned snapshots\nPASS No constructor path materializes pool or NPC\nPASS Seeded normal-state oracle\nPASS 12/12; 395186 assertions"
+  },
+  {
+    "check": "PlayerConstructionPrerequisites-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.46"
+  },
+  {
+    "check": "PlayerConstructionPrerequisites-Release",
+    "exit": 0,
+    "tail": "PASS: 601896 assertions; exact 8 stores/32 owned bytes, independent sentinels, copy mutation isolation, bounds/alignment, exhaustive placement knownness, no Player materialization"
+  },
+  {
+    "check": "PlayerChildC0-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.96"
+  },
+  {
+    "check": "PlayerChildC0-Release",
+    "exit": 0,
+    "tail": "PASS: 831 assertions; complete +c0 owned state, 2 typed vector headers, 15 exact stores, 100 known/8 unknown bytes, source ordering, mutation/instance isolation and guards"
+  },
+  {
+    "check": "PlayerChild1a0-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.09"
+  },
+  {
+    "check": "PlayerChild1a0-Release",
+    "exit": 0,
+    "tail": "PASS: 643 assertions; typed CMemberTongInfo constructor state, symbolic vptr, exact stores, 149 scalar/24 null-pointer/8 symbolic/7 unknown bytes, source ordering, ownership and guards"
+  },
+  {
+    "check": "PlayerChild268-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.55"
+  },
+  {
+    "check": "PlayerChild268-Release",
+    "exit": 0,
+    "tail": "PASS: 90 assertions; same typed owner identity, known-null versus unknown, two exact scalar bytes, six unknown bytes, no owner calls, source order, snapshots and guards"
+  },
+  {
+    "check": "PlayerChild2e0-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.13"
+  },
+  {
+    "check": "PlayerChild2e0-Release",
+    "exit": 0,
+    "tail": "PASS: 92 assertions; exact typed header state, 24 known source bytes, unknown surroundings, ownership/guards and explicit next +350 std::string boundary"
+  },
+  {
+    "check": "OwnedByteString-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.43"
+  },
+  {
+    "check": "OwnedByteString-Release",
+    "exit": 0,
+    "tail": "PASS: 4324 assertions; concrete NEW owned default/independent empty assignment, identity/defensive copies, atomic failures, guards/lifetime, native unknowns retained"
+  },
+  {
+    "check": "PlayerChild3a8-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.89"
+  },
+  {
+    "check": "PlayerChild3a8-Release",
+    "exit": 0,
+    "tail": "PASS: 94760 assertions; actual 25 small/950 partial objects, full knownness/source mapping, fresh cleanup, guarded lifetimes and every bounded NEW construction failure stage"
+  },
+  {
+    "check": "PlayerChild50f8-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.80"
+  },
+  {
+    "check": "PlayerChild50f8-Release",
+    "exit": 0,
+    "tail": "PASS: 405 assertions; independently matched owned tree, exact sparse knownness, guarded fresh cleanup/lifetime, NEW failure boundaries and separate owner initializer"
+  },
+  {
+    "check": "PlayerCohort5148-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.85"
+  },
+  {
+    "check": "PlayerCohort5148-Release",
+    "exit": 0,
+    "tail": "PASS: 10497 assertions; two independently owned source-order prerequisites, bounded knownness, fresh cleanup and NEW atomic failure/lifetime policy"
+  },
+  {
+    "check": "PlayerChild52d8-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.50"
+  },
+  {
+    "check": "PlayerChild52d8-Release",
+    "exit": 0,
+    "tail": "PASS: 122012 assertions; owned 40x8B NEW backing, source-order initialization, current provenance, 87 failure boundaries and actual clear/drop lifetime"
+  },
+  {
+    "check": "PlayerCohort5b20-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.45"
+  },
+  {
+    "check": "PlayerCohort5b20-Release",
+    "exit": 0,
+    "tail": "PASS: 139713 assertions; four owned source-order members; 1424 NEW allocated bytes/cohort in measured serial loop; no full Player/pool allocation"
+  },
+  {
+    "check": "PlayerCohort5f00-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.95"
+  },
+  {
+    "check": "PlayerCohort5f00-Release",
+    "exit": 0,
+    "tail": "PASS: 14861 assertions; four held prerequisites, exact factory reuse, explicit 5f28 NEW-only disposal, source/null guards and 12 failure boundaries"
+  },
+  {
+    "check": "PlayerCohort5fa0-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.98"
+  },
+  {
+    "check": "PlayerCohort5fa0-Release",
+    "exit": 0,
+    "tail": "PASS: 227158 assertions; four held prerequisites; 33 failure boundaries x8; NEW allocation 3392 bytes/cohort (warm construction+disposal, not retained/peak/native size)"
+  },
+  {
+    "check": "PlayerCohort6838-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.55"
+  },
+  {
+    "check": "PlayerCohort6838-Release",
+    "exit": 0,
+    "tail": "PASS: 2371467 assertions; 20 failure boundaries x4; warm construction+disposal CLR allocated bytes/cohort=264888; not retained/peak/native sizeof"
+  },
+  {
+    "check": "PlayerIndependent87220-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.04"
+  },
+  {
+    "check": "PlayerIndependent87220-Release",
+    "exit": 0,
+    "tail": "PASS: 28285 assertions; 18 failure boundaries x16; independent later prerequisites only; warm CLR construction+disposal bytes/set=752"
+  },
+  {
+    "check": "PlayerMomentum-build-Release",
+    "exit": 0,
+    "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:04.08"
+  },
+  {
+    "check": "PlayerMomentum-Release",
+    "exit": 0,
+    "tail": "PASS: 3453 assertions; 37 deterministic failure prefixes; actual shared momentum gate/local52B and real16/464 input"
+  }
+]

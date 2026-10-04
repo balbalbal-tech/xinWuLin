@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "initialSnapshotFileCount": 389,
+  "binObjOrCacheCopied": false,
+  "configurations": [
+    "Debug",
+    "Release"
+  ],
+  "serialBuilds": true,
+  "unchangedSourceToolProjectFileCount": 255,
+  "sourceToolProjectSetHashAlgorithm": "SHA256 of sorted UTF-8 path + space + sha256 + newline records",
+  "sourceToolProjectSetSha256": "ea84f3feded87396d94efd2c7ca917e3f23d8dff67218d4c8d5fb0084999a699",
+  "onlySubsequentDeliveryChanges": "Add this evidence and update README/acceptance-summary; no source, project, tool or dependency changes",
+  "results": [
+    {
+      "check": "verify_elf.py",
+      "exit": 0,
+      "tail": "PASS: 3 source spans,33 actual prefix calls,next call and7 witnesses"
+    },
+    {
+      "check": "test_static_contract.py",
+      "exit": 0,
+      "tail": "PASS: 42 local static negative checks after exact baseline identity verification"
+    },
+    {
+      "check": "PlayerConstructionPrefix-build-Debug",
+      "exit": 0,
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:52.57"
+    },
+    {
+      "check": "PlayerConstructionPrefix-Debug",
+      "exit": 0,
+      "tail": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes"
+    },
+    {
+      "check": "PlayerConstructionPrefix-build-Release",
+      "exit": 0,
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:52.85"
+    },
+    {
+      "check": "PlayerConstructionPrefix-Release",
+      "exit": 0,
+      "tail": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes"
+    }
+  ]
+}

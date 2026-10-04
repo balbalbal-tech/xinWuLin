@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "authority": "Static ELF plus managed reconstruction tests; original GS/native/Lua never executed",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "settingsSha256": "3a738f52b39a45d730f98fe87464702c43b441109f93cafc7a4e1309185e5cb0",
+  "productionSourceSha256": "c4b76821008b51cc731bbf7412255967bf96ad21de3b56e726497dc28c2819d5",
+  "testSourceSha256": "ffc6852a838059d230611e36ceb5c05e05a2c500137f357fa94453fef982146b",
+  "initialMissingContentDependenciesCorrected": 15,
+  "productionSourceChangesDuringFinish": 0,
+  "sourceSpan": {
+    "start": "4d9010",
+    "endExclusive": "4d9283",
+    "bytes": 627,
+    "sha256": "1be142c419d607d4b0c4011fb9420b005a4e9bcec31fedb5e8c7cee8868bf917"
+  },
+  "actualReturnedCalls": 33,
+  "embeddedMembers": 32,
+  "pending": {
+    "site": "4d9290",
+    "entry": "4f42e0",
+    "playerOffset": "872e8"
+  },
+  "independentlyUnresolvedInitialMembers": 28,
+  "wholePlayerConstructed": false,
+  "poolMaterialized": false,
+  "fullServerBuildClaimed": false,
+  "unknown262144ByteHoleAllocated": false,
+  "countsPerConfiguration": {
+    "assertions": 530409,
+    "deterministicFailures": 73,
+    "realRules": 16,
+    "realBindings": 464
+  },
+  "warmConstructionAndDisposalAllocatedClrBytes": 361016,
+  "allocationMeasurementLimits": "One warmed operation, not retained/peak/native sizeof or pool capacity",
+  "finiteValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "steps": 74,
+    "unchangedComponentSuites": 17,
+    "staticNegativeChecks": 42,
+    "serialBuilds": true
+  },
+  "cleanupPolicy": "NEW managed reverse cleanup; immutable old projections are reference drops; failed real resources retained for explicit retry; restoring deliberately poisoned fresh test state is test-only, not automatic production repair",
+  "compiledBehavioralMutants": {
+    "baselinePassed": true,
+    "rejected": 14,
+    "compilationFailures": 0
+  },
+  "freshSourceValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "steps": 6,
+    "sourceToolProjectFilesMatched": 255,
+    "binObjOrCacheCopied": false
+  }
+}

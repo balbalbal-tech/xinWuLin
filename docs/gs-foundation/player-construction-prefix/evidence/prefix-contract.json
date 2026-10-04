@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "authority": "GS_STATIC_ELF_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "prefixEntry": 5083152,
+  "stopBefore": 5083792,
+  "calls": [
+    {
+      "site": 5083174,
+      "target": 5190518,
+      "thisOffset": 0,
+      "hex": "e84ba30100"
+    },
+    {
+      "site": 5083208,
+      "target": 5193406,
+      "thisOffset": 112,
+      "hex": "e871ae0100"
+    },
+    {
+      "site": 5083226,
+      "target": 6488428,
+      "thisOffset": 192,
+      "hex": "e80d711500"
+    },
+    {
+      "site": 5083244,
+      "target": 8554336,
+      "thisOffset": 416,
+      "hex": "e8eff63400"
+    },
+    {
+      "site": 5083270,
+      "target": 11391556,
+      "thisOffset": 616,
+      "hex": "e8b9416000"
+    },
+    {
+      "site": 5083288,
+      "target": 5193778,
+      "thisOffset": 736,
+      "hex": "e895af0100"
+    },
+    {
+      "site": 5083306,
+      "target": 4501352,
+      "thisOffset": 848,
+      "hex": "e8b91ef7ff"
+    },
+    {
+      "site": 5083324,
+      "target": 5188834,
+      "thisOffset": 860,
+      "hex": "e8219c0100"
+    },
+    {
+      "site": 5083342,
+      "target": 7739160,
+      "thisOffset": 936,
+      "hex": "e845862800"
+    },
+    {
+      "site": 5083360,
+      "target": 5190712,
+      "thisOffset": 20728,
+      "hex": "e853a30100"
+    },
+    {
+      "site": 5083378,
+      "target": 5511180,
+      "thisOffset": 20808,
+      "hex": "e815870600"
+    },
+    {
+      "site": 5083396,
+      "target": 8393532,
+      "thisOffset": 20936,
+      "hex": "e833823200"
+    },
+    {
+      "site": 5083414,
+      "target": 8815188,
+      "thisOffset": 21208,
+      "hex": "e839f13800"
+    },
+    {
+      "site": 5083432,
+      "target": 5308588,
+      "thisOffset": 23328,
+      "hex": "e87f6f0300"
+    },
+    {
+      "site": 5083450,
+      "target": 10893676,
+      "thisOffset": 23768,
+      "hex": "e82da85800"
+    },
+    {
+      "site": 5083468,
+      "target": 5435876,
+      "thisOffset": 23792,
+      "hex": "e893600500"
+    },
+    {
+      "site": 5083486,
+      "target": 14388700,
+      "thisOffset": 24240,
+      "hex": "e879fc8d00"
+    },
+    {
+      "site": 5083504,
+      "target": 5242232,
+      "thisOffset": 24320,
+      "hex": "e8036c0200"
+    },
+    {
+      "site": 5083522,
+      "target": 5186686,
+      "thisOffset": 24360,
+      "hex": "e8f7920100"
+    },
+    {
+      "site": 5083540,
+      "target": 5186724,
+      "thisOffset": 24392,
+      "hex": "e80b930100"
+    },
+    {
+      "site": 5083558,
+      "target": 4955386,
+      "thisOffset": 24432,
+      "hex": "e84f0bfeff"
+    },
+    {
+      "site": 5083576,
+      "target": 5191064,
+      "thisOffset": 24480,
+      "hex": "e8dba30100"
+    },
+    {
+      "site": 5083594,
+      "target": 5337184,
+      "thisOffset": 24528,
+      "hex": "e891de0300"
+    },
+    {
+      "site": 5083612,
+      "target": 4955386,
+      "thisOffset": 24616,
+      "hex": "e8190bfeff"
+    },
+    {
+      "site": 5083630,
+      "target": 5187644,
+      "thisOffset": 24664,
+      "hex": "e849960100"
+    },
+    {
+      "site": 5083648,
+      "target": 11182148,
+      "thisOffset": 26680,
+      "hex": "e83f0e5d00"
+    },
+    {
+      "site": 5083666,
+      "target": 5194176,
+      "thisOffset": 26824,
+      "hex": "e8a9af0100"
+    },
+    {
+      "site": 5083684,
+      "target": 8282372,
+      "thisOffset": 26872,
+      "hex": "e8dbce3000"
+    },
+    {
+      "site": 5083702,
+      "target": 5368744,
+      "thisOffset": 291104,
+      "hex": "e86d590400"
+    },
+    {
+      "site": 5083720,
+      "target": 11064144,
+      "thisOffset": 553384,
+      "hex": "e803415b00"
+    },
+    {
+      "site": 5083738,
+      "target": 5146992,
+      "thisOffset": 553504,
+      "hex": "e811f70000"
+    },
+    {
+      "site": 5083756,
+      "target": 5194312,
+      "thisOffset": 553568,
+      "hex": "e8d7af0100"
+    },
+    {
+      "site": 5083774,
+      "target": 5189046,
+      "thisOffset": 553648,
+      "hex": "e8339b0100"
+    }
+  ],
+  "nextCall": {
+    "site": 5083792,
+    "target": 5194464,
+    "thisOffset": 553704,
+    "hex": "e84bb00100"
+  },
+  "spans": [
+    {
+      "name": "whole-prefix",
+      "start": 5083152,
+      "endExclusive": 5083779,
+      "sha256": "1be142c419d607d4b0c4011fb9420b005a4e9bcec31fedb5e8c7cee8868bf917"
+    },
+    {
+      "name": "next-setup",
+      "start": 5083779,
+      "endExclusive": 5083797,
+      "sha256": "ddeecc1bcfcb463d1e6363e8998640bb38d13596fc983bb24ecc7142ee64ea5e"
+    },
+    {
+      "name": "pool-real-call",
+      "start": 4963369,
+      "endExclusive": 4963387,
+      "sha256": "229fdcb5320a654d414a1e71747efcccc03397fc5a8542658ef0069112cfd21f"
+    }
+  ],
+  "witnesses": [
+    {
+      "name": "Player-vtable-GOT",
+      "site": 5083183,
+      "hex": "488b15aa499b01"
+    },
+    {
+      "name": "vtable-addresspoint",
+      "site": 5083190,
+      "hex": "488d5210"
+    },
+    {
+      "name": "actual-vptr-store",
+      "site": 5083194,
+      "hex": "488910"
+    },
+    {
+      "name": "self-child-address",
+      "site": 5083253,
+      "hex": "488d9068020000"
+    },
+    {
+      "name": "self-arg",
+      "site": 5083260,
+      "hex": "488b45e84889c6"
+    },
+    {
+      "name": "momentum-placement",
+      "site": 5083711,
+      "hex": "4805a8710800"
+    },
+    {
+      "name": "next-placement",
+      "site": 5083783,
+      "hex": "4805e8720800"
+    }
+  ],
+  "representedExtents": [
+    112,
+    48,
+    108,
+    188,
+    16,
+    24,
+    0,
+    32,
+    19788,
+    72,
+    120,
+    256,
+    24,
+    32,
+    20,
+    445,
+    76,
+    32,
+    28,
+    32,
+    48,
+    32,
+    76,
+    48,
+    1960,
+    0,
+    24,
+    264208,
+    262168,
+    52,
+    56,
+    48,
+    52
+  ],
+  "boundaries": [
+    "whole Player/native root/pool unimplemented",
+    "actual borrowed shared momentum owner; same self; no ready import",
+    "native string representation unknown; existing NEW empty-byte semantics",
+    "cleanup NEW managed component lifetime; immutable proof objects reference-drop only",
+    "next4f42e0 intentionally unexecuted; later constructor stores/phases unexecuted"
+  ]
+}

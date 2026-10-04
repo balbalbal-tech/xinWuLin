@@ -1,0 +1,7 @@
+<Project>
+ <PropertyGroup><BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/player-construction-prefix/obj/tests/</BaseIntermediateOutputPath><BaseOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/player-construction-prefix/bin/tests/</BaseOutputPath></PropertyGroup>
+ <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+ <PropertyGroup><TargetFramework>net8.0</TargetFramework><AssemblyName>GsFoundation.PlayerConstructionPrefix.Tests</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow><OutputType>Exe</OutputType></PropertyGroup>
+ <ItemGroup><ProjectReference Include="../../server/GS/PlayerConstructionPrefix/Recovered.GsPlayerConstructionPrefix.csproj" /></ItemGroup>
+ <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

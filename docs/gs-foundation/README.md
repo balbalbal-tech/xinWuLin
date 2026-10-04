@@ -571,6 +571,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The fixed base registration](lua-base-registration/README.md) now executes eight original entries over the actual cold receiver, retaining e8=-1 and context0. It replaces the initial error closure through the proved tag5/value-copy path, then stops at the ninth foreach collision with the real pushed closure and interned string still owned. Independent Release acceptance passes45 scenarios/1,364 checks,598 source/model checks,941 cold checks and25 compatibility cases. Eight clean builds preserve seven original closure/node/cold JSON outputs across before/current graphs;315 dependency files reconstruct exactly, and the clean full server builds0/0. [Integration evidence](lua-base-registration-integration.json) records the actual ownership and failure boundaries. The35-entry table is statically verified; complete library registration, function execution and server startup remain open.
 
+## Stage 129: one actual owner for the first33 Player constructor calls
+
+[The Player construction prefix](player-construction-prefix/README.md) now holds the real base and32 members in original order, including the same shared momentum owner and following three constructors. The +268 child references that same owner; the derived vptr is recorded after the actual base return. Independent Debug/Release each pass530,409 assertions and73 failure boundaries, with seventeen unchanged component suites,42 static negatives and370 exact dependencies. The latest clean full server builds0/0. [Integration evidence](player-construction-prefix-integration.json) distinguishes14 worker-killed mutants and a single warm CLR allocation measurement. Real cleanup preserves failed owned resources for explicit retry. Construction stops before4d9290→4f42e0/+872e8;28 independently unresolved initial members and complete Player/pool/startup remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

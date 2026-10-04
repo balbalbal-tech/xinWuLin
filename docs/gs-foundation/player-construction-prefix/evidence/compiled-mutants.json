@@ -1,0 +1,106 @@
+[
+  {
+    "name": "baseline",
+    "buildExit": 0,
+    "testExit": 0,
+    "diagnostic": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes"
+  },
+  {
+    "name": "later constructor moved ahead of momentum",
+    "sourceSha256": "4fbef0a7354a336dab6b18021070255be1e0865b82f792bdee96107013f5ddd6",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.InvalidCastException: Unable to cast object of type 'Jianxia2.Server.GS.PlayerMomentum.Recovered_KPlayerMomentum' to type 'Jianxia2.Server.GS.Actors.Recovered_Player87220Member'."
+  },
+  {
+    "name": "wrong final tree factory",
+    "sourceSha256": "1a1a4c2485350949d78612b0cc2d08202140bb5093aec4992181cfc9c4b91018",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual final member factory matches source placement"
+  },
+  {
+    "name": "child268 receives different prefix owner",
+    "sourceSha256": "aa69c02a366e078d901545246aeb7aef0e5c94405152be36f9b224e2e5de8f40",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: same actual self, no ready token"
+  },
+  {
+    "name": "derived vptr not written",
+    "sourceSha256": "50209fa143fc1e55a3d7bbbd539ede3eea14b42653985f673a3bfcdbc41a579b",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual post-base root vptr state"
+  },
+  {
+    "name": "derived vptr written before base call returns",
+    "sourceSha256": "7a7e3d02fbcc7019ded60cffe9b805f0852f4e3fd0d6b22faedfe23100c05420",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: same exception, no successful partial prefix"
+  },
+  {
+    "name": "actual cleanup skipped",
+    "sourceSha256": "1a9cb07049b401e0479711b8e565ea4576ecab827515f1668b872775f15c728e",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual retained resource arrays physically cleared"
+  },
+  {
+    "name": "cleanup in forward order",
+    "sourceSha256": "ea4264e4314e308d2748631fa46c2e831bbf09beba6b62bbba80f17db97bf7e2",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual reverse order"
+  },
+  {
+    "name": "failed child reference discarded",
+    "sourceSha256": "c6ac2a863370e61201b9d7e565a4dd3b08e320c1df762b107e674dd5a9e69cbd",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL wrong error actual existing nonfresh cleanup refusal"
+  },
+  {
+    "name": "cleanup stops at first exception",
+    "sourceSha256": "2d2596f06a18ebd09af9f353411d1a685d6c7266f0f7ed2cf9c0dc5ae348b211",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL wrong error multiple NEW cleanup errors"
+  },
+  {
+    "name": "borrowed shared owner disposed locally",
+    "sourceSha256": "ffc090cabdcd1d476c9b698200a031fa765eeb61a7ba71a51a14cecdb176e361",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.ObjectDisposedException: Cannot access a disposed object."
+  },
+  {
+    "name": "unknown hole advertised as zero",
+    "sourceSha256": "c06c7df66c985d3e2a1b1859fa4046a9acfbd37bf076070f345e4ea91a02219e",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: actual final tree tail distinguishes the two factories"
+  },
+  {
+    "name": "momentum observation fabricates constructor bytes",
+    "sourceSha256": "bb4b447d311de923349ae117b4c74ce96354ecc23620f4f8bbad6f610731325d",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: observations route actual52B instance"
+  },
+  {
+    "name": "operation and cleanup error order reversed",
+    "sourceSha256": "179283f74a71b921067bf584628798c5cef6c820116d21bd48e78dff66a74e9f",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL: operation then cleanup propagation"
+  },
+  {
+    "name": "prefix lifetime guard removed",
+    "sourceSha256": "fcc32ff707f335a3c3368d38e1259794a2197ad8bb78b41fc3057fc61c747d84",
+    "buildExit": 0,
+    "testExit": -6,
+    "diagnostic": "Unhandled exception. System.Exception: FAIL missing error retained prefix view"
+  }
+]

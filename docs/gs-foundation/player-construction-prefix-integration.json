@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "parentBaseline": "27e9320a459b827e42f0acf8f393ad4ba6470b72",
+  "frozenManifestSha256": "775803fcec5e1156c4a2de13d6d789f9a7f8e759e9200812e0ffa655493c5c29",
+  "payloadFilesIncludingManifest": 20,
+  "existingSourceOrTestChanges": 0,
+  "parentIndependentValidation": {
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newAssertionsEach": 530409,
+    "injectedBoundariesEach": 73,
+    "unchangedComponentSuitesEach": 17,
+    "finiteSteps": 74,
+    "sourceSpans": 3,
+    "actualPrefixCalls": 33,
+    "additionalSourceWitnesses": 7,
+    "staticNegativeChecks": 42,
+    "exactUnchangedDependencies": 370,
+    "actualOriginalRules": 16,
+    "actualOriginalBindings": 464,
+    "warmSingleConstructionAndDisposalAllocatedClrBytes": 361016,
+    "cleanFullServerWarnings": 0,
+    "cleanFullServerErrors": 0
+  },
+  "workerEvidence": {
+    "compiledMutantsKilled": 14,
+    "freshSourceSnapshotFiles": 390,
+    "freshSourceConfigurations": [
+      "Debug",
+      "Release"
+    ],
+    "parentDoesNotRepeatMutants": true
+  },
+  "parentLogSha256": {
+    "player-prefix-parent-clean.txt": "b720f3590497bf352c1a6f033a12e2796b0ccff0bfad6c7d8431e19c7210f484",
+    "player-prefix-parent-tests.txt": "d59b908f89b2a60a70fd9747b82089ac918daff4ccfd7d739017b46a64db4d29"
+  },
+  "boundaries": [
+    "One private owner holds actual returned base plus32 members in source order; self association and shared momentum owner are actual identities.",
+    "Source vptr write occurs after base return; unknown gaps/root fields are not allocated or fabricated.",
+    "Stops before site4d9290\u2192entry4f42e0 at Player+872e8. Independently unresolved initial members remain28.",
+    "Cleanup really disposes owned components and drops immutable projections in reverse order; these managed ownership policies do not claim original native unwind or complete destructor.",
+    "Test-only restoration of deliberately poisoned fresh state is not automatic production repair.",
+    "The allocation measurement is one warm CLR operation, not native size, peak memory or a pool-capacity test.",
+    "No full Player/pool/game-service readiness, worlddb input, or original GS/native/Lua execution."
+  ]
+}
