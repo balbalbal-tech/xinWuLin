@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../shared/Jianxia2.Shared.csproj"/><None Update="data/*.json" CopyToOutputDirectory="PreserveNewest"/></ItemGroup>
+  <ItemGroup><None Include="config/sources.lock.json" Link="data/unity_sources.lock.json" CopyToOutputDirectory="PreserveNewest"/></ItemGroup>
+</Project>

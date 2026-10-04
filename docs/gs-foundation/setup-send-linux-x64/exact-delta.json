@@ -1,0 +1,153 @@
+{
+  "changes": [
+    {
+      "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+      "beforeSha256": "55dc3b887d7f22e0a83ae243ef9340741985b424e0d35718e259ce48dfdc2269",
+      "afterSha256": "de1ca4d1cb3e7b73e2f975b55980e188456443f865eb85fd64c8b54f4b6d71fa",
+      "edits": [
+        {
+          "beforeStart": 99,
+          "beforeEnd": 99,
+          "afterStart": 99,
+          "afterEnd": 231,
+          "before": "",
+          "after": ".Tests\")]\n[assembly: InternalsVisibleTo(\"GsFoundation.SetupPayload\")]\n[assembly: InternalsVisibleTo(\"GsFoundation.SetupSend.LinuxX64"
+        },
+        {
+          "beforeStart": 3155,
+          "beforeEnd": 3155,
+          "afterStart": 3287,
+          "afterEnd": 3382,
+          "before": "",
+          "after": "\n    private int newActiveMode0Borrows; // NEW synchronous lifetime guard, not native refcount."
+        },
+        {
+          "beforeStart": 8417,
+          "beforeEnd": 8417,
+          "afterStart": 8644,
+          "afterEnd": 8796,
+          "before": "",
+          "after": "newActiveMode0Borrows != 0) throw new InvalidOperationException(\"Cannot release buffer references during a synchronous mode0 borrow.\");\n            if ("
+        },
+        {
+          "beforeStart": 9462,
+          "beforeEnd": 9462,
+          "afterStart": 9841,
+          "afterEnd": 9991,
+          "before": "",
+          "after": ");\n            if (newActiveMode0Borrows != 0) throw new InvalidOperationException(\"Cannot write while this allocator has a synchronous mode0 borrow.\""
+        },
+        {
+          "beforeStart": 11153,
+          "beforeEnd": 11153,
+          "afterStart": 11682,
+          "afterEnd": 11843,
+          "before": "",
+          "after": "newActiveMode0Borrows != 0) throw new InvalidOperationException(\"Cannot rewrite a header while this allocator has a synchronous mode0 borrow.\");\n            if ("
+        },
+        {
+          "beforeStart": 11427,
+          "beforeEnd": 11427,
+          "afterStart": 12117,
+          "afterEnd": 14312,
+          "before": "",
+          "after": ";\n        }\n    }\n\n    // NEW internal synchronous borrow. Only the source-mode0 producer can reach\n    // it in production. No public span/pointer, new KG_Buffer reference or copy.\n    internal NewMode0SetupBufferBorrow NewBorrowMode0SetupForSend(Recovered_KgBufferReference reference)\n    {\n        Monitor.Enter(gate);\n        try\n        {\n            KG_Buffer body = RequireLive(reference);\n            if (body.RequestedSize != 42 || body.ReportedSize != 42 || body.Bytes![6] != 44 || body.Bytes[7] != 0)\n                throw new InvalidOperationException(\"Actual mode0 buffer and header are required for synchronous borrowing.\");\n            if (newActiveMode0Borrows >= Budget.Buffers) throw new InvalidOperationException(\"NEW synchronous borrow budget exhausted.\");\n            var result = new NewMode0SetupBufferBorrow(this, gate, body.Bytes);\n            newActiveMode0Borrows++;\n            return result;\n        }\n        catch { Monitor.Exit(gate); throw; }\n    }\n\n    // A sealed shared state makes aliases share disposal, unlike a copied bool\n    // in a value-type token. Wrong-thread calls never change the owner's state.\n    internal sealed class NewMode0SetupBufferBorrow : IDisposable\n    {\n        private readonly object gate;\n        private readonly Recovered_KgBufferAllocator owner;\n        private readonly int threadId = Environment.CurrentManagedThreadId;\n        private byte[]? bytes;\n        internal NewMode0SetupBufferBorrow(Recovered_KgBufferAllocator owner, object gate, byte[] bytes) { this.owner = owner; this.gate = gate; this.bytes = bytes; }\n        private void RequireThread()\n        {\n            if (Environment.CurrentManagedThreadId != threadId) throw new InvalidOperationException(\"Synchronous buffer borrow belongs to its creating thread.\");\n        }\n        internal ReadOnlySpan<byte> Bytes\n        {\n            get { RequireThread(); ObjectDisposedException.ThrowIf(bytes is null, this); return bytes.AsSpan(6, 44); }\n        }\n        public void Dispose()\n        {\n            RequireThread();\n            if (bytes is null) return;\n            bytes = null;\n            owner.newActiveMode0Borrows--;\n            Monitor.Exit(gate)"
+        },
+        {
+          "beforeStart": 12775,
+          "beforeEnd": 12775,
+          "afterStart": 15660,
+          "afterEnd": 15804,
+          "before": "",
+          "after": ";\n            if (newActiveMode0Borrows != 0) throw new InvalidOperationException(\"Cannot dispose allocator during a synchronous mode0 borrow.\")"
+        }
+      ]
+    },
+    {
+      "path": "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+      "beforeSha256": "087a26b1d91609efd42009cd0c4c56bd82b7140b34730ab3c68b6293751a0ff9",
+      "afterSha256": "5e2c82a21753f678ec9ded03247f82714745794e8e55d7d7105c0169bde4a50b",
+      "edits": [
+        {
+          "beforeStart": 124,
+          "beforeEnd": 124,
+          "afterStart": 124,
+          "afterEnd": 262,
+          "before": "",
+          "after": ".Tests\")]\n[assembly: InternalsVisibleTo(\"GsFoundation.SetupSend.LinuxX64\")]\n[assembly: InternalsVisibleTo(\"GsFoundation.SetupSend.LinuxX64"
+        },
+        {
+          "beforeStart": 1655,
+          "beforeEnd": 1655,
+          "afterStart": 1793,
+          "afterEnd": 2083,
+          "before": "",
+          "after": "    internal Recovered_KgBufferAllocator.NewMode0SetupBufferBorrow BorrowForSend(Recovered_KgBufferAllocator allocator) => allocator.NewBorrowMode0SetupForSend(buffer);\n    internal byte[] CaptureBackingForTest(Recovered_KgBufferAllocator allocator) => allocator.NewBackingForTest(buffer);\n"
+        },
+        {
+          "beforeStart": 2602,
+          "beforeEnd": 2602,
+          "afterStart": 3030,
+          "afterEnd": 3115,
+          "before": "",
+          "after": "rivate int newActiveSetupBorrows; // NEW non-reentrant synchronous setup scope.\n    p"
+        },
+        {
+          "beforeStart": 3482,
+          "beforeEnd": 3482,
+          "afterStart": 3995,
+          "afterEnd": 4145,
+          "before": "",
+          "after": ");\n            if (newActiveSetupBorrows != 0) throw new InvalidOperationException(\"Cannot produce another payload during a synchronous setup borrow.\""
+        },
+        {
+          "beforeStart": 7717,
+          "beforeEnd": 7717,
+          "afterStart": 8380,
+          "afterEnd": 11664,
+          "before": "",
+          "after": "// NEW internal lifetime composition for the actual source order. Explicit\n    // clock scalar remains the existing input. No source setup result is minted.\n    internal NewMode0SetupBorrow NewProduceAndBorrowForSetup(ref Recovered_SetupStatePair outputs, NewSetupBorrowProbe? probe = null)\n    {\n        Monitor.Enter(gate);\n        Recovered_Mode0SetupPayload? temporary = null;\n        Recovered_KgBufferAllocator.NewMode0SetupBufferBorrow? inner = null;\n        try\n        {\n            if (newActiveSetupBorrows != 0) throw new InvalidOperationException(\"Nested synchronous setup borrowing is unsupported.\");\n            temporary = Produce(null);\n            outputs = temporary.ReadStates(); // Source producer commits before header/send; never rolled back.\n            temporary.WriteMode0Header(buffers);\n            if (probe is not null) probe.CapturedStorage = temporary.CaptureBackingForTest(buffers);\n            NewBorrowFail(probe, NewSetupBorrowFault.AfterHeader);\n            inner = temporary.BorrowForSend(buffers);\n            NewBorrowFail(probe, NewSetupBorrowFault.AfterAllocatorBorrow);\n            var result = new NewMode0SetupBorrow(this, gate, temporary, inner);\n            NewBorrowFail(probe, NewSetupBorrowFault.BeforeBorrowPublication);\n            newActiveSetupBorrows++;\n            return result;\n        }\n        catch\n        {\n            try { inner?.Dispose(); }\n            finally { try { if (temporary is not null) NewRelease(temporary); } finally { Monitor.Exit(gate); } }\n            throw;\n        }\n    }\n\n    internal sealed class NewMode0SetupBorrow : IDisposable\n    {\n        private readonly Recovered_Mode0SetupProducer owner;\n        private readonly object gate;\n        private readonly int threadId = Environment.CurrentManagedThreadId;\n        private Recovered_Mode0SetupPayload? payload;\n        private Recovered_KgBufferAllocator.NewMode0SetupBufferBorrow? inner;\n        internal NewMode0SetupBorrow(Recovered_Mode0SetupProducer owner, object gate, Recovered_Mode0SetupPayload payload,\n            Recovered_KgBufferAllocator.NewMode0SetupBufferBorrow inner)\n        { this.owner = owner; this.gate = gate; this.payload = payload; this.inner = inner; }\n        private void RequireThread()\n        {\n            if (Environment.CurrentManagedThreadId != threadId) throw new InvalidOperationException(\"Synchronous setup borrow belongs to its creating thread.\");\n        }\n        internal ReadOnlySpan<byte> Bytes\n        {\n            get { RequireThread(); ObjectDisposedException.ThrowIf(inner is null, this); return inner.Bytes; }\n        }\n        public void Dispose()\n        {\n            RequireThread();\n            var held = inner;\n            if (held is null) return;\n            inner = null; // Aliases share this state, so Monitor.Exit cannot happen twice.\n            owner.newActiveSetupBorrows--;\n            try { held.Dispose(); }\n            finally\n            {\n                try { owner.NewRelease(payload!); }\n                finally { payload = null; Monitor.Exit(gate); }\n            }\n        }\n    }\n\n    private static void NewBorrowFail(NewSetupBorrowProbe? probe, NewSetupBorrowFault point)\n    { if (probe?.Fault == point) throw new NewSetupBorrowInjectedException(point); }\n\n    "
+        },
+        {
+          "beforeStart": 8380,
+          "beforeEnd": 8380,
+          "afterStart": 12327,
+          "afterEnd": 12469,
+          "before": "",
+          "after": ");\n            if (newActiveSetupBorrows != 0) throw new InvalidOperationException(\"Cannot release outputs during a synchronous setup borrow.\""
+        },
+        {
+          "beforeStart": 9142,
+          "beforeEnd": 9142,
+          "afterStart": 13231,
+          "afterEnd": 13374,
+          "before": "",
+          "after": ";\n            if (newActiveSetupBorrows != 0) throw new InvalidOperationException(\"Cannot dispose producer during a synchronous setup borrow.\")"
+        },
+        {
+          "beforeStart": 10949,
+          "beforeEnd": 10949,
+          "afterStart": 15181,
+          "afterEnd": 15547,
+          "before": "",
+          "after": "internal enum NewSetupBorrowFault { None, AfterHeader, AfterAllocatorBorrow, BeforeBorrowPublication }\ninternal sealed class NewSetupBorrowProbe { internal NewSetupBorrowFault Fault; internal byte[]? CapturedStorage; }\ninternal sealed class NewSetupBorrowInjectedException(NewSetupBorrowFault fault) : Exception(\"NEW injected synchronous borrow failure: \" + fault);\n"
+        }
+      ]
+    },
+    {
+      "path": "server/Jianxia2.Server.csproj",
+      "beforeSha256": "cec89f28585dce7f593a8c368ab42101131409f156890e6e2cc8102648570a6b",
+      "afterSha256": "92fac211bb460b582dd131ddd53cbeebdca15d6721649417e8da9e0a2d20d40f",
+      "edits": [
+        {
+          "beforeStart": 501,
+          "beforeEnd": 501,
+          "afterStart": 501,
+          "afterEnd": 730,
+          "before": "",
+          "after": "  <ItemGroup>\n    <Compile Remove=\"GS/TransportBuffer/**/*.cs;GS/SetupPayload/**/*.cs;GS/SetupSendLinuxX64/**/*.cs\" />\n    <ProjectReference Include=\"GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj\" />\n  </ItemGroup>\n"
+        }
+      ]
+    }
+  ]
+}

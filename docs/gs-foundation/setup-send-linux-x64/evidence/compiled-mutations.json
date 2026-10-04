@@ -1,0 +1,123 @@
+{
+  "sourceSha256": {
+    "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs": "de1ca4d1cb3e7b73e2f975b55980e188456443f865eb85fd64c8b54f4b6d71fa",
+    "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs": "5e2c82a21753f678ec9ded03247f82714745794e8e55d7d7105c0169bde4a50b",
+    "server/GS/SetupSendLinuxX64/NewLinuxSend44.cs": "64a3ddf0d4bf8a828305e23595397b308b993be63cfce19e29b6a85b1c65c3c6",
+    "server/GS/SetupSendLinuxX64/Recovered_LinuxMode0SetupSender.cs": "f30fb3792ec698f4bcf316fab89591254a3832d95c934f4e142e59ce8f48a9d9",
+    "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs": "7d27ca549c68691c9cc5bf1c84a7fba142d22878ff3660be81f590f6e11f910e"
+  },
+  "count": 18,
+  "allCompiledAndKilled": true,
+  "ownLoopbackOnly": true,
+  "originalExecuted": false,
+  "results": [
+    {
+      "name": "copied_envelope_instead_of_actual_backing",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.InvalidOperationException: Send must pin the actual KG_Buffer backing, not a copied envelope."
+    },
+    {
+      "name": "allocator_wrong_thread_guard_removed",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.AggregateException: One or more errors occurred. (Object synchronization method was called from an unsynchronized block of code.)"
+    },
+    {
+      "name": "producer_wrong_thread_guard_removed",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: wrong-thread refusal does not wait on a lock owned by the creating thread"
+    },
+    {
+      "name": "allocator_writer_guard_removed",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: Expected InvalidOperationException"
+    },
+    {
+      "name": "borrow_budget_guard_removed",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: Expected InvalidOperationException"
+    },
+    {
+      "name": "owner_dispose_guard_removed",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.ObjectDisposedException: Cannot access a disposed object."
+    },
+    {
+      "name": "states_not_committed",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: actual peer consumes correct inverse states; no authentication implied"
+    },
+    {
+      "name": "temporary_not_released",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: actual captured backing cleared after source temporary Release plus NEW managed scrub"
+    },
+    {
+      "name": "borrow_guard_not_decremented",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.InvalidOperationException: Cannot release outputs during a synchronous setup borrow."
+    },
+    {
+      "name": "partial_progress_ends_early",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: modeled sequence follows source order; no OS observation claimed"
+    },
+    {
+      "name": "poll_timeout_treated_success",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: modeled sequence follows source order; no OS observation claimed"
+    },
+    {
+      "name": "poll_eintr_not_retried",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: modeled sequence follows source order; no OS observation claimed"
+    },
+    {
+      "name": "send_eagain_retried",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.InvalidOperationException: NEW syscall model exhausted."
+    },
+    {
+      "name": "send_zero_treated_success",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: modeled sequence follows source order; no OS observation claimed"
+    },
+    {
+      "name": "raw_error_mapped_setup_success",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: actual shutdown send fails setup"
+    },
+    {
+      "name": "unrelated_library_hijacked",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.Exception: one process-lifetime verified binding; other library names keep default resolution"
+    },
+    {
+      "name": "wrong_libc_identity_refused",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.PlatformNotSupportedException: Verified system libc poll/send binding unavailable before producer execution."
+    },
+    {
+      "name": "missing_libc_export_refused",
+      "compiled": true,
+      "exitCode": -6,
+      "diagnostic": "Unhandled exception. System.PlatformNotSupportedException: Verified system libc poll/send binding unavailable before producer execution."
+    }
+  ]
+}

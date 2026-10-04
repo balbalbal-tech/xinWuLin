@@ -1,0 +1,33 @@
+{
+  "committedSourceBase": "66fc3f1de84e67dead5bafaf60b976b749460d54",
+  "cleanOwnSourceFiles": 238,
+  "sourceInventorySha256": "a0fee748f03cff97c2b7ea17cef27ecb70b338acfd33ff3696f6b477fb2be15c",
+  "overlays": {
+    "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs": "de1ca4d1cb3e7b73e2f975b55980e188456443f865eb85fd64c8b54f4b6d71fa",
+    "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs": "5e2c82a21753f678ec9ded03247f82714745794e8e55d7d7105c0169bde4a50b",
+    "server/Jianxia2.Server.csproj": "92fac211bb460b582dd131ddd53cbeebdca15d6721649417e8da9e0a2d20d40f",
+    "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj": "6379ba3f1f08f85494a9d55233eb3162ac0e0996a18ce09b49195ec0f6010e7d",
+    "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs": "7d27ca549c68691c9cc5bf1c84a7fba142d22878ff3660be81f590f6e11f910e",
+    "server/GS/SetupSendLinuxX64/NewLinuxSend44.cs": "64a3ddf0d4bf8a828305e23595397b308b993be63cfce19e29b6a85b1c65c3c6",
+    "server/GS/SetupSendLinuxX64/Recovered_LinuxMode0SetupSender.cs": "f30fb3792ec698f4bcf316fab89591254a3832d95c934f4e142e59ce8f48a9d9"
+  },
+  "mainAllowUnsafeBlocks": false,
+  "mainCompileItems": 149,
+  "excludedDirectories": [
+    "GS/TransportBuffer/",
+    "GS/SetupPayload/",
+    "GS/SetupSendLinuxX64/"
+  ],
+  "mainCompileExcludesAllThree": true,
+  "dependencyDlls": {
+    "GsFoundation.TransportBuffer.dll": "3673225c5c2b49ed0a48f13c117c3907a9d3b01b1ab3ae0e57a1c7872bc8863f",
+    "GsFoundation.SetupPayload.dll": "6cc2fb0db329dff075b12003f58def51391d40d5e986be1597e4334b0b2e1d8b",
+    "GsFoundation.SetupSend.LinuxX64.dll": "0f954cb578095ff88e3a3cd5021adb903cc82f62467fd46b080d521f5d94b06f"
+  },
+  "warnings": 0,
+  "errors": 0,
+  "serverProgramStarted": false,
+  "originalCodeExecuted": false,
+  "worldDatabaseOrAssetsCopied": false,
+  "command": "dotnet build server/Jianxia2.Server.csproj -c Release -p:UseSharedCompilation=false -m:1"
+}

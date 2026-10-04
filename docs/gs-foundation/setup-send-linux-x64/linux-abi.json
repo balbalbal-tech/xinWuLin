@@ -1,0 +1,52 @@
+{
+  "profile": "Linux x64 little-endian, exact existing Debian glibc2.41-12+deb13u4",
+  "systemPath": "/lib/x86_64-linux-gnu/libc.so.6",
+  "systemSha256": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+  "headers": {
+    "/usr/include/x86_64-linux-gnu/sys/poll.h": "bc2c427df2371ca0f8024ce6b6ea29de3e32ea060ddf0e54b40ab68aa2199c24",
+    "/usr/include/x86_64-linux-gnu/sys/socket.h": "83cb65658f6285eb4cfa947d36de830d432609f11be940261318fb751e9a5324",
+    "/usr/include/asm-generic/errno-base.h": "2c148e92b8318deeb767fabd60822113e575ee664ff09a1873aed8f7a495793c",
+    "/usr/include/x86_64-linux-gnu/bits/signum-generic.h": "89c3c172493baf2b2fba4fe8608cbd5747d286d76a44216f9b17e083ccc873a1"
+  },
+  "pollfd": {
+    "bytes": 8,
+    "descriptorOffset": 0,
+    "eventsOffset": 4,
+    "reventsOffset": 6
+  },
+  "nfds_t": "unsigned long / nuint",
+  "ssize_t": "signed long / nint",
+  "size_t": "unsigned long / nuint",
+  "sourceFlags": 0,
+  "pollEvents": 4,
+  "pollTimeoutMsPerAttempt": 1,
+  "errnoRetryOnly": 4,
+  "errnoAgainNoRetry": 11,
+  "SIGPIPE": 13,
+  "sigIgnMask": "0x1000",
+  "framework": "CoreCLR8.0.31, dotnet/runtime commit1219a42122cf5190c7f512850557e38c422430dc",
+  "primarySources": [
+    "https://github.com/dotnet/runtime/blob/v8.0.31/src/coreclr/pal/src/exception/signal.cpp#L223",
+    "https://github.com/dotnet/runtime/blob/v8.0.31/src/libraries/System.Net.Sockets/src/System/Net/Sockets/SocketPal.Unix.cs#L938",
+    "https://github.com/dotnet/runtime/blob/v8.0.31/src/libraries/System.Net.Sockets/src/System/Net/Sockets/Socket.cs#L3612",
+    "https://man7.org/linux/man-pages/man2/poll.2.html",
+    "https://man7.org/linux/man-pages/man2/send.2.html",
+    "https://man7.org/linux/man-pages/man2/accept.2.html",
+    "https://man7.org/linux/man-pages/man5/proc_pid_status.5.html"
+  ],
+  "bindingPolicy": {
+    "beforeProduce": true,
+    "absoluteSystemPathOnly": true,
+    "requiredExports": [
+      "poll",
+      "send"
+    ],
+    "assemblyResolverUnique": true,
+    "unrelatedLibraryNamesReturnZero": true,
+    "successfulHandleLifetime": "process",
+    "failedNewHandleReferenceFreed": true,
+    "upgradeMismatch": "explicit pre-Produce refusal"
+  },
+  "originalExecuted": false,
+  "signalSettingsChanged": false
+}

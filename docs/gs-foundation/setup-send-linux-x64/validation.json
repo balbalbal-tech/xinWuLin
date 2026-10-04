@@ -1,0 +1,61 @@
+{
+  "sharedCoreFiles": 2,
+  "sharedMainProjectFiles": 1,
+  "changedExistingTests": 0,
+  "completeBeforeFiles": 10,
+  "unchangedDependencyFiles": 7,
+  "newDebugRelease": {
+    "scenarios": 8,
+    "assertions": 147,
+    "actualPairsPerNormalRun": 8,
+    "realSetupCallsPerNormalRun": 6,
+    "complete44ByteCalls": 4,
+    "realShutdownResetFailures": 2,
+    "modeledSequences": 11,
+    "newInjectedFailures": 5
+  },
+  "bindingIsolatedModes": {
+    "eachConfiguration": true,
+    "eachAssertions": 8,
+    "modes": [
+      "resolver-conflict",
+      "binding-failure"
+    ]
+  },
+  "oldSuitesBothBeforeAndCurrentDebugRelease": {
+    "TransportBuffer": [
+      11,
+      200380
+    ],
+    "SetupPayload": [
+      11,
+      79851
+    ]
+  },
+  "compiledMutants": 18,
+  "allCompiledAndKilled": true,
+  "sourceEvidence": {
+    "instructionSpans": 21,
+    "functionHashes": 5,
+    "directCalls": 5,
+    "importBindings": 3,
+    "systemHeaders": 4,
+    "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "originalExecuted": false
+  },
+  "cleanDefaultServerBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "compileItems": 149,
+    "mainUnsafe": false,
+    "allThreeComponentDlls": true,
+    "serverStarted": false
+  },
+  "targetBeforePinsStillMatch": true,
+  "originalManifestsModified": false,
+  "originalExecuted": false,
+  "externalTraffic": false,
+  "signalSettingsModified": false,
+  "actualClockSampling": false,
+  "originalAcceptOrAsyncInitializationCompleted": false
+}

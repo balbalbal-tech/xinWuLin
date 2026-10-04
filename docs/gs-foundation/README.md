@@ -551,6 +551,10 @@ See the module README for exact input bindings and repeatable CLI examples; test
 
 [The real INI file loader](ini-file-load/README.md) now connects Open, actual INI acquisition, Clear, Length, one length+4 arena allocation and direct Read to the same parser. Full count alone enters Parse; empty, missing, short reads and exceptions preserve their distinct effects. Independent Debug/Release each pass1,126 assertions/52 exceptional prefixes and fifteen unchanged behavioral suites;56 new static negatives and all three original strict historical checkers pass. The supplied momentum produces17 sections/152 keys, then16 rules/464 bindings, followed by real Release and same-body generation reuse. The clean full server passes. [Integration evidence](ini-file-load-integration.json) distinguishes22 worker-killed mutants and the251-file fresh snapshot. Shared global rule publication, original attempt gate and52-byte Player constructor remain the next composition.
 
+## Stage 124: actual same-backing setup send on owned Linux loopback
+
+[The Linux sender](setup-send-linux-x64/README.md) now composes real Produce, ref-state commit, same-buffer header, pinned44-byte libc poll/send and temporary Release. Independent Debug/Release each pass8 scenarios/147 assertions with eight own socket pairs: four full44-byte deliveries and two actual shutdown/reset failures. Binding-conflict/load-failure child processes verify pre-Produce refusal and native-reference cleanup; eleven exceptional syscall sequences remain explicitly modeled. Exact old core tests retain200,380/79,851 assertions. Source/ABI witnesses and the latest clean server build pass; its151 Compile items exclude all three component directories and unsafe remains confined to the Linux assembly. [Integration evidence](setup-send-linux-x64-integration.json) records18 worker-killed mutants and the earlier149-item worker baseline. Clock, original accept and Async/decoder/authentication integration remain open.
+
 ## Next foundation stages
 
 - Connection/session ownership, transport framing and original payload handlers after their separate evidence audits

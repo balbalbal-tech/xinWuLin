@@ -1,0 +1,178 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "originalSourceContractSha256": "3216a942932c15264408cdf23a6dc3e31a0384439f49a65550f9c64e70e84661",
+  "readerSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+  "instructions": [
+    {
+      "address": "0x4a77ad",
+      "bytes": "891048",
+      "meaning": "commit first DWORD output only at common success"
+    },
+    {
+      "address": "0x4a77b6",
+      "bytes": "891048",
+      "meaning": "commit second DWORD output"
+    },
+    {
+      "address": "0x4a77c0",
+      "bytes": "488910",
+      "meaning": "transfer buffer output pointer"
+    },
+    {
+      "address": "0x4a77c3",
+      "bytes": "c745d801000000",
+      "meaning": "producer return1 only after output writes"
+    },
+    {
+      "address": "0x4a77cd",
+      "bytes": "837dd8007526",
+      "meaning": "failed producer cleanup branch"
+    },
+    {
+      "address": "0x4a77e1",
+      "bytes": "4883c010",
+      "meaning": "failed producer releases local buffer virtual10"
+    },
+    {
+      "address": "0x4a7833",
+      "bytes": "48c745c8e8030000",
+      "meaning": "setup timeout microseconds1000"
+    },
+    {
+      "address": "0x4a7886",
+      "bytes": "837de000747e",
+      "meaning": "real producer nonzero required"
+    },
+    {
+      "address": "0x4a7890",
+      "bytes": "4885c0746e",
+      "meaning": "null returned buffer follows source separate branch"
+    },
+    {
+      "address": "0x4a78ca",
+      "bytes": "48836de8028345e402",
+      "meaning": "prepend two headroom bytes and total+2"
+    },
+    {
+      "address": "0x4a78da",
+      "bytes": "668910",
+      "meaning": "little endian low16 total write"
+    },
+    {
+      "address": "0x4a78fd",
+      "bytes": "837de0017507",
+      "meaning": "setup requires send return exactly1"
+    },
+    {
+      "address": "0x4a791a",
+      "bytes": "4883c010",
+      "meaning": "setup common exit temporary buffer release"
+    },
+    {
+      "address": "0x4a71fb",
+      "bytes": "66c745e40400",
+      "meaning": "poll event bits4"
+    },
+    {
+      "address": "0x4a721e",
+      "bytes": "837dec007507b800000000eb12837dec007e07b801000000eb05b8ff",
+      "meaning": "poll zero timeout positive ready negative error; no revents test"
+    },
+    {
+      "address": "0x4a704e",
+      "bytes": "83f8040f94c0",
+      "meaning": "only errno4 classified as retry"
+    },
+    {
+      "address": "0x4a72c7",
+      "bytes": "837de400750b8b45e48945e0e914010000",
+      "meaning": "send wait timeout yields0"
+    },
+    {
+      "address": "0x4a7302",
+      "bytes": "b900000000",
+      "meaning": "send flags0"
+    },
+    {
+      "address": "0x4a739f",
+      "bytes": "837de4007443837de400",
+      "meaning": "send0 fails, negative goes error classifier"
+    },
+    {
+      "address": "0x4a73bb",
+      "bytes": "8b45e44898480145d08b45e42945cc",
+      "meaning": "positive send advances pointer and subtracts remaining"
+    },
+    {
+      "address": "0x4a73ca",
+      "bytes": "837dcc000f9fc084c00f85d4feffffc745e001000000eb0a90eb0790eb",
+      "meaning": "repeat while signed remaining positive; only full completion sets1"
+    }
+  ],
+  "functions": [
+    {
+      "start": "0x4a75cb",
+      "endExclusive": "0x4a77fe",
+      "sha256": "a01fd08353c2ff4bba26881b14840d995cf674576da8a0f8faccd068d2b26505"
+    },
+    {
+      "start": "0x4a77fe",
+      "endExclusive": "0x4a793c",
+      "sha256": "2a3a18ca1bad69f42f53acbb713519cea33ee052a5d3cdb70042ffc96e40ddae"
+    },
+    {
+      "start": "0x4a7188",
+      "endExclusive": "0x4a7244",
+      "sha256": "611bcbd74ef63a8f863fc3662099548d733644dee48fe190b2d59d087be4c4c1"
+    },
+    {
+      "start": "0x4a7244",
+      "endExclusive": "0x4a73f6",
+      "sha256": "c91200712dd091ca5eb6a23918a23afc6315d0c138a4d642b8c78159e03725d7"
+    },
+    {
+      "start": "0x4a7043",
+      "endExclusive": "0x4a7059",
+      "sha256": "881fd87d22649bf47df0f4ce692d1789d13915c9beb51980708dbbc2c604b5e9"
+    }
+  ],
+  "calls": [
+    {
+      "address": "0x4a787e",
+      "target": "0x4a75cb"
+    },
+    {
+      "address": "0x4a78f5",
+      "target": "0x4a7244"
+    },
+    {
+      "address": "0x4a72bf",
+      "target": "0x4a7188"
+    },
+    {
+      "address": "0x4a72de",
+      "target": "0x4a7043"
+    },
+    {
+      "address": "0x4a73ab",
+      "target": "0x4a7043"
+    }
+  ],
+  "imports": [
+    {
+      "plt": "0x44b258",
+      "got": "0x1e8e7d0",
+      "symbol": "poll"
+    },
+    {
+      "plt": "0x44b308",
+      "got": "0x1e8e828",
+      "symbol": "send"
+    },
+    {
+      "plt": "0x44bf38",
+      "got": "0x1e8ee40",
+      "symbol": "__errno_location"
+    }
+  ]
+}

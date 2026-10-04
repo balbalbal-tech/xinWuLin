@@ -1,6 +1,8 @@
 using System.Buffers.Binary;
 using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("GsFoundation.SetupPayload.Tests")]
+[assembly: InternalsVisibleTo("GsFoundation.SetupSend.LinuxX64")]
+[assembly: InternalsVisibleTo("GsFoundation.SetupSend.LinuxX64.Tests")]
 
 namespace Jianxia2.Server.GS;
 
@@ -23,6 +25,8 @@ public sealed class Recovered_Mode0SetupPayload : IDisposable
     internal void ReleaseBuffer() => buffer.Dispose();
     internal void WriteMode0Header(Recovered_KgBufferAllocator allocator) => allocator.Recovered_WriteMode0SetupHeader(buffer);
     internal byte[] CopyHeadroom(Recovered_KgBufferAllocator allocator) => allocator.NewCopyHeadroom(buffer);
+    internal Recovered_KgBufferAllocator.NewMode0SetupBufferBorrow BorrowForSend(Recovered_KgBufferAllocator allocator) => allocator.NewBorrowMode0SetupForSend(buffer);
+    internal byte[] CaptureBackingForTest(Recovered_KgBufferAllocator allocator) => allocator.NewBackingForTest(buffer);
 }
 
 /// <summary>
@@ -42,6 +46,7 @@ public sealed class Recovered_Mode0SetupProducer : IDisposable
     private bool disposed, clockConsumed;
     private uint state;
     private long advances;
+    private int newActiveSetupBorrows; // NEW non-reentrant synchronous setup scope.
     public int NewLiveOutputLimit { get; }
     public Recovered_KgBufferUsage NewBufferUsage { get { lock (gate) return buffers.NewUsage; } }
 
@@ -59,6 +64,7 @@ public sealed class Recovered_Mode0SetupProducer : IDisposable
         lock (gate)
         {
             ObjectDisposedException.ThrowIf(disposed, this);
+            if (newActiveSetupBorrows != 0) throw new InvalidOperationException("Cannot produce another payload during a synchronous setup borrow.");
             if (active.Count >= NewLiveOutputLimit) throw new InvalidOperationException("NEW live setup-buffer budget exhausted.");
             Fail(probe, NewSetupFault.BeforeAllocation);
             Recovered_KgBufferReference? temporary = null;
@@ -133,6 +139,73 @@ public sealed class Recovered_Mode0SetupProducer : IDisposable
         lock (gate) { RequireLive(payload); payload.WriteMode0Header(buffers); }
     }
 
+    // NEW internal lifetime composition for the actual source order. Explicit
+    // clock scalar remains the existing input. No source setup result is minted.
+    internal NewMode0SetupBorrow NewProduceAndBorrowForSetup(ref Recovered_SetupStatePair outputs, NewSetupBorrowProbe? probe = null)
+    {
+        Monitor.Enter(gate);
+        Recovered_Mode0SetupPayload? temporary = null;
+        Recovered_KgBufferAllocator.NewMode0SetupBufferBorrow? inner = null;
+        try
+        {
+            if (newActiveSetupBorrows != 0) throw new InvalidOperationException("Nested synchronous setup borrowing is unsupported.");
+            temporary = Produce(null);
+            outputs = temporary.ReadStates(); // Source producer commits before header/send; never rolled back.
+            temporary.WriteMode0Header(buffers);
+            if (probe is not null) probe.CapturedStorage = temporary.CaptureBackingForTest(buffers);
+            NewBorrowFail(probe, NewSetupBorrowFault.AfterHeader);
+            inner = temporary.BorrowForSend(buffers);
+            NewBorrowFail(probe, NewSetupBorrowFault.AfterAllocatorBorrow);
+            var result = new NewMode0SetupBorrow(this, gate, temporary, inner);
+            NewBorrowFail(probe, NewSetupBorrowFault.BeforeBorrowPublication);
+            newActiveSetupBorrows++;
+            return result;
+        }
+        catch
+        {
+            try { inner?.Dispose(); }
+            finally { try { if (temporary is not null) NewRelease(temporary); } finally { Monitor.Exit(gate); } }
+            throw;
+        }
+    }
+
+    internal sealed class NewMode0SetupBorrow : IDisposable
+    {
+        private readonly Recovered_Mode0SetupProducer owner;
+        private readonly object gate;
+        private readonly int threadId = Environment.CurrentManagedThreadId;
+        private Recovered_Mode0SetupPayload? payload;
+        private Recovered_KgBufferAllocator.NewMode0SetupBufferBorrow? inner;
+        internal NewMode0SetupBorrow(Recovered_Mode0SetupProducer owner, object gate, Recovered_Mode0SetupPayload payload,
+            Recovered_KgBufferAllocator.NewMode0SetupBufferBorrow inner)
+        { this.owner = owner; this.gate = gate; this.payload = payload; this.inner = inner; }
+        private void RequireThread()
+        {
+            if (Environment.CurrentManagedThreadId != threadId) throw new InvalidOperationException("Synchronous setup borrow belongs to its creating thread.");
+        }
+        internal ReadOnlySpan<byte> Bytes
+        {
+            get { RequireThread(); ObjectDisposedException.ThrowIf(inner is null, this); return inner.Bytes; }
+        }
+        public void Dispose()
+        {
+            RequireThread();
+            var held = inner;
+            if (held is null) return;
+            inner = null; // Aliases share this state, so Monitor.Exit cannot happen twice.
+            owner.newActiveSetupBorrows--;
+            try { held.Dispose(); }
+            finally
+            {
+                try { owner.NewRelease(payload!); }
+                finally { payload = null; Monitor.Exit(gate); }
+            }
+        }
+    }
+
+    private static void NewBorrowFail(NewSetupBorrowProbe? probe, NewSetupBorrowFault point)
+    { if (probe?.Fault == point) throw new NewSetupBorrowInjectedException(point); }
+
     public byte[] NewCopyPayload(Recovered_Mode0SetupPayload payload) { lock (gate) { RequireLive(payload); return payload.Copy(buffers); } }
     public Recovered_SetupStatePair NewReadStateOutputs(Recovered_Mode0SetupPayload payload) { lock (gate) { RequireLive(payload); return payload.ReadStates(); } }
     public uint NewReadSize(Recovered_Mode0SetupPayload payload) { lock (gate) { RequireLive(payload); return payload.Size(buffers); } }
@@ -142,6 +215,7 @@ public sealed class Recovered_Mode0SetupProducer : IDisposable
         lock (gate)
         {
             RequireOwner(payload);
+            if (newActiveSetupBorrows != 0) throw new InvalidOperationException("Cannot release outputs during a synchronous setup borrow.");
             if (!active.Remove(payload)) return false;
             payload.ReleaseBuffer();
             return true;
@@ -163,6 +237,7 @@ public sealed class Recovered_Mode0SetupProducer : IDisposable
         lock (gate)
         {
             if (disposed) return;
+            if (newActiveSetupBorrows != 0) throw new InvalidOperationException("Cannot dispose producer during a synchronous setup borrow.");
             disposed = true;
             foreach (var payload in active) payload.ReleaseBuffer();
             active.Clear();
@@ -191,3 +266,6 @@ internal sealed class NewSetupTestProbe
     internal void Record(NewSetupStep step) { if (Count >= Steps.Length) { Overflowed = true; return; } Steps[Count++] = step; }
 }
 internal sealed class NewSetupInjectedException(NewSetupFault fault) : Exception("NEW injected managed mode0 producer failure: " + fault);
+internal enum NewSetupBorrowFault { None, AfterHeader, AfterAllocatorBorrow, BeforeBorrowPublication }
+internal sealed class NewSetupBorrowProbe { internal NewSetupBorrowFault Fault; internal byte[]? CapturedStorage; }
+internal sealed class NewSetupBorrowInjectedException(NewSetupBorrowFault fault) : Exception("NEW injected synchronous borrow failure: " + fault);

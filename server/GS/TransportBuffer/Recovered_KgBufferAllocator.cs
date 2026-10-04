@@ -1,6 +1,8 @@
 using System.Runtime.CompilerServices;
 
 [assembly: InternalsVisibleTo("GsFoundation.TransportBuffer.Tests")]
+[assembly: InternalsVisibleTo("GsFoundation.SetupPayload")]
+[assembly: InternalsVisibleTo("GsFoundation.SetupSend.LinuxX64.Tests")]
 
 namespace Jianxia2.Server.GS;
 
@@ -56,6 +58,7 @@ public sealed class Recovered_KgBufferAllocator : IDisposable
     private long ownedBytes;
     private bool disposed;
     private long storageAllocations;
+    private int newActiveMode0Borrows; // NEW synchronous lifetime guard, not native refcount.
     // Proven source class name; managed source-role representation, not native ABI.
     private sealed class KG_Buffer
     {
@@ -160,6 +163,7 @@ public sealed class Recovered_KgBufferAllocator : IDisposable
         {
             RequireOwner(reference);
             if (disposed) return new(Recovered_KgBufferReleaseStatus.AllocatorDisposed, null);
+            if (newActiveMode0Borrows != 0) throw new InvalidOperationException("Cannot release buffer references during a synchronous mode0 borrow.");
             if (!references.Remove(reference, out KG_Buffer? body)) return new(Recovered_KgBufferReleaseStatus.AlreadyReleased, null);
             int remaining = --body.References;
             if (remaining == 0) { ClearStorage(body); bodies.Remove(body); }
@@ -177,6 +181,7 @@ public sealed class Recovered_KgBufferAllocator : IDisposable
         lock (gate)
         {
             KG_Buffer body = RequireLive(reference);
+            if (newActiveMode0Borrows != 0) throw new InvalidOperationException("Cannot write while this allocator has a synchronous mode0 borrow.");
             CheckRange(body, offset, input.Length);
             input.CopyTo(body.Bytes!.AsSpan(SourceHeadroomBytes + offset, input.Length));
         }
@@ -212,10 +217,56 @@ public sealed class Recovered_KgBufferAllocator : IDisposable
         lock (gate)
         {
             KG_Buffer body = RequireLive(reference);
+            if (newActiveMode0Borrows != 0) throw new InvalidOperationException("Cannot rewrite a header while this allocator has a synchronous mode0 borrow.");
             if (body.RequestedSize != 42 || body.ReportedSize != 42)
                 throw new InvalidOperationException("Mode0 setup header requires both KG_Buffer sizes to be42.");
             body.Bytes![SourceHeadroomBytes - 2] = 44;
             body.Bytes![SourceHeadroomBytes - 1] = 0;
+        }
+    }
+
+    // NEW internal synchronous borrow. Only the source-mode0 producer can reach
+    // it in production. No public span/pointer, new KG_Buffer reference or copy.
+    internal NewMode0SetupBufferBorrow NewBorrowMode0SetupForSend(Recovered_KgBufferReference reference)
+    {
+        Monitor.Enter(gate);
+        try
+        {
+            KG_Buffer body = RequireLive(reference);
+            if (body.RequestedSize != 42 || body.ReportedSize != 42 || body.Bytes![6] != 44 || body.Bytes[7] != 0)
+                throw new InvalidOperationException("Actual mode0 buffer and header are required for synchronous borrowing.");
+            if (newActiveMode0Borrows >= Budget.Buffers) throw new InvalidOperationException("NEW synchronous borrow budget exhausted.");
+            var result = new NewMode0SetupBufferBorrow(this, gate, body.Bytes);
+            newActiveMode0Borrows++;
+            return result;
+        }
+        catch { Monitor.Exit(gate); throw; }
+    }
+
+    // A sealed shared state makes aliases share disposal, unlike a copied bool
+    // in a value-type token. Wrong-thread calls never change the owner's state.
+    internal sealed class NewMode0SetupBufferBorrow : IDisposable
+    {
+        private readonly object gate;
+        private readonly Recovered_KgBufferAllocator owner;
+        private readonly int threadId = Environment.CurrentManagedThreadId;
+        private byte[]? bytes;
+        internal NewMode0SetupBufferBorrow(Recovered_KgBufferAllocator owner, object gate, byte[] bytes) { this.owner = owner; this.gate = gate; this.bytes = bytes; }
+        private void RequireThread()
+        {
+            if (Environment.CurrentManagedThreadId != threadId) throw new InvalidOperationException("Synchronous buffer borrow belongs to its creating thread.");
+        }
+        internal ReadOnlySpan<byte> Bytes
+        {
+            get { RequireThread(); ObjectDisposedException.ThrowIf(bytes is null, this); return bytes.AsSpan(6, 44); }
+        }
+        public void Dispose()
+        {
+            RequireThread();
+            if (bytes is null) return;
+            bytes = null;
+            owner.newActiveMode0Borrows--;
+            Monitor.Exit(gate);
         }
     }
 
@@ -250,6 +301,7 @@ public sealed class Recovered_KgBufferAllocator : IDisposable
         lock (gate)
         {
             if (disposed) return;
+            if (newActiveMode0Borrows != 0) throw new InvalidOperationException("Cannot dispose allocator during a synchronous mode0 borrow.");
             disposed = true;
             foreach (KG_Buffer body in bodies) ClearStorage(body);
             bodies.Clear();
