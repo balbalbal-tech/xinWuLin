@@ -70,3 +70,7 @@ Lua版权与MIT全文见[许可](../../server-business/ModernLua/LUA-LICENSE.txt
 ## 普通战斗下一闭环的静态依据
 
 [路线比较与计划](COMBAT_VERTICAL_SLICE_PLAN.md)和[已复核有限算术](COMBAT_ARITHMETIC_EVIDENCE.md)保存7份原来源、UseAR虚表链、攻击取值/命中/因素/概率边界及42个静态推导向量。此片不改任何运行入口；普通最终HP/死亡仍未闭合，不能称新增战斗功能。
+
+## 普通HP结算与死亡动作的有限证据
+
+[本轮来源与停止点](COMBAT_HP_BOUNDARIES.md)核对了Series7、普通防御/暴击/天命顺序、当前HP夹取和命令8到状态5的前缀，同时保留脚本撤销、被动、归属/掉落及目标资格Unknown。52有限字节范围与8原文件已做身份核验；没有新增运行战斗。下一先选择真实非城内目标、角色属性及源玩家模型/动画profile，再决定可验收业务范围；不臆造中心命中或无被动。
