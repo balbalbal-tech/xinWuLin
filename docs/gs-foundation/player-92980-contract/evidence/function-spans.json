@@ -1,0 +1,104 @@
+[
+  {
+    "start": 13046680,
+    "endExclusive": 13046722,
+    "bytes": 42,
+    "sha256": "9dc6ce24397e3527e2a3c9f7da5d738f800f81502742543536cc9a3594d5024a",
+    "hex": "554889e548897df8488b45f8c70000000000488b45f8c7400400000000488b45f8c74008ffffffffc9c3",
+    "exactSymbols": [],
+    "containingSymbols": [],
+    "instructions": [
+      {
+        "site": 13046680,
+        "hex": "55",
+        "operation": "push   rbp"
+      },
+      {
+        "site": 13046681,
+        "hex": "4889e5",
+        "operation": "mov    rbp,rsp"
+      },
+      {
+        "site": 13046684,
+        "hex": "48897df8",
+        "operation": "mov    QWORD PTR [rbp-0x8],rdi"
+      },
+      {
+        "site": 13046688,
+        "hex": "488b45f8",
+        "operation": "mov    rax,QWORD PTR [rbp-0x8]"
+      },
+      {
+        "site": 13046692,
+        "hex": "c70000000000",
+        "operation": "mov    DWORD PTR [rax],0x0"
+      },
+      {
+        "site": 13046698,
+        "hex": "488b45f8",
+        "operation": "mov    rax,QWORD PTR [rbp-0x8]"
+      },
+      {
+        "site": 13046702,
+        "hex": "c7400400000000",
+        "operation": "mov    DWORD PTR [rax+0x4],0x0"
+      },
+      {
+        "site": 13046709,
+        "hex": "488b45f8",
+        "operation": "mov    rax,QWORD PTR [rbp-0x8]"
+      },
+      {
+        "site": 13046713,
+        "hex": "c74008ffffffff",
+        "operation": "mov    DWORD PTR [rax+0x8],0xffffffff"
+      },
+      {
+        "site": 13046720,
+        "hex": "c9",
+        "operation": "leave"
+      },
+      {
+        "site": 13046721,
+        "hex": "c3",
+        "operation": "ret"
+      }
+    ]
+  },
+  {
+    "start": 13046722,
+    "endExclusive": 13046732,
+    "bytes": 10,
+    "sha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e",
+    "hex": "554889e548897df8c9c3",
+    "exactSymbols": [],
+    "containingSymbols": [],
+    "instructions": [
+      {
+        "site": 13046722,
+        "hex": "55",
+        "operation": "push   rbp"
+      },
+      {
+        "site": 13046723,
+        "hex": "4889e5",
+        "operation": "mov    rbp,rsp"
+      },
+      {
+        "site": 13046726,
+        "hex": "48897df8",
+        "operation": "mov    QWORD PTR [rbp-0x8],rdi"
+      },
+      {
+        "site": 13046730,
+        "hex": "c9",
+        "operation": "leave"
+      },
+      {
+        "site": 13046731,
+        "hex": "c3",
+        "operation": "ret"
+      }
+    ]
+  }
+]

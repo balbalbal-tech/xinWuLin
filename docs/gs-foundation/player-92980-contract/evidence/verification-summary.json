@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "memberFdes": 2,
+  "memberBytes": 52,
+  "parentSupportFdes": 5,
+  "completeParentCleanupInstructions": 714,
+  "normalParentInstructions": 264,
+  "normalParentCalls": 52,
+  "normalParentJumps": 42,
+  "constructor": {
+    "instructions": 11,
+    "reads": [],
+    "writes": [
+      {
+        "site": 13046692,
+        "offset": 0,
+        "width": 4,
+        "bits": 0
+      },
+      {
+        "site": 13046702,
+        "offset": 4,
+        "width": 4,
+        "bits": 0
+      },
+      {
+        "site": 13046713,
+        "offset": 8,
+        "width": 4,
+        "bits": 4294967295
+      }
+    ],
+    "calls": [],
+    "branches": [],
+    "knownBytes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      255,
+      255,
+      255,
+      255
+    ]
+  },
+  "cleanup": {
+    "instructions": 5,
+    "reads": [],
+    "writes": [],
+    "calls": [],
+    "branches": [],
+    "knownBytes": []
+  },
+  "representedExtent": 12,
+  "unknownPlacementBytes": 12,
+  "negativeGroups": {
+    "memberBytePins": 52,
+    "memberFdeBoundaries": 2,
+    "falseMemberNames": 4,
+    "scalarSemanticsWithoutSpanPin": 6,
+    "writeOrderSameFinalBytes": 1,
+    "nonemptyCleanupRejected": 1,
+    "actualMemberCallersAndNextBoundary": 6,
+    "completeParentActualReceiver": 2,
+    "newContractRisks": 10
+  },
+  "negativeTests": 84,
+  "sharedProductionChanges": 0,
+  "managedImplementation": false,
+  "managedBuilds": 0,
+  "newStartupContext": false,
+  "inventoryReduction": 0,
+  "prior910d0CleanupKnowledge": "Unknown"
+}

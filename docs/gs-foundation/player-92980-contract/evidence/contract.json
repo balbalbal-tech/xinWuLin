@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "authority": "FINITE_STATIC_SCALAR_MEMBER_CONTRACT",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceEntry": 13046680,
+  "sourceCleanupEntry": 13046722,
+  "sourcePlayerOffset": 600448,
+  "provedClassName": null,
+  "provedMethodNames": null,
+  "originalFieldTypes": null,
+  "nativeSize": null,
+  "representedExtent": 12,
+  "placementDistance": 24,
+  "unknownPlacementRanges": [
+    [
+      12,
+      24
+    ]
+  ],
+  "constructorCaller": {
+    "start": 5084101,
+    "endExclusive": 5084119,
+    "bytes": 18,
+    "sha256": "324f9e54ef00d51a53461f5d6def6d0b0836880505a91d50b40673e739a01452",
+    "hex": "488b45e84805802909004889c7e8c17f7900"
+  },
+  "constructorParentCall": {
+    "site": 5084114,
+    "target": 13046680,
+    "thisOffset": 600448,
+    "otherArguments": "not established and not read by this constructor"
+  },
+  "cleanupCaller": {
+    "start": 5088392,
+    "endExclusive": 5088410,
+    "bytes": 18,
+    "sha256": "9891d3cea407cef1f07b5dd7172a516dee769ab04d1d1a2af7328e6eef8b20cb",
+    "hex": "488b45e84805802909004889c7e8286f7900"
+  },
+  "normalParentCleanupCall": {
+    "site": 5088405,
+    "target": 13046722,
+    "thisOffset": 600448
+  },
+  "constructorWrites": [
+    {
+      "site": 13046692,
+      "offset": 0,
+      "width": 4,
+      "bits": 0
+    },
+    {
+      "site": 13046702,
+      "offset": 4,
+      "width": 4,
+      "bits": 0
+    },
+    {
+      "site": 13046713,
+      "offset": 8,
+      "width": 4,
+      "bits": 4294967295
+    }
+  ],
+  "constructorReads": [],
+  "constructorCalls": [],
+  "constructorBranches": [],
+  "cleanupReads": [],
+  "cleanupWrites": [],
+  "cleanupCalls": [],
+  "cleanupBranches": [],
+  "globalsReadOrWritten": [],
+  "resourcesAllocatedOrFreed": [],
+  "nextBoundary": {
+    "site": 5084132,
+    "target": 13137998,
+    "thisOffset": 600472,
+    "followed": false,
+    "caller": {
+      "start": 5084119,
+      "endExclusive": 5084137,
+      "bytes": 18,
+      "sha256": "eb5eb0221bc226467f8f39419e976ef73c30e95d9bf26e523947f61526a46533",
+      "hex": "488b45e84805982909004889c7e865e47a00"
+    }
+  },
+  "implementationProposal": {
+    "alias": "Recovered_PlayerChild92980",
+    "actualFields": "three uint32 bit-pattern fields with separate write knownness",
+    "initialBits": [
+      0,
+      0,
+      4294967295
+    ],
+    "signedProjection": "optional unchecked projection of final DWORD yields -1, not proof of native int type",
+    "rootReferenceStored": false,
+    "newSharedGlobalsOrStartupContext": false,
+    "sourceCleanup": "complete empty source function",
+    "newManagedRelease": "lifetime/view invalidation only; no original scalar clearing or native free inferred",
+    "constructorFailureRollback": "explicit NEW policy with same owner and actual written prefix retained when cleanup fails",
+    "sharedProductionChanges": 0
+  },
+  "minimalVerificationProposal": {
+    "actualPoisonedThreeWritePrefixes": true,
+    "sourceOrderAndAllOnesSentinel": true,
+    "unknownGapAndNativeNameSize": true,
+    "cleanupPreservesMutatedActualFields": true,
+    "sameOwnerFailureRetryAndCopiedViews": true,
+    "managedMatrix": "choose bounded actual ownership/fault boundaries; no copied historical matrix or fixed mutant quota",
+    "managedResultsClaimed": false
+  },
+  "limits": {
+    "managedImplementation": false,
+    "managedBuilds": 0,
+    "originalExecution": false,
+    "worlddbUsed": false,
+    "pausedColumn16Touched": false,
+    "stoppedLuaBranchTouched": false,
+    "nextMemberFollowed": false,
+    "newPrefixFactoryAdded": false,
+    "defaultPrefixChanged": false,
+    "nativeEhClosed": false,
+    "prior910d0CleanupKnowledge": "Unknown",
+    "independentUnresolvedBeforeAcceptance": 12,
+    "inventoryReduction": 0
+  },
+  "confirmedPublishedBaseline": "7f50106408000d6324d92df6ff7268ff60dbed25"
+}
