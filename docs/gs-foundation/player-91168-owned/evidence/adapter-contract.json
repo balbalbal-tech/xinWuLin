@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "authority": "NEW_MANAGED_OWNER_WITH_SOURCE_ORDERED_CONSTRUCTION",
+  "baselineCommit": "f6a4eeb6a0b36eae320794182704d1473d5ae810",
+  "sourceContractSha256": "370d2afddf7d6296c8c7a6d2930518f791c58637cc594ed50f47ce44eab8fb72",
+  "productionFiles": {
+    "server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs": "8309f39547d0ecb92b453f5742435ee2498a85e6f37ddf9f5c9d0b36e8b8ade5",
+    "server/GS/PlayerChild91168/New_KMeridianScriptIdGlobals.cs": "6058668fe267597e396c5e35125a77fa83e26dd486e8655517a7e998ba8efd9b",
+    "server/GS/PlayerChild91168/GsFoundation.PlayerChild91168.csproj": "5ea663b58dccbf94b30cd0f726f93ad109601b384691548cb75c5fdfec819ff5"
+  },
+  "sourceEntry": 12155036,
+  "sourceCleanupEntry": 12155078,
+  "sourceCleanupHelper": 12155330,
+  "sourcePlayerOffset": 594280,
+  "representedExtent": 9,
+  "unknownPlacementRange": [
+    9,
+    6168
+  ],
+  "nativeSize": null,
+  "provedClassName": null,
+  "sourceInstanceWrites": [
+    {
+      "site": 12155060,
+      "offset": 0,
+      "width": 8,
+      "kind": "actual typed borrowed Player reference"
+    },
+    {
+      "site": 12155288,
+      "offset": 8,
+      "width": 1,
+      "value": 0
+    }
+  ],
+  "sharedGlobal": {
+    "symbol": "_ZN9KMeridian18ms_nExpChgScriptIdE",
+    "address": 61545824,
+    "got": 32034448,
+    "representation": "actual shared uint32 cell",
+    "factories": [
+      "New_FromLoadImageZero",
+      "New_FromObservedCurrentValue"
+    ],
+    "loadImageZeroIsStartupCompletion": false,
+    "currentInputType": "uint",
+    "highBitProjection": "unchecked int bit reinterpretation",
+    "condition": "captured actual current DWORD != 0",
+    "coldHashResult": 2162579511,
+    "independentOnceFlag": false,
+    "borrowed": true,
+    "disposedByMember": false,
+    "resetByCleanup": false,
+    "currentInputOrigin": "caller-supplied current uint32 for this implementation; no original GS observation",
+    "concurrencyDomain": "externally serialized calls and holder writes; original multi-thread coordination not recovered"
+  },
+  "sourceSteps": [
+    {
+      "index": 0,
+      "kind": "OwnerWrite",
+      "site": 12155060
+    },
+    {
+      "index": 1,
+      "kind": "ByteWrite",
+      "site": 12155288
+    },
+    {
+      "index": 2,
+      "kind": "GlobalRead",
+      "site": 12155299
+    },
+    {
+      "index": 3,
+      "kind": "NonzeroBranch",
+      "site": 12155303
+    },
+    {
+      "index": 4,
+      "kind": "PathHash",
+      "site": 12155312,
+      "coldOnly": true
+    },
+    {
+      "index": 5,
+      "kind": "GlobalWrite",
+      "site": 12155326,
+      "coldOnly": true
+    }
+  ],
+  "reuse": {
+    "project": "server/GS/Pak/Recovered.GsPak.csproj",
+    "method": "Recovered_KapkArchive.FilenameHash",
+    "sourceEntry": 16082955,
+    "pathSourceAddress": 21748384,
+    "rawPathBytes": 46,
+    "pathHex": "5c7363726970745c6d6572696469616e5c6d6572696469616e5f6578705f65786368675f7a68656e71692e6c7561",
+    "nativeTerminatorExcludedFromManagedSpan": true,
+    "opensArchive": false
+  },
+  "cleanup": {
+    "originalHelperCallsPerCompletedAttempt": 1,
+    "originalObjectReads": 0,
+    "originalObjectWrites": 0,
+    "originalGlobalReads": 0,
+    "originalGlobalWrites": 0,
+    "newDropOrder": [
+      "borrowed Player reference",
+      "borrowed shared globals reference"
+    ],
+    "failedCleanupRetainsSameMember": true,
+    "successfulDropNotRepeated": true,
+    "viewsInvalidatedAtCleanupStart": true,
+    "copiedObservationsRemainStable": true,
+    "constructionRollbackIsNew": true,
+    "nativeEhClosed": false,
+    "globalStoreNeverRolledBack": true
+  },
+  "faultPlan": {
+    "coldConstructorHooks": 13,
+    "warmConstructorHooks": 9,
+    "cleanupHooks": 5,
+    "singleConstructorFailures": 22,
+    "directCleanupFailures": 10,
+    "retainedOperationCleanupPairs": 110,
+    "plannedFailureCases": 142,
+    "isRuntimeResult": false
+  },
+  "limits": {
+    "sharedProductionChanges": 0,
+    "oldMatricesRequired": 0,
+    "originalExecution": false,
+    "worlddbUsed": false,
+    "pausedColumn16Touched": false,
+    "stoppedLuaBranchTouched": false,
+    "nextMemberImplemented": false,
+    "new50FactoryAdded": false,
+    "defaultPrefixChanged": false,
+    "independentUnresolvedCountBeforeAcceptance": 13,
+    "prior910d0CleanupKnowledge": "Unknown"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "scopedDirectories": [
+    "docs/gs-foundation/player-91168-owned",
+    "server/GS/PlayerChild91168",
+    "tests/GsFoundation.PlayerChild91168",
+    "tools/gs_player_91168_owned"
+  ],
+  "changedFiles": [],
+  "dependencies": [
+    {
+      "path": "docs/gs-foundation/player-91168-contract/README.md",
+      "bytes": 9471,
+      "sha256": "8aaab54f74bcb9f1208a3155e54055eebec39c8db62cce2742e2627c775dbfbc"
+    },
+    {
+      "path": "docs/gs-foundation/player-91168-contract/evidence/contract.json",
+      "bytes": 5286,
+      "sha256": "370d2afddf7d6296c8c7a6d2930518f791c58637cc594ed50f47ce44eab8fb72"
+    },
+    {
+      "path": "docs/gs-foundation/player-91168-contract/evidence/delivery-whitelist.json",
+      "bytes": 3488,
+      "sha256": "df6700c0ddd6229552e662df15b4cbb19dbdeb1867cf9a98dac08acaefe6fc89"
+    },
+    {
+      "path": "docs/gs-foundation/player-91168-contract/evidence/dependency-pins.json",
+      "bytes": 594,
+      "sha256": "0a3d3630a719ceae449c92f25eee84e285ba5b88242cc39ddea6da4033e08439"
+    },
+    {
+      "path": "docs/gs-foundation/player-91168-contract/evidence/function-spans.json",
+      "bytes": 12875,
+      "sha256": "a43b912cdd427f97da5298c17095e0bad1c39e3f85f340783eb6f3394dc26d5d"
+    },
+    {
+      "path": "docs/gs-foundation/player-91168-contract/evidence/verification-summary.json",
+      "bytes": 6277,
+      "sha256": "ebd672b0227ea0dfc4d4c7d08846fff7070463a0c919badb50802be2264bb7e4"
+    },
+    {
+      "path": "docs/gs-foundation/player-cohort-875a8/evidence/parent-cleanup-audit.json",
+      "bytes": 324416,
+      "sha256": "9de69f302a066d29a3f6cad8ca00227261225d3325211fd6cac62137f0a5e4bb"
+    },
+    {
+      "path": "server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj",
+      "bytes": 847,
+      "sha256": "82c53cafe721a7a6333adab3ee7360f8b4cc59314ddd42ff0800b2c5b1460f05"
+    },
+    {
+      "path": "server/GS/ActorSubobjects/Recovered_NpcIndexSetupFragment.cs",
+      "bytes": 1908,
+      "sha256": "58ce159ca3270a1f50235b78dff24ba838c9b4b96bda0fd4307f2e21cd2d8800"
+    },
+    {
+      "path": "server/GS/ActorSubobjects/Recovered_OwnerSubobject.cs",
+      "bytes": 1968,
+      "sha256": "0cfabec20671e41b94ac290f1d3c9e999f84975d0cce0f12de242d6a6e013a07"
+    },
+    {
+      "path": "server/GS/Pak/Recovered.GsPak.csproj",
+      "bytes": 699,
+      "sha256": "399d48fe23c85b9e4f6062d23ee8f41c6c0e322a8485fa9fc626da866a44d09c"
+    },
+    {
+      "path": "server/GS/Pak/Recovered_KapkArchive.cs",
+      "bytes": 14984,
+      "sha256": "30dcb26ceda531dab4d1dccefe6becfbdc24255ef0b4e56403b81c402c6d7170"
+    },
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "bytes": 9839,
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    },
+    {
+      "path": "tools/gs_player_91130_contract/verify_elf.py",
+      "bytes": 26964,
+      "sha256": "c53072ca72a9d6c63d576d3cbaa20004da44d971458da0adceb9f4d8aa8b5820"
+    },
+    {
+      "path": "tools/gs_player_91168_contract/check_whitelist.py",
+      "bytes": 1895,
+      "sha256": "e85fee5f15d99fee204eabac7bdbc5eca9da470487d4971d80c7e2cf66799b88"
+    },
+    {
+      "path": "tools/gs_player_91168_contract/verify_elf.py",
+      "bytes": 24170,
+      "sha256": "ef024b790f63bc2b7e93b758062e45f9dda3fe056a69c2aff1993a8e61f5670c"
+    }
+  ],
+  "newFiles": [
+    {
+      "path": "docs/gs-foundation/player-91168-owned/README.md",
+      "bytes": 9981,
+      "sha256": "c349e855f9f1f52963c9187433170667ab8dace443df295fa7daa8d9a60ce2f5"
+    },
+    {
+      "path": "docs/gs-foundation/player-91168-owned/evidence/adapter-contract.json",
+      "bytes": 4278,
+      "sha256": "6cc3a5232e17438257872357977b6188e33b04277cbaaae658c532b4e50e40bd"
+    },
+    {
+      "path": "docs/gs-foundation/player-91168-owned/evidence/dependency-pins.json",
+      "bytes": 2702,
+      "sha256": "94cbf3a568e957d8baef658ffb4b7d3663943789853c69057111d5c81e11be82"
+    },
+    {
+      "path": "docs/gs-foundation/player-91168-owned/evidence/managed-first-pass.json",
+      "bytes": 16707,
+      "sha256": "7ed6fe57c343deddcdb8166298fcaba749a9d4bb03f87a19fa74dc5a3a215364"
+    },
+    {
+      "path": "docs/gs-foundation/player-91168-owned/evidence/managed-validation.json",
+      "bytes": 90181,
+      "sha256": "ba0f58363242d7a820673798b6e54f9d5cb9ad6d543276c3780a3e49b7992c70"
+    },
+    {
+      "path": "docs/gs-foundation/player-91168-owned/evidence/original-result.json",
+      "bytes": 151515,
+      "sha256": "8a01d5735f8173f19d96cc6b57355438be15c2dc99424400520defe5a3544660"
+    },
+    {
+      "path": "server/GS/PlayerChild91168/GsFoundation.PlayerChild91168.csproj",
+      "bytes": 976,
+      "sha256": "5ea663b58dccbf94b30cd0f726f93ad109601b384691548cb75c5fdfec819ff5"
+    },
+    {
+      "path": "server/GS/PlayerChild91168/New_KMeridianScriptIdGlobals.cs",
+      "bytes": 1794,
+      "sha256": "6058668fe267597e396c5e35125a77fa83e26dd486e8655517a7e998ba8efd9b"
+    },
+    {
+      "path": "server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs",
+      "bytes": 11501,
+      "sha256": "8309f39547d0ecb92b453f5742435ee2498a85e6f37ddf9f5c9d0b36e8b8ade5"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+      "bytes": 1545,
+      "sha256": "cefe876a7cd547e39b636f0a92aad73562e33a25cd8585ee6956a8c1871a20db"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild91168/Program.cs",
+      "bytes": 56296,
+      "sha256": "360714f42665d5898e0bcb74c3ee8946d9c07f2337db8687f13c57904f504678"
+    },
+    {
+      "path": "tools/gs_player_91168_owned/check_contract.py",
+      "bytes": 13099,
+      "sha256": "2718958b2046879358236da1c45945ea2fec8692159ee3374b35589ec94e8984"
+    },
+    {
+      "path": "tools/gs_player_91168_owned/check_whitelist.py",
+      "bytes": 7533,
+      "sha256": "067b59c093e950ccfeb3e364b436d8da8d0dc19ed7f09135c0013c8133b32d9c"
+    },
+    {
+      "path": "tools/gs_player_91168_owned/prepare_isolated_validation.py",
+      "bytes": 1516,
+      "sha256": "0124324f8f9ba064e622f07f0f18df697516a626b606d2f95f2935909d3f8a06"
+    },
+    {
+      "path": "tools/gs_player_91168_owned/run_checks.py",
+      "bytes": 8852,
+      "sha256": "0fdcaf6619f387cf01319c3f054748b58876c277011969bc6daa29ebc873117a"
+    },
+    {
+      "path": "tools/gs_player_91168_owned/test_compiled_mutants.py",
+      "bytes": 13160,
+      "sha256": "58fe7bea5db75f42c0ce007dfbf2e7bd78a445cd81fb62cd4b1437b07d1fab5e"
+    }
+  ]
+}

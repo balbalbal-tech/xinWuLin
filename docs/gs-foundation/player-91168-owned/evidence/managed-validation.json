@@ -1,0 +1,2244 @@
+{
+  "schemaVersion": 1,
+  "phase": "COMPLETED_WORKER_FINITE_VALIDATION",
+  "actualBuilds": 17,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "actualManagedExecutions": 17,
+  "passingManagedExecutions": 3,
+  "intendedMutantRejections": 14,
+  "unexpectedFailures": [],
+  "productionOrTestRevisionsRequired": false,
+  "firstDebugRelease": {
+    "assertionsEach": 29452,
+    "failureCasesEach": 142,
+    "constructorSnapshotsEach": 22,
+    "capturedReadCasesEach": 2,
+    "receipt": {
+      "schemaVersion": 1,
+      "checks": 7,
+      "configurations": [
+        "Debug",
+        "Release"
+      ],
+      "newSuiteOnly": true,
+      "sharedProductionDeltaFiles": 0,
+      "publishedStaticCommit": "f6a4eeb6a0b36eae320794182704d1473d5ae810",
+      "publishedStaticNegatives": 484,
+      "resultSha256": "8a01d5735f8173f19d96cc6b57355438be15c2dc99424400520defe5a3544660",
+      "canonicalFixtureWritten": false,
+      "runtimeCandidateOnly": true,
+      "exactDebugReleaseJson": true,
+      "exactDebugReleaseStdout": true,
+      "exactDebugReleaseStderr": true,
+      "builds": {
+        "build-Debug": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        },
+        "build-Release": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        }
+      },
+      "sourceAndDependencyBytesUnchanged": true,
+      "dotnetHost": "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+      "dotnetHostSha256": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931",
+      "originalCodeExecuted": false
+    },
+    "preservation": {
+      "sourceAndDependencyBytesUnchanged": true,
+      "canonicalFixtureUnchanged": true,
+      "sharedProductionDeltaFiles": 0
+    }
+  },
+  "compiledMutants": {
+    "receipt": {
+      "schemaVersion": 1,
+      "baselinePassed": true,
+      "mutantCount": 14,
+      "intendedAssertionRejects": 14,
+      "buildCount": 15,
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "executions": 30,
+      "sourcesRestored": true,
+      "testSourcesUnchanged": true,
+      "publishedDependenciesUnchanged": true,
+      "sharedProductionDeltaFiles": 0,
+      "originalCodeExecuted": false
+    },
+    "results": [
+      {
+        "name": "baseline",
+        "buildExit": 0,
+        "testExit": 0,
+        "build": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        },
+        "goldenMatch": true,
+        "resultSha256": "8a01d5735f8173f19d96cc6b57355438be15c2dc99424400520defe5a3544660"
+      },
+      {
+        "name": "owner-reference",
+        "path": "server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs",
+        "sourceSha256": "8309f39547d0ecb92b453f5742435ee2498a85e6f37ddf9f5c9d0b36e8b8ade5",
+        "mutatedSourceSha256": "69b6e2dc3b3f12cc60cde34e448abc7595c72af1f7ce1950cbde11825b070734",
+        "buildExit": 0,
+        "build": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        },
+        "testExit": 1,
+        "behavioralRejection": true,
+        "expectedAssertion": "FAIL: public-actual-root-identity",
+        "actualAssertion": "FAIL: public-actual-root-identity",
+        "intendedAssertionMatched": true
+      },
+      {
+        "name": "byte-zero",
+        "path": "server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs",
+        "sourceSha256": "8309f39547d0ecb92b453f5742435ee2498a85e6f37ddf9f5c9d0b36e8b8ade5",
+        "mutatedSourceSha256": "1d268c75f79f9393279e5dce67bab83e2b663e77aacbd233460ffac05ec2a1fe",
+        "buildExit": 0,
+        "build": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        },
+        "testExit": 1,
+        "behavioralRejection": true,
+        "expectedAssertion": "FAIL: public-actual-byte-zero",
+        "actualAssertion": "FAIL: public-actual-byte-zero",
+        "intendedAssertionMatched": true
+      },
+      {
+        "name": "current-global-read",
+        "path": "server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs",
+        "sourceSha256": "8309f39547d0ecb92b453f5742435ee2498a85e6f37ddf9f5c9d0b36e8b8ade5",
+        "mutatedSourceSha256": "0881b6c0a752bdc5fb096cf95c079cd031f5abc589d57b0c3f531d4655104dab",
+        "buildExit": 0,
+        "build": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        },
+        "testExit": 1,
+        "behavioralRejection": true,
+        "expectedAssertion": "FAIL: public-cold-warm-highbit-trace",
+        "actualAssertion": "FAIL: public-cold-warm-highbit-trace",
+        "intendedAssertionMatched": true
+      },
+      {
+        "name": "nonzero-branch",
+        "path": "server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs",
+        "sourceSha256": "8309f39547d0ecb92b453f5742435ee2498a85e6f37ddf9f5c9d0b36e8b8ade5",
+        "mutatedSourceSha256": "e20d9af0d01a4637bdbba78348ab8d4408ef9b02a6c30d293f9bb13f3831a669",
+        "buildExit": 0,
+        "build": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        },
+        "testExit": 1,
+        "behavioralRejection": true,
+        "expectedAssertion": "FAIL: public-cold-warm-highbit-trace",
+        "actualAssertion": "FAIL: public-cold-warm-highbit-trace",
+        "intendedAssertionMatched": true
+      },
+      {
+        "name": "exact-path-hash",
+        "path": "server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs",
+        "sourceSha256": "8309f39547d0ecb92b453f5742435ee2498a85e6f37ddf9f5c9d0b36e8b8ade5",
+        "mutatedSourceSha256": "6b373a0b248a2580e809e46b05f7812c2d290f12f581b6451d97eecbd985cca1",
+        "buildExit": 0,
+        "build": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        },
+        "testExit": 1,
+        "behavioralRejection": true,
+        "expectedAssertion": "FAIL: public-cold-warm-highbit-trace",
+        "actualAssertion": "FAIL: public-cold-warm-highbit-trace",
+        "intendedAssertionMatched": true
+      },
+      {
+        "name": "actual-global-store",
+        "path": "server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs",
+        "sourceSha256": "8309f39547d0ecb92b453f5742435ee2498a85e6f37ddf9f5c9d0b36e8b8ade5",
+        "mutatedSourceSha256": "07ec5eb36626c9809fb76fe5193c09e5466e11960cacc5bc522f95a8194b04e3",
+        "buildExit": 0,
+        "build": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        },
+        "testExit": 1,
+        "behavioralRejection": true,
+        "expectedAssertion": "FAIL: public-cold-warm-highbit-result/actual-current-uint-and-unchecked-int",
+        "actualAssertion": "FAIL: public-cold-warm-highbit-result/actual-current-uint-and-unchecked-int",
+        "intendedAssertionMatched": true
+      },
+      {
+        "name": "signed-bit-preservation",
+        "path": "server/GS/PlayerChild91168/New_KMeridianScriptIdGlobals.cs",
+        "sourceSha256": "6058668fe267597e396c5e35125a77fa83e26dd486e8655517a7e998ba8efd9b",
+        "mutatedSourceSha256": "cd80739bc9955bd8ee5f49dd2982b7d1f4e8f1d3b5e99220d33cdb5acccf2388",
+        "buildExit": 0,
+        "build": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        },
+        "testExit": 1,
+        "behavioralRejection": true,
+        "expectedAssertion": "FAIL: public-cold-warm-highbit-result/actual-current-uint-and-unchecked-int",
+        "actualAssertion": "FAIL: public-cold-warm-highbit-result/actual-current-uint-and-unchecked-int",
+        "intendedAssertionMatched": true
+      },
+      {
+        "name": "zero-rehash-no-once-flag",
+        "path": "server/GS/PlayerChild91168/New_KMeridianScriptIdGlobals.cs",
+        "sourceSha256": "6058668fe267597e396c5e35125a77fa83e26dd486e8655517a7e998ba8efd9b",
+        "mutatedSourceSha256": "2d5229e097e00864961280ba319042900b9ab7e7fa3bef85711726b0a829a4cc",
+        "buildExit": 0,
+        "build": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        },
+        "testExit": 1,
+        "behavioralRejection": true,
+        "expectedAssertion": "FAIL: reset-to-zero-cold-again-no-once-flag",
+        "actualAssertion": "FAIL: reset-to-zero-cold-again-no-once-flag",
+        "intendedAssertionMatched": true
+      },
+      {
+        "name": "source-empty-completion",
+        "path": "server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs",
+        "sourceSha256": "8309f39547d0ecb92b453f5742435ee2498a85e6f37ddf9f5c9d0b36e8b8ade5",
+        "mutatedSourceSha256": "7174a68649d771511d8febb01889c227fa71a4b2619e85fa4e5b47e7aac1cb0b",
+        "buildExit": 0,
+        "build": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        },
+        "testExit": 1,
+        "behavioralRejection": true,
+        "expectedAssertion": "FAIL: public-cleanup/actual-source-and-new-cleanup-counts",
+        "actualAssertion": "FAIL: public-cleanup/actual-source-and-new-cleanup-counts",
+        "intendedAssertionMatched": true
+      },
+      {
+        "name": "cleanup-global-preservation",
+        "path": "server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs",
+        "sourceSha256": "8309f39547d0ecb92b453f5742435ee2498a85e6f37ddf9f5c9d0b36e8b8ade5",
+        "mutatedSourceSha256": "ff8bdf7d610b537733a7fe81b4a072fda9076719bdc11dc57eb0f926ff68744c",
+        "buildExit": 0,
+        "build": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        },
+        "testExit": 1,
+        "behavioralRejection": true,
+        "expectedAssertion": "FAIL: public-cleanup/global-still-usable-and-unmodified/actual-current-uint-and-unchecked-int",
+        "actualAssertion": "FAIL: public-cleanup/global-still-usable-and-unmodified/actual-current-uint-and-unchecked-int",
+        "intendedAssertionMatched": true
+      },
+      {
+        "name": "managed-owner-drop",
+        "path": "server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs",
+        "sourceSha256": "8309f39547d0ecb92b453f5742435ee2498a85e6f37ddf9f5c9d0b36e8b8ade5",
+        "mutatedSourceSha256": "ec064fe06b21e9ef0fd412b50fa79da362cca90dd02ac5ab4c4ee1bcbd4e544e",
+        "buildExit": 0,
+        "build": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        },
+        "testExit": 1,
+        "behavioralRejection": true,
+        "expectedAssertion": "FAIL: public-cleanup/lifetime",
+        "actualAssertion": "FAIL: public-cleanup/lifetime",
+        "intendedAssertionMatched": true
+      },
+      {
+        "name": "managed-globals-drop",
+        "path": "server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs",
+        "sourceSha256": "8309f39547d0ecb92b453f5742435ee2498a85e6f37ddf9f5c9d0b36e8b8ade5",
+        "mutatedSourceSha256": "c73f6efe72a6073d745730429955740bb9a619b84c6512c8afa66e6c64481778",
+        "buildExit": 0,
+        "build": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        },
+        "testExit": 1,
+        "behavioralRejection": true,
+        "expectedAssertion": "FAIL: public-cleanup/lifetime",
+        "actualAssertion": "FAIL: public-cleanup/lifetime",
+        "intendedAssertionMatched": true
+      },
+      {
+        "name": "stale-view-rejection",
+        "path": "server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs",
+        "sourceSha256": "8309f39547d0ecb92b453f5742435ee2498a85e6f37ddf9f5c9d0b36e8b8ade5",
+        "mutatedSourceSha256": "58e8544d4b27c46defb1a15ef32484c8dd74d7dfc77ea57b43783348d41f7407",
+        "buildExit": 0,
+        "build": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        },
+        "testExit": 1,
+        "behavioralRejection": true,
+        "expectedAssertion": "FAIL: public-cleanup/released-unavailable/fields/expected-exact-ObjectDisposedException",
+        "actualAssertion": "FAIL: public-cleanup/released-unavailable/fields/expected-exact-ObjectDisposedException",
+        "intendedAssertionMatched": true
+      },
+      {
+        "name": "retained-rollback-member",
+        "path": "server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs",
+        "sourceSha256": "8309f39547d0ecb92b453f5742435ee2498a85e6f37ddf9f5c9d0b36e8b8ade5",
+        "mutatedSourceSha256": "bc4c7f601287014b71bced476281f6b5d13db449cc90979770f7e1c6516f1655",
+        "buildExit": 0,
+        "build": {
+          "warningCounts": [
+            0
+          ],
+          "errorCounts": [
+            0
+          ],
+          "buildSucceeded": true,
+          "cleanBuild": true
+        },
+        "testExit": 1,
+        "behavioralRejection": true,
+        "expectedAssertion": "FAIL: retained-keeper-same-actual-member-and-fault",
+        "actualAssertion": "FAIL: retained-keeper-same-actual-member-and-fault",
+        "intendedAssertionMatched": true
+      }
+    ],
+    "preservation": {
+      "sourceRestoredByteExact": true,
+      "allInputBytesPreserved": true,
+      "copiedSourceInventoryUnchanged": true,
+      "originalSourceInventoryUnchanged": true,
+      "goldenSha256": "8a01d5735f8173f19d96cc6b57355438be15c2dc99424400520defe5a3544660",
+      "originalSourceSha256": {
+        "server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs": "8309f39547d0ecb92b453f5742435ee2498a85e6f37ddf9f5c9d0b36e8b8ade5",
+        "server/GS/PlayerChild91168/New_KMeridianScriptIdGlobals.cs": "6058668fe267597e396c5e35125a77fa83e26dd486e8655517a7e998ba8efd9b"
+      },
+      "sharedProductionDeltaFiles": 0
+    },
+    "inputPins": {
+      "docs/gs-foundation/player-91168-contract/README.md": {
+        "bytes": 9471,
+        "sha256": "8aaab54f74bcb9f1208a3155e54055eebec39c8db62cce2742e2627c775dbfbc"
+      },
+      "docs/gs-foundation/player-91168-contract/evidence/contract.json": {
+        "bytes": 5286,
+        "sha256": "370d2afddf7d6296c8c7a6d2930518f791c58637cc594ed50f47ce44eab8fb72"
+      },
+      "docs/gs-foundation/player-91168-contract/evidence/delivery-whitelist.json": {
+        "bytes": 3488,
+        "sha256": "df6700c0ddd6229552e662df15b4cbb19dbdeb1867cf9a98dac08acaefe6fc89"
+      },
+      "docs/gs-foundation/player-91168-contract/evidence/dependency-pins.json": {
+        "bytes": 594,
+        "sha256": "0a3d3630a719ceae449c92f25eee84e285ba5b88242cc39ddea6da4033e08439"
+      },
+      "docs/gs-foundation/player-91168-contract/evidence/function-spans.json": {
+        "bytes": 12875,
+        "sha256": "a43b912cdd427f97da5298c17095e0bad1c39e3f85f340783eb6f3394dc26d5d"
+      },
+      "docs/gs-foundation/player-91168-contract/evidence/verification-summary.json": {
+        "bytes": 6277,
+        "sha256": "ebd672b0227ea0dfc4d4c7d08846fff7070463a0c919badb50802be2264bb7e4"
+      },
+      "docs/gs-foundation/player-91168-owned/README.md": {
+        "bytes": 8958,
+        "sha256": "c733db7dd8239559db54930997775774341c6ef312b68f68ae51bf8e729adeef"
+      },
+      "docs/gs-foundation/player-91168-owned/evidence/adapter-contract.json": {
+        "bytes": 4278,
+        "sha256": "6cc3a5232e17438257872357977b6188e33b04277cbaaae658c532b4e50e40bd"
+      },
+      "docs/gs-foundation/player-91168-owned/evidence/delivery-whitelist.json": {
+        "bytes": 6221,
+        "sha256": "aacd5d7bef339ee3a3b25d1276127a7053f7659dbe96d7af70eb60ac3a0564b1"
+      },
+      "docs/gs-foundation/player-91168-owned/evidence/dependency-pins.json": {
+        "bytes": 2702,
+        "sha256": "94cbf3a568e957d8baef658ffb4b7d3663943789853c69057111d5c81e11be82"
+      },
+      "docs/gs-foundation/player-91168-owned/evidence/managed-first-pass.json": {
+        "bytes": 16707,
+        "sha256": "7ed6fe57c343deddcdb8166298fcaba749a9d4bb03f87a19fa74dc5a3a215364"
+      },
+      "docs/gs-foundation/player-91168-owned/evidence/original-result.json": {
+        "bytes": 151515,
+        "sha256": "8a01d5735f8173f19d96cc6b57355438be15c2dc99424400520defe5a3544660"
+      },
+      "docs/gs-foundation/player-cohort-875a8/evidence/parent-cleanup-audit.json": {
+        "bytes": 324416,
+        "sha256": "9de69f302a066d29a3f6cad8ca00227261225d3325211fd6cac62137f0a5e4bb"
+      },
+      "server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj": {
+        "bytes": 847,
+        "sha256": "82c53cafe721a7a6333adab3ee7360f8b4cc59314ddd42ff0800b2c5b1460f05"
+      },
+      "server/GS/ActorSubobjects/Recovered_NpcIndexSetupFragment.cs": {
+        "bytes": 1908,
+        "sha256": "58ce159ca3270a1f50235b78dff24ba838c9b4b96bda0fd4307f2e21cd2d8800"
+      },
+      "server/GS/ActorSubobjects/Recovered_OwnerSubobject.cs": {
+        "bytes": 1968,
+        "sha256": "0cfabec20671e41b94ac290f1d3c9e999f84975d0cce0f12de242d6a6e013a07"
+      },
+      "server/GS/Pak/Recovered.GsPak.csproj": {
+        "bytes": 699,
+        "sha256": "399d48fe23c85b9e4f6062d23ee8f41c6c0e322a8485fa9fc626da866a44d09c"
+      },
+      "server/GS/Pak/Recovered_KapkArchive.cs": {
+        "bytes": 14984,
+        "sha256": "30dcb26ceda531dab4d1dccefe6becfbdc24255ef0b4e56403b81c402c6d7170"
+      },
+      "server/GS/PlayerChild91168/GsFoundation.PlayerChild91168.csproj": {
+        "bytes": 976,
+        "sha256": "5ea663b58dccbf94b30cd0f726f93ad109601b384691548cb75c5fdfec819ff5"
+      },
+      "server/GS/PlayerChild91168/New_KMeridianScriptIdGlobals.cs": {
+        "bytes": 1794,
+        "sha256": "6058668fe267597e396c5e35125a77fa83e26dd486e8655517a7e998ba8efd9b"
+      },
+      "server/GS/PlayerChild91168/Recovered_PlayerChild91168.cs": {
+        "bytes": 11501,
+        "sha256": "8309f39547d0ecb92b453f5742435ee2498a85e6f37ddf9f5c9d0b36e8b8ade5"
+      },
+      "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj": {
+        "bytes": 1545,
+        "sha256": "cefe876a7cd547e39b636f0a92aad73562e33a25cd8585ee6956a8c1871a20db"
+      },
+      "tests/GsFoundation.PlayerChild91168/Program.cs": {
+        "bytes": 56296,
+        "sha256": "360714f42665d5898e0bcb74c3ee8946d9c07f2337db8687f13c57904f504678"
+      },
+      "tools/gs_network/verify_elf.py": {
+        "bytes": 9839,
+        "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+      },
+      "tools/gs_player_91130_contract/verify_elf.py": {
+        "bytes": 26964,
+        "sha256": "c53072ca72a9d6c63d576d3cbaa20004da44d971458da0adceb9f4d8aa8b5820"
+      },
+      "tools/gs_player_91168_contract/check_whitelist.py": {
+        "bytes": 1895,
+        "sha256": "e85fee5f15d99fee204eabac7bdbc5eca9da470487d4971d80c7e2cf66799b88"
+      },
+      "tools/gs_player_91168_contract/verify_elf.py": {
+        "bytes": 24170,
+        "sha256": "ef024b790f63bc2b7e93b758062e45f9dda3fe056a69c2aff1993a8e61f5670c"
+      },
+      "tools/gs_player_91168_owned/check_contract.py": {
+        "bytes": 13099,
+        "sha256": "2718958b2046879358236da1c45945ea2fec8692159ee3374b35589ec94e8984"
+      },
+      "tools/gs_player_91168_owned/check_whitelist.py": {
+        "bytes": 7533,
+        "sha256": "067b59c093e950ccfeb3e364b436d8da8d0dc19ed7f09135c0013c8133b32d9c"
+      },
+      "tools/gs_player_91168_owned/prepare_isolated_validation.py": {
+        "bytes": 1516,
+        "sha256": "0124324f8f9ba064e622f07f0f18df697516a626b606d2f95f2935909d3f8a06"
+      },
+      "tools/gs_player_91168_owned/run_checks.py": {
+        "bytes": 8852,
+        "sha256": "0fdcaf6619f387cf01319c3f054748b58876c277011969bc6daa29ebc873117a"
+      },
+      "tools/gs_player_91168_owned/test_compiled_mutants.py": {
+        "bytes": 13160,
+        "sha256": "58fe7bea5db75f42c0ce007dfbf2e7bd78a445cd81fb62cd4b1437b07d1fab5e"
+      }
+    }
+  },
+  "executions": [
+    {
+      "round": "firstDebugRelease",
+      "check": "published-inputs",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tools/gs_player_91168_owned/check_whitelist.py",
+        "--dependencies-only",
+        "--published-root",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/target"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 68,
+      "stderrBytes": 0,
+      "stdoutSha256": "d55ba5db9c0e3cfb6cea13343ea7f87d0e11327de5663485454d3b6f6a11e4d0",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "PASS: exact16 unchanged published dependencies; zero shared changes"
+    },
+    {
+      "round": "firstDebugRelease",
+      "check": "published-static-proof",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tools/gs_player_91168_contract/verify_elf.py",
+        "--elf",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-inputs/SO2GameSvrD.unpacked.elf"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 6277,
+      "stderrBytes": 0,
+      "stdoutSha256": "ebd672b0227ea0dfc4d4c7d08846fff7070463a0c919badb50802be2264bb7e4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "  \"sharedProductionChanges\": 0,\n  \"inventoryReduction\": 0,\n  \"prior910d0CleanupKnowledge\": \"Unknown\"\n}"
+    },
+    {
+      "round": "firstDebugRelease",
+      "check": "adapter-contract",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tools/gs_player_91168_owned/check_contract.py"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 134,
+      "stderrBytes": 0,
+      "stdoutSha256": "203d2ebf174cbe8f42f9bb6345886878ae2316060a5196dc31e09eae7a3fffb8",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "PASS: exact 3 new source/project files, source order and shared value identity, NEW release/Unknown limits; 38 adapter negative cases"
+    },
+    {
+      "round": "firstDebugRelease",
+      "check": "build-Debug",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Debug",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1731,
+      "stderrBytes": 0,
+      "stdoutSha256": "616469718e5a3ecf2576d9e0082f5f5d6a41a62306d1826aab107a8de858ba44",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:08.08",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "firstDebugRelease",
+      "check": "managed-Debug",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Debug/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/checks-first/managed-Debug.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 163,
+      "stderrBytes": 0,
+      "stdoutSha256": "b12bc011201979f003624c92ccb6cbfb1e184d8bd22cc841b535ca9d585f8e1a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "PASS: 29452 assertions; 22 constructor hook snapshots; 142 injected failure cases (22 constructor, 10 cleanup, 110 retained rollback pairs); 2 captured-read cases"
+    },
+    {
+      "round": "firstDebugRelease",
+      "check": "build-Release",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1056,
+      "stderrBytes": 0,
+      "stdoutSha256": "16d69572441c8d6bd25f385d2c71da73a156d93a1c1031566ec8b98917863793",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.74",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "firstDebugRelease",
+      "check": "managed-Release",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/checks-first/managed-Release.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 163,
+      "stderrBytes": 0,
+      "stdoutSha256": "b12bc011201979f003624c92ccb6cbfb1e184d8bd22cc841b535ca9d585f8e1a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "PASS: 29452 assertions; 22 constructor hook snapshots; 142 injected failure cases (22 constructor, 10 cleanup, 110 retained rollback pairs); 2 captured-read cases"
+    },
+    {
+      "round": "compiledMutants",
+      "check": "baseline-build",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1923,
+      "stderrBytes": 0,
+      "stdoutSha256": "f1a76acd86bf1ec9c5503557ae3955b67afbebaa8ddee6ed9c92d410d9e2ec7f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.99",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "compiledMutants",
+      "check": "baseline-test",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source/runtime/gs-foundation/player-91168-owned/baseline-result.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 163,
+      "stderrBytes": 0,
+      "stdoutSha256": "b12bc011201979f003624c92ccb6cbfb1e184d8bd22cc841b535ca9d585f8e1a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "PASS: 29452 assertions; 22 constructor hook snapshots; 142 injected failure cases (22 constructor, 10 cleanup, 110 retained rollback pairs); 2 captured-read cases"
+    },
+    {
+      "round": "compiledMutants",
+      "check": "01-owner-reference-build",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1148,
+      "stderrBytes": 0,
+      "stdoutSha256": "9f6084b98ba7e300fd432e142b91af92c38e055d6dfb1636ca25474d8a8d270d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.02",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "compiledMutants",
+      "check": "01-owner-reference-test",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source/runtime/gs-foundation/player-91168-owned/01-owner-reference-result.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 1,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 0,
+      "stderrBytes": 52,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "c500d233102f8b288b65392bc91fc8d97354dc6db17cf8f4c6ced8a29b250acc",
+      "tail": "System.Exception: FAIL: public-actual-root-identity"
+    },
+    {
+      "round": "compiledMutants",
+      "check": "02-byte-zero-build",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1148,
+      "stderrBytes": 0,
+      "stdoutSha256": "4300b2093e10fa1c105a12f30f1314bf6d6af0b032b6a61a32dbf71885a83918",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.92",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "compiledMutants",
+      "check": "02-byte-zero-test",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source/runtime/gs-foundation/player-91168-owned/02-byte-zero-result.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 1,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 0,
+      "stderrBytes": 48,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "d656ff1dd44e45a006f848033aa42e49dd55192e173aa5dde6df2d4c811d18ec",
+      "tail": "System.Exception: FAIL: public-actual-byte-zero"
+    },
+    {
+      "round": "compiledMutants",
+      "check": "03-current-global-read-build",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1148,
+      "stderrBytes": 0,
+      "stdoutSha256": "27d51530ce0b2cdf1777118af0ccf4d638427e1a14bcfc3fa074f5374ea0a218",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:03.04",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "compiledMutants",
+      "check": "03-current-global-read-test",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source/runtime/gs-foundation/player-91168-owned/03-current-global-read-result.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 1,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 0,
+      "stderrBytes": 55,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "025c5ba191009395ccc837ecae8ca77b22b3673666bbc856ed001988488fb08d",
+      "tail": "System.Exception: FAIL: public-cold-warm-highbit-trace"
+    },
+    {
+      "round": "compiledMutants",
+      "check": "04-nonzero-branch-build",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1148,
+      "stderrBytes": 0,
+      "stdoutSha256": "352361d66ea63222985e9d6a7e26519629e109f2b8cc3e934b2098afc240060c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.74",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "compiledMutants",
+      "check": "04-nonzero-branch-test",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source/runtime/gs-foundation/player-91168-owned/04-nonzero-branch-result.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 1,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 0,
+      "stderrBytes": 55,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "025c5ba191009395ccc837ecae8ca77b22b3673666bbc856ed001988488fb08d",
+      "tail": "System.Exception: FAIL: public-cold-warm-highbit-trace"
+    },
+    {
+      "round": "compiledMutants",
+      "check": "05-exact-path-hash-build",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1148,
+      "stderrBytes": 0,
+      "stdoutSha256": "352361d66ea63222985e9d6a7e26519629e109f2b8cc3e934b2098afc240060c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.74",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "compiledMutants",
+      "check": "05-exact-path-hash-test",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source/runtime/gs-foundation/player-91168-owned/05-exact-path-hash-result.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 1,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 0,
+      "stderrBytes": 55,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "025c5ba191009395ccc837ecae8ca77b22b3673666bbc856ed001988488fb08d",
+      "tail": "System.Exception: FAIL: public-cold-warm-highbit-trace"
+    },
+    {
+      "round": "compiledMutants",
+      "check": "06-actual-global-store-build",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1148,
+      "stderrBytes": 0,
+      "stdoutSha256": "7d4ecf932232dc3dc118af464b986a8dd096de025ce5807705ac3ab0e5f59485",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.55",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "compiledMutants",
+      "check": "06-actual-global-store-test",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source/runtime/gs-foundation/player-91168-owned/06-actual-global-store-result.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 1,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 0,
+      "stderrBytes": 94,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "d3f8d9145b5ddbfec3ef6a802149f1cf1d68a0debb6b4c58d554abbfbe19e95c",
+      "tail": "System.Exception: FAIL: public-cold-warm-highbit-result/actual-current-uint-and-unchecked-int"
+    },
+    {
+      "round": "compiledMutants",
+      "check": "07-signed-bit-preservation-build",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1148,
+      "stderrBytes": 0,
+      "stdoutSha256": "d5c3608002689cbcd97c2c9210473a2d70c1f410581a84d945fab6ec1ea81fa3",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.63",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "compiledMutants",
+      "check": "07-signed-bit-preservation-test",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source/runtime/gs-foundation/player-91168-owned/07-signed-bit-preservation-result.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 1,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 0,
+      "stderrBytes": 94,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "d3f8d9145b5ddbfec3ef6a802149f1cf1d68a0debb6b4c58d554abbfbe19e95c",
+      "tail": "System.Exception: FAIL: public-cold-warm-highbit-result/actual-current-uint-and-unchecked-int"
+    },
+    {
+      "round": "compiledMutants",
+      "check": "08-zero-rehash-no-once-flag-build",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1148,
+      "stderrBytes": 0,
+      "stdoutSha256": "4c8edb648c366cb887b486ddc93744082845f81f4ebdfeb7525cf3047892825a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.80",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "compiledMutants",
+      "check": "08-zero-rehash-no-once-flag-test",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source/runtime/gs-foundation/player-91168-owned/08-zero-rehash-no-once-flag-result.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 1,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 0,
+      "stderrBytes": 62,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "0bf8eba4be03c73b40ae38bfd6c00f61d5ddc2224ac5ae518d4ad0d9c95d8292",
+      "tail": "System.Exception: FAIL: reset-to-zero-cold-again-no-once-flag"
+    },
+    {
+      "round": "compiledMutants",
+      "check": "09-source-empty-completion-build",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1148,
+      "stderrBytes": 0,
+      "stdoutSha256": "905626491d50e055dd93e997c3463af46c8bafc643a8447e43588c6d62f53f42",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.75",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "compiledMutants",
+      "check": "09-source-empty-completion-test",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source/runtime/gs-foundation/player-91168-owned/09-source-empty-completion-result.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 1,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 0,
+      "stderrBytes": 76,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "5d21a8fa064847bdafe372340bb223b7b21186eb0940704c4dc122094fd32d04",
+      "tail": "System.Exception: FAIL: public-cleanup/actual-source-and-new-cleanup-counts"
+    },
+    {
+      "round": "compiledMutants",
+      "check": "10-cleanup-global-preservation-build",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1148,
+      "stderrBytes": 0,
+      "stdoutSha256": "cea2d645bd93ede42058a3c839a05a06b1f83590b191c5eb84805a247fd68d56",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.81",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "compiledMutants",
+      "check": "10-cleanup-global-preservation-test",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source/runtime/gs-foundation/player-91168-owned/10-cleanup-global-preservation-result.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 1,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 0,
+      "stderrBytes": 112,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "0b1298421b40f4ca3a7f5122bb628af22867220be7e2e5492ca43aa7e5553afe",
+      "tail": "System.Exception: FAIL: public-cleanup/global-still-usable-and-unmodified/actual-current-uint-and-unchecked-int"
+    },
+    {
+      "round": "compiledMutants",
+      "check": "11-managed-owner-drop-build",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1148,
+      "stderrBytes": 0,
+      "stdoutSha256": "7f12fc645022776eec4b6d0b8a88c5cb2496a1472521df8325df33f0116eeb8d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.86",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "compiledMutants",
+      "check": "11-managed-owner-drop-test",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source/runtime/gs-foundation/player-91168-owned/11-managed-owner-drop-result.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 1,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 0,
+      "stderrBytes": 48,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "795b08814179dfa45b62220238b366ca65d45c17eea8e2afa25f05559b643289",
+      "tail": "System.Exception: FAIL: public-cleanup/lifetime"
+    },
+    {
+      "round": "compiledMutants",
+      "check": "12-managed-globals-drop-build",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1148,
+      "stderrBytes": 0,
+      "stdoutSha256": "19b2f3b1cf9ceb3662445857e077d594c4851604a8f229df2705087c08c12afd",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.72",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "compiledMutants",
+      "check": "12-managed-globals-drop-test",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source/runtime/gs-foundation/player-91168-owned/12-managed-globals-drop-result.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 1,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 0,
+      "stderrBytes": 48,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "795b08814179dfa45b62220238b366ca65d45c17eea8e2afa25f05559b643289",
+      "tail": "System.Exception: FAIL: public-cleanup/lifetime"
+    },
+    {
+      "round": "compiledMutants",
+      "check": "13-stale-view-rejection-build",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1148,
+      "stderrBytes": 0,
+      "stdoutSha256": "94dcc03fa8a9bcda2667d79c392f96ad47dc144fdecd4e8fc47024bb5cc130c6",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.59",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "compiledMutants",
+      "check": "13-stale-view-rejection-test",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source/runtime/gs-foundation/player-91168-owned/13-stale-view-rejection-result.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 1,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 0,
+      "stderrBytes": 106,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "3980b876bdf40d1a64b2cee2142510cfeb58fa6f05c79493a34b4c398c82d6c7",
+      "tail": "System.Exception: FAIL: public-cleanup/released-unavailable/fields/expected-exact-ObjectDisposedException"
+    },
+    {
+      "round": "compiledMutants",
+      "check": "14-retained-rollback-member-build",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91168/GsFoundation.PlayerChild91168.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 0,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 1148,
+      "stderrBytes": 0,
+      "stdoutSha256": "45acb0d4fd2e5ae5058a5b5c0bbfd651dad7296e396e66379668c46096d30f75",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:02.71",
+      "warningCounts": [
+        0
+      ],
+      "errorCounts": [
+        0
+      ],
+      "buildSucceeded": true,
+      "cleanBuild": true
+    },
+    {
+      "round": "compiledMutants",
+      "check": "14-retained-rollback-member-test",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91168-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91168.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source/runtime/gs-foundation/player-91168-owned/14-retained-rollback-member-result.json"
+      ],
+      "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91168-owned/runtime/mutants/source",
+      "environmentOverrides": {
+        "DOTNET_CLI_UI_LANGUAGE": "en-US",
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "MSBUILDDISABLENODEREUSE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "DOTNET_GCHeapHardLimit": "0x20000000",
+        "DOTNET_PROCESSOR_COUNT": "2",
+        "DOTNET_CLI_USE_MSBUILD_SERVER": "0",
+        "UseSharedCompilation": "false"
+      },
+      "exit": 1,
+      "timedOut": false,
+      "environmentError": null,
+      "stdoutBytes": 0,
+      "stderrBytes": 69,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "5aaec9cb93c7153d42f7ae5425dd51c908e582fe3de1fa3b868a1f98ffe6bdee",
+      "tail": "System.Exception: FAIL: retained-keeper-same-actual-member-and-fault"
+    }
+  ],
+  "rawLogHashes": [
+    {
+      "path": "runtime/checks-first/published-inputs.stdout.txt",
+      "bytes": 68,
+      "sha256": "d55ba5db9c0e3cfb6cea13343ea7f87d0e11327de5663485454d3b6f6a11e4d0"
+    },
+    {
+      "path": "runtime/checks-first/published-inputs.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/checks-first/published-static-proof.stdout.txt",
+      "bytes": 6277,
+      "sha256": "ebd672b0227ea0dfc4d4c7d08846fff7070463a0c919badb50802be2264bb7e4"
+    },
+    {
+      "path": "runtime/checks-first/published-static-proof.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/checks-first/adapter-contract.stdout.txt",
+      "bytes": 134,
+      "sha256": "203d2ebf174cbe8f42f9bb6345886878ae2316060a5196dc31e09eae7a3fffb8"
+    },
+    {
+      "path": "runtime/checks-first/adapter-contract.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/checks-first/build-Debug.stdout.txt",
+      "bytes": 1731,
+      "sha256": "616469718e5a3ecf2576d9e0082f5f5d6a41a62306d1826aab107a8de858ba44"
+    },
+    {
+      "path": "runtime/checks-first/build-Debug.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/checks-first/managed-Debug.stdout.txt",
+      "bytes": 163,
+      "sha256": "b12bc011201979f003624c92ccb6cbfb1e184d8bd22cc841b535ca9d585f8e1a"
+    },
+    {
+      "path": "runtime/checks-first/managed-Debug.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/checks-first/build-Release.stdout.txt",
+      "bytes": 1056,
+      "sha256": "16d69572441c8d6bd25f385d2c71da73a156d93a1c1031566ec8b98917863793"
+    },
+    {
+      "path": "runtime/checks-first/build-Release.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/checks-first/managed-Release.stdout.txt",
+      "bytes": 163,
+      "sha256": "b12bc011201979f003624c92ccb6cbfb1e184d8bd22cc841b535ca9d585f8e1a"
+    },
+    {
+      "path": "runtime/checks-first/managed-Release.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/baseline-build.stdout.txt",
+      "bytes": 1923,
+      "sha256": "f1a76acd86bf1ec9c5503557ae3955b67afbebaa8ddee6ed9c92d410d9e2ec7f"
+    },
+    {
+      "path": "runtime/mutants/baseline-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/baseline-test.stdout.txt",
+      "bytes": 163,
+      "sha256": "b12bc011201979f003624c92ccb6cbfb1e184d8bd22cc841b535ca9d585f8e1a"
+    },
+    {
+      "path": "runtime/mutants/baseline-test.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/01-owner-reference-build.stdout.txt",
+      "bytes": 1148,
+      "sha256": "9f6084b98ba7e300fd432e142b91af92c38e055d6dfb1636ca25474d8a8d270d"
+    },
+    {
+      "path": "runtime/mutants/01-owner-reference-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/01-owner-reference-test.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/01-owner-reference-test.stderr.txt",
+      "bytes": 52,
+      "sha256": "c500d233102f8b288b65392bc91fc8d97354dc6db17cf8f4c6ced8a29b250acc"
+    },
+    {
+      "path": "runtime/mutants/02-byte-zero-build.stdout.txt",
+      "bytes": 1148,
+      "sha256": "4300b2093e10fa1c105a12f30f1314bf6d6af0b032b6a61a32dbf71885a83918"
+    },
+    {
+      "path": "runtime/mutants/02-byte-zero-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/02-byte-zero-test.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/02-byte-zero-test.stderr.txt",
+      "bytes": 48,
+      "sha256": "d656ff1dd44e45a006f848033aa42e49dd55192e173aa5dde6df2d4c811d18ec"
+    },
+    {
+      "path": "runtime/mutants/03-current-global-read-build.stdout.txt",
+      "bytes": 1148,
+      "sha256": "27d51530ce0b2cdf1777118af0ccf4d638427e1a14bcfc3fa074f5374ea0a218"
+    },
+    {
+      "path": "runtime/mutants/03-current-global-read-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/03-current-global-read-test.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/03-current-global-read-test.stderr.txt",
+      "bytes": 55,
+      "sha256": "025c5ba191009395ccc837ecae8ca77b22b3673666bbc856ed001988488fb08d"
+    },
+    {
+      "path": "runtime/mutants/04-nonzero-branch-build.stdout.txt",
+      "bytes": 1148,
+      "sha256": "352361d66ea63222985e9d6a7e26519629e109f2b8cc3e934b2098afc240060c"
+    },
+    {
+      "path": "runtime/mutants/04-nonzero-branch-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/04-nonzero-branch-test.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/04-nonzero-branch-test.stderr.txt",
+      "bytes": 55,
+      "sha256": "025c5ba191009395ccc837ecae8ca77b22b3673666bbc856ed001988488fb08d"
+    },
+    {
+      "path": "runtime/mutants/05-exact-path-hash-build.stdout.txt",
+      "bytes": 1148,
+      "sha256": "352361d66ea63222985e9d6a7e26519629e109f2b8cc3e934b2098afc240060c"
+    },
+    {
+      "path": "runtime/mutants/05-exact-path-hash-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/05-exact-path-hash-test.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/05-exact-path-hash-test.stderr.txt",
+      "bytes": 55,
+      "sha256": "025c5ba191009395ccc837ecae8ca77b22b3673666bbc856ed001988488fb08d"
+    },
+    {
+      "path": "runtime/mutants/06-actual-global-store-build.stdout.txt",
+      "bytes": 1148,
+      "sha256": "7d4ecf932232dc3dc118af464b986a8dd096de025ce5807705ac3ab0e5f59485"
+    },
+    {
+      "path": "runtime/mutants/06-actual-global-store-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/06-actual-global-store-test.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/06-actual-global-store-test.stderr.txt",
+      "bytes": 94,
+      "sha256": "d3f8d9145b5ddbfec3ef6a802149f1cf1d68a0debb6b4c58d554abbfbe19e95c"
+    },
+    {
+      "path": "runtime/mutants/07-signed-bit-preservation-build.stdout.txt",
+      "bytes": 1148,
+      "sha256": "d5c3608002689cbcd97c2c9210473a2d70c1f410581a84d945fab6ec1ea81fa3"
+    },
+    {
+      "path": "runtime/mutants/07-signed-bit-preservation-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/07-signed-bit-preservation-test.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/07-signed-bit-preservation-test.stderr.txt",
+      "bytes": 94,
+      "sha256": "d3f8d9145b5ddbfec3ef6a802149f1cf1d68a0debb6b4c58d554abbfbe19e95c"
+    },
+    {
+      "path": "runtime/mutants/08-zero-rehash-no-once-flag-build.stdout.txt",
+      "bytes": 1148,
+      "sha256": "4c8edb648c366cb887b486ddc93744082845f81f4ebdfeb7525cf3047892825a"
+    },
+    {
+      "path": "runtime/mutants/08-zero-rehash-no-once-flag-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/08-zero-rehash-no-once-flag-test.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/08-zero-rehash-no-once-flag-test.stderr.txt",
+      "bytes": 62,
+      "sha256": "0bf8eba4be03c73b40ae38bfd6c00f61d5ddc2224ac5ae518d4ad0d9c95d8292"
+    },
+    {
+      "path": "runtime/mutants/09-source-empty-completion-build.stdout.txt",
+      "bytes": 1148,
+      "sha256": "905626491d50e055dd93e997c3463af46c8bafc643a8447e43588c6d62f53f42"
+    },
+    {
+      "path": "runtime/mutants/09-source-empty-completion-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/09-source-empty-completion-test.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/09-source-empty-completion-test.stderr.txt",
+      "bytes": 76,
+      "sha256": "5d21a8fa064847bdafe372340bb223b7b21186eb0940704c4dc122094fd32d04"
+    },
+    {
+      "path": "runtime/mutants/10-cleanup-global-preservation-build.stdout.txt",
+      "bytes": 1148,
+      "sha256": "cea2d645bd93ede42058a3c839a05a06b1f83590b191c5eb84805a247fd68d56"
+    },
+    {
+      "path": "runtime/mutants/10-cleanup-global-preservation-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/10-cleanup-global-preservation-test.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/10-cleanup-global-preservation-test.stderr.txt",
+      "bytes": 112,
+      "sha256": "0b1298421b40f4ca3a7f5122bb628af22867220be7e2e5492ca43aa7e5553afe"
+    },
+    {
+      "path": "runtime/mutants/11-managed-owner-drop-build.stdout.txt",
+      "bytes": 1148,
+      "sha256": "7f12fc645022776eec4b6d0b8a88c5cb2496a1472521df8325df33f0116eeb8d"
+    },
+    {
+      "path": "runtime/mutants/11-managed-owner-drop-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/11-managed-owner-drop-test.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/11-managed-owner-drop-test.stderr.txt",
+      "bytes": 48,
+      "sha256": "795b08814179dfa45b62220238b366ca65d45c17eea8e2afa25f05559b643289"
+    },
+    {
+      "path": "runtime/mutants/12-managed-globals-drop-build.stdout.txt",
+      "bytes": 1148,
+      "sha256": "19b2f3b1cf9ceb3662445857e077d594c4851604a8f229df2705087c08c12afd"
+    },
+    {
+      "path": "runtime/mutants/12-managed-globals-drop-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/12-managed-globals-drop-test.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/12-managed-globals-drop-test.stderr.txt",
+      "bytes": 48,
+      "sha256": "795b08814179dfa45b62220238b366ca65d45c17eea8e2afa25f05559b643289"
+    },
+    {
+      "path": "runtime/mutants/13-stale-view-rejection-build.stdout.txt",
+      "bytes": 1148,
+      "sha256": "94dcc03fa8a9bcda2667d79c392f96ad47dc144fdecd4e8fc47024bb5cc130c6"
+    },
+    {
+      "path": "runtime/mutants/13-stale-view-rejection-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/13-stale-view-rejection-test.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/13-stale-view-rejection-test.stderr.txt",
+      "bytes": 106,
+      "sha256": "3980b876bdf40d1a64b2cee2142510cfeb58fa6f05c79493a34b4c398c82d6c7"
+    },
+    {
+      "path": "runtime/mutants/14-retained-rollback-member-build.stdout.txt",
+      "bytes": 1148,
+      "sha256": "45acb0d4fd2e5ae5058a5b5c0bbfd651dad7296e396e66379668c46096d30f75"
+    },
+    {
+      "path": "runtime/mutants/14-retained-rollback-member-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/14-retained-rollback-member-test.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime/mutants/14-retained-rollback-member-test.stderr.txt",
+      "bytes": 69,
+      "sha256": "5aaec9cb93c7153d42f7ae5425dd51c908e582fe3de1fa3b868a1f98ffe6bdee"
+    }
+  ],
+  "originalResultSha256": "8a01d5735f8173f19d96cc6b57355438be15c2dc99424400520defe5a3544660",
+  "sourceOnlyFreshManagedRerunByWorker": false,
+  "parentIndependentFreshAcceptance": "PENDING",
+  "sourceOnlyFreeze": "runtime/final-source-freeze",
+  "workerGeneratedBuildCacheBytes": 2628895,
+  "workerGeneratedBuildCacheFiles": 283,
+  "limits": {
+    "sharedProductionChanges": 0,
+    "originalExecution": false,
+    "worlddbUsed": false,
+    "pausedColumn16Touched": false,
+    "stoppedLuaBranchTouched": false,
+    "nextMemberImplemented": false,
+    "new50FactoryAdded": false,
+    "defaultPrefixChanged": false,
+    "independentUnresolvedCountBeforeAcceptance": 13,
+    "prior910d0CleanupKnowledge": "Unknown"
+  }
+}
