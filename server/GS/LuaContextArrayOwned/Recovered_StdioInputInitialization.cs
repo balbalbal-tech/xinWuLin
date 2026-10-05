@@ -108,6 +108,10 @@ public sealed class Recovered_StdioInputInitializationPrefix : IDisposable
         GlobalPopped = true; _trace.Add(0xf8626f);
         return Stop(New_StdioInputPhase.FirstInputReturnedAtF992f0, 0xf992f0);
     }
+    internal Recovered_UserdataAtF8eece? NewInputForOutputAliases(Recovered_ColdStartup startup)
+        => ReferenceEquals(_startup, startup) && Phase == New_StdioInputPhase.FirstInputReturnedAtF992f0 && GlobalPopped &&
+           _prior?.NewPayloadForStdio(startup) is not null && Userdata is { Phase: New_StdioUserdataPhase.NormalReturn, Object: { } input } &&
+           !input.NewStorageReleased && ReferenceEquals(input, startup.Storage.Buckets.NewOwnedExternalUserdata) ? input : null;
     public void Dispose()
     { _startup = null; _prior = null; _lease = null; Userdata = null; InputKey = null; Lookup = null; Write = null; CapturedGlobalTop = null; _trace.Clear(); Phase = New_StdioInputPhase.NewDisposed; }
 }

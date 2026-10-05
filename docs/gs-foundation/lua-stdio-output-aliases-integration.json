@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "stage": 166,
+  "parentBaseline": "525186d2954b1b5dcb1fab12b53010564a3bb602",
+  "frozenPayloadFiles": 46,
+  "frozenSumsSha256": "c9c50b02fd19a449dec076de2bf4c87f0f0b56ebf49eb72871549b6a1c8c82c2",
+  "manifestSha256": "ae1523dc2c93d520c3f07520e8f0d53ab90bb02963604c0f501ebafd0fe2a79f",
+  "parentIndependentValidation": {
+    "freshSourceFiles": 100,
+    "beforePins": 57,
+    "configuration": "Release",
+    "scenarios": 101,
+    "checks": 2917,
+    "independentModelChecks": 23649,
+    "modelVectors": 8,
+    "modelPhases": 48,
+    "compatibilityChecks": 129,
+    "reversibleDeltas": 3,
+    "cleanServer": {
+      "publishedSourceCommit": "525186d2954b1b5dcb1fab12b53010564a3bb602",
+      "sourceFiles": 316,
+      "overlays": [
+        {
+          "path": "server/GS/LuaFreshTable/New_TemporaryInputOwner.cs",
+          "sha256": "6a4614cb2fa5a3a5007c2e55a0b68ae152f8e942e88b3b603dc60b45407944a8"
+        },
+        {
+          "path": "server/GS/LuaFreshTable/Recovered_StdioUserdata.cs",
+          "sha256": "d6e0b34cf0026939b658e11f46b2049a092d51495495a2b99044bed4e3d7cef6"
+        },
+        {
+          "path": "server/GS/LuaContextArrayOwned/Recovered_StdioInputInitialization.cs",
+          "sha256": "dbd7646622bf02a0d33c0ffc6938c973dce79f3057d8806f1119d80a17b1b4e1"
+        },
+        {
+          "path": "server/GS/LuaFreshTable/Recovered_OutputUserdata.cs",
+          "sha256": "cad088fa59e11daabf5ee9b8778d4f69a0748b224877b210c539b3258c6bc711"
+        },
+        {
+          "path": "server/GS/LuaContextArrayOwned/Recovered_StdioOutputAliases.cs",
+          "sha256": "cd1da2917f16eb223f887bf9c56a3cb11602520d9dd22eb163c817fe6de56b79"
+        }
+      ],
+      "mainCompileItems": 195,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/",
+        "GS/AsyncStream/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "fcda57243bc111b6a9e4fda485eb335bdb3d76b09f42c885409a2a8725900470",
+        "GsFoundation.SetupPayload.dll": "42720f13ef532be64348af38665b67a06d2f6f5ce5bc10838cd37949aea5906f",
+        "GsFoundation.SetupSend.LinuxX64.dll": "a7a8a9647862d605f340b66f763171b1a1e8344e30a44c938e42865138de999a",
+        "GsFoundation.SocketStartup.dll": "2dffce027ae8901e094149be2981080b0844beb2766c710b3eee4d8aca080e84",
+        "GsFoundation.AsyncStream.dll": "e1b08c1c9edffbfed615cdb8010bd83489e6b3d8db72f3f86d4568eb0ed89879"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverExecuted": false,
+      "originalGsExecuted": false
+    }
+  },
+  "workerValidation": {
+    "releaseBuilds": 8,
+    "oldSuites": 3,
+    "oldJsonFiles": 9,
+    "byteIdenticalOldJsonFiles": 7,
+    "oldTopologyFilesDifferent": 2,
+    "explicitDifferencePaths": 68,
+    "differenceBoundary": "Actual GC pin residues and independently verified derived bucket/link topology only; other fields match. Raw datasets and exact difference paths are preserved.",
+    "debugRun": false
+  },
+  "productionChanges": {
+    "shared": 3,
+    "new": 2
+  },
+  "sourceEndpoint": "f9935c before _STDERR; actual output creation and standard input/output aliases, real2-to4 userdata buckets, global writes and pops",
+  "normalState": {
+    "sourceB0": 171335,
+    "strings": 82,
+    "closures": 60,
+    "userdataCount": 3,
+    "userdataBuckets": 4,
+    "stackTop": 1,
+    "globalFirstFree": 2
+  },
+  "managedAdapterBoundary": "NEW real temporary output resource with stable identity pin and typed leases in the same verified input group. Initialization performs zero content I/O. Mapped identities are not native FILE pointers. Host revocation is synchronized; receiver/bucket/prefix operations retain the existing exclusive-call contract.",
+  "outOfScope": [
+    "_STDERR and mixed64-to128 global rehash",
+    "GC/library return and function execution",
+    "Original standard streams, native EH and complete VM"
+  ],
+  "originalExecuted": false,
+  "serverReady": false,
+  "publicationPackaging": {
+    "format": "deterministic gzip mtime0",
+    "datasets": 8,
+    "rawBytes": 4742092,
+    "packedBytes": 72867,
+    "originalFrozenBytesPreserved": true,
+    "originalSumsVerifiedViaResolver": true
+  }
+}

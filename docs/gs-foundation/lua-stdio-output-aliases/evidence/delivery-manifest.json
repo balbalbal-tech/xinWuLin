@@ -1,0 +1,315 @@
+{
+  "format": 1,
+  "scope": "gs-lua-stdio-output-aliases frozen finite OUTPUT/STDIN/STDOUT delivery",
+  "sourceBaselineCommit": "4ce319cfc936204cfdec90251dd59cd5fa742566",
+  "targetUntouchedByThisStage": true,
+  "existingPaths": [
+    "server/GS/LuaContextArrayOwned/Recovered_StdioInputInitialization.cs",
+    "server/GS/LuaFreshTable/New_TemporaryInputOwner.cs",
+    "server/GS/LuaFreshTable/Recovered_StdioUserdata.cs"
+  ],
+  "additions": [
+    "docs/gs-foundation/lua-stdio-output-aliases/README.md",
+    "docs/gs-foundation/lua-stdio-output-aliases/SHA256SUMS",
+    "docs/gs-foundation/lua-stdio-output-aliases/contract.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/acceptance-summary.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/baseline-final-check.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/baseline-sources.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/before-alignment.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/before/server/GS/LuaContextArrayOwned/Recovered_StdioInputInitialization.cs",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/before/server/GS/LuaFreshTable/New_TemporaryInputOwner.cs",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/before/server/GS/LuaFreshTable/Recovered_StdioUserdata.cs",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/build-results.txt",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/compatibility-results.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/default-managed-results.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/default-output-vectors.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/default-phase-vectors.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/default-source-model-results.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/delivery-manifest.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/elf-witness.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/legacy-first-input/before-phases.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/legacy-first-input/before-vectors.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/legacy-first-input/current-phases.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/legacy-first-input/current-vectors.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/legacy-output-comparison.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/managed-results.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/output-vectors.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/patches/New_TemporaryInputOwner.patch",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/patches/Recovered_StdioInputInitialization.patch",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/patches/Recovered_StdioUserdata.patch",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/phase-vectors.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/selected-instructions.asm",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/shared-delta.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/source-model-results.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/symbolic-bucket-cases.json",
+    "docs/gs-foundation/lua-stdio-output-aliases/evidence/validated-source-inputs.json",
+    "server/GS/LuaContextArrayOwned/Recovered_StdioOutputAliases.cs",
+    "server/GS/LuaFreshTable/Recovered_OutputUserdata.cs",
+    "tests/GsFoundation.LuaStdioOutputAliases/GsFoundation.LuaStdioOutputAliases.Tests.csproj",
+    "tests/GsFoundation.LuaStdioOutputAliases/Program.cs",
+    "tests/GsFoundation.LuaStdioOutputAliases/prepare-variants.py",
+    "tests/GsFoundation.LuaStdioOutputAliases/run-aggregate.py",
+    "tests/GsFoundation.LuaStdioOutputAliases/run-new.sh",
+    "tests/GsFoundation.LuaStdioOutputAliases/verify-compatibility.py",
+    "tests/GsFoundation.LuaStdioOutputAliases/verify-model.py"
+  ],
+  "sharedBefore": [
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_StdioInputInitialization.cs",
+      "beforeSha256": "4868906f2341ff58c4e152158b7a61917cc8f8cfc0529020efeabb39e4785da9",
+      "beforeBytes": 9700
+    },
+    {
+      "path": "server/GS/LuaFreshTable/New_TemporaryInputOwner.cs",
+      "beforeSha256": "b11eb2447ae2c23c499d2b7f0e0315cd06ea264ae04669a84de05e5ab2e11678",
+      "beforeBytes": 5828
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StdioUserdata.cs",
+      "beforeSha256": "8b18826ad92fec7c25043cd6fe50a04ae97b441713c851dd71c94170faf595b4",
+      "beforeBytes": 22097
+    }
+  ],
+  "productionSharedFiles": 3,
+  "newProductionFiles": 2,
+  "dependencyPins": 57,
+  "checks": {
+    "newScenarios": 101,
+    "newChecks": 2917,
+    "defaultScenarios": 101,
+    "defaultChecks": 2917,
+    "sourceModelEach": 23649,
+    "compatibility": 129,
+    "serialReleaseBuilds": 8,
+    "oldJsonFiles": 9,
+    "byteIdenticalOldJsonFiles": 7,
+    "dynamicPinTopologyFilesIndependentlyChecked": 2,
+    "dynamicDifferencePaths": 68
+  },
+  "originalNativeExecution": false,
+  "resourceContentIo": false,
+  "entry": "0xf992f0",
+  "stopBefore": "0xf9935c",
+  "files": [
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/README.md",
+      "sha256": "953652e149ae2573a5c2f11a20173618f741e0d5c961c019032130f52de19882",
+      "bytes": 8082
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/contract.json",
+      "sha256": "746f28716b3481c05317429752a1e0d1ddc1a4f2779676ca54e0bcf811a9d720",
+      "bytes": 5112
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/acceptance-summary.json",
+      "sha256": "bdbc54c87cef8e322988b4283f93ca008c9faf3e0ac76100ffec63b6ecf74ef9",
+      "bytes": 11708
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/baseline-final-check.json",
+      "sha256": "6bbf534d91362ef745b5b0321111c2e239ae123ae2afc6f6f9d24e0dffc01852",
+      "bytes": 375
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/baseline-sources.json",
+      "sha256": "27520df30d0a12431090db6f0da17ace07a01b66a374f6319c314291a7862b70",
+      "bytes": 14389
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/before-alignment.json",
+      "sha256": "7e13c401ff15d8c2bad22e57b8aff91edd355de0275de6c75bed56baa737d6c4",
+      "bytes": 696
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/before/server/GS/LuaContextArrayOwned/Recovered_StdioInputInitialization.cs",
+      "sha256": "4868906f2341ff58c4e152158b7a61917cc8f8cfc0529020efeabb39e4785da9",
+      "bytes": 9700
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/before/server/GS/LuaFreshTable/New_TemporaryInputOwner.cs",
+      "sha256": "b11eb2447ae2c23c499d2b7f0e0315cd06ea264ae04669a84de05e5ab2e11678",
+      "bytes": 5828
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/before/server/GS/LuaFreshTable/Recovered_StdioUserdata.cs",
+      "sha256": "8b18826ad92fec7c25043cd6fe50a04ae97b441713c851dd71c94170faf595b4",
+      "bytes": 22097
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/build-results.txt",
+      "sha256": "c850b3c54d341c83d6223887c3a3311fe9ce9b6741a228a01f6acacf3553c956",
+      "bytes": 18033
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/compatibility-results.json",
+      "sha256": "331984880b743f608c6860bb930532659440e59f4d47fe737fcdee182f018bdc",
+      "bytes": 170
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/default-managed-results.json",
+      "sha256": "66b72f04d58ea1a39b9f1aff100bc79b101fc205e1f42cb4664e1403c7ab2fbd",
+      "bytes": 172
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/default-output-vectors.json",
+      "sha256": "f402f22d4bd490401bff892728161c4f2a1740f603d8d3721d9c4e0be3ed9fa9",
+      "bytes": 1634595
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/default-phase-vectors.json",
+      "sha256": "11f2ba800b7f0166761d88d1c36ca95537d7077c43b50a865ac8cecdebb56982",
+      "bytes": 175241
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/default-source-model-results.json",
+      "sha256": "46e3c74bf1a4e5681825edbb03f1a6b8f1edfe82afe1869fd6d972063239b8de",
+      "bytes": 195
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/elf-witness.json",
+      "sha256": "c657bbfff362ac11f18c2f27c4da257e8603396ad7e3166214db4c6f2243baa4",
+      "bytes": 8565
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/legacy-first-input/before-phases.json",
+      "sha256": "fd8733fb75662f2ce62e3f870cd41cf50f551cf359fa309074879d990603d854",
+      "bytes": 155140
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/legacy-first-input/before-vectors.json",
+      "sha256": "07ee55feea4639e2729cde2ebaa3a5cbd8043aa1b4d984bc07897f0f950f4a60",
+      "bytes": 406067
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/legacy-first-input/current-phases.json",
+      "sha256": "cee259d9dd324e8b5134e8fe5d3b33c5a421e0fab1c02ccdc914ac1680f9a565",
+      "bytes": 155146
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/legacy-first-input/current-vectors.json",
+      "sha256": "ff1ecb1379a68db8f3eb82dad275ed08cedcd5a403a006ebc5b04ad30a44c598",
+      "bytes": 406067
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/legacy-output-comparison.json",
+      "sha256": "dd2d832ac73c05ad08aeb68dd7c9c85ae43c24cd9fb56040d2df6cc0a492d2a4",
+      "bytes": 11673
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/managed-results.json",
+      "sha256": "66b72f04d58ea1a39b9f1aff100bc79b101fc205e1f42cb4664e1403c7ab2fbd",
+      "bytes": 172
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/output-vectors.json",
+      "sha256": "938b21af4547851306b2df5b34aed4169ba0e9c6abebb254c1ed24d3ac0c5018",
+      "bytes": 1634595
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/patches/New_TemporaryInputOwner.patch",
+      "sha256": "8bfc016cfab6df044018b47dca11e57b9d6b9eb6dd34bd4cf02ab8994fb6fee8",
+      "bytes": 5750
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/patches/Recovered_StdioInputInitialization.patch",
+      "sha256": "0cde781d6da3907a7b06588335800c72fadc9b20b6588e3f0de2503511fdc56d",
+      "bytes": 1039
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/patches/Recovered_StdioUserdata.patch",
+      "sha256": "0d570a44a016d554bdc5d71122ddddd741e752f8b6c9810064c972c93dafd51c",
+      "bytes": 5490
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/phase-vectors.json",
+      "sha256": "11f2ba800b7f0166761d88d1c36ca95537d7077c43b50a865ac8cecdebb56982",
+      "bytes": 175241
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/selected-instructions.asm",
+      "sha256": "ef2e7136cf32b2a2d195c65b311306307c08db1b3d289c95246303763e2cbed3",
+      "bytes": 37370
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/shared-delta.json",
+      "sha256": "a34142e94a528d971060fdd141d5f289478e429478356ce8320f41b7a6dc117a",
+      "bytes": 1602
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/source-model-results.json",
+      "sha256": "46e3c74bf1a4e5681825edbb03f1a6b8f1edfe82afe1869fd6d972063239b8de",
+      "bytes": 195
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/symbolic-bucket-cases.json",
+      "sha256": "3bdd49abaa6905030eb92b89b8bf95222e4f375ef753ec41bbfbe09440b19ef7",
+      "bytes": 57304
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-output-aliases/evidence/validated-source-inputs.json",
+      "sha256": "70190f8a81cef33d2557dbd8a1f0b7b4c47df2f30e90fb6e68a5b481d887c853",
+      "bytes": 7422
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_StdioInputInitialization.cs",
+      "sha256": "dbd7646622bf02a0d33c0ffc6938c973dce79f3057d8806f1119d80a17b1b4e1",
+      "bytes": 10193
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_StdioOutputAliases.cs",
+      "sha256": "cd1da2917f16eb223f887bf9c56a3cb11602520d9dd22eb163c817fe6de56b79",
+      "bytes": 11959
+    },
+    {
+      "path": "server/GS/LuaFreshTable/New_TemporaryInputOwner.cs",
+      "sha256": "6a4614cb2fa5a3a5007c2e55a0b68ae152f8e942e88b3b603dc60b45407944a8",
+      "bytes": 7657
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_OutputUserdata.cs",
+      "sha256": "cad088fa59e11daabf5ee9b8778d4f69a0748b224877b210c539b3258c6bc711",
+      "bytes": 22376
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StdioUserdata.cs",
+      "sha256": "d6e0b34cf0026939b658e11f46b2049a092d51495495a2b99044bed4e3d7cef6",
+      "bytes": 22299
+    },
+    {
+      "path": "tests/GsFoundation.LuaStdioOutputAliases/GsFoundation.LuaStdioOutputAliases.Tests.csproj",
+      "sha256": "6ca9a1b881829d5fc9e4427bcdc145daeab6d7b2c9f9288935b73ac3c7a315c7",
+      "bytes": 1237
+    },
+    {
+      "path": "tests/GsFoundation.LuaStdioOutputAliases/Program.cs",
+      "sha256": "ba3eaa4a14e5f598c563708d2f18f41bf1c36e422f3ecc3f755755cecfd5764b",
+      "bytes": 22449
+    },
+    {
+      "path": "tests/GsFoundation.LuaStdioOutputAliases/prepare-variants.py",
+      "sha256": "049064c55584e95f9fae22ce5e16f0a48206ab985513f87480dbac300e89f8df",
+      "bytes": 1927
+    },
+    {
+      "path": "tests/GsFoundation.LuaStdioOutputAliases/run-aggregate.py",
+      "sha256": "08184bead45bb282326c2e28ba3ff0a266136b2f8fbf1fafbe2a480721dc6da5",
+      "bytes": 6241
+    },
+    {
+      "path": "tests/GsFoundation.LuaStdioOutputAliases/run-new.sh",
+      "sha256": "8c190ce90ba5e0e05849ad1c1bc506dca6a0bcc321867180644eb9492ce909ad",
+      "bytes": 625
+    },
+    {
+      "path": "tests/GsFoundation.LuaStdioOutputAliases/verify-compatibility.py",
+      "sha256": "8b282bf9ff0faffe35771c98062319be0653870562ae46394208e9839546aecf",
+      "bytes": 4288
+    },
+    {
+      "path": "tests/GsFoundation.LuaStdioOutputAliases/verify-model.py",
+      "sha256": "358cd1399bb8b92ddbd6286a3f4ef4dd6df81ab7bc470e71137083bc1f1f50a5",
+      "bytes": 8701
+    }
+  ]
+}

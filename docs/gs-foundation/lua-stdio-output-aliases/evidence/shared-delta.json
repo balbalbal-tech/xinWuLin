@@ -1,0 +1,32 @@
+{
+  "sharedFiles": 3,
+  "files": [
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_StdioInputInitialization.cs",
+      "beforeSha256": "4868906f2341ff58c4e152158b7a61917cc8f8cfc0529020efeabb39e4785da9",
+      "afterSha256": "dbd7646622bf02a0d33c0ffc6938c973dce79f3057d8806f1119d80a17b1b4e1",
+      "beforeBytes": 9700,
+      "afterBytes": 10193,
+      "patch": "docs/gs-foundation/lua-stdio-output-aliases/evidence/patches/Recovered_StdioInputInitialization.patch",
+      "patchSha256": "0cde781d6da3907a7b06588335800c72fadc9b20b6588e3f0de2503511fdc56d"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/New_TemporaryInputOwner.cs",
+      "beforeSha256": "b11eb2447ae2c23c499d2b7f0e0315cd06ea264ae04669a84de05e5ab2e11678",
+      "afterSha256": "6a4614cb2fa5a3a5007c2e55a0b68ae152f8e942e88b3b603dc60b45407944a8",
+      "beforeBytes": 5828,
+      "afterBytes": 7657,
+      "patch": "docs/gs-foundation/lua-stdio-output-aliases/evidence/patches/New_TemporaryInputOwner.patch",
+      "patchSha256": "8bfc016cfab6df044018b47dca11e57b9d6b9eb6dd34bd4cf02ab8994fb6fee8"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StdioUserdata.cs",
+      "beforeSha256": "8b18826ad92fec7c25043cd6fe50a04ae97b441713c851dd71c94170faf595b4",
+      "afterSha256": "d6e0b34cf0026939b658e11f46b2049a092d51495495a2b99044bed4e3d7cef6",
+      "beforeBytes": 22097,
+      "afterBytes": 22299,
+      "patch": "docs/gs-foundation/lua-stdio-output-aliases/evidence/patches/Recovered_StdioUserdata.patch",
+      "patchSha256": "0d570a44a016d554bdc5d71122ddddd741e752f8b6c9810064c972c93dafd51c"
+    }
+  ]
+}

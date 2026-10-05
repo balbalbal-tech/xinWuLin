@@ -1,0 +1,63 @@
+--- a/server/GS/LuaFreshTable/Recovered_StdioUserdata.cs
++++ b/server/GS/LuaFreshTable/Recovered_StdioUserdata.cs
+@@ -32,7 +32,7 @@
+ public sealed partial class Recovered_SingleBucket
+ {
+     private Recovered_SingleBucket(int size, bool userdata)
+-    { if (size != 2 || !userdata) throw new ArgumentOutOfRangeException(nameof(size)); _bytes = new byte[checked(size * 8)]; _userdataHeads = new Recovered_UserdataAtF8eece?[size]; _userdataHeadKnown = new byte[size]; }
++    { if (size is not (2 or 4) || !userdata) throw new ArgumentOutOfRangeException(nameof(size)); _bytes = new byte[checked(size * 8)]; _userdataHeads = new Recovered_UserdataAtF8eece?[size]; _userdataHeadKnown = new byte[size]; }
+     internal static Recovered_SingleBucket NewUserdataPair() => new(2, true);
+     public New_UserdataReferenceObservation NewObserveUserdataHead(int index)
+     {
+@@ -89,19 +89,19 @@
+     private Recovered_UserdataAtF8eece?[]? _externalUserdata;
+     private New_StdioUserdataOperation? _stdioOperation;
+     private Recovered_SingleBucket? _stdioPendingBucket;
+-    public long NewExternalUserdataBackingBytes => (_externalUserdata?.LongLength ?? 0) * IntPtr.Size + (_externalUserdata?[0]?.NewOwnedBackingBytes ?? 0) +
++    public long NewExternalUserdataBackingBytes => (_externalUserdata?.LongLength ?? 0) * IntPtr.Size + NewSumExternalBacking() + NewOutputPreparationBackingBytes +
+         (_stdioPendingBucket is { } pending && !ReferenceEquals(pending, _bucket80) ? pending.NewOwnedBackingBytes + pending.NewUserdataHeadBackingBytes : 0);
+     public Recovered_UserdataAtF8eece? NewOwnedExternalUserdata => _externalUserdata?[0];
+     internal bool NewOwnsLiveStdioValue(Recovered_UserdataAtF8eece value)
+         => !_disposed && !value.NewStorageReleased && ReferenceEquals(value.Owner, this) &&
+-           (ReferenceEquals(value, _ownedUserdata) || ReferenceEquals(value, _externalUserdata?[0]) && value.NewHoldsLiveExternal);
++           (ReferenceEquals(value, _ownedUserdata) || NewIsOwnedExternal(value) && value.NewHoldsLiveExternal);
+     internal New_StdioUserdataResult NewBeginStdioUserdata(Recovered_StackStorageOwner stack, New_InputResourceLease lease, int tag,
+         long bodyBudget = 96, long bucketPeakBudget = 51)
+     {
+         if (bodyBudget is < 0 or > 64 * 1024 * 1024 || bucketPeakBudget is < 0 or > 64 * 1024 * 1024) throw new ArgumentOutOfRangeException(nameof(bodyBudget));
+         if (_disposed || Tables.NewTagMutationUnavailable || _stdioOperation is not null || _pendingStringResize is not null || stack.NewDisposed || !ReferenceEquals(stack.Tables, Tables) ||
+             _ownedUserdata is null || _ownedUserdata.NewStorageReleased || _size70.Value != 1 || _count78.Value != 1 || _bucket80 is null ||
+-            _bucket80.NewObserveFirstUserdata().Object != _ownedUserdata || !stack.NewUserdataStackPosition(out _) || tag != 6)
++            _bucket80.NewObserveFirstUserdata().Object != _ownedUserdata || !stack.NewUserdataStackPosition(out _) || tag != 6 || lease.NewRole != New_TemporaryResourceRole.Input)
+             return new() { Phase = New_StdioUserdataPhase.Stopped, Failure = "Admission", StoppedBeforeAddress = 0xf85b60 };
+         var borrow = lease.NewBorrowFor(Tables);
+         if (borrow is null) return new() { Phase = New_StdioUserdataPhase.Stopped, Failure = "Lease", StoppedBeforeAddress = 0xf992d3 };
+@@ -128,7 +128,7 @@
+         var gate = lease.NewResourceGate ?? throw new InvalidOperationException("Released resource lease.");
+         lock (gate)
+         {
+-        if (_disposed || _size70.Value is not (1 or 2) || _bucket80 is null) throw new InvalidOperationException("Unavailable bucket.");
++        if (_disposed || _size70.Value is not (1 or 2 or 4) || _bucket80 is null || !NewLiveStdioGroup(lease)) throw new InvalidOperationException("Unavailable bucket.");
+         // Validate the actual receiver before reading this resource's mapped witness.
+         using var proof = lease.NewBorrowFor(Tables); if (proof is null || !proof.NewTryObserveMappedAddress(out ulong pointer)) throw new InvalidOperationException("Foreign receiver or revoked identity.");
+         uint at = Recovered_PointerHash(pointer, _size70.Value!.Value);
+@@ -136,7 +136,7 @@
+         var item = head.Object;
+         for (int visited = 0; item is not null; visited++)
+         {
+-            if (visited >= 2 || !NewOwnsLiveStdioValue(item)) throw new InvalidOperationException("Unknown/cyclic userdata ownership.");
++            if (visited >= 1 + NewHeldExternalCount || !NewOwnsLiveStdioValue(item)) throw new InvalidOperationException("Unknown/cyclic userdata ownership.");
+             trace?.Add(0xf8f003);
+             if (!item.NewTryObserveMappedPayloadAddress(out ulong identity)) throw new InvalidOperationException("Revoked or unobserved payload identity.");
+             if (identity == pointer)
+@@ -257,7 +257,9 @@
+     };
+     private void NewReleaseExternalUserdata()
+     {
+-        _externalUserdata?[0]?.NewReleaseBacking(); _externalUserdata = null;
++        NewReleaseOutputPreparation();
++        if (_externalUserdata is { } held) foreach (var value in held) value?.NewReleaseBacking();
++        _externalUserdata = null;
+         _stdioPendingBucket?.NewRelease(); _stdioPendingBucket = null;
+         if (_stdioOperation is { } op) { op.Lease.Dispose(); if (op.Result.Phase != New_StdioUserdataPhase.NormalReturn) op.Result.Phase = New_StdioUserdataPhase.OwnerDisposed; }
+         _stdioOperation = null;

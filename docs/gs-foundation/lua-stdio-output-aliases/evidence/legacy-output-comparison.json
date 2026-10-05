@@ -1,0 +1,459 @@
+{
+  "outputs": [
+    {
+      "suite": "lua-stdio-input",
+      "file": "phases.json",
+      "byteIdentical": false,
+      "beforeSha256": "fd8733fb75662f2ce62e3f870cd41cf50f551cf359fa309074879d990603d854",
+      "currentSha256": "cee259d9dd324e8b5134e8fe5d3b33c5a421e0fab1c02ccdc914ac1680f9a565",
+      "beforeBytes": 155140,
+      "currentBytes": 155146
+    },
+    {
+      "suite": "lua-stdio-input",
+      "file": "results.json",
+      "byteIdentical": true,
+      "beforeSha256": "00623173aedf730c894d1a1c02f576d99fa802d40db1ffcd2c1f1312148f8c6d",
+      "currentSha256": "00623173aedf730c894d1a1c02f576d99fa802d40db1ffcd2c1f1312148f8c6d",
+      "beforeBytes": 164,
+      "currentBytes": 164
+    },
+    {
+      "suite": "lua-stdio-input",
+      "file": "vectors.json",
+      "byteIdentical": false,
+      "beforeSha256": "07ee55feea4639e2729cde2ebaa3a5cbd8043aa1b4d984bc07897f0f950f4a60",
+      "currentSha256": "ff1ecb1379a68db8f3eb82dad275ed08cedcd5a403a006ebc5b04ad30a44c598",
+      "beforeBytes": 406067,
+      "currentBytes": 406067
+    },
+    {
+      "suite": "lua-userdata-initialization",
+      "file": "phase-vectors.json",
+      "byteIdentical": true,
+      "beforeSha256": "7cebfc138bce77c6dc796a2241f11dee5c05faf2a84683bafece40d73b636ebe",
+      "currentSha256": "7cebfc138bce77c6dc796a2241f11dee5c05faf2a84683bafece40d73b636ebe",
+      "beforeBytes": 59028,
+      "currentBytes": 59028
+    },
+    {
+      "suite": "lua-userdata-initialization",
+      "file": "results.json",
+      "byteIdentical": true,
+      "beforeSha256": "14912652b0e4a21e0680a3df4fcef6bcd33ba07f03072a2c83841a51be4a14e4",
+      "currentSha256": "14912652b0e4a21e0680a3df4fcef6bcd33ba07f03072a2c83841a51be4a14e4",
+      "beforeBytes": 94,
+      "currentBytes": 94
+    },
+    {
+      "suite": "lua-userdata-initialization",
+      "file": "userdata-vectors.json",
+      "byteIdentical": true,
+      "beforeSha256": "e09a78a0af71515ed5a373dcfba24f338a641e3763bdf718341c45a065aae3f9",
+      "currentSha256": "e09a78a0af71515ed5a373dcfba24f338a641e3763bdf718341c45a065aae3f9",
+      "beforeBytes": 34778,
+      "currentBytes": 34778
+    },
+    {
+      "suite": "lua-userdata-library-registration",
+      "file": "phase-vectors.json",
+      "byteIdentical": true,
+      "beforeSha256": "72bcfd3fceffad026c57375b4e2bd49530925f0d2b37b14aa5a7c2724201339b",
+      "currentSha256": "72bcfd3fceffad026c57375b4e2bd49530925f0d2b37b14aa5a7c2724201339b",
+      "beforeBytes": 142115,
+      "currentBytes": 142115
+    },
+    {
+      "suite": "lua-userdata-library-registration",
+      "file": "registration-vectors.json",
+      "byteIdentical": true,
+      "beforeSha256": "72d8d76162a20d2e96f8b040430371b2e16cbc4959c193df1644ab01b839ce55",
+      "currentSha256": "72d8d76162a20d2e96f8b040430371b2e16cbc4959c193df1644ab01b839ce55",
+      "beforeBytes": 539524,
+      "currentBytes": 539524
+    },
+    {
+      "suite": "lua-userdata-library-registration",
+      "file": "results.json",
+      "byteIdentical": true,
+      "beforeSha256": "8bb7a5ea33604dfbd34ae19d9e5c3ac7a8a205d4f4c70d45ca2a66b0c0eaddc9",
+      "currentSha256": "8bb7a5ea33604dfbd34ae19d9e5c3ac7a8a205d4f4c70d45ca2a66b0c0eaddc9",
+      "beforeBytes": 100,
+      "currentBytes": 100
+    }
+  ],
+  "byteIdentical": 7,
+  "dynamicTopologyFiles": 2,
+  "differences": [
+    {
+      "file": "phases.json",
+      "allowedFields": [
+        "controlBit",
+        "controlNext",
+        "externalBit",
+        "externalNext",
+        "newBucket",
+        "oldBucket"
+      ],
+      "changes": [
+        {
+          "path": "/0/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/1/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/2/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/3/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/4/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/5/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/6/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/7/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/8/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/9/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/10/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/11/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/12/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/13/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/14/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/15/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/16/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/17/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/18/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/19/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/20/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/21/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/22/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/23/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/24/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/24/controlNext/value",
+          "before": null,
+          "current": "external"
+        },
+        {
+          "path": "/25/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/25/newBucket/heads/0/value",
+          "before": "external",
+          "current": "control"
+        },
+        {
+          "path": "/25/newBucket/heads/1/value",
+          "before": "control",
+          "current": null
+        },
+        {
+          "path": "/25/controlNext/value",
+          "before": null,
+          "current": "external"
+        },
+        {
+          "path": "/26/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/26/newBucket/heads/0/value",
+          "before": "external",
+          "current": "control"
+        },
+        {
+          "path": "/26/newBucket/heads/1/value",
+          "before": "control",
+          "current": null
+        },
+        {
+          "path": "/26/controlNext/value",
+          "before": null,
+          "current": "external"
+        },
+        {
+          "path": "/27/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/27/newBucket/heads/0/value",
+          "before": "external",
+          "current": "control"
+        },
+        {
+          "path": "/27/newBucket/heads/1/value",
+          "before": "control",
+          "current": null
+        },
+        {
+          "path": "/27/controlNext/value",
+          "before": null,
+          "current": "external"
+        },
+        {
+          "path": "/28/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/28/newBucket/heads/0/value",
+          "before": "external",
+          "current": "control"
+        },
+        {
+          "path": "/28/newBucket/heads/1/value",
+          "before": "control",
+          "current": null
+        },
+        {
+          "path": "/28/controlNext/value",
+          "before": null,
+          "current": "external"
+        },
+        {
+          "path": "/29/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/29/newBucket/heads/0/value",
+          "before": "external",
+          "current": "control"
+        },
+        {
+          "path": "/29/newBucket/heads/1/value",
+          "before": "control",
+          "current": null
+        },
+        {
+          "path": "/29/controlNext/value",
+          "before": null,
+          "current": "external"
+        },
+        {
+          "path": "/30/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/30/newBucket/heads/0/value",
+          "before": "external",
+          "current": "control"
+        },
+        {
+          "path": "/30/newBucket/heads/1/value",
+          "before": "control",
+          "current": null
+        },
+        {
+          "path": "/30/controlNext/value",
+          "before": null,
+          "current": "external"
+        },
+        {
+          "path": "/31/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/31/newBucket/heads/0/value",
+          "before": "external",
+          "current": "control"
+        },
+        {
+          "path": "/31/newBucket/heads/1/value",
+          "before": "control",
+          "current": null
+        },
+        {
+          "path": "/31/controlNext/value",
+          "before": null,
+          "current": "external"
+        },
+        {
+          "path": "/32/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/32/newBucket/heads/0/value",
+          "before": "external",
+          "current": "control"
+        },
+        {
+          "path": "/32/newBucket/heads/1/value",
+          "before": "control",
+          "current": null
+        },
+        {
+          "path": "/32/controlNext/value",
+          "before": null,
+          "current": "external"
+        },
+        {
+          "path": "/33/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/33/newBucket/heads/0/value",
+          "before": "external",
+          "current": "control"
+        },
+        {
+          "path": "/33/newBucket/heads/1/value",
+          "before": "control",
+          "current": null
+        },
+        {
+          "path": "/33/controlNext/value",
+          "before": null,
+          "current": "external"
+        },
+        {
+          "path": "/34/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/34/newBucket/heads/0/value",
+          "before": "external",
+          "current": "control"
+        },
+        {
+          "path": "/34/newBucket/heads/1/value",
+          "before": "control",
+          "current": null
+        },
+        {
+          "path": "/34/controlNext/value",
+          "before": null,
+          "current": "external"
+        }
+      ],
+      "bothGraphsIndependentlyVerified": true,
+      "otherFieldsEqual": true
+    },
+    {
+      "file": "vectors.json",
+      "allowedFields": [
+        "controlBit",
+        "controlNext",
+        "externalBit",
+        "externalNext",
+        "newBucket",
+        "oldBucket"
+      ],
+      "changes": [
+        {
+          "path": "/0/controlBit",
+          "before": 1,
+          "current": 0
+        },
+        {
+          "path": "/0/externalBit",
+          "before": 1,
+          "current": 0
+        }
+      ],
+      "bothGraphsIndependentlyVerified": true,
+      "otherFieldsEqual": true
+    }
+  ]
+}
