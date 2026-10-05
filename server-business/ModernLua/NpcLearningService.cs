@@ -16,7 +16,7 @@ public sealed class NpcEconomy
     public long? ForgetTask1941 {get;set;}
     public List<long>? Skill3Recipes {get;set;}
 }
-public sealed record LearningActorSeed(long Id,int Generation,int Level,int Map,IReadOnlyList<LifeSkill> Skills,int X=1607,int Y=2970,NpcEconomy? Economy=null);
+public sealed record LearningActorSeed(long Id,int Generation,int Level,int Map,IReadOnlyList<LifeSkill> Skills,int X=1607,int Y=2970,NpcEconomy? Economy=null,ActorTravelState? Travel=null);
 public sealed class LearningActor
 {
     [JsonRequired] public long Id {get;set;}
@@ -29,8 +29,9 @@ public sealed class LearningActor
     [JsonRequired] public Dictionary<int,LifeSkill> Skills {get;set;}=[];
     // Absent in older saves means Unknown, never an implicit zero wallet/task.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public NpcEconomy? Economy {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public ActorTravelState? Travel {get;set;}
 }
-public sealed record LearningEvent(long Sequence,long Player,string Kind,string TextBase64,List<string> ChoicesBase64,int SkillId=0,long Value=0,List<long>? RecipeIds=null,long TargetEntity=0);
+public sealed record LearningEvent(long Sequence,long Player,string Kind,string TextBase64,List<string> ChoicesBase64,int SkillId=0,long Value=0,List<long>? RecipeIds=null,long TargetEntity=0,int PositionX=0,int PositionY=0);
 public sealed class LearningState
 {
     [JsonRequired] public string RuntimeMode {get;set;}=NpcLearningService.Mode;
@@ -40,6 +41,8 @@ public sealed class LearningState
     [JsonRequired] public string ArchiveHead {get;set;}="";
     [JsonRequired] public Dictionary<long,LearningActor> Actors {get;set;}=[];
     [JsonRequired] public List<LearningEvent> Events {get;set;}=[];
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public Dictionary<long,HeldParty>? Parties {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? WorldProfile {get;set;}
 }
 public sealed record DialogueOption(string Token,string LabelBase64,bool Available,string? UnavailableReason);
 public sealed record DialogueView(string Session,int Revision,long Player,NpcToken Npc,string TitleBase64,IReadOnlyList<DialogueOption> Options);
@@ -52,11 +55,17 @@ public sealed class NpcLearningService : IDisposable
 {
     public const string Mode="gs-business-lua55-npc-learning-v1";
     internal const int EventWindow=128,ReservedEventsPerEntry=8;
+    internal const int MaximumPartyDataBytes=256*1024,PartyGrowthReserveBytes=64;
     internal const int MaximumActorDataBytes=2*1024*1024,ActorGrowthReserveBytes=512,MaximumEventBytes=24*1024;
     public static readonly SourceNpc LiFengShou=new(new("gs-script:100:1607:2970:li-feng-shou",1),"李丰收","村中少年",100,1607,2970,"GS script CreateNpc arguments");
     private static readonly JsonSerializerOptions Json=new(){WriteIndented=true,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow};
     private static readonly HashSet<string> Implemented=["luaLearnLifeSkill","LearnYes","LearnNo","Info","lifeskill_Info","exit_dialog",
-        "update_max_skill_level","update_max_skill_level_ensure","forget_life_skill","forget_now"];
+        "update_max_skill_level","update_max_skill_level_ensure","forget_life_skill","forget_now",
+        "GotoWorld_Confirm","GotoWorld_Confirm1","GotoWorld_Confirm2","GotoWorld_Confirm3"];
+    private static readonly Dictionary<string,(int Map,int X,int Y)> TransferChoices=new()
+    {
+        ["#GotoWorld(713,1477,2948)"]=(713,1477,2948),["#GotoWorld(718,1708,3405)"]=(718,1708,3405),["#GotoWorld(723,1700,3448)"]=(723,1700,3448)
+    };
     private readonly object _gate=new();
     private readonly byte[] _module;
     private readonly FileStream _lease;
@@ -66,6 +75,8 @@ public sealed class NpcLearningService : IDisposable
     private readonly TimeProvider _time;
     private readonly int _gatherSwitch;
     private readonly LearningState _state;
+    private readonly TransferWorldCatalog? _worlds;
+    private readonly Dictionary<int,HashSet<long>> _worldMembers=[];
     private readonly Dictionary<long,Session> _sessions=[];
     private Session? _active;
     private bool _disposed,_dirty;
@@ -80,12 +91,13 @@ public sealed class NpcLearningService : IDisposable
     {
         internal string Id=Guid.NewGuid().ToString("N");internal ActorToken Actor=actor;internal NpcToken Npc=npc;internal LuaVm Vm=vm;
         internal int Revision;internal long ActorRevision=revision,IssuedAt;internal Dictionary<string,Option> Options=[];internal DialogueView? View;
+        internal int Map,X,Y;internal bool InteractionCleaned;internal long? PartyId;internal long PartyRevision;internal int PartyGeneration;
     }
 
-    public NpcLearningService(string dataDirectory,string saveDirectory,IReadOnlyList<LearningActorSeed>? newActors=null,TimeProvider? timeProvider=null,int gatherSwitch=1)
+    public NpcLearningService(string dataDirectory,string saveDirectory,IReadOnlyList<LearningActorSeed>? newActors=null,TimeProvider? timeProvider=null,int gatherSwitch=1,TransferWorldCatalog? worlds=null,IReadOnlyList<TravelPartySeed>? newParties=null)
     {
         if(gatherSwitch is not (0 or 1))throw new ArgumentOutOfRangeException(nameof(gatherSwitch));
-        _module=VerifiedLearningEntry.Read(dataDirectory);_time=timeProvider??TimeProvider.System;_gatherSwitch=gatherSwitch;
+        _module=VerifiedLearningEntry.Read(dataDirectory);_time=timeProvider??TimeProvider.System;_gatherSwitch=gatherSwitch;_worlds=worlds;
         Directory.CreateDirectory(saveDirectory);
         if(File.Exists(Path.Combine(saveDirectory,"state.json")) || File.Exists(Path.Combine(saveDirectory,"business-state.json")))throw new InvalidDataException("other_business_save_directory_rejected");
         _file=Path.Combine(saveDirectory,"npc-learning-state.json");
@@ -95,21 +107,50 @@ public sealed class NpcLearningService : IDisposable
         {
             if(File.Exists(_file))
             {
-                if(newActors is not null)throw new InvalidOperationException("cannot_reseed_existing_save");
+                if(newActors is not null||newParties is not null)throw new InvalidOperationException("cannot_reseed_existing_save");
                 _state=JsonSerializer.Deserialize<LearningState>(BoundedFile.Read(_file,8*1024*1024),Json)??throw new InvalidDataException("empty_save");
             }
             else
             {
                 if(newActors is null || newActors.Count==0)throw new InvalidOperationException("explicit_new_actors_required");
-                _state=new();foreach(var a in newActors)_state.Actors.Add(a.Id,new(){Id=a.Id,Generation=a.Generation,Level=a.Level,Map=a.Map,X=a.X,Y=a.Y,Skills=a.Skills.ToDictionary(x=>x.Id),Economy=OwnEconomy(a.Economy)});
+                _state=new();foreach(var a in newActors)_state.Actors.Add(a.Id,new(){Id=a.Id,Generation=a.Generation,Level=a.Level,Map=a.Map,X=a.X,Y=a.Y,Skills=a.Skills.ToDictionary(x=>x.Id),Economy=OwnEconomy(a.Economy),Travel=OwnTravel(a.Travel)});
+                _state.Parties=newParties?.ToDictionary(p=>p.Id,p=>new HeldParty{Id=p.Id,Generation=p.Generation,Leader=p.Leader,Members=p.Members.ToList()});
+                _state.WorldProfile=worlds is null?null:TransferWorldCatalog.PackageSha256;
             }
             Validate(_state);
             if(_state.ArchiveHead!="")ReadArchive(_state.ArchiveHead,_state.FirstRetainedSequence-1);
+            if(worlds is not null)
+            {
+                if(_state.WorldProfile is not null&&_state.WorldProfile!=TransferWorldCatalog.PackageSha256)throw new InvalidDataException("world_profile_mismatch");
+                foreach(var w in worlds.Snapshot())_worldMembers.Add(w.Map,[]);
+                foreach(var a in _state.Actors.Values){if(!_worldMembers.TryGetValue(a.Map,out var members))throw new InvalidDataException("actor_world_not_held");members.Add(a.Id);}
+            }
             if(newActors is not null)Save();
         }
         catch{_lease.Dispose();throw;}
     }
     public LearningState Snapshot(){lock(_gate){Guard();return JsonSerializer.Deserialize<LearningState>(JsonSerializer.SerializeToUtf8Bytes(_state,Json),Json)!;}}
+    public IReadOnlyList<WorldMembershipView> WorldMemberships()
+    {
+        lock(_gate){Guard();if(_worlds is null)throw new InvalidOperationException("world_resources_not_bound");return _worldMembers.OrderBy(p=>p.Key).Select(p=>new WorldMembershipView(p.Key,_worlds.IsActive(p.Key),p.Value.Order().ToArray())).ToArray();}
+    }
+    public bool HasOwnedInteraction(ActorToken actor){lock(_gate){Guard();return _sessions.TryGetValue(actor.Id,out Session? s)&&s.Actor==actor&&!s.InteractionCleaned;}}
+    // NEW trusted-server position update seam, not a client move/teleport opcode
+    // or a pathfinding/interaction-distance rule. It invalidates prior choices.
+    public LearningResult SetPositionFromServer(ActorToken actor,int map,int x,int y)
+    {
+        lock(_gate)
+        {
+            GuardIdle();if(!_state.Actors.TryGetValue(actor.Id,out LearningActor? player)||player.Generation!=actor.Generation)throw new InvalidOperationException("unknown_or_stale_actor");
+            if(player.Revision==long.MaxValue)return new(false,!_dirty,"revision_admission_refused",null,null);
+            string? admission=EntryAdmission(player,"server-position");if(admission is not null)return new(false,!_dirty,admission,null,null);
+            if(_worlds is null||!_worlds.IsActive(map)||!_worldMembers.ContainsKey(map))return new(false,!_dirty,"world_resources_unavailable",null,null);
+            if(!PrepareEventRoom())return new(false,false,"history_checkpoint_failed_before_effects",null,null);
+            _worldMembers[map].EnsureCapacity(_worldMembers[map].Count+1);_dirty=true;
+            MoveWorld(player,null,map,x,y,"position-updated");CloseSession(player.Id);
+            try{Save();return new(true,true,"",null,null);}catch(Exception){return new(true,false,"storage_save_failed",null,null);}
+        }
+    }
     public LearningHistoryPage ReadHistory(string? olderArchiveCursor=null)
     {
         lock(_gate)
@@ -137,7 +178,7 @@ public sealed class NpcLearningService : IDisposable
             LuaVm vm=LuaVm.CreateDialog(Dispatch);
             try{LuaResult loaded=vm.Load(_module);if(!loaded.Success)throw new InvalidOperationException(loaded.Error);}
             catch{vm.Dispose();throw;}
-            Session session=new(actor,npc,vm,player.Revision);_sessions.Add(actor.Id,session);
+            Session session=new(actor,npc,vm,player.Revision){Map=player.Map,X=player.X,Y=player.Y};CapturePartyContext(session,player);_sessions.Add(actor.Id,session);
             return Invoke(session,"main");
         }
     }
@@ -148,10 +189,14 @@ public sealed class NpcLearningService : IDisposable
             GuardIdle();LearningActor player=CheckIdentity(actor,npc);
             if(!_sessions.TryGetValue(actor.Id,out Session? session) || session.Id!=sessionId || session.Actor!=actor || session.Npc!=npc || session.Revision!=revision)
                 throw new InvalidOperationException("invalid_dialogue_identity_or_revision");
-            if(player.Revision!=session.ActorRevision || _time.GetElapsedTime(session.IssuedAt)>=TimeSpan.FromMinutes(2))
+            if(player.Revision!=session.ActorRevision || player.Map!=session.Map||player.X!=session.X||player.Y!=session.Y || _time.GetElapsedTime(session.IssuedAt)>=TimeSpan.FromMinutes(2))
             {CloseSession(actor.Id);throw new InvalidOperationException("expired_dialogue");}
             if(!session.Options.TryGetValue(optionToken,out Option? option))throw new InvalidOperationException("option_not_issued_to_session");
             if(!option.Available)return new(false,!_dirty,option.Reason??"feature_not_implemented",null,CopyView(session.View));
+            if(IsTransfer(option.Callback))
+            {
+                string? travel=TransferAdmission(player,session);if(travel is not null)return new(false,!_dirty,travel,null,CopyView(session.View));
+            }
             string? admission=EntryAdmission(player,option.Callback);if(admission is not null)return new(false,!_dirty,admission,null,CopyView(session.View));
             if(!PrepareEventRoom())return new(false,false,"history_checkpoint_failed_before_effects",null,CopyView(session.View));
             // Invalidate ALL old choices before any Lua or managed business effect.
@@ -162,7 +207,7 @@ public sealed class NpcLearningService : IDisposable
     private LearningResult Invoke(Session session,string entry)
     {
         _active=session;_dirty=true;LuaResult result;
-        try{result=session.Vm.RunDialog(session.Actor.Id,entry);}
+        try{result=TransferChoices.TryGetValue(entry,out var destination)?session.Vm.RunTransfer(session.Actor.Id,destination.Map,destination.X,destination.Y):session.Vm.RunDialog(session.Actor.Id,entry);}
         finally{_active=null;}
         string? host=session.Vm.LastHostError;DialogueView? view=result.Success?CopyView(session.View):null;
         if(!result.Success || session.View is null)CloseSession(session.Actor.Id);
@@ -232,6 +277,27 @@ public sealed class NpcLearningService : IDisposable
                 if(call.A<=0)throw new InvalidOperationException("invalid_refund");NpcEconomy refund=RequireCash(player);
                 long refunded=checked(refund.Cash!.Value+call.A),refundRevision=NextRevision(player);
                 refund.Cash=refunded;Changed(player,session,refundRevision);Emit(player.Id,"cash",[],[],value:call.A);return DialogHostReply.Integer(1);
+            case 36:
+                RequireTravel(player);session.Options.Clear();session.View=null;session.InteractionCleaned=true;
+                Emit(player.Id,"interaction-cleared",[],[]);return DialogHostReply.Nil; // VM remains borrowed until Invoke returns.
+            case 37:
+                ActorTravelState travel=RequireTravel(player);long left=travel.PartyId??0;
+                if(travel.PartyId is long partyId)
+                {
+                    HeldParty party=_state.Parties![partyId];string? reason=PartyAdmission(player);if(reason is not null)throw new InvalidOperationException(reason);
+                    long partyNext=checked(party.Revision+1),actorNext=NextRevision(player);
+                    if(!party.Members.Remove(session.Actor))throw new InvalidOperationException("party_member_not_held");
+                    travel.PartyId=null;party.Revision=partyNext;Changed(player,session,actorNext);
+                }
+                Emit(player.Id,"party-left",[],[],value:left);return DialogHostReply.Nil;
+            case 38:
+                if(call.A!=0)throw new InvalidOperationException("unsupported_fight_state");ActorTravelState fighting=RequireTravel(player);
+                if(fighting.FightState!=0){long peaceRevision=NextRevision(player);fighting.FightState=0;Changed(player,session,peaceRevision);}
+                Emit(player.Id,"fight-state",[],[],value:0);return DialogHostReply.Nil;
+            case 39:
+                if(!session.InteractionCleaned)throw new InvalidOperationException("interaction_not_cleaned");
+                if(!TransferChoices.Values.Any(p=>p.Map==call.A&&p.X==call.B&&p.Y==call.C))throw new InvalidOperationException("unapproved_destination");
+                MoveWorld(player,session,(int)call.A,(int)call.B,(int)call.C,"world-changed");return DialogHostReply.Integer(1);
             default:throw new InvalidOperationException("unknown_dialogue_host_api");
         }
     }
@@ -264,25 +330,74 @@ public sealed class NpcLearningService : IDisposable
     private static DialogueView? CopyView(DialogueView? view)=>view is null?null:view with{Options=view.Options.ToArray()};
     private static void CheckSkillRequest(long genre,long id){if(genre!=0 || id!=3)throw new InvalidOperationException("unsupported_life_skill");}
     private static NpcEconomy? OwnEconomy(NpcEconomy? e)=>e is null?null:new(){Cash=e.Cash,ForgetTask1941=e.ForgetTask1941,Skill3Recipes=e.Skill3Recipes?.ToList()};
+    private static ActorTravelState? OwnTravel(ActorTravelState? t)=>t is null?null:new(){FightState=t.FightState,PartyId=t.PartyId,InteractionDomain=t.InteractionDomain};
     private static NpcEconomy RequireCash(LearningActor player)=>player.Economy?.Cash is null?throw new InvalidOperationException("cash_state_unknown"):player.Economy;
     private static LifeSkill RequireSkill(LearningActor player)=>player.Skills.TryGetValue(3,out LifeSkill? value)?value:throw new InvalidOperationException("required_skill_missing");
     private static long NextRevision(LearningActor player)=>checked(player.Revision+1);
     private static void Changed(LearningActor player,Session session,long next){player.Revision=next;session.ActorRevision=next;}
     private string? EntryAdmission(LearningActor player,string entry)
     {
-        int changes=entry switch{"LearnYes"=>1,"update_max_skill_level_ensure"=>2,"forget_now"=>3,_=>0};
+        int changes=TransferChoices.ContainsKey(entry)?3:entry switch{"LearnYes"=>1,"update_max_skill_level_ensure"=>2,"forget_now"=>3,"server-position"=>1,_=>0};
         if(player.Revision>long.MaxValue-changes)return "revision_admission_refused";
         if(ActorDataBytes(_state)>MaximumActorDataBytes-ActorGrowthReserveBytes)return "actor_data_budget_exceeded";
+        if(IsTransfer(entry)&&PartyDataBytes(_state)>MaximumPartyDataBytes-PartyGrowthReserveBytes)return "party_data_budget_exceeded";
         return null;
     }
+    internal static int PartyDataBytes(LearningState state)=>JsonSerializer.SerializeToUtf8Bytes(new{Parties=state.Parties},Json).Length;
     internal static int ActorDataBytes(LearningState state)=>JsonSerializer.SerializeToUtf8Bytes(new{Actors=state.Actors},Json).Length;
     private static int EventBytes(LearningEvent entry)=>JsonSerializer.SerializeToUtf8Bytes(new{Events=new[]{entry}},Json).Length;
-    private static string? UnavailableReason(string callback,LearningActor player)
+    private string? UnavailableReason(string callback,LearningActor player)
     {
+        if(IsTransfer(callback))return TransferAdmission(player,null);
         if(!Implemented.Contains(callback))return "feature_not_implemented";
         if(callback is "update_max_skill_level" or "update_max_skill_level_ensure")return player.Economy?.Cash is null?"required_economy_state_unknown":null;
         if(callback is "forget_life_skill" or "forget_now")return player.Economy?.Cash is null||player.Economy.ForgetTask1941 is null||player.Economy.Skill3Recipes is null?"required_economy_state_unknown":null;
         return null;
+    }
+    private static bool IsTransfer(string callback)=>callback is "GotoWorld_Confirm" or "GotoWorld_Confirm1" or "GotoWorld_Confirm2" or "GotoWorld_Confirm3" || TransferChoices.ContainsKey(callback);
+    private static ActorTravelState RequireTravel(LearningActor actor)=>actor.Travel is {InteractionDomain:"owned-npc-only"} travel?travel:throw new InvalidOperationException("transfer_interaction_state_unknown_or_unsupported");
+    private void CapturePartyContext(Session session,LearningActor actor)
+    {
+        session.PartyId=actor.Travel?.PartyId;
+        if(session.PartyId is long id&&_state.Parties?.TryGetValue(id,out HeldParty? party)==true){session.PartyRevision=party.Revision;session.PartyGeneration=party.Generation;}
+    }
+    private string? PartyAdmission(LearningActor actor)
+    {
+        if(actor.Travel is null||_state.Parties is null)return "transfer_party_state_unknown";
+        if(actor.Travel.PartyId is not long id)return null;
+        if(!_state.Parties.TryGetValue(id,out HeldParty? p)||!p.Members.Contains(new(actor.Id,actor.Generation)))return "party_member_not_held";
+        if(p.Leader==new ActorToken(actor.Id,actor.Generation))return "party_leader_transition_unsupported";
+        if(p.Members.Count<3)return "small_party_transition_unsupported";
+        if(p.Revision==long.MaxValue)return "party_revision_exhausted";
+        return null;
+    }
+    private string? TransferAdmission(LearningActor actor,Session? session)
+    {
+        if(actor.Travel is null)return "transfer_state_unknown";
+        if(actor.Travel.InteractionDomain!="owned-npc-only")return "transfer_interaction_domain_unsupported";
+        if(_worlds is null||_state.WorldProfile!=TransferWorldCatalog.PackageSha256||new[]{100,713,718,723}.Any(m=>!_worlds.IsActive(m)))return "world_resources_unavailable";
+        if(!_worldMembers.TryGetValue(actor.Map,out var members)||!members.Contains(actor.Id))return "actor_world_membership_missing";
+        string? party=PartyAdmission(actor);if(party is not null)return party;
+        if(session is not null)
+        {
+            if(session.PartyId!=actor.Travel.PartyId)return "party_context_changed";
+            if(session.PartyId is long id&&(_state.Parties![id].Generation!=session.PartyGeneration||_state.Parties[id].Revision!=session.PartyRevision))return "party_context_changed";
+        }
+        // Bounded reservation before any source clean/leave/fight effect; Add can
+        // then move the real member without an allocation between Remove/Add.
+        foreach(int map in new[]{713,718,723})_worldMembers[map].EnsureCapacity(_worldMembers[map].Count+1);
+        return null;
+    }
+    private void MoveWorld(LearningActor player,Session? session,int map,int x,int y,string kind)
+    {
+        if(_worlds is null||!_worldMembers.TryGetValue(player.Map,out var origin)||!origin.Contains(player.Id)||!_worldMembers.TryGetValue(map,out var destination))throw new InvalidOperationException("world_membership_not_held");
+        if(player.Map!=map&&destination.Contains(player.Id))throw new InvalidOperationException("duplicate_world_membership");
+        long next=NextRevision(player);
+        _worlds.Admit(map,()=>{
+            if(player.Map!=map){origin.Remove(player.Id);destination.Add(player.Id);}
+            player.Map=map;player.X=x;player.Y=y;player.Revision=next;if(session is not null)session.ActorRevision=next;
+            Emit(player.Id,kind,[],[],value:map,target:player.Id,x:x,y:y);
+        });
     }
     private LearningActor CheckIdentity(ActorToken actor,NpcToken npc)
     {
@@ -291,10 +406,10 @@ public sealed class NpcLearningService : IDisposable
         if(player.Map!=LiFengShou.Map)throw new InvalidOperationException("npc_not_in_actor_map");
         return player;
     }
-    private void Emit(long player,string kind,byte[] text,List<string> choices,int skill=0,long value=0,List<long>? recipes=null,long target=0)
+    private void Emit(long player,string kind,byte[] text,List<string> choices,int skill=0,long value=0,List<long>? recipes=null,long target=0,int x=0,int y=0)
     {
         if(_state.Events.Count>=EventWindow)throw new InvalidOperationException("event_reservation_exhausted");
-        LearningEvent entry=new(_state.NextSequence,player,kind,Convert.ToBase64String(text),choices,skill,value,recipes,target);
+        LearningEvent entry=new(_state.NextSequence,player,kind,Convert.ToBase64String(text),choices,skill,value,recipes,target,x,y);
         if(EventBytes(entry)>MaximumEventBytes)throw new InvalidDataException("event_byte_budget_exceeded");
         _state.NextSequence++;_state.Events.Add(entry);
     }
@@ -359,11 +474,23 @@ public sealed class NpcLearningService : IDisposable
             if(a is null||a.Id!=pair.Key||a.Id<=0||a.Generation<=0||a.Level<1||a.Map<=0||a.Revision<1||a.Skills is null||a.Skills.Count>7)throw new InvalidDataException("learning_actor_state");
             foreach(var skill in a.Skills)if(skill.Value is null||skill.Key!=skill.Value.Id||skill.Key is <1 or >7||skill.Value.Level is <1 or >99||skill.Value.Maximum<skill.Value.Level||skill.Value.Maximum>99)throw new InvalidDataException("learning_skill_state");
             if(a.Economy is NpcEconomy e && (e.Cash is <0 || e.Skill3Recipes is {Count:>256} || (e.Skill3Recipes is not null && (e.Skill3Recipes.Any(id=>id<=0)||e.Skill3Recipes.Distinct().Count()!=e.Skill3Recipes.Count||(!a.Skills.ContainsKey(3)&&e.Skill3Recipes.Count!=0)))))throw new InvalidDataException("npc_economy_state");
+            if(a.Travel is ActorTravelState t&&(t.FightState is not(0 or 1)||t.PartyId is <=0||t.InteractionDomain is not("owned-npc-only" or "other-interactions")||state.Parties is null||state.WorldProfile!=TransferWorldCatalog.PackageSha256))throw new InvalidDataException("transfer_state_incomplete");
+        }
+        if(state.Parties is not null)
+        {
+            if(state.Parties.Count>1000||PartyDataBytes(state)>MaximumPartyDataBytes)throw new InvalidDataException("party_data_budget_exceeded");
+            HashSet<long> membership=[];
+            foreach(var pair in state.Parties)
+            {
+                HeldParty p=pair.Value;if(p is null||p.Id!=pair.Key||p.Id<=0||p.Generation<=0||p.Revision<=0||p.Members is null||p.Members.Count is <1 or >64||!p.Members.Contains(p.Leader))throw new InvalidDataException("invalid_held_party");
+                foreach(ActorToken member in p.Members)if(!membership.Add(member.Id)||!state.Actors.TryGetValue(member.Id,out var a)||a.Generation!=member.Generation||a.Travel?.PartyId!=p.Id)throw new InvalidDataException("party_membership_inconsistent");
+            }
+            foreach(var a in state.Actors.Values)if(a.Travel?.PartyId is not null&&!membership.Contains(a.Id))throw new InvalidDataException("party_membership_incomplete");
         }
         long sequence=state.FirstRetainedSequence-1;
         foreach(var e in state.Events)
         {
-            if(e is null||e.Sequence!=++sequence||!state.Actors.ContainsKey(e.Player)||e.Kind is not("Say" or "Talk" or "Msg2Player" or "skill-learned" or "cash" or "skill-maximum" or "sound" or "actor-sfx" or "task1941" or "skill-forgotten")||e.ChoicesBase64 is null||e.ChoicesBase64.Count>16||e.RecipeIds is {Count:>256})throw new InvalidDataException("learning_event_state");
+            if(e is null||e.Sequence!=++sequence||!state.Actors.ContainsKey(e.Player)||e.Kind is not("Say" or "Talk" or "Msg2Player" or "skill-learned" or "cash" or "skill-maximum" or "sound" or "actor-sfx" or "task1941" or "skill-forgotten" or "interaction-cleared" or "party-left" or "fight-state" or "world-changed" or "position-updated")||e.ChoicesBase64 is null||e.ChoicesBase64.Count>16||e.RecipeIds is {Count:>256})throw new InvalidDataException("learning_event_state");
             if(Convert.FromBase64String(e.TextBase64).Length>4096||e.ChoicesBase64.Any(x=>Convert.FromBase64String(x).Length>4096))throw new InvalidDataException("learning_event_size");
         }
         if(state.NextSequence!=sequence+1)throw new InvalidDataException("learning_event_sequence");

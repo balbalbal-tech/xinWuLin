@@ -15,6 +15,15 @@ extern void business_lua_close(business_lua *);
 typedef int (*dialog_callback)(void *,int,int64_t,int64_t,int64_t,int64_t,int64_t,int64_t,const unsigned char *,size_t,int *,int *,int64_t *,int64_t *,int64_t *,unsigned char *,size_t,size_t *);
 extern business_lua *business_lua_create_dialog(dialog_callback,void *,size_t,int);
 extern int business_lua_run_dialog(business_lua *,int64_t,const char *);
+extern int business_lua_run_transfer(business_lua *,int64_t,int64_t,int64_t,int64_t);
+static int transfer_step,transfer_fail,transfer_map,transfer_x,transfer_y;
+static int transfer_host(void *ctx,int op,int64_t player,int64_t a,int64_t b,int64_t c,int64_t d,int64_t e,const unsigned char *input,size_t length,int *kind,int *count,int64_t *one,int64_t *two,int64_t *three,unsigned char *output,size_t capacity,size_t *output_length){
+    (void)ctx;(void)d;(void)e;(void)input;(void)length;(void)output;(void)capacity;
+    assert(player==7&&op==36+transfer_step);*kind=0;*count=0;*one=*two=*three=0;*output_length=0;
+    if(op==38)assert(a==0);
+    if(op==39)assert(a==transfer_map&&b==transfer_x&&c==transfer_y);
+    transfer_step++;return op==transfer_fail;
+}
 static int calls, fail;
 static int dialog_fail,dialog_zero,dialog_messages;
 static int economy_refund,economy_payments,economy_credits,economy_max,economy_sounds,economy_sfx,economy_counter;
@@ -78,5 +87,14 @@ int main(void) {
     assert(business_lua_load(r,(const unsigned char *)economy,strlen(economy))==0);
     for(int i=0;i<1000;i++){economy_refund=i%2;assert(business_lua_run_dialog(r,7,"update_max_skill_level")==0);assert(business_lua_run_dialog(r,7,"forget_now")==0);}
     assert(economy_payments==2000&&economy_credits==500&&economy_counter==500&&economy_max==1000&&economy_sounds==1000&&economy_sfx==1000);business_lua_close(r);
-    puts("native protected 10000; lifetimes 500; dialog ABI 4000; economic ABI 2000 with debit/refund/counter/max/sound/SFX: PASS");return 0;
+    r=business_lua_create_dialog(transfer_host,NULL,65536,10000);assert(r);
+    const char *transfer="function GotoWorld(m,x,y) CleanInteractive();LeaveTeam();SetFightState(0);NewWorld(m,x,y) end";
+    assert(business_lua_load(r,(const unsigned char *)transfer,strlen(transfer))==0);
+    const int destinations[][3]={{713,1477,2948},{718,1708,3405},{723,1700,3448}};
+    for(int i=0;i<3000;i++){
+        transfer_map=destinations[i%3][0];transfer_x=destinations[i%3][1];transfer_y=destinations[i%3][2];transfer_step=0;transfer_fail=i%5==0?0:35+i%5;
+        int rc=business_lua_run_transfer(r,7,transfer_map,transfer_x,transfer_y);assert((rc!=0)==(transfer_fail!=0));assert(transfer_step==(transfer_fail?transfer_fail-35:4));
+    }
+    transfer_step=0;assert(business_lua_run_transfer(r,7,713,1477,2949)!=0&&transfer_step==0);business_lua_close(r);
+    puts("native protected 10000; lifetimes 500; dialog ABI 4000; economic ABI 2000; typed transfer ABI 3000 with all four fault prefixes: PASS");return 0;
 }

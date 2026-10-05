@@ -6,6 +6,7 @@ p=argparse.ArgumentParser()
 p.add_argument('--archive',type=pathlib.Path,required=True)
 p.add_argument('--output',type=pathlib.Path,required=True)
 p.add_argument('--dotnet',required=True)
+p.add_argument('--maps',type=pathlib.Path,required=True)
 args=p.parse_args();root=pathlib.Path(__file__).resolve().parents[2];out=args.output.resolve()
 if out.exists():raise SystemExit('fresh output directory required')
 out.mkdir(parents=True);env=os.environ.copy()
@@ -20,7 +21,7 @@ env['LD_LIBRARY_PATH']=str(out/'native')
 for path,name in [('tests/BusinessScripts/Jianxia2.BusinessScripts.Tests.csproj','tests'),('tools/modern_lua_business/Jianxia2.BusinessScripts.Cli.csproj','cli')]:
     run([args.dotnet,'build',path,'-c','Release','-m:1','--nologo'],name+'-build')
 data=root/'server-business/ModernLua/data'
-run([args.dotnet,root/'tests/BusinessScripts/bin/Release/net8.0/Jianxia2.BusinessScripts.Tests.dll',data,out/'tests'],'managed-tests')
+run([args.dotnet,root/'tests/BusinessScripts/bin/Release/net8.0/Jianxia2.BusinessScripts.Tests.dll',data,out/'tests',args.maps.resolve()],'managed-tests')
 cli=root/'tools/modern_lua_business/bin/Release/net8.0/Jianxia2.BusinessScripts.Cli.dll';save=out/'process-save';outputs=[]
 for i,cmd in enumerate([['init',data,save,777,3,1,5],['replay',data,save,777,3],['inspect',data,save],['replay',data,save,777,3]]):
     outputs.append(json.loads(run([args.dotnet,cli,*cmd],f'process-{i+1}')))
@@ -30,6 +31,7 @@ assert len(state['Actors']['777']['Inventory'])==1 and state==outputs[2]['state'
 assert [e['text'] for e in outputs[1]['messages']]==['抽取魔兽之精华']*2
 run(['python3',root/'tools/modern_lua_business/verify_npc_processes.py','--dotnet',args.dotnet,'--library',out/'native','--output',out/'npc-processes'],'npc-processes')
 run(['python3',root/'tools/modern_lua_business/verify_npc_economy_processes.py','--dotnet',args.dotnet,'--library',out/'native','--output',out/'economy-processes'],'economy-processes')
+run(['python3',root/'tools/modern_lua_business/verify_npc_transfer_processes.py','--dotnet',args.dotnet,'--library',out/'native','--maps',args.maps.resolve(),'--output',out/'transfer-processes'],'transfer-processes')
 native=json.loads((out/'native/build.json').read_text());command=native['command']
 # Separate native Address/Undefined sanitizer pass. LeakSanitizer is not run:
 # the managed execution environment uses tracing incompatible with its exit scan.
@@ -42,7 +44,9 @@ summary=dict(runtime='Lua 5.5.1',officialSourceSha256=native['sourceSha256'],man
              separateProcesses=4,persistedStateAndMessageEquality=True,nativeProtectedRuns=10000,nativeLifetimes=500,
              npcSeparateProcesses=4,npcLearningPersistedAndOldOptionsRejected=True,nativeDialogEntryCalls=4000,
              economySeparateProcesses=4,economyUpgradeForgetAndRelearnPersisted=True,
-             nativeEconomicEntryCalls=2000,
+             nativeEconomicEntryCalls=2000,nativeTransferEntryCalls=3000,
+             transferSeparateProcesses=4,transferWorldMembershipAndPartyPeacePersisted=True,
+             mapsPackageSha256=hashlib.sha256(args.maps.read_bytes()).hexdigest(),
              addressAndUndefinedSanitizers='passed',leakSanitizer='not run: tracing-incompatible environment',
              sourceFiles={str(f.relative_to(root)):hashlib.sha256(f.read_bytes()).hexdigest() for folder in ['server-business/ModernLua','tools/modern_lua_business','tests/BusinessScripts'] for f in sorted((root/folder).rglob('*')) if f.is_file() and not {'obj','bin','__pycache__'}.intersection(f.parts)})
 (out/'acceptance.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')

@@ -4,4 +4,5 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
   </PropertyGroup>
   <ItemGroup><InternalsVisibleTo Include="Jianxia2.BusinessScripts.Tests" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../../server/GS/Pak/Recovered.GsPak.csproj" /></ItemGroup>
 </Project>

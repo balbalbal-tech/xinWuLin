@@ -23,6 +23,8 @@ typedef struct {
     int budget, remaining, active, loaded;
     int64_t player;
     const char *entry;
+    int argument_count;
+    int64_t arguments[3];
     char error[512];
 } business_lua;
 
@@ -97,7 +99,8 @@ static int initialize(lua_State *L) {
     business_lua *r=owner(L);
     if (r->dialog) {
         const char *names[]={"GetWorldPos","GetTargetNpcName","IsSubSystemOpen","GetLifeSkillLevel","GetLevel","GetLifeSkillsNum","LearnLifeSkill","Say","Talk","Msg2Player",
-            "GetLifeSkillMaxLevel","Pay","SetLifeSkillMaxLevel","PlaySound","PIdx2NpcIdx","SetCurrentNpcSFX","GetTask","SetTask","AbandonLifeSkill","Earn"};
+            "GetLifeSkillMaxLevel","Pay","SetLifeSkillMaxLevel","PlaySound","PIdx2NpcIdx","SetCurrentNpcSFX","GetTask","SetTask","AbandonLifeSkill","Earn",
+            "CleanInteractive","LeaveTeam","SetFightState","NewWorld"};
         for(size_t i=0;i<sizeof names/sizeof *names;i++) { lua_pushinteger(L,16+(lua_Integer)i);lua_pushcclosure(L,dialog_call,1);lua_setglobal(L,names[i]); }
         luaopen_string(L);lua_getfield(L,-1,"format");lua_setglobal(L,"format");lua_pop(L,1);
         /* Do not expose the remaining string functions through a string metatable. */
@@ -152,27 +155,36 @@ static int invoke_entry(lua_State *L) {
     lua_pushinteger(L, (lua_Integer)owner(L)->player); lua_setglobal(L, "PlayerIndex");
     lua_getglobal(L, owner(L)->entry);
     if (lua_type(L, -1) != LUA_TFUNCTION) return luaL_error(L, "missing_business_entry");
-    lua_call(L, 0, 0);
+    for(int i=0;i<owner(L)->argument_count;i++)lua_pushinteger(L,(lua_Integer)owner(L)->arguments[i]);
+    lua_call(L, owner(L)->argument_count, 0);
     return 0;
 }
-static int run_entry(business_lua *r,int64_t player,const char *entry) {
+static int run_entry_args(business_lua *r,int64_t player,const char *entry,const int64_t *args,int count) {
     if (!r || r->active || r->loaded != 1 || player <= 0) return -1;
     r->active = 1; r->player = player; r->entry=entry; r->remaining = r->budget; r->error[0] = 0;
+    r->argument_count=count;for(int i=0;i<count;i++)r->arguments[i]=args[i];
     lua_sethook(r->L, count_hook, LUA_MASKCOUNT, 100);
     lua_pushcfunction(r->L, invoke_entry);
     int status = lua_pcall(r->L, 0, 0, 0);
     lua_sethook(r->L, NULL, 0, 0);
     if (status != LUA_OK) capture_error(r, status);
-    lua_settop(r->L, 0); r->active = 0; r->player = 0; r->entry=NULL;
+    lua_settop(r->L, 0); r->active = 0; r->player = 0; r->entry=NULL; r->argument_count=0;
     return status;
 }
+static int run_entry(business_lua *r,int64_t player,const char *entry){return run_entry_args(r,player,entry,NULL,0);}
 EXPORT int business_lua_run(business_lua *r,int64_t player) { return run_entry(r,player,"OnDeath"); }
 EXPORT int business_lua_run_dialog(business_lua *r,int64_t player,const char *entry) {
     const char *allowed[]={"main","luaLearnLifeSkill","LearnYes","LearnNo","Info","lifeskill_Info","exit_dialog",
-        "update_max_skill_level","update_max_skill_level_ensure","forget_life_skill","forget_now"};
+        "update_max_skill_level","update_max_skill_level_ensure","forget_life_skill","forget_now",
+        "GotoWorld_Confirm","GotoWorld_Confirm1","GotoWorld_Confirm2","GotoWorld_Confirm3"};
     if (!r || !r->dialog || !entry) return -1;
     for(size_t i=0;i<sizeof allowed/sizeof *allowed;i++) if(strcmp(entry,allowed[i])==0) return run_entry(r,player,allowed[i]);
     return -1;
+}
+EXPORT int business_lua_run_transfer(business_lua *r,int64_t player,int64_t map,int64_t x,int64_t y) {
+    if(!r||!r->dialog)return -1;
+    if(!((map==713&&x==1477&&y==2948)||(map==718&&x==1708&&y==3405)||(map==723&&x==1700&&y==3448)))return -1;
+    int64_t args[]={map,x,y};return run_entry_args(r,player,"GotoWorld",args,3);
 }
 EXPORT const char *business_lua_error(business_lua *r) { return r ? r->error : "invalid_runtime"; }
 EXPORT size_t business_lua_memory(business_lua *r) { return r ? r->used : 0; }
@@ -195,12 +207,12 @@ static int dialog_call(lua_State *L) {
     if(!context_ok)return luaL_error(L,"player_context_changed");
     int count=lua_gettop(L);int64_t args[5]={0,0,0,0,0},one=0,two=0,three=0;
     unsigned char input[16384],output[4096];size_t length=0,out_length=0;int kind=0,number_count=0;
-    if(op<=22 || (op>=26 && op<=35 && op!=29)) {
+    if(op<=22 || (op>=26 && op<=39 && op!=29)) {
         int expected;
         switch(op) {
-            case 18:case 21:case 27:case 32:case 35:expected=1;break;
+            case 18:case 21:case 27:case 32:case 35:case 38:expected=1;break;
             case 19:case 26:case 33:case 34:expected=2;break;
-            case 28:expected=3;break;
+            case 28:case 39:expected=3;break;
             case 31:expected=4;break;
             case 22:expected=5;break;
             default:expected=0;break;

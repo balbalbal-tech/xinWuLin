@@ -4,7 +4,7 @@ using System.Text.Json.Nodes;
 using System.Security.Cryptography;
 using Jianxia2.BusinessScripts;
 
-if (args.Length != 2) throw new ArgumentException("data-directory fresh-test-output");
+if (args.Length != 3) throw new ArgumentException("data-directory fresh-test-output pinned-maps-package");
 string data = Path.GetFullPath(args[0]), output = Path.GetFullPath(args[1]);
 if (Directory.Exists(output)) throw new InvalidOperationException("fresh_test_output_required");
 Directory.CreateDirectory(output);
@@ -244,7 +244,7 @@ Test("npc-pending-branches-information-and-lifetime",()=>{
     NpcLearningService service=new(learningData,Dir("npc-pending"),[new(1,1,90,100,[new(3,79,79,0)])]);
     DialogueView view=service.Open(new(1,1),npc).Dialogue!;string before=JsonSerializer.Serialize(service.Snapshot());
     foreach(string label in new[]{"进阶大师级桑耕技能","送我去桑耕地图","遗忘桑耕技能"}){
-        LearningResult result=Select(service,new(1,1),view,label);Check(!result.ScriptSucceeded&&result.Code==(label=="送我去桑耕地图"?"feature_not_implemented":"required_economy_state_unknown"),"unavailable/unknown explicit");
+        LearningResult result=Select(service,new(1,1),view,label);Check(!result.ScriptSucceeded&&result.Code==(label=="送我去桑耕地图"?"transfer_state_unknown":"required_economy_state_unknown"),"unavailable/unknown explicit");
         Check(before==JsonSerializer.Serialize(service.Snapshot()),"pending branch no fake effects");
     }
     Check(Select(service,new(1,1),view,"我要了解采集的相关信息").ScriptSucceeded,"original information branch");
@@ -536,7 +536,138 @@ Test("npc-actor-growth-reserved-before-any-entry-effects",()=>{
     using NpcLearningService service=new(learningData,path);string before=JsonSerializer.Serialize(service.Snapshot());var result=service.Open(new(state.Actors.Keys.First(),1),npc);
     Check(!result.ScriptSucceeded&&result.Code=="actor_data_budget_exceeded"&&before==JsonSerializer.Serialize(service.Snapshot()),"capacity rejected before Lua/menu or economy changes");
 });
-string report=JsonSerializer.Serialize(new{runtime=LuaVm.Version,scenarios=scenarios.Count,assertions,passed=scenarios,scope="task reward and source-bound NPC learning/economy; NEW admission/failure policies labeled"},new JsonSerializerOptions{WriteIndented=true});
+using TransferWorldCatalog worlds=TransferWorldCatalog.Load(args[2]);
+ActorTravelState Travel(long? party=null,int fight=1,string domain="owned-npc-only")=>new(){PartyId=party,FightState=fight,InteractionDomain=domain};
+LearningActorSeed Traveler(long id=1,long? party=null,int fight=1,string domain="owned-npc-only")=>new(id,1,90,100,[new(3,79,79,0)],Economy:new(){Cash=12345678,ForgetTask1941=2,Skill3Recipes=[99,100]},Travel:Travel(party,fight,domain));
+string DestinationLabel(int map)=>map switch{713=>"前往青水村(初级)",718=>"前往盈民村(中级)",723=>"前往岚岳村(高级)",_=>throw new Exception("test destination")};
+DialogueView TransferMenu(NpcLearningService s,ActorToken actor,int map=713){var root=s.Open(actor,npc).Dialogue!;var choices=Select(s,actor,root,"送我去桑耕地图").Dialogue!;return Select(s,actor,choices,DestinationLabel(map)).Dialogue!;}
+TravelPartySeed Party(int count=3)=>new(81,4,new(1,1),Enumerable.Range(1,count).Select(i=>new ActorToken(i,1)).ToArray());
+LearningActorSeed[] PartyActors(int count=3)=>Enumerable.Range(1,count).Select(i=>Traveler(i,81)).ToArray();
+void Membership(NpcLearningService s,long actor,int expected){var rows=s.WorldMemberships();Check(rows.Count==4&&rows.Count(w=>w.Actors.Contains(actor))==1&&rows.Single(w=>w.Map==expected).Actors.Contains(actor),"exactly one real world membership");}
+Test("transfer-pinned-four-worlds-own-861-regions",()=>{
+    var info=worlds.Snapshot();Check(info.Select(w=>w.Map).SequenceEqual(new[]{100,713,718,723}),"source enabled worlds");
+    Check(info.Select(w=>w.PresentRegions).SequenceEqual(new[]{301,187,177,196})&&info.Sum(w=>w.PresentRegions)==861,"actual decoded regions held");
+    Check(info.Select(w=>w.MissingRegions).SequenceEqual(new[]{239,85,93,60}),"missing edges observed not fabricated");
+    Check(info.Select(w=>w.RegionBytes).SequenceEqual(new long[]{637202,391329,364185,410229}),"actual resource byte counts");
+    string copy=Dir("maps-tampered.pak");File.Copy(args[2],copy);using(var file=new FileStream(copy,FileMode.Open,FileAccess.Write)){file.Position=32;file.WriteByte(77);}
+    Throws<InvalidDataException>(()=>TransferWorldCatalog.Load(copy),"package hash pin");File.WriteAllBytes(copy,new byte[10]);Throws<EndOfStreamException>(()=>TransferWorldCatalog.Load(copy),"same handle truncated package");
+    File.Copy(args[2],copy,true);using(var file=new FileStream(copy,FileMode.Append)){file.WriteByte(0);}Throws<InvalidDataException>(()=>TransferWorldCatalog.Load(copy),"package trailing byte");
+});
+Test("transfer-three-source-destinations-success-and-reload",()=>{
+    foreach(var dest in new[]{(Map:713,X:1477,Y:2948),(Map:718,X:1708,Y:3405),(Map:723,X:1700,Y:3448)}){
+        string path=Dir("transfer-"+dest.Map);using(var s=new NpcLearningService(learningData,path,[Traveler()],worlds:worlds,newParties:[])){
+            var menu=TransferMenu(s,new(1,1),dest.Map);var before=s.Snapshot().Actors[1];Check(s.HasOwnedInteraction(new(1,1)),"live owned interaction before source clean");
+            bool sawClean=false;s.BeforeHostCall=call=>{if(call.Operation is >=37 and <=39){Check(!s.HasOwnedInteraction(new(1,1)),"actual interaction cleared while VM continues");sawClean=true;Throws<InvalidOperationException>(s.Dispose,"VM owner cannot dispose while borrowed");}};
+            var result=Select(s,new(1,1),menu,"我要去");Check(result.ScriptSucceeded&&result.Saved&&result.Dialogue is null&&sawClean,"source transfer completes");
+            var state=s.Snapshot();var actor=state.Actors[1];Check((actor.Map,actor.X,actor.Y)==dest,"exact landing values no origin offset");Check(actor.Travel!.FightState==0&&actor.Travel.PartyId is null,"peace and known nonparty");
+            Check(JsonSerializer.Serialize(actor.Economy)==JsonSerializer.Serialize(before.Economy)&&actor.Skills.SequenceEqual(before.Skills),"transfer no fee or skill mutation");
+            Check(state.Events.TakeLast(4).Select(e=>e.Kind).SequenceEqual(new[]{"interaction-cleared","party-left","fight-state","world-changed"}),"original ordered effects");
+            var landed=state.Events.Last();Check((landed.Value,landed.PositionX,landed.PositionY)==(dest.Map,dest.X,dest.Y),"visible destination event");Membership(s,1,dest.Map);
+            Throws<InvalidOperationException>(()=>Select(s,new(1,1),menu,"我要去"),"old option cannot repeat after world move");Throws<InvalidOperationException>(()=>s.Open(new(1,1),npc),"source NPC not in destination");
+        }
+        using var reload=new NpcLearningService(learningData,path,worlds:worlds);Membership(reload,1,dest.Map);Check(reload.Snapshot().Actors[1].Map==dest.Map,"reload reconstructs indices from durable position");
+    }
+});
+Test("transfer-nonleader-leaves-real-party-and-saves-reciprocals",()=>{
+    string path=Dir("transfer-party");var seeds=PartyActors(4);var sourceParty=Party(4);using(var s=new NpcLearningService(learningData,path,seeds,worlds:worlds,newParties:[sourceParty])){
+        seeds[1].Travel!.PartyId=null;((ActorToken[])sourceParty.Members)[0]=new(99,1);Check(s.Snapshot().Parties![81].Leader==new ActorToken(1,1),"party seed list owned clone");
+        var menu=TransferMenu(s,new(2,1),718);var result=Select(s,new(2,1),menu,"我要去");Check(result.ScriptSucceeded&&result.Saved,"nonleader source chain");var state=s.Snapshot();
+        Check(state.Parties![81].Members.SequenceEqual(new[]{new ActorToken(1,1),new ActorToken(3,1),new ActorToken(4,1)})&&state.Parties[81].Revision==2,"held party removed actor only");
+        Check(state.Actors[2].Travel!.PartyId is null&&state.Actors[1].Travel!.PartyId==81&&state.Actors[3].Travel!.PartyId==81,"reciprocal graph retained");Check(state.Actors.Where(p=>p.Key!=2).All(p=>p.Value.Revision==1&&p.Value.Map==100&&p.Value.Travel!.FightState==1),"other actors not changed");Membership(s,2,718);
+    }
+    using var reload=new NpcLearningService(learningData,path,worlds:worlds);Check(reload.Snapshot().Parties![81].Members.Count==3&&reload.Snapshot().Actors[2].Travel!.PartyId is null,"party graph reload");Membership(reload,2,718);
+});
+Test("transfer-unknown-other-interactions-leader-smallparty-before-effects",()=>{
+    foreach(string mode in new[]{"unknown","other","leader","small","resources"}){
+        var seeds=mode is "leader"?PartyActors():mode is "small"?PartyActors(2):new[]{mode=="unknown"?Traveler() with{Travel=null}:Traveler(domain:mode=="other"?"other-interactions":"owned-npc-only")};
+        long actor=mode=="small"?2:1;using var s=new NpcLearningService(learningData,Dir("refuse-"+mode),seeds,worlds:worlds,newParties:mode is "leader"?[Party()]:mode=="small"?[Party(2)]:[]);
+        // Missing bound resources is tested by loading the otherwise complete save in another instance below.
+        var view=s.Open(new(actor,1),npc).Dialogue!;if(mode=="resources")continue;var before=JsonSerializer.Serialize(s.Snapshot());var result=Select(s,new(actor,1),view,"送我去桑耕地图");
+        string code=mode switch{"unknown"=>"transfer_state_unknown","other"=>"transfer_interaction_domain_unsupported","leader"=>"party_leader_transition_unsupported",_=>"small_party_transition_unsupported"};
+        Check(!result.ScriptSucceeded&&result.Saved&&result.Code==code&&before==JsonSerializer.Serialize(s.Snapshot()),"conservative branch refused without fabricated effects");
+    }
+    using var noResources=new NpcLearningService(learningData,Dir("refuse-resources"));var v=noResources.Open(new(1,1),npc).Dialogue!;Check(Select(noResources,new(1,1),v,"送我去桑耕地图").Code=="world_resources_unavailable","unbound catalog not fake active");
+});
+Test("transfer-source-cancel-and-server-owned-choice-context",()=>{
+    using var s=new NpcLearningService(learningData,Dir("transfer-auth"),[Traveler(1),Traveler(2)],worlds:worlds,newParties:[]);var who=new ActorToken(1,1);var menu=TransferMenu(s,who);
+    string before=JsonSerializer.Serialize(s.Snapshot().Actors);Throws<InvalidOperationException>(()=>s.Choose(who,npc,menu.Session,menu.Revision,"#GotoWorld(713,1477,2948)"),"raw callback never authority");
+    Throws<InvalidOperationException>(()=>s.Choose(new(2,1),npc,menu.Session,menu.Revision,Find(menu,"我要去").Token),"cross-player choice");
+    Throws<InvalidOperationException>(()=>s.Choose(who,new(npc.Key,2),menu.Session,menu.Revision,Find(menu,"我要去").Token),"stale NPC generation");
+    Check(Select(s,who,menu,"稍后再说").ScriptSucceeded,"source cancellation");Check(before==JsonSerializer.Serialize(s.Snapshot().Actors),"cancel leaves all gameplay state untouched");
+    var next=TransferMenu(s,who);Check(s.SetPositionFromServer(who,100,1608,2970).Saved,"trusted server position update");
+    Throws<InvalidOperationException>(()=>Select(s,who,next,"我要去"),"old choice invalid after position change");Membership(s,1,100);
+    Check(s.SetPositionFromServer(who,713,1477,2948).Saved,"trusted server map update");Throws<InvalidOperationException>(()=>s.Open(who,npc),"different map cannot interact");Membership(s,1,713);
+});
+Test("transfer-stale-party-revision-and-expiry",()=>{
+    using var s=new NpcLearningService(learningData,Dir("party-context"),PartyActors(4),worlds:worlds,newParties:[Party(4)]);var a=TransferMenu(s,new(2,1));var b=TransferMenu(s,new(3,1));
+    Check(Select(s,new(3,1),b,"我要去").Saved,"other member leaves");string before=JsonSerializer.Serialize(s.Snapshot());var rejected=Select(s,new(2,1),a,"我要去");Check(rejected.Code=="party_context_changed"&&before==JsonSerializer.Serialize(s.Snapshot()),"party revision revalidated before clean");
+    var fresh=TransferMenu(s,new(2,1));Check(Select(s,new(2,1),fresh,"我要去").Saved&&s.Snapshot().Parties![81].Members.Count==2,"reopen accepts proven nonleader leave to two");
+    FakeClock clock=new();using var timed=new NpcLearningService(learningData,Dir("transfer-expiry"),[Traveler()],timeProvider:clock,worlds:worlds,newParties:[]);var menu=TransferMenu(timed,new(1,1));clock.Advance(120001);Throws<InvalidOperationException>(()=>Select(timed,new(1,1),menu,"我要去"),"transfer option expires");Check(timed.Snapshot().Actors[1].Map==100,"expired no move");
+});
+Test("transfer-faults-persist-exact-source-prefix-no-rollback",()=>{
+    foreach(int stop in new[]{36,37,38,39}){
+        string path=Dir("transfer-prefix-"+stop);using(var s=new NpcLearningService(learningData,path,PartyActors(),worlds:worlds,newParties:[Party()])){
+            var menu=TransferMenu(s,new(2,1));s.BeforeHostCall=call=>{if(call.Operation==stop)throw new IOException("injected transfer host fault");};
+            var result=Select(s,new(2,1),menu,"我要去");Check(!result.ScriptSucceeded&&result.Saved&&result.HostError!.Contains("injected"),"protected failure persisted");var state=s.Snapshot();var actor=state.Actors[2];
+            var effects=state.Events.Where(e=>e.Kind!="Say").Select(e=>e.Kind).ToArray();Check(effects.SequenceEqual(new[]{"interaction-cleared","party-left","fight-state"}.Take(stop-36)),"precise ordered partial prefix");
+            Check(actor.Map==100&&actor.Travel!.PartyId==(stop>37?null:81)&&actor.Travel.FightState==(stop>38?0:1),"no invented compensation");Check(!s.HasOwnedInteraction(new(2,1)),"failed VM session released safely");Membership(s,2,100);
+        }
+        using var reload=new NpcLearningService(learningData,path,worlds:worlds);Check(reload.Snapshot().Actors[2].Map==100&&reload.Snapshot().Parties![81].Members.Count==(stop>37?2:3),"partial cross entity state reload");
+    }
+});
+Test("transfer-retired-resources-before-and-during-source-chain",()=>{
+    using var own=TransferWorldCatalog.Load(args[2]);using var s=new NpcLearningService(learningData,Dir("retired-before"),[Traveler()],worlds:own,newParties:[]);var menu=TransferMenu(s,new(1,1));string before=JsonSerializer.Serialize(s.Snapshot());own.Dispose();
+    Check(Select(s,new(1,1),menu,"我要去").Code=="world_resources_unavailable"&&before==JsonSerializer.Serialize(s.Snapshot()),"retired before effects");Check(s.WorldMemberships().All(w=>!w.ResourcesActive),"retirement reported no active fiction");Throws<ObjectDisposedException>(()=>own.Snapshot(),"closed catalog");
+    using var during=TransferWorldCatalog.Load(args[2]);string path=Dir("retired-during");using(var service=new NpcLearningService(learningData,path,PartyActors(),worlds:during,newParties:[Party()])){
+        var confirm=TransferMenu(service,new(2,1));service.BeforeHostCall=call=>{if(call.Operation==39)during.Dispose();};var result=Select(service,new(2,1),confirm,"我要去");var actor=service.Snapshot().Actors[2];
+        Check(!result.ScriptSucceeded&&result.Saved&&actor.Map==100&&actor.Travel!.PartyId is null&&actor.Travel.FightState==0,"NEW NewWorld resource refusal preserves earlier effects");Membership(service,2,100);
+    }
+    using var reload=new NpcLearningService(learningData,path,worlds:worlds);Membership(reload,2,100);
+});
+Test("transfer-save-failure-and-later-shared-checkpoint",()=>{
+    string path=Dir("transfer-save-failure");using(var s=new NpcLearningService(learningData,path,[Traveler(1),Traveler(2)],worlds:worlds,newParties:[])){
+        var a=TransferMenu(s,new(1,1));s.BeforeSave=()=>throw new IOException("injected save fault");var result=Select(s,new(1,1),a,"我要去");Check(result.ScriptSucceeded&&!result.Saved&&s.Snapshot().Actors[1].Map==713,"memory move survives failed snapshot");Membership(s,1,713);
+        var disk=JsonSerializer.Deserialize<LearningState>(File.ReadAllBytes(Path.Combine(path,"npc-learning-state.json")))!;Check(disk.Actors[1].Map==100,"old disk intact");
+        s.BeforeSave=null;Check(s.Open(new(2,1),npc).Saved,"other player commits shared state");
+    }
+    using var reload=new NpcLearningService(learningData,path,worlds:worlds);Membership(reload,1,713);Check(reload.Snapshot().Actors[2].Map==100,"other player unchanged");
+});
+Test("transfer-native-typed-destinations-and-zero-argument-entries",()=>{
+    List<int> order=[];using var vm=LuaVm.CreateDialog(call=>{order.Add(call.Operation);if(call.Operation==39)Check((call.A,call.B,call.C)==(718,1708,3405),"three typed source parameters");return DialogHostReply.Nil;});
+    Check(vm.Load(Text("function GotoWorld(m,x,y) CleanInteractive();LeaveTeam();SetFightState(0);NewWorld(m,x,y) end function GotoWorld_Confirm() end")).Success,"native transfer fixture");
+    Check(vm.RunTransfer(7,718,1708,3405).Success&&order.SequenceEqual(new[]{36,37,38,39}),"protected typed argument chain");int before=order.Count;
+    Check(!vm.RunTransfer(7,718,1708,3406).Success&&!vm.RunDialog(7,"GotoWorld").Success&&order.Count==before,"non-source tuple and direct arbitrary call refused");Check(vm.RunDialog(7,"GotoWorld_Confirm").Success,"old three args not leaked into later zero-arg entry");
+});
+Test("transfer-revision-exhaustion-and-inconsistent-graph-refused",()=>{
+    foreach(string mode in new[]{"actor-revision","party-revision","member","generation","profile"}){
+        string path=Dir("transfer-invalid-"+mode);using(var seed=new NpcLearningService(learningData,path,PartyActors(),worlds:worlds,newParties:[Party()])){}
+        string file=Path.Combine(path,"npc-learning-state.json");var state=JsonSerializer.Deserialize<LearningState>(File.ReadAllBytes(file))!;
+        if(mode=="actor-revision")state.Actors[2].Revision=long.MaxValue-2;else if(mode=="party-revision")state.Parties![81].Revision=long.MaxValue;else if(mode=="member")state.Parties![81].Members.RemoveAt(2);else if(mode=="generation")state.Parties![81].Members[2]=new(3,2);else state.WorldProfile="unverified";WriteState(path,state);
+        if(mode is "member" or "generation" or "profile"){Throws<InvalidDataException>(()=>new NpcLearningService(learningData,path,worlds:worlds),"invalid graph rejected on load");continue;}
+        using var s=new NpcLearningService(learningData,path,worlds:worlds);DialogueView view=mode=="actor-revision"?TransferMenu(s,new(2,1)):s.Open(new(2,1),npc).Dialogue!;string before=JsonSerializer.Serialize(s.Snapshot());
+        var result=Select(s,new(2,1),view,mode=="actor-revision"?"我要去":"送我去桑耕地图");Check(result.Code==(mode=="actor-revision"?"revision_admission_refused":"party_revision_exhausted")&&before==JsonSerializer.Serialize(s.Snapshot()),"revision guard precedes all source effects");
+    }
+});
+Test("transfer-repeated-roundtrips-archive-all-effects-and-reload",()=>{
+    string path=Dir("transfer-history");using(var s=new NpcLearningService(learningData,path,[Traveler()],worlds:worlds,newParties:[])){
+        for(int i=0;i<50;i++){int map=new[]{713,718,723}[i%3];var menu=TransferMenu(s,new(1,1),map);Check(Select(s,new(1,1),menu,"我要去").Saved,"transfer saved after many history windows");Check(s.SetPositionFromServer(new(1,1),100,1607,2970).Saved,"server return saved");Membership(s,1,100);}
+        var history=History(s);Check(history.Count==400&&history.Count(e=>e.Kind=="world-changed")==50&&history.Count(e=>e.Kind=="position-updated")==50,"all 400 effects accessible through archives");Check(s.Snapshot().Events.Count<=128&&s.Snapshot().Actors[1].Economy!.Cash==12345678,"bounded history and cash independent");
+    }
+    using var reload=new NpcLearningService(learningData,path,worlds:worlds);Check(History(reload).Count==400,"full archived transfer history survives process-style reload");Membership(reload,1,100);
+});
+
+Test("transfer-near-actor-budget-and-full-history-remains-savable",()=>{
+    string path=Dir("transfer-budget");LearningState state=ActorSizeFixture(NpcLearningService.MaximumActorDataBytes-4096);long id=state.Actors.Keys.First();state.Actors[id].Travel=Travel();state.Parties=[];state.WorldProfile=TransferWorldCatalog.PackageSha256;
+    string text=Convert.ToBase64String(new byte[4096]),choice=Convert.ToBase64String(new byte[600]);for(int i=1;i<=128;i++)state.Events.Add(new(i,id,"Say",text,Enumerable.Repeat(choice,16).ToList()));state.NextSequence=129;WriteState(path,state);
+    using(var service=new NpcLearningService(learningData,path,worlds:worlds)){var before=JsonSerializer.Serialize(service.Snapshot().Actors[id].Economy);var menu=TransferMenu(service,new(id,1),723);var result=Select(service,new(id,1),menu,"我要去");Check(result.ScriptSucceeded&&result.Saved,"near role budget full event window transfers and saves");Check(History(service).Count==135&&before==JsonSerializer.Serialize(service.Snapshot().Actors[id].Economy),"all events and fat recipe/cash data preserved");Membership(service,id,723);}
+    Check(new FileInfo(Path.Combine(path,"npc-learning-state.json")).Length<8*1024*1024,"bounded save remains below reader cap");using var reload=new NpcLearningService(learningData,path,worlds:worlds);Membership(reload,id,723);
+});
+Test("transfer-world-resource-borrow-prevents-reentrant-retirement",()=>{
+    using var own=TransferWorldCatalog.Load(args[2]);own.Admit(713,()=>Throws<InvalidOperationException>(own.Dispose,"active operation holds resource identity"));Check(own.Snapshot().Count==4,"failed reentrant disposal kept worlds");
+    Throws<IOException>(()=>own.Admit(713,()=>throw new IOException("operation failure")),"resource callback fault");own.Dispose();Throws<ObjectDisposedException>(()=>own.Admit(713,()=>throw new Exception("must not call")),"released borrow does not hide retirement");
+});
+
+string report=JsonSerializer.Serialize(new{runtime=LuaVm.Version,scenarios=scenarios.Count,assertions,passed=scenarios,scope="task reward and source-bound NPC learning/economy/finite transfer; NEW admission/failure policies labeled"},new JsonSerializerOptions{WriteIndented=true});
 File.WriteAllText(Path.Combine(output,"report.json"),report);Console.WriteLine(report);
 
 sealed class BrokenMessageException : Exception { public override string Message => throw new InvalidOperationException("diagnostic getter failed"); }

@@ -8,6 +8,7 @@
 - [NPC学习闭环、会话边界与验收](NPC_LEARNING_VALIDATION.md)
 - [NPC启用/出生/绑定来源链](NPC_LEARNING_PLAN.md)
 - [NPC进阶、遗忘与退款闭环](NPC_ECONOMY_VALIDATION.md)
+- [NPC三目的地传送与真实成员状态](NPC_TRANSFER_VALIDATION.md)
 - [精确来源和派生规则](../../server-business/ModernLua/data/sources.json)
 
 ## 已证业务
@@ -25,10 +26,11 @@ curl --fail --location https://www.lua.org/ftp/lua-5.5.1.tar.gz -o /your/workspa
 python3 tools/modern_lua_business/verify.py \
   --archive /your/workspace/lua-5.5.1.tar.gz \
   --dotnet /path/to/dotnet \
+  --maps /path/to/source-verified/maps_s.pak \
   --output /your/workspace/fresh-lua55-acceptance
 ```
 
-输出目录必须新建。脚本串行构建并记录日志、来源哈希、C#测试、四个独立进程的真实存档回放及原生ASan/UBSan结果。LeakSanitizer未作为本环境验收项。
+输出目录必须新建。脚本串行构建并记录日志、来源哈希、C#测试、任务/学习/经济/传送各四个独立进程的真实存档回放及原生ASan/UBSan结果。LeakSanitizer未作为本环境验收项。
 
 单独使用已构建工具：
 

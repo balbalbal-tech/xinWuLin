@@ -98,6 +98,7 @@ internal sealed class LuaVm : IDisposable
     internal LuaResult Load(byte[] text) => Protected(() => Native.Load(_handle, text, (nuint)text.Length));
     internal LuaResult Run(long player) => Protected(() => Native.Run(_handle, player));
     internal LuaResult RunDialog(long player,string entry) => Protected(()=>Native.RunDialog(_handle,player,entry));
+    internal LuaResult RunTransfer(long player,long map,long x,long y)=>Protected(()=>Native.RunTransfer(_handle,player,map,x,y));
     internal nuint Memory { get { lock (_gate) { Guard(); return Native.Memory(_handle); } } }
     private LuaResult Protected(Func<int> call)
     {
@@ -137,6 +138,7 @@ internal sealed class LuaVm : IDisposable
         [DllImport(Library, EntryPoint="business_lua_load", CallingConvention=CallingConvention.Cdecl)] internal static extern int Load(Handle handle, byte[] text, nuint length);
         [DllImport(Library, EntryPoint="business_lua_run", CallingConvention=CallingConvention.Cdecl)] internal static extern int Run(Handle handle, long player);
         [DllImport(Library, EntryPoint="business_lua_run_dialog", CallingConvention=CallingConvention.Cdecl)] internal static extern int RunDialog(Handle handle,long player,[MarshalAs(UnmanagedType.LPUTF8Str)] string entry);
+        [DllImport(Library, EntryPoint="business_lua_run_transfer", CallingConvention=CallingConvention.Cdecl)] internal static extern int RunTransfer(Handle handle,long player,long map,long x,long y);
         [DllImport(Library, EntryPoint="business_lua_error", CallingConvention=CallingConvention.Cdecl)] internal static extern IntPtr Error(Handle handle);
         [DllImport(Library, EntryPoint="business_lua_memory", CallingConvention=CallingConvention.Cdecl)] internal static extern nuint Memory(Handle handle);
         [DllImport(Library, EntryPoint="business_lua_version", CallingConvention=CallingConvention.Cdecl)] internal static extern IntPtr Version();
