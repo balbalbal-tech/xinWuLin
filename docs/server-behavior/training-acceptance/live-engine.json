@@ -1,0 +1,638 @@
+{
+  "success": true,
+  "stage": "complete",
+  "assertions": 85,
+  "engine": "4.6.3-stable (official)",
+  "display": "X11",
+  "transport": "production GameConnection to separately launched real BusinessHost; real authenticated owner and trusted imported NEW role",
+  "actualModelsTested": true,
+  "restartVerified": true,
+  "businessUnchanged": true,
+  "videoFromFrame": 77,
+  "videoToFrame": 309,
+  "videoFrameContract": "Engine.GetFramesDrawn bounds after reconnect: include frames from videoFromFrame up to videoToFrame; runner owns fixed frame rate and video trimming",
+  "initialHp": {
+    "player": 180,
+    "mirror": 180
+  },
+  "checkpoint": {
+    "RoundId": "d0cb822ea8404edb89542efeb77ce29a",
+    "Revision": 2,
+    "PlayerHp": 180,
+    "MirrorHp": 180
+  },
+  "terminal": {
+    "RoundId": "d0cb822ea8404edb89542efeb77ce29a",
+    "Revision": 6,
+    "Turn": 5,
+    "Status": "player_won",
+    "PlayerHp": 107,
+    "MirrorHp": 0
+  },
+  "clips": {
+    "idle": 2.5333335399627686,
+    "attack": 1,
+    "hurt": 1,
+    "death": 1.3333333730697632
+  },
+  "observedClips": [
+    "attack",
+    "death",
+    "hurt",
+    "idle"
+  ],
+  "actualResponseTrace": [
+    {
+      "Stage": "initial-training-entry",
+      "RequestOpcode": 1920,
+      "CharacterId": 1,
+      "Generation": 1,
+      "Accepted": true,
+      "Saved": true,
+      "Code": "",
+      "ProfileId": "new-training-finite-ordinary-v1",
+      "Round": null
+    },
+    {
+      "Stage": "initial-training-entry",
+      "RequestOpcode": 1921,
+      "CharacterId": 1,
+      "Generation": 1,
+      "Accepted": true,
+      "Saved": true,
+      "Code": "",
+      "ProfileId": "new-training-finite-ordinary-v1",
+      "Round": {
+        "RoundId": "d0cb822ea8404edb89542efeb77ce29a",
+        "Revision": 1,
+        "Turn": 0,
+        "Status": "active",
+        "PlayerHp": 180,
+        "MirrorHp": 180,
+        "LastExchange": []
+      }
+    },
+    {
+      "Stage": "initial-training-ready",
+      "RequestOpcode": 1922,
+      "CharacterId": 1,
+      "Generation": 1,
+      "Accepted": true,
+      "Saved": true,
+      "Code": "",
+      "ProfileId": "new-training-finite-ordinary-v1",
+      "Round": {
+        "RoundId": "d0cb822ea8404edb89542efeb77ce29a",
+        "Revision": 2,
+        "Turn": 1,
+        "Status": "active",
+        "PlayerHp": 180,
+        "MirrorHp": 180,
+        "LastExchange": [
+          {
+            "Attacker": 1,
+            "AttackValue": 0,
+            "HitChance": 70,
+            "HitDraw": 75,
+            "Hit": false,
+            "CriticalDraw": -1,
+            "Critical": false,
+            "AfterDefense": 0,
+            "Damage": 0,
+            "HpBefore": 180,
+            "HpAfter": 180
+          },
+          {
+            "Attacker": 2,
+            "AttackValue": 0,
+            "HitChance": 60,
+            "HitDraw": 96,
+            "Hit": false,
+            "CriticalDraw": -1,
+            "Critical": false,
+            "AfterDefense": 0,
+            "Damage": 0,
+            "HpBefore": 180,
+            "HpAfter": 180
+          }
+        ]
+      }
+    },
+    {
+      "Stage": "restore-training-after-restart",
+      "RequestOpcode": 1920,
+      "CharacterId": 1,
+      "Generation": 1,
+      "Accepted": true,
+      "Saved": true,
+      "Code": "",
+      "ProfileId": "new-training-finite-ordinary-v1",
+      "Round": {
+        "RoundId": "d0cb822ea8404edb89542efeb77ce29a",
+        "Revision": 2,
+        "Turn": 1,
+        "Status": "active",
+        "PlayerHp": 180,
+        "MirrorHp": 180,
+        "LastExchange": [
+          {
+            "Attacker": 1,
+            "AttackValue": 0,
+            "HitChance": 70,
+            "HitDraw": 75,
+            "Hit": false,
+            "CriticalDraw": -1,
+            "Critical": false,
+            "AfterDefense": 0,
+            "Damage": 0,
+            "HpBefore": 180,
+            "HpAfter": 180
+          },
+          {
+            "Attacker": 2,
+            "AttackValue": 0,
+            "HitChance": 60,
+            "HitDraw": 96,
+            "Hit": false,
+            "CriticalDraw": -1,
+            "Critical": false,
+            "AfterDefense": 0,
+            "Damage": 0,
+            "HpBefore": 180,
+            "HpAfter": 180
+          }
+        ]
+      }
+    },
+    {
+      "Stage": "restored-training-ready",
+      "RequestOpcode": 1922,
+      "CharacterId": 1,
+      "Generation": 1,
+      "Accepted": true,
+      "Saved": true,
+      "Code": "",
+      "ProfileId": "new-training-finite-ordinary-v1",
+      "Round": {
+        "RoundId": "d0cb822ea8404edb89542efeb77ce29a",
+        "Revision": 3,
+        "Turn": 2,
+        "Status": "active",
+        "PlayerHp": 151,
+        "MirrorHp": 118,
+        "LastExchange": [
+          {
+            "Attacker": 1,
+            "AttackValue": 94,
+            "HitChance": 70,
+            "HitDraw": 37,
+            "Hit": true,
+            "CriticalDraw": 79,
+            "Critical": false,
+            "AfterDefense": 62,
+            "Damage": 62,
+            "HpBefore": 180,
+            "HpAfter": 118
+          },
+          {
+            "Attacker": 2,
+            "AttackValue": 54,
+            "HitChance": 60,
+            "HitDraw": 4,
+            "Hit": true,
+            "CriticalDraw": 14,
+            "Critical": false,
+            "AfterDefense": 29,
+            "Damage": 29,
+            "HpBefore": 180,
+            "HpAfter": 151
+          }
+        ]
+      }
+    },
+    {
+      "Stage": "replay-turn-2",
+      "RequestOpcode": 1922,
+      "CharacterId": 1,
+      "Generation": 1,
+      "Accepted": true,
+      "Saved": true,
+      "Code": "",
+      "ProfileId": "new-training-finite-ordinary-v1",
+      "Round": {
+        "RoundId": "d0cb822ea8404edb89542efeb77ce29a",
+        "Revision": 4,
+        "Turn": 3,
+        "Status": "active",
+        "PlayerHp": 107,
+        "MirrorHp": 65,
+        "LastExchange": [
+          {
+            "Attacker": 1,
+            "AttackValue": 83,
+            "HitChance": 70,
+            "HitDraw": 51,
+            "Hit": true,
+            "CriticalDraw": 85,
+            "Critical": false,
+            "AfterDefense": 53,
+            "Damage": 53,
+            "HpBefore": 118,
+            "HpAfter": 65
+          },
+          {
+            "Attacker": 2,
+            "AttackValue": 73,
+            "HitChance": 60,
+            "HitDraw": 46,
+            "Hit": true,
+            "CriticalDraw": 4,
+            "Critical": false,
+            "AfterDefense": 44,
+            "Damage": 44,
+            "HpBefore": 151,
+            "HpAfter": 107
+          }
+        ]
+      }
+    },
+    {
+      "Stage": "replay-turn-3",
+      "RequestOpcode": 1922,
+      "CharacterId": 1,
+      "Generation": 1,
+      "Accepted": true,
+      "Saved": true,
+      "Code": "",
+      "ProfileId": "new-training-finite-ordinary-v1",
+      "Round": {
+        "RoundId": "d0cb822ea8404edb89542efeb77ce29a",
+        "Revision": 5,
+        "Turn": 4,
+        "Status": "active",
+        "PlayerHp": 107,
+        "MirrorHp": 4,
+        "LastExchange": [
+          {
+            "Attacker": 1,
+            "AttackValue": 92,
+            "HitChance": 70,
+            "HitDraw": 49,
+            "Hit": true,
+            "CriticalDraw": 79,
+            "Critical": false,
+            "AfterDefense": 61,
+            "Damage": 61,
+            "HpBefore": 65,
+            "HpAfter": 4
+          },
+          {
+            "Attacker": 2,
+            "AttackValue": 0,
+            "HitChance": 60,
+            "HitDraw": 96,
+            "Hit": false,
+            "CriticalDraw": -1,
+            "Critical": false,
+            "AfterDefense": 0,
+            "Damage": 0,
+            "HpBefore": 107,
+            "HpAfter": 107
+          }
+        ]
+      }
+    },
+    {
+      "Stage": "replay-turn-4",
+      "RequestOpcode": 1922,
+      "CharacterId": 1,
+      "Generation": 1,
+      "Accepted": true,
+      "Saved": true,
+      "Code": "",
+      "ProfileId": "new-training-finite-ordinary-v1",
+      "Round": {
+        "RoundId": "d0cb822ea8404edb89542efeb77ce29a",
+        "Revision": 6,
+        "Turn": 5,
+        "Status": "player_won",
+        "PlayerHp": 107,
+        "MirrorHp": 0,
+        "LastExchange": [
+          {
+            "Attacker": 1,
+            "AttackValue": 66,
+            "HitChance": 70,
+            "HitDraw": 65,
+            "Hit": true,
+            "CriticalDraw": 27,
+            "Critical": false,
+            "AfterDefense": 39,
+            "Damage": 4,
+            "HpBefore": 4,
+            "HpAfter": 0
+          }
+        ]
+      }
+    }
+  ],
+  "exchanges": [
+    {
+      "Turn": 1,
+      "Revision": 2,
+      "RoundId": "d0cb822ea8404edb89542efeb77ce29a",
+      "Status": "active",
+      "PlayerHp": 180,
+      "MirrorHp": 180,
+      "Strikes": [
+        {
+          "Attacker": 1,
+          "AttackValue": 0,
+          "HitChance": 70,
+          "HitDraw": 75,
+          "Hit": false,
+          "CriticalDraw": -1,
+          "Critical": false,
+          "AfterDefense": 0,
+          "Damage": 0,
+          "HpBefore": 180,
+          "HpAfter": 180
+        },
+        {
+          "Attacker": 2,
+          "AttackValue": 0,
+          "HitChance": 60,
+          "HitDraw": 96,
+          "Hit": false,
+          "CriticalDraw": -1,
+          "Critical": false,
+          "AfterDefense": 0,
+          "Damage": 0,
+          "HpBefore": 180,
+          "HpAfter": 180
+        }
+      ]
+    },
+    {
+      "Turn": 2,
+      "Revision": 3,
+      "RoundId": "d0cb822ea8404edb89542efeb77ce29a",
+      "Status": "active",
+      "PlayerHp": 151,
+      "MirrorHp": 118,
+      "Strikes": [
+        {
+          "Attacker": 1,
+          "AttackValue": 94,
+          "HitChance": 70,
+          "HitDraw": 37,
+          "Hit": true,
+          "CriticalDraw": 79,
+          "Critical": false,
+          "AfterDefense": 62,
+          "Damage": 62,
+          "HpBefore": 180,
+          "HpAfter": 118
+        },
+        {
+          "Attacker": 2,
+          "AttackValue": 54,
+          "HitChance": 60,
+          "HitDraw": 4,
+          "Hit": true,
+          "CriticalDraw": 14,
+          "Critical": false,
+          "AfterDefense": 29,
+          "Damage": 29,
+          "HpBefore": 180,
+          "HpAfter": 151
+        }
+      ]
+    },
+    {
+      "Turn": 3,
+      "Revision": 4,
+      "RoundId": "d0cb822ea8404edb89542efeb77ce29a",
+      "Status": "active",
+      "PlayerHp": 107,
+      "MirrorHp": 65,
+      "Strikes": [
+        {
+          "Attacker": 1,
+          "AttackValue": 83,
+          "HitChance": 70,
+          "HitDraw": 51,
+          "Hit": true,
+          "CriticalDraw": 85,
+          "Critical": false,
+          "AfterDefense": 53,
+          "Damage": 53,
+          "HpBefore": 118,
+          "HpAfter": 65
+        },
+        {
+          "Attacker": 2,
+          "AttackValue": 73,
+          "HitChance": 60,
+          "HitDraw": 46,
+          "Hit": true,
+          "CriticalDraw": 4,
+          "Critical": false,
+          "AfterDefense": 44,
+          "Damage": 44,
+          "HpBefore": 151,
+          "HpAfter": 107
+        }
+      ]
+    },
+    {
+      "Turn": 4,
+      "Revision": 5,
+      "RoundId": "d0cb822ea8404edb89542efeb77ce29a",
+      "Status": "active",
+      "PlayerHp": 107,
+      "MirrorHp": 4,
+      "Strikes": [
+        {
+          "Attacker": 1,
+          "AttackValue": 92,
+          "HitChance": 70,
+          "HitDraw": 49,
+          "Hit": true,
+          "CriticalDraw": 79,
+          "Critical": false,
+          "AfterDefense": 61,
+          "Damage": 61,
+          "HpBefore": 65,
+          "HpAfter": 4
+        },
+        {
+          "Attacker": 2,
+          "AttackValue": 0,
+          "HitChance": 60,
+          "HitDraw": 96,
+          "Hit": false,
+          "CriticalDraw": -1,
+          "Critical": false,
+          "AfterDefense": 0,
+          "Damage": 0,
+          "HpBefore": 107,
+          "HpAfter": 107
+        }
+      ]
+    },
+    {
+      "Turn": 5,
+      "Revision": 6,
+      "RoundId": "d0cb822ea8404edb89542efeb77ce29a",
+      "Status": "player_won",
+      "PlayerHp": 107,
+      "MirrorHp": 0,
+      "Strikes": [
+        {
+          "Attacker": 1,
+          "AttackValue": 66,
+          "HitChance": 70,
+          "HitDraw": 65,
+          "Hit": true,
+          "CriticalDraw": 27,
+          "Critical": false,
+          "AfterDefense": 39,
+          "Damage": 4,
+          "HpBefore": 4,
+          "HpAfter": 0
+        }
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "File": "training-initial.png",
+      "Stage": "initial-real-training-round",
+      "EngineProcessFrame": 21,
+      "Utc": "2026-10-05T22:19:06.1942320Z",
+      "WallSeconds": 1.7487095
+    },
+    {
+      "File": "training-attack.png",
+      "Stage": "real-attack-animation",
+      "EngineProcessFrame": 24,
+      "Utc": "2026-10-05T22:19:06.4093465Z",
+      "WallSeconds": 1.9638256
+    },
+    {
+      "File": "training-restored.png",
+      "Stage": "same-authoritative-round-after-server-restart",
+      "EngineProcessFrame": 87,
+      "Utc": "2026-10-05T22:19:09.8739452Z",
+      "WallSeconds": 5.4284241
+    },
+    {
+      "File": "training-hit.png",
+      "Stage": "real-hit-feedback-animation",
+      "EngineProcessFrame": 101,
+      "Utc": "2026-10-05T22:19:10.6022006Z",
+      "WallSeconds": 6.1566789
+    },
+    {
+      "File": "training-ended.png",
+      "Stage": "real-hp-zero-training-ended",
+      "EngineProcessFrame": 309,
+      "Utc": "2026-10-05T22:19:20.5372598Z",
+      "WallSeconds": 16.0917375
+    }
+  ],
+  "milestones": [
+    {
+      "Stage": "first-real-login",
+      "EngineProcessFrame": 0,
+      "Utc": "2026-10-05T22:19:04.4526802Z",
+      "WallSeconds": 0.007705
+    },
+    {
+      "Stage": "initial-training-entry",
+      "EngineProcessFrame": 7,
+      "Utc": "2026-10-05T22:19:05.0853795Z",
+      "WallSeconds": 0.6398611
+    },
+    {
+      "Stage": "initial-training-ready",
+      "EngineProcessFrame": 11,
+      "Utc": "2026-10-05T22:19:05.5759406Z",
+      "WallSeconds": 1.1304147
+    },
+    {
+      "Stage": "replay-turn-1",
+      "EngineProcessFrame": 24,
+      "Utc": "2026-10-05T22:19:06.3401558Z",
+      "WallSeconds": 1.8946303
+    },
+    {
+      "Stage": "waiting-for-real-server-restart",
+      "EngineProcessFrame": 62,
+      "Utc": "2026-10-05T22:19:08.2523637Z",
+      "WallSeconds": 3.8068428
+    },
+    {
+      "Stage": "second-real-login",
+      "EngineProcessFrame": 67,
+      "Utc": "2026-10-05T22:19:08.7085857Z",
+      "WallSeconds": 4.2630644
+    },
+    {
+      "Stage": "restore-training-after-restart",
+      "EngineProcessFrame": 75,
+      "Utc": "2026-10-05T22:19:09.1855419Z",
+      "WallSeconds": 4.7400165
+    },
+    {
+      "Stage": "restored-training-ready",
+      "EngineProcessFrame": 77,
+      "Utc": "2026-10-05T22:19:09.3220542Z",
+      "WallSeconds": 4.8765298
+    },
+    {
+      "Stage": "replay-turn-2",
+      "EngineProcessFrame": 90,
+      "Utc": "2026-10-05T22:19:10.0236209Z",
+      "WallSeconds": 5.5780965
+    },
+    {
+      "Stage": "replay-turn-3",
+      "EngineProcessFrame": 144,
+      "Utc": "2026-10-05T22:19:12.5833231Z",
+      "WallSeconds": 8.1377996
+    },
+    {
+      "Stage": "replay-turn-4",
+      "EngineProcessFrame": 198,
+      "Utc": "2026-10-05T22:19:15.1612957Z",
+      "WallSeconds": 10.7157722
+    },
+    {
+      "Stage": "replay-turn-5",
+      "EngineProcessFrame": 245,
+      "Utc": "2026-10-05T22:19:17.4642527Z",
+      "WallSeconds": 13.0187301
+    },
+    {
+      "Stage": "terminal-training-visible",
+      "EngineProcessFrame": 290,
+      "Utc": "2026-10-05T22:19:19.6225576Z",
+      "WallSeconds": 15.1770359
+    },
+    {
+      "Stage": "return-to-real-business",
+      "EngineProcessFrame": 309,
+      "Utc": "2026-10-05T22:19:20.5373218Z",
+      "WallSeconds": 16.091792
+    },
+    {
+      "Stage": "complete",
+      "EngineProcessFrame": 313,
+      "Utc": "2026-10-05T22:19:20.7635945Z",
+      "WallSeconds": 16.3180701
+    }
+  ],
+  "limits": "Automated real-server execution and viewport captures, not manual UI interaction, original GS execution, or pixel-layout approval"
+}

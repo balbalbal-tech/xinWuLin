@@ -1,0 +1,56 @@
+{
+  "dateUtc": "2026-10-05",
+  "status": "passed-bounded-scripted-training",
+  "baseCommit": "20dd44b527aacbcc7ee9087cba733cc24fda2689",
+  "backend": {
+    "scenarios": 20,
+    "assertions": 683,
+    "transport": "actual loopback TCP"
+  },
+  "engineModelAssertions": 39,
+  "engineBoundaryAssertions": 20,
+  "legacyBusinessUi": {
+    "scenarios": 12,
+    "assertions": 22
+  },
+  "stationRegression": {
+    "scenarios": 12,
+    "assertions": 29,
+    "controllerAssertions": 8,
+    "originalAssetsUnchanged": 895
+  },
+  "liveIntegration": {
+    "assertions": 85,
+    "realServerProcessRestart": true,
+    "businessStateUnchanged": true,
+    "turns": 5,
+    "playerHp": 107,
+    "mirrorHp": 0,
+    "hitStrikes": 6,
+    "missStrikes": 3,
+    "observedClips": [
+      "attack",
+      "death",
+      "hurt",
+      "idle"
+    ]
+  },
+  "capacity": {
+    "heldOwnedCharacters": 1000,
+    "trainingBytes": 946002,
+    "trainingMarginBytes": 102574,
+    "metadataBytes": 354827,
+    "actorBytes": 308020
+  },
+  "warnings": [
+    "Native X11/Mesa run reports unsupported V-Sync change; rendered movie and PNGs still produced",
+    "Client cached NuGet audit had NU1900 read-only cache warning; build passed, no new package or audit-disable setting used"
+  ],
+  "manualUiAcceptance": false,
+  "manualUiExclusion": "User chose script execution; no button, layout or hand-operated usability acceptance claim",
+  "originalGsExecuted": false,
+  "fullOriginalCombatParity": false,
+  "pausedBranchesResumed": false,
+  "runtimeModelFilesRehashed": 6,
+  "assetsBytes": 1727592
+}

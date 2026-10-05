@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Jianxia2.Shared;
 using Jianxia2.BusinessScripts;
+using Jianxia2.BusinessHost.Training;
 namespace Jianxia2.BusinessHost;
 
 internal sealed class LocalAccount
@@ -14,6 +15,9 @@ internal sealed class OnlineState
     [JsonRequired]public string Mode{get;set;}=BusinessStore.Mode;[JsonRequired]public int Version{get;set;}=1;[JsonRequired]public uint NextCharacterId{get;set;}=1;
     [JsonRequired]public Dictionary<string,LocalAccount> Accounts{get;set;}=[];[JsonRequired]public Dictionary<uint,OwnedCharacter> Characters{get;set;}=[];
     [JsonRequired]public LearningState Gameplay{get;set;}=new(){Parties=[],WorldProfile=TransferWorldCatalog.PackageSha256};
+    // Additive optional field: old saves contain no training rounds. This never
+    // supplies missing production actor HP or combat initialization values.
+    public Dictionary<uint,StoredTrainingRound> Training{get;set;}=[];
 }
 public sealed class ImportedEconomy
 {
@@ -55,6 +59,7 @@ internal sealed class BusinessStore:IDisposable
         foreach(var p in s.Characters){var c=p.Value;if(c is null||c.Id!=p.Key||c.Id<1||c.Id>=s.NextCharacterId||!CharacterNameValid(c.Name)||c.ProvenanceKind is not("new-test-fixture" or "trusted-existing-state")||c.ProvenanceDescription.Length is <1 or >512||c.AuthorizedBusinessNpcs is null||c.AuthorizedBusinessNpcs.Count>1||c.AuthorizedBusinessNpcs.Any(n=>n!=NpcLearningService.LiFengShou.Token.Key)||!names.Add(c.Name)||!s.Accounts.ContainsKey(c.Account)||!s.Gameplay.Actors.TryGetValue(c.Id,out var a)||a.Generation!=1||a.Travel?.PartyId is not null||a.Map is not(100 or 713 or 718 or 723))throw new InvalidDataException("online_character_ownership");}
         if(s.Gameplay.Actors.Count!=s.Characters.Count||s.Characters.Values.GroupBy(c=>c.Account).Any(g=>g.Count()>4))throw new InvalidDataException("online_character_membership");
         if(MetadataBytes(s)>MetadataLimit)throw new InvalidDataException("online_metadata_budget");
+        TrainingService.Validate(s.Training,s);
     }
     internal void Save()=>Write(State);
     private void Write(OnlineState state)

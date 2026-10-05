@@ -161,6 +161,9 @@ await Test("terminal-source-say-message-is-not-lost-at-protocol-boundary",async(
     Check(a.Events.Any(e=>e.Kind=="Say"&&e.ChoiceCount==0&&e.Text.Contains("想清楚再来吧"))&&a.Events.All(e=>e.CharacterId==1),"full terminal source text and explicit owner delivered");Check((await State(a)).Skills.Count==0,"cancel did not grant a skill");
 });
 
+await Test("training-arithmetic-source-vectors-and-new-domain",()=>{assertions+=TrainingArithmeticChecks.Run();return Task.CompletedTask;});
+await Test("training-authority-snapshot-and-actual-tcp",async()=>{assertions+=await TrainingHostChecks.Run(data,maps,Dir("training"));});
+await Test("training-active-reload-start-failure-and-near-budget",async()=>{assertions+=await TrainingLifecycleChecks.Run(data,maps,Dir("training-lifecycle"));});
 string report=JsonSerializer.Serialize(new{scenarios=scenarios.Count,assertions,passed=scenarios,transport="actual loopback TCP",auth="isolated actual local registration and PBKDF2 login",initialState="explicit trusted offline NEW fixtures only"},new JsonSerializerOptions{WriteIndented=true});File.WriteAllText(Path.Combine(output,"report.json"),report);Console.WriteLine(report);
 
 sealed class Client:IAsyncDisposable

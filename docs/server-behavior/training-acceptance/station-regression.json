@@ -1,0 +1,23 @@
+{
+  "scenarios": 12,
+  "assertions": 29,
+  "controllerAssertions": 8,
+  "passed": [
+    "verify-all-895-source-assets-and-original-font",
+    "identity-map-station-grant-version-hash-required",
+    "real-source-scene-npc-hit-and-same-owner-refresh",
+    "transfer-clears-old-scene-and-pointer-target",
+    "slow-verification-result-cancel-before-build",
+    "late-old-owner-result-does-not-reopen-scene",
+    "resource-failure-clears-previous-scene",
+    "cancel-after-real-map-build-before-publication",
+    "scene-owner-exit-cancels-late-publication",
+    "synchronous-loading-notice-retirement",
+    "owner-change-cancels-held-pointer-gesture",
+    "authenticated-controller-cancellation-and-failure-menu-cleanup"
+  ],
+  "sourceAssets": 895,
+  "sourceBytes": 74751853,
+  "realPixelScreenshotVerified": false,
+  "boundary": "real Godot source scene plus controlled lifecycle gates; separate real TCP/mouse acceptance required"
+}

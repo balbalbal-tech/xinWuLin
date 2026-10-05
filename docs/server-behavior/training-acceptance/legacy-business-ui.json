@@ -1,0 +1,21 @@
+{
+  "scenarios": 12,
+  "assertions": 22,
+  "passed": [
+    "legacy-login-registration-and-back-remain-original",
+    "registration-back-keeps-long-username-and-secret-field",
+    "cancel-login-ignores-retired-auth-reply",
+    "auth-and-character-list-request-correlation",
+    "selection-ack-gates-state-and-repeat-input",
+    "late-action-does-not-unlock-and-expiry-clears-stale-menu",
+    "unsaved-failure-keeps-reason-and-neutral-snapshot",
+    "close-ignores-inflight-dialogue-reply",
+    "terminal-say-full-text-and-owner-filter",
+    "logout-invalidates-inflight-role-list",
+    "disconnect-before-queue-drain-cannot-reopen-old-page",
+    "reconnect-uses-independent-connection-generation"
+  ],
+  "engine": "4.6.3-stable (official)",
+  "transport": "scripted loopback TCP and explicit receive-queue race injection",
+  "limits": "UI state tests, not real server authentication or mouse validation"
+}

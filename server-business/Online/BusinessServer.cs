@@ -8,6 +8,7 @@ using System.Text.Json.Serialization;
 using System.Threading.Channels;
 using Jianxia2.BusinessScripts;
 using Jianxia2.Shared;
+using Jianxia2.BusinessHost.Training;
 namespace Jianxia2.BusinessHost;
 
 public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001);
@@ -22,6 +23,8 @@ public sealed class BusinessServer:IAsyncDisposable
     internal Action<Packet>? BeforeHandle{get;set;}
     internal Action? AfterAccept{get;set;}
     internal NpcLearningService Npc=>_npc;internal BusinessStore Store=>_store;
+    private readonly TrainingService _training;
+    internal TrainingService Training=>_training;
     public BusinessServer(BusinessServerOptions options,TimeProvider? time=null)
     {
         if(options.Port is <0 or >65535)throw new ArgumentOutOfRangeException(nameof(options));_time=time??TimeProvider.System;
@@ -29,6 +32,7 @@ public sealed class BusinessServer:IAsyncDisposable
         _worlds=TransferWorldCatalog.Load(options.MapsPackage);
         try{_store=new(options.SaveDirectory);}catch{_worlds.Dispose();throw;}
         try{_npc=new(options.ScriptData,_store.State.Gameplay,Path.Combine(options.SaveDirectory,"business-history"),s=>{if(!ReferenceEquals(s,_store.State.Gameplay))throw new InvalidOperationException("snapshot_owner_mismatch");_store.Save();},_worlds,_time);}catch{_store.Dispose();_worlds.Dispose();throw;}
+        _training=new(_store,_npc);
         _listener=new TcpListener(IPAddress.Loopback,options.Port);
     }
     public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;_accept=Task.Run(AcceptLoop);return Task.CompletedTask;}}
@@ -124,6 +128,9 @@ public sealed class BusinessServer:IAsyncDisposable
             var actor=new ActorToken(cid,_store.State.Gameplay.Actors[cid].Generation);
             switch(packet.Opcode)
             {
+                case TrainingOp.StateRequest:Read<EmptyRequest>(packet);Send(p,TrainingOp.Reply,_training.Read(cid,packet.Opcode,id));break;
+                case TrainingOp.Start:Send(p,TrainingOp.Reply,_training.Start(cid,Read<TrainingCommandRequest>(packet),packet.Opcode,id));break;
+                case TrainingOp.Strike:Send(p,TrainingOp.Reply,_training.Strike(cid,Read<TrainingCommandRequest>(packet),packet.Opcode,id));break;
                 case BusinessOp.StateRequest:Read<EmptyRequest>(packet);State(p,id);break;
                 case BusinessOp.EventsRequest:var events=Read<BusinessEventsRequest>(packet);Events(p,actor,events.After,id);break;
                 case BusinessOp.NpcOpen:

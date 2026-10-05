@@ -207,6 +207,7 @@ public partial class ActorView : Node3D
     {
         Position=Position.Lerp(DesiredPosition,Mathf.Min(1,(float)delta*14));
         _heading=Mathf.LerpAngle(_heading,_desiredHeading,Mathf.Min(1,(float)delta*12));if(_facing is not null)_facing.Rotation=new Vector3(0,_heading,0);
+        if(_trainingPlayback)return;
         if(_actionTime>0){_actionTime-=delta;return;}if(!Dead)Play(_moving?"run":"idle");
     }
     private void Play(string name)
