@@ -7,6 +7,7 @@
 - [任务奖励首片验收报告](VALIDATION.md)
 - [NPC学习闭环、会话边界与验收](NPC_LEARNING_VALIDATION.md)
 - [NPC启用/出生/绑定来源链](NPC_LEARNING_PLAN.md)
+- [NPC进阶、遗忘与退款闭环](NPC_ECONOMY_VALIDATION.md)
 - [精确来源和派生规则](../../server-business/ModernLua/data/sources.json)
 
 ## 已证业务

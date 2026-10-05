@@ -244,7 +244,7 @@ Test("npc-pending-branches-information-and-lifetime",()=>{
     NpcLearningService service=new(learningData,Dir("npc-pending"),[new(1,1,90,100,[new(3,79,79,0)])]);
     DialogueView view=service.Open(new(1,1),npc).Dialogue!;string before=JsonSerializer.Serialize(service.Snapshot());
     foreach(string label in new[]{"进阶大师级桑耕技能","送我去桑耕地图","遗忘桑耕技能"}){
-        LearningResult result=Select(service,new(1,1),view,label);Check(!result.ScriptSucceeded&&result.Code=="feature_not_implemented","unimplemented explicit");
+        LearningResult result=Select(service,new(1,1),view,label);Check(!result.ScriptSucceeded&&result.Code==(label=="送我去桑耕地图"?"feature_not_implemented":"required_economy_state_unknown"),"unavailable/unknown explicit");
         Check(before==JsonSerializer.Serialize(service.Snapshot()),"pending branch no fake effects");
     }
     Check(Select(service,new(1,1),view,"我要了解采集的相关信息").ScriptSucceeded,"original information branch");
@@ -312,7 +312,7 @@ Test("npc-dirty-unsupported-result-does-not-claim-save",()=>{
     service.BeforeSave=()=>throw new IOException("not durable");LearningResult opened=service.Open(new(1,1),npc);
     Check(!opened.Saved,"open dirty after storage failure");int saves=0;service.BeforeSave=()=>{saves++;throw new IOException("must not save pending option");};
     LearningResult unsupported=Select(service,new(1,1),opened.Dialogue!,"进阶大师级桑耕技能");
-    Check(!unsupported.Saved&&unsupported.Code=="feature_not_implemented"&&saves==0,"pending branch keeps dirty result without implicit save");
+    Check(!unsupported.Saved&&unsupported.Code=="required_economy_state_unknown"&&saves==0,"pending branch keeps dirty result without implicit save");
 });
 List<LearningEvent> History(NpcLearningService service){List<LearningEvent> all=[];LearningHistoryPage page=service.ReadHistory();while(true){all.AddRange(page.Events);if(page.OlderArchiveCursor is null)break;page=service.ReadHistory(page.OlderArchiveCursor);}return all.OrderBy(x=>x.Sequence).ToList();}
 Test("npc-bounded-history-survives-long-use-and-reload",()=>{
@@ -333,7 +333,7 @@ Test("npc-bounded-history-survives-long-use-and-reload",()=>{
 Test("npc-archive-success-snapshot-failure-restart-idempotence",()=>{
     string path=Dir("npc-archive-fault");
     using(NpcLearningService service=new(learningData,path,[new(1,1,20,100,[])])){
-        for(int i=0;i<125;i++)service.Open(new(1,1),npc);
+        for(int i=0;i<NpcLearningService.EventWindow-NpcLearningService.ReservedEventsPerEntry+1;i++)service.Open(new(1,1),npc);
         string before=JsonSerializer.Serialize(service.Snapshot());service.BeforeSave=()=>throw new IOException("snapshot commit fault after archive");
         LearningResult blocked=service.Open(new(1,1),npc);
         Check(!blocked.ScriptSucceeded&&!blocked.Saved&&blocked.Code.Contains("before_effects"),"archive admission fails before Lua");
@@ -342,14 +342,14 @@ Test("npc-archive-success-snapshot-failure-restart-idempotence",()=>{
     }
     using NpcLearningService reload=new(learningData,path);
     Check(reload.Open(new(1,1),npc).Saved,"identical orphan archive verified and reused after restart");
-    Check(History(reload).Count==126,"no lost or duplicated history after two-write fault");
+    Check(History(reload).Count==NpcLearningService.EventWindow-NpcLearningService.ReservedEventsPerEntry+2,"no lost or duplicated history after two-write fault");
     Check(Directory.GetFiles(Path.Combine(path,"npc-learning-history"),"*.json").Length==1,"idempotent archive count");
 });
 Test("npc-orphan-history-does-not-force-divergent-restarted-state",()=>{
     string path=Dir("npc-orphan");
     using(NpcLearningService service=new(learningData,path,[new(1,1,20,100,[])])){
         service.BeforeSave=()=>throw new IOException("all checkpoints fail");
-        for(int i=0;i<125;i++)service.Open(new(1,1),npc);
+        for(int i=0;i<NpcLearningService.EventWindow-NpcLearningService.ReservedEventsPerEntry+1;i++)service.Open(new(1,1),npc);
         Check(!service.Open(new(1,1),npc).ScriptSucceeded,"failed archive commit blocks next effect");
     }
     using NpcLearningService reload=new(learningData,path);Check(reload.Snapshot().Events.Count==0,"original empty successful snapshot survived");
@@ -381,7 +381,162 @@ Test("npc-history-head-gap-and-early-end-detection",()=>{
     string missing=Clone("npc-missing-head");JsonNode m=JsonNode.Parse(File.ReadAllText(Path.Combine(missing,fileName)))!;File.Move(Path.Combine(missing,"npc-learning-history",m["ArchiveHead"]!.GetValue<string>()+".json"),Path.Combine(missing,"head-moved-away.json"));
     Throws<FileNotFoundException>(()=>new NpcLearningService(learningData,missing),"missing committed head fails startup");
 });
-string report=JsonSerializer.Serialize(new{runtime=LuaVm.Version,scenarios=scenarios.Count,assertions,passed=scenarios,scope="task reward and source-bound NPC learning; NEW admission/failure policies labeled"},new JsonSerializerOptions{WriteIndented=true});
+LearningActorSeed EconomicSeed(long cash,long forgotten,int level=90,int skillLevel=79,int maximum=79,long id=1,List<long>? recipes=null)
+    =>new(id,1,level,100,[new(3,skillLevel,maximum,0),new(4,1,79,0)],Economy:new(){Cash=cash,ForgetTask1941=forgotten,Skill3Recipes=recipes??[10001,10002]});
+Test("npc-master-upgrade-full-price-order-and-persistence",()=>{
+    string path=Dir("economy-master");
+    using(NpcLearningService service=new(learningData,path,[EconomicSeed(10_000_000,0)])){
+        DialogueView menu=service.Open(new(1,1),npc).Dialogue!;Check(menu.Options.Count(x=>!x.Available)==1,"only teleport remains unavailable when state is known");
+        DialogueView confirm=Select(service,new(1,1),menu,"进阶大师级桑耕技能").Dialogue!;
+        Check(NpcLearningService.Decode(confirm.TitleBase64).Contains("79级并消耗1000金"),"source quoted level and price");
+        LearningResult result=Select(service,new(1,1),confirm,"同意");Check(result.ScriptSucceeded&&result.Saved,"upgrade succeeds and saves");
+        LearningActor actor=service.Snapshot().Actors[1];Check(actor.Skills[3].Level==79&&actor.Skills[3].Maximum==99,"only maximum raised");
+        Check(actor.Economy!.Cash==0&&actor.Economy.ForgetTask1941==0&&actor.Economy.Skill3Recipes!.Count==2,"exact debit and unrelated state preserved");
+        var effects=service.Snapshot().Events.Skip(2).ToArray();Check(effects.Select(e=>e.Kind).SequenceEqual(new[]{"cash","skill-maximum","Msg2Player","sound","actor-sfx"}),"five ordered source effects");
+        Check(effects[0].Value==-10_000_000&&effects[1].Value==99,"original numeric effects");
+        Check(NpcLearningService.Decode(effects[3].TextBase64)=="\\sound\\sound_i016.wav"&&effects[4].Value==905&&effects[4].TargetEntity==1,"source sound and owned target effect");
+        Throws<InvalidOperationException>(()=>Select(service,new(1,1),confirm,"同意"),"upgrade choice consumed once");
+        menu=service.Open(new(1,1),npc).Dialogue!;Check(Select(service,new(1,1),menu,"进阶大师级桑耕技能").Dialogue is null,"already upgraded source refusal");
+    }
+    using NpcLearningService reload=new(learningData,path);Check(reload.Snapshot().Actors[1].Economy!.Cash==0&&reload.Snapshot().Actors[1].Skills[3].Maximum==99,"upgrade reboot persistence");
+});
+Test("npc-master-level-maximum-wallet-boundaries-and-cancel",()=>{
+    foreach(var f in new (int role,int skill,int max,long cash,bool offer,bool success)[]{(89,79,79,10_000_000L,false,false),(90,78,79,10_000_000L,true,false),(90,79,80,10_000_000L,false,false),(90,79,79,9_999_999L,true,false),(90,79,79,10_000_000L,true,true)}){
+        using NpcLearningService service=new(learningData,Dir($"master-bound-{f.role}-{f.skill}-{f.max}-{f.cash}"),[EconomicSeed(f.cash,0,f.role,f.skill,f.max)]);
+        DialogueView menu=service.Open(new(1,1),npc).Dialogue!;LearningResult next=Select(service,new(1,1),menu,"进阶大师级桑耕技能");Check((next.Dialogue is not null)==f.offer,"source master offer gate");
+        if(next.Dialogue is not null)Select(service,new(1,1),next.Dialogue,"同意");
+        var actor=service.Snapshot().Actors[1];Check(actor.Skills[3].Maximum==(f.success?99:f.max),"master boundary outcome");Check(actor.Economy!.Cash==(f.success?0:f.cash),"failed gates cannot debit");
+    }
+    using NpcLearningService cancel=new(learningData,Dir("master-cancel"),[EconomicSeed(10_000_000,0)]);
+    var c=Select(cancel,new(1,1),cancel.Open(new(1,1),npc).Dialogue!,"进阶大师级桑耕技能").Dialogue!;Select(cancel,new(1,1),c,"我再看看");
+    Check(cancel.Snapshot().Actors[1].Economy!.Cash==10_000_000&&cancel.Snapshot().Actors[1].Skills[3].Maximum==79,"cancel no debit or upgrade");
+});
+Test("npc-forget-all-price-tiers-and-owned-recipe-removal",()=>{
+    foreach(var pair in new (long count,long price)[]{(0L,400_000L),(1L,600_000L),(2L,800_000L),(3L,1_000_000L),(-1L,1_000_000L)}){
+        string path=Dir("forget-price-"+pair.count);
+        using(NpcLearningService service=new(learningData,path,[EconomicSeed(pair.price,pair.count)])){
+            DialogueView menu=service.Open(new(1,1),npc).Dialogue!,confirm=Select(service,new(1,1),menu,"遗忘桑耕技能").Dialogue!;
+            Check(NpcLearningService.Decode(confirm.TitleBase64).Contains("花费"+(pair.price/10000)+"金"),"exact source forgetting tier");
+            LearningResult result=Select(service,new(1,1),confirm,"是，我心意已决。");Check(result.ScriptSucceeded&&result.Saved,"forget saves");
+            var actor=service.Snapshot().Actors[1];Check(!actor.Skills.ContainsKey(3)&&actor.Skills.ContainsKey(4),"only target held skill removed");
+            Check(actor.Economy!.Cash==0&&actor.Economy.ForgetTask1941==pair.count+1&&actor.Economy.Skill3Recipes!.Count==0,"debit counter and owned recipes");
+            var effects=service.Snapshot().Events.Skip(2).ToArray();Check(effects.Select(e=>e.Kind).SequenceEqual(new[]{"cash","skill-forgotten","task1941","Msg2Player"}),"forget order");
+            Check(effects[1].RecipeIds!.SequenceEqual(new long[]{10001,10002}),"explicit NEW recipe ownership recorded");
+            Throws<InvalidOperationException>(()=>Select(service,new(1,1),confirm,"是，我心意已决。"),"forget confirm cannot be replayed");
+            Check(service.Open(new(1,1),npc).Dialogue!.Options.Any(o=>NpcLearningService.Decode(o.LabelBase64)=="学习桑耕技能"),"source menu returns to learnable");
+        }
+        using NpcLearningService reload=new(learningData,path);Check(!reload.Snapshot().Actors[1].Skills.ContainsKey(3)&&reload.Snapshot().Actors[1].Economy!.Cash==0,"forget reload");
+    }
+});
+Test("npc-forget-insufficient-cash-cancel-and-zero-refund",()=>{
+    using(NpcLearningService service=new(learningData,Dir("forget-poor"),[EconomicSeed(399_999,0)])){
+        DialogueView v=Select(service,new(1,1),service.Open(new(1,1),npc).Dialogue!,"遗忘桑耕技能").Dialogue!;Select(service,new(1,1),v,"是，我心意已决。");
+        Check(service.Snapshot().Actors[1].Economy!.Cash==399_999&&service.Snapshot().Actors[1].Skills.ContainsKey(3),"one unit short no debit");
+    }
+    using(NpcLearningService service=new(learningData,Dir("forget-cancel"),[EconomicSeed(400_000,0)])){
+        DialogueView v=Select(service,new(1,1),service.Open(new(1,1),npc).Dialogue!,"遗忘桑耕技能").Dialogue!;Select(service,new(1,1),v,"不，我还要再想想。");
+        Check(service.Snapshot().Actors[1].Economy!.Cash==400_000&&service.Snapshot().Actors[1].Economy!.ForgetTask1941==0,"forget cancel unchanged");
+    }
+    using(NpcLearningService service=new(learningData,Dir("forget-refund"),[EconomicSeed(400_000,0)])){
+        service.AbandonOutcomeOverride=_=>DialogHostReply.Integer(0);
+        DialogueView v=Select(service,new(1,1),service.Open(new(1,1),npc).Dialogue!,"遗忘桑耕技能").Dialogue!;Check(Select(service,new(1,1),v,"是，我心意已决。").ScriptSucceeded,"source refund branch executes");
+        var a=service.Snapshot().Actors[1];Check(a.Skills.ContainsKey(3)&&a.Economy!.Cash==400_000&&a.Economy.ForgetTask1941==0&&a.Economy.Skill3Recipes!.Count==2,"failure zero refunds without forgetting");
+        Check(service.Snapshot().Events.Skip(2).Select(e=>(e.Kind,e.Value)).SequenceEqual(new[]{("cash",-400_000L),("cash",400_000L)}),"debit then exact refund events");
+    }
+});
+Test("npc-economic-host-exceptions-retain-ordered-prefixes",()=>{
+    foreach(int operation in new[]{28,34,33,35}){
+        string path=Dir("economic-fault-"+operation);
+        using(NpcLearningService service=new(learningData,path,[EconomicSeed(10_000_000,0)])){
+            bool master=operation==28;if(operation==35)service.AbandonOutcomeOverride=_=>DialogHostReply.Integer(0);
+            var v=Select(service,new(1,1),service.Open(new(1,1),npc).Dialogue!,master?"进阶大师级桑耕技能":"遗忘桑耕技能").Dialogue!;
+            service.BeforeHostCall=c=>{if(c.Operation==operation)throw new BrokenMessageException();};
+            LearningResult result=Select(service,new(1,1),v,master?"同意":"是，我心意已决。");Check(!result.ScriptSucceeded&&result.Saved&&result.HostError=="host_callback_exception","economic exception contained and prefix saved");
+            var a=service.Snapshot().Actors[1];Check(a.Economy!.Cash==(master?0:9_600_000),"debit prefix retained, not fabricated rollback");
+            Check(a.Skills.ContainsKey(3)==(operation!=33),"forget prefix matches failure point");Check(a.Economy.ForgetTask1941==0,"counter not changed after stopped callback");
+            Throws<InvalidOperationException>(()=>Select(service,new(1,1),v,master?"同意":"是，我心意已决。"),"failed economic capability consumed");
+        }
+        using NpcLearningService reload=new(learningData,path);Check(reload.Snapshot().Actors[1].Economy!.Cash==(operation==28?0:9_600_000),"failure prefix survives reopen");
+    }
+});
+Test("npc-economic-cross-player-and-seed-ownership",()=>{
+    var seed=EconomicSeed(400_000,0);NpcEconomy supplied=seed.Economy!;
+    using NpcLearningService service=new(learningData,Dir("economy-owned"),[seed,EconomicSeed(500_000,2,id:2)]);
+    supplied.Cash=999_999;supplied.Skill3Recipes!.Clear();
+    DialogueView menu=service.Open(new(1,1),npc).Dialogue!,confirm=Select(service,new(1,1),menu,"遗忘桑耕技能").Dialogue!;
+    var b=service.Open(new(2,1),npc).Dialogue!;
+    Throws<InvalidOperationException>(()=>service.Choose(new(2,1),npc,confirm.Session,confirm.Revision,confirm.Options[0].Token),"foreign wallet cannot use confirm");
+    Check(Select(service,new(1,1),confirm,"是，我心意已决。").ScriptSucceeded,"owned seed unaffected by caller mutation");
+    Check(service.Snapshot().Actors[1].Economy!.Cash==0&&service.Snapshot().Events.Single(e=>e.Kind=="skill-forgotten").RecipeIds!.Count==2,"seed data cloned");
+    Check(service.Snapshot().Actors[2].Economy!.Cash==500_000&&service.Snapshot().Actors[2].Economy!.ForgetTask1941==2,"other wallet and task isolated");
+    Check(Select(service,new(2,1),b,"遗忘桑耕技能").Dialogue is not null,"other session remains valid");
+});
+Test("npc-legacy-save-economic-unknown-and-five-effect-reservation",()=>{
+    string path=Dir("economy-legacy");using(NpcLearningService service=new(learningData,path,[new(1,1,90,100,[new(3,79,79,0)])])){}
+    string file=Path.Combine(path,"npc-learning-state.json");JsonNode old=JsonNode.Parse(File.ReadAllText(file))!;old["Actors"]!["1"]!.AsObject().Remove("Economy");File.WriteAllText(file,old.ToJsonString());
+    using(NpcLearningService service=new(learningData,path)){
+        Check(service.Snapshot().Actors[1].Economy is null,"legacy economics remains unknown");var v=service.Open(new(1,1),npc).Dialogue!;
+        Check(Select(service,new(1,1),v,"进阶大师级桑耕技能").Code=="required_economy_state_unknown","missing wallet not zero");
+        Check(Select(service,new(1,1),v,"遗忘桑耕技能").Code=="required_economy_state_unknown","missing task/recipes not zero");
+        Check(Select(service,new(1,1),v,"我要了解采集的相关信息").ScriptSucceeded,"old functionality still available");
+    }
+    using(NpcLearningService service=new(learningData,Dir("economy-reservation"),[EconomicSeed(10_000_000,0)])){
+        for(int i=0;i<120;i++)service.Open(new(1,1),npc);
+        var v=Select(service,new(1,1),service.Open(new(1,1),npc).Dialogue!,"进阶大师级桑耕技能").Dialogue!;Check(Select(service,new(1,1),v,"同意").Saved,"five-effect upgrade after window boundary saves");
+        Check(service.Snapshot().Events.Count<=NpcLearningService.EventWindow&&History(service).Count==127,"all prior and five new effects retained");
+    }
+});
+Test("npc-forget-counter-overflow-refused-before-payment",()=>{
+    foreach(long count in new[]{long.MaxValue,long.MaxValue-1,long.MinValue}){
+        using NpcLearningService service=new(learningData,Dir("counter-boundary-"+count),[EconomicSeed(1_000_000,count)]);
+        DialogueView menu=service.Open(new(1,1),npc).Dialogue!;LearningResult next=Select(service,new(1,1),menu,"遗忘桑耕技能");
+        if(count==long.MaxValue){Check(!next.ScriptSucceeded&&next.HostError!.Contains("counter_overflow"),"NEW overflow guard before source payment");Check(service.Snapshot().Actors[1].Economy!.Cash==1_000_000&&service.Snapshot().Actors[1].Skills.ContainsKey(3)&&service.Snapshot().Events.Count==1,"overflow no debit/removal/event");}
+        else{Check(next.Dialogue is not null,"other finite counters retain source tier");Check(Select(service,new(1,1),next.Dialogue!,"是，我心意已决。").Saved,"boundary finite counter succeeds");Check(service.Snapshot().Actors[1].Economy!.ForgetTask1941==count+1,"checked exact counter increment");}
+    }
+});
+Test("npc-revision-admission-precedes-business-mutation",()=>{
+    foreach(var f in new[]{(kind:"master",reserve:2),(kind:"forget",reserve:3)})foreach(bool enough in new[]{false,true}){
+        string path=Dir($"revision-{f.kind}-{enough}");using(NpcLearningService service=new(learningData,path,[EconomicSeed(10_000_000,0)])){}
+        string file=Path.Combine(path,"npc-learning-state.json");JsonNode state=JsonNode.Parse(File.ReadAllText(file))!;state["Actors"]!["1"]!["Revision"]=enough?long.MaxValue-f.reserve:long.MaxValue;File.WriteAllText(file,state.ToJsonString());
+        using NpcLearningService current=new(learningData,path);DialogueView menu=current.Open(new(1,1),npc).Dialogue!,confirm=Select(current,new(1,1),menu,f.kind=="master"?"进阶大师级桑耕技能":"遗忘桑耕技能").Dialogue!;
+        string before=JsonSerializer.Serialize(current.Snapshot());LearningResult result=Select(current,new(1,1),confirm,f.kind=="master"?"同意":"是，我心意已决。");
+        if(!enough){Check(!result.ScriptSucceeded&&result.Code=="revision_admission_refused","NEW metadata exhaustion refused");Check(before==JsonSerializer.Serialize(current.Snapshot()),"no cash/skill/event mutation before refusal");}
+        else{Check(result.ScriptSucceeded&&result.Saved,"exact revision budget works");Check(current.Snapshot().Actors[1].Revision==long.MaxValue,"last finite revision used without wrap");}
+    }
+});
+LearningActor FatActor(long id,int recipeCount=256)=>new(){Id=id,Generation=1,Level=90,Map=100,X=1607,Y=2970,Revision=1,
+    Skills=Enumerable.Range(1,7).ToDictionary(i=>i,i=>new LifeSkill(i,i==3?79:1,79,0)),Economy=new(){Cash=10_000_000,ForgetTask1941=0,Skill3Recipes=Enumerable.Range(0,recipeCount).Select(i=>long.MaxValue-i).ToList()}};
+LearningState ActorSizeFixture(int target){const long first=1_000_000_000_000_000_000;LearningState state=new();state.Actors.Add(first,FatActor(first));int one=NpcLearningService.ActorDataBytes(state);state.Actors.Add(first+1,FatActor(first+1));int two=NpcLearningService.ActorDataBytes(state),per=two-one,overhead=one-per,n=(target-overhead)/per;Check(n>0&&n<=1000,"real budget fixture actor count in schema");state.Actors.Clear();for(int i=0;i<n;i++)state.Actors.Add(first+i,FatActor(first+i));return state;}
+void WriteState(string path,LearningState state){Directory.CreateDirectory(path);File.WriteAllText(Path.Combine(path,"npc-learning-state.json"),JsonSerializer.Serialize(state,new JsonSerializerOptions{WriteIndented=true}));}
+Test("npc-real-near-8MiB-role-data-rejected-before-effects",()=>{
+    string path=Dir("roles-near-8m");LearningState state=ActorSizeFixture(8*1024*1024-16384);WriteState(path,state);string file=Path.Combine(path,"npc-learning-state.json");byte[] before=File.ReadAllBytes(file);
+    Check(before.Length>7_500_000&&before.Length<8*1024*1024&&state.Events.Count==0,"actual near-limit role-only save");
+    try{using NpcLearningService service=new(learningData,path);throw new Exception("expected actor budget failure");}catch(InvalidDataException ex){Check(ex.Message=="actor_data_budget_exceeded","actor budget rather than late 8MiB save failure");}
+    Check(before.AsSpan().SequenceEqual(File.ReadAllBytes(file)),"large original save not rewritten or trimmed");
+});
+Test("npc-near-actor-budget-full-history-still-forgets-and-saves",()=>{
+    string path=Dir("roles-safe-budget");LearningState state=ActorSizeFixture(NpcLearningService.MaximumActorDataBytes-2048);long actor=state.Actors.Keys.First();
+    string text=Convert.ToBase64String(new byte[4096]),choice=Convert.ToBase64String(new byte[600]);
+    for(int i=1;i<=128;i++)state.Events.Add(new(i,actor,"Say",text,Enumerable.Repeat(choice,16).ToList()));state.NextSequence=129;WriteState(path,state);
+    Check(new FileInfo(Path.Combine(path,"npc-learning-state.json")).Length<8*1024*1024,"full bounded window has file headroom");
+    using NpcLearningService service=new(learningData,path);ActorToken who=new(actor,1);
+    var menu=service.Open(who,npc).Dialogue!;Check(menu is not null,"near-budget actor admitted with history rotation");var confirm=Select(service,who,menu!,"遗忘桑耕技能").Dialogue!;
+    Check(Select(service,who,confirm,"是，我心意已决。").Saved,"full recipe removal and effects fit persistence budget");
+    Check(History(service).Count==134&&service.Snapshot().Actors[actor].Economy!.Cash==9_600_000,"all old and new events preserved at budget boundary");
+});
+Test("npc-actor-growth-reserved-before-any-entry-effects",()=>{
+    string path=Dir("roles-growth-reserve");LearningState state=ActorSizeFixture(NpcLearningService.MaximumActorDataBytes);long next=state.Actors.Keys.Max()+1;
+    // Replace the last full actor with a smaller record and grow its explicit
+    // recipe list to a real serialized size inside the final 512-byte reserve.
+    state.Actors.Remove(next-1);state.Actors.Add(next,FatActor(next,0));
+    for(int i=0;i<256;i++){state.Actors[next].Economy!.Skill3Recipes!.Add(long.MaxValue-i);if(NpcLearningService.ActorDataBytes(state)>NpcLearningService.MaximumActorDataBytes){state.Actors[next].Economy!.Skill3Recipes!.RemoveAt(i);break;}}
+    // Add one small actor if the full-record granularity left more than reserve.
+    if(NpcLearningService.ActorDataBytes(state)<=NpcLearningService.MaximumActorDataBytes-512){long extra=next+1;state.Actors.Add(extra,FatActor(extra,0));for(int i=0;i<256;i++){state.Actors[extra].Economy!.Skill3Recipes!.Add(long.MaxValue-i);if(NpcLearningService.ActorDataBytes(state)>NpcLearningService.MaximumActorDataBytes){state.Actors[extra].Economy!.Skill3Recipes!.RemoveAt(i);break;}}}
+    int bytes=NpcLearningService.ActorDataBytes(state);Check(bytes>NpcLearningService.MaximumActorDataBytes-512&&bytes<=NpcLearningService.MaximumActorDataBytes,"real thin-headroom fixture");WriteState(path,state);
+    using NpcLearningService service=new(learningData,path);string before=JsonSerializer.Serialize(service.Snapshot());var result=service.Open(new(state.Actors.Keys.First(),1),npc);
+    Check(!result.ScriptSucceeded&&result.Code=="actor_data_budget_exceeded"&&before==JsonSerializer.Serialize(service.Snapshot()),"capacity rejected before Lua/menu or economy changes");
+});
+string report=JsonSerializer.Serialize(new{runtime=LuaVm.Version,scenarios=scenarios.Count,assertions,passed=scenarios,scope="task reward and source-bound NPC learning/economy; NEW admission/failure policies labeled"},new JsonSerializerOptions{WriteIndented=true});
 File.WriteAllText(Path.Combine(output,"report.json"),report);Console.WriteLine(report);
 
 sealed class BrokenMessageException : Exception { public override string Message => throw new InvalidOperationException("diagnostic getter failed"); }

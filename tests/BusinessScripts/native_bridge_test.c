@@ -17,6 +17,25 @@ extern business_lua *business_lua_create_dialog(dialog_callback,void *,size_t,in
 extern int business_lua_run_dialog(business_lua *,int64_t,const char *);
 static int calls, fail;
 static int dialog_fail,dialog_zero,dialog_messages;
+static int economy_refund,economy_payments,economy_credits,economy_max,economy_sounds,economy_sfx,economy_counter;
+static int economy_host(void *ctx,int op,int64_t player,int64_t a,int64_t b,int64_t c,int64_t d,int64_t e,const unsigned char *input,size_t length,int *kind,int *count,int64_t *one,int64_t *two,int64_t *three,unsigned char *output,size_t capacity,size_t *output_length) {
+    (void)ctx;(void)e;(void)output;(void)capacity;assert(player==7);*kind=0;*count=0;*one=*two=*three=0;*output_length=0;
+    switch(op){
+        case 26:assert(a==0&&b==3);*kind=1;*count=1;*one=79;break;
+        case 27:assert(a==10000000||a==400000);economy_payments++;*kind=1;*count=1;*one=1;break;
+        case 28:assert(a==0&&b==3&&c==99);economy_max++;break;
+        case 29:{const char *sound="\\sound\\sound_i016.wav";assert(length==strlen(sound)+4&&memcmp(input+4,sound,strlen(sound))==0);economy_sounds++;break;}
+        case 30:*kind=1;*count=1;*one=7;break;
+        case 31:assert(a==7&&b==905&&c==0&&d==0);economy_sfx++;break;
+        case 32:assert(a==1941);*kind=1;*count=1;*one=economy_counter;break;
+        case 33:assert(a==1941&&b==economy_counter+1);economy_counter++;break;
+        case 34:assert(a==0&&b==3);*kind=1;*count=1;*one=economy_refund?0:1;break;
+        case 35:assert(a==400000);economy_credits++;*kind=1;*count=1;*one=1;break;
+        case 25:assert(length>4);break;
+        default:assert(0);
+    }
+    return 0;
+}
 static int dialog_host(void *ctx,int op,int64_t player,int64_t a,int64_t b,int64_t c,int64_t d,int64_t e,const unsigned char *input,size_t length,int *kind,int *count,int64_t *one,int64_t *two,int64_t *three,unsigned char *output,size_t capacity,size_t *output_length) {
     (void)ctx;assert(player==7);*kind=0;*count=0;*one=*two=*three=0;*output_length=0;
     if(op==16){*kind=1;*count=3;*one=100;*two=1607;*three=2970;}
@@ -54,5 +73,10 @@ int main(void) {
         assert(dialog_messages-before==(!dialog_fail&&dialog_zero));assert(business_lua_memory(r)<=65536);
     }
     assert(business_lua_run_dialog(r,7,"arbitrary_function")!=0);business_lua_close(r);
-    puts("native protected error/recovery 10000 runs; 500 lifetimes; OOM/budget; dialog ABI 4000 entry calls with framed bytes, nil/zero and failures: PASS");return 0;
+    r=business_lua_create_dialog(economy_host,NULL,65536,10000);assert(r);
+    const char *economy="function update_max_skill_level() if GetLifeSkillMaxLevel(0,3)==79 and Pay(1000*10000)==1 then SetLifeSkillMaxLevel(0,3,99);Msg2Player('master');PlaySound('\\\\sound\\\\sound_i016.wav');SetCurrentNpcSFX(PIdx2NpcIdx(),905,0,0) end end function forget_now() local t=GetTask(1941);if Pay(40*10000)==1 then if AbandonLifeSkill(0,3)==0 then Earn(40*10000) else SetTask(1941,t+1);Msg2Player('forgot') end end end";
+    assert(business_lua_load(r,(const unsigned char *)economy,strlen(economy))==0);
+    for(int i=0;i<1000;i++){economy_refund=i%2;assert(business_lua_run_dialog(r,7,"update_max_skill_level")==0);assert(business_lua_run_dialog(r,7,"forget_now")==0);}
+    assert(economy_payments==2000&&economy_credits==500&&economy_counter==500&&economy_max==1000&&economy_sounds==1000&&economy_sfx==1000);business_lua_close(r);
+    puts("native protected 10000; lifetimes 500; dialog ABI 4000; economic ABI 2000 with debit/refund/counter/max/sound/SFX: PASS");return 0;
 }

@@ -13,6 +13,7 @@ internal static class NpcLearningCli
         IReadOnlyList<LearningActorSeed>? seeds=args[0] switch
         {
             "npc-init" when args.Length==6=>[new(Number(args[3]),checked((int)Number(args[4])),checked((int)Number(args[5])),100,[])],
+            "npc-init-economy" when args.Length==11=>[EconomicSeed(args)],
             "npc-session" when args.Length==5=>null,
             "npc-inspect" when args.Length==3=>null,
             _=>throw new ArgumentException("invalid_npc_command")
@@ -44,6 +45,13 @@ internal static class NpcLearningCli
             catch(Exception ex){Write(new{ok=false,error=ex.GetType().Name+": "+ex.Message});}
         }
         return 0;
+    }
+    private static LearningActorSeed EconomicSeed(string[] args)
+    {
+        if(args[10].Length>8192)throw new InvalidDataException("recipe_seed_size_limit");
+        List<long> recipes=JsonSerializer.Deserialize<List<long>>(args[10])??throw new InvalidDataException("explicit_recipe_list_required");
+        return new(Number(args[3]),checked((int)Number(args[4])),checked((int)Number(args[5])),100,
+            [new(3,checked((int)Number(args[6])),checked((int)Number(args[7])),0)],Economy:new(){Cash=Number(args[8]),ForgetTask1941=Number(args[9]),Skill3Recipes=recipes});
     }
     private static string? ReadBoundedLine()
     {

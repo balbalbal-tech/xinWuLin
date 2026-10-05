@@ -10,7 +10,13 @@ namespace Jianxia2.BusinessScripts;
 public sealed record NpcToken(string Key,int Generation);
 public sealed record SourceNpc(NpcToken Token,string Name,string Template,int Map,int X,int Y,string CoordinateSpace);
 public sealed record LifeSkill(int Id,int Level,int Maximum,int LearningFlag);
-public sealed record LearningActorSeed(long Id,int Generation,int Level,int Map,IReadOnlyList<LifeSkill> Skills,int X=1607,int Y=2970);
+public sealed class NpcEconomy
+{
+    public long? Cash {get;set;}
+    public long? ForgetTask1941 {get;set;}
+    public List<long>? Skill3Recipes {get;set;}
+}
+public sealed record LearningActorSeed(long Id,int Generation,int Level,int Map,IReadOnlyList<LifeSkill> Skills,int X=1607,int Y=2970,NpcEconomy? Economy=null);
 public sealed class LearningActor
 {
     [JsonRequired] public long Id {get;set;}
@@ -21,8 +27,10 @@ public sealed class LearningActor
     [JsonRequired] public int Y {get;set;}
     [JsonRequired] public long Revision {get;set;}=1;
     [JsonRequired] public Dictionary<int,LifeSkill> Skills {get;set;}=[];
+    // Absent in older saves means Unknown, never an implicit zero wallet/task.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public NpcEconomy? Economy {get;set;}
 }
-public sealed record LearningEvent(long Sequence,long Player,string Kind,string TextBase64,List<string> ChoicesBase64,int SkillId=0);
+public sealed record LearningEvent(long Sequence,long Player,string Kind,string TextBase64,List<string> ChoicesBase64,int SkillId=0,long Value=0,List<long>? RecipeIds=null,long TargetEntity=0);
 public sealed class LearningState
 {
     [JsonRequired] public string RuntimeMode {get;set;}=NpcLearningService.Mode;
@@ -43,9 +51,12 @@ public sealed record LearningHistoryPage(IReadOnlyList<LearningEvent> Events,str
 public sealed class NpcLearningService : IDisposable
 {
     public const string Mode="gs-business-lua55-npc-learning-v1";
+    internal const int EventWindow=128,ReservedEventsPerEntry=8;
+    internal const int MaximumActorDataBytes=2*1024*1024,ActorGrowthReserveBytes=512,MaximumEventBytes=24*1024;
     public static readonly SourceNpc LiFengShou=new(new("gs-script:100:1607:2970:li-feng-shou",1),"李丰收","村中少年",100,1607,2970,"GS script CreateNpc arguments");
     private static readonly JsonSerializerOptions Json=new(){WriteIndented=true,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow};
-    private static readonly HashSet<string> Implemented=["luaLearnLifeSkill","LearnYes","LearnNo","Info","lifeskill_Info","exit_dialog"];
+    private static readonly HashSet<string> Implemented=["luaLearnLifeSkill","LearnYes","LearnNo","Info","lifeskill_Info","exit_dialog",
+        "update_max_skill_level","update_max_skill_level_ensure","forget_life_skill","forget_now"];
     private readonly object _gate=new();
     private readonly byte[] _module;
     private readonly FileStream _lease;
@@ -61,9 +72,10 @@ public sealed class NpcLearningService : IDisposable
     internal Action<DialogHostCall>? BeforeHostCall {get;set;}
     internal Action? BeforeSave {get;set;}
     internal Func<DialogHostCall,DialogHostReply>? LearningOutcomeOverride {get;set;}
+    internal Func<DialogHostCall,DialogHostReply>? AbandonOutcomeOverride {get;set;}
     private sealed record ArchiveBlock(long First,long Last,string PreviousHash,List<LearningEvent> Events);
 
-    private sealed class Option(string token,string callback,bool available) {internal string Token=token,Callback=callback;internal bool Available=available;}
+    private sealed class Option(string token,string callback,string? reason) {internal string Token=token,Callback=callback;internal bool Available=reason is null;internal string? Reason=reason;}
     private sealed class Session(ActorToken actor,NpcToken npc,LuaVm vm,long revision)
     {
         internal string Id=Guid.NewGuid().ToString("N");internal ActorToken Actor=actor;internal NpcToken Npc=npc;internal LuaVm Vm=vm;
@@ -89,7 +101,7 @@ public sealed class NpcLearningService : IDisposable
             else
             {
                 if(newActors is null || newActors.Count==0)throw new InvalidOperationException("explicit_new_actors_required");
-                _state=new();foreach(var a in newActors)_state.Actors.Add(a.Id,new(){Id=a.Id,Generation=a.Generation,Level=a.Level,Map=a.Map,X=a.X,Y=a.Y,Skills=a.Skills.ToDictionary(x=>x.Id)});
+                _state=new();foreach(var a in newActors)_state.Actors.Add(a.Id,new(){Id=a.Id,Generation=a.Generation,Level=a.Level,Map=a.Map,X=a.X,Y=a.Y,Skills=a.Skills.ToDictionary(x=>x.Id),Economy=OwnEconomy(a.Economy)});
             }
             Validate(_state);
             if(_state.ArchiveHead!="")ReadArchive(_state.ArchiveHead,_state.FirstRetainedSequence-1);
@@ -117,6 +129,7 @@ public sealed class NpcLearningService : IDisposable
         lock(_gate)
         {
             GuardIdle();LearningActor player=CheckIdentity(actor,npc);
+            string? admission=EntryAdmission(player,"main");if(admission is not null)return new(false,!_dirty,admission,null,null);
             if(!PrepareEventRoom())return new(false,false,"history_checkpoint_failed_before_effects",null,null);
             CloseSession(actor.Id);
             foreach(Session expired in _sessions.Values.Where(s=>_time.GetElapsedTime(s.IssuedAt)>=TimeSpan.FromMinutes(2)).ToArray())CloseSession(expired.Actor.Id);
@@ -138,7 +151,8 @@ public sealed class NpcLearningService : IDisposable
             if(player.Revision!=session.ActorRevision || _time.GetElapsedTime(session.IssuedAt)>=TimeSpan.FromMinutes(2))
             {CloseSession(actor.Id);throw new InvalidOperationException("expired_dialogue");}
             if(!session.Options.TryGetValue(optionToken,out Option? option))throw new InvalidOperationException("option_not_issued_to_session");
-            if(!option.Available)return new(false,!_dirty,"feature_not_implemented",null,CopyView(session.View));
+            if(!option.Available)return new(false,!_dirty,option.Reason??"feature_not_implemented",null,CopyView(session.View));
+            string? admission=EntryAdmission(player,option.Callback);if(admission is not null)return new(false,!_dirty,admission,null,CopyView(session.View));
             if(!PrepareEventRoom())return new(false,false,"history_checkpoint_failed_before_effects",null,CopyView(session.View));
             // Invalidate ALL old choices before any Lua or managed business effect.
             session.Options.Clear();session.View=null;session.Revision++;
@@ -174,11 +188,50 @@ public sealed class NpcLearningService : IDisposable
                 if(call.C!=1 || call.D!=79 || call.E!=0)throw new InvalidOperationException("unsupported_learning_parameters");
                 if(LearningOutcomeOverride is not null)return LearningOutcomeOverride(call);
                 if(player.Skills.ContainsKey(3))throw new InvalidOperationException("already_learned_host_conflict");
-                player.Skills.Add(3,new(3,1,79,0));player.Revision++;session.ActorRevision=player.Revision;
+                long learningRevision=NextRevision(player);player.Skills.Add(3,new(3,1,79,0));Changed(player,session,learningRevision);
                 Emit(player.Id,"skill-learned",[],[],3);return DialogHostReply.Integer(1);
             case 23:PublishMenu(session,call.Payload);return DialogHostReply.Nil;
             case 24:Emit(player.Id,"Talk",SingleString(call.Payload),[]);return DialogHostReply.Nil;
             case 25:Emit(player.Id,"Msg2Player",SingleString(call.Payload),[]);return DialogHostReply.Nil;
+            case 26:CheckSkillRequest(call.A,call.B);return DialogHostReply.Integer(RequireSkill(player).Maximum);
+            case 27:
+                if(call.A<=0)throw new InvalidOperationException("invalid_payment");
+                NpcEconomy payment=RequireCash(player);if(payment.Cash!.Value<call.A)return DialogHostReply.Integer(0);
+                long paymentRevision=NextRevision(player);payment.Cash-=call.A;Changed(player,session,paymentRevision);Emit(player.Id,"cash",[],[],value:-call.A);return DialogHostReply.Integer(1);
+            case 28:
+                CheckSkillRequest(call.A,call.B);LifeSkill current=RequireSkill(player);
+                if(call.C!=99||current.Level>99)throw new InvalidOperationException("unsupported_skill_maximum");
+                long maximumRevision=NextRevision(player);player.Skills[3]=current with{Maximum=99};Changed(player,session,maximumRevision);Emit(player.Id,"skill-maximum",[],[],3,99);return DialogHostReply.Nil;
+            case 29:
+                byte[] sound=SingleString(call.Payload);
+                if(!sound.AsSpan().SequenceEqual("\\sound\\sound_i016.wav"u8))throw new InvalidOperationException("unsupported_sound_event");
+                Emit(player.Id,"sound",sound,[]);return DialogHostReply.Nil;
+            case 30:return DialogHostReply.Integer(player.Id); // NEW owned render-target mapping, not a GS memory index.
+            case 31:
+                if(call.A!=player.Id||call.B!=905||call.C!=0||call.D!=0)throw new InvalidOperationException("unsupported_actor_effect");
+                Emit(player.Id,"actor-sfx",[],[],value:905,target:player.Id);return DialogHostReply.Nil;
+            case 32:
+                if(call.A!=1941||player.Economy?.ForgetTask1941 is null)throw new InvalidOperationException("forget_task_state_unknown");
+                if(player.Economy.ForgetTask1941==long.MaxValue)throw new InvalidOperationException("counter_overflow"); // NEW admission, before the source Pay.
+                return DialogHostReply.Integer(player.Economy.ForgetTask1941.Value);
+            case 33:
+                if(call.A!=1941||player.Economy?.ForgetTask1941 is null)throw new InvalidOperationException("forget_task_state_unknown");
+                if(call.B!=checked(player.Economy.ForgetTask1941.Value+1))throw new InvalidOperationException("unexpected_forget_counter_update");
+                long taskRevision=NextRevision(player);player.Economy.ForgetTask1941=call.B;Changed(player,session,taskRevision);Emit(player.Id,"task1941",[],[],value:call.B);return DialogHostReply.Nil;
+            case 34:
+                CheckSkillRequest(call.A,call.B);RequireSkill(player);
+                if(player.Economy?.Skill3Recipes is null)throw new InvalidOperationException("recipe_ownership_unknown");
+                if(AbandonOutcomeOverride is not null)return AbandonOutcomeOverride(call);
+                long abandonRevision=NextRevision(player);
+                List<long> removed=player.Economy.Skill3Recipes.ToList();
+                // NEW owned-adapter policy: remove this held skill and its explicitly
+                // supplied recipes only. No original recipe mapping is invented.
+                player.Skills.Remove(3);player.Economy.Skill3Recipes.Clear();Changed(player,session,abandonRevision);
+                Emit(player.Id,"skill-forgotten",[],[],3,recipes:removed);return DialogHostReply.Integer(1);
+            case 35:
+                if(call.A<=0)throw new InvalidOperationException("invalid_refund");NpcEconomy refund=RequireCash(player);
+                long refunded=checked(refund.Cash!.Value+call.A),refundRevision=NextRevision(player);
+                refund.Cash=refunded;Changed(player,session,refundRevision);Emit(player.Id,"cash",[],[],value:call.A);return DialogHostReply.Integer(1);
             default:throw new InvalidOperationException("unknown_dialogue_host_api");
         }
     }
@@ -191,9 +244,9 @@ public sealed class NpcLearningService : IDisposable
         {
             byte[] raw=ReadString(payload,ref offset);originals.Add(Convert.ToBase64String(raw));int separator=Array.LastIndexOf(raw,(byte)'/');
             if(separator<0)throw new InvalidDataException("dialogue_callback_separator");
-            string callback=Encoding.ASCII.GetString(raw.AsSpan(separator+1));bool available=Implemented.Contains(callback);
-            string token=Guid.NewGuid().ToString("N");options.Add(token,new(token,callback,available));
-            views.Add(new(token,Convert.ToBase64String(raw.AsSpan(0,separator)),available,available?null:"pending_source_branch"));
+            string callback=Encoding.ASCII.GetString(raw.AsSpan(separator+1));string? reason=UnavailableReason(callback,_state.Actors[session.Actor.Id]);
+            string token=Guid.NewGuid().ToString("N");options.Add(token,new(token,callback,reason));
+            views.Add(new(token,Convert.ToBase64String(raw.AsSpan(0,separator)),reason is null,reason));
         }
         if(offset!=payload.Length)throw new InvalidDataException("dialogue_payload_tail");
         Emit(session.Actor.Id,"Say",title,originals);session.Options=options;session.IssuedAt=_time.GetTimestamp();session.Revision++;
@@ -210,6 +263,27 @@ public sealed class NpcLearningService : IDisposable
     private static byte[] SingleString(byte[] data){int offset=0;byte[] s=ReadString(data,ref offset);if(offset!=data.Length)throw new InvalidDataException("dialogue_message_tail");return s;}
     private static DialogueView? CopyView(DialogueView? view)=>view is null?null:view with{Options=view.Options.ToArray()};
     private static void CheckSkillRequest(long genre,long id){if(genre!=0 || id!=3)throw new InvalidOperationException("unsupported_life_skill");}
+    private static NpcEconomy? OwnEconomy(NpcEconomy? e)=>e is null?null:new(){Cash=e.Cash,ForgetTask1941=e.ForgetTask1941,Skill3Recipes=e.Skill3Recipes?.ToList()};
+    private static NpcEconomy RequireCash(LearningActor player)=>player.Economy?.Cash is null?throw new InvalidOperationException("cash_state_unknown"):player.Economy;
+    private static LifeSkill RequireSkill(LearningActor player)=>player.Skills.TryGetValue(3,out LifeSkill? value)?value:throw new InvalidOperationException("required_skill_missing");
+    private static long NextRevision(LearningActor player)=>checked(player.Revision+1);
+    private static void Changed(LearningActor player,Session session,long next){player.Revision=next;session.ActorRevision=next;}
+    private string? EntryAdmission(LearningActor player,string entry)
+    {
+        int changes=entry switch{"LearnYes"=>1,"update_max_skill_level_ensure"=>2,"forget_now"=>3,_=>0};
+        if(player.Revision>long.MaxValue-changes)return "revision_admission_refused";
+        if(ActorDataBytes(_state)>MaximumActorDataBytes-ActorGrowthReserveBytes)return "actor_data_budget_exceeded";
+        return null;
+    }
+    internal static int ActorDataBytes(LearningState state)=>JsonSerializer.SerializeToUtf8Bytes(new{Actors=state.Actors},Json).Length;
+    private static int EventBytes(LearningEvent entry)=>JsonSerializer.SerializeToUtf8Bytes(new{Events=new[]{entry}},Json).Length;
+    private static string? UnavailableReason(string callback,LearningActor player)
+    {
+        if(!Implemented.Contains(callback))return "feature_not_implemented";
+        if(callback is "update_max_skill_level" or "update_max_skill_level_ensure")return player.Economy?.Cash is null?"required_economy_state_unknown":null;
+        if(callback is "forget_life_skill" or "forget_now")return player.Economy?.Cash is null||player.Economy.ForgetTask1941 is null||player.Economy.Skill3Recipes is null?"required_economy_state_unknown":null;
+        return null;
+    }
     private LearningActor CheckIdentity(ActorToken actor,NpcToken npc)
     {
         if(npc!=LiFengShou.Token)throw new InvalidOperationException("unknown_or_stale_npc");
@@ -217,18 +291,20 @@ public sealed class NpcLearningService : IDisposable
         if(player.Map!=LiFengShou.Map)throw new InvalidOperationException("npc_not_in_actor_map");
         return player;
     }
-    private void Emit(long player,string kind,byte[] text,List<string> choices,int skill=0)
+    private void Emit(long player,string kind,byte[] text,List<string> choices,int skill=0,long value=0,List<long>? recipes=null,long target=0)
     {
-        if(_state.Events.Count>=128)throw new InvalidOperationException("event_reservation_exhausted");
-        _state.Events.Add(new(_state.NextSequence++,player,kind,Convert.ToBase64String(text),choices,skill));
+        if(_state.Events.Count>=EventWindow)throw new InvalidOperationException("event_reservation_exhausted");
+        LearningEvent entry=new(_state.NextSequence,player,kind,Convert.ToBase64String(text),choices,skill,value,recipes,target);
+        if(EventBytes(entry)>MaximumEventBytes)throw new InvalidDataException("event_byte_budget_exceeded");
+        _state.NextSequence++;_state.Events.Add(entry);
     }
-    // NEW bounded history: reserve four effects before invoking Lua. The audited
-    // entries emit at most three. Old messages remain in immutable hash archives.
+    // NEW bounded history: reserve eight effects before invoking Lua. The audited
+    // entries emit at most five. Old messages remain in immutable hash archives.
     // The snapshot's hash head commits the chain; failed commits leave harmless
     // unreferenced files, not an authority that a later divergent run must adopt.
     private bool PrepareEventRoom()
     {
-        if(_state.Events.Count<=124)return true;
+        if(_state.Events.Count<=EventWindow-ReservedEventsPerEntry)return true;
         List<LearningEvent> original=_state.Events;long oldFirst=_state.FirstRetainedSequence;string oldHead=_state.ArchiveHead;bool oldDirty=_dirty;
         try
         {
@@ -282,14 +358,21 @@ public sealed class NpcLearningService : IDisposable
             LearningActor a=pair.Value;
             if(a is null||a.Id!=pair.Key||a.Id<=0||a.Generation<=0||a.Level<1||a.Map<=0||a.Revision<1||a.Skills is null||a.Skills.Count>7)throw new InvalidDataException("learning_actor_state");
             foreach(var skill in a.Skills)if(skill.Value is null||skill.Key!=skill.Value.Id||skill.Key is <1 or >7||skill.Value.Level is <1 or >99||skill.Value.Maximum<skill.Value.Level||skill.Value.Maximum>99)throw new InvalidDataException("learning_skill_state");
+            if(a.Economy is NpcEconomy e && (e.Cash is <0 || e.Skill3Recipes is {Count:>256} || (e.Skill3Recipes is not null && (e.Skill3Recipes.Any(id=>id<=0)||e.Skill3Recipes.Distinct().Count()!=e.Skill3Recipes.Count||(!a.Skills.ContainsKey(3)&&e.Skill3Recipes.Count!=0)))))throw new InvalidDataException("npc_economy_state");
         }
         long sequence=state.FirstRetainedSequence-1;
         foreach(var e in state.Events)
         {
-            if(e is null||e.Sequence!=++sequence||!state.Actors.ContainsKey(e.Player)||e.Kind is not("Say" or "Talk" or "Msg2Player" or "skill-learned")||e.ChoicesBase64 is null||e.ChoicesBase64.Count>16)throw new InvalidDataException("learning_event_state");
+            if(e is null||e.Sequence!=++sequence||!state.Actors.ContainsKey(e.Player)||e.Kind is not("Say" or "Talk" or "Msg2Player" or "skill-learned" or "cash" or "skill-maximum" or "sound" or "actor-sfx" or "task1941" or "skill-forgotten")||e.ChoicesBase64 is null||e.ChoicesBase64.Count>16||e.RecipeIds is {Count:>256})throw new InvalidDataException("learning_event_state");
             if(Convert.FromBase64String(e.TextBase64).Length>4096||e.ChoicesBase64.Any(x=>Convert.FromBase64String(x).Length>4096))throw new InvalidDataException("learning_event_size");
         }
         if(state.NextSequence!=sequence+1)throw new InvalidDataException("learning_event_sequence");
+        // NEW persisted bounds: <=2 MiB exact root-formatted actor section plus
+        // <=128 * 24 KiB events and small metadata remain below the 8 MiB reader.
+        // 512 actor bytes are reserved before every effectful entry; the pinned
+        // source can grow only one fixed skill record or a bounded scalar.
+        if(ActorDataBytes(state)>MaximumActorDataBytes)throw new InvalidDataException("actor_data_budget_exceeded");
+        if(state.Events.Any(e=>EventBytes(e)>MaximumEventBytes))throw new InvalidDataException("event_byte_budget_exceeded");
     }
     public static string Decode(string base64)=>Gbk().GetString(Convert.FromBase64String(base64));
     private static byte[] Encode(string text)=>Gbk().GetBytes(text);

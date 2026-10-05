@@ -96,8 +96,9 @@ static int host_call(lua_State *L) {
 static int initialize(lua_State *L) {
     business_lua *r=owner(L);
     if (r->dialog) {
-        const char *names[]={"GetWorldPos","GetTargetNpcName","IsSubSystemOpen","GetLifeSkillLevel","GetLevel","GetLifeSkillsNum","LearnLifeSkill","Say","Talk","Msg2Player"};
-        for(int i=0;i<10;i++) { lua_pushinteger(L,16+i);lua_pushcclosure(L,dialog_call,1);lua_setglobal(L,names[i]); }
+        const char *names[]={"GetWorldPos","GetTargetNpcName","IsSubSystemOpen","GetLifeSkillLevel","GetLevel","GetLifeSkillsNum","LearnLifeSkill","Say","Talk","Msg2Player",
+            "GetLifeSkillMaxLevel","Pay","SetLifeSkillMaxLevel","PlaySound","PIdx2NpcIdx","SetCurrentNpcSFX","GetTask","SetTask","AbandonLifeSkill","Earn"};
+        for(size_t i=0;i<sizeof names/sizeof *names;i++) { lua_pushinteger(L,16+(lua_Integer)i);lua_pushcclosure(L,dialog_call,1);lua_setglobal(L,names[i]); }
         luaopen_string(L);lua_getfield(L,-1,"format");lua_setglobal(L,"format");lua_pop(L,1);
         /* Do not expose the remaining string functions through a string metatable. */
         lua_pushliteral(L,"");lua_pushnil(L);lua_setmetatable(L,-2);lua_pop(L,1);
@@ -167,7 +168,8 @@ static int run_entry(business_lua *r,int64_t player,const char *entry) {
 }
 EXPORT int business_lua_run(business_lua *r,int64_t player) { return run_entry(r,player,"OnDeath"); }
 EXPORT int business_lua_run_dialog(business_lua *r,int64_t player,const char *entry) {
-    const char *allowed[]={"main","luaLearnLifeSkill","LearnYes","LearnNo","Info","lifeskill_Info","exit_dialog"};
+    const char *allowed[]={"main","luaLearnLifeSkill","LearnYes","LearnNo","Info","lifeskill_Info","exit_dialog",
+        "update_max_skill_level","update_max_skill_level_ensure","forget_life_skill","forget_now"};
     if (!r || !r->dialog || !entry) return -1;
     for(size_t i=0;i<sizeof allowed/sizeof *allowed;i++) if(strcmp(entry,allowed[i])==0) return run_entry(r,player,allowed[i]);
     return -1;
@@ -193,8 +195,16 @@ static int dialog_call(lua_State *L) {
     if(!context_ok)return luaL_error(L,"player_context_changed");
     int count=lua_gettop(L);int64_t args[5]={0,0,0,0,0},one=0,two=0,three=0;
     unsigned char input[16384],output[4096];size_t length=0,out_length=0;int kind=0,number_count=0;
-    if(op<=22) {
-        int expected=op==18||op==21?1:op==19?2:op==22?5:0;
+    if(op<=22 || (op>=26 && op<=35 && op!=29)) {
+        int expected;
+        switch(op) {
+            case 18:case 21:case 27:case 32:case 35:expected=1;break;
+            case 19:case 26:case 33:case 34:expected=2;break;
+            case 28:expected=3;break;
+            case 31:expected=4;break;
+            case 22:expected=5;break;
+            default:expected=0;break;
+        }
         if(count!=expected)return luaL_error(L,"dialog_argument_count");
         for(int i=0;i<expected;i++) { if(!lua_isinteger(L,i+1))return luaL_error(L,"dialog_integer_required");args[i]=(int64_t)lua_tointeger(L,i+1); }
     } else if(op==23) { /* Say(title,count,table) or Say(title,count,choice...) */
@@ -212,7 +222,7 @@ static int dialog_call(lua_State *L) {
         if(count!=3 || !lua_isinteger(L,1) || lua_tointeger(L,1)!=1 || lua_type(L,2)!=LUA_TSTRING || lua_rawlen(L,2)!=0)
             return luaL_error(L,"dialog_talk_contract");
         frame_string(L,3,input,&length,sizeof input);
-    } else if(op==25) {
+    } else if(op==25 || op==29) {
         if(count!=1)return luaL_error(L,"dialog_argument_count");
         frame_string(L,1,input,&length,sizeof input);
     } else return luaL_error(L,"unknown_dialog_operation");
