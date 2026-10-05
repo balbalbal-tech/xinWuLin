@@ -66,3 +66,7 @@ Lua版权与MIT全文见[许可](../../server-business/ModernLua/LUA-LICENSE.txt
 ## 有限站点场景接入
 
 [站点展示桥](STATION_PRESENTATION.md)复用已认证Business入口，将本人获准的GS李丰收站点显示到原泉州素材；[验收](STATION_PRESENTATION_VALIDATION.md)分开记录引擎取消测试和实际鼠键业务。此NEW映射不改变GS位置，不引入全局坐标变换/自由移动；其它目的地明确退回真实状态界面。
+
+## 普通战斗下一闭环的静态依据
+
+[路线比较与计划](COMBAT_VERTICAL_SLICE_PLAN.md)和[已复核有限算术](COMBAT_ARITHMETIC_EVIDENCE.md)保存7份原来源、UseAR虚表链、攻击取值/命中/因素/概率边界及42个静态推导向量。此片不改任何运行入口；普通最终HP/死亡仍未闭合，不能称新增战斗功能。

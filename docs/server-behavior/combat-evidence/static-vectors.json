@@ -1,0 +1,559 @@
+{
+  "status": "static-derived finite arithmetic vectors; not original GS execution or complete damage acceptance",
+  "domain": [
+    "All int32 intermediate arithmetic and float-to-int32 conversions stay representable except explicit uint32 LCG wrap",
+    "Default IEEE nearest-even input/multiply float32 environment; original process MXCSR unobserved",
+    "Hit uses nonboth flag0x200 branch and config A10 B10 min5 max95",
+    "Factor uses ordinary nonproxy stats, excludes later damage settlement; cap adjustment absent or identity",
+    "Attack mode0 sampling vectors have positive nonoverflowing sum, ordered endpoints, supplied nonnegative libc rand draw and explicit post-sample override branch; attack-11 instead tests the sum<=0 early return",
+    "Probability effective level difference explicitly supplied, excludes type13 owner correction",
+    "No actor template parsing, stat initialization, random stream seeding, final HP or death claim"
+  ],
+  "hit": [
+    {
+      "id": "hit-1",
+      "H": 0,
+      "D": 100,
+      "bonus": 0,
+      "reduce": 0,
+      "A": 10,
+      "B": 10,
+      "minRate": 5,
+      "maxRate": 95,
+      "expected": 5
+    },
+    {
+      "id": "hit-2",
+      "H": 9,
+      "D": 100,
+      "bonus": 0,
+      "reduce": 0,
+      "A": 10,
+      "B": 10,
+      "minRate": 5,
+      "maxRate": 95,
+      "expected": 5
+    },
+    {
+      "id": "hit-3",
+      "H": 10,
+      "D": 100,
+      "bonus": 0,
+      "reduce": 0,
+      "A": 10,
+      "B": 10,
+      "minRate": 5,
+      "maxRate": 95,
+      "expected": 10
+    },
+    {
+      "id": "hit-4",
+      "H": 50,
+      "D": 100,
+      "bonus": 0,
+      "reduce": 0,
+      "A": 10,
+      "B": 10,
+      "minRate": 5,
+      "maxRate": 95,
+      "expected": 50
+    },
+    {
+      "id": "hit-5",
+      "H": 100,
+      "D": 100,
+      "bonus": 0,
+      "reduce": 0,
+      "A": 10,
+      "B": 10,
+      "minRate": 5,
+      "maxRate": 95,
+      "expected": 95
+    },
+    {
+      "id": "hit-6",
+      "H": 60,
+      "D": 100,
+      "bonus": 3,
+      "reduce": 8,
+      "A": 10,
+      "B": 10,
+      "minRate": 5,
+      "maxRate": 95,
+      "expected": 55
+    },
+    {
+      "id": "hit-7",
+      "H": 1,
+      "D": 0,
+      "bonus": 0,
+      "reduce": 0,
+      "A": 10,
+      "B": 10,
+      "minRate": 5,
+      "maxRate": 95,
+      "expected": 95
+    },
+    {
+      "id": "hit-8",
+      "H": 59,
+      "D": 100,
+      "bonus": 0,
+      "reduce": 0,
+      "A": 10,
+      "B": 10,
+      "minRate": 5,
+      "maxRate": 95,
+      "expected": 50
+    },
+    {
+      "id": "hit-9",
+      "H": -1,
+      "D": 3,
+      "bonus": 40,
+      "reduce": 0,
+      "A": 10,
+      "B": 10,
+      "minRate": 5,
+      "maxRate": 95,
+      "expected": 10
+    },
+    {
+      "id": "hit-10",
+      "H": 16777217,
+      "D": 167772170,
+      "bonus": 0,
+      "reduce": 0,
+      "A": 10,
+      "B": 10,
+      "minRate": 5,
+      "maxRate": 95,
+      "expected": 5
+    }
+  ],
+  "attack": [
+    {
+      "id": "attack-1",
+      "low": 100,
+      "high": 110,
+      "mode": 0,
+      "cRandDraw": 0,
+      "override": "none",
+      "expected": 100
+    },
+    {
+      "id": "attack-2",
+      "low": 100,
+      "high": 110,
+      "mode": 0,
+      "cRandDraw": 9,
+      "override": "none",
+      "expected": 109
+    },
+    {
+      "id": "attack-3",
+      "low": 100,
+      "high": 110,
+      "mode": 0,
+      "cRandDraw": 10,
+      "override": "none",
+      "expected": 100
+    },
+    {
+      "id": "attack-4",
+      "low": 100,
+      "high": 110,
+      "mode": 0,
+      "cRandDraw": 21,
+      "override": "none",
+      "expected": 101
+    },
+    {
+      "id": "attack-5",
+      "low": 100,
+      "high": 110,
+      "mode": 0,
+      "cRandDraw": 1,
+      "override": "max",
+      "expected": 110
+    },
+    {
+      "id": "attack-6",
+      "low": 100,
+      "high": 110,
+      "mode": 0,
+      "cRandDraw": 1,
+      "override": "midpoint",
+      "expected": 105
+    },
+    {
+      "id": "attack-7",
+      "low": 100,
+      "high": 100,
+      "mode": 0,
+      "cRandDraw": 0,
+      "override": "none",
+      "expected": 100
+    },
+    {
+      "id": "attack-8",
+      "low": 100,
+      "high": 111,
+      "mode": 1,
+      "cRandDraw": 0,
+      "override": "none",
+      "expected": 100
+    },
+    {
+      "id": "attack-9",
+      "low": 100,
+      "high": 111,
+      "mode": 2,
+      "cRandDraw": 0,
+      "override": "none",
+      "expected": 111
+    },
+    {
+      "id": "attack-10",
+      "low": 100,
+      "high": 111,
+      "mode": 3,
+      "cRandDraw": 0,
+      "override": "none",
+      "expected": 105
+    },
+    {
+      "id": "attack-11",
+      "low": -10,
+      "high": 10,
+      "mode": 0,
+      "cRandDraw": 0,
+      "override": "none",
+      "expected": 0,
+      "branch": "signed sum zero early return; no sampling/override"
+    }
+  ],
+  "factor": [
+    {
+      "id": "factor-1",
+      "stats": {
+        "A": 3,
+        "B": 3,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "factors": {
+        "A": 50,
+        "B": 50,
+        "C": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0,
+        "X": 0,
+        "Y": 50,
+        "Z": 0
+      },
+      "attack": 0,
+      "weapon": 0,
+      "level": 1,
+      "expected": 3
+    },
+    {
+      "id": "factor-2",
+      "stats": {
+        "A": -3,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "factors": {
+        "A": 50,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0,
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "attack": 0,
+      "weapon": 0,
+      "level": 1,
+      "expected": -1
+    },
+    {
+      "id": "factor-3",
+      "stats": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "factors": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0,
+        "X": 100,
+        "Y": 0,
+        "Z": 0
+      },
+      "attack": 123,
+      "weapon": 0,
+      "level": 1,
+      "expected": 123
+    },
+    {
+      "id": "factor-4",
+      "stats": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "factors": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 0,
+        "F": 0,
+        "X": 500,
+        "Y": 0,
+        "Z": 0
+      },
+      "attack": 123,
+      "weapon": 0,
+      "level": 10,
+      "expected": 615
+    },
+    {
+      "id": "factor-5",
+      "stats": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "factors": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 0,
+        "F": 50,
+        "X": 0,
+        "Y": 0,
+        "Z": 7
+      },
+      "attack": 0,
+      "weapon": 3,
+      "level": 1,
+      "expected": 8
+    }
+  ],
+  "probability": [
+    {
+      "id": "probability-1",
+      "PA": 25,
+      "PB": 0,
+      "PC": 0,
+      "PD": 100,
+      "PX": 0,
+      "attack": 80,
+      "effectiveLevelDifference": 0,
+      "level": 1,
+      "expected": 20,
+      "computedDamageNotInput": 999
+    },
+    {
+      "id": "probability-2",
+      "PA": 0,
+      "PB": 50,
+      "PC": 0,
+      "PD": 100,
+      "PX": 0,
+      "attack": 80,
+      "effectiveLevelDifference": 1,
+      "level": 1,
+      "expected": 50
+    },
+    {
+      "id": "probability-3",
+      "PA": 0,
+      "PB": 0,
+      "PC": 75,
+      "PD": 100,
+      "PX": 0,
+      "attack": 80,
+      "effectiveLevelDifference": 0,
+      "level": 3,
+      "expected": 2
+    },
+    {
+      "id": "probability-4",
+      "PA": 25,
+      "PB": 7,
+      "PC": 75,
+      "PD": 50,
+      "PX": 3,
+      "attack": 80,
+      "effectiveLevelDifference": 2,
+      "level": 3,
+      "expected": 21
+    },
+    {
+      "id": "probability-5",
+      "PA": 0,
+      "PB": 0,
+      "PC": 0,
+      "PD": 100,
+      "PX": 100,
+      "attack": 80,
+      "effectiveLevelDifference": 0,
+      "level": 1,
+      "expected": 100
+    },
+    {
+      "id": "probability-6",
+      "PA": 0,
+      "PB": 0,
+      "PC": 0,
+      "PD": 100,
+      "PX": -5,
+      "attack": 80,
+      "effectiveLevelDifference": 0,
+      "level": 1,
+      "expected": 0
+    },
+    {
+      "id": "probability-7",
+      "PA": 0,
+      "PB": 0,
+      "PC": 0,
+      "PD": 100,
+      "PX": 150,
+      "attack": 80,
+      "effectiveLevelDifference": 0,
+      "level": 1,
+      "expected": 150
+    }
+  ],
+  "cap": [
+    {
+      "id": "cap-0",
+      "damage": 100,
+      "M": 0,
+      "adjustment": "absent_or_identity",
+      "expected": 100
+    },
+    {
+      "id": "cap--1",
+      "damage": 100,
+      "M": -1,
+      "adjustment": "absent_or_identity",
+      "expected": 100
+    },
+    {
+      "id": "cap-99",
+      "damage": 100,
+      "M": 99,
+      "adjustment": "absent_or_identity",
+      "expected": 99
+    }
+  ],
+  "rng": [
+    {
+      "id": "strict-equal-fails",
+      "seed": 0,
+      "probabilities": [
+        73
+      ],
+      "expected": [
+        {
+          "seed": 29573,
+          "draw": 73,
+          "pass": false
+        }
+      ]
+    },
+    {
+      "id": "strict-next-passes",
+      "seed": 0,
+      "probabilities": [
+        74
+      ],
+      "expected": [
+        {
+          "seed": 29573,
+          "draw": 73,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "zero-consumes",
+      "seed": 0,
+      "probabilities": [
+        0
+      ],
+      "expected": [
+        {
+          "seed": 29573,
+          "draw": 73,
+          "pass": false
+        }
+      ]
+    },
+    {
+      "id": "hundred-consumes",
+      "seed": 0,
+      "probabilities": [
+        100
+      ],
+      "expected": [
+        {
+          "seed": 29573,
+          "draw": 73,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "negative-consumes",
+      "seed": 0,
+      "probabilities": [
+        -1
+      ],
+      "expected": [
+        {
+          "seed": 29573,
+          "draw": 73,
+          "pass": false
+        }
+      ]
+    },
+    {
+      "id": "overhundred-consumes",
+      "seed": 0,
+      "probabilities": [
+        101
+      ],
+      "expected": [
+        {
+          "seed": 29573,
+          "draw": 73,
+          "pass": true
+        }
+      ]
+    }
+  ]
+}
