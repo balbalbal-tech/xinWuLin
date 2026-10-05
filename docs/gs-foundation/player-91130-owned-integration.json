@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "stage": 167,
+  "parentBaseline": "68b232d0d005c93694255a197a1f18fbc775165a",
+  "manifestSha256": "758987f745b80d7953f1559667337f6e818e8170bce9bddf4c5f818d478b45d3",
+  "sourceOnlyFrozenFiles": 50,
+  "payloadFiles": 26,
+  "unchangedDependencies": 24,
+  "productionChanges": {
+    "shared": 1,
+    "newFiles": 2,
+    "sharedDelta": "One fixed4f6aee factory line; prior factory bytes unchanged"
+  },
+  "parentIndependentValidation": {
+    "sourceOnlyFiles": 50,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "perConfiguration": {
+      "groups": 11,
+      "assertions": 3918,
+      "boundedFailures": 62,
+      "warnings": 0,
+      "errors": 0
+    },
+    "sourceMemberFdes": 15,
+    "sourceParentSupportFdes": 5,
+    "sourceNegativeCases": 138,
+    "exactReversibleSharedDelta": true,
+    "cleanServer": {
+      "publishedSourceCommit": "68b232d0d005c93694255a197a1f18fbc775165a",
+      "sourceFiles": 318,
+      "overlays": [
+        {
+          "path": "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs",
+          "sha256": "c3f1203eb1dbbf64ef7bfeccea24e4cb5c2607c6869ce6df7cd3b113173bb580"
+        },
+        {
+          "path": "server/GS/PlayerChild91130/Recovered_PlayerChild91130.cs",
+          "sha256": "53a5551c712a8c991c9fef08fd1237e93a1df237901e955a6877ea31bff9c752"
+        },
+        {
+          "path": "server/GS/PlayerChild91130/GsFoundation.PlayerChild91130.csproj",
+          "sha256": "a4484b64c0de6a7da635685e830821ed068ff81232c890ee843787c2a1bf29f6"
+        }
+      ],
+      "mainCompileItems": 196,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/",
+        "GS/AsyncStream/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "2a9b85bbb24af15b697d638b9b2c635149890fb30244b32385894fbb5b03a5ea",
+        "GsFoundation.SetupPayload.dll": "92478dc19d4ae3f118bd1d30f8f67967d37ef290dfb2c8842672e8245e2aa21e",
+        "GsFoundation.SetupSend.LinuxX64.dll": "fc0f9bfa064b65403a08604c3e4b0647afbbf9d171f9c66739d5a89970cfc492",
+        "GsFoundation.SocketStartup.dll": "df91fe35f3f5b798d85f5f9f35ec306738e1adbc384dd6f1b258970e1365e647",
+        "GsFoundation.AsyncStream.dll": "c6c6f9ea69cde6077b0bf0c8d12c48ca17112d551836b940481221d242532542"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverExecuted": false,
+      "originalGsExecuted": false
+    }
+  },
+  "workerValidation": {
+    "actualBuilds": 27,
+    "warnings": 0,
+    "errors": 0,
+    "attributeBeforeCurrentConfigurations": [
+      "Debug",
+      "Release"
+    ],
+    "attributeAssertionsPerRun": 713693,
+    "attributeGroups": 14,
+    "attributeRawOutputsIdentical": true,
+    "finalCompiledBehavioralMutants": 14,
+    "initialInterruptedMutantNotCounted": true,
+    "testHarnessOnlyRevision": "Explicit assertion failure now exits immediately; before/patch and actual receipts retained. Production was unchanged."
+  },
+  "implementedBoundary": "Actual held4f6aee header, three source null-word writes, five actual fresh cleanup reads, last-read null branch, separate NEW fresh-domain guard and managed drop with retained-owner retry.",
+  "unknown": [
+    "Native class name, element type and sizeof",
+    "16 placement gap bytes",
+    "Nonfresh4f6e77->4fa3ec behavior and native EH",
+    "Previous+910d0 original cleanup"
+  ],
+  "independentInventory": {
+    "denominator": 61,
+    "beforeUnresolved": 15,
+    "afterUnresolved": 14,
+    "newlyAcceptedPosition": 48,
+    "remainingPositions": [
+      47,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61
+    ],
+    "compositionReduction": 0,
+    "source": "player-construction/evidence/player-construction-contract.json initial61; DIRECT_INVENTORY positions47..61"
+  },
+  "fixed46Unchanged": true,
+  "sourceCleanup910d0": null,
+  "serverReady": false,
+  "originalExecuted": false
+}

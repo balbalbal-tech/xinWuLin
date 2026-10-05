@@ -37,6 +37,7 @@ public sealed class Recovered_FreshVectorHeader
     public static Recovered_FreshVectorHeader Recovered_ConstructAt4f3bee() => new(0x4f3bee);
     /// <summary>Fixed 988a88 closure: exactly three witnessed null pointer words.</summary>
     public static Recovered_FreshVectorHeader Recovered_ConstructAt988a88() => new(0x988a88);
+    public static Recovered_FreshVectorHeader Recovered_ConstructAt4f6aee() => new(0x4f6aee);
     public int SourceConstructorEntry { get; }
     public object? PointerAt00 { get; }
     public object? PointerAt08 { get; }

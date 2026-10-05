@@ -1,0 +1,10 @@
+--- a/tests/GsFoundation.PlayerChild91130/Program.cs
++++ b/tests/GsFoundation.PlayerChild91130/Program.cs
+@@ -491,6 +491,7 @@
+                 failures++; outcomes.Add(new { name = test.Name, passed = false, error = error.ToString() });
+                 Console.Error.WriteLine("System.Exception: FAIL: " + test.Name);
+                 Console.Error.WriteLine(error);
++                return 1; // Stop at the explicit assertion; do not let later injected faults obscure this failure.
+             }
+         }
+         var result = new

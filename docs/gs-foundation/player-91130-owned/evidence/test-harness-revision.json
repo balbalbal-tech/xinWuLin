@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "reason": "Mutant03 emitted explicit assertion failures then continued into an unmatched test InjectedFault; strict runner rejected the SIGABRT classification. Stop only at the first explicit assertion. Environment and unexpected exceptions remain unwrapped.",
+  "originalProgramSha256": "ecb48ced3df4849074ddcf55346fa1d1ae46f9e156fb0c53ea3cbda77fb94666",
+  "currentProgramSha256": "18163cfe6680bd67bf6d605f0065674e32b3bb57de4b117ac9fbf77d886f2dcd",
+  "successfulBehaviorExpectedUnchanged": true,
+  "initialMutantAttemptCompleted": false,
+  "initialQualifiedBehavioralRejections": 2,
+  "failedAttemptExecutions": [
+    {
+      "check": "baseline-build",
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "a3b6fe2c2a8093f7c9580fa68be7a9b2398f7903892dbdd8e8f765bca5fcd249",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "baseline-test",
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "dacd77a1bcea733c2c3a68d162478acbeadf524fef420c0ddc7d889450fd7649",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "01-build",
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "e99d3c62aded8033d1cbbfef3de6dc08ea9c396bac398cc6b994b48cf61f44ee",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "01-test",
+      "exit": 1,
+      "timedOut": false,
+      "stdoutSha256": "cb7a0f503f83535a4dc67d2f354fb3cd9d55f3577292d54cf699c6a24b660446",
+      "stderrSha256": "704f38d3b508284c12d7799ea29edbcdfdc7d2f75065802fd4b70884735e3960"
+    },
+    {
+      "check": "02-build",
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "48eed6343813b17bf12c97b340688f7290520db4e18792ffb9ea0af35f881b3b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "02-test",
+      "exit": 1,
+      "timedOut": false,
+      "stdoutSha256": "8b9b23b58d283d8baaa409ef660b0bd512b27d9b82980aa94fc410dc330dbec4",
+      "stderrSha256": "0bacf3128fb00192b4f877f1116ce5b5b3ccdf780c153abe59e1b9dc01bd004e"
+    },
+    {
+      "check": "03-build",
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "406c857cf6d23e71ec2cced90e3597d6699d5100bb3cb120b47e27d333e85f14",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "check": "03-test",
+      "exit": -6,
+      "timedOut": false,
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "bceb131577372f963f916f4e1adbfde661cbec6cf3bf867856b0897811659232"
+    }
+  ],
+  "failedAttemptResults": [
+    {
+      "name": "baseline",
+      "buildExit": 0,
+      "testExit": 0,
+      "goldenMatch": true,
+      "resultSha256": "00acc734c0b6f8f8a491464fd7e15541c237882416b0cfb2d4b372b8496adf62",
+      "diagnostic": "{\"passed\":true,\"tests\":11,\"assertions\":3918,\"boundedFailureCases\":62}"
+    },
+    {
+      "name": "wrong fixed header identity",
+      "buildExit": 0,
+      "testExit": 1,
+      "behavioralRejection": true,
+      "diagnostic": "System.Exception: FAIL: actual returned header and all constructor prefixes"
+    },
+    {
+      "name": "replace returned held header",
+      "buildExit": 0,
+      "testExit": 1,
+      "behavioralRejection": true,
+      "diagnostic": "System.Exception: FAIL: actual returned header and all constructor prefixes"
+    }
+  ],
+  "failedAttemptPreservation": {
+    "sourceRestoredByteExact": true,
+    "originalSourceSha256": "53a5551c712a8c991c9fef08fd1237e93a1df237901e955a6877ea31bff9c752",
+    "goldenSha256": "00acc734c0b6f8f8a491464fd7e15541c237882416b0cfb2d4b372b8496adf62"
+  },
+  "initialMutant03Stderr": "System.Exception: FAIL: actual returned header and all constructor prefixes\nProgram+AssertionFailure: FAIL: successful release: source read prefix count\n   at Program.Check(Boolean condition, String message) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 28\n   at Program.CheckReads(Recovered_PlayerChild91130 member, String[] kinds, String context) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 76\n   at Program.CheckNullReads(Recovered_PlayerChild91130 member, Int32 count, String context) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 86\n   at Program.CheckReleased(Recovered_PlayerChild91130 member, Int32 writes, Int32 attempts, Boolean rollback) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 109\n   at Program.ActualHeaderAndConstructionPrefixes() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 202\n   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 488\nSystem.Exception: FAIL: source identities, byte views, placement gap and snapshots\nProgram+AssertionFailure: FAIL: successful release: source read prefix count\n   at Program.Check(Boolean condition, String message) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 28\n   at Program.CheckReads(Recovered_PlayerChild91130 member, String[] kinds, String context) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 76\n   at Program.CheckNullReads(Recovered_PlayerChild91130 member, Int32 count, String context) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 86\n   at Program.CheckReleased(Recovered_PlayerChild91130 member, Int32 writes, Int32 attempts, Boolean rollback) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 109\n   at Program.NormalBytesViewsAndSnapshots() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 238\n   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 488\nSystem.Exception: FAIL: five actual reads and exact source branch before NEW drop\nProgram+AssertionFailure: FAIL: after-actual-read hook: source read prefix count\n   at Program.Check(Boolean condition, String message) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 28\n   at Program.CheckReads(Recovered_PlayerChild91130 member, String[] kinds, String context) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 76\n   at Program.CheckNullReads(Recovered_PlayerChild91130 member, Int32 count, String context) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 86\n   at Program.<>c__DisplayClass28_0.<ExactFreshCleanupHooks>b__0(Recovered_PlayerChild91130 owner, New_Player91130Point point, Int32 index) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 255\n   at Jianxia2.Server.GS.Actors.Recovered_PlayerChild91130.At(New_Player91130Point point, Int32 index) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/server/GS/PlayerChild91130/Recovered_PlayerChild91130.cs:line 113\n   at Jianxia2.Server.GS.Actors.Recovered_PlayerChild91130.RecordRead(Int32 index, Object actualValue) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/server/GS/PlayerChild91130/Recovered_PlayerChild91130.cs:line 143\n   at Jianxia2.Server.GS.Actors.Recovered_PlayerChild91130.New_ReleaseManagedHeader() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/server/GS/PlayerChild91130/Recovered_PlayerChild91130.cs:line 161\n   at Jianxia2.Server.GS.Actors.Recovered_PlayerChild91130.Dispose() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/server/GS/PlayerChild91130/Recovered_PlayerChild91130.cs:line 147\n   at Program.ExactFreshCleanupHooks() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 263\n   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 488\nSystem.Exception: FAIL: all three construction faults and partial rollback\nProgram+AssertionFailure: FAIL: successful release: source read prefix count\n   at Program.Check(Boolean condition, String message) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 28\n   at Program.CheckReads(Recovered_PlayerChild91130 member, String[] kinds, String context) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 76\n   at Program.CheckNullReads(Recovered_PlayerChild91130 member, Int32 count, String context) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 86\n   at Program.CheckReleased(Recovered_PlayerChild91130 member, Int32 writes, Int32 attempts, Boolean rollback) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 109\n   at Program.EveryConstructionFailure() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 282\n   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 488\nSystem.Exception: FAIL: all seven cleanup faults and retained direct retry\nProgram+AssertionFailure: FAIL: missing InjectedFault: cleanup callback failure\n   at Program.Throws[T](Action action, String message) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 35\n   at Program.EveryCleanupFailureAndRetry() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 295\n   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 488\nSystem.Exception: FAIL: actual begin/end/capacity poison and native versus NEW refusal\nProgram+AssertionFailure: FAIL: poisoned source values: source read prefix count\n   at Program.Check(Boolean condition, String message) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 28\n   at Program.CheckReads(Recovered_PlayerChild91130 member, String[] kinds, String context) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 76\n   at Program.RealPoisonAndBranchDistinction() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 327\n   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 488\nSystem.Exception: FAIL: changing actual begin proves rereads and last-read branch\nProgram+AssertionFailure: FAIL: each source read captures current actual begin: source read prefix count\n   at Program.Check(Boolean condition, String message) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 28\n   at Program.CheckReads(Recovered_PlayerChild91130 member, String[] kinds, String context) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 76\n   at Program.ChangingActualBeginBetweenReads() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 369\n   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 488\nSystem.Exception: FAIL: NEW fresh guard checks all captures and current fields\nProgram+AssertionFailure: FAIL: all captured source reads were null before NEW mutation: source read prefix count\n   at Program.Check(Boolean condition, String message) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 28\n   at Program.CheckReads(Recovered_PlayerChild91130 member, String[] kinds, String context) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 76\n   at Program.CheckNullReads(Recovered_PlayerChild91130 member, Int32 count, String context) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 86\n   at Program.NewGuardChecksCapturedAndCurrentWords() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 385\n   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 488\nUnhandled exception. Program+InjectedFault: construction operation AfterHeaderConstruction\n   at Program.<>c__DisplayClass34_1.<EveryRetainedRollbackFailure>b__2(Recovered_PlayerChild91130 owner, New_Player91130Point point, Int32 index) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 420\n   at Jianxia2.Server.GS.Actors.Recovered_PlayerChild91130.At(New_Player91130Point point, Int32 index) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/server/GS/PlayerChild91130/Recovered_PlayerChild91130.cs:line 113\n   at Jianxia2.Server.GS.Actors.Recovered_PlayerChild91130.Construct(Action`3 fault) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/server/GS/PlayerChild91130/Recovered_PlayerChild91130.cs:line 91\n--- End of stack trace from previous location ---\n   at Jianxia2.Server.GS.Actors.Recovered_PlayerChild91130.Construct(Action`3 fault) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/server/GS/PlayerChild91130/Recovered_PlayerChild91130.cs:line 108\n   at Jianxia2.Server.GS.Actors.Recovered_PlayerChild91130.New_TestConstruct(Action`3 fault) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/server/GS/PlayerChild91130/Recovered_PlayerChild91130.cs:line 208\n   at Program.<>c__DisplayClass34_1.<EveryRetainedRollbackFailure>b__0() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 418\n   at Program.Throws[T](Action action, String message) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 33\n   at Program.EveryRetainedRollbackFailure() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 418\n   at Program.Main(String[] args) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91130-owned/runtime/mutants/source/tests/GsFoundation.PlayerChild91130/Program.cs:line 488\n",
+  "productionSourceChanged": false,
+  "sharedSourceChanged": false
+}

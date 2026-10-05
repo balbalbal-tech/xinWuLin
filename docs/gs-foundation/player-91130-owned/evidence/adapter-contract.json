@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "authority": "PROVED_FRESH_HEADER_CONSTRUCTION_AND_CLEANUP_WITH_EXPLICIT_NEW_LIFETIME",
+  "sourceContract": "docs/gs-foundation/player-91130-contract/evidence/contract.json",
+  "sourceContractSha256": "01fe4769194101dacf255607c97dff476dfc2e1ad3ff950676449c37bc9c71d2",
+  "sourceEntry": 5194916,
+  "sourceHeaderEntry": 5204718,
+  "sourceCleanupEntry": 5194942,
+  "sourcePlayerOffset": 594224,
+  "representedExtent": 24,
+  "nativeSize": null,
+  "provedClassName": null,
+  "provedElementType": null,
+  "unknownPlacementRanges": [
+    [
+      24,
+      40
+    ]
+  ],
+  "constructorWrites": [
+    {
+      "site": 5218848,
+      "offset": 0,
+      "width": 8,
+      "kind": "Scalar",
+      "value": 0
+    },
+    {
+      "site": 5218859,
+      "offset": 8,
+      "width": 8,
+      "kind": "Scalar",
+      "value": 0
+    },
+    {
+      "site": 5218871,
+      "offset": 16,
+      "width": 8,
+      "kind": "Scalar",
+      "value": 0
+    }
+  ],
+  "cleanupReads": [
+    {
+      "site": 5194976,
+      "offset": 8,
+      "width": 8,
+      "kind": "Scalar",
+      "value": 0
+    },
+    {
+      "site": 5194984,
+      "offset": 0,
+      "width": 8,
+      "kind": "Scalar",
+      "value": 0
+    },
+    {
+      "site": 5204763,
+      "offset": 16,
+      "width": 8,
+      "kind": "Scalar",
+      "value": 0
+    },
+    {
+      "site": 5204774,
+      "offset": 0,
+      "width": 8,
+      "kind": "Scalar",
+      "value": 0
+    },
+    {
+      "site": 5204797,
+      "offset": 0,
+      "width": 8,
+      "kind": "Scalar",
+      "value": 0
+    }
+  ],
+  "originalFreshBranch": [
+    5205603,
+    true
+  ],
+  "originalNonfreshFirstExcludedCall": [
+    5205623,
+    5219308
+  ],
+  "actualHeldHeaderRequired": true,
+  "constructionReturnedHeaderBoundariesOnly": true,
+  "sourceWritePrefixes": [
+    0,
+    3
+  ],
+  "sourceCapacityCount": {
+    "whenBothCapturedOperandsNull": 0,
+    "otherwise": "Unknown",
+    "nativeAddressesFabricated": false
+  },
+  "newDomainGuard": {
+    "afterOriginalNullBranch": true,
+    "checksAllFiveCapturedValues": true,
+    "readsThreeCurrentHeaderFields": true,
+    "doesNotRewriteOriginalBranch": true,
+    "retainsSameOwnerOnRefusal": true,
+    "automaticallyRepairs": false
+  },
+  "nonfreshHandling": {
+    "lastBeginNonNull": "reject at original 4f6e77 -> 4fa3ec",
+    "lastBeginNullWithOtherNonfreshValues": "retain taken null branch then NEW fresh-domain refusal"
+  },
+  "newConstructionFaultPoints": [
+    [
+      "BeforeHeaderConstruction",
+      0
+    ],
+    [
+      "AfterHeaderConstruction",
+      0
+    ],
+    [
+      "BeforePublication",
+      0
+    ]
+  ],
+  "newCleanupFaultPoints": [
+    [
+      "SourceCleanupRead",
+      0
+    ],
+    [
+      "SourceCleanupRead",
+      1
+    ],
+    [
+      "SourceCleanupRead",
+      2
+    ],
+    [
+      "SourceCleanupRead",
+      3
+    ],
+    [
+      "SourceCleanupRead",
+      4
+    ],
+    [
+      "SourceNullBranch",
+      0
+    ],
+    [
+      "BeforeManagedDrop",
+      0
+    ]
+  ],
+  "newRollbackBeforePublication": true,
+  "rollbackDoubleFailure": "original exception then retained same owner cleanup exception",
+  "newReferenceDropSeparate": true,
+  "limits": {
+    "nonfreshNativeCleanupImplemented": false,
+    "nativeEhClosed": false,
+    "wholeParentTransitiveFootprintsClosed": false,
+    "fixed46Modified": false,
+    "next91158Implemented": false,
+    "prior910d0CleanupKnowledge": "Unknown",
+    "independentUnresolvedBeforeAcceptance": 15,
+    "independentUnresolvedRecordedHere": 15,
+    "sharedFilesChanged": 1,
+    "originalCodeExecuted": false,
+    "worlddbUsed": false,
+    "pausedColumn16Touched": false
+  }
+}

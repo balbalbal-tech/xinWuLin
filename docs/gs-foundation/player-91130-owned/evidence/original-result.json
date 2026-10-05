@@ -1,0 +1,94 @@
+{
+  "schema": "gs-player-91130-owned-managed-result-v1",
+  "passed": true,
+  "assertions": 3918,
+  "boundedFailureCases": 62,
+  "constructionBoundaries": 3,
+  "cleanupBoundaries": 7,
+  "rollbackFailureCases": 17,
+  "actualHeaderPoisonCases": 9,
+  "changingReadCases": 9,
+  "sourceConstructorWrites": 3,
+  "sourceCleanupReads": 5,
+  "sourceCleanupWrites": 0,
+  "sourceNullBranchSite": 5205603,
+  "unrecoveredNonNullReleaseSite": 5205623,
+  "unrecoveredNonNullReleaseTarget": 5219308,
+  "representedExtent": 24,
+  "unknownPlacementRange": [
+    24,
+    40
+  ],
+  "actualOwnedHeaders": 1,
+  "freshNewGuardReads": 3,
+  "freshNewReferenceDrops": 1,
+  "sourceExecution": false,
+  "nativeExecution": false,
+  "nativeEhClosed": false,
+  "nonfreshCleanupClosed": false,
+  "sourceClassNameProved": false,
+  "sourceElementTypeProved": false,
+  "nativeSizeProved": false,
+  "fixed46Modified": false,
+  "independentUnresolvedBefore": 15,
+  "independentUnresolvedAfter": 15,
+  "prior910d0CleanupKnowledge": "Unknown",
+  "nextMemberExpanded": false,
+  "tests": [
+    {
+      "name": "independent original contract and bounded public API",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "actual returned header and all constructor prefixes",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "source identities, byte views, placement gap and snapshots",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "five actual reads and exact source branch before NEW drop",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "all three construction faults and partial rollback",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "all seven cleanup faults and retained direct retry",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "actual begin/end/capacity poison and native versus NEW refusal",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "changing actual begin proves rereads and last-read branch",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "NEW fresh guard checks all captures and current fields",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "two-by-seven operation-first rollback failure matrix",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "actual poisoned unpublished owner survives failed rollback",
+      "passed": true,
+      "error": null
+    }
+  ]
+}
