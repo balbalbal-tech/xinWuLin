@@ -58,3 +58,7 @@ dotnet tools/modern_lua_business/bin/Release/net8.0/Jianxia2.BusinessScripts.Cli
 - 保存采用独占持有、临时文件、Flush(true)、同目录替换。保存失败明确返回Saved=false，内存保留已发生效果；进程重开读取先前成功快照。未声称崩溃期间、目录fsync、断电或跨主机数据库事务保证
 
 Lua版权与MIT全文见[许可](../../server-business/ModernLua/LUA-LICENSE.txt)。该许可不覆盖GS脚本；原项目资源沿用既有用户授权范围。历史默认demo、原存档格式和已发布基础功能均保留。两个平台暂停分支仍保持暂停。
+
+## 泉州原素材渲染检查
+
+[泉州独立原场景检查](QUANZHOU_VISUAL_AUDIT.md)已完成895原文件闭包和真实全景/NPC近景。它不连接服务器、不授权移动，也未证明GS坐标变换；客户端worlddb导出位置仅作展示候选。

@@ -1,0 +1,116 @@
+{
+  "godotVersion": "4.6.3.stable.mono.official.7d41c59c4",
+  "verifiedOriginalResources": 895,
+  "resourceBytes": 74751853,
+  "mapTextures": 887,
+  "borrowedOriginalFontVerified": true,
+  "unchangedOriginalFiles": [
+    {
+      "path": "client/Jianxia2.Client.csproj",
+      "sha": "9f17570d953c07649b791e9b71300790c33706ad"
+    },
+    {
+      "path": "client/Main.cs",
+      "sha": "5962d49e71928d38a5fd2740dac56ca1a43baf09"
+    },
+    {
+      "path": "client/Main.tscn",
+      "sha": "1700f2608b5c2b2567fb32ff068887eb803c71d8"
+    },
+    {
+      "path": "client/project.godot",
+      "sha": "4d363ebc26611a34575eff0bec543a4c6c7701f2"
+    },
+    {
+      "path": "client/Networking/GameConnection.cs",
+      "sha": "ac3136ef0f553f4f621c5f53ea767d43f620be51"
+    },
+    {
+      "path": "client/World/ActorView.cs",
+      "sha": "edbcf30ac5d56b4f2be9709d7c547c4175252859"
+    },
+    {
+      "path": "client/World/MapLoader.cs",
+      "sha": "b15ec16024525aa611bf432816815dd038b9ced7"
+    },
+    {
+      "path": "client/World/SourceGroundSampler.cs",
+      "sha": "c2dba868eaa01d129df0f931b907c56aa78bee4e"
+    },
+    {
+      "path": "client/World/SourceModelLoader.cs",
+      "sha": "e59efa29a67d73e2cc5d2478c07a804684722373"
+    },
+    {
+      "path": "client/World/SourceRenderOrder.cs",
+      "sha": "2b88a258f94530ecd1b9371aac190826fa30eb52"
+    }
+  ],
+  "headless": {
+    "scope": "independent source-art inspection; no game server connection",
+    "map": 10025,
+    "sourceSprites": 5475,
+    "sourceTileCells": 113321,
+    "batches": 6965,
+    "tilemapBatches": 1490,
+    "npcModel": "res://assets/characters/npc_10088.gltf",
+    "sourceHeading": 270,
+    "sourceScale": 1,
+    "clientPresentationCandidate": {
+      "x": 125.556,
+      "y": 0,
+      "z": 52.4006,
+      "derivedFrom": "existing client worlddb export; not GS authority"
+    },
+    "resolvedGodotPoint": {
+      "x": 125.556,
+      "y": 0.29,
+      "z": -52.4006
+    },
+    "groundSampled": true,
+    "gsCanonicalAnchor": {
+      "map": 100,
+      "x": 1607,
+      "y": 2970,
+      "transformApplied": false
+    },
+    "loaded": true,
+    "realPixelScreenshotVerified": false,
+    "unknown": "general GS transform, server interaction distance, GS collision and playable scene integration"
+  },
+  "sourceFiles": {
+    "client/QA/QuanzhouVisualAudit.cs": "2c74418240ed5c9447aabb7b2d282af1b3360e55fa525022affff84578647adb",
+    "client/QA/QuanzhouVisualAudit.tscn": "2ef27bcf801159345950a90965470b6c736bf96507069692c43e191487275cb4",
+    "tools/modern_lua_business/verify_quanzhou_visual.py": "66269c6f70965ba8b6bcbf1d63e1c19d047a6c63099850ef4ec74a96e561247c"
+  },
+  "actualPixels": "See QUANZHOU_VISUAL_AUDIT.md and separately inspected native PNG hashes; not inferred from headless loading",
+  "manualPixelValidation": {
+    "checked": true,
+    "dateUtc": "2026-10-05T14:07:00Z",
+    "renderer": "Godot4.6.3.NET OpenGL compatibility, Mesa llvmpipe",
+    "actualDesktopInputs": [
+      "N/focus",
+      "F12/near PNG",
+      "O/overview",
+      "F12/overview PNG",
+      "N/return focus",
+      "Escape/close"
+    ],
+    "screenshots": [
+      {
+        "filename": "01-泉州原场景全景-素材校验.png",
+        "sourceScreenshot": "quanzhou-overview-20261005-140212-526.png",
+        "sha256": "5a7abd7c5e405b927dbcb993aa3ffe507bf50bc4e1a12aa4a1f16641863c2651",
+        "bytes": 2435003
+      },
+      {
+        "filename": "02-李丰收客户端展示候选-素材校验.png",
+        "sourceScreenshot": "quanzhou-npc-20261005-140158-671.png",
+        "sha256": "11010bc6127f453a4a35764231f8b5bd36c0eb11d563bd35c5964d57186c86ed",
+        "bytes": 1971907
+      }
+    ],
+    "gameServerConnected": false,
+    "gsCoordinateTransformApplied": false
+  }
+}
