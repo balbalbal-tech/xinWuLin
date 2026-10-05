@@ -1,4 +1,5 @@
 using Jianxia2.Server;
+if(args.Contains("--business-runtime")){Environment.ExitCode=await Jianxia2.BusinessHost.BusinessEntry.RunAsync(args);return;}
 string? Value(string option){int i=Array.IndexOf(args,option);return i>=0&&i+1<args.Length?args[i+1]:null;}
 if(args.Contains("--help")){Console.WriteLine("Jianxia2 legacy demo server v1 (loopback only)\n--listen 127.0.0.1 [--allow-insecure-network] --port 9001 --data-dir PATH --rules PATH --map PATH --catalog PATH --world-rules PATH --economy-rules PATH --dungeon-rules PATH --unity-runtime --unity-data PATH [--unity-combat --native-combat-rules PATH]\nHistorical demo fixture; the full GS reconstruction startup has not been validated.\nRules and extension opcodes are a new design. No original game service is contacted.");return;}
 int port=int.TryParse(Value("--port"),out int parsed)?parsed:9001;

@@ -73,14 +73,11 @@ internal sealed class StateStore
     }
     public static AccountRecord CreateAccount(string username,string password)
     {
-        byte[] salt=RandomNumberGenerator.GetBytes(16);const int iterations=210000;
-        return new(){Username=username,Salt=Convert.ToBase64String(salt),PasswordHash=Convert.ToBase64String(Rfc2898DeriveBytes.Pbkdf2(password,salt,iterations,HashAlgorithmName.SHA256,32)),PasswordIterations=iterations};
+        var credentials=PasswordCredentials.Create(password);return new(){Username=username,Salt=credentials.Salt,PasswordHash=credentials.Hash,PasswordIterations=PasswordCredentials.Iterations};
     }
     public static bool Verify(AccountRecord account,string password)
     {
-        byte[] expected=Convert.FromBase64String(account.PasswordHash);
-        byte[] actual=Rfc2898DeriveBytes.Pbkdf2(password,Convert.FromBase64String(account.Salt),account.PasswordIterations,HashAlgorithmName.SHA256,32);
-        return CryptographicOperations.FixedTimeEquals(expected,actual);
+        return PasswordCredentials.Verify(password,account.Salt,account.PasswordHash,account.PasswordIterations);
     }
 }
 

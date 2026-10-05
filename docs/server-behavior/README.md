@@ -9,6 +9,7 @@
 - [NPC启用/出生/绑定来源链](NPC_LEARNING_PLAN.md)
 - [NPC进阶、遗忘与退款闭环](NPC_ECONOMY_VALIDATION.md)
 - [NPC三目的地传送与真实成员状态](NPC_TRANSFER_VALIDATION.md)
+- [真实认证与角色归属的联机后端（Godot业务UI另行发布）](ONLINE_BACKEND.md)
 - [精确来源和派生规则](../../server-business/ModernLua/data/sources.json)
 
 ## 已证业务

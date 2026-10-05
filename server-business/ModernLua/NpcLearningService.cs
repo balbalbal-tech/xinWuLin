@@ -68,7 +68,9 @@ public sealed class NpcLearningService : IDisposable
     };
     private readonly object _gate=new();
     private readonly byte[] _module;
-    private readonly FileStream _lease;
+    private readonly FileStream? _lease;
+    private readonly Action<LearningState>? _externalSave;
+    private readonly bool _allowEmptyActors;
     private readonly string _file;
     private readonly string _archiveDirectory;
     private readonly byte[] _historyKey=RandomNumberGenerator.GetBytes(32);
@@ -119,15 +121,37 @@ public sealed class NpcLearningService : IDisposable
             }
             Validate(_state);
             if(_state.ArchiveHead!="")ReadArchive(_state.ArchiveHead,_state.FirstRetainedSequence-1);
-            if(worlds is not null)
-            {
-                if(_state.WorldProfile is not null&&_state.WorldProfile!=TransferWorldCatalog.PackageSha256)throw new InvalidDataException("world_profile_mismatch");
-                foreach(var w in worlds.Snapshot())_worldMembers.Add(w.Map,[]);
-                foreach(var a in _state.Actors.Values){if(!_worldMembers.TryGetValue(a.Map,out var members))throw new InvalidDataException("actor_world_not_held");members.Add(a.Id);}
-            }
+            BindWorlds();
             if(newActors is not null)Save();
         }
         catch{_lease.Dispose();throw;}
+    }
+    // The online host owns this exact state and the single combined save lease.
+    // Internal friend boundary, not a network-facing arbitrary state constructor.
+    internal NpcLearningService(string dataDirectory,LearningState state,string historyDirectory,Action<LearningState> save,TransferWorldCatalog worlds,TimeProvider? timeProvider=null)
+    {
+        _module=VerifiedLearningEntry.Read(dataDirectory);_time=timeProvider??TimeProvider.System;_gatherSwitch=1;_worlds=worlds;
+        _state=state;_externalSave=save;_allowEmptyActors=true;_file="";_archiveDirectory=historyDirectory;
+        Validate(_state,true);if(_state.ArchiveHead!="")ReadArchive(_state.ArchiveHead,_state.FirstRetainedSequence-1);BindWorlds();
+    }
+    private void BindWorlds()
+    {
+        if(_worlds is null)return;
+        if(_state.WorldProfile is not null&&_state.WorldProfile!=TransferWorldCatalog.PackageSha256)throw new InvalidDataException("world_profile_mismatch");
+        foreach(var w in _worlds.Snapshot())_worldMembers.Add(w.Map,[]);
+        foreach(var a in _state.Actors.Values){if(!_worldMembers.TryGetValue(a.Map,out var members))throw new InvalidDataException("actor_world_not_held");members.Add(a.Id);}
+    }
+    internal bool Checkpoint(){lock(_gate){GuardIdle();_dirty=true;try{Save();return true;}catch(Exception){return false;}}}
+    internal bool IsSaved {get{lock(_gate){Guard();return !_dirty;}}}
+    internal void Detach(ActorToken actor){lock(_gate){GuardIdle();if(_sessions.TryGetValue(actor.Id,out var s)&&s.Actor==actor)CloseSession(actor.Id);}}
+    internal LearningActor ActorSnapshot(ActorToken actor)
+    {
+        lock(_gate){Guard();if(!_state.Actors.TryGetValue(actor.Id,out var a)||a.Generation!=actor.Generation)throw new InvalidOperationException("unknown_or_stale_actor");return JsonSerializer.Deserialize<LearningActor>(JsonSerializer.SerializeToUtf8Bytes(a,Json),Json)!;}
+    }
+    internal (long First,long Last,List<LearningEvent> Events) PlayerEvents(ActorToken actor)
+    {
+        lock(_gate){Guard();if(!_state.Actors.TryGetValue(actor.Id,out var a)||a.Generation!=actor.Generation)throw new InvalidOperationException("unknown_or_stale_actor");
+            var events=_state.Events.Where(e=>e.Player==actor.Id).ToList();return(_state.FirstRetainedSequence,_state.NextSequence-1,JsonSerializer.Deserialize<List<LearningEvent>>(JsonSerializer.SerializeToUtf8Bytes(events,Json),Json)!);}
     }
     public LearningState Snapshot(){lock(_gate){Guard();return JsonSerializer.Deserialize<LearningState>(JsonSerializer.SerializeToUtf8Bytes(_state,Json),Json)!;}}
     public IReadOnlyList<WorldMembershipView> WorldMemberships()
@@ -459,15 +483,15 @@ public sealed class NpcLearningService : IDisposable
     private static bool IsHash(string? value)=>value is {Length:64} && value.All(c=>c is >= '0' and <= '9' or >= 'a' and <= 'f');
     private void Save()
     {
-        BeforeSave?.Invoke();Validate(_state);byte[] bytes=JsonSerializer.SerializeToUtf8Bytes(_state,Json);
+        BeforeSave?.Invoke();Validate(_state,_allowEmptyActors);if(_externalSave is not null){_externalSave(_state);_dirty=false;return;}byte[] bytes=JsonSerializer.SerializeToUtf8Bytes(_state,Json);
         if(bytes.Length>8*1024*1024)throw new InvalidDataException("save_size_limit");
         string temp=_file+"."+Guid.NewGuid().ToString("N")+".tmp";
         try{using(FileStream f=new(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){f.Write(bytes);f.Flush(true);}File.Move(temp,_file,true);_dirty=false;}
         finally{if(File.Exists(temp))File.Delete(temp);}
     }
-    private static void Validate(LearningState state)
+    internal static void Validate(LearningState state,bool allowEmpty=false)
     {
-        if(state.RuntimeMode!=Mode || state.Version!=1 || state.Actors is null || state.Events is null || state.Actors.Count is <1 or >1000 || state.Events.Count>128 || state.FirstRetainedSequence<1 || (state.FirstRetainedSequence-1)%64!=0 || (state.FirstRetainedSequence==1?state.ArchiveHead!="":!IsHash(state.ArchiveHead)))throw new InvalidDataException("learning_save_schema");
+        if(state.RuntimeMode!=Mode || state.Version!=1 || state.Actors is null || state.Events is null || (state.Actors.Count<(allowEmpty?0:1)||state.Actors.Count>1000) || state.Events.Count>128 || state.FirstRetainedSequence<1 || (state.FirstRetainedSequence-1)%64!=0 || (state.FirstRetainedSequence==1?state.ArchiveHead!="":!IsHash(state.ArchiveHead)))throw new InvalidDataException("learning_save_schema");
         foreach(var pair in state.Actors)
         {
             LearningActor a=pair.Value;
@@ -507,5 +531,5 @@ public sealed class NpcLearningService : IDisposable
     private void CloseSession(long player){if(_sessions.Remove(player,out Session? session))session.Vm.Dispose();}
     private void Guard(){ObjectDisposedException.ThrowIf(_disposed,this);}
     private void GuardIdle(){Guard();if(_active is not null)throw new InvalidOperationException("dialogue_reentry_rejected");}
-    public void Dispose(){lock(_gate){if(_disposed)return;GuardIdle();foreach(Session s in _sessions.Values)s.Vm.Dispose();_sessions.Clear();_lease.Dispose();_disposed=true;}}
+    public void Dispose(){lock(_gate){if(_disposed)return;GuardIdle();foreach(Session s in _sessions.Values)s.Vm.Dispose();_sessions.Clear();_lease?.Dispose();_disposed=true;}}
 }

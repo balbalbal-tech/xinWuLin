@@ -1,0 +1,249 @@
+using System.Net;
+using System.Runtime.ExceptionServices;
+using System.Net.Sockets;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Threading.Channels;
+using Jianxia2.BusinessScripts;
+using Jianxia2.Shared;
+namespace Jianxia2.BusinessHost;
+
+public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001);
+public sealed class BusinessServer:IAsyncDisposable
+{
+    private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
+    private readonly object _gate=new();private readonly BusinessStore _store;private readonly TransferWorldCatalog _worlds;private readonly NpcLearningService _npc;private readonly TimeProvider _time;
+    private readonly Dictionary<long,Peer> _peers=[];private readonly Dictionary<uint,long> _selected=[];private readonly Dictionary<string,Ticket> _tickets=[];private readonly List<Task> _tasks=[];
+    private readonly CancellationTokenSource _stop=new();private readonly TcpListener _listener;private Task? _accept;private bool _started,_disposed;private long _nextPeer;
+    private sealed record Ticket(string Account,long Expires);
+    public int Port=>_started?((IPEndPoint)_listener.LocalEndpoint).Port:0;
+    internal Action<Packet>? BeforeHandle{get;set;}
+    internal Action? AfterAccept{get;set;}
+    internal NpcLearningService Npc=>_npc;internal BusinessStore Store=>_store;
+    public BusinessServer(BusinessServerOptions options,TimeProvider? time=null)
+    {
+        if(options.Port is <0 or >65535)throw new ArgumentOutOfRangeException(nameof(options));_time=time??TimeProvider.System;
+        if(LuaVm.Version!="Lua 5.5.1")throw new InvalidOperationException("official_lua_version_mismatch");
+        _worlds=TransferWorldCatalog.Load(options.MapsPackage);
+        try{_store=new(options.SaveDirectory);}catch{_worlds.Dispose();throw;}
+        try{_npc=new(options.ScriptData,_store.State.Gameplay,Path.Combine(options.SaveDirectory,"business-history"),s=>{if(!ReferenceEquals(s,_store.State.Gameplay))throw new InvalidOperationException("snapshot_owner_mismatch");_store.Save();},_worlds,_time);}catch{_store.Dispose();_worlds.Dispose();throw;}
+        _listener=new TcpListener(IPAddress.Loopback,options.Port);
+    }
+    public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;_accept=Task.Run(AcceptLoop);return Task.CompletedTask;}}
+    private long Now=>_time.GetUtcNow().ToUnixTimeMilliseconds();
+    private async Task AcceptLoop()
+    {
+        try
+        {
+            while(!_stop.IsCancellationRequested)
+            {
+                var client=await _listener.AcceptTcpClientAsync(_stop.Token);
+                try{client.NoDelay=true;AfterAccept?.Invoke();}catch{client.Dispose();throw;}Peer? peer=null;
+                lock(_gate){if(!_disposed&&_peers.Count<16){peer=new(checked(++_nextPeer),client);_peers.Add(peer.Id,peer);}}
+                if(peer is null){client.Dispose();continue;}
+                // An async method can execute synchronously up to its first
+                // incomplete await. Never enter a peer loop while holding gate.
+                Task task=Task.Run(()=>Run(peer));lock(_gate){_tasks.RemoveAll(t=>t.IsCompletedSuccessfully);_tasks.Add(task);}
+            }
+        }
+        catch(Exception e)when(e is OperationCanceledException or SocketException or ObjectDisposedException){if(!_stop.IsCancellationRequested)throw;}
+    }
+    private async Task Run(Peer p)
+    {
+        using var linked=CancellationTokenSource.CreateLinkedTokenSource(_stop.Token,p.Stop.Token);Task close=p.CloseLoop();Task writer=p.WriteLoop(linked.Token);
+        try
+        {
+            while(!linked.IsCancellationRequested)
+            {
+                using var timeout=CancellationTokenSource.CreateLinkedTokenSource(linked.Token);timeout.CancelAfter(TimeSpan.FromMinutes(5));
+                var packet=await FrameCodec.ReadAsync(p.Stream,timeout.Token);if(packet is null)break;
+                bool limited=false;ExceptionDispatchInfo? dispatchFault=null;
+                lock(_gate)
+                {
+                    if(Now-p.Window>=1000){p.Window=Now;p.Count=0;}
+                    limited=++p.Count>60;
+                    if(!limited)
+                    {
+                        try{BeforeHandle?.Invoke(packet);Handle(p,packet);}
+                        catch(Exception ex){dispatchFault=ExceptionDispatchInfo.Capture(ex);}
+                    }
+                }
+                // Retain and rethrow the original unexpected failure only after
+                // the mutex has exited normally; do not turn it into success.
+                dispatchFault?.Throw();
+                if(limited){p.Close();break;}
+            }
+        }
+        catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException or InvalidDataException){}
+        finally
+        {
+            lock(_gate){Unselect(p);_peers.Remove(p.Id);}p.Close();
+            try{await close;}
+            finally{try{await writer;}catch(Exception e)when(e is IOException or SocketException or OperationCanceledException or ObjectDisposedException){}finally{p.Client.Dispose();p.Stop.Dispose();}}
+        }
+    }
+    private static T Read<T>(Packet p)=>JsonSerializer.Deserialize<T>(p.Payload,Strict)??throw new InvalidDataException("null_request");
+    private static void CheckJson(JsonElement e)
+    {
+        if(e.ValueKind==JsonValueKind.Object){HashSet<string> keys=new(StringComparer.OrdinalIgnoreCase);foreach(var p in e.EnumerateObject()){if(!keys.Add(p.Name))throw new InvalidDataException("duplicate_json_key");CheckJson(p.Value);}}
+        else if(e.ValueKind==JsonValueKind.Array)foreach(var item in e.EnumerateArray())CheckJson(item);
+    }
+    private void Handle(Peer p,Packet packet)
+    {
+        string id="",hash=Convert.ToHexString(SHA256.HashData(packet.Payload));
+        try
+        {
+            using var doc=JsonDocument.Parse(packet.Payload,new(){MaxDepth=16});CheckJson(doc.RootElement);
+            if(doc.RootElement.GetProperty("version").GetInt32()!=1)throw new InvalidDataException("unsupported_version");id=doc.RootElement.GetProperty("requestId").GetString()??"";
+            if(id.Length is <1 or >64||id.Any(c=>!char.IsAsciiLetterOrDigit(c)&&c is not('_' or '-' or '.')))throw new InvalidDataException("invalid_request_id");
+            if(p.Account is not null&&(!(_tickets.TryGetValue(p.TokenHash??"",out var live)&&live.Account==p.Account&&live.Expires>Now)))
+            {
+                Unselect(p);p.Account=null;p.TokenHash=null;p.ClearReplies();
+                if(packet.Opcode is not(Op.AuthRegister or Op.AuthLogin or Op.AuthResume)){Result(p,packet.Opcode,id,false,"session_expired_or_revoked");return;}
+            }
+            if(p.Replies.TryGetValue(id,out var prior)){if(prior.Op!=packet.Opcode||prior.Hash!=hash){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}foreach(var f in prior.Frames)p.Enqueue(f);return;}
+            p.Capture=[];
+            switch(packet.Opcode)
+            {
+                case Op.AuthRegister:case Op.AuthLogin:Authenticate(p,Read<AuthRequest>(packet),packet.Opcode==Op.AuthRegister,id);return;
+                case Op.AuthResume:Resume(p,Read<ResumeRequest>(packet),id);return;
+                case Op.Ping:Read<EmptyRequest>(packet);Send(p,Op.Pong,new ActionResult{RequestId=id,RequestOpcode=Op.Ping,Success=true});return;
+                case Op.Logout:Read<EmptyRequest>(packet);Unselect(p);if(p.TokenHash is not null)_tickets.Remove(p.TokenHash);p.TokenHash=null;p.Account=null;p.ClearReplies();Result(p,packet.Opcode,id,true,"");return;
+            }
+            if(p.Account is null){Result(p,packet.Opcode,id,false,"authentication_required");return;}
+            switch(packet.Opcode)
+            {
+                case Op.CharacterList:Read<EmptyRequest>(packet);Send(p,Op.CharacterListResult,new CharacterListResult{RequestId=id,Characters=Characters(p.Account)});return;
+                case Op.CharacterCreate:Read<CharacterCreateRequest>(packet);Result(p,packet.Opcode,id,false,"trusted_character_import_required");return;
+                case Op.CharacterSelect:Select(p,Read<CharacterSelectRequest>(packet),id);return;
+                case Op.CharacterLeave:Read<EmptyRequest>(packet);Unselect(p);p.ClearReplies();Result(p,packet.Opcode,id,true,"");return;
+            }
+            if(p.Character is not uint cid||!_selected.TryGetValue(cid,out long peer)||peer!=p.Id){Result(p,packet.Opcode,id,false,"character_required");return;}
+            var actor=new ActorToken(cid,_store.State.Gameplay.Actors[cid].Generation);
+            switch(packet.Opcode)
+            {
+                case BusinessOp.StateRequest:Read<EmptyRequest>(packet);State(p,id);break;
+                case BusinessOp.EventsRequest:var events=Read<BusinessEventsRequest>(packet);Events(p,actor,events.After,id);break;
+                case BusinessOp.NpcOpen:
+                    var open=Read<BusinessOpenRequest>(packet);CheckNpc(open.Npc);var a=_npc.ActorSnapshot(actor);
+                    if(!HasContactGrant(cid)||a.Map!=100||a.X!=1607||a.Y!=2970){Result(p,packet.Opcode,id,false,"npc_contact_context_unverified");break;}
+                    BusinessReply(p,packet.Opcode,id,_npc.Open(actor,NpcLearningService.LiFengShou.Token));break;
+                case BusinessOp.NpcChoose:
+                    var choice=Read<BusinessChooseRequest>(packet);CheckNpc(choice.Npc);if(choice.Session is not{Length:32}||choice.Option is not{Length:32}||choice.Revision<1)throw new InvalidDataException("malformed_payload");
+                    BusinessReply(p,packet.Opcode,id,_npc.Choose(actor,NpcLearningService.LiFengShou.Token,choice.Session,choice.Revision,choice.Option));break;
+                case BusinessOp.NpcClose:Read<EmptyRequest>(packet);_npc.Detach(actor);p.ClearReplies();Result(p,packet.Opcode,id,true,"");break;
+                default:Result(p,packet.Opcode,id,false,"operation_unavailable_in_business_profile");break;
+            }
+        }
+        catch(Exception e)when(e is JsonException or InvalidDataException or ArgumentException or OverflowException or KeyNotFoundException or InvalidOperationException or FormatException)
+        {Result(p,packet.Opcode,id,false,e is JsonException or KeyNotFoundException or FormatException?"malformed_payload":e.Message);}
+        finally{if(p.Capture is { } frames){p.Cache(id,packet.Opcode,hash,frames);p.Capture=null;}}
+    }
+    private static void CheckNpc(BusinessNpcIdentity? npc){if(npc is null||npc.Key!=NpcLearningService.LiFengShou.Token.Key||npc.Generation!=NpcLearningService.LiFengShou.Token.Generation)throw new InvalidOperationException("unknown_or_stale_npc");}
+    private void Authenticate(Peer p,AuthRequest request,bool register,string id)
+    {
+        if(Now-p.AuthWindow>=60000){p.AuthWindow=Now;p.AuthAttempts=0;}if(++p.AuthAttempts>10){AuthFailure(p,id,"auth_rate_limited");return;}
+        string user=BusinessStore.NormalizeAccount(request.Username??""),password=request.Password??"";
+        if(!BusinessStore.AccountNameValid(user)||password.Length is <8 or >128){AuthFailure(p,id,"invalid_credentials_format");return;}
+        foreach(var key in _tickets.Where(t=>t.Value.Expires<=Now).Select(t=>t.Key).ToArray())_tickets.Remove(key);
+        if(_tickets.Count>=256&&!(p.TokenHash is not null&&_tickets.ContainsKey(p.TokenHash))){AuthFailure(p,id,"session_capacity");return;}
+        bool exists=_store.State.Accounts.TryGetValue(user,out var account);
+        if(register){if(exists){AuthFailure(p,id,"account_exists");return;}if(_store.State.Accounts.Count>=1000||BusinessStore.MetadataBytes(_store.State)>BusinessStore.MetadataLimit-1024){AuthFailure(p,id,"account_capacity");return;}
+            var created=PasswordCredentials.Create(password);account=new(){Username=user,Salt=created.Salt,PasswordHash=created.Hash};_store.State.Accounts.Add(user,account);
+            if(!_npc.Checkpoint()){_store.State.Accounts.Remove(user);AuthFailure(p,id,"registration_save_failed");return;}}
+        else if(!exists||!PasswordCredentials.Verify(password,account!.Salt,account.PasswordHash,account.Iterations)){AuthFailure(p,id,"invalid_credentials");return;}
+        Unselect(p);p.ClearReplies();if(p.TokenHash is not null)_tickets.Remove(p.TokenHash);
+        string token=Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));string hash=TokenHash(token);_tickets.Add(hash,new(user,checked(Now+2*60*60*1000)));p.Account=user;p.TokenHash=hash;
+        Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=BusinessStore.Mode,Success=true,Username=user,Token=token,Characters=Characters(user)});
+    }
+    private void Resume(Peer p,ResumeRequest request,string id)
+    {
+        if(request.Token is not{Length:>=20 and <=128}||!_tickets.TryGetValue(TokenHash(request.Token),out var ticket)||ticket.Expires<=Now){AuthFailure(p,id,"invalid_session");return;}
+        Unselect(p);p.ClearReplies();p.Account=ticket.Account;p.TokenHash=TokenHash(request.Token);Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=BusinessStore.Mode,Success=true,Username=p.Account,Token=request.Token,Characters=Characters(p.Account)});
+    }
+    private void AuthFailure(Peer p,string id,string code)=>Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=BusinessStore.Mode,Error=code});
+    private static string TokenHash(string token)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
+    private List<CharacterSummary> Characters(string user)=>_store.State.Characters.Values.Where(c=>c.Account==user).OrderBy(c=>c.Id).Select(c=>new CharacterSummary{Id=c.Id,Name=c.Name,Level=_store.State.Gameplay.Actors[c.Id].Level,MapId=checked((uint)_store.State.Gameplay.Actors[c.Id].Map)}).ToList();
+    private void Select(Peer p,CharacterSelectRequest request,string id)
+    {
+        if(!_store.State.Characters.TryGetValue(request.CharacterId,out var c)||c.Account!=p.Account){Result(p,Op.CharacterSelect,id,false,"character_not_owned");return;}
+        Unselect(p);p.ClearReplies();
+        if(_selected.TryGetValue(c.Id,out long prior)&&_peers.TryGetValue(prior,out var old)){Unselect(old);old.ClearReplies();Result(old,Op.CharacterSelect,"",false,"session_replaced");}
+        p.Character=c.Id;_selected[c.Id]=p.Id;Result(p,Op.CharacterSelect,id,true,"");State(p,"");
+    }
+    private void Unselect(Peer p)
+    {
+        if(p.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==p.Id){_npc.Detach(new(id,_store.State.Gameplay.Actors[id].Generation));_selected.Remove(id);}p.Character=null;
+    }
+    private bool HasContactGrant(uint id)=>_store.State.Characters[id].AuthorizedBusinessNpcs.Contains(NpcLearningService.LiFengShou.Token.Key);
+    private void State(Peer p,string id)
+    {
+        uint cid=p.Character!.Value;var a=_npc.ActorSnapshot(new(cid,1));
+        Send(p,BusinessOp.State,new BusinessActorState{RequestId=id,CharacterId=cid,Generation=a.Generation,Name=_store.State.Characters[cid].Name,InitializationProvenance=_store.State.Characters[cid].ProvenanceKind,Level=a.Level,GsMap=a.Map,MapName=a.Map switch{100=>"泉州",713=>"青水村",718=>"盈民村",723=>"岚岳村",_=>"待证地图"},X=a.X,Y=a.Y,Revision=a.Revision,Cash=a.Economy?.Cash,ForgetTask1941=a.Economy?.ForgetTask1941,Recipes=a.Economy?.Skill3Recipes,Skills=a.Skills.Values.Select(s=>new BusinessSkill(s.Id,s.Level,s.Maximum)).ToArray(),FightState=a.Travel?.FightState,PartyId=a.Travel?.PartyId,TravelKnown=a.Travel is not null,Saved=_npc.IsSaved,CanContactLiFengShou=HasContactGrant(cid)&&a.Map==100&&a.X==1607&&a.Y==2970});
+    }
+    private void Events(Peer p,ActorToken actor,long after,string id)
+    {
+        var page=_npc.PlayerEvents(actor);if(after<0||after>page.Last){Result(p,BusinessOp.EventsRequest,id,false,"invalid_event_cursor");return;}
+        var entries=page.Events.Where(e=>e.Sequence>after).Take(16).ToArray();foreach(var e in entries)Send(p,BusinessOp.Event,new Jianxia2.Shared.BusinessEvent{CharacterId=checked((uint)actor.Id),Sequence=e.Sequence,ChoiceCount=e.ChoicesBase64.Count,Kind=e.Kind,Text=NpcLearningService.Decode(e.TextBase64),SourceTextBase64=e.TextBase64,SkillId=e.SkillId,Value=e.Value,X=e.PositionX,Y=e.PositionY});
+        bool more=entries.Length==16&&page.Events.Any(e=>e.Sequence>entries[^1].Sequence);long cursor=more?entries[^1].Sequence:page.Last;
+        Send(p,BusinessOp.EventsPage,new BusinessEventsPage{CharacterId=checked((uint)actor.Id),RequestId=id,Cursor=cursor,More=more,RetainedHistoryGap=after<page.First-1});
+    }
+    private void BusinessReply(Peer p,ushort op,string id,LearningResult result)
+    {
+        BusinessDialogue? d=result.Dialogue is not{ } view?null:new(view.Session,view.Revision,NpcLearningService.Decode(view.TitleBase64),view.Options.Select(o=>new BusinessOption(o.Token,NpcLearningService.Decode(o.LabelBase64),o.Available,o.UnavailableReason)).ToArray());
+        Send(p,BusinessOp.Result,new BusinessResult{CharacterId=p.Character!.Value,RequestId=id,RequestOpcode=op,ScriptSucceeded=result.ScriptSucceeded,Saved=result.Saved,Code=result.Code,Dialogue=d});State(p,"");
+    }
+    private void Result(Peer p,ushort op,string id,bool success,string code)=>Send(p,Op.Result,new ActionResult{RequestId=id,RequestOpcode=op,Success=success,Error=code});
+    private static void Send<T>(Peer p,ushort op,T value)where T:Versioned{byte[] frame=FrameCodec.EncodeJson(op,value);p.Enqueue(frame);p.Capture?.Add(frame);}
+    private sealed record Cached(ushort Op,string Hash,byte[][] Frames,int Bytes);
+    private sealed class Peer(long id,TcpClient client)
+    {
+        internal readonly long Id=id;internal readonly TcpClient Client=client;internal readonly NetworkStream Stream=client.GetStream();internal readonly CancellationTokenSource Stop=new();
+        private readonly TaskCompletionSource _close=new(TaskCreationOptions.RunContinuationsAsynchronously);
+        private readonly Channel<byte[]> _out=Channel.CreateBounded<byte[]>(64);private int _queuedBytes,_cachedBytes;
+        internal string? Account,TokenHash;internal uint? Character;internal long Window,AuthWindow;internal int Count,AuthAttempts;internal List<byte[]>? Capture;internal readonly Dictionary<string,Cached> Replies=[];
+        internal void ClearReplies(){Replies.Clear();_cachedBytes=0;}
+        internal void Cache(string id,ushort op,string hash,List<byte[]> frames){int bytes=frames.Sum(f=>f.Length);if(id.Length==0||bytes>2*1024*1024)return;while(Replies.Count>=128||_cachedBytes+bytes>2*1024*1024){var oldest=Replies.First();_cachedBytes-=oldest.Value.Bytes;Replies.Remove(oldest.Key);}Replies[id]=new(op,hash,frames.ToArray(),bytes);_cachedBytes+=bytes;}
+        internal void Enqueue(byte[] frame){if(Stop.IsCancellationRequested)return;if(Interlocked.Add(ref _queuedBytes,frame.Length)>1024*1024||!_out.Writer.TryWrite(frame))Close();}
+        internal async Task WriteLoop(CancellationToken ct){await foreach(var frame in _out.Reader.ReadAllAsync(ct)){await Stream.WriteAsync(frame,ct);Interlocked.Add(ref _queuedBytes,-frame.Length);}}
+        // A capacity failure can be detected under the service mutex. Signal only;
+        // all cancellation callbacks and socket shutdown run outside that mutex.
+        internal void Close()=>_close.TrySetResult();
+        internal async Task CloseLoop(){await _close.Task;try{Stop.Cancel();}finally{_out.Writer.TryComplete();Client.Close();}}
+    }
+    public async ValueTask DisposeAsync()
+    {
+        Peer[] peers;lock(_gate){if(_disposed)return;_disposed=true;peers=_peers.Values.ToArray();}
+        List<ExceptionDispatchInfo> errors=[];
+        try
+        {
+            try{_stop.Cancel();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+            try{_listener.Stop();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+            foreach(var p in peers)p.Close();
+            // A failed accept loop does not excuse joining all active peers.
+            // Preserve accept errors first, then every peer fault in task order.
+            if(_accept is not null)try{await _accept;}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+            Task[] tasks;lock(_gate)tasks=_tasks.ToArray();Task joined=Task.WhenAll(tasks);
+            try{await joined;}catch(Exception ex)
+            {
+                if(joined.Exception is { } aggregate)foreach(var fault in aggregate.Flatten().InnerExceptions)errors.Add(ExceptionDispatchInfo.Capture(fault));
+                else errors.Add(ExceptionDispatchInfo.Capture(ex));
+            }
+        }
+        finally
+        {
+            lock(_gate)
+            {
+                try{if(!_npc.Checkpoint())errors.Add(ExceptionDispatchInfo.Capture(new IOException("shutdown_snapshot_failed")));}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_npc.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_store.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_worlds.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_stop.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+            }
+        }
+        if(errors.Count==1)errors[0].Throw();
+        if(errors.Count>1)throw new AggregateException("business_shutdown_failures",errors.Select(e=>e.SourceException));
+    }
+}
