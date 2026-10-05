@@ -32,3 +32,7 @@ Current published commands are the [configuration inspector](../gs-foundation/bo
 4. Compose those completed pieces into the original startup sequence; keep the NPC template pause visible and do not route around it
 
 There is no completion percentage or promised date here. Original GS/native/Lua code remains unexecuted, and worlddb-derived authority remains excluded.
+
+## Modern finite station presentation — 2026-10-05
+
+The explicit authenticated Godot Business scene now binds an eligible owned GS Li Feng Shou station to one NEW, hash-pinned original client Quanzhou display anchor. Direct model clicks use existing server dialogue capabilities. Learning, economy, transfer fallback and reconnect are separately verified; see [validation](../server-behavior/STATION_PRESENTATION_VALIDATION.md). This is not a general GS coordinate transform, free movement, full map gameplay or original startup acceptance. Both historic platform-paused branches remain untouched.

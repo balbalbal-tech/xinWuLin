@@ -181,7 +181,8 @@ public sealed class BusinessServer:IAsyncDisposable
     private void State(Peer p,string id)
     {
         uint cid=p.Character!.Value;var a=_npc.ActorSnapshot(new(cid,1));
-        Send(p,BusinessOp.State,new BusinessActorState{RequestId=id,CharacterId=cid,Generation=a.Generation,Name=_store.State.Characters[cid].Name,InitializationProvenance=_store.State.Characters[cid].ProvenanceKind,Level=a.Level,GsMap=a.Map,MapName=a.Map switch{100=>"泉州",713=>"青水村",718=>"盈民村",723=>"岚岳村",_=>"待证地图"},X=a.X,Y=a.Y,Revision=a.Revision,Cash=a.Economy?.Cash,ForgetTask1941=a.Economy?.ForgetTask1941,Recipes=a.Economy?.Skill3Recipes,Skills=a.Skills.Values.Select(s=>new BusinessSkill(s.Id,s.Level,s.Maximum)).ToArray(),FightState=a.Travel?.FightState,PartyId=a.Travel?.PartyId,TravelKnown=a.Travel is not null,Saved=_npc.IsSaved,CanContactLiFengShou=HasContactGrant(cid)&&a.Map==100&&a.X==1607&&a.Y==2970});
+        bool canContact=HasContactGrant(cid)&&a.Map==100&&a.X==1607&&a.Y==2970;
+        Send(p,BusinessOp.State,new BusinessActorState{RequestId=id,PresentationStation=canContact?new(BusinessPresentationContract.StationId,BusinessPresentationContract.Version,BusinessPresentationContract.ConfigurationSha256):null,CharacterId=cid,Generation=a.Generation,Name=_store.State.Characters[cid].Name,InitializationProvenance=_store.State.Characters[cid].ProvenanceKind,Level=a.Level,GsMap=a.Map,MapName=a.Map switch{100=>"泉州",713=>"青水村",718=>"盈民村",723=>"岚岳村",_=>"待证地图"},X=a.X,Y=a.Y,Revision=a.Revision,Cash=a.Economy?.Cash,ForgetTask1941=a.Economy?.ForgetTask1941,Recipes=a.Economy?.Skill3Recipes,Skills=a.Skills.Values.Select(s=>new BusinessSkill(s.Id,s.Level,s.Maximum)).ToArray(),FightState=a.Travel?.FightState,PartyId=a.Travel?.PartyId,TravelKnown=a.Travel is not null,Saved=_npc.IsSaved,CanContactLiFengShou=canContact});
     }
     private void Events(Peer p,ActorToken actor,long after,string id)
     {

@@ -1,6 +1,7 @@
 using Godot;
 using Jianxia2.Client.Networking;
 using Jianxia2.Client.UI;
+using Jianxia2.Client.World;
 using Jianxia2.Shared;
 namespace Jianxia2.Client.Business;
 
@@ -9,6 +10,8 @@ public partial class BusinessMain : Node
 {
     private GameConnection _connection = new();
     private GameUi _ui = null!;
+    private StationView _station = null!;
+    private readonly SourceClickGesture _stationClick = new();
     private int _port = 9001;
     private long _connectionGeneration, _authenticationGeneration, _eventCursor;
     private uint _selected;
@@ -23,6 +26,7 @@ public partial class BusinessMain : Node
         var args = OS.GetCmdlineUserArgs();
         int at = Array.IndexOf(args, "--business-port");
         if (at >= 0) _port = int.Parse(args[at + 1]);
+        _station = new(); AddChild(_station); _station.Changed += PresentationChanged;
         _ui = new() { BusinessUiEnabled = true }; AddChild(_ui);
         _ui.Authenticate += Authenticate; _ui.Logout += Logout; _ui.Request += OnRequest;
         _ui.BusinessAuthenticationCancelled += CancelPendingAuthentication;
@@ -39,6 +43,7 @@ public partial class BusinessMain : Node
     private void RetireConnection()
     {
         _connectionGeneration++; _authenticationGeneration++;
+        _station?.Clear(false); _stationClick.Cancel();
         var retired = _connection; _connection = new(); retired.Dispose();
         _pending.Clear(); _authPending = _authenticated = _logoutPending = _leaving = false;
         _pendingDialogue = _pendingSelection = _pendingEvents = null; _selected = 0; _eventCursor = 0;
@@ -93,6 +98,7 @@ public partial class BusinessMain : Node
     {
         if (!_authenticated || _leaving || _selected == 0) return;
         _pending.Clear(); _pendingDialogue = _pendingSelection = _pendingEvents = null;
+        _station.Clear(false); _stationClick.Cancel();
         _selected = 0; _leaving = true; _ui.CloseBusinessLocally(); _ui.SetBusinessBusy(true);
         Send(Op.CharacterLeave, new EmptyRequest());
     }
@@ -101,6 +107,7 @@ public partial class BusinessMain : Node
         if (_logoutPending) return;
         if (!_authenticated) { ConnectionLost("已取消登录"); return; }
         _authenticationGeneration++; _pending.Clear(); _authPending = _authenticated = _leaving = false;
+        _station.Clear(false); _stationClick.Cancel();
         _pendingDialogue = _pendingSelection = _pendingEvents = null; _selected = 0; _eventCursor = 0;
         _logoutPending = true; _ui.ResetBusinessUi(); _ui.ShowBusinessLogin("正在退出登录…");
         Send(Op.Logout, new EmptyRequest());
@@ -141,7 +148,7 @@ public partial class BusinessMain : Node
                 var state = packet.Json<BusinessActorState>();
                 if (!_authenticated || _leaving || _selected == 0 || _selected != state.CharacterId) return;
                 if (state.RequestId.Length > 0) { if (!Match(state.RequestId, BusinessOp.StateRequest, out _)) return; _pending.Remove(state.RequestId); }
-                _ui.ShowBusinessState(state); RequestEvents(); break;
+                _ui.ShowBusinessState(state); _station.Bind(state, _authenticationGeneration); RequestEvents(); break;
             }
             case BusinessOp.Result:
             {
@@ -191,6 +198,17 @@ public partial class BusinessMain : Node
     }
     private void RequestEvents()
     { if (_pendingEvents is null && _authenticated && _selected != 0) Send(BusinessOp.EventsRequest, new BusinessEventsRequest { After = _eventCursor }); }
+    private void PresentationChanged(string phase,string message)
+    {
+        if(!_authenticated||_selected==0||_ui.Page!="business")return;
+        _ui.SetBusinessPresentation(phase=="ready",message);
+        if(phase is "loading" or "failed" or "hidden")
+        {
+            _stationClick.Cancel();
+            if(_pendingDialogue is not null||_ui.BusinessDialogue is not null){CloseDialogue();_ui.CloseBusinessLocally();}
+        }
+    }
+    public override void _Input(InputEvent e)=>_stationClick.Observe(e,GetViewport().GetScreenTransform());
     public override void _UnhandledInput(InputEvent e)
     {
         if (e is InputEventKey { Pressed: true, Keycode: Key.F12 })
@@ -204,7 +222,13 @@ public partial class BusinessMain : Node
             }
             GetViewport().SetInputAsHandled(); return;
         }
-        if (e is InputEventKey { Pressed: true, Keycode: Key.Escape } && _ui.ModalOpen) { _ui.CloseModal(); GetViewport().SetInputAsHandled(); }
+        if (e is InputEventKey { Pressed: true, Keycode: Key.Escape } && _ui.ModalOpen) { _ui.CloseModal(); _stationClick.Cancel(); GetViewport().SetInputAsHandled(); return; }
+        if(e is not InputEventMouseButton mouse||mouse.ButtonIndex!=MouseButton.Left)return;
+        if(!_authenticated||_selected==0||_ui.Page!="business"||_ui.ModalOpen||_ui.BusinessBusy||!_station.IsReady||_station.Character!=_selected){_stationClick.Cancel();return;}
+        if(SourceClickGesture.IsPointerOverGui(GetViewport(),mouse.Position)){_stationClick.Cancel();return;}
+        if(mouse.Pressed){_stationClick.Begin(mouse,GetViewport().GetScreenTransform());return;}
+        if(_stationClick.TryRelease(mouse)&&_station.HitNpc(mouse.Position))
+        {Send(BusinessOp.NpcOpen,new BusinessOpenRequest{Npc=_npc});GetViewport().SetInputAsHandled();}
     }
-    public override void _ExitTree() { _connectionGeneration++; _authenticationGeneration++; _connection.Dispose(); }
+    public override void _ExitTree() { _connectionGeneration++; _authenticationGeneration++; _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); }
 }

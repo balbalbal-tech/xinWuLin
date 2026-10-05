@@ -1,0 +1,325 @@
+{
+  "date": "2026-10-05",
+  "scope": "NEW finite semantic station presentation; actual owned loopback NPC business",
+  "client": {
+    "engine": {
+      "scenarios": 12,
+      "assertions": 29,
+      "controllerAssertions": 8,
+      "passed": [
+        "verify-all-895-source-assets-and-original-font",
+        "identity-map-station-grant-version-hash-required",
+        "real-source-scene-npc-hit-and-same-owner-refresh",
+        "transfer-clears-old-scene-and-pointer-target",
+        "slow-verification-result-cancel-before-build",
+        "late-old-owner-result-does-not-reopen-scene",
+        "resource-failure-clears-previous-scene",
+        "cancel-after-real-map-build-before-publication",
+        "scene-owner-exit-cancels-late-publication",
+        "synchronous-loading-notice-retirement",
+        "owner-change-cancels-held-pointer-gesture",
+        "authenticated-controller-cancellation-and-failure-menu-cleanup"
+      ],
+      "sourceAssets": 895,
+      "sourceBytes": 74751853,
+      "realPixelScreenshotVerified": false,
+      "boundary": "real Godot source scene plus controlled lifecycle gates; separate real TCP/mouse acceptance required"
+    },
+    "configurationSha256": "e82ed8eb53829e81cc78f55b5f8a18d8f9e4e7e8bb2f89cddc22dbb02dfdfa52",
+    "originalScene": {
+      "godotVersion": "4.6.3.stable.mono.official.7d41c59c4",
+      "verifiedOriginalResources": 895,
+      "resourceBytes": 74751853,
+      "mapTextures": 887,
+      "borrowedOriginalFontVerified": true,
+      "unchangedOriginalFiles": [
+        {
+          "path": "client/Jianxia2.Client.csproj",
+          "sha": "9f17570d953c07649b791e9b71300790c33706ad"
+        },
+        {
+          "path": "client/Main.cs",
+          "sha": "5962d49e71928d38a5fd2740dac56ca1a43baf09"
+        },
+        {
+          "path": "client/Main.tscn",
+          "sha": "1700f2608b5c2b2567fb32ff068887eb803c71d8"
+        },
+        {
+          "path": "client/project.godot",
+          "sha": "4d363ebc26611a34575eff0bec543a4c6c7701f2"
+        },
+        {
+          "path": "client/Networking/GameConnection.cs",
+          "sha": "ac3136ef0f553f4f621c5f53ea767d43f620be51"
+        },
+        {
+          "path": "client/World/ActorView.cs",
+          "sha": "edbcf30ac5d56b4f2be9709d7c547c4175252859"
+        },
+        {
+          "path": "client/World/MapLoader.cs",
+          "sha": "b15ec16024525aa611bf432816815dd038b9ced7"
+        },
+        {
+          "path": "client/World/SourceGroundSampler.cs",
+          "sha": "c2dba868eaa01d129df0f931b907c56aa78bee4e"
+        },
+        {
+          "path": "client/World/SourceModelLoader.cs",
+          "sha": "e59efa29a67d73e2cc5d2478c07a804684722373"
+        },
+        {
+          "path": "client/World/SourceRenderOrder.cs",
+          "sha": "2b88a258f94530ecd1b9371aac190826fa30eb52"
+        }
+      ],
+      "headless": {
+        "scope": "independent source-art inspection; no game server connection",
+        "map": 10025,
+        "sourceSprites": 5475,
+        "sourceTileCells": 113321,
+        "batches": 6965,
+        "tilemapBatches": 1490,
+        "npcModel": "res://assets/characters/npc_10088.gltf",
+        "sourceHeading": 270,
+        "sourceScale": 1,
+        "clientPresentationCandidate": {
+          "x": 125.556,
+          "y": 0,
+          "z": 52.4006,
+          "derivedFrom": "existing client worlddb export; not GS authority"
+        },
+        "resolvedGodotPoint": {
+          "x": 125.556,
+          "y": 0.29,
+          "z": -52.4006
+        },
+        "groundSampled": true,
+        "gsCanonicalAnchor": {
+          "map": 100,
+          "x": 1607,
+          "y": 2970,
+          "transformApplied": false
+        },
+        "loaded": true,
+        "realPixelScreenshotVerified": false,
+        "unknown": "general GS transform, server interaction distance, GS collision and playable scene integration"
+      },
+      "sourceFiles": {
+        "client/QA/QuanzhouVisualAudit.cs": "2c74418240ed5c9447aabb7b2d282af1b3360e55fa525022affff84578647adb",
+        "client/QA/QuanzhouVisualAudit.tscn": "2ef27bcf801159345950a90965470b6c736bf96507069692c43e191487275cb4",
+        "tools/modern_lua_business/verify_quanzhou_visual.py": "66269c6f70965ba8b6bcbf1d63e1c19d047a6c63099850ef4ec74a96e561247c"
+      },
+      "actualPixels": "See QUANZHOU_VISUAL_AUDIT.md and separately inspected native PNG hashes; not inferred from headless loading"
+    },
+    "legacyUi": {
+      "godotVersion": "4.6.3.stable.mono.official.7d41c59c4",
+      "engine": {
+        "scenarios": 12,
+        "assertions": 22,
+        "passed": [
+          "legacy-login-registration-and-back-remain-original",
+          "registration-back-keeps-long-username-and-secret-field",
+          "cancel-login-ignores-retired-auth-reply",
+          "auth-and-character-list-request-correlation",
+          "selection-ack-gates-state-and-repeat-input",
+          "late-action-does-not-unlock-and-expiry-clears-stale-menu",
+          "unsaved-failure-keeps-reason-and-neutral-snapshot",
+          "close-ignores-inflight-dialogue-reply",
+          "terminal-say-full-text-and-owner-filter",
+          "logout-invalidates-inflight-role-list",
+          "disconnect-before-queue-drain-cannot-reopen-old-page",
+          "reconnect-uses-independent-connection-generation"
+        ],
+        "engine": "4.6.3-stable (official)",
+        "transport": "scripted loopback TCP and explicit receive-queue race injection",
+        "limits": "UI state tests, not real server authentication or mouse validation"
+      },
+      "sourceFiles": {
+        "client/Business/BusinessMain.cs": "8db55025acbd8f7686ccda06ca809b1900e1c8bbffd57fed760602ebb50537b8",
+        "client/Business/Business.tscn": "46780b869313cb257a52658a773ee5f40efc6ce53e598d8d97ad840322a18f77",
+        "client/UI/GameUi.Business.cs": "cd8a4e441468a60d5cb1e7c3bab1d7e09ba77c834ac866804c006663a6f457fb",
+        "client/UI/GameUi.Source.cs": "a9a13fd708e507fc564650604bacf4c78e597b20b3813a38d97d88be96d81948",
+        "client/UI/GameUi.SourceCharacters.cs": "62828928ec6926f57b16aaf6c6aaa550310b38c9ac3e5f5dfe89be2c22b991c7",
+        "client/UI/GameUi.Views.cs": "a4a247e637aae7a70846bcc0ed49db362e8a194f6d9c1e5298720f061a68b526",
+        "client/QA/BusinessMain.Acceptance.cs": "bbacc9afdae89bbfbc56be7c1a1fe9320394f25501fc36da9cb8d26e0409c2d2",
+        "client/QA/BusinessUiAcceptance.cs": "0f818534dac6047a6aefe18c1d23f373aeb27d05221ab14efafb176a3e90dc89",
+        "client/QA/BusinessUiAcceptance.tscn": "31344a6c9f9936c01720fbbed142fc4b804badf14435bfbfacfb9c49e1586e9f",
+        "tools/modern_lua_business/verify_client.py": "82a984d37e3c8a0c56ad0ead4fa5bb680bb9af88e2b5f7c97f1685dab8b90a9e"
+      },
+      "manualBusinessFlow": "See GODOT_BUSINESS_UI_VALIDATION.md; never inferred from this scripted peer test",
+      "legacyDefaultEntryUnchanged": true,
+      "unchangedOriginalGitBlobs": {
+        "client/Jianxia2.Client.csproj": "9f17570d953c07649b791e9b71300790c33706ad",
+        "client/Main.cs": "5962d49e71928d38a5fd2740dac56ca1a43baf09",
+        "client/Main.tscn": "1700f2608b5c2b2567fb32ff068887eb803c71d8",
+        "client/project.godot": "4d363ebc26611a34575eff0bec543a4c6c7701f2",
+        "client/Networking/GameConnection.cs": "ac3136ef0f553f4f621c5f53ea767d43f620be51"
+      }
+    },
+    "sourceFiles": {
+      "client/Business/BusinessMain.cs": "8db55025acbd8f7686ccda06ca809b1900e1c8bbffd57fed760602ebb50537b8",
+      "client/Business/StationView.cs": "9e1ec1e940fac0a4e99a2fbb98b940256ae927a750ad619334e389d472cb2c7e",
+      "client/Business/StationAssets.cs": "60c300bb59eae3212fb9739050f2ca7cef5fa23e78742386eb5dfda5848f6680",
+      "client/Business/presentation-station.json": "e82ed8eb53829e81cc78f55b5f8a18d8f9e4e7e8bb2f89cddc22dbb02dfdfa52",
+      "client/UI/GameUi.Business.cs": "cd8a4e441468a60d5cb1e7c3bab1d7e09ba77c834ac866804c006663a6f457fb",
+      "client/QA/StationPresentationAcceptance.cs": "8509ec0df36497f768b332c9f248c6c7a4e107edf0e06b2a89ae9b1ae4979fb8",
+      "client/QA/StationPresentationAcceptance.tscn": "10ce6d01d34b7d20c0b111056e4718307768d700924272b8db613babd7156f39",
+      "client/QA/BusinessMain.StationAcceptance.cs": "dac266cf0abe5d40b410939b46bc670e7639fa9da2985a1b78368a8b2e66bc75",
+      "shared/BusinessProtocol.cs": "887792140912b9020798ea7580ef186bceebfe336c536becc830682d3198fb5b",
+      "server-business/Online/BusinessServer.cs": "5fbcf65a049f0334d5e67ceaaa0ee1759e45f1ba013c37b63e5f147db74158cf",
+      "tests/BusinessHost/Program.cs": "30a23ba56d2d5fd76a5b06a9da7eb5ddb1d5a4a09e025319185278dbe44bf816",
+      "tools/modern_lua_business/verify_station.py": "f24a34fc98929cbf30e894348476e60104c3b7eab99bf2963e7dbf7ede2326d1"
+    },
+    "network": "Run verify_online.py separately against the same source",
+    "actualMouse": "Separate live loopback scene click and business workflow evidence; not inferred from engine gates"
+  },
+  "online": {
+    "scenarios": 17,
+    "assertions": 242,
+    "passed": [
+      "actual-authentication-with-no-default-character",
+      "trusted-offline-import-atomic-ownership-and-explicit-fields",
+      "real-session-ownership-and-hostile-wire-fields",
+      "source-learning-through-real-owned-tcp-and-reload",
+      "mastery-forgetting-idempotency-and-owned-state",
+      "source-transfer-state-without-fabricated-3D-snapshot",
+      "replacement-logout-disconnect-revoke-old-dialogues",
+      "unsaved-business-prefix-later-shared-checkpoint-is-explicit",
+      "source-failure-prefix-survives-network-host-exception",
+      "network-state-excludes-credentials-and-other-players",
+      "explicit-npc-grant-and-exact-test-station-required",
+      "null-and-quoted-number-requests-stay-malformed-and-owned",
+      "active-ticket-expiration-before-cache-and-shared-revocation",
+      "unexpected-peer-fault-shutdown-still-releases-all-owners",
+      "accept-fault-with-active-peer-still-joins-before-owner-release",
+      "legacy-default-authentication-and-save-mode-preserved",
+      "terminal-source-say-message-is-not-lost-at-protocol-boundary"
+    ],
+    "transport": "actual loopback TCP",
+    "auth": "isolated actual local registration and PBKDF2 login",
+    "initialState": "explicit trusted offline NEW fixtures only"
+  },
+  "modernRegression": {
+    "runtime": "Lua 5.5.1",
+    "officialSourceSha256": "1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce",
+    "managed": {
+      "runtime": "Lua 5.5.1",
+      "scenarios": 57,
+      "assertions": 2079,
+      "passed": [
+        "official-version-and-source-provenance",
+        "bounded-file-single-handle-and-exact-limits",
+        "task-condition-golden-and-repeat",
+        "two-players-generation-and-exclusive-save",
+        "NEW-capacity-failure-preserves-source-order",
+        "managed-exception-native-protection-and-prefix-persistence",
+        "throwing-exception-message-stays-inside-managed-callback",
+        "storage-failure-is-visible-without-in-memory-rollback",
+        "reentry-close-during-call-and-disposal",
+        "NEW-shared-snapshot-flushes-earlier-unsaved-player-effects",
+        "actual-file-replacement-failure",
+        "syntax-bytecode-unknown-capabilities-and-context",
+        "argument-validation-and-byte-strings",
+        "instruction-and-memory-bounds",
+        "save-guards-and-explicit-missing-task",
+        "npc-source-chain-and-successful-learning-loop",
+        "npc-level-count-cancel-and-switch-boundaries",
+        "npc-two-player-options-and-stale-identities",
+        "npc-option-expiry-replacement-and-view-isolation",
+        "npc-pending-branches-information-and-lifetime",
+        "npc-callback-failure-consumes-authority-and-preserves-prefix",
+        "npc-Lua-nil-versus-zero-truthiness-no-invented-failure-mapping",
+        "npc-reentry-save-failure-and-reload",
+        "npc-source-map5100-and-empty-name-no-menu",
+        "npc-native-capability-profile-and-binary-results",
+        "npc-dirty-unsupported-result-does-not-claim-save",
+        "npc-bounded-history-survives-long-use-and-reload",
+        "npc-archive-success-snapshot-failure-restart-idempotence",
+        "npc-orphan-history-does-not-force-divergent-restarted-state",
+        "npc-64-session-capacity-and-expired-reclamation",
+        "npc-history-head-gap-and-early-end-detection",
+        "npc-master-upgrade-full-price-order-and-persistence",
+        "npc-master-level-maximum-wallet-boundaries-and-cancel",
+        "npc-forget-all-price-tiers-and-owned-recipe-removal",
+        "npc-forget-insufficient-cash-cancel-and-zero-refund",
+        "npc-economic-host-exceptions-retain-ordered-prefixes",
+        "npc-economic-cross-player-and-seed-ownership",
+        "npc-legacy-save-economic-unknown-and-five-effect-reservation",
+        "npc-forget-counter-overflow-refused-before-payment",
+        "npc-revision-admission-precedes-business-mutation",
+        "npc-real-near-8MiB-role-data-rejected-before-effects",
+        "npc-near-actor-budget-full-history-still-forgets-and-saves",
+        "npc-actor-growth-reserved-before-any-entry-effects",
+        "transfer-pinned-four-worlds-own-861-regions",
+        "transfer-three-source-destinations-success-and-reload",
+        "transfer-nonleader-leaves-real-party-and-saves-reciprocals",
+        "transfer-unknown-other-interactions-leader-smallparty-before-effects",
+        "transfer-source-cancel-and-server-owned-choice-context",
+        "transfer-stale-party-revision-and-expiry",
+        "transfer-faults-persist-exact-source-prefix-no-rollback",
+        "transfer-retired-resources-before-and-during-source-chain",
+        "transfer-save-failure-and-later-shared-checkpoint",
+        "transfer-native-typed-destinations-and-zero-argument-entries",
+        "transfer-revision-exhaustion-and-inconsistent-graph-refused",
+        "transfer-repeated-roundtrips-archive-all-effects-and-reload",
+        "transfer-near-actor-budget-and-full-history-remains-savable",
+        "transfer-world-resource-borrow-prevents-reentrant-retirement"
+      ],
+      "scope": "task reward and source-bound NPC learning/economy/finite transfer; NEW admission/failure policies labeled"
+    },
+    "separateProcesses": 4,
+    "persistedStateAndMessageEquality": true,
+    "nativeProtectedRuns": 10000,
+    "nativeLifetimes": 500,
+    "npcSeparateProcesses": 4,
+    "npcLearningPersistedAndOldOptionsRejected": true,
+    "nativeDialogEntryCalls": 4000,
+    "economySeparateProcesses": 4,
+    "economyUpgradeForgetAndRelearnPersisted": true,
+    "nativeEconomicEntryCalls": 2000,
+    "nativeTransferEntryCalls": 3000,
+    "transferSeparateProcesses": 4,
+    "transferWorldMembershipAndPartyPeacePersisted": true,
+    "mapsPackageSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+    "addressAndUndefinedSanitizers": "passed",
+    "leakSanitizer": "not run: tracing-incompatible environment"
+  },
+  "legacyDefaultHelpByteIdentical": true,
+  "mainServerBusinessModeBuilds": true,
+  "screenshots": [
+    {
+      "file": "01-泉州原场景点击李丰收-真实服务对话.png",
+      "bytes": 1624617,
+      "sha256": "e17fa3ad604e411e5873d15671e8404274de5192c1aee0d988220a582b9704fd",
+      "source": "business-20261005-151652-490.png"
+    },
+    {
+      "file": "02-场景中学习桑耕-服务端已保存.png",
+      "bytes": 1806978,
+      "sha256": "8155ec73ab83db5bd207e60e3f513a843138f6109c79418c1b3b1d5eefa034c9",
+      "source": "business-20261005-152052-530.png"
+    },
+    {
+      "file": "03-场景中进阶大师-真实扣款与上限.png",
+      "bytes": 1802106,
+      "sha256": "d2e4a569b4d183b4c545a8d85e43b74304e3021b07b77698e23bb7d33ee207e9",
+      "source": "business-20261005-152221-145.png"
+    },
+    {
+      "file": "04-传送盈民村-原场景清理与真实状态.png",
+      "bytes": 880231,
+      "sha256": "f5c6b830da2f7fb74fd34467fb6a78e04e2041bf6063f62eef06694fe419d8fe",
+      "source": "business-20261005-152447-914.png"
+    }
+  ],
+  "readonlyReview": "three lifecycle findings fixed; independent read-only diff review passed; no claim that reviewer ran tests",
+  "limits": [
+    "No free movement or general GS coordinate transform",
+    "No verified client resources for713/718/723",
+    "Loopback trusted-import fixtures only",
+    "Original source audio/effect identifiers are events, not implemented audiovisual effects",
+    "Leader/small-party and original host-failure unknown boundaries preserved"
+  ]
+}

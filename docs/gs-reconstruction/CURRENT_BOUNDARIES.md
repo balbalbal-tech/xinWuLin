@@ -32,3 +32,7 @@ This new stop does not change the previous accepted implementations or the NPC c
 These are broad accepted areas, not a second live milestone list. The [startup readiness checklist](STARTUP_READINESS.md) and [foundation index](../gs-foundation/README.md) identify the latest exact boundaries and evidence.
 
 These lines distinguish the current accepted boundary from ongoing work. They do not certify incomplete features. Each completed feature is independently tested and published through the [foundation index](../gs-foundation/README.md). Original GS/native/Lua execution and worlddb-derived authority remain outside this work.
+
+## Modern finite station presentation — 2026-10-05
+
+The explicit authenticated Godot Business scene now binds an eligible owned GS Li Feng Shou station to one NEW, hash-pinned original client Quanzhou display anchor. Direct model clicks use existing server dialogue capabilities. Learning, economy, transfer fallback and reconnect are separately verified; see [validation](../server-behavior/STATION_PRESENTATION_VALIDATION.md). This is not a general GS coordinate transform, free movement, full map gameplay or original startup acceptance. Both historic platform-paused branches remain untouched.

@@ -55,6 +55,7 @@ await Test("real-session-ownership-and-hostile-wire-fields",async()=>{
     string path=await Prepared("ownership");await using var server=new BusinessServer(new(data,path,maps,0));await server.StartAsync();await using var a=await Client.Connect(server.Port);await using var b=await Client.Connect(server.Port);await LoginSelect(a,"alice",1);await LoginSelect(b,"bobby",2);
     Check((await a.Call(Op.CharacterSelect,new CharacterSelectRequest{CharacterId=2})).Json<ActionResult>().Error=="character_not_owned","cannot select other account");
     Check((await State(a)).CharacterId==1&&(await State(b)).CharacterId==2,"failed selection keeps own identity");
+    var station=await State(a);Check(station.PresentationStation==new BusinessPresentationStation(BusinessPresentationContract.StationId,1,BusinessPresentationContract.ConfigurationSha256)&&station.GsMap==100&&station.X==1607&&station.Y==2970,"NEW finite presentation descriptor preserves original GS position");
     var view=await Open(a);string json=JsonSerializer.Serialize(Choice(view,"送我去桑耕地图") with{RequestId="injected-owner"},WireJson.Options);json=json[..^1]+",\"playerId\":2}";var injected=await a.Raw(BusinessOp.NpcChoose,json);
     Check(injected.Json<ActionResult>().Error=="malformed_payload","client playerId injection rejected");
     Check((await b.Call(BusinessOp.NpcChoose,Choice(view,"送我去桑耕地图"))).Json<ActionResult>().Error=="invalid_dialogue_identity_or_revision","capability cannot cross account");
@@ -78,7 +79,7 @@ await Test("mastery-forgetting-idempotency-and-owned-state",async()=>{
 await Test("source-transfer-state-without-fabricated-3D-snapshot",async()=>{
     string path=await Prepared("transfer");await using var server=new BusinessServer(new(data,path,maps,0));await server.StartAsync();await using var a=await Client.Connect(server.Port);await LoginSelect(a,"alice",1);
     var root=await Open(a);var places=(await Choose(a,root,"送我去桑耕地图")).Dialogue!;var confirm=(await Choose(a,places,"前往盈民村(中级)")).Dialogue!;var result=await Choose(a,confirm,"我要去");var state=await State(a);
-    Check(result.ScriptSucceeded&&result.Saved&&(state.GsMap,state.X,state.Y)==(718,1708,3405)&&state.FightState==0&&!state.CanContactLiFengShou,"source tuple shown as GS state");Check(a.Observed.All(p=>p.Opcode!=Op.WorldSnapshot),"no mismatched legacy map snapshot");
+    Check(result.ScriptSucceeded&&result.Saved&&(state.GsMap,state.X,state.Y)==(718,1708,3405)&&state.FightState==0&&!state.CanContactLiFengShou,"source tuple shown as GS state");Check(a.Observed.All(p=>p.Opcode!=Op.WorldSnapshot),"no mismatched legacy map snapshot");Check(state.PresentationStation is null,"no presentation binding after source transfer");
     Check((await a.Call(BusinessOp.NpcOpen,new BusinessOpenRequest{Npc=npc})).Json<ActionResult>().Error=="npc_contact_context_unverified","no cross-map contact");await a.Call(BusinessOp.EventsRequest,new BusinessEventsRequest());Check(a.Events.TakeLast(4).Select(e=>e.Kind).SequenceEqual(new[]{"interaction-cleared","party-left","fight-state","world-changed"}),"ordered player event channel");
 });
 await Test("replacement-logout-disconnect-revoke-old-dialogues",async()=>{
@@ -107,7 +108,7 @@ await Test("explicit-npc-grant-and-exact-test-station-required",async()=>{
     string path=await RegisterDirectory("station-grants");var noGrant=ImportActor("alice","无授权角色");noGrant.AuthorizedBusinessNpcs=[];var wrongStation=ImportActor("bobby","远处角色");wrongStation.X=1608;
     using(var store=new BusinessStore(path))store.Import(Import(noGrant,wrongStation));await using var server=new BusinessServer(new(data,path,maps,0));await server.StartAsync();await using var a=await Client.Connect(server.Port);await using var b=await Client.Connect(server.Port);await LoginSelect(a,"alice",1);await LoginSelect(b,"bobby",2);
     Check((await a.Call(BusinessOp.NpcOpen,new BusinessOpenRequest{Npc=npc})).Json<ActionResult>().Error=="npc_contact_context_unverified","same source point without explicit imported grant refused");
-    Check((await b.Call(BusinessOp.NpcOpen,new BusinessOpenRequest{Npc=npc})).Json<ActionResult>().Error=="npc_contact_context_unverified","grant alone without exact station refused");Check(!(await State(a)).CanContactLiFengShou&&!(await State(b)).CanContactLiFengShou,"UI receives capability truth");
+    Check((await b.Call(BusinessOp.NpcOpen,new BusinessOpenRequest{Npc=npc})).Json<ActionResult>().Error=="npc_contact_context_unverified","grant alone without exact station refused");Check(!(await State(a)).CanContactLiFengShou&&!(await State(b)).CanContactLiFengShou,"UI receives capability truth");Check((await State(a)).PresentationStation is null&&(await State(b)).PresentationStation is null,"no presentation without grant and exact source station");
 });
 
 await Test("null-and-quoted-number-requests-stay-malformed-and-owned",async()=>{

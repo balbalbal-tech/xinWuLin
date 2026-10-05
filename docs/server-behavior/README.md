@@ -62,3 +62,7 @@ Lua版权与MIT全文见[许可](../../server-business/ModernLua/LUA-LICENSE.txt
 ## 泉州原素材渲染检查
 
 [泉州独立原场景检查](QUANZHOU_VISUAL_AUDIT.md)已完成895原文件闭包和真实全景/NPC近景。它不连接服务器、不授权移动，也未证明GS坐标变换；客户端worlddb导出位置仅作展示候选。
+
+## 有限站点场景接入
+
+[站点展示桥](STATION_PRESENTATION.md)复用已认证Business入口，将本人获准的GS李丰收站点显示到原泉州素材；[验收](STATION_PRESENTATION_VALIDATION.md)分开记录引擎取消测试和实际鼠键业务。此NEW映射不改变GS位置，不引入全局坐标变换/自由移动；其它目的地明确退回真实状态界面。

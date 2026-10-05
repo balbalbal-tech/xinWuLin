@@ -10,6 +10,13 @@ public partial class GameUi
     private BusinessActorState? _businessState;private BusinessDialogue? _businessDialogue;
     private bool _businessBusy,_businessRendering;private Label? _businessDetails,_businessLog;private Button? _businessOpen;
     private Label? _businessCharacterDetails;private ScrollContainer? _businessEventScroll;
+    private readonly List<CanvasItem> _businessBackdrop=[];
+    private Label? _businessPresentationStatus;
+    public void SetBusinessPresentation(bool ready,string message)
+    {
+        foreach(var node in _businessBackdrop)if(GodotObject.IsInstanceValid(node))node.Visible=!ready;
+        if(_businessPresentationStatus is not null&&GodotObject.IsInstanceValid(_businessPresentationStatus))_businessPresentationStatus.Text=message;
+    }
     private readonly List<Button> _businessChoices=[];private readonly Queue<string> _businessMessages=[];
     public bool BusinessBusy=>_businessBusy;public string BusinessStatus=>_status?.Text??"";
     public string BusinessDetails=>_businessDetails?.Text??"";public string BusinessMessages=>_businessLog?.Text??"";public BusinessDialogue? BusinessDialogue=>_businessDialogue;
@@ -41,13 +48,14 @@ public partial class GameUi
         if(!BusinessUiEnabled)throw new InvalidOperationException("not_business_ui");
         if(Page!="business")
         {
-            ResetBusinessUi();Page="business";Ui.Clear(_page);Background(.55f);_sourceLogin=null;_self=null;_snapshot=null;
-            var panel=Ui.Panel(_page,new(42,32),new(1356,836));var box=Ui.Column(panel,16);
-            box.AddChild(Ui.Label("新武林 · 业务联机",30,Ui.Gold));box.AddChild(Ui.Wrap("真实账号与角色会话 · 原NPC业务。当前显示GS状态，未投影为3D地图或地形碰撞。",17,Ui.Muted));
-            _businessDetails=Ui.Wrap("",21);_businessDetails.Name="BusinessDetails";box.AddChild(_businessDetails);
-            var row=Ui.Row(box);_businessOpen=Ui.Button("与李丰收交谈",()=>BusinessOpenRequested?.Invoke(),new(260,46));_businessOpen.Name="BusinessOpenNpc";row.AddChild(_businessOpen);
-            var leave=Ui.Button("返回角色列表",()=>BusinessLeaveRequested?.Invoke(),new(220,46));leave.Name="BusinessLeave";row.AddChild(leave);var logout=Ui.Button("退出登录",()=>Logout?.Invoke(),new(180,46));logout.Name="BusinessLogout";row.AddChild(logout);
-            _status=Ui.Wrap("",18,Ui.Gold);_status.Name="BusinessStatus";box.AddChild(_status);box.AddChild(Ui.Label("服务器事件",20,Ui.Jade));_businessEventScroll=new(){Name="BusinessEventScroll",CustomMinimumSize=new(0,230),SizeFlagsVertical=SizeFlags.ExpandFill,HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled};box.AddChild(_businessEventScroll);_businessLog=Ui.Wrap("",17,Ui.Muted);_businessLog.CustomMinimumSize=new(1200,0);_businessLog.Name="BusinessEvents";_businessEventScroll.AddChild(_businessLog);
+            ResetBusinessUi();Page="business";Ui.Clear(_page);Background(.55f);_businessBackdrop.AddRange(_page.GetChildren().OfType<CanvasItem>());_sourceLogin=null;_self=null;_snapshot=null;
+            var panel=Ui.Panel(_page,new(20,20),new(460,860));var box=Ui.Column(panel,8);
+            box.AddChild(Ui.Label("新武林 · 业务联机",24,Ui.Gold));box.AddChild(Ui.Wrap("真实角色与原NPC业务 · 场景仅是NEW站点展示，没有开放移动或GS地形碰撞。",16,Ui.Muted));
+            _businessPresentationStatus=Ui.Wrap("当前位置没有已验证的站点展示绑定，保留真实业务状态界面",16,Ui.Gold);_businessPresentationStatus.Name="BusinessPresentationStatus";box.AddChild(_businessPresentationStatus);
+            _businessDetails=Ui.Wrap("",18);_businessDetails.Name="BusinessDetails";box.AddChild(_businessDetails);
+            var row=new VBoxContainer();box.AddChild(row);_businessOpen=Ui.Button("与李丰收交谈",()=>BusinessOpenRequested?.Invoke(),new(400,36));_businessOpen.Name="BusinessOpenNpc";row.AddChild(_businessOpen);
+            var leave=Ui.Button("返回角色列表",()=>BusinessLeaveRequested?.Invoke(),new(400,36));leave.Name="BusinessLeave";row.AddChild(leave);var logout=Ui.Button("退出登录",()=>Logout?.Invoke(),new(400,36));logout.Name="BusinessLogout";row.AddChild(logout);
+            _status=Ui.Wrap("",18,Ui.Gold);_status.Name="BusinessStatus";box.AddChild(_status);box.AddChild(Ui.Label("服务器事件",20,Ui.Jade));_businessEventScroll=new(){Name="BusinessEventScroll",CustomMinimumSize=new(0,160),SizeFlagsVertical=SizeFlags.ExpandFill,HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled};box.AddChild(_businessEventScroll);_businessLog=Ui.Wrap("",17,Ui.Muted);_businessLog.CustomMinimumSize=new(412,0);_businessLog.Name="BusinessEvents";_businessEventScroll.AddChild(_businessLog);
         }
         _businessState=state;string cash=state.Cash?.ToString()??"未知",counter=state.ForgetTask1941?.ToString()??"未知",recipes=state.Recipes is null?"未知":state.Recipes.Count.ToString();
         string skills=state.Skills.Count==0?"未学习":string.Join("，",state.Skills.Select(s=>$"{(s.Id==3?"桑耕":s.Id.ToString())} {s.Level}/{s.Maximum}"));
@@ -89,7 +97,7 @@ public partial class GameUi
         if(!BusinessUiEnabled||_section!="business-npc")return;_businessDialogue=null;_businessChoices.Clear();if(!_businessRendering)BusinessCloseRequested?.Invoke();
     }
     public void CloseBusinessLocally(){_businessRendering=true;try{CloseModal();_businessDialogue=null;_businessChoices.Clear();}finally{_businessRendering=false;}}
-    public void ResetBusinessUi(){CloseBusinessLocally();_businessState=null;_businessBusy=false;_businessMessages.Clear();_businessOpen=null;_businessDetails=null;_businessLog=null;_businessEventScroll=null;}
+    public void ResetBusinessUi(){CloseBusinessLocally();_businessState=null;_businessBusy=false;_businessMessages.Clear();_businessOpen=null;_businessDetails=null;_businessLog=null;_businessEventScroll=null;_businessPresentationStatus=null;_businessBackdrop.Clear();}
     public void AddBusinessEvent(Jianxia2.Shared.BusinessEvent entry)
     {
         string message=entry.Text.Length>0?SourcePrefabView.PlainSourceText(GsText(entry.Text)):entry.Kind switch{"cash"=>$"银两变化 {entry.Value}","skill-maximum"=>$"技能上限 {entry.Value}","skill-forgotten"=>"已遗忘桑耕与持有配方","skill-learned"=>"已学习桑耕","world-changed"=>$"已抵达GS地图 {entry.Value} ({entry.X},{entry.Y})","fight-state"=>"已切换和平状态","party-left"=>"已执行离队步骤","interaction-cleared"=>"NPC交互已清理",_=>entry.Kind};

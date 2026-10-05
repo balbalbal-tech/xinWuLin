@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "id": "new-li-feng-shou-quanzhou-station-v1",
+  "semantic": {
+    "npcKey": "gs-script:100:1607:2970:li-feng-shou",
+    "npcGeneration": 1,
+    "gsMap": 100,
+    "gsX": 1607,
+    "gsY": 2970
+  },
+  "presentation": {
+    "clientMap": 10025,
+    "mapPath": "res://assets/maps/10025_quanzhou/map.json",
+    "npcModel": "res://assets/characters/npc_10088.gltf",
+    "npcTitle": "李丰收",
+    "clientX": 125.55599975585938,
+    "clientY": 0,
+    "clientZ": 52.40060043334961,
+    "heading": 270,
+    "scale": 1
+  },
+  "source": {
+    "kind": "NEW finite presentation bridge; client export position is not GS authority",
+    "clientExportGitBlob": "6596c830c0046d7ecbd22cc47f6a33db263fec19",
+    "assetCommit": "734547111a317ff8f5a90921732b79f7bcfe398f",
+    "movementEnabled": false,
+    "globalGsTransformKnown": false
+  },
+  "assets": [
+    {
+      "path": "res://assets/maps/10025_quanzhou/ground.json.gz",
+      "bytes": 94041,
+      "sha256": "cddfe22455e41d6cb9757300239e0b349dc9945f1b6ef6cf2a14bdbd724984be"
+    },
+    {
+      "path": "res://assets/maps/10025_quanzhou/navigation.json.gz",
+      "bytes": 77338,
+      "sha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293"
+    },
+    {
+      "path": "res://assets/characters/npc_10088.gltf",
+      "bytes": 43678,
+      "sha256": "5f896b06ffc6ed025aabff6aeb302c2ab256cd8ae07c732d7d828d0dc777f860"
+    },
+    {
+      "path": "res://assets/characters/npc_10088.bin",
+      "bytes": 113680,
+      "sha256": "3749ae41d6f6caee6ef8790b3db44c93fe9e1d6b75f27b8940c137e5fe5dbd29"
+    },
+    {
+      "path": "res://assets/characters/textures/53243d7f4a487ef8.png",
+      "bytes": 15506,
+      "sha256": "53243d7f4a487ef843ad1b46319aabc5024c07a4b2da693f762aee3ff2576117"
+    },
+    {
+      "path": "res://assets/maps/10025_quanzhou/map.json",
+      "bytes": 39790637,
+      "sha256": "7c31000ee2f41fa495cc9d1ad8269fbeec80de8e0417377cbeb538a78f1ad909"
+    },
+    {
+      "path": "res://assets/maps/10025_quanzhou/rendering.json.gz",
+      "bytes": 3189222,
+      "sha256": "10dda4a286338955769b2ccc3d2b4c01a19d86d17b59fcee442692a9de781de5"
+    },
+    {
+      "path": "res://assets/characters/manifest.json",
+      "bytes": 1668151,
+      "sha256": "3d924f93fe26061c061cd96fe5d41f19c6d6d333d3b9860154e76943a8df058a"
+    }
+  ]
+}

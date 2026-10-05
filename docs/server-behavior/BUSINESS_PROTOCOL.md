@@ -23,3 +23,7 @@ State只含自己，不回完整账号表、角色表、hash/salt或他人事件
 有限事件窗口过旧会标记RetainedHistoryGap并提供当前真实状态；旧事件仍在服务端原归档中。本片未把完整历史档作为单个网络响应，也不假称该增量页覆盖全部旧消息。
 
 公开网络的TLS、操作系统权限、服务运维、原始协议和完整玩法未在此版验证；仅回环开发环境。
+
+## 可选有限显示描述符
+
+`BusinessActorState.PresentationStation`为可空输出，只在既有本人CanContact谓词成立时给出固定`Id/Version/ConfigurationSha256`。没有新的输入opcode。客户端核验版本化NEW配置后显示原素材锚点，点击仍用NpcOpen/NpcChoose；权威GS地图/坐标/角色状态未修改。旧端可忽略该可选字段。详见[站点桥](STATION_PRESENTATION.md)。

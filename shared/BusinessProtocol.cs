@@ -12,8 +12,16 @@ public sealed record BusinessEventsRequest:Versioned{public long After{get;init;
 public sealed record BusinessOption(string Token,string Text,bool Available,string? UnavailableReason);
 public sealed record BusinessDialogue(string Session,int Revision,string Title,IReadOnlyList<BusinessOption> Options);
 public sealed record BusinessSkill(int Id,int Level,int Maximum);
+public sealed record BusinessPresentationStation(string Id,int Version,string ConfigurationSha256);
+public static class BusinessPresentationContract
+{
+    public const string StationId="new-li-feng-shou-quanzhou-station-v1";
+    public const int Version=1;
+    public const string ConfigurationSha256="e82ed8eb53829e81cc78f55b5f8a18d8f9e4e7e8bb2f89cddc22dbb02dfdfa52";
+}
 public sealed record BusinessActorState:Versioned
 {
+    public BusinessPresentationStation? PresentationStation{get;init;}
     public string RuntimeMode{get;init;}="gs-business-lua55-online-v1";public uint CharacterId{get;init;}public int Generation{get;init;}public string Name{get;init;}="";public string InitializationProvenance{get;init;}="";public int Level{get;init;}
     public int GsMap{get;init;}public string MapName{get;init;}="";public int X{get;init;}public int Y{get;init;}public string CoordinateSpace{get;init;}="GS script integers; no 3D projection verified";
     public long Revision{get;init;}public long? Cash{get;init;}public long? ForgetTask1941{get;init;}public IReadOnlyList<long>? Recipes{get;init;}public IReadOnlyList<BusinessSkill> Skills{get;init;}=[];
