@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "status": "ACTUAL_SIX_FIXED_ENTRIES_BEFORE_CURRENT_PASSED",
+  "beforeBaseline": {
+    "schemaVersion": 1,
+    "baseCommit": "ae6646e6d4f6a05afd43e7c8ece09c0c6361753e",
+    "exactBaselineFiles": 742,
+    "checks": 24,
+    "suites": [
+      "PlayerConstructionPrefix",
+      "PlayerConstructionPrefix34",
+      "PlayerConstructionPrefix37",
+      "PlayerConstructionPrefix40",
+      "PlayerConstructionPrefix43",
+      "PlayerConstructionPrefix46"
+    ],
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "goldenFixturesUnchanged": true,
+    "oldOriginalTestBytesUnchanged": true,
+    "noHistoricalComponentMatrix": true
+  },
+  "currentReceipt": {
+    "schemaVersion": 1,
+    "baseCommit": "ae6646e6d4f6a05afd43e7c8ece09c0c6361753e",
+    "checks": 24,
+    "suites": [
+      "PlayerConstructionPrefix",
+      "PlayerConstructionPrefix34",
+      "PlayerConstructionPrefix37",
+      "PlayerConstructionPrefix40",
+      "PlayerConstructionPrefix43",
+      "PlayerConstructionPrefix46"
+    ],
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "exactDebugReleaseJson": true,
+    "exactDebugReleaseStdout": true,
+    "exactDebugReleaseStderr": true,
+    "exactBaselineComparison": true,
+    "reviewedGoldenChanged": false,
+    "candidateGoldenOnly": false,
+    "sourceInputsPreserved": true,
+    "noHistoricalComponentMatrix": true,
+    "originalGsExecuted": false
+  },
+  "comparisons": [
+    {
+      "suite": "PlayerConstructionPrefix",
+      "configuration": "Debug",
+      "jsonSha256": "9109763a471fd2adc0d589f93e1186919b40b9fabf851a3c6e2b5e65a00a48d2",
+      "stdoutSha256": "f61187ef61d9c28f50a6a24ec2861ec75832830ea018a1e1ec0174fbd8993bcd",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allRawStreamsAndJsonEqual": true
+    },
+    {
+      "suite": "PlayerConstructionPrefix34",
+      "configuration": "Debug",
+      "jsonSha256": "1a1763cd2468cb818be0535d37bdf3baa846d46d131b9000157c07c014562a23",
+      "stdoutSha256": "c95e99459ad793cafbf8970c95c6e5d2fb2a2c4767e9f185265e78b7531c33c1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allRawStreamsAndJsonEqual": true
+    },
+    {
+      "suite": "PlayerConstructionPrefix37",
+      "configuration": "Debug",
+      "jsonSha256": "8018b4f6731ec573ec34c26e068911d6c0259f73ce3f2689a56c3467f5129721",
+      "stdoutSha256": "2c25f9b2fccbd89ed22f85660b75917eb5df26ca2f621b3ec74d6e0b87105056",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allRawStreamsAndJsonEqual": true
+    },
+    {
+      "suite": "PlayerConstructionPrefix40",
+      "configuration": "Debug",
+      "jsonSha256": "cc7703ec2af6b81e5d93d0bd0f2fc982ff0d5c31281d8a5688bceacf16fe940e",
+      "stdoutSha256": "dfdf1ce3efff33ed7619f70a61c7f3b846878c0f7b193b404a0a25bd01d88205",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allRawStreamsAndJsonEqual": true
+    },
+    {
+      "suite": "PlayerConstructionPrefix43",
+      "configuration": "Debug",
+      "jsonSha256": "f7ba0f13ab06a16b8da15da1e4b03349ffcdb3d93e463db797e5288a1b562813",
+      "stdoutSha256": "137166ba365db38c02e9bd6c4e6618310fdce1f84daad2c44992157de4630a63",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allRawStreamsAndJsonEqual": true
+    },
+    {
+      "suite": "PlayerConstructionPrefix46",
+      "configuration": "Debug",
+      "jsonSha256": "ed5b3743156680c1745583325af035d1db0c842989352e0913988c21cd00d6ba",
+      "stdoutSha256": "e2517f7010819416bcbee075ea22d7517ca660935d93cfc6d2f3a0a97aeff83f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allRawStreamsAndJsonEqual": true
+    },
+    {
+      "suite": "PlayerConstructionPrefix",
+      "configuration": "Release",
+      "jsonSha256": "9109763a471fd2adc0d589f93e1186919b40b9fabf851a3c6e2b5e65a00a48d2",
+      "stdoutSha256": "f61187ef61d9c28f50a6a24ec2861ec75832830ea018a1e1ec0174fbd8993bcd",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allRawStreamsAndJsonEqual": true
+    },
+    {
+      "suite": "PlayerConstructionPrefix34",
+      "configuration": "Release",
+      "jsonSha256": "1a1763cd2468cb818be0535d37bdf3baa846d46d131b9000157c07c014562a23",
+      "stdoutSha256": "c95e99459ad793cafbf8970c95c6e5d2fb2a2c4767e9f185265e78b7531c33c1",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allRawStreamsAndJsonEqual": true
+    },
+    {
+      "suite": "PlayerConstructionPrefix37",
+      "configuration": "Release",
+      "jsonSha256": "8018b4f6731ec573ec34c26e068911d6c0259f73ce3f2689a56c3467f5129721",
+      "stdoutSha256": "2c25f9b2fccbd89ed22f85660b75917eb5df26ca2f621b3ec74d6e0b87105056",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allRawStreamsAndJsonEqual": true
+    },
+    {
+      "suite": "PlayerConstructionPrefix40",
+      "configuration": "Release",
+      "jsonSha256": "cc7703ec2af6b81e5d93d0bd0f2fc982ff0d5c31281d8a5688bceacf16fe940e",
+      "stdoutSha256": "dfdf1ce3efff33ed7619f70a61c7f3b846878c0f7b193b404a0a25bd01d88205",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allRawStreamsAndJsonEqual": true
+    },
+    {
+      "suite": "PlayerConstructionPrefix43",
+      "configuration": "Release",
+      "jsonSha256": "f7ba0f13ab06a16b8da15da1e4b03349ffcdb3d93e463db797e5288a1b562813",
+      "stdoutSha256": "137166ba365db38c02e9bd6c4e6618310fdce1f84daad2c44992157de4630a63",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allRawStreamsAndJsonEqual": true
+    },
+    {
+      "suite": "PlayerConstructionPrefix46",
+      "configuration": "Release",
+      "jsonSha256": "ed5b3743156680c1745583325af035d1db0c842989352e0913988c21cd00d6ba",
+      "stdoutSha256": "e2517f7010819416bcbee075ea22d7517ca660935d93cfc6d2f3a0a97aeff83f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allRawStreamsAndJsonEqual": true
+    }
+  ],
+  "actualBuilds": [
+    {
+      "run": "runtime/before49-results",
+      "check": "PlayerConstructionPrefix-build-Debug",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix/GsFoundation.PlayerConstructionPrefix.Tests.csproj",
+        "-c",
+        "Debug",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "352bab54924285d7e37c189fe47f23eaeb174be4b68c8bc5368c0bee8880ee6b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:01:01.42"
+    },
+    {
+      "run": "runtime/before49-results",
+      "check": "PlayerConstructionPrefix34-build-Debug",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix34/GsFoundation.PlayerConstructionPrefix34.Tests.csproj",
+        "-c",
+        "Debug",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "78fdee489779c86c382a982b8334b8a154847fae86d01211bc31f68f65154725",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:08.27"
+    },
+    {
+      "run": "runtime/before49-results",
+      "check": "PlayerConstructionPrefix37-build-Debug",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix37/GsFoundation.PlayerConstructionPrefix37.Tests.csproj",
+        "-c",
+        "Debug",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "bf5eed5ed4a00032d06aa9a1fba17a4cdfcdbd5002b66d7101071f2ce10956b4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.67"
+    },
+    {
+      "run": "runtime/before49-results",
+      "check": "PlayerConstructionPrefix40-build-Debug",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix40/GsFoundation.PlayerConstructionPrefix40.Tests.csproj",
+        "-c",
+        "Debug",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "7b7e0fea8b48027437eeacad3264971d077536218941883a398180e559f30acd",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.40"
+    },
+    {
+      "run": "runtime/before49-results",
+      "check": "PlayerConstructionPrefix43-build-Debug",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix43/GsFoundation.PlayerConstructionPrefix43.Tests.csproj",
+        "-c",
+        "Debug",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "a5283f05a093f20663f7c5f5653b327f281095edecd4acf956e56e8e9919f746",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.48"
+    },
+    {
+      "run": "runtime/before49-results",
+      "check": "PlayerConstructionPrefix46-build-Debug",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix46/GsFoundation.PlayerConstructionPrefix46.Tests.csproj",
+        "-c",
+        "Debug",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "5124dc10666ba3d7e494b3b7e7eb71a6911eceb2dd7951ed3a6b0fd30bb68c0f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:08.02"
+    },
+    {
+      "run": "runtime/before49-results",
+      "check": "PlayerConstructionPrefix-build-Release",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix/GsFoundation.PlayerConstructionPrefix.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "88a03ec04de3d56f7a8555e86da11d7aebf7650400a33848541927aaa2fd5c0c",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:01:00.34"
+    },
+    {
+      "run": "runtime/before49-results",
+      "check": "PlayerConstructionPrefix34-build-Release",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix34/GsFoundation.PlayerConstructionPrefix34.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "257019953afadfd6328802a74281cc4dec008cb2a56f3074e7f4aedf7cb44ac2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.32"
+    },
+    {
+      "run": "runtime/before49-results",
+      "check": "PlayerConstructionPrefix37-build-Release",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix37/GsFoundation.PlayerConstructionPrefix37.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "40875afec3735d388d023cd6db225537e052f94fe8182a0a311dfea6f13ecb00",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:08.11"
+    },
+    {
+      "run": "runtime/before49-results",
+      "check": "PlayerConstructionPrefix40-build-Release",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix40/GsFoundation.PlayerConstructionPrefix40.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "39aa707f5f040f93fac365493556ef6291d40c556734fa73fd0082155fe72cf2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.85"
+    },
+    {
+      "run": "runtime/before49-results",
+      "check": "PlayerConstructionPrefix43-build-Release",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix43/GsFoundation.PlayerConstructionPrefix43.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "b95adabfb7f6d05c30b6c85f5889fe134209634b82a4a32e790a97b72a2b515b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.86"
+    },
+    {
+      "run": "runtime/before49-results",
+      "check": "PlayerConstructionPrefix46-build-Release",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix46/GsFoundation.PlayerConstructionPrefix46.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "55d26fc2cf169c702eff4a476170f28e93009bd28485a5ab638b8aea1b44f47e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.67"
+    },
+    {
+      "run": "runtime/current-old49-results",
+      "check": "PlayerConstructionPrefix-build-Debug",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix/GsFoundation.PlayerConstructionPrefix.Tests.csproj",
+        "-c",
+        "Debug",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "f3e0708d7b94a5ecb9d8a72d5bb2747a70823a9fb066d2fdb3548ceaf430ba5d",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:08.37"
+    },
+    {
+      "run": "runtime/current-old49-results",
+      "check": "PlayerConstructionPrefix34-build-Debug",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix34/GsFoundation.PlayerConstructionPrefix34.Tests.csproj",
+        "-c",
+        "Debug",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "a56958c09da868bb6ebda772c83f421ead36105bba0974ab1ce0b78f8735dc5b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.59"
+    },
+    {
+      "run": "runtime/current-old49-results",
+      "check": "PlayerConstructionPrefix37-build-Debug",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix37/GsFoundation.PlayerConstructionPrefix37.Tests.csproj",
+        "-c",
+        "Debug",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "9999a11d4e7f2854faeafb43b11e47ce799e80396446a44fb966ab5437c50e0b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:08.18"
+    },
+    {
+      "run": "runtime/current-old49-results",
+      "check": "PlayerConstructionPrefix40-build-Debug",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix40/GsFoundation.PlayerConstructionPrefix40.Tests.csproj",
+        "-c",
+        "Debug",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "23889f9eb1e508250a6276e111e4e28365fa9b264b3629a937c9ccf9dc2c4884",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:08.29"
+    },
+    {
+      "run": "runtime/current-old49-results",
+      "check": "PlayerConstructionPrefix43-build-Debug",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix43/GsFoundation.PlayerConstructionPrefix43.Tests.csproj",
+        "-c",
+        "Debug",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "4b380498567f6b12f8f0c4a2d7d45b8943510f0f283735c27b2194a5539d4f38",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:08.29"
+    },
+    {
+      "run": "runtime/current-old49-results",
+      "check": "PlayerConstructionPrefix46-build-Debug",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix46/GsFoundation.PlayerConstructionPrefix46.Tests.csproj",
+        "-c",
+        "Debug",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "b26d141c4fa127a6f57af3cbe156d0e96bd4ba39eae0d651bc9539578bbab0f2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.76"
+    },
+    {
+      "run": "runtime/current-old49-results",
+      "check": "PlayerConstructionPrefix-build-Release",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix/GsFoundation.PlayerConstructionPrefix.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "9d591f894a76d2711df8bc550b6fd22bfde4b217dea61bc93ade1febd81e1379",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:08.30"
+    },
+    {
+      "run": "runtime/current-old49-results",
+      "check": "PlayerConstructionPrefix34-build-Release",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix34/GsFoundation.PlayerConstructionPrefix34.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "1a7ec26cdf0d04742f59eb25005ecbe9ce70edfd3b53f5a6515c4a583e51a651",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.88"
+    },
+    {
+      "run": "runtime/current-old49-results",
+      "check": "PlayerConstructionPrefix37-build-Release",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix37/GsFoundation.PlayerConstructionPrefix37.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "c542f076564e8bb2c38255bd719cd8df1709c7ad9e7388ef3dcf4fdce65033af",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.93"
+    },
+    {
+      "run": "runtime/current-old49-results",
+      "check": "PlayerConstructionPrefix40-build-Release",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix40/GsFoundation.PlayerConstructionPrefix40.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "12044de2f4c82492e609046f84844c565155a692c65a981d3072c3f225bc8e70",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:07.56"
+    },
+    {
+      "run": "runtime/current-old49-results",
+      "check": "PlayerConstructionPrefix43-build-Release",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix43/GsFoundation.PlayerConstructionPrefix43.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "399cd523966af80690e6d54a35dac6bd328ba47f62df4dd682a55f50c8bb3ec9",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:08.04"
+    },
+    {
+      "run": "runtime/current-old49-results",
+      "check": "PlayerConstructionPrefix46-build-Release",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerConstructionPrefix46/GsFoundation.PlayerConstructionPrefix46.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1",
+        "-p:UseSharedCompilation=false",
+        "-nodeReuse:false"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "f4905a12af3bd43b527a6c6e61c41ed2858141d82d317249859a991e598f135b",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:08.24"
+    }
+  ],
+  "actualBuildCount": 24,
+  "actualManagedRuns": 24,
+  "allBuildsZeroWarningsZeroErrors": true,
+  "fullManagedStdoutStderrJsonByteIdentical": true,
+  "warmClrDiagnosticsByteIdentical": true,
+  "canonicalWarmClrAllocationBytes": [
+    361016,
+    361176,
+    361928,
+    404184,
+    405608,
+    407496
+  ],
+  "canonicalManagedStdout": {
+    "PlayerConstructionPrefix": "PASS: 530409 assertions; 73 deterministic boundary/cleanup failures; first33 actual calls; warm allocation 361016 CLR bytes\n",
+    "PlayerConstructionPrefix34": "PASS: 556796 assertions; 73 managed boundary/cleanup failures; fixed33/fixed34 same owner; warm CLR allocation33=361016, allocation34=361176\n",
+    "PlayerConstructionPrefix37": "PASS: 558349 assertions; 80 managed failures; fixed33/34/37 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928\n",
+    "PlayerConstructionPrefix40": "PASS: 1981144 assertions; 87 managed failures; fixed33/34/37/40 same owner; warm CLR allocation33=361016, allocation34=361176, allocation37=361928, allocation40=404184\n",
+    "PlayerConstructionPrefix43": "PASS: 6562 assertions; 98 managed failures; 88 fixed43 operation boundaries; fixed33/34/37/40/43 same owner; warm CLR allocations=361016,361176,361928,404184,405608\n",
+    "PlayerConstructionPrefix46": "PASS: 11779 assertions; 142 managed failures; 94 fixed46 operation boundaries; fixed33/34/37/40/43/46 same owner; warm CLR allocations=361016,361176,361928,404184,405608,407496\n"
+  },
+  "sharedProductionFilesChanged": 3,
+  "strictOldTestLinesChanged": 10,
+  "old33TestChanged": false,
+  "broaderHistoricalMatrixRun": false
+}

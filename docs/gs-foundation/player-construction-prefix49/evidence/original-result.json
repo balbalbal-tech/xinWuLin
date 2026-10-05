@@ -1,0 +1,73 @@
+{
+  "Profile": "NEW same owner fixed first49 calls with managed component cleanup",
+  "Calls": 49,
+  "LastCall": "4d93a6",
+  "PendingCall": "4d93c0",
+  "PendingEntry": "b9789c",
+  "PendingOffset": "91168",
+  "SourcePrefixBytes": 923,
+  "FixedFactories": [
+    33,
+    34,
+    37,
+    40,
+    43,
+    46,
+    49
+  ],
+  "Stages": 10,
+  "Assertions": 11275,
+  "Groups": 12,
+  "OperationBoundaries": 100,
+  "AfterReleaseBoundaries": 49,
+  "ActualLeafCleanupBoundaries": 11,
+  "ActualGuardRefusals": 14,
+  "MultipleRetainedMemberCases": 2,
+  "SharedProviderFailureCases": 7,
+  "DirectLeafBeforeRootCases": 3,
+  "IntentionalFaultScenarios": 183,
+  "RealSettingsRules": 16,
+  "RealSettingsBindings": 464,
+  "WarmFactoriesAfterProviderDisposal": 7,
+  "ManagedCleanupBefore": {
+    "Prefix": {
+      "Stage": 9,
+      "ReturnedCalls": 49,
+      "LastReturnedSite": 5084070,
+      "NextCallSite": 5084096,
+      "LiveHeldObjects": 49,
+      "PlayerVptrWritten": true
+    },
+    "CleanupPolicy": "NEW managed component cleanup",
+    "UsesNewManagedCleanup": true,
+    "Child910d0Selected": true,
+    "Child910d0SourceCleanupEntry": null,
+    "Child910d0SourceCleanupBehavior": "Unknown",
+    "Child910d0SourceCleanupExecuted": false
+  },
+  "ManagedCleanupAfter": {
+    "Prefix": {
+      "Stage": 2,
+      "ReturnedCalls": 49,
+      "LastReturnedSite": 5084070,
+      "NextCallSite": 5084096,
+      "LiveHeldObjects": 0,
+      "PlayerVptrWritten": true
+    },
+    "CleanupPolicy": "NEW managed component cleanup",
+    "UsesNewManagedCleanup": true,
+    "Child910d0Selected": true,
+    "Child910d0SourceCleanupEntry": null,
+    "Child910d0SourceCleanupBehavior": "Unknown",
+    "Child910d0SourceCleanupExecuted": false
+  },
+  "Child910d0SourceCleanupBehavior": "Unknown",
+  "Child910d0SourceCleanupEntry": null,
+  "Child910d0SourceCleanupExecuted": false,
+  "AllocationMeasurement": "Not measured by this suite; old before/current allocation checks remain separate",
+  "NewRootInstanceFields": 0,
+  "IndependentlyUnresolvedMembers": 13,
+  "InventoryReductionFromComposition": 0,
+  "PlayerMaterialized": false,
+  "OriginalElfExecuted": false
+}

@@ -192,13 +192,13 @@ static class Program
     }
     static void FixedEntries()
     {
-        string[] names = [nameof(P.New_ConstructPrefixAt4d9010), nameof(P.New_Construct34CallPrefixAt4d9010), nameof(P.New_Construct37CallPrefixAt4d9010), nameof(P.New_Construct40CallPrefixAt4d9010), nameof(P.New_Construct43CallPrefixAt4d9010), nameof(P.New_Construct46CallPrefixAt4d9010)];
+        string[] names = [nameof(P.New_ConstructPrefixAt4d9010), nameof(P.New_Construct34CallPrefixAt4d9010), nameof(P.New_Construct37CallPrefixAt4d9010), nameof(P.New_Construct40CallPrefixAt4d9010), nameof(P.New_Construct43CallPrefixAt4d9010), nameof(P.New_Construct46CallPrefixAt4d9010), nameof(P.New_Construct49CallManagedCleanupPrefixAt4d9010)];
         var factories = typeof(P).GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly);
-        C(factories.Select(method => method.Name).Order().SequenceEqual(names.Order()) && factories.All(method => method.ReturnType == typeof(P) && method.GetParameters().Length == 1 && method.GetParameters()[0].ParameterType == typeof(New_PlayerMomentumGlobals)), "exact six fixed factories require one actual globals argument; no public dynamic count");
+        C(factories.Select(method => method.Name).Order().SequenceEqual(names.Order()) && factories.All(method => method.ReturnType == typeof(P) && method.GetParameters().Length == 1 && method.GetParameters()[0].ParameterType == typeof(New_PlayerMomentumGlobals)), "exact seven fixed factories require one actual globals argument; no public dynamic count");
         C(typeof(P).GetConstructors().Length == 0 && !typeof(P).Assembly.GetExportedTypes().SelectMany(type => type.GetMembers()).Any(member => member.Name.Contains("Ready", StringComparison.OrdinalIgnoreCase)), "no public constructor or invented Ready surface");
         string[] stages = ["Constructing", "PendingMemberAt4d9290", "Disposed", "CleanupIncomplete", "PendingMemberAt4d92a2", "PendingMemberAt4d92d8", "PendingMemberAt4d930e", "PendingMemberAt4d9344", "PendingMemberAt4d937a"];
-        C(Enum.GetNames<New_PlayerPrefixStage>().SequenceEqual(stages) && Enum.GetValues<New_PlayerPrefixStage>().Select(stage => (int)stage).SequenceEqual(Enumerable.Range(0, 9)) && (int)New_PlayerPrefixStage.PendingMemberAt4d937a == 8, "all old stage names and values0-7 preserved; fixed46 pending appended at8");
-        C(PlayerPrefixSourceFacts.Calls.SequenceEqual(Calls) && Calls.Length == 46, "all46 exact source calls match independent literal evidence");
+        C(Enum.GetNames<New_PlayerPrefixStage>().Take(9).SequenceEqual(stages) && Enum.GetValues<New_PlayerPrefixStage>().Take(9).Select(stage => (int)stage).SequenceEqual(Enumerable.Range(0, 9)) && (int)New_PlayerPrefixStage.PendingMemberAt4d937a == 8, "all old stage names and values0-7 preserved; fixed46 pending appended at8");
+        C(PlayerPrefixSourceFacts.Calls.Take(46).SequenceEqual(Calls) && Calls.Length == 46, "all46 exact source calls match independent literal evidence");
         for (int path = 0; path < Counts.Length; path++) { int current = path; R<ArgumentNullException>(() => Construct(current, null!), "each fixed factory rejects missing actual globals"); }
         for (int first = 0; first < Counts.Length; first++)
         {

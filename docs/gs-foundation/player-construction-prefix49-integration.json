@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "stage": 174,
+  "parentBaseline": "6fc98fc9e69eaaa08d302038abda5251cb76776e",
+  "candidateBaseline": "ae6646e6d4f6a05afd43e7c8ece09c0c6361753e",
+  "frozenManifestSha256": "1a19bfcf3eff157444867174366d5041b5c837859d2b9f1c844d292245691110",
+  "payloadFiles": 42,
+  "authority": "EXPLICIT_NEW49_MANAGED_CLEANUP_COMPOSITION",
+  "parentIndependentValidation": {
+    "freshSourceFiles": 776,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "assertionsEach": 11275,
+    "groupsEach": 12,
+    "intentionalFaultCasesEach": 183,
+    "rootConstructionBoundaries": 100,
+    "afterReleaseBoundaries": 49,
+    "leafCleanupBoundaries": 11,
+    "actualGuardRefusals": 14,
+    "multipleRetainedOwnerFailures": 2,
+    "providerFailures": 7,
+    "staticNegativeCases": 98,
+    "unchangedDependencies": 734,
+    "reversibleSharedFiles": 8,
+    "allWorker41BuildRawStreamsHashVerified": true,
+    "all12HistoricalRawStreamAndJsonComparisonsVerified": true,
+    "all30MutantRawStreamsHashVerified": true,
+    "compiledBehavioralMutants": 14,
+    "receipt": {
+      "schemaVersion": 1,
+      "baseCommit": "ae6646e6d4f6a05afd43e7c8ece09c0c6361753e",
+      "checks": 5,
+      "suites": [
+        "PlayerConstructionPrefix49"
+      ],
+      "configurations": [
+        "Debug",
+        "Release"
+      ],
+      "exactDebugReleaseJson": true,
+      "exactDebugReleaseStdout": true,
+      "exactDebugReleaseStderr": true,
+      "exactBaselineComparison": false,
+      "reviewedGoldenChanged": false,
+      "candidateGoldenOnly": false,
+      "sourceInputsPreserved": true,
+      "noHistoricalComponentMatrix": true,
+      "originalGsExecuted": false
+    },
+    "executions": [
+      {
+        "check": "static-and-negatives",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-B",
+          "tools/gs_player_construction_prefix49/verify_elf.py",
+          "--elf",
+          "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-inputs/SO2GameSvrD.unpacked.elf",
+          "--negative"
+        ],
+        "exit": 0,
+        "timedOut": false,
+        "stdoutSha256": "6bcbb8434237921922a033553bb8cb0b7885a47ee1bbb86b5dee9c8eef692c78",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": "  },\n  \"negativeTests\": 98,\n  \"originalCodeExecuted\": false\n}"
+      },
+      {
+        "check": "PlayerConstructionPrefix49-build-Debug",
+        "command": [
+          "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+          "build",
+          "tests/GsFoundation.PlayerConstructionPrefix49/GsFoundation.PlayerConstructionPrefix49.Tests.csproj",
+          "-c",
+          "Debug",
+          "-m:1",
+          "-p:UseSharedCompilation=false",
+          "-nodeReuse:false"
+        ],
+        "exit": 0,
+        "timedOut": false,
+        "stdoutSha256": "08dc5b47f4153f3bf1a2792007957f641a4d4abeb405380d5e0cf264728e7645",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:01:06.16"
+      },
+      {
+        "check": "PlayerConstructionPrefix49-Debug",
+        "command": [
+          "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+          "runtime/gs-foundation/player-construction-prefix49/bin/tests/Debug/net8.0/GsFoundation.PlayerConstructionPrefix49.Tests.dll",
+          "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/inputs/uploaded-gs-20261004/settings_s.pak",
+          "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/runtime/player49-parent-source/runtime/parent-fresh-checks/PlayerConstructionPrefix49-Debug.json"
+        ],
+        "exit": 0,
+        "timedOut": false,
+        "stdoutSha256": "d90edfb74b105741fb55e91f0f91e91290546efaa58a93565cb040cd7d13ec58",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": "PASS: 11275 assertions; 12 groups; 100 root construction boundaries; 49 AfterRelease boundaries; 11 leaf cleanup boundaries; 14 actual guard refusals; fixed33/34/37/40/43/46/NEW49 same owner"
+      },
+      {
+        "check": "PlayerConstructionPrefix49-build-Release",
+        "command": [
+          "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+          "build",
+          "tests/GsFoundation.PlayerConstructionPrefix49/GsFoundation.PlayerConstructionPrefix49.Tests.csproj",
+          "-c",
+          "Release",
+          "-m:1",
+          "-p:UseSharedCompilation=false",
+          "-nodeReuse:false"
+        ],
+        "exit": 0,
+        "timedOut": false,
+        "stdoutSha256": "b517a9fd1b351bffba8f2b6d302788f70a671363ded4b0612aeb473b7cada6a8",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:01:04.84"
+      },
+      {
+        "check": "PlayerConstructionPrefix49-Release",
+        "command": [
+          "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+          "runtime/gs-foundation/player-construction-prefix49/bin/tests/Release/net8.0/GsFoundation.PlayerConstructionPrefix49.Tests.dll",
+          "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/inputs/uploaded-gs-20261004/settings_s.pak",
+          "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/runtime/player49-parent-source/runtime/parent-fresh-checks/PlayerConstructionPrefix49-Release.json"
+        ],
+        "exit": 0,
+        "timedOut": false,
+        "stdoutSha256": "d90edfb74b105741fb55e91f0f91e91290546efaa58a93565cb040cd7d13ec58",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": "PASS: 11275 assertions; 12 groups; 100 root construction boundaries; 49 AfterRelease boundaries; 11 leaf cleanup boundaries; 14 actual guard refusals; fixed33/34/37/40/43/46/NEW49 same owner"
+      }
+    ],
+    "cleanLatestMainBuild": {
+      "publishedSourceCommit": "6fc98fc9e69eaaa08d302038abda5251cb76776e",
+      "sourceFiles": 324,
+      "overlays": [
+        {
+          "path": "server/GS/PlayerConstructionPrefix/New_PlayerConstructionPrefix.cs",
+          "sha256": "b173b72a59f38b8039013757a752f1bd19a1a27d5f0be142290ce0f51f118dee"
+        },
+        {
+          "path": "server/GS/PlayerConstructionPrefix/PlayerPrefixSourceFacts.cs",
+          "sha256": "da9702552bbc2bb76764f6063cea5662449138c21fc0a3185f587ac8f4c93f0a"
+        },
+        {
+          "path": "server/GS/PlayerConstructionPrefix/Recovered.GsPlayerConstructionPrefix.csproj",
+          "sha256": "7b93e49495af8553073715eb025f19826579e2c8a67c4aa311fbfa492108efc6"
+        }
+      ],
+      "mainCompileItems": 197,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/",
+        "GS/AsyncStream/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "61bdb5611114942390b6f3517f905f6578fc2bab8ba9fb47e5c9705fcbdd362b",
+        "GsFoundation.SetupPayload.dll": "c3cc724237d52d4c213b6034b38087a274ae5755a954f3ceac186caf1777d114",
+        "GsFoundation.SetupSend.LinuxX64.dll": "6d0017d559895ba117941e749f2d8ce15cc576237ceea5f7c72adb869d56225e",
+        "GsFoundation.SocketStartup.dll": "3c9f8eddacc675a2e1eb7f822f90489b9726897c07eff4aa8ab6a9f4253e2462",
+        "GsFoundation.AsyncStream.dll": "f1325f19cd0e534b0108e1987c875ea7d1fbfd622170ec4ec978fd6bf4251e4b"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverExecuted": false,
+      "originalGsExecuted": false
+    }
+  },
+  "workerValidation": {
+    "actualBuilds": 41,
+    "zeroWarningsAndErrors": true,
+    "passingManagedRuns": 27,
+    "expectedTargetedMutationRejections": 14,
+    "productionOrTestRevisionsAfterFirstRun": 0
+  },
+  "sourceCleanup910d0": {
+    "entry": null,
+    "behavior": "Unknown",
+    "executed": false
+  },
+  "strictFixed46Preserved": true,
+  "default33Preserved": true,
+  "initialUnresolvedPositions": 13,
+  "inventoryReductionFromComposition": 0,
+  "nextSourceCall": "0x4d93c0 -> 0xb9789c / Player+0x91168",
+  "serverReady": false,
+  "originalExecuted": false
+}

@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "ae6646e6d4f6a05afd43e7c8ece09c0c6361753e",
+  "changedFiles": [
+    {
+      "path": "server/GS/PlayerConstructionPrefix/New_PlayerConstructionPrefix.cs",
+      "oldSha256": "04ba8d1d1b50103ad0b74ebf9881cf8642490733472474da3bdbfe96bda70d19",
+      "newSha256": "b173b72a59f38b8039013757a752f1bd19a1a27d5f0be142290ce0f51f118dee",
+      "beforePath": "docs/gs-foundation/player-construction-prefix49/evidence/before/server/GS/PlayerConstructionPrefix/New_PlayerConstructionPrefix.cs"
+    },
+    {
+      "path": "server/GS/PlayerConstructionPrefix/PlayerPrefixSourceFacts.cs",
+      "oldSha256": "192841cd38150a780e5818f571347524500812b5713c9e84a2f5237c0493141a",
+      "newSha256": "da9702552bbc2bb76764f6063cea5662449138c21fc0a3185f587ac8f4c93f0a",
+      "beforePath": "docs/gs-foundation/player-construction-prefix49/evidence/before/server/GS/PlayerConstructionPrefix/PlayerPrefixSourceFacts.cs"
+    },
+    {
+      "path": "server/GS/PlayerConstructionPrefix/Recovered.GsPlayerConstructionPrefix.csproj",
+      "oldSha256": "c20495efb9771921d5438ec546d7218cd1d1241bd0e07a1f8178441754e188ba",
+      "newSha256": "7b93e49495af8553073715eb025f19826579e2c8a67c4aa311fbfa492108efc6",
+      "beforePath": "docs/gs-foundation/player-construction-prefix49/evidence/before/server/GS/PlayerConstructionPrefix/Recovered.GsPlayerConstructionPrefix.csproj"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix34/Program.cs",
+      "oldSha256": "6a19ce0dd07ffff1239e59a1fb00e662b336788c3fc195219319348b8cb35353",
+      "newSha256": "238bc30ce22eab6393e32257677f80878666cadadfe6e5808ebd784304b47dfd",
+      "beforePath": "docs/gs-foundation/player-construction-prefix49/evidence/before/tests/GsFoundation.PlayerConstructionPrefix34/Program.cs"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix37/Program.cs",
+      "oldSha256": "3723d19b955f77aaeb374ef80be9adb11193980c2d9a2c9c06bb5fd9fdecd54a",
+      "newSha256": "21342fe864d995fa67d2aaf9fa26455ad571ac81a1f325aa436029fa2eadbb21",
+      "beforePath": "docs/gs-foundation/player-construction-prefix49/evidence/before/tests/GsFoundation.PlayerConstructionPrefix37/Program.cs"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix40/Program.cs",
+      "oldSha256": "63379c0109a6e73023ea5b96b84bc5a54c2cb6e483a04fef207263a4f98e1229",
+      "newSha256": "867ca814de80ec5dc5f21e8a83ec2c5007c7a00ca6d0bd68d867584d806932d5",
+      "beforePath": "docs/gs-foundation/player-construction-prefix49/evidence/before/tests/GsFoundation.PlayerConstructionPrefix40/Program.cs"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix43/Program.cs",
+      "oldSha256": "8000847b0eb007fc40a48e82ab46fa9b9770addb8d9f8a4e33708bffc91806c0",
+      "newSha256": "2842504633c605155d65e012609b8af392974b09c650b50b1291d81e134e1737",
+      "beforePath": "docs/gs-foundation/player-construction-prefix49/evidence/before/tests/GsFoundation.PlayerConstructionPrefix43/Program.cs"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix46/Program.cs",
+      "oldSha256": "10b85e15a6696bc5130b8d9213b046a63b0986d02fb645346fd9d03bae712531",
+      "newSha256": "29281000ff021de594139533f44e3f854aff0e6c742416e810ff2f929df31724",
+      "beforePath": "docs/gs-foundation/player-construction-prefix49/evidence/before/tests/GsFoundation.PlayerConstructionPrefix46/Program.cs"
+    }
+  ],
+  "testEdits": {
+    "34": {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix34/Program.cs",
+      "changedLines": [
+        21
+      ],
+      "exactSubstitutions": [
+        [
+          "nameof(P.New_Construct46CallPrefixAt4d9010)",
+          "nameof(P.New_Construct46CallPrefixAt4d9010),nameof(P.New_Construct49CallManagedCleanupPrefixAt4d9010)"
+        ],
+        [
+          "six explicitly named fixed public factories",
+          "seven explicitly named fixed public factories"
+        ]
+      ]
+    },
+    "37": {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix37/Program.cs",
+      "changedLines": [
+        22
+      ],
+      "exactSubstitutions": [
+        [
+          "nameof(P.New_Construct46CallPrefixAt4d9010)",
+          "nameof(P.New_Construct46CallPrefixAt4d9010),nameof(P.New_Construct49CallManagedCleanupPrefixAt4d9010)"
+        ],
+        [
+          "exact six fixed factories",
+          "exact seven fixed factories"
+        ]
+      ]
+    },
+    "40": {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix40/Program.cs",
+      "changedLines": [
+        194,
+        196
+      ],
+      "exactSubstitutions": [
+        [
+          "nameof(P.New_Construct46CallPrefixAt4d9010)",
+          "nameof(P.New_Construct46CallPrefixAt4d9010), nameof(P.New_Construct49CallManagedCleanupPrefixAt4d9010)"
+        ],
+        [
+          "exact six fixed public factories",
+          "exact seven fixed public factories"
+        ]
+      ]
+    },
+    "43": {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix43/Program.cs",
+      "changedLines": [
+        159,
+        161
+      ],
+      "exactSubstitutions": [
+        [
+          "nameof(P.New_Construct46CallPrefixAt4d9010)",
+          "nameof(P.New_Construct46CallPrefixAt4d9010), nameof(P.New_Construct49CallManagedCleanupPrefixAt4d9010)"
+        ],
+        [
+          "exact six fixed factories",
+          "exact seven fixed factories"
+        ]
+      ]
+    },
+    "46": {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix46/Program.cs",
+      "changedLines": [
+        195,
+        197,
+        200,
+        201
+      ],
+      "exactSubstitutions": [
+        [
+          "nameof(P.New_Construct46CallPrefixAt4d9010)",
+          "nameof(P.New_Construct46CallPrefixAt4d9010), nameof(P.New_Construct49CallManagedCleanupPrefixAt4d9010)"
+        ],
+        [
+          "exact six fixed factories",
+          "exact seven fixed factories"
+        ],
+        [
+          "Enum.GetNames<New_PlayerPrefixStage>().SequenceEqual(stages)",
+          "Enum.GetNames<New_PlayerPrefixStage>().Take(9).SequenceEqual(stages)"
+        ],
+        [
+          "Enum.GetValues<New_PlayerPrefixStage>().Select",
+          "Enum.GetValues<New_PlayerPrefixStage>().Take(9).Select"
+        ],
+        [
+          "PlayerPrefixSourceFacts.Calls.SequenceEqual(Calls)",
+          "PlayerPrefixSourceFacts.Calls.Take(46).SequenceEqual(Calls)"
+        ]
+      ]
+    }
+  },
+  "old33TestChanged": false,
+  "originalStageValuesPreserved": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "newStage": {
+    "name": "PendingMemberAt4d93c0",
+    "value": 9
+  },
+  "newFactory": "New_Construct49CallManagedCleanupPrefixAt4d9010",
+  "originalObservationRecordUnchanged": true,
+  "managedDiagnosticEntry": "ObserveManagedCleanup",
+  "perInstanceFieldsAdded": 0
+}
