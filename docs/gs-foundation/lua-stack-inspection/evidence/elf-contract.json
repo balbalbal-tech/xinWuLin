@@ -1,0 +1,116 @@
+{
+  "originalElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "completeFunctionBytes": 425,
+  "originalOrLuaExecuted": false,
+  "functionNamesAddressQualified": true,
+  "functions": [
+    {
+      "entry": "0xf84c0e",
+      "endExclusive": "0xf84c6c",
+      "completeSize": 94,
+      "upstreamSemanticAlias": "luaA_indexAcceptable",
+      "exactExportedFunctionName": null,
+      "bytesHex": "554889e548897de88975e4837de4007837488b45e8488b40208b55e44863d24883ea0148c1e2044801d0488945f8488b45e8488b00483b45f87707b800000000eb1a488b45f8eb14488b45e8488b008b55e44863d248c1e2044801d0c9c3",
+      "sha256": "4e84397eb657b382f155afaf7ce8e58c424f4c41ca13c2877b41fbdeb9d551fd",
+      "calls": []
+    },
+    {
+      "entry": "0xf84cce",
+      "endExclusive": "0xf84cf7",
+      "completeSize": 41,
+      "upstreamSemanticAlias": "lua_stackspace",
+      "exactExportedFunctionName": null,
+      "bytesHex": "554889e548897df8488b45f8488b40104889c2488b45f8488b004889d14829c14889c848c1f804c9c3",
+      "sha256": "fd5da09af6cd6aaaeb2a28f0af4e447bce11d320f4e82200cc3d8d15b54c9c19",
+      "calls": []
+    },
+    {
+      "entry": "0xf84cf7",
+      "endExclusive": "0xf84d20",
+      "completeSize": 41,
+      "upstreamSemanticAlias": "lua_gettop",
+      "exactExportedFunctionName": null,
+      "bytesHex": "554889e548897df8488b45f8488b004889c2488b45f8488b40204889d14829c14889c848c1f804c9c3",
+      "sha256": "7b357dc00bd9beb125887e8ed52cfca507de45932b7c8b9edb76810b1a3e5ec1",
+      "calls": []
+    },
+    {
+      "entry": "0xf853d9",
+      "endExclusive": "0xf85413",
+      "completeSize": 58,
+      "upstreamSemanticAlias": "lua_type",
+      "exactExportedFunctionName": null,
+      "bytesHex": "554889e54883ec2048897de88975e48b55e4488b45e889d64889c7e815f8ffff488945f848837df8007408488b45f88b00eb05b8ffffffffc9c3",
+      "sha256": "743157eb062d317f4a9b89f70d05e7b9858e3858bfccd89dba57c8b0d4f7acc3",
+      "calls": [
+        "0xf84c0e"
+      ]
+    },
+    {
+      "entry": "0xf85413",
+      "endExclusive": "0xf85440",
+      "completeSize": 45,
+      "upstreamSemanticAlias": "lua_typename",
+      "exactExportedFunctionName": null,
+      "bytesHex": "554889e548897df88975f4837df4ff74138b55f4488b058281f0004863d2488b04d0eb07488d05b89c5f00c9c3",
+      "sha256": "e986b80278b15ca2c31a7c2a53970938c57ca204c03c6ecf43c3595c58add8fb",
+      "calls": []
+    },
+    {
+      "entry": "0xf85440",
+      "endExclusive": "0xf85495",
+      "completeSize": 85,
+      "upstreamSemanticAlias": "lua_iscfunction",
+      "exactExportedFunctionName": null,
+      "bytesHex": "554889e54883ec2048897de88975e48b55e4488b45e889d64889c7e8aef7ffff488945f848837df8007423488b45f88b0083f8057518488b45f8488b40080fb740186685c07407b801000000eb05b800000000c9c3",
+      "sha256": "b21380c16f1718212e54f7289a8b5cbc3d9b5350fa85b1cf7072aa1e16b7bc02",
+      "calls": [
+        "0xf84c0e"
+      ]
+    },
+    {
+      "entry": "0xf854f9",
+      "endExclusive": "0xf85536",
+      "completeSize": 61,
+      "upstreamSemanticAlias": "lua_isstring",
+      "exactExportedFunctionName": null,
+      "bytesHex": "554889e54883ec2048897de88975e48b55e4488b45e889d64889c7e8c0feffff8945fc837dfc037406837dfc027507b801000000eb05b800000000c9c3",
+      "sha256": "bc3b233ddac0b4cec941a2f5ddf48c9d59da2ed8876a63e3aa582ccbe07f7530",
+      "calls": [
+        "0xf853d9"
+      ]
+    }
+  ],
+  "exportedTypeTable": {
+    "name": "luaO_typenames",
+    "address": "0x1c1dc60",
+    "size": 64,
+    "bytesHex": "80f457010000000089f45701000000008df457010000000094f45701000000009bf4570100000000a1f4570100000000aaf4570100000000abf4570100000000",
+    "gotRelocation": "0x1e8d5b0 R_X86_64_GLOB_DAT luaO_typenames + 0",
+    "names": [
+      "userdata",
+      "nil",
+      "number",
+      "string",
+      "table",
+      "function",
+      "",
+      "lightuserdata"
+    ],
+    "literalAddresses": [
+      "0x157f480",
+      "0x157f489",
+      "0x157f48d",
+      "0x157f494",
+      "0x157f49b",
+      "0x157f4a1",
+      "0x157f4aa",
+      "0x157f4ab"
+    ]
+  },
+  "noValueLiteral": {
+    "address": "0x157f0f6",
+    "bytesHex": "6e6f2076616c756500"
+  },
+  "sourceReadOnly": true
+}

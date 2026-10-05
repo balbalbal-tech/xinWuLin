@@ -23,6 +23,7 @@ This new stop does not change the previous accepted implementations or the NPC c
 - The [shared momentum member](../gs-foundation/player-momentum/README.md) now composes General/Specified rules, actual16-rule/464-binding mapping, same-arena file/INI/Release and the original cold/warm attempt gate; the enclosing Player construction remains incomplete
 - The accepted Lua chain extends through actual output/standard-stream aliases atf9935c; the specific STDERR/mixed-rehash continuation is paused above, and executable functions remain incomplete
 - The independent [original-name hook setters](../gs-foundation/lua-hook-setters/README.md) exchange the actual same-receiver+b8/+c0/+c8 words and return their prior64-bit observations; they do not invoke hooks or advance the startup chain
+- The independent [actual stack argument readers](../gs-foundation/lua-stack-inspection/README.md) inspect the same held cells and closure identity, retaining exact no-value/unknown/admission outcomes and source type-name data; they do not write globals, invoke functions or establish a VM
 - Owned raw ingress, listener/candidate setup, internal Async resources, formal installation, fresh owning accept batches and synchronous packed event observation are accepted; combined provider/application dispatch and authentication remain separate
 
 These are broad accepted areas, not a second live milestone list. The [startup readiness checklist](STARTUP_READINESS.md) and [foundation index](../gs-foundation/README.md) identify the latest exact boundaries and evidence.
