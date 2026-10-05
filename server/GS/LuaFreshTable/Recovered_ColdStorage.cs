@@ -73,7 +73,7 @@ public sealed partial class Recovered_TagTableOwner
 /// is NEW and remains private until these stores finish. No observed root/counter/null input,
 /// native240B allocation, VM certificate, collector or executable callback is supplied.
 /// </summary>
-public sealed class Recovered_ColdStorage : IDisposable
+public sealed partial class Recovered_ColdStorage : IDisposable
 {
     private readonly New_ColdFieldWrite[] _writes = new New_ColdFieldWrite[26];
     private int _writeCount;

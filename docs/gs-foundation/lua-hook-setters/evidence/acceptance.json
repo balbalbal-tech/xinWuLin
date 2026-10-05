@@ -1,0 +1,186 @@
+{
+  "baselineCommit": "bcca58677d34861877613d29188096fb7e3a3e82",
+  "baselineFilesVerified": 334,
+  "productionDeltaFiles": [
+    "server/GS/LuaFreshTable/Recovered_ColdStorage.cs",
+    "server/GS/LuaFreshTable/Recovered_HookSetters.cs"
+  ],
+  "newTests": {
+    "scenarios": 9,
+    "checks": 17200,
+    "vectors": 111,
+    "byteOracleOperations": 4096,
+    "originalFunctionBytes": 144,
+    "originalOrLuaExecution": false,
+    "hookInvocation": false,
+    "sameHeldColdStorage": true,
+    "startupBoundaryUnchanged": "f9935c",
+    "vmReadyClaim": false
+  },
+  "debugReleaseOutputsIdentical": true,
+  "regressions": [
+    {
+      "suite": "GsFoundation.LuaColdStartup",
+      "outputFilesIdentical": 2,
+      "addressDependentOutputsNotComparedBytewise": [],
+      "result": {
+        "scenarios": 72,
+        "checks": 26208,
+        "vectors": 44,
+        "actualNormalStartup": true,
+        "managedExceptionPolicy": true,
+        "originalSetjmpLongjmpOrLuaExecution": false,
+        "vmOrRegistryReady": false,
+        "privateCorruptFixtures": true
+      }
+    },
+    {
+      "suite": "GsFoundation.LuaStdioOutputAliases",
+      "outputFilesIdentical": 1,
+      "addressDependentOutputsNotComparedBytewise": [
+        "phases.json",
+        "vectors.json"
+      ],
+      "result": {
+        "status": "STDIO_OUTPUT_ALIASES_PASS",
+        "scenarios": 101,
+        "checks": 2917,
+        "originalNativeExecution": false,
+        "originalFilePointerObserved": false,
+        "realOwnedTemporaryResources": true
+      }
+    }
+  ],
+  "compiledMutantsRejected": [
+    "return-new-instead-of-old",
+    "truncate-high32-bits",
+    "cross-write-line-word",
+    "wrong-store-provenance",
+    "allow-disposed-write"
+  ],
+  "fullServerBuild": "Release passed; not run",
+  "originalOrLuaExecuted": false,
+  "hookInvoked": false,
+  "stoppedStderrRehashBranchTouched": false,
+  "buildCommandsSerialized": true,
+  "commands": [
+    {
+      "label": "static-elf",
+      "exitCode": 0
+    },
+    {
+      "label": "new-build-Debug",
+      "exitCode": 0
+    },
+    {
+      "label": "new-run-Debug",
+      "exitCode": 0
+    },
+    {
+      "label": "new-build-Release",
+      "exitCode": 0
+    },
+    {
+      "label": "new-run-Release",
+      "exitCode": 0
+    },
+    {
+      "label": "GsFoundation.LuaColdStartup-build-baseline",
+      "exitCode": 0
+    },
+    {
+      "label": "GsFoundation.LuaColdStartup-run-baseline",
+      "exitCode": 0
+    },
+    {
+      "label": "GsFoundation.LuaColdStartup-build-current",
+      "exitCode": 0
+    },
+    {
+      "label": "GsFoundation.LuaColdStartup-run-current",
+      "exitCode": 0
+    },
+    {
+      "label": "GsFoundation.LuaStdioOutputAliases-build-baseline",
+      "exitCode": 0
+    },
+    {
+      "label": "GsFoundation.LuaStdioOutputAliases-run-baseline",
+      "exitCode": 0
+    },
+    {
+      "label": "GsFoundation.LuaStdioOutputAliases-build-current",
+      "exitCode": 0
+    },
+    {
+      "label": "GsFoundation.LuaStdioOutputAliases-run-current",
+      "exitCode": 0
+    },
+    {
+      "label": "mutant-build-return-new-instead-of-old",
+      "exitCode": 0
+    },
+    {
+      "label": "mutant-run-return-new-instead-of-old",
+      "exitCode": -6
+    },
+    {
+      "label": "mutant-build-truncate-high32-bits",
+      "exitCode": 0
+    },
+    {
+      "label": "mutant-run-truncate-high32-bits",
+      "exitCode": -6
+    },
+    {
+      "label": "mutant-build-cross-write-line-word",
+      "exitCode": 0
+    },
+    {
+      "label": "mutant-run-cross-write-line-word",
+      "exitCode": -6
+    },
+    {
+      "label": "mutant-build-wrong-store-provenance",
+      "exitCode": 0
+    },
+    {
+      "label": "mutant-run-wrong-store-provenance",
+      "exitCode": -6
+    },
+    {
+      "label": "mutant-build-allow-disposed-write",
+      "exitCode": 0
+    },
+    {
+      "label": "mutant-run-allow-disposed-write",
+      "exitCode": -6
+    },
+    {
+      "label": "restored-build-Release",
+      "exitCode": 0
+    },
+    {
+      "label": "restored-run-Release",
+      "exitCode": 0
+    },
+    {
+      "label": "full-server-build-Release",
+      "exitCode": 0
+    }
+  ],
+  "sdk": "8.0.425",
+  "runtime": "8.0.31",
+  "allBuildsZeroWarningsAndErrors": true,
+  "remoteBaselineBlobVerification": {
+    "commit": "bcca58677d34861877613d29188096fb7e3a3e82",
+    "rootTree": "60c72b10d7c982e8e75bb1165406b591ce5479d1",
+    "checkedFiles": 334,
+    "mismatches": 0,
+    "method": "Read authenticated GitHub server/shared and two test subtree Git trees; compare every pinned file Git blob SHA"
+  },
+  "sourcePublicationHashes": {
+    "server/GS/LuaFreshTable/Recovered_ColdStorage.cs": "53ca15c12e0658bbce65be5dda9572ee922565a84e450d42fe6b65b4dccb572b",
+    "server/GS/LuaFreshTable/Recovered_HookSetters.cs": "52025f92d58c377dc7539251e6f9abe7873436ebe6aa43e9b8521da7ea5810fc"
+  }
+}

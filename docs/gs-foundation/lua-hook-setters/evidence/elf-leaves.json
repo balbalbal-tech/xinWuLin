@@ -1,0 +1,52 @@
+{
+  "originalElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "exactExportedFunctions": 3,
+  "completeFunctionBytes": 144,
+  "coldStoreBytes": 33,
+  "originalOrLuaExecuted": false,
+  "sourceReadOnly": true,
+  "functions": [
+    {
+      "name": "lua_setcallhook",
+      "entry": "0xf870de",
+      "size": 48,
+      "receiverOffset": "0xb8",
+      "readAddress": "0xf870ee",
+      "storeAddress": "0xf87101",
+      "coldZeroStore": "0xf8e6c6",
+      "bytesHex": "554889e548897de8488975e0488b45e8488b80b8000000488945f8488b45e8488b55e0488990b8000000488b45f8c9c3",
+      "sha256": "353d0a9a0ae9528a2e9f5ee6e4f6a5777989dbbf1d47b96f8c4d0a55ab708a0e",
+      "coldZeroBytes": "48c780b800000000000000",
+      "instructionCount": 13,
+      "hasCallsOrBranches": false
+    },
+    {
+      "name": "lua_setlinehook",
+      "entry": "0xf8710e",
+      "size": 48,
+      "receiverOffset": "0xc0",
+      "readAddress": "0xf8711e",
+      "storeAddress": "0xf87131",
+      "coldZeroStore": "0xf8e6d5",
+      "bytesHex": "554889e548897de8488975e0488b45e8488b80c0000000488945f8488b45e8488b55e0488990c0000000488b45f8c9c3",
+      "sha256": "fc5d60103e8d13b8623ad2a0784074bdeef421469699a321067bb7face568c55",
+      "coldZeroBytes": "48c780c000000000000000",
+      "instructionCount": 13,
+      "hasCallsOrBranches": false
+    },
+    {
+      "name": "lua_settraphook",
+      "entry": "0xf8713e",
+      "size": 48,
+      "receiverOffset": "0xc8",
+      "readAddress": "0xf8714e",
+      "storeAddress": "0xf87161",
+      "coldZeroStore": "0xf8e6e4",
+      "bytesHex": "554889e548897de8488975e0488b45e8488b80c8000000488945f8488b45e8488b55e0488990c8000000488b45f8c9c3",
+      "sha256": "929f9e4290d97fc748e9825b28606b4e30469eaa81f7b9fc0c9f9eeb93ae59d8",
+      "coldZeroBytes": "48c780c800000000000000",
+      "instructionCount": 13,
+      "hasCallsOrBranches": false
+    }
+  ]
+}
