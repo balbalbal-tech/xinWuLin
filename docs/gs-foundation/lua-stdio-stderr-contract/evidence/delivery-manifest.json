@@ -1,0 +1,153 @@
+{
+  "format": 1,
+  "scope": "Finite static stderr wrapper and mixed global64-to128 contract",
+  "baselineCommit": "68b232d0d005c93694255a197a1f18fbc775165a",
+  "existingPaths": [],
+  "whitelist": [
+    "docs/gs-foundation/lua-stdio-stderr-contract/README.md",
+    "docs/gs-foundation/lua-stdio-stderr-contract/SHA256SUMS",
+    "docs/gs-foundation/lua-stdio-stderr-contract/acceptance-plan.md",
+    "docs/gs-foundation/lua-stdio-stderr-contract/contract.json",
+    "docs/gs-foundation/lua-stdio-stderr-contract/evidence/baseline-sources.json",
+    "docs/gs-foundation/lua-stdio-stderr-contract/evidence/delivery-manifest.json",
+    "docs/gs-foundation/lua-stdio-stderr-contract/evidence/elf-witness.json",
+    "docs/gs-foundation/lua-stdio-stderr-contract/evidence/global-rehash-projection.json",
+    "docs/gs-foundation/lua-stdio-stderr-contract/evidence/negative-results.json",
+    "docs/gs-foundation/lua-stdio-stderr-contract/evidence/prior-string-corpus.json",
+    "docs/gs-foundation/lua-stdio-stderr-contract/evidence/selected-instructions.asm",
+    "docs/gs-foundation/lua-stdio-stderr-contract/evidence/static-results.json",
+    "docs/gs-foundation/lua-stdio-stderr-contract/evidence/symbolic-bucket-cases.json",
+    "tests/GsFoundation.LuaStdioStderrContract/test-verifier.py",
+    "tests/GsFoundation.LuaStdioStderrContract/verify-static.py"
+  ],
+  "files": [
+    {
+      "path": "docs/gs-foundation/lua-stdio-stderr-contract/README.md",
+      "bytes": 13811,
+      "sha256": "e3e9f8ec09aa262c86def3a4d7148f60fd3c78982b4754abc81817be4bbebc32"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-stderr-contract/acceptance-plan.md",
+      "bytes": 6340,
+      "sha256": "71dd0e15d5b83cfe4626f410da2a7d9299556401ae4711e30fa22d067befc495"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-stderr-contract/contract.json",
+      "bytes": 13837,
+      "sha256": "39e1af1c7f73678b9a84d8dab915546d2b2850c95abe71ebcff6af77c8ebe815"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-stderr-contract/evidence/baseline-sources.json",
+      "bytes": 7791,
+      "sha256": "6b30c71e22c5184a4270466dab1235062d24a5b71f958c375ed18c8afce2babf"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-stderr-contract/evidence/elf-witness.json",
+      "bytes": 13269,
+      "sha256": "df673ad0de41dfd2ff6b35fe8f25a3a8cef7c0ada43e88c30632195a232841d6"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-stderr-contract/evidence/global-rehash-projection.json",
+      "bytes": 105760,
+      "sha256": "dda0363757da762d47d1535c2305b69e1a354b9cd9c0571e5b3e0d6582acb781"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-stderr-contract/evidence/negative-results.json",
+      "bytes": 1258,
+      "sha256": "9303299c78e3f1f12e47328bff7f7d169ec6a78b4bb9c52e3b00ddc9fc8c0fba"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-stderr-contract/evidence/prior-string-corpus.json",
+      "bytes": 3238,
+      "sha256": "13338f6d9350b14a286a62ece78dbda75c4d4e021f2cbda8e73101e2b29f6f5b"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-stderr-contract/evidence/selected-instructions.asm",
+      "bytes": 62942,
+      "sha256": "4ccc3060102c47df1075cdcfbde74f6e717af2577e3dc114299fcda59fed1461"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-stderr-contract/evidence/static-results.json",
+      "bytes": 797,
+      "sha256": "23ef2c265b4f8aa758e8c49a0521fe2ad271b0f5370e77c3b0084055b2a42ab2"
+    },
+    {
+      "path": "docs/gs-foundation/lua-stdio-stderr-contract/evidence/symbolic-bucket-cases.json",
+      "bytes": 73950,
+      "sha256": "a25060d71fae605e2986ad6c6b919b9a1c5d3e6c5a08b73628829cd41c3da2f2"
+    },
+    {
+      "path": "tests/GsFoundation.LuaStdioStderrContract/test-verifier.py",
+      "bytes": 4275,
+      "sha256": "50e3cda8b6e005e4fe6de8fc698701e28a1b2b21dc1cd18d5eb1cc70c57e7d06"
+    },
+    {
+      "path": "tests/GsFoundation.LuaStdioStderrContract/verify-static.py",
+      "bytes": 26579,
+      "sha256": "b8785ac9a586b2d781bb6aad6b2ade092b8f086bf564328b8246eb8d0b3a5dcf"
+    }
+  ],
+  "sourcePins": 25,
+  "proposedSharedFiles": 6,
+  "proposedSharedBefore": [
+    {
+      "path": "server/GS/LuaFreshTable/New_TemporaryInputOwner.cs",
+      "sha256": "6a4614cb2fa5a3a5007c2e55a0b68ae152f8e942e88b3b603dc60b45407944a8",
+      "bytes": 7657,
+      "blob": "257d5d45c64a639d18fec60940d4081f972ed067"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StdioUserdata.cs",
+      "sha256": "d6e0b34cf0026939b658e11f46b2049a092d51495495a2b99044bed4e3d7cef6",
+      "bytes": 22299,
+      "blob": "3d5bda4f49c79ee020fe1fddc8ef27376f38fe6e"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_OutputUserdata.cs",
+      "sha256": "cad088fa59e11daabf5ee9b8778d4f69a0748b224877b210c539b3258c6bc711",
+      "bytes": 22376,
+      "blob": "be16f8ef5a58a1f074c7575c941e294fd90a285f"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TableRehash.cs",
+      "sha256": "67a5c903161500630c71e18e06c0e6f71b0930a5ad4687022de370a2b684e27f",
+      "bytes": 15434,
+      "blob": "fc645bb893951df04b56abdb6a770279b285831d"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_KeyPlacement.cs",
+      "sha256": "ba6ddaadaebb921d35de26c1652df9e4a2106d9d2450f85baf8ee38f0c4d2083",
+      "bytes": 10575,
+      "blob": "d1d4826c5250624497bd24f17b56f62770a6dcc0"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_StdioOutputAliases.cs",
+      "sha256": "cd1da2917f16eb223f887bf9c56a3cb11602520d9dd22eb163c817fe6de56b79",
+      "bytes": 11959,
+      "blob": "2a043934758b9765c185aa21b79a6c69f60a5454"
+    }
+  ],
+  "productionChanges": 0,
+  "dotnetRun": false,
+  "resourceOpened": false,
+  "originalNativeExecution": false,
+  "entry": "0xf9935c",
+  "stopBefore": "0xf99380",
+  "validation": {
+    "checks": 6868,
+    "negativeCases": 6,
+    "sourceBytes": 3616,
+    "relativeCalls": 25,
+    "symbolicDistinctCases": 256,
+    "possibleAliasHitCases": 128,
+    "fullNewNodes": 128
+  },
+  "exclusions": [
+    "original ELF",
+    "C# runtime implementation",
+    "chat or private notes",
+    "SDK/bin/obj",
+    "machine recovery index"
+  ],
+  "hashConvention": "files covers every payload except this manifest and SHA256SUMS; SHA256SUMS covers every whitelist file except itself; whitelist is exact"
+}

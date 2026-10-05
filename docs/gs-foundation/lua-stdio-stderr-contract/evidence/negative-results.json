@@ -1,0 +1,46 @@
+{
+  "status": "STDIO_STDERR_STATIC_NEGATIVE_PASS",
+  "cases": 6,
+  "results": [
+    {
+      "case": "bad ELF hash",
+      "rejected": true,
+      "reason": "fixed ELF SHA256",
+      "checksBeforeRejection": 2
+    },
+    {
+      "case": "bad production source pin",
+      "rejected": true,
+      "reason": "source pin server/GS/LuaFreshTable/New_TemporaryInputOwner.cs",
+      "checksBeforeRejection": 61
+    },
+    {
+      "case": "wrong old userdata identity",
+      "rejected": true,
+      "reason": "entire source model matches recorded projection",
+      "checksBeforeRejection": 6203
+    },
+    {
+      "case": "lost old string identity",
+      "rejected": true,
+      "reason": "entire source model matches recorded projection",
+      "checksBeforeRejection": 6203
+    },
+    {
+      "case": "unknown padding promoted",
+      "rejected": true,
+      "reason": "entire source model matches recorded projection",
+      "checksBeforeRejection": 6203
+    },
+    {
+      "case": "wrong final firstfree",
+      "rejected": true,
+      "reason": "entire source model matches recorded projection",
+      "checksBeforeRejection": 6203
+    }
+  ],
+  "baselineModified": false,
+  "resourceOpened": false,
+  "dotnetRun": false,
+  "originalNativeExecution": false
+}

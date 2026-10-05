@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "stage": 170,
+  "parentBaseline": "39fac106be95d86bd811ca54e974a2f96a28ef25",
+  "sourceOnly": true,
+  "runtimeImplementationAccepted": false,
+  "payloadFiles": 15,
+  "manifestSha256": "184b836271583a5cb9e90f05b48f9dbee3ba6665f50d418d3f3643c83289f030",
+  "sumsSha256": "590e7baddb4728c0f06c3f17f49da14f04cb4e253634be3856365aa43b575f07",
+  "parentIndependentValidation": {
+    "status": "STDIO_STDERR_STATIC_CONTRACT_PASS",
+    "checks": 6868,
+    "baselineCommit": "68b232d0d005c93694255a197a1f18fbc775165a",
+    "sourcePins": 25,
+    "prospectiveSharedFiles": 6,
+    "sourceRanges": 14,
+    "sourceRangeBytes": 3616,
+    "relativeCalls": 25,
+    "symbolicResidueCases": 256,
+    "oldNodeRows": 64,
+    "newNodeRows": 128,
+    "sourcePossibleAliasHits": 128,
+    "copiedValues": 63,
+    "skippedOldIndices": [
+      2
+    ],
+    "closureRelocations": 3,
+    "projectionSha256": "b3b742dc3fff9d100c8e5e2dcc2a7cb0abeb102232a5924976ea94fdb590238b",
+    "bucketModelSha256": "52cc95ec4bb01b823260009bfa82595a33810fbc34bf5e50bb46ba388b1badac",
+    "runtimeContinuationExecuted": false,
+    "resourceOpened": false,
+    "dotnetRun": false,
+    "originalNativeExecution": false,
+    "originalFilePointerObserved": false
+  },
+  "negativeValidation": {
+    "status": "STDIO_STDERR_STATIC_NEGATIVE_PASS",
+    "cases": 6,
+    "results": [
+      {
+        "case": "bad ELF hash",
+        "rejected": true,
+        "reason": "fixed ELF SHA256",
+        "checksBeforeRejection": 2
+      },
+      {
+        "case": "bad production source pin",
+        "rejected": true,
+        "reason": "source pin server/GS/LuaFreshTable/New_TemporaryInputOwner.cs",
+        "checksBeforeRejection": 61
+      },
+      {
+        "case": "wrong old userdata identity",
+        "rejected": true,
+        "reason": "entire source model matches recorded projection",
+        "checksBeforeRejection": 6203
+      },
+      {
+        "case": "lost old string identity",
+        "rejected": true,
+        "reason": "entire source model matches recorded projection",
+        "checksBeforeRejection": 6203
+      },
+      {
+        "case": "unknown padding promoted",
+        "rejected": true,
+        "reason": "entire source model matches recorded projection",
+        "checksBeforeRejection": 6203
+      },
+      {
+        "case": "wrong final firstfree",
+        "rejected": true,
+        "reason": "entire source model matches recorded projection",
+        "checksBeforeRejection": 6203
+      }
+    ],
+    "baselineModified": false,
+    "resourceOpened": false,
+    "dotnetRun": false,
+    "originalNativeExecution": false
+  },
+  "findings": [
+    "Source stderr current FILE identity and any equality to stdin/stdout remain unknown. A proposed distinct temporary error owner is explicitly NEW, while possible source alias-hit paths are independently modeled.",
+    "The new key is written into old slot2 with a nil value before used63 selects128 nodes. Old slot2 is skipped during63-value reinsertions; the key is retried from its original local TValue after old backing release.",
+    "All three displaced rows contain closures; a predecessor can contain userdata and must retain its actual identity while only next changes. All mixed values and byte knownness survive the two-word copy.",
+    "Pending rehash needs an exact-operation internal lifetime proof without loosening public address/hash access. Both actual old/new blocks and partial writes remain owned on failure."
+  ],
+  "proposedEndpoint": "f99380 after _STDERR wrapper; GC closure/tag method/library return remain separate",
+  "projectedStateOnly": {
+    "sourceB0": 173976,
+    "strings": 83,
+    "closures": 60,
+    "userdata": 4,
+    "globalNodes": 128,
+    "globalNonNil": 64,
+    "firstFree": 112,
+    "top": 1
+  },
+  "projectedBackingNotMeasuredClr": {
+    "dualGlobalBytes": 22272,
+    "sourceNetNodeCharge": 2560
+  },
+  "serverReady": false
+}

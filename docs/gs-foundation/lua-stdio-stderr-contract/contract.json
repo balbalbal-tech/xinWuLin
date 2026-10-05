@@ -1,0 +1,403 @@
+{
+  "format": 1,
+  "status": "STATIC_CONTRACT_ONLY",
+  "baselineCommit": "68b232d0d005c93694255a197a1f18fbc775165a",
+  "entry": "0xf9935c",
+  "stopBefore": "0xf99380",
+  "runtimeImplementationWritten": false,
+  "dotnetRun": false,
+  "resourceOpened": false,
+  "originalNativeExecution": false,
+  "originalFilePointerObserved": false,
+  "precondition": {
+    "publishedOutputAliasesStop": "0xf9935c",
+    "userdataCount": 3,
+    "userdataSize": 4,
+    "globalCapacity": 64,
+    "globalNonNilValues": 63,
+    "firstfree": 2,
+    "strings": 82,
+    "stringBuckets": 128,
+    "closures": 60,
+    "top": 1,
+    "sourceB0ForRecordedRaw10000Fixture": 171335,
+    "pendingOperations": false
+  },
+  "stdioCall": {
+    "gotLoad": "0xf9935c",
+    "got": "0x1e8b7c8",
+    "import": "stderr",
+    "relocation": "R_X86_64_GLOB_DAT",
+    "importUndefined": true,
+    "fileVariableDereference": "0xf99363",
+    "rdi": "L from [rbp-0x28]",
+    "rsi": "original control payload view from [rbp-0x20]",
+    "rdx": "runtime FILE* after second load; not known from ELF",
+    "rcx": "0x1580b87, 5f53544445525200",
+    "wrapperCall": "0xf9937b ->0xf97815",
+    "return": "0xf99380",
+    "tagRead": "0xf97831: original payload+8",
+    "tag": 6
+  },
+  "identityAndLookup": {
+    "headerIsStackValue": true,
+    "controlPayloadIsNotHeader": true,
+    "externalPayloadIsNotInternalPayloadView": true,
+    "lookup": "0xf8efb2",
+    "hash": "uint32(payloadIdentity >>3) & uint32(size-1)",
+    "traversal": [
+      "load bucket head at f8eff6",
+      "read payload at f8f003",
+      "compare identity at f8f007",
+      "only matching identity reads header tag at f8f011",
+      "tag6 equality at f8f013/f8f016",
+      "wildcard -1 checked only after tag mismatch at f8f018",
+      "follow actual next at f8f028"
+    ],
+    "hitReturn": "0xf8f01e",
+    "distinctness": "Original stderr equality is unknown. Proposed NEW domain explicitly uses a distinct third owned error-role resource. Source-possible input/output hits are verified separately."
+  },
+  "distinctMiss": {
+    "call": "0xf8f047 ->f8eece(L,0,externalIdentity)",
+    "nativeRequestedBytes": 40,
+    "sourceB0Charge": 37,
+    "headerWrites": [
+      {
+        "address": "0xf8ef0c",
+        "effect": "mark+32=0 DWORD"
+      },
+      {
+        "address": "0xf8ef17",
+        "effect": "next+24=NULL QWORD"
+      },
+      {
+        "address": "0xf8ef27",
+        "effect": "length+16=0 QWORD"
+      },
+      {
+        "address": "0xf8ef2f",
+        "effect": "tag+0=0 DWORD"
+      },
+      {
+        "address": "0xf8ef4e",
+        "effect": "payload+8=external identity QWORD"
+      },
+      {
+        "address": "0xf8ef69",
+        "effect": "L+b0 +=37"
+      },
+      {
+        "address": "0xf8ecec",
+        "effect": "new.next = actual old head"
+      },
+      {
+        "address": "0xf8ed0a",
+        "effect": "publish new bucket head"
+      },
+      {
+        "address": "0xf8ed1d",
+        "effect": "count3 ->4"
+      },
+      {
+        "address": "0xf8ed34",
+        "effect": "unsigned count<=sign-extended size:4<=4; no resize"
+      },
+      {
+        "address": "0xf8f05d",
+        "effect": "header tag=6"
+      }
+    ],
+    "bucketArrayIdentityUnchanged": true,
+    "oldObjectLinksUnchanged": true,
+    "userdataSizeRemains": 4
+  },
+  "stackAndGlobal": {
+    "captureDestination": "0xf85bb4",
+    "payloadStore": "0xf85bcd",
+    "rereadTopType0": "0xf85bd1..f85bd8",
+    "limitCheck": "0xf85bed; non-limit normal branch only",
+    "topAdvance": "0xf85c12: +16",
+    "captureGlobalTop": "0xf86237",
+    "internName": "0xf8624c",
+    "newStringCharge": 44,
+    "newStringCount": 83,
+    "stringResize": false,
+    "sourceContext": "Existing actual selection0/e8=-1 path and nil tag1 +32 null dispatch",
+    "setGlobal": "0xf8625e ->f92c3d",
+    "keyPlacement": "0xf92d36 ->f8f9bc",
+    "pendingStackValue": "same newly owned error HEADER, TValue type0"
+  },
+  "trigger": {
+    "hash": "0x577d5702ba",
+    "oldMain": 58,
+    "resident": "rawgetglobal",
+    "oldDestination": 2,
+    "branch": "same-main chain",
+    "writes": [
+      "free2.next = old58.next at f8fafa",
+      "old58.next = old2 at f8fb06",
+      "key first word at f8fb1d",
+      "key reference at f8fb24",
+      "firstfree scan2 ->1 ->0",
+      "call f8f87b at f8fb7a"
+    ],
+    "valueStillNil": true,
+    "top": 2
+  },
+  "rehash": {
+    "capacitySelection": "f8f819 counts value tags !=1, 63 >=64-64/4=48, f8f8e2 passes128",
+    "sourceOldNodesSaved": "0xf8f89c",
+    "oldSize": 64,
+    "newSize": 128,
+    "newNativeNodeBytes": 5120,
+    "newRawPlusKnownnessBytes": 10240,
+    "sourceNetB0": 2560,
+    "tableIdentityUnchanged": true,
+    "writes": [
+      {
+        "address": "0xf8f5e6",
+        "effect": "publish actual new Nodes; header size still64 and firstfree still old0"
+      },
+      {
+        "address": "0xf8f62f",
+        "effect": "for each node0..127 write value tag1 DWORD"
+      },
+      {
+        "address": "0xf8f639",
+        "effect": "copy value tag1 to key tag DWORD"
+      },
+      {
+        "address": "0xf8f65a",
+        "effect": "same node next=NULL QWORD"
+      },
+      {
+        "address": "0xf8f6a4",
+        "effect": "net source b0 +=40*(128-actual size64)"
+      },
+      {
+        "address": "0xf8f6b5",
+        "effect": "header size=128"
+      },
+      {
+        "address": "0xf8f6dd",
+        "effect": "firstfree=new127"
+      }
+    ],
+    "oldVisitOrder": "0..63 ascending",
+    "nilSkip": [
+      2
+    ],
+    "mixedValues": {
+      "closure": 58,
+      "string": 1,
+      "userdata": 4
+    },
+    "reinsertion": [
+      "f8f964 reads old value tag",
+      "if nonnil f8f97e places old key only",
+      "f8f98b copies old value word+16 -> returned TValue+0",
+      "f8f992 copies old payload word+24 -> returned TValue+8",
+      "old next is not copied",
+      "f8f996 increments old index"
+    ],
+    "oldRelease": "f8f9b5 after all64 slots; old node views then become invalid; referenced objects remain in their own owners",
+    "revisitPending": "f8fb91 retries original LOCAL string-key TValue, not old slot2, which was skipped and then released",
+    "valueCopiesAtFinalGlobal": [
+      "f92d49 copies actual top-1 type/padding word once",
+      "f92d50 copies same error header reference once"
+    ],
+    "pop": "f8626f uses global captured top minus16 once",
+    "relocations": [
+      [
+        58,
+        [
+          {
+            "from": 122,
+            "to": 117,
+            "predecessor": 11,
+            "key": "date",
+            "type": 5,
+            "value": "closure:37",
+            "wordOrder": [
+              0,
+              8,
+              16,
+              24,
+              32
+            ]
+          }
+        ]
+      ],
+      [
+        60,
+        [
+          {
+            "from": 124,
+            "to": 116,
+            "predecessor": 105,
+            "key": "flush",
+            "type": 5,
+            "value": "closure:29",
+            "wordOrder": [
+              0,
+              8,
+              16,
+              24,
+              32
+            ]
+          }
+        ]
+      ],
+      [
+        61,
+        [
+          {
+            "from": 125,
+            "to": 114,
+            "predecessor": 6,
+            "key": "settagmethod",
+            "type": 5,
+            "value": "closure:23",
+            "wordOrder": [
+              0,
+              8,
+              16,
+              24,
+              32
+            ]
+          }
+        ]
+      ]
+    ]
+  },
+  "normalProjection": {
+    "userdataCount": 4,
+    "userdataBuckets": 4,
+    "stringCount": 83,
+    "stringBuckets": 128,
+    "closureCount": 60,
+    "globalClosureValues": 58,
+    "globalStringValues": 1,
+    "globalUserdataValues": 5,
+    "top": 1,
+    "firstfree": 112,
+    "returnAddress": "0xf99380",
+    "sourceB0ForRecordedRaw10000Fixture": 173976,
+    "finalStderrNode": 58,
+    "closureValuesUnchanged": true,
+    "versionStringIdentityUnchanged": true,
+    "inputAliasIdentityUnchanged": true,
+    "outputAliasIdentityUnchanged": true
+  },
+  "newAdapterProposal": {
+    "implementationApprovedByThisContract": false,
+    "resource": "third explicit test-owner-created temporary FileStream with Error role, same verified resource-group gate",
+    "address": "stable pin backed by own real managed allocation; not FILE*, no claimed original low address bits",
+    "zeroContentIo": true,
+    "realStandardStreamsTouched": false,
+    "lifetime": "one body-held actual lease; independent logical revoke/borrow count/physical file and pin cleanup; final borrower releases after owner revoke",
+    "locking": "same group gate for all relevant lifetime validation and every identity hash; owner Dispose takes only group gate, never receiver lock",
+    "pendingRehash": "public Live currently rejects pending mutation; add only operation-validated internal non-address lifetime proof under same gate; never enable public address/hash access while rehash is pending",
+    "userdataCopy": "during global rehash only copy actual typed header reference; no pointer hashing or fresh external lease allocation per node",
+    "groupScope": "verify receiver/table/oldNodes/newNodes/active operation/actual bucket owner/three held owner identities; revocation rejects next scoped step",
+    "receiverLifecycle": "cold/bucket/table mutation and disposal remain exclusive; host logical revocation versus operation steps may be concurrent"
+  },
+  "trackedBackingProposal": {
+    "globalOld64RawAndKnownness": 5120,
+    "globalOldAllReferenceArrays": 2048,
+    "globalOldLinks": 256,
+    "globalOldTotal": 7424,
+    "globalNew128RawAndKnownness": 10240,
+    "globalNewAllReferenceArrays": 4096,
+    "globalNewLinks": 512,
+    "globalNewTotal": 14848,
+    "globalDualBlockPeak": 22272,
+    "sourceNodeNetChargeNotPeak": 2560,
+    "errorHeaderRawKnownAndLeaseSlot": 88,
+    "externalOwnerArrayOld": 16,
+    "externalOwnerArrayNew": 24,
+    "externalOwnerArrayPeak": 40,
+    "keyStringRawKnown": 88,
+    "receiverNetAdditionalAtSuccess": 7608,
+    "receiverPeakAdditionalBeforeOldRelease": 15032,
+    "recordedPriorReceiverBacking": 803912,
+    "projectedReceiverFinal": 811520,
+    "projectedReceiverPeak": 818944,
+    "hostPinAccountedSeparately": true,
+    "objectHeadersAndRuntimeOverheadMeasured": false,
+    "allocationOrder": "raw/knownness128 first; key+closure arrays on first key; userdata array at first userdata payload-copy boundary(row7), after source value word; links on first collision(row17); string array at row57 payload boundary, after source value word. All actually held old/new arrays count."
+  },
+  "nextUnimplemented": {
+    "sliceStopBefore": "0xf99380",
+    "nextCall": "0xf99393 ->f85b35(L,function f979e5,nup1)",
+    "actualUpvalue": "control userdata still at stack cell0, not FILE/error userdata and not its payload view",
+    "currentProducerLimitation": "Recovered_UserdataClosure only admits nine entries via Recovered_UserdataEntriesAt1c1e140.Identity(index); no f979e5 producer identity",
+    "laterRegistration": "f993af ->f9020f(tag6, gc@1580b8f); event-name resolution f8fd07, tag validation f8ffac, event/tag permission f8fd96, actual tag-table closure publication f90328 then stack pop f90350 are not restored here",
+    "originalInnerReturn": "f993ba (not reached)",
+    "enclosingLibraryReturn": "f993ec after f993e6->f991b3 (not reached)",
+    "gcBodyExecution": false
+  },
+  "proposedSharedBefore": [
+    {
+      "path": "server/GS/LuaFreshTable/New_TemporaryInputOwner.cs",
+      "sha256": "6a4614cb2fa5a3a5007c2e55a0b68ae152f8e942e88b3b603dc60b45407944a8",
+      "bytes": 7657,
+      "blob": "257d5d45c64a639d18fec60940d4081f972ed067"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_StdioUserdata.cs",
+      "sha256": "d6e0b34cf0026939b658e11f46b2049a092d51495495a2b99044bed4e3d7cef6",
+      "bytes": 22299,
+      "blob": "3d5bda4f49c79ee020fe1fddc8ef27376f38fe6e"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_OutputUserdata.cs",
+      "sha256": "cad088fa59e11daabf5ee9b8778d4f69a0748b224877b210c539b3258c6bc711",
+      "bytes": 22376,
+      "blob": "be16f8ef5a58a1f074c7575c941e294fd90a285f"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_TableRehash.cs",
+      "sha256": "67a5c903161500630c71e18e06c0e6f71b0930a5ad4687022de370a2b684e27f",
+      "bytes": 15434,
+      "blob": "fc645bb893951df04b56abdb6a770279b285831d"
+    },
+    {
+      "path": "server/GS/LuaFreshTable/Recovered_KeyPlacement.cs",
+      "sha256": "ba6ddaadaebb921d35de26c1652df9e4a2106d9d2450f85baf8ee38f0c4d2083",
+      "bytes": 10575,
+      "blob": "d1d4826c5250624497bd24f17b56f62770a6dcc0"
+    },
+    {
+      "path": "server/GS/LuaContextArrayOwned/Recovered_StdioOutputAliases.cs",
+      "sha256": "cd1da2917f16eb223f887bf9c56a3cb11602520d9dd22eb163c817fe6de56b79",
+      "bytes": 11959,
+      "blob": "2a043934758b9765c185aa21b79a6c69f60a5454"
+    }
+  ],
+  "prospectiveNewProduction": [
+    "server/GS/LuaFreshTable/Recovered_StderrUserdata.cs",
+    "server/GS/LuaFreshTable/Recovered_MixedRehashValues.cs",
+    "server/GS/LuaContextArrayOwned/Recovered_StdioStderrInitialization.cs"
+  ],
+  "unchangedRequired": [
+    "Recovered_FreshTable.cs",
+    "Recovered_NodeRelocation.cs",
+    "Recovered_UserdataValue.cs old entry",
+    "Recovered_ColdStartup.cs",
+    "Recovered_ColdStorage.cs",
+    "Recovered_StringValue.cs",
+    "Recovered_UserdataClosure.cs",
+    "all old public entry domains/Capture and 31/35/input/output stop boundaries"
+  ],
+  "outOfScope": [
+    "same-size/shrinking/nested rehash",
+    "userdata/string relocation beyond the exact source-required closure moves",
+    "GC closure creation or tag-method installation",
+    "original allocator/EH/GC or any registered function body",
+    "actual standard streams or user files",
+    "resource content I/O",
+    "worlddb",
+    "paused column16 parser"
+  ]
+}
