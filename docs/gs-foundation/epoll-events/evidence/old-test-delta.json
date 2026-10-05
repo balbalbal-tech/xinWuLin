@@ -1,0 +1,7 @@
+{
+  "path": "tests/GsFoundation.AcceptorStartup/Program.cs",
+  "beforeSha256": "a831d1b0257f4ec43b6f9aed2f3f70d202cccdba5af4fbecb8f82fb75d0abe55",
+  "old": "var vector=new NewAcceptorContainer { Storage=[111,222,333,444], Count=3 };var storage=vector.Storage;\nvector.Clear(); Equal(vector.Count,0,\"Clear end equals begin\"); Equal(vector.Capacity,4,\"Clear retains capacity\"); Check(ReferenceEquals(storage,vector.Storage)&&vector.Storage.SequenceEqual(new nint[]{111,222,333,444}),\"trivial Clear retains allocation and element bytes\");",
+  "new": "var vector=new NewAcceptorContainer { Storage=[new(){Events=111,Key=0x1111222233334444},new(){Events=222,Key=0x5555666677778888},new(){Events=333,Key=0x9999aaaabbbbcccc},new(){Events=444,Key=0xddddeeeeffff0000}], Count=3 };var storage=vector.Storage;var retainedBytes=MemoryMarshal.AsBytes(storage.AsSpan()).ToArray();\nvector.Clear(); Equal(vector.Count,0,\"Clear end equals begin\"); Equal(vector.Capacity,4,\"Clear retains capacity\"); Check(ReferenceEquals(storage,vector.Storage)&&MemoryMarshal.AsBytes(vector.Storage.AsSpan()).SequenceEqual(retainedBytes),\"trivial Clear retains allocation and element bytes\");",
+  "afterSha256": "5031f569b3f59fd9a9db27de594f336984c20e8d844d17c213dd25e281d8be2d"
+}

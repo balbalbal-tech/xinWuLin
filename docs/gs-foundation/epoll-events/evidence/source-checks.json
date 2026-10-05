@@ -1,0 +1,561 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "readerSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+  "regions": [
+    {
+      "address": "0x4aba03",
+      "bytes": "488b45c88b402083f8ff0f8425010000",
+      "meaning": "source fd checks only -1 before output-full shortcut"
+    },
+    {
+      "address": "0x4aba33",
+      "bytes": "488b45b08b003b45c40f8ff6000000488b45b08b003b45c40f84e0000000",
+      "meaning": "count > capacity refusal, equality success; no nonnegative count check"
+    },
+    {
+      "address": "0x4aba51",
+      "bytes": "488b45b08b008b55c489d129c189c8",
+      "meaning": "remaining capacity minus count uses signed32 arithmetic"
+    },
+    {
+      "address": "0x4aba63",
+      "bytes": "48c745d000000000c745d800000000",
+      "meaning": "entire12-byte fill value is zero"
+    },
+    {
+      "address": "0x4aba75",
+      "bytes": "4898488b55c8488d4a",
+      "meaning": "remaining sign extension and actual this+28 vector"
+    },
+    {
+      "address": "0x4abaa1",
+      "bytes": "be00000000",
+      "meaning": "Get index0"
+    },
+    {
+      "address": "0x4abac0",
+      "bytes": "b9000000004889de89c7",
+      "meaning": "timeout0, scratch pointer inRSI, actual epollfd inEDI"
+    },
+    {
+      "address": "0x4abacf",
+      "bytes": "8945e0837de0007860",
+      "meaning": "capture signed result; any negative fails without errno/EINTR branch"
+    },
+    {
+      "address": "0x4abae0",
+      "bytes": "489848c1e004480345b8488b55e88b128910",
+      "meaning": "output stride16 and input flags DWORD at0"
+    },
+    {
+      "address": "0x4abb06",
+      "bytes": "488b520448895008488345e80c488b45b08b008d5001488b45b08910",
+      "meaning": "input QWORD+4 to output+8 then scratch+=12 and count++"
+    },
+    {
+      "address": "0x4abb22",
+      "bytes": "837de0000f95c0836de00184c075a9c745dc01000000",
+      "meaning": "loop consumes only returned count and success1"
+    },
+    {
+      "address": "0x4abb80",
+      "bytes": "c70000000000",
+      "meaning": "combined resets outputcount0"
+    },
+    {
+      "address": "0x4abbc4",
+      "bytes": "837dec007407c745e8010000008b45e848",
+      "meaning": "eventfailure exits0 without owning prefix rollback"
+    },
+    {
+      "address": "0x4ac101",
+      "bytes": "483b45e00f97c084c0742d",
+      "meaning": "resize compares old size unsigned > requested"
+    },
+    {
+      "address": "0x4ac117",
+      "bytes": "4889d04801c04801d048c1e002488d1401",
+      "meaning": "shrink computes begin+12*requested"
+    },
+    {
+      "address": "0x4ac145",
+      "bytes": "488b55e04989d44929c4",
+      "meaning": "resize append delta requested-oldsize"
+    },
+    {
+      "address": "0x4ac162",
+      "bytes": "488d4d104c89e24889de4889c7e8dc000000",
+      "meaning": "fill argument is address of passed12B stack value"
+    },
+    {
+      "address": "0x4ac18a",
+      "bytes": "488b45f8488b08488b55f04889d04801c04801d048c1e002488d0401",
+      "meaning": "Get index is begin+12*index, unchecked"
+    },
+    {
+      "address": "0x4ac1de",
+      "bytes": "488b45f8488b55f048895008",
+      "meaning": "erase_at_end stores newend only"
+    },
+    {
+      "address": "0x4ac1f4",
+      "bytes": "488b45f8488b40084889c2488b45f8488b004889d14829c14889c84889c248c1fa0248b8abaaaaaaaaaaaaaa480fafc2",
+      "meaning": "size is pointer byte difference divided12"
+    },
+    {
+      "address": "0x4ac2d4",
+      "bytes": "4883bd68ffffff000f84b5050000",
+      "meaning": "insert zero count returns with no element writes"
+    },
+    {
+      "address": "0x4ac2e2",
+      "bytes": "488b8578ffffff488b40104889c2488b8578ffffff488b40084889d14829c14889c84889c248c1fa0248b8abaaaaaaaaaaaaaa480fafc2483b8568ffffff0f8285020000",
+      "meaning": "free capacity uses capacityend-end divided12"
+    },
+    {
+      "address": "0x4ac37a",
+      "bytes": "483b8568ffffff0f8619010000",
+      "meaning": "taildistance<=insertcount branch; resize position=end gives0"
+    },
+    {
+      "address": "0x4ac4dd",
+      "bytes": "488b8578ffffff488b4808488b45b0488b9568ffffff4829c24889d04801c04801d048c1e002488d1401488b8578ffffff48895008",
+      "meaning": "in-place grow publishes enlarged end after zero-fill"
+    },
+    {
+      "address": "0x4ac78e",
+      "bytes": "488b8578ffffff488b55d0488910488b8578ffffff488b55d848895008488b55c04889d04801c04801d048c1e0024889c2480355d0488b8578ffffff48895010",
+      "meaning": "growth final writes begin/end/capacityend only after fill/copy/free"
+    },
+    {
+      "address": "0x4aca34",
+      "bytes": "4889da4829c2488b45d04839c20f92c084c0740c488b45c84889c7e8d4ecf9ff",
+      "meaning": "growth throws if max_size-size < additional"
+    },
+    {
+      "address": "0x4aca60",
+      "bytes": "4889c3488b45d84889c7e87df7ffff488945e0488d55d0488d45e04889d64889c7e8d6010000488b00488d0403488945e8",
+      "meaning": "capacity=size+max(size,additional)"
+    },
+    {
+      "address": "0x4accc1",
+      "bytes": "488b55f04889d04801c04801d048c1e0024889c7e82683ea00",
+      "meaning": "allocate actual12*capacity bytes"
+    },
+    {
+      "address": "0x4acd7e",
+      "bytes": "48b85555555555555515",
+      "meaning": "max_size is floor(UINT64_MAX/12)"
+    },
+    {
+      "address": "0x4acee0",
+      "bytes": "488b45f8488b55e8488b0a4889088b520889500848836df001488345f80c",
+      "meaning": "fill_n writes8+4 bytes, decrements count, advances12"
+    },
+    {
+      "address": "0x48ec50",
+      "bytes": "554889e548897df8488975f0c9c3",
+      "meaning": "trivial element destroy does not clear bytes or invoke owners"
+    }
+  ],
+  "calls": [
+    {
+      "address": "0x4aba94",
+      "target": "0x4ac0e2"
+    },
+    {
+      "address": "0x4abaa9",
+      "target": "0x4ac17e"
+    },
+    {
+      "address": "0x4abaca",
+      "target": "0x44b6f8"
+    },
+    {
+      "address": "0x4abb9a",
+      "target": "0x4ab78a"
+    },
+    {
+      "address": "0x4abbbc",
+      "target": "0x4ab9ce"
+    },
+    {
+      "address": "0x4ac0db",
+      "target": "0x4ac1a8"
+    },
+    {
+      "address": "0x4ac0fc",
+      "target": "0x4ac1ec"
+    },
+    {
+      "address": "0x4ac132",
+      "target": "0x4ac1a8"
+    },
+    {
+      "address": "0x4ac140",
+      "target": "0x4ac1ec"
+    },
+    {
+      "address": "0x4ac156",
+      "target": "0x4ac226"
+    },
+    {
+      "address": "0x4ac16f",
+      "target": "0x4ac250"
+    },
+    {
+      "address": "0x4ac1d9",
+      "target": "0x48eb2e"
+    },
+    {
+      "address": "0x48eb50",
+      "target": "0x48ebe4"
+    },
+    {
+      "address": "0x48ec02",
+      "target": "0x48ec50"
+    },
+    {
+      "address": "0x4ac244",
+      "target": "0x4ac28c"
+    },
+    {
+      "address": "0x4ac27f",
+      "target": "0x4ac2a8"
+    },
+    {
+      "address": "0x4ac35e",
+      "target": "0x4ac8a5"
+    },
+    {
+      "address": "0x4ac4d8",
+      "target": "0x4ac9d2"
+    },
+    {
+      "address": "0x4ac5c6",
+      "target": "0x4aca04"
+    },
+    {
+      "address": "0x4ac60d",
+      "target": "0x4acaf4"
+    },
+    {
+      "address": "0x4ac659",
+      "target": "0x4ac9d2"
+    },
+    {
+      "address": "0x4ac6a1",
+      "target": "0x4ac8fc"
+    },
+    {
+      "address": "0x4ac6fe",
+      "target": "0x4ac8fc"
+    },
+    {
+      "address": "0x4ac734",
+      "target": "0x48eb2e"
+    },
+    {
+      "address": "0x4ac789",
+      "target": "0x48ebb0"
+    },
+    {
+      "address": "0x48ebdd",
+      "target": "0x48ec2e"
+    },
+    {
+      "address": "0x48ec49",
+      "target": "0x13543c0"
+    },
+    {
+      "address": "0x4ac875",
+      "target": "0x48ebb0"
+    },
+    {
+      "address": "0x4ac87a",
+      "target": "0x44bb88"
+    },
+    {
+      "address": "0x4ac92b",
+      "target": "0x4acb2c"
+    },
+    {
+      "address": "0x4ac9fc",
+      "target": "0x4acc0d"
+    },
+    {
+      "address": "0x4aca20",
+      "target": "0x4acc3a"
+    },
+    {
+      "address": "0x4aca4f",
+      "target": "0x44b728"
+    },
+    {
+      "address": "0x4aca81",
+      "target": "0x4acc5c"
+    },
+    {
+      "address": "0x4acb1e",
+      "target": "0x4acc88"
+    },
+    {
+      "address": "0x4acb56",
+      "target": "0x4accdc"
+    },
+    {
+      "address": "0x4acc33",
+      "target": "0x4acd3a"
+    },
+    {
+      "address": "0x4acc55",
+      "target": "0x4acd76"
+    },
+    {
+      "address": "0x4accbc",
+      "target": "0x44aef8"
+    },
+    {
+      "address": "0x4accd5",
+      "target": "0x1355000"
+    },
+    {
+      "address": "0x4acd02",
+      "target": "0x4acd8a"
+    },
+    {
+      "address": "0x4acd60",
+      "target": "0x4ace53"
+    },
+    {
+      "address": "0x4acdb0",
+      "target": "0x4ace88"
+    },
+    {
+      "address": "0x4ace81",
+      "target": "0x4acece"
+    },
+    {
+      "address": "0x4acec2",
+      "target": "0x4acf10"
+    },
+    {
+      "address": "0x4acf5a",
+      "target": "0x4acf68"
+    },
+    {
+      "address": "0x4acf92",
+      "target": "0x4acf99"
+    },
+    {
+      "address": "0x4acff4",
+      "target": "0x44b028"
+    }
+  ],
+  "functions": [
+    {
+      "address": "0x4ab9ce",
+      "size": 372,
+      "name": "event provider",
+      "sha256": "76e64d0284cab9045637f846643d7963652776a2374dc87427a4527cca0ee0e1"
+    },
+    {
+      "address": "0x4abb42",
+      "size": 153,
+      "name": "combined provider",
+      "sha256": "a8f54e9a9a33add2b6ed07bd211bac1f69865e634f5d705189c647ff955394c1"
+    },
+    {
+      "address": "0x4ac0be",
+      "size": 36,
+      "name": "Clear",
+      "sha256": "c907781e450012652d2292f6a22ae982b88949c35997c4d1e1a046bef8c1e4f3"
+    },
+    {
+      "address": "0x4ac0e2",
+      "size": 155,
+      "name": "resize",
+      "sha256": "1d31a2a8ded13a1f8c2fdd1bb0ea97c0d1d60744d1e3a5c6e39495b991a5d5d5"
+    },
+    {
+      "address": "0x4ac17e",
+      "size": 42,
+      "name": "Get(index)",
+      "sha256": "26c45a4075e2a18b43121617fbdc6ea95e4f2655ab45cb895f7b79b0737f095b"
+    },
+    {
+      "address": "0x4ac1a8",
+      "size": 68,
+      "name": "erase_at_end",
+      "sha256": "2bb9e511ee96f4c10b4ff4c9457f21869730c0fc47b9047e62c033468928afee"
+    },
+    {
+      "address": "0x4ac1ec",
+      "size": 58,
+      "name": "size",
+      "sha256": "d979d369feaaf8947d663a1624fcad504492f3ffc2496e007d27c071e1a2ab3f"
+    },
+    {
+      "address": "0x4ac2a8",
+      "size": 1533,
+      "name": "fill_insert incl landing-pad bytes",
+      "sha256": "29cc0149091539387234d6ab64fcdf323c200dede7ad128bdc45f47fc0edb24d"
+    },
+    {
+      "address": "0x4aca04",
+      "size": 202,
+      "name": "growth capacity",
+      "sha256": "9a2f7bc8f6c5477c135271a93838d121cd66529333cb6e4510d8843cda51e805"
+    },
+    {
+      "address": "0x4acc88",
+      "size": 84,
+      "name": "allocator",
+      "sha256": "40819ee1ee3f07aa7bcdb90db037d9fbef64cf24e8340cb253bb2dbda7ef75af"
+    },
+    {
+      "address": "0x4acd76",
+      "size": 20,
+      "name": "max_size",
+      "sha256": "ba61b299a042a2b3b21dbc01cedeb565fc1d058bcc829e98f7684263602876c2"
+    },
+    {
+      "address": "0x4acece",
+      "size": 66,
+      "name": "fill_n",
+      "sha256": "f1025c994836b3a6641ab09d61f7acfb2ea02739dcfeeef467d0a7b19d108407"
+    },
+    {
+      "address": "0x4acf99",
+      "size": 156,
+      "name": "contiguous memmove",
+      "sha256": "0efd88b566f12168f5536e5dd6404e05403521ca326031bbba8d85a882aa8806"
+    },
+    {
+      "address": "0x48ec50",
+      "size": 14,
+      "name": "trivial drop",
+      "sha256": "5141bc6b0b06c7332f019cb68642f2b47bded5d3540b9bb0170ce569e3579682"
+    }
+  ],
+  "branches": [
+    {
+      "address": "0x4aba0d",
+      "size": 6,
+      "target": "0x4abb38"
+    },
+    {
+      "address": "0x4aba3c",
+      "size": 6,
+      "target": "0x4abb38"
+    },
+    {
+      "address": "0x4aba4b",
+      "size": 6,
+      "target": "0x4abb31"
+    },
+    {
+      "address": "0x4abad6",
+      "size": 2,
+      "target": "0x4abb38"
+    },
+    {
+      "address": "0x4abb2f",
+      "size": 2,
+      "target": "0x4abada"
+    },
+    {
+      "address": "0x4abba6",
+      "size": 2,
+      "target": "0x4abbd1"
+    },
+    {
+      "address": "0x4abbc8",
+      "size": 2,
+      "target": "0x4abbd1"
+    },
+    {
+      "address": "0x4ac10a",
+      "size": 2,
+      "target": "0x4ac139"
+    },
+    {
+      "address": "0x4ac2dc",
+      "size": 6,
+      "target": "0x4ac897"
+    },
+    {
+      "address": "0x4ac320",
+      "size": 6,
+      "target": "0x4ac5ab"
+    },
+    {
+      "address": "0x4ac381",
+      "size": 6,
+      "target": "0x4ac4a0"
+    }
+  ],
+  "pltBindings": [
+    {
+      "address": "0x44b6f8",
+      "got": "0x1e8ea20",
+      "symbol": "epoll_wait",
+      "bytes": "ff252233a401"
+    },
+    {
+      "address": "0x44b028",
+      "got": "0x1e8e6b8",
+      "symbol": "memmove",
+      "bytes": "ff258a36a401"
+    },
+    {
+      "address": "0x44b728",
+      "got": "0x1e8ea38",
+      "symbol": "_ZSt20__throw_length_errorPKc",
+      "bytes": "ff250a33a401"
+    },
+    {
+      "address": "0x44aef8",
+      "got": "0x1e8e620",
+      "symbol": "_ZSt17__throw_bad_allocv",
+      "bytes": "ff252237a401"
+    },
+    {
+      "address": "0x44bb88",
+      "got": "0x1e8ec68",
+      "symbol": "__cxa_rethrow",
+      "bytes": "ff25da30a401"
+    }
+  ],
+  "headers": [
+    {
+      "path": "/usr/include/x86_64-linux-gnu/sys/epoll.h",
+      "sha256": "866a47b9aa7fd18afa6a5a24d94b76f07fe8c20b8c857b3f732d1fd0e565ed04",
+      "bytes": 5670
+    },
+    {
+      "path": "/usr/include/x86_64-linux-gnu/bits/epoll.h",
+      "sha256": "0b2d18de68991a191b55662f1e0f6fc3a2ac44b77a8cc53c035b9626cb30cc5d",
+      "bytes": 1071
+    }
+  ],
+  "allocationAliases": {
+    "0x1355000": [
+      "_Znam",
+      "_Znwm"
+    ],
+    "0x13543c0": [
+      "_ZdaPv",
+      "_ZdaPvRKSt9nothrow_t",
+      "_ZdlPv",
+      "_ZdlPvRKSt9nothrow_t",
+      "__libc_free",
+      "cfree",
+      "free"
+    ]
+  },
+  "fillInsertMessage": {
+    "address": "0x135d4b9",
+    "ascii": "vector::_M_fill_insert"
+  }
+}

@@ -104,8 +104,8 @@ using(var ctor=Recovered_KG_SocketServerAcceptor.New_ConstructorForTest())
     Check(ctor.New_SnapshotForTest.Field14 is null&&ctor.New_SnapshotForTest.Field20 is null,"empty actual ownership never invents fd source writes");
 }
 Equal(NativeReadOnly.FcntlGetFd(0,1),stdinBefore,"unknown source fd never closes stdin");
-var vector=new NewAcceptorContainer { Storage=[111,222,333,444], Count=3 };var storage=vector.Storage;
-vector.Clear(); Equal(vector.Count,0,"Clear end equals begin"); Equal(vector.Capacity,4,"Clear retains capacity"); Check(ReferenceEquals(storage,vector.Storage)&&vector.Storage.SequenceEqual(new nint[]{111,222,333,444}),"trivial Clear retains allocation and element bytes");
+var vector=new NewAcceptorContainer { Storage=[new(){Events=111,Key=0x1111222233334444},new(){Events=222,Key=0x5555666677778888},new(){Events=333,Key=0x9999aaaabbbbcccc},new(){Events=444,Key=0xddddeeeeffff0000}], Count=3 };var storage=vector.Storage;var retainedBytes=MemoryMarshal.AsBytes(storage.AsSpan()).ToArray();
+vector.Clear(); Equal(vector.Count,0,"Clear end equals begin"); Equal(vector.Capacity,4,"Clear retains capacity"); Check(ReferenceEquals(storage,vector.Storage)&&MemoryMarshal.AsBytes(vector.Storage.AsSpan()).SequenceEqual(retainedBytes),"trivial Clear retains allocation and element bytes");
 Done("private fresh owner, source Unknown, safe empty cleanup and retained-capacity Clear");
 
 var success=new NewAcceptorProbe();Equal(Start(success,out var live),1,"real init succeeds");

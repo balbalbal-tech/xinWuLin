@@ -1,0 +1,11 @@
+{
+  "issue": "Static reviewer found AfterWaitReturned injected before successful returned-byte knownness commit",
+  "beforeSource": "docs/gs-foundation/epoll-events/evidence/precompile-review-before/New_LinuxEpollEvents.cs",
+  "beforeSha256": "090dc1ecc938d6dc54db888ef60b0a645dc5a2640cd568f7e92ade7af6338db9",
+  "afterSha256": "eb9d5a8b990be8481e61cc0bf43fb155475ce91b34da4bb4f12c3543d2aef530",
+  "beforeFragment": "            NewNativeEpollWait.Read(actualEpoll, acceptor.container, capacity, wait);\n            probe?.Inject(NewEpollEventFault.AfterWaitReturned);\n            if (wait.Result < 0) { sourceReturn = 0; return 0; } // No source EINTR retry.\n            if (wait.Result > capacity) throw new InvalidOperationException(\"NEW native-result bound violated.\");\n            acceptor.container.NewObserveReturnedEvents(wait.Result);",
+  "afterFragment": "            NewNativeEpollWait.Read(actualEpoll, acceptor.container, capacity, wait);\n            if (wait.Result > capacity) throw new InvalidOperationException(\"NEW native-result bound violated.\");\n            if (wait.Result >= 0) acceptor.container.NewObserveReturnedEvents(wait.Result);\n            probe?.Inject(NewEpollEventFault.AfterWaitReturned);\n            if (wait.Result < 0) { sourceReturn = 0; return 0; } // No source EINTR retry.",
+  "beforeWasRuntimeTested": false,
+  "firstActualBuildAndRuns": "Corrected source; Debug/Release each11 scenarios/291 assertions/28 actual clients,0 warnings/errors",
+  "otherReviewFindings": "No additional concrete lifetime/reentrancy issue reported; parent source review also found no blocking owner escape/retirement timing issue"
+}

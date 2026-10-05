@@ -1,0 +1,110 @@
+[
+  {
+    "profile": "before",
+    "suite": "AcceptorStartup",
+    "configuration": "Debug",
+    "mode": "normal",
+    "buildExit": 0,
+    "runExit": 0,
+    "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}"
+  },
+  {
+    "profile": "before",
+    "suite": "AcceptorStartup",
+    "configuration": "Debug",
+    "mode": "--resolver-conflict",
+    "buildExit": 0,
+    "runExit": 0,
+    "summary": "RESULT isolatedBinding assertions=3"
+  },
+  {
+    "profile": "before",
+    "suite": "AcceptorStartup",
+    "configuration": "Debug",
+    "mode": "--binding-failure",
+    "buildExit": 0,
+    "runExit": 0,
+    "summary": "RESULT isolatedBinding assertions=3"
+  },
+  {
+    "profile": "before",
+    "suite": "AcceptorStartup",
+    "configuration": "Release",
+    "mode": "normal",
+    "buildExit": 0,
+    "runExit": 0,
+    "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}"
+  },
+  {
+    "profile": "before",
+    "suite": "AcceptorStartup",
+    "configuration": "Release",
+    "mode": "--resolver-conflict",
+    "buildExit": 0,
+    "runExit": 0,
+    "summary": "RESULT isolatedBinding assertions=3"
+  },
+  {
+    "profile": "before",
+    "suite": "AcceptorStartup",
+    "configuration": "Release",
+    "mode": "--binding-failure",
+    "buildExit": 0,
+    "runExit": 0,
+    "summary": "RESULT isolatedBinding assertions=3"
+  },
+  {
+    "profile": "before",
+    "suite": "FormalAccept",
+    "configuration": "Debug",
+    "mode": "normal",
+    "buildExit": 0,
+    "runExit": 0,
+    "summary": "PASS 12 scenarios / 460 assertions / 136 actual own-loopback clients"
+  },
+  {
+    "profile": "before",
+    "suite": "FormalAccept",
+    "configuration": "Release",
+    "mode": "normal",
+    "buildExit": 0,
+    "runExit": 0,
+    "summary": "PASS 12 scenarios / 460 assertions / 136 actual own-loopback clients"
+  },
+  {
+    "profile": "before",
+    "suite": "AcceptBatch",
+    "configuration": "Debug",
+    "mode": "normal",
+    "buildExit": 0,
+    "runExit": 0,
+    "summary": "PASS 8 scenarios / 169 assertions / 42 actual own-loopback clients"
+  },
+  {
+    "profile": "before",
+    "suite": "AcceptBatch",
+    "configuration": "Release",
+    "mode": "normal",
+    "buildExit": 0,
+    "runExit": 0,
+    "summary": "PASS 8 scenarios / 169 assertions / 42 actual own-loopback clients"
+  },
+  {
+    "profile": "before",
+    "suite": "EpollRegistration",
+    "configuration": "Debug",
+    "mode": "normal",
+    "buildExit": 0,
+    "runExit": 0,
+    "summary": "PASS 8 scenarios / 310 assertions / 42 actual own-loopback candidates"
+  },
+  {
+    "profile": "before",
+    "suite": "EpollRegistration",
+    "configuration": "Release",
+    "mode": "normal",
+    "buildExit": 0,
+    "runExit": 0,
+    "summary": "PASS 8 scenarios / 310 assertions / 42 actual own-loopback candidates"
+  }
+]

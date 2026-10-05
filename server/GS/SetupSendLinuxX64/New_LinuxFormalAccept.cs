@@ -204,6 +204,7 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
         {
             if (!ReferenceEquals(state.Acceptor, this)) throw new InvalidOperationException("Foreign installed owner.");
             if (state.Released) return; // NEW wrapper idempotence, no freed source reads.
+            NewRequireNoEventBorrow(); // NEW admission before retirement and cleanup catch.
             NewRequireFormalState(state); state.RequireInstalled();
             try
             {

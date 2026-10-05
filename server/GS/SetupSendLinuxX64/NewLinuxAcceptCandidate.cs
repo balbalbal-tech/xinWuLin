@@ -33,6 +33,7 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
         lock (gate)
         {
             ObjectDisposedException.ThrowIf(closed, this);
+            NewRequireNoEventBorrow(); // NEW exclusive event scope, before native accept.
             if (listener is null) throw new InvalidOperationException("No owned listener.");
             NewPinnedSystemLibc.EnsureAcceptExport(); // Same held verified libc, no new resolver.
             NewNativeAccept.ValidateAbi();

@@ -33,6 +33,7 @@ internal sealed class NewPinnedSystemLibc
         _ = NativeLibrary.GetExport(Bound.Value.handle, "setsockopt");
     }
     internal static void EnsureEpollControlExport() => _ = NativeLibrary.GetExport(Bound.Value.handle, "epoll_ctl");
+    internal static void EnsureEpollWaitExport() => _ = NativeLibrary.GetExport(Bound.Value.handle, "epoll_wait");
     private nint Resolve(string name) => name == "libc.so.6" ? handle : 0;
 
     private static NewPinnedSystemLibc Bind()

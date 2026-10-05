@@ -1,0 +1,244 @@
+{
+  "qualification": "Twelve compiled mutations exited nonzero at twelve directly observed targeted test assertions. No compiler failure, timeout, cleanup-guard substitution or unrelated environment error was counted.",
+  "rows": [
+    {
+      "name": "capacity_collapsed_to_requested",
+      "compiled": true,
+      "runExit": -6,
+      "terminalOutput": [
+        "Unhandled exception. System.Exception: 31-to32 has actual capacity62/backing744",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11",
+        "   at Program.PackedStorage() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 89",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 290"
+      ],
+      "observedFailure": "Unhandled exception. System.Exception: 31-to32 has actual capacity62/backing744",
+      "classification": "direct test assertion",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "name": "equal_resize_erases_old_events",
+      "compiled": true,
+      "runExit": -6,
+      "terminalOutput": [
+        "Unhandled exception. System.Exception: equal resize preserves existing event bytes",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11",
+        "   at Program.PackedStorage() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 81",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 290"
+      ],
+      "observedFailure": "Unhandled exception. System.Exception: equal resize preserves existing event bytes",
+      "classification": "direct test assertion",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "name": "unused_capacity_claimed_known",
+      "compiled": true,
+      "runExit": -6,
+      "terminalOutput": [
+        "Unhandled exception. System.Exception: copied prefix, filled tail, unused capacity unknown",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11",
+        "   at Program.PackedStorage() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 90",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 290"
+      ],
+      "observedFailure": "Unhandled exception. System.Exception: copied prefix, filled tail, unused capacity unknown",
+      "classification": "direct test assertion",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "name": "scratch_count_becomes_native_n",
+      "compiled": true,
+      "runExit": -6,
+      "terminalOutput": [
+        "PASS packed storage, source resize, unknown capacity bytes",
+        "PASS actual allocation/fill/copy failure prefixes",
+        "Unhandled exception. System.Exception: scratch Count stays7 while native N0/outputcount0",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11",
+        "   at Program.EmptyAndAdmission() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 117",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 292"
+      ],
+      "observedFailure": "Unhandled exception. System.Exception: scratch Count stays7 while native N0/outputcount0",
+      "classification": "direct test assertion",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "name": "returned_knownness_after_probe",
+      "compiled": true,
+      "runExit": -6,
+      "terminalOutput": [
+        "PASS actual allocation/fill/copy failure prefixes",
+        "PASS real empty wait, scratch Count and repeat admission",
+        "PASS real returned event and nonowning scoped observation",
+        "PASS multiple actual packed entries and independent maxevents",
+        "PASS reentrant cleanup/admission and creating-thread rules",
+        "PASS foreign identity and real opaque high-bit kernel key",
+        "PASS actual cleaned body and foreign pair refusal",
+        "Unhandled exception. System.Exception: actual successful returned-byte knownness committed before observation fault",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11",
+        "   at Program.ReadFailurePrefixes() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 243",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 298"
+      ],
+      "observedFailure": "Unhandled exception. System.Exception: actual successful returned-byte knownness committed before observation fault",
+      "classification": "direct test assertion",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "name": "native_maxevents_forced_one",
+      "compiled": true,
+      "runExit": -6,
+      "terminalOutput": [
+        "PASS packed storage, source resize, unknown capacity bytes",
+        "PASS actual allocation/fill/copy failure prefixes",
+        "PASS real empty wait, scratch Count and repeat admission",
+        "PASS real returned event and nonowning scoped observation",
+        "Unhandled exception. System.Exception: real maxevents2 writes two adjacent packed12 entries",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11",
+        "   at Program.MultipleActualEntries() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 168",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 294"
+      ],
+      "observedFailure": "Unhandled exception. System.Exception: real maxevents2 writes two adjacent packed12 entries",
+      "classification": "direct test assertion",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "name": "second_row_repeats_first_key",
+      "compiled": true,
+      "runExit": -6,
+      "terminalOutput": [
+        "PASS packed storage, source resize, unknown capacity bytes",
+        "PASS actual allocation/fill/copy failure prefixes",
+        "PASS real empty wait, scratch Count and repeat admission",
+        "PASS real returned event and nonowning scoped observation",
+        "Unhandled exception. System.Exception: actual ordered copies contain each of the three unique owning bindings once",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11",
+        "   at Program.MultipleActualEntries() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 181",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 294"
+      ],
+      "observedFailure": "Unhandled exception. System.Exception: actual ordered copies contain each of the three unique owning bindings once",
+      "classification": "direct test assertion",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "name": "release_admission_enters_cleanup_catch",
+      "compiled": true,
+      "runExit": -6,
+      "terminalOutput": [
+        "PASS packed storage, source resize, unknown capacity bytes",
+        "PASS actual allocation/fill/copy failure prefixes",
+        "PASS real empty wait, scratch Count and repeat admission",
+        "PASS real returned event and nonowning scoped observation",
+        "PASS multiple actual packed entries and independent maxevents",
+        "Unhandled exception. System.Exception: admission leaves registration/ref/fd and failure journal unchanged",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11",
+        "   at Program.ReentrancyAndThreadRules() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 148",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 295"
+      ],
+      "observedFailure": "Unhandled exception. System.Exception: admission leaves registration/ref/fd and failure journal unchanged",
+      "classification": "direct test assertion",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "name": "native_accept_ignores_active_event",
+      "compiled": true,
+      "runExit": -6,
+      "terminalOutput": [
+        "PASS packed storage, source resize, unknown capacity bytes",
+        "PASS actual allocation/fill/copy failure prefixes",
+        "PASS real empty wait, scratch Count and repeat admission",
+        "PASS real returned event and nonowning scoped observation",
+        "PASS multiple actual packed entries and independent maxevents",
+        "Unhandled exception. System.Exception: Expected InvalidOperationException: raw candidate admission refuses before accept",
+        "   at Program.Throws[T](Action action, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 14",
+        "   at Program.ReentrancyAndThreadRules() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 153",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 295"
+      ],
+      "observedFailure": "Unhandled exception. System.Exception: Expected InvalidOperationException: raw candidate admission refuses before accept",
+      "classification": "direct test assertion",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "name": "foreign_generation_not_checked",
+      "compiled": true,
+      "runExit": -6,
+      "terminalOutput": [
+        "PASS packed storage, source resize, unknown capacity bytes",
+        "PASS actual allocation/fill/copy failure prefixes",
+        "PASS real empty wait, scratch Count and repeat admission",
+        "PASS real returned event and nonowning scoped observation",
+        "PASS multiple actual packed entries and independent maxevents",
+        "PASS reentrant cleanup/admission and creating-thread rules",
+        "Unhandled exception. System.Exception: other actual generation cannot resolve same-owner key",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11",
+        "   at Program.CopiedIdentityAndUnknownKernelKey() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 193",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 296"
+      ],
+      "observedFailure": "Unhandled exception. System.Exception: other actual generation cannot resolve same-owner key",
+      "classification": "direct test assertion",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "name": "ended_scope_can_still_read",
+      "compiled": true,
+      "runExit": -6,
+      "terminalOutput": [
+        "PASS packed storage, source resize, unknown capacity bytes",
+        "PASS actual allocation/fill/copy failure prefixes",
+        "PASS real empty wait, scratch Count and repeat admission",
+        "Unhandled exception. System.Exception: Expected ObjectDisposedException: old record cannot read through ended scope",
+        "   at Program.Throws[T](Action action, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 14",
+        "   at Program.RealReadAndNoOwnership() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 136",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 293"
+      ],
+      "observedFailure": "Unhandled exception. System.Exception: Expected ObjectDisposedException: old record cannot read through ended scope",
+      "classification": "direct test assertion",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "name": "borrow_dispose_consumes_installed_owners",
+      "compiled": true,
+      "runExit": -6,
+      "terminalOutput": [
+        "PASS packed storage, source resize, unknown capacity bytes",
+        "PASS actual allocation/fill/copy failure prefixes",
+        "PASS real empty wait, scratch Count and repeat admission",
+        "Unhandled exception. System.Exception: copied scalar survives; scope Dispose performs no Release/DEL",
+        "   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11",
+        "   at Program.RealReadAndNoOwnership() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 138",
+        "   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12",
+        "   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 293"
+      ],
+      "observedFailure": "Unhandled exception. System.Exception: copied scalar survives; scope Dispose performs no Release/DEL",
+      "classification": "direct test assertion",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    }
+  ],
+  "reviewedResult": {
+    "directTestAssertions": 12,
+    "resourceGuardTerminations": 0,
+    "compileFailures": 0,
+    "timeouts": 0,
+    "unrelatedErrors": 0,
+    "sourceOnlyControl": "Release11/291/28 passed first in the same private copy before mutation"
+  }
+}

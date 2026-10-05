@@ -1,0 +1,185 @@
+{
+  "status": "First implementation/test source; not yet compiled",
+  "files": [
+    {
+      "path": "server/GS/AsyncStream/GsFoundation.AsyncStream.csproj",
+      "sha256": "1f81c575cbfe1972c0c61876e7c6be0b44076c387ead1b7f84db37642ffb4ee8",
+      "bytes": 787
+    },
+    {
+      "path": "server/GS/AsyncStream/KG_AsyncSocketStream.cs",
+      "sha256": "b5e893a0f015564abced43684b31d5d227bdd3d33b8407598e8823a51f962ee9",
+      "bytes": 9878
+    },
+    {
+      "path": "server/GS/AsyncStream/New_AsyncBatchField98.cs",
+      "sha256": "179004e32cacd8f19b96c49a3817553f67c0dd775f94ba0c16501d4d6db8ab3b",
+      "bytes": 1486
+    },
+    {
+      "path": "server/GS/AsyncStream/New_AsyncEventBorrow.cs",
+      "sha256": "0fb3c90398a7e9d19335774008446da6981dd99ce818605adf0c01074c76f06a",
+      "bytes": 2176
+    },
+    {
+      "path": "server/GS/AsyncStream/New_AsyncResourceRelease.cs",
+      "sha256": "825ba249e98f36e682127401bae9b7c791394cb0b538c2fea049b6c90afa63c5",
+      "bytes": 5576
+    },
+    {
+      "path": "server/GS/AsyncStream/New_AsyncResourceSession.cs",
+      "sha256": "894ce735cca8f8ee0a9e26960fd714b59a7e443899ecaf63595c1f60ed4b48e2",
+      "bytes": 12245
+    },
+    {
+      "path": "server/GS/AsyncStream/New_InstalledAsyncOwnership.cs",
+      "sha256": "fe5a7a69a13c6f60322544e681df979d54529f2e9c0ec50efe6779de59c8d777",
+      "bytes": 6124
+    },
+    {
+      "path": "server/GS/AsyncStream/New_UnpublishedAsyncArena.cs",
+      "sha256": "9b466dc9cdf95d9f99c95e1d12c208648a973ae7d8f11f0b3d1cda29131e23e8",
+      "bytes": 7994
+    },
+    {
+      "path": "server/GS/AsyncStream/Recovered_AsyncStreamArena.cs",
+      "sha256": "186224219f014981f75b139678ace2d723a0fd7284f77768aa6b5e4f16500f4e",
+      "bytes": 8438
+    },
+    {
+      "path": "server/GS/SetupPayload/GsFoundation.SetupPayload.csproj",
+      "sha256": "be771113fddd19b04298a014b97d989fed13ea50995be74dbfb511a5535c363f",
+      "bytes": 789
+    },
+    {
+      "path": "server/GS/SetupPayload/Recovered_Mode0SetupFields.cs",
+      "sha256": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb",
+      "bytes": 1491
+    },
+    {
+      "path": "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+      "sha256": "bf3cd7cd0b8d62ea04208a61dc15696c0b35b147e7c95bda4ab71bb55fb61cbc",
+      "bytes": 17072
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj",
+      "sha256": "7a98a2b240420378327686cd0a1284f7cbda658ee3e4dc50d178c9a4b3a77edc",
+      "bytes": 998
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "sha256": "497d10b26e7e3a7d1ab0ac0d8ea507f5ae4bbe6ea783df300b3b7edd70114d49",
+      "bytes": 15192
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs",
+      "sha256": "3b9da7dc3c70e08faa952801f383d29a72c699a34fdafc127b2a8f099541e714",
+      "bytes": 5032
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxProcessMode0Setup.cs",
+      "sha256": "91d7d5e6ae902f1c832d2aa2a3c36ef8040947fd855b39af21698617291c836d",
+      "bytes": 2707
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxSend44.cs",
+      "sha256": "64a3ddf0d4bf8a828305e23595397b308b993be63cfce19e29b6a85b1c65c3c6",
+      "bytes": 4797
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs",
+      "sha256": "edc0105c551adbd914b08ac7d5c3c56bf1f34ba9855bd7933ce6d3e0f1ce61b0",
+      "bytes": 2174
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs",
+      "sha256": "963561bcffd7bcdb9bc1ff13b13d00dc65368532e64f011aae56b7a988c72cb3",
+      "bytes": 3954
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs",
+      "sha256": "68ec2c6ee284d61eeb84259482647d5775d8f14b9401ac665c645f9cf1e5e91e",
+      "bytes": 7126
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_EpollCandidateControl.cs",
+      "sha256": "2ac820a9f00f9e19dd9478a5cfc56bfa3e1d41d4bbabdd8b752571483a33c6a7",
+      "bytes": 6498
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_EpollRegistration.cs",
+      "sha256": "04d5a6e68f49dbccd07bdafbbd85059fc69aeec215568878a688733829e05e38",
+      "bytes": 16719
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAcceptBatch.cs",
+      "sha256": "5f4c1e71fd3c299d61d4e3c59b2664570a745a16e5b4f1aaa28e54fdb7e1f88d",
+      "bytes": 16807
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceCore.cs",
+      "sha256": "9311c2d44f34194c8644a0acf2280d09cce6ccaf27da40369f893738ed6216ff",
+      "bytes": 5415
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs",
+      "sha256": "706c8023c379d05dc60a084d855fbe30bfb4d3389dc90bf0c0198a1ecc6a0be1",
+      "bytes": 3508
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxEpollEvents.cs",
+      "sha256": "eb9d5a8b990be8481e61cc0bf43fb155475ce91b34da4bb4f12c3543d2aef530",
+      "bytes": 17927
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs",
+      "sha256": "3b1b9dcf85ae87a42e78bf1e5bd98e0963bce7cf025879a61093ba3681dcec68",
+      "bytes": 17807
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxInstalledAsyncOwner.cs",
+      "sha256": "722d4adab44b71c26a766dedb2774469988b8f44d55677dec0182ce3dd05a5d8",
+      "bytes": 9583
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+      "sha256": "c164baa8076f12f85b768bdd8d713be8a433c9510894a45d8a39d3113ebd43a9",
+      "bytes": 9532
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/Recovered_LinuxMode0SetupSender.cs",
+      "sha256": "f30fb3792ec698f4bcf316fab89591254a3832d95c934f4e142e59ce8f48a9d9",
+      "bytes": 5879
+    },
+    {
+      "path": "server/GS/SocketStartup/GsFoundation.SocketStartup.csproj",
+      "sha256": "e9422bfb0a84524be22c2e040d1faf8df18edd7e94dbe502e07dc2261f2798e6",
+      "bytes": 684
+    },
+    {
+      "path": "server/GS/SocketStartup/Recovered_LinuxX64LoopbackListener.cs",
+      "sha256": "82e25b196b9e5b9ef170ae87a7d0e394d31fa62d7eef3a31d73e4c9045a6b187",
+      "bytes": 12088
+    },
+    {
+      "path": "server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj",
+      "sha256": "c0fe5b57c4fe13dc1c105aad207c7547ed0f3019e148a5df5fae5b1da32cd30d",
+      "bytes": 684
+    },
+    {
+      "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+      "sha256": "7da58fccd3e83c72403bb07e9b16266e5fe8a6aab0acd72876e64f537174ba6b",
+      "bytes": 25426
+    },
+    {
+      "path": "tests/GsFoundation.EpollEvents/GsFoundation.EpollEvents.Tests.csproj",
+      "sha256": "8da328bc8ef1362e0c3a3131f13a41494483dcdd4d92d3f6f874abd067e1fe1c",
+      "bytes": 825
+    },
+    {
+      "path": "tests/GsFoundation.EpollEvents/Program.cs",
+      "sha256": "256bfe48f750b317f2db56f77d4047dead6fb3d4702dba046641e55176c4ab01",
+      "bytes": 27250
+    }
+  ]
+}

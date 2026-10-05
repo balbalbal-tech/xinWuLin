@@ -149,9 +149,9 @@ public sealed partial class Recovered_KG_SocketServerAcceptor : IDisposable
 
 // Managed representation of the trivial-element vector semantics. Clear moves
 // logical end to begin; retained allocation and trivial element bytes stay intact.
-internal sealed class NewAcceptorContainer
+internal sealed partial class NewAcceptorContainer
 {
-    internal nint[] Storage = [];
+    internal NewNativeEpollEvent[] Storage = [];
     internal int Count;
     internal int Capacity => Storage.Length;
     internal void Clear() => Count = 0;

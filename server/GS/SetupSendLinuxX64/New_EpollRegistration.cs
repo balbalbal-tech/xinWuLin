@@ -84,7 +84,7 @@ internal sealed class NewEpollRegistration
     internal NewEpollCloseObservation EpollClose => Registry.CloseObservation;
 }
 
-internal sealed class NewEpollRegistry
+internal sealed partial class NewEpollRegistry
 {
     internal const int Limit = 32; // NEW active plus uncertain-retired record budget.
     internal readonly NewOwnedEpoll EpollOwner;

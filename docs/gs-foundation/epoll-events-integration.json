@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "stage": 172,
+  "parentBaseline": "ae6646e6d4f6a05afd43e7c8ece09c0c6361753e",
+  "manifestSha256": "7d49d6a7ed0234b16e6aa871350cfef8591618106148c52cffb55a83e66d586a",
+  "frozenFiles": 123,
+  "payloadFiles": 88,
+  "unchangedDependencies": 35,
+  "currentBeforePins": 40,
+  "productionChanges": {
+    "shared": 5,
+    "new": 2,
+    "oldTestDelta": "Two exact Startup fixture lines migrate from nint to actual packed12 entries; old Clear semantics remain",
+    "projectGraphChanged": false
+  },
+  "parentIndependentValidation": {
+    "freshSourceOnly": true,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "perConfiguration": {
+      "scenarios": 11,
+      "assertions": 291,
+      "actualOwnLoopbackClients": 28,
+      "warnings": 0,
+      "errors": 0
+    },
+    "sourceScopeGroups": 8,
+    "sourceScopeNegativeCases": 8,
+    "sourceRanges": 31,
+    "directCalls": 48,
+    "functionHashes": 14,
+    "sourceBranches": 11,
+    "pltBindings": 5,
+    "providerCallLists": 2,
+    "evidenceNegativeCases": 5,
+    "cleanServer": {
+      "publishedSourceCommit": "ae6646e6d4f6a05afd43e7c8ece09c0c6361753e",
+      "sourceFiles": 322,
+      "overlays": [
+        {
+          "path": "server/GS/AsyncStream/New_AsyncEventBorrow.cs",
+          "sha256": "0fb3c90398a7e9d19335774008446da6981dd99ce818605adf0c01074c76f06a"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+          "sha256": "497d10b26e7e3a7d1ab0ac0d8ea507f5ae4bbe6ea783df300b3b7edd70114d49"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs",
+          "sha256": "963561bcffd7bcdb9bc1ff13b13d00dc65368532e64f011aae56b7a988c72cb3"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/New_EpollRegistration.cs",
+          "sha256": "04d5a6e68f49dbccd07bdafbbd85059fc69aeec215568878a688733829e05e38"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/New_LinuxEpollEvents.cs",
+          "sha256": "eb9d5a8b990be8481e61cc0bf43fb155475ce91b34da4bb4f12c3543d2aef530"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs",
+          "sha256": "3b1b9dcf85ae87a42e78bf1e5bd98e0963bce7cf025879a61093ba3681dcec68"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+          "sha256": "c164baa8076f12f85b768bdd8d713be8a433c9510894a45d8a39d3113ebd43a9"
+        }
+      ],
+      "mainCompileItems": 197,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/",
+        "GS/AsyncStream/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "62e7197114a6000d7418c235fdaf86335d907677d2bd683997cb906c389b0960",
+        "GsFoundation.SetupPayload.dll": "5b56d1e085857a239e885aa892e6088e55e3b26cd81b1f1f2d9411cf8c91450b",
+        "GsFoundation.SetupSend.LinuxX64.dll": "b7f2853380df4c07697b4aa46f32fe01a745c3e70d5c2c5e5ee1b8ea094ec074",
+        "GsFoundation.SocketStartup.dll": "7f97f8675159fc57da8b6a132bfe40ea46012cbc148afe60a12805271abe77ed",
+        "GsFoundation.AsyncStream.dll": "debaa7c3bb125c3fd5dbe844c03672c845e1ba99bbfd7fbcb70e70b53df3a6f5"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverExecuted": false,
+      "originalGsExecuted": false
+    }
+  },
+  "workerValidation": {
+    "historicalBuilds": 16,
+    "historicalRuns": 24,
+    "suites": [
+      "Startup",
+      "FormalAccept",
+      "AcceptBatch",
+      "EpollRegistration"
+    ],
+    "startupDescriptorObservations": "All four before/current normal processes observed64 before and64 after",
+    "normalMutationControl": {
+      "scenarios": 11,
+      "assertions": 291,
+      "clients": 28
+    },
+    "compiledMutants": 12,
+    "explicitBehavioralAssertionFailures": 12,
+    "environmentFailuresCounted": false,
+    "productionOrTestsChangedAfterFirstManagedRun": false
+  },
+  "implementedBoundary": "Actual packed12 scratch and resize lifetime, real timeout0 own-loopback epoll_wait, source row/count writes, synchronous thread-bound live-installed observation and access revocation. Raw keys never manufacture body ownership; scope Dispose only invalidates access and unlocks.",
+  "limits": [
+    "Fresh output capacity1..32; source append/full shortcut and combined provider remain separate",
+    "Logical capacity32 can allocate62 packed entries; scratch Count remains requested capacity rather than successful event N",
+    "Native negative wait/EINTR not forced; kernel-modifiable knownness is conservative and diagnostics are NEW",
+    "Pre-commit vector allocation is NEW local managed storage; test probe references are not production ownership or original C++ EH",
+    "No event record grants AddRef/Release/DEL or installed cleanup authority",
+    "No application session, authentication or general event pump is claimed"
+  ],
+  "originalExecuted": false,
+  "serverReady": false
+}

@@ -1,0 +1,280 @@
+capacity_collapsed_to_requested
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.EpollEvents.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/epoll-events/bin/tests/Release/net8.0/GsFoundation.EpollEvents.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.10
+Unhandled exception. System.Exception: 31-to32 has actual capacity62/backing744
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11
+   at Program.PackedStorage() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 89
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 290
+equal_resize_erases_old_events
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.EpollEvents.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/epoll-events/bin/tests/Release/net8.0/GsFoundation.EpollEvents.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.04
+Unhandled exception. System.Exception: equal resize preserves existing event bytes
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11
+   at Program.PackedStorage() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 81
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 290
+unused_capacity_claimed_known
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.EpollEvents.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/epoll-events/bin/tests/Release/net8.0/GsFoundation.EpollEvents.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.09
+Unhandled exception. System.Exception: copied prefix, filled tail, unused capacity unknown
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11
+   at Program.PackedStorage() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 90
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 290
+scratch_count_becomes_native_n
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.EpollEvents.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/epoll-events/bin/tests/Release/net8.0/GsFoundation.EpollEvents.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.33
+PASS packed storage, source resize, unknown capacity bytes
+PASS actual allocation/fill/copy failure prefixes
+Unhandled exception. System.Exception: scratch Count stays7 while native N0/outputcount0
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11
+   at Program.EmptyAndAdmission() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 117
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 292
+returned_knownness_after_probe
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.EpollEvents.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/epoll-events/bin/tests/Release/net8.0/GsFoundation.EpollEvents.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.97
+PASS packed storage, source resize, unknown capacity bytes
+PASS actual allocation/fill/copy failure prefixes
+PASS real empty wait, scratch Count and repeat admission
+PASS real returned event and nonowning scoped observation
+PASS multiple actual packed entries and independent maxevents
+PASS reentrant cleanup/admission and creating-thread rules
+PASS foreign identity and real opaque high-bit kernel key
+PASS actual cleaned body and foreign pair refusal
+Unhandled exception. System.Exception: actual successful returned-byte knownness committed before observation fault
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11
+   at Program.ReadFailurePrefixes() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 243
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 298
+native_maxevents_forced_one
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.EpollEvents.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/epoll-events/bin/tests/Release/net8.0/GsFoundation.EpollEvents.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.03
+PASS packed storage, source resize, unknown capacity bytes
+PASS actual allocation/fill/copy failure prefixes
+PASS real empty wait, scratch Count and repeat admission
+PASS real returned event and nonowning scoped observation
+Unhandled exception. System.Exception: real maxevents2 writes two adjacent packed12 entries
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11
+   at Program.MultipleActualEntries() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 168
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 294
+second_row_repeats_first_key
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.EpollEvents.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/epoll-events/bin/tests/Release/net8.0/GsFoundation.EpollEvents.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.94
+PASS packed storage, source resize, unknown capacity bytes
+PASS actual allocation/fill/copy failure prefixes
+PASS real empty wait, scratch Count and repeat admission
+PASS real returned event and nonowning scoped observation
+Unhandled exception. System.Exception: actual ordered copies contain each of the three unique owning bindings once
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11
+   at Program.MultipleActualEntries() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 181
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 294
+release_admission_enters_cleanup_catch
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.EpollEvents.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/epoll-events/bin/tests/Release/net8.0/GsFoundation.EpollEvents.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.07
+PASS packed storage, source resize, unknown capacity bytes
+PASS actual allocation/fill/copy failure prefixes
+PASS real empty wait, scratch Count and repeat admission
+PASS real returned event and nonowning scoped observation
+PASS multiple actual packed entries and independent maxevents
+Unhandled exception. System.Exception: admission leaves registration/ref/fd and failure journal unchanged
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11
+   at Program.ReentrancyAndThreadRules() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 148
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 295
+native_accept_ignores_active_event
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.EpollEvents.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/epoll-events/bin/tests/Release/net8.0/GsFoundation.EpollEvents.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.10
+PASS packed storage, source resize, unknown capacity bytes
+PASS actual allocation/fill/copy failure prefixes
+PASS real empty wait, scratch Count and repeat admission
+PASS real returned event and nonowning scoped observation
+PASS multiple actual packed entries and independent maxevents
+Unhandled exception. System.Exception: Expected InvalidOperationException: raw candidate admission refuses before accept
+   at Program.Throws[T](Action action, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 14
+   at Program.ReentrancyAndThreadRules() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 153
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 295
+foreign_generation_not_checked
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.EpollEvents.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/epoll-events/bin/tests/Release/net8.0/GsFoundation.EpollEvents.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.99
+PASS packed storage, source resize, unknown capacity bytes
+PASS actual allocation/fill/copy failure prefixes
+PASS real empty wait, scratch Count and repeat admission
+PASS real returned event and nonowning scoped observation
+PASS multiple actual packed entries and independent maxevents
+PASS reentrant cleanup/admission and creating-thread rules
+Unhandled exception. System.Exception: other actual generation cannot resolve same-owner key
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11
+   at Program.CopiedIdentityAndUnknownKernelKey() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 193
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 296
+ended_scope_can_still_read
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.EpollEvents.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/epoll-events/bin/tests/Release/net8.0/GsFoundation.EpollEvents.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.23
+PASS packed storage, source resize, unknown capacity bytes
+PASS actual allocation/fill/copy failure prefixes
+PASS real empty wait, scratch Count and repeat admission
+Unhandled exception. System.Exception: Expected ObjectDisposedException: old record cannot read through ended scope
+   at Program.Throws[T](Action action, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 14
+   at Program.RealReadAndNoOwnership() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 136
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 293
+borrow_dispose_consumes_installed_owners
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/transport-buffer/bin/module/Release/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/async-stream/bin/module/Release/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-payload/bin/module/Release/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/listener-startup/bin/module/Release/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/setup-send-linux-x64/bin/module/Release/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+  GsFoundation.EpollEvents.Tests -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/runtime/gs-foundation/epoll-events/bin/tests/Release/net8.0/GsFoundation.EpollEvents.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.01
+PASS packed storage, source resize, unknown capacity bytes
+PASS actual allocation/fill/copy failure prefixes
+PASS real empty wait, scratch Count and repeat admission
+Unhandled exception. System.Exception: copied scalar survives; scope Dispose performs no Release/DEL
+   at Program.Check(Boolean value, String why) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 11
+   at Program.RealReadAndNoOwnership() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 138
+   at Program.Run(String name, Action action) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 12
+   at Program.Main() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-epoll-events/runtime/epoll-events-mutants-tcr74kgq/tests/GsFoundation.EpollEvents/Program.cs:line 293

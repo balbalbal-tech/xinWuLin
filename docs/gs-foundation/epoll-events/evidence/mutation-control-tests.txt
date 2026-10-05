@@ -1,0 +1,13 @@
+PASS packed storage, source resize, unknown capacity bytes
+PASS actual allocation/fill/copy failure prefixes
+PASS real empty wait, scratch Count and repeat admission
+PASS real returned event and nonowning scoped observation
+PASS multiple actual packed entries and independent maxevents
+PASS reentrant cleanup/admission and creating-thread rules
+PASS foreign identity and real opaque high-bit kernel key
+PASS actual cleaned body and foreign pair refusal
+PASS real wait and source-row failure prefixes
+PASS concurrent Release/shutdown and post-shutdown cleanup
+PASS late copied keys and natural descriptor reuse
+OBSERVED naturalDescriptorReuse=True; native negative wait/EINTR not forced
+PASS 11 scenarios / 291 assertions / 28 actual own-loopback clients

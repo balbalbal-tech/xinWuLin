@@ -1,0 +1,309 @@
+{
+  "newSuite": {
+    "Debug": {
+      "scenarios": 11,
+      "assertions": 291,
+      "actualOwnLoopbackClients": 28,
+      "naturalDescriptorReuseObserved": true
+    },
+    "Release": {
+      "scenarios": 11,
+      "assertions": 291,
+      "actualOwnLoopbackClients": 28,
+      "naturalDescriptorReuseObserved": true
+    }
+  },
+  "historicalRuns": [
+    {
+      "profile": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}"
+    },
+    {
+      "profile": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "--resolver-conflict",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "RESULT isolatedBinding assertions=3"
+    },
+    {
+      "profile": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "--binding-failure",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "RESULT isolatedBinding assertions=3"
+    },
+    {
+      "profile": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}"
+    },
+    {
+      "profile": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "--resolver-conflict",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "RESULT isolatedBinding assertions=3"
+    },
+    {
+      "profile": "before",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "--binding-failure",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "RESULT isolatedBinding assertions=3"
+    },
+    {
+      "profile": "before",
+      "suite": "FormalAccept",
+      "configuration": "Debug",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "PASS 12 scenarios / 460 assertions / 136 actual own-loopback clients"
+    },
+    {
+      "profile": "before",
+      "suite": "FormalAccept",
+      "configuration": "Release",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "PASS 12 scenarios / 460 assertions / 136 actual own-loopback clients"
+    },
+    {
+      "profile": "before",
+      "suite": "AcceptBatch",
+      "configuration": "Debug",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "PASS 8 scenarios / 169 assertions / 42 actual own-loopback clients"
+    },
+    {
+      "profile": "before",
+      "suite": "AcceptBatch",
+      "configuration": "Release",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "PASS 8 scenarios / 169 assertions / 42 actual own-loopback clients"
+    },
+    {
+      "profile": "before",
+      "suite": "EpollRegistration",
+      "configuration": "Debug",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "PASS 8 scenarios / 310 assertions / 42 actual own-loopback candidates"
+    },
+    {
+      "profile": "before",
+      "suite": "EpollRegistration",
+      "configuration": "Release",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "PASS 8 scenarios / 310 assertions / 42 actual own-loopback candidates"
+    },
+    {
+      "profile": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}"
+    },
+    {
+      "profile": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "--resolver-conflict",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "RESULT isolatedBinding assertions=3"
+    },
+    {
+      "profile": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Debug",
+      "mode": "--binding-failure",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "RESULT isolatedBinding assertions=3"
+    },
+    {
+      "profile": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "{\"scenarios\":9,\"checks\":1338,\"actualOwners\":76,\"occupiedErrors\":1,\"injected\":75,\"descriptorCountBefore\":64,\"descriptorCountAfter\":64,\"naturalDescriptorReuse\":true,\"ownLoopbackOnly\":true,\"acceptCalls\":0,\"epollCtlCalls\":0,\"signalMutations\":0,\"originalExecuted\":false,\"modelOnlyFd0AndCloseErrors\":true}"
+    },
+    {
+      "profile": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "--resolver-conflict",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "RESULT isolatedBinding assertions=3"
+    },
+    {
+      "profile": "current",
+      "suite": "AcceptorStartup",
+      "configuration": "Release",
+      "mode": "--binding-failure",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "RESULT isolatedBinding assertions=3"
+    },
+    {
+      "profile": "current",
+      "suite": "FormalAccept",
+      "configuration": "Debug",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "PASS 12 scenarios / 460 assertions / 136 actual own-loopback clients"
+    },
+    {
+      "profile": "current",
+      "suite": "FormalAccept",
+      "configuration": "Release",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "PASS 12 scenarios / 460 assertions / 136 actual own-loopback clients"
+    },
+    {
+      "profile": "current",
+      "suite": "AcceptBatch",
+      "configuration": "Debug",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "PASS 8 scenarios / 169 assertions / 42 actual own-loopback clients"
+    },
+    {
+      "profile": "current",
+      "suite": "AcceptBatch",
+      "configuration": "Release",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "PASS 8 scenarios / 169 assertions / 42 actual own-loopback clients"
+    },
+    {
+      "profile": "current",
+      "suite": "EpollRegistration",
+      "configuration": "Debug",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "PASS 8 scenarios / 310 assertions / 42 actual own-loopback candidates"
+    },
+    {
+      "profile": "current",
+      "suite": "EpollRegistration",
+      "configuration": "Release",
+      "mode": "normal",
+      "buildExit": 0,
+      "runExit": 0,
+      "summary": "PASS 8 scenarios / 310 assertions / 42 actual own-loopback candidates"
+    }
+  ],
+  "successfulBaselineBuilds": 18,
+  "successfulBaselineRuns": 26,
+  "additionalSourceOnlyMutationControl": {
+    "buildExit": 0,
+    "runExit": 0,
+    "summary": "PASS 11 scenarios / 291 assertions / 28 actual own-loopback clients"
+  },
+  "warnings": 0,
+  "errors": 0,
+  "sourceChangedAfterFirstActualBuild": false,
+  "precompileReviewCorrection": {
+    "issue": "Static reviewer found AfterWaitReturned injected before successful returned-byte knownness commit",
+    "beforeSource": "docs/gs-foundation/epoll-events/evidence/precompile-review-before/New_LinuxEpollEvents.cs",
+    "beforeSha256": "090dc1ecc938d6dc54db888ef60b0a645dc5a2640cd568f7e92ade7af6338db9",
+    "afterSha256": "eb9d5a8b990be8481e61cc0bf43fb155475ce91b34da4bb4f12c3543d2aef530",
+    "beforeFragment": "            NewNativeEpollWait.Read(actualEpoll, acceptor.container, capacity, wait);\n            probe?.Inject(NewEpollEventFault.AfterWaitReturned);\n            if (wait.Result < 0) { sourceReturn = 0; return 0; } // No source EINTR retry.\n            if (wait.Result > capacity) throw new InvalidOperationException(\"NEW native-result bound violated.\");\n            acceptor.container.NewObserveReturnedEvents(wait.Result);",
+    "afterFragment": "            NewNativeEpollWait.Read(actualEpoll, acceptor.container, capacity, wait);\n            if (wait.Result > capacity) throw new InvalidOperationException(\"NEW native-result bound violated.\");\n            if (wait.Result >= 0) acceptor.container.NewObserveReturnedEvents(wait.Result);\n            probe?.Inject(NewEpollEventFault.AfterWaitReturned);\n            if (wait.Result < 0) { sourceReturn = 0; return 0; } // No source EINTR retry.",
+    "beforeWasRuntimeTested": false,
+    "firstActualBuildAndRuns": "Corrected source; Debug/Release each11 scenarios/291 assertions/28 actual clients,0 warnings/errors",
+    "otherReviewFindings": "No additional concrete lifetime/reentrancy issue reported; parent source review also found no blocking owner escape/retirement timing issue"
+  },
+  "compiledMutants": {
+    "compiled": 12,
+    "nonzeroExits": 12,
+    "qualification": "Twelve compiled mutations exited nonzero at twelve directly observed targeted test assertions. No compiler failure, timeout, cleanup-guard substitution or unrelated environment error was counted.",
+    "reviewedResult": {
+      "directTestAssertions": 12,
+      "resourceGuardTerminations": 0,
+      "compileFailures": 0,
+      "timeouts": 0,
+      "unrelatedErrors": 0,
+      "sourceOnlyControl": "Release11/291/28 passed first in the same private copy before mutation"
+    }
+  },
+  "static": {
+    "source": {
+      "branches": 11,
+      "directCalls": 48,
+      "dotnetExecuted": false,
+      "evidenceNegativeCases": 5,
+      "functionHashes": 14,
+      "headerPins": 2,
+      "originalExecuted": false,
+      "pltBindings": 5,
+      "providerCallLists": 2,
+      "ranges": 31,
+      "staticVerifierOnly": true
+    },
+    "scope": {
+      "beforeFiles": 40,
+      "oldTestDeltas": 1,
+      "originalExecuted": false,
+      "productionNew": 2,
+      "productionShared": 5,
+      "projectChanges": 0,
+      "sourceGroups": 8,
+      "staticNegatives": 8
+    }
+  },
+  "productionShared": 5,
+  "productionNew": 2,
+  "oldTestDeltas": 1,
+  "beforeFiles": 40,
+  "projectReferenceChanges": [],
+  "compileRemoveChanges": [],
+  "workerCleanServerBuild": false,
+  "originalExecuted": false,
+  "limitations": [
+    "Internal fresh-output count0/NEW logical1..32 domain only",
+    "No combined4abb42 or application/Recv/cipher/authentication entry",
+    "Native negative wait/EINTR not runtime forced; its branch remains static",
+    "Managed local next/nextKnown allocation is not original C++ EH or production retention through the test probe",
+    "Synchronous creating-thread Dispose required; no finalizer/reaper",
+    "Raw metadata is not a source reference or cleanup authority; source body pointer bits/padding remain unclaimed"
+  ]
+}
