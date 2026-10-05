@@ -116,7 +116,7 @@ public sealed partial class Recovered_StackCells
     internal void Recovered_UserdataStackPayloadAtF86a15(int cell, Recovered_UserdataAtF8eece value)
     {
         _tableReferences![cell] = null; NewDropClosureReferenceForTableWrite(cell); NewDropStringReferenceForOtherWrite(cell);
-        _userdataReferences![cell] = value; _cellWriteKinds![cell] = (byte)((_cellWriteKinds[cell] & ~13) | 16);
+        _userdataReferences![cell] = value; _cellWriteKinds![cell] = (byte)((_cellWriteKinds[cell] & ~45) | 16);
     }
     internal void Recovered_UserdataStackTypeAtF86a20(int cell)
     { BinaryPrimitives.WriteInt32LittleEndian(_bytes!.AsSpan(cell * 16), 0); _cellWriteKinds![cell] |= 2; }

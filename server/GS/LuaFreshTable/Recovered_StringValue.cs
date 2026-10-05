@@ -30,7 +30,7 @@ public sealed partial class Recovered_StackCells
         _tableReferences![cell] = null;
         if (_closureReferences is not null) _closureReferences[cell] = null;
         _stringReferences![cell] = value;
-        _cellWriteKinds![cell] = (byte)((_cellWriteKinds[cell] & ~5) | 8);
+        _cellWriteKinds![cell] = (byte)((_cellWriteKinds[cell] & ~37) | 8);
     }
     internal void Recovered_StoreStringTypeAtF85aa8(int cell)
     { BinaryPrimitives.WriteInt32LittleEndian(_bytes!.AsSpan(cell * 16), 3); _cellWriteKinds![cell] |= 2; }

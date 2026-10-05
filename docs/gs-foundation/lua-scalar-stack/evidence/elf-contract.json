@@ -1,0 +1,109 @@
+{
+  "originalElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "fullFunctionBytes": 590,
+  "functions": [
+    {
+      "entry": "0xf85237",
+      "endExclusive": "0xf8528a",
+      "size": 83,
+      "semanticAliasOnly": "lua_settop",
+      "exactFunctionName": null,
+      "bytesHex": "554889e54883ec1048897df88975f4837df400781c488b45f8488b48208b55f4488b45f84889ce4889c7e8733b0000eb20488b45f8488b008b55f44863d24883c20148c1e204488d1410488b45f8488910c9c3",
+      "sha256": "66aa7be769127e1664ee69306b82cc515609f1e8906b770b00a0edaf7a59110b",
+      "calls": [
+        "0xf88dd9"
+      ]
+    },
+    {
+      "entry": "0xf859b2",
+      "endExclusive": "0xf85a04",
+      "size": 82,
+      "semanticAliasOnly": "lua_pushnil",
+      "exactFunctionName": null,
+      "bytesHex": "554889e54883ec1048897df8488b45f8488b00c70001000000488b45f8488b10488b45f8488b40104839c27511488b45f8be010000004889c7e8da320000488b45f8488b00488d5010488b45f8488910c9c3",
+      "sha256": "ec98451aa6e9f0f54d0bf596b5c7f4b854a693753561d9540798a45bf62bea9e",
+      "calls": [
+        "0xf88cca"
+      ]
+    },
+    {
+      "entry": "0xf85a04",
+      "endExclusive": "0xf85a6a",
+      "size": 102,
+      "semanticAliasOnly": "lua_pushnumber",
+      "exactFunctionName": null,
+      "bytesHex": "554889e54883ec1048897df8f20f1145f0488b45f8488b00488b55f048895008488b45f8488b00c70002000000488b45f8488b10488b45f8488b40104839c27511488b45f8be010000004889c7e874320000488b45f8488b00488d5010488b45f8488910c9c3",
+      "sha256": "4ad76b5897d5c7f13cc09ae59f969f237292c36719c82bce4f14d752850a7912",
+      "calls": [
+        "0xf88cca"
+      ]
+    },
+    {
+      "entry": "0xf88cca",
+      "endExclusive": "0xf88d78",
+      "size": 174,
+      "semanticAliasOnly": "luaD_checkstack",
+      "exactFunctionName": null,
+      "bytesHex": "554889e54883ec1048897df88975f4488b45f8488b40104889c2488b45f8488b004889d14829c14889c848c1f8044889c28b45f448984839c27f71488b45f8488b40104889c2488b45f8488b40084889d14829c14889c848c1f8044889c2488b45f88b401883e80148984839c27e13488b45f8be050000004889c7e82b0d0000eb2a488b45f8488b4010488d9080020000488b45f848895010488b45f8488d354e665f004889c7e8c20c0000c9c3",
+      "sha256": "cb16994b823a3e4695866fab7bd6941854760c54fb78d2e571b814b2a35107db",
+      "calls": [
+        "0xf89a75",
+        "0xf89a38"
+      ]
+    },
+    {
+      "entry": "0xf88dd9",
+      "endExclusive": "0xf88e6e",
+      "size": 149,
+      "semanticAliasOnly": "luaD_adjusttop",
+      "exactFunctionName": null,
+      "bytesHex": "554889e54883ec3048897de8488975e08955dc488b45e8488b004889c2488b45e04889d14829c14889c848c1f8048b55dc89d129c189c88945fc837dfc007f198b45dc489848c1e0044889c2480355e0488b45e8488910eb3a8b55fc488b45e889d64889c7e887feffffeb18488b45e8488b00c70001000000488d5010488b45e8488910837dfc000f95c0836dfc0184c075d9c9c3",
+      "sha256": "4d3dd3fab34d18afbfb52b2f09160db9687ed5b533d22110c97a4227d75c153d",
+      "calls": [
+        "0xf88cca"
+      ]
+    }
+  ],
+  "exactSemanticWitnesses": {
+    "0xf859c5": "c70001000000",
+    "0xf85a20": "48895008",
+    "0xf85a2b": "c70002000000",
+    "0xf859dd": "7511",
+    "0xf85a43": "7511",
+    "0xf85a65": "488910",
+    "0xf859ff": "488910",
+    "0xf85272": "4863d2",
+    "0xf85275": "4883c201",
+    "0xf85285": "488910",
+    "0xf88e0c": "29c1",
+    "0xf88e17": "7f19",
+    "0xf88e2d": "488910",
+    "0xf88e4c": "c70001000000",
+    "0xf88e5a": "488910",
+    "0xf88d03": "7f71",
+    "0xf88d2f": "83e801",
+    "0xf88d37": "7e13",
+    "0xf88d3d": "be05000000",
+    "0xf88d54": "488d9080020000",
+    "0xf88d5f": "48895010"
+  },
+  "errorMessageLiteral": {
+    "address": "0x157f3bc",
+    "text": "stack overflow"
+  },
+  "unimplementedCallBoundaries": [
+    {
+      "call": "0xf88d45",
+      "target": "0xf89a75",
+      "argument": 5
+    },
+    {
+      "call": "0xf88d71",
+      "target": "0xf89a38",
+      "argument": "source diagnostic literal"
+    }
+  ],
+  "originalErrorBodiesAnalyzedHere": false,
+  "originalNativeOrLuaExecuted": false,
+  "stdioOrGlobalRehashDependency": false
+}

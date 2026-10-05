@@ -1,0 +1,54 @@
+[
+  {
+    "path": "server/GS/LuaFreshTable/Recovered_StackTablePush.cs",
+    "beforeSha256": "eacd42128dd2a8f0136d67fb77276c494462e99bbe6e5db82fcd8bcfa7767c79",
+    "afterSha256": "937eaf4c339ba0a14fb6d91202fc390ccfc4d4f8a7c1265fa23711cc8028d254",
+    "changes": [
+      {
+        "before": "bit1 actual type DWORD store",
+        "after": "bit1 actual type DWORD store; bit5 actual numeric payload bytes"
+      },
+      {
+        "before": "        if (offset >= 8 && (flags & 29) != 0) return new(null, New_StackCellByteKind.ManagedReference);",
+        "after": "        if (offset >= 8 && (flags & 29) != 0) return new(null, New_StackCellByteKind.ManagedReference);\n        if (offset >= 8 && (flags & 32) != 0) return new(_bytes![cell * 16 + offset], New_StackCellByteKind.SourceScalar);"
+      },
+      {
+        "before": "_tableReferences![cell] = table; _cellWriteKinds![cell] |= 1;",
+        "after": "_tableReferences![cell] = table; _cellWriteKinds![cell] = (byte)((_cellWriteKinds[cell] & ~32) | 1);"
+      }
+    ]
+  },
+  {
+    "path": "server/GS/LuaFreshTable/Recovered_StringValue.cs",
+    "beforeSha256": "fe60bf39f22fe25fa022189737aa657557825aa34fe5e19caeefef8534d5790a",
+    "afterSha256": "b481d64325c6aa68ce62c287c2dc62cf77e333f72c43224f50911ac3ffc9ab48",
+    "changes": [
+      {
+        "before": "(_cellWriteKinds[cell] & ~5) | 8",
+        "after": "(_cellWriteKinds[cell] & ~37) | 8"
+      }
+    ]
+  },
+  {
+    "path": "server/GS/LuaFreshTable/Recovered_StartupClosure.cs",
+    "beforeSha256": "c56097284666fb589e73967ddb46edafa2a7027e63ad86b3b370d3ca2f33b818",
+    "afterSha256": "0e9d1650671aae6eb725142cf7f0f117b5202431f0eaeb09cd294fa22d731b6c",
+    "changes": [
+      {
+        "before": "(_cellWriteKinds[cell] & ~1) | 4",
+        "after": "(_cellWriteKinds[cell] & ~33) | 4"
+      }
+    ]
+  },
+  {
+    "path": "server/GS/LuaFreshTable/Recovered_Userdata.cs",
+    "beforeSha256": "f114031ed349669abaaa52fd89ad76274d4644ecf216f32bed42cbfe0c7fd6ec",
+    "afterSha256": "25c5e93145b25af038733b7055029ca345a5180dbd5c1fdb1569bcde22c84313",
+    "changes": [
+      {
+        "before": "(_cellWriteKinds[cell] & ~13) | 16",
+        "after": "(_cellWriteKinds[cell] & ~45) | 16"
+      }
+    ]
+  }
+]

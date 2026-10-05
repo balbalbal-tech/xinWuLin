@@ -7,7 +7,7 @@ public readonly record struct New_StackTableReferenceObservation(bool IsKnown, R
 public sealed partial class Recovered_StackCells
 {
     private Recovered_TableAtF8f6e8?[]? _tableReferences;
-    private byte[]? _cellWriteKinds; // bit0 actual +8 table-reference store; bit1 actual type DWORD store
+    private byte[]? _cellWriteKinds; // bit0 actual +8 table-reference store; bit1 actual type DWORD store; bit5 actual numeric payload bytes
     public long NewTableReferenceBackingBytes => (_tableReferences?.LongLength ?? 0) * IntPtr.Size + (_cellWriteKinds?.LongLength ?? 0);
     public New_StackTableReferenceObservation NewObserveTableReference(int cell)
     { Check(cell); return _cellWriteKinds is not null && (_cellWriteKinds[cell] & 1) != 0 ? new(true, _tableReferences![cell]) : new(false, null); }
@@ -17,6 +17,7 @@ public sealed partial class Recovered_StackCells
         byte flags = _cellWriteKinds?[cell] ?? 0;
         if (offset < 4 && (flags & 2) != 0) return new(_bytes![cell * 16 + offset], New_StackCellByteKind.SourceScalar);
         if (offset >= 8 && (flags & 29) != 0) return new(null, New_StackCellByteKind.ManagedReference);
+        if (offset >= 8 && (flags & 32) != 0) return new(_bytes![cell * 16 + offset], New_StackCellByteKind.SourceScalar);
         return new(null, New_StackCellByteKind.Unknown);
     }
     private byte? NewObserveWrittenStackByte(int cell, int offset) => NewObserveCellByte(cell, offset).Value;
@@ -30,7 +31,7 @@ public sealed partial class Recovered_StackCells
         _tableReferences = references; _cellWriteKinds = kinds;
     }
     internal void Recovered_StoreTableAtF861d4(int cell, Recovered_TableAtF8f6e8 table)
-    { NewDropUserdataReferenceForOtherWrite(cell); NewDropStringReferenceForOtherWrite(cell); NewDropClosureReferenceForTableWrite(cell); _tableReferences![cell] = table; _cellWriteKinds![cell] |= 1; }
+    { NewDropUserdataReferenceForOtherWrite(cell); NewDropStringReferenceForOtherWrite(cell); NewDropClosureReferenceForTableWrite(cell); _tableReferences![cell] = table; _cellWriteKinds![cell] = (byte)((_cellWriteKinds[cell] & ~32) | 1); }
     internal void Recovered_StoreTypeAtF861df(int cell)
     { BinaryPrimitives.WriteInt32LittleEndian(_bytes!.AsSpan(cell * 16), 4); _cellWriteKinds![cell] |= 2; }
     private void NewReleaseStackTableReferences() { NewReleaseStackUserdataReferences(); NewReleaseStackStringReferences(); NewReleaseStackClosureReferences(); _tableReferences = null; _cellWriteKinds = null; }
