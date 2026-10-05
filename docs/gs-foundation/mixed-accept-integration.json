@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "stage": 177,
+  "parentBaseline": "7f50106408000d6324d92df6ff7268ff60dbed25",
+  "manifestSha256": "210f234817942919d160e872087febd911621cf6902e529cd443170e2bde1ac8",
+  "payloadFiles": 107,
+  "sharedProductionFiles": 2,
+  "newProductionFiles": 1,
+  "oldTestsChanged": 0,
+  "projectGraphChanged": false,
+  "parentIndependentValidation": {
+    "sourceOnlyFiles": 143,
+    "freshConfigurations": [
+      "Debug",
+      "Release"
+    ],
+    "scenariosEach": 13,
+    "assertionsEach": 259,
+    "realOwnedLoopbackClientsEach": 34,
+    "exactManagedStreams": true,
+    "frozenBytesUnchanged": true,
+    "fixedBeforePins": 38,
+    "unchangedDependencies": 36,
+    "scopeGroups": 10,
+    "scopeNegatives": 8,
+    "unchangedResourceMethodBodies": 8,
+    "originalRanges": 20,
+    "originalCalls": 8,
+    "originalFunctionHashes": 3,
+    "originalIndirectSites": 3,
+    "originalBranches": 7,
+    "originalEvidenceNegatives": 5,
+    "validatorPathCases": 6,
+    "historicalRecordedOutputComparisonsVerified": 4,
+    "freshReceipt": {
+      "sourceFiles": 143,
+      "configurations": [
+        "Debug",
+        "Release"
+      ],
+      "exactManagedStreams": true,
+      "sourceInputsUnchanged": true,
+      "originalExecuted": false,
+      "serverExecuted": false
+    },
+    "freshExecutions": [
+      {
+        "configuration": "Debug",
+        "step": "build",
+        "exit": 0,
+        "stdoutSha256": "272e75c51001b442814d576f3146fce763fa984d25380bf770f263a85c01f283",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": [
+          "",
+          "Build succeeded.",
+          "    0 Warning(s)",
+          "    0 Error(s)",
+          "",
+          "Time Elapsed 00:00:11.50"
+        ]
+      },
+      {
+        "configuration": "Debug",
+        "step": "run",
+        "exit": 0,
+        "stdoutSha256": "d1b91ea2988238fe7c0a370ba442d74b31db1e84104a22aa20dda49dd3bda829",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": [
+          "PASS matched undisclosed helper state, other owners and slot reuse",
+          "PASS no newly retained helper state is not fabricated",
+          "PASS EndBorrow failure then actual Release continuation",
+          "PASS wrong-thread and concurrent shutdown boundaries",
+          "LIMIT native negative wait/source event0 not forced; whole-frame observation is not the original caller Release loop",
+          "PASS 13 scenarios / 259 assertions / 34 actual own-loopback clients"
+        ]
+      },
+      {
+        "configuration": "Release",
+        "step": "build",
+        "exit": 0,
+        "stdoutSha256": "fb7ebec0a9162cd5137b6e891875c2609f56def4101688a3625cab8633831bfd",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": [
+          "",
+          "Build succeeded.",
+          "    0 Warning(s)",
+          "    0 Error(s)",
+          "",
+          "Time Elapsed 00:00:10.88"
+        ]
+      },
+      {
+        "configuration": "Release",
+        "step": "run",
+        "exit": 0,
+        "stdoutSha256": "d1b91ea2988238fe7c0a370ba442d74b31db1e84104a22aa20dda49dd3bda829",
+        "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": [
+          "PASS matched undisclosed helper state, other owners and slot reuse",
+          "PASS no newly retained helper state is not fabricated",
+          "PASS EndBorrow failure then actual Release continuation",
+          "PASS wrong-thread and concurrent shutdown boundaries",
+          "LIMIT native negative wait/source event0 not forced; whole-frame observation is not the original caller Release loop",
+          "PASS 13 scenarios / 259 assertions / 34 actual own-loopback clients"
+        ]
+      }
+    ],
+    "cleanLatestMainBuild": {
+      "publishedSourceCommit": "7f50106408000d6324d92df6ff7268ff60dbed25",
+      "sourceFiles": 327,
+      "overlays": [
+        {
+          "path": "server/GS/SetupSendLinuxX64/New_LinuxAcceptBatch.cs",
+          "bytes": 17413,
+          "sha256": "84d78b8bb56b5287ccb36d7a981bed83c94fe53422564ed5bc0781990d800cd7",
+          "beforeSha256": "5f4c1e71fd3c299d61d4e3c59b2664570a745a16e5b4f1aaa28e54fdb7e1f88d"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/New_LinuxEpollEvents.cs",
+          "bytes": 19331,
+          "sha256": "0521d26c04caab4b970164be92787ad42040469befd8a52bc874c7605f448034",
+          "beforeSha256": "eb9d5a8b990be8481e61cc0bf43fb155475ce91b34da4bb4f12c3543d2aef530"
+        },
+        {
+          "path": "server/GS/SetupSendLinuxX64/New_LinuxMixedAccept.cs",
+          "bytes": 24180,
+          "sha256": "9331bcaec1fca33b9191bd37a28fc7328c005c87b47a9b45117c69c972b53bbd",
+          "beforeSha256": null
+        }
+      ],
+      "mainCompileItems": 199,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/",
+        "GS/AsyncStream/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "c7a379556c5a48b048ecdda889ec529ccf2b0aa170af9858b65281889077e312",
+        "GsFoundation.SetupPayload.dll": "ebc135446f7e2beae440712417b34b0f2047bf1cf3cc13743f2f1c3f35da12f5",
+        "GsFoundation.SetupSend.LinuxX64.dll": "3efc155a61379ff18c4ca89ad726b56a8f397c4051a253dc6f7c78818a740f20",
+        "GsFoundation.SocketStartup.dll": "af163ab873e3d58823fb451c5913e9bb4d75286dd8b86273a5e0b77c4b7a9828",
+        "GsFoundation.AsyncStream.dll": "4efdfe519236baff1e278c727c7c9693a5f3f9f4581a46cf63383b766105d1f8"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverExecuted": false,
+      "originalGsExecuted": false
+    }
+  },
+  "workerActualValidation": {
+    "newSuiteBuildAttempts": 3,
+    "initialTestNullableCompileFailure": 1,
+    "correctedNewSuiteBuilds": 2,
+    "newSuiteRuns": 2,
+    "historicalBuilds": 8,
+    "historicalRuns": 8,
+    "compiledMutantsExecuted": 0,
+    "productionChangesAfterFirstCompile": 0
+  },
+  "corrections": {
+    "testNullable": "Retained initial CS8602 test source/log and one-line annotation; no production change",
+    "validator": "Parent source-only copy exposed absolute ancestor-runtime exclusion; final strict production traversal plus6 Python cases, all old/intermediate versions retained; no C# changes"
+  },
+  "sourceVsNew": {
+    "actualCombinedOutputAndCount": true,
+    "actualNativeWait": true,
+    "newManagedFailureRetention": true,
+    "newDescriptorConsistencyDomain": true,
+    "wholeFrameObservationOnly": true,
+    "originalCallerInFrameReleaseCompatible": false,
+    "nativeNegativeWaitForced": false,
+    "authenticationRestored": false
+  },
+  "nextBoundary": "Actual captured-frame provenance and per-row live borrows ending before genuine owner Release; original caller/handler behavior remains separate",
+  "serverReady": false,
+  "originalExecuted": false
+}

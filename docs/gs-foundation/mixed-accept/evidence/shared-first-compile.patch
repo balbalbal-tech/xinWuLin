@@ -1,0 +1,270 @@
+--- a/server/GS/SetupSendLinuxX64/New_LinuxAcceptBatch.cs
++++ b/server/GS/SetupSendLinuxX64/New_LinuxAcceptBatch.cs
+@@ -31,21 +31,23 @@
+ /// source batch. Count preserves the returned source count; taking an item does
+ /// not rewrite source output history or add a source reference. Dispose releases
+ /// untaken owners in reverse order and can resume failed cleanup. No finalizer.</summary>
+-public sealed class NewLinuxOwnedAcceptBatch : IDisposable
++public sealed partial class NewLinuxOwnedAcceptBatch : IDisposable
+ {
+     private readonly object gate = new();
+     private readonly Recovered_KG_SocketServerAcceptor acceptor;
+     private readonly NewLinuxInstalledAsyncOwner?[] owners;
+-    private readonly NewBatchSourceRow[] rows;
++    private readonly NewSocketSourceOutput output;
++    private NewSocketSourceRow[] rows => output.Rows;
+     private readonly NewAcceptBatchProbe? probe;
+     private NewLinuxInstalledAsyncOwner? pendingCurrent;
+-    private int sourceCount, acceptedThisCall, nextTake;
++    private int sourceCount { get => output.Count; set => output.Count = value; }
++    private int acceptedThisCall, nextTake, publishedCount;
+     private bool published, closingStarted, disposed;
+     private Exception? initiatingFailure, cleanupFailure;
+     private int? returnedSourceResult;
+ 
+-    private NewLinuxOwnedAcceptBatch(Recovered_KG_SocketServerAcceptor acceptor, int capacity, NewAcceptBatchProbe? probe)
+-    { this.acceptor = acceptor; owners = new NewLinuxInstalledAsyncOwner[capacity]; rows = new NewBatchSourceRow[capacity]; this.probe = probe; }
++    private NewLinuxOwnedAcceptBatch(Recovered_KG_SocketServerAcceptor acceptor, int capacity, NewAcceptBatchProbe? probe, NewSocketSourceOutput? shared = null)
++    { this.acceptor = acceptor; owners = new NewLinuxInstalledAsyncOwner[capacity]; output = shared ?? NewSocketSourceOutput.NewStandalone(capacity); this.probe = probe; }
+     internal static NewLinuxOwnedAcceptBatch NewReserve(Recovered_KG_SocketServerAcceptor acceptor, int capacity, NewAcceptBatchProbe? probe)
+         => new(acceptor, capacity, probe);
+     internal int NewAcceptedThisCall => acceptedThisCall;
+@@ -56,7 +58,8 @@
+     internal int NewAcquireCurrent(NewFormalAcceptProbe? observation)
+     {
+         if (pendingCurrent is not null) throw new InvalidOperationException("A real current owner is still held.");
+-        return acceptor.NewAcceptFormal(out pendingCurrent, observation);
++        return newMixedOwner is null ? acceptor.NewAcceptFormal(out pendingCurrent, observation) :
++            acceptor.NewAcceptFormalForMixed(newMixedOwner, out pendingCurrent, observation);
+     }
+     internal void NewAppendCurrent()
+     {
+@@ -65,7 +68,7 @@
+         int index = sourceCount;
+         object body = pendingCurrent.NewApplyAcceptorBatchField98(acceptor);
+         probe?.Inject(NewAcceptBatchFault.AfterField98);
+-        rows[index].Flags = 0x800000; rows[index].FlagsKnown = true;
++        rows[index].Flags = 0x800000; rows[index].FlagsKnown = true; rows[index].Role = NewSocketRowRole.Accepted;
+         probe?.Inject(NewAcceptBatchFault.AfterSourceFlags);
+         rows[index].BodyBinding = body; rows[index].PointerKind = NewBatchPointerKind.ManagedBinding;
+         probe?.Inject(NewAcceptBatchFault.AfterSourceBinding);
+@@ -78,7 +81,7 @@
+     }
+     internal void NewPublish()
+     {
+-        lock (gate) { returnedSourceResult = 1; published = true; }
++        lock (gate) { publishedCount = sourceCount; returnedSourceResult = 1; published = true; }
+     }
+     internal void NewRecordSourceFailureReturn() => returnedSourceResult = 0;
+     internal void NewRecordInitiatingFailure(Exception error) => initiatingFailure = error;
+@@ -122,7 +125,7 @@
+     }
+     private void RequirePublished()
+     { if (!published) throw new InvalidOperationException("This private batch was not published."); }
+-    public int Count { get { lock (gate) { RequirePublished(); return sourceCount; } } }
++    public int Count { get { lock (gate) { RequirePublished(); return publishedCount; } } }
+     public int NewRemainingOwners
+     {
+         get
+@@ -142,7 +145,7 @@
+         {
+             RequirePublished();
+             if (closingStarted || disposed) throw new InvalidOperationException("Taking cannot follow batch cleanup admission.");
+-            while (nextTake < sourceCount)
++            while (nextTake < publishedCount)
+             {
+                 int index = nextTake++;
+                 if (owners[index] is null) continue;
+@@ -169,7 +172,7 @@
+         }
+     }
+ 
+-    internal NewBatchSourceRow[] NewRowsForTest => rows.ToArray();
++    internal NewBatchSourceRow[] NewRowsForTest => rows.Select(row => row.NewBatchObservation()).ToArray();
+     internal NewAcceptBatchSnapshot NewSnapshotForTest => new(sourceCount, acceptedThisCall, published, disposed,
+         pendingCurrent is not null, owners.Count(x => x is not null), returnedSourceResult, initiatingFailure, cleanupFailure);
+ }
+@@ -252,29 +255,9 @@
+         bool cleanupAttempted = false;
+         try
+         {
+-            while (batch.NewSourceCount < capacity && batch.NewAcceptedThisCall < scope.SourceLimit08)
+-            {
+-                observation?.Inject(NewAcceptBatchFault.BeforeHelper);
+-                var perCall = observation?.NextFormalProbe();
+-                int result = batch.NewAcquireCurrent(perCall);
+-                observation?.AfterHelper(result);
+-                if (result == -2) break; // Source normal exhaustion, even count0.
+-                if (result != 1)
+-                {
+-                    cleanupAttempted = true;
+-                    Exception? cleanup = batch.NewRollbackAll();
+-                    if (cleanup is not null) throw cleanup; // NEW failure, not source0.
+-                    batch.NewRecordSourceFailureReturn();
+-                    return 0;
+-                }
+-                observation?.Inject(NewAcceptBatchFault.AfterHelper);
+-                batch.NewAppendCurrent();
+-                observation?.Inject(NewAcceptBatchFault.AfterAppend);
+-            }
+-            observation?.Inject(NewAcceptBatchFault.BeforePublication);
+-            batch.NewPublish();
+-            published = batch;
+-            return 1;
++            int result = NewRunBatchSource(batch, capacity, scope.SourceLimit08, observation, ref cleanupAttempted);
++            if (result == 1) { batch.NewPublish(); published = batch; }
++            return result;
+         }
+         catch (Exception failure)
+         {
+@@ -282,12 +265,37 @@
+             {
+                 batch.NewRecordInitiatingFailure(failure);
+                 cleanupAttempted = true;
+-                _ = batch.NewRollbackAll(); // Preserve initiating error; retain cleanup errors separately.
++                _ = batch.NewRollbackAll(); // Existing standalone NEW exception policy.
+             }
+             throw;
+         }
+-        // The scope epilogue only clears its private lease and unlocks; there is
+-        // no automatic retirement after the owning batch has been published.
++    }
++    // One actual source loop, shared by the two fixed ownership policies. No
++    // callback or synthetic success delegate selects any native/source step.
++    private int NewRunBatchSource(NewLinuxOwnedAcceptBatch batch, int capacity, int sourceLimit08,
++        NewAcceptBatchProbe? observation, ref bool cleanupAttempted)
++    {
++        while (batch.NewSourceCount < capacity && batch.NewAcceptedThisCall < sourceLimit08)
++        {
++            observation?.Inject(NewAcceptBatchFault.BeforeHelper);
++            var perCall = observation?.NextFormalProbe();
++            int result = batch.NewAcquireCurrent(perCall);
++            observation?.AfterHelper(result);
++            if (result == -2) break;
++            if (result != 1)
++            {
++                cleanupAttempted = true;
++                Exception? cleanup = batch.NewRollbackAll();
++                if (cleanup is not null) throw cleanup;
++                batch.NewRecordSourceFailureReturn();
++                return 0;
++            }
++            observation?.Inject(NewAcceptBatchFault.AfterHelper);
++            batch.NewAppendCurrent();
++            observation?.Inject(NewAcceptBatchFault.AfterAppend);
++        }
++        observation?.Inject(NewAcceptBatchFault.BeforePublication);
++        return 1;
+     }
+ }
+ 
+--- a/server/GS/SetupSendLinuxX64/New_LinuxEpollEvents.cs
++++ b/server/GS/SetupSendLinuxX64/New_LinuxEpollEvents.cs
+@@ -143,7 +143,7 @@
+ 
+     // Internal fresh-output subset only. No combined provider, installed public
+     // event pump, arbitrary callback or source owning-reference handoff.
+-    internal sealed class NewEpollEventScope : IDisposable
++    internal sealed partial class NewEpollEventScope : IDisposable
+     {
+         private readonly Recovered_KG_SocketServerAcceptor acceptor;
+         private readonly NewEpollRegistry registry;
+@@ -152,17 +152,22 @@
+         private readonly int thread = Environment.CurrentManagedThreadId;
+         private readonly NewEpollEventProbe? probe;
+         private readonly NewEpollWaitJournal wait = new();
+-        private readonly NewEventSourceRow[] rows = new NewEventSourceRow[32];
++        private readonly NewSocketSourceOutput output;
++        private NewSocketSourceRow[] rows => output.Rows;
+         private readonly NewBorrowedEpollEvent[] borrowed = new NewBorrowedEpollEvent[32];
+         private bool ended, attempted;
+-        private int sourceCount;
++        private int sourceCount { get => output.Count; set => output.Count = value; }
++        private int eventStart, remaining;
+         private int? sourceReturn;
+-        private NewEpollEventScope(Recovered_KG_SocketServerAcceptor acceptor, NewEpollRegistry registry, NewOwnedEpoll epoll, NewEpollEventProbe? probe)
++        private NewEpollEventScope(Recovered_KG_SocketServerAcceptor acceptor, NewEpollRegistry registry, NewOwnedEpoll epoll, NewEpollEventProbe? probe, NewSocketSourceOutput? shared = null)
+         {
+             this.acceptor = acceptor; this.registry = registry; actualEpoll = epoll; generation = registry.Generation; this.probe = probe;
++            output = shared ?? NewSocketSourceOutput.NewStandalone(32);
+             for (int i = 0; i < borrowed.Length; i++) borrowed[i] = new NewBorrowedEpollEvent(this, i);
+         }
+         internal static NewEpollEventScope Acquire(Recovered_KG_SocketServerAcceptor acceptor, NewEpollEventProbe? probe)
++            => AcquireCore(acceptor, probe, null);
++        private static NewEpollEventScope AcquireCore(Recovered_KG_SocketServerAcceptor acceptor, NewEpollEventProbe? probe, NewSocketSourceOutput? shared)
+         {
+             Monitor.Enter(acceptor.gate);
+             try
+@@ -174,7 +179,7 @@
+                     throw new InvalidOperationException("No actual owned epoll for event reading.");
+                 NewEpollIdentitySequence.RequireDefaultAssembly(); NewNativeEpollControl.ValidateAbi(); NewPinnedSystemLibc.EnsureEpollWaitExport();
+                 acceptor.newEpollRegistrations ??= new NewEpollRegistry(acceptor.epoll);
+-                var scope = new NewEpollEventScope(acceptor, acceptor.newEpollRegistrations, acceptor.epoll, probe);
++                var scope = new NewEpollEventScope(acceptor, acceptor.newEpollRegistrations, acceptor.epoll, probe, shared);
+                 acceptor.newActiveEventScope = scope;
+                 acceptor.newActiveEpollRegistrationSessions++; // Shared NEW exclusivity; this is not a registration-cleanup role.
+                 return scope;
+@@ -191,20 +196,32 @@
+         internal int Recovered_ReadFresh(int capacity)
+         {
+             RequireActive();
+-            if (capacity < 1 || capacity > 32) throw new ArgumentOutOfRangeException(nameof(capacity), "NEW event output capacity is1..32.");
++            if (output.Origin != NewSocketCountOrigin.NewFreshZero)
++                throw new InvalidOperationException("Fresh event entry cannot adopt a mixed output.");
++            return Recovered_ReadAppendCore(capacity);
++        }
++        private int Recovered_ReadAppendCore(int capacity)
++        {
++            RequireActive();
++            if (capacity < 1 || capacity > 32 || capacity > rows.Length) throw new ArgumentOutOfRangeException(nameof(capacity), "NEW event output capacity is1..32.");
+             if (attempted) throw new InvalidOperationException("One actual wait attempt per event scope; prior prefixes are retained.");
++            if (!output.CountKnown || sourceCount < 0 || sourceCount > capacity)
++                throw new InvalidOperationException("Event append requires the actual established shared source count.");
+             attempted = true;
+-            acceptor.container.NewResizeEvents(capacity, probe);
++            eventStart = sourceCount;
++            remaining = capacity - sourceCount;
++            if (remaining == 0) { sourceReturn = 1; return 1; } // Source full-output shortcut: no resize or wait.
++            acceptor.container.NewResizeEvents(remaining, probe);
+             probe?.Inject(NewEpollEventFault.AfterResize);
+             probe?.Inject(NewEpollEventFault.BeforeWait);
+-            NewNativeEpollWait.Read(actualEpoll, acceptor.container, capacity, wait);
+-            if (wait.Result > capacity) throw new InvalidOperationException("NEW native-result bound violated.");
++            NewNativeEpollWait.Read(actualEpoll, acceptor.container, remaining, wait);
++            if (wait.Result > remaining) throw new InvalidOperationException("NEW native-result bound violated.");
+             if (wait.Result >= 0) acceptor.container.NewObserveReturnedEvents(wait.Result);
+             probe?.Inject(NewEpollEventFault.AfterWaitReturned);
+-            if (wait.Result < 0) { sourceReturn = 0; return 0; } // No source EINTR retry.
++            if (wait.Result < 0) { sourceReturn = 0; return 0; }
+             for (int i = 0; i < wait.Result; i++)
+             {
+-                rows[sourceCount].Flags = acceptor.container.Storage[i].Events; rows[sourceCount].FlagsKnown = true;
++                rows[sourceCount].Flags = acceptor.container.Storage[i].Events; rows[sourceCount].FlagsKnown = true; rows[sourceCount].Role = NewSocketRowRole.Event;
+                 probe?.Inject(NewEpollEventFault.AfterOutputFlags);
+                 rows[sourceCount].Key = acceptor.container.Storage[i].Key; rows[sourceCount].KeyKnown = true;
+                 probe?.Inject(NewEpollEventFault.AfterOutputKey);
+@@ -219,13 +236,13 @@
+         internal NewBorrowedEpollEvent GetBorrowed(int index)
+         {
+             RequireActive();
+-            if (index < 0 || index >= sourceCount) throw new ArgumentOutOfRangeException(nameof(index));
++            if (index < eventStart || index >= sourceCount || rows[index].Role != NewSocketRowRole.Event) throw new ArgumentOutOfRangeException(nameof(index));
+             return borrowed[index];
+         }
+         private void RequireRecord(NewBorrowedEpollEvent record, int index)
+         {
+             RequireActive();
+-            if (index < 0 || index >= sourceCount || !ReferenceEquals(borrowed[index], record) || !rows[index].FlagsKnown || !rows[index].KeyKnown)
++            if (index < eventStart || index >= sourceCount || rows[index].Role != NewSocketRowRole.Event || !ReferenceEquals(borrowed[index], record) || !rows[index].FlagsKnown || !rows[index].KeyKnown)
+                 throw new InvalidOperationException("Only a fully counted record from this actual read can be borrowed.");
+         }
+         private NewCopiedEpollEvent CopyRaw(NewBorrowedEpollEvent record, int index)
+@@ -279,7 +296,7 @@
+             get { RequireActive(); return new(attempted, wait.Started, wait.Returned, wait.Returned ? wait.Result : null,
+                 wait.Returned ? wait.Error : null, sourceCount, sourceReturn, acceptor.container.Count, acceptor.container.Capacity); }
+         }
+-        internal NewEventSourceRow[] NewCopyRowsForTest() { RequireActive(); return rows.ToArray(); }
++        internal NewEventSourceRow[] NewCopyRowsForTest() { RequireActive(); return rows.Select(row => row.NewEventObservation()).ToArray(); }
+         internal NewNativeEpollEvent[] NewCopyScratchForTest() { RequireActive(); return acceptor.container.Storage.ToArray(); }
+         internal byte[] NewCopyScratchKnownForTest() { RequireActive(); return acceptor.container.NewCopyKnownForTest(); }
+     }

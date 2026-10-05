@@ -1,0 +1,32 @@
+[
+  {
+    "direction": "forward",
+    "exit": 0,
+    "hashes": [
+      {
+        "path": "server/GS/SetupSendLinuxX64/New_LinuxAcceptBatch.cs",
+        "sha256": "84d78b8bb56b5287ccb36d7a981bed83c94fe53422564ed5bc0781990d800cd7"
+      },
+      {
+        "path": "server/GS/SetupSendLinuxX64/New_LinuxEpollEvents.cs",
+        "sha256": "0521d26c04caab4b970164be92787ad42040469befd8a52bc874c7605f448034"
+      }
+    ],
+    "stdout": "patching file server/GS/SetupSendLinuxX64/New_LinuxAcceptBatch.cs\npatching file server/GS/SetupSendLinuxX64/New_LinuxEpollEvents.cs\n"
+  },
+  {
+    "direction": "reverse",
+    "exit": 0,
+    "hashes": [
+      {
+        "path": "server/GS/SetupSendLinuxX64/New_LinuxAcceptBatch.cs",
+        "sha256": "5f4c1e71fd3c299d61d4e3c59b2664570a745a16e5b4f1aaa28e54fdb7e1f88d"
+      },
+      {
+        "path": "server/GS/SetupSendLinuxX64/New_LinuxEpollEvents.cs",
+        "sha256": "eb9d5a8b990be8481e61cc0bf43fb155475ce91b34da4bb4f12c3543d2aef530"
+      }
+    ],
+    "stdout": "patching file server/GS/SetupSendLinuxX64/New_LinuxAcceptBatch.cs\npatching file server/GS/SetupSendLinuxX64/New_LinuxEpollEvents.cs\n"
+  }
+]

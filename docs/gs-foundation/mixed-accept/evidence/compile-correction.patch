@@ -1,0 +1,11 @@
+--- before/Program.cs
++++ after/Program.cs
+@@ -129,7 +129,7 @@
+         Check(operation.NewCopyRow(0).Role == NewSocketRowRole.Accepted && operation.NewCopyRow(0).Flags == 0x800000 && operation.NewCopyRow(1).Role == NewSocketRowRole.Event, "stage role remains independent of row flags");
+         Check(operation.NewEventStateForTest!.Value.ScratchCount == 2 && operation.NewEventStateForTest.Value.NativeResult == 1, "wait receives capacity minus actual prefix");
+         Check(operation.NewGetBorrowedEvent(1).CopyRaw().Key == unchecked((ulong)Formal(probe).LastRegistration!.Key) && operation.NewInspectBorrowedEvent(1) == NewEpollEventObservation.LiveInstalled, "same new connection occurs again without another source reference");
+-        Throws<InvalidOperationException>(() => { _ = probe.Batch.CapturedBatch.Count; }, "mixed authority is not forged standalone publication");
++        Throws<InvalidOperationException>(() => { _ = probe.Batch.CapturedBatch!.Count; }, "mixed authority is not forged standalone publication");
+         Check(operation.NewTryTakeAccepted(out var owner) && owner is not null && !operation.NewTryTakeAccepted(out _), "only the exact one accepted wrapper transfers");
+         Throws<InvalidOperationException>(() => owner!.Dispose(), "full-frame observation still forbids caller-style Release");
+         Check(!Formal(probe).CapturedState!.PendingFailure && Formal(probe).Release.Decrements == 0, "borrowed frame refusal precedes source cleanup journal");

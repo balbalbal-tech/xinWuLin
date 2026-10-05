@@ -1,0 +1,24 @@
+{
+  "status": "Static review changes before the first compilation; no earlier runtime result exists",
+  "changes": [
+    "Move extra fd Known/source agreement guard into mixed-only bridge; this is a NEW admission exception, never source event0.",
+    "Mixed take validates actual root/registration/candidate/body before clearing holder or advancing its index; rollback cleanup already refuses through closingStarted.",
+    "Tests cover pending count0 cleanup holder, shutdown take rejection, and full-path retained scratch bytes/knownness."
+  ],
+  "files": [
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxEpollEvents.cs",
+      "beforeSha256": "288fe7c1dd8a201c2b2e42bf8fee894d43517bde2b95e42c4ff2c238d622e36a",
+      "afterSha256": "0521d26c04caab4b970164be92787ad42040469befd8a52bc874c7605f448034",
+      "patch": "evidence/precompile-review-New_LinuxEpollEvents.cs.patch",
+      "patchSha256": "743c7cd24ef1adcd5a2be0a0bc048b2cea67368c233c0e95328e665f5bfff056"
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxMixedAccept.cs",
+      "beforeSha256": "f3d8bde252ab9ad0c362d5a153ad0ee51ac6b89c5689e4f5631c3baf652447cf",
+      "afterSha256": "9331bcaec1fca33b9191bd37a28fc7328c005c87b47a9b45117c69c972b53bbd",
+      "patch": "evidence/precompile-review-New_LinuxMixedAccept.cs.patch",
+      "patchSha256": "3160fb9df5a6118dd0cb98806ce84bbd85b947345d190dae814c80aea7e3bbd7"
+    }
+  ]
+}

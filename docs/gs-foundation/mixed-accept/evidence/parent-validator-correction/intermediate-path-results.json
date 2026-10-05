@@ -1,0 +1,37 @@
+{
+  "dotnetExecuted": false,
+  "productionEdited": false,
+  "csharpTestsEdited": false,
+  "cases": [
+    {
+      "case": "original verifier under runtime ancestor",
+      "exit": 1,
+      "expectation": "whitelist rejection",
+      "output": "Traceback (most recent call last):\n  File \"/tmp/gs-mixed-path-proof-ee1sd25e/runtime/mixed-parent-source/tools/gs_mixed_accept/verify_scope.py\", line 61, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/tmp/gs-mixed-path-proof-ee1sd25e/runtime/mixed-parent-source/tools/gs_mixed_accept/verify_scope.py\", line 49, in main\n    need(actual=={p for p in paths if p.startswith('server/')}|new,'exact production source/project whitelist')\n  File \"/tmp/gs-mixed-path-proof-ee1sd25e/runtime/mixed-parent-source/tools/gs_mixed_accept/verify_scope.py\", line 7, in need\n    if not x:raise ValueError(why)\n             ^^^^^^^^^^^^^^^^^^^^^\nValueError: exact production source/project whitelist\n"
+    },
+    {
+      "case": "one-line fixed verifier in SAME runtime-ancestor copy",
+      "exit": 0,
+      "expectation": "pass",
+      "output": "{\"fixedBeforeFiles\": 38, \"unchangedFiles\": 36, \"productionShared\": 2, \"productionNew\": 1, \"contractGroups\": 10, \"preservedResourceBodies\": 8, \"negativeInputs\": 8, \"oldTestEdits\": 0, \"projectEdits\": 0}\n"
+    },
+    {
+      "case": "actual candidate-internal runtime .cs is excluded",
+      "exit": 0,
+      "expectation": "pass",
+      "output": "{\"fixedBeforeFiles\": 38, \"unchangedFiles\": 36, \"productionShared\": 2, \"productionNew\": 1, \"contractGroups\": 10, \"preservedResourceBodies\": 8, \"negativeInputs\": 8, \"oldTestEdits\": 0, \"projectEdits\": 0}\n"
+    },
+    {
+      "case": "actual unlisted source outside internal runtime is rejected",
+      "exit": 1,
+      "expectation": "whitelist rejection",
+      "output": "Traceback (most recent call last):\n  File \"/tmp/gs-mixed-path-proof-ee1sd25e/runtime/mixed-parent-source/tools/gs_mixed_accept/verify_scope.py\", line 61, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/tmp/gs-mixed-path-proof-ee1sd25e/runtime/mixed-parent-source/tools/gs_mixed_accept/verify_scope.py\", line 49, in main\n    need(actual=={p for p in paths if p.startswith('server/')}|new,'exact production source/project whitelist')\n  File \"/tmp/gs-mixed-path-proof-ee1sd25e/runtime/mixed-parent-source/tools/gs_mixed_accept/verify_scope.py\", line 7, in need\n    if not x:raise ValueError(why)\n             ^^^^^^^^^^^^^^^^^^^^^\nValueError: exact production source/project whitelist\n"
+    },
+    {
+      "case": "removing only extra source restores pass while internal runtime remains",
+      "exit": 0,
+      "expectation": "pass",
+      "output": "{\"fixedBeforeFiles\": 38, \"unchangedFiles\": 36, \"productionShared\": 2, \"productionNew\": 1, \"contractGroups\": 10, \"preservedResourceBodies\": 8, \"negativeInputs\": 8, \"oldTestEdits\": 0, \"projectEdits\": 0}\n"
+    }
+  ]
+}

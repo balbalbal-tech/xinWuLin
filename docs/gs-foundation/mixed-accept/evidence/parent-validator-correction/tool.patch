@@ -1,0 +1,11 @@
+--- a/tools/gs_mixed_accept/verify_scope.py
++++ b/tools/gs_mixed_accept/verify_scope.py
+@@ -45,7 +45,7 @@
+   path=row['path'];paths.add(path);before=DOC/'before'/path;need(sha(before)==row['sha256'] and before.stat().st_size==row['bytes'],'fixed before '+path)
+   if path not in allowed:need(sha(ROOT/path)==row['sha256'],'unchanged dependency '+path)
+   if a.published_root:need(sha(a.published_root/path)==row['sha256'],'published before '+path)
+- actual={str(p.relative_to(ROOT)) for p in (ROOT/'server/GS').rglob('*') if p.suffix in ['.cs','.csproj'] and 'runtime' not in p.parts}
++ actual={str(p.relative_to(ROOT)) for p in (ROOT/'server/GS').rglob('*') if p.suffix in ['.cs','.csproj']}
+  need(actual=={p for p in paths if p.startswith('server/')}|new,'exact production source/project whitelist')
+  texts={n:(ROOT/L/n).read_text() for n in ['New_LinuxAcceptBatch.cs','New_LinuxEpollEvents.cs','New_LinuxMixedAccept.cs']};count=check(texts)
+  beforeb=(DOC/'before'/L/'New_LinuxAcceptBatch.cs').read_text();beforee=(DOC/'before'/L/'New_LinuxEpollEvents.cs').read_text()

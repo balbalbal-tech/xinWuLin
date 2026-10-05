@@ -1,0 +1,21 @@
+  Determining projects to restore...
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-mixed-accept/server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj (in 79 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-mixed-accept/tests/GsFoundation.MixedAccept/GsFoundation.MixedAccept.Tests.csproj (in 90 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-mixed-accept/server/GS/SocketStartup/GsFoundation.SocketStartup.csproj (in 1 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-mixed-accept/server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj (in 2 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-mixed-accept/server/GS/SetupPayload/GsFoundation.SetupPayload.csproj (in 0.7 ms).
+  Restored /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-mixed-accept/server/GS/AsyncStream/GsFoundation.AsyncStream.csproj (in 0.6 ms).
+  GsFoundation.TransportBuffer -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-mixed-accept/runtime/gs-foundation/transport-buffer/bin/module/Debug/net8.0/GsFoundation.TransportBuffer.dll
+  GsFoundation.AsyncStream -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-mixed-accept/runtime/gs-foundation/async-stream/bin/module/Debug/net8.0/GsFoundation.AsyncStream.dll
+  GsFoundation.SetupPayload -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-mixed-accept/runtime/gs-foundation/setup-payload/bin/module/Debug/net8.0/GsFoundation.SetupPayload.dll
+  GsFoundation.SocketStartup -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-mixed-accept/runtime/gs-foundation/listener-startup/bin/module/Debug/net8.0/GsFoundation.SocketStartup.dll
+  GsFoundation.SetupSend.LinuxX64 -> /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-mixed-accept/runtime/gs-foundation/setup-send-linux-x64/bin/module/Debug/net8.0/GsFoundation.SetupSend.LinuxX64.dll
+/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-mixed-accept/tests/GsFoundation.MixedAccept/Program.cs(132,55): error CS8602: Dereference of a possibly null reference. [/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-mixed-accept/tests/GsFoundation.MixedAccept/GsFoundation.MixedAccept.Tests.csproj]
+
+Build FAILED.
+
+/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-mixed-accept/tests/GsFoundation.MixedAccept/Program.cs(132,55): error CS8602: Dereference of a possibly null reference. [/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-mixed-accept/tests/GsFoundation.MixedAccept/GsFoundation.MixedAccept.Tests.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:10.89

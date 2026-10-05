@@ -1,0 +1,12 @@
+--- before-review/New_LinuxEpollEvents.cs
++++ after-review/New_LinuxEpollEvents.cs
+@@ -207,9 +207,6 @@
+             if (attempted) throw new InvalidOperationException("One actual wait attempt per event scope; prior prefixes are retained.");
+             if (!output.CountKnown || sourceCount < 0 || sourceCount > capacity)
+                 throw new InvalidOperationException("Event append requires the actual established shared source count.");
+-            if (acceptor.field20 is not int sourceDescriptor || sourceDescriptor == -1 ||
+-                sourceDescriptor != checked((int)actualEpoll.DangerousGetHandle()))
+-                throw new InvalidOperationException("NEW actual/source epoll descriptor agreement is required, including before a full-output shortcut.");
+             attempted = true;
+             eventStart = sourceCount;
+             remaining = capacity - sourceCount;

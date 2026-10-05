@@ -1,0 +1,66 @@
+--- before-review/New_LinuxMixedAccept.cs
++++ after-review/New_LinuxMixedAccept.cs
+@@ -47,6 +47,15 @@
+ internal readonly record struct NewMixedEventCapture(bool Captured, bool ReadAttempted, bool WaitStarted, bool WaitReturned, int? NativeResult,
+     int? CapturedError, int? Remaining, int ScratchCount, int ScratchCapacity, int? EventSourceReturn);
+ 
++public sealed partial class NewLinuxInstalledAsyncOwner
++{
++    internal void NewRequireLiveMixedTake(Recovered_KG_SocketServerAcceptor actualAcceptor)
++    {
++        if (!ReferenceEquals(state.Acceptor, actualAcceptor)) throw new InvalidOperationException("Foreign mixed accepted owner.");
++        actualAcceptor.NewValidateLiveMixedTake(state);
++    }
++}
++
+ public sealed partial class NewLinuxOwnedAcceptBatch
+ {
+     private Recovered_KG_SocketServerAcceptor.NewMixedAcceptOperation? newMixedOwner;
+@@ -66,9 +75,10 @@
+         if (closingStarted || disposed) throw new InvalidOperationException("Mixed cleanup already began.");
+         while (nextTake < acceptedBoundary)
+         {
+-            int index = nextTake++;
+-            if (owners[index] is null) continue;
+-            taken = owners[index]; owners[index] = null;
++            int index = nextTake;
++            if (owners[index] is null) { nextTake++; continue; }
++            owners[index]!.NewRequireLiveMixedTake(acceptor);
++            taken = owners[index]; owners[index] = null; nextTake++;
+             return true; // Exact wrapper, not flags or a new source reference.
+         }
+         return false;
+@@ -112,6 +122,23 @@
+     internal NewMixedAcceptOperation NewPrepareMixedAccept(int capacity) => NewMixedAcceptOperation.Prepare(this, capacity, null);
+     internal NewMixedAcceptOperation NewPrepareMixedAcceptForTest(int capacity, NewMixedAcceptProbe probe) => NewMixedAcceptOperation.Prepare(this, capacity, probe);
+ 
++    internal void NewValidateLiveMixedTake(NewFormalOwnershipState state)
++    {
++        lock (gate)
++        {
++            ObjectDisposedException.ThrowIf(closed, this);
++            NewRequireFormalState(state); state.RequireInstalled();
++            if (state.PendingFailure || state.Registration!.State != NewEpollRegistrationState.Installed ||
++                !ReferenceEquals(newEpollRegistrations, state.Registration.Registry) ||
++                state.Registration.Registry.EpollOwner.IsClosed || state.Registration.Registry.EpollOwner.IsInvalid)
++                throw new InvalidOperationException("A cleanup-only owner remains retained by the mixed operation; it cannot be taken as live.");
++            using var access = state.Candidate!.NewBorrowInstalledResources(state.Ownership!);
++            using var body = state.Ownership!.Borrow();
++            int descriptor = access.NewRequireLiveEvent(state.Ownership, state.Registration);
++            _ = body.NewInspectLiveEvent(state.Ownership, access.ActualCandidateIdentity, descriptor);
++        }
++    }
++
+     private int NewRunMixedBatch(NewMixedAcceptOperation owner, NewAcceptBatchProbe? observation)
+     {
+         owner.RequireBatchCall(this);
+@@ -184,6 +211,9 @@
+             if (!ReferenceEquals(output, owner.ActualOutput) || output.Origin != NewSocketCountOrigin.RecoveredCombinedZero ||
+                 sourceCount != owner.AcceptedPrefixCount)
+                 throw new InvalidOperationException("Mixed event append requires the same actual source prefix/count.");
++            if (acceptor.field20 is not int sourceDescriptor || sourceDescriptor == -1 ||
++                sourceDescriptor != checked((int)actualEpoll.DangerousGetHandle()))
++                throw new InvalidOperationException("NEW actual/source epoll descriptor agreement is required, including before a full-output shortcut.");
+             return Recovered_ReadAppendCore(output.Capacity);
+         }
+         internal NewMixedEventCapture NewCaptureMixed(NewMixedAcceptOperation owner, NewNativeEpollEvent[] data, byte[] mask)

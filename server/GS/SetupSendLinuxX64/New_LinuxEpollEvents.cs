@@ -143,7 +143,7 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
 
     // Internal fresh-output subset only. No combined provider, installed public
     // event pump, arbitrary callback or source owning-reference handoff.
-    internal sealed class NewEpollEventScope : IDisposable
+    internal sealed partial class NewEpollEventScope : IDisposable
     {
         private readonly Recovered_KG_SocketServerAcceptor acceptor;
         private readonly NewEpollRegistry registry;
@@ -152,17 +152,22 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
         private readonly int thread = Environment.CurrentManagedThreadId;
         private readonly NewEpollEventProbe? probe;
         private readonly NewEpollWaitJournal wait = new();
-        private readonly NewEventSourceRow[] rows = new NewEventSourceRow[32];
+        private readonly NewSocketSourceOutput output;
+        private NewSocketSourceRow[] rows => output.Rows;
         private readonly NewBorrowedEpollEvent[] borrowed = new NewBorrowedEpollEvent[32];
         private bool ended, attempted;
-        private int sourceCount;
+        private int sourceCount { get => output.Count; set => output.Count = value; }
+        private int eventStart, remaining;
         private int? sourceReturn;
-        private NewEpollEventScope(Recovered_KG_SocketServerAcceptor acceptor, NewEpollRegistry registry, NewOwnedEpoll epoll, NewEpollEventProbe? probe)
+        private NewEpollEventScope(Recovered_KG_SocketServerAcceptor acceptor, NewEpollRegistry registry, NewOwnedEpoll epoll, NewEpollEventProbe? probe, NewSocketSourceOutput? shared = null)
         {
             this.acceptor = acceptor; this.registry = registry; actualEpoll = epoll; generation = registry.Generation; this.probe = probe;
+            output = shared ?? NewSocketSourceOutput.NewStandalone(32);
             for (int i = 0; i < borrowed.Length; i++) borrowed[i] = new NewBorrowedEpollEvent(this, i);
         }
         internal static NewEpollEventScope Acquire(Recovered_KG_SocketServerAcceptor acceptor, NewEpollEventProbe? probe)
+            => AcquireCore(acceptor, probe, null);
+        private static NewEpollEventScope AcquireCore(Recovered_KG_SocketServerAcceptor acceptor, NewEpollEventProbe? probe, NewSocketSourceOutput? shared)
         {
             Monitor.Enter(acceptor.gate);
             try
@@ -174,7 +179,7 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
                     throw new InvalidOperationException("No actual owned epoll for event reading.");
                 NewEpollIdentitySequence.RequireDefaultAssembly(); NewNativeEpollControl.ValidateAbi(); NewPinnedSystemLibc.EnsureEpollWaitExport();
                 acceptor.newEpollRegistrations ??= new NewEpollRegistry(acceptor.epoll);
-                var scope = new NewEpollEventScope(acceptor, acceptor.newEpollRegistrations, acceptor.epoll, probe);
+                var scope = new NewEpollEventScope(acceptor, acceptor.newEpollRegistrations, acceptor.epoll, probe, shared);
                 acceptor.newActiveEventScope = scope;
                 acceptor.newActiveEpollRegistrationSessions++; // Shared NEW exclusivity; this is not a registration-cleanup role.
                 return scope;
@@ -191,20 +196,32 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
         internal int Recovered_ReadFresh(int capacity)
         {
             RequireActive();
-            if (capacity < 1 || capacity > 32) throw new ArgumentOutOfRangeException(nameof(capacity), "NEW event output capacity is1..32.");
+            if (output.Origin != NewSocketCountOrigin.NewFreshZero)
+                throw new InvalidOperationException("Fresh event entry cannot adopt a mixed output.");
+            return Recovered_ReadAppendCore(capacity);
+        }
+        private int Recovered_ReadAppendCore(int capacity)
+        {
+            RequireActive();
+            if (capacity < 1 || capacity > 32 || capacity > rows.Length) throw new ArgumentOutOfRangeException(nameof(capacity), "NEW event output capacity is1..32.");
             if (attempted) throw new InvalidOperationException("One actual wait attempt per event scope; prior prefixes are retained.");
+            if (!output.CountKnown || sourceCount < 0 || sourceCount > capacity)
+                throw new InvalidOperationException("Event append requires the actual established shared source count.");
             attempted = true;
-            acceptor.container.NewResizeEvents(capacity, probe);
+            eventStart = sourceCount;
+            remaining = capacity - sourceCount;
+            if (remaining == 0) { sourceReturn = 1; return 1; } // Source full-output shortcut: no resize or wait.
+            acceptor.container.NewResizeEvents(remaining, probe);
             probe?.Inject(NewEpollEventFault.AfterResize);
             probe?.Inject(NewEpollEventFault.BeforeWait);
-            NewNativeEpollWait.Read(actualEpoll, acceptor.container, capacity, wait);
-            if (wait.Result > capacity) throw new InvalidOperationException("NEW native-result bound violated.");
+            NewNativeEpollWait.Read(actualEpoll, acceptor.container, remaining, wait);
+            if (wait.Result > remaining) throw new InvalidOperationException("NEW native-result bound violated.");
             if (wait.Result >= 0) acceptor.container.NewObserveReturnedEvents(wait.Result);
             probe?.Inject(NewEpollEventFault.AfterWaitReturned);
-            if (wait.Result < 0) { sourceReturn = 0; return 0; } // No source EINTR retry.
+            if (wait.Result < 0) { sourceReturn = 0; return 0; }
             for (int i = 0; i < wait.Result; i++)
             {
-                rows[sourceCount].Flags = acceptor.container.Storage[i].Events; rows[sourceCount].FlagsKnown = true;
+                rows[sourceCount].Flags = acceptor.container.Storage[i].Events; rows[sourceCount].FlagsKnown = true; rows[sourceCount].Role = NewSocketRowRole.Event;
                 probe?.Inject(NewEpollEventFault.AfterOutputFlags);
                 rows[sourceCount].Key = acceptor.container.Storage[i].Key; rows[sourceCount].KeyKnown = true;
                 probe?.Inject(NewEpollEventFault.AfterOutputKey);
@@ -219,13 +236,13 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
         internal NewBorrowedEpollEvent GetBorrowed(int index)
         {
             RequireActive();
-            if (index < 0 || index >= sourceCount) throw new ArgumentOutOfRangeException(nameof(index));
+            if (index < eventStart || index >= sourceCount || rows[index].Role != NewSocketRowRole.Event) throw new ArgumentOutOfRangeException(nameof(index));
             return borrowed[index];
         }
         private void RequireRecord(NewBorrowedEpollEvent record, int index)
         {
             RequireActive();
-            if (index < 0 || index >= sourceCount || !ReferenceEquals(borrowed[index], record) || !rows[index].FlagsKnown || !rows[index].KeyKnown)
+            if (index < eventStart || index >= sourceCount || rows[index].Role != NewSocketRowRole.Event || !ReferenceEquals(borrowed[index], record) || !rows[index].FlagsKnown || !rows[index].KeyKnown)
                 throw new InvalidOperationException("Only a fully counted record from this actual read can be borrowed.");
         }
         private NewCopiedEpollEvent CopyRaw(NewBorrowedEpollEvent record, int index)
@@ -279,7 +296,7 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
             get { RequireActive(); return new(attempted, wait.Started, wait.Returned, wait.Returned ? wait.Result : null,
                 wait.Returned ? wait.Error : null, sourceCount, sourceReturn, acceptor.container.Count, acceptor.container.Capacity); }
         }
-        internal NewEventSourceRow[] NewCopyRowsForTest() { RequireActive(); return rows.ToArray(); }
+        internal NewEventSourceRow[] NewCopyRowsForTest() { RequireActive(); return rows.Select(row => row.NewEventObservation()).ToArray(); }
         internal NewNativeEpollEvent[] NewCopyScratchForTest() { RequireActive(); return acceptor.container.Storage.ToArray(); }
         internal byte[] NewCopyScratchKnownForTest() { RequireActive(); return acceptor.container.NewCopyKnownForTest(); }
     }

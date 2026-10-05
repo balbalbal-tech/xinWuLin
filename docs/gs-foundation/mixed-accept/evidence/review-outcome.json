@@ -1,0 +1,14 @@
+{
+  "review": "Bounded read-only actual lifetime review",
+  "issuesFixedBeforeFirstBuild": [
+    "Extra epoll scalar guard moved from shared append core to mixed-only bridge",
+    "Mixed accepted take validates actual root/registration/candidate/body before consuming holder or advancing index"
+  ],
+  "repeatReview": "Both corrections passed read-only review; no new blocker found",
+  "runtimePerformedByReviewer": false,
+  "compiledMutants": {
+    "status": "Proposed only; parent chose not to expand this round",
+    "runs": 0,
+    "passed": 0
+  }
+}

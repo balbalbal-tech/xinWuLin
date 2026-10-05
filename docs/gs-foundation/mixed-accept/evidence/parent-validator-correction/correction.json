@@ -1,0 +1,33 @@
+{
+  "reason": "Parent source-only copy under runtime/mixed-parent-source caused absolute p.parts to exclude every production input; exact production source/project whitelist failed before parent production runs. Parent whitelist and original-byte checks had passed.",
+  "tool": "tools/gs_mixed_accept/verify_scope.py",
+  "beforeToolSha256": "978f45d439b0296442a0e7520cad4a83d09d4c9c441c550c3c4eef891797b697",
+  "intermediateToolSha256": "493b3ab08d0b760c5cbd101bc1591f9413a64eea146938bce4221b279d8b1f87",
+  "afterToolSha256": "986edafd1ad1d6c5704a5b90df7ee0cd237d03ccb6256046baeebbbb90ecc0b5",
+  "finalPredicate": "No runtime filtering within the server/GS production traversal",
+  "intermediateStatus": "Relative filtering was proposed and tested, then superseded following parent evidence that SDK default Compile globs can include server/GS/runtime/*.cs. Intermediate passing cases do not establish the final contract.",
+  "oldManifestSha256": "47bdc468ad08cd146ae2034bcd03643451659b16c6236452e19816bef8ed0cac",
+  "oldWhitelistSha256": "24c771165350713a9ea31c327bdd756cf775c358c99456365c68b4a6bc079a1a",
+  "changedExistingFiles": [
+    "tools/gs_mixed_accept/verify_scope.py",
+    "docs/gs-foundation/mixed-accept/README.md",
+    "docs/gs-foundation/mixed-accept/whitelist.json",
+    "docs/gs-foundation/mixed-accept/MANIFEST.sha256"
+  ],
+  "newEvidenceFiles": [
+    "docs/gs-foundation/mixed-accept/evidence/parent-validator-correction/before-MANIFEST.sha256",
+    "docs/gs-foundation/mixed-accept/evidence/parent-validator-correction/before-verify_scope.py",
+    "docs/gs-foundation/mixed-accept/evidence/parent-validator-correction/before-whitelist.json",
+    "docs/gs-foundation/mixed-accept/evidence/parent-validator-correction/correction.json",
+    "docs/gs-foundation/mixed-accept/evidence/parent-validator-correction/intermediate-path-results.json",
+    "docs/gs-foundation/mixed-accept/evidence/parent-validator-correction/intermediate-relative-verify_scope.py",
+    "docs/gs-foundation/mixed-accept/evidence/parent-validator-correction/intermediate-verify_path_cases.py",
+    "docs/gs-foundation/mixed-accept/evidence/parent-validator-correction/path-results.json",
+    "docs/gs-foundation/mixed-accept/evidence/parent-validator-correction/tool.patch",
+    "docs/gs-foundation/mixed-accept/evidence/parent-validator-correction/verify_path_cases.py"
+  ],
+  "productionOrCsharpTestChanges": 0,
+  "dotnetBuildsOrRuns": 0,
+  "msbuildEvaluations": 0,
+  "finalPathCases": 6
+}

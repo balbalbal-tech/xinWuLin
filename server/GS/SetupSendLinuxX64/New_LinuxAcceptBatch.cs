@@ -31,21 +31,23 @@ internal struct NewBatchSourceRow
 /// source batch. Count preserves the returned source count; taking an item does
 /// not rewrite source output history or add a source reference. Dispose releases
 /// untaken owners in reverse order and can resume failed cleanup. No finalizer.</summary>
-public sealed class NewLinuxOwnedAcceptBatch : IDisposable
+public sealed partial class NewLinuxOwnedAcceptBatch : IDisposable
 {
     private readonly object gate = new();
     private readonly Recovered_KG_SocketServerAcceptor acceptor;
     private readonly NewLinuxInstalledAsyncOwner?[] owners;
-    private readonly NewBatchSourceRow[] rows;
+    private readonly NewSocketSourceOutput output;
+    private NewSocketSourceRow[] rows => output.Rows;
     private readonly NewAcceptBatchProbe? probe;
     private NewLinuxInstalledAsyncOwner? pendingCurrent;
-    private int sourceCount, acceptedThisCall, nextTake;
+    private int sourceCount { get => output.Count; set => output.Count = value; }
+    private int acceptedThisCall, nextTake, publishedCount;
     private bool published, closingStarted, disposed;
     private Exception? initiatingFailure, cleanupFailure;
     private int? returnedSourceResult;
 
-    private NewLinuxOwnedAcceptBatch(Recovered_KG_SocketServerAcceptor acceptor, int capacity, NewAcceptBatchProbe? probe)
-    { this.acceptor = acceptor; owners = new NewLinuxInstalledAsyncOwner[capacity]; rows = new NewBatchSourceRow[capacity]; this.probe = probe; }
+    private NewLinuxOwnedAcceptBatch(Recovered_KG_SocketServerAcceptor acceptor, int capacity, NewAcceptBatchProbe? probe, NewSocketSourceOutput? shared = null)
+    { this.acceptor = acceptor; owners = new NewLinuxInstalledAsyncOwner[capacity]; output = shared ?? NewSocketSourceOutput.NewStandalone(capacity); this.probe = probe; }
     internal static NewLinuxOwnedAcceptBatch NewReserve(Recovered_KG_SocketServerAcceptor acceptor, int capacity, NewAcceptBatchProbe? probe)
         => new(acceptor, capacity, probe);
     internal int NewAcceptedThisCall => acceptedThisCall;
@@ -56,7 +58,8 @@ public sealed class NewLinuxOwnedAcceptBatch : IDisposable
     internal int NewAcquireCurrent(NewFormalAcceptProbe? observation)
     {
         if (pendingCurrent is not null) throw new InvalidOperationException("A real current owner is still held.");
-        return acceptor.NewAcceptFormal(out pendingCurrent, observation);
+        return newMixedOwner is null ? acceptor.NewAcceptFormal(out pendingCurrent, observation) :
+            acceptor.NewAcceptFormalForMixed(newMixedOwner, out pendingCurrent, observation);
     }
     internal void NewAppendCurrent()
     {
@@ -65,7 +68,7 @@ public sealed class NewLinuxOwnedAcceptBatch : IDisposable
         int index = sourceCount;
         object body = pendingCurrent.NewApplyAcceptorBatchField98(acceptor);
         probe?.Inject(NewAcceptBatchFault.AfterField98);
-        rows[index].Flags = 0x800000; rows[index].FlagsKnown = true;
+        rows[index].Flags = 0x800000; rows[index].FlagsKnown = true; rows[index].Role = NewSocketRowRole.Accepted;
         probe?.Inject(NewAcceptBatchFault.AfterSourceFlags);
         rows[index].BodyBinding = body; rows[index].PointerKind = NewBatchPointerKind.ManagedBinding;
         probe?.Inject(NewAcceptBatchFault.AfterSourceBinding);
@@ -78,7 +81,7 @@ public sealed class NewLinuxOwnedAcceptBatch : IDisposable
     }
     internal void NewPublish()
     {
-        lock (gate) { returnedSourceResult = 1; published = true; }
+        lock (gate) { publishedCount = sourceCount; returnedSourceResult = 1; published = true; }
     }
     internal void NewRecordSourceFailureReturn() => returnedSourceResult = 0;
     internal void NewRecordInitiatingFailure(Exception error) => initiatingFailure = error;
@@ -122,7 +125,7 @@ public sealed class NewLinuxOwnedAcceptBatch : IDisposable
     }
     private void RequirePublished()
     { if (!published) throw new InvalidOperationException("This private batch was not published."); }
-    public int Count { get { lock (gate) { RequirePublished(); return sourceCount; } } }
+    public int Count { get { lock (gate) { RequirePublished(); return publishedCount; } } }
     public int NewRemainingOwners
     {
         get
@@ -142,7 +145,7 @@ public sealed class NewLinuxOwnedAcceptBatch : IDisposable
         {
             RequirePublished();
             if (closingStarted || disposed) throw new InvalidOperationException("Taking cannot follow batch cleanup admission.");
-            while (nextTake < sourceCount)
+            while (nextTake < publishedCount)
             {
                 int index = nextTake++;
                 if (owners[index] is null) continue;
@@ -169,7 +172,7 @@ public sealed class NewLinuxOwnedAcceptBatch : IDisposable
         }
     }
 
-    internal NewBatchSourceRow[] NewRowsForTest => rows.ToArray();
+    internal NewBatchSourceRow[] NewRowsForTest => rows.Select(row => row.NewBatchObservation()).ToArray();
     internal NewAcceptBatchSnapshot NewSnapshotForTest => new(sourceCount, acceptedThisCall, published, disposed,
         pendingCurrent is not null, owners.Count(x => x is not null), returnedSourceResult, initiatingFailure, cleanupFailure);
 }
@@ -252,29 +255,9 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
         bool cleanupAttempted = false;
         try
         {
-            while (batch.NewSourceCount < capacity && batch.NewAcceptedThisCall < scope.SourceLimit08)
-            {
-                observation?.Inject(NewAcceptBatchFault.BeforeHelper);
-                var perCall = observation?.NextFormalProbe();
-                int result = batch.NewAcquireCurrent(perCall);
-                observation?.AfterHelper(result);
-                if (result == -2) break; // Source normal exhaustion, even count0.
-                if (result != 1)
-                {
-                    cleanupAttempted = true;
-                    Exception? cleanup = batch.NewRollbackAll();
-                    if (cleanup is not null) throw cleanup; // NEW failure, not source0.
-                    batch.NewRecordSourceFailureReturn();
-                    return 0;
-                }
-                observation?.Inject(NewAcceptBatchFault.AfterHelper);
-                batch.NewAppendCurrent();
-                observation?.Inject(NewAcceptBatchFault.AfterAppend);
-            }
-            observation?.Inject(NewAcceptBatchFault.BeforePublication);
-            batch.NewPublish();
-            published = batch;
-            return 1;
+            int result = NewRunBatchSource(batch, capacity, scope.SourceLimit08, observation, ref cleanupAttempted);
+            if (result == 1) { batch.NewPublish(); published = batch; }
+            return result;
         }
         catch (Exception failure)
         {
@@ -282,12 +265,37 @@ public sealed partial class Recovered_KG_SocketServerAcceptor
             {
                 batch.NewRecordInitiatingFailure(failure);
                 cleanupAttempted = true;
-                _ = batch.NewRollbackAll(); // Preserve initiating error; retain cleanup errors separately.
+                _ = batch.NewRollbackAll(); // Existing standalone NEW exception policy.
             }
             throw;
         }
-        // The scope epilogue only clears its private lease and unlocks; there is
-        // no automatic retirement after the owning batch has been published.
+    }
+    // One actual source loop, shared by the two fixed ownership policies. No
+    // callback or synthetic success delegate selects any native/source step.
+    private int NewRunBatchSource(NewLinuxOwnedAcceptBatch batch, int capacity, int sourceLimit08,
+        NewAcceptBatchProbe? observation, ref bool cleanupAttempted)
+    {
+        while (batch.NewSourceCount < capacity && batch.NewAcceptedThisCall < sourceLimit08)
+        {
+            observation?.Inject(NewAcceptBatchFault.BeforeHelper);
+            var perCall = observation?.NextFormalProbe();
+            int result = batch.NewAcquireCurrent(perCall);
+            observation?.AfterHelper(result);
+            if (result == -2) break;
+            if (result != 1)
+            {
+                cleanupAttempted = true;
+                Exception? cleanup = batch.NewRollbackAll();
+                if (cleanup is not null) throw cleanup;
+                batch.NewRecordSourceFailureReturn();
+                return 0;
+            }
+            observation?.Inject(NewAcceptBatchFault.AfterHelper);
+            batch.NewAppendCurrent();
+            observation?.Inject(NewAcceptBatchFault.AfterAppend);
+        }
+        observation?.Inject(NewAcceptBatchFault.BeforePublication);
+        return 1;
     }
 }
 

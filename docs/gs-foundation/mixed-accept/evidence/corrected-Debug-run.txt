@@ -1,0 +1,15 @@
+PASS prepared count Unknown, admission and exact shared empty result
+PASS actual full-capacity event shortcut
+PASS existing events remain borrowed without accepted ownership
+PASS same body as accepted owner and borrowed event
+PASS real batch failure preserves reverse source rollback
+PASS count0 retains an interrupted actual Release owner
+PASS NEW mixed batch failures retain current and counted owners
+PASS mixed stage errors retain actual provider results
+PASS partial appended event writes and retained native snapshot
+PASS matched undisclosed helper state, other owners and slot reuse
+PASS no newly retained helper state is not fabricated
+PASS EndBorrow failure then actual Release continuation
+PASS wrong-thread and concurrent shutdown boundaries
+LIMIT native negative wait/source event0 not forced; whole-frame observation is not the original caller Release loop
+PASS 13 scenarios / 259 assertions / 34 actual own-loopback clients
