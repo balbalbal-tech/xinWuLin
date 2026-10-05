@@ -30,7 +30,7 @@ bridge = root/'server-business/ModernLua/native/business_lua.c'
 command = ['cc','-std=c99','-O2','-fPIC','-fvisibility=hidden','-shared','-Wall','-Wextra','-Werror',
            '-I'+str(source),str(bridge)]
 excluded = {'lua.c','luac.c','linit.c','lbaselib.c','lcorolib.c','ldblib.c','liolib.c',
-            'lmathlib.c','loadlib.c','loslib.c','lstrlib.c','ltablib.c','lutf8lib.c'}
+            'lmathlib.c','loadlib.c','loslib.c','lutf8lib.c'}
 command += [str(f) for f in sorted(source.glob('*.c')) if f.name not in excluded]
 library = out/'libbusiness_lua.so'
 command += ['-lm','-o',str(library)]

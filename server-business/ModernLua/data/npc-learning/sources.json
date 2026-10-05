@@ -1,0 +1,55 @@
+{
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "files": [
+    {
+      "name": "learning",
+      "path": "script/中原二区/成都/npc/收耕学习.lua",
+      "gitBlob": "9d1d8115ab55358d39b7bd02e52681e77f9e9248",
+      "bytes": 7671
+    },
+    {
+      "name": "switch",
+      "path": "script/system_switch_config.lua",
+      "gitBlob": "860467f047e1d1417d237bb230b218ddc4008504",
+      "bytes": 6989
+    },
+    {
+      "name": "functions",
+      "path": "script/isolate/function_list.lua",
+      "gitBlob": "8063c166c9cc29c7b1d22303fa834d90ea6df49c",
+      "bytes": 1142
+    },
+    {
+      "name": "old-system",
+      "path": "script/isolate/functions/old_sys/main.lua",
+      "gitBlob": "42ea386696bfe070c64bd3a5b3be68941803f20a",
+      "bytes": 4326
+    },
+    {
+      "name": "autoexec",
+      "path": "script/global/autoexec.lua",
+      "gitBlob": "26e3f989b54f5ad4ca2ca7d38303f9180d98a5a7",
+      "bytes": 133634
+    },
+    {
+      "name": "gather-skills",
+      "path": "settings/skill/skills_gather.txt",
+      "gitBlob": "de50c940d1eadd015edcc704caea5094406458f7",
+      "bytes": 1826
+    }
+  ],
+  "module": {
+    "bytes": 7815,
+    "sha256": "c3dc3bc5985602ad5e2a5924b2671293de3b2af9aaff8e4d6e4a6ea93c0a8af0",
+    "rule": "Prefix a local IsGatherSystemOpen delegating to IsSubSystemOpen(22); replace the one exact system_switch_config Include line by a comment; all remaining source bytes unchanged"
+  },
+  "npc": {
+    "template": "村中少年",
+    "name": "李丰收",
+    "map": 100,
+    "x": 1607,
+    "y": 2970,
+    "space": "GS script CreateNpc coordinate arguments; no Unity conversion"
+  },
+  "scope": "Learning/confirmation/cancellation/information only; master/forget/teleport branches retained and unavailable"
+}

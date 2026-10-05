@@ -1,5 +1,7 @@
 # 首片验收：官方 Lua 5.5.1 → C# 任务/背包 → 存档
 
+历史验收基准为提交 `82427d9bb7d96af3745aceb818247d9bd3f21985`；本报告及acceptance.json的源码哈希对应该提交。后续对话扩展见[NPC验收](NPC_LEARNING_VALIDATION.md)。
+
 2026-10-05，Linux x64。这里验证的是明确派生的鱼怪 `OnDeath` 业务入口，不是原GS进程或旧VM，也不是完整地图/NPC任务部署。
 
 ## 结果

@@ -4,7 +4,9 @@
 
 - [产品路线与原文证据](MODERN_LUA_MIGRATION_PLAN.md)
 - [完整功能覆盖矩阵](FEATURE_COVERAGE.md)
-- [本片验收报告](VALIDATION.md)
+- [任务奖励首片验收报告](VALIDATION.md)
+- [NPC学习闭环、会话边界与验收](NPC_LEARNING_VALIDATION.md)
+- [NPC启用/出生/绑定来源链](NPC_LEARNING_PLAN.md)
 - [精确来源和派生规则](../../server-business/ModernLua/data/sources.json)
 
 ## 已证业务
@@ -44,7 +46,7 @@ dotnet tools/modern_lua_business/bin/Release/net8.0/Jianxia2.BusinessScripts.Cli
 ## 桥接与 NEW 策略
 
 - 所有Lua错误、参数检查和压栈均在原生保护调用内；托管回调只交换普通值和长度明确的字节数组。托管异常被捕获为状态，回到C之后才产生Lua错误，不让longjmp穿越托管帧
-- 仅构建Lua核心+lauxlib；不编入基础、IO、OS、package、debug、coroutine等库。只注册五个宿主API。文本模块白名单、哈希、内存/指令限额及未知全局错误不是完整不可信代码沙箱的保证
+- 运行时包括Lua核心+lauxlib，以及对话profile所需string/table源码。鱼怪profile仍只注册原五个宿主API；对话profile仅提取format和tinsert，并移除字符串元表对其他函数的访问。基础、IO、OS、package、debug、coroutine等库不开放。文本模块白名单、哈希、内存/指令限额及未知全局错误不是完整不可信代码沙箱的保证
 - NEW C#上下文绑定玩家及代次；首片不支持脚本自行切换PlayerIndex、重入、yield或异步挂起。未知原击杀/组队归属未被猜补
 - NEW包容量策略：满包返回0且不新增物品；源脚本忽略返回，已设置的任务2及两条消息继续保留。这只验证当前host策略和原控制流组合，不证明原满包规则
 - NEW异常策略：托管异常终止当前Lua调用；已发生的任务/物品修改不回滚。运行返回后，无论成功/失败，都尝试持久化可观察前缀。该文件是NEW共享快照：玩家A保存失败留下的内存效果，也会随玩家B后续成功Save一起持久化，不是每玩家独立事务

@@ -4,11 +4,11 @@
 
 当前目标是利用原 GS 配置、脚本和已确认逻辑，构建自有 C# 服务器，使玩家可见功能、数值和行为保持一致。全部功能进入覆盖清单，不把约90%相似理解成可以省略功能；不再要求旧类名、函数名、内存布局或旧 Lua 版本一致。采用官方 Lua 5.5.1 迁移业务脚本，未知规则明确待证，原 GS 程序仍不运行。
 
-- [现代 Lua 业务链：任务、背包、消息与独立持久化](docs/server-behavior/README.md)
+- [现代 Lua 业务链：任务、背包、NPC学习与独立持久化](docs/server-behavior/README.md)
 - [迁移计划与原文证据](docs/server-behavior/MODERN_LUA_MIGRATION_PLAN.md)
 - [玩家可见功能覆盖矩阵](docs/server-behavior/FEATURE_COVERAGE.md)
 
-第一条独立业务回放链使用派生鱼怪OnDeath入口；未声称该原任务已部署启用、完整NPC战斗或游戏客户端已接通。历史逐函数重建资料与已发布功能保留；既有两个平台暂停分支不因路线调整而解除。
+独立业务链已包括派生鱼怪OnDeath入口和来源绑定的李丰收学习桑耕对话；未声称该原任务已部署启用、完整NPC战斗或游戏客户端已接通。历史逐函数重建资料与已发布功能保留；既有两个平台暂停分支不因路线调整而解除。
 
 - [基础模块计划与边界](docs/gs-reconstruction/README.md)
 - [完整服务端启动尚缺哪些真实依赖](docs/gs-reconstruction/STARTUP_READINESS.md)

@@ -4,6 +4,7 @@ using Jianxia2.BusinessScripts;
 
 try
 {
+    if(args.Length>0 && args[0].StartsWith("npc-",StringComparison.Ordinal))return NpcLearningCli.Run(args);
     if (args.Length < 3) throw new ArgumentException("usage: init data save player generation task149 slots | replay data save player generation | inspect data save");
     static long Number(string value) => long.Parse(value, CultureInfo.InvariantCulture);
     IReadOnlyList<ActorSeed>? seeds = args[0] switch

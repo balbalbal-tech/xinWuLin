@@ -28,6 +28,7 @@ assert outputs[0]['state']['Actors']['777']['Tasks']['149']==1
 state=outputs[1]['state'];assert state['Actors']['777']['Tasks']['149']==2
 assert len(state['Actors']['777']['Inventory'])==1 and state==outputs[2]['state']==outputs[3]['state']
 assert [e['text'] for e in outputs[1]['messages']]==['抽取魔兽之精华']*2
+run(['python3',root/'tools/modern_lua_business/verify_npc_processes.py','--dotnet',args.dotnet,'--library',out/'native','--output',out/'npc-processes'],'npc-processes')
 native=json.loads((out/'native/build.json').read_text());command=native['command']
 # Separate native Address/Undefined sanitizer pass. LeakSanitizer is not run:
 # the managed execution environment uses tracing incompatible with its exit scan.
@@ -38,6 +39,7 @@ run(command,'native-sanitizer-build');env['ASAN_OPTIONS']='detect_leaks=0';run([
 del env['ASAN_OPTIONS']
 summary=dict(runtime='Lua 5.5.1',officialSourceSha256=native['sourceSha256'],managed=json.loads((out/'tests/report.json').read_text()),
              separateProcesses=4,persistedStateAndMessageEquality=True,nativeProtectedRuns=10000,nativeLifetimes=500,
+             npcSeparateProcesses=4,npcLearningPersistedAndOldOptionsRejected=True,nativeDialogEntryCalls=4000,
              addressAndUndefinedSanitizers='passed',leakSanitizer='not run: tracing-incompatible environment',
              sourceFiles={str(f.relative_to(root)):hashlib.sha256(f.read_bytes()).hexdigest() for folder in ['server-business/ModernLua','tools/modern_lua_business','tests/BusinessScripts'] for f in sorted((root/folder).rglob('*')) if f.is_file() and not {'obj','bin','__pycache__'}.intersection(f.parts)})
 (out/'acceptance.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
