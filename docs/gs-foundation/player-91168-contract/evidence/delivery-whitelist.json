@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "newFiles": [
+    "docs/gs-foundation/player-91168-contract/README.md",
+    "docs/gs-foundation/player-91168-contract/evidence/contract.json",
+    "docs/gs-foundation/player-91168-contract/evidence/dependency-pins.json",
+    "docs/gs-foundation/player-91168-contract/evidence/function-spans.json",
+    "docs/gs-foundation/player-91168-contract/evidence/verification-summary.json",
+    "tools/gs_player_91168_contract/check_whitelist.py",
+    "tools/gs_player_91168_contract/verify_elf.py"
+  ],
+  "dependencyHashes": {
+    "tools/gs_network/verify_elf.py": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+    "tools/gs_player_91130_contract/verify_elf.py": "c53072ca72a9d6c63d576d3cbaa20004da44d971458da0adceb9f4d8aa8b5820",
+    "docs/gs-foundation/player-cohort-875a8/evidence/parent-cleanup-audit.json": "9de69f302a066d29a3f6cad8ca00227261225d3325211fd6cac62137f0a5e4bb",
+    "server/GS/Pak/Recovered_KapkArchive.cs": "30dcb26ceda531dab4d1dccefe6becfbdc24255ef0b4e56403b81c402c6d7170",
+    "server/GS/Pak/Recovered.GsPak.csproj": "399d48fe23c85b9e4f6062d23ee8f41c6c0e322a8485fa9fc626da866a44d09c"
+  },
+  "files": {
+    "docs/gs-foundation/player-91168-contract/README.md": {
+      "bytes": 9471,
+      "sha256": "8aaab54f74bcb9f1208a3155e54055eebec39c8db62cce2742e2627c775dbfbc"
+    },
+    "docs/gs-foundation/player-91168-contract/evidence/contract.json": {
+      "bytes": 5286,
+      "sha256": "370d2afddf7d6296c8c7a6d2930518f791c58637cc594ed50f47ce44eab8fb72"
+    },
+    "docs/gs-foundation/player-91168-contract/evidence/dependency-pins.json": {
+      "bytes": 594,
+      "sha256": "0a3d3630a719ceae449c92f25eee84e285ba5b88242cc39ddea6da4033e08439"
+    },
+    "docs/gs-foundation/player-91168-contract/evidence/function-spans.json": {
+      "bytes": 12875,
+      "sha256": "a43b912cdd427f97da5298c17095e0bad1c39e3f85f340783eb6f3394dc26d5d"
+    },
+    "docs/gs-foundation/player-91168-contract/evidence/verification-summary.json": {
+      "bytes": 6277,
+      "sha256": "ebd672b0227ea0dfc4d4c7d08846fff7070463a0c919badb50802be2264bb7e4"
+    },
+    "docs/gs-foundation/player-cohort-875a8/evidence/parent-cleanup-audit.json": {
+      "bytes": 324416,
+      "sha256": "9de69f302a066d29a3f6cad8ca00227261225d3325211fd6cac62137f0a5e4bb"
+    },
+    "server/GS/Pak/Recovered.GsPak.csproj": {
+      "bytes": 699,
+      "sha256": "399d48fe23c85b9e4f6062d23ee8f41c6c0e322a8485fa9fc626da866a44d09c"
+    },
+    "server/GS/Pak/Recovered_KapkArchive.cs": {
+      "bytes": 14984,
+      "sha256": "30dcb26ceda531dab4d1dccefe6becfbdc24255ef0b4e56403b81c402c6d7170"
+    },
+    "tools/gs_network/verify_elf.py": {
+      "bytes": 9839,
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    },
+    "tools/gs_player_91130_contract/verify_elf.py": {
+      "bytes": 26964,
+      "sha256": "c53072ca72a9d6c63d576d3cbaa20004da44d971458da0adceb9f4d8aa8b5820"
+    },
+    "tools/gs_player_91168_contract/check_whitelist.py": {
+      "bytes": 1895,
+      "sha256": "e85fee5f15d99fee204eabac7bdbc5eca9da470487d4971d80c7e2cf66799b88"
+    },
+    "tools/gs_player_91168_contract/verify_elf.py": {
+      "bytes": 24170,
+      "sha256": "ef024b790f63bc2b7e93b758062e45f9dda3fe056a69c2aff1993a8e61f5670c"
+    }
+  },
+  "limits": {
+    "managedImplementation": false,
+    "managedBuilds": 0,
+    "sharedProductionChanges": 0,
+    "inventoryReduction": 0,
+    "independentUnresolvedCount": 13,
+    "prior910d0CleanupKnowledge": "Unknown"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "authority": "FINITE_STATIC_CONSTRUCTOR_AND_NORMAL_CLEANUP_CONTRACT",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceEntry": 12155036,
+  "sourceInitializeEntry": 12155272,
+  "sourceCleanupEntry": 12155078,
+  "sourceCleanupHelper": 12155330,
+  "sourcePlayerOffset": 594280,
+  "provedClassName": null,
+  "provedMethodNames": null,
+  "nativeSize": null,
+  "representedExtent": 9,
+  "placementDistance": 6168,
+  "unknownPlacementRanges": [
+    [
+      9,
+      6168
+    ]
+  ],
+  "constructorCaller": {
+    "start": 5084075,
+    "endExclusive": 5084101,
+    "bytes": 26,
+    "sha256": "a77e1794a35f1b5fd779f9c68b06e9920855982fa4ed84ad05447e2bc8371aab",
+    "hex": "488b45e8488d9068110900488b45e84889c64889d7e8d7e46b00"
+  },
+  "constructorParentCall": {
+    "site": 5084096,
+    "target": 12155036,
+    "thisOffset": 594280,
+    "secondArgument": "same actual Player root"
+  },
+  "cleanupCaller": {
+    "start": 5088443,
+    "endExclusive": 5088461,
+    "bytes": 18,
+    "sha256": "15c9f18d19e36062a52575c1a12f81090279028344cbbe76a235540fb11fb038",
+    "hex": "488b45e84805681109004889c7e8f9d36b00"
+  },
+  "normalParentCleanupCall": {
+    "site": 5088456,
+    "target": 12155078,
+    "thisOffset": 594280
+  },
+  "constructorObjectWrites": [
+    {
+      "site": 12155060,
+      "offset": 0,
+      "width": 8,
+      "kind": "PlayerReference",
+      "value": "actual second argument"
+    },
+    {
+      "site": 12155288,
+      "offset": 8,
+      "width": 1,
+      "kind": "Scalar",
+      "value": 0
+    }
+  ],
+  "constructorObjectReads": [],
+  "sourceCleanupObjectReads": [],
+  "sourceCleanupObjectWrites": [],
+  "sourceCleanupCalls": [
+    {
+      "site": 12155097,
+      "target": 12155330
+    }
+  ],
+  "globalState": {
+    "got": 32034448,
+    "binding": {
+      "type": 6,
+      "addend": 0,
+      "symbol": "_ZN9KMeridian18ms_nExpChgScriptIdE",
+      "address": 61545824,
+      "size": 4,
+      "symbolType": 1
+    },
+    "demangledName": "KMeridian::ms_nExpChgScriptId",
+    "readSite": 12155299,
+    "readWidth": 4,
+    "condition": "current DWORD equals zero",
+    "branchSite": 12155303,
+    "warmBranchTarget": 12155328,
+    "coldStoreSite": 12155326,
+    "storeWidth": 4,
+    "loadImageZeroEvidence": {
+      "sectionType": 8,
+      "sectionAddress": 32878400,
+      "sectionSize": 46397032,
+      "sectionFlags": 3
+    },
+    "startupWritesClosed": false,
+    "currentValueMustBeHeld": true,
+    "independentInitializedFlag": false,
+    "cleanupResetsGlobal": false,
+    "managedValueRepresentation": "preserve exact uint32 bit pattern; any int projection uses unchecked bit reinterpretation"
+  },
+  "path": {
+    "address": 21748384,
+    "bytesIncludingTerminator": 47,
+    "hex": "5c7363726970745c6d6572696469616e5c6d6572696469616e5f6578705f65786368675f7a68656e71692e6c756100",
+    "sha256": "196d4113eeab51c27ec3bf2d582b1ea5b9360ce3241b784e4f41bc289fc0d636",
+    "rawBytesExcludeTerminator": 46,
+    "codepage": "no decoding or transcoding; exact raw ASCII bytes",
+    "sourceHashEntry": 16082955,
+    "callSite": 12155312,
+    "resultUnsigned": 2162579511,
+    "resultSigned": -2132387785
+  },
+  "sourceOrder": [
+    "store same Player reference at member+0",
+    "store BYTE0 at member+8",
+    "read current shared DWORD",
+    "if nonzero return without hash or global write",
+    "if zero hash exact fixed path bytes",
+    "store actual returned DWORD to same shared global"
+  ],
+  "nextBoundary": {
+    "site": 5084114,
+    "target": 13046680,
+    "thisOffset": 600448,
+    "followed": false,
+    "caller": {
+      "start": 5084101,
+      "endExclusive": 5084119,
+      "bytes": 18,
+      "sha256": "324f9e54ef00d51a53461f5d6def6d0b0836880505a91d50b40673e739a01452",
+      "hex": "488b45e84805802909004889c7e8c17f7900"
+    }
+  },
+  "ownership": {
+    "playerReference": "borrowed; no numeric native pointer value fabricated",
+    "sharedGlobal": "one real shared holder across member instances",
+    "memberRepresentation": "typed Player reference plus actual byte and per-write knownness",
+    "emptySourceCleanup": "complete two-function closure; no object/global accesses",
+    "managedReferenceDrop": "NEW policy, not an original cleanup operation",
+    "nativeEhClosed": false,
+    "constructorFailureEffects": "prior instance stores remain; original rollback unknown; global write is not rolled back by proved cleanup"
+  },
+  "implementationProposal": {
+    "alias": "Recovered_PlayerChild91168<TOwner>",
+    "globalHolderAlias": "New_KMeridianScriptIdGlobals",
+    "reusePath": "server/GS/Pak/Recovered_KapkArchive.cs",
+    "reuseMethod": "Recovered_KapkArchive.FilenameHash(ReadOnlySpan<byte>)",
+    "reuseSourceEntry": 16082955,
+    "sharedProductionChanges": 0,
+    "constructorColdWarmDependsOnCurrentValue": true,
+    "hashZeroWouldRemainCold": true,
+    "noLuaRuntimeOrRegistryRequired": true
+  },
+  "limits": {
+    "managedImplementation": false,
+    "managedBuilds": 0,
+    "originalCodeExecuted": false,
+    "worlddbUsed": false,
+    "pausedColumn16Touched": false,
+    "stoppedLuaBranchTouched": false,
+    "nextMemberFollowed": false,
+    "defaultPrefixChanged": false,
+    "prior910d0CleanupKnowledge": "Unknown",
+    "independentUnresolvedCount": 13,
+    "inventoryReduction": 0
+  }
+}

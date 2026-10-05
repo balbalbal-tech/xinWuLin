@@ -1,0 +1,297 @@
+{
+  "status": "PASS",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "memberFdes": 4,
+  "memberBytes": 135,
+  "reusedHashFdes": 1,
+  "reusedHashBytes": 172,
+  "parentSupportFdes": 5,
+  "completeParentCleanupInstructions": 714,
+  "normalParentInstructions": 264,
+  "normalParentCalls": 52,
+  "normalParentJumps": 42,
+  "functionInstructionCounts": [
+    13,
+    9,
+    17,
+    5,
+    54
+  ],
+  "constructorObjectWrites": 2,
+  "representedBytes": 9,
+  "unknownPlacementBytes": 6159,
+  "coldWarmCases": [
+    {
+      "initialGlobal": 0,
+      "constructorEvents": [
+        {
+          "kind": "ownerWrite",
+          "site": 12155060,
+          "offset": 0,
+          "width": 8
+        },
+        {
+          "kind": "byteWrite",
+          "site": 12155288,
+          "offset": 8,
+          "width": 1,
+          "value": 0
+        },
+        {
+          "kind": "globalRead",
+          "site": 12155299,
+          "width": 4,
+          "value": 0
+        },
+        {
+          "kind": "zeroBranch",
+          "site": 12155303,
+          "taken": false,
+          "target": 12155328
+        },
+        {
+          "kind": "hash",
+          "site": 12155312,
+          "result": 2162579511
+        },
+        {
+          "kind": "globalWrite",
+          "site": 12155326,
+          "width": 4,
+          "value": 2162579511
+        }
+      ],
+      "constructorCalls": [
+        {
+          "site": 12155070,
+          "target": 12155272
+        },
+        {
+          "site": 12155312,
+          "target": 16082955
+        }
+      ],
+      "finalGlobal": 2162579511,
+      "cleanupObjectOrGlobalEffects": [],
+      "cleanupCalls": [
+        {
+          "site": 12155097,
+          "target": 12155330
+        }
+      ]
+    },
+    {
+      "initialGlobal": 1,
+      "constructorEvents": [
+        {
+          "kind": "ownerWrite",
+          "site": 12155060,
+          "offset": 0,
+          "width": 8
+        },
+        {
+          "kind": "byteWrite",
+          "site": 12155288,
+          "offset": 8,
+          "width": 1,
+          "value": 0
+        },
+        {
+          "kind": "globalRead",
+          "site": 12155299,
+          "width": 4,
+          "value": 1
+        },
+        {
+          "kind": "zeroBranch",
+          "site": 12155303,
+          "taken": true,
+          "target": 12155328
+        }
+      ],
+      "constructorCalls": [
+        {
+          "site": 12155070,
+          "target": 12155272
+        }
+      ],
+      "finalGlobal": 1,
+      "cleanupObjectOrGlobalEffects": [],
+      "cleanupCalls": [
+        {
+          "site": 12155097,
+          "target": 12155330
+        }
+      ]
+    },
+    {
+      "initialGlobal": 2147483648,
+      "constructorEvents": [
+        {
+          "kind": "ownerWrite",
+          "site": 12155060,
+          "offset": 0,
+          "width": 8
+        },
+        {
+          "kind": "byteWrite",
+          "site": 12155288,
+          "offset": 8,
+          "width": 1,
+          "value": 0
+        },
+        {
+          "kind": "globalRead",
+          "site": 12155299,
+          "width": 4,
+          "value": 2147483648
+        },
+        {
+          "kind": "zeroBranch",
+          "site": 12155303,
+          "taken": true,
+          "target": 12155328
+        }
+      ],
+      "constructorCalls": [
+        {
+          "site": 12155070,
+          "target": 12155272
+        }
+      ],
+      "finalGlobal": 2147483648,
+      "cleanupObjectOrGlobalEffects": [],
+      "cleanupCalls": [
+        {
+          "site": 12155097,
+          "target": 12155330
+        }
+      ]
+    },
+    {
+      "initialGlobal": 2162579511,
+      "constructorEvents": [
+        {
+          "kind": "ownerWrite",
+          "site": 12155060,
+          "offset": 0,
+          "width": 8
+        },
+        {
+          "kind": "byteWrite",
+          "site": 12155288,
+          "offset": 8,
+          "width": 1,
+          "value": 0
+        },
+        {
+          "kind": "globalRead",
+          "site": 12155299,
+          "width": 4,
+          "value": 2162579511
+        },
+        {
+          "kind": "zeroBranch",
+          "site": 12155303,
+          "taken": true,
+          "target": 12155328
+        }
+      ],
+      "constructorCalls": [
+        {
+          "site": 12155070,
+          "target": 12155272
+        }
+      ],
+      "finalGlobal": 2162579511,
+      "cleanupObjectOrGlobalEffects": [],
+      "cleanupCalls": [
+        {
+          "site": 12155097,
+          "target": 12155330
+        }
+      ]
+    },
+    {
+      "initialGlobal": 4294967295,
+      "constructorEvents": [
+        {
+          "kind": "ownerWrite",
+          "site": 12155060,
+          "offset": 0,
+          "width": 8
+        },
+        {
+          "kind": "byteWrite",
+          "site": 12155288,
+          "offset": 8,
+          "width": 1,
+          "value": 0
+        },
+        {
+          "kind": "globalRead",
+          "site": 12155299,
+          "width": 4,
+          "value": 4294967295
+        },
+        {
+          "kind": "zeroBranch",
+          "site": 12155303,
+          "taken": true,
+          "target": 12155328
+        }
+      ],
+      "constructorCalls": [
+        {
+          "site": 12155070,
+          "target": 12155272
+        }
+      ],
+      "finalGlobal": 4294967295,
+      "cleanupObjectOrGlobalEffects": [],
+      "cleanupCalls": [
+        {
+          "site": 12155097,
+          "target": 12155330
+        }
+      ]
+    }
+  ],
+  "sharedValueSequence": [
+    {
+      "instance": 0,
+      "initial": 0,
+      "final": 2162579511,
+      "hashCalls": 1
+    },
+    {
+      "instance": 1,
+      "initial": 2162579511,
+      "final": 2162579511,
+      "hashCalls": 0
+    },
+    {
+      "instance": 2,
+      "initial": 0,
+      "final": 2162579511,
+      "hashCalls": 1
+    }
+  ],
+  "negativeGroups": {
+    "completeFunctionBytePins": 307,
+    "falseNames": 10,
+    "missingCompleteFdes": 10,
+    "completeNormalParentCalls": 52,
+    "actualReceiversAndNextBoundary": 7,
+    "rawFixedPath": 47,
+    "semanticColdWarmAndCleanup": 16,
+    "globalSymbolBinding": 5,
+    "contractLimitsAndOrder": 30
+  },
+  "negativeTests": 484,
+  "managedImplementation": false,
+  "managedBuilds": 0,
+  "sharedProductionChanges": 0,
+  "inventoryReduction": 0,
+  "prior910d0CleanupKnowledge": "Unknown"
+}
