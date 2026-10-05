@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "authority": "STATIC_CONTRACT_AND_READ_ONLY_PLAN",
+  "newFiles": [
+    {
+      "path": "docs/gs-foundation/player-91158-contract/README.md",
+      "bytes": 6333,
+      "sha256": "b596c3e04148cd4a363d1bd42de3e4e7223784acedc65778903ff6fbb2882e76"
+    },
+    {
+      "path": "docs/gs-foundation/player-91158-contract/evidence/contract.json",
+      "bytes": 3836,
+      "sha256": "8decdbc8e7bbfdc85155a9b059a146d374280486c7ad6d74110bc021d0987ca5"
+    },
+    {
+      "path": "docs/gs-foundation/player-91158-contract/evidence/function-spans.json",
+      "bytes": 567,
+      "sha256": "4f64f445e5f10d9219f48a6330a22b17e632b88b4c8e1e575be6b4fbcde38553"
+    },
+    {
+      "path": "docs/gs-foundation/player-91158-contract/evidence/managed-prefix48-plan.json",
+      "bytes": 4898,
+      "sha256": "b0aeaf57cc4d4e44f92171cc8bf70eede4c04e1785b25a011975feea29c50e23"
+    },
+    {
+      "path": "docs/gs-foundation/player-91158-contract/evidence/verification-summary.json",
+      "bytes": 1646,
+      "sha256": "33b646dbe3e12bf340d576c3dd0c4eab78a4b2cf2b47a91a93a993754c82e22f"
+    },
+    {
+      "path": "tools/gs_player_91158_contract/check_whitelist.py",
+      "bytes": 3527,
+      "sha256": "d1ecb692fc37b0ac5544a2c7035693133bd92c14798f56a4d170587ec2f17862"
+    },
+    {
+      "path": "tools/gs_player_91158_contract/verify_elf.py",
+      "bytes": 15290,
+      "sha256": "d381509e6ab3078b5336841654617da784f09da4a5c1f43c98fb6c230809dc0f"
+    }
+  ],
+  "unchangedDependencies": [
+    {
+      "path": "docs/gs-foundation/player-cohort-875a8/evidence/parent-cleanup-audit.json",
+      "bytes": 324416,
+      "sha256": "9de69f302a066d29a3f6cad8ca00227261225d3325211fd6cac62137f0a5e4bb"
+    },
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "bytes": 9839,
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    },
+    {
+      "path": "tools/gs_player_91130_contract/verify_elf.py",
+      "bytes": 26964,
+      "sha256": "c53072ca72a9d6c63d576d3cbaa20004da44d971458da0adceb9f4d8aa8b5820"
+    }
+  ],
+  "sharedFilesChanged": [],
+  "limits": {
+    "managedImplementation": false,
+    "managedBuilds": 0,
+    "inventoryReduction": 0,
+    "prior910d0CleanupKnowledge": "Unknown",
+    "next91168Followed": false,
+    "prefix48Implementation": false
+  }
+}

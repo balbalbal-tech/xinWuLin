@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "authority": "BOUNDED_STATIC_MEMBER_CONTRACT_ONLY",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceEntry": 12105900,
+  "sourceCleanupEntry": 12105944,
+  "sourcePlayerOffset": 594264,
+  "provedClassName": null,
+  "provedMethodNames": null,
+  "nativeSize": null,
+  "representedExtent": 13,
+  "placementDistance": 16,
+  "unknownPlacementRanges": [
+    [
+      13,
+      16
+    ]
+  ],
+  "constructorParentCall": {
+    "site": 5084070,
+    "target": 12105900,
+    "thisOffset": 594264,
+    "secondArgument": "same Player root"
+  },
+  "normalParentCleanupCall": {
+    "site": 5088507,
+    "target": 12105944,
+    "thisOffset": 594264
+  },
+  "constructorCaller": {
+    "start": 5084049,
+    "endExclusive": 5084075,
+    "bytes": 26,
+    "sha256": "33b5966b8b6df3482dd8556ab6c9ca2f0f1291eb4fc00d017ba0f20cecccb8ac",
+    "hex": "488b45e8488d9058110900488b45e84889c64889d7e801256b00"
+  },
+  "cleanupCaller": {
+    "start": 5088494,
+    "endExclusive": 5088512,
+    "bytes": 18,
+    "sha256": "0630fb3f842a816231e2ecae0ff63926c0d7d904028669be72d8d894f475b233",
+    "hex": "488b45e84805581109004889c7e8d8136b00"
+  },
+  "constructorWrites": [
+    {
+      "site": 12105920,
+      "offset": 0,
+      "width": 8,
+      "kind": "PlayerReference",
+      "value": "actual second argument"
+    },
+    {
+      "site": 12105927,
+      "offset": 12,
+      "width": 1,
+      "kind": "Scalar",
+      "value": 0
+    },
+    {
+      "site": 12105935,
+      "offset": 8,
+      "width": 4,
+      "kind": "Scalar",
+      "value": 0
+    }
+  ],
+  "constructorReads": [],
+  "constructorCalls": [],
+  "constructorInstructions": 13,
+  "cleanupReads": [],
+  "cleanupWrites": [],
+  "cleanupCalls": [],
+  "cleanupInstructions": 5,
+  "cleanupBranches": [],
+  "nativeObjectBytesFabricated": false,
+  "originalAllocationCalls": 0,
+  "originalAllocationReleaseCalls": 0,
+  "nextBoundary": {
+    "site": 5084096,
+    "target": 12155036,
+    "thisOffset": 594280,
+    "secondArgument": "same Player root",
+    "followed": false,
+    "caller": {
+      "start": 5084075,
+      "endExclusive": 5084101,
+      "bytes": 26,
+      "sha256": "a77e1794a35f1b5fd779f9c68b06e9920855982fa4ed84ad05447e2bc8371aab",
+      "hex": "488b45e8488d9068110900488b45e84889c64889d7e8d7e46b00"
+    }
+  },
+  "ownership": {
+    "referencedOwner": "same actual enclosing Player object",
+    "ownerPointerNumericBytes": "Unknown",
+    "referencedOwnerDereferenced": false,
+    "referencedOwnerDisposedBySource": false,
+    "sourceCleanup": "complete empty callee, directly called by normal parent",
+    "managedReferenceDrop": "NEW future policy, not an original operation"
+  },
+  "implementationProposal": {
+    "name": "Recovered_PlayerChild91158<TOwner>",
+    "classNameIsRecoveredAlias": true,
+    "typedSameOwnerReferenceRequired": true,
+    "actualDwordAt08": 0,
+    "actualByteAt0c": 0,
+    "sourceWriteOrder": [
+      0,
+      12,
+      8
+    ],
+    "perWriteKnownnessRequired": true,
+    "constructEntireOwnerSubobject5e9e48": false,
+    "reason": "existing larger owner subobject would write six DWORDs, exceeding these proved three stores",
+    "sourceCleanupEntry": 12105944,
+    "sourceCleanupCallbackNeeded": false,
+    "managedFailureRollback": "NEW and not native EH",
+    "sharedProductionChangesProposed": 0
+  },
+  "limits": {
+    "managedImplementation": false,
+    "managedBuilds": 0,
+    "originalCodeExecuted": false,
+    "worlddbUsed": false,
+    "pausedColumn16Touched": false,
+    "nativeEhClosed": false,
+    "wholeParentTransitiveEffectsClosed": false,
+    "next91168Followed": false,
+    "fixed46Modified": false,
+    "prior910d0CleanupKnowledge": "Unknown",
+    "inventoryAtFixed46And910d0Acceptance": 15,
+    "inventoryAfter91130OwnedAcceptance": 14,
+    "inventoryReductionFromThisStaticContract": 0
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "memberFdes": 2,
+  "memberBytes": 54,
+  "parentSupportFdes": 5,
+  "normalParentInstructions": 264,
+  "normalParentCalls": 52,
+  "normalParentJumps": 42,
+  "constructor": {
+    "instructions": 13,
+    "objectReads": [],
+    "objectWrites": [
+      {
+        "site": 12105920,
+        "offset": 0,
+        "width": 8,
+        "kind": "PlayerReference",
+        "value": "actual second argument"
+      },
+      {
+        "site": 12105927,
+        "offset": 12,
+        "width": 1,
+        "kind": "Scalar",
+        "value": 0
+      },
+      {
+        "site": 12105935,
+        "offset": 8,
+        "width": 4,
+        "kind": "Scalar",
+        "value": 0
+      }
+    ],
+    "calls": [],
+    "branches": [],
+    "knownOffsets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "cleanup": {
+    "instructions": 5,
+    "objectReads": [],
+    "objectWrites": [],
+    "calls": [],
+    "branches": [],
+    "knownOffsets": []
+  },
+  "representedBytes": 13,
+  "unknownPlacementBytes": 3,
+  "negativeGroups": {
+    "memberBytePins": 54,
+    "falseExactSymbols": 2,
+    "falseContainingSymbols": 2,
+    "constructorOwnerAndStores": 10,
+    "cleanupEffectOrCallAdded": 2,
+    "completeFdes": 7,
+    "fullParentReceiverCalls": 52,
+    "callerOwnerAndBoundary": 8,
+    "contractFields": 32
+  },
+  "negativeTests": 169,
+  "sharedProductionFilesChanged": 0,
+  "managedImplementation": false,
+  "managedBuilds": 0,
+  "inventoryReduction": 0,
+  "next91168Followed": false
+}

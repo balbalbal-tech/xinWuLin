@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "stage": 169,
+  "parentBaseline": "62efafd5c979435740de1f7173d5bbf95016fd0b",
+  "manifestSha256": "85bacbabb173b6398bc0394ffded89c3f5c07fbe5f1ecf70a7bb129e904062c7",
+  "sourceOnlyFiles": 11,
+  "payloadFiles": 8,
+  "exactDependencies": 3,
+  "parentIndependentValidation": {
+    "memberFdes": 2,
+    "memberBytes": 54,
+    "parentSupportFdes": 5,
+    "normalParentInstructions": 264,
+    "normalParentCalls": 52,
+    "normalParentJumps": 42,
+    "negativeCases": 169,
+    "originalExecuted": false,
+    "dotnetExecuted": false
+  },
+  "constructor": {
+    "entry": "b8b8ac",
+    "bytes": 44,
+    "instructions": 13,
+    "orderedStores": [
+      "QWORD+0 receives actual same Player second argument",
+      "BYTE+0xc=0",
+      "DWORD+8=0"
+    ],
+    "calls": 0,
+    "objectReads": 0
+  },
+  "cleanup": {
+    "entry": "b8b8d8",
+    "bytes": 10,
+    "instructions": 5,
+    "objectReads": 0,
+    "objectWrites": 0,
+    "calls": 0,
+    "normalParentReceiver": "4da4fb -> b8b8d8 / +91158"
+  },
+  "unknown": [
+    "Original class/type/sizeof",
+    "Three trailing placement bytes",
+    "Native numeric value of typed owner identity"
+  ],
+  "managedImplementationAccepted": false,
+  "inventoryReduction": 0,
+  "currentIndependentUnresolved": 14,
+  "managedPrefix48PlanOnly": true,
+  "strictFixed46Unchanged": true,
+  "prior910d0Cleanup": "Unknown",
+  "next91168Followed": false,
+  "serverReady": false
+}

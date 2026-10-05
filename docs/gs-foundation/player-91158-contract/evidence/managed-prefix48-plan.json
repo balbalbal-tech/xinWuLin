@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "status": "READ_ONLY_PROPOSAL_NOT_IMPLEMENTED",
+  "publicFactory": "New_PlayerConstructionPrefix.New_Construct48CallManagedPrefixAt4d9010(New_PlayerMomentumGlobals globals)",
+  "newFactoryIsExplicitNewManagedComposition": true,
+  "oldFixedEntries": [
+    33,
+    34,
+    37,
+    40,
+    43,
+    46
+  ],
+  "defaultEntryRemains33": true,
+  "sameRootAnd268Identity": true,
+  "appendedStage": {
+    "name": "PendingMemberAt4d93a6",
+    "value": 9
+  },
+  "heldSuffix": [
+    {
+      "index": 46,
+      "sourceSite": 5084026,
+      "sourceEntry": 12374524,
+      "playerOffset": 594128,
+      "representedExtent": 92,
+      "factory": "Recovered_PlayerChild910d0.Recovered_ConstructAtBcd1fc()",
+      "nativeCleanup": "Unknown"
+    },
+    {
+      "index": 47,
+      "sourceSite": 5084044,
+      "sourceEntry": 5194916,
+      "playerOffset": 594224,
+      "representedExtent": 24,
+      "factory": "Recovered_PlayerChild91130.Recovered_ConstructAt4f44a4()",
+      "nativeCleanup": "proved fresh read/null branch only"
+    }
+  ],
+  "nextBoundary": {
+    "site": 5084070,
+    "target": 12105900,
+    "playerOffset": 594264
+  },
+  "sharedBefore": [
+    {
+      "path": "server/GS/PlayerConstructionPrefix/New_PlayerConstructionPrefix.cs",
+      "sha256": "04ba8d1d1b50103ad0b74ebf9881cf8642490733472474da3bdbfe96bda70d19"
+    },
+    {
+      "path": "server/GS/PlayerConstructionPrefix/PlayerPrefixSourceFacts.cs",
+      "sha256": "192841cd38150a780e5818f571347524500812b5713c9e84a2f5237c0493141a"
+    },
+    {
+      "path": "server/GS/PlayerConstructionPrefix/Recovered.GsPlayerConstructionPrefix.csproj",
+      "sha256": "c20495efb9771921d5438ec546d7218cd1d1241bd0e07a1f8178441754e188ba"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix34/Program.cs",
+      "sha256": "6a19ce0dd07ffff1239e59a1fb00e662b336788c3fc195219319348b8cb35353"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix37/Program.cs",
+      "sha256": "3723d19b955f77aaeb374ef80be9adb11193980c2d9a2c9c06bb5fd9fdecd54a"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix40/Program.cs",
+      "sha256": "63379c0109a6e73023ea5b96b84bc5a54c2cb6e483a04fef207263a4f98e1229"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix43/Program.cs",
+      "sha256": "8000847b0eb007fc40a48e82ab46fa9b9770addb8d9f8a4e33708bffc91806c0"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix46/Program.cs",
+      "sha256": "10b85e15a6696bc5130b8d9213b046a63b0986d02fb645346fd9d03bae712531"
+    }
+  ],
+  "productionChanges": [
+    "Add fixed48 option/factory and direct suffix construction/observation on same owner; keep selected old lengths/boundaries",
+    "Append two source rows and test InternalsVisibleTo; preserve old row prefixes",
+    "Add two existing leaf project references; no top-level project or leaf source edit",
+    "Append stage9; old0..8 remain fixed",
+    "Use existing reverse actual IDisposable cleanup/retry; label910d0 managed cleanup explicitly NEW/Unknown-native"
+  ],
+  "strictOldTestMigrations": [
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix34/Program.cs",
+      "lines": [
+        21
+      ],
+      "change": "append exact factory and six\u2192seven assertion label"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix37/Program.cs",
+      "lines": [
+        22
+      ],
+      "change": "append exact factory and six\u2192seven assertion label"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix40/Program.cs",
+      "lines": [
+        194,
+        196
+      ],
+      "change": "append exact factory and six\u2192seven assertion label"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix43/Program.cs",
+      "lines": [
+        159,
+        161
+      ],
+      "change": "append exact factory and six\u2192seven assertion label"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerConstructionPrefix46/Program.cs",
+      "lines": [
+        195,
+        197,
+        200,
+        201
+      ],
+      "change": "append exact factory; six\u2192seven; bound old enum names/values with Take(9); old table with Take(46)"
+    }
+  ],
+  "physicalOldTestLinesChanged": 10,
+  "original33TestChanged": false,
+  "newSuiteMustVerify": "full seven-factory API, ten enum values, all48 literal calls, same root/+268, both actual suffix objects, root/leaf failures, Unknown native cleanup, preserved old output",
+  "unknownRanges": [
+    [
+      594220,
+      594224
+    ],
+    [
+      594248,
+      594264
+    ]
+  ],
+  "inventoryReductionFromComposition": 0,
+  "prior910d0SourceCleanupEntry": null,
+  "prior910d0SourceCleanupBehavior": "Unknown",
+  "prior910d0SourceCleanupExecuted": false,
+  "readyAdded": false,
+  "implementationStarted": false,
+  "dotnetRun": false,
+  "requires91130PublicationPinBeforeAcceptedDependencyClaim": true
+}
