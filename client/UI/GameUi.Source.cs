@@ -19,15 +19,16 @@ public partial class GameUi
         _sourceLogin.SetText("title","登录");_sourceLogin.SetText("$vsLabel","独立开发服 · 原 Unity 界面");_sourceLogin.SetText("$TogLabel","本地开发账号，请勿复用真实密码");
         SourceCaption(_sourceLogin,"$LoginBtn","登录");SourceCaption(_sourceLogin,"$RegisterBtn","注册");SourceCaption(_sourceLogin,"$ChangePassWordBtn","修改密码");SourceCaption(_sourceLogin,"$QuiteGameBtn","退出");SourceCaption(_sourceLogin,"$RegisterConfirmBtn","确认注册");SourceCaption(_sourceLogin,"$ReturnBtn","返回");
         _sourceLogin.Bind("$LoginBtn",()=>DoAuth(false),"LoginButton");_sourceLogin.Bind("$RegisterBtn",ShowSourceRegistration,"RegisterButton");_sourceLogin.Bind("$RegisterConfirmBtn",()=>DoAuth(true),"RegisterConfirmButton");
-        _sourceLogin.Bind("$ReturnBtn",()=>BuildSourceLogin(""),"RegistrationBackButton");_sourceLogin.Bind("$BackBtn",()=>BuildSourceLogin(""));
+        void RegistrationBack(){if(BusinessUiEnabled){BusinessAuthenticationCancelled?.Invoke();ShowBusinessLogin();}else BuildSourceLogin("");}
+        _sourceLogin.Bind("$ReturnBtn",RegistrationBack,"RegistrationBackButton");_sourceLogin.Bind("$BackBtn",RegistrationBack);
         _sourceLogin.Bind("$ChangePassWordBtn",()=>SetStatus("开发服务器尚未接通修改密码",true));_sourceLogin.Bind("$QuiteGameBtn",()=>Logout?.Invoke());
         _sourceLogin.Bind("$ShowTipsBtn",()=>SetStatus("此界面连接你自己的开发服务器；原账号协议入口未接通"));_username.GrabFocus();
     }
     private void ShowSourceRegistration()
     {
-        if(_sourceLogin==null)return;string user=_username?.Text??"",password=_password?.Text??"";
+        if(_sourceLogin==null)return;if(BusinessUiEnabled)BusinessAuthenticationCancelled?.Invoke();string user=_username?.Text??"",password=_password?.Text??"";
         _sourceLogin.SetVisible("$temp1",false);_sourceLogin.SetVisible("$RegisterObj",true);_username=_sourceLogin.Component<LineEdit>("$RegisterUserNameInput")!;_password=_sourceLogin.Component<LineEdit>("$RegisterPasswordInput")!;
-        _username.Name="RegistrationUsername";_password.Name="RegistrationPassword";_username.PlaceholderText="账号";_password.PlaceholderText="密码";_username.MaxLength=24;_username.Text=user;_password.Text=password;_username.GrabFocus();
+        _username.Name="RegistrationUsername";_password.Name="RegistrationPassword";_username.PlaceholderText="账号";_password.PlaceholderText="密码";_username.MaxLength=BusinessUiEnabled?32:24;if(BusinessUiEnabled){_password.Secret=true;_password.MaxLength=128;}_username.Text=user;_password.Text=password;_username.GrabFocus();
     }
     private static void SourceCaption(SourcePrefabView view,string button,string text)
     {if(view.Object(button)is {} root&&SourcePrefabView.Descendants(root).OfType<Label>().FirstOrDefault()is {} label)SourcePrefabView.SetSourceText(label,text);}

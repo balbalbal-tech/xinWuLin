@@ -14,14 +14,15 @@ public partial class GameUi
     private void ShowSourceCharacters(IReadOnlyList<CharacterSummary> active,string account,IReadOnlyList<CharacterSummary>? archived)
     {
         Page="characters";CloseModal();HideSourceLoading();_self=null;_snapshot=null;_knownMap=0;ResetCatalogs();_sourceActiveCharacters=active.ToArray();_sourceArchivedCharacters=archived?.ToArray()??[];_sourceAccountName=account;_sourceShowArchived=false;
-        if(active.Count==0&&_sourceArchivedCharacters.Count==0)OpenSourceCharacterCreator();else BuildSourceCharacterSelector();
+        if(!BusinessUiEnabled&&active.Count==0&&_sourceArchivedCharacters.Count==0)OpenSourceCharacterCreator();else BuildSourceCharacterSelector();
+        if(BusinessUiEnabled)ApplyBusinessCharacterRestrictions();
     }
     private SourcePrefabView OpenSourceCharacterPage(string form)
     {
         CloseModal();if(_sourceNotice!=null&&GodotObject.IsInstanceValid(_sourceNotice))_sourceNotice.Visible=false;Ui.Clear(_page);_sourceHud=null;_sourceLogin=null;_sourceCreateName=null;_sourceCharacterSlots.Clear();
         var view=SourcePrefabView.Create(_page,form);_sourceCharacterView=view;view.ShowRoot();_status=new Label{Name="ServerCharacterStatus",Visible=false};_page.AddChild(_status);return view;
     }
-    private string SourceCharacterCareer(CharacterSummary character)=>UnityRuntimeEnabled?"少林俗家":ClassName(character.Archetype);
+    private string SourceCharacterCareer(CharacterSummary character)=>BusinessUiEnabled?"业务角色":UnityRuntimeEnabled?"少林俗家":ClassName(character.Archetype);
     private void BuildSourceCharacterSelector()
     {
         var p=OpenSourceCharacterPage("LegacyRoleSelectorForm");var characters=_sourceShowArchived?_sourceArchivedCharacters:_sourceActiveCharacters;
@@ -61,7 +62,7 @@ public partial class GameUi
         // In this prefab $select is nested inside $unselect. Keep its original
         // base frame visible and toggle only the selected overlay.
         foreach(var (key,slot)in _sourceCharacterSlots){VisibleIn(slot,"$unselect",true);VisibleIn(slot,"$select",key==id);}
-        p.SetText("$RoleName",selected.Name);p.SetText("$RoleCareer",UnityRuntimeEnabled?"俗家":SourceCharacterCareer(selected));p.SetText("$RoleLevel",selected.Level.ToString());p.SetText("$RoleMap",MapName(selected.MapId));p.SetText("$ip","—");p.SetText("$time","—");p.SetText("$expLbl",UnityRuntimeEnabled?"待恢复":"待同步");
+        p.SetText("$RoleName",selected.Name);p.SetText("$RoleCareer",UnityRuntimeEnabled?"俗家":SourceCharacterCareer(selected));p.SetText("$RoleLevel",selected.Level.ToString());p.SetText("$RoleMap",BusinessUiEnabled?BusinessMapName(selected.MapId):MapName(selected.MapId));p.SetText("$ip","—");p.SetText("$time","—");p.SetText("$expLbl",UnityRuntimeEnabled?"待恢复":"待同步");RefreshBusinessCharacterDetails();
     }
     private void OpenSourceCharacterCreator()
     {

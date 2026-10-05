@@ -1,0 +1,45 @@
+{
+  "godotVersion": "4.6.3.stable.mono.official.7d41c59c4",
+  "engine": {
+    "scenarios": 12,
+    "assertions": 22,
+    "passed": [
+      "legacy-login-registration-and-back-remain-original",
+      "registration-back-keeps-long-username-and-secret-field",
+      "cancel-login-ignores-retired-auth-reply",
+      "auth-and-character-list-request-correlation",
+      "selection-ack-gates-state-and-repeat-input",
+      "late-action-does-not-unlock-and-expiry-clears-stale-menu",
+      "unsaved-failure-keeps-reason-and-neutral-snapshot",
+      "close-ignores-inflight-dialogue-reply",
+      "terminal-say-full-text-and-owner-filter",
+      "logout-invalidates-inflight-role-list",
+      "disconnect-before-queue-drain-cannot-reopen-old-page",
+      "reconnect-uses-independent-connection-generation"
+    ],
+    "engine": "4.6.3-stable (official)",
+    "transport": "scripted loopback TCP and explicit receive-queue race injection",
+    "limits": "UI state tests, not real server authentication or mouse validation"
+  },
+  "sourceFiles": {
+    "client/Business/BusinessMain.cs": "f749b35c6a36f874eb8dab7610bc3e38aa29e2ace3948c6302464ca8d0b60d51",
+    "client/Business/Business.tscn": "46780b869313cb257a52658a773ee5f40efc6ce53e598d8d97ad840322a18f77",
+    "client/UI/GameUi.Business.cs": "bf935b10ce5b283ebf4eb620b664f7922dbb931a74b071e74e9ed8d01181d1b2",
+    "client/UI/GameUi.Source.cs": "a9a13fd708e507fc564650604bacf4c78e597b20b3813a38d97d88be96d81948",
+    "client/UI/GameUi.SourceCharacters.cs": "62828928ec6926f57b16aaf6c6aaa550310b38c9ac3e5f5dfe89be2c22b991c7",
+    "client/UI/GameUi.Views.cs": "a4a247e637aae7a70846bcc0ed49db362e8a194f6d9c1e5298720f061a68b526",
+    "client/QA/BusinessMain.Acceptance.cs": "bbacc9afdae89bbfbc56be7c1a1fe9320394f25501fc36da9cb8d26e0409c2d2",
+    "client/QA/BusinessUiAcceptance.cs": "0f818534dac6047a6aefe18c1d23f373aeb27d05221ab14efafb176a3e90dc89",
+    "client/QA/BusinessUiAcceptance.tscn": "31344a6c9f9936c01720fbbed142fc4b804badf14435bfbfacfb9c49e1586e9f",
+    "tools/modern_lua_business/verify_client.py": "82a984d37e3c8a0c56ad0ead4fa5bb680bb9af88e2b5f7c97f1685dab8b90a9e"
+  },
+  "manualBusinessFlow": "See GODOT_BUSINESS_UI_VALIDATION.md; never inferred from this scripted peer test",
+  "legacyDefaultEntryUnchanged": true,
+  "unchangedOriginalGitBlobs": {
+    "client/Jianxia2.Client.csproj": "9f17570d953c07649b791e9b71300790c33706ad",
+    "client/Main.cs": "5962d49e71928d38a5fd2740dac56ca1a43baf09",
+    "client/Main.tscn": "1700f2608b5c2b2567fb32ff068887eb803c71d8",
+    "client/project.godot": "4d363ebc26611a34575eff0bec543a4c6c7701f2",
+    "client/Networking/GameConnection.cs": "ac3136ef0f553f4f621c5f53ea767d43f620be51"
+  }
+}

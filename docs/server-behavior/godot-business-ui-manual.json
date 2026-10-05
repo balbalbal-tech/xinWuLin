@@ -1,0 +1,78 @@
+{
+  "date": "2026-10-05",
+  "engine": "4.6.3.stable.mono.official.7d41c59c4",
+  "backendCommit": "734547111a317ff8f5a90921732b79f7bcfe398f",
+  "input": "real cloud desktop mouse and keyboard",
+  "account": "random isolated local fixture; username and secret omitted",
+  "steps": [
+    "actual 32-character registration with zero characters",
+    "stopped-server trusted import",
+    "actual password login and owned selection",
+    "learning cancel leaves state unchanged and shows full Say",
+    "learning confirms skill3 level1 max79",
+    "switch owned role and double-click upgrade debits once",
+    "forget debits remaining400000, increments1941, removes owned skill/recipes",
+    "transfer source sequence to GS718/1708/3405 with peace",
+    "real server stop returns UI to empty login",
+    "real server restart and password login preserve both roles",
+    "confirmed logout and stopped all test processes"
+  ],
+  "finalGameFields": {
+    "learningRole": {
+      "map": 718,
+      "x": 1708,
+      "y": 3405,
+      "cash": 10400000,
+      "skill3": [
+        1,
+        79
+      ],
+      "fightState": 0
+    },
+    "economicRole": {
+      "map": 100,
+      "cash": 0,
+      "forget1941": 1,
+      "skills": [],
+      "recipes": []
+    }
+  },
+  "screenshots": [
+    {
+      "filename": "01-真实登录界面.png",
+      "sourceFile": "business-20261005-123429-458.png",
+      "label": "Original login UI, empty credentials",
+      "bytes": 969067,
+      "sha256": "8a726dc424348c88480be66d81fef31395051080d6d84ea3df50d18e06a7e746"
+    },
+    {
+      "filename": "02-李丰收原对话菜单.png",
+      "sourceFile": "business-20261005-123759-315.png",
+      "label": "Source-derived live NPC menu",
+      "bytes": 539467,
+      "sha256": "89b86426b9565437d9379e67d8a62efb8ceaa6b01b13e36ac2625a58eb218780"
+    },
+    {
+      "filename": "03-进阶后的技能与银两.png",
+      "sourceFile": "business-20261005-124026-755.png",
+      "label": "Actual upgrade result: cash400000, skill79/99",
+      "bytes": 432283,
+      "sha256": "846da671357e2bf27d59bb481ec651bdabd3868b154feb5a1c952b5fabe52b8a"
+    },
+    {
+      "filename": "04-盈民村传送状态.png",
+      "sourceFile": "business-20261005-124256-564.png",
+      "label": "Actual GS718 destination1708/3405, peace and ordered events",
+      "bytes": 451511,
+      "sha256": "b7348abff12ccd908f7fc12ddfad2fc6077d6155ae854fae6573b0b1e2e042f5"
+    }
+  ],
+  "originalAssetBlobsVerified": 29,
+  "boundaries": [
+    "explicit NEW fixture values, not original initial state",
+    "loopback only",
+    "no 3D map projection or collision",
+    "sound/SFX recorded, not played",
+    "no account save/hash/token/log published"
+  ]
+}

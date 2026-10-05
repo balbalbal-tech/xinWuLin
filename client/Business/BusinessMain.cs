@@ -1,0 +1,210 @@
+using Godot;
+using Jianxia2.Client.Networking;
+using Jianxia2.Client.UI;
+using Jianxia2.Shared;
+namespace Jianxia2.Client.Business;
+
+// Explicit alternate scene: existing Main.tscn and legacy game mode unchanged.
+public partial class BusinessMain : Node
+{
+    private GameConnection _connection = new();
+    private GameUi _ui = null!;
+    private int _port = 9001;
+    private long _connectionGeneration, _authenticationGeneration, _eventCursor;
+    private uint _selected;
+    private bool _authPending, _authenticated, _logoutPending, _leaving;
+    private string? _pendingDialogue, _pendingSelection, _pendingEvents;
+    private readonly Dictionary<string, Pending> _pending = [];
+    private sealed record Pending(ushort Opcode, long Connection, long Authentication, uint Character);
+    private readonly BusinessNpcIdentity _npc = new("gs-script:100:1607:2970:li-feng-shou", 1);
+
+    public override void _Ready()
+    {
+        var args = OS.GetCmdlineUserArgs();
+        int at = Array.IndexOf(args, "--business-port");
+        if (at >= 0) _port = int.Parse(args[at + 1]);
+        _ui = new() { BusinessUiEnabled = true }; AddChild(_ui);
+        _ui.Authenticate += Authenticate; _ui.Logout += Logout; _ui.Request += OnRequest;
+        _ui.BusinessAuthenticationCancelled += CancelPendingAuthentication;
+        _ui.BusinessOpenRequested += () => Send(BusinessOp.NpcOpen, new BusinessOpenRequest { Npc = _npc });
+        _ui.BusinessChoiceRequested += (dialogue, choice) => Send(BusinessOp.NpcChoose,
+            new BusinessChooseRequest { Npc = _npc, Session = dialogue.Session, Revision = dialogue.Revision, Option = choice.Token });
+        _ui.BusinessCloseRequested += CloseDialogue;
+        _ui.BusinessLeaveRequested += LeaveCharacter;
+        _ui.ShowBusinessLogin("Lua业务联机 · 仅连接本机测试服务器，原新角色初值需可信导入");
+    }
+
+    // Each connection has its own receive queues. A retired reader can never
+    // enqueue a late frame into the current connection's queue.
+    private void RetireConnection()
+    {
+        _connectionGeneration++; _authenticationGeneration++;
+        var retired = _connection; _connection = new(); retired.Dispose();
+        _pending.Clear(); _authPending = _authenticated = _logoutPending = _leaving = false;
+        _pendingDialogue = _pendingSelection = _pendingEvents = null; _selected = 0; _eventCursor = 0;
+    }
+    private void CancelPendingAuthentication()
+    {
+        if (_authPending) RetireConnection();
+    }
+    private async void Authenticate(string user, string password, bool register)
+    {
+        if (_authPending || _logoutPending || _authenticated) return;
+        RetireConnection(); _authPending = true;
+        var connection = _connection; long generation = _connectionGeneration, authentication = _authenticationGeneration;
+        _ui.ClearBusinessPassword();
+        bool connected = await connection.ConnectAsync("127.0.0.1", _port);
+        if (!ReferenceEquals(connection, _connection) || generation != _connectionGeneration || authentication != _authenticationGeneration) return;
+        if (!connected) { ConnectionLost("无法连接本机业务服务器"); return; }
+        Send(register ? Op.AuthRegister : Op.AuthLogin, new AuthRequest { Username = user, Password = password });
+    }
+    private void OnRequest(ushort opcode, object request)
+    {
+        if (!_authenticated || _leaving || request is not Versioned value) return;
+        if (value is CharacterSelectRequest && _pendingSelection is not null) return;
+        Send(opcode, value);
+    }
+    private void Send(ushort opcode, Versioned request)
+    {
+        if (!_connection.Connected) { ConnectionLost(); return; }
+        if (opcode is BusinessOp.NpcOpen or BusinessOp.NpcChoose && (!_authenticated || _selected == 0 || _pendingDialogue is not null)) return;
+        if (_pending.Count >= 32) { _ui.SetStatus("正在等待服务器回复，请稍后再试", true); return; }
+        string id = Guid.NewGuid().ToString("N"); request = request with { RequestId = id };
+        _pending.Add(id, new(opcode, _connectionGeneration, _authenticationGeneration,
+            request is CharacterSelectRequest selection ? selection.CharacterId : _selected));
+        if (opcode is BusinessOp.NpcOpen or BusinessOp.NpcChoose) { _pendingDialogue = id; _ui.SetBusinessBusy(true); }
+        if (opcode == Op.CharacterSelect) { _pendingSelection = id; _ui.SetBusinessBusy(true); }
+        if (opcode == BusinessOp.EventsRequest) _pendingEvents = id;
+        _ = _connection.SendAsync(opcode, request);
+    }
+    private bool Match(string id, ushort opcode, out Pending pending)
+    {
+        if (_pending.TryGetValue(id, out var found) && found.Opcode == opcode && found.Connection == _connectionGeneration && found.Authentication == _authenticationGeneration)
+        { pending = found; return true; }
+        pending = null!; return false;
+    }
+    private void CloseDialogue()
+    {
+        if (_pendingDialogue is string id) _pending.Remove(id);
+        _pendingDialogue = null; _ui.SetBusinessBusy(false);
+        if (_authenticated && _selected != 0) Send(BusinessOp.NpcClose, new EmptyRequest());
+    }
+    private void LeaveCharacter()
+    {
+        if (!_authenticated || _leaving || _selected == 0) return;
+        _pending.Clear(); _pendingDialogue = _pendingSelection = _pendingEvents = null;
+        _selected = 0; _leaving = true; _ui.CloseBusinessLocally(); _ui.SetBusinessBusy(true);
+        Send(Op.CharacterLeave, new EmptyRequest());
+    }
+    private void Logout()
+    {
+        if (_logoutPending) return;
+        if (!_authenticated) { ConnectionLost("已取消登录"); return; }
+        _authenticationGeneration++; _pending.Clear(); _authPending = _authenticated = _leaving = false;
+        _pendingDialogue = _pendingSelection = _pendingEvents = null; _selected = 0; _eventCursor = 0;
+        _logoutPending = true; _ui.ResetBusinessUi(); _ui.ShowBusinessLogin("正在退出登录…");
+        Send(Op.Logout, new EmptyRequest());
+    }
+    private void ConnectionLost(string message = "连接已断开。请重新登录；状态与保存结果需重新向服务器确认。")
+    { RetireConnection(); _ui.ResetBusinessUi(); _ui.ShowBusinessLogin(message); }
+
+    public override void _Process(double delta)
+    {
+        var connection = _connection; long generation = _connectionGeneration;
+        if (connection.Notices.TryDequeue(out _)) { ConnectionLost(); return; }
+        while (ReferenceEquals(connection, _connection) && generation == _connectionGeneration && connection.Incoming.TryDequeue(out var packet)) Handle(packet);
+    }
+    private void Handle(Packet packet)
+    {
+        switch (packet.Opcode)
+        {
+            case Op.AuthResult:
+            {
+                var auth = packet.Json<AuthResult>();
+                if (!_authPending || !(_pending.TryGetValue(auth.RequestId, out var p) && p.Opcode is Op.AuthLogin or Op.AuthRegister && Match(auth.RequestId, p.Opcode, out _))) return;
+                _pending.Remove(auth.RequestId); _authPending = false;
+                if (auth.RuntimeMode != "gs-business-lua55-online-v1") { ConnectionLost("服务器不是已选择的业务模式"); return; }
+                if (!auth.Success) { _ui.SetStatus(auth.Error, true); return; }
+                _authenticated = true; _ui.ShowCharacters(auth.Characters, auth.Username); break;
+            }
+            case Op.CharacterListResult:
+            {
+                var list = packet.Json<CharacterListResult>();
+                if (!_authenticated || _selected != 0 || _leaving || !Match(list.RequestId, Op.CharacterList, out _)) return;
+                _pending.Remove(list.RequestId);
+                if (!list.Success) { _ui.SetStatus(list.Error, true); return; }
+                _ui.ShowCharacters(list.Characters, "已认证账号"); break;
+            }
+            case Op.Result: HandleAction(packet.Json<ActionResult>()); break;
+            case BusinessOp.State:
+            {
+                var state = packet.Json<BusinessActorState>();
+                if (!_authenticated || _leaving || _selected == 0 || _selected != state.CharacterId) return;
+                if (state.RequestId.Length > 0) { if (!Match(state.RequestId, BusinessOp.StateRequest, out _)) return; _pending.Remove(state.RequestId); }
+                _ui.ShowBusinessState(state); RequestEvents(); break;
+            }
+            case BusinessOp.Result:
+            {
+                var result = packet.Json<BusinessResult>();
+                if (!_authenticated || result.CharacterId != _selected || result.RequestId != _pendingDialogue || !Match(result.RequestId, result.RequestOpcode, out _)) return;
+                _pending.Remove(result.RequestId); _pendingDialogue = null; _ui.SetBusinessBusy(false); _ui.ShowBusinessDialogue(result.Dialogue);
+                string message = result.ScriptSucceeded ? "服务器操作已完成" : "操作未完成：" + result.Code;
+                message += result.Saved ? "；当前状态已保存" : "；当前状态尚未确认保存，请查看服务器状态和事件";
+                _ui.SetStatus(message, !result.Saved || !result.ScriptSucceeded); break;
+            }
+            case BusinessOp.Event:
+            {
+                var entry = packet.Json<Jianxia2.Shared.BusinessEvent>();
+                if (_authenticated && entry.CharacterId == _selected && _pendingEvents is not null && entry.Sequence > _eventCursor) _ui.AddBusinessEvent(entry);
+                break;
+            }
+            case BusinessOp.EventsPage:
+            {
+                var page = packet.Json<BusinessEventsPage>();
+                if (!_authenticated || page.CharacterId != _selected || page.RequestId != _pendingEvents || !Match(page.RequestId, BusinessOp.EventsRequest, out _)) return;
+                _pending.Remove(page.RequestId); _pendingEvents = null; _eventCursor = page.Cursor;
+                if (page.RetainedHistoryGap) _ui.SetStatus("部分旧事件已归档；当前角色状态已同步，消息只显示保留窗口。", true);
+                if (page.More) RequestEvents(); break;
+            }
+        }
+    }
+    private void HandleAction(ActionResult result)
+    {
+        if (result.RequestId.Length == 0 && result.Error == "session_replaced" && _authenticated) { ConnectionLost("角色会话已被另一连接接替，请重新登录"); return; }
+        if (!Match(result.RequestId, result.RequestOpcode, out var pending)) return;
+        _pending.Remove(result.RequestId);
+        if (!result.Success && result.Error is "session_expired_or_revoked" or "authentication_required") { ConnectionLost("登录已失效：" + result.Error); return; }
+        if (result.RequestId == _pendingDialogue)
+        {
+            _pendingDialogue = null; _ui.SetBusinessBusy(false); _ui.CloseBusinessLocally();
+            _ui.SetStatus("操作未完成：" + result.Error + "。请重新与NPC交谈。", true);
+        }
+        if (result.RequestId == _pendingSelection)
+        {
+            _pendingSelection = null; _ui.SetBusinessBusy(false);
+            if (result.Success) { _selected = pending.Character; _eventCursor = 0; _pendingEvents = null; }
+        }
+        if (result.RequestId == _pendingEvents) _pendingEvents = null;
+        if (!result.Success) { _ui.SetStatus("操作未完成：" + result.Error, true); if (result.RequestOpcode == Op.CharacterLeave) _leaving = false; return; }
+        if (result.RequestOpcode == Op.Logout && _logoutPending) { ConnectionLost("已退出登录"); return; }
+        if (result.RequestOpcode == Op.CharacterLeave && _leaving) { _leaving = false; _eventCursor = 0; _ui.ResetBusinessUi(); Send(Op.CharacterList, new EmptyRequest()); }
+    }
+    private void RequestEvents()
+    { if (_pendingEvents is null && _authenticated && _selected != 0) Send(BusinessOp.EventsRequest, new BusinessEventsRequest { After = _eventCursor }); }
+    public override void _UnhandledInput(InputEvent e)
+    {
+        if (e is InputEventKey { Pressed: true, Keycode: Key.F12 })
+        {
+            string folder = OS.GetEnvironment("BUSINESS_SCREENSHOT_DIRECTORY");
+            if (folder.Length > 0 && System.IO.Directory.Exists(folder))
+            {
+                using var image = GetViewport().GetTexture().GetImage();
+                string file = System.IO.Path.Combine(folder, "business-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fff") + ".png");
+                if (image.SavePng(file) != Error.Ok) GD.PushError("Business screenshot save failed");
+            }
+            GetViewport().SetInputAsHandled(); return;
+        }
+        if (e is InputEventKey { Pressed: true, Keycode: Key.Escape } && _ui.ModalOpen) { _ui.CloseModal(); GetViewport().SetInputAsHandled(); }
+    }
+    public override void _ExitTree() { _connectionGeneration++; _authenticationGeneration++; _connection.Dispose(); }
+}

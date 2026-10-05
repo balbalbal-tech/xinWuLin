@@ -55,4 +55,4 @@ python3 tools/modern_lua_business/verify_online.py \
   --dotnet /path/dotnet --output /your/fresh-online-acceptance
 ```
 
-见[验收记录](ONLINE_BACKEND_VALIDATION.md)与[机器报告](online-backend-acceptance.json)。Godot真实像素联调在继续；本片不冒称客户端业务界面已经发布。
+见[验收记录](ONLINE_BACKEND_VALIDATION.md)与[机器报告](online-backend-acceptance.json)。后续[Godot业务界面](GODOT_BUSINESS_UI.md)已完成独立引擎与真实鼠键验收；后端本身的验收数字不与UI重复计数。

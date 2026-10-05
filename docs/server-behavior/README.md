@@ -1,6 +1,6 @@
 # 现代 Lua 玩家行为首片
 
-采用官方 Lua 5.5.1 执行来源固定的派生 `OnDeath` 业务入口，实际改变自有 C# 玩家任务、背包及有序事件，并写入独立 JSON 存档。当前范围是事件回放工具，不是已启用的原鱼怪任务、完整地图战斗或游戏客户端入口。
+采用官方 Lua 5.5.1 执行来源固定的派生 `OnDeath` 业务入口，实际改变自有 C# 玩家任务、背包及有序事件，并写入独立 JSON 存档。鱼怪入口仍是派生事件回放，尚无原任务部署绑定证明；李丰收学习、进阶、遗忘及有限传送已接入显式Godot业务界面，完整地图战斗仍未接通。
 
 - [产品路线与原文证据](MODERN_LUA_MIGRATION_PLAN.md)
 - [完整功能覆盖矩阵](FEATURE_COVERAGE.md)
@@ -9,7 +9,8 @@
 - [NPC启用/出生/绑定来源链](NPC_LEARNING_PLAN.md)
 - [NPC进阶、遗忘与退款闭环](NPC_ECONOMY_VALIDATION.md)
 - [NPC三目的地传送与真实成员状态](NPC_TRANSFER_VALIDATION.md)
-- [真实认证与角色归属的联机后端（Godot业务UI另行发布）](ONLINE_BACKEND.md)
+- [真实认证与角色归属的联机后端](ONLINE_BACKEND.md)
+- [已实机验收的Godot业务界面](GODOT_BUSINESS_UI.md)
 - [精确来源和派生规则](../../server-business/ModernLua/data/sources.json)
 
 ## 已证业务
