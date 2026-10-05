@@ -1,0 +1,30 @@
+{
+  "result": {
+    "branches": 11,
+    "directCalls": 48,
+    "dotnetExecuted": false,
+    "evidenceNegativeCases": 5,
+    "functionHashes": 14,
+    "gapGroups": 6,
+    "headerPins": 2,
+    "managedPins": 15,
+    "originalExecuted": false,
+    "pltBindings": 5,
+    "providerCallLists": 2,
+    "ranges": 31,
+    "runtimeImplementation": false
+  },
+  "files": [
+    "docs/gs-foundation/epoll-event-contract/MANIFEST.sha256",
+    "docs/gs-foundation/epoll-event-contract/README.md",
+    "docs/gs-foundation/epoll-event-contract/evidence.json",
+    "docs/gs-foundation/epoll-event-contract/proposed-scope.json",
+    "docs/gs-foundation/epoll-event-contract/source-boundary.asm",
+    "docs/gs-foundation/epoll-event-contract/verification.json",
+    "tools/gs_epoll_event_contract/verify.py"
+  ],
+  "productionChanged": false,
+  "priorFreezesChanged": false,
+  "runtimeOrNativeTestsRun": false,
+  "implementationStatus": "Static contract; proposed runtime slice is not implemented here"
+}

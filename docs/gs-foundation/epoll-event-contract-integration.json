@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "stage": 168,
+  "parentBaseline": "5f7cb0487c7dd3c56a3fe091e5f1b83ef6ce8229",
+  "manifestSha256": "aeb834c2ff4c2d93b60c6968a82413a632b37e765b02df8d07c8e22d34cc38c9",
+  "payloadFiles": 7,
+  "sourceOnly": true,
+  "runtimeImplementationAccepted": false,
+  "parentIndependentValidation": {
+    "ranges": 31,
+    "directCalls": 48,
+    "functionHashes": 14,
+    "branches": 11,
+    "pltBindings": 5,
+    "providerCallLists": 2,
+    "managedPins": 15,
+    "installedHeaderPins": 2,
+    "currentGapGroups": 6,
+    "negativeCases": 5,
+    "originalExecuted": false,
+    "dotnetExecuted": false
+  },
+  "findings": [
+    "Original scratch is contiguous12 bytes per record, retains capacity on shrink and equal resize, fills only added elements, and grows size+max(size,additional). A NEW logical limit32 can requirecapacity62/744bytes.",
+    "Scratch logical Count remains remaining after wait; it is not the returned event count. Negative wait produces source0 with no appended output but does not prove untouched scratch.",
+    "Actual epoll_wait timeout0 returns packed flags/data copied to16-byte output; no AddRef or Release. Raw keys and event access lifetime are distinct from installed cleanup ownership.",
+    "A live installed event scope must reject Release before retirement, without creating PendingFailure; candidate/body/buffer matching and generation remain actual held identities.",
+    "The combined provider may preserve an owning accepted prefix after event failure. Borrowed event records must not consume those owners."
+  ],
+  "nextBoundary": "Implement actual packed backing and synchronous event borrow in a separate tested slice. Combined provider/application sessions remain later.",
+  "serverReady": false
+}
