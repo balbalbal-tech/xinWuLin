@@ -1,5 +1,7 @@
 # Shortest evidence-backed route to a running GS-compatible server
 
+> Product direction updated 2026-10-05: the active goal is player-visible behavior equivalence using our C# server and official Lua 5.5.1. See the [modern business migration](../server-behavior/README.md) and [coverage matrix](../server-behavior/FEATURE_COVERAGE.md). The original-name/old-VM reconstruction sequence below is retained as historical evidence, not the current required implementation route. Its two platform-paused branches remain paused. The new derived business entry does not prove original deployment, full world startup or client readiness.
+
 The full reconstructed service is **not ready to start and accept a game client**. Building `server/Jianxia2.Server.csproj` proves code integration; its existing Program remains the historical fixture. Executable inspection tools and component tests are distinct from a recovered startup.
 
 ## Actual original startup ordering, still requiring implementations

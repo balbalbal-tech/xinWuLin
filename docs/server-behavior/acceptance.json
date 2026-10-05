@@ -1,0 +1,60 @@
+{
+  "runtime": "Lua 5.5.1",
+  "officialSourceSha256": "1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce",
+  "managed": {
+    "runtime": "Lua 5.5.1",
+    "scenarios": 15,
+    "assertions": 158,
+    "passed": [
+      "official-version-and-source-provenance",
+      "bounded-file-single-handle-and-exact-limits",
+      "task-condition-golden-and-repeat",
+      "two-players-generation-and-exclusive-save",
+      "NEW-capacity-failure-preserves-source-order",
+      "managed-exception-native-protection-and-prefix-persistence",
+      "throwing-exception-message-stays-inside-managed-callback",
+      "storage-failure-is-visible-without-in-memory-rollback",
+      "reentry-close-during-call-and-disposal",
+      "NEW-shared-snapshot-flushes-earlier-unsaved-player-effects",
+      "actual-file-replacement-failure",
+      "syntax-bytecode-unknown-capabilities-and-context",
+      "argument-validation-and-byte-strings",
+      "instruction-and-memory-bounds",
+      "save-guards-and-explicit-missing-task"
+    ],
+    "scope": "derived entry; NEW failure policies separately labeled"
+  },
+  "separateProcesses": 4,
+  "persistedStateAndMessageEquality": true,
+  "nativeProtectedRuns": 10000,
+  "nativeLifetimes": 500,
+  "addressAndUndefinedSanitizers": "passed",
+  "leakSanitizer": "not run: tracing-incompatible environment",
+  "sourceFiles": {
+    "server-business/ModernLua/BoundedFile.cs": "3376735f0e6be7675d3116e5e8ae5540d5be0873aa971b469e0c3df5ec0c726e",
+    "server-business/ModernLua/FishTaskService.cs": "02be8f10b399967cc53a9f408c41ef4986661648aee1b40cfeb8ef523d0025c5",
+    "server-business/ModernLua/Jianxia2.BusinessScripts.csproj": "1b8d88ec031d2177fb31cfe28fe6f37df0d5aa21cd999eb8b82ed8e13e2044ac",
+    "server-business/ModernLua/LUA-LICENSE.txt": "d1f51991ae78b089d96ed969246ddaa2b95fccda29a567b4235dfbd3335b81f3",
+    "server-business/ModernLua/LuaVm.cs": "b05de76fee27e16860637b0853a30c3c6901ae25b0d750eb0cfd6bcb385c10ac",
+    "server-business/ModernLua/VerifiedEntry.cs": "8c2f0fb1f6e5e9ae03fb58b1206a94a1199fafbb47d568589c2e18dcb2d387be",
+    "server-business/ModernLua/data/fish-chief.ondeath.base64": "6ca89db06a61b545a8ba83a85012fcb4298c01d2cc2c22001ba1ba5702acbb95",
+    "server-business/ModernLua/data/fish-chief.source.base64": "e7dd135f31c3385fbad0af666359d65f1e72b5871cacebbd7381db1aa6e49f40",
+    "server-business/ModernLua/data/sources.json": "294ff2216650f3f76afcb9677d8c5892257441a2e485f087b4a94e8e831a4e7b",
+    "server-business/ModernLua/data/task-var-id.source.base64": "1ae4b0001a5beb9196883e02d98fe92604e557308a256cdeee1d300245461bac",
+    "server-business/ModernLua/native/business_lua.c": "ff5ff51a367d153b6055cb63f49ec476b703593b765d3848252b18769332dd7d",
+    "tools/modern_lua_business/Jianxia2.BusinessScripts.Cli.csproj": "b3c8c032bbe753f5b0d3ece597c1bfdf330d1c434497833aa1629d30971affd4",
+    "tools/modern_lua_business/Program.cs": "a4e4d5b53d15104041f9e56aea2af52b58403b4e56aa7fb8b3bee475e1f95deb",
+    "tools/modern_lua_business/build_native.py": "30fc12e7ab75840b42881b464ea93d9160afe7f9ffee5af5a38d50fac5758e7f",
+    "tools/modern_lua_business/verify.py": "9f8ade812c8e73d547678585c19dfdf7d6a7c00999267c6219b982788bf11e9f",
+    "tests/BusinessScripts/Jianxia2.BusinessScripts.Tests.csproj": "b3c8c032bbe753f5b0d3ece597c1bfdf330d1c434497833aa1629d30971affd4",
+    "tests/BusinessScripts/Program.cs": "b8d8c3165eea44773164ae0f8170d499ae88dbc0d452d8eff4b2bf2e44de55e3",
+    "tests/BusinessScripts/native_bridge_test.c": "d55ebbab6704ebda63fc13261518a60723a9729c741368affe6033cb7b867848"
+  },
+  "legacyRegression": {
+    "releaseBuild": "passed, 0 warnings/errors",
+    "helpEntry": "unchanged legacy demo",
+    "unchangedSourceAndDataFiles": 333,
+    "oldGameplaySuiteRerun": false
+  },
+  "review": "Two independent review findings fixed and re-reviewed; no remaining blocking finding reported"
+}

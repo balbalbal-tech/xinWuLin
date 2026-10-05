@@ -1,0 +1,28 @@
+{
+  "sourceRepository": "balbalbal-tech/gs",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "files": [
+    {
+      "path": "script/江南区/东海海滨一/npc/鱼怪头目.lua",
+      "gitBlob": "15e7f97191248ea7add939050c7739855bbcfced",
+      "bytes": 445,
+      "sha256": "f1eee5ef594d23db4f2564dca2add25cfb066912a79ef2804d1e91ddbea3d9f8",
+      "base64File": "fish-chief.source.base64"
+    },
+    {
+      "path": "script/task/world/task_var_id.lua",
+      "gitBlob": "729ddcfd5f13ebefa1f62be12350af2f614efc30",
+      "bytes": 1181,
+      "sha256": "5da06ae811955f66fe3ca9e6a55d1b86466bec5e03c7c2c83147f507ec6c5fd5",
+      "base64File": "task-var-id.source.base64"
+    }
+  ],
+  "module": {
+    "file": "fish-chief.ondeath.base64",
+    "bytes": 321,
+    "sha256": "76b2894b9e964c6614f8765f096cd1e02eebee26d0b7f915598aaff8b6d7282f",
+    "rule": "Fixed ASCII header + local TASK_YZ_FOUR = 149 + exact original bytes from function OnDeath() to EOF",
+    "messageEncoding": "GBK"
+  },
+  "scope": "Derived OnDeath entry only; deployment, attribution, GetTask absent and AddItem failure semantics unproven"
+}

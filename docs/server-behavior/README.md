@@ -1,0 +1,53 @@
+# 现代 Lua 玩家行为首片
+
+采用官方 Lua 5.5.1 执行来源固定的派生 `OnDeath` 业务入口，实际改变自有 C# 玩家任务、背包及有序事件，并写入独立 JSON 存档。当前范围是事件回放工具，不是已启用的原鱼怪任务、完整地图战斗或游戏客户端入口。
+
+- [产品路线与原文证据](MODERN_LUA_MIGRATION_PLAN.md)
+- [完整功能覆盖矩阵](FEATURE_COVERAGE.md)
+- [本片验收报告](VALIDATION.md)
+- [精确来源和派生规则](../../server-business/ModernLua/data/sources.json)
+
+## 已证业务
+
+只有任务149为1时：先设为2，再请求增加GDP `(2,0,304)` 数量1，然后依次发出 `Msg2Player`、`TaskTip` 的“抽取魔兽之精华”。消息保留原GBK字节。显式状态0/2不触发奖励，重复回放不会重复增加物品。
+
+原鱼怪入口和常量文件的Git blob均逐字节核验。派生模块由固定ASCII声明、149局部常量及原文件 `function OnDeath()` 到EOF的原字节构成。原Include图没有加载；无空Include或假成功宿主。
+
+## 构建与验收
+
+验收平台：Linux x64、C99编译器、Python 3.12、.NET SDK 8。当前未验证Windows/macOS桥库构建。无需NuGet新包。Lua源码从官方地址下载，精确检查SHA256后在workspace构建；不安装系统级库。
+
+```bash
+curl --fail --location https://www.lua.org/ftp/lua-5.5.1.tar.gz -o /your/workspace/lua-5.5.1.tar.gz
+python3 tools/modern_lua_business/verify.py \
+  --archive /your/workspace/lua-5.5.1.tar.gz \
+  --dotnet /path/to/dotnet \
+  --output /your/workspace/fresh-lua55-acceptance
+```
+
+输出目录必须新建。脚本串行构建并记录日志、来源哈希、C#测试、四个独立进程的真实存档回放及原生ASan/UBSan结果。LeakSanitizer未作为本环境验收项。
+
+单独使用已构建工具：
+
+```bash
+export LD_LIBRARY_PATH=/your/workspace/fresh-lua55-acceptance/native
+dotnet tools/modern_lua_business/bin/Release/net8.0/Jianxia2.BusinessScripts.Cli.dll \
+  init server-business/ModernLua/data /your/new/business-save 777 3 1 5
+dotnet tools/modern_lua_business/bin/Release/net8.0/Jianxia2.BusinessScripts.Cli.dll \
+  replay server-business/ModernLua/data /your/new/business-save 777 3
+dotnet tools/modern_lua_business/bin/Release/net8.0/Jianxia2.BusinessScripts.Cli.dll \
+  inspect server-business/ModernLua/data /your/new/business-save
+```
+
+`init`最后四参为玩家ID、代次、显式任务149状态、NEW测试背包槽数。它是受控业务回放创建，不是账户认证、角色登录或原任务接取。已有存档禁止重新seed；未知玩家、过时代次和缺失任务状态明确拒绝。含历史`state.json`的目录拒绝使用。
+
+## 桥接与 NEW 策略
+
+- 所有Lua错误、参数检查和压栈均在原生保护调用内；托管回调只交换普通值和长度明确的字节数组。托管异常被捕获为状态，回到C之后才产生Lua错误，不让longjmp穿越托管帧
+- 仅构建Lua核心+lauxlib；不编入基础、IO、OS、package、debug、coroutine等库。只注册五个宿主API。文本模块白名单、哈希、内存/指令限额及未知全局错误不是完整不可信代码沙箱的保证
+- NEW C#上下文绑定玩家及代次；首片不支持脚本自行切换PlayerIndex、重入、yield或异步挂起。未知原击杀/组队归属未被猜补
+- NEW包容量策略：满包返回0且不新增物品；源脚本忽略返回，已设置的任务2及两条消息继续保留。这只验证当前host策略和原控制流组合，不证明原满包规则
+- NEW异常策略：托管异常终止当前Lua调用；已发生的任务/物品修改不回滚。运行返回后，无论成功/失败，都尝试持久化可观察前缀。该文件是NEW共享快照：玩家A保存失败留下的内存效果，也会随玩家B后续成功Save一起持久化，不是每玩家独立事务
+- 保存采用独占持有、临时文件、Flush(true)、同目录替换。保存失败明确返回Saved=false，内存保留已发生效果；进程重开读取先前成功快照。未声称崩溃期间、目录fsync、断电或跨主机数据库事务保证
+
+Lua版权与MIT全文见[许可](../../server-business/ModernLua/LUA-LICENSE.txt)。该许可不覆盖GS脚本；原项目资源沿用既有用户授权范围。历史默认demo、原存档格式和已发布基础功能均保留。两个平台暂停分支仍保持暂停。

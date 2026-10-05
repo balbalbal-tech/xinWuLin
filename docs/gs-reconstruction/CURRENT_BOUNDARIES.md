@@ -1,5 +1,7 @@
 # Current reconstruction boundaries
 
+> Product direction updated 2026-10-05: the active goal is player-visible behavior equivalence using our C# server and official Lua 5.5.1. See the [modern business migration](../server-behavior/README.md) and [coverage matrix](../server-behavior/FEATURE_COVERAGE.md). The original-name/old-VM reconstruction sequence below is retained as historical evidence, not the current required implementation route. Its two platform-paused branches remain paused. The new derived business entry does not prove original deployment, full world startup or client readiness.
+
 NPC template status recorded 2026-10-04 against published commit `cb11f45c9f6586a351fbebdc81011cb2247edee1`. Independent module acceptance is linked below and in the foundation index.
 
 ## NPC template continuation: paused
