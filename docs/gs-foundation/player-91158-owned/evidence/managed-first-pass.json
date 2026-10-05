@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "status": "ACTUAL_FIRST_NEW_DEBUG_RELEASE_PASSED",
+  "sdk": "8.0.425",
+  "runtime": "8.0.31",
+  "sourceInputs": [
+    {
+      "path": "docs/gs-foundation/player-91158-contract/README.md",
+      "sha256": "b596c3e04148cd4a363d1bd42de3e4e7223784acedc65778903ff6fbb2882e76"
+    },
+    {
+      "path": "docs/gs-foundation/player-91158-contract/evidence/contract.json",
+      "sha256": "8decdbc8e7bbfdc85155a9b059a146d374280486c7ad6d74110bc021d0987ca5"
+    },
+    {
+      "path": "docs/gs-foundation/player-91158-contract/evidence/delivery-whitelist.json",
+      "sha256": "85bacbabb173b6398bc0394ffded89c3f5c07fbe5f1ecf70a7bb129e904062c7"
+    },
+    {
+      "path": "docs/gs-foundation/player-91158-contract/evidence/function-spans.json",
+      "sha256": "4f64f445e5f10d9219f48a6330a22b17e632b88b4c8e1e575be6b4fbcde38553"
+    },
+    {
+      "path": "docs/gs-foundation/player-91158-contract/evidence/managed-prefix48-plan.json",
+      "sha256": "b0aeaf57cc4d4e44f92171cc8bf70eede4c04e1785b25a011975feea29c50e23"
+    },
+    {
+      "path": "docs/gs-foundation/player-91158-contract/evidence/verification-summary.json",
+      "sha256": "33b646dbe3e12bf340d576c3dd0c4eab78a4b2cf2b47a91a93a993754c82e22f"
+    },
+    {
+      "path": "docs/gs-foundation/player-91158-owned/README.md",
+      "sha256": "8d5904139ced3ee8226f8349fabbf579cef905274434a08c17667062f7f186b1"
+    },
+    {
+      "path": "docs/gs-foundation/player-91158-owned/evidence/adapter-contract.json",
+      "sha256": "73453fffc28db883ecf5a12c47c0ab9d321ad73cd31b0124b9a8006ad9344612"
+    },
+    {
+      "path": "docs/gs-foundation/player-91158-owned/evidence/delivery-whitelist.json",
+      "sha256": "074b9fc716dd49eb8908a1a0c3c0ad8684d7a7edab1bfa5483eb1eb4798bf4c7"
+    },
+    {
+      "path": "docs/gs-foundation/player-91158-owned/evidence/dependency-baseline.json",
+      "sha256": "f88fbff5e70ccfdc35d44cc92dbefdda9fa81c08aabae694bd0daa779649daef"
+    },
+    {
+      "path": "docs/gs-foundation/player-cohort-875a8/evidence/parent-cleanup-audit.json",
+      "sha256": "9de69f302a066d29a3f6cad8ca00227261225d3325211fd6cac62137f0a5e4bb"
+    },
+    {
+      "path": "server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj",
+      "sha256": "82c53cafe721a7a6333adab3ee7360f8b4cc59314ddd42ff0800b2c5b1460f05"
+    },
+    {
+      "path": "server/GS/ActorSubobjects/Recovered_NpcIndexSetupFragment.cs",
+      "sha256": "58ce159ca3270a1f50235b78dff24ba838c9b4b96bda0fd4307f2e21cd2d8800"
+    },
+    {
+      "path": "server/GS/ActorSubobjects/Recovered_OwnerSubobject.cs",
+      "sha256": "0cfabec20671e41b94ac290f1d3c9e999f84975d0cce0f12de242d6a6e013a07"
+    },
+    {
+      "path": "server/GS/PlayerChild91158/GsFoundation.PlayerChild91158.csproj",
+      "sha256": "9008023f53a548f56adab53f007cef76e28e5dc67d81adc6ee1ab07917aff80b"
+    },
+    {
+      "path": "server/GS/PlayerChild91158/Recovered_PlayerChild91158.cs",
+      "sha256": "454aa35ba4675595720eac5495d1869426286e4c2aaf27b81bfaaa51140eae5e"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild91158/GsFoundation.PlayerChild91158.Tests.csproj",
+      "sha256": "3981ca303567b2533b40e246b23a8ec7d1da3aa38c5e94edda30149036be182f"
+    },
+    {
+      "path": "tests/GsFoundation.PlayerChild91158/Program.cs",
+      "sha256": "a34958a980782feeb431e6338d7a1bd0bf96634e3b05ebecca18e95ef026fbe2"
+    },
+    {
+      "path": "tools/gs_network/verify_elf.py",
+      "sha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4"
+    },
+    {
+      "path": "tools/gs_player_91130_contract/verify_elf.py",
+      "sha256": "c53072ca72a9d6c63d576d3cbaa20004da44d971458da0adceb9f4d8aa8b5820"
+    },
+    {
+      "path": "tools/gs_player_91158_contract/check_whitelist.py",
+      "sha256": "d1ecb692fc37b0ac5544a2c7035693133bd92c14798f56a4d170587ec2f17862"
+    },
+    {
+      "path": "tools/gs_player_91158_contract/verify_elf.py",
+      "sha256": "d381509e6ab3078b5336841654617da784f09da4a5c1f43c98fb6c230809dc0f"
+    },
+    {
+      "path": "tools/gs_player_91158_owned/check_contract.py",
+      "sha256": "64744edc6018174d0706bd104d200b17632400f006cb4e67d64c3f3fbb3e59f5"
+    },
+    {
+      "path": "tools/gs_player_91158_owned/check_whitelist.py",
+      "sha256": "5d2c67bd3e67faed50ab0f2418a1ec59d55772de778d0d2c046930b941194fba"
+    },
+    {
+      "path": "tools/gs_player_91158_owned/prepare_isolated_validation.py",
+      "sha256": "f19ec1c4931d52174a12e5813ecbe8a5b1254974db3db3cf7bb55a25a2845ae0"
+    },
+    {
+      "path": "tools/gs_player_91158_owned/run_checks.py",
+      "sha256": "cdc291206802b34de790bcaec389d1cc9de4729f8b2853d9690cdc0bae48e428"
+    },
+    {
+      "path": "tools/gs_player_91158_owned/test_compiled_mutants.py",
+      "sha256": "f02d74850c02adc8d238044f38bb13a0918cdd7417ad5ea017ddefa1db6e4f95"
+    }
+  ],
+  "sourceInputDigest": "8da808e354c1e71cd0ee5b047e97e67ccff076bbd445507755d8ca47aacc19a0",
+  "sourceInputsUnchangedAfterRun": true,
+  "checks": [
+    {
+      "check": "published-inputs",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tools/gs_player_91158_owned/check_whitelist.py",
+        "--dependencies-only",
+        "--published-root",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/target"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "a7635b1c3c12599bdec532da154584e4b0f5472c5ba0536c566d4698e7956522",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "PASS: exact14 unchanged published dependencies; zero shared changes"
+    },
+    {
+      "check": "published-static-proof",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tools/gs_player_91158_contract/verify_elf.py",
+        "--elf",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-inputs/SO2GameSvrD.unpacked.elf"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "33b646dbe3e12bf340d576c3dd0c4eab78a4b2cf2b47a91a93a993754c82e22f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "  \"managedBuilds\": 0,\n  \"inventoryReduction\": 0,\n  \"next91168Followed\": false\n}"
+    },
+    {
+      "check": "adapter-contract",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "tools/gs_player_91158_owned/check_contract.py"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "7a3b1e826339776e6221dc607a94b35a10c08cb3cf559493b85ac8657aac6f58",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "PASS: actual borrowed root then BYTE/DWORD;13 typed/scalar bytes;3-byte Unknown gap; complete empty source cleanup versus NEW reference release; 54 source/contract negatives"
+    },
+    {
+      "check": "build-Debug",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91158/GsFoundation.PlayerChild91158.Tests.csproj",
+        "-c",
+        "Debug",
+        "-m:1"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "45b11d3aabcd2a875463c74d5b5e1d2097e265280e041db6c81bd35edf40c614",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:05.58"
+    },
+    {
+      "check": "managed-Debug",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91158-owned/bin/tests/Debug/net8.0/GsFoundation.PlayerChild91158.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91158-owned/runtime/checks-first/managed-Debug.json"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "4502c7e67d5638e77ef7f042e1d5e08846b3efa04a9a747eca0ea417d89ce982",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "PASS: 3049 assertions; 4 prefixes; 32 injected failure cases (7 constructor, 3 cleanup, 21 retained rollback pairs, 1 partial poison)"
+    },
+    {
+      "check": "build-Release",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "build",
+        "tests/GsFoundation.PlayerChild91158/GsFoundation.PlayerChild91158.Tests.csproj",
+        "-c",
+        "Release",
+        "-m:1"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "6bef40e98fa9b25f8e5f3f4acb9a7b20a09236708922cbea68c6f9b778cb639e",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:05.44"
+    },
+    {
+      "check": "managed-Release",
+      "command": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet-8.0.425/dotnet",
+        "runtime/gs-foundation/player-91158-owned/bin/tests/Release/net8.0/GsFoundation.PlayerChild91158.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-staging/gs-player-91158-owned/runtime/checks-first/managed-Release.json"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "stdoutSha256": "4502c7e67d5638e77ef7f042e1d5e08846b3efa04a9a747eca0ea417d89ce982",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": "PASS: 3049 assertions; 4 prefixes; 32 injected failure cases (7 constructor, 3 cleanup, 21 retained rollback pairs, 1 partial poison)"
+    }
+  ],
+  "receipt": {
+    "schemaVersion": 1,
+    "checks": 7,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "newSuiteOnly": true,
+    "sharedProductionDeltaFiles": 0,
+    "goldenSha256": "a6e421f5fbac0201a3cb3073758173b6d3ecbc3d06cf31dcd7aaaff7d687b062",
+    "exactDebugReleaseJson": true,
+    "exactDebugReleaseStdout": true,
+    "exactDebugReleaseStderr": true,
+    "sourceAndDependencyBytesUnchanged": true,
+    "originalCodeExecuted": false
+  },
+  "result": {
+    "schemaVersion": 1,
+    "status": "passed",
+    "assertionCount": 3049,
+    "knownnessPrefixes": 4,
+    "constructorFailureBoundaries": 7,
+    "directCleanupFailureBoundaries": 3,
+    "retainedRollbackPairs": 21,
+    "matrixInjectedFailureCases": 31,
+    "extraPartialPoisonFailureCases": 1,
+    "totalInjectedFailureCases": 32,
+    "sourceEntry": "b8b8ac",
+    "sourceCleanupEntry": "b8b8d8",
+    "playerOffset": "91158",
+    "representedExtent": 13,
+    "unknownPlacementGapBytes": 3,
+    "sourceWriteOffsets": [
+      0,
+      12,
+      8
+    ],
+    "nativeCleanupObjectReads": 0,
+    "nativeCleanupObjectWrites": 0,
+    "nativeCleanupCalls": 0,
+    "nativeOwnerAddressBytesKnown": false,
+    "actualScalarPoison": "a5",
+    "typedSameBorrowedPlayerVerified": true,
+    "snapshotsAndViewInvalidationVerified": true,
+    "rollbackIsNewPolicy": true,
+    "nativeSizeKnown": false,
+    "sourceClassNameKnown": false,
+    "originalCodeExecuted": false,
+    "originalEhInferred": false,
+    "fullPlayerClaimed": false
+  },
+  "allBuildsZeroWarningsZeroErrors": true,
+  "productionRevisionsDuringFirstRun": 0,
+  "testRevisionsDuringFirstRun": 0,
+  "compiledMutantsCompleted": false,
+  "parentAcceptanceCompleted": false
+}

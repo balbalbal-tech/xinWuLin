@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "authority": "PROVED_THREE_WRITES_EMPTY_CLEANUP_WITH_NEW_BORROWED_REFERENCE_LIFETIME",
+  "sourceContract": "docs/gs-foundation/player-91158-contract/evidence/contract.json",
+  "sourceContractSha256": "8decdbc8e7bbfdc85155a9b059a146d374280486c7ad6d74110bc021d0987ca5",
+  "sourceEntry": 12105900,
+  "sourceCleanupEntry": 12105944,
+  "sourcePlayerOffset": 594264,
+  "representedExtent": 13,
+  "nativeSize": null,
+  "provedClassName": null,
+  "constructorWrites": [
+    {
+      "site": 12105920,
+      "offset": 0,
+      "width": 8,
+      "kind": "PlayerReference",
+      "value": "actual second argument"
+    },
+    {
+      "site": 12105927,
+      "offset": 12,
+      "width": 1,
+      "kind": "Scalar",
+      "value": 0
+    },
+    {
+      "site": 12105935,
+      "offset": 8,
+      "width": 4,
+      "kind": "Scalar",
+      "value": 0
+    }
+  ],
+  "unknownPlacementRanges": [
+    [
+      13,
+      16
+    ]
+  ],
+  "sourceOwner": {
+    "actualTypedPlayerRequired": true,
+    "numericNativeAddress": null,
+    "borrowed": true,
+    "dereferenced": false,
+    "disposed": false
+  },
+  "sourceCleanup": {
+    "completeEmptyBody": true,
+    "objectReads": 0,
+    "objectWrites": 0,
+    "calls": 0,
+    "branches": 0,
+    "allocationReleases": 0
+  },
+  "newConstructionPoints": [
+    [
+      "BeforeSourceWrite",
+      0
+    ],
+    [
+      "BeforeSourceWrite",
+      1
+    ],
+    [
+      "BeforeSourceWrite",
+      2
+    ],
+    [
+      "AfterSourceWrite",
+      0
+    ],
+    [
+      "AfterSourceWrite",
+      1
+    ],
+    [
+      "AfterSourceWrite",
+      2
+    ],
+    [
+      "BeforePublication",
+      0
+    ]
+  ],
+  "newCleanupPoints": [
+    [
+      "BeforeSourceCleanup",
+      0
+    ],
+    [
+      "AfterSourceCleanup",
+      0
+    ],
+    [
+      "BeforeManagedDrop",
+      0
+    ]
+  ],
+  "sourceKnownPrefixes": [
+    0,
+    8,
+    9,
+    13
+  ],
+  "constructorWriteOrder": [
+    0,
+    12,
+    8
+  ],
+  "managedOwnerObservationDependency": "Recovered_OwnerObservation<TOwner>",
+  "newCleanup": {
+    "invalidatesViewsAtStart": true,
+    "dropsOnlyMemberRootReference": true,
+    "doesNotDisposeBorrowedRoot": true,
+    "readsActualReferencePresence": 1,
+    "referenceAssignments": 1,
+    "droppedReferenceCount": "1 iff actual reference present, otherwise0",
+    "scalarFieldsCleared": false,
+    "noSourceNonfreshGuardInvented": true,
+    "retainsActualMemberOnFailure": true,
+    "repeatSuccessfulReleaseInert": true
+  },
+  "newConstructorRollback": {
+    "reusesProvedEmptyBody": true,
+    "notNativeEh": true,
+    "operationExceptionFirst": true,
+    "retainedSameMemberSecond": true,
+    "originalExceptionIdentityPreservedOnSuccessfulRollback": true
+  },
+  "limits": {
+    "fixed46Modified": false,
+    "next91168Implemented": false,
+    "prefix48Implemented": false,
+    "nativeEhClosed": false,
+    "prior910d0CleanupKnowledge": "Unknown",
+    "independentUnresolvedBeforeAcceptance": 14,
+    "independentUnresolvedRecordedHere": 14,
+    "sharedSourceChanges": 0,
+    "originalCodeExecuted": false,
+    "worlddbUsed": false,
+    "pausedColumn16Touched": false
+  }
+}

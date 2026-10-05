@@ -1,0 +1,23 @@
+<Project>
+  <PropertyGroup>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/player-91158-owned/bin/tests/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../../runtime/gs-foundation/player-91158-owned/obj/tests/</BaseIntermediateOutputPath>
+  </PropertyGroup>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>GsFoundation.PlayerChild91158.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+    <RestoreIgnoreFailedSources>true</RestoreIgnoreFailedSources>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../server/GS/PlayerChild91158/GsFoundation.PlayerChild91158.csproj" />
+    <None Include="../../docs/gs-foundation/player-91158-contract/evidence/contract.json" Link="testdata/contract.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../docs/gs-foundation/player-91158-contract/evidence/function-spans.json" Link="testdata/function-spans.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+</Project>

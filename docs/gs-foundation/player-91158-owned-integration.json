@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "stage": 171,
+  "parentBaseline": "bc18842986da1bfe82e2bc8972a2c1bc04552502",
+  "manifestSha256": "1794e08fba5db9fe6e1da317f9ea1c7006baaa832de809036c5865e6dec127c5",
+  "sourceOnlyFrozenFiles": 30,
+  "payloadFiles": 16,
+  "exactDependencies": 14,
+  "productionChanges": {
+    "shared": 0,
+    "newSourceAndProjectFiles": 2
+  },
+  "parentIndependentValidation": {
+    "sourceOnlyFiles": 30,
+    "configurations": [
+      "Debug",
+      "Release"
+    ],
+    "perConfiguration": {
+      "assertions": 3049,
+      "knownnessPrefixes": 4,
+      "boundedFailures": 32,
+      "warnings": 0,
+      "errors": 0
+    },
+    "failureComposition": {
+      "construction": 7,
+      "release": 3,
+      "retainedRollbackPairs": 21,
+      "partialPoison": 1
+    },
+    "rawOutputsIdentical": true,
+    "originalNegativeCases": 169,
+    "adapterNegativeCases": 54,
+    "cleanServer": {
+      "publishedSourceCommit": "bc18842986da1bfe82e2bc8972a2c1bc04552502",
+      "sourceFiles": 320,
+      "overlays": [
+        {
+          "path": "server/GS/PlayerChild91158/GsFoundation.PlayerChild91158.csproj",
+          "sha256": "9008023f53a548f56adab53f007cef76e28e5dc67d81adc6ee1ab07917aff80b"
+        },
+        {
+          "path": "server/GS/PlayerChild91158/Recovered_PlayerChild91158.cs",
+          "sha256": "454aa35ba4675595720eac5495d1869426286e4c2aaf27b81bfaaa51140eae5e"
+        }
+      ],
+      "mainCompileItems": 197,
+      "mainAllowUnsafeBlocks": false,
+      "excludedDirectories": [
+        "GS/TransportBuffer/",
+        "GS/SetupPayload/",
+        "GS/SetupSendLinuxX64/",
+        "GS/SocketStartup/",
+        "GS/AsyncStream/"
+      ],
+      "dependencyDlls": {
+        "GsFoundation.TransportBuffer.dll": "1ea4eb52204f69dcd871c374fe292b8525fe76caf7ca2962ca8b211acd2f6a25",
+        "GsFoundation.SetupPayload.dll": "b88e319895fe6e1f62c3b029fb89b8cbd3e6581785147adea5c4248874f8bfbf",
+        "GsFoundation.SetupSend.LinuxX64.dll": "cabc34b71a391f4e68bed5063731db3bd03f82a308311cc12469c497481ed984",
+        "GsFoundation.SocketStartup.dll": "f3d7c6e638ae766c8ec8de636d1cb18c3dfb46cf170c686d9cd392a763a4b665",
+        "GsFoundation.AsyncStream.dll": "4184731a664de293909669b5212ff4b543b655ff60bf200b23be858649b9d414"
+      },
+      "warnings": 0,
+      "errors": 0,
+      "serverExecuted": false,
+      "originalGsExecuted": false
+    }
+  },
+  "workerValidation": {
+    "actualBuilds": 17,
+    "warnings": 0,
+    "errors": 0,
+    "compiledBehavioralMutants": 14,
+    "passingBaselineMatchesGolden": true,
+    "sourceOrTestCorrectionsAfterFirstPass": 0,
+    "unrelatedHistoricalSuitesAdded": 0
+  },
+  "implementedBoundary": "The same actual typed borrowed root is stored first, then BYTE+0xc and DWORD+8 are cleared. Original cleanup is a completely proved empty member function. NEW drop only releases this member reference and never disposes the root.",
+  "unknown": [
+    "Numeric native pointer bytes",
+    "Trailing3 placement bytes",
+    "Original class/type/sizeof and native EH"
+  ],
+  "independentInventory": {
+    "denominator": 61,
+    "beforeUnresolved": 14,
+    "afterUnresolved": 13,
+    "newlyAcceptedPosition": 49,
+    "remainingPositions": [
+      47,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61
+    ],
+    "compositionReduction": 0
+  },
+  "fixed46Unchanged": true,
+  "prior910d0OriginalCleanup": "Unknown",
+  "serverReady": false,
+  "originalExecuted": false
+}
