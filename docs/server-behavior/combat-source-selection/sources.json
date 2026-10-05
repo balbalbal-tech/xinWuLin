@@ -1,0 +1,90 @@
+{
+  "repository": "balbalbal-tech/gs",
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "files": [
+    {
+      "path": "maps/worldset_1.ini",
+      "gitBlob": "aa59b5ebd5c501ebdef643bef57364d8aabe4fed",
+      "bytes": 4216,
+      "sha256": "85273441da2d1a156de82d7869e1a054258ae4831d8163df25ba8c0c7850435d"
+    },
+    {
+      "path": "maps/map_list.ini",
+      "gitBlob": "b612c51096205c04cbd99cb9f3e9b87c0335b0cb",
+      "bytes": 44072,
+      "sha256": "495d259e88e587948297674aaa9bb00052351a06458aafaf5d7b57cd07148afb"
+    },
+    {
+      "path": "script/西南区/翠烟/npc/门派练功木桩.lua",
+      "gitBlob": "ae0c7605911163f586110fb148e7d33bcca3ced6",
+      "bytes": 284,
+      "sha256": "e68335e4ea1379066d0095bae5343e6130a02e1786ea748e8c8a0edd22060f6d"
+    },
+    {
+      "path": "script/isolate/function_list.lua",
+      "gitBlob": "8063c166c9cc29c7b1d22303fa834d90ea6df49c",
+      "bytes": 1142,
+      "sha256": "148dd79ca7e3f3aaf805b669a9fd6e841834cdcf43702ddf4d4969a606a7791c"
+    },
+    {
+      "path": "script/isolate/functions/old_sys/main.lua",
+      "gitBlob": "42ea386696bfe070c64bd3a5b3be68941803f20a",
+      "bytes": 4326,
+      "sha256": "3dbe3484028888460a212bf7e0d099120002cdd0eb072d553010914a4cd42479"
+    },
+    {
+      "path": "script/global/autoexec.lua",
+      "gitBlob": "26e3f989b54f5ad4ca2ca7d38303f9180d98a5a7",
+      "bytes": 133634,
+      "sha256": "39e50c66afd883ed467946785292c1a0a022e7b54445ad5187db41b5a665b736"
+    },
+    {
+      "path": "settings/skill/skills.txt",
+      "gitBlob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+      "bytes": 470245,
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5"
+    },
+    {
+      "path": "script/skill/普通攻击/普通攻击.lua",
+      "gitBlob": "c053160a0741ef5be58f94fb331e0213ed79fa5e",
+      "bytes": 982,
+      "sha256": "b2d12b8bdea5ef17bc9b9c5c4e4746e1d5c414d47fce24c56e59ebcd7a258df1"
+    }
+  ],
+  "package": {
+    "status": "Read-only package data inspection; no original GS execution or product change",
+    "archive": "maps_s.pak (authorized original uploaded package; supplied separately)",
+    "archiveBytes": 27162910,
+    "archiveSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+    "decoderSource": "target/server/GS/Pak/Recovered_KapkArchive.cs: DecompressMethod2, accepted independent package parser",
+    "validation": "Archive SHA256 and index CRC32 verified; filename IDs and declared/compressed/consumed/output lengths checked. Read-only Python translation of the accepted method; extracted bytes retained. No template parser or executable loader.",
+    "encodingBoundary": "Package map_list.ini contains mixed-language display bytes and is not globally strict GBK. Only ASCII keys and exact GBK path-value bytes are asserted; display labels are not guessed.",
+    "entries": [
+      {
+        "path": "\\maps\\江南区\\泉州府北.wor",
+        "fileId": "6d980106",
+        "offset": 20259996,
+        "decodedBytes": 113,
+        "flags": "20000061",
+        "sha256": "28709eecea6e14a61de82940538974745db3374656a500f2ff4e0b972d58999f"
+      },
+      {
+        "path": "\\maps\\江南区\\泉州府北.ini",
+        "fileId": "6df03881",
+        "offset": 20259720,
+        "decodedBytes": 434,
+        "flags": "20000114",
+        "sha256": "6c7e625149f174f5d6fc0b6a9bc39ed69974157e9880e210c6e3211d5d07d76d"
+      },
+      {
+        "path": "\\maps\\map_list.ini",
+        "fileId": "27e6088c",
+        "offset": 1227,
+        "decodedBytes": 46414,
+        "flags": "20002bb0",
+        "sha256": "53ff19c4d9e53b53772abd77a3536a19e7301f09ee50d46457ca71ab202e0495"
+      }
+    ]
+  },
+  "scope": "Byte identity and selected declarative facts only; original GS unexecuted; target admission, full initialization and final lifecycle remain Unknown"
+}

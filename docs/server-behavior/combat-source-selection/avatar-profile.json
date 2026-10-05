@@ -1,0 +1,480 @@
+{
+  "dateUtc": "2026-10-05",
+  "task": "Read-only original-player display profile selection for next combat source work",
+  "status": "Source profile selected; local player resource closure missing; no runtime acceptance performed",
+  "recommendedProfile": {
+    "label": "Explicit test display profile, not account appearance or equipment",
+    "nativeClientRoleId": 1011,
+    "bodyType": 1,
+    "bodySuffix": "m1",
+    "scene": "res://assets/characters/player_unity_1011.gltf",
+    "bodyModelIds": [
+      1135,
+      1136,
+      1137,
+      1138
+    ],
+    "bodyResourceNames": [
+      "mod_m1_1010_0",
+      "mod_m1_1010_1",
+      "mod_m1_1010_2",
+      "mod_m1_1010_3"
+    ],
+    "profileScope": "Four default/unequipped source body parts; no weapon, mount, pendant or account equipment assertion. No GS attributes, skill IDs, combat eligibility or coordinates copied from worlddb.",
+    "selectionReason": "Already present in accepted original-resource manifest, and exact same four-part binding exists in SourceActorBindings.PlayerPath. Reuse a single combined four-skin glTF, not generated art and not arbitrary demo player_m1."
+  },
+  "provenance": {
+    "convertedRepository": "balbalbal-tech/xinWuLin",
+    "convertedCommit": "734547111a317ff8f5a90921732b79f7bcfe398f",
+    "convertedCharacterTree": "bccbcc8b90efb4c0cd98785034e9a6e7ab56b16a",
+    "originalClientRepository": "balbalbal-tech/jianxia2",
+    "originalClientCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "manifest": {
+      "path": "client/assets/characters/manifest.json",
+      "gitBlob": "048f41359d6f356e250687a5ec260afea2e28e82",
+      "bytes": 1668151,
+      "localSha256": "3d924f93fe26061c061cd96fe5d41f19c6d6d333d3b9860154e76943a8df058a",
+      "localGitBlobVerified": true,
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/734547111a317ff8f5a90921732b79f7bcfe398f/client/assets/characters/manifest.json"
+    },
+    "audit": {
+      "path": "client/assets/characters/source-runtime-models.json",
+      "gitBlob": "71411abd7c21c923f308adeb2c733fc015f537f9",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/734547111a317ff8f5a90921732b79f7bcfe398f/client/assets/characters/source-runtime-models.json"
+    },
+    "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "worlddbUse": "Client display role-to-body/model lookup only; no world position, GS stats, movement, legality, or map mapping adopted",
+    "sourceCaveat": "Pinned jianxia2 source itself contains M4/M7 reconstruction changes. AnimationClipManager explicitly labels itself a simplified Resources.Load implementation. These are supplied client source references, not proof of pristine shipping runtime or GS behavior."
+  },
+  "originalBodyBindings": {
+    "modHr": {
+      "native": {
+        "Id": 1135,
+        "strFile": "mod_m1_1010_0",
+        "funcParam": 0,
+        "defaultSfx": null,
+        "defaultScale": 0,
+        "deviation": null,
+        "frames": null,
+        "combination": [
+          1,
+          1136
+        ],
+        "modelColour": 0
+      },
+      "prefab": {
+        "source": "Assets/Resources/Model/mod_m1_1010_0.prefab",
+        "sha256": "4ea1e45c789dffc7da6acddf2f32cf3181de7a1c58c2eeec6b03fc4507513217"
+      },
+      "defaultAnimation": null,
+      "prefabAlternatives": [
+        {
+          "source": "Assets/AssetUse/Role/mod_m1_1010_0.prefab",
+          "sha256": "4ea1e45c789dffc7da6acddf2f32cf3181de7a1c58c2eeec6b03fc4507513217"
+        },
+        {
+          "source": "Assets/Resources/Model/mod_m1_1010_0.prefab",
+          "sha256": "4ea1e45c789dffc7da6acddf2f32cf3181de7a1c58c2eeec6b03fc4507513217"
+        }
+      ],
+      "prefabResolution": "source AddressableManager Resources/Model then Resources priority"
+    },
+    "modHd": {
+      "native": {
+        "Id": 1136,
+        "strFile": "mod_m1_1010_1",
+        "funcParam": 0,
+        "defaultSfx": null,
+        "defaultScale": 0,
+        "deviation": null,
+        "frames": null,
+        "combination": null,
+        "modelColour": 0
+      },
+      "prefab": {
+        "source": "Assets/Resources/Model/mod_m1_1010_1.prefab",
+        "sha256": "e7b08edca030351fe2d6c023df618d2021faf63a44cff60befad08e623b00d22"
+      },
+      "defaultAnimation": null,
+      "prefabAlternatives": [
+        {
+          "source": "Assets/AssetUse/Role/mod_m1_1010_1.prefab",
+          "sha256": "e7b08edca030351fe2d6c023df618d2021faf63a44cff60befad08e623b00d22"
+        },
+        {
+          "source": "Assets/Resources/Model/mod_m1_1010_1.prefab",
+          "sha256": "e7b08edca030351fe2d6c023df618d2021faf63a44cff60befad08e623b00d22"
+        }
+      ],
+      "prefabResolution": "source AddressableManager Resources/Model then Resources priority"
+    },
+    "modBd": {
+      "native": {
+        "Id": 1137,
+        "strFile": "mod_m1_1010_2",
+        "funcParam": 0,
+        "defaultSfx": null,
+        "defaultScale": 0,
+        "deviation": null,
+        "frames": null,
+        "combination": null,
+        "modelColour": 0
+      },
+      "prefab": {
+        "source": "Assets/Resources/Model/mod_m1_1010_2.prefab",
+        "sha256": "5096ba43a1e09795d4a7a5e2f209669b6b6b8196001dce87306f951e9a42d5d5"
+      },
+      "defaultAnimation": null,
+      "prefabAlternatives": [
+        {
+          "source": "Assets/AssetUse/Role/mod_m1_1010_2.prefab",
+          "sha256": "5096ba43a1e09795d4a7a5e2f209669b6b6b8196001dce87306f951e9a42d5d5"
+        },
+        {
+          "source": "Assets/Resources/Model/mod_m1_1010_2.prefab",
+          "sha256": "5096ba43a1e09795d4a7a5e2f209669b6b6b8196001dce87306f951e9a42d5d5"
+        }
+      ],
+      "prefabResolution": "source AddressableManager Resources/Model then Resources priority"
+    },
+    "modLe": {
+      "native": {
+        "Id": 1138,
+        "strFile": "mod_m1_1010_3",
+        "funcParam": 0,
+        "defaultSfx": null,
+        "defaultScale": 0,
+        "deviation": null,
+        "frames": null,
+        "combination": null,
+        "modelColour": 0
+      },
+      "prefab": {
+        "source": "Assets/Resources/Model/mod_m1_1010_3.prefab",
+        "sha256": "30ed31cfa434cdcbe192a628cb2e8c92d32f44aeef5278834aca02f7a6b8377b"
+      },
+      "defaultAnimation": null,
+      "prefabAlternatives": [
+        {
+          "source": "Assets/AssetUse/Role/mod_m1_1010_3.prefab",
+          "sha256": "30ed31cfa434cdcbe192a628cb2e8c92d32f44aeef5278834aca02f7a6b8377b"
+        },
+        {
+          "source": "Assets/Resources/Model/mod_m1_1010_3.prefab",
+          "sha256": "30ed31cfa434cdcbe192a628cb2e8c92d32f44aeef5278834aca02f7a6b8377b"
+        }
+      ],
+      "prefabResolution": "source AddressableManager Resources/Model then Resources priority"
+    }
+  },
+  "originalSelectedFiles": [
+    {
+      "path": "Assets/Resources/s_stand1_m1.anim",
+      "gitBlob": "9d5ea243e433bdf8c30cd9d049dce0ec18e1019a",
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/s_stand1_m1.anim",
+      "readScope": "First 10 lines only; full blob hash returned by pinned GitHub connector"
+    },
+    {
+      "path": "Assets/Resources/act_j1_m1.anim",
+      "gitBlob": "1292733b92fd7f627f9dedb9dc5afbd3982412f5",
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/act_j1_m1.anim",
+      "readScope": "First 10 lines only; full blob hash returned by pinned GitHub connector"
+    },
+    {
+      "path": "Assets/Resources/k_hit_m1.anim",
+      "gitBlob": "e296b13dede16956d6572f6600e2a76d6b980004",
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/k_hit_m1.anim",
+      "readScope": "First 10 lines only; full blob hash returned by pinned GitHub connector"
+    },
+    {
+      "path": "Assets/Resources/die_m1.anim",
+      "gitBlob": "432e219a64ecce0576f016dfed1e44b4f648a0d2",
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/die_m1.anim",
+      "readScope": "First 10 lines only; full blob hash returned by pinned GitHub connector"
+    },
+    {
+      "path": "Assets/Resources/Model/skeleton_m1.prefab",
+      "gitBlob": "69852c0877f796f22f9ab085cc84516752f75243",
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/Model/skeleton_m1.prefab",
+      "readScope": "First 10 lines only; full blob hash returned by pinned GitHub connector"
+    },
+    {
+      "path": "Assets/Resources/Model/mod_m1_1010_0.prefab",
+      "gitBlob": "7e70bb5c323e9d4b0b02d20794d763ac9c7e5abb",
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/Model/mod_m1_1010_0.prefab",
+      "readScope": "First 10 lines only; full blob hash returned by pinned GitHub connector"
+    },
+    {
+      "path": "Assets/Resources/Model/mod_m1_1010_1.prefab",
+      "gitBlob": "1be1df5602a7654ec927c2a6ba10b94242fc1bcf",
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/Model/mod_m1_1010_1.prefab",
+      "readScope": "First 10 lines only; full blob hash returned by pinned GitHub connector"
+    },
+    {
+      "path": "Assets/Resources/Model/mod_m1_1010_2.prefab",
+      "gitBlob": "88c3ea2967d5be9e2ed17c9ceed0fa884a4954e5",
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/Model/mod_m1_1010_2.prefab",
+      "readScope": "First 10 lines only; full blob hash returned by pinned GitHub connector"
+    },
+    {
+      "path": "Assets/Resources/Model/mod_m1_1010_3.prefab",
+      "gitBlob": "7b00d85286a8f0f5dfc685be167ad53b203d41c7",
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/Model/mod_m1_1010_3.prefab",
+      "readScope": "First 10 lines only; full blob hash returned by pinned GitHub connector"
+    }
+  ],
+  "animationAvailability": {
+    "status": "Confirmed from existing local manifest plus pinned glTF JSON; playback not run",
+    "core": [
+      {
+        "alias": "idle",
+        "source": "Assets/Resources/s_stand1_m1.anim",
+        "sha256": "9528e2f593e5e81e39dcb4bbe85723970db08e85bea7020edab36d14a89de586",
+        "tracks": 123,
+        "sampleRate": 30,
+        "stopTime": 1,
+        "maxKeyTime": 2.5333335,
+        "unmatchedPaths": [],
+        "events": 0
+      },
+      {
+        "alias": "attack",
+        "source": "Assets/Resources/act_j1_m1.anim",
+        "sha256": "78a309c2e89cda606adbbc07638cbd48d753bda86d4989d92389c1bb8acb9c49",
+        "tracks": 123,
+        "sampleRate": 30,
+        "stopTime": 1,
+        "maxKeyTime": 0.9666667,
+        "unmatchedPaths": [],
+        "events": 0
+      },
+      {
+        "alias": "hurt",
+        "source": "Assets/Resources/k_hit_m1.anim",
+        "sha256": "c2ae3ff91c6f45d1169c7b362a0c28716281a9977a155a4857da8bcf623b9ba1",
+        "tracks": 123,
+        "sampleRate": 30,
+        "stopTime": 1,
+        "maxKeyTime": 0.5,
+        "unmatchedPaths": [],
+        "events": 0
+      },
+      {
+        "alias": "death",
+        "source": "Assets/Resources/die_m1.anim",
+        "sha256": "0dd5329918622ab9fd872155bdacb3bb117cce2ad52fd28bcc7f544643c97446",
+        "tracks": 123,
+        "sampleRate": 30,
+        "stopTime": 1,
+        "maxKeyTime": 1.3333334,
+        "unmatchedPaths": [],
+        "events": 0
+      }
+    ],
+    "allNames": [
+      "idle",
+      "run",
+      "attack",
+      "hurt",
+      "death",
+      "ride_idle",
+      "ride_run",
+      "act_d1_m1",
+      "act_j2_m1",
+      "skill_sl_1005_m1",
+      "skill_sl_01_m1",
+      "skill_sl_1004_m1"
+    ],
+    "numberOfAnimations": 12,
+    "eachChannels": 123,
+    "skins": 4,
+    "vertices": 637,
+    "triangles": 780,
+    "sourceSockets": [
+      {
+        "node": 4,
+        "name": "$hit"
+      },
+      {
+        "node": 12,
+        "name": "$youshou"
+      },
+      {
+        "node": 13,
+        "name": "$zuoshou"
+      }
+    ],
+    "hitAlias": "hurt is the converted alias for k_hit_m1; no literal hit clip",
+    "durationCaveat": "manifest duration and source StopTime are 1, but glTF input sampler ranges are idle up to 2.5333335399627686s and death up to 1.3333333730697632s. Attack/hurt reach 1s. Do not hardcode 1s playback/impact timing from manifest. Converter uses max(StopTime,lastKeyTime) per track.",
+    "mappingCaveat": "attack -> act_j1_m1 is a proven converter alias and resource availability, not proof of the correct original GS ordinary-attack skill/weapon animation. Original AnimationComponent resolves state by body and equipped-weapon class using basic_actions. GS skill -> action/impact timing remains Unknown."
+  },
+  "missingResources": [
+    {
+      "path": "client/assets/characters/player_unity_1011.gltf",
+      "bytes": 575965,
+      "gitBlob": "d80caff622acbda66facc329642a6a893c23dd0e",
+      "recordedSha256": "8e22fb5322064dcd153128e492cbd81b55304075647c0d60ddaf9ab07a2e8702",
+      "sha256Status": "Recorded by pinned source-runtime-models.json; binary/PNG bytes not downloaded or rehashed in this read-only pass",
+      "observedLocalStatus": "Absent throughout jianxia2-recovery-20261004 by exact filename search",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/734547111a317ff8f5a90921732b79f7bcfe398f/client/assets/characters/player_unity_1011.gltf"
+    },
+    {
+      "path": "client/assets/characters/player_unity_1011.bin",
+      "bytes": 1075244,
+      "gitBlob": "1a88f680e81f670d2f9868be11dccdee654b6ec3",
+      "recordedSha256": "b1d15e9ad3106077486833917cf59a3dba5819ddcfd9050fe2ac65e5f2680067",
+      "sha256Status": "Recorded by pinned source-runtime-models.json; binary/PNG bytes not downloaded or rehashed in this read-only pass",
+      "observedLocalStatus": "Absent throughout jianxia2-recovery-20261004 by exact filename search",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/734547111a317ff8f5a90921732b79f7bcfe398f/client/assets/characters/player_unity_1011.bin"
+    },
+    {
+      "path": "client/assets/characters/textures/af1faf2ca7b9174e.png",
+      "bytes": 8323,
+      "gitBlob": "f804d3eadf55a398c89534fd117cbb0115fbc798",
+      "recordedSha256": "af1faf2ca7b9174e12fd3896a54183c7ed37289f5f623836c561d8c053088dce",
+      "sha256Status": "Recorded by pinned source-runtime-models.json; binary/PNG bytes not downloaded or rehashed in this read-only pass",
+      "observedLocalStatus": "Absent throughout jianxia2-recovery-20261004 by exact filename search",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/734547111a317ff8f5a90921732b79f7bcfe398f/client/assets/characters/textures/af1faf2ca7b9174e.png"
+    },
+    {
+      "path": "client/assets/characters/textures/4f4ab5e83064641f.png",
+      "bytes": 10499,
+      "gitBlob": "56c1da50a75308a422663f7ec08309231f180bff",
+      "recordedSha256": "4f4ab5e83064641f9331fbc3f3cdd4cb09c289c167ad70cf478f9432cd0d211d",
+      "sha256Status": "Recorded by pinned source-runtime-models.json; binary/PNG bytes not downloaded or rehashed in this read-only pass",
+      "observedLocalStatus": "Absent throughout jianxia2-recovery-20261004 by exact filename search",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/734547111a317ff8f5a90921732b79f7bcfe398f/client/assets/characters/textures/4f4ab5e83064641f.png"
+    },
+    {
+      "path": "client/assets/characters/textures/4b84bbe1fba37b93.png",
+      "bytes": 34050,
+      "gitBlob": "15c2d3f3e12b9b87cf98da49b2010d3f94ee3b04",
+      "recordedSha256": "4b84bbe1fba37b93ca8c5fe6ad1d3e21e3068fc6f93cbce751403efed45ed93e",
+      "sha256Status": "Recorded by pinned source-runtime-models.json; binary/PNG bytes not downloaded or rehashed in this read-only pass",
+      "observedLocalStatus": "Absent throughout jianxia2-recovery-20261004 by exact filename search",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/734547111a317ff8f5a90921732b79f7bcfe398f/client/assets/characters/textures/4b84bbe1fba37b93.png"
+    },
+    {
+      "path": "client/assets/characters/textures/3ed8a31e4e6956c4.png",
+      "bytes": 23511,
+      "gitBlob": "48b0a58e9a37b506fe0391d11ff3a20f54233902",
+      "recordedSha256": "3ed8a31e4e6956c44690e59a690a60ca938e06ddf952d86504f75daec44f5e95",
+      "sha256Status": "Recorded by pinned source-runtime-models.json; binary/PNG bytes not downloaded or rehashed in this read-only pass",
+      "observedLocalStatus": "Absent throughout jianxia2-recovery-20261004 by exact filename search",
+      "url": "https://github.com/balbalbal-tech/xinWuLin/blob/734547111a317ff8f5a90921732b79f7bcfe398f/client/assets/characters/textures/3ed8a31e4e6956c4.png"
+    }
+  ],
+  "missingResourceCount": 6,
+  "missingResourceBytes": 1727592,
+  "existingLocalResources": {
+    "root": "analysis-staging/gs-modern-station-presentation/client/assets/characters",
+    "files": [
+      "manifest.json",
+      "npc_10088.gltf",
+      "npc_10088.bin",
+      "textures/53243d7f4a487ef8.png"
+    ],
+    "note": "The 895-file Quanzhou scene/NPC closure is already materialized and was not refetched. Player six-file closure is separate. No .import or .godot cache files required by SourceModelLoader."
+  },
+  "sourceCode": [
+    {
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/Scripts/Assembly-CSharp/Character/PlayerController.cs",
+      "gitBlob": "b4ea5bd0e54ba611a0ed352485747efb8fbc8b27",
+      "lines": "846-958",
+      "finding": "ReloadPrototype uses RoleCreateData.modHr/Hd/Bd/Le[1] when corresponding equipment is absent, with weapon/mount handled separately."
+    },
+    {
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/Scripts/Assembly-CSharp/Character/AnimationComponent.cs",
+      "gitBlob": "92c462b308ca0a011b0de9c00769ba94a06995e9",
+      "lines": "447-471",
+      "finding": "State clip name comes from basic_actions key sizeId*10000 + weaponClass*100 + state; pinned modified code has unarmed fallback."
+    },
+    {
+      "repository": "balbalbal-tech/jianxia2",
+      "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+      "path": "Assets/Scripts/Assembly-CSharp/Character/AnimationClipManager.cs",
+      "gitBlob": "b62279da1cc226aef71e091207cb54d856ca769e",
+      "finding": "Man_1 -> _m1; simplified manager loads Resources animation by name."
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "734547111a317ff8f5a90921732b79f7bcfe398f",
+      "path": "tools/restore_unity_runtime_models.py",
+      "gitBlob": "9bb49a21e443037be389c1516f8c4f251d9ff365",
+      "lines": "13-75",
+      "finding": "Explicit role1011, model1135..1138, skeleton_m1, 12 proven source clip aliases and source audit."
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "734547111a317ff8f5a90921732b79f7bcfe398f",
+      "path": "tools/convert_characters.py",
+      "gitBlob": "6d00e7b5c0aef5e99ea7e2eddde9a04be72d9389",
+      "lines": "203-245",
+      "finding": "Curves sampled at source rate; per-track end=max(StopTime,lastKeyTime). No new conversion run."
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "734547111a317ff8f5a90921732b79f7bcfe398f",
+      "path": "client/World/SourceActorBindings.cs",
+      "localGitBlob": "e4772eef47eb5c86d8e9b3b9eb3224449b3083b3",
+      "lines": "19-27",
+      "finding": "Exact role1011/body1/four source model IDs select player_unity_1011; client-display validation only."
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "734547111a317ff8f5a90921732b79f7bcfe398f",
+      "path": "client/World/SourceModelLoader.cs",
+      "localGitBlob": "e59efa29a67d73e2cc5d2478c07a804684722373",
+      "finding": "Exact manifest model entry; local glTF + one named bin + PNG URIs embedded for GltfDocument; no .godot import dependency. Loader does not validate player bytes against source-runtime-models SHA256 itself."
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "734547111a317ff8f5a90921732b79f7bcfe398f",
+      "path": "client/World/ActorView.cs",
+      "localGitBlob": "edbcf30ac5d56b4f2be9709d7c547c4175252859",
+      "finding": "Initialize plays idle; UpdateState toggles death/idle; Action can play named attack/hurt; missing clips silently return in Play. Default action hold .55s and blend .12s are existing presentation choices, not GS timing."
+    },
+    {
+      "repository": "balbalbal-tech/xinWuLin",
+      "commit": "734547111a317ff8f5a90921732b79f7bcfe398f",
+      "path": "client/Main.cs",
+      "localGitBlob": "5962d49e71928d38a5fd2740dac56ca1a43baf09",
+      "lines": "198-224,299-308",
+      "finding": "unity-source path can bind this avatar, but generic attack/hurt/damage-text are explicitly skipped in native branch. Not a ready combat bridge."
+    },
+    {
+      "path": "target/client/Business/StationView.cs",
+      "finding": "Current Business StationView constructs only map/camera and Li Feng Shou ActorView; it contains no player-avatar construction. No claim of player rendered."
+    }
+  ],
+  "unknowns": [
+    "Godot loading/animation playback and pixel appearance for this six-file avatar closure in current Business scene",
+    "Exact GS ordinary-attack skill -> source attack clip mapping, event/impact time, cancellation and death priority",
+    "Real authenticated character's source appearance/equipment, including relation of any GS item to original client model",
+    "Player display position/heading/scale bound to a proven noncity combat fixture; no coordinates proposed here",
+    "Final legal GS target/HP/death authority is a separate task and not inferred from client assets"
+  ],
+  "minimalVerificationPlan": [
+    "Under separately authorized continuation, materialize only the six exact pinned player files; validate byte counts, Git blobs and source-audit SHA256; preserve/reuse existing verified manifest and 895-file scene closure.",
+    "Use an explicit isolated test display profile first. Do not overwrite default Main, mutate account equipment, or pretend client role1011 supplies GS authority.",
+    "In Godot test actual four skins, PNG/materials, skeleton/socket closure and idle/attack/hurt/death presence. Missing clip must be reported. Measure actual imported clip lengths rather than manifest duration.",
+    "Perform separate real-engine pixel/animation checks, including start/end poses, looping, facing, source projection and occlusion. Record screenshots only from the running engine; resource discovery is not rendering acceptance.",
+    "Only after GS actor/legal target/damage/death evidence closes, define the minimal authoritative business event -> display-action mapping. Test stale session/generation, repeated events, rejection/no animation, hit followed by death, cleanup/rejoin and HP text against server state."
+  ],
+  "operations": {
+    "readOnly": true,
+    "codeEdited": false,
+    "assetsMaterialized": false,
+    "rendered": false,
+    "buildRun": false,
+    "originalGsExecuted": false,
+    "defaultDemoChanged": false,
+    "pausedBranchesInspected": false,
+    "evidenceNoteOnly": true
+  },
+  "verificationBoundary": "The complete local converted character manifest was rehashed against its Git blob and SHA256. Original prefab/clip/worlddb SHA256 values are recorded provenance from that manifest/source audit, not full-byte rehashes in this selection. originalSelectedFiles blobs were returned by the pinned GitHub connector with the stated narrow read scopes. The six glTF/bin/PNG files were not materialized or rendered; recorded resource hashes do not imply current local asset validation."
+}
