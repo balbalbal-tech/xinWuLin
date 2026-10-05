@@ -1,0 +1,1015 @@
+{
+  "schemaVersion": 1,
+  "status": "passed",
+  "assertionCount": 6718,
+  "constructorHookSnapshots": 7,
+  "constructorFailureBoundaries": 7,
+  "directCleanupFailureBoundaries": 2,
+  "retainedRollbackPairs": 14,
+  "totalInjectedFailureCases": 23,
+  "sourceEntry": "c71398",
+  "sourceCleanupEntry": "c713c2",
+  "playerOffset": "92980",
+  "representedExtent": 12,
+  "placementDistance": 24,
+  "unknownPlacementBytes": 12,
+  "actualScalarFields": 3,
+  "actualFieldPoison": "a5a5a5a5",
+  "sourceWrites": [
+    {
+      "Site": 13046692,
+      "Offset": 0,
+      "Width": 4,
+      "Bits": 0
+    },
+    {
+      "Site": 13046702,
+      "Offset": 4,
+      "Width": 4,
+      "Bits": 0
+    },
+    {
+      "Site": 13046713,
+      "Offset": 8,
+      "Width": 4,
+      "Bits": 4294967295
+    }
+  ],
+  "constructorFunctionSha256": "9dc6ce24397e3527e2a3c9f7da5d738f800f81502742543536cc9a3594d5024a",
+  "cleanupFunctionSha256": "101b438b70c7389090b67c13030bc857d51ed21d89b263c20d1d48d5b931287e",
+  "staticEvidenceMemberFdes": 2,
+  "staticEvidenceMemberBytes": 52,
+  "staticEvidenceNegativeCases": 84,
+  "nativeCleanupObjectReads": 0,
+  "nativeCleanupObjectWrites": 0,
+  "nativeCleanupCalls": 0,
+  "cleanupPreservesMutatedActualFields": true,
+  "sameActualMemberRetained": true,
+  "staleViewsRejectedAtCleanupStart": true,
+  "copiedObservationsImmutable": true,
+  "rollbackIsNewPolicy": true,
+  "nativeSizeKnown": false,
+  "nativeClassNameKnown": false,
+  "nativeFieldTypesKnown": false,
+  "originalCodeExecuted": false,
+  "originalEhInferred": false,
+  "fullPlayerClaimed": false,
+  "traceSnapshots": [
+    {
+      "Point": "BeforeSourceWrite",
+      "Index": 0,
+      "Prefix": 0,
+      "ActualDwords": [
+        2779096485,
+        2779096485,
+        2779096485
+      ],
+      "KnownFields": {
+        "BitsAt00": null,
+        "BitsAt04": null,
+        "BitsAt08": null,
+        "BitsAt08AsSigned": null
+      },
+      "KnownBytes": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Writes": []
+    },
+    {
+      "Point": "AfterSourceWrite",
+      "Index": 0,
+      "Prefix": 1,
+      "ActualDwords": [
+        0,
+        2779096485,
+        2779096485
+      ],
+      "KnownFields": {
+        "BitsAt00": 0,
+        "BitsAt04": null,
+        "BitsAt08": null,
+        "BitsAt08AsSigned": null
+      },
+      "KnownBytes": [
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Writes": [
+        {
+          "Site": 13046692,
+          "Offset": 0,
+          "Width": 4,
+          "Bits": 0
+        }
+      ]
+    },
+    {
+      "Point": "BeforeSourceWrite",
+      "Index": 1,
+      "Prefix": 1,
+      "ActualDwords": [
+        0,
+        2779096485,
+        2779096485
+      ],
+      "KnownFields": {
+        "BitsAt00": 0,
+        "BitsAt04": null,
+        "BitsAt08": null,
+        "BitsAt08AsSigned": null
+      },
+      "KnownBytes": [
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Writes": [
+        {
+          "Site": 13046692,
+          "Offset": 0,
+          "Width": 4,
+          "Bits": 0
+        }
+      ]
+    },
+    {
+      "Point": "AfterSourceWrite",
+      "Index": 1,
+      "Prefix": 2,
+      "ActualDwords": [
+        0,
+        0,
+        2779096485
+      ],
+      "KnownFields": {
+        "BitsAt00": 0,
+        "BitsAt04": 0,
+        "BitsAt08": null,
+        "BitsAt08AsSigned": null
+      },
+      "KnownBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Writes": [
+        {
+          "Site": 13046692,
+          "Offset": 0,
+          "Width": 4,
+          "Bits": 0
+        },
+        {
+          "Site": 13046702,
+          "Offset": 4,
+          "Width": 4,
+          "Bits": 0
+        }
+      ]
+    },
+    {
+      "Point": "BeforeSourceWrite",
+      "Index": 2,
+      "Prefix": 2,
+      "ActualDwords": [
+        0,
+        0,
+        2779096485
+      ],
+      "KnownFields": {
+        "BitsAt00": 0,
+        "BitsAt04": 0,
+        "BitsAt08": null,
+        "BitsAt08AsSigned": null
+      },
+      "KnownBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Writes": [
+        {
+          "Site": 13046692,
+          "Offset": 0,
+          "Width": 4,
+          "Bits": 0
+        },
+        {
+          "Site": 13046702,
+          "Offset": 4,
+          "Width": 4,
+          "Bits": 0
+        }
+      ]
+    },
+    {
+      "Point": "AfterSourceWrite",
+      "Index": 2,
+      "Prefix": 3,
+      "ActualDwords": [
+        0,
+        0,
+        4294967295
+      ],
+      "KnownFields": {
+        "BitsAt00": 0,
+        "BitsAt04": 0,
+        "BitsAt08": 4294967295,
+        "BitsAt08AsSigned": -1
+      },
+      "KnownBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        255,
+        255,
+        255,
+        255,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Writes": [
+        {
+          "Site": 13046692,
+          "Offset": 0,
+          "Width": 4,
+          "Bits": 0
+        },
+        {
+          "Site": 13046702,
+          "Offset": 4,
+          "Width": 4,
+          "Bits": 0
+        },
+        {
+          "Site": 13046713,
+          "Offset": 8,
+          "Width": 4,
+          "Bits": 4294967295
+        }
+      ]
+    },
+    {
+      "Point": "BeforePublication",
+      "Index": 0,
+      "Prefix": 3,
+      "ActualDwords": [
+        0,
+        0,
+        4294967295
+      ],
+      "KnownFields": {
+        "BitsAt00": 0,
+        "BitsAt04": 0,
+        "BitsAt08": 4294967295,
+        "BitsAt08AsSigned": -1
+      },
+      "KnownBytes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        255,
+        255,
+        255,
+        255,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "Writes": [
+        {
+          "Site": 13046692,
+          "Offset": 0,
+          "Width": 4,
+          "Bits": 0
+        },
+        {
+          "Site": 13046702,
+          "Offset": 4,
+          "Width": 4,
+          "Bits": 0
+        },
+        {
+          "Site": 13046713,
+          "Offset": 8,
+          "Width": 4,
+          "Bits": 4294967295
+        }
+      ]
+    }
+  ],
+  "failureSnapshots": [
+    {
+      "Kind": "constructor",
+      "ConstructorPoint": "BeforeSourceWrite",
+      "ConstructorIndex": 0,
+      "CleanupPoint": "none",
+      "Prefix": 0,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "constructor",
+      "ConstructorPoint": "AfterSourceWrite",
+      "ConstructorIndex": 0,
+      "CleanupPoint": "none",
+      "Prefix": 1,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "constructor",
+      "ConstructorPoint": "BeforeSourceWrite",
+      "ConstructorIndex": 1,
+      "CleanupPoint": "none",
+      "Prefix": 1,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "constructor",
+      "ConstructorPoint": "AfterSourceWrite",
+      "ConstructorIndex": 1,
+      "CleanupPoint": "none",
+      "Prefix": 2,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "constructor",
+      "ConstructorPoint": "BeforeSourceWrite",
+      "ConstructorIndex": 2,
+      "CleanupPoint": "none",
+      "Prefix": 2,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "constructor",
+      "ConstructorPoint": "AfterSourceWrite",
+      "ConstructorIndex": 2,
+      "CleanupPoint": "none",
+      "Prefix": 3,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "constructor",
+      "ConstructorPoint": "BeforePublication",
+      "ConstructorIndex": 0,
+      "CleanupPoint": "none",
+      "Prefix": 3,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "cleanup",
+      "ConstructorPoint": "none",
+      "ConstructorIndex": -1,
+      "CleanupPoint": "BeforeSourceCleanup",
+      "Prefix": 3,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": false,
+        "SourceCleanupInvocations": 0,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 0,
+        "NewConstructionRollback": false
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": false
+      }
+    },
+    {
+      "Kind": "cleanup",
+      "ConstructorPoint": "none",
+      "ConstructorIndex": -1,
+      "CleanupPoint": "BeforeManagedRelease",
+      "Prefix": 3,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 0,
+        "NewConstructionRollback": false
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 2,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": false
+      }
+    },
+    {
+      "Kind": "retained rollback",
+      "ConstructorPoint": "BeforeSourceWrite",
+      "ConstructorIndex": 0,
+      "CleanupPoint": "BeforeSourceCleanup",
+      "Prefix": 0,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": false,
+        "SourceCleanupInvocations": 0,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 0,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "retained rollback",
+      "ConstructorPoint": "BeforeSourceWrite",
+      "ConstructorIndex": 0,
+      "CleanupPoint": "BeforeManagedRelease",
+      "Prefix": 0,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 0,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 2,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "retained rollback",
+      "ConstructorPoint": "AfterSourceWrite",
+      "ConstructorIndex": 0,
+      "CleanupPoint": "BeforeSourceCleanup",
+      "Prefix": 1,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": false,
+        "SourceCleanupInvocations": 0,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 0,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "retained rollback",
+      "ConstructorPoint": "AfterSourceWrite",
+      "ConstructorIndex": 0,
+      "CleanupPoint": "BeforeManagedRelease",
+      "Prefix": 1,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 0,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 2,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "retained rollback",
+      "ConstructorPoint": "BeforeSourceWrite",
+      "ConstructorIndex": 1,
+      "CleanupPoint": "BeforeSourceCleanup",
+      "Prefix": 1,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": false,
+        "SourceCleanupInvocations": 0,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 0,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "retained rollback",
+      "ConstructorPoint": "BeforeSourceWrite",
+      "ConstructorIndex": 1,
+      "CleanupPoint": "BeforeManagedRelease",
+      "Prefix": 1,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 0,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 2,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "retained rollback",
+      "ConstructorPoint": "AfterSourceWrite",
+      "ConstructorIndex": 1,
+      "CleanupPoint": "BeforeSourceCleanup",
+      "Prefix": 2,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": false,
+        "SourceCleanupInvocations": 0,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 0,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "retained rollback",
+      "ConstructorPoint": "AfterSourceWrite",
+      "ConstructorIndex": 1,
+      "CleanupPoint": "BeforeManagedRelease",
+      "Prefix": 2,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 0,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 2,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "retained rollback",
+      "ConstructorPoint": "BeforeSourceWrite",
+      "ConstructorIndex": 2,
+      "CleanupPoint": "BeforeSourceCleanup",
+      "Prefix": 2,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": false,
+        "SourceCleanupInvocations": 0,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 0,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "retained rollback",
+      "ConstructorPoint": "BeforeSourceWrite",
+      "ConstructorIndex": 2,
+      "CleanupPoint": "BeforeManagedRelease",
+      "Prefix": 2,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 0,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 2,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "retained rollback",
+      "ConstructorPoint": "AfterSourceWrite",
+      "ConstructorIndex": 2,
+      "CleanupPoint": "BeforeSourceCleanup",
+      "Prefix": 3,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": false,
+        "SourceCleanupInvocations": 0,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 0,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "retained rollback",
+      "ConstructorPoint": "AfterSourceWrite",
+      "ConstructorIndex": 2,
+      "CleanupPoint": "BeforeManagedRelease",
+      "Prefix": 3,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 0,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 2,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "retained rollback",
+      "ConstructorPoint": "BeforePublication",
+      "ConstructorIndex": 0,
+      "CleanupPoint": "BeforeSourceCleanup",
+      "Prefix": 3,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": false,
+        "SourceCleanupInvocations": 0,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 0,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    },
+    {
+      "Kind": "retained rollback",
+      "ConstructorPoint": "BeforePublication",
+      "ConstructorIndex": 0,
+      "CleanupPoint": "BeforeManagedRelease",
+      "Prefix": 3,
+      "BeforeRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 1,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 0,
+        "NewConstructionRollback": true
+      },
+      "AfterRetry": {
+        "SourceEmptyPathCompleted": true,
+        "SourceCleanupInvocations": 2,
+        "SourceObjectReads": 0,
+        "SourceObjectWrites": 0,
+        "SourceCalls": 0,
+        "NewLifetimeReleases": 1,
+        "NewConstructionRollback": true
+      }
+    }
+  ]
+}

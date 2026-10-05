@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "authority": "NEW_MANAGED_SCALAR_OWNER_WITH_SOURCE_ORDERED_WRITES",
+  "acceptedStaticContractSha256": "e6b872745a5edbcb5f09cf85210669fb833a3a42eed02fa3d5bb4105df4c42ec",
+  "productionFiles": {
+    "server/GS/PlayerChild92980/Recovered_PlayerChild92980.cs": "7586574c8d1e13e7f110b3467c4284cec61fc073be5426b73a9e2ca58582f630",
+    "server/GS/PlayerChild92980/GsFoundation.PlayerChild92980.csproj": "957c763cf21cac9b0bbcfc730c22bc6dbc7db0f49c04633ad623b1b47d9318ba"
+  },
+  "sourceEntry": 13046680,
+  "sourceCleanupEntry": 13046722,
+  "sourcePlayerOffset": 600448,
+  "representedExtent": 12,
+  "placementDistance": 24,
+  "unknownPlacementRange": [
+    12,
+    24
+  ],
+  "nativeSize": null,
+  "provedClassName": null,
+  "originalFieldTypes": null,
+  "sourceWrites": [
+    {
+      "site": 13046692,
+      "offset": 0,
+      "width": 4,
+      "bits": 0
+    },
+    {
+      "site": 13046702,
+      "offset": 4,
+      "width": 4,
+      "bits": 0
+    },
+    {
+      "site": 13046713,
+      "offset": 8,
+      "width": 4,
+      "bits": 4294967295
+    }
+  ],
+  "actualFields": [
+    "uint dwordAt00",
+    "uint dwordAt04",
+    "uint dwordAt08"
+  ],
+  "thirdSignedProjection": "unchecked uint32 bit reinterpretation only, not native field type evidence",
+  "ownership": {
+    "owner": "same actual scalar-member instance",
+    "borrowedRoot": false,
+    "sharedGlobal": false,
+    "newStartupContext": false,
+    "sourceAllocations": 0,
+    "sourceFrees": 0,
+    "managedObjectAllocation": "NEW representation",
+    "constructorRollback": "NEW, not native EH",
+    "failedCleanupKeeper": "same actual member and already-written fields",
+    "repeatSuccessfulRelease": "inert"
+  },
+  "cleanup": {
+    "sourceBody": "complete empty FDE",
+    "sourceObjectReads": 0,
+    "sourceObjectWrites": 0,
+    "sourceCalls": 0,
+    "actualFieldValuesPreserved": true,
+    "managedEffect": "NEW lifecycle/view invalidation only",
+    "viewsInvalidatedAtCleanupStart": true,
+    "copiedObservationsRemainStable": true,
+    "diagnosticPrefixPreserved": true
+  },
+  "publicFactory": {
+    "name": "Recovered_ConstructAtC71398",
+    "parameters": [],
+    "arbitraryCompletionCount": false
+  },
+  "faultPlan": {
+    "constructorHooks": 7,
+    "cleanupHooks": 2,
+    "singleConstructionFaults": 7,
+    "directCleanupFaults": 2,
+    "pairedRollbackFaults": 14,
+    "totalFaultCases": 23,
+    "isRuntimeResult": false
+  },
+  "compiledNegativePlan": {
+    "count": 6,
+    "selectedRisks": [
+      "first DWORD zero value",
+      "third DWORD all-one sentinel",
+      "ordered last two writes with same final bytes",
+      "source cleanup improperly clears actual scalar",
+      "released view remains usable",
+      "failed cleanup keeper replaces actual member"
+    ],
+    "historicalMatrices": 0
+  },
+  "limits": {
+    "sharedProductionChanges": 0,
+    "productionProjectReferences": 0,
+    "originalExecution": false,
+    "worlddbUsed": false,
+    "pausedColumn16Touched": false,
+    "stoppedLuaBranchTouched": false,
+    "nextMemberImplemented": false,
+    "newPrefixFactoryAdded": false,
+    "defaultPrefixChanged": false,
+    "independentUnresolvedBeforeAcceptance": 12,
+    "prior910d0CleanupKnowledge": "Unknown",
+    "requiresExternalSerialization": true
+  }
+}
