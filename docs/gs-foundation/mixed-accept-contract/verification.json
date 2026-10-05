@@ -1,0 +1,28 @@
+{
+  "result": {
+    "branches": 7,
+    "currentGapGroups": 8,
+    "directCalls": 8,
+    "dotnetExecuted": false,
+    "evidenceNegativeCases": 5,
+    "functionHashes": 3,
+    "indirectSites": 3,
+    "managedPins": 5,
+    "originalExecuted": false,
+    "publishedEvidenceInputs": 2,
+    "ranges": 20,
+    "runtimeImplementation": false
+  },
+  "files": [
+    "docs/gs-foundation/mixed-accept-contract/MANIFEST.sha256",
+    "docs/gs-foundation/mixed-accept-contract/README.md",
+    "docs/gs-foundation/mixed-accept-contract/evidence.json",
+    "docs/gs-foundation/mixed-accept-contract/proposed-scope.json",
+    "docs/gs-foundation/mixed-accept-contract/verification.json",
+    "tools/gs_mixed_accept_contract/verify.py"
+  ],
+  "productionChanged": false,
+  "priorFreezesChanged": false,
+  "runtimeOrNativeTestsRun": false,
+  "implementationStatus": "Finite source contract and proposed2shared/1new composition only; original caller/event-handler integration is explicitly not implemented"
+}

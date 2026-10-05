@@ -1,0 +1,70 @@
+{
+  "status": "Static-only proposal, no runnable mixed provider",
+  "baselineCommit": "e56d538948ce9504737e3c26708384a68d2962aa (parent-published; local source recovery has no Git HEAD)",
+  "managedInputs": [
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAcceptBatch.cs",
+      "sha256": "5f4c1e71fd3c299d61d4e3c59b2664570a745a16e5b4f1aaa28e54fdb7e1f88d",
+      "bytes": 16807
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxEpollEvents.cs",
+      "sha256": "eb9d5a8b990be8481e61cc0bf43fb155475ce91b34da4bb4f12c3543d2aef530",
+      "bytes": 17927
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs",
+      "sha256": "3b1b9dcf85ae87a42e78bf1e5bd98e0963bce7cf025879a61093ba3681dcec68",
+      "bytes": 17807
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxInstalledAsyncOwner.cs",
+      "sha256": "722d4adab44b71c26a766dedb2774469988b8f44d55677dec0182ce3dd05a5d8",
+      "bytes": 9583
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+      "sha256": "c164baa8076f12f85b768bdd8d713be8a433c9510894a45d8a39d3113ebd43a9",
+      "bytes": 9532
+    }
+  ],
+  "proposedShared": [
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAcceptBatch.cs",
+      "beforeSha256": "5f4c1e71fd3c299d61d4e3c59b2664570a745a16e5b4f1aaa28e54fdb7e1f88d",
+      "change": "Use one reserved common row/count store for both standalone and mixed batch. Keep standalone published-only take/Dispose and its exception rollback policy. Add fixed mixed-owner reservation/run/take/cleanup bridges, preserve current uncounted owner and every retained slot; normal helper-non1 rollback stays original."
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxEpollEvents.cs",
+      "beforeSha256": "eb9d5a8b990be8481e61cc0bf43fb155475ce91b34da4bb4f12c3543d2aef530",
+      "change": "Add append at the actual shared accepted-prefix boundary, remaining=capacity-count and full-capacity no-resize/no-wait success after actual/source fd validation. Keep standalone fresh entry behavior, strict live checks and existing scope permissions. Add fixed common-row view and bounded diagnostic capture before ending the borrow."
+    }
+  ],
+  "proposedNew": [
+    "server/GS/SetupSendLinuxX64/New_LinuxMixedAccept.cs"
+  ],
+  "newFileRoles": [
+    "sealed common source row/count store",
+    "pre-reserved fixed mixed operation/result holder",
+    "same-acceptor outer monitor and stage journals",
+    "explicit end-borrow then actual accepted-owner cleanup/retry"
+  ],
+  "projectReferenceChanges": [],
+  "compileRemoveChanges": [],
+  "oldTestDeltasExpected": [],
+  "newTestAssembly": "GsFoundation.MixedAccept.Tests, exact IVT in the new Linux file; do not borrow another test assembly identity",
+  "fixedApiProposal": [
+    "internal NewMixedAcceptOperation NewPrepareMixedAccept(int capacity)",
+    "internal int NewMixedAcceptOperation.Recovered_RunOnce()",
+    "internal int NewMixedAcceptOperation.SourceCount { get; }",
+    "internal int NewMixedAcceptOperation.AcceptedPrefixCount { get; }",
+    "internal bool NewMixedAcceptOperation.NewTryTakeAccepted(out NewLinuxInstalledAsyncOwner? owner)",
+    "internal NewEpollEventScope.NewBorrowedEpollEvent NewMixedAcceptOperation.NewGetBorrowedEvent(int sourceIndex)",
+    "internal void NewMixedAcceptOperation.NewEndBorrow()",
+    "public void NewMixedAcceptOperation.Dispose()"
+  ],
+  "newDomain": "Fresh combined output count reset0, capacity1..32, same actual fixed mode0/identify2 own-loopback acceptor, one admitted run per reserved operation",
+  "exceptionPolicy": "Standalone batch unchanged. Mixed NEW batch exception preserves actual current/counted owners for explicit cleanup; actual helper-non1 keeps reverse source rollback. Event0 or NEW event exception preserves accepted ownership and every actual shared row write. NEW exception has no fabricated source return.",
+  "scopeLimit": "Restricted observation domain retaining the current full-frame event scope. Not directly compatible with caller4865d7 Release during record handling. Per-row live borrowing from a complete nonowning snapshot is a subsequent access-lifetime slice, not implemented or claimed here.",
+  "budgets": "One output store and at most32 row/owner/token slots per operation; current owner kept separately; native diagnostic snapshot preallocated to32 packed12 entries. Existing32 formal/registration limits and744-byte scratch growth bound remain separate. No growing catch-path owner/error list."
+}

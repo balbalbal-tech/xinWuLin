@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "stage": 173,
+  "parentBaseline": "e56d538948ce9504737e3c26708384a68d2962aa",
+  "manifestSha256": "b4065b92251e2165c980211a747d40b90eaed9b090ac838d6e6e66313f7d2cd5",
+  "payloadFiles": 6,
+  "sourceOnly": true,
+  "runtimeImplementationAccepted": false,
+  "parentIndependentValidation": {
+    "branches": 7,
+    "currentGapGroups": 8,
+    "directCalls": 8,
+    "dotnetExecuted": false,
+    "evidenceNegativeCases": 5,
+    "functionHashes": 3,
+    "indirectSites": 3,
+    "managedPins": 5,
+    "originalExecuted": false,
+    "publishedEvidenceInputs": 2,
+    "ranges": 20,
+    "runtimeImplementation": false
+  },
+  "findings": [
+    "Both providers must write the same reserved output rows and count cell in original batch-then-event order.",
+    "Event source0 or a managed exception can retain an accepted owning prefix; count, return and resource ownership are separate.",
+    "Ending the current whole-frame event borrow only at disposal does not implement the original caller Release path. The proposed first composition stays a restricted observation domain."
+  ],
+  "nextBoundary": "Implement the bounded two-shared/one-new mixed provider and actual failure retention, then independently validate before publication. Application event-pump integration is still open.",
+  "serverReady": false
+}
