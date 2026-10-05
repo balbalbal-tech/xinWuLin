@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "authority": "FINITE_STATIC_MEMBER_CONSTRUCTOR_AND_RESETTING_CLEANUP",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "sourceEntry": 13137998,
+  "sourceCleanupEntry": 13138024,
+  "sharedHelperEntry": 13137948,
+  "sourcePlayerOffset": 600472,
+  "provedClassName": null,
+  "provedMethodNames": null,
+  "originalFieldTypes": null,
+  "nativeSize": null,
+  "representedExtent": 16,
+  "placementDistance": 24,
+  "unknownPlacementRanges": [
+    [
+      16,
+      24
+    ]
+  ],
+  "constructorCaller": {
+    "start": 5084119,
+    "endExclusive": 5084137,
+    "bytes": 18,
+    "sha256": "eb5eb0221bc226467f8f39419e976ef73c30e95d9bf26e523947f61526a46533",
+    "hex": "488b45e84805982909004889c7e865e47a00"
+  },
+  "constructorParentCall": {
+    "site": 5084132,
+    "target": 13137998,
+    "thisOffset": 600472
+  },
+  "cleanupCaller": {
+    "start": 5088341,
+    "endExclusive": 5088359,
+    "bytes": 18,
+    "sha256": "8624f8ed00a74704fe1b1184d61b508429531d8de3ff89098f630a5f2820e9e0",
+    "hex": "488b45e84805982909004889c7e801d47a00"
+  },
+  "normalParentCleanupCall": {
+    "site": 5088354,
+    "target": 13138024,
+    "thisOffset": 600472
+  },
+  "constructorHelperCall": {
+    "site": 13138017,
+    "target": 13137948,
+    "receiver": "same actual member"
+  },
+  "cleanupHelperCall": {
+    "site": 13138043,
+    "target": 13137948,
+    "receiver": "same actual member"
+  },
+  "constructorWrites": [
+    {
+      "site": 13137964,
+      "offset": 0,
+      "width": 4,
+      "kind": "DwordStore",
+      "bits": 1
+    },
+    {
+      "site": 13137991,
+      "offset": 4,
+      "width": 12,
+      "kind": "Memset",
+      "byteValue": 0
+    }
+  ],
+  "cleanupWrites": [
+    {
+      "site": 13137964,
+      "offset": 0,
+      "width": 4,
+      "kind": "DwordStore",
+      "bits": 1
+    },
+    {
+      "site": 13137991,
+      "offset": 4,
+      "width": 12,
+      "kind": "Memset",
+      "byteValue": 0
+    }
+  ],
+  "objectReads": [],
+  "globalsReadOrWritten": [],
+  "allocationOrFreeCalls": [],
+  "memsetImport": {
+    "callSite": 13137991,
+    "plt": 4502120,
+    "pltHex": "ff256a35a401",
+    "got": 32040920,
+    "binding": {
+      "type": 7,
+      "addend": 0,
+      "symbol": "memset",
+      "address": 0,
+      "size": 0,
+      "symbolType": 2
+    },
+    "destinationOffset": 4,
+    "value": 0,
+    "length": 12,
+    "adapterBoundary": "one whole named memset call with proved destination/value/length",
+    "nativeMicroWriteOrderClosed": false,
+    "atomicityClaimed": false
+  },
+  "nextBoundary": {
+    "site": 5084150,
+    "target": 13323672,
+    "thisOffset": 600496,
+    "followed": false,
+    "caller": {
+      "start": 5084137,
+      "endExclusive": 5084155,
+      "bytes": 18,
+      "sha256": "466bce5b69f2e3f2a1a834469d533cc2f6134ed86a311b237b05cd4ab68bf117",
+      "hex": "488b45e84805b02909004889c7e89db97d00"
+    }
+  },
+  "cleanupEffect": "same first DWORD=1 then actual zero clear of bytes4..15; it does not preserve dirty field contents",
+  "reuseAssessment": {
+    "equivalentAcceptedScalarMember": false,
+    "previous92980Differs": "constructor0/0/ffffffff and empty cleanup cannot substitute for1+12-byte clear on both paths",
+    "supportedReuse": "same helper c8781c is actually shared by this constructor and cleanup",
+    "sourceCleanupEntryMustRemainDistinct": true,
+    "actualSameReceiverRequired": true,
+    "managedClearPrimitive": "reuse the accepted bounded Array.Clear/memset representation idiom without modifying old leaf code"
+  },
+  "implementationProposal": {
+    "alias": "Recovered_PlayerChild92998",
+    "representation": "one actual owned16-byte buffer or equivalent contiguous held storage; no gap allocation",
+    "rootOrGlobalContext": false,
+    "sharedProductionChanges": 0,
+    "sourceWriteKnownness": "track actual DWORD write then actual12-byte clear on each path",
+    "rollback": "explicit NEW policy; original cleanup may overwrite partial construction bytes",
+    "failureRetention": "same actual member and buffer; retain immutable constructor trace separately from current cleanup-written bytes",
+    "newManagedRelease": "drop only after completed resetting source cleanup; never label drop as native free",
+    "nativeEhClosed": false,
+    "historyAndKnownness": "constructor history is immutable; current knownness accumulates actual writes by construction and cleanup without erasing prior knowledge"
+  },
+  "minimalVerificationProposal": {
+    "constructorPoisonedTwoWritePrefix": true,
+    "cleanupDirtyBufferTwoWritePrefix": true,
+    "exactMemsetReceiverValueLength": true,
+    "constructorAndCleanupSameActualBuffer": true,
+    "partialCleanupRetryDoesNotPretendEarlierBytesPersist": true,
+    "copiedConstructionHistoryVsCurrentBytes": true,
+    "unknownGapAndType": true,
+    "managedResultsClaimed": false
+  },
+  "limits": {
+    "managedImplementation": false,
+    "managedBuilds": 0,
+    "originalExecution": false,
+    "worlddbUsed": false,
+    "pausedColumn16Touched": false,
+    "stoppedLuaBranchTouched": false,
+    "nextMemberFollowed": false,
+    "newPrefixFactoryAdded": false,
+    "defaultPrefixChanged": false,
+    "prior910d0CleanupKnowledge": "Unknown",
+    "independentUnresolvedBeforeAcceptance": 11,
+    "inventoryReduction": 0
+  },
+  "confirmedPublishedBaseline": "4984c4ad8f20ce305e5ec2670f8be441b0f3289a"
+}

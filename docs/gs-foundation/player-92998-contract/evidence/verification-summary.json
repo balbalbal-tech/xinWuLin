@@ -1,0 +1,551 @@
+{
+  "status": "PASS",
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "memberFdes": 3,
+  "memberBytes": 102,
+  "memberInstructionCounts": [
+    14,
+    9,
+    9
+  ],
+  "parentSupportFdes": 5,
+  "completeParentCleanupInstructions": 714,
+  "normalParentInstructions": 264,
+  "normalParentCalls": 52,
+  "normalParentJumps": 42,
+  "constructorAndDirtyCleanup": [
+    {
+      "entry": 13137998,
+      "initialBytes": [
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165,
+        165
+      ],
+      "initialKnownOffsets": [],
+      "sourceReads": [],
+      "writes": [
+        {
+          "site": 13137964,
+          "offset": 0,
+          "width": 4,
+          "kind": "DwordStore",
+          "bits": 1
+        },
+        {
+          "site": 13137991,
+          "offset": 4,
+          "width": 12,
+          "kind": "Memset",
+          "byteValue": 0
+        }
+      ],
+      "calls": [
+        {
+          "site": 13138017,
+          "target": 13137948,
+          "thisOffset": 0
+        },
+        {
+          "site": 13137991,
+          "target": 4502120,
+          "destinationOffset": 4,
+          "value": 0,
+          "length": 12
+        }
+      ],
+      "wholeCallSnapshots": [
+        {
+          "afterEffect": 1,
+          "currentBytes": [
+            1,
+            0,
+            0,
+            0,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165
+          ],
+          "currentKnownOffsets": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "writtenOffsetsThisInvocation": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "afterEffect": 2,
+          "currentBytes": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "currentKnownOffsets": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "writtenOffsetsThisInvocation": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "finalBytes": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "entry": 13138024,
+      "initialBytes": [
+        49,
+        56,
+        63,
+        70,
+        77,
+        84,
+        91,
+        98,
+        105,
+        112,
+        119,
+        126,
+        133,
+        140,
+        147,
+        154
+      ],
+      "initialKnownOffsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "sourceReads": [],
+      "writes": [
+        {
+          "site": 13137964,
+          "offset": 0,
+          "width": 4,
+          "kind": "DwordStore",
+          "bits": 1
+        },
+        {
+          "site": 13137991,
+          "offset": 4,
+          "width": 12,
+          "kind": "Memset",
+          "byteValue": 0
+        }
+      ],
+      "calls": [
+        {
+          "site": 13138043,
+          "target": 13137948,
+          "thisOffset": 0
+        },
+        {
+          "site": 13137991,
+          "target": 4502120,
+          "destinationOffset": 4,
+          "value": 0,
+          "length": 12
+        }
+      ],
+      "wholeCallSnapshots": [
+        {
+          "afterEffect": 1,
+          "currentBytes": [
+            1,
+            0,
+            0,
+            0,
+            77,
+            84,
+            91,
+            98,
+            105,
+            112,
+            119,
+            126,
+            133,
+            140,
+            147,
+            154
+          ],
+          "currentKnownOffsets": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "writtenOffsetsThisInvocation": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "afterEffect": 2,
+          "currentBytes": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "currentKnownOffsets": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "writtenOffsetsThisInvocation": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "finalBytes": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "scenario": "prospective NEW rollback, not original EH",
+      "constructorHistory": [
+        {
+          "site": 13137964,
+          "offset": 0,
+          "width": 4,
+          "kind": "DwordStore",
+          "bits": 1
+        }
+      ],
+      "cleanupWrites": [
+        {
+          "site": 13137964,
+          "offset": 0,
+          "width": 4,
+          "kind": "DwordStore",
+          "bits": 1
+        },
+        {
+          "site": 13137991,
+          "offset": 4,
+          "width": 12,
+          "kind": "Memset",
+          "byteValue": 0
+        }
+      ],
+      "wholeCallSnapshots": [
+        {
+          "afterEffect": 1,
+          "currentBytes": [
+            1,
+            0,
+            0,
+            0,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165,
+            165
+          ],
+          "currentKnownOffsets": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "writtenOffsetsThisInvocation": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "afterEffect": 2,
+          "currentBytes": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "currentKnownOffsets": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "writtenOffsetsThisInvocation": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "currentBytes": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "currentKnownOffsets": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  ],
+  "representedExtent": 16,
+  "unknownPlacementBytes": 8,
+  "memsetMicroOrderClosed": false,
+  "memsetAtomicityClaimed": false,
+  "negativeGroups": {
+    "memberBytePins": 102,
+    "completeMemberFdes": 3,
+    "falseMemberNames": 6,
+    "actualHelperAndMemsetSemantics": 9,
+    "missingConstructionOrCleanupEffects": 2,
+    "memsetPltOperand": 6,
+    "memsetBinding": 6,
+    "actualMemberCallersAndBoundary": 6,
+    "fullParentActualReceiver": 2,
+    "materialContractBoundaries": 13
+  },
+  "negativeTests": 155,
+  "sharedProductionChanges": 0,
+  "managedImplementation": false,
+  "managedBuilds": 0,
+  "inventoryReduction": 0,
+  "prior910d0CleanupKnowledge": "Unknown"
+}

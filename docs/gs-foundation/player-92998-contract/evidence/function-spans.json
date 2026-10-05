@@ -1,0 +1,195 @@
+[
+  {
+    "start": 13137948,
+    "endExclusive": 13137998,
+    "bytes": 50,
+    "sha256": "abe5d6562a2e211ce20c05508c91d7a31a5352e50f23f1f52519e0457e7d7ed6",
+    "hex": "554889e54883ec1048897df8488b45f8c70001000000488b45f84883c004ba0c000000be000000004889c7e81c3a7cffc9c3",
+    "exactSymbols": [],
+    "containingSymbols": [],
+    "instructions": [
+      {
+        "site": 13137948,
+        "hex": "55",
+        "operation": "push   rbp"
+      },
+      {
+        "site": 13137949,
+        "hex": "4889e5",
+        "operation": "mov    rbp,rsp"
+      },
+      {
+        "site": 13137952,
+        "hex": "4883ec10",
+        "operation": "sub    rsp,0x10"
+      },
+      {
+        "site": 13137956,
+        "hex": "48897df8",
+        "operation": "mov    QWORD PTR [rbp-0x8],rdi"
+      },
+      {
+        "site": 13137960,
+        "hex": "488b45f8",
+        "operation": "mov    rax,QWORD PTR [rbp-0x8]"
+      },
+      {
+        "site": 13137964,
+        "hex": "c70001000000",
+        "operation": "mov    DWORD PTR [rax],0x1"
+      },
+      {
+        "site": 13137970,
+        "hex": "488b45f8",
+        "operation": "mov    rax,QWORD PTR [rbp-0x8]"
+      },
+      {
+        "site": 13137974,
+        "hex": "4883c004",
+        "operation": "add    rax,0x4"
+      },
+      {
+        "site": 13137978,
+        "hex": "ba0c000000",
+        "operation": "mov    edx,0xc"
+      },
+      {
+        "site": 13137983,
+        "hex": "be00000000",
+        "operation": "mov    esi,0x0"
+      },
+      {
+        "site": 13137988,
+        "hex": "4889c7",
+        "operation": "mov    rdi,rax"
+      },
+      {
+        "site": 13137991,
+        "hex": "e81c3a7cff",
+        "operation": "call   44b268"
+      },
+      {
+        "site": 13137996,
+        "hex": "c9",
+        "operation": "leave"
+      },
+      {
+        "site": 13137997,
+        "hex": "c3",
+        "operation": "ret"
+      }
+    ]
+  },
+  {
+    "start": 13137998,
+    "endExclusive": 13138024,
+    "bytes": 26,
+    "sha256": "baf808daee93fc62507286adf7e4010944dab5ec3837504170decd9a37467349",
+    "hex": "554889e54883ec1048897df8488b45f84889c7e8b6ffffffc9c3",
+    "exactSymbols": [],
+    "containingSymbols": [],
+    "instructions": [
+      {
+        "site": 13137998,
+        "hex": "55",
+        "operation": "push   rbp"
+      },
+      {
+        "site": 13137999,
+        "hex": "4889e5",
+        "operation": "mov    rbp,rsp"
+      },
+      {
+        "site": 13138002,
+        "hex": "4883ec10",
+        "operation": "sub    rsp,0x10"
+      },
+      {
+        "site": 13138006,
+        "hex": "48897df8",
+        "operation": "mov    QWORD PTR [rbp-0x8],rdi"
+      },
+      {
+        "site": 13138010,
+        "hex": "488b45f8",
+        "operation": "mov    rax,QWORD PTR [rbp-0x8]"
+      },
+      {
+        "site": 13138014,
+        "hex": "4889c7",
+        "operation": "mov    rdi,rax"
+      },
+      {
+        "site": 13138017,
+        "hex": "e8b6ffffff",
+        "operation": "call   c8781c"
+      },
+      {
+        "site": 13138022,
+        "hex": "c9",
+        "operation": "leave"
+      },
+      {
+        "site": 13138023,
+        "hex": "c3",
+        "operation": "ret"
+      }
+    ]
+  },
+  {
+    "start": 13138024,
+    "endExclusive": 13138050,
+    "bytes": 26,
+    "sha256": "10ec7288fef79dd129844e1e8c9da56afd035d10495c3e13eab2ec9764a8b3b0",
+    "hex": "554889e54883ec1048897df8488b45f84889c7e89cffffffc9c3",
+    "exactSymbols": [],
+    "containingSymbols": [],
+    "instructions": [
+      {
+        "site": 13138024,
+        "hex": "55",
+        "operation": "push   rbp"
+      },
+      {
+        "site": 13138025,
+        "hex": "4889e5",
+        "operation": "mov    rbp,rsp"
+      },
+      {
+        "site": 13138028,
+        "hex": "4883ec10",
+        "operation": "sub    rsp,0x10"
+      },
+      {
+        "site": 13138032,
+        "hex": "48897df8",
+        "operation": "mov    QWORD PTR [rbp-0x8],rdi"
+      },
+      {
+        "site": 13138036,
+        "hex": "488b45f8",
+        "operation": "mov    rax,QWORD PTR [rbp-0x8]"
+      },
+      {
+        "site": 13138040,
+        "hex": "4889c7",
+        "operation": "mov    rdi,rax"
+      },
+      {
+        "site": 13138043,
+        "hex": "e89cffffff",
+        "operation": "call   c8781c"
+      },
+      {
+        "site": 13138048,
+        "hex": "c9",
+        "operation": "leave"
+      },
+      {
+        "site": 13138049,
+        "hex": "c3",
+        "operation": "ret"
+      }
+    ]
+  }
+]
