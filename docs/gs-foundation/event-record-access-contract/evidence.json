@@ -1,0 +1,121 @@
+{
+  "elfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "readerSha256": "d742da302eae3695b2d3dbce8f097af06dbfa7156f5600080127048384a1b0c4",
+  "publishedEvidence": [
+    {
+      "path": "docs/gs-foundation/accept-batch-contract/evidence.json",
+      "sha256": "f823cf0599f9248d461de7679f65f7db2ddd9a30211578712069a213ccf2b828"
+    },
+    {
+      "path": "docs/gs-foundation/epoll-event-contract/evidence.json",
+      "sha256": "08b7910be829a55c49f04827935ba55eae999710ab4130f109ea5f783827ec36"
+    }
+  ],
+  "regions": [
+    {
+      "address": "0x48645e",
+      "bytes": "554889e5534883ec6848897d98c745b800000000488b4598488b90f8000000488b45988b8000010000488b4d98488d99b0000000488d4db889c64889dfe8a25602008945bc837dbc000f84cf03",
+      "meaning": "direct combined caller capacity from owner+100 and output array from+f8"
+    },
+    {
+      "address": "0x4864db",
+      "bytes": "044801d0488945c8e97c030000488b45c08b00250000800085c07426488b45c0488b4808488b4598488d55b44889ce4889c7e8705d010083f00184c00f",
+      "meaning": "accepted-record mask and direct admission call"
+    },
+    {
+      "address": "0x4865c1",
+      "bytes": "08488b004883c010488b00488b55c0488b52084889d7ffd0488b45c048c7400800000000e9",
+      "meaning": "userdata999999 readiness release and record pointer clear"
+    },
+    {
+      "address": "0x1c20790",
+      "bytes": "e0bf4a0000000000f8bf4a000000000044a14a00000000007ca64a000000000016c04a0000000000cca64a00000000002ac04a000000000084ab4a000000000030b24a000000000098b24a00000000003ec04a00000000005ec04a0000000000",
+      "meaning": "Async vtable slots identify AddRef/Release/Recv/userdata accessors"
+    },
+    {
+      "address": "0x4abada",
+      "bytes": "488b45b08b00489848c1e004480345b8488b55e88b128910488b45b08b00489848c1e004480345b8488b55e8488b520448895008488345e80c488b45b08b008d5001488b45b08910",
+      "meaning": "copy kernel packed12 flags@0/data@4 into output stride16 flags@0/body@8; no refcount operation"
+    },
+    {
+      "address": "0x4abb7c",
+      "bytes": "488b45c0c70000000000488b4dc0488b55c88b5dd4488b45d889de4889c7e8ebfbffff8945ec837dec007429488b4dc0488b55c88b5dd4488b45d889de4889c7e80dfeffff8945ec837dec007407",
+      "meaning": "combiner resets count then calls accept and events; failure0 branches skip success"
+    },
+    {
+      "address": "0x4aba03",
+      "bytes": "488b45c88b402083f8ff0f8425010000837dc4000f8e1b01000048837db8000f841001000048837db0000f8405010000488b45b08b003b45c40f8ff6000000488b45b08b003b45c40f84e0000000",
+      "meaning": "event input/epoll checks and full-output success"
+    },
+    {
+      "address": "0x4abbc4",
+      "bytes": "837dec007407c745e8010000008b45e848",
+      "meaning": "eventfailure exits0 without owning prefix rollback"
+    }
+  ],
+  "calls": [
+    {
+      "address": "0x48649b",
+      "target": "0x4abb42"
+    },
+    {
+      "address": "0x48650d",
+      "target": "0x49c282"
+    },
+    {
+      "address": "0x4abb9a",
+      "target": "0x4ab78a"
+    },
+    {
+      "address": "0x4abbbc",
+      "target": "0x4ab9ce"
+    }
+  ],
+  "functions": [
+    {
+      "address": "0x4ab9ce",
+      "size": 372,
+      "name": "event copy",
+      "sha256": "76e64d0284cab9045637f846643d7963652776a2374dc87427a4527cca0ee0e1"
+    },
+    {
+      "address": "0x4abb42",
+      "size": 153,
+      "name": "combined provider",
+      "sha256": "a8f54e9a9a33add2b6ed07bd211bac1f69865e634f5d705189c647ff955394c1"
+    }
+  ],
+  "indirectCalls": [
+    {
+      "address": "0x4865d7",
+      "bytes": "ffd0",
+      "vtableOffset": "0x10",
+      "role": "release sentinel-userdata stream"
+    },
+    {
+      "address": "0x486646",
+      "bytes": "ffd0",
+      "vtableOffset": "0x38",
+      "role": "receive buffer"
+    },
+    {
+      "address": "0x49c312",
+      "bytes": "ffd0",
+      "vtableOffset": "0x50",
+      "role": "set sentinel userdata"
+    },
+    {
+      "address": "0x49c50f",
+      "bytes": "ffd0",
+      "vtableOffset": "0x50",
+      "role": "set admitted session id"
+    }
+  ],
+  "branches": [
+    {
+      "address": "0x4abbc8",
+      "size": 2,
+      "target": "0x4abbd1"
+    }
+  ]
+}

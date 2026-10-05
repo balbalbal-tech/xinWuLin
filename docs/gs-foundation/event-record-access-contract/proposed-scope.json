@@ -1,0 +1,95 @@
+{
+  "status": "Static-only contract; proposed runtime APIs are not implemented or compiled",
+  "managedOrigin": "Published main 139a3b162e2434bbd1e5196641c26f1e1deb7876, parent verified tree671b0737323ca15248945c8a16209bfc26c00ab4; no local Git HEAD",
+  "acceptedManifestSha256": "210f234817942919d160e872087febd911621cf6902e529cd443170e2bde1ac8",
+  "managedInputs": [
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxMixedAccept.cs",
+      "sha256": "9331bcaec1fca33b9191bd37a28fc7328c005c87b47a9b45117c69c972b53bbd",
+      "bytes": 24180
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxEpollEvents.cs",
+      "sha256": "0521d26c04caab4b970164be92787ad42040469befd8a52bc874c7605f448034",
+      "bytes": 19331
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs",
+      "sha256": "3b1b9dcf85ae87a42e78bf1e5bd98e0963bce7cf025879a61093ba3681dcec68",
+      "bytes": 17807
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxInstalledAsyncOwner.cs",
+      "sha256": "722d4adab44b71c26a766dedb2774469988b8f44d55677dec0182ce3dd05a5d8",
+      "bytes": 9583
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_EpollRegistration.cs",
+      "sha256": "04d5a6e68f49dbccd07bdafbbd85059fc69aeec215568878a688733829e05e38",
+      "bytes": 16719
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+      "sha256": "c164baa8076f12f85b768bdd8d713be8a433c9510894a45d8a39d3113ebd43a9",
+      "bytes": 9532
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs",
+      "sha256": "68ec2c6ee284d61eeb84259482647d5775d8f14b9401ac665c645f9cf1e5e91e",
+      "bytes": 7126
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj",
+      "sha256": "7a98a2b240420378327686cd0a1284f7cbda658ee3e4dc50d178c9a4b3a77edc",
+      "bytes": 998
+    },
+    {
+      "path": "server/GS/AsyncStream/New_AsyncEventBorrow.cs",
+      "sha256": "0fb3c90398a7e9d19335774008446da6981dd99ce818605adf0c01074c76f06a",
+      "bytes": 2176
+    }
+  ],
+  "proposedShared": [
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxMixedAccept.cs",
+      "beforeSha256": "9331bcaec1fca33b9191bd37a28fc7328c005c87b47a9b45117c69c972b53bbd",
+      "exactDelta": "Change only internal sealed class NewMixedAcceptOperation : IDisposable to internal sealed partial class NewMixedAcceptOperation : IDisposable; preserve every existing method body"
+    }
+  ],
+  "proposedNew": [
+    "server/GS/SetupSendLinuxX64/New_LinuxCapturedEventFrame.cs"
+  ],
+  "projectChanges": 0,
+  "asyncBodyChanges": 0,
+  "nativeExportsAdded": 0,
+  "existingTestsChanged": 0,
+  "testAssembly": "GsFoundation.CapturedEventFrame.Tests (precise Linux IVT in the new file only)",
+  "proposedApi": [
+    "NewMixedAcceptOperation.NewCaptureEventsAndEndBorrow() -> NewCapturedEventFrame; NEW one-shot publication after actual existing NewEndBorrow returns",
+    "NewCapturedEventFrame.NewGetRecord(int originalSourceIndex) -> sealed NewCapturedEventRecord; only captured counted event suffix, not owning accepted rows",
+    "Recovered_KG_SocketServerAcceptor.NewTryBorrowCapturedRecord(NewCapturedEventRecord record, out NewCapturedEventLease? lease) -> existing NEW NewEpollEventObservation classification; no source 0/1 result",
+    "NewCapturedEventLease.NewInspect() -> copied scalar facts through existing actual InspectCopied; no body, Span, fd or owner exposed",
+    "NewCapturedEventLease.Dispose() -> end actual private event scope only",
+    "NewCapturedEventFrame.Dispose() -> revoke record-access metadata only; active row lease causes refusal before state change"
+  ],
+  "newLimits": [
+    "Creating-thread synchronous use; no await across a held lease",
+    "At most one prepared/published capture per mixed operation; 0..32 counted event records; accepted prefix remains separately owned",
+    "No raw flags/key/copied-row factory; no source or SafeHandle AddRef; managed origin references confer no cleanup permission",
+    "Private pending capture can survive old EndBorrow failure; cleanupStarted/disposed mixed operations cannot publish it later",
+    "Per-accepter original exclusive scope enforces one actual active lease; one active row lease per frame; repeat lookup must revalidate real current state"
+  ],
+  "unchangedCore": [
+    "NewEpollEventScope.RequireRecord",
+    "NewEpollEventScope.AcquireCore",
+    "NewEpollEventScope.InspectCopied",
+    "NewEpollEventScope.Dispose",
+    "NewRequireNoEventBorrow",
+    "NewReleaseInstalled",
+    "NewMixedAcceptOperation.Recovered_RunOnce",
+    "NewMixedAcceptOperation.NewEndBorrow",
+    "NewMixedAcceptOperation.Dispose",
+    "all native accept/setup/ADD/Init/UnInit/Release/buffer operations"
+  ],
+  "runtimeTestsNotRun": true
+}

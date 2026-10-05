@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "stage": 179,
+  "parentBaseline": "e328d85cec805ac37499652e76cfaea31e2952a6",
+  "sourceContractBaseline": "139a3b162e2434bbd1e5196641c26f1e1deb7876",
+  "manifestSha256": "09a68520a42afc7087b108ee6fe3fd1a3e1e9e5f5683f70304c2eb740e70e7d8",
+  "payloadFiles": 6,
+  "parentIndependentValidation": {
+    "branches": 1,
+    "byteNegativeCases": 5,
+    "calls": 4,
+    "dotnetExecuted": false,
+    "existingLifetimeGroups": 11,
+    "functions": 2,
+    "indirectCalls": 4,
+    "managedPins": 9,
+    "originalExecuted": false,
+    "proposedNew": 1,
+    "proposedShared": 1,
+    "publishedEvidenceInputs": 2,
+    "regions": 8,
+    "runtimeImplementation": false
+  },
+  "currentTargetManagedPinsVerified": 9,
+  "runtimeImplementationAccepted": false,
+  "sourceRowsOrCountsChanged": false,
+  "sourceAddRefOrOwnershipAdded": false,
+  "policy": "Proposed NEW two-phase captured-frame provenance and per-row actual existing-scope validation, not original caller restoration",
+  "proposedSharedProductionFiles": 1,
+  "proposedNewProductionFiles": 1,
+  "serverReady": false
+}
