@@ -1,0 +1,683 @@
+{
+  "schemaVersion": 1,
+  "scope": "directory availability and .wor metadata only; server region payload internals not inspected",
+  "package": {
+    "bytes": 27162910,
+    "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585"
+  },
+  "mapList": {
+    "bytes": 46414,
+    "sha256": "53ff19c4d9e53b53772abd77a3536a19e7301f09ee50d46457ca71ab202e0495"
+  },
+  "worldset": {
+    "bytes": 1853,
+    "sha256": "908f55002b3912370c8e4d942ce46443bd94a957942e8fdfbfda756297a3d552"
+  },
+  "positionSource": {
+    "gitBlob": "9209288c1d3691be6eb1de6fce4ba900ff6f331d",
+    "totalRows": 329,
+    "distinctMapCount": 22
+  },
+  "acceptanceConfigSha256": "0434d7abe2aa1e69e312f09802189eaab62e05eb32b66c44618582bcc5ed50e3",
+  "worlds": [
+    {
+      "map": 100,
+      "sourcePositionCount": 0,
+      "stem": "江南区\\泉州",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [],
+      "sourceMapNameMatchesStem": null,
+      "worBytes": 113,
+      "worSha256": "565cd4b73513dd9c9f60a1b069072d42768c375b9da65906031576445cde53a3",
+      "rect": [
+        76,
+        85,
+        105,
+        102
+      ],
+      "presentRegions": 301,
+      "missingRegions": 239,
+      "declaredRegionBytes": 637202
+    },
+    {
+      "map": 103,
+      "sourcePositionCount": 13,
+      "stem": "江南区\\东海海滨一",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "东海海滨一"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 119,
+      "worSha256": "e06de4b3ab2946d0ac5c16047b88c5d98414f71d1b09dbb0f51aec836600e182",
+      "rect": [
+        98,
+        94,
+        117,
+        109
+      ],
+      "presentRegions": 255,
+      "missingRegions": 65,
+      "declaredRegionBytes": 536396
+    },
+    {
+      "map": 104,
+      "sourcePositionCount": 15,
+      "stem": "江南区\\东海海滨二",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "东海海滨二"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 118,
+      "worSha256": "37b26a7b9eb70bac6bc1b264660045298c57dcb62d4fab158fadeb18da7ed9ed",
+      "rect": [
+        78,
+        88,
+        99,
+        100
+      ],
+      "presentRegions": 191,
+      "missingRegions": 95,
+      "declaredRegionBytes": 401416
+    },
+    {
+      "map": 106,
+      "sourcePositionCount": 15,
+      "stem": "江南区\\龙泉村",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "龙泉村"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 113,
+      "worSha256": "b281dc453331e291c5653d2bc0846702d9c8bdcda0cb06d3db4feca0143728bb",
+      "rect": [
+        78,
+        88,
+        100,
+        100
+      ],
+      "presentRegions": 207,
+      "missingRegions": 92,
+      "declaredRegionBytes": 435205
+    },
+    {
+      "map": 107,
+      "sourcePositionCount": 15,
+      "stem": "江南区\\武夷山",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "武夷山"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 113,
+      "worSha256": "328dda4625a4692d684bb6fc2e9061c003f80d0f4d150aa4e75508b564090daa",
+      "rect": [
+        78,
+        83,
+        100,
+        100
+      ],
+      "presentRegions": 332,
+      "missingRegions": 82,
+      "declaredRegionBytes": 703031
+    },
+    {
+      "map": 151,
+      "sourcePositionCount": 15,
+      "stem": "江南区\\云梦泽",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "云梦泽"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 111,
+      "worSha256": "1900be57a1d19a17a4b6036faa5a3e3efbb53f644e8f4ca1f1fe5f932b516f4f",
+      "rect": [
+        83,
+        83,
+        99,
+        99
+      ],
+      "presentRegions": 136,
+      "missingRegions": 153,
+      "declaredRegionBytes": 285888
+    },
+    {
+      "map": 204,
+      "sourcePositionCount": 16,
+      "stem": "中原一区\\少林",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "少林"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 113,
+      "worSha256": "d1be2ec12c320f6aeb3bf3d3063d42978597a50b2c582c1e94982067030f1efe",
+      "rect": [
+        80,
+        90,
+        113,
+        112
+      ],
+      "presentRegions": 467,
+      "missingRegions": 315,
+      "declaredRegionBytes": 983846
+    },
+    {
+      "map": 207,
+      "sourcePositionCount": 15,
+      "stem": "中原一区\\二龙山",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "二龙山"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 114,
+      "worSha256": "e480e5edf6c555a835e682ca76a7f8b8b95cbd4bf21d32e4adfe603e66b9fe96",
+      "rect": [
+        79,
+        84,
+        99,
+        100
+      ],
+      "presentRegions": 310,
+      "missingRegions": 47,
+      "declaredRegionBytes": 651528
+    },
+    {
+      "map": 208,
+      "sourcePositionCount": 14,
+      "stem": "中原一区\\梁山泊",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "梁山泊"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 115,
+      "worSha256": "018512463787c153593c8823e535b21ce309b6d518e9bbb55f09dee28a67beba",
+      "rect": [
+        87,
+        83,
+        103,
+        104
+      ],
+      "presentRegions": 225,
+      "missingRegions": 149,
+      "declaredRegionBytes": 473334
+    },
+    {
+      "map": 209,
+      "sourcePositionCount": 16,
+      "stem": "中原一区\\丐帮",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "丐帮"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 113,
+      "worSha256": "11b315299ec2e986366f05bed675f63979da6928ca8c4195bb748fa5ada2b84a",
+      "rect": [
+        87,
+        94,
+        109,
+        108
+      ],
+      "presentRegions": 262,
+      "missingRegions": 83,
+      "declaredRegionBytes": 554171
+    },
+    {
+      "map": 217,
+      "sourcePositionCount": 11,
+      "stem": "中原一区\\野猪林",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "野猪林"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 119,
+      "worSha256": "ef2931a51992102dd14e13343125ec64e0e6f36c1acff5263e8e1a2a4b382d36",
+      "rect": [
+        98,
+        84,
+        129,
+        102
+      ],
+      "presentRegions": 137,
+      "missingRegions": 471,
+      "declaredRegionBytes": 287892
+    },
+    {
+      "map": 218,
+      "sourcePositionCount": 15,
+      "stem": "中原一区\\灵宝山",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "灵宝山"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 119,
+      "worSha256": "a175f557a500e3eed979e289addb30224923f98b0e6aa948ad7e028b9b07c481",
+      "rect": [
+        98,
+        99,
+        121,
+        116
+      ],
+      "presentRegions": 328,
+      "missingRegions": 104,
+      "declaredRegionBytes": 710514
+    },
+    {
+      "map": 302,
+      "sourcePositionCount": 15,
+      "stem": "中原二区\\青城山",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "青城山"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 112,
+      "worSha256": "1a4e4eb81a4378ac5fa2568bfecfcbd3763d18f67d06911b0b0c9cd3a13ba7e8",
+      "rect": [
+        80,
+        86,
+        100,
+        99
+      ],
+      "presentRegions": 252,
+      "missingRegions": 42,
+      "declaredRegionBytes": 529529
+    },
+    {
+      "map": 303,
+      "sourcePositionCount": 16,
+      "stem": "中原二区\\峨嵋",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "峨嵋"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 113,
+      "worSha256": "1a3287f6c59af2e6a6b92a310768a0b719fa1568389427eaf7c12cdfe8acf55f",
+      "rect": [
+        91,
+        91,
+        121,
+        109
+      ],
+      "presentRegions": 391,
+      "missingRegions": 198,
+      "declaredRegionBytes": 823188
+    },
+    {
+      "map": 305,
+      "sourcePositionCount": 16,
+      "stem": "中原二区\\唐门",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "唐门"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 113,
+      "worSha256": "daec385cf7e7e2f8e93ec4183daf271ef7063ca6fdfacea4ac4d9fc6f80dd37a",
+      "rect": [
+        87,
+        83,
+        110,
+        103
+      ],
+      "presentRegions": 401,
+      "missingRegions": 103,
+      "declaredRegionBytes": 840430
+    },
+    {
+      "map": 309,
+      "sourcePositionCount": 15,
+      "stem": "中原二区\\剑阁蜀道",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "剑阁蜀道"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 117,
+      "worSha256": "70c54a0a4550c6ab30d802ae780bb11abe96595f5a18ad505c075a539569e78b",
+      "rect": [
+        66,
+        89,
+        100,
+        103
+      ],
+      "presentRegions": 289,
+      "missingRegions": 236,
+      "declaredRegionBytes": 607910
+    },
+    {
+      "map": 310,
+      "sourcePositionCount": 15,
+      "stem": "中原二区\\剑门关",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "剑门关"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 115,
+      "worSha256": "bdc295d9e38e3aee0d488d63979a092393f07fd39de607928da02d80dfe30cc6",
+      "rect": [
+        78,
+        86,
+        100,
+        101
+      ],
+      "presentRegions": 269,
+      "missingRegions": 99,
+      "declaredRegionBytes": 563940
+    },
+    {
+      "map": 311,
+      "sourcePositionCount": 15,
+      "stem": "中原二区\\伏牛山",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "伏牛山"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 115,
+      "worSha256": "471a59ea3fa925c60eff69c81d11aa5ec0de9f758fd012ff943011a8f029fe23",
+      "rect": [
+        80,
+        80,
+        101,
+        100
+      ],
+      "presentRegions": 349,
+      "missingRegions": 113,
+      "declaredRegionBytes": 734095
+    },
+    {
+      "map": 312,
+      "sourcePositionCount": 16,
+      "stem": "中原二区\\武当",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "武当"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 113,
+      "worSha256": "4676d73d9945b144c5d9b259e9e2dd99ff7befea3638b49740383b8a3b584400",
+      "rect": [
+        89,
+        94,
+        128,
+        122
+      ],
+      "presentRegions": 794,
+      "missingRegions": 366,
+      "declaredRegionBytes": 1667964
+    },
+    {
+      "map": 600,
+      "sourcePositionCount": 16,
+      "stem": "北区\\王旗部落",
+      "mapAssignments": 1,
+      "worldsetAssignments": 2,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "王旗部落"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 117,
+      "worSha256": "50bc779fda4f2a57018691c5f671b62475620db2bb42588e114773c9b486686b",
+      "rect": [
+        82,
+        85,
+        102,
+        101
+      ],
+      "presentRegions": 134,
+      "missingRegions": 223,
+      "declaredRegionBytes": 279728
+    },
+    {
+      "map": 601,
+      "sourcePositionCount": 15,
+      "stem": "北区\\大草原一",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "大草原一"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 117,
+      "worSha256": "b453e18ef79343b5556d05911834ba0ded0f8a37b0ca1e0a84503685f96f177a",
+      "rect": [
+        81,
+        87,
+        101,
+        103
+      ],
+      "presentRegions": 144,
+      "missingRegions": 213,
+      "declaredRegionBytes": 303019
+    },
+    {
+      "map": 602,
+      "sourcePositionCount": 15,
+      "stem": "北区\\大草原二",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "大草原二"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 117,
+      "worSha256": "8f1f0d27c868208c79a7e38b5bfe8c832bb1657a2bac8451bb09fb25a0071535",
+      "rect": [
+        84,
+        86,
+        101,
+        103
+      ],
+      "presentRegions": 120,
+      "missingRegions": 204,
+      "declaredRegionBytes": 250667
+    },
+    {
+      "map": 604,
+      "sourcePositionCount": 15,
+      "stem": "北区\\雁门关",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [
+        "雁门关"
+      ],
+      "sourceMapNameMatchesStem": true,
+      "worBytes": 115,
+      "worSha256": "2886ec9e2933957792010b16c9d0a4315ac5dcbf0f567c974e6357ab2dcecb76",
+      "rect": [
+        78,
+        83,
+        100,
+        100
+      ],
+      "presentRegions": 288,
+      "missingRegions": 126,
+      "declaredRegionBytes": 605341
+    },
+    {
+      "map": 713,
+      "sourcePositionCount": 0,
+      "stem": "世界地图\\青水村",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [],
+      "sourceMapNameMatchesStem": null,
+      "worBytes": 112,
+      "worSha256": "2fc4eee0c66fc34e482a8579ae9fabd57e58ee494a491a38d79944c157d1328a",
+      "rect": [
+        85,
+        83,
+        101,
+        98
+      ],
+      "presentRegions": 187,
+      "missingRegions": 85,
+      "declaredRegionBytes": 391329
+    },
+    {
+      "map": 718,
+      "sourcePositionCount": 0,
+      "stem": "世界地图\\盈民村",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [],
+      "sourceMapNameMatchesStem": null,
+      "worBytes": 113,
+      "worSha256": "ea8a5c40f6517b6ec6fd0709227d6f30e46f7b2c791d73dfd7a553b5295dde74",
+      "rect": [
+        98,
+        99,
+        115,
+        113
+      ],
+      "presentRegions": 177,
+      "missingRegions": 93,
+      "declaredRegionBytes": 364185
+    },
+    {
+      "map": 723,
+      "sourcePositionCount": 0,
+      "stem": "世界地图\\岚岳村",
+      "mapAssignments": 1,
+      "worldsetAssignments": 1,
+      "worldsetValue": "1",
+      "status": "source_available",
+      "sourceMapNames": [],
+      "sourceMapNameMatchesStem": null,
+      "worBytes": 113,
+      "worSha256": "157b28e36b3c0e82047ff92b9a8100ca32c51d8ad53f2b1c2ca71e452c2ade7a",
+      "rect": [
+        99,
+        99,
+        114,
+        114
+      ],
+      "presentRegions": 196,
+      "missingRegions": 60,
+      "declaredRegionBytes": 410229
+    }
+  ],
+  "disabledExamples": [],
+  "missingWorldsetExamples": [
+    {
+      "map": 117,
+      "stem": "江南区\\天涯海角"
+    },
+    {
+      "map": 118,
+      "stem": "江南区\\遥仙洞"
+    },
+    {
+      "map": 152,
+      "stem": "江南区\\明教"
+    },
+    {
+      "map": 206,
+      "stem": "中原一区\\雁门关废"
+    },
+    {
+      "map": 219,
+      "stem": "中原一区\\天波杨府"
+    },
+    {
+      "map": 328,
+      "stem": "中原二区\\鬼门回廊"
+    },
+    {
+      "map": 329,
+      "stem": "中原二区\\天师秘境"
+    },
+    {
+      "map": 415,
+      "stem": "西南区\\凤眼洞二层"
+    },
+    {
+      "map": 422,
+      "stem": "西南区\\万毒寨"
+    },
+    {
+      "map": 425,
+      "stem": "西南区\\武林盟"
+    }
+  ]
+}

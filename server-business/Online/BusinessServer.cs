@@ -14,8 +14,8 @@ using Jianxia2.BusinessHost.MonsterConfiguration;
 namespace Jianxia2.BusinessHost;
 
 public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001,
-    string? WantedSourceRoot=null,string? WantedCatalogRoot=null,string? WantedTurnInRoot=null);
-public sealed class BusinessServer:IAsyncDisposable
+    string? WantedSourceRoot=null,string? WantedCatalogRoot=null,string? WantedTurnInRoot=null,string? WantedLifecycleRoot=null);
+public sealed partial class BusinessServer:IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
     private readonly object _gate=new();private readonly BusinessStore _store;private readonly TransferWorldCatalog _worlds;private readonly NpcLearningService _npc;private readonly TimeProvider _time;
@@ -32,14 +32,15 @@ public sealed class BusinessServer:IAsyncDisposable
     internal WantedDialogueService? Wanted=>_wanted;
     private readonly WantedTurnInService? _wantedTurnIn;
     internal WantedTurnInService? WantedTurnIn=>_wantedTurnIn;
-    private bool AllBusinessSaved=>_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true);
+    private bool AllBusinessSaved=>_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true);
     public BusinessServer(BusinessServerOptions options,TimeProvider? time=null)
     {
         if(options.Port is <0 or >65535)throw new ArgumentOutOfRangeException(nameof(options));_time=time??TimeProvider.System;
         if(LuaVm.Version!="Lua 5.5.1")throw new InvalidOperationException("official_lua_version_mismatch");
-        _worlds=TransferWorldCatalog.Load(options.MapsPackage);
-        try{_store=new(options.SaveDirectory);}catch{_worlds.Dispose();throw;}
-        try{_npc=new(options.ScriptData,_store.State.Gameplay,Path.Combine(options.SaveDirectory,"business-history"),s=>{if(!ReferenceEquals(s,_store.State.Gameplay))throw new InvalidOperationException("snapshot_owner_mismatch");_store.Save();},_worlds,_time);}catch{_store.Dispose();_worlds.Dispose();throw;}
+        _worlds=TransferWorldCatalog.Load(options.MapsPackage,options.WantedLifecycleRoot is null?null:WantedLifecycleWorlds.Resolve(options.WantedLifecycleRoot));
+        try{_store=new(options.SaveDirectory,_worlds.Snapshot().Select(w=>w.Map).ToHashSet());}catch{_worlds.Dispose();throw;}
+        try{_npc=new(options.ScriptData,_store.State.Gameplay,Path.Combine(options.SaveDirectory,"business-history"),s=>{if(!ReferenceEquals(s,_store.State.Gameplay))throw new InvalidOperationException("snapshot_owner_mismatch");_store.Save();},_worlds,_time,
+            entry=>OnlineSnapshotCapacity.NpcAdmission(_store.State,entry));}catch{_store.Dispose();_worlds.Dispose();throw;}
         _training=new(_store,_npc);
         try
         {
@@ -55,11 +56,14 @@ public sealed class BusinessServer:IAsyncDisposable
                 _wantedTurnIn=new(_store.State,options.WantedTurnInRoot,_store.Save,_time);
             }
             else if(_store.State.WantedTurnIns.Count!=0)throw new InvalidDataException("wanted_turnin_sources_required_for_loaded_profiles");
+            if(options.WantedLifecycleRoot is not null)
+                _wantedLifecycle=new(_store.State,options.WantedLifecycleRoot,_store.Save,_time);
+            else if(_store.State.WantedLifecycles.Count!=0)throw new InvalidDataException("wanted_lifecycle_sources_required_for_loaded_profiles");
         }
-        catch{_wantedTurnIn?.Dispose();_wanted?.Dispose();_npc.Dispose();_store.Dispose();_worlds.Dispose();throw;}
+        catch{_wantedLifecycle?.Dispose();_wantedTurnIn?.Dispose();_wanted?.Dispose();_npc.Dispose();_store.Dispose();_worlds.Dispose();throw;}
         _listener=new TcpListener(IPAddress.Loopback,options.Port);
     }
-    public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;_accept=Task.Run(AcceptLoop);return Task.CompletedTask;}}
+    public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;_accept=Task.Run(AcceptLoop);if(_wantedLifecycle is not null)_lifecycleTick=Task.Run(LifecycleLoop);return Task.CompletedTask;}}
     private long Now=>_time.GetUtcNow().ToUnixTimeMilliseconds();
     private async Task AcceptLoop()
     {
@@ -152,6 +156,10 @@ public sealed class BusinessServer:IAsyncDisposable
             var actor=new ActorToken(cid,_store.State.Gameplay.Actors[cid].Generation);
             switch(packet.Opcode)
             {
+                case WantedLifecycleOp.StateRequest:Read<WantedLifecycleStateRequest>(packet);LifecycleReply(p,packet.Opcode,id,RequireLifecycle().State(cid));break;
+                case WantedLifecycleOp.Open:LifecycleReply(p,packet.Opcode,id,RequireLifecycle().Open(cid,Read<WantedLifecycleOpenRequest>(packet)));break;
+                case WantedLifecycleOp.Choose:LifecycleReply(p,packet.Opcode,id,RequireLifecycle().Choose(cid,Read<WantedLifecycleChooseRequest>(packet)));State(p,"");break;
+                case WantedLifecycleOp.Close:var lifecycleClosed=RequireLifecycle().Close(cid,Read<WantedLifecycleCloseRequest>(packet));p.ClearReplies();LifecycleReply(p,packet.Opcode,id,lifecycleClosed);break;
                 case WantedTurnInOp.StateRequest:Read<EmptyRequest>(packet);TurnInReply(p,packet.Opcode,id,RequireTurnIn().State(cid));break;
                 case WantedTurnInOp.Finish:
                     var turnIn=Read<WantedTurnInFinishRequest>(packet);
@@ -201,6 +209,7 @@ public sealed class BusinessServer:IAsyncDisposable
         if(_tickets.Count>=256&&!(p.TokenHash is not null&&_tickets.ContainsKey(p.TokenHash))){AuthFailure(p,id,"session_capacity");return;}
         bool exists=_store.State.Accounts.TryGetValue(user,out var account);
         if(register){if(exists){AuthFailure(p,id,"account_exists");return;}if(_store.State.Accounts.Count>=1000||BusinessStore.MetadataBytes(_store.State)>BusinessStore.MetadataLimit-1024){AuthFailure(p,id,"account_capacity");return;}
+            if(!OnlineSnapshotCapacity.CanAdmit(_store.State,OnlineSnapshotCapacity.AccountGrowthBytes)){AuthFailure(p,id,"online_snapshot_budget");return;}
             var created=PasswordCredentials.Create(password);account=new(){Username=user,Salt=created.Salt,PasswordHash=created.Hash};_store.State.Accounts.Add(user,account);
             if(!_npc.Checkpoint()){_store.State.Accounts.Remove(user);AuthFailure(p,id,"registration_save_failed");return;}}
         else if(!exists||!PasswordCredentials.Verify(password,account!.Salt,account.PasswordHash,account.Iterations)){AuthFailure(p,id,"invalid_credentials");return;}
@@ -225,14 +234,14 @@ public sealed class BusinessServer:IAsyncDisposable
     }
     private void Unselect(Peer p)
     {
-        if(p.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==p.Id){_npc.Detach(new(id,_store.State.Gameplay.Actors[id].Generation));_wanted?.Detach(id);_wantedTurnIn?.Detach(id);_selected.Remove(id);}p.Character=null;
+        if(p.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==p.Id){_npc.Detach(new(id,_store.State.Gameplay.Actors[id].Generation));_wanted?.Detach(id);_wantedTurnIn?.Detach(id);_wantedLifecycle?.Detach(id);_selected.Remove(id);}p.Character=null;
     }
     private bool HasContactGrant(uint id)=>_store.State.Characters[id].AuthorizedBusinessNpcs.Contains(NpcLearningService.LiFengShou.Token.Key);
     private void State(Peer p,string id)
     {
         uint cid=p.Character!.Value;var a=_npc.ActorSnapshot(new(cid,1));
         bool canContact=HasContactGrant(cid)&&a.Map==100&&a.X==1607&&a.Y==2970;
-        Send(p,BusinessOp.State,new BusinessActorState{RequestId=id,PresentationStation=canContact?new(BusinessPresentationContract.StationId,BusinessPresentationContract.Version,BusinessPresentationContract.ConfigurationSha256):null,CharacterId=cid,Generation=a.Generation,Name=_store.State.Characters[cid].Name,InitializationProvenance=_store.State.Characters[cid].ProvenanceKind,Level=a.Level,GsMap=a.Map,MapName=a.Map switch{100=>"泉州",713=>"青水村",718=>"盈民村",723=>"岚岳村",_=>"待证地图"},X=a.X,Y=a.Y,Revision=a.Revision,Cash=a.Economy?.Cash,ForgetTask1941=a.Economy?.ForgetTask1941,Recipes=a.Economy?.Skill3Recipes,Skills=a.Skills.Values.Select(s=>new BusinessSkill(s.Id,s.Level,s.Maximum)).ToArray(),FightState=a.Travel?.FightState,PartyId=a.Travel?.PartyId,TravelKnown=a.Travel is not null,Saved=AllBusinessSaved,CanContactLiFengShou=canContact});
+        Send(p,BusinessOp.State,new BusinessActorState{RequestId=id,PresentationStation=canContact?new(BusinessPresentationContract.StationId,BusinessPresentationContract.Version,BusinessPresentationContract.ConfigurationSha256):null,CharacterId=cid,Generation=a.Generation,Name=_store.State.Characters[cid].Name,InitializationProvenance=_store.State.Characters[cid].ProvenanceKind,Level=a.Level,GsMap=a.Map,MapName=_worlds.Snapshot().SingleOrDefault(w=>w.Map==a.Map)?.Stem.Split('\\').Last()??"待证地图",X=a.X,Y=a.Y,Revision=a.Revision,Cash=a.Economy?.Cash,ForgetTask1941=a.Economy?.ForgetTask1941,Recipes=a.Economy?.Skill3Recipes,Skills=a.Skills.Values.Select(s=>new BusinessSkill(s.Id,s.Level,s.Maximum)).ToArray(),FightState=a.Travel?.FightState,PartyId=a.Travel?.PartyId,TravelKnown=a.Travel is not null,Saved=AllBusinessSaved,CanContactLiFengShou=canContact});
     }
     private void Events(Peer p,ActorToken actor,long after,string id)
     {
@@ -276,6 +285,7 @@ public sealed class BusinessServer:IAsyncDisposable
             // A failed accept loop does not excuse joining all active peers.
             // Preserve accept errors first, then every peer fault in task order.
             if(_accept is not null)try{await _accept;}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+            if(_lifecycleTick is not null)try{await _lifecycleTick;}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
             Task[] tasks;lock(_gate)tasks=_tasks.ToArray();Task joined=Task.WhenAll(tasks);
             try{await joined;}catch(Exception ex)
             {
@@ -290,6 +300,7 @@ public sealed class BusinessServer:IAsyncDisposable
                 try{if(!_npc.Checkpoint())errors.Add(ExceptionDispatchInfo.Capture(new IOException("shutdown_snapshot_failed")));}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_wanted?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_wantedTurnIn?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_wantedLifecycle?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_npc.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_store.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_worlds.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}

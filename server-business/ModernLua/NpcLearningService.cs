@@ -70,6 +70,7 @@ public sealed class NpcLearningService : IDisposable
     private readonly byte[] _module;
     private readonly FileStream? _lease;
     private readonly Action<LearningState>? _externalSave;
+    private readonly Func<string,string?>? _externalAdmission;
     private readonly bool _allowEmptyActors;
     private readonly string _file;
     private readonly string _archiveDirectory;
@@ -128,10 +129,10 @@ public sealed class NpcLearningService : IDisposable
     }
     // The online host owns this exact state and the single combined save lease.
     // Internal friend boundary, not a network-facing arbitrary state constructor.
-    internal NpcLearningService(string dataDirectory,LearningState state,string historyDirectory,Action<LearningState> save,TransferWorldCatalog worlds,TimeProvider? timeProvider=null)
+    internal NpcLearningService(string dataDirectory,LearningState state,string historyDirectory,Action<LearningState> save,TransferWorldCatalog worlds,TimeProvider? timeProvider=null,Func<string,string?>? admission=null)
     {
         _module=VerifiedLearningEntry.Read(dataDirectory);_time=timeProvider??TimeProvider.System;_gatherSwitch=1;_worlds=worlds;
-        _state=state;_externalSave=save;_allowEmptyActors=true;_file="";_archiveDirectory=historyDirectory;
+        _state=state;_externalSave=save;_externalAdmission=admission;_allowEmptyActors=true;_file="";_archiveDirectory=historyDirectory;
         Validate(_state,true);if(_state.ArchiveHead!="")ReadArchive(_state.ArchiveHead,_state.FirstRetainedSequence-1);BindWorlds();
     }
     private void BindWorlds()
@@ -170,6 +171,7 @@ public sealed class NpcLearningService : IDisposable
             string? admission=EntryAdmission(player,"server-position");if(admission is not null)return new(false,!_dirty,admission,null,null);
             if(_worlds is null||!_worlds.IsActive(map)||!_worldMembers.ContainsKey(map))return new(false,!_dirty,"world_resources_unavailable",null,null);
             if(!PrepareEventRoom())return new(false,false,"history_checkpoint_failed_before_effects",null,null);
+            admission=_externalAdmission?.Invoke("server-position");if(admission is not null)return new(false,!_dirty,admission,null,null);
             _worldMembers[map].EnsureCapacity(_worldMembers[map].Count+1);_dirty=true;
             MoveWorld(player,null,map,x,y,"position-updated");CloseSession(player.Id);
             try{Save();return new(true,true,"",null,null);}catch(Exception){return new(true,false,"storage_save_failed",null,null);}
@@ -196,6 +198,7 @@ public sealed class NpcLearningService : IDisposable
             GuardIdle();LearningActor player=CheckIdentity(actor,npc);
             string? admission=EntryAdmission(player,"main");if(admission is not null)return new(false,!_dirty,admission,null,null);
             if(!PrepareEventRoom())return new(false,false,"history_checkpoint_failed_before_effects",null,null);
+            admission=_externalAdmission?.Invoke("main");if(admission is not null)return new(false,!_dirty,admission,null,null);
             CloseSession(actor.Id);
             foreach(Session expired in _sessions.Values.Where(s=>_time.GetElapsedTime(s.IssuedAt)>=TimeSpan.FromMinutes(2)).ToArray())CloseSession(expired.Actor.Id);
             if(_sessions.Count>=64)throw new InvalidOperationException("dialogue_capacity_reached");
@@ -223,6 +226,7 @@ public sealed class NpcLearningService : IDisposable
             }
             string? admission=EntryAdmission(player,option.Callback);if(admission is not null)return new(false,!_dirty,admission,null,CopyView(session.View));
             if(!PrepareEventRoom())return new(false,false,"history_checkpoint_failed_before_effects",null,CopyView(session.View));
+            admission=_externalAdmission?.Invoke(option.Callback);if(admission is not null)return new(false,!_dirty,admission,null,CopyView(session.View));
             // Invalidate ALL old choices before any Lua or managed business effect.
             session.Options.Clear();session.View=null;session.Revision++;
             return Invoke(session,option.Callback);

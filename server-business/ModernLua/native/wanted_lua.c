@@ -78,11 +78,19 @@ static int to_string(lua_State *L){if(lua_gettop(L)!=1)return luaL_error(L,"tost
 static int floor_number(lua_State *L){if(lua_gettop(L)!=1)return luaL_error(L,"floor_argument_count");double n=luaL_checknumber(L,1);if(!isfinite(n))return luaL_error(L,"floor_finite");lua_pushnumber(L,floor(n));return 1;}
 static int mod_number(lua_State *L){if(lua_gettop(L)!=2)return luaL_error(L,"mod_argument_count");double a=luaL_checknumber(L,1),b=luaL_checknumber(L,2);if(!isfinite(a)||!isfinite(b)||b==0)return luaL_error(L,"mod_domain");lua_pushnumber(L,fmod(a,b));return 1;}
 static int length_table(lua_State *L){if(lua_gettop(L)!=1||!lua_istable(L,1))return luaL_error(L,"getn_table_required");size_t n=lua_rawlen(L,1);if(n>10000)return luaL_error(L,"getn_table_limit");lua_pushinteger(L,(lua_Integer)n);return 1;}
+/* NEW display-only adapter. Source observations stay binary64. At the finite
+   coordinate/cooldown concatenation boundaries only, integral values get Lua's
+   integer spelling (181, not 181.0). No arithmetic result is rounded. */
+static int display_integer(lua_State *L){if(lua_gettop(L)!=1||lua_type(L,1)!=LUA_TNUMBER)return luaL_error(L,"wanted_display_number");double n=lua_tonumber(L,1);if(!isfinite(n)||n!=trunc(n)||n < -9007199254740991.0||n > 9007199254740991.0)return luaL_error(L,"wanted_display_integer");lua_pushinteger(L,(lua_Integer)n);return 1;}
+static int source_error(lua_State *L){if(lua_gettop(L)!=1||lua_type(L,1)!=LUA_TSTRING)return luaL_error(L,"wanted_source_error_argument");return lua_error(L);}
 static int initialize(lua_State *L){
     const char *names[]={"GetTask","SetTask","GetLevel","GetWorldPos","GetTime","date","random","GetTargetNpcName","GetTargetNpc","GetPlayerSex","Say","Talk","TaskTip","GetTrigger","RemoveTrigger","CreateTrigger","ContinueTimer","CreateNpc","SetNpcScript","SetNpcLifeTime","ChangeNpcToFight","GetItemCount","AddItem","DelItem","GetReputation","ModifyReputation","Msg2Player","IsSSstemOpen","gf_Judge_Room_Weight","gf_Modify","Earn","ModifyExp","GetName","__WantedTableCell","__WantedTableRows","__WantedTableSelectRow","__WantedDailyGet","__WantedDailyAdd","__WantedGiveClause","GetFreeItemRoom","GetMaxItemWeight","GetCurItemWeight","GetWantedVerificationBinding"};
     for(size_t i=0;i<sizeof names/sizeof *names;i++){lua_pushstring(L,names[i]);lua_pushcclosure(L,host_call,1);lua_setglobal(L,names[i]);}
     lua_pushcfunction(L,to_number);lua_setglobal(L,"tonumber");lua_pushcfunction(L,to_string);lua_setglobal(L,"tostring");lua_pushcfunction(L,floor_number);lua_setglobal(L,"floor");lua_pushcfunction(L,mod_number);lua_setglobal(L,"mod");lua_pushcfunction(L,length_table);lua_setglobal(L,"getn");
     lua_pushcfunction(L,value_type);lua_setglobal(L,"type");
+    lua_pushcfunction(L,display_integer);lua_setglobal(L,"__WantedDisplayInteger");
+    lua_pushcfunction(L,source_error);lua_setglobal(L,"__WantedSourceError");
+    lua_pushliteral(L,"IsSubSystemOpen");lua_pushcclosure(L,host_call,1);lua_setglobal(L,"IsSubSystemOpen");
     luaopen_string(L);lua_getfield(L,-1,"format");lua_setglobal(L,"format");lua_getfield(L,-1,"gsub");lua_setglobal(L,"gsub");lua_pop(L,1);lua_pushliteral(L,"");lua_pushnil(L);lua_setmetatable(L,-2);lua_pop(L,1);
     luaopen_table(L);lua_getfield(L,-1,"insert");lua_setglobal(L,"tinsert");lua_pop(L,1);
     lua_pushglobaltable(L);lua_newtable(L);lua_pushcfunction(L,unknown);lua_setfield(L,-2,"__index");lua_setmetatable(L,-2);lua_pop(L,1);return 0;

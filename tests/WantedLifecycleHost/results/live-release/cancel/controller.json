@@ -1,0 +1,1058 @@
+{
+  "success": true,
+  "assertions": 47,
+  "stage": "complete",
+  "mode": "cancel",
+  "error": null,
+  "presentation": "headless production lifecycle controller",
+  "uiRendered": false,
+  "sourceAssetsTested": false,
+  "engine": "4.6.3-stable (official)",
+  "trace": [
+    {
+      "stage": "read-officer-profile",
+      "RequestOpcode": 1950,
+      "ScriptSucceeded": false,
+      "Saved": true,
+      "Code": "",
+      "CharacterId": 1,
+      "Generation": 1,
+      "ProfileGeneration": 277798716,
+      "Revision": 1,
+      "State": {
+        "ProfileGeneration": 277798716,
+        "Revision": 1,
+        "Provenance": "new-test-fixture: NEW explicit player-state initialization only: no assignment, target, draws or triggers imported; known-nil is injected fixture observation",
+        "CanOpen": true,
+        "AvailabilityCode": "",
+        "Cash": 1234567,
+        "Reputation": 7,
+        "Tasks": {
+          "1100": 0,
+          "1101": 0,
+          "1102": 0,
+          "1103": 0,
+          "1104": 0,
+          "1105": 0,
+          "1106": 0,
+          "1107": 0,
+          "1108": 66817536,
+          "1109": 0,
+          "1110": 86,
+          "1111": 0,
+          "1112": 0,
+          "1113": 0,
+          "1114": 0,
+          "1115": 0,
+          "0": 0
+        },
+        "InventoryItems": [],
+        "FreeCells": 4,
+        "CurrentWeight": 0,
+        "MaxWeight": 101,
+        "PendingEntry": "",
+        "Stage": "idle",
+        "Selection": null,
+        "Timer500": null,
+        "Region600": null
+      },
+      "Dialogue": null,
+      "events": []
+    },
+    {
+      "stage": "open-source-officer-menu",
+      "RequestOpcode": 1951,
+      "ScriptSucceeded": true,
+      "Saved": true,
+      "Code": "",
+      "CharacterId": 1,
+      "Generation": 1,
+      "ProfileGeneration": 277798716,
+      "Revision": 2,
+      "State": {
+        "ProfileGeneration": 277798716,
+        "Revision": 2,
+        "Provenance": "new-test-fixture: NEW explicit player-state initialization only: no assignment, target, draws or triggers imported; known-nil is injected fixture observation",
+        "CanOpen": true,
+        "AvailabilityCode": "",
+        "Cash": 1234567,
+        "Reputation": 7,
+        "Tasks": {
+          "1100": 0,
+          "1101": 0,
+          "1102": 0,
+          "1103": 0,
+          "1104": 0,
+          "1105": 0,
+          "1106": 0,
+          "1107": 0,
+          "1108": 66817536,
+          "1109": 0,
+          "1110": 86,
+          "1111": 0,
+          "1112": 0,
+          "1113": 0,
+          "1114": 0,
+          "1115": 0,
+          "0": 0
+        },
+        "InventoryItems": [],
+        "FreeCells": 4,
+        "CurrentWeight": 0,
+        "MaxWeight": 101,
+        "PendingEntry": "",
+        "Stage": "idle",
+        "Selection": null,
+        "Timer500": null,
+        "Region600": null
+      },
+      "Dialogue": {
+        "Revision": 2,
+        "Title": "<color=green>捕头<color>：近日来,各地犯案人数不断增多,衙门的人都忙得快喘不过气来了。不知阁下能够出手相助，以解我官府燃眉之急？",
+        "Options": [
+          {
+            "Text": "好，既然已危机百姓安危我等练武之人岂能坐视不理！",
+            "Available": true,
+            "UnavailableReason": null
+          },
+          {
+            "Text": "任务流程",
+            "Available": true,
+            "UnavailableReason": null
+          },
+          {
+            "Text": "任务背景",
+            "Available": true,
+            "UnavailableReason": null
+          },
+          {
+            "Text": "在下还有要事要办，下次吧",
+            "Available": true,
+            "UnavailableReason": null
+          }
+        ]
+      },
+      "events": [
+        {
+          "Sequence": 1,
+          "Kind": "Calendar",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 2,
+          "Kind": "SetTask",
+          "TaskId": 1115,
+          "Value": 0
+        },
+        {
+          "Sequence": 3,
+          "Kind": "Calendar",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 4,
+          "Kind": "Calendar",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 5,
+          "Kind": "Calendar",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 6,
+          "Kind": "Say",
+          "TaskId": 0,
+          "Value": 4
+        }
+      ]
+    },
+    {
+      "stage": "accept-original-source-task",
+      "RequestOpcode": 1952,
+      "ScriptSucceeded": true,
+      "Saved": true,
+      "Code": "",
+      "CharacterId": 1,
+      "Generation": 1,
+      "ProfileGeneration": 277798716,
+      "Revision": 3,
+      "State": {
+        "ProfileGeneration": 277798716,
+        "Revision": 3,
+        "Provenance": "new-test-fixture: NEW explicit player-state initialization only: no assignment, target, draws or triggers imported; known-nil is injected fixture observation",
+        "CanOpen": true,
+        "AvailabilityCode": "",
+        "Cash": 1234567,
+        "Reputation": 7,
+        "Tasks": {
+          "1100": 1,
+          "1101": 1001,
+          "1102": 1036,
+          "1103": 1,
+          "1104": 1,
+          "1105": 0,
+          "1106": 0,
+          "1107": 0,
+          "1108": 66817536,
+          "1109": 261006,
+          "1110": 86,
+          "1111": 1600,
+          "1112": 1791259200,
+          "1113": 0,
+          "1114": 0,
+          "1115": 0,
+          "0": 0
+        },
+        "InventoryItems": [
+          {
+            "Key": "1",
+            "Genre": 2,
+            "Detail": 0,
+            "Particular": 338,
+            "Quantity": 1,
+            "RawStatus": 1,
+            "Name": "通缉令",
+            "UnitWeight": 1
+          }
+        ],
+        "FreeCells": 3,
+        "CurrentWeight": 1,
+        "MaxWeight": 101,
+        "PendingEntry": "",
+        "Stage": "waiting-arrival",
+        "Selection": {
+          "SurnameId": 1,
+          "FirstnameId": 1,
+          "KillerId": 1036,
+          "PositionId": 1001,
+          "TargetName": "赵俊",
+          "TemplateName": "杀手70",
+          "Map": 204,
+          "RawWorldX": 1453,
+          "RawWorldY": 3468
+        },
+        "Timer500": {
+          "Handle": 1,
+          "CustomId": 500,
+          "TriggerId": 400,
+          "State": "running",
+          "StartedAtUtc": "2026-10-06T04:00:00+00:00",
+          "DeadlineUtc": "2026-10-06T04:30:00+00:00",
+          "Callback": "TimeOut"
+        },
+        "Region600": {
+          "Handle": 2,
+          "CustomId": 600,
+          "TriggerId": 1600,
+          "State": "registered",
+          "StartedAtUtc": null,
+          "DeadlineUtc": null,
+          "Callback": "CreateKiller"
+        }
+      },
+      "Dialogue": {
+        "Revision": 2,
+        "Title": "<color=green>捕头<color>：根据早前获得密报，杀手<color=yellow>赵俊<color>近日将出现在<color=yellow>少林(181,216)<color>附近，望阁下迅速前往将其截杀，以免祸害无辜！",
+        "Options": []
+      },
+      "events": [
+        {
+          "Sequence": 1,
+          "Kind": "Calendar",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 2,
+          "Kind": "Random",
+          "TaskId": 0,
+          "Value": 3
+        },
+        {
+          "Sequence": 3,
+          "Kind": "Random",
+          "TaskId": 0,
+          "Value": 3
+        },
+        {
+          "Sequence": 4,
+          "Kind": "SetTask",
+          "TaskId": 1103,
+          "Value": 1
+        },
+        {
+          "Sequence": 5,
+          "Kind": "SetTask",
+          "TaskId": 1104,
+          "Value": 1
+        },
+        {
+          "Sequence": 6,
+          "Kind": "Random",
+          "TaskId": 0,
+          "Value": 1
+        },
+        {
+          "Sequence": 7,
+          "Kind": "SetTask",
+          "TaskId": 1102,
+          "Value": 1036
+        },
+        {
+          "Sequence": 8,
+          "Kind": "Random",
+          "TaskId": 0,
+          "Value": 1
+        },
+        {
+          "Sequence": 9,
+          "Kind": "SetTask",
+          "TaskId": 1101,
+          "Value": 1001
+        },
+        {
+          "Sequence": 10,
+          "Kind": "Calendar",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 11,
+          "Kind": "Calendar",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 12,
+          "Kind": "Calendar",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 13,
+          "Kind": "SetTask",
+          "TaskId": 1109,
+          "Value": 261006
+        },
+        {
+          "Sequence": 14,
+          "Kind": "SetTask",
+          "TaskId": 1100,
+          "Value": 1
+        },
+        {
+          "Sequence": 15,
+          "Kind": "SetTask",
+          "TaskId": 1110,
+          "Value": 86
+        },
+        {
+          "Sequence": 16,
+          "Kind": "Say",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 17,
+          "Kind": "CreateTrigger",
+          "TaskId": 0,
+          "Value": 1
+        },
+        {
+          "Sequence": 18,
+          "Kind": "ContinueTimer",
+          "TaskId": 0,
+          "Value": 1
+        },
+        {
+          "Sequence": 19,
+          "Kind": "SetTask",
+          "TaskId": 1112,
+          "Value": 1791259200
+        },
+        {
+          "Sequence": 20,
+          "Kind": "CreateTrigger",
+          "TaskId": 0,
+          "Value": 2
+        },
+        {
+          "Sequence": 21,
+          "Kind": "SetTask",
+          "TaskId": 1111,
+          "Value": 1600
+        },
+        {
+          "Sequence": 22,
+          "Kind": "TaskTip",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 23,
+          "Kind": "AddItem",
+          "TaskId": 0,
+          "Value": 1
+        }
+      ]
+    },
+    {
+      "stage": "open-cancel-menu",
+      "RequestOpcode": 1951,
+      "ScriptSucceeded": true,
+      "Saved": true,
+      "Code": "",
+      "CharacterId": 1,
+      "Generation": 1,
+      "ProfileGeneration": 277798716,
+      "Revision": 4,
+      "State": {
+        "ProfileGeneration": 277798716,
+        "Revision": 4,
+        "Provenance": "new-test-fixture: NEW explicit player-state initialization only: no assignment, target, draws or triggers imported; known-nil is injected fixture observation",
+        "CanOpen": true,
+        "AvailabilityCode": "",
+        "Cash": 1234567,
+        "Reputation": 7,
+        "Tasks": {
+          "1100": 1,
+          "1101": 1001,
+          "1102": 1036,
+          "1103": 1,
+          "1104": 1,
+          "1105": 0,
+          "1106": 0,
+          "1107": 0,
+          "1108": 66817536,
+          "1109": 261006,
+          "1110": 86,
+          "1111": 1600,
+          "1112": 1791259200,
+          "1113": 0,
+          "1114": 0,
+          "1115": 0,
+          "0": 0
+        },
+        "InventoryItems": [
+          {
+            "Key": "1",
+            "Genre": 2,
+            "Detail": 0,
+            "Particular": 338,
+            "Quantity": 1,
+            "RawStatus": 1,
+            "Name": "通缉令",
+            "UnitWeight": 1
+          }
+        ],
+        "FreeCells": 3,
+        "CurrentWeight": 1,
+        "MaxWeight": 101,
+        "PendingEntry": "",
+        "Stage": "waiting-arrival",
+        "Selection": {
+          "SurnameId": 1,
+          "FirstnameId": 1,
+          "KillerId": 1036,
+          "PositionId": 1001,
+          "TargetName": "赵俊",
+          "TemplateName": "杀手70",
+          "Map": 204,
+          "RawWorldX": 1453,
+          "RawWorldY": 3468
+        },
+        "Timer500": {
+          "Handle": 1,
+          "CustomId": 500,
+          "TriggerId": 400,
+          "State": "running",
+          "StartedAtUtc": "2026-10-06T04:00:00+00:00",
+          "DeadlineUtc": "2026-10-06T04:30:00+00:00",
+          "Callback": "TimeOut"
+        },
+        "Region600": {
+          "Handle": 2,
+          "CustomId": 600,
+          "TriggerId": 1600,
+          "State": "registered",
+          "StartedAtUtc": null,
+          "DeadlineUtc": null,
+          "Callback": "CreateKiller"
+        }
+      },
+      "Dialogue": {
+        "Revision": 2,
+        "Title": "<color=green>捕头<color>：阁下是否已经帮我杀了位于<color=yellow>少林(181, 216)<color>: <color=yellow>赵俊<color>了？",
+        "Options": [
+          {
+            "Text": "我已经杀了",
+            "Available": true,
+            "UnavailableReason": null
+          },
+          {
+            "Text": "暂时还没",
+            "Available": true,
+            "UnavailableReason": null
+          },
+          {
+            "Text": "我不杀了",
+            "Available": true,
+            "UnavailableReason": null
+          }
+        ]
+      },
+      "events": [
+        {
+          "Sequence": 1,
+          "Kind": "Calendar",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 2,
+          "Kind": "SetTask",
+          "TaskId": 1115,
+          "Value": 0
+        },
+        {
+          "Sequence": 3,
+          "Kind": "Calendar",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 4,
+          "Kind": "Calendar",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 5,
+          "Kind": "Calendar",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 6,
+          "Kind": "Say",
+          "TaskId": 0,
+          "Value": 3
+        }
+      ]
+    },
+    {
+      "stage": "open-cancel-menu",
+      "RequestOpcode": 1952,
+      "ScriptSucceeded": true,
+      "Saved": true,
+      "Code": "",
+      "CharacterId": 1,
+      "Generation": 1,
+      "ProfileGeneration": 277798716,
+      "Revision": 5,
+      "State": {
+        "ProfileGeneration": 277798716,
+        "Revision": 5,
+        "Provenance": "new-test-fixture: NEW explicit player-state initialization only: no assignment, target, draws or triggers imported; known-nil is injected fixture observation",
+        "CanOpen": true,
+        "AvailabilityCode": "",
+        "Cash": 1234567,
+        "Reputation": 7,
+        "Tasks": {
+          "1100": 1,
+          "1101": 1001,
+          "1102": 1036,
+          "1103": 1,
+          "1104": 1,
+          "1105": 0,
+          "1106": 0,
+          "1107": 0,
+          "1108": 66817536,
+          "1109": 261006,
+          "1110": 86,
+          "1111": 1600,
+          "1112": 1791259200,
+          "1113": 0,
+          "1114": 0,
+          "1115": 0,
+          "0": 0
+        },
+        "InventoryItems": [
+          {
+            "Key": "1",
+            "Genre": 2,
+            "Detail": 0,
+            "Particular": 338,
+            "Quantity": 1,
+            "RawStatus": 1,
+            "Name": "通缉令",
+            "UnitWeight": 1
+          }
+        ],
+        "FreeCells": 3,
+        "CurrentWeight": 1,
+        "MaxWeight": 101,
+        "PendingEntry": "",
+        "Stage": "waiting-arrival",
+        "Selection": {
+          "SurnameId": 1,
+          "FirstnameId": 1,
+          "KillerId": 1036,
+          "PositionId": 1001,
+          "TargetName": "赵俊",
+          "TemplateName": "杀手70",
+          "Map": 204,
+          "RawWorldX": 1453,
+          "RawWorldY": 3468
+        },
+        "Timer500": {
+          "Handle": 1,
+          "CustomId": 500,
+          "TriggerId": 400,
+          "State": "running",
+          "StartedAtUtc": "2026-10-06T04:00:00+00:00",
+          "DeadlineUtc": "2026-10-06T04:30:00+00:00",
+          "Callback": "TimeOut"
+        },
+        "Region600": {
+          "Handle": 2,
+          "CustomId": 600,
+          "TriggerId": 1600,
+          "State": "registered",
+          "StartedAtUtc": null,
+          "DeadlineUtc": null,
+          "Callback": "CreateKiller"
+        }
+      },
+      "Dialogue": {
+        "Revision": 3,
+        "Title": "<color=green>捕头<color>：所谓侠之大者为国为民，你这么容易就放弃了？！",
+        "Options": [
+          {
+            "Text": "我这就去杀了那些狗贼！",
+            "Available": true,
+            "UnavailableReason": null
+          },
+          {
+            "Text": "我就不杀，你可以把我怎样！",
+            "Available": true,
+            "UnavailableReason": null
+          }
+        ]
+      },
+      "events": [
+        {
+          "Sequence": 1,
+          "Kind": "Say",
+          "TaskId": 0,
+          "Value": 2
+        }
+      ]
+    },
+    {
+      "stage": "confirm-original-source-cancel",
+      "RequestOpcode": 1952,
+      "ScriptSucceeded": true,
+      "Saved": true,
+      "Code": "",
+      "CharacterId": 1,
+      "Generation": 1,
+      "ProfileGeneration": 277798716,
+      "Revision": 6,
+      "State": {
+        "ProfileGeneration": 277798716,
+        "Revision": 6,
+        "Provenance": "new-test-fixture: NEW explicit player-state initialization only: no assignment, target, draws or triggers imported; known-nil is injected fixture observation",
+        "CanOpen": true,
+        "AvailabilityCode": "",
+        "Cash": 1234567,
+        "Reputation": 5,
+        "Tasks": {
+          "1100": 0,
+          "1101": 1001,
+          "1102": 1036,
+          "1103": 1,
+          "1104": 1,
+          "1105": 0,
+          "1106": 0,
+          "1107": 0,
+          "1108": 66817536,
+          "1109": 261006,
+          "1110": 86,
+          "1111": 1600,
+          "1112": 1791259200,
+          "1113": 0,
+          "1114": 0,
+          "1115": 0,
+          "0": 0
+        },
+        "InventoryItems": [],
+        "FreeCells": 4,
+        "CurrentWeight": 0,
+        "MaxWeight": 101,
+        "PendingEntry": "",
+        "Stage": "cancelled",
+        "Selection": {
+          "SurnameId": 1,
+          "FirstnameId": 1,
+          "KillerId": 1036,
+          "PositionId": 1001,
+          "TargetName": "赵俊",
+          "TemplateName": "杀手70",
+          "Map": 204,
+          "RawWorldX": 1453,
+          "RawWorldY": 3468
+        },
+        "Timer500": {
+          "Handle": 1,
+          "CustomId": 500,
+          "TriggerId": 400,
+          "State": "cancelled",
+          "StartedAtUtc": "2026-10-06T04:00:00+00:00",
+          "DeadlineUtc": "2026-10-06T04:30:00+00:00",
+          "Callback": "TimeOut"
+        },
+        "Region600": {
+          "Handle": 2,
+          "CustomId": 600,
+          "TriggerId": 1600,
+          "State": "cancelled",
+          "StartedAtUtc": null,
+          "DeadlineUtc": null,
+          "Callback": "CreateKiller"
+        }
+      },
+      "Dialogue": {
+        "Revision": 3,
+        "Title": "<color=green>捕头<color>：唉，没出息的家伙！",
+        "Options": []
+      },
+      "events": [
+        {
+          "Sequence": 1,
+          "Kind": "SetTask",
+          "TaskId": 1100,
+          "Value": 0
+        },
+        {
+          "Sequence": 2,
+          "Kind": "SetTask",
+          "TaskId": 1107,
+          "Value": 0
+        },
+        {
+          "Sequence": 3,
+          "Kind": "Say",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 4,
+          "Kind": "ModifyReputation",
+          "TaskId": 0,
+          "Value": -2
+        },
+        {
+          "Sequence": 5,
+          "Kind": "Msg2Player",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 6,
+          "Kind": "TaskTip",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 7,
+          "Kind": "DelItem",
+          "TaskId": 0,
+          "Value": 1
+        },
+        {
+          "Sequence": 8,
+          "Kind": "RemoveTrigger",
+          "TaskId": 0,
+          "Value": 2
+        },
+        {
+          "Sequence": 9,
+          "Kind": "RemoveTrigger",
+          "TaskId": 0,
+          "Value": 1
+        }
+      ]
+    },
+    {
+      "stage": "refresh-committed-profile",
+      "RequestOpcode": 1950,
+      "ScriptSucceeded": true,
+      "Saved": true,
+      "Code": "",
+      "CharacterId": 1,
+      "Generation": 1,
+      "ProfileGeneration": 277798716,
+      "Revision": 6,
+      "State": {
+        "ProfileGeneration": 277798716,
+        "Revision": 6,
+        "Provenance": "new-test-fixture: NEW explicit player-state initialization only: no assignment, target, draws or triggers imported; known-nil is injected fixture observation",
+        "CanOpen": true,
+        "AvailabilityCode": "",
+        "Cash": 1234567,
+        "Reputation": 5,
+        "Tasks": {
+          "1100": 0,
+          "1101": 1001,
+          "1102": 1036,
+          "1103": 1,
+          "1104": 1,
+          "1105": 0,
+          "1106": 0,
+          "1107": 0,
+          "1108": 66817536,
+          "1109": 261006,
+          "1110": 86,
+          "1111": 1600,
+          "1112": 1791259200,
+          "1113": 0,
+          "1114": 0,
+          "1115": 0,
+          "0": 0
+        },
+        "InventoryItems": [],
+        "FreeCells": 4,
+        "CurrentWeight": 0,
+        "MaxWeight": 101,
+        "PendingEntry": "",
+        "Stage": "cancelled",
+        "Selection": {
+          "SurnameId": 1,
+          "FirstnameId": 1,
+          "KillerId": 1036,
+          "PositionId": 1001,
+          "TargetName": "赵俊",
+          "TemplateName": "杀手70",
+          "Map": 204,
+          "RawWorldX": 1453,
+          "RawWorldY": 3468
+        },
+        "Timer500": {
+          "Handle": 1,
+          "CustomId": 500,
+          "TriggerId": 400,
+          "State": "cancelled",
+          "StartedAtUtc": "2026-10-06T04:00:00+00:00",
+          "DeadlineUtc": "2026-10-06T04:30:00+00:00",
+          "Callback": "TimeOut"
+        },
+        "Region600": {
+          "Handle": 2,
+          "CustomId": 600,
+          "TriggerId": 1600,
+          "State": "cancelled",
+          "StartedAtUtc": null,
+          "DeadlineUtc": null,
+          "Callback": "CreateKiller"
+        }
+      },
+      "Dialogue": null,
+      "events": [
+        {
+          "Sequence": 1,
+          "Kind": "SetTask",
+          "TaskId": 1100,
+          "Value": 0
+        },
+        {
+          "Sequence": 2,
+          "Kind": "SetTask",
+          "TaskId": 1107,
+          "Value": 0
+        },
+        {
+          "Sequence": 3,
+          "Kind": "Say",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 4,
+          "Kind": "ModifyReputation",
+          "TaskId": 0,
+          "Value": -2
+        },
+        {
+          "Sequence": 5,
+          "Kind": "Msg2Player",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 6,
+          "Kind": "TaskTip",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 7,
+          "Kind": "DelItem",
+          "TaskId": 0,
+          "Value": 1
+        },
+        {
+          "Sequence": 8,
+          "Kind": "RemoveTrigger",
+          "TaskId": 0,
+          "Value": 2
+        },
+        {
+          "Sequence": 9,
+          "Kind": "RemoveTrigger",
+          "TaskId": 0,
+          "Value": 1
+        }
+      ]
+    },
+    {
+      "stage": "relogin-reload",
+      "RequestOpcode": 1950,
+      "ScriptSucceeded": true,
+      "Saved": true,
+      "Code": "",
+      "CharacterId": 1,
+      "Generation": 1,
+      "ProfileGeneration": 277798716,
+      "Revision": 6,
+      "State": {
+        "ProfileGeneration": 277798716,
+        "Revision": 6,
+        "Provenance": "new-test-fixture: NEW explicit player-state initialization only: no assignment, target, draws or triggers imported; known-nil is injected fixture observation",
+        "CanOpen": true,
+        "AvailabilityCode": "",
+        "Cash": 1234567,
+        "Reputation": 5,
+        "Tasks": {
+          "1100": 0,
+          "1101": 1001,
+          "1102": 1036,
+          "1103": 1,
+          "1104": 1,
+          "1105": 0,
+          "1106": 0,
+          "1107": 0,
+          "1108": 66817536,
+          "1109": 261006,
+          "1110": 86,
+          "1111": 1600,
+          "1112": 1791259200,
+          "1113": 0,
+          "1114": 0,
+          "1115": 0,
+          "0": 0
+        },
+        "InventoryItems": [],
+        "FreeCells": 4,
+        "CurrentWeight": 0,
+        "MaxWeight": 101,
+        "PendingEntry": "",
+        "Stage": "cancelled",
+        "Selection": {
+          "SurnameId": 1,
+          "FirstnameId": 1,
+          "KillerId": 1036,
+          "PositionId": 1001,
+          "TargetName": "赵俊",
+          "TemplateName": "杀手70",
+          "Map": 204,
+          "RawWorldX": 1453,
+          "RawWorldY": 3468
+        },
+        "Timer500": {
+          "Handle": 1,
+          "CustomId": 500,
+          "TriggerId": 400,
+          "State": "cancelled",
+          "StartedAtUtc": "2026-10-06T04:00:00+00:00",
+          "DeadlineUtc": "2026-10-06T04:30:00+00:00",
+          "Callback": "TimeOut"
+        },
+        "Region600": {
+          "Handle": 2,
+          "CustomId": 600,
+          "TriggerId": 1600,
+          "State": "cancelled",
+          "StartedAtUtc": null,
+          "DeadlineUtc": null,
+          "Callback": "CreateKiller"
+        }
+      },
+      "Dialogue": null,
+      "events": [
+        {
+          "Sequence": 1,
+          "Kind": "SetTask",
+          "TaskId": 1100,
+          "Value": 0
+        },
+        {
+          "Sequence": 2,
+          "Kind": "SetTask",
+          "TaskId": 1107,
+          "Value": 0
+        },
+        {
+          "Sequence": 3,
+          "Kind": "Say",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 4,
+          "Kind": "ModifyReputation",
+          "TaskId": 0,
+          "Value": -2
+        },
+        {
+          "Sequence": 5,
+          "Kind": "Msg2Player",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 6,
+          "Kind": "TaskTip",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 7,
+          "Kind": "DelItem",
+          "TaskId": 0,
+          "Value": 1
+        },
+        {
+          "Sequence": 8,
+          "Kind": "RemoveTrigger",
+          "TaskId": 0,
+          "Value": 2
+        },
+        {
+          "Sequence": 9,
+          "Kind": "RemoveTrigger",
+          "TaskId": 0,
+          "Value": 1
+        }
+      ]
+    }
+  ],
+  "transport": "production BusinessMain and GameConnection TCP to real separately running BusinessServer; no packet injection",
+  "clock": "host-owned TimeProvider; client requests contain no clock or timing control; 1800 seconds wall-clock is a NEW policy",
+  "limits": "No original GS execution, genuine UI/art/fonts/model rendering, screenshots, mouse, target NPC creation, movement, combat, kill or drop acceptance."
+}

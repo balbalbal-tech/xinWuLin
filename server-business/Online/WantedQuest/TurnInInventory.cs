@@ -146,6 +146,22 @@ public sealed class TurnInInventory
             actualLuaArguments.Take(4).Any(value => value is null) || normalized[3] != 1 || normalized[4] != 1 ||
             (template.RewardLuaArity == 13 && (actualLuaArguments[4] != 1 || actualLuaArguments.Skip(5).Any(value => value is not null))))
             throw new InvalidDataException("wanted_additem_source_call_mismatch");
+        return Allocate(template, normalized[4]);
+    }
+
+    // Exact acceptance call only. Separate API leaves the five-prize turn-in contract
+    // unchanged. Placement/normal-failure results remain explicitly NEW host policy.
+    public TurnInItemResult AddWarrant(IReadOnlyList<double?> actualLuaArguments)
+    {
+        Validate();
+        if (actualLuaArguments is null || actualLuaArguments.Count != 5 ||
+            !actualLuaArguments.SequenceEqual(new double?[] { 2, 0, 338, 1, 1 }))
+            throw new InvalidDataException("wanted_warrant_add_source_call_mismatch");
+        return Allocate(catalog.Get(2, 0, 338), 1);
+    }
+
+    private TurnInItemResult Allocate(TurnInItemTemplate template, int rawStatus)
+    {
         int cell = state.Grid.FindIndex(value => value <= 0);
         if (cell < 0 || checked((long)ComputeWeight() + template.Weight) > state.MaximumWeight) return new(0, 0);
         if (state.NextItemIndex > int.MaxValue) throw new InvalidDataException("wanted_inventory_item_index_exhausted");
@@ -157,7 +173,7 @@ public sealed class TurnInInventory
         var item = new StoredTurnInItem
         {
             ItemIndex = index, Genre = template.Genre, Detail = template.Detail, Particular = template.Particular,
-            Quantity = 1, RawStatus = normalized[4]
+            Quantity = 1, RawStatus = rawStatus
         };
         var items = new List<StoredTurnInItem>(state.Items) { item };
         state.Grid = grid;

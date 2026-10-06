@@ -82,13 +82,13 @@ internal sealed class WantedTurnInService : IDisposable
                 return Reply(actorId, WantedTurnInOp.Finish, false, "wanted_turnin_assignment_stale");
             string unavailable = Availability(p, a, actor);
             if (unavailable.Length != 0) return Reply(actorId, WantedTurnInOp.Finish, false, unavailable);
-            if (NpcLearningService.ActorDataBytes(_state.Gameplay) > NpcLearningService.MaximumActorDataBytes - ActorGrowthReserveBytes)
+            if (!OnlineSnapshotCapacity.CanAdmitActor(_state, ActorGrowthReserveBytes))
                 return Reply(actorId, WantedTurnInOp.Finish, false, "wanted_turnin_actor_data_budget");
             if (JsonSerializer.SerializeToUtf8Bytes(_state.Wanted, BusinessStore.Json).Length > WantedDialogueService.MaximumBytes - WantedGrowthReserveBytes)
                 return Reply(actorId, WantedTurnInOp.Finish, false, "wanted_turnin_assignment_data_budget");
             if (JsonSerializer.SerializeToUtf8Bytes(_state.WantedTurnIns, BusinessStore.Json).Length > MaximumBytes - InvocationReserveBytes)
                 return Reply(actorId, WantedTurnInOp.Finish, false, "wanted_turnin_metadata_budget");
-            if (JsonSerializer.SerializeToUtf8Bytes(_state, BusinessStore.Json).Length > MaximumSnapshotBytes - SnapshotGrowthReserveBytes)
+            if (!OnlineSnapshotCapacity.CanAdmit(_state, SnapshotGrowthReserveBytes))
                 return Reply(actorId, WantedTurnInOp.Finish, false, "wanted_turnin_snapshot_budget");
             if (JsonSerializer.SerializeToUtf8Bytes(Reply(actorId, WantedTurnInOp.Finish, false, ""), WireJson.Options).Length > FrameCodec.MaxPayload - InvocationReserveBytes - 256)
                 return Reply(actorId, WantedTurnInOp.Finish, false, "wanted_turnin_wire_budget");

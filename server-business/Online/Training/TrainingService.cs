@@ -79,10 +79,13 @@ internal sealed class TrainingService(BusinessStore store,NpcLearningService npc
         // Training is a NEW staged transaction. On failed snapshot persistence its
         // proposed HP, seeds and revision are discarded together. This does not
         // roll back already accepted original-script business effects.
+        long previousProtectedBytes=OnlineSnapshotCapacity.ProtectedBytes(store.State);
         store.State.Training[character]=next;
         try
         {
             Validate(store.State.Training,store.State);
+            if(!OnlineSnapshotCapacity.CanCommitStaged(store.State,previousProtectedBytes))
+            {Restore();return Read(character,opcode,id,false,"online_snapshot_budget");}
             if(npc.Checkpoint())return Read(character,opcode,id);
         }
         catch

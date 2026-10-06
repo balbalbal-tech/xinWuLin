@@ -7,69 +7,189 @@ namespace Jianxia2.BusinessScripts;
 
 public sealed record TransferWorldInfo(int Map,string Stem,string WorSha256,int PresentRegions,int MissingRegions,long RegionBytes,string CoordinateSpace);
 
-/// <summary>Four finite, actually held data resources. Not a terrain collision
-/// engine, original KSubWorld startup, NPC template parser or ServerReady flag.</summary>
+/// <summary>Source lookup outcome, including requested worlds whose resources are not held.
+/// Repeated identical optional INI assignments are counted; conflicting values are unavailable.</summary>
+public sealed record TransferWorldAvailability(int Map,string? Stem,string Status,int MapAssignments,int WorldsetAssignments,string? WorldsetValue,TransferWorldInfo? Resource);
+
+/// <summary>Four default held worlds, plus explicitly requested source-verified resources.
+/// Not a terrain collision engine, original KSubWorld startup, NPC parser or ServerReady flag.</summary>
 public sealed class TransferWorldCatalog : IDisposable
 {
     public const string PackageSha256="97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585";
     private const int PackageBytes=27_162_910;
+    // Operational safety budgets, not recovered per-world engine limits.
+    public const int MaxAdditionalWorlds=64;
+    public const int MaxOptionalRectangleCells=2048;
+    public const int MaxTotalRectangleCells=32768;
+    public const int MaxWorldRegionBytes=4*1024*1024;
+    public const int MaxTotalResourceBytes=64*1024*1024;
+    private const int MaxMetadataBytes=64*1024;
+    private static readonly (int Map,string Stem)[] DefaultWorlds=
+        [(100,"江南区\\泉州"),(713,"世界地图\\青水村"),(718,"世界地图\\盈民村"),(723,"世界地图\\岚岳村")];
     private readonly object _gate=new();
     private readonly Dictionary<int,HeldWorld> _worlds=[];
+    private readonly Dictionary<int,TransferWorldAvailability> _availability=[];
     private bool _disposed;
     private int _borrowed;
     private sealed record HeldWorld(TransferWorldInfo Info,byte[] Wor,List<byte[]> Regions);
     private TransferWorldCatalog(){}
 
-    public static TransferWorldCatalog Load(string packagePath)
+    /// <summary>Default loading remains the original four worlds. Optional positive map IDs are
+    /// normalized to unique ascending IDs and read from this exact verified package only.
+    /// Missing/disabled/conflicting optional assignments appear in SnapshotAvailability and
+    /// never become active. Missing individual region members are counted, never synthesized.</summary>
+    public static TransferWorldCatalog Load(string packagePath,IReadOnlyCollection<int>? additionalWorlds=null)
     {
+        int[] requested=NormalizeAdditionalWorlds(additionalWorlds);
         byte[] bytes=new byte[PackageBytes];
+        // One handle supplies the length-checked and hashed bytes subsequently parsed.
         using(var stream=new FileStream(packagePath,FileMode.Open,FileAccess.Read,FileShare.Read))
-        {stream.ReadExactly(bytes);if(stream.ReadByte()!=-1)throw new InvalidDataException("map_package_size_mismatch");}
-        if(Hash(bytes)!=PackageSha256)throw new InvalidDataException("map_package_hash_mismatch");
-        var archive=new Recovered_KapkArchive(bytes);var catalog=new TransferWorldCatalog();
-        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);Encoding gbk=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
-        byte[] list=archive.Read("\\maps\\map_list.ini"u8),worldset=archive.Read("\\maps\\worldset_1.ini"u8);
-        var paths=new Dictionary<int,string>{{100,"江南区\\泉州"},{713,"世界地图\\青水村"},{718,"世界地图\\盈民村"},{723,"世界地图\\岚岳村"}};
-        foreach(var pair in paths)
         {
-            string id=pair.Key.ToString(CultureInfo.InvariantCulture);byte[] stem=IniValue(list,"List",id);
-            if(!stem.AsSpan().SequenceEqual(gbk.GetBytes(pair.Value)) || !IniValue(worldset,"WorldList","World_"+id).AsSpan().SequenceEqual("1"u8))
+            if(stream.Length!=PackageBytes)throw new InvalidDataException("map_package_size_mismatch");
+            stream.ReadExactly(bytes);
+            if(stream.ReadByte()!=-1)throw new InvalidDataException("map_package_size_mismatch");
+        }
+        if(Hash(bytes)!=PackageSha256)throw new InvalidDataException("map_package_hash_mismatch");
+        var archive=new Recovered_KapkArchive(bytes);
+        var catalog=new TransferWorldCatalog();
+        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
+        Encoding gbk=Encoding.GetEncoding(936,EncoderFallback.ExceptionFallback,DecoderFallback.ExceptionFallback);
+        long resourceBytes=0;
+        int rectangleCells=0;
+        byte[] list=ReadMetadata(archive,"\\maps\\map_list.ini"u8,ref resourceBytes);
+        byte[] worldset=ReadMetadata(archive,"\\maps\\worldset_1.ini"u8,ref resourceBytes);
+        try
+        {
+            foreach(var world in DefaultWorlds)
+                LoadWorld(world.Map,world.Stem);
+            foreach(int map in requested)
+                if(!catalog._worlds.ContainsKey(map))LoadWorld(map,null);
+            return catalog;
+        }
+        catch
+        {
+            catalog.Dispose();
+            throw;
+        }
+
+        void LoadWorld(int map,string? expectedStem)
+        {
+            bool required=expectedStem is not null;
+            string id=map.ToString(CultureInfo.InvariantCulture);
+            byte[][] stems=IniValues(list,"List",id);
+            byte[][] enabled=IniValues(worldset,"WorldList","World_"+id);
+            string? stem=null;
+            string? flag=OneValue(enabled)?Encoding.ASCII.GetString(enabled[0]):null;
+            string? unavailable=stems.Length==0?"map_assignment_missing":!OneValue(stems)?"map_assignment_ambiguous":null;
+            if(unavailable is null)
+            {
+                stem=gbk.GetString(stems[0]);
+                unavailable=enabled.Length==0?"worldset_assignment_missing":!OneValue(enabled)?"worldset_assignment_ambiguous":
+                    !enabled[0].AsSpan().SequenceEqual("1"u8)?"world_disabled":null;
+            }
+            if(required&&(unavailable is not null||stems.Length!=1||enabled.Length!=1||stem!=expectedStem))
                 throw new InvalidDataException("map_source_assignment_mismatch");
-            string path="\\maps\\"+pair.Value;byte[] wor=archive.Read(gbk.GetBytes(path+".wor"));
-            string rectText=Encoding.ASCII.GetString(IniValue(wor,"MAIN","rect"));int[] rect=rectText.Split(',').Select(v=>int.Parse(v,CultureInfo.InvariantCulture)).ToArray();
-            if(rect.Length!=4||rect.Any(n=>n<0||n>999)||rect[2]<rect[0]||rect[3]<rect[1]||(rect[2]-rect[0]+1)*(rect[3]-rect[1]+1)>1024)
+            if(unavailable is not null){RecordUnavailable(unavailable);return;}
+            string path="\\maps\\"+stem;
+            byte[] worPath=gbk.GetBytes(path+".wor");
+            // Validate path components without filesystem lookup or worlddb fallback.
+            Recovered_KapkArchive.ValidateAbsolutePath(worPath);
+            if(!archive.TryFind(worPath,out var worEntry))
+            {
+                if(required)throw new InvalidDataException("map_wor_missing");
+                RecordUnavailable("wor_missing");return;
+            }
+            CheckBudget(worEntry.DecodedSize,MaxMetadataBytes,ref resourceBytes);
+            byte[] wor=archive.Extract(worEntry);
+            byte[][] rectangleValues=IniValues(wor,"MAIN","rect");
+            if(rectangleValues.Length!=1)throw new InvalidDataException("map_ini_key_missing_or_ambiguous");
+            string[] coordinates=Encoding.ASCII.GetString(rectangleValues[0]).Split(',');
+            int[] rectangle=new int[4];
+            if(coordinates.Length!=4)throw new InvalidDataException("map_region_rectangle_invalid");
+            for(int i=0;i<rectangle.Length;i++)
+                if(!int.TryParse(coordinates[i],NumberStyles.Integer,CultureInfo.InvariantCulture,out rectangle[i])||rectangle[i] is <0 or >999)
+                    throw new InvalidDataException("map_region_rectangle_invalid");
+            int cells=(rectangle[2]-rectangle[0]+1)*(rectangle[3]-rectangle[1]+1);
+            if(rectangle[2]<rectangle[0]||rectangle[3]<rectangle[1]||cells>(required?1024:MaxOptionalRectangleCells))
                 throw new InvalidDataException("map_region_rectangle_invalid");
-            List<byte[]> regions=[];int missing=0;long size=0;
-            for(int y=rect[1];y<=rect[3];y++)for(int x=rect[0];x<=rect[2];x++)
+            if(cells>MaxTotalRectangleCells-rectangleCells)throw new InvalidDataException("map_rectangle_budget_exceeded");
+            rectangleCells+=cells;
+            List<byte[]> regions=[];
+            int missing=0;
+            long size=0;
+            for(int y=rectangle[1];y<=rectangle[3];y++)for(int x=rectangle[0];x<=rectangle[2];x++)
             {
                 byte[] regionPath=gbk.GetBytes(path+string.Create(CultureInfo.InvariantCulture,$"\\v_{y:D3}\\{x:D3}_Region_S.dat"));
                 if(!archive.TryFind(regionPath,out var entry)){missing++;continue;}
-                byte[] data=archive.Extract(entry);size+=data.Length;if(size>4*1024*1024)throw new InvalidDataException("map_resource_budget_exceeded");regions.Add(data);
+                if(entry.DecodedSize>MaxWorldRegionBytes-size)throw new InvalidDataException("map_resource_budget_exceeded");
+                CheckBudget(entry.DecodedSize,MaxWorldRegionBytes,ref resourceBytes);
+                byte[] data=archive.Extract(entry);
+                size+=data.Length;
+                regions.Add(data); // Opaque held bytes only: no region payload parsing.
             }
-            if(regions.Count==0)throw new InvalidDataException("map_has_no_server_regions");
-            catalog._worlds.Add(pair.Key,new(new(pair.Key,pair.Value,Hash(wor),regions.Count,missing,size,"GS script coordinates retained; region conversion/collision unproven"),wor,regions));
+            if(regions.Count==0)
+            {
+                if(required)throw new InvalidDataException("map_has_no_server_regions");
+                RecordUnavailable("server_regions_missing");return;
+            }
+            var info=new TransferWorldInfo(map,stem!,Hash(wor),regions.Count,missing,size,
+                "GS script coordinates retained; region conversion/collision unproven");
+            catalog._worlds.Add(map,new(info,wor,regions));
+            catalog._availability.Add(map,new(map,stem,"held",stems.Length,enabled.Length,flag,info));
+
+            void RecordUnavailable(string status)=>catalog._availability.Add(map,new(map,stem,status,stems.Length,enabled.Length,flag,null));
         }
-        return catalog;
     }
+
     public IReadOnlyList<TransferWorldInfo> Snapshot(){lock(_gate){Guard();return _worlds.Values.Select(w=>w.Info).OrderBy(w=>w.Map).ToArray();}}
+    public IReadOnlyList<TransferWorldAvailability> SnapshotAvailability(){lock(_gate){Guard();return _availability.Values.OrderBy(w=>w.Map).ToArray();}}
     internal bool IsActive(int map){lock(_gate)return !_disposed&&_worlds.ContainsKey(map);}
     internal void Admit(int map,Action action)
     {
         lock(_gate){Guard();if(!_worlds.ContainsKey(map))throw new InvalidOperationException("world_not_held");_borrowed++;try{action();}finally{_borrowed--;}}
     }
-    public void Dispose(){lock(_gate){if(_disposed)return;if(_borrowed!=0)throw new InvalidOperationException("world_resource_borrow_active");_worlds.Clear();_disposed=true;}}
+    public void Dispose(){lock(_gate){if(_disposed)return;if(_borrowed!=0)throw new InvalidOperationException("world_resource_borrow_active");_worlds.Clear();_availability.Clear();_disposed=true;}}
     private void Guard(){ObjectDisposedException.ThrowIf(_disposed,this);}
     private static string Hash(byte[] bytes)=>Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
-    private static byte[] IniValue(byte[] bytes,string section,string key)
+    private static bool OneValue(byte[][] values)=>values.Length>0&&values.All(value=>value.AsSpan().SequenceEqual(values[0]));
+
+    private static int[] NormalizeAdditionalWorlds(IReadOnlyCollection<int>? additionalWorlds)
     {
-        string? current=null;List<string> matches=[];
+        if(additionalWorlds is null)return [];
+        if(additionalWorlds.Count>MaxAdditionalWorlds)throw new ArgumentOutOfRangeException(nameof(additionalWorlds),"map_request_count_exceeded");
+        HashSet<int> normalized=[];
+        int count=0;
+        foreach(int map in additionalWorlds)
+        {
+            if(++count>MaxAdditionalWorlds)throw new ArgumentOutOfRangeException(nameof(additionalWorlds),"map_request_count_exceeded");
+            if(map<=0)throw new ArgumentOutOfRangeException(nameof(additionalWorlds),"map_request_id_invalid");
+            normalized.Add(map);
+        }
+        return normalized.Order().ToArray();
+    }
+    private static byte[] ReadMetadata(Recovered_KapkArchive archive,ReadOnlySpan<byte> path,ref long resourceBytes)
+    {
+        if(!archive.TryFind(path,out var entry))throw new InvalidDataException("map_metadata_missing");
+        CheckBudget(entry.DecodedSize,MaxMetadataBytes,ref resourceBytes);
+        return archive.Extract(entry);
+    }
+    private static void CheckBudget(uint bytes,long memberLimit,ref long resourceBytes)
+    {
+        if(bytes>memberLimit||bytes>MaxTotalResourceBytes-resourceBytes)throw new InvalidDataException("map_resource_budget_exceeded");
+        resourceBytes+=bytes;
+    }
+    private static byte[][] IniValues(byte[] bytes,string section,string key)
+    {
+        string? current=null;
+        List<byte[]> matches=[];
+        // Match byte-preserving text first; unrelated source comments may not be valid GBK.
         foreach(string raw in Encoding.Latin1.GetString(bytes).Split('\n'))
         {
             string line=raw.Trim(' ','\t','\r');if(line.Length==0||line.StartsWith(';'))continue;
             if(line.StartsWith('[')&&line.EndsWith(']')){current=line[1..^1];continue;}
             int equals=line.IndexOf('=');if(current!=section||equals<0||line[..equals].Trim(' ','\t')!=key)continue;
-            matches.Add(line[(equals+1)..].Trim(' ','\t','\r'));
+            matches.Add(Encoding.Latin1.GetBytes(line[(equals+1)..].Trim(' ','\t','\r')));
         }
-        if(matches.Count!=1)throw new InvalidDataException("map_ini_key_missing_or_ambiguous");return Encoding.Latin1.GetBytes(matches[0]);
+        return matches.ToArray();
     }
 }

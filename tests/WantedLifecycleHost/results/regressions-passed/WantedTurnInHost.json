@@ -1,0 +1,27 @@
+{
+  "scenarios": 12,
+  "assertions": 150,
+  "passed": [
+    "original-task-access-pins-and-final-int32-truncation",
+    "trusted-stop-only-import-is-atomic-and-explicit",
+    "actual-tcp-auth-ownership-and-malformed-payloads",
+    "absent-turnin-profile-is-explicit-unknown",
+    "source-surrender-to-actual-turnin-reload-and-deduplication",
+    "last-weighted-prize-and-final-sum-330",
+    "source-room-rejection-still-resets-and-completes",
+    "unknown-binding-blocks-before-any-effect",
+    "source-level100-retains-ordered-error-prefix",
+    "failed-reservation-never-enters-source-or-random",
+    "actual-cash-prefix-save-failure-no-reward-replay",
+    "ticket-expiry-denies-turnin-and-cached-replay"
+  ],
+  "transport": "Actual authenticated loopback TCP through BusinessServer; one authoritative BusinessStore",
+  "runtime": "Official Lua 5.5.1 source-derived Task_Finish and reward/daily helpers",
+  "fixture": "NEW known-nil verification observation, explicit UTC calendar, actual imported inventory/tasks/wallet; not original production initial state",
+  "boundaries": [
+    "No original GS execution or original monster kill",
+    "NEW free-cell placement and warrant deletion policies",
+    "No original UI rendering or manual mouse acceptance",
+    "No credentials, tokens, account hashes or saves in report"
+  ]
+}

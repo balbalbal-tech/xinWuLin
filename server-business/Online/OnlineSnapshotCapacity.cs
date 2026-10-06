@@ -1,0 +1,70 @@
+using System.Text.Json;
+using Jianxia2.BusinessHost.WantedQuest;
+using Jianxia2.BusinessScripts;
+
+namespace Jianxia2.BusinessHost;
+
+// NEW shared admission policy, not rollback of source effects. Every admitted
+// operation fits its complete bounded delta while retaining one terminal source
+// invocation for every actionable canonical assignment. Only that assignment's
+// terminal invocation may spend its reservation; new acceptance reserves it first.
+internal static class OnlineSnapshotCapacity
+{
+    internal const int MaximumBytes = 8 * 1024 * 1024;
+    // Eight <=24KiB NPC events, their additional snapshot indentation, one
+    // <=512-byte actor growth, party/scalar growth, and a map-entry receipt fit.
+    internal const int NpcEntryGrowthBytes = 256 * 1024;
+    internal const int WantedEntryGrowthBytes = 64 * 1024;
+    internal const int AccountGrowthBytes = 1024;
+
+    internal static bool HasLifecycleReservation(StoredWantedLifecycle profile) =>
+        !profile.RecoveryBlocked && (profile.Tasks[1100] == 1 ||
+            profile.Timer500 is { State: "running" } || profile.Region600 is { State: "registered" });
+
+    internal static long LifecycleReserveBytes(OnlineState state, int perProfile,
+        uint? spendingLifecycle = null, bool addsLifecycleReservation = false)
+    {
+        long owners = state.WantedLifecycles.Count(p => p.Key != spendingLifecycle && HasLifecycleReservation(p.Value));
+        return checked((owners + (addsLifecycleReservation ? 1 : 0)) * perProfile);
+    }
+
+    internal static int Bytes(OnlineState state) => JsonSerializer.SerializeToUtf8Bytes(state, BusinessStore.Json).Length;
+
+    internal static bool CanAdmit(OnlineState state, int growthBytes, int retiredBytes = 0,
+        uint? spendingLifecycle = null, bool addsLifecycleReservation = false)
+    {
+        if (growthBytes < 0) throw new ArgumentOutOfRangeException(nameof(growthBytes));
+        return (long)Bytes(state) - retiredBytes + growthBytes +
+            LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes, spendingLifecycle, addsLifecycleReservation) <= MaximumBytes;
+    }
+
+    internal static bool CanAdmitActor(OnlineState state, int growthBytes,
+        uint? spendingLifecycle = null, bool addsLifecycleReservation = false) =>
+        (long)NpcLearningService.ActorDataBytes(state.Gameplay) + growthBytes +
+        LifecycleReserveBytes(state, WantedTurnInService.ActorGrowthReserveBytes, spendingLifecycle, addsLifecycleReservation) <= NpcLearningService.MaximumActorDataBytes;
+
+    internal static string? NpcAdmission(OnlineState state, string entry)
+    {
+        if (!CanAdmitActor(state, NpcLearningService.ActorGrowthReserveBytes)) return "actor_data_budget_exceeded";
+        return CanAdmit(state, entry == "server-position" ? WantedMapEntryPersistence.MovementSnapshotReserveBytes : NpcEntryGrowthBytes)
+            ? null : "online_snapshot_budget";
+    }
+
+    // Staged NEW transactions may shrink an already crowded legacy snapshot.
+    // They may not worsen the protected capacity deficit or exceed the reader cap.
+    internal static bool CanCommitStaged(OnlineState state, long previousProtectedBytes)
+    {
+        int bytes = Bytes(state);
+        long protectedBytes = bytes + LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes);
+        return bytes <= MaximumBytes && (protectedBytes <= MaximumBytes || protectedBytes <= previousProtectedBytes);
+    }
+
+    internal static long ProtectedBytes(OnlineState state) => Bytes(state) +
+        LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes);
+
+    internal static void RequireImportRoom(OnlineState state)
+    {
+        if (!CanAdmit(state, 0)) throw new InvalidDataException("online_snapshot_budget");
+        if (!CanAdmitActor(state, 0)) throw new InvalidDataException("actor_data_budget_exceeded");
+    }
+}

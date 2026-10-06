@@ -1,0 +1,56 @@
+{
+  "mode": "final-production-controller-and-real-host-verification",
+  "recordedVerificationUtc": "2026-10-06T08:34:43.756216+00:00",
+  "canonicalReport": "../../tests/WantedLifecycleHost/results/verification.json",
+  "canonicalReportSha256": "a8b06ef63253ff0fdb45f36f05effa102708dd89c2728535cd2cbb5cf9cd6f39",
+  "scriptedEnvelopeAssertions": 212,
+  "realHostRun": {
+    "success": true,
+    "cancelAssertions": 47,
+    "expiryAssertions": 43,
+    "terminalDiskReloadVerified": true,
+    "privateFixtureCleanupVerified": true,
+    "report": "../../tests/WantedLifecycleHost/results/live-release/runner.json"
+  },
+  "hostSuite": {
+    "scenarios": 21,
+    "assertions": 464
+  },
+  "aggregateAssertions": 3085,
+  "cleanBuilds": {
+    "host": {
+      "method": "dotnet build -t:Rebuild",
+      "warnings": 0,
+      "errors": 0
+    },
+    "client": {
+      "method": "dotnet build -t:Rebuild",
+      "warnings": 0,
+      "errors": 0
+    }
+  },
+  "uiRendered": false,
+  "sourceAssetsTested": false,
+  "targetNpcCreated": false,
+  "combatOrKillTested": false,
+  "timerPolicy": "NEW 1800-wall-second scheduler with offline expiry; original GS timer units are not established",
+  "sha256": {
+    "shared/WantedLifecycleProtocol.cs": "0ae99bb98e931228dc0777312922e90195e98e60190cb43966110bf03fee1d78",
+    "client/Business/WantedLifecycleController.cs": "5d5b3c347a5170ae96c0390c9ee44ea244de77967b87545bcaddcddbb255513b",
+    "client/Business/BusinessMain.cs": "52f9602cf34d4970aee97abef98906d2820b2fc17128eecb46ab82c32cb54f05",
+    "client/Business/WantedController.cs": "7eccc00106024b4bf53b14a531308db10604f8ed86013627bd4fac8a1fd02bfe",
+    "client/UI/GameUi.Business.cs": "7772c77be4b1b7db8278d3b3174639e7b8b4450ca3b7b98a465d4ffdba74a4d4",
+    "client/UI/GameUi.Wanted.cs": "286d9ea1b4796f772df59062f5d41b124c98ad156fa18ac8cce40357b44c3220",
+    "client/UI/GameUi.WantedLifecycle.cs": "38bcf217bc88e24ec7528dff22e3a5ea04efc5cec59ad24552975a1890067a6c",
+    "client/QA/WantedLifecycleControllerAcceptance.cs": "f7aac649afc826392124417094463e1b5226b9ab59444e39caea06b7d992d5d3",
+    "client/QA/WantedLifecycleControllerLiveAcceptance.cs": "7d32c8bffa41113180efd853314bb0ad1a300aa7e4549db400fe46dc863d2547",
+    "client/QA/WantedLifecycleEnvelopeAcceptance.cs": "eac58ee224166a7b5591251d592bec7cab094633899547aff7a88fff9bc518b1",
+    "client/QA/WantedLifecycleEnvelopeAcceptance.tscn": "dccd9dca92f83a87d3372dac115c461f5ee0e7064d6e4738b5caace43ce0fb3e",
+    "client/QA/WantedLifecycleLiveEnvelopeAcceptance.cs": "dcc22fcfbc4ab63df3b70aa417f1e33751add1c60714b9df04316469cb4c3e0e",
+    "client/QA/WantedLifecycleLiveEnvelopeAcceptance.tscn": "836b396819c66191e1523c52ebecef409d19732dbe33e30e2337273de0c52423",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "e638fa558f5f3a4038dcb142f8cc8ce0c8b9213f124ce4427c3b7855344a6583",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "dd0c98065bf82b831179d36daf5abe42bbc8f6ee9d24d1b794624e5e8cc8a6d9"
+  },
+  "historicalPreliminaryReport": "history/WantedLifecycleVerification.pre-final.json",
+  "packagingNote": "Documentation-only reconciliation to existing canonical final reports. No source, test implementation or binary changed, and no build or test rerun was performed during packaging."
+}

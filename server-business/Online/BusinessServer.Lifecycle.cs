@@ -1,0 +1,118 @@
+using System.Runtime.ExceptionServices;
+using Jianxia2.BusinessHost.WantedQuest;
+using Jianxia2.BusinessScripts;
+using Jianxia2.Shared;
+
+namespace Jianxia2.BusinessHost;
+
+public sealed partial class BusinessServer
+{
+    private readonly WantedLifecycleService? _wantedLifecycle;
+    private Task? _lifecycleTick;
+    internal WantedLifecycleService? WantedLifecycle=>_wantedLifecycle;
+    internal Action? BeforeLifecycleTick{get;set;}
+    internal async Task WaitForBackgroundExit()
+    {
+        Task[] tasks;lock(_gate){if(!_started)throw new InvalidOperationException("not_started");tasks=new[]{_accept,_lifecycleTick}.OfType<Task>().ToArray();}
+        var completed=await Task.WhenAny(tasks);
+        // A failing ticker cancels the accept loop before its own task becomes
+        // faulted. Join cancellation-driven exits outside the gate so the accept
+        // loop winning this race cannot hide the original background exception.
+        if(_stop.IsCancellationRequested)await Task.WhenAll(tasks);
+        else await completed;
+    }
+    private WantedLifecycleService RequireLifecycle()=>_wantedLifecycle??throw new InvalidOperationException("wanted_lifecycle_profile_not_enabled");
+    private void LifecycleReply(Peer p,ushort opcode,string requestId,WantedLifecycleReply reply)=>
+        Send(p,WantedLifecycleOp.Reply,reply with{RequestId=requestId,RequestOpcode=opcode,Saved=reply.Saved&&AllBusinessSaved});
+
+    // NEW owning scheduler: wall-time deadlines continue offline and are checked once
+    // per second. Source callback invocation and network actions share the same gate.
+    private async Task LifecycleLoop()
+    {
+        using var timer=new PeriodicTimer(TimeSpan.FromSeconds(1));
+        try
+        {
+            while(await timer.WaitForNextTickAsync(_stop.Token))
+            {
+                ExceptionDispatchInfo? fault=null;
+                lock(_gate)
+                {
+                    if(_disposed)break;
+                    try
+                    {
+                        BeforeLifecycleTick?.Invoke();
+                        var changed=ReplayWantedMapEntries();
+                        changed.UnionWith(_wantedLifecycle!.TickDue());
+                        foreach(uint actor in changed)PublishLifecycleChanged(actor);
+                    }
+                    catch(Exception ex){fault=ExceptionDispatchInfo.Capture(ex);}
+                }
+                // Keep exception unwinding and cancellation callbacks outside the mutex.
+                fault?.Throw();
+            }
+        }
+        catch(OperationCanceledException)when(_stop.IsCancellationRequested){}
+        catch
+        {
+            Peer[] peers;lock(_gate)peers=_peers.Values.ToArray();
+            foreach(var peer in peers)peer.Close();
+            _stop.Cancel();_listener.Stop();
+            throw; // observable on DisposeAsync; never silently stop expiry processing
+        }
+    }
+    private void PublishLifecycleChanged(uint actor)
+    {
+        if(!_selected.TryGetValue(actor,out long owner)||!_peers.TryGetValue(owner,out var peer))return;
+        // Unsolicited state is identity-bearing too: expired/revoked tickets get no data.
+        if(peer.Account is null||!_tickets.TryGetValue(peer.TokenHash??"",out var ticket)||ticket.Account!=peer.Account||ticket.Expires<=Now)
+        {Unselect(peer);peer.Account=null;peer.TokenHash=null;peer.ClearReplies();return;}
+        var reply=RequireLifecycle().State(actor);
+        Send(peer,WantedLifecycleOp.Changed,reply with{RequestId="",RequestOpcode=WantedLifecycleOp.Changed,Saved=reply.Saved&&AllBusinessSaved});
+        State(peer,"");
+    }
+
+    private HashSet<uint> ReplayWantedMapEntries()
+    {
+        HashSet<uint> changed=[];
+        if(_wantedLifecycle is null||_store.State.WantedMapEntries.Count==0)return changed;
+        // The movement service may have retained a failed position save. Commit
+        // that exact state and receipt before invoking any arrival callback.
+        if((!_npc.IsSaved||WantedMapEntryPersistence.HasResolved(_store.State))&&!_npc.Checkpoint())return changed;
+        foreach(var receipt in _store.State.WantedMapEntries.Values.ToArray())
+        {
+            if(_wantedLifecycle.ObserveAuthoritativeMapEntry(receipt))changed.Add(receipt.CharacterId);
+            if(!_wantedLifecycle.IsSaved)break;
+        }
+        return changed;
+    }
+
+    // Trusted server-only seam; no wire opcode reaches this method. An observation
+    // is armed before movement but captured only after the held world actually
+    // changes, inside the same save that persists actor.Map and its revision.
+    internal LearningResult SetPositionFromServer(uint actorId,int map,int x,int y)
+    {
+        lock(_gate)
+        {
+            ObjectDisposedException.ThrowIf(_disposed,this);
+            if(!_store.State.Gameplay.Actors.TryGetValue(actorId,out var actor)||!_store.State.Characters.ContainsKey(actorId))
+                throw new InvalidOperationException("unknown_or_unowned_actor");
+            if(_store.PendingWantedMapEntry is not null)throw new InvalidOperationException("wanted_map_entry_movement_reentry");
+            foreach(uint changed in ReplayWantedMapEntries())PublishLifecycleChanged(changed);
+            string admission=WantedMapEntryPersistence.Prepare(_store.State,actorId,map,x,y,out var movement);
+            if(admission.Length!=0)return new(false,AllBusinessSaved,admission,null,null);
+            LearningResult moved;
+            _store.PendingWantedMapEntry=movement;
+            try{moved=_npc.SetPositionFromServer(new(actorId,actor.Generation),map,x,y);}
+            finally
+            {
+                // BeforeSave can fail before BusinessStore sees the movement.
+                // Preserve evidence in memory for the next real snapshot save.
+                try{movement?.Capture(_store.State);}
+                finally{_store.PendingWantedMapEntry=null;}
+            }
+            if(moved.ScriptSucceeded&&moved.Saved)
+                foreach(uint changed in ReplayWantedMapEntries())PublishLifecycleChanged(changed);
+            return moved;
+        }
+    }
+}

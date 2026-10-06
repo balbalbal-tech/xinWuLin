@@ -13,11 +13,15 @@ internal sealed class WantedTaskAccess
     internal const string SourceBlob = "c9d93bd498498e5870c5fec3647bc56a99939987";
     internal const string SourceSha256 = "703bb89236cf50c6eca0d72a5ed34180d9c9630925aed6c1c1244820ea66cbcd";
     internal static readonly IReadOnlySet<int> SupportedIds = new HashSet<int> { 0, 1100, 1108, 1110, 1115 };
+    // Separate scope keeps the accepted turn-in profile's five-row contract intact.
+    internal static readonly IReadOnlySet<int> LifecycleIds = Enumerable.Range(1100, 16).Append(0).ToHashSet();
     private readonly HashSet<int> _loaded;
     private WantedTaskAccess(HashSet<int> loaded) => _loaded = loaded;
     internal bool Allows(int id) => _loaded.Contains(id);
 
-    internal static WantedTaskAccess LoadVerified(string sourceDirectory)
+    internal static WantedTaskAccess LoadVerified(string sourceDirectory) => Load(sourceDirectory, SupportedIds);
+    internal static WantedTaskAccess LoadLifecycleVerified(string sourceDirectory) => Load(sourceDirectory, LifecycleIds);
+    private static WantedTaskAccess Load(string sourceDirectory, IReadOnlySet<int> supported)
     {
         using var stream = new FileStream(Path.Combine(sourceDirectory, FileName), FileMode.Open, FileAccess.Read, FileShare.Read);
         const int limit = 256 * 1024;
@@ -46,10 +50,10 @@ internal sealed class WantedTaskAccess
         for (int i = 2; i < lines.Length; i++)
         {
             string[] cells = lines[i].Split('\t');
-            if (cells.Length < 3 || !int.TryParse(cells[0], NumberStyles.None, CultureInfo.InvariantCulture, out int id) || !SupportedIds.Contains(id)) continue;
+            if (cells.Length < 3 || !int.TryParse(cells[0], NumberStyles.None, CultureInfo.InvariantCulture, out int id) || !supported.Contains(id)) continue;
             if (cells[2] != "0" || !loaded.Add(id)) throw new InvalidDataException("wanted_task_access_row");
         }
-        if (!loaded.SetEquals(SupportedIds)) throw new InvalidDataException("wanted_task_access_missing");
+        if (!loaded.SetEquals(supported)) throw new InvalidDataException("wanted_task_access_missing");
         return new(loaded);
     }
 

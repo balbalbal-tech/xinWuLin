@@ -124,6 +124,8 @@ internal sealed class WantedDialogueService : IDisposable
         // Validate/reserve the complete event and metadata budget before running Lua.
         if (JsonSerializer.SerializeToUtf8Bytes(_state.Wanted, BusinessStore.Json).Length > MaximumBytes - InvocationReserveBytes)
             return Reply(actorId, opcode, false, "wanted_metadata_budget");
+        if (!OnlineSnapshotCapacity.CanAdmit(_state, OnlineSnapshotCapacity.WantedEntryGrowthBytes))
+            return Reply(actorId, opcode, false, "online_snapshot_budget");
         assignment.Revision++; assignment.PendingEntry = entry; _dirty = true;
         try { Checkpoint(); }
         catch (Exception ex) when (PersistenceError(ex)) { return Reply(actorId, opcode, false, "wanted_save_failed"); }

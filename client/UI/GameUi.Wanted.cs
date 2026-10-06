@@ -54,7 +54,7 @@ public partial class GameUi
     public void SetWantedControls(bool canOpen, bool busy)
     {
         _wantedBusy = busy;
-        if (Page is not ("wanted" or "wanted-turnin")) return;
+        if (Page is not ("wanted" or "wanted-turnin" or "wanted-lifecycle")) return;
         if (_wantedOpen is not null && GodotObject.IsInstanceValid(_wantedOpen)) _wantedOpen.Disabled = busy || !canOpen;
         if (_wantedRefresh is not null && GodotObject.IsInstanceValid(_wantedRefresh)) _wantedRefresh.Disabled = busy;
         for (int i = 0; i < _wantedChoices.Count; i++)
@@ -101,7 +101,7 @@ public partial class GameUi
     public void ShowWantedDialogue(BusinessDialogue? dialogue, string speaker)
     {
         if (dialogue is null) { CloseWantedLocally(); return; }
-        if (Page is not ("wanted" or "wanted-turnin") || string.IsNullOrWhiteSpace(speaker) || WantedEnvelopeProbeOnly) return;
+        if (Page is not ("wanted" or "wanted-turnin" or "wanted-lifecycle") || string.IsNullOrWhiteSpace(speaker) || WantedEnvelopeProbeOnly) return;
         _wantedRendering = true;
         try
         {
@@ -131,7 +131,8 @@ public partial class GameUi
                 var button = FirstButton(slot) ?? throw new InvalidDataException("source_npc_button_missing");
                 button.Name = "WantedOption_" + i; button.TooltipText = option.UnavailableReason ?? option.Text;
                 button.Pressed += () => { if (_wantedBusy || !option.Available || !ReferenceEquals(_wantedDialogue, dialogue)) return;
-                    if (Page == "wanted-turnin") WantedTurnInFinishRequested?.Invoke(); else WantedChoiceRequested?.Invoke(dialogue, option); };
+                    if (Page == "wanted-lifecycle") WantedLifecycleChoiceRequested?.Invoke(dialogue, option);
+                    else if (Page == "wanted-turnin") WantedTurnInFinishRequested?.Invoke(); else WantedChoiceRequested?.Invoke(dialogue, option); };
                 _wantedChoices.Add(button);
             }
             if (original is not null)
@@ -149,7 +150,7 @@ public partial class GameUi
     {
         if (_section != "wanted-npc") return;
         _wantedDialogue = null; WantedSpeaker = ""; _wantedChoices.Clear();
-        if (!_wantedRendering) { if (Page == "wanted-turnin") WantedTurnInCloseRequested?.Invoke(); else WantedCloseRequested?.Invoke(); }
+        if (!_wantedRendering) { if (Page == "wanted-lifecycle") WantedLifecycleCloseRequested?.Invoke(); else if (Page == "wanted-turnin") WantedTurnInCloseRequested?.Invoke(); else WantedCloseRequested?.Invoke(); }
     }
     public void CloseWantedLocally()
     {

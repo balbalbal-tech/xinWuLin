@@ -1,0 +1,488 @@
+{
+  "success": true,
+  "assertions": 347,
+  "checks": [
+    "source_identity_and_all_329_positions",
+    "default_four_world_contract",
+    "all_22_verified_requested_worlds_and_exact_opaque_resources",
+    "source_missing_region_members_preserved",
+    "identical_source_assignments_normalized_without_selection_order",
+    "detached_immutable_resource_metadata",
+    "requested_id_normalization",
+    "missing_source_assignments_fail_closed_and_remain_reported",
+    "request_bounds_checked_before_package_access",
+    "borrow_release_reentrancy_callback_failure_and_idempotent_disposal",
+    "same_handle_package_identity_and_held_resource_lifetime"
+  ],
+  "packageSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+  "wantedPositionCount": 329,
+  "wantedMapCount": 22,
+  "heldWorldCount": 26,
+  "presentRegionMembers": 7142,
+  "missingRegionMembers": 4056,
+  "heldRegionBytes": 15031977,
+  "unavailableWantedMaps": [],
+  "limits": {
+    "MaxAdditionalWorlds": 64,
+    "MaxOptionalRectangleCells": 2048,
+    "MaxTotalRectangleCells": 32768,
+    "MaxWorldRegionBytes": 4194304,
+    "MaxTotalResourceBytes": 67108864
+  },
+  "worlds": [
+    {
+      "Map": 100,
+      "Stem": "\u6C5F\u5357\u533A\\\u6CC9\u5DDE",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 100,
+        "Stem": "\u6C5F\u5357\u533A\\\u6CC9\u5DDE",
+        "WorSha256": "565cd4b73513dd9c9f60a1b069072d42768c375b9da65906031576445cde53a3",
+        "PresentRegions": 301,
+        "MissingRegions": 239,
+        "RegionBytes": 637202,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 103,
+      "Stem": "\u6C5F\u5357\u533A\\\u4E1C\u6D77\u6D77\u6EE8\u4E00",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 103,
+        "Stem": "\u6C5F\u5357\u533A\\\u4E1C\u6D77\u6D77\u6EE8\u4E00",
+        "WorSha256": "e06de4b3ab2946d0ac5c16047b88c5d98414f71d1b09dbb0f51aec836600e182",
+        "PresentRegions": 255,
+        "MissingRegions": 65,
+        "RegionBytes": 536396,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 104,
+      "Stem": "\u6C5F\u5357\u533A\\\u4E1C\u6D77\u6D77\u6EE8\u4E8C",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 104,
+        "Stem": "\u6C5F\u5357\u533A\\\u4E1C\u6D77\u6D77\u6EE8\u4E8C",
+        "WorSha256": "37b26a7b9eb70bac6bc1b264660045298c57dcb62d4fab158fadeb18da7ed9ed",
+        "PresentRegions": 191,
+        "MissingRegions": 95,
+        "RegionBytes": 401416,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 106,
+      "Stem": "\u6C5F\u5357\u533A\\\u9F99\u6CC9\u6751",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 106,
+        "Stem": "\u6C5F\u5357\u533A\\\u9F99\u6CC9\u6751",
+        "WorSha256": "b281dc453331e291c5653d2bc0846702d9c8bdcda0cb06d3db4feca0143728bb",
+        "PresentRegions": 207,
+        "MissingRegions": 92,
+        "RegionBytes": 435205,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 107,
+      "Stem": "\u6C5F\u5357\u533A\\\u6B66\u5937\u5C71",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 107,
+        "Stem": "\u6C5F\u5357\u533A\\\u6B66\u5937\u5C71",
+        "WorSha256": "328dda4625a4692d684bb6fc2e9061c003f80d0f4d150aa4e75508b564090daa",
+        "PresentRegions": 332,
+        "MissingRegions": 82,
+        "RegionBytes": 703031,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 151,
+      "Stem": "\u6C5F\u5357\u533A\\\u4E91\u68A6\u6CFD",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 151,
+        "Stem": "\u6C5F\u5357\u533A\\\u4E91\u68A6\u6CFD",
+        "WorSha256": "1900be57a1d19a17a4b6036faa5a3e3efbb53f644e8f4ca1f1fe5f932b516f4f",
+        "PresentRegions": 136,
+        "MissingRegions": 153,
+        "RegionBytes": 285888,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 204,
+      "Stem": "\u4E2D\u539F\u4E00\u533A\\\u5C11\u6797",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 204,
+        "Stem": "\u4E2D\u539F\u4E00\u533A\\\u5C11\u6797",
+        "WorSha256": "d1be2ec12c320f6aeb3bf3d3063d42978597a50b2c582c1e94982067030f1efe",
+        "PresentRegions": 467,
+        "MissingRegions": 315,
+        "RegionBytes": 983846,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 207,
+      "Stem": "\u4E2D\u539F\u4E00\u533A\\\u4E8C\u9F99\u5C71",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 207,
+        "Stem": "\u4E2D\u539F\u4E00\u533A\\\u4E8C\u9F99\u5C71",
+        "WorSha256": "e480e5edf6c555a835e682ca76a7f8b8b95cbd4bf21d32e4adfe603e66b9fe96",
+        "PresentRegions": 310,
+        "MissingRegions": 47,
+        "RegionBytes": 651528,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 208,
+      "Stem": "\u4E2D\u539F\u4E00\u533A\\\u6881\u5C71\u6CCA",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 208,
+        "Stem": "\u4E2D\u539F\u4E00\u533A\\\u6881\u5C71\u6CCA",
+        "WorSha256": "018512463787c153593c8823e535b21ce309b6d518e9bbb55f09dee28a67beba",
+        "PresentRegions": 225,
+        "MissingRegions": 149,
+        "RegionBytes": 473334,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 209,
+      "Stem": "\u4E2D\u539F\u4E00\u533A\\\u4E10\u5E2E",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 209,
+        "Stem": "\u4E2D\u539F\u4E00\u533A\\\u4E10\u5E2E",
+        "WorSha256": "11b315299ec2e986366f05bed675f63979da6928ca8c4195bb748fa5ada2b84a",
+        "PresentRegions": 262,
+        "MissingRegions": 83,
+        "RegionBytes": 554171,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 217,
+      "Stem": "\u4E2D\u539F\u4E00\u533A\\\u91CE\u732A\u6797",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 217,
+        "Stem": "\u4E2D\u539F\u4E00\u533A\\\u91CE\u732A\u6797",
+        "WorSha256": "ef2931a51992102dd14e13343125ec64e0e6f36c1acff5263e8e1a2a4b382d36",
+        "PresentRegions": 137,
+        "MissingRegions": 471,
+        "RegionBytes": 287892,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 218,
+      "Stem": "\u4E2D\u539F\u4E00\u533A\\\u7075\u5B9D\u5C71",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 218,
+        "Stem": "\u4E2D\u539F\u4E00\u533A\\\u7075\u5B9D\u5C71",
+        "WorSha256": "a175f557a500e3eed979e289addb30224923f98b0e6aa948ad7e028b9b07c481",
+        "PresentRegions": 328,
+        "MissingRegions": 104,
+        "RegionBytes": 710514,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 302,
+      "Stem": "\u4E2D\u539F\u4E8C\u533A\\\u9752\u57CE\u5C71",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 302,
+        "Stem": "\u4E2D\u539F\u4E8C\u533A\\\u9752\u57CE\u5C71",
+        "WorSha256": "1a4e4eb81a4378ac5fa2568bfecfcbd3763d18f67d06911b0b0c9cd3a13ba7e8",
+        "PresentRegions": 252,
+        "MissingRegions": 42,
+        "RegionBytes": 529529,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 303,
+      "Stem": "\u4E2D\u539F\u4E8C\u533A\\\u5CE8\u5D4B",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 303,
+        "Stem": "\u4E2D\u539F\u4E8C\u533A\\\u5CE8\u5D4B",
+        "WorSha256": "1a3287f6c59af2e6a6b92a310768a0b719fa1568389427eaf7c12cdfe8acf55f",
+        "PresentRegions": 391,
+        "MissingRegions": 198,
+        "RegionBytes": 823188,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 305,
+      "Stem": "\u4E2D\u539F\u4E8C\u533A\\\u5510\u95E8",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 305,
+        "Stem": "\u4E2D\u539F\u4E8C\u533A\\\u5510\u95E8",
+        "WorSha256": "daec385cf7e7e2f8e93ec4183daf271ef7063ca6fdfacea4ac4d9fc6f80dd37a",
+        "PresentRegions": 401,
+        "MissingRegions": 103,
+        "RegionBytes": 840430,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 309,
+      "Stem": "\u4E2D\u539F\u4E8C\u533A\\\u5251\u9601\u8700\u9053",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 309,
+        "Stem": "\u4E2D\u539F\u4E8C\u533A\\\u5251\u9601\u8700\u9053",
+        "WorSha256": "70c54a0a4550c6ab30d802ae780bb11abe96595f5a18ad505c075a539569e78b",
+        "PresentRegions": 289,
+        "MissingRegions": 236,
+        "RegionBytes": 607910,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 310,
+      "Stem": "\u4E2D\u539F\u4E8C\u533A\\\u5251\u95E8\u5173",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 310,
+        "Stem": "\u4E2D\u539F\u4E8C\u533A\\\u5251\u95E8\u5173",
+        "WorSha256": "bdc295d9e38e3aee0d488d63979a092393f07fd39de607928da02d80dfe30cc6",
+        "PresentRegions": 269,
+        "MissingRegions": 99,
+        "RegionBytes": 563940,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 311,
+      "Stem": "\u4E2D\u539F\u4E8C\u533A\\\u4F0F\u725B\u5C71",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 311,
+        "Stem": "\u4E2D\u539F\u4E8C\u533A\\\u4F0F\u725B\u5C71",
+        "WorSha256": "471a59ea3fa925c60eff69c81d11aa5ec0de9f758fd012ff943011a8f029fe23",
+        "PresentRegions": 349,
+        "MissingRegions": 113,
+        "RegionBytes": 734095,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 312,
+      "Stem": "\u4E2D\u539F\u4E8C\u533A\\\u6B66\u5F53",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 312,
+        "Stem": "\u4E2D\u539F\u4E8C\u533A\\\u6B66\u5F53",
+        "WorSha256": "4676d73d9945b144c5d9b259e9e2dd99ff7befea3638b49740383b8a3b584400",
+        "PresentRegions": 794,
+        "MissingRegions": 366,
+        "RegionBytes": 1667964,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 600,
+      "Stem": "\u5317\u533A\\\u738B\u65D7\u90E8\u843D",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 2,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 600,
+        "Stem": "\u5317\u533A\\\u738B\u65D7\u90E8\u843D",
+        "WorSha256": "50bc779fda4f2a57018691c5f671b62475620db2bb42588e114773c9b486686b",
+        "PresentRegions": 134,
+        "MissingRegions": 223,
+        "RegionBytes": 279728,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 601,
+      "Stem": "\u5317\u533A\\\u5927\u8349\u539F\u4E00",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 601,
+        "Stem": "\u5317\u533A\\\u5927\u8349\u539F\u4E00",
+        "WorSha256": "b453e18ef79343b5556d05911834ba0ded0f8a37b0ca1e0a84503685f96f177a",
+        "PresentRegions": 144,
+        "MissingRegions": 213,
+        "RegionBytes": 303019,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 602,
+      "Stem": "\u5317\u533A\\\u5927\u8349\u539F\u4E8C",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 602,
+        "Stem": "\u5317\u533A\\\u5927\u8349\u539F\u4E8C",
+        "WorSha256": "8f1f0d27c868208c79a7e38b5bfe8c832bb1657a2bac8451bb09fb25a0071535",
+        "PresentRegions": 120,
+        "MissingRegions": 204,
+        "RegionBytes": 250667,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 604,
+      "Stem": "\u5317\u533A\\\u96C1\u95E8\u5173",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 604,
+        "Stem": "\u5317\u533A\\\u96C1\u95E8\u5173",
+        "WorSha256": "2886ec9e2933957792010b16c9d0a4315ac5dcbf0f567c974e6357ab2dcecb76",
+        "PresentRegions": 288,
+        "MissingRegions": 126,
+        "RegionBytes": 605341,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 713,
+      "Stem": "\u4E16\u754C\u5730\u56FE\\\u9752\u6C34\u6751",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 713,
+        "Stem": "\u4E16\u754C\u5730\u56FE\\\u9752\u6C34\u6751",
+        "WorSha256": "2fc4eee0c66fc34e482a8579ae9fabd57e58ee494a491a38d79944c157d1328a",
+        "PresentRegions": 187,
+        "MissingRegions": 85,
+        "RegionBytes": 391329,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 718,
+      "Stem": "\u4E16\u754C\u5730\u56FE\\\u76C8\u6C11\u6751",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 718,
+        "Stem": "\u4E16\u754C\u5730\u56FE\\\u76C8\u6C11\u6751",
+        "WorSha256": "ea8a5c40f6517b6ec6fd0709227d6f30e46f7b2c791d73dfd7a553b5295dde74",
+        "PresentRegions": 177,
+        "MissingRegions": 93,
+        "RegionBytes": 364185,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    },
+    {
+      "Map": 723,
+      "Stem": "\u4E16\u754C\u5730\u56FE\\\u5C9A\u5CB3\u6751",
+      "Status": "held",
+      "MapAssignments": 1,
+      "WorldsetAssignments": 1,
+      "WorldsetValue": "1",
+      "Resource": {
+        "Map": 723,
+        "Stem": "\u4E16\u754C\u5730\u56FE\\\u5C9A\u5CB3\u6751",
+        "WorSha256": "157b28e36b3c0e82047ff92b9a8100ca32c51d8ad53f2b1c2ca71e452c2ade7a",
+        "PresentRegions": 196,
+        "MissingRegions": 60,
+        "RegionBytes": 410229,
+        "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+      }
+    }
+  ],
+  "limitsOfEvidence": [
+    "No terrain, collision, coordinate conversion, arrival authorization or original world engine readiness established.",
+    "No server region payload internals, NPC records or original Lua executed/parsed.",
+    "The pinned worldset has no disabled values; actual missing assignments are tested, while disabled/conflicting assignment cases are fail-closed implementation paths."
+  ],
+  "sourceHashes": {
+    "server-business/ModernLua/TransferWorldCatalog.cs": "0922382b1d28d545c799e094fea81eb0617e2b5bc86d9437348fb204c22d3e39",
+    "tests/WantedWorldResources/Program.cs": "b4540540653ef5b8d180fe628318280532a0e88d4c32fbbcc96642b527358d6f",
+    "tests/WantedWorldResources/WantedWorldResources.Tests.csproj": "a53a932f80eff494897ed42afef8fda504d340c2e1514815e1f6119ff0bf095b",
+    "tests/WantedWorldResources/audit_sources.py": "15e6b1078dac5fb27aedf5c77e163b9cc377a17da452180e2fd9148b80821958",
+    "tests/WantedWorldResources/source-availability.json": "cfbcd63373d0e531373d50db63ff0d36dd678f8f96cd871adddf55f2a75c9e28"
+  }
+}

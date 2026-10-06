@@ -1,0 +1,69 @@
+{
+  "success": true,
+  "privateDirectoryRemoved": true,
+  "suites": [
+    {
+      "suite": "WantedTurnIn",
+      "success": true,
+      "buildExitCode": 0,
+      "hashes": {
+        "testAssembly": "5caf6cc237892272f0e86e8ace57145666e73b5feedf808dc16f65bbc36eb2d6",
+        "businessHost": "b3477420de058accdaf92c63f6bdc25f5c3644575bf0c5779c45d17b7537e290",
+        "nativeBridge": "46d3ea9eb54d98a4b5120f812f13dfb3d86813bcb2dd8fdddad2f092e333cff6"
+      },
+      "exitCode": 0,
+      "assertions": 352
+    },
+    {
+      "suite": "BusinessHost",
+      "success": true,
+      "buildExitCode": 0,
+      "hashes": {
+        "testAssembly": "7bd4a05025cb6ad62ce8b7fcf20c0e62177cadeffc734cc76ea4fd4a85a6fa93",
+        "businessHost": "b3477420de058accdaf92c63f6bdc25f5c3644575bf0c5779c45d17b7537e290",
+        "nativeBridge": "46d3ea9eb54d98a4b5120f812f13dfb3d86813bcb2dd8fdddad2f092e333cff6"
+      },
+      "exitCode": 0,
+      "assertions": 683,
+      "scenarios": 20
+    },
+    {
+      "suite": "WantedDialogue",
+      "success": true,
+      "buildExitCode": 0,
+      "hashes": {
+        "testAssembly": "aaa608e2ffa10c6462ac5f824df2ba04f39ccbb9b2aeec7dfd9925d6b8009ca8",
+        "businessHost": "b3477420de058accdaf92c63f6bdc25f5c3644575bf0c5779c45d17b7537e290",
+        "nativeBridge": "46d3ea9eb54d98a4b5120f812f13dfb3d86813bcb2dd8fdddad2f092e333cff6"
+      },
+      "exitCode": 0,
+      "assertions": 443
+    },
+    {
+      "suite": "WantedHost",
+      "success": true,
+      "buildExitCode": 0,
+      "hashes": {
+        "testAssembly": "a856afe7196c727f1472fdb0929b7dc0d2b7827b82796e05d1f22c8b4f0a9795",
+        "businessHost": "b3477420de058accdaf92c63f6bdc25f5c3644575bf0c5779c45d17b7537e290",
+        "nativeBridge": "46d3ea9eb54d98a4b5120f812f13dfb3d86813bcb2dd8fdddad2f092e333cff6"
+      },
+      "exitCode": 0,
+      "assertions": 323,
+      "scenarios": 12
+    },
+    {
+      "suite": "WantedTurnInHost",
+      "success": true,
+      "buildExitCode": 0,
+      "hashes": {
+        "testAssembly": "ee24621623ea9b88d477b9c2002a7f57acd60752dd9d4fb4f4dca5ff4d2d753a",
+        "businessHost": "b3477420de058accdaf92c63f6bdc25f5c3644575bf0c5779c45d17b7537e290",
+        "nativeBridge": "46d3ea9eb54d98a4b5120f812f13dfb3d86813bcb2dd8fdddad2f092e333cff6"
+      },
+      "exitCode": 0,
+      "assertions": 150,
+      "scenarios": 12
+    }
+  ]
+}
