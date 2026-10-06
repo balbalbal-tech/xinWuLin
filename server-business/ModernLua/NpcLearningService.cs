@@ -22,6 +22,8 @@ public sealed class LearningActor
     [JsonRequired] public long Id {get;set;}
     [JsonRequired] public int Generation {get;set;}
     [JsonRequired] public int Level {get;set;}
+    // Optional actual potential authority. Legacy saves retain Unknown.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public long? Potential {get;set;}
     [JsonRequired] public int Map {get;set;}
     [JsonRequired] public int X {get;set;}
     [JsonRequired] public int Y {get;set;}
@@ -145,6 +147,19 @@ public sealed class NpcLearningService : IDisposable
     internal bool Checkpoint(){lock(_gate){GuardIdle();_dirty=true;try{Save();return true;}catch(Exception){return false;}}}
     internal bool IsSaved {get{lock(_gate){Guard();return !_dirty;}}}
     internal void Detach(ActorToken actor){lock(_gate){GuardIdle();if(_sessions.TryGetValue(actor.Id,out var s)&&s.Actor==actor)CloseSession(actor.Id);}}
+    internal void ApplyPlayerGrowth(ActorToken token, long potentialGain, Action applyCombinedState)
+    {
+        lock(_gate)
+        {
+            GuardIdle();var actor=_state.Actors[token.Id];
+            if(_dirty||actor.Generation!=token.Generation||actor.Level!=86||actor.Potential is null||potentialGain!=11||actor.Revision==long.MaxValue)
+                throw new InvalidOperationException("player_growth_actor_context_changed");
+            long potential=checked(actor.Potential.Value+potentialGain);
+            if(potential>int.MaxValue)throw new InvalidOperationException("player_growth_potential_budget");
+            _dirty=true;actor.Level=87;actor.Potential=potential;actor.Revision++;CloseSession(actor.Id);
+            applyCombinedState();
+        }
+    }
     internal LearningActor ActorSnapshot(ActorToken actor)
     {
         lock(_gate){Guard();if(!_state.Actors.TryGetValue(actor.Id,out var a)||a.Generation!=actor.Generation)throw new InvalidOperationException("unknown_or_stale_actor");return JsonSerializer.Deserialize<LearningActor>(JsonSerializer.SerializeToUtf8Bytes(a,Json),Json)!;}
@@ -595,7 +610,7 @@ public sealed class NpcLearningService : IDisposable
         foreach(var pair in state.Actors)
         {
             LearningActor a=pair.Value;
-            if(a is null||a.Id!=pair.Key||a.Id<=0||a.Generation<=0||a.Level<1||a.Map<=0||a.Revision<1||a.Skills is null||a.Skills.Count>7)throw new InvalidDataException("learning_actor_state");
+            if(a is null||a.Id!=pair.Key||a.Id<=0||a.Generation<=0||a.Level<1||a.Map<=0||a.Revision<1||a.Potential is <0 or >int.MaxValue||a.Skills is null||a.Skills.Count>7)throw new InvalidDataException("learning_actor_state");
             foreach(var skill in a.Skills)if(skill.Value is null||skill.Key!=skill.Value.Id||skill.Key is <1 or >7||skill.Value.Level is <1 or >99||skill.Value.Maximum<skill.Value.Level||skill.Value.Maximum>99)throw new InvalidDataException("learning_skill_state");
             if(a.Economy is NpcEconomy e && (e.Cash is <0 || e.Skill3Recipes is {Count:>256} || (e.Skill3Recipes is not null && (e.Skill3Recipes.Any(id=>id<=0)||e.Skill3Recipes.Distinct().Count()!=e.Skill3Recipes.Count||(!a.Skills.ContainsKey(3)&&e.Skill3Recipes.Count!=0)))))throw new InvalidDataException("npc_economy_state");
             if(a.Travel is ActorTravelState t&&(t.FightState is not(0 or 1)||t.PartyId is <=0||t.InteractionDomain is not("owned-npc-only" or "other-interactions")||state.Parties is null||state.WorldProfile!=TransferWorldCatalog.PackageSha256))throw new InvalidDataException("transfer_state_incomplete");

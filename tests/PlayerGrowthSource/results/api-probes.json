@@ -1,0 +1,20 @@
+[
+  {
+    "name": "new-library",
+    "exitCode": 0,
+    "expected": 0,
+    "stdout": "growth_lua_api_v1\n",
+    "stderr": "",
+    "librarySha256": "90bdb6295f36c7107eaa3ef2bc1566df860bd815473f570cabfc70348dea91c0",
+    "passed": true
+  },
+  {
+    "name": "old-warrant-library",
+    "exitCode": 2,
+    "expected": 2,
+    "stdout": "growth_lua_api_unavailable\n",
+    "stderr": "",
+    "librarySha256": "eda52a710d036192a6832ca7e3ef0db08f3674d37547af4640c22e63356a8381",
+    "passed": true
+  }
+]

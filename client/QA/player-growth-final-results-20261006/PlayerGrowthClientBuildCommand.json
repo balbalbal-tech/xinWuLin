@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+    "build",
+    "client/Jianxia2.Client.csproj",
+    "--nologo",
+    "-m:1",
+    "-t:Rebuild",
+    "--source",
+    "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/nuget",
+    "-p:NuGetAudit=false"
+  ],
+  "packageSource": "existing local NuGet cache only",
+  "packageVulnerabilityAudit": false,
+  "newInstall": false,
+  "exitCode": 0
+}

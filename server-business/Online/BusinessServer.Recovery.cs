@@ -35,5 +35,5 @@ public sealed partial class BusinessServer
         finally { peer.Capture = capture; }
     }
     private static bool RecoveryReadOnlyOpcode(ushort opcode) => opcode is WantedRecoveryOp.StateRequest or WantedRecoveryOp.Recover or
-        BusinessOp.StateRequest or BusinessOp.EventsRequest or WantedCombatOp.StateRequest or WantedLifecycleOp.StateRequest or WantedWarrantOp.StateRequest;
+        PlayerGrowthOp.StateRequest or BusinessOp.StateRequest or BusinessOp.EventsRequest or WantedCombatOp.StateRequest or WantedLifecycleOp.StateRequest or WantedWarrantOp.StateRequest;
 }

@@ -112,12 +112,15 @@ public partial class BusinessMain
             state.Revision < newer.Revision) return;
         bool changed = _cachedBusinessState is { } old && (old.CharacterId != state.CharacterId || old.Generation != state.Generation);
         bool moved = _cachedBusinessState is { } prior && (prior.GsMap != state.GsMap || prior.X != state.X || prior.Y != state.Y);
+        bool levelChanged = _cachedBusinessState is { } oldLevel && oldLevel.Level != state.Level;
         _cachedBusinessState = state;
-        if (_inTraining && changed) RetireTraining();
-        if (_inWanted && (changed || _inWantedCombat && moved)) RetireWanted();
+        if (levelChanged && (_pendingDialogue is not null || _ui.BusinessDialogue is not null)) { CloseDialogue(); _ui.CloseBusinessLocally(); }
+        if (_inTraining && (changed || levelChanged)) RetireTraining();
+        if (_inWanted && (changed || _inWantedCombat && (moved || levelChanged))) RetireWanted();
         if (!_inTraining && !_inWanted) { _ui.ShowBusinessState(state); if(!WantedEnvelopeProbeOnly)_station.Bind(state, _authenticationGeneration); }
         WantedWarrantActorObserved(state);
         WantedRecoveryActorObserved(state);
+        PlayerGrowthActorObserved(state);
         RequestEvents();
     }
 }

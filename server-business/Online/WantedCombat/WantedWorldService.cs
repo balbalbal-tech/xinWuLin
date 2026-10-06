@@ -4,6 +4,7 @@ using System.Text.Json;
 using Jianxia2.BusinessHost.Training;
 using Jianxia2.BusinessHost.WantedQuest;
 using Jianxia2.BusinessHost.WantedRecovery;
+using Jianxia2.BusinessHost.PlayerGrowth;
 using Jianxia2.BusinessScripts;
 using Jianxia2.Shared;
 using Jianxia2.BusinessHost.WantedCombat.Experience;
@@ -340,14 +341,14 @@ internal sealed class WantedWorldService
         foreach (uint id in authenticatedOnlineOwners) if (_online.Add(id)) _onlineSince[id] = now;
         if (!_saved || _state.WantedCombat is null) return [];
         var changed = new HashSet<uint>();
-        bool any = _state.WantedCombat.Entities.Values.Any(e => !WantedRecoveryService.IsIsolated(_state, e.OwnerCharacterId) && e.Status is "talk" or "fighting" &&
+        bool any = _state.WantedCombat.Entities.Values.Any(e => !WantedRecoveryService.IsIsolated(_state, e.OwnerCharacterId) && !PlayerGrowthService.IsIsolated(_state, e.OwnerCharacterId) && e.Status is "talk" or "fighting" &&
             (e.DeadlineUtc <= now || CanNpcStrike(e, now)));
         if (!any) return [];
         string? failed = Stage(next =>
         {
             foreach (var e in next.Entities.Values.OrderBy(e => e.EntityId))
             {
-                if (e.Status is not ("talk" or "fighting") || WantedRecoveryService.IsIsolated(_state, e.OwnerCharacterId)) continue;
+                if (e.Status is not ("talk" or "fighting") || WantedRecoveryService.IsIsolated(_state, e.OwnerCharacterId) || PlayerGrowthService.IsIsolated(_state, e.OwnerCharacterId)) continue;
                 var p = next.Players[e.OwnerCharacterId];
                 if (e.DeadlineUtc <= now)
                 {
@@ -358,7 +359,9 @@ internal sealed class WantedWorldService
                 if (!CanNpcStrike(e, now) || p.Hp == 0) continue;
                 // Schedule from now, never from the old due time. At most one strike per entity per tick.
                 e.NextNpcAttackUtc = now.AddMilliseconds(_profiles.Policy.NpcCadenceMilliseconds);
-                var strike = Strike(e.Profile.Stats, p.Profile.Stats, p.Hp, p); p.Hp = strike.After;
+                var strike = Strike(e.Profile.Stats, p.Profile.Stats, p.Hp, p);
+                int filtered = FilterIncomingPlayerDamage(e.OwnerCharacterId, "physical", strike.Damage);
+                strike = (strike.Hit, filtered, strike.Before, strike.Before - filtered); p.Hp = strike.After;
                 AddEvent(p, e, strike.Hit ? "attack" : "miss", "target", "player", strike.Hit, strike.Damage, strike.Before, strike.After, "NEW authoritative NPC cadence strike");
                 if (p.Hp == 0)
                 {
@@ -371,6 +374,9 @@ internal sealed class WantedWorldService
         });
         return failed is null ? changed.Order().ToArray() : [];
     }
+
+    internal int FilterIncomingPlayerDamage(uint id, string damageKind, int amount)
+    { _ = Player(id); return PlayerGrowthService.FilterDamage(_state, id, damageKind, amount); }
 
     internal void RetireForRecovery(uint id, Action applied)
     {
@@ -510,7 +516,7 @@ internal sealed class WantedWorldService
         (e.Kind != "main" || p.Tasks[1105] == e.EntityId);
     private bool CanReach(uint actorId, StoredWantedEntity e) => _state.Gameplay.Actors.TryGetValue(actorId, out var actor) &&
         _profiles.Policy.IsWithinAttackRadius(actor.Map, actor.X, actor.Y, e.Map, e.RawWorldX, e.RawWorldY);
-    private bool ExternalActionsAllowed(uint actorId) => _saved && !WantedRecoveryService.IsIsolated(_state, actorId) && _state.WantedLifecycles.TryGetValue(actorId, out var p) && !p.RecoveryBlocked && !p.RecoveryRequired;
+    private bool ExternalActionsAllowed(uint actorId) => _saved && !WantedRecoveryService.IsIsolated(_state, actorId) && !PlayerGrowthService.IsIsolated(_state, actorId) && _state.WantedLifecycles.TryGetValue(actorId, out var p) && !p.RecoveryBlocked && !p.RecoveryRequired;
     private bool PrimaryAdmissionAvailable(uint actorId, StoredWantedEntity entity)
     {
         if (entity.Kind != "main") return true;
@@ -573,9 +579,10 @@ internal sealed class WantedWorldService
         e.Death is { State: "pending" or "dispatching" } || (e.Status is "talk" or "fighting" &&
             state.WantedLifecycles.TryGetValue(e.OwnerCharacterId, out var p) && p.ProfileGeneration == e.ProfileGeneration &&
             p.Region600?.RegistrationId == e.EncounterId && p.Tasks[1100] is 1 or 2);
-    internal static long SnapshotReserveBytes(OnlineState state, uint? spendingOwner = null) => state.WantedCombat?.Entities.Values
+    internal static long SnapshotReserveBytes(OnlineState state, uint? spendingOwner = null) => (state.WantedCombat?.Entities.Values
         .Where(e => e.OwnerCharacterId != spendingOwner && HasSourceReservation(state, e)).GroupBy(e => e.OwnerCharacterId)
-        .Sum(group => (long)(group.Any(e => e.Kind == "main") ? PrimaryDeathReserveBytes : CompanionDeathReserveBytes)) ?? 0;
+        .Sum(group => (long)(group.Any(e => e.Kind == "main") ? PrimaryDeathReserveBytes : CompanionDeathReserveBytes)) ?? 0) +
+        (long)state.PlayerGrowth.Values.Count(p => p.CharacterId != spendingOwner && p.Receipt is { Phase: "Reserved" or "ArithmeticApplied" or "CallbackDispatching" }) * 8192;
     private static long ReservedEntitySlots(OnlineState state, uint? spendingOwner = null) => state.WantedCombat?.Entities.Values
         .Where(e => e.OwnerCharacterId != spendingOwner && e.Kind == "main" && HasSourceReservation(state, e) &&
             !state.WantedCombat.Entities.Values.Any(other => other.OwnerCharacterId == e.OwnerCharacterId &&

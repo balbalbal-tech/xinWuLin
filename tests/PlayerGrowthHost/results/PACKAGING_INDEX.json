@@ -1,0 +1,49 @@
+{
+  "baseCommit": "e41036e866e3b3e390b2660c5e991a271d09e6fc",
+  "scope": "Source, tests, documentation and sanitized synthetic local gameplay reports for the source-backed arithmetic and explicitly NEW manual86-to87 growth policy.",
+  "excluded": "No credentials, tickets, account stores, private import/save fixtures, runtime binaries, original binary assets or media.",
+  "compression": "Large controller JSON is losslessly gzip encoded; the original run manifests retain the raw local report hashes. This index records both exact hashes.",
+  "acceptance": "Actual loopback TCP and headless production Godot controller; no manual input, original UI resource restoration or rendered growth video is claimed.",
+  "files": [
+    {
+      "originalPath": "tests/PlayerGrowthHost/results/live-final-v3-20261006/deferred-arithmetic/controller.json",
+      "publishedPath": "tests/PlayerGrowthHost/results/live-final-v3-20261006/deferred-arithmetic/controller.json.gz",
+      "originalBytes": 146576,
+      "originalSha256": "57981b1ea3f8dd2dcec3f76ff95a1063a45951535ea84bc7177b5ee9c38559df",
+      "compressedBytes": 8387,
+      "compressedSha256": "a93326b9267eb9648d36f577c71a464456acf92d22deaf6d89d38b4e54374fd6"
+    },
+    {
+      "originalPath": "tests/PlayerGrowthHost/results/live-final-v3-20261006/deferred-reserved/controller.json",
+      "publishedPath": "tests/PlayerGrowthHost/results/live-final-v3-20261006/deferred-reserved/controller.json.gz",
+      "originalBytes": 124119,
+      "originalSha256": "e924b79db97481955d21c3be53704eb5d2fca2523f39dae115f75a0e3812651d",
+      "compressedBytes": 8204,
+      "compressedSha256": "3e12ef167bf299e45b49a652a397763cdcd225301c00d673dcf9bdac47dca7b2"
+    },
+    {
+      "originalPath": "tests/PlayerGrowthHost/results/live-final-v3-20261006/exact/controller.json",
+      "publishedPath": "tests/PlayerGrowthHost/results/live-final-v3-20261006/exact/controller.json.gz",
+      "originalBytes": 121120,
+      "originalSha256": "a22542dbc28b6bdbd68d08e0699a5a97b798258bb93c2f7e98e8be17db09bd05",
+      "compressedBytes": 8030,
+      "compressedSha256": "a83e20815e6f7eeacd8db126a9f5de59fc46c7c22f5372e202a63af63e769adc"
+    },
+    {
+      "originalPath": "tests/PlayerGrowthHost/results/live-final-v3-20261006/surplus/controller.json",
+      "publishedPath": "tests/PlayerGrowthHost/results/live-final-v3-20261006/surplus/controller.json.gz",
+      "originalBytes": 121157,
+      "originalSha256": "889e022e264aeb8924305cfce08e0321ab2ef0badd75f926a08d53791ae9c64c",
+      "compressedBytes": 8039,
+      "compressedSha256": "0e95e0112248de93c4a6b402b9cf08e773ae49aea61cf8099d2d170e171b9dab"
+    },
+    {
+      "originalPath": "tests/PlayerGrowthHost/results/warrant-live-final-v2-20261006/warrant/controller.json",
+      "publishedPath": "tests/PlayerGrowthHost/results/warrant-live-final-v2-20261006/warrant/controller.json.gz",
+      "originalBytes": 132387,
+      "originalSha256": "8491f5c8cb7b9940717a8ac4b0f280e39f62963a377feda190fce2a7c6770f95",
+      "compressedBytes": 8873,
+      "compressedSha256": "5ecc7e04500bf61298fcab479fd4c16206069c9b343ec5216a0e64a1d5a0b1fa"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "success": true,
+  "validationUtc": "2026-10-06T21:29:04.098931+00:00",
+  "totalAssertions": 1483,
+  "scenes": [
+    {
+      "scene": "PlayerGrowthEnvelopeAcceptance",
+      "success": true,
+      "assertions": 299,
+      "reportSha256": "402695f008d8b18abd82f5bea4c613882ae2cfcea6f1288734af315565d5008a",
+      "logSha256": "ba14c466d2ab8f60ab164155763ca29791ac73ecf34253d13383de1290e77d13"
+    },
+    {
+      "scene": "WantedRecoveryEnvelopeAcceptance",
+      "success": true,
+      "assertions": 303,
+      "reportSha256": "7c32f09fbcd59b91c2c629b966bfb11181d7a70b8aad9dbe4d33e402741d3e3b",
+      "logSha256": "25bad817fe9f0a5c081e3f646786d39357058136339a69efa652bdeb06232779"
+    },
+    {
+      "scene": "WantedCombatEnvelopeAcceptance",
+      "success": true,
+      "assertions": 186,
+      "reportSha256": "0b91801a5eb8e002c7341af7b66a498680d99bb8ca3e48337cca1b7bbb235fa3",
+      "logSha256": "22ee5a0c4a17b07fdbfcf4013194e4319a173ad197d10ae9b0f1502ef76d537b"
+    },
+    {
+      "scene": "WantedLifecycleEnvelopeAcceptance",
+      "success": true,
+      "assertions": 212,
+      "reportSha256": "0fc586c96fbcf0e1a71d112c2c1e606430417ee33fff8b4dd8ae5755f54b036f",
+      "logSha256": "f547214fb4dcf379819133780168f703b06e337cde550087d2c287a25897cf3b"
+    },
+    {
+      "scene": "WantedWarrantEnvelopeAcceptance",
+      "success": true,
+      "assertions": 263,
+      "reportSha256": "db4bf2e62db6bf54341701bebfab27a476dc6197b246a81e455f4d6ca03f980d",
+      "logSha256": "2af93ec5f046d2042e0ecdecf303d0f4a55a460589b45d868e95ce583fb71598"
+    },
+    {
+      "scene": "WantedTurnInEnvelopeAcceptance",
+      "success": true,
+      "assertions": 102,
+      "reportSha256": "0d060bd4b9ad24e02063218cd922317ca76e9e6727cfaa44b164d9d2910940ce",
+      "logSha256": "66e3ae7fbe6a31c21e4bdc7558a34b0182247ee02e843622f43bc1f42eaf9ed4"
+    },
+    {
+      "scene": "WantedEnvelopeAcceptance",
+      "success": true,
+      "assertions": 54,
+      "reportSha256": "83a478f4c0fb1ea535fd8b18132f37723c0eb9bc0f87f5c036faa02fc1925109",
+      "logSha256": "2f93d67db1892518ffd9971f012d24defe7d476500ac9f11c808544c15f3caf2"
+    },
+    {
+      "scene": "WantedExperienceEnvelopeAcceptance",
+      "success": true,
+      "assertions": 64,
+      "reportSha256": "bf68224aa15b6cab0427a5604aec0865ca41475d925484c1e7996384119a8fde",
+      "logSha256": "d351c935807b68cae4d91f907b687b5e9d9ea17a9a09e1e22560f7e4a8096537"
+    }
+  ],
+  "originalUiRendered": false,
+  "manualInput": false,
+  "sourceAndBinariesUnchangedDuringValidation": true,
+  "historicalFirstBinaryDirectory": "client/QA/player-growth-results-20261006",
+  "realHostResultsHaveIndependentFingerprints": true,
+  "clientBinaries": {
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "d27b76fe61ee58bdc29e6bcb1307d81ca9624b9c6b60e385ff8fa671d72c0372",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "39d0e1fc92c8c588967bd8beae13aded42f0b3c49c2bb80f46162862c5a256ad"
+  }
+}

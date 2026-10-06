@@ -2,6 +2,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using Jianxia2.BusinessHost.WantedCombat;
 using Jianxia2.BusinessHost.WantedQuest;
+using Jianxia2.BusinessHost.PlayerGrowth;
 using Jianxia2.BusinessScripts;
 using Jianxia2.Shared;
 namespace Jianxia2.BusinessHost.WantedRecovery;
@@ -157,6 +158,7 @@ internal sealed partial class WantedRecoveryService
     }
     private string Availability(uint id, StoredWantedRecovery? p)
     {
+        if (PlayerGrowthService.IsIsolated(_state, id)) return "player_growth_in_progress";
         if (_dirty || !_npc.IsSaved || !_lifecycle.IsSaved || !_world.IsSaved) return "wanted_recovery_save_failed";
         if (!_state.WantedLifecycles.TryGetValue(id, out var lifecycle)) return "wanted_recovery_profile_unknown";
         if (p?.Receipt is { Phase: "Blocked" }) return "wanted_recovery_interrupted";

@@ -58,6 +58,13 @@ internal sealed class WantedDialogueService : IDisposable
     }
     internal Func<int, int, int>? RandomForTest { get; set; }
     internal bool IsSaved { get { lock (_gate) return !_dirty; } }
+    // Save-only retry for the owning scheduler's shared dirty-state gate. Never
+    // invokes Lua, creates dialogue, resolves an effect or repeats a source call.
+    internal bool RetryCheckpoint()
+    {
+        lock (_gate) { Guard(); RetrySave(); return !_dirty; }
+    }
+
     internal WantedReply State(uint actorId)
     {
         lock (_gate) { Guard(); Actor(actorId); RetrySave(); return Reply(actorId, WantedOp.StateRequest, !_dirty, _dirty ? "wanted_save_failed" : ""); }

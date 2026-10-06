@@ -24,9 +24,9 @@ public partial class GameUi
             return $"等级 {player.Level} · 经验 {player.Experience}/{player.NextLevelExperience}";
         string actual = $"实际等级 {player.Level} · 已存经验 {player.Experience}";
         if (player.Level == 99)
-            return actual + $"\n经验存储上限 {player.NextLevelExperience}（表第100级行，不代表可升至100级）\n手动升级暂未支持；经验不会自动提升等级";
+            return actual + $"\n经验存储上限 {player.NextLevelExperience}（表第100级行，不代表可升至100级）\n手动成长需在成长页核对服务器资格；经验不会自动提升等级";
         string readiness = player.Experience >= player.NextLevelExperience ? "已达经验门槛" : $"还差 {player.NextLevelExperience - player.Experience}";
-        return actual + $"\n下级经验门槛 {player.NextLevelExperience} · {readiness}\n手动升级暂未支持；经验不会自动提升等级";
+        return actual + $"\n下级经验门槛 {player.NextLevelExperience} · {readiness}\n手动成长需在成长页核对服务器资格；经验不会自动提升等级";
     }
 
     public void ShowWantedCombat(string actorName)
@@ -46,6 +46,8 @@ public partial class GameUi
         _wantedCombatRefresh.Name = "WantedCombatRefresh"; left.AddChild(_wantedCombatRefresh);
         var recovery = Ui.Button("NEW · 查看倒地恢复条件", () => WantedRecoveryEnterRequested?.Invoke());
         recovery.Name = "WantedCombatRecovery"; left.AddChild(recovery);
+        var growth = Ui.Button("NEW · 查看手动成长条件", () => PlayerGrowthEnterRequested?.Invoke());
+        growth.Name = "WantedCombatPlayerGrowth"; left.AddChild(growth);
         left.AddChild(Ui.Button("返回业务场景", () => WantedCombatReturnRequested?.Invoke()));
         left.AddChild(Ui.Button("退出登录", () => Logout?.Invoke()));
         _wantedCombatNotice = Ui.Wrap("等待服务器确认，未知HP不会显示为零", 16, Ui.Muted); left.AddChild(_wantedCombatNotice);

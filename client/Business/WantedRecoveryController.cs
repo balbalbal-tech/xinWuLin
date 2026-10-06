@@ -192,7 +192,7 @@ public partial class BusinessMain
     {
         if (!WantedRecoveryContextMatches() || reply.CharacterId != _selected || reply.Generation != _cachedBusinessState?.Generation || !WantedRecoveryStateValid(reply)) return;
         var state = reply.State; var shown = _wantedRecoveryReply?.State;
-        if (!WantedRecoveryNotOlder(state, shown) || !WantedRecoveryNotOlder(state, ObservedWantedRecovery) || !WantedCombatNotOlder(reply.Combat, ObservedWantedCombat)) return;
+        if (!WantedRecoveryNotOlder(state, shown) || !WantedRecoveryNotOlder(state, ObservedWantedRecovery) || !WantedCombatNotOlder(reply.Combat, ObservedWantedCombat) || !PlayerGrowthCombatCurrent(reply.Combat)) return;
         if (reply.Actor is { } equal && equal.Revision == _cachedBusinessState!.Revision &&
             (equal.GsMap != _cachedBusinessState.GsMap || equal.X != _cachedBusinessState.X || equal.Y != _cachedBusinessState.Y || equal.FightState != _cachedBusinessState.FightState)) return;
         if (changed)

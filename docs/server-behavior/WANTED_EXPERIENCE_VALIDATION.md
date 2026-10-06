@@ -333,3 +333,7 @@ These facts describe outstanding requirements, not behavior this feature perform
 The client reports threshold readiness honestly, labels row100 as storage cap at
 actual level99, and exposes no fake upgrade button, level100 permission or local
 EXP/level mutation.
+
+## 后续有限成长入口
+
+本报告的原普通经验累积仍不自动升级。后续[NEW手动86→87成长](PLAYER_GROWTH_VALIDATION.md)已另行验收原表经验扣除、潜能增加、明确自有刷新和有限真实回调。它没有把本报告中未闭合的原生刷新／全等级／全职业语义改成已证事实。

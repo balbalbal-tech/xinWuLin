@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 2,
+  "success": true,
+  "qualificationGroups": {
+    "baseTcp": {
+      "directory": "tests/PlayerGrowthHost/results/tcp-final-v2-20261006",
+      "assertions": 312,
+      "scenarios": 30
+    },
+    "baseLive": {
+      "directory": "tests/PlayerGrowthHost/results/live-final-v3-20261006",
+      "assertions": 392,
+      "modes": [
+        "exact",
+        "surplus",
+        "insufficient",
+        "forbidden",
+        "unknown",
+        "deferred-reserved",
+        "deferred-arithmetic"
+      ]
+    },
+    "warrantTcp": {
+      "directory": "tests/PlayerGrowthHost/results/warrant-tcp-final-v3-20261006",
+      "assertions": 60,
+      "scenarios": 1
+    },
+    "warrantLive": {
+      "directory": "tests/PlayerGrowthHost/results/warrant-live-final-v2-20261006",
+      "assertions": 95,
+      "modes": [
+        "warrant"
+      ]
+    }
+  },
+  "identicalProductionSourceNativeAndMapsAcrossAllGroups": {
+    "files": 196,
+    "mismatches": []
+  },
+  "testBinaryContext": "Base30-case TCP and7-mode Godot qualification precede the isolated added warrant mode. The added case has a later test/client-QA binary; production source, native library and maps match. Base cases were preserved and not rerun merely for the added case.",
+  "fingerprintCounts": {
+    "baseTcp": 202,
+    "baseLive": 256,
+    "warrantTcp": 203,
+    "warrantLive": 257
+  },
+  "nativeSha256": "90bdb6295f36c7107eaa3ef2bc1566df860bd815473f570cabfc70348dea91c0",
+  "mapsSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+  "builds": [
+    {
+      "project": "tests/PlayerGrowthHost/PlayerGrowthHost.Tests.csproj",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "project": "client/Jianxia2.Client.csproj",
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "privateFixtureAndConfigCleanupVerified": true,
+  "reportsCheckedForPrivateCredentialAndOpaqueSessionKeys": true,
+  "scope": {
+    "canonicalActorTaskOrTargetInjected": false,
+    "mixedCompatibilityActor2HasExplicitLegacyLogicalTargetAndWarrant": true,
+    "baseRewardCasesUseTrustedHostArrival": true,
+    "addedWarrantCaseUsesActualSourceTravelWithoutHostArrival": true,
+    "vipFactsAreExplicitNewFixtureObservations": true,
+    "actualSourceWantedRewardAtLevel87": 90828,
+    "potentialBefore": 37,
+    "potentialAfter": 48,
+    "experienceCost": 477764379,
+    "nextThreshold": 554206680,
+    "refreshAndTimerAreNewPolicy": true,
+    "typedPoisonFilterTested": true,
+    "poisonAttackSchedulerImplemented": false,
+    "originalGsExecuted": false,
+    "originalUiRendered": false,
+    "manualInputAccepted": false
+  },
+  "qualificationFiles": [
+    "tests/PlayerGrowthHost/results/tcp-final-v2-20261006/report.json",
+    "tests/PlayerGrowthHost/results/tcp-final-v2-20261006/runner.json",
+    "tests/PlayerGrowthHost/results/tcp-final-v2-20261006/source-binary-hashes.json",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/runner.json",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/source-hashes.json",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/exact/controller.json",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/exact/runner.json",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/surplus/controller.json",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/surplus/runner.json",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/insufficient/controller.json",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/insufficient/runner.json",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/forbidden/controller.json",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/forbidden/runner.json",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/unknown/controller.json",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/unknown/runner.json",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/deferred-reserved/controller.json",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/deferred-reserved/runner.json",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/deferred-arithmetic/controller.json",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/deferred-arithmetic/runner.json",
+    "tests/PlayerGrowthHost/results/warrant-tcp-final-v3-20261006/report.json",
+    "tests/PlayerGrowthHost/results/warrant-tcp-final-v3-20261006/runner.json",
+    "tests/PlayerGrowthHost/results/warrant-tcp-final-v3-20261006/source-binary-hashes.json",
+    "tests/PlayerGrowthHost/results/warrant-live-final-v2-20261006/runner.json",
+    "tests/PlayerGrowthHost/results/warrant-live-final-v2-20261006/source-hashes.json",
+    "tests/PlayerGrowthHost/results/warrant-live-final-v2-20261006/warrant/controller.json",
+    "tests/PlayerGrowthHost/results/warrant-live-final-v2-20261006/warrant/runner.json"
+  ],
+  "sha256": {
+    "tests/PlayerGrowthHost/results/tcp-final-v2-20261006/report.json": "980c35de6f6235e3bf225953e479322848c848ca46319493d6ef1f9ad4ab7fe0",
+    "tests/PlayerGrowthHost/results/tcp-final-v2-20261006/runner.json": "626aa82831ce1ae5554052c2ce5c1901f1228986991c04c6cac6b5e139376b39",
+    "tests/PlayerGrowthHost/results/tcp-final-v2-20261006/source-binary-hashes.json": "cf378a4547581b3e0b9dae2b033935cf3955ef70d7306341facc89c9353b6a6a",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/runner.json": "3538d816f7ad840d015551fa88cad767f971bbd6b691433455d2cd0b75bbee45",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/source-hashes.json": "f150a820505aff1d3b19835dd90551a58364f35db9dc5d4a620a29497bded119",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/exact/controller.json": "a22542dbc28b6bdbd68d08e0699a5a97b798258bb93c2f7e98e8be17db09bd05",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/exact/runner.json": "1d512dd0502dc7281c30811ebc3c6eb78218dda9f88f9514a53c64275c0ffee1",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/surplus/controller.json": "889e022e264aeb8924305cfce08e0321ab2ef0badd75f926a08d53791ae9c64c",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/surplus/runner.json": "7742c7b4a74451101765c42572ef116a17e29288d2cdbdec17bce78e6935a4ef",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/insufficient/controller.json": "210ff3beaefbc759b63748cdf8e4feffcd5d30d690d47dc95c164a47c5ba8adf",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/insufficient/runner.json": "d7b29a3cbb5aaf460e9d0eb27b20704fdac4ad6ad4717a39ed0fe98ed7bfcf59",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/forbidden/controller.json": "b9c95ed0ca8c7b138e4dc4815ac73d089eb5dd821380349ece71314904f073f2",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/forbidden/runner.json": "74ea5dc0a6ca1e5019adc8f24943f6b408224ac49f03a2b863a9ec9e085c4523",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/unknown/controller.json": "c91fac4cec882ab2d5aa97e5c472278639295898d5e2bc71247113ebecb3f51a",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/unknown/runner.json": "887bfb91d89e19b1787749cffb17cd67936359474397b518f243cc9e94e1f2ec",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/deferred-reserved/controller.json": "e924b79db97481955d21c3be53704eb5d2fca2523f39dae115f75a0e3812651d",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/deferred-reserved/runner.json": "7d7229fa674147d03bfeac9f646d302c59cbcbcca20d8b12249f2b968b4f385c",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/deferred-arithmetic/controller.json": "57981b1ea3f8dd2dcec3f76ff95a1063a45951535ea84bc7177b5ee9c38559df",
+    "tests/PlayerGrowthHost/results/live-final-v3-20261006/deferred-arithmetic/runner.json": "a2aba6dbf1127538b24398a83f7b5879336e2642cb04fde1a870c77cd1c25643",
+    "tests/PlayerGrowthHost/results/warrant-tcp-final-v3-20261006/report.json": "8fe1b7aa15612d03e98ba384b634f65c8b75c6a61d1e5b4093bfbe772cc08b29",
+    "tests/PlayerGrowthHost/results/warrant-tcp-final-v3-20261006/runner.json": "e7bec958e0735bc6ef35557682c38af39c852f28d576d1695f93f65d335f62bb",
+    "tests/PlayerGrowthHost/results/warrant-tcp-final-v3-20261006/source-binary-hashes.json": "2463fe64bc0a3fb2a59fde2e462ecd2f4d221f6afae3ca3e4f84806e752482ea",
+    "tests/PlayerGrowthHost/results/warrant-live-final-v2-20261006/runner.json": "ae6c93fc719d5ab131ccc3194676a7d42f83f5696bb8b46645b8b75b58bcc272",
+    "tests/PlayerGrowthHost/results/warrant-live-final-v2-20261006/source-hashes.json": "967acb7b6dfdf5a9eb8e8151a109cfb52ca311244e4d8055adf690c4e336a72e",
+    "tests/PlayerGrowthHost/results/warrant-live-final-v2-20261006/warrant/controller.json": "8491f5c8cb7b9940717a8ac4b0f280e39f62963a377feda190fce2a7c6770f95",
+    "tests/PlayerGrowthHost/results/warrant-live-final-v2-20261006/warrant/runner.json": "915d6783cf2b2653b5bcc1fd3a396a612be42efd63058319ea19f6962f307788"
+  },
+  "excludedHistoricalRuns": [
+    "tcp-first-20261006",
+    "tcp-final-20261006",
+    "live-first-20261006",
+    "live-final-20261006",
+    "live-final-v2-20261006",
+    "warrant-tcp-final-20261006",
+    "warrant-tcp-final-v2-20261006",
+    "warrant-live-final-20261006"
+  ],
+  "historicalExplanation": "Earlier live cases exposed harness assumptions about intentional combat-context retirement, pre-upgrade observation windows and trusted-arrival synchronization. Added-warrant harness checks were corrected to use the existing Finished phase and distinguish a normal source Close replacing the latest receipt from persistent travel state. No product changes were made for these harness corrections; historical directories do not establish qualification."
+}

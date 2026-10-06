@@ -13,12 +13,13 @@ using Jianxia2.BusinessHost.WantedQuest;
 using Jianxia2.BusinessHost.MonsterConfiguration;
 using Jianxia2.BusinessHost.WantedCombat;
 using Jianxia2.BusinessHost.WantedRecovery;
+using Jianxia2.BusinessHost.PlayerGrowth;
 using Jianxia2.BusinessHost.WantedCombat.Experience;
 namespace Jianxia2.BusinessHost;
 
 public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001,
     string? WantedSourceRoot=null,string? WantedCatalogRoot=null,string? WantedTurnInRoot=null,string? WantedLifecycleRoot=null,
-    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false);
+    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null);
 public sealed partial class BusinessServer:IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
@@ -36,7 +37,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
     internal WantedDialogueService? Wanted=>_wanted;
     private readonly WantedTurnInService? _wantedTurnIn;
     internal WantedTurnInService? WantedTurnIn=>_wantedTurnIn;
-    private bool AllBusinessSaved=>_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true);
+    private bool AllBusinessSaved=>_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true);
+    private readonly OrdinaryExperienceCatalog? _experienceCatalog;
     public BusinessServer(BusinessServerOptions options,TimeProvider? time=null)
     {
         if(options.Port is <0 or >65535)throw new ArgumentOutOfRangeException(nameof(options));_time=time??TimeProvider.System;
@@ -65,8 +67,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 if(options.WantedCombatConfig is null||options.WantedDeathSourceRoot is null||options.WantedLifecycleRoot is null)
                     throw new InvalidDataException("wanted_combat_sources_and_lifecycle_required");
                 WantedLuaVm.RequireDeathApi();
-                var experienceCatalog=options.WantedExperienceRoot is null?null:OrdinaryExperienceCatalog.Load(options.WantedExperienceRoot);
-                _wantedWorld=new(_store.State,WantedCombatProfiles.Load(options.WantedCombatConfig),_store.Save,_time,experienceCatalog);
+                _experienceCatalog=options.WantedExperienceRoot is null?null:OrdinaryExperienceCatalog.Load(options.WantedExperienceRoot);
+                _wantedWorld=new(_store.State,WantedCombatProfiles.Load(options.WantedCombatConfig),_store.Save,_time,_experienceCatalog);
             }
             else if(_store.State.WantedCombat is not null)throw new InvalidDataException("wanted_combat_config_required_for_loaded_state");
             else if(options.WantedExperienceRoot is not null)throw new InvalidDataException("wanted_experience_requires_world_combat");
@@ -85,6 +87,13 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 _wantedRecovery=new(_store.State,_npc,_wantedLifecycle,_wantedWorld,ActorState);
             }
             else if(_store.State.WantedRecoveries.Count!=0)throw new InvalidDataException("wanted_recovery_required_for_loaded_state");
+            if(options.PlayerGrowthRoot is not null)
+            {
+                if(_wantedLifecycle is null||_wantedWorld is null||_experienceCatalog is null)
+                    throw new InvalidDataException("player_growth_requires_lifecycle_combat_and_experience");
+                _playerGrowth=new(_store.State,_npc,_wantedLifecycle,_wantedWorld,ActorState,options.PlayerGrowthRoot,_experienceCatalog,_time);
+            }
+            else if(_store.State.PlayerGrowth.Count!=0)throw new InvalidDataException("player_growth_required_for_loaded_state");
         }
         catch{_wantedWarrant?.Dispose();_wantedLifecycle?.Dispose();_wantedTurnIn?.Dispose();_wanted?.Dispose();_npc.Dispose();_store.Dispose();_worlds.Dispose();throw;}
         _listener=new TcpListener(IPAddress.Loopback,options.Port);
@@ -179,20 +188,29 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 case Op.CharacterLeave:Read<EmptyRequest>(packet);Unselect(p);p.ClearReplies();Result(p,packet.Opcode,id,true,"");return;
             }
             if(p.Character is not uint cid||!_selected.TryGetValue(cid,out long peer)||peer!=p.Id){Result(p,packet.Opcode,id,false,"character_required");return;}
+            if((_wantedRecovery is not null||_playerGrowth is not null)&&!RetryLegacySourceCheckpoints()&&!SnapshotReadOnlyOpcode(packet.Opcode))
+            {Result(p,packet.Opcode,id,false,"business_source_save_failed");return;}
             if(_wantedRecovery is not null&&!_wantedRecovery.Checkpoint()&&!RecoveryReadOnlyOpcode(packet.Opcode))
             {Result(p,packet.Opcode,id,false,"wanted_recovery_save_failed");return;}
             if(WantedRecoveryService.IsIsolated(_store.State,cid)&&!RecoveryReadOnlyOpcode(packet.Opcode))
             {Result(p,packet.Opcode,id,false,"wanted_recovery_in_progress");return;}
+            if(_playerGrowth is not null&&!_playerGrowth.Checkpoint()&&!GrowthReadOnlyOpcode(packet.Opcode))
+            {Result(p,packet.Opcode,id,false,"player_growth_save_failed");return;}
+            if(PlayerGrowthService.IsIsolated(_store.State,cid)&&!GrowthReadOnlyOpcode(packet.Opcode))
+            {Result(p,packet.Opcode,id,false,"player_growth_in_progress");return;}
             if(_wantedWarrant is not null&&!_wantedWarrant.Checkpoint()&&packet.Opcode is not (WantedWarrantOp.StateRequest or BusinessOp.StateRequest))
             {Result(p,packet.Opcode,id,false,"wanted_warrant_save_failed");return;}
             // A committed earlier kill is dispatched before a later command can
             // cancel or replace its task. This also closes the restart window.
-            if(_wantedWorld is not null&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true))
+            if(_wantedWorld is not null&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true)&&
+                ((_wantedRecovery is null&&_playerGrowth is null)||AllBusinessSaved))
                 foreach(uint changed in RequireLifecycle().DispatchPendingDeaths())
                     if(changed!=cid)PublishCombatChanged(changed);
             var actor=new ActorToken(cid,_store.State.Gameplay.Actors[cid].Generation);
             switch(packet.Opcode)
             {
+                case PlayerGrowthOp.StateRequest:case PlayerGrowthOp.Upgrade:
+                    HandleGrowth(p,cid,packet,id);break;
                 case WantedRecoveryOp.StateRequest:case WantedRecoveryOp.Recover:
                     HandleRecovery(p,cid,packet,id);break;
                 case WantedWarrantOp.StateRequest:case WantedWarrantOp.Use:case WantedWarrantOp.Choose:case WantedWarrantOp.Close:

@@ -3,6 +3,7 @@ using Jianxia2.BusinessHost.WantedCombat;
 using Jianxia2.BusinessScripts;
 using Jianxia2.Shared;
 using Jianxia2.BusinessHost.WantedRecovery;
+using Jianxia2.BusinessHost.PlayerGrowth;
 
 namespace Jianxia2.BusinessHost.WantedQuest;
 
@@ -170,7 +171,7 @@ internal sealed partial class WantedLifecycleService
                     try { _world.CompleteDeath(p.CharacterId, prior.EntityId, prior.EntityGeneration, p.ScriptSucceeded, p.ResultCode); changed.Add(p.CharacterId); }
                     catch (Exception ex) when (PersistenceError(ex)) { return changed.ToArray(); }
                 }
-                if (p.RecoveryBlocked || WantedRecoveryService.IsIsolated(_state, p.CharacterId)) continue;
+                if (p.RecoveryBlocked || WantedRecoveryService.IsIsolated(_state, p.CharacterId) || PlayerGrowthService.IsIsolated(_state, p.CharacterId)) continue;
                 foreach (var death in _world.PendingDeaths(p.CharacterId))
                 {
                     if (p.WorldOperation?.DeathReceiptId == death.ReceiptId) continue;

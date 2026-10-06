@@ -1,0 +1,43 @@
+{
+  "success": true,
+  "warrantOnly": true,
+  "travel": "Actual source-created owned warrant, opaque VIP travel choice, durable NewWorld then SetFightState; no trusted test host arrival",
+  "scenarios": 1,
+  "assertions": 60,
+  "passed": [
+    "actual-growth-source-warrant-travel-next-level87-reward-fresh-process"
+  ],
+  "outcomes": [
+    {
+      "mode": "warrant",
+      "DurableArrivalBeforeFight": true,
+      "sourceEffects": [
+        "NewWorld",
+        "SetFightState"
+      ],
+      "testHostArrivalUsed": false,
+      "exactHeldInventoryInstance": true,
+      "opaqueVipMenuChoice": true
+    },
+    {
+      "mode": "warrant",
+      "actualLevel": 87,
+      "potentialBefore": 37,
+      "potentialAfter": 48,
+      "consumed": 477764379,
+      "surplusRetained": 0,
+      "testHostArrivalUsed": false,
+      "nextWantedAward": 90828,
+      "nextThreshold": 554206680,
+      "separateAuthenticatedOsReopen": true
+    }
+  ],
+  "transport": "Production authenticated loopback TCP and actual source wanted acceptance/combat/death/turn-in after manual growth",
+  "fixture": "NEW explicit level86/potential37/FightState0 and known VIP initial facts only; no assignment, entity, arrival, completed task, death, held warrant or reward imported",
+  "exactUpgrade": "477764379 EXP consumed, potential37 to48, actual level86 to87, next threshold554206680",
+  "refreshPolicy": "NEW base-plus-gains and source destiny flat-attack effect with preserved HP; not original GS refresh parity",
+  "separateAuthenticatedOsReopen": true,
+  "originalGsExecuted": false,
+  "originalUiRendered": false,
+  "privateFixtureRemoved": true
+}

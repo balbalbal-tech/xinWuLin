@@ -4,6 +4,7 @@ using System.Text;
 using Jianxia2.BusinessScripts;
 using Jianxia2.Shared;
 using Jianxia2.BusinessHost.WantedRecovery;
+using Jianxia2.BusinessHost.PlayerGrowth;
 namespace Jianxia2.BusinessHost.WantedQuest;
 
 // NEW finite authority around the pinned warrant source. All methods are called
@@ -311,6 +312,7 @@ internal sealed partial class WantedWarrantService : IDisposable
     private string Availability(StoredWantedLifecycle lifecycle, StoredWantedWarrantState? p)
     {
         if (_dirty || !_npc.IsSaved || !_lifecycle.IsSaved || !_actorView(lifecycle.CharacterId).Saved) return "wanted_warrant_save_failed";
+        if (PlayerGrowthService.IsIsolated(_state, lifecycle.CharacterId)) return "player_growth_in_progress";
         if (WantedRecoveryService.IsIsolated(_state, lifecycle.CharacterId)) return "wanted_recovery_in_progress";
         if (lifecycle.RecoveryBlocked || lifecycle.RecoveryRequired) return "wanted_lifecycle_recovery_blocked";
         if (p?.Receipt is { } receipt && Pending(receipt)) return "wanted_warrant_recovery_blocked";

@@ -6,6 +6,7 @@ using Jianxia2.BusinessScripts;
 using Jianxia2.BusinessHost.WantedCombat;
 using Jianxia2.Shared;
 using Jianxia2.BusinessHost.WantedRecovery;
+using Jianxia2.BusinessHost.PlayerGrowth;
 
 namespace Jianxia2.BusinessHost.WantedQuest;
 
@@ -27,6 +28,7 @@ internal sealed partial class WantedLifecycleService : IDisposable
     private static readonly HashSet<string> EffectNames = ["SetTask", "date", "random", "Say", "Talk", "TaskTip", "Msg2Player", "CreateTrigger", "ContinueTimer", "RemoveTrigger", "ModifyReputation", "AddItem", "DelItem", "Earn", "CreateNpc", "SetNpcLifeTime", "SetNpcScript", "ChangeNpcToFight", "ModifyExp"];
     private static readonly HashSet<string> Stages = ["idle", "ready", "accepting", "waiting-arrival", "spawn-unsupported", "cancelled", "expired", "completed", "interrupted", "world-active"];
     internal WantedRecoveryService? Recovery { get; set; }
+    internal PlayerGrowthService? Growth { get; set; }
     private readonly OnlineState _state;
     private readonly Action _save;
     private readonly TimeProvider _clock;
@@ -176,11 +178,11 @@ internal sealed partial class WantedLifecycleService : IDisposable
     {
         lock (_gate)
         {
-            Guard(); if (Recovery?.IsSaved == false) return []; RetrySave(); if (_dirty) return [];
+            Guard(); if (Recovery?.IsSaved == false || Growth?.IsSaved == false) return []; RetrySave(); if (_dirty) return [];
             var changed = new List<uint>(); var now = _clock.GetUtcNow();
             foreach (var p in _state.WantedLifecycles.Values.Where(p => p.Timer500 is { State: "running", DeadlineUtc: not null } t && t.DeadlineUtc <= now).ToArray())
             {
-                if (p.RecoveryBlocked || WantedRecoveryService.IsIsolated(_state, p.CharacterId)) continue;
+                if (p.RecoveryBlocked || WantedRecoveryService.IsIsolated(_state, p.CharacterId) || PlayerGrowthService.IsIsolated(_state, p.CharacterId)) continue;
                 long before = p.Revision; _sessions.Remove(p.CharacterId);
                 Execute(p, Actor(p.CharacterId), null, "TimeOut", WantedLifecycleOp.Changed, trigger: p.Timer500);
                 if (p.Revision != before) changed.Add(p.CharacterId);
@@ -197,7 +199,7 @@ internal sealed partial class WantedLifecycleService : IDisposable
         {
             Guard(); var actor = Actor(actorId); RetrySave();
             if (_dirty || actor.Map == previousMap || !_state.WantedLifecycles.TryGetValue(actorId, out var p) || p.RecoveryBlocked ||
-                WantedRecoveryService.IsIsolated(_state, actorId) || p.Region600 is not { State: "registered" } region || actor.Map != region.TargetMap) return false;
+                (WantedRecoveryService.IsIsolated(_state, actorId) || PlayerGrowthService.IsIsolated(_state, actorId)) || p.Region600 is not { State: "registered" } region || actor.Map != region.TargetMap) return false;
             if (p.Timer500 is { State: "running", DeadlineUtc: not null } t && t.DeadlineUtc <= _clock.GetUtcNow())
             { long before = p.Revision; Execute(p, actor, null, "TimeOut", WantedLifecycleOp.Changed, trigger: t); return p.Revision != before; }
             _sessions.Remove(actorId); long revision = p.Revision;
@@ -219,7 +221,7 @@ internal sealed partial class WantedLifecycleService : IDisposable
                 receipt.PreviousMap == receipt.EnteredMap || !WantedLifecycleWorlds.All.Contains(receipt.PreviousMap) ||
                 !WantedLifecycleWorlds.Source.Contains(receipt.EnteredMap) || !_state.WantedLifecycles.TryGetValue(receipt.CharacterId, out var p) ||
                 p.CharacterId != receipt.CharacterId || p.CharacterGeneration != receipt.CharacterGeneration || p.ProfileGeneration != receipt.ProfileGeneration ||
-                receipt.ProfileRevision < 2 || p.Revision < receipt.ProfileRevision || p.RecoveryBlocked || WantedRecoveryService.IsIsolated(_state, receipt.CharacterId) ||
+                receipt.ProfileRevision < 2 || p.Revision < receipt.ProfileRevision || p.RecoveryBlocked || WantedRecoveryService.IsIsolated(_state, receipt.CharacterId) || PlayerGrowthService.IsIsolated(_state, receipt.CharacterId) ||
                 p.Region600 is not { State: "registered" } region || region.Handle != receipt.RegionHandle ||
                 region.RegistrationId != receipt.RegionRegistrationId || region.TargetMap != receipt.EnteredMap)
                 return false;
@@ -522,7 +524,8 @@ internal sealed partial class WantedLifecycleService : IDisposable
     }
     private string Availability(StoredWantedLifecycle p, LearningActor actor)
     {
-        if (_dirty || Recovery?.IsSaved == false) return "wanted_lifecycle_save_failed";
+        if (_dirty || Recovery?.IsSaved == false || Growth?.IsSaved == false) return "wanted_lifecycle_save_failed";
+        if (PlayerGrowthService.IsIsolated(_state, p.CharacterId)) return "player_growth_in_progress";
         if (WantedRecoveryService.IsIsolated(_state, p.CharacterId)) return "wanted_recovery_in_progress";
         if (p.CharacterId != actor.Id || p.CharacterGeneration != actor.Generation) return "wanted_lifecycle_context_stale";
         if (!p.OfficerAuthorized) return "wanted_lifecycle_officer_unauthorized";

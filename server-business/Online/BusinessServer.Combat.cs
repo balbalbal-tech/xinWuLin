@@ -51,7 +51,7 @@ public sealed partial class BusinessServer
         var world = RequireWorld();
         // Source expiry wins over a new attack made after its actual deadline.
         // Earlier persisted death receipts have already been dispatched by Handle.
-        foreach (uint changed in _wantedRecovery is null || AllBusinessSaved ? RequireLifecycle().TickDue() : Array.Empty<uint>())
+        foreach (uint changed in (_wantedRecovery is null && _playerGrowth is null) || AllBusinessSaved ? RequireLifecycle().TickDue() : Array.Empty<uint>())
             if (changed != actorId) { PublishLifecycleChanged(changed); PublishCombatChanged(changed); }
         switch (packet.Opcode)
         {
@@ -99,5 +99,6 @@ public sealed partial class BusinessServer
         try { Send(peer, WantedCombatOp.Changed, response); }
         finally { peer.Capture = capture; }
         PublishRecoveryChanged(actorId);
+        PublishGrowthChanged(actorId);
     }
 }

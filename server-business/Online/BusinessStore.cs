@@ -7,6 +7,7 @@ using Jianxia2.BusinessHost.WantedQuest;
 using Jianxia2.BusinessHost.MonsterConfiguration;
 using Jianxia2.BusinessHost.WantedCombat;
 using Jianxia2.BusinessHost.WantedRecovery;
+using Jianxia2.BusinessHost.PlayerGrowth;
 namespace Jianxia2.BusinessHost;
 
 internal sealed class LocalAccount
@@ -38,6 +39,7 @@ internal sealed class OnlineState
     // Independent, bounded journal survives lifecycle spawn/death journal replacement.
     public Dictionary<uint,StoredWantedWarrantState> WantedWarrants{get;set;}=[];
     public Dictionary<uint,StoredWantedRecovery> WantedRecoveries{get;set;}=[];
+    public Dictionary<uint,StoredPlayerGrowth> PlayerGrowth{get;set;}=[];
 }
 public sealed class ImportedEconomy
 {
@@ -90,6 +92,7 @@ internal sealed partial class BusinessStore:IDisposable
         WantedWorldService.Validate(s.WantedCombat,s);
         WantedWarrantService.Validate(s);
         WantedRecoveryService.Validate(s);
+        PlayerGrowthService.Validate(s);
     }
     internal void Save(){PendingWantedMapEntry?.Capture(State);Write(State);}
     private void Write(OnlineState state)

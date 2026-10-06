@@ -90,14 +90,14 @@ public partial class BusinessMain
             Inject(Reply(id, player, ++revision));
             Check(_pendingWantedCombat is null && _wantedCombatReply!.Snapshot!.Player == player &&
                 _ui.WantedCombatStateText.Contains($"实际等级 {player.Level} · 已存经验 {player.Experience}"), "source_actual_level_and_full_stored_exp_displayed_" + assertions);
-            Check(_ui.WantedCombatStateText.Contains("手动升级暂未支持") && _ui.WantedCombatStateText.Contains("经验不会自动提升等级"),
-                "source_manual_upgrade_unavailable_and_no_auto_level_" + assertions);
+            Check(_ui.WantedCombatStateText.Contains("手动成长需在成长页核对服务器资格") && _ui.WantedCombatStateText.Contains("经验不会自动提升等级"),
+                "source_manual_growth_requires_server_eligibility_and_no_auto_level_" + assertions);
             if (player.Level == 99)
                 Check(_ui.WantedCombatStateText.Contains("经验存储上限 2000000000") && _ui.WantedCombatStateText.Contains("不代表可升至100级") &&
                     !_ui.WantedCombatStateText.Contains("已达经验门槛") && !_ui.WantedCombatStateText.Contains("下级经验门槛"), "level99_row100_is_storage_cap_only");
             else Check(_ui.WantedCombatStateText.Contains("已达经验门槛") == (player.Experience >= player.NextLevelExperience), "source_readiness_uses_actual_exp_" + assertions);
             string hud = Jianxia2.Client.QA.WantedCombatLiveHud.ExperienceText(player);
-            Check(hud.Contains($"Actual level {player.Level}   Stored EXP {player.Experience}") && hud.Contains("Manual upgrade unavailable"), "qa_hud_honest_actual_exp_and_level_" + assertions);
+            Check(hud.Contains($"Actual level {player.Level}   Stored EXP {player.Experience}") && hud.Contains("Manual growth requires server eligibility"), "qa_hud_honest_actual_exp_and_level_" + assertions);
             if (player.Level == 99) Check(hud.Contains("row 100 does not unlock level 100") && !hud.Contains("EXP threshold reached"), "qa_hud_level99_has_no_upgrade_readiness");
         }
         id = await Refresh(); var accepted = _wantedCombatReply;

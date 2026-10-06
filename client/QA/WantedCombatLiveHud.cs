@@ -77,8 +77,8 @@ internal partial class WantedCombatLiveHud : CanvasLayer
         string actual = $"Actual level {player.Level}   Stored EXP {player.Experience}";
         if (player.ExperiencePolicy != "source-ordinary-exp-v1") return actual;
         if (player.Level == 99)
-            return actual + $"\nStorage cap {player.NextLevelExperience}; row 100 does not unlock level 100\nManual upgrade unavailable; no automatic level change";
+            return actual + $"\nStorage cap {player.NextLevelExperience}; row 100 does not unlock level 100\nManual growth requires server eligibility; no automatic level change";
         string readiness = player.Experience >= player.NextLevelExperience ? "EXP threshold reached" : $"{player.NextLevelExperience - player.Experience} remaining";
-        return actual + $"\nNext threshold {player.NextLevelExperience}: {readiness}\nManual upgrade unavailable; no automatic level change";
+        return actual + $"\nNext threshold {player.NextLevelExperience}: {readiness}\nManual growth requires server eligibility; no automatic level change";
     }
 }

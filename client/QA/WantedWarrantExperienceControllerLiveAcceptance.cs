@@ -298,7 +298,7 @@ public partial class BusinessMain
                 _wantedCombatReply.Snapshot.Player.Experience == expectedAfter && _wantedCombatReply.Snapshot.Player.NextLevelExperience == expectedThreshold && _wantedCombatReply.Snapshot.Player.ExperiencePolicy == "source-ordinary-exp-v1", "actual_known_experience_ledger_and_unchanged_level");
             Check(_ui.WantedCombatStateText.Contains($"实际等级 86 · 已存经验 {expectedAfter}") &&
                 _ui.WantedCombatStateText.Contains("已达经验门槛") == (expectedAfter >= expectedThreshold) &&
-                _ui.WantedCombatStateText.Contains("手动升级暂未支持；经验不会自动提升等级"), "production_view_final_readiness_and_no_implicit_levelup");
+                _ui.WantedCombatStateText.Contains("手动成长需在成长页核对服务器资格；经验不会自动提升等级"), "production_view_final_readiness_and_no_implicit_levelup");
             Check(observed.Where(reply => reply.Accepted && reply.Snapshot?.Player is not null).All(reply => reply.Snapshot!.Player is { Level: 86, ExperiencePolicy: "source-ordinary-exp-v1" }),
                 "every_accepted_live_combat_snapshot_keeps_actual_level_and_source_policy");
             terminal = _wantedCombatReply.Snapshot;

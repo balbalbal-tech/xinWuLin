@@ -260,7 +260,7 @@ public partial class BusinessMain
                 rewardedPlayer.Experience == expectedAfter && rewardedPlayer.NextLevelExperience == expectedThreshold,
                 "exact_source_experience_and_unchanged_actual_level_after_turn_in");
             Check(_ui.WantedCombatStateText.Contains($"实际等级 86 · 已存经验 {expectedAfter}") &&
-                _ui.WantedCombatStateText.Contains("手动升级暂未支持"), "production_ui_shows_stored_exp_and_unsupported_manual_upgrade");
+                _ui.WantedCombatStateText.Contains("手动成长需在成长页核对服务器资格"), "production_ui_shows_stored_exp_and_server_qualified_manual_growth");
             Check(_ui.WantedCombatStateText.Contains("已达经验门槛") == (expectedAfter >= expectedThreshold),
                 "readiness_matches_actual_stored_experience_without_local_level_change");
             terminal = _wantedCombatReply.Snapshot;

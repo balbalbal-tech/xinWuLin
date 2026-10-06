@@ -245,12 +245,24 @@ public partial class BusinessMain
     {
         if (!WantedCombatContextMatches() || reply.CharacterId != _selected || reply.Generation != _cachedBusinessState?.Generation || !WantedCombatStateValid(reply)) return;
         var shown = _wantedCombatReply?.Snapshot; var state = reply.Snapshot;
-        if (!WantedCombatNotOlder(state, ObservedWantedCombat) || state is not null && !WantedRecoveryLifecycleCurrent(state.ProfileGeneration, state.ProfileRevision)) return;
+        if (!WantedCombatNotOlder(state, ObservedWantedCombat) || !PlayerGrowthCombatCurrent(state) ||
+            state is not null && !WantedRecoveryLifecycleCurrent(state.ProfileGeneration, state.ProfileRevision)) return;
         if (shown is not null && (state is null || state.ProfileGeneration < shown.ProfileGeneration || state.ProfileGeneration == shown.ProfileGeneration &&
             (state.ProfileRevision < shown.ProfileRevision || state.CombatRevision < shown.CombatRevision || state.LastEventSequence < shown.LastEventSequence ||
              state.ProfileSetId != shown.ProfileSetId || state.ConfigurationRevision != shown.ConfigurationRevision || state.ConfigurationSha256 != shown.ConfigurationSha256))) return;
         if (shown is not null && state is not null && state.ProfileGeneration == shown.ProfileGeneration &&
             state.Entities.Any(entity => shown.Entities.Any(previous => previous.EntityId == entity.EntityId && previous.EntityGeneration > entity.EntityGeneration))) return;
+        // A changed derived profile invalidates the old command/replay context.
+        // An unsolicited push may retire it, but can never unlock its commands.
+        if (changed && reply.RequestId == "" && reply.RequestOpcode == WantedCombatOp.Changed &&
+            state is not null && shown is not null && state.ProfileGeneration == shown.ProfileGeneration &&
+            state.CombatRevision > shown.CombatRevision && PlayerGrowthDerivedProfileChanged(shown.Player, state.Player))
+        {
+            ObserveWantedCombat(state); RetireWanted();
+            _ui.ShowBusinessState(_cachedBusinessState!);
+            _ui.SetStatus("角色派生属性已更新；旧攻击、对话与回放已结束，请重新核对服务器状态。", true);
+            Send(BusinessOp.StateRequest, new EmptyRequest()); return;
+        }
         if (changed)
         {
             if (reply.RequestId != "" || reply.RequestOpcode != WantedCombatOp.Changed || reply.Dialogue is not null || state is null || shown is null ||

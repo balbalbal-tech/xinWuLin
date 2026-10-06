@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "runtime": "Lua 5.5.1",
+  "assertions": 396,
+  "checks": [
+    {
+      "name": "pinned source identities and finite byte derivation",
+      "passed": true
+    },
+    {
+      "name": "all original source changes fail admission",
+      "passed": true
+    },
+    {
+      "name": "level87 actual effects and exact source order",
+      "passed": true
+    },
+    {
+      "name": "source levels below70 and cap99 have distinct paths",
+      "passed": true
+    },
+    {
+      "name": "PK positive branch is preserved and uses original GBK message",
+      "passed": true
+    },
+    {
+      "name": "each callback failure preserves only executed prefix and VM recovers",
+      "passed": true
+    },
+    {
+      "name": "timer source observes before delay gate and performs no reward",
+      "passed": true
+    },
+    {
+      "name": "timer preserves Lua truthiness and GetSubData-before-state order",
+      "passed": true
+    },
+    {
+      "name": "timer failure after speed write retains speed and not task suffix",
+      "passed": true
+    },
+    {
+      "name": "missing, wrong-tag and extra observation replies fail visibly",
+      "passed": true
+    },
+    {
+      "name": "restricted source host contract blocks task3510 writes and opaque imports",
+      "passed": true
+    },
+    {
+      "name": "protected instruction memory context and managed reentry boundaries",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "moduleSha256": "dc04adfbce5b756fa4b98eb692720890d24b947406f09433e22984f07113e6a5",
+  "originalExecuted": false,
+  "scope": "Finite official-Lua source bridge and stateful NEW fixture effects; not production host integration or GS parity"
+}

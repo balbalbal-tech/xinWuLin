@@ -1,0 +1,13 @@
+PASS pinned source identities and finite byte derivation
+PASS all original source changes fail admission
+PASS level87 actual effects and exact source order
+PASS source levels below70 and cap99 have distinct paths
+PASS PK positive branch is preserved and uses original GBK message
+PASS each callback failure preserves only executed prefix and VM recovers
+PASS timer source observes before delay gate and performs no reward
+PASS timer preserves Lua truthiness and GetSubData-before-state order
+PASS timer failure after speed write retains speed and not task suffix
+PASS missing, wrong-tag and extra observation replies fail visibly
+PASS restricted source host contract blocks task3510 writes and opaque imports
+PASS protected instruction memory context and managed reentry boundaries
+12 groups; 396 assertions; 0 failures

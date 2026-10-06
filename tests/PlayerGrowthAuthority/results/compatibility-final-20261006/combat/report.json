@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "scenarios": 5,
+  "assertions": 96,
+  "passed": [
+    "authenticated-owned-world-target-strict-wire-and-stale-replay",
+    "actual-hp-death-source-companions-officer-turnin-relogin-restart",
+    "source-surrender-no-death-reward-officer-turnin-restart",
+    "source-expiry-after-real-fight-no-death-or-rewards-restart",
+    "ordinary180hp-real-npc-cadence-downed-relogin-no-revival"
+  ],
+  "transport": "Production BusinessServer authentication, selection and combat over actual loopback TCP",
+  "fixture": "NEW idle task1100=0 with no assignment, timer, region or entity; explicit player stats, XP100, threshold10000000, six counters7",
+  "sourceAcceptance": true,
+  "trustedHostArrival": true,
+  "sourceTargetDialogue": true,
+  "actualHpDeath": true,
+  "sourceDeathReward": true,
+  "sourceCompanions": true,
+  "officerTurnIn": true,
+  "reloginAndRestart": true,
+  "acceptancePlayerMaxHp": 1500,
+  "separateOrdinaryDownedPlayerMaxHp": 180,
+  "combatRngUnmodified": true,
+  "sourceDraws": "fixed friend-test source draws only; production combat RNG remains private and authoritative",
+  "boundaries": [
+    "NEW provisional combat values; no original GS parity claim",
+    "No client movement, clocks, task completion or damage injection",
+    "No credentials, tokens or saves exported",
+    "TCP suite does not prove rendering or manual input"
+  ]
+}
