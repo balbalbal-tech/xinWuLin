@@ -29,7 +29,7 @@ public sealed partial class BusinessServer
     // per second. Source callback invocation and network actions share the same gate.
     private async Task LifecycleLoop()
     {
-        using var timer=new PeriodicTimer(TimeSpan.FromSeconds(1));
+        using var timer=new PeriodicTimer(_wantedWorld is null ? TimeSpan.FromSeconds(1) : TimeSpan.FromMilliseconds(100));
         try
         {
             while(await timer.WaitForNextTickAsync(_stop.Token))
@@ -42,8 +42,15 @@ public sealed partial class BusinessServer
                     {
                         BeforeLifecycleTick?.Invoke();
                         var changed=ReplayWantedMapEntries();
+                        // A previously committed kill precedes a later timeout,
+                        // including the first poll after a restart.
+                        changed.UnionWith(_wantedLifecycle!.DispatchPendingDeaths());
                         changed.UnionWith(_wantedLifecycle!.TickDue());
+                        var combatChanged=_wantedWorld?.Tick(AuthenticatedWorldOwners()).ToHashSet() ?? [];
+                        var deaths=_wantedLifecycle.DispatchPendingDeaths();
+                        changed.UnionWith(deaths);combatChanged.UnionWith(deaths);combatChanged.UnionWith(changed);
                         foreach(uint actor in changed)PublishLifecycleChanged(actor);
+                        foreach(uint actor in combatChanged)PublishCombatChanged(actor);
                     }
                     catch(Exception ex){fault=ExceptionDispatchInfo.Capture(ex);}
                 }
@@ -112,6 +119,7 @@ public sealed partial class BusinessServer
             }
             if(moved.ScriptSucceeded&&moved.Saved)
                 foreach(uint changed in ReplayWantedMapEntries())PublishLifecycleChanged(changed);
+            if(moved.ScriptSucceeded&&_wantedWorld is not null)PublishCombatChanged(actorId);
             return moved;
         }
     }

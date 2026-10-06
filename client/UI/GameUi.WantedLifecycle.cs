@@ -27,7 +27,7 @@ public partial class GameUi
         var left = Ui.Column(Ui.Panel(_page, new(20, 20), new(460, 860)), 8);
         left.AddChild(Ui.Label("捕头 · 通缉任务", 25, Ui.Gold));
         left.AddChild(Ui.Wrap("与捕头交谈，按原脚本选项接取或取消任务。", 18));
-        left.AddChild(Ui.Wrap("选中的目标尚待创建；当前没有可见目标，也未接通战斗。", 17, Ui.Gold));
+        left.AddChild(Ui.Wrap("目标由服务器在实际到达地图后创建；返回业务场景可查看当前通缉目标与战斗状态。", 17, Ui.Gold));
         left.AddChild(Ui.Wrap("任务计时由服务器推进。当前使用新增的1800秒墙钟策略；原生GS计时单位未知。", 17, Ui.Muted));
         _wantedLifecycleOpen = Ui.Button("与捕头交谈", () => WantedLifecycleOpenRequested?.Invoke());
         _wantedLifecycleOpen.Name = "WantedLifecycleOpen"; left.AddChild(_wantedLifecycleOpen);
@@ -82,7 +82,7 @@ public partial class GameUi
                 $"\n档案依据：{state.Provenance}\n未完成调用：{(state.PendingEntry.Length == 0 ? "无" : state.PendingEntry)}";
             WantedLifecycleSelectionText = state.Selection is { } selected ?
                 $"源脚本选中：{selected.TargetName}\n目标模板名：{selected.TemplateName}\nGS地图 {selected.Map} · 原始世界坐标 ({selected.RawWorldX}, {selected.RawWorldY})\n" +
-                (state.Stage is "waiting-arrival" or "spawn-unsupported" or "accepting" ? "目标待创建；尚无NPC实体或可战斗目标\n" : "以上为本次已记录的目标选择；不代表存在NPC实体\n") :
+                (state.Stage == "world-active" ? "服务器已完成本次目标创建；实体当前存续、HP与战斗状态请从当前通缉目标读取\n" : state.Stage is "waiting-arrival" or "spawn-unsupported" or "accepting" ? "目标待创建；尚无NPC实体或可战斗目标\n" : "以上为本次已记录的目标选择；不代表存在NPC实体\n") :
                 "服务器尚无已记录的目标选择\n";
             WantedLifecycleSelectionText += WantedLifecycleTriggerText(state.Timer500, "定时器500") + "\n" + WantedLifecycleTriggerText(state.Region600, "区域监听600");
             WantedLifecycleInventoryText = $"实有物品 · 空格 {state.FreeCells} · 负重 {state.CurrentWeight}/{state.MaxWeight}\n" +

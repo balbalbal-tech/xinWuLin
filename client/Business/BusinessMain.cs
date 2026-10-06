@@ -39,6 +39,7 @@ public partial class BusinessMain : Node
         InitializeWanted();
         InitializeWantedTurnIn();
         InitializeWantedLifecycle();
+        InitializeWantedCombat();
         _ui.ShowBusinessLogin("Lua业务联机 · 仅连接本机测试服务器，原新角色初值需可信导入");
     }
 
@@ -82,7 +83,8 @@ public partial class BusinessMain : Node
         if (IsTrainingOpcode(opcode) && (!_inTraining || !_authenticated || _selected == 0 || _pendingTraining is not null)) return;
         if (IsWantedOpcode(opcode) && !CanSendWanted(opcode)) return;
         if (IsWantedTurnInOpcode(opcode) && !CanSendWantedTurnIn(opcode)) return;
-        if (opcode is WantedLifecycleOp.Reply or WantedLifecycleOp.Changed) return;
+        if (opcode is WantedLifecycleOp.Reply or WantedLifecycleOp.Changed or WantedCombatOp.Reply or WantedCombatOp.Changed) return;
+        if (IsWantedCombatOpcode(opcode) && !CanSendWantedCombat(opcode)) return;
         if (IsWantedLifecycleOpcode(opcode) && !CanSendWantedLifecycle(opcode)) return;
         if (_pending.Count >= 32) { _ui.SetStatus("正在等待服务器回复，请稍后再试", true); return; }
         string id = Guid.NewGuid().ToString("N"); request = request with { RequestId = id };
@@ -95,6 +97,7 @@ public partial class BusinessMain : Node
         TrackWantedRequest(id, opcode);
         TrackWantedTurnInRequest(id, opcode);
         TrackWantedLifecycleRequest(id, opcode);
+        TrackWantedCombatRequest(id, opcode);
         _ = _connection.SendAsync(opcode, request);
     }
     private bool Match(string id, ushort opcode, out Pending pending)
@@ -162,7 +165,11 @@ public partial class BusinessMain : Node
                 _ui.ShowCharacters(list.Characters, "已认证账号"); break;
             }
             case Op.Result:
-                if (_inWantedLifecycle)
+                if (_inWantedCombat)
+                {
+                    if (TryDecodeWantedCombatAction(packet, out var combatAction)) HandleAction(combatAction);
+                }
+                else if (_inWantedLifecycle)
                 {
                     if (TryDecodeWantedLifecycleAction(packet, out var lifecycleAction)) HandleAction(lifecycleAction);
                 }
@@ -175,6 +182,8 @@ public partial class BusinessMain : Node
             case TrainingOp.Reply: HandleTrainingReply(packet.Json<TrainingReply>()); break;
             case WantedOp.Reply: HandleWantedReply(packet.Json<WantedReply>()); break;
             case WantedTurnInOp.Reply: HandleWantedTurnInPacket(packet); break;
+            case WantedCombatOp.Reply:
+            case WantedCombatOp.Changed: HandleWantedCombatPacket(packet); break;
             case WantedLifecycleOp.Reply:
             case WantedLifecycleOp.Changed: HandleWantedLifecyclePacket(packet); break;
             case BusinessOp.State:
@@ -213,6 +222,7 @@ public partial class BusinessMain : Node
     {
         if(result.Version!=1||result.RequestId is null||result.Error is null)return;
         if (result.RequestId.Length == 0 && result.Error == "session_replaced" && _authenticated) { ConnectionLost("角色会话已被另一连接接替，请重新登录"); return; }
+        if (IsWantedCombatOpcode(result.RequestOpcode) && !WantedCombatActionMatches(result)) return;
         if (IsWantedLifecycleOpcode(result.RequestOpcode) && !WantedLifecycleActionMatches(result)) return;
         if (!Match(result.RequestId, result.RequestOpcode, out var pending)) return;
         _pending.Remove(result.RequestId);
@@ -221,6 +231,7 @@ public partial class BusinessMain : Node
         WantedActionFailure(result);
         WantedTurnInActionFailure(result);
         WantedLifecycleActionFailure(result);
+        WantedCombatActionFailure(result);
         if (result.RequestId == _pendingDialogue)
         {
             _pendingDialogue = null; _ui.SetBusinessBusy(false); _ui.CloseBusinessLocally();

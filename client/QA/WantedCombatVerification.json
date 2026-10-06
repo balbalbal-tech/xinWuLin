@@ -1,0 +1,95 @@
+{
+  "build": {
+    "success": true,
+    "warnings": 0,
+    "errors": 0,
+    "log": "WantedCombatBuild.log",
+    "dependencyAudit": "Not run; existing pinned package cache used with NuGetAudit=false"
+  },
+  "suites": [
+    {
+      "report": "WantedCombatEnvelopeReport.json",
+      "success": true,
+      "assertions": 186
+    },
+    {
+      "report": "WantedCombatViewReport.json",
+      "success": true,
+      "assertions": 9
+    },
+    {
+      "report": "WantedCombatReplayReport.json",
+      "success": true,
+      "assertions": 11
+    },
+    {
+      "report": "WantedCombatRegression-WantedEnvelopeAcceptance.json",
+      "success": true,
+      "assertions": 54
+    },
+    {
+      "report": "WantedCombatRegression-WantedTurnInEnvelopeAcceptance.json",
+      "success": true,
+      "assertions": 102
+    },
+    {
+      "report": "WantedCombatRegression-WantedLifecycleEnvelopeAcceptance.json",
+      "success": true,
+      "assertions": 212
+    }
+  ],
+  "limits": "Original UI is unchanged and unavailable. HUD, combat stats, 1500HP acceptance player, target player1011 mapping and fixed display anchors are explicitly NEW; original NPC correspondence, original GS execution, GS coordinate projection, terrain, navigation and manual mouse acceptance are not claimed.",
+  "sha256": {
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "4bee3ee593f8e2f1863e545f06ef39151c966e43d170b67a0a800ba6f795954c",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "05c8c4240c44a509d09cfdd3dd4e7e918e6dc76305d0444fbf9129fe16a7c035",
+    "client/Business/WantedCombatController.cs": "38d63eab12de5f5c9220d12da434523113d9ba7f537831a5b17137da05ec85db",
+    "client/Business/WantedCombatView.cs": "39dc2250b98e0ccfcf4d72361776affc4e0ddd09f3c5a0582b93b113ae3a2870",
+    "client/QA/WantedCombatControllerAcceptance.cs": "b1d547341fa0016d65114c7761b36ddf5d26ef98e979da24ae9b6f0f18732882",
+    "client/QA/WantedCombatControllerLiveAcceptance.cs": "5a72865f3d12369b4a2de2044ac65e458110ed676fdd5ba1d2a96e35d9e26b07",
+    "client/QA/WantedCombatEnvelopeAcceptance.cs": "738d16cb48c0f2fad8f34bc2f50f99a3f5dab1af9a1221e80f5c5a0f102631a8",
+    "client/QA/WantedCombatEnvelopeAcceptance.tscn": "e85c771c897a802ab5d8cd392450dd38068fd25416493bae955a960cdc9ffd4e",
+    "client/QA/WantedCombatLiveAcceptance.cs": "6667d5bf841be80cb4dece75cbb90c128dde161d027b1c40897232766fa5c3bf",
+    "client/QA/WantedCombatLiveAcceptance.tscn": "aac110148759a19191fac27d9af1e4067d1e729c482388fecc1d13e51f4eb81a",
+    "client/QA/WantedCombatLiveHud.cs": "89f1002f2190e45a18d7d2ab05eff14e2ea73953d4c3e2b0745a88aee1a6cf26",
+    "client/QA/WantedCombatReplayAcceptance.cs": "0c49a9d0b5be2fee13e88a59591d46523b6a7049526017a295584dc19b3d1d12",
+    "client/QA/WantedCombatReplayAcceptance.tscn": "a5b525f7f5e745b8bee4777326587279dd61f06594ebeaae9615d8b7a6446c30",
+    "client/QA/WantedCombatViewAcceptance.cs": "e704e7f17f0d6ff9323c05c16ec1dc27cc28f935595822bf520df7ef34e3e220",
+    "client/QA/WantedCombatViewAcceptance.tscn": "71c70170232fd7e53c9dee55465aab04a196f3018910c1ec95832e903a01eeff",
+    "client/QA/run_wanted_combat_regression.sh": "b26041b50a9165f062fb575018c2112dca8d1ebc953b213418f22e3067e640a3",
+    "client/QA/run_wanted_combat_video.sh": "83a9c4d58c6b2221ad5875e644d7d12b5905c42fd9184748ea12619f973b409b",
+    "client/UI/GameUi.WantedCombat.cs": "f0c30adf6082e6ee23b715f886e027e17ff30097ffa204505f8507964f8e43ed",
+    "shared/WantedCombatProtocol.cs": "73d341f966c6f108298ba1652afeecf7f7b0eea9a9cb84f7c12c25cf0fa820f5"
+  },
+  "stage": "Queue-expiry repair: final build, six regression suites, three real-host modes on identical source/binaries, rendered defeat and full video decode passed",
+  "liveRender": {
+    "report": "tests/WantedCombatHost/results/render-20261006-132308/runner.json",
+    "success": true,
+    "assertions": 148,
+    "sourceAndBinariesStable": true,
+    "terminalDiskReloadVerified": true,
+    "originalUiRendered": false,
+    "video": "tests/WantedCombatHost/results/render-20261006-132308/defeat/captures/wanted-combat-real-server.mp4",
+    "videoFullyDecoded": true,
+    "privateFixtureRemoved": true
+  },
+  "finalSiblingLiveModes": [
+    {
+      "mode": "surrender",
+      "assertions": 33,
+      "success": true,
+      "report": "tests/WantedCombatHost/results/repaired-surrender-20261006-1324/runner.json",
+      "terminalDiskReloadVerified": true,
+      "sameFinalClientBinaryAsRenderedDefeat": true
+    },
+    {
+      "mode": "expiry",
+      "assertions": 29,
+      "success": true,
+      "report": "tests/WantedCombatHost/results/repaired-expiry-20261006-1324/runner.json",
+      "terminalDiskReloadVerified": true,
+      "sameFinalClientBinaryAsRenderedDefeat": true
+    }
+  ],
+  "queueRepair": "All remaining replay entity IDs and generations are checked after SyncActors. Missing future/current actors cancel the cosmetic suffix and synchronize final pose; AdvanceReplay uses TryGetValue and player-null guard. Synthetic boundary acceptance covers expiry, generation replacement, removal and normal append elapsed-time preservation.",
+  "threeModeFingerprintsExactlyMatch": true
+}

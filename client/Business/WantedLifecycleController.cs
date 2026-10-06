@@ -185,7 +185,7 @@ public partial class BusinessMain
             state.InventoryItems.Select(item => item.Key).Distinct(StringComparer.Ordinal).Count() != state.InventoryItems.Count ||
             new[] { 0 }.Concat(Enumerable.Range(1100, 16)).Any(task => !state.Tasks.ContainsKey(task)) ||
             state.Tasks.Any(task => task.Value < int.MinValue || task.Value > int.MaxValue) || state.Tasks[1100] is < 0 or > 2 ||
-            state.Stage is not ("idle" or "ready" or "accepting" or "waiting-arrival" or "spawn-unsupported" or "cancelled" or "expired" or "completed" or "interrupted")) return false;
+            state.Stage is not ("idle" or "ready" or "accepting" or "waiting-arrival" or "world-active" or "spawn-unsupported" or "cancelled" or "expired" or "completed" or "interrupted")) return false;
         if (state.Selection is { } selected && (selected.SurnameId < 1 || selected.FirstnameId < 1 || selected.KillerId < 1 || selected.PositionId < 1 ||
             string.IsNullOrWhiteSpace(selected.TargetName) || string.IsNullOrWhiteSpace(selected.TemplateName) || selected.Map < 1)) return false;
         static bool TriggerValid(WantedLifecycleTriggerView? trigger, int customId) => trigger is null ||

@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Jianxia2.BusinessHost.WantedQuest;
+using Jianxia2.BusinessHost.WantedCombat;
 using Jianxia2.BusinessScripts;
 
 namespace Jianxia2.BusinessHost;
@@ -35,7 +36,8 @@ internal static class OnlineSnapshotCapacity
     {
         if (growthBytes < 0) throw new ArgumentOutOfRangeException(nameof(growthBytes));
         return (long)Bytes(state) - retiredBytes + growthBytes +
-            LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes, spendingLifecycle, addsLifecycleReservation) <= MaximumBytes;
+            LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes, spendingLifecycle, addsLifecycleReservation) +
+            WantedWorldService.SnapshotReserveBytes(state, spendingLifecycle) <= MaximumBytes;
     }
 
     internal static bool CanAdmitActor(OnlineState state, int growthBytes,
@@ -55,12 +57,12 @@ internal static class OnlineSnapshotCapacity
     internal static bool CanCommitStaged(OnlineState state, long previousProtectedBytes)
     {
         int bytes = Bytes(state);
-        long protectedBytes = bytes + LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes);
+        long protectedBytes = bytes + LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes) + WantedWorldService.SnapshotReserveBytes(state);
         return bytes <= MaximumBytes && (protectedBytes <= MaximumBytes || protectedBytes <= previousProtectedBytes);
     }
 
     internal static long ProtectedBytes(OnlineState state) => Bytes(state) +
-        LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes);
+        LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes) + WantedWorldService.SnapshotReserveBytes(state);
 
     internal static void RequireImportRoom(OnlineState state)
     {

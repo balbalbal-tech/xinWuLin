@@ -1,0 +1,54 @@
+{
+  "success": true,
+  "build": {
+    "success": true,
+    "warnings": 0,
+    "errors": 0,
+    "log": "../../../client/QA/WantedCombatBuild.log",
+    "dependencyAudit": "Not run; existing pinned package cache used with NuGetAudit=false"
+  },
+  "tcp": {
+    "report": "tcp-20261006-1/report.json",
+    "sourceBinaryHashes": "tcp-20261006-1/source-binary-hashes.json",
+    "scenarios": 5,
+    "assertions": 97
+  },
+  "finalProductionGodot": {
+    "sameSourceAndBinariesAcrossModes": true,
+    "clientDllSha256": "4bee3ee593f8e2f1863e545f06ef39151c966e43d170b67a0a800ba6f795954c",
+    "totalAssertions": 210,
+    "modes": [
+      {
+        "mode": "defeat",
+        "assertions": 148,
+        "rendered": true,
+        "report": "render-20261006-132308/runner.json",
+        "fixture": "render-20261006-132308/defeat/runner.json",
+        "completeTrace": "render-20261006-132308/defeat/controller.json.gz"
+      },
+      {
+        "mode": "surrender",
+        "assertions": 33,
+        "rendered": false,
+        "report": "repaired-surrender-20261006-1324/runner.json",
+        "fixture": "repaired-surrender-20261006-1324/surrender/runner.json",
+        "completeTrace": "repaired-surrender-20261006-1324/surrender/controller.json.gz"
+      },
+      {
+        "mode": "expiry",
+        "assertions": 29,
+        "rendered": false,
+        "report": "repaired-expiry-20261006-1324/runner.json",
+        "fixture": "repaired-expiry-20261006-1324/expiry/runner.json",
+        "completeTrace": "repaired-expiry-20261006-1324/expiry/controller.json.gz"
+      }
+    ]
+  },
+  "clientRegressions": {
+    "report": "../../../client/QA/WantedCombatVerification.json",
+    "includesQueuedTargetRetirementRegression": true
+  },
+  "hostCompatibility": "compatibility-verification.json.gz",
+  "compressedEvidence": "compressed-evidence.json",
+  "scope": "Explicit NEW combat profiles and player1500HP acceptance fixture; actual authenticated server, source quest and Godot model flow. Trusted host arrival, temporary player1011 target appearance, fixed display anchors and QA HUD remain NEW. Original GS/UI/full map parity not claimed. No credentials or private saves in this package."
+}

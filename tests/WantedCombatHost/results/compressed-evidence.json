@@ -1,0 +1,37 @@
+{
+  "purpose": "Lossless size reduction of verbose generated acceptance reports; all original JSON bytes recover exactly with gzip. No private fixture configuration, save, password or authentication ticket is included.",
+  "artifacts": [
+    {
+      "originalPath": "tests/WantedCombatHost/results/render-20261006-132308/defeat/controller.json",
+      "compressedPath": "tests/WantedCombatHost/results/render-20261006-132308/defeat/controller.json.gz",
+      "bytes": 274075,
+      "sha256": "e38bb9efda479c2473e8cf552139561e7bea3f00d7e74e5c134c7acc39413b24",
+      "compressedBytes": 7226,
+      "compressedSha256": "7586146c9603159b06bc4422f34dae90c336ddb1e94afd98a1c7e73ac058fbca"
+    },
+    {
+      "originalPath": "tests/WantedCombatHost/results/repaired-surrender-20261006-1324/surrender/controller.json",
+      "compressedPath": "tests/WantedCombatHost/results/repaired-surrender-20261006-1324/surrender/controller.json.gz",
+      "bytes": 23731,
+      "sha256": "9693350e0b7b20b510c2fcd7edd430517f5599c9db1764de5b7c5fa23185c1ea",
+      "compressedBytes": 2931,
+      "compressedSha256": "9e15a538ee30b92d2713e1b0c293620de6efe26a4638c720177fba09d98ef1a4"
+    },
+    {
+      "originalPath": "tests/WantedCombatHost/results/repaired-expiry-20261006-1324/expiry/controller.json",
+      "compressedPath": "tests/WantedCombatHost/results/repaired-expiry-20261006-1324/expiry/controller.json.gz",
+      "bytes": 24336,
+      "sha256": "d1893121fbce142572cddc3bb9a432b82ff37fb1ba6aec82a49658ec87defde2",
+      "compressedBytes": 2010,
+      "compressedSha256": "7b4d9df7a2b2c45d471abfe6398f3ee5ea656539c52628e9fd29f4194ece4975"
+    },
+    {
+      "originalPath": "verification.json (host regression run 20261006T131742Z)",
+      "compressedPath": "tests/WantedCombatHost/results/compatibility-verification.json.gz",
+      "bytes": 87424,
+      "sha256": "8630c1bc6f95b3dd2ccd55e3eab7a2267035552b7aef6f348f92b4c85ebb537e",
+      "compressedBytes": 28735,
+      "compressedSha256": "7e7f9be73edeaeff301a7d710b368d1ee36d7a6c3542cef11795e73e64d902d0"
+    }
+  ]
+}

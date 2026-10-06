@@ -58,6 +58,9 @@ internal sealed class StoredWantedLifecycle
     [JsonRequired] public string AcceptedSession { get; set; } = "";
     [JsonRequired] public string AcceptedOption { get; set; } = "";
     [JsonRequired] public int AcceptedDialogueRevision { get; set; }
+    // Additive optional receipt; old lifecycle-only snapshots retain their exact scope.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public StoredWantedWorldOperation? WorldOperation { get; set; }
     [JsonRequired] public string PendingEntry { get; set; } = "";
     [JsonRequired] public string PendingEffect { get; set; } = "";
     [JsonRequired] public StoredWantedAcceptanceRecovery? PreActiveFailure { get; set; }
@@ -96,4 +99,14 @@ internal sealed class StoredWantedAcceptanceRecovery
     [JsonRequired] public string PendingEffect { get; set; } = "";
     [JsonRequired] public List<StoredWantedDraw> Draws { get; set; } = [];
     [JsonRequired] public List<WantedEventView> Events { get; set; } = [];
+}
+
+internal sealed class StoredWantedWorldOperation
+{
+    [JsonRequired] public string Kind { get; set; } = "";
+    [JsonRequired] public int EntityId { get; set; }
+    [JsonRequired] public long EntityGeneration { get; set; }
+    [JsonRequired] public string EncounterId { get; set; } = "";
+    [JsonRequired] public long AcceptedCombatRevision { get; set; }
+    [JsonRequired] public string DeathReceiptId { get; set; } = "";
 }

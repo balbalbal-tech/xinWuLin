@@ -15,12 +15,14 @@ internal sealed class WantedTaskAccess
     internal static readonly IReadOnlySet<int> SupportedIds = new HashSet<int> { 0, 1100, 1108, 1110, 1115 };
     // Separate scope keeps the accepted turn-in profile's five-row contract intact.
     internal static readonly IReadOnlySet<int> LifecycleIds = Enumerable.Range(1100, 16).Append(0).ToHashSet();
+    internal static readonly IReadOnlySet<int> CombatIds = Enumerable.Range(2320, 6).ToHashSet();
     private readonly HashSet<int> _loaded;
     private WantedTaskAccess(HashSet<int> loaded) => _loaded = loaded;
     internal bool Allows(int id) => _loaded.Contains(id);
 
     internal static WantedTaskAccess LoadVerified(string sourceDirectory) => Load(sourceDirectory, SupportedIds);
     internal static WantedTaskAccess LoadLifecycleVerified(string sourceDirectory) => Load(sourceDirectory, LifecycleIds);
+    internal static WantedTaskAccess LoadCombatVerified(string sourceDirectory) => Load(sourceDirectory, CombatIds);
     private static WantedTaskAccess Load(string sourceDirectory, IReadOnlySet<int> supported)
     {
         using var stream = new FileStream(Path.Combine(sourceDirectory, FileName), FileMode.Open, FileAccess.Read, FileShare.Read);

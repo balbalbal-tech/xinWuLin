@@ -3,14 +3,16 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Jianxia2.BusinessScripts;
+using Jianxia2.BusinessHost.WantedCombat;
 using Jianxia2.Shared;
 
 namespace Jianxia2.BusinessHost.WantedQuest;
 
 // NEW coordinator: one actual player-state authority and serialized source invocations.
 // 1800 wall seconds continue offline. Fired callbacks are reserved once before execution.
-// Native trigger ticks, world creation and native inventory removal remain unproved.
-internal sealed class WantedLifecycleService : IDisposable
+// Native trigger ticks and native inventory removal remain unproved. Optional NEW world
+// capability executes actual source creation/dialogue/death against owned entities.
+internal sealed partial class WantedLifecycleService : IDisposable
 {
     internal const int MaximumProfiles = 1000, MaximumBytes = 2 * 1024 * 1024;
     internal const int InvocationReserveBytes = 32 * 1024, SnapshotGrowthReserveBytes = 64 * 1024;
@@ -19,10 +21,10 @@ internal sealed class WantedLifecycleService : IDisposable
     internal const long MaximumRevision = WantedDialogueService.MaximumRevision;
     internal const string ObserverMode = WantedTurnInService.ObserverMode;
     private static readonly Encoding Gbk = CreateEncoding();
-    private static readonly HashSet<string> Entries = ["WantedOfficerMain", "Task_Confirm", "Task_Finish", "Task_Cancel", "Task_CancelConfirm", "Task_Show", "Task_Backdrop", "Taks_Exit", "Task_Exit", "TimeOut", "CreateKiller"];
+    private static readonly HashSet<string> Entries = ["WantedOfficerMain", "Task_Confirm", "Task_Finish", "Task_Cancel", "Task_CancelConfirm", "Task_Show", "Task_Backdrop", "Taks_Exit", "Task_Exit", "TimeOut", "CreateKiller", "WantedTargetMain", "Killer_Fight", "Killer_Exit", "OnDeath"];
     private static readonly HashSet<string> RecoverableIdleEntries = ["WantedOfficerMain", "Task_Confirm", "Task_Show", "Task_Backdrop", "Taks_Exit", "Task_Exit"];
-    private static readonly HashSet<string> EffectNames = ["SetTask", "date", "random", "Say", "Talk", "TaskTip", "Msg2Player", "CreateTrigger", "ContinueTimer", "RemoveTrigger", "ModifyReputation", "AddItem", "DelItem", "Earn"];
-    private static readonly HashSet<string> Stages = ["idle", "ready", "accepting", "waiting-arrival", "spawn-unsupported", "cancelled", "expired", "completed", "interrupted"];
+    private static readonly HashSet<string> EffectNames = ["SetTask", "date", "random", "Say", "Talk", "TaskTip", "Msg2Player", "CreateTrigger", "ContinueTimer", "RemoveTrigger", "ModifyReputation", "AddItem", "DelItem", "Earn", "CreateNpc", "SetNpcLifeTime", "SetNpcScript", "ChangeNpcToFight", "ModifyExp"];
+    private static readonly HashSet<string> Stages = ["idle", "ready", "accepting", "waiting-arrival", "spawn-unsupported", "cancelled", "expired", "completed", "interrupted", "world-active"];
     private readonly OnlineState _state;
     private readonly Action _save;
     private readonly TimeProvider _clock;
@@ -45,6 +47,9 @@ internal sealed class WantedLifecycleService : IDisposable
         internal required long Revision;
         internal required string Token;
         internal required DateTimeOffset Expires;
+        internal int EntityId;
+        internal long EntityGeneration, CombatRevision;
+        internal string EncounterId = "";
         internal int DialogueRevision = 1;
         internal string Title = "";
         internal List<Option> Options = [];
@@ -57,8 +62,9 @@ internal sealed class WantedLifecycleService : IDisposable
         internal readonly Session? Session = session;
         internal readonly string Entry = entry;
         internal int HostCalls;
+        internal readonly HashSet<int> CreatedCompanions = [];
     }
-    internal WantedLifecycleService(OnlineState state, string dataRoot, Action save, TimeProvider? clock = null, Func<int, int, int>? random = null)
+    internal WantedLifecycleService(OnlineState state, string dataRoot, Action save, TimeProvider? clock = null, Func<int, int, int>? random = null, WantedWorldService? world = null, string? deathSourceRoot = null)
     {
         _state = state; _save = save; _clock = clock ?? TimeProvider.System;
         _random = random ?? ((min, max) => RandomNumberGenerator.GetInt32(min, checked(max + 1)));
@@ -67,6 +73,7 @@ internal sealed class WantedLifecycleService : IDisposable
         _catalog = WantedLifecycleSource.LoadCatalog(Path.Combine(dataRoot, "LifecycleSources"));
         _switches = new() { [_catalog.SwitchId] = _catalog.SwitchEnabled ? 1 : 0 };
         _source = WantedLifecycleSource.BuildBytes(Path.Combine(dataRoot, "LifecycleSources"));
+        InitializeWorld(world, dataRoot, deathSourceRoot);
         Validate(state.WantedLifecycles, state);
         foreach (var p in state.WantedLifecycles.Values) { new TurnInInventory(p.Inventory, _items).Validate(); ValidateSelection(p); }
     }
@@ -113,7 +120,7 @@ internal sealed class WantedLifecycleService : IDisposable
             if (IsReplay(p, WantedLifecycleOp.Choose, request.Revision) && p.AcceptedSession == request.Session && p.AcceptedOption == request.Option && p.AcceptedDialogueRevision == request.DialogueRevision)
                 return Reply(actorId, WantedLifecycleOp.Choose, p.ScriptSucceeded, p.ResultCode, ExistingDialogue(actorId));
             if (p.Revision != request.Revision) return Reply(actorId, WantedLifecycleOp.Choose, false, "wanted_lifecycle_revision_stale");
-            if (!_sessions.TryGetValue(actorId, out var session) || session.Token != request.Session || session.DialogueRevision != request.DialogueRevision)
+            if (!_sessions.TryGetValue(actorId, out var session) || session.EntityId != 0 || session.Token != request.Session || session.DialogueRevision != request.DialogueRevision)
                 return Reply(actorId, WantedLifecycleOp.Choose, false, "wanted_lifecycle_session_stale");
             if (_clock.GetUtcNow() >= session.Expires) { _sessions.Remove(actorId); return Reply(actorId, WantedLifecycleOp.Choose, false, "wanted_lifecycle_session_expired"); }
             if (session.Owner != actorId || session.CharacterGeneration != actor.Generation || session.ProfileGeneration != p.ProfileGeneration || session.ActorRevision != actor.Revision || session.Revision != p.Revision)
@@ -138,7 +145,7 @@ internal sealed class WantedLifecycleService : IDisposable
             if (!_state.WantedLifecycles.TryGetValue(actorId, out var p)) return Reply(actorId, WantedLifecycleOp.Close, false, "wanted_lifecycle_state_unknown");
             if (request is null || request.ProfileGeneration != p.ProfileGeneration || request.Revision != p.Revision)
                 return Reply(actorId, WantedLifecycleOp.Close, false, "wanted_lifecycle_revision_stale");
-            _sessions.Remove(actorId);
+            if (_sessions.TryGetValue(actorId, out var session) && session.EntityId == 0) _sessions.Remove(actorId);
             return Reply(actorId, WantedLifecycleOp.Close, !_dirty, _dirty ? "wanted_lifecycle_save_failed" : "");
         }
     }
@@ -208,20 +215,28 @@ internal sealed class WantedLifecycleService : IDisposable
     public void Dispose() { lock (_gate) { if (_disposed) return; Guard(); _sessions.Clear(); _disposed = true; } }
 
     private WantedLifecycleReply Execute(StoredWantedLifecycle p, LearningActor actor, Session? session, string entry, ushort opcode,
-        WantedLifecycleChooseRequest? choice = null, StoredWantedTrigger? trigger = null)
+        WantedLifecycleChooseRequest? choice = null, StoredWantedTrigger? trigger = null,
+        StoredWantedWorldOperation? worldOperation = null, WantedCombatChooseRequest? targetChoice = null, StoredWantedDeathReceipt? death = null)
     {
+        if (entry == "CreateKiller" && _world is not null)
+        {
+            string admission = SpawnAdmission(p);
+            if (admission.Length != 0) return Reply(p.CharacterId, opcode, false, admission);
+            worldOperation = new() { Kind = "spawn", EncounterId = p.Region600!.RegistrationId };
+        }
         string budget = Budget(p, actor, entry);
         if (budget.Length != 0) return Reply(p.CharacterId, opcode, false, budget);
         var recovery = RecoveryProof(p);
         if (recovery is not null) p.PreActiveFailure = recovery;
         p.OperationId = Token(); p.AcceptedOpcode = opcode; p.AcceptedRevision = p.Revision; p.Revision++; actor.Revision++;
-        p.AcceptedSession = choice?.Session ?? ""; p.AcceptedOption = choice?.Option ?? ""; p.AcceptedDialogueRevision = choice?.DialogueRevision ?? 0;
+        p.AcceptedSession = choice?.Session ?? targetChoice?.Session ?? ""; p.AcceptedOption = choice?.Option ?? targetChoice?.Option ?? ""; p.AcceptedDialogueRevision = choice?.DialogueRevision ?? targetChoice?.DialogueRevision ?? 0;
+        p.WorldOperation = worldOperation;
         p.PendingEntry = entry; p.PendingEffect = ""; p.ScriptSucceeded = false; p.ResultCode = "wanted_lifecycle_interrupted_call";
         p.Events.Clear(); p.NextEventSequence = 1; p.Draws.Clear();
         // The dispatch reservation survives a crash before any source instruction.
         if (trigger is not null) { trigger.State = "fired"; trigger.DispatchOperationId = p.OperationId; }
         if (entry == "Task_Confirm") { p.Stage = "accepting"; p.Selection = null; p.RecoveryRequired = true; }
-        if (entry == "Task_Finish") p.RecoveryBlocked = true;
+        if (entry == "Task_Finish" || worldOperation is not null) p.RecoveryBlocked = true;
         if (entry is "TimeOut" or "Task_CancelConfirm") p.RecoveryBlocked = true;
         _dirty = true;
         try { Checkpoint(); }
@@ -229,13 +244,14 @@ internal sealed class WantedLifecycleService : IDisposable
         bool success = false; string code = ""; _executing = true;
         try
         {
+            if (death is not null) _world!.BeginDeath(p.CharacterId, death.EntityId, death.EntityGeneration, p.OperationId);
             var invocation = new Invocation(p, actor, new TurnInInventory(p.Inventory, _items), session, entry);
             using var vm = new WantedLuaVm(call => Host(invocation, call));
-            var load = vm.Load(_source);
+            var load = vm.Load(SourceFor(worldOperation));
             if (!load.Success) code = "wanted_lifecycle_source_load_failed";
             else
             {
-                success = vm.Invoke(p.CharacterId, entry).Success;
+                success = death is null ? vm.Invoke(p.CharacterId, entry).Success : vm.InvokeDeath(p.CharacterId, death.EntityId).Success;
                 if (!success) code = _dirty ? "wanted_lifecycle_save_failed" :
                     vm.LastHostError?.Contains("wanted_lifecycle_world_creation_unsupported", StringComparison.Ordinal) == true ? "wanted_lifecycle_world_creation_unsupported" : "wanted_lifecycle_script_failed";
             }
@@ -247,6 +263,11 @@ internal sealed class WantedLifecycleService : IDisposable
         if (success)
         {
             p.PendingEntry = ""; p.PendingEffect = "";
+            if (worldOperation is not null)
+            {
+                p.RecoveryBlocked = false; p.RecoveryRequired = false; p.PreActiveFailure = null;
+                p.Stage = WorldStage(p);
+            }
             if (entry == "Task_Confirm") { p.Stage = p.Tasks[1100] == 1 ? "waiting-arrival" : "idle"; p.RecoveryRequired = false; p.PreActiveFailure = null; }
             if (entry is "TimeOut" or "Task_CancelConfirm") { p.Stage = entry == "TimeOut" ? "expired" : "cancelled"; p.RecoveryRequired = false; p.RecoveryBlocked = false; p.PreActiveFailure = null; }
             if (entry == "Task_Finish") { if (p.Tasks[1100] == 0) p.Stage = "completed"; p.RecoveryBlocked = false; p.PreActiveFailure = null; }
@@ -258,10 +279,16 @@ internal sealed class WantedLifecycleService : IDisposable
             p.Stage = code == "wanted_lifecycle_world_creation_unsupported" ? "spawn-unsupported" : "interrupted";
         }
         _dirty = true;
-        try { Checkpoint(); } catch (Exception ex) when (PersistenceError(ex)) { code = "wanted_lifecycle_save_failed"; }
+        try
+        {
+            if (death is not null && _world!.IsSaved && death.State == "dispatching")
+                _world.CompleteDeath(p.CharacterId, death.EntityId, death.EntityGeneration, success, code);
+            Checkpoint();
+        } catch (Exception ex) when (PersistenceError(ex)) { code = "wanted_lifecycle_save_failed"; }
         if (success && !_dirty && session is not null && session.Options.Count > 0)
         {
             session.ActorRevision = actor.Revision; session.Revision = p.Revision;
+            if (session.EntityId != 0) session.CombatRevision = _world!.Snapshot(p.CharacterId).CombatRevision;
             // Every callback menu gets a fresh ownership token; old menu receipt cannot select it.
             session.Token = Token(); session.DialogueRevision++; _sessions[p.CharacterId] = session;
         }
@@ -274,6 +301,7 @@ internal sealed class WantedLifecycleService : IDisposable
         if (++i.HostCalls > MaximumHostCalls || call.Player != p.CharacterId || Actor(p.CharacterId).Generation != p.CharacterGeneration)
             throw new InvalidOperationException("wanted_lifecycle_host_context");
         ObserveHostForTest?.Invoke(call);
+        if (p.WorldOperation is not null && WorldHost(i, call) is { } worldResult) return worldResult;
         void Count(int n) { if (call.Arguments.Count != n) throw new InvalidDataException("wanted_lifecycle_host_arity:" + call.Name); }
         int Int(int n) => WantedTaskAccess.ToInt32(call.Arguments[n]);
         string Text(int n) => Decode(call.Arguments[n].RequireBytes());
@@ -332,7 +360,7 @@ internal sealed class WantedLifecycleService : IDisposable
                 for (int n = 0; n < choices; n++)
                 {
                     string raw = Text(n + 2); int slash = raw.LastIndexOf('/');
-                    if (slash < 1 || !Entries.Contains(raw[(slash + 1)..]) || raw[(slash + 1)..] is "TimeOut" or "CreateKiller" or "WantedOfficerMain")
+                    if (slash < 1 || !MenuEntryAllowed(i, raw[(slash + 1)..]))
                         throw new InvalidDataException("wanted_lifecycle_menu_callback");
                     options.Add(new(Token(), raw[..slash], raw[(slash + 1)..]));
                 }
@@ -432,12 +460,15 @@ internal sealed class WantedLifecycleService : IDisposable
     private void Effect(StoredWantedLifecycle p, string kind, string text, int taskId = 0, long value = 0)
     {
         if (text.Length > MaximumText || p.Events.Sum(x => x.Text.Length) + text.Length > MaximumEventText) throw new InvalidOperationException("wanted_lifecycle_event_budget");
-        p.Events.Add(new(p.NextEventSequence++, kind, text, taskId, value)); p.PendingEffect = ""; _dirty = true; Checkpoint();
+        p.Events.Add(new(p.NextEventSequence++, kind, text, taskId, value)); p.PendingEffect = ""; _dirty = true;
+        if (p.WorldOperation is { } world && kind is "Msg2Player" or "TaskTip" or "Talk" or "Say")
+            _world!.RecordSourceEffect(p.CharacterId, kind, text, world.EntityId);
+        Checkpoint();
     }
     private string Budget(StoredWantedLifecycle p, LearningActor actor, string entry)
     {
         if (p.Revision >= MaximumRevision || actor.Revision == long.MaxValue) return "wanted_lifecycle_revision_budget";
-        uint? spending = entry is "TimeOut" or "Task_CancelConfirm" ? p.CharacterId : null;
+        uint? spending = entry is "TimeOut" or "Task_CancelConfirm" or "OnDeath" or "Killer_Fight" ? p.CharacterId : null;
         bool adds = entry == "Task_Confirm" && !OnlineSnapshotCapacity.HasLifecycleReservation(p);
         if (!OnlineSnapshotCapacity.CanAdmitActor(_state, 64, spending, adds)) return "wanted_lifecycle_actor_data_budget";
         var retired = ProjectedReceiptRetirement(p);
@@ -501,7 +532,7 @@ internal sealed class WantedLifecycleService : IDisposable
     private static WantedLifecycleTriggerView? TriggerView(StoredWantedTrigger? t) => t is null ? null : new(t.Handle, t.CustomId, t.TriggerId, t.State, t.StartedAtUtc, t.DeadlineUtc, t.Callback);
     private Session NewSession(StoredWantedLifecycle p, LearningActor actor) => new() { Owner = p.CharacterId, CharacterGeneration = actor.Generation,
         ProfileGeneration = p.ProfileGeneration, ActorRevision = actor.Revision, Revision = p.Revision, Token = Token(), Expires = _clock.GetUtcNow().AddMinutes(2) };
-    private BusinessDialogue? ExistingDialogue(uint id) => _sessions.TryGetValue(id, out var s) && s.Expires > _clock.GetUtcNow() ? View(s) : null;
+    private BusinessDialogue? ExistingDialogue(uint id) => _sessions.TryGetValue(id, out var s) && s.EntityId == 0 && s.Expires > _clock.GetUtcNow() ? View(s) : null;
     private static BusinessDialogue View(Session s) => new(s.Token, s.DialogueRevision, s.Title, s.Options.Select(x => new BusinessOption(x.Token, x.Label, true, null)).ToArray());
     private static bool IsReplay(StoredWantedLifecycle p, ushort opcode, long revision) => p.OperationId.Length != 0 && p.AcceptedOpcode == opcode && p.AcceptedRevision == revision;
     private static bool CanRetryAcceptance(StoredWantedLifecycle p) => p.PreActiveFailure is not null && !p.RecoveryBlocked &&
@@ -621,10 +652,11 @@ internal sealed class WantedLifecycleService : IDisposable
                 !Stages.Contains(p.Stage) || p.OperationId is null || p.AcceptedSession is null || p.AcceptedOption is null || p.PendingEntry is null || (p.PendingEntry.Length > 0 && !Entries.Contains(p.PendingEntry)) ||
                 p.PendingEffect is null || p.PendingEffect.Length > 64 || (p.PendingEffect.Length > 0 && !EffectNames.Contains(p.PendingEffect)) ||
                 p.ResultCode is null || p.ResultCode.Length > 80 || p.ResultCode.Any(c => !char.IsAsciiLetter(c) && c != '_') ||
-                p.NextTriggerHandle is < 1 or > (long)int.MaxValue + 1 || p.Draws is null || p.Draws.Count > 4 || p.Draws.Any(x => x is null || x.Minimum < 1 || x.Maximum < x.Minimum || x.Value < x.Minimum || x.Value > x.Maximum) ||
+                p.NextTriggerHandle is < 1 or > (long)int.MaxValue + 1 || p.Draws is null || p.Draws.Count > (p.WorldOperation?.Kind == "death" ? 6 : 4) || p.Draws.Any(x => x is null || x.Minimum < 1 || x.Maximum < x.Minimum || x.Value < x.Minimum || x.Value > x.Maximum) ||
                 p.Events is null || p.Events.Count > MaximumEvents || p.NextEventSequence != p.Events.Count + 1)
                 throw new InvalidDataException("wanted_lifecycle_profile_schema");
             try { Gbk.GetBytes(character.Name); } catch (EncoderFallbackException) { throw new InvalidDataException("wanted_lifecycle_name_encoding"); }
+            ValidateWorldReceipt(p, state);
             TurnInInventory.ValidateStored(p.Inventory);
             ValidateTrigger(p.Timer500, p, 500); ValidateTrigger(p.Region600, p, 600);
             if (p.PreActiveFailure is { } recovery && (!TokenValid(recovery.OperationId) || recovery.AcceptedRevision < 1 || recovery.AcceptedRevision >= p.Revision ||
@@ -635,19 +667,19 @@ internal sealed class WantedLifecycleService : IDisposable
             if (p.OperationId.Length == 0)
             {
                 if (p.Revision != 1 || p.AcceptedRevision != 0 || p.AcceptedOpcode != 0 || p.AcceptedSession != "" || p.AcceptedOption != "" || p.AcceptedDialogueRevision != 0 || p.PendingEntry != "" || p.PendingEffect != "" ||
-                    p.PreActiveFailure is not null || p.RecoveryBlocked || p.RecoveryRequired || p.ScriptSucceeded || p.ResultCode != "" || p.Draws.Count != 0 || p.Events.Count != 0 || p.Timer500 is not null || p.Region600 is not null || p.Selection is not null)
+                    p.WorldOperation is not null || p.PreActiveFailure is not null || p.RecoveryBlocked || p.RecoveryRequired || p.ScriptSucceeded || p.ResultCode != "" || p.Draws.Count != 0 || p.Events.Count != 0 || p.Timer500 is not null || p.Region600 is not null || p.Selection is not null)
                     throw new InvalidDataException("wanted_lifecycle_unused_receipt");
             }
-            else if (!TokenValid(p.OperationId) || p.AcceptedRevision != p.Revision - 1 || p.AcceptedOpcode is not (WantedLifecycleOp.Open or WantedLifecycleOp.Choose or WantedLifecycleOp.Changed) ||
-                (p.AcceptedOpcode == WantedLifecycleOp.Choose ? !TokenValid(p.AcceptedSession) || !TokenValid(p.AcceptedOption) || p.AcceptedDialogueRevision < 1 : p.AcceptedSession != "" || p.AcceptedOption != "" || p.AcceptedDialogueRevision != 0) ||
+            else if (!TokenValid(p.OperationId) || p.AcceptedRevision != p.Revision - 1 || p.AcceptedOpcode is not (WantedLifecycleOp.Open or WantedLifecycleOp.Choose or WantedLifecycleOp.Changed or WantedCombatOp.OpenTarget or WantedCombatOp.ChooseTarget) ||
+                (p.AcceptedOpcode is WantedLifecycleOp.Choose or WantedCombatOp.ChooseTarget ? !TokenValid(p.AcceptedSession) || !TokenValid(p.AcceptedOption) || p.AcceptedDialogueRevision < 1 : p.AcceptedSession != "" || p.AcceptedOption != "" || p.AcceptedDialogueRevision != 0) ||
                 (p.ScriptSucceeded && (p.PendingEntry != "" || p.PendingEffect != "")) || (!p.ScriptSucceeded && p.PendingEntry == ""))
                 throw new InvalidDataException("wanted_lifecycle_operation_schema");
             int total = 0; long sequence = 1;
             foreach (var e in p.Events)
             {
                 if (e is null || e.Sequence != sequence++ || e.Text is null || e.Text.Length > MaximumText ||
-                    e.Kind is not ("SetTask" or "Calendar" or "Random" or "Say" or "Talk" or "TaskTip" or "Msg2Player" or "CreateTrigger" or "ContinueTimer" or "RemoveTrigger" or "ModifyReputation" or "AddItem" or "DelItem" or "Earn") ||
-                    (e.Kind == "SetTask" ? !WantedTaskAccess.LifecycleIds.Contains(e.TaskId) || e.Value is < int.MinValue or > int.MaxValue : e.TaskId != 0)) throw new InvalidDataException("wanted_lifecycle_event_schema");
+                    e.Kind is not ("SetTask" or "Calendar" or "Random" or "Say" or "Talk" or "TaskTip" or "Msg2Player" or "CreateTrigger" or "ContinueTimer" or "RemoveTrigger" or "ModifyReputation" or "AddItem" or "DelItem" or "Earn" or "CreateNpc" or "SetNpcLifeTime" or "SetNpcScript" or "ChangeNpcToFight" or "ModifyExp") ||
+                    (e.Kind == "SetTask" ? !(WantedTaskAccess.LifecycleIds.Contains(e.TaskId) || p.WorldOperation?.Kind == "death" && WantedTaskAccess.CombatIds.Contains(e.TaskId)) || e.Value is < int.MinValue or > int.MaxValue : e.TaskId != 0)) throw new InvalidDataException("wanted_lifecycle_event_schema");
                 total += e.Text.Length;
             }
             if (total > MaximumEventText) throw new InvalidDataException("wanted_lifecycle_event_budget");

@@ -60,7 +60,7 @@ public sealed record WantedLifecycleReply : Versioned
     [JsonRequired] public bool ScriptSucceeded { get; init; }
     [JsonRequired] public bool Saved { get; init; }
     [JsonRequired] public string Code { get; init; } = "";
-    [JsonRequired] public string Notice { get; init; } = "新增捕头任务生命周期：服务器执行原接受/取消/超时脚本；目标创建尚未接通。1800秒墙钟超时是新增策略，原生GS计时单位未知。";
+    [JsonRequired] public string Notice { get; init; } = "新增捕头任务生命周期：服务器执行原接受/取消/超时脚本；目标实体与NEW自有战斗以当前通缉目标快照为准。1800秒墙钟超时是新增策略，原生GS计时单位未知。";
     [JsonRequired] public WantedLifecycleStateView? State { get; init; }
     [JsonRequired] public BusinessDialogue? Dialogue { get; init; }
     [JsonRequired] public IReadOnlyList<WantedEventView> Events { get; init; } = [];

@@ -3,7 +3,7 @@ namespace Jianxia2.Client.World;
 
 public partial class ActorView
 {
-    // Opt-in exclusively for NEW training. Existing world/legacy Action timing
+    // Opt-in for NEW explicit cosmetic replays (training and wanted encounters). Existing world/legacy Action timing
     // remains unchanged. Training's owner decides sequence, never gameplay HP.
     private bool _trainingPlayback;
     internal double TrainingPlaybackPosition => _anim?.CurrentAnimationPosition ?? 0;
