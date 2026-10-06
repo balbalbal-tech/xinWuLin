@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "runtime": "Lua 5.5.1",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "moduleSha256": "1981c0ef5a51d75ab4583acf85c13430ec5b43c2ab28a3c75c87fbbbdde81eab",
+  "moduleBytes": 63167,
+  "assertions": 1747,
+  "tests": 16,
+  "checks": [
+    {
+      "name": "independent fixed ABI capability and retained death probe",
+      "passed": true
+    },
+    {
+      "name": "eight pinned identities, raw emitted spans and exact item binding",
+      "passed": true
+    },
+    {
+      "name": "every raw source mutation and oversize source reject admission",
+      "passed": true
+    },
+    {
+      "name": "active VIP preserves two clock reads, raw text, source callback triple and no effects",
+      "passed": true
+    },
+    {
+      "name": "all329 source positions preserve raw destination and map display",
+      "passed": true
+    },
+    {
+      "name": "non-VIP strict expiry and unused1300 read are preserved",
+      "passed": true
+    },
+    {
+      "name": "unknown observations stop at first reached source read without defaults",
+      "passed": true
+    },
+    {
+      "name": "idle complete and negative-time branches never require VIP facts",
+      "passed": true
+    },
+    {
+      "name": "zero source time, separate VIP clock boundary and backward clock are not clamped",
+      "passed": true
+    },
+    {
+      "name": "fixed travel source adds3 then Fight1; zero return does not change source suffix",
+      "passed": true
+    },
+    {
+      "name": "travel host failures preserve exact reached prefix and VM can be reused",
+      "passed": true
+    },
+    {
+      "name": "every active OnUse host failure retains exactly the reached prefix",
+      "passed": true
+    },
+    {
+      "name": "strict item-local Say shape rejects sparse extra keys aliases and unsupported arguments",
+      "passed": true
+    },
+    {
+      "name": "fixed entry rejects free names and aliases; ordinary scalar Say remains unchanged",
+      "passed": true
+    },
+    {
+      "name": "typed int32 endpoints cross ABI without casts or hidden rounding",
+      "passed": true
+    },
+    {
+      "name": "unknown dependencies and reentrant specialized invoke remain protected",
+      "passed": true
+    }
+  ],
+  "scope": "Pinned source semantics and production protected official Lua ABI only. Evolving fixture effects do not establish production authority, persistence, world admission or original GS equivalence."
+}

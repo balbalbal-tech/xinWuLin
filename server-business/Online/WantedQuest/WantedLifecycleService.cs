@@ -81,6 +81,12 @@ internal sealed partial class WantedLifecycleService : IDisposable
     internal Action<WantedHostCall>? ObserveHostForTest { get; set; }
     internal void SetSwitchForTest(int value) { lock (_gate) { Guard(); if (value is not (0 or 1)) throw new ArgumentOutOfRangeException(nameof(value)); _switches[26] = value; } }
     internal bool IsSaved { get { lock (_gate) return !_dirty; } }
+    // Read-only view for the independent item journal, without retrying a shared
+    // failed write or dispatching lifecycle source while a warrant VM is borrowed.
+    internal WantedLifecycleStateView? WarrantView(uint actorId)
+    {
+        lock (_gate) { Guard(); return Reply(actorId, WantedLifecycleOp.StateRequest, false, "").State; }
+    }
     internal WantedLifecycleReply State(uint actorId)
     {
         lock (_gate)

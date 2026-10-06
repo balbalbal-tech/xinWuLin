@@ -107,11 +107,15 @@ public partial class BusinessMain
     }
     private void PresentBusinessState(BusinessActorState state)
     {
+        // Within one character generation, older snapshots cannot undo committed travel.
+        if (_cachedBusinessState is { } newer && newer.CharacterId == state.CharacterId && newer.Generation == state.Generation &&
+            state.Revision < newer.Revision) return;
         bool changed = _cachedBusinessState is { } old && (old.CharacterId != state.CharacterId || old.Generation != state.Generation);
         _cachedBusinessState = state;
         if (_inTraining && changed) RetireTraining();
         if (_inWanted && changed) RetireWanted();
         if (!_inTraining && !_inWanted) { _ui.ShowBusinessState(state); if(!WantedEnvelopeProbeOnly)_station.Bind(state, _authenticationGeneration); }
+        WantedWarrantActorObserved(state);
         RequestEvents();
     }
 }

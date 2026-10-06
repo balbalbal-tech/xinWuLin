@@ -41,16 +41,18 @@ public sealed partial class BusinessServer
                     try
                     {
                         BeforeLifecycleTick?.Invoke();
-                        var changed=ReplayWantedMapEntries();
-                        // A previously committed kill precedes a later timeout,
-                        // including the first poll after a restart.
-                        changed.UnionWith(_wantedLifecycle!.DispatchPendingDeaths());
+                        if(_wantedWarrant is not null&&!_wantedWarrant.Checkpoint())continue;
+                        // Earlier committed death precedes saved arrivals and
+                        // later deadlines, including the first poll after restart.
+                        var changed=_wantedLifecycle!.DispatchPendingDeaths().ToHashSet();
+                        changed.UnionWith(ReplayWantedMapEntries());
                         changed.UnionWith(_wantedLifecycle!.TickDue());
                         var combatChanged=_wantedWorld?.Tick(AuthenticatedWorldOwners()).ToHashSet() ?? [];
                         var deaths=_wantedLifecycle.DispatchPendingDeaths();
                         changed.UnionWith(deaths);combatChanged.UnionWith(deaths);combatChanged.UnionWith(changed);
                         foreach(uint actor in changed)PublishLifecycleChanged(actor);
                         foreach(uint actor in combatChanged)PublishCombatChanged(actor);
+                        PublishStaleWarrantSessions();
                     }
                     catch(Exception ex){fault=ExceptionDispatchInfo.Capture(ex);}
                 }
@@ -76,12 +78,13 @@ public sealed partial class BusinessServer
         var reply=RequireLifecycle().State(actor);
         Send(peer,WantedLifecycleOp.Changed,reply with{RequestId="",RequestOpcode=WantedLifecycleOp.Changed,Saved=reply.Saved&&AllBusinessSaved});
         State(peer,"");
+        PublishWarrantChanged(actor);
     }
 
     private HashSet<uint> ReplayWantedMapEntries()
     {
         HashSet<uint> changed=[];
-        if(_wantedLifecycle is null||_store.State.WantedMapEntries.Count==0)return changed;
+        if(_wantedLifecycle is null||_store.State.WantedMapEntries.Count==0||!(_wantedWarrant?.IsSaved??true))return changed;
         // The movement service may have retained a failed position save. Commit
         // that exact state and receipt before invoking any arrival callback.
         if((!_npc.IsSaved||WantedMapEntryPersistence.HasResolved(_store.State))&&!_npc.Checkpoint())return changed;

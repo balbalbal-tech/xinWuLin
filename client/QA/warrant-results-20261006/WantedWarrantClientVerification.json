@@ -1,0 +1,119 @@
+{
+  "scope": "client warrant production integration and synthetic acceptance",
+  "files": [
+    {
+      "path": "client/Business/WantedWarrantController.cs",
+      "sha256": "b0594d14236a5de4a9cc70a511beb8bd517ef5e49dff2cd9991bf9cc67d15995"
+    },
+    {
+      "path": "client/UI/GameUi.WantedWarrant.cs",
+      "sha256": "e6b56eb94372dee5419d3ccd58d9e980320b1bc7fbbf5db24206aeb2521b5b9f"
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "sha256": "807dfec364d4ad65ab7b9f1a2d2c69620a27298e7395f53c09940ab52d04b1d7"
+    },
+    {
+      "path": "client/Business/BusinessMain.Training.cs",
+      "sha256": "83046a5c60816ae783347da575752a75ac9fef43cba0d6ae782ebcecd0d7fc83"
+    },
+    {
+      "path": "client/Business/WantedController.cs",
+      "sha256": "efcf3dec850211422eb656f6916b3956d6ef154337af114c7522a746eb951fde"
+    },
+    {
+      "path": "client/UI/GameUi.Wanted.cs",
+      "sha256": "a3d900daf249d5c48b2248c2fa61efe3278453bc0a4a6139365fe0946720c736"
+    },
+    {
+      "path": "client/UI/GameUi.Business.cs",
+      "sha256": "d9735c2fe3213f4a0b13ce2185931e20b215617853a899f5a0b3a0132d04d43f"
+    },
+    {
+      "path": "client/UI/GameUi.WantedLifecycle.cs",
+      "sha256": "ddf21c1ecd9d5d88ecd55342e66ccdca2caf16d27c809c5fb6c5cc30f9b5b2b3"
+    },
+    {
+      "path": "client/QA/WantedWarrantControllerAcceptance.cs",
+      "sha256": "8c5e15e96ab089855a23ae56cce0da7c0d3c493403b884af31091501fed1aca9"
+    },
+    {
+      "path": "client/QA/WantedWarrantEnvelopeAcceptance.cs",
+      "sha256": "9ca79a4e770353204e78b6094d699241600950bae9f52c532c0985e83fd6f2cd"
+    },
+    {
+      "path": "client/QA/WantedWarrantEnvelopeAcceptance.tscn",
+      "sha256": "56d2ebe782badb7dcab7d604513ec22c9156253aace643e3c9bd2b25334ff26f"
+    },
+    {
+      "path": "client/QA/run_wanted_warrant_regression.sh",
+      "sha256": "60c54ca22be1479202c72eae872eed9aa0975ba3df1933fd58b29027302d15d8"
+    }
+  ],
+  "missingOriginalUiResources": [
+    "res://assets/ui/source/UI_BG_2_75b384c0e0.png",
+    "res://assets/ui/source/UI_BG_5_18edb99587.png",
+    "res://assets/ui/source/UI_BG_9edae7ec1a.png",
+    "res://assets/ui/source/UI_Icon_0329f7e3ca.png",
+    "res://assets/ui/source/bgcuiyan_5399afd2f2.png",
+    "res://assets/ui/source/bgcuiyan_xj_4402ecb596.png",
+    "res://assets/ui/source/loginbg_56e1d41520.png",
+    "res://assets/ui/source/simhei_aa4560dd8f.ttf",
+    "res://assets/fonts/simhei.ttf",
+    "res://assets/ui/loginbg.png"
+  ],
+  "build": {
+    "warnings": 0,
+    "errors": 0,
+    "log": "WantedWarrantBuild.log"
+  },
+  "regressions": [
+    {
+      "scene": "WantedWarrantEnvelopeAcceptance",
+      "assertions": 263,
+      "success": true
+    },
+    {
+      "scene": "WantedExperienceEnvelopeAcceptance",
+      "assertions": 64,
+      "success": true
+    },
+    {
+      "scene": "WantedCombatEnvelopeAcceptance",
+      "assertions": 186,
+      "success": true
+    },
+    {
+      "scene": "WantedCombatViewAcceptance",
+      "assertions": 9,
+      "success": true
+    },
+    {
+      "scene": "WantedCombatReplayAcceptance",
+      "assertions": 11,
+      "success": true
+    },
+    {
+      "scene": "WantedEnvelopeAcceptance",
+      "assertions": 54,
+      "success": true
+    },
+    {
+      "scene": "WantedTurnInEnvelopeAcceptance",
+      "assertions": 102,
+      "success": true
+    },
+    {
+      "scene": "WantedLifecycleEnvelopeAcceptance",
+      "assertions": 212,
+      "success": true
+    }
+  ],
+  "totalAssertions": 901,
+  "limitations": [
+    "Original UI prerequisites are absent; no manual original UI or bag claim.",
+    "Synthetic envelopes exercise controller validation and presentation text, not source execution.",
+    "Live host acceptance is owned and reported separately.",
+    "No original GS execution, no publication, no client destination or VIP authority."
+  ]
+}

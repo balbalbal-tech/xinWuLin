@@ -15,6 +15,7 @@ typedef int (*wanted_callback)(void *,const char *,int64_t,const unsigned char *
 typedef struct {
     lua_State *L; wanted_callback callback; void *context;
     size_t used,limit; int active,loaded,budget,remaining; int64_t player; int32_t dead_npc;
+    int warrant_travel; int32_t warrant_map,warrant_x,warrant_y;
     const char *entry; char error[512];
 } wanted_lua;
 static wanted_lua *owner(lua_State *L){return *(wanted_lua **)lua_getextraspace(L);}
@@ -88,6 +89,27 @@ static int length_table(lua_State *L){if(lua_gettop(L)!=1||!lua_istable(L,1))ret
    integer spelling (181, not 181.0). No arithmetic result is rounded. */
 static int display_integer(lua_State *L){if(lua_gettop(L)!=1||lua_type(L,1)!=LUA_TNUMBER)return luaL_error(L,"wanted_display_number");double n=lua_tonumber(L,1);if(!isfinite(n)||n!=trunc(n)||n < -9007199254740991.0||n > 9007199254740991.0)return luaL_error(L,"wanted_display_integer");lua_pushinteger(L,(lua_Integer)n);return 1;}
 static int source_error(lua_State *L){if(lua_gettop(L)!=1||lua_type(L,1)!=LUA_TSTRING)return luaL_error(L,"wanted_source_error_argument");return lua_error(L);}
+/* NEW private item adapter. No table is marshalled to managed code. Accept absent
+   options or exactly one dense 1/2-string table; reject even extra nil arguments,
+   sparse arrays, hash keys, numeric coercions, metatables and oversized strings. */
+static int warrant_option_count(lua_State *L){
+    int arguments=lua_gettop(L);
+    if(arguments==0){lua_pushinteger(L,0);return 1;}
+    if(arguments!=1||!lua_istable(L,1))return luaL_error(L,"wanted_warrant_options_table");
+    if(lua_getmetatable(L,1))return luaL_error(L,"wanted_warrant_options_metatable");
+    size_t length=lua_rawlen(L,1);
+    if(length<1||length>2)return luaL_error(L,"wanted_warrant_options_count");
+    int found=0;lua_pushnil(L);
+    while(lua_next(L,1)!=0){
+        if(!lua_isinteger(L,-2)||lua_tointeger(L,-2)<1||lua_tointeger(L,-2)>(lua_Integer)length||lua_type(L,-1)!=LUA_TSTRING)
+            return luaL_error(L,"wanted_warrant_options_shape");
+        size_t size;lua_tolstring(L,-1,&size);
+        if(size==0||size>4096)return luaL_error(L,"wanted_warrant_options_string");
+        found++;lua_pop(L,1);
+    }
+    if(found!=(int)length)return luaL_error(L,"wanted_warrant_options_shape");
+    lua_pushinteger(L,found);return 1;
+}
 static int initialize(lua_State *L){
     const char *names[]={"GetTask","SetTask","GetLevel","GetWorldPos","GetTime","date","random","GetTargetNpcName","GetTargetNpc","GetPlayerSex","Say","Talk","TaskTip","GetTrigger","RemoveTrigger","CreateTrigger","ContinueTimer","CreateNpc","SetNpcScript","SetNpcLifeTime","ChangeNpcToFight","GetItemCount","AddItem","DelItem","GetReputation","ModifyReputation","Msg2Player","IsSSstemOpen","gf_Judge_Room_Weight","gf_Modify","Earn","ModifyExp","GetName","__WantedTableCell","__WantedTableRows","__WantedTableSelectRow","__WantedDailyGet","__WantedDailyAdd","__WantedGiveClause","GetFreeItemRoom","GetMaxItemWeight","GetCurItemWeight","GetWantedVerificationBinding"};
     for(size_t i=0;i<sizeof names/sizeof *names;i++){lua_pushstring(L,names[i]);lua_pushcclosure(L,host_call,1);lua_setglobal(L,names[i]);}
@@ -95,6 +117,9 @@ static int initialize(lua_State *L){
     lua_pushcfunction(L,value_type);lua_setglobal(L,"type");
     lua_pushcfunction(L,display_integer);lua_setglobal(L,"__WantedDisplayInteger");
     lua_pushcfunction(L,source_error);lua_setglobal(L,"__WantedSourceError");
+    lua_pushcfunction(L,warrant_option_count);lua_setglobal(L,"__WantedWarrantOptionCount");
+    lua_pushliteral(L,"NewWorld");lua_pushcclosure(L,host_call,1);lua_setglobal(L,"NewWorld");
+    lua_pushliteral(L,"SetFightState");lua_pushcclosure(L,host_call,1);lua_setglobal(L,"SetFightState");
     lua_pushliteral(L,"IsSubSystemOpen");lua_pushcclosure(L,host_call,1);lua_setglobal(L,"IsSubSystemOpen");
     luaopen_string(L);lua_getfield(L,-1,"format");lua_setglobal(L,"format");lua_getfield(L,-1,"gsub");lua_setglobal(L,"gsub");lua_pop(L,1);lua_pushliteral(L,"");lua_pushnil(L);lua_setmetatable(L,-2);lua_pop(L,1);
     luaopen_table(L);lua_getfield(L,-1,"insert");lua_setglobal(L,"tinsert");lua_pop(L,1);
@@ -116,16 +141,18 @@ static int invoke(lua_State *L){
     lua_getglobal(L,r->entry);if(!lua_isfunction(L,-1))return luaL_error(L,"wanted_missing_entry");
     int arguments=0;
     if(r->dead_npc>0){char index[16];snprintf(index,sizeof index,"%d",(int)r->dead_npc);lua_pushstring(L,index);arguments=1;}
+    else if(r->warrant_travel){lua_pushnumber(L,(lua_Number)r->warrant_map);lua_pushnumber(L,(lua_Number)r->warrant_x);lua_pushnumber(L,(lua_Number)r->warrant_y);arguments=3;}
     lua_call(L,arguments,0);return 0;
 }
 static int run_entry(wanted_lua *r,int64_t player,const char *entry,int32_t dead_npc){
     r->active=1;r->player=player;r->entry=entry;r->dead_npc=dead_npc;r->remaining=r->budget;r->error[0]=0;
     lua_sethook(r->L,hook,LUA_MASKCOUNT,100);lua_pushcfunction(r->L,invoke);int status=lua_pcall(r->L,0,0,0);
     lua_sethook(r->L,NULL,0,0);if(status!=LUA_OK)capture(r,status);lua_settop(r->L,0);
-    r->active=0;r->player=0;r->entry=NULL;r->dead_npc=0;return status;
+    r->active=0;r->player=0;r->entry=NULL;r->dead_npc=0;
+    r->warrant_travel=0;r->warrant_map=0;r->warrant_x=0;r->warrant_y=0;return status;
 }
 EXPORT int wanted_lua_run(wanted_lua *r,int64_t player,const char *entry){
-    const char *allowed[]={"WantedTargetMain","Killer_Fight","Killer_Exit","WantedOfficerMain","Task_Confirm","Task_Finish","Task_Cancel","Task_CancelConfirm","Task_Show","Task_Backdrop","Taks_Exit","Task_Exit","CreateKiller","TimeOut"};
+    const char *allowed[]={"WantedTargetMain","Killer_Fight","Killer_Exit","WantedOfficerMain","Task_Confirm","Task_Finish","Task_Cancel","Task_CancelConfirm","Task_Show","Task_Backdrop","Taks_Exit","Task_Exit","CreateKiller","TimeOut","WantedWarrantOnUse","WantedWarrantNothing"};
     if(!r||r->active||r->loaded!=1||player<=0||!entry)return -1;
     const char *found=NULL;
     for(size_t i=0;i<sizeof allowed/sizeof *allowed;i++)if(strcmp(entry,allowed[i])==0)found=allowed[i];
@@ -136,6 +163,13 @@ EXPORT int wanted_lua_run_death(wanted_lua *r,int64_t player,int32_t dead_npc){
     if(!r||r->active||r->loaded!=1||player<=0||dead_npc<=0)return -1;
     return run_entry(r,player,"OnDeath",dead_npc);
 }
+EXPORT int wanted_lua_run_warrant_travel(wanted_lua *r,int64_t player,int32_t map,int32_t x,int32_t y){
+    if(!r||r->active||r->loaded!=1||player<=0)return -1;
+    r->warrant_travel=1;r->warrant_map=map;r->warrant_x=x;r->warrant_y=y;
+    return run_entry(r,player,"go_to_kill_pos",0);
+}
+/* Independent additive feature probe; death ABI version remains unchanged. */
+EXPORT int wanted_lua_warrant_api_version(void){return 1;}
 /* NEW fixed world-mode startup probe. No VM, callback, allocation or state change.
    Version 1 includes fixed decimal-string death dispatch and the six-scalar
    death-only CreateNpc reply contract. Ordinary modes need not require it. */

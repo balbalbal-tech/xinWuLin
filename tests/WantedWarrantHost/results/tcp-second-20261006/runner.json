@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "exitCode": 0,
+  "sourceAndBinariesStable": true,
+  "scenarios": 17,
+  "assertions": 271,
+  "completedScenarios": [
+    "stop-only-vip-import-atomic-required-observations-and-generation-fences",
+    "nonvip-original-item-use-fails-closed-without-arrival",
+    "expired-original-item-use-fails-closed-without-arrival",
+    "unknown-original-item-use-fails-closed-without-arrival",
+    "authenticated-ownership-strict-wire-stale-close-and-replay",
+    "vip-expiry-revalidated-at-choice",
+    "deadline-equality-timeout-before-choice",
+    "same-map-without-encounter-no-fabricated-arrival",
+    "validated-near-warrant-capacity-use-denies-with-other-owner-reserve",
+    "real-source-item-travel-arrival-combat-turnin-and-fresh-restart",
+    "missing-resource-preflight-and-exact-NewWorld-no-effects",
+    "persistent-save-failure-at-Reserved-direct-restart",
+    "persistent-save-failure-at-NewWorldPending-direct-restart",
+    "persistent-save-failure-at-NewWorldApplied-direct-restart",
+    "persistent-save-failure-at-FightPending-direct-restart",
+    "persistent-save-failure-at-FightApplied-direct-restart",
+    "persistent-save-failure-at-Finished-direct-restart"
+  ],
+  "assertionFailures": [],
+  "errorCodes": [],
+  "privateRunnerDirectoryRemoved": true
+}

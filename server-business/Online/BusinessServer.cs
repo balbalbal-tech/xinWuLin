@@ -17,7 +17,7 @@ namespace Jianxia2.BusinessHost;
 
 public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001,
     string? WantedSourceRoot=null,string? WantedCatalogRoot=null,string? WantedTurnInRoot=null,string? WantedLifecycleRoot=null,
-    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null);
+    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null);
 public sealed partial class BusinessServer:IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
@@ -35,7 +35,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     internal WantedDialogueService? Wanted=>_wanted;
     private readonly WantedTurnInService? _wantedTurnIn;
     internal WantedTurnInService? WantedTurnIn=>_wantedTurnIn;
-    private bool AllBusinessSaved=>_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true);
+    private bool AllBusinessSaved=>_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true);
     public BusinessServer(BusinessServerOptions options,TimeProvider? time=null)
     {
         if(options.Port is <0 or >65535)throw new ArgumentOutOfRangeException(nameof(options));_time=time??TimeProvider.System;
@@ -72,8 +72,14 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(options.WantedLifecycleRoot is not null)
                 _wantedLifecycle=new(_store.State,options.WantedLifecycleRoot,_store.Save,_time,world:_wantedWorld,deathSourceRoot:options.WantedDeathSourceRoot);
             else if(_store.State.WantedLifecycles.Count!=0)throw new InvalidDataException("wanted_lifecycle_sources_required_for_loaded_profiles");
+            if(options.WantedWarrantRoot is not null)
+            {
+                if(_wantedLifecycle is null)throw new InvalidDataException("wanted_warrant_requires_lifecycle");
+                _wantedWarrant=new(_store.State,_npc,_wantedLifecycle,options.WantedWarrantRoot,ActorState,_time);
+            }
+            else if(_store.State.WantedWarrants.Count!=0)throw new InvalidDataException("wanted_warrant_sources_required_for_loaded_state");
         }
-        catch{_wantedLifecycle?.Dispose();_wantedTurnIn?.Dispose();_wanted?.Dispose();_npc.Dispose();_store.Dispose();_worlds.Dispose();throw;}
+        catch{_wantedWarrant?.Dispose();_wantedLifecycle?.Dispose();_wantedTurnIn?.Dispose();_wanted?.Dispose();_npc.Dispose();_store.Dispose();_worlds.Dispose();throw;}
         _listener=new TcpListener(IPAddress.Loopback,options.Port);
     }
     public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;_accept=Task.Run(AcceptLoop);if(_wantedLifecycle is not null)_lifecycleTick=Task.Run(LifecycleLoop);return Task.CompletedTask;}}
@@ -166,14 +172,18 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 case Op.CharacterLeave:Read<EmptyRequest>(packet);Unselect(p);p.ClearReplies();Result(p,packet.Opcode,id,true,"");return;
             }
             if(p.Character is not uint cid||!_selected.TryGetValue(cid,out long peer)||peer!=p.Id){Result(p,packet.Opcode,id,false,"character_required");return;}
+            if(_wantedWarrant is not null&&!_wantedWarrant.Checkpoint()&&packet.Opcode is not (WantedWarrantOp.StateRequest or BusinessOp.StateRequest))
+            {Result(p,packet.Opcode,id,false,"wanted_warrant_save_failed");return;}
             // A committed earlier kill is dispatched before a later command can
             // cancel or replace its task. This also closes the restart window.
-            if(_wantedWorld is not null)
+            if(_wantedWorld is not null&&(_wantedWarrant?.IsSaved??true))
                 foreach(uint changed in RequireLifecycle().DispatchPendingDeaths())
                     if(changed!=cid)PublishCombatChanged(changed);
             var actor=new ActorToken(cid,_store.State.Gameplay.Actors[cid].Generation);
             switch(packet.Opcode)
             {
+                case WantedWarrantOp.StateRequest:case WantedWarrantOp.Use:case WantedWarrantOp.Choose:case WantedWarrantOp.Close:
+                    HandleWarrant(p,cid,packet,id);break;
                 case WantedCombatOp.StateRequest:case WantedCombatOp.OpenTarget:case WantedCombatOp.ChooseTarget:
                 case WantedCombatOp.Attack:case WantedCombatOp.CloseTarget:
                     HandleCombat(p,cid,packet,id);break;
@@ -255,14 +265,15 @@ public sealed partial class BusinessServer:IAsyncDisposable
     }
     private void Unselect(Peer p)
     {
-        if(p.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==p.Id){_npc.Detach(new(id,_store.State.Gameplay.Actors[id].Generation));_wanted?.Detach(id);_wantedTurnIn?.Detach(id);_wantedLifecycle?.Detach(id);_wantedWorld?.Detach(id);_selected.Remove(id);}p.Character=null;
+        if(p.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==p.Id){_npc.Detach(new(id,_store.State.Gameplay.Actors[id].Generation));_wanted?.Detach(id);_wantedTurnIn?.Detach(id);_wantedLifecycle?.Detach(id);_wantedWorld?.Detach(id);_wantedWarrant?.Detach(id);_selected.Remove(id);}p.Character=null;
     }
     private bool HasContactGrant(uint id)=>_store.State.Characters[id].AuthorizedBusinessNpcs.Contains(NpcLearningService.LiFengShou.Token.Key);
-    private void State(Peer p,string id)
+    private void State(Peer p,string id)=>Send(p,BusinessOp.State,ActorState(p.Character!.Value) with{RequestId=id});
+    private BusinessActorState ActorState(uint cid)
     {
-        uint cid=p.Character!.Value;var a=_npc.ActorSnapshot(new(cid,1));
+        var a=_npc.ActorSnapshot(new(cid,_store.State.Gameplay.Actors[cid].Generation));
         bool canContact=HasContactGrant(cid)&&a.Map==100&&a.X==1607&&a.Y==2970;
-        Send(p,BusinessOp.State,new BusinessActorState{RequestId=id,PresentationStation=canContact?new(BusinessPresentationContract.StationId,BusinessPresentationContract.Version,BusinessPresentationContract.ConfigurationSha256):null,CharacterId=cid,Generation=a.Generation,Name=_store.State.Characters[cid].Name,InitializationProvenance=_store.State.Characters[cid].ProvenanceKind,Level=a.Level,GsMap=a.Map,MapName=_worlds.Snapshot().SingleOrDefault(w=>w.Map==a.Map)?.Stem.Split('\\').Last()??"待证地图",X=a.X,Y=a.Y,Revision=a.Revision,Cash=a.Economy?.Cash,ForgetTask1941=a.Economy?.ForgetTask1941,Recipes=a.Economy?.Skill3Recipes,Skills=a.Skills.Values.Select(s=>new BusinessSkill(s.Id,s.Level,s.Maximum)).ToArray(),FightState=a.Travel?.FightState,PartyId=a.Travel?.PartyId,TravelKnown=a.Travel is not null,Saved=AllBusinessSaved,CanContactLiFengShou=canContact});
+        return new BusinessActorState{PresentationStation=canContact?new(BusinessPresentationContract.StationId,BusinessPresentationContract.Version,BusinessPresentationContract.ConfigurationSha256):null,CharacterId=cid,Generation=a.Generation,Name=_store.State.Characters[cid].Name,InitializationProvenance=_store.State.Characters[cid].ProvenanceKind,Level=a.Level,GsMap=a.Map,MapName=_worlds.Snapshot().SingleOrDefault(w=>w.Map==a.Map)?.Stem.Split('\\').Last()??"待证地图",X=a.X,Y=a.Y,Revision=a.Revision,Cash=a.Economy?.Cash,ForgetTask1941=a.Economy?.ForgetTask1941,Recipes=a.Economy?.Skill3Recipes,Skills=a.Skills.Values.Select(s=>new BusinessSkill(s.Id,s.Level,s.Maximum)).ToArray(),FightState=a.Travel?.FightState,PartyId=a.Travel?.PartyId,TravelKnown=a.Travel is not null,Saved=AllBusinessSaved,CanContactLiFengShou=canContact};
     }
     private void Events(Peer p,ActorToken actor,long after,string id)
     {
@@ -321,6 +332,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 try{if(!_npc.Checkpoint())errors.Add(ExceptionDispatchInfo.Capture(new IOException("shutdown_snapshot_failed")));}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_wanted?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_wantedTurnIn?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_wantedWarrant?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_wantedLifecycle?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_npc.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_store.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}

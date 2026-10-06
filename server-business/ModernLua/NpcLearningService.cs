@@ -177,6 +177,55 @@ public sealed class NpcLearningService : IDisposable
             try{Save();return new(true,true,"",null,null);}catch(Exception){return new(true,false,"storage_save_failed",null,null);}
         }
     }
+    // Narrow production primitive, reachable only through the admitted warrant host.
+    // It shares MoveWorld's actual membership sets; the test position seam is not used.
+    internal string PrepareSourceWarrantTravel(ActorToken token,int map)
+    {
+        lock(_gate)
+        {
+            GuardIdle();
+            if(!_state.Actors.TryGetValue(token.Id,out var actor)||actor.Generation!=token.Generation)return "unknown_or_stale_actor";
+            if(_dirty)return "wanted_warrant_save_failed";
+            if(actor.Revision>long.MaxValue-2)return "revision_admission_refused";
+            if(actor.Travel is null||actor.Travel.FightState is not (0 or 1))return "wanted_warrant_travel_unknown";
+            if(actor.Travel.InteractionDomain!="owned-npc-only"||_state.Parties is null||actor.Travel.PartyId is not null)return "wanted_warrant_party_unsupported";
+            if(_worlds is null||!_worlds.IsActive(map)||!_worldMembers.TryGetValue(map,out var destination))return "world_resources_unavailable";
+            if(!_worldMembers.TryGetValue(actor.Map,out var origin)||!origin.Contains(actor.Id))return "actor_world_membership_missing";
+            if(actor.Map!=map&&destination.Contains(actor.Id))return "duplicate_world_membership";
+            string? admission=_externalAdmission?.Invoke("wanted-warrant");if(admission is not null)return admission;
+            if(_state.NextSequence>long.MaxValue-2)return "wanted_warrant_event_budget";
+            if(!PrepareEventRoom())return "history_checkpoint_failed_before_effects";
+            destination.EnsureCapacity(destination.Count+1);
+            return "";
+        }
+    }
+    internal void ApplySourceWarrantWorld(ActorToken token,int map,int x,int y)
+    {
+        lock(_gate)
+        {
+            GuardIdle();var actor=_state.Actors[token.Id];
+            if(actor.Generation!=token.Generation||actor.Revision==long.MaxValue||_dirty)throw new InvalidOperationException("wanted_warrant_world_context_stale");
+            if(actor.Travel is not {FightState:0 or 1,PartyId:null,InteractionDomain:"owned-npc-only"})throw new InvalidOperationException("wanted_warrant_travel_unknown");
+            if(_worlds is null||!_worlds.IsActive(map)||!_worldMembers.TryGetValue(map,out var destination))throw new InvalidOperationException("world_resources_unavailable");
+            destination.EnsureCapacity(destination.Count+1);
+            if(_state.Events.Count>EventWindow-2||_state.NextSequence>long.MaxValue-2)throw new InvalidOperationException("wanted_warrant_event_budget");
+            _dirty=true;MoveWorld(actor,null,map,x,y,"warrant-new-world");CloseSession(actor.Id);
+        }
+    }
+    internal void ApplySourceWarrantFight(ActorToken token)
+    {
+        lock(_gate)
+        {
+            GuardIdle();var actor=_state.Actors[token.Id];
+            if(actor.Generation!=token.Generation||_dirty||actor.Travel is not {FightState:0 or 1,PartyId:null,InteractionDomain:"owned-npc-only"})
+                throw new InvalidOperationException("wanted_warrant_fight_context_stale");
+            if(actor.Travel.FightState!=1&&actor.Revision==long.MaxValue)throw new InvalidOperationException("revision_admission_refused");
+            if(_state.Events.Count>=EventWindow||_state.NextSequence==long.MaxValue)throw new InvalidOperationException("wanted_warrant_event_budget");
+            _dirty=true;
+            if(actor.Travel.FightState!=1){actor.Travel.FightState=1;actor.Revision=checked(actor.Revision+1);}
+            Emit(actor.Id,"fight-state",[],[],value:1);CloseSession(actor.Id);
+        }
+    }
     public LearningHistoryPage ReadHistory(string? olderArchiveCursor=null)
     {
         lock(_gate)
@@ -518,7 +567,7 @@ public sealed class NpcLearningService : IDisposable
         long sequence=state.FirstRetainedSequence-1;
         foreach(var e in state.Events)
         {
-            if(e is null||e.Sequence!=++sequence||!state.Actors.ContainsKey(e.Player)||e.Kind is not("Say" or "Talk" or "Msg2Player" or "skill-learned" or "cash" or "skill-maximum" or "sound" or "actor-sfx" or "task1941" or "skill-forgotten" or "interaction-cleared" or "party-left" or "fight-state" or "world-changed" or "position-updated")||e.ChoicesBase64 is null||e.ChoicesBase64.Count>16||e.RecipeIds is {Count:>256})throw new InvalidDataException("learning_event_state");
+            if(e is null||e.Sequence!=++sequence||!state.Actors.ContainsKey(e.Player)||e.Kind is not("Say" or "Talk" or "Msg2Player" or "skill-learned" or "cash" or "skill-maximum" or "sound" or "actor-sfx" or "task1941" or "skill-forgotten" or "interaction-cleared" or "party-left" or "fight-state" or "world-changed" or "position-updated" or "warrant-new-world")||e.ChoicesBase64 is null||e.ChoicesBase64.Count>16||e.RecipeIds is {Count:>256})throw new InvalidDataException("learning_event_state");
             if(Convert.FromBase64String(e.TextBase64).Length>4096||e.ChoicesBase64.Any(x=>Convert.FromBase64String(x).Length>4096))throw new InvalidDataException("learning_event_size");
         }
         if(state.NextSequence!=sequence+1)throw new InvalidDataException("learning_event_sequence");

@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "runtime": "Lua 5.5.1",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "moduleSha256": "464914c3005372e8b9064014d8a93b51f702b2f345e75bfc7046b8d6f2e57939",
+  "moduleBytes": 13000,
+  "assertions": 469,
+  "tests": 17,
+  "checks": [
+    {
+      "name": "source: all pinned bytes, exact GBK text, original spans and explicit NEW binding",
+      "passed": true
+    },
+    {
+      "name": "source: modified, truncated and over-budget originals fail closed",
+      "passed": true
+    },
+    {
+      "name": "source order: complete observed call sequence and raw success dialogue",
+      "passed": true
+    },
+    {
+      "name": "state gate: non-complete quest only reads state and rejects through Say",
+      "passed": true
+    },
+    {
+      "name": "reward: every draw endpoint, exact four/thirteen argument shape and explicit nils",
+      "passed": true
+    },
+    {
+      "name": "reward: normal AddItem returns 0, 1 and 2 are retained without success interpretation",
+      "passed": true
+    },
+    {
+      "name": "reward: room/weight return-zero short circuit still performs completion suffix",
+      "passed": true
+    },
+    {
+      "name": "daily: same-day one write, rollover two writes and local snapshot across observer mutation",
+      "passed": true
+    },
+    {
+      "name": "daily getter: original reset side effect, date ordering, returned local remainder",
+      "passed": true
+    },
+    {
+      "name": "points: strict greater-than-five coefficient and final binary64 sum truncation",
+      "passed": true
+    },
+    {
+      "name": "points: missing level100 row errors after daily and before point/warrant operations",
+      "passed": true
+    },
+    {
+      "name": "late reads: task observer changes are consumed only at actual source positions",
+      "passed": true
+    },
+    {
+      "name": "binding: explicit known nil repeats task0; Unknown stops at actual read after quest reset",
+      "passed": true
+    },
+    {
+      "name": "binding: zero/multiple/integer/string/boolean replies cannot silently become known nil",
+      "passed": true
+    },
+    {
+      "name": "warrant: absent and nonpositive counts skip deletion; positive count deletes once",
+      "passed": true
+    },
+    {
+      "name": "failures: every actual host call stops immediately and preserves only accepted prefix",
+      "passed": true
+    },
+    {
+      "name": "finite environment: string NumberParamTrans cannot execute dynamic source",
+      "passed": true
+    }
+  ],
+  "scope": "Actual finite source executed by official modern Lua through production protected scalar bridge. Host fixture effects are NEW bounded test semantics, not native inventory/persistence proof."
+}

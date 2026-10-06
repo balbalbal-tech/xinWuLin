@@ -29,6 +29,9 @@ internal static class OnlineSnapshotCapacity
         return checked((owners + (addsLifecycleReservation ? 1 : 0)) * perProfile);
     }
 
+    internal static long WarrantReserveBytes(OnlineState state) =>
+        checked((long)state.WantedWarrants.Values.Count(p => WantedWarrantService.Pending(p.Receipt)) * WantedWarrantService.SnapshotGrowthReserveBytes);
+
     internal static int Bytes(OnlineState state) => JsonSerializer.SerializeToUtf8Bytes(state, BusinessStore.Json).Length;
 
     internal static bool CanAdmit(OnlineState state, int growthBytes, int retiredBytes = 0,
@@ -37,7 +40,7 @@ internal static class OnlineSnapshotCapacity
         if (growthBytes < 0) throw new ArgumentOutOfRangeException(nameof(growthBytes));
         return (long)Bytes(state) - retiredBytes + growthBytes +
             LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes, spendingLifecycle, addsLifecycleReservation) +
-            WantedWorldService.SnapshotReserveBytes(state, spendingLifecycle) <= MaximumBytes;
+            WantedWorldService.SnapshotReserveBytes(state, spendingLifecycle) + WarrantReserveBytes(state) <= MaximumBytes;
     }
 
     internal static bool CanAdmitActor(OnlineState state, int growthBytes,
@@ -48,7 +51,7 @@ internal static class OnlineSnapshotCapacity
     internal static string? NpcAdmission(OnlineState state, string entry)
     {
         if (!CanAdmitActor(state, NpcLearningService.ActorGrowthReserveBytes)) return "actor_data_budget_exceeded";
-        return CanAdmit(state, entry == "server-position" ? WantedMapEntryPersistence.MovementSnapshotReserveBytes : NpcEntryGrowthBytes)
+        return CanAdmit(state, entry == "server-position" ? WantedMapEntryPersistence.MovementSnapshotReserveBytes : entry == "wanted-warrant" ? WantedWarrantService.SnapshotGrowthReserveBytes : NpcEntryGrowthBytes)
             ? null : "online_snapshot_budget";
     }
 
@@ -57,12 +60,12 @@ internal static class OnlineSnapshotCapacity
     internal static bool CanCommitStaged(OnlineState state, long previousProtectedBytes)
     {
         int bytes = Bytes(state);
-        long protectedBytes = bytes + LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes) + WantedWorldService.SnapshotReserveBytes(state);
+        long protectedBytes = bytes + LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes) + WantedWorldService.SnapshotReserveBytes(state) + WarrantReserveBytes(state);
         return bytes <= MaximumBytes && (protectedBytes <= MaximumBytes || protectedBytes <= previousProtectedBytes);
     }
 
     internal static long ProtectedBytes(OnlineState state) => Bytes(state) +
-        LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes) + WantedWorldService.SnapshotReserveBytes(state);
+        LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes) + WantedWorldService.SnapshotReserveBytes(state) + WarrantReserveBytes(state);
 
     internal static void RequireImportRoom(OnlineState state)
     {

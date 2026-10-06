@@ -57,7 +57,9 @@ public partial class GameUi
             _businessDetails=Ui.Wrap("",18);_businessDetails.Name="BusinessDetails";box.AddChild(_businessDetails);
             var row=new VBoxContainer();box.AddChild(row);_businessOpen=Ui.Button("与李丰收交谈",()=>BusinessOpenRequested?.Invoke(),new(400,36));_businessOpen.Name="BusinessOpenNpc";row.AddChild(_businessOpen);
             var wanted=Ui.Button("原通缉 · 对话规则验收",()=>WantedEnterRequested?.Invoke(),new(400,36));wanted.Name="BusinessWanted";row.AddChild(wanted);
-            var lifecycle=Ui.Button("捕头 · 接取与取消通缉",()=>WantedLifecycleEnterRequested?.Invoke(),new(400,36));lifecycle.Name="BusinessWantedLifecycle";row.AddChild(lifecycle);
+            var wantedItems=new HBoxContainer();row.AddChild(wantedItems);
+            var lifecycle=Ui.Button("捕头 · 通缉任务",()=>WantedLifecycleEnterRequested?.Invoke(),new(198,36));lifecycle.Name="BusinessWantedLifecycle";wantedItems.AddChild(lifecycle);
+            var warrant=Ui.Button("通缉令 · 实有物品",()=>WantedWarrantEnterRequested?.Invoke(),new(198,36));warrant.Name="BusinessWantedWarrant";wantedItems.AddChild(warrant);
             var combat=Ui.Button("NEW · 当前通缉目标",()=>WantedCombatEnterRequested?.Invoke(),new(400,36));combat.Name="BusinessWantedCombat";row.AddChild(combat);
             var training=Ui.Button("NEW · 双人训练回放",()=>TrainingEnterRequested?.Invoke(),new(400,36));training.Name="BusinessTraining";row.AddChild(training);
             var leave=Ui.Button("返回角色列表",()=>BusinessLeaveRequested?.Invoke(),new(400,36));leave.Name="BusinessLeave";row.AddChild(leave);var logout=Ui.Button("退出登录",()=>Logout?.Invoke(),new(400,36));logout.Name="BusinessLogout";row.AddChild(logout);
@@ -106,7 +108,7 @@ public partial class GameUi
     public void ResetBusinessUi(){CloseBusinessLocally();_businessState=null;_businessBusy=false;_businessMessages.Clear();_businessOpen=null;_businessDetails=null;_businessLog=null;_businessEventScroll=null;_businessPresentationStatus=null;_businessBackdrop.Clear();}
     public void AddBusinessEvent(Jianxia2.Shared.BusinessEvent entry)
     {
-        string message=entry.Text.Length>0?SourcePrefabView.PlainSourceText(GsText(entry.Text)):entry.Kind switch{"cash"=>$"银两变化 {entry.Value}","skill-maximum"=>$"技能上限 {entry.Value}","skill-forgotten"=>"已遗忘桑耕与持有配方","skill-learned"=>"已学习桑耕","world-changed"=>$"已抵达GS地图 {entry.Value} ({entry.X},{entry.Y})","fight-state"=>"已切换和平状态","party-left"=>"已执行离队步骤","interaction-cleared"=>"NPC交互已清理",_=>entry.Kind};
+        string message=entry.Text.Length>0?SourcePrefabView.PlainSourceText(GsText(entry.Text)):entry.Kind switch{"cash"=>$"银两变化 {entry.Value}","skill-maximum"=>$"技能上限 {entry.Value}","skill-forgotten"=>"已遗忘桑耕与持有配方","skill-learned"=>"已学习桑耕","world-changed"=>$"已抵达GS地图 {entry.Value} ({entry.X},{entry.Y})","fight-state"=>entry.Value switch{0=>"已切换和平状态0",1=>"已切换战斗状态1",_=>$"未知/未支持的战斗标志 {entry.Value}"},"party-left"=>"已执行离队步骤","interaction-cleared"=>"NPC交互已清理",_=>entry.Kind};
         if(entry.Kind=="Say"&&entry.ChoiceCount>0)return;_businessMessages.Enqueue(message);while(_businessMessages.Count>8)_businessMessages.Dequeue();if(_businessLog is not null&&GodotObject.IsInstanceValid(_businessLog)){_businessLog.Text=string.Join("\n",_businessMessages);_businessEventScroll?.SetDeferred(ScrollContainer.PropertyName.ScrollVertical,(int)_businessLog.Size.Y);}
     }
 }

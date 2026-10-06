@@ -34,6 +34,8 @@ internal sealed class OnlineState
     // Optional, explicit own-world combat state. Old saves retain Unknown player
     // combat values; enabling the mode never creates a fixture profile.
     public StoredWantedCombat? WantedCombat{get;set;}
+    // Independent, bounded journal survives lifecycle spawn/death journal replacement.
+    public Dictionary<uint,StoredWantedWarrantState> WantedWarrants{get;set;}=[];
 }
 public sealed class ImportedEconomy
 {
@@ -84,6 +86,7 @@ internal sealed partial class BusinessStore:IDisposable
         WantedLifecycleService.Validate(s.WantedLifecycles,s);
         WantedMapEntryPersistence.Validate(s);
         WantedWorldService.Validate(s.WantedCombat,s);
+        WantedWarrantService.Validate(s);
     }
     internal void Save(){PendingWantedMapEntry?.Capture(State);Write(State);}
     private void Write(OnlineState state)

@@ -67,6 +67,15 @@ internal sealed class WantedLuaVm : IDisposable
         { throw new InvalidOperationException("wanted_death_api_unavailable", ex); }
         if (version != 1) throw new InvalidOperationException("wanted_death_api_version_unsupported");
     }
+    // NEW feature-only startup probe; no VM, source execution or host observations.
+    internal static void RequireWarrantApi()
+    {
+        int version;
+        try { version = Native.WarrantApiVersion(); }
+        catch (Exception ex) when (ex is EntryPointNotFoundException or DllNotFoundException or BadImageFormatException)
+        { throw new InvalidOperationException("wanted_warrant_api_unavailable", ex); }
+        if (version != 1) throw new InvalidOperationException("wanted_warrant_api_version_unsupported");
+    }
     internal LuaResult Invoke(long player, string entry)
     {
         ArgumentNullException.ThrowIfNull(entry);
@@ -81,6 +90,13 @@ internal sealed class WantedLuaVm : IDisposable
         if (player <= 0) throw new ArgumentOutOfRangeException(nameof(player));
         if (deadNpcIndex <= 0) throw new ArgumentOutOfRangeException(nameof(deadNpcIndex));
         return Protected(() => Native.RunDeath(_handle, player, deadNpcIndex));
+    }
+    // Only the trusted host-held source triple crosses this fixed ABI. Lua performs
+    // the source +3 offset; no callback text or arbitrary function name is accepted.
+    internal LuaResult InvokeWarrantTravel(long player, int map, int x, int y)
+    {
+        if (player <= 0) throw new ArgumentOutOfRangeException(nameof(player));
+        return Protected(() => Native.RunWarrantTravel(_handle, player, map, x, y));
     }
     internal nuint Memory { get { lock (_gate) { Guard(); return Native.Memory(_handle); } } }
     private LuaResult Protected(Func<int> operation)
@@ -157,6 +173,8 @@ internal sealed class WantedLuaVm : IDisposable
         [DllImport(Library, EntryPoint = "wanted_lua_run", CallingConvention = CallingConvention.Cdecl)] internal static extern int Run(Handle handle, long player, [MarshalAs(UnmanagedType.LPUTF8Str)] string entry);
         [DllImport(Library, EntryPoint = "wanted_lua_death_api_version", CallingConvention = CallingConvention.Cdecl)] internal static extern int DeathApiVersion();
         [DllImport(Library, EntryPoint = "wanted_lua_run_death", CallingConvention = CallingConvention.Cdecl)] internal static extern int RunDeath(Handle handle, long player, int deadNpcIndex);
+        [DllImport(Library, EntryPoint = "wanted_lua_warrant_api_version", CallingConvention = CallingConvention.Cdecl)] internal static extern int WarrantApiVersion();
+        [DllImport(Library, EntryPoint = "wanted_lua_run_warrant_travel", CallingConvention = CallingConvention.Cdecl)] internal static extern int RunWarrantTravel(Handle handle, long player, int map, int x, int y);
         [DllImport(Library, EntryPoint = "wanted_lua_error", CallingConvention = CallingConvention.Cdecl)] internal static extern IntPtr Error(Handle handle);
         [DllImport(Library, EntryPoint = "wanted_lua_memory", CallingConvention = CallingConvention.Cdecl)] internal static extern nuint Memory(Handle handle);
         [DllImport(Library, EntryPoint = "wanted_lua_close", CallingConvention = CallingConvention.Cdecl)] internal static extern void Close(IntPtr handle);

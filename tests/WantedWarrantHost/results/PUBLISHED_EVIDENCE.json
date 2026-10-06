@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "scope": "Sanitized synthetic local gameplay test reports; no account store, credentials, tickets, private fixtures, runtime binaries, screenshots or video.",
+  "compression": "controller.json files are published losslessly as controller.json.gz. Run records retain their original local paths; this index maps published paths and both exact hashes.",
+  "media": "This feature has headless scripted production-controller acceptance only. Existing original combat video is a separate earlier deliverable; no new rendering/manual UI acceptance is claimed.",
+  "excludedHistoricalReports": [
+    "tcp-first-20261006/",
+    "authority-final-20261006.json",
+    "initial client environment failure and initial lifecycle wrong-DLL launch logs"
+  ],
+  "excludedHistoryNote": "Successful final reports and their immutable fingerprints are retained. Metadata can refer to superseded local diagnostics that are not part of this publication.",
+  "files": [
+    {
+      "originalPath": "tests/WantedWarrantHost/results/live-first-20261006/expired/controller.json",
+      "publishedPath": "tests/WantedWarrantHost/results/live-first-20261006/expired/controller.json.gz",
+      "originalBytes": 3936,
+      "originalSha256": "07d18e073a1c073955705232c44c1313d7f2e35841a228a723933b1d9f241299",
+      "compressedBytes": 1578,
+      "compressedSha256": "f144f7bdcceed5bf2188b8ca449cc95e2d88e6e50f8cb3cb7146a817bde18a4b"
+    },
+    {
+      "originalPath": "tests/WantedWarrantHost/results/live-first-20261006/nonvip/controller.json",
+      "publishedPath": "tests/WantedWarrantHost/results/live-first-20261006/nonvip/controller.json.gz",
+      "originalBytes": 3934,
+      "originalSha256": "8c0b7fc89877294bfd4693158e8d4645a5667bd9bd4ed590aa70f73981bdb0fc",
+      "compressedBytes": 1584,
+      "compressedSha256": "080f5ef56cf2083b112788086d966c5e25361c9ff472bff0defbd6383b95ecef"
+    },
+    {
+      "originalPath": "tests/WantedWarrantHost/results/live-first-20261006/unknown/controller.json",
+      "publishedPath": "tests/WantedWarrantHost/results/live-first-20261006/unknown/controller.json.gz",
+      "originalBytes": 3971,
+      "originalSha256": "1afffb2f21c60304ab120f0df70d661b8740e904e8dfbb8e1f4950ac3ab7d191",
+      "compressedBytes": 1599,
+      "compressedSha256": "bf87f301388a81d75457c563b5c5fcbbdda8bda20d9073a4e53a21c2368a9062"
+    },
+    {
+      "originalPath": "tests/WantedWarrantHost/results/live-first-20261006/vip/controller.json",
+      "publishedPath": "tests/WantedWarrantHost/results/live-first-20261006/vip/controller.json.gz",
+      "originalBytes": 235751,
+      "originalSha256": "a7b8a06d01bc8d3c401c1ede1778324a36005d55fdd4dc2bd795da794bdf4267",
+      "compressedBytes": 6802,
+      "compressedSha256": "d39033ed762901ccd039c24af46526930b8f4e54f601816dd406d1696e00004b"
+    }
+  ]
+}

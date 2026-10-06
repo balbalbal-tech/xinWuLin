@@ -40,6 +40,7 @@ public partial class BusinessMain : Node
         InitializeWantedTurnIn();
         InitializeWantedLifecycle();
         InitializeWantedCombat();
+        InitializeWantedWarrant();
         _ui.ShowBusinessLogin("Lua业务联机 · 仅连接本机测试服务器，原新角色初值需可信导入");
     }
 
@@ -83,8 +84,9 @@ public partial class BusinessMain : Node
         if (IsTrainingOpcode(opcode) && (!_inTraining || !_authenticated || _selected == 0 || _pendingTraining is not null)) return;
         if (IsWantedOpcode(opcode) && !CanSendWanted(opcode)) return;
         if (IsWantedTurnInOpcode(opcode) && !CanSendWantedTurnIn(opcode)) return;
-        if (opcode is WantedLifecycleOp.Reply or WantedLifecycleOp.Changed or WantedCombatOp.Reply or WantedCombatOp.Changed) return;
+        if (opcode is WantedLifecycleOp.Reply or WantedLifecycleOp.Changed or WantedCombatOp.Reply or WantedCombatOp.Changed or WantedWarrantOp.Reply or WantedWarrantOp.Changed) return;
         if (IsWantedCombatOpcode(opcode) && !CanSendWantedCombat(opcode)) return;
+        if (IsWantedWarrantOpcode(opcode) && !CanSendWantedWarrant(opcode)) return;
         if (IsWantedLifecycleOpcode(opcode) && !CanSendWantedLifecycle(opcode)) return;
         if (_pending.Count >= 32) { _ui.SetStatus("正在等待服务器回复，请稍后再试", true); return; }
         string id = Guid.NewGuid().ToString("N"); request = request with { RequestId = id };
@@ -98,6 +100,7 @@ public partial class BusinessMain : Node
         TrackWantedTurnInRequest(id, opcode);
         TrackWantedLifecycleRequest(id, opcode);
         TrackWantedCombatRequest(id, opcode);
+        TrackWantedWarrantRequest(id, opcode);
         _ = _connection.SendAsync(opcode, request);
     }
     private bool Match(string id, ushort opcode, out Pending pending)
@@ -165,7 +168,11 @@ public partial class BusinessMain : Node
                 _ui.ShowCharacters(list.Characters, "已认证账号"); break;
             }
             case Op.Result:
-                if (_inWantedCombat)
+                if (_inWantedWarrant)
+                {
+                    if (TryDecodeWantedLifecycleAction(packet, out var warrantAction)) HandleAction(warrantAction);
+                }
+                else if (_inWantedCombat)
                 {
                     if (TryDecodeWantedCombatAction(packet, out var combatAction)) HandleAction(combatAction);
                 }
@@ -182,6 +189,8 @@ public partial class BusinessMain : Node
             case TrainingOp.Reply: HandleTrainingReply(packet.Json<TrainingReply>()); break;
             case WantedOp.Reply: HandleWantedReply(packet.Json<WantedReply>()); break;
             case WantedTurnInOp.Reply: HandleWantedTurnInPacket(packet); break;
+            case WantedWarrantOp.Reply:
+            case WantedWarrantOp.Changed: HandleWantedWarrantPacket(packet); break;
             case WantedCombatOp.Reply:
             case WantedCombatOp.Changed: HandleWantedCombatPacket(packet); break;
             case WantedLifecycleOp.Reply:
@@ -222,6 +231,7 @@ public partial class BusinessMain : Node
     {
         if(result.Version!=1||result.RequestId is null||result.Error is null)return;
         if (result.RequestId.Length == 0 && result.Error == "session_replaced" && _authenticated) { ConnectionLost("角色会话已被另一连接接替，请重新登录"); return; }
+        if (IsWantedWarrantOpcode(result.RequestOpcode) && !WantedWarrantActionMatches(result)) return;
         if (IsWantedCombatOpcode(result.RequestOpcode) && !WantedCombatActionMatches(result)) return;
         if (IsWantedLifecycleOpcode(result.RequestOpcode) && !WantedLifecycleActionMatches(result)) return;
         if (!Match(result.RequestId, result.RequestOpcode, out var pending)) return;
@@ -232,6 +242,7 @@ public partial class BusinessMain : Node
         WantedTurnInActionFailure(result);
         WantedLifecycleActionFailure(result);
         WantedCombatActionFailure(result);
+        WantedWarrantActionFailure(result);
         if (result.RequestId == _pendingDialogue)
         {
             _pendingDialogue = null; _ui.SetBusinessBusy(false); _ui.CloseBusinessLocally();
@@ -273,6 +284,9 @@ public partial class BusinessMain : Node
             }
             GetViewport().SetInputAsHandled(); return;
         }
+        if (e is InputEventKey { Pressed: true, Keycode: Key.Escape } && _inWantedWarrant &&
+            (_pendingWantedWarrant is not null || _wantedWarrantReply?.Dialogue is not null))
+        { CloseWantedWarrantDialogue(); _stationClick.Cancel(); GetViewport().SetInputAsHandled(); return; }
         if (e is InputEventKey { Pressed: true, Keycode: Key.Escape } && _ui.ModalOpen) { _ui.CloseModal(); _stationClick.Cancel(); GetViewport().SetInputAsHandled(); return; }
         if(e is not InputEventMouseButton mouse||mouse.ButtonIndex!=MouseButton.Left)return;
         if(!_authenticated||_selected==0||_ui.Page!="business"||_ui.ModalOpen||_ui.BusinessBusy||!_station.IsReady||_station.Character!=_selected){_stationClick.Cancel();return;}

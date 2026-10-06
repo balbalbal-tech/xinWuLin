@@ -33,6 +33,7 @@ public partial class GameUi
         _wantedLifecycleOpen.Name = "WantedLifecycleOpen"; left.AddChild(_wantedLifecycleOpen);
         _wantedLifecycleRefresh = Ui.Button("刷新任务与实有物品", () => WantedLifecycleRefreshRequested?.Invoke());
         _wantedLifecycleRefresh.Name = "WantedLifecycleRefresh"; left.AddChild(_wantedLifecycleRefresh);
+        var warrant = Ui.Button("查看并使用实有通缉令", () => WantedWarrantEnterRequested?.Invoke()); warrant.Name = "WantedLifecycleWarrant"; left.AddChild(warrant);
         left.AddChild(Ui.Button("返回原业务场景", () => WantedLifecycleReturnRequested?.Invoke()));
         left.AddChild(Ui.Button("退出登录", () => Logout?.Invoke()));
         _wantedLifecycleNotice = Ui.Wrap("正在读取服务器档案；未知值不会按零处理", 17, Ui.Muted); left.AddChild(_wantedLifecycleNotice);
