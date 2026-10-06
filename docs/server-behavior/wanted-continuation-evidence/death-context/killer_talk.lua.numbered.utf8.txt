@@ -1,0 +1,55 @@
+1	-- ====================== 文件信息 ====================== 
+2	-- 剑侠情缘onlineII 通缉任务杀手对话脚本                  
+3	-- Edited by starry night                                 
+4	-- 2005/09/05 PM 16:21                                    
+5	-- ======================================================
+6	--引用通缉任务头文件
+7	Include("\\script\\task\\killer\\killer_head.lua");
+8	
+9	function main()
+10		local npcName = GetTargetNpcName();
+11		if npcName==nil or npcName=="" then npcName = "杀手"; end;	
+12		Say("<color=green>"..npcName.."<color>: 小子瞅啥了，没见过帅哥吗？你再瞅，信不信不宰了你？",
+13			2,
+14			"我就是瞅了，你来宰我啊，我好怕怕！/Killer_Fight",
+15			"对不起，我只是路过！/Killer_Exit");
+16	end;
+17	
+18	
+19	function Killer_Fight()
+20		local npcName = GetTargetNpcName();
+21		local npcID = GetTargetNpc();
+22		local nKillerID = GetTask(TASK_KILLER_NPCINDEX_ID);
+23		local nTask_State = GetTask(TASK_KILLER_STATE_ID);
+24		local nPlayerName = GetPlayerSex();
+25			
+26		if npcID == nKillerID and nTask_State == 1 then
+27			--10%几率不战而胜
+28			if random(1,100)>90 then
+29				Say("<color=green>"..npcName.."<color>："..nPlayerName.."大爷饶命啊，我错了~这东西留给您了~~~跑路~~~~！.",0);
+30				SetTask(TASK_KILLER_STATE_ID,2);--完成任务设置变量值为2
+31				TaskTip("恭喜你完成了杀手任务!");
+32				--移除时间触发器
+33				RemoveTrigger(GetTrigger(500));
+34				SetNpcScript(npcID,"");--撤销该Npc所挂脚本
+35				SetNpcLifeTime(npcID,0);
+36	--			if random(1,100) > 94 then
+37	--				AddItem(2,1,195,1,1);
+38	--			end;
+39			else
+40				Say("<color=green>"..npcName.."<color>：我就不信邪了！",0);
+41				SetNpcScript(npcID, "\\script\\task\\killer\\killer_fight.lua");
+42				ChangeNpcToFight(npcID);
+43			end;
+44			
+45		else
+46			Say("<color=green>"..npcName.."<color>: 滚一边去，大爷今天心情好不想宰你!",0);
+47		end;
+48		
+49	end;
+50	
+51	
+52	function Killer_Exit()
+53	
+54	end;
+55		

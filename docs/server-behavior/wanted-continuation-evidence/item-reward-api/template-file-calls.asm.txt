@@ -1,0 +1,15 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000078a0be <_ZN13KItemTemplateD1Ev@@Base+0xd4>:
+  78a0be:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  78a0c2:	48 8d 35 2c 4e c6 00 	lea    rsi,[rip+0xc64e2c]        # 13eeef5 <_ZN9KItemList21m_ItemPart2ForbidSoltE@@Base+0x3a75>
+  78a0c9:	48 89 c7             	mov    rdi,rax
+  78a0cc:	e8 b7 01 00 00       	call   78a288 <_ZN13KItemTemplateD1Ev@@Base+0x29e>
+  78a0d1:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  78a0d5:	48 8d 35 33 4e c6 00 	lea    rsi,[rip+0xc64e33]        # 13eef0f <_ZN9KItemList21m_ItemPart2ForbidSoltE@@Base+0x3a8f>
+  78a0dc:	48 89 c7             	mov    rdi,rax
+  78a0df:	e8 a4 01 00 00       	call   78a288 <_ZN13KItemTemplateD1Ev@@Base+0x29e>

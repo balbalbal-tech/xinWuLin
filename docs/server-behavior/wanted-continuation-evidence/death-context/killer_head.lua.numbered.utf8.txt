@@ -1,0 +1,579 @@
+1	-- ====================== 文件信息 ====================== 
+2	                                                          
+3	-- 剑侠情缘onlineII 通缉任务头文件                  
+4	-- Edited by starry night                                 
+5	-- 2005/09/05 PM 16:21                                    
+6	                                                          
+7	-- ======================================================
+8	Include("\\script\\lib\\globalfunctions.lua");
+9	Include("\\script\\class\\clause3.lua");
+10	--获取表格支持
+11	Include("\\script\\class\\ktabfile.lua");
+12	-- 字符串处理功能库
+13	Include("\\script\\lib\\string.lua");
+14	Include("\\script\\shinynight_head.lua");
+15	Include("\\script\\server_allaward.lua")
+16	
+17	
+18	tabKillerSurname = new(KTabFile, "\\settings\\task\\killer\\killer_surname.txt");
+19	tabKillerFirstname = new(KTabFile, "\\settings\\task\\killer\\killer_firstname.txt");
+20	tabKillerMode = new(KTabFile, "\\settings\\task\\killer\\killer_mode.txt");
+21	tabKillerPos = new(KTabFile, "\\settings\\task\\killer\\killer_pos.txt");
+22	tabKillerParMode = new(KTabFile, "\\settings\\task\\killer\\killer_par_mode.txt");
+23	tabAwardMedicine = new(KTabFile, "\\settings\\task\\killer\\award_medicine.txt");
+24	tabKillerPosTop = new(KTabFile, "\\settings\\task\\killer\\killer_top_pos.txt");
+25	tabTopKillerMode = new(KTabFile, "\\settings\\task\\killer\\killer_top_mode.txt");
+26	tabTaskPay = new(KTabFile, "\\settings\\task\\killer\\killer_pay.txt");
+27	tabAwardEquip = new(KTabFile, "\\settings\\task\\killer\\topkiller_equip.txt");
+28	tabTriggerID = new(KTabFile, "\\settings\\task\\killer\\pos_trigger_id.txt");
+29	
+30	--定义任务相关参数
+31	
+32	TASK_KILLER_STATE_ID        = 1100; -- 通缉任务状态
+33	TASK_KILLER_MAP_ID          = 1101; -- 地图ID
+34	                            
+35	TASK_KILLER_NPCMODE_ID      = 1102; -- 杀手模板ID
+36	TASK_KILLER_SURNAME_ID      = 1103; -- 杀手姓ID
+37	TASK_KILLER_FIRSTNAME_ID    = 1104; -- 杀手名ID
+38	                            
+39	TASK_KILLER_NPCINDEX_ID     = 1105; -- 临时生成的杀手索引
+40	TASK_KILLER_PAR_NPCINDEX_ID = 1106; -- 临时生成的杀手同伴索引
+41	TASK_KILLER_STATE_STAR      = 1107; -- 通缉任务开关 1 为开始；0 为关闭
+42	TASK_KILLER_DONUM           = 1108; -- 玩家完成通缉任务次数                          
+43	TAKS_KILLER_START_TIME      = 1109; -- 记录玩家开始任务的时间（日期）
+44	TASK_PLAYER_LEVEL						= 1110; -- 玩家接获任务时的等级
+45	TASK_TRIGGER_ID             = 1111; -- 记录生成杀手的地图触发器ID
+46	TASK_ACCEPT_TIME            = 1112; -- 记录玩家接获任务的时间（从1970年至今经过的秒数）
+47	TASK_KILLER_DONUM_LIMIT     = 1113; -- 记录该地图上所有玩家接获任务次数
+48	TASK_USEYANHUO_TIME         = 1114; -- 记录使用传信烟火的时间
+49	TASK_POINT_TOTAL            = 1115; -- 记录玩家通缉任务积分
+50	
+51	TASK_TRIGGER_RECT           = 600;  -- 杀手的地图触发器
+52	TASK_TRIGGER_TIME           = 500;  -- 杀手计时器
+53	
+54	--捕头所在的地图信息
+55	BuTouMapData = {
+56		[1]={100,"泉州"},
+57		[2]={150,"扬州"},
+58		[3]={200,"汴京"},
+59		[4]={300,"成都"},
+60		[5]={350,"襄阳"},
+61	}
+62	
+63	--通缉任务积分系数等级对应表
+64	KillerPointData = {
+65		[20]={1.0},
+66		[25]={1.1},
+67		[30]={1.2},
+68		[35]={1.3},
+69		[40]={1.4},
+70		[45]={1.5},
+71		[50]={1.6},
+72		[55]={1.7},
+73		[60]={1.8},
+74		[65]={1.9},
+75		[70]={2.0},
+76		[75]={2.1},
+77		[80]={2.2},
+78		[85]={2.3},
+79		[90]={2.4},
+80		[95]={2.5},
+81	}
+82	
+83	--给金钱
+84	function gl_aw_addMoney(nArg)
+85		local nMoney = floor(nArg*10000);
+86		gf_Modify("Money",nMoney);
+87	end
+88	
+89	
+90	
+91	--构造杀手姓名
+92	--返回：杀手姓ID，杀手名ID
+93	function getKillerNameID()
+94		local nXRow = tabKillerSurname:getRow();
+95		local nMRow = tabKillerFirstname:getRow();
+96		local nSurnameID = tonumber(tabKillerSurname:getCell(random(3,nXRow),"SurnameID"));
+97		local nFirstnameID = tonumber(tabKillerFirstname:getCell(random(3,nMRow),"FirstnameID"));
+98		return nSurnameID,nFirstnameID;
+99	end;
+100	
+101	
+102	--根据杀手姓名ID获取杀手姓名
+103	function getKillerName(nSurnameID,nFirstnameID)
+104		local nName = "";
+105		local nSurname = "";
+106		local nFirstname = "";
+107		local nXRow = 0;
+108		local nMrow = 0;
+109		nXRow = tabKillerSurname:selectRowNum("SurnameID",nSurnameID);
+110		nMRow = tabKillerFirstname:selectRowNum("FirstnameID",nFirstnameID);
+111		nSurname = tabKillerSurname:getCell(nXRow,"Text");
+112		nFirstname = tabKillerFirstname:getCell(nMRow,"Text");
+113		nName = nSurname..nFirstname;
+114		return nName;
+115	end;
+116	
+117	
+118	--根据玩家等级选取任务等级（任务区间）
+119	function selectLevelArea()
+120		local playerLevel = GetLevel();
+121		if playerLevel < 10 then 
+122			return 10;
+123		end;
+124		if playerLevel > 70 then 
+125			return 70;
+126		else 
+127			return floor(playerLevel/10)*10;
+128		end;
+129	end;
+130	
+131	
+132	--根据玩家等级构造杀手等级数组
+133	--返回值：杀手ID数组
+134	function getKillerLevelArg(nLevel)
+135		local argKillerID = {};
+136		local i = 0;
+137		for i=3,tabKillerMode:getRow() do
+138			if tonumber(tabKillerMode:getCell(i,"Level"))==nLevel then
+139				tinsert(argKillerID,tonumber(tabKillerMode:getCell(i,"KillerID")));
+140			end;
+141		end;
+142		return argKillerID;
+143	end;
+144	
+145	 
+146	--根据玩家等级选选取并返回一个杀手模板ID
+147	function getKillerID(nLevel)
+148		local argKillerID = getKillerLevelArg(nLevel);
+149		local nKillerModeID = argKillerID[random(1,getn(argKillerID))];
+150		return nKillerModeID;
+151	end;
+152	
+153	
+154	--根据杀手模板ID返回一个杀手模板名字
+155	function getKillerMode(nKillerModeID)
+156		local nRow = tabKillerMode:selectRowNum("KillerID",nKillerModeID);
+157		local nKillerMode = tabKillerMode:getCell(nRow,"KillerMode");
+158		return nKillerMode;
+159	end;
+160	
+161	
+162	--根据玩家等级构造地图等级数组
+163	--返回值：地图ID数组
+164	function getPosLevelArg(nLevel)
+165		local argPosID = {};
+166		local i = 0;
+167	
+168		for i=3,tabKillerPos:getRow() do
+169			if tonumber(tabKillerPos:getCell(i,"Level")) <= nLevel then
+170				tinsert(argPosID,tonumber(tabKillerPos:getCell(i,"PosID")));
+171			end;
+172		end;
+173		return argPosID;
+174	end;
+175	
+176	--根据玩家等级返回一个地图ID
+177	function getPosID(nLevel)
+178	
+179		local argPosID = 0;
+180		local nPosID = 0;
+181		if nLevel >= 70 then
+182			nLevel = 70;
+183		end;
+184		argPosID = getPosLevelArg(nLevel);
+185		nPosID = argPosID[random(1,getn(argPosID))];
+186		return nPosID;
+187	end;
+188		
+189	
+190	--根据地图ID获取地图相关信息
+191	--（地图名，地图号ID，世界坐标X，世界坐标Y，地图坐标x，地图坐标y）
+192	function getPosData(nPosID)
+193		local nRow = tabKillerPos:selectRowNum("PosID",nPosID);
+194		local nMapName = tabKillerPos:getCell(nRow,"MapName");
+195		local nMapID = tonumber(tabKillerPos:getCell(nRow,"MapID"));
+196		local nWx = tonumber(tabKillerPos:getCell(nRow,"WorldX"));
+197		local nWy = tonumber(tabKillerPos:getCell(nRow,"WorldY"));
+198		local nMx = tonumber(tabKillerPos:getCell(nRow,"MapX"));
+199		local nMy = tonumber(tabKillerPos:getCell(nRow,"MapY"));
+200		return nMapName,nMapID,nWx,nWy,nMx,nMy;
+201	end;
+202	
+203	
+204	--构建一个杀手
+205	--返回（杀手名字，杀手模板，地图名称，地图ID，世界坐标x，世界坐标y，地图坐标x，地图坐标y）
+206	function createKillerData()
+207		--获取杀手姓名
+208		local nSurnameID,nFirstnameID = getKillerNameID();
+209		local nKillerName = getKillerName(nSurnameID,nFirstnameID);
+210		--保存杀手姓名ID
+211		SetTask(TASK_KILLER_SURNAME_ID,nSurnameID);
+212		SetTask(TASK_KILLER_FIRSTNAME_ID,nFirstnameID);
+213		--获取玩家任务等级区间
+214		local nLevel = selectLevelArea();
+215		--获取杀手模板
+216		local nKillerModeID = getKillerID(nLevel);
+217		local nKillerMode = getKillerMode(nKillerModeID);
+218		--保存杀手模板ID
+219		SetTask(TASK_KILLER_NPCMODE_ID,nKillerModeID);	
+220		--获取地图相关信息
+221		local nKillerPosID = getPosID(nLevel);
+222		local nMapName,nMapID,nWx,nWy,nMx,nMy = getPosData(nKillerPosID);
+223		--保存地图ID
+224		SetTask(TASK_KILLER_MAP_ID,nKillerPosID);
+225		--记录接或任务日期
+226		local nStartTime = tonumber(date("%y")..date("%m")..date("%d"));
+227		--保存接获任务的时间
+228		SetTask(TAKS_KILLER_START_TIME,nStartTime);
+229		return nKillerName,nKillerMode,nMapName,nMapID,nWx,nWy,nMx,nMy;		
+230	end;
+231	
+232	
+233	--在地图指定地方生成一个杀手
+234	function CreateKiller()
+235		--获取杀手姓名ID
+236		local nSurnameID = GetTask(TASK_KILLER_SURNAME_ID);
+237		local nFirstnameID = GetTask(TASK_KILLER_FIRSTNAME_ID);
+238		--获取杀手姓名
+239		local nKillerName = "杀手"..getKillerName(nSurnameID,nFirstnameID);	
+240		--获取杀手模板ID
+241		local nKillerModeID = GetTask(TASK_KILLER_NPCMODE_ID);			
+242		--获取杀手模板
+243		local nKillerMode = getKillerMode(nKillerModeID);	
+244		--获取地图ID
+245		local nKillerPosID = GetTask(TASK_KILLER_MAP_ID);	
+246		--获取地图相关信息
+247		local nMapName,nMapID,nWx,nWy,nMx,nMy = getPosData(nKillerPosID);
+248		--在指定地方产生一个杀手,返回其Npc索引
+249		local nKillerIndex = 0;
+250		local nKillerIndex = CreateNpc(nKillerMode,nKillerName,nMapID,nWx,nWy,-1,1,1,450);
+251	
+252		--设置杀手生存时间
+253		local	nAcceptTime = GetTask(TASK_ACCEPT_TIME);
+254		local nNowTime = GetTime();
+255		local nTime = 1800-(nNowTime - nAcceptTime);
+256		if nTime < 0 then
+257			nTime = 0;
+258		end;
+259		SetNpcLifeTime(nKillerIndex,nTime); 
+260		--设置该Npc杀手脚本
+261		SetNpcScript(nKillerIndex,"\\script\\task\\killer\\killer_talk.lua");
+262		--删掉该地图触发器
+263		RemoveTrigger(GetTrigger(600)); 
+264		--保存杀手临时ID
+265		SetTask(TASK_KILLER_NPCINDEX_ID,nKillerIndex);
+266	end;
+267	
+268	--根据杀手等级构造杀手同伴等级数组
+269	--返回值：杀手同伴ID数组
+270	function getKillerParLevelArg()
+271		local argKillerParID = {};
+272		local nKillerModeID = GetTask(TASK_KILLER_NPCMODE_ID);
+273		local nRow = tabKillerMode:selectRowNum("KillerID",nKillerModeID);
+274		local nLevel = tonumber(tabKillerMode:getCell(nRow,"Level"));
+275	
+276		local i = 0;
+277		for i=3,tabKillerParMode:getRow() do
+278			if tonumber(tabKillerParMode:getCell(i,"Level"))==nLevel then
+279				tinsert(argKillerParID,tonumber(tabKillerParMode:getCell(i,"KillerParID")));
+280			end;
+281		end;
+282		return argKillerParID;
+283	end;
+284	
+285	
+286	--选取一个杀手同伴模板ID
+287	function getKillerParModeID()
+288		local argKillerParID = getKillerParLevelArg();
+289		local nKillerParID = argKillerParID[random(1,getn(argKillerParID))];
+290		SetTask(TASK_KILLER_PAR_NPCINDEX_ID,nKillerParID);
+291		return nKillerParID;
+292	end;
+293	
+294	--获取杀手同伴模板名称
+295	function getKillerParMode(nKillerParID)
+296		local nRow = tabKillerParMode:selectRowNum("KillerParID",nKillerParID);
+297		local nKillerParModeName = tabKillerParMode:getCell(nRow,"KillerParMode");
+298		return nKillerParModeName;
+299	end;
+300	
+301	
+302	--通过杀手令牌获取药品奖励
+303	function AwardMedicine()
+304		local nLevel = selectLevelArea();
+305		local argMedicineID = getAwardMedicineArg(nLevel);
+306	
+307		local i = 1;
+308		local nKind = 2;--奖励药品种类为2种
+309		local argAwardID = {};
+310		local n = 0;
+311		local j = 0;
+312		local nRow = 0;
+313		local argAwardData = {};
+314		local k = 0;
+315		local nG = 0;
+316		local nD = 0;
+317		local nP = 0;
+318		local nNum = 0;
+319		
+320		k = random(1,getn(argMedicineID));
+321		nRow = tabAwardMedicine:selectRowNum("MedicineID",argMedicineID[k]);
+322	
+323		nG = tonumber(tabAwardMedicine:getCell(nRow,"Genre"));
+324		nD = tonumber(tabAwardMedicine:getCell(nRow,"Detail"));
+325		nP = tonumber(tabAwardMedicine:getCell(nRow,"Particular"));
+326		nNum = random(tonumber(tabAwardMedicine:getCell(nRow,"MinNum")),tonumber(tabAwardMedicine:getCell(nRow,"MaxNum")));	
+327		AddItem(nG,nD,nP,nNum,1);	
+328	end;
+329	
+330	
+331	--构造药品奖励数组
+332	--返回一个药品ID数组
+333	function getAwardMedicineArg(nLevel)
+334		local argMidicineID = {};
+335		local i = 0;
+336		local nNum = tabAwardMedicine:getRow();
+337		for i=3,nNum do
+338			if tonumber(tabAwardMedicine:getCell(i,"Level"))==nLevel then
+339				tinsert(argMidicineID,tonumber(tabAwardMedicine:getCell(i,"MedicineID")));
+340			end;
+341		end;
+342		return argMidicineID; 
+343	end;  
+344	
+345	
+346	--根据玩家等级构造顶级杀手ID数组
+347	--返回值：杀手ID数组
+348	function getTopKillerLevelArg(nLevel)
+349		local i = 0;
+350		local argTopKillerID = {};
+351		local nNum = tabTopKillerMode:getRow();
+352		for i=3,nNum do
+353			if tonumber(tabTopKillerMode:getCell(i,"Level"))==nLevel then
+354				tinsert(argTopKillerID,tonumber(tabTopKillerMode:getCell(i,"KillerTopID")));
+355			end;
+356		end;
+357		return argTopKillerID;
+358	end;
+359	
+360	--获取顶级杀手模板ID
+361	function getTopKillerID(nLevel)
+362		local argTopKillerID = getTopKillerLevelArg(nLevel);
+363		local nTopKillerID = argTopKillerID[random(1,getn(argTopKillerID))];
+364		return nTopKillerID;
+365	end;
+366	
+367	--获取顶级杀手模板名字
+368	function getTopKillerMode(nTopKillerID)
+369		local nRow = tabTopKillerMode:selectRowNum("KillerTopID",nTopKillerID);
+370		local nTopKillerMode = tabTopKillerMode:getCell(nRow,"KillerTopMode");
+371		return nTopKillerMode;
+372	end;
+373	
+374	--获取顶级杀手相关信息
+375	--依次返回：杀手名，杀手模板名
+376	function GetTopKillerData()
+377		--获取顶级杀手姓名
+378		local nSurnameID,nFirstnameID = getKillerNameID();
+379		local nTopKillerName = getKillerName(nSurnameID,nFirstnameID);
+380		if nTopKillerName ~= nil then
+381			nTopKillerName = "杀手头目"..nTopKillerName;
+382		else
+383			nTopKillerName = "杀手头目"
+384		end
+385		--获取玩家等级区域
+386		local nLevel = selectLevelArea();
+387		if nLevel < 40 then
+388			nLevel = 40;
+389		end; 
+390		--获取顶级杀手模板ID及模板名
+391		local nTopKillerID = getTopKillerID(nLevel);
+392		local nTopKillerMode = getTopKillerMode(nTopKillerID);
+393		return nTopKillerName,nTopKillerMode	 
+394	end;
+395	
+396	--杀死杀手的奖励
+397	function KillerAward()
+398		local nLevel = GetTask(TASK_PLAYER_LEVEL);
+399		local nExp = GetTask(TASK_PLAYER_LEVEL)*GetTask(TASK_PLAYER_LEVEL)*80;
+400		local nMoney = 2*10000
+401		local nReputation = 10
+402		if gf_Judge_Room_Weight(1,100,"") ~= 1 then
+403			return 0;
+404		end
+405	--	gf_Modify("Exp",nExp);
+406		gf_Modify("Money",nMoney);
+407		ModifyReputation(nReputation,0);
+408	--	EventAddMaterial(1); -- Event
+409		tAllAward[17]:giveClause();
+410	end;
+411	
+412	--获取地图触发器ID
+413	function GetTriggerID(nMapID)
+414		local nRow = tabTriggerID:selectRowNum("PosID",nMapID);
+415		local nTriggerID = tonumber(tabTriggerID:getCell(nRow,"TriggerID"));
+416		local nCustomID = tonumber(tabTriggerID:getCell(nRow,"CustomID"));
+417		return nTriggerID,nCustomID;
+418	end;
+419	
+420	--杀手任务计时器,指定时间（900）内没有到达指定地图则任务失败
+421	function TimeOut()
+422		RemoveTrigger(GetTrigger(600));
+423		RemoveTrigger(GetTrigger(500));
+424		TaskTip("抱歉，你在指定时间内并没有到达指定地图，任务失败，通缉令消失!");
+425		TaskPunish();
+426		SetTask(TASK_KILLER_STATE_STAR,0);
+427		SetTask(TASK_KILLER_STATE_ID,0);
+428		DelItem(2,0,338,1,1);
+429	end;
+430	
+431	-- 任务的惩罚
+432	function TaskPunish()
+433		local nReputation = GetReputation();
+434		-- 减少声望 2 点
+435		if nReputation < 2 then
+436			if nReputation >= 0 then
+437				ModifyReputation(-nReputation,0);
+438			end
+439		else
+440			ModifyReputation(-2,0);
+441		end
+442		Msg2Player("你的杀手任务失败，扣除2点声望！");
+443		TaskTip("你的杀手任务失败，扣除2点声望");
+444	end;
+445	
+446	-- 获取玩家积分系数
+447	function GetPointCoefficient()
+448		local nLevel = GetTask(TASK_PLAYER_LEVEL);
+449		local nTaskLevel = floor(nLevel/10)*10
+450		local nLevelCoefficient = 0;
+451		if nLevel-nTaskLevel > 5 then	
+452			nTaskLevel = nTaskLevel + 5;
+453		end;
+454		if nTaskLevel~=0  then
+455			nLevelCoefficient = KillerPointData[nTaskLevel][1];
+456		end;
+457		if nLevelCoefficient~=nil then
+458		end
+459		return 	nLevelCoefficient 
+460	end;
+461	
+462	--把一个秒数转换为时：分：秒
+463	function TurnTime(nSec)
+464		local nHour = floor(nSec/3600);
+465		local nMinute = floor(mod(nSec,3600)/60); 
+466		local nSecond = floor(mod((mod(nSec,3600)),60));
+467		local str = "";
+468		str = " <color=yellow>"..nHour.."<color>时<color=yellow>"..nMinute.."<color>分<color=yellow>"..nSecond.."<color>秒 ";
+469		return str
+470	end
+471	
+472	--获取当前星期，返回0～6（星期天～星期六）
+473	function GetWeekDay()
+474		return tonumber(date("%w"))
+475	end;
+476	
+477	--返回当前小时和分钟
+478	function GetLocalTime()
+479		nHour = date("%H");
+480		nMin = date("%M");
+481		return tonumber(nHour), tonumber(nMin)
+482	end;
+483	
+484	--周一至周四20点 - 24点
+485	function CheckTime()
+486		local nWeek = GetWeekDay();
+487	--	if nWeek == 6 or nWeek ==0 then
+488	--		return 0
+489	--	end;
+490	
+491		--换算10:01 ～ 23:59 改成1点了
+492		local nBegin = 01 * 60 + 1;
+493		local nEnd = 23 * 60 + 59;
+494		
+495		local nHour, nMin = GetLocalTime();
+496		local nValue = nHour * 60 + nMin;
+497		if nValue >= nBegin and nValue <= nEnd then
+498			return 1
+499		else
+500			return 0
+501		end;
+502	end;
+503	
+504	function SetTaskSayColor(str)
+505		local strKey = ":";
+506		local strKeyLeft = "{";
+507		local strKeyRight = "}";
+508		local strKeySex = "<sex>";
+509		local strPoint = strfind(str,strKey,1)
+510		local strName = "";
+511		local strColorText = str;
+512		local strSexChange = GetPlayerSex();
+513		
+514		if strPoint~=nil and strPoint>=1 then 
+515			strName = strsub(str, 1, strPoint-1);
+516			-- 处理人物名称颜色
+517			strColorText = "<color=green>"..strName.."<color>"..strsub(str, strPoint, strlen(str));
+518		end;	
+519		-- 处理重点标识颜色
+520		strColorText = join(split(strColorText,strKeyLeft), "<color=yellow>");
+521		strColorText = join(split(strColorText,strKeyRight), "<color>");
+522		-- 处理性别标识
+523		strColorText = join(split(strColorText,strKeySex), strSexChange);
+524		str = strColorText;
+525		return str;
+526	end;
+527	
+528	
+529	-- 用于处理一堆选项的对话函数 Say(""...);
+530	function SelectSay(strSay)
+531		local strMsg,strSel = "","";
+532		local strNum = getn(strSay);
+533		if strNum < 2 then
+534			return
+535		end;
+536		if strNum > 2 then
+537			for i=2,strNum - 1 do
+538				strSel = strSel..format("%q", strSay[i])..",";
+539			end;
+540			strSel = strSel..format("%q", strSay[strNum]);
+541			strMsg = "Say("..format("%q", SetTaskSayColor(strSay[1]))..","..(strNum - 1)..","..strSel..");";
+542		elseif strNum == 2 then
+543			strSel = format("%q", strSay[strNum]);
+544			strMsg = "Say("..format("%q", SetTaskSayColor(strSay[1]))..",1"..","..strSel..");";
+545		end;
+546		dostring(strMsg);
+547	end;
+548	
+549	
+550	-- 子函数，用于扩展对话 TALK 函数的功能
+551	function TalkEx(fun,szMsg)
+552		local num = getn(szMsg)
+553		local szmsg = ""
+554		for i=1,num-1 do
+555			szmsg = szmsg..format("%q",SetTaskSayColor(szMsg[i]))..","
+556		end
+557		szmsg = szmsg..format("%q",SetTaskSayColor(szMsg[num]))
+558		szmsg = "Talk("..num..","..format("%q",fun)..","..szmsg..")"
+559		dostring(szmsg)
+560	end
+561	
+562	-- 子函数，用以获取玩家的性别，直接返回字符串
+563	function GetPlayerSex()
+564		local mySex -- 用以显示人物性别的字符
+565		if (GetSex() == 1) then
+566			mySex = "少侠"
+567		elseif (GetSex() == 2) then
+568			mySex = "女侠"
+569		end
+570		return mySex
+571	end
+572	
+573	
+574	-- 什么也不做的空函数
+575	function Task_Exit()
+576	
+577	end;
+578	
+579	

@@ -1,0 +1,162 @@
+SOURCE: script/lib/playerfunlib.lua
+8: Include("\\script\\lib\\functionlib.lua");
+9: Include("\\script\\lib\\globalfunctions.lua");
+10: PlayerFunLib = {}
+11: 
+12: function PlayerFunLib:GetActivityTask(nTaskId)
+13: 	return GetTask(nTaskId)
+14: end
+15: 
+16: function PlayerFunLib:GetActivityTaskBit(nTaskId, nBit)
+17: 	return GetBit(self:GetActivityTask(nTaskId), nBit)
+18: end
+19: 
+20: function PlayerFunLib:SetActivityTask(nTaskId, nValue)
+21: 	return SetTask(nTaskId, nValue)
+22: end
+110: function PlayerFunLib:GetTaskDaily(nTaskId)
+111: 	local nTaskValue =  self:GetActivityTask(nTaskId)
+112: 	local nCurDate = tonumber(date("%y%m%d"))
+113: 	if floor(nTaskValue/256) ~= nCurDate then
+114: 		nTaskValue = nCurDate * 256
+115: 		self:SetActivityTask(nTaskId, nTaskValue)
+116: 	end
+117: 	return mod(nTaskValue, 256)
+118: end
+145: function PlayerFunLib:AddTaskDaily(nTaskId, nValue)
+146: 	nValue = lib:NumberParamTrans(nValue)
+147: 	local nTaskValue =  self:GetActivityTask(nTaskId)
+148: 	local nCurDate = tonumber(date("%y%m%d"))
+149: 	if floor(nTaskValue/256) ~= nCurDate then
+150: 		nTaskValue = nCurDate * 256
+151: 		self:SetActivityTask(nTaskId, nTaskValue)
+152: 	end
+153: 	self:SetActivityTask(nTaskId, nTaskValue + nValue)	
+154: end
+
+SOURCE: script/lib/functionlib.lua
+89: function lib:NumberParamTrans(pParam)
+90: 	
+91: 	if type(pParam) == "number" then
+92: 		return pParam
+93: 	elseif type(pParam) == "string" then
+94: 		return dostring("return "..pParam)
+95: 	end
+96: end
+
+SOURCE: script/task/killer/killyanzheng.lua
+70: function answer_ok(num1,num2)
+71: 	local njifen = GetTask(ABLUEMOON_JIFEN)
+72: 	local Qnum = num2;
+73: 	local num = num1;
+74: 	Msg2Player("恭喜你答对了！")
+75: 	SetTask(TASK_KILLER_DONUM_yanzheng,1);
+76: --	use_yanhuo("神秘烟花")  --放烟花庆祝,能不能做情绪动作？
+77: 	--DoFireworks(862,1)  --后羿效果
+78: end
+79: 
+80: -- 回答错误
+81: function answer_fail(num1,num2)
+82: 	local njifen = GetTask(ABLUEMOON_JIFEN)
+83: 	SetTask(ABLUEMOON_STATE,2) --停止答题
+84: 	local Qnum = num2;
+85: 	local num = num1;
+86: 	Msg2Player("你答错了！")
+87: 	SetTask(TASK_KILLER_DONUM_yanzheng,3);
+88: 
+89: end
+90: --==================================================答题公共部分结束=================================================
+
+SOURCE: script/中原二区/成都/npc/捕头.lua
+194: --完成任务及奖励配取
+195: function Task_Finish()
+196: 	local strButouTitle = "<color=green>捕头<color>：";
+197: 	local task_state = GetTask(TASK_KILLER_STATE_ID);
+198: 	if task_state == 2 then
+199: 		Say(strButouTitle.."我代官府上下以及各地百姓感谢阁下出手帮忙，这是你应得的奖励！",0);
+200: 		KillerAward();
+201: 		SetTask(TASK_KILLER_STATE_ID,0);--完成任务，任务状态置0
+202: 		SetTask(TASK_KILLER_DONUM_yanzheng,0);--完成任务，验证判断置0
+203: 		PlayerFunLib:AddTaskDaily(TASK_KILLER_DONUM, 1);--完成任务，次数加1
+204: 		--积分累计处理
+205: 		local nTotalPoint = GetTask(TASK_POINT_TOTAL);
+206: 		local nPointCoefficient = GetPointCoefficient();
+207: 		nTotalPoint = nTotalPoint + 100*nPointCoefficient;
+208: 		SetTask(TASK_POINT_TOTAL,nTotalPoint);
+209: 		--删去通缉令
+210: 		if GetItemCount(2,0,338) > 0 then
+211: 			DelItem(2,0,338,1,1);
+212: 		end;
+213: 	else
+214: 		Say(strButouTitle.."<color=green>捕头<color>：年纪轻轻就学会说谎，让你成了大侠还得了！！！",0);
+215: 	end;
+216: end;
+
+SOURCE: script/task/killer/killer_head.lua
+32: TASK_KILLER_STATE_ID        = 1100; -- 通缉任务状态
+33: TASK_KILLER_MAP_ID          = 1101; -- 地图ID
+34:                             
+35: TASK_KILLER_NPCMODE_ID      = 1102; -- 杀手模板ID
+36: TASK_KILLER_SURNAME_ID      = 1103; -- 杀手姓ID
+37: TASK_KILLER_FIRSTNAME_ID    = 1104; -- 杀手名ID
+38:                             
+39: TASK_KILLER_NPCINDEX_ID     = 1105; -- 临时生成的杀手索引
+40: TASK_KILLER_PAR_NPCINDEX_ID = 1106; -- 临时生成的杀手同伴索引
+41: TASK_KILLER_STATE_STAR      = 1107; -- 通缉任务开关 1 为开始；0 为关闭
+42: TASK_KILLER_DONUM           = 1108; -- 玩家完成通缉任务次数                          
+43: TAKS_KILLER_START_TIME      = 1109; -- 记录玩家开始任务的时间（日期）
+44: TASK_PLAYER_LEVEL						= 1110; -- 玩家接获任务时的等级
+45: TASK_TRIGGER_ID             = 1111; -- 记录生成杀手的地图触发器ID
+46: TASK_ACCEPT_TIME            = 1112; -- 记录玩家接获任务的时间（从1970年至今经过的秒数）
+47: TASK_KILLER_DONUM_LIMIT     = 1113; -- 记录该地图上所有玩家接获任务次数
+48: TASK_USEYANHUO_TIME         = 1114; -- 记录使用传信烟火的时间
+49: TASK_POINT_TOTAL            = 1115; -- 记录玩家通缉任务积分
+63: --通缉任务积分系数等级对应表
+64: KillerPointData = {
+65: 	[20]={1.0},
+66: 	[25]={1.1},
+67: 	[30]={1.2},
+68: 	[35]={1.3},
+69: 	[40]={1.4},
+70: 	[45]={1.5},
+71: 	[50]={1.6},
+72: 	[55]={1.7},
+73: 	[60]={1.8},
+74: 	[65]={1.9},
+75: 	[70]={2.0},
+76: 	[75]={2.1},
+77: 	[80]={2.2},
+78: 	[85]={2.3},
+79: 	[90]={2.4},
+80: 	[95]={2.5},
+81: }
+396: --杀死杀手的奖励
+397: function KillerAward()
+398: 	local nLevel = GetTask(TASK_PLAYER_LEVEL);
+399: 	local nExp = GetTask(TASK_PLAYER_LEVEL)*GetTask(TASK_PLAYER_LEVEL)*80;
+400: 	local nMoney = 2*10000
+401: 	local nReputation = 10
+402: 	if gf_Judge_Room_Weight(1,100,"") ~= 1 then
+403: 		return 0;
+404: 	end
+405: --	gf_Modify("Exp",nExp);
+406: 	gf_Modify("Money",nMoney);
+407: 	ModifyReputation(nReputation,0);
+408: --	EventAddMaterial(1); -- Event
+409: 	tAllAward[17]:giveClause();
+410: end;
+446: -- 获取玩家积分系数
+447: function GetPointCoefficient()
+448: 	local nLevel = GetTask(TASK_PLAYER_LEVEL);
+449: 	local nTaskLevel = floor(nLevel/10)*10
+450: 	local nLevelCoefficient = 0;
+451: 	if nLevel-nTaskLevel > 5 then	
+452: 		nTaskLevel = nTaskLevel + 5;
+453: 	end;
+454: 	if nTaskLevel~=0  then
+455: 		nLevelCoefficient = KillerPointData[nTaskLevel][1];
+456: 	end;
+457: 	if nLevelCoefficient~=nil then
+458: 	end
+459: 	return 	nLevelCoefficient 
+460: end;

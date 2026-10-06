@@ -1,0 +1,126 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000e3e96b <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x330e7>:
+  e3e96b:	55                   	push   rbp
+  e3e96c:	48 89 e5             	mov    rbp,rsp
+  e3e96f:	53                   	push   rbx
+  e3e970:	48 83 ec 48          	sub    rsp,0x48
+  e3e974:	48 89 7d c8          	mov    QWORD PTR [rbp-0x38],rdi
+  e3e978:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e3e97c:	48 89 c7             	mov    rdi,rax
+  e3e97f:	e8 73 63 14 00       	call   f84cf7 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x33b3>
+  e3e984:	83 f8 03             	cmp    eax,0x3
+  e3e987:	0f 9e c0             	setle  al
+  e3e98a:	84 c0                	test   al,al
+  e3e98c:	74 16                	je     e3e9a4 <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x33120>
+  e3e98e:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e3e992:	48 89 c7             	mov    rdi,rax
+  e3e995:	e8 18 70 14 00       	call   f859b2 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x406e>
+  e3e99a:	b8 01 00 00 00       	mov    eax,0x1
+  e3e99f:	e9 78 01 00 00       	jmp    e3eb1c <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x33298>
+  e3e9a4:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e3e9a8:	be 01 00 00 00       	mov    esi,0x1
+  e3e9ad:	48 89 c7             	mov    rdi,rax
+  e3e9b0:	e8 e5 6c 14 00       	call   f8569a <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3d56>
+  e3e9b5:	f2 0f 2c c0          	cvttsd2si eax,xmm0
+  e3e9b9:	89 45 d0             	mov    DWORD PTR [rbp-0x30],eax
+  e3e9bc:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e3e9c0:	be 02 00 00 00       	mov    esi,0x2
+  e3e9c5:	48 89 c7             	mov    rdi,rax
+  e3e9c8:	e8 cd 6c 14 00       	call   f8569a <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3d56>
+  e3e9cd:	f2 0f 2c c0          	cvttsd2si eax,xmm0
+  e3e9d1:	89 45 d4             	mov    DWORD PTR [rbp-0x2c],eax
+  e3e9d4:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e3e9d8:	be 03 00 00 00       	mov    esi,0x3
+  e3e9dd:	48 89 c7             	mov    rdi,rax
+  e3e9e0:	e8 b5 6c 14 00       	call   f8569a <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3d56>
+  e3e9e5:	f2 0f 2c c0          	cvttsd2si eax,xmm0
+  e3e9e9:	89 45 d8             	mov    DWORD PTR [rbp-0x28],eax
+  e3e9ec:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e3e9f0:	be 04 00 00 00       	mov    esi,0x4
+  e3e9f5:	48 89 c7             	mov    rdi,rax
+  e3e9f8:	e8 9d 6c 14 00       	call   f8569a <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3d56>
+  e3e9fd:	f2 0f 2c c0          	cvttsd2si eax,xmm0
+  e3ea01:	89 45 dc             	mov    DWORD PTR [rbp-0x24],eax
+  e3ea04:	c7 45 e0 00 00 00 00 	mov    DWORD PTR [rbp-0x20],0x0
+  e3ea0b:	83 7d dc 00          	cmp    DWORD PTR [rbp-0x24],0x0
+  e3ea0f:	79 16                	jns    e3ea27 <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x331a3>
+  e3ea11:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e3ea15:	48 89 c7             	mov    rdi,rax
+  e3ea18:	e8 95 6f 14 00       	call   f859b2 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x406e>
+  e3ea1d:	b8 01 00 00 00       	mov    eax,0x1
+  e3ea22:	e9 f5 00 00 00       	jmp    e3eb1c <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x33298>
+  e3ea27:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e3ea2b:	48 89 c7             	mov    rdi,rax
+  e3ea2e:	e8 c4 62 14 00       	call   f84cf7 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x33b3>
+  e3ea33:	83 f8 04             	cmp    eax,0x4
+  e3ea36:	0f 9f c0             	setg   al
+  e3ea39:	84 c0                	test   al,al
+  e3ea3b:	74 18                	je     e3ea55 <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x331d1>
+  e3ea3d:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e3ea41:	be 05 00 00 00       	mov    esi,0x5
+  e3ea46:	48 89 c7             	mov    rdi,rax
+  e3ea49:	e8 4c 6c 14 00       	call   f8569a <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x3d56>
+  e3ea4e:	f2 0f 2c c0          	cvttsd2si eax,xmm0
+  e3ea52:	89 45 e0             	mov    DWORD PTR [rbp-0x20],eax
+  e3ea55:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e3ea59:	48 89 c7             	mov    rdi,rax
+  e3ea5c:	e8 09 68 ff ff       	call   e3526a <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x299e6>
+  e3ea61:	89 45 e4             	mov    DWORD PTR [rbp-0x1c],eax
+  e3ea64:	83 7d e4 00          	cmp    DWORD PTR [rbp-0x1c],0x0
+  e3ea68:	7f 1f                	jg     e3ea89 <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x33205>
+  e3ea6a:	81 7d e4 07 07 00 00 	cmp    DWORD PTR [rbp-0x1c],0x707
+  e3ea71:	7e 16                	jle    e3ea89 <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x33205>
+  e3ea73:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e3ea77:	48 89 c7             	mov    rdi,rax
+  e3ea7a:	e8 33 6f 14 00       	call   f859b2 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x406e>
+  e3ea7f:	b8 01 00 00 00       	mov    eax,0x1
+  e3ea84:	e9 93 00 00 00       	jmp    e3eb1c <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x33298>
+  e3ea89:	48 8b 05 38 fa 04 01 	mov    rax,QWORD PTR [rip+0x104fa38]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  e3ea90:	48 8b 80 e0 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9e0]
+  e3ea97:	8b 55 e4             	mov    edx,DWORD PTR [rbp-0x1c]
+  e3ea9a:	89 d6                	mov    esi,edx
+  e3ea9c:	48 89 c7             	mov    rdi,rax
+  e3ea9f:	e8 98 64 69 ff       	call   4d4f3c <_ZN9KBlueBossD1Ev@@Base+0x456>
+  e3eaa4:	48 89 45 e8          	mov    QWORD PTR [rbp-0x18],rax
+  e3eaa8:	48 83 7d e8 00       	cmp    QWORD PTR [rbp-0x18],0x0
+  e3eaad:	74 58                	je     e3eb07 <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x33283>
+  e3eaaf:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  e3eab3:	48 8d 98 a8 03 00 00 	lea    rbx,[rax+0x3a8]
+  e3eaba:	8b 7d dc             	mov    edi,DWORD PTR [rbp-0x24]
+  e3eabd:	8b 75 d8             	mov    esi,DWORD PTR [rbp-0x28]
+  e3eac0:	8b 55 d4             	mov    edx,DWORD PTR [rbp-0x2c]
+  e3eac3:	8b 45 d0             	mov    eax,DWORD PTR [rbp-0x30]
+  e3eac6:	8b 4d e0             	mov    ecx,DWORD PTR [rbp-0x20]
+  e3eac9:	89 0c 24             	mov    DWORD PTR [rsp],ecx
+  e3eacc:	41 89 f9             	mov    r9d,edi
+  e3eacf:	41 89 f0             	mov    r8d,esi
+  e3ead2:	89 d1                	mov    ecx,edx
+  e3ead4:	89 c2                	mov    edx,eax
+  e3ead6:	be 02 00 00 00       	mov    esi,0x2
+  e3eadb:	48 89 df             	mov    rdi,rbx
+  e3eade:	e8 3b b8 92 ff       	call   76a31e <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a74a>
+  e3eae3:	85 c0                	test   eax,eax
+  e3eae5:	0f 95 c0             	setne  al
+  e3eae8:	84 c0                	test   al,al
+  e3eaea:	74 1b                	je     e3eb07 <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x33283>
+  e3eaec:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e3eaf0:	f2 0f 10 05 50 25 71 	movsd  xmm0,QWORD PTR [rip+0x712550]        # 1551048 <__lzo_copyright@@Base+0x26505>
+  e3eaf7:	00 
+  e3eaf8:	48 89 c7             	mov    rdi,rax
+  e3eafb:	e8 04 6f 14 00       	call   f85a04 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x40c0>
+  e3eb00:	b8 01 00 00 00       	mov    eax,0x1
+  e3eb05:	eb 15                	jmp    e3eb1c <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x33298>
+  e3eb07:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e3eb0b:	66 0f 57 c0          	xorpd  xmm0,xmm0
+  e3eb0f:	48 89 c7             	mov    rdi,rax
+  e3eb12:	e8 ed 6e 14 00       	call   f85a04 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x40c0>
+  e3eb17:	b8 01 00 00 00       	mov    eax,0x1
+  e3eb1c:	48 83 c4 48          	add    rsp,0x48
+  e3eb20:	5b                   	pop    rbx
+  e3eb21:	c9                   	leave
+  e3eb22:	c3                   	ret

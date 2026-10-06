@@ -1,0 +1,39 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000005b8424:
+  5b8424:	48 8b 85 b8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x148]
+  5b842b:	0f b6 80 58 10 00 00 	movzx  eax,BYTE PTR [rax+0x1058]
+  5b8432:	84 c0                	test   al,al
+  5b8434:	0f 84 84 00 00 00    	je     5b84be
+  5b843a:	48 8b 85 b8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x148]
+  5b8441:	48 89 c7             	mov    rdi,rax
+  5b8444:	e8 93 1a f0 ff       	call   4b9edc
+  5b8449:	89 c2                	mov    edx,eax
+  5b844b:	48 8d 85 c0 fe ff ff 	lea    rax,[rbp-0x140]
+  5b8452:	48 8d 35 a5 f1 dc 00 	lea    rsi,[rip+0xdcf1a5]        # 13875fe
+  5b8459:	48 89 c7             	mov    rdi,rax
+  5b845c:	b8 00 00 00 00       	mov    eax,0x0
+  5b8461:	e8 52 3b e9 ff       	call   44bfb8
+  5b8466:	48 8b 45 a8          	mov    rax,QWORD PTR [rbp-0x58]
+  5b846a:	48 89 c7             	mov    rdi,rax
+  5b846d:	e8 6a 1a f0 ff       	call   4b9edc
+  5b8472:	89 c3                	mov    ebx,eax
+  5b8474:	48 8b 85 b8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x148]
+  5b847b:	44 8b 60 74          	mov    r12d,DWORD PTR [rax+0x74]
+  5b847f:	48 8b 85 b8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x148]
+  5b8486:	48 05 58 10 00 00    	add    rax,0x1058
+  5b848c:	48 89 c7             	mov    rdi,rax
+  5b848f:	e8 77 e3 99 00       	call   f5680b
+  5b8494:	48 8d 95 c0 fe ff ff 	lea    rdx,[rbp-0x140]
+  5b849b:	41 89 d9             	mov    r9d,ebx
+  5b849e:	45 89 e0             	mov    r8d,r12d
+  5b84a1:	48 89 d1             	mov    rcx,rdx
+  5b84a4:	48 8d 15 2e f4 dc 00 	lea    rdx,[rip+0xdcf42e]        # 13878d9
+  5b84ab:	48 8d 35 0d f4 dc 00 	lea    rsi,[rip+0xdcf40d]        # 13878bf
+  5b84b2:	89 c7                	mov    edi,eax
+  5b84b4:	b8 00 00 00 00       	mov    eax,0x0
+  5b84b9:	e8 57 57 23 00       	call   7edc15

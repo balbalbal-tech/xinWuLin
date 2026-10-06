@@ -1,0 +1,1242 @@
+{
+  "scope": "literal Include/Import graph only; no dynamic, preloaded globals, or native loading asserted",
+  "files": [
+    "script/class/clause2.lua",
+    "script/class/clause3.lua",
+    "script/class/ktabfile.lua",
+    "script/class/mem.lua",
+    "script/global/autoexec.lua",
+    "script/isolate/functions/old_sys/main.lua",
+    "script/ks2vng/lib/globalfunctions.lua",
+    "script/lib/dailogsay.lua",
+    "script/lib/define.lua",
+    "script/lib/functionlib.lua",
+    "script/lib/globalfunctions.lua",
+    "script/lib/hash_callback.lua",
+    "script/lib/itemfunctions.lua",
+    "script/lib/lingshi_head.lua",
+    "script/lib/missionfunctions.lua",
+    "script/lib/playerfunlib.lua",
+    "script/lib/string.lua",
+    "script/lib/task_id_manage.lua",
+    "script/lib/teamfunctions.lua",
+    "script/lib/time.lua",
+    "script/lib/title.lua",
+    "script/lib/xoyobi.lua",
+    "script/meridian/meridian_script_api.lua",
+    "script/online/viet_event/vng_task_control.lua",
+    "script/online_activites/reborn/tongban/strings.lua",
+    "script/online_activites/task_values.lua",
+    "script/server_allaward.lua",
+    "script/shinynight_head.lua",
+    "script/system_switch_config.lua",
+    "script/task/killer/cangbaotu_head.lua",
+    "script/task/killer/killer_fight.lua",
+    "script/task/killer/killer_head.lua",
+    "script/task/killer/killer_talk.lua",
+    "script/task/killer/killyanzheng.lua",
+    "script/task/npc/小黑野猪.lua",
+    "script/task/tasklink/killtrigger.lua",
+    "script/task/world/task_award.lua",
+    "script/task/world/task_head.lua",
+    "script/task_access_code_def.lua",
+    "script/tmp_task_id_def.lua",
+    "script/vng/define_vng.lua",
+    "script/vng/lib/vnglib_function.lua",
+    "script/中原二区/成都/npc/捕头.lua",
+    "settings/item/quest.txt",
+    "settings/static_script/lib/globalfunction/gf_award.lua",
+    "settings/static_script/lib/globalfunction/gf_room_weight.lua",
+    "settings/static_script/lib/globalfunction/gf_task.lua",
+    "settings/static_script/lib/itemfunctions.lua",
+    "settings/static_script/lib/teamfunctions.lua",
+    "settings/static_script/online/general_award_group.lua"
+  ],
+  "edges": [
+    {
+      "source": "script/lib/playerfunlib.lua",
+      "line": 8,
+      "kind": "Include",
+      "target": "script/lib/functionlib.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/playerfunlib.lua",
+      "line": 9,
+      "kind": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killyanzheng.lua",
+      "line": 1,
+      "kind": "Include",
+      "target": "script/class/ktabfile.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killyanzheng.lua",
+      "line": 2,
+      "kind": "Include",
+      "target": "script/task/world/task_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/functionlib.lua",
+      "line": 1,
+      "kind": "Include",
+      "target": "script/lib/string.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/world/task_head.lua",
+      "line": 22,
+      "kind": "Include",
+      "target": "script/lib/string.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/world/task_award.lua",
+      "line": 6,
+      "kind": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/world/task_award.lua",
+      "line": 2155,
+      "kind": "Include",
+      "target": "script/class/ktabfile.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/task_id_manage.lua",
+      "line": 1,
+      "kind": "Import",
+      "target": "script/class/mem.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/dailogsay.lua",
+      "line": 22,
+      "kind": "Include",
+      "target": "script/lib/string.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/title.lua",
+      "line": 1,
+      "kind": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/xoyobi.lua",
+      "line": 8,
+      "kind": "Include",
+      "target": "script/lib/string.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/xoyobi.lua",
+      "line": 9,
+      "kind": "Include",
+      "target": "script/lib/define.lua",
+      "present": true
+    },
+    {
+      "source": "script/class/ktabfile.lua",
+      "line": 27,
+      "kind": "Import",
+      "target": "script/class/mem.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/define.lua",
+      "line": 1,
+      "kind": "Import",
+      "target": "script/tmp_task_id_def.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/itemfunctions.lua",
+      "line": 1,
+      "kind": "Import",
+      "target": "settings/static_script/lib/itemfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/cangbaotu_head.lua",
+      "line": 10,
+      "kind": "Include",
+      "target": "script/task/killer/killer_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/ks2vng/lib/globalfunctions.lua",
+      "line": 1,
+      "kind": "Import",
+      "target": "script/vng/lib/vnglib_function.lua",
+      "present": true
+    },
+    {
+      "source": "script/meridian/meridian_script_api.lua",
+      "line": 3,
+      "kind": "Import",
+      "target": "script/system_switch_config.lua",
+      "present": true
+    },
+    {
+      "source": "script/vng/lib/vnglib_function.lua",
+      "line": 4,
+      "kind": "Include",
+      "target": "script/online/viet_event/vng_task_control.lua",
+      "present": true
+    },
+    {
+      "source": "script/online/viet_event/vng_task_control.lua",
+      "line": 4,
+      "kind": "Include",
+      "target": "script/vng/define_vng.lua",
+      "present": true
+    },
+    {
+      "source": "script/server_allaward.lua",
+      "line": 1,
+      "kind": "Include",
+      "target": "script/class/clause3.lua",
+      "present": true
+    },
+    {
+      "source": "script/server_allaward.lua",
+      "line": 2,
+      "kind": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/server_allaward.lua",
+      "line": 3,
+      "kind": "Include",
+      "target": "script/lib/itemfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/server_allaward.lua",
+      "line": 4,
+      "kind": "Include",
+      "target": "script/task/killer/killer_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/server_allaward.lua",
+      "line": 5,
+      "kind": "Include",
+      "target": "script/task/killer/cangbaotu_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 3,
+      "kind": "Import",
+      "target": "script/lib/missionfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 4,
+      "kind": "Import",
+      "target": "settings/static_script/lib/teamfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 5,
+      "kind": "Import",
+      "target": "script/lib/time.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 6,
+      "kind": "Import",
+      "target": "script/lib/string.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 7,
+      "kind": "Import",
+      "target": "script/lib/lingshi_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 8,
+      "kind": "Import",
+      "target": "script/online_activites/task_values.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 9,
+      "kind": "Import",
+      "target": "script/online_activites/reborn/tongban/strings.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 10,
+      "kind": "Import",
+      "target": "script/class/ktabfile.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 11,
+      "kind": "Import",
+      "target": "script/ks2vng/lib/globalfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 12,
+      "kind": "Import",
+      "target": "settings/static_script/online/general_award_group.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 13,
+      "kind": "Import",
+      "target": "script/meridian/meridian_script_api.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 14,
+      "kind": "Import",
+      "target": "script/task_access_code_def.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 15,
+      "kind": "Import",
+      "target": "script/tmp_task_id_def.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 16,
+      "kind": "Include",
+      "target": "script/lib/dailogsay.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 17,
+      "kind": "Import",
+      "target": "script/lib/teamfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 18,
+      "kind": "Import",
+      "target": "script/lib/define.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 19,
+      "kind": "Include",
+      "target": "script/lib/title.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 25,
+      "kind": "Import",
+      "target": "settings/static_script/lib/globalfunction/gf_task.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 26,
+      "kind": "Import",
+      "target": "settings/static_script/lib/globalfunction/gf_room_weight.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 27,
+      "kind": "Include",
+      "target": "script/lib/xoyobi.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 28,
+      "kind": "Import",
+      "target": "settings/static_script/lib/globalfunction/gf_award.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 29,
+      "kind": "Include",
+      "target": "script/lib/playerfunlib.lua",
+      "present": true
+    },
+    {
+      "source": "script/class/clause2.lua",
+      "line": 19,
+      "kind": "Import",
+      "target": "script/class/mem.lua",
+      "present": true
+    },
+    {
+      "source": "script/class/clause2.lua",
+      "line": 20,
+      "kind": "Import",
+      "target": "script/lib/globalfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/class/clause2.lua",
+      "line": 21,
+      "kind": "Include",
+      "target": "script/lib/hash_callback.lua",
+      "present": true
+    },
+    {
+      "source": "script/class/clause3.lua",
+      "line": 23,
+      "kind": "Import",
+      "target": "script/class/mem.lua",
+      "present": true
+    },
+    {
+      "source": "script/class/clause3.lua",
+      "line": 24,
+      "kind": "Import",
+      "target": "script/lib/globalfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/class/clause3.lua",
+      "line": 25,
+      "kind": "Include",
+      "target": "script/lib/hash_callback.lua",
+      "present": true
+    },
+    {
+      "source": "script/class/clause3.lua",
+      "line": 26,
+      "kind": "Include",
+      "target": "script/class/clause2.lua",
+      "present": true
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 2,
+      "kind": "Include",
+      "target": "script/online/春节活动/newyear_head.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 3,
+      "kind": "Include",
+      "target": "script/online/qingrenyuanxiao/qryx_head.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 4,
+      "kind": "Include",
+      "target": "script/online/zgc_public_fun.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 5,
+      "kind": "Include",
+      "target": "script/online/viet_event/longhu/head.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 6,
+      "kind": "Include",
+      "target": "script/online/viet_event/200907/eventopen.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 7,
+      "kind": "Include",
+      "target": "script/lib/missionfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 8,
+      "kind": "Include",
+      "target": "script/online/viet_event/vng_task_control.lua",
+      "present": true
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 9,
+      "kind": "Include",
+      "target": "script/online/viet_event/nationality/head.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 10,
+      "kind": "Include",
+      "target": "script/class/ktabfile.lua",
+      "present": true
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 11,
+      "kind": "Include",
+      "target": "script/system_switch_config.lua",
+      "present": true
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 12,
+      "kind": "Include",
+      "target": "script/online/liangshanboss/lsb_head.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 13,
+      "kind": "Include",
+      "target": "script/online/olympic/oly_head.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 14,
+      "kind": "Include",
+      "target": "script/online/qianhe_tower/qht_head.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 15,
+      "kind": "Include",
+      "target": "script/vng/config/newserver.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 16,
+      "kind": "Include",
+      "target": "settings/static_script/exchg_server/exchange_server_func.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 17,
+      "kind": "Include",
+      "target": "script/missions/kuafu_battle/kf_head.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 18,
+      "kind": "Include",
+      "target": "script/equip_feed/equip_feed_npc.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 19,
+      "kind": "Include",
+      "target": "script/online/tong_feast/tf_head.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 20,
+      "kind": "Include",
+      "target": "script/vng/config/vng_feature.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 21,
+      "kind": "Include",
+      "target": "script/online/spring2014/sp_head.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 22,
+      "kind": "Include",
+      "target": "settings/static_script/gem/imp_npc_gem.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 23,
+      "kind": "Include",
+      "target": "script/misc/observer/observer_head.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 24,
+      "kind": "Include",
+      "target": "script/三国势力/shilijieyin.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 25,
+      "kind": "Include",
+      "target": "script/西南区/玉融峰/addnpcandtrap.lua",
+      "present": false
+    },
+    {
+      "source": "script/global/autoexec.lua",
+      "line": 26,
+      "kind": "Include",
+      "target": "script/missions/tianmenzhen/tmz_head.lua",
+      "present": false
+    },
+    {
+      "source": "script/task/killer/killer_fight.lua",
+      "line": 7,
+      "kind": "Include",
+      "target": "script/task/killer/killer_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killer_fight.lua",
+      "line": 8,
+      "kind": "Include",
+      "target": "script/lib/lingshi_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killer_head.lua",
+      "line": 8,
+      "kind": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killer_head.lua",
+      "line": 9,
+      "kind": "Include",
+      "target": "script/class/clause3.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killer_head.lua",
+      "line": 11,
+      "kind": "Include",
+      "target": "script/class/ktabfile.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killer_head.lua",
+      "line": 13,
+      "kind": "Include",
+      "target": "script/lib/string.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killer_head.lua",
+      "line": 14,
+      "kind": "Include",
+      "target": "script/shinynight_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killer_head.lua",
+      "line": 15,
+      "kind": "Include",
+      "target": "script/server_allaward.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killer_talk.lua",
+      "line": 7,
+      "kind": "Include",
+      "target": "script/task/killer/killer_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/中原二区/成都/npc/捕头.lua",
+      "line": 5,
+      "kind": "Include",
+      "target": "script/task/killer/killer_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/中原二区/成都/npc/捕头.lua",
+      "line": 6,
+      "kind": "Include",
+      "target": "script/task/killer/killyanzheng.lua",
+      "present": true
+    },
+    {
+      "source": "script/中原二区/成都/npc/捕头.lua",
+      "line": 7,
+      "kind": "Include",
+      "target": "script/task/world/task_award.lua",
+      "present": true
+    },
+    {
+      "source": "script/中原二区/成都/npc/捕头.lua",
+      "line": 8,
+      "kind": "Include",
+      "target": "script/system_switch_config.lua",
+      "present": true
+    },
+    {
+      "source": "script/isolate/functions/old_sys/main.lua",
+      "line": 8,
+      "kind": "Include",
+      "target": "settings/static_script/isolate/base/isolate_base.lua",
+      "present": false
+    },
+    {
+      "source": "script/isolate/functions/old_sys/main.lua",
+      "line": 9,
+      "kind": "Include",
+      "target": "script/system_switch_config.lua",
+      "present": true
+    }
+  ],
+  "missing": [
+    "script/equip_feed/equip_feed_npc.lua",
+    "script/misc/observer/observer_head.lua",
+    "script/missions/kuafu_battle/kf_head.lua",
+    "script/missions/tianmenzhen/tmz_head.lua",
+    "script/online/liangshanboss/lsb_head.lua",
+    "script/online/olympic/oly_head.lua",
+    "script/online/qianhe_tower/qht_head.lua",
+    "script/online/qingrenyuanxiao/qryx_head.lua",
+    "script/online/spring2014/sp_head.lua",
+    "script/online/tong_feast/tf_head.lua",
+    "script/online/viet_event/200907/eventopen.lua",
+    "script/online/viet_event/longhu/head.lua",
+    "script/online/viet_event/nationality/head.lua",
+    "script/online/zgc_public_fun.lua",
+    "script/online/春节活动/newyear_head.lua",
+    "script/vng/config/newserver.lua",
+    "script/vng/config/vng_feature.lua",
+    "script/三国势力/shilijieyin.lua",
+    "script/西南区/玉融峰/addnpcandtrap.lua",
+    "settings/static_script/exchg_server/exchange_server_func.lua",
+    "settings/static_script/gem/imp_npc_gem.lua",
+    "settings/static_script/isolate/base/isolate_base.lua"
+  ],
+  "root": "script/中原二区/成都/npc/捕头.lua",
+  "reachable": [
+    "script/class/clause2.lua",
+    "script/class/clause3.lua",
+    "script/class/ktabfile.lua",
+    "script/class/mem.lua",
+    "script/ks2vng/lib/globalfunctions.lua",
+    "script/lib/dailogsay.lua",
+    "script/lib/define.lua",
+    "script/lib/functionlib.lua",
+    "script/lib/globalfunctions.lua",
+    "script/lib/hash_callback.lua",
+    "script/lib/itemfunctions.lua",
+    "script/lib/lingshi_head.lua",
+    "script/lib/missionfunctions.lua",
+    "script/lib/playerfunlib.lua",
+    "script/lib/string.lua",
+    "script/lib/teamfunctions.lua",
+    "script/lib/time.lua",
+    "script/lib/title.lua",
+    "script/lib/xoyobi.lua",
+    "script/meridian/meridian_script_api.lua",
+    "script/online/viet_event/vng_task_control.lua",
+    "script/online_activites/reborn/tongban/strings.lua",
+    "script/online_activites/task_values.lua",
+    "script/server_allaward.lua",
+    "script/shinynight_head.lua",
+    "script/system_switch_config.lua",
+    "script/task/killer/cangbaotu_head.lua",
+    "script/task/killer/killer_head.lua",
+    "script/task/killer/killyanzheng.lua",
+    "script/task/world/task_award.lua",
+    "script/task/world/task_head.lua",
+    "script/task_access_code_def.lua",
+    "script/tmp_task_id_def.lua",
+    "script/vng/define_vng.lua",
+    "script/vng/lib/vnglib_function.lua",
+    "script/中原二区/成都/npc/捕头.lua",
+    "settings/static_script/lib/globalfunction/gf_award.lua",
+    "settings/static_script/lib/globalfunction/gf_room_weight.lua",
+    "settings/static_script/lib/globalfunction/gf_task.lua",
+    "settings/static_script/lib/itemfunctions.lua",
+    "settings/static_script/lib/teamfunctions.lua",
+    "settings/static_script/online/general_award_group.lua"
+  ],
+  "reachableEdges": [
+    {
+      "source": "script/lib/playerfunlib.lua",
+      "line": 8,
+      "kind": "Include",
+      "target": "script/lib/functionlib.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/playerfunlib.lua",
+      "line": 9,
+      "kind": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killyanzheng.lua",
+      "line": 1,
+      "kind": "Include",
+      "target": "script/class/ktabfile.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killyanzheng.lua",
+      "line": 2,
+      "kind": "Include",
+      "target": "script/task/world/task_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/functionlib.lua",
+      "line": 1,
+      "kind": "Include",
+      "target": "script/lib/string.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/world/task_head.lua",
+      "line": 22,
+      "kind": "Include",
+      "target": "script/lib/string.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/world/task_award.lua",
+      "line": 6,
+      "kind": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/world/task_award.lua",
+      "line": 2155,
+      "kind": "Include",
+      "target": "script/class/ktabfile.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/dailogsay.lua",
+      "line": 22,
+      "kind": "Include",
+      "target": "script/lib/string.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/title.lua",
+      "line": 1,
+      "kind": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/xoyobi.lua",
+      "line": 8,
+      "kind": "Include",
+      "target": "script/lib/string.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/xoyobi.lua",
+      "line": 9,
+      "kind": "Include",
+      "target": "script/lib/define.lua",
+      "present": true
+    },
+    {
+      "source": "script/class/ktabfile.lua",
+      "line": 27,
+      "kind": "Import",
+      "target": "script/class/mem.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/define.lua",
+      "line": 1,
+      "kind": "Import",
+      "target": "script/tmp_task_id_def.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/itemfunctions.lua",
+      "line": 1,
+      "kind": "Import",
+      "target": "settings/static_script/lib/itemfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/cangbaotu_head.lua",
+      "line": 10,
+      "kind": "Include",
+      "target": "script/task/killer/killer_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/ks2vng/lib/globalfunctions.lua",
+      "line": 1,
+      "kind": "Import",
+      "target": "script/vng/lib/vnglib_function.lua",
+      "present": true
+    },
+    {
+      "source": "script/meridian/meridian_script_api.lua",
+      "line": 3,
+      "kind": "Import",
+      "target": "script/system_switch_config.lua",
+      "present": true
+    },
+    {
+      "source": "script/vng/lib/vnglib_function.lua",
+      "line": 4,
+      "kind": "Include",
+      "target": "script/online/viet_event/vng_task_control.lua",
+      "present": true
+    },
+    {
+      "source": "script/online/viet_event/vng_task_control.lua",
+      "line": 4,
+      "kind": "Include",
+      "target": "script/vng/define_vng.lua",
+      "present": true
+    },
+    {
+      "source": "script/server_allaward.lua",
+      "line": 1,
+      "kind": "Include",
+      "target": "script/class/clause3.lua",
+      "present": true
+    },
+    {
+      "source": "script/server_allaward.lua",
+      "line": 2,
+      "kind": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/server_allaward.lua",
+      "line": 3,
+      "kind": "Include",
+      "target": "script/lib/itemfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/server_allaward.lua",
+      "line": 4,
+      "kind": "Include",
+      "target": "script/task/killer/killer_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/server_allaward.lua",
+      "line": 5,
+      "kind": "Include",
+      "target": "script/task/killer/cangbaotu_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 3,
+      "kind": "Import",
+      "target": "script/lib/missionfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 4,
+      "kind": "Import",
+      "target": "settings/static_script/lib/teamfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 5,
+      "kind": "Import",
+      "target": "script/lib/time.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 6,
+      "kind": "Import",
+      "target": "script/lib/string.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 7,
+      "kind": "Import",
+      "target": "script/lib/lingshi_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 8,
+      "kind": "Import",
+      "target": "script/online_activites/task_values.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 9,
+      "kind": "Import",
+      "target": "script/online_activites/reborn/tongban/strings.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 10,
+      "kind": "Import",
+      "target": "script/class/ktabfile.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 11,
+      "kind": "Import",
+      "target": "script/ks2vng/lib/globalfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 12,
+      "kind": "Import",
+      "target": "settings/static_script/online/general_award_group.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 13,
+      "kind": "Import",
+      "target": "script/meridian/meridian_script_api.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 14,
+      "kind": "Import",
+      "target": "script/task_access_code_def.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 15,
+      "kind": "Import",
+      "target": "script/tmp_task_id_def.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 16,
+      "kind": "Include",
+      "target": "script/lib/dailogsay.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 17,
+      "kind": "Import",
+      "target": "script/lib/teamfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 18,
+      "kind": "Import",
+      "target": "script/lib/define.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 19,
+      "kind": "Include",
+      "target": "script/lib/title.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 25,
+      "kind": "Import",
+      "target": "settings/static_script/lib/globalfunction/gf_task.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 26,
+      "kind": "Import",
+      "target": "settings/static_script/lib/globalfunction/gf_room_weight.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 27,
+      "kind": "Include",
+      "target": "script/lib/xoyobi.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 28,
+      "kind": "Import",
+      "target": "settings/static_script/lib/globalfunction/gf_award.lua",
+      "present": true
+    },
+    {
+      "source": "script/lib/globalfunctions.lua",
+      "line": 29,
+      "kind": "Include",
+      "target": "script/lib/playerfunlib.lua",
+      "present": true
+    },
+    {
+      "source": "script/class/clause2.lua",
+      "line": 19,
+      "kind": "Import",
+      "target": "script/class/mem.lua",
+      "present": true
+    },
+    {
+      "source": "script/class/clause2.lua",
+      "line": 20,
+      "kind": "Import",
+      "target": "script/lib/globalfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/class/clause2.lua",
+      "line": 21,
+      "kind": "Include",
+      "target": "script/lib/hash_callback.lua",
+      "present": true
+    },
+    {
+      "source": "script/class/clause3.lua",
+      "line": 23,
+      "kind": "Import",
+      "target": "script/class/mem.lua",
+      "present": true
+    },
+    {
+      "source": "script/class/clause3.lua",
+      "line": 24,
+      "kind": "Import",
+      "target": "script/lib/globalfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/class/clause3.lua",
+      "line": 25,
+      "kind": "Include",
+      "target": "script/lib/hash_callback.lua",
+      "present": true
+    },
+    {
+      "source": "script/class/clause3.lua",
+      "line": 26,
+      "kind": "Include",
+      "target": "script/class/clause2.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killer_head.lua",
+      "line": 8,
+      "kind": "Include",
+      "target": "script/lib/globalfunctions.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killer_head.lua",
+      "line": 9,
+      "kind": "Include",
+      "target": "script/class/clause3.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killer_head.lua",
+      "line": 11,
+      "kind": "Include",
+      "target": "script/class/ktabfile.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killer_head.lua",
+      "line": 13,
+      "kind": "Include",
+      "target": "script/lib/string.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killer_head.lua",
+      "line": 14,
+      "kind": "Include",
+      "target": "script/shinynight_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/task/killer/killer_head.lua",
+      "line": 15,
+      "kind": "Include",
+      "target": "script/server_allaward.lua",
+      "present": true
+    },
+    {
+      "source": "script/中原二区/成都/npc/捕头.lua",
+      "line": 5,
+      "kind": "Include",
+      "target": "script/task/killer/killer_head.lua",
+      "present": true
+    },
+    {
+      "source": "script/中原二区/成都/npc/捕头.lua",
+      "line": 6,
+      "kind": "Include",
+      "target": "script/task/killer/killyanzheng.lua",
+      "present": true
+    },
+    {
+      "source": "script/中原二区/成都/npc/捕头.lua",
+      "line": 7,
+      "kind": "Include",
+      "target": "script/task/world/task_award.lua",
+      "present": true
+    },
+    {
+      "source": "script/中原二区/成都/npc/捕头.lua",
+      "line": 8,
+      "kind": "Include",
+      "target": "script/system_switch_config.lua",
+      "present": true
+    }
+  ],
+  "reachableMissing": []
+}

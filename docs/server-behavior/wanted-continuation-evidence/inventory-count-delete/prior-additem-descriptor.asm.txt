@@ -1,0 +1,42 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000999a87 <_ZN22KRelayShareDataProcessD1Ev@@Base+0x845d>:
+  999a87:	48 8d 85 20 ff ff ff 	lea    rax,[rbp-0xe0]
+  999a8e:	ba 44 00 00 00       	mov    edx,0x44
+  999a93:	be 00 00 00 00       	mov    esi,0x0
+  999a98:	48 89 c7             	mov    rdi,rax
+  999a9b:	e8 c8 17 ab ff       	call   44b268 <memset@plt>
+  999aa0:	8b 85 70 ff ff ff    	mov    eax,DWORD PTR [rbp-0x90]
+  999aa6:	89 85 20 ff ff ff    	mov    DWORD PTR [rbp-0xe0],eax
+  999aac:	8b 85 74 ff ff ff    	mov    eax,DWORD PTR [rbp-0x8c]
+  999ab2:	89 85 24 ff ff ff    	mov    DWORD PTR [rbp-0xdc],eax
+  999ab8:	8b 85 78 ff ff ff    	mov    eax,DWORD PTR [rbp-0x88]
+  999abe:	89 85 28 ff ff ff    	mov    DWORD PTR [rbp-0xd8],eax
+  999ac4:	8b 85 7c ff ff ff    	mov    eax,DWORD PTR [rbp-0x84]
+  999aca:	89 85 2c ff ff ff    	mov    DWORD PTR [rbp-0xd4],eax
+  999ad0:	8b 45 80             	mov    eax,DWORD PTR [rbp-0x80]
+  999ad3:	89 85 30 ff ff ff    	mov    DWORD PTR [rbp-0xd0],eax
+  999ad9:	8b 45 84             	mov    eax,DWORD PTR [rbp-0x7c]
+  999adc:	89 85 40 ff ff ff    	mov    DWORD PTR [rbp-0xc0],eax
+  999ae2:	8b 45 88             	mov    eax,DWORD PTR [rbp-0x78]
+  999ae5:	89 85 34 ff ff ff    	mov    DWORD PTR [rbp-0xcc],eax
+  999aeb:	8b 45 8c             	mov    eax,DWORD PTR [rbp-0x74]
+  999aee:	89 85 44 ff ff ff    	mov    DWORD PTR [rbp-0xbc],eax
+  999af4:	8b 45 90             	mov    eax,DWORD PTR [rbp-0x70]
+  999af7:	89 85 38 ff ff ff    	mov    DWORD PTR [rbp-0xc8],eax
+  999afd:	8b 45 94             	mov    eax,DWORD PTR [rbp-0x6c]
+  999b00:	89 85 48 ff ff ff    	mov    DWORD PTR [rbp-0xb8],eax
+  999b06:	8b 45 98             	mov    eax,DWORD PTR [rbp-0x68]
+  999b09:	89 85 3c ff ff ff    	mov    DWORD PTR [rbp-0xc4],eax
+  999b0f:	8b 45 9c             	mov    eax,DWORD PTR [rbp-0x64]
+  999b12:	89 85 4c ff ff ff    	mov    DWORD PTR [rbp-0xb4],eax
+  999b18:	8b 45 a0             	mov    eax,DWORD PTR [rbp-0x60]
+  999b1b:	89 85 50 ff ff ff    	mov    DWORD PTR [rbp-0xb0],eax
+  999b21:	8b 45 a4             	mov    eax,DWORD PTR [rbp-0x5c]
+  999b24:	89 85 54 ff ff ff    	mov    DWORD PTR [rbp-0xac],eax
+  999b2a:	8b 45 a8             	mov    eax,DWORD PTR [rbp-0x58]
+  999b2d:	89 85 58 ff ff ff    	mov    DWORD PTR [rbp-0xa8],eax

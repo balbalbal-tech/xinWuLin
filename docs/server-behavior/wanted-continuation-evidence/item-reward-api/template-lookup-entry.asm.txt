@@ -1,0 +1,92 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000077aea6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x4b2d2>:
+  77aea6:	55                   	push   rbp
+  77aea7:	48 89 e5             	mov    rbp,rsp
+  77aeaa:	53                   	push   rbx
+  77aeab:	48 81 ec 58 01 00 00 	sub    rsp,0x158
+  77aeb2:	48 89 bd b8 fe ff ff 	mov    QWORD PTR [rbp-0x148],rdi
+  77aeb9:	89 b5 b4 fe ff ff    	mov    DWORD PTR [rbp-0x14c],esi
+  77aebf:	89 95 b0 fe ff ff    	mov    DWORD PTR [rbp-0x150],edx
+  77aec5:	89 8d ac fe ff ff    	mov    DWORD PTR [rbp-0x154],ecx
+  77aecb:	44 89 85 a8 fe ff ff 	mov    DWORD PTR [rbp-0x158],r8d
+  77aed2:	4c 89 8d a0 fe ff ff 	mov    QWORD PTR [rbp-0x160],r9
+  77aed9:	8b 8d ac fe ff ff    	mov    ecx,DWORD PTR [rbp-0x154]
+  77aedf:	8b 95 b0 fe ff ff    	mov    edx,DWORD PTR [rbp-0x150]
+  77aee5:	8b 85 b4 fe ff ff    	mov    eax,DWORD PTR [rbp-0x14c]
+  77aeeb:	89 c6                	mov    esi,eax
+  77aeed:	48 8b 05 6c 27 71 01 	mov    rax,QWORD PTR [rip+0x171276c]        # 1e8d660 <g_ItemTemplate@@Base-0xaa9d40>
+  77aef4:	48 89 c7             	mov    rdi,rax
+  77aef7:	e8 c6 16 01 00       	call   78c5c2 <_ZN13KItemTemplateD1Ev@@Base+0x25d8>
+  77aefc:	48 8d 95 c0 fe ff ff 	lea    rdx,[rbp-0x140]
+  77af03:	b9 22 00 00 00       	mov    ecx,0x22
+  77af08:	48 89 d7             	mov    rdi,rdx
+  77af0b:	48 89 c6             	mov    rsi,rax
+  77af0e:	f3 48 a5             	rep movs QWORD PTR es:[rdi],QWORD PTR ds:[rsi]
+  77af11:	48 89 f0             	mov    rax,rsi
+  77af14:	48 89 fa             	mov    rdx,rdi
+  77af17:	8b 08                	mov    ecx,DWORD PTR [rax]
+  77af19:	89 0a                	mov    DWORD PTR [rdx],ecx
+  77af1b:	48 83 c2 04          	add    rdx,0x4
+  77af1f:	48 83 c0 04          	add    rax,0x4
+  77af23:	8b 8d ac fe ff ff    	mov    ecx,DWORD PTR [rbp-0x154]
+  77af29:	8b 95 b0 fe ff ff    	mov    edx,DWORD PTR [rbp-0x150]
+  77af2f:	8b 85 b4 fe ff ff    	mov    eax,DWORD PTR [rbp-0x14c]
+  77af35:	89 c6                	mov    esi,eax
+  77af37:	48 8b 05 22 27 71 01 	mov    rax,QWORD PTR [rip+0x1712722]        # 1e8d660 <g_ItemTemplate@@Base-0xaa9d40>
+  77af3e:	48 89 c7             	mov    rdi,rax
+  77af41:	e8 32 17 01 00       	call   78c678 <_ZN13KItemTemplateD1Ev@@Base+0x268e>
+  77af46:	48 89 45 d8          	mov    QWORD PTR [rbp-0x28],rax
+  77af4a:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+  77af51:	48 89 c7             	mov    rdi,rax
+  77af54:	e8 01 fe fc ff       	call   74ad5a <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1b186>
+  77af59:	8b 85 b4 fe ff ff    	mov    eax,DWORD PTR [rbp-0x14c]
+  77af5f:	0f b6 d0             	movzx  edx,al
+  77af62:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+  77af69:	89 d6                	mov    esi,edx
+  77af6b:	48 89 c7             	mov    rdi,rax
+  77af6e:	e8 bf 1f fd ff       	call   74cf32 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d35e>
+  77af73:	8b 85 b0 fe ff ff    	mov    eax,DWORD PTR [rbp-0x150]
+  77af79:	0f b6 d0             	movzx  edx,al
+  77af7c:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+  77af83:	89 d6                	mov    esi,edx
+  77af85:	48 89 c7             	mov    rdi,rax
+  77af88:	e8 db 1f fd ff       	call   74cf68 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d394>
+  77af8d:	8b 85 ac fe ff ff    	mov    eax,DWORD PTR [rbp-0x154]
+  77af93:	0f b7 d0             	movzx  edx,ax
+  77af96:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+  77af9d:	89 d6                	mov    esi,edx
+  77af9f:	48 89 c7             	mov    rdi,rax
+  77afa2:	e8 f7 1f fd ff       	call   74cf9e <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d3ca>
+  77afa7:	48 8d 95 c0 fe ff ff 	lea    rdx,[rbp-0x140]
+  77afae:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+  77afb5:	48 89 d6             	mov    rsi,rdx
+  77afb8:	48 89 c7             	mov    rdi,rax
+  77afbb:	e8 16 20 fd ff       	call   74cfd6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d402>
+  77afc0:	bf 00 00 00 00       	mov    edi,0x0
+  77afc5:	e8 0e 0a cd ff       	call   44b9d8 <time@plt>
+  77afca:	89 c2                	mov    edx,eax
+  77afcc:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+  77afd3:	89 d6                	mov    esi,edx
+  77afd5:	48 89 c7             	mov    rdi,rax
+  77afd8:	e8 4f 21 fd ff       	call   74d12c <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d558>
+  77afdd:	8b 85 6c ff ff ff    	mov    eax,DWORD PTR [rbp-0x94]
+  77afe3:	89 c2                	mov    edx,eax
+  77afe5:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+  77afec:	66 89 90 cc 04 00 00 	mov    WORD PTR [rax+0x4cc],dx
+  77aff3:	48 8d 85 c0 fe ff ff 	lea    rax,[rbp-0x140]
+  77affa:	48 83 c0 20          	add    rax,0x20
+  77affe:	ba 00 00 00 00       	mov    edx,0x0
+  77b003:	48 89 c6             	mov    rsi,rax
+  77b006:	48 8b 05 db 19 71 01 	mov    rax,QWORD PTR [rip+0x17119db]        # 1e8c9e8 <g_GlobalFunction@@Base-0x27e4d8>
+  77b00d:	48 89 c7             	mov    rdi,rax
+  77b010:	e8 55 80 d3 ff       	call   4b306a <Decrypt@@Base+0x589b>
+  77b015:	48 8b 95 a0 fe ff ff 	mov    rdx,QWORD PTR [rbp-0x160]
+  77b01c:	89 82 60 05 00 00    	mov    DWORD PTR [rdx+0x560],eax
+  77b022:	8b 95 68 ff ff ff    	mov    edx,DWORD PTR [rbp-0x98]
+  77b028:	48 8b 85 a0 fe ff ff 	mov    rax,QWORD PTR [rbp-0x160]
+  77b02f:	89 90 d0 04 00 00    	mov    DWORD PTR [rax+0x4d0],edx

@@ -1,0 +1,30 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000074cee6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d312>:
+  74cee6:	55                   	push   rbp
+  74cee7:	48 89 e5             	mov    rbp,rsp
+  74ceea:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  74ceee:	89 75 f4             	mov    DWORD PTR [rbp-0xc],esi
+  74cef1:	89 55 f0             	mov    DWORD PTR [rbp-0x10],edx
+  74cef4:	83 7d f0 00          	cmp    DWORD PTR [rbp-0x10],0x0
+  74cef8:	74 1b                	je     74cf15 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d341>
+  74cefa:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  74cefe:	8b 90 24 06 00 00    	mov    edx,DWORD PTR [rax+0x624]
+  74cf04:	8b 45 f4             	mov    eax,DWORD PTR [rbp-0xc]
+  74cf07:	09 c2                	or     edx,eax
+  74cf09:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  74cf0d:	89 90 24 06 00 00    	mov    DWORD PTR [rax+0x624],edx
+  74cf13:	eb 1b                	jmp    74cf30 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d35c>
+  74cf15:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  74cf19:	8b 80 24 06 00 00    	mov    eax,DWORD PTR [rax+0x624]
+  74cf1f:	8b 55 f4             	mov    edx,DWORD PTR [rbp-0xc]
+  74cf22:	f7 d2                	not    edx
+  74cf24:	21 c2                	and    edx,eax
+  74cf26:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  74cf2a:	89 90 24 06 00 00    	mov    DWORD PTR [rax+0x624],edx
+  74cf30:	c9                   	leave
+  74cf31:	c3                   	ret

@@ -1,0 +1,43 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000744c7c <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x150a8>:
+  744c7c:	55                   	push   rbp
+  744c7d:	48 89 e5             	mov    rbp,rsp
+  744c80:	48 89 7d d8          	mov    QWORD PTR [rbp-0x28],rdi
+  744c84:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  744c88:	48 8b 00             	mov    rax,QWORD PTR [rax]
+  744c8b:	48 85 c0             	test   rax,rax
+  744c8e:	75 07                	jne    744c97 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x150c3>
+  744c90:	b8 00 00 00 00       	mov    eax,0x0
+  744c95:	eb 56                	jmp    744ced <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x15119>
+  744c97:	c7 45 ec 00 00 00 00 	mov    DWORD PTR [rbp-0x14],0x0
+  744c9e:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  744ca2:	48 8b 00             	mov    rax,QWORD PTR [rax]
+  744ca5:	48 89 45 f0          	mov    QWORD PTR [rbp-0x10],rax
+  744ca9:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  744cad:	8b 50 0c             	mov    edx,DWORD PTR [rax+0xc]
+  744cb0:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  744cb4:	8b 40 10             	mov    eax,DWORD PTR [rax+0x10]
+  744cb7:	0f af c2             	imul   eax,edx
+  744cba:	89 45 fc             	mov    DWORD PTR [rbp-0x4],eax
+  744cbd:	c7 45 f8 00 00 00 00 	mov    DWORD PTR [rbp-0x8],0x0
+  744cc4:	eb 17                	jmp    744cdd <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x15109>
+  744cc6:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  744cca:	8b 00                	mov    eax,DWORD PTR [rax]
+  744ccc:	85 c0                	test   eax,eax
+  744cce:	7f 04                	jg     744cd4 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x15100>
+  744cd0:	83 45 ec 01          	add    DWORD PTR [rbp-0x14],0x1
+  744cd4:	83 45 f8 01          	add    DWORD PTR [rbp-0x8],0x1
+  744cd8:	48 83 45 f0 04       	add    QWORD PTR [rbp-0x10],0x4
+  744cdd:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  744ce0:	3b 45 fc             	cmp    eax,DWORD PTR [rbp-0x4]
+  744ce3:	0f 9c c0             	setl   al
+  744ce6:	84 c0                	test   al,al
+  744ce8:	75 dc                	jne    744cc6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x150f2>
+  744cea:	8b 45 ec             	mov    eax,DWORD PTR [rbp-0x14]
+  744ced:	c9                   	leave
+  744cee:	c3                   	ret

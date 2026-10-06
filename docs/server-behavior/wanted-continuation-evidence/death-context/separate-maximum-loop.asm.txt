@@ -1,0 +1,46 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000005e1949:
+  5e1949:	c7 45 c4 00 00 00 00 	mov    DWORD PTR [rbp-0x3c],0x0
+  5e1950:	eb 70                	jmp    5e19c2
+  5e1952:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  5e1955:	48 8b 45 88          	mov    rax,QWORD PTR [rbp-0x78]
+  5e1959:	48 63 d2             	movsxd rdx,edx
+  5e195c:	48 83 c2 1c          	add    rdx,0x1c
+  5e1960:	8b 44 90 08          	mov    eax,DWORD PTR [rax+rdx*4+0x8]
+  5e1964:	85 c0                	test   eax,eax
+  5e1966:	74 56                	je     5e19be
+  5e1968:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  5e196b:	48 8b 45 88          	mov    rax,QWORD PTR [rbp-0x78]
+  5e196f:	48 63 d2             	movsxd rdx,edx
+  5e1972:	48 83 c2 20          	add    rdx,0x20
+  5e1976:	8b 44 90 04          	mov    eax,DWORD PTR [rax+rdx*4+0x4]
+  5e197a:	01 45 b4             	add    DWORD PTR [rbp-0x4c],eax
+  5e197d:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  5e1980:	48 8b 45 88          	mov    rax,QWORD PTR [rbp-0x78]
+  5e1984:	48 63 d2             	movsxd rdx,edx
+  5e1987:	48 83 c2 20          	add    rdx,0x20
+  5e198b:	8b 44 90 04          	mov    eax,DWORD PTR [rax+rdx*4+0x4]
+  5e198f:	3b 45 b8             	cmp    eax,DWORD PTR [rbp-0x48]
+  5e1992:	7e 2a                	jle    5e19be
+  5e1994:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  5e1997:	48 8b 45 88          	mov    rax,QWORD PTR [rbp-0x78]
+  5e199b:	48 63 d2             	movsxd rdx,edx
+  5e199e:	48 83 c2 20          	add    rdx,0x20
+  5e19a2:	8b 44 90 04          	mov    eax,DWORD PTR [rax+rdx*4+0x4]
+  5e19a6:	89 45 b8             	mov    DWORD PTR [rbp-0x48],eax
+  5e19a9:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  5e19ac:	48 8b 45 88          	mov    rax,QWORD PTR [rbp-0x78]
+  5e19b0:	48 63 d2             	movsxd rdx,edx
+  5e19b3:	48 83 c2 1c          	add    rdx,0x1c
+  5e19b7:	8b 44 90 08          	mov    eax,DWORD PTR [rax+rdx*4+0x8]
+  5e19bb:	89 45 bc             	mov    DWORD PTR [rbp-0x44],eax
+  5e19be:	83 45 c4 01          	add    DWORD PTR [rbp-0x3c],0x1
+  5e19c2:	83 7d c4 02          	cmp    DWORD PTR [rbp-0x3c],0x2
+  5e19c6:	0f 9e c0             	setle  al
+  5e19c9:	84 c0                	test   al,al
+  5e19cb:	75 85                	jne    5e1952

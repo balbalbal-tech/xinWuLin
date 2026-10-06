@@ -1,0 +1,48 @@
+{
+  "observedDateText": "261006",
+  "calendarDateForExample": "2026-10-06",
+  "base": 66817536,
+  "examples": [
+    {
+      "operation": "GetTaskDaily",
+      "oldValue": 66817543,
+      "orderedSetTaskValues": [],
+      "return": 7
+    },
+    {
+      "operation": "GetTaskDaily",
+      "oldValue": 66817299,
+      "orderedSetTaskValues": [
+        66817536
+      ],
+      "return": 0
+    },
+    {
+      "operation": "AddTaskDaily(1108,1)",
+      "oldValue": 66817543,
+      "orderedSetTaskValues": [
+        66817544
+      ],
+      "returnArity": 0
+    },
+    {
+      "operation": "AddTaskDaily(1108,1)",
+      "oldValue": 66817299,
+      "orderedSetTaskValues": [
+        66817536,
+        66817537
+      ],
+      "returnArity": 0
+    },
+    {
+      "operation": "AddTaskDaily(1108,1), then GetTaskDaily same date",
+      "oldValue": 66817791,
+      "orderedSetTaskValues": [
+        66817792,
+        66817536
+      ],
+      "getterReturn": 0
+    }
+  ],
+  "assumptions": "Calls return normally; actual calendar date is explicitly supplied; native observers may mutate storage but cannot change the helper's already captured local value."
+}

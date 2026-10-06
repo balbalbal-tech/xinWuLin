@@ -1,0 +1,199 @@
+{
+  "originalGsExecuted": false,
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "elf": {
+    "path": "/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked",
+    "size": 26589960,
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "ranges": [
+    {
+      "name": "additem-entry",
+      "startVA": "0x999968",
+      "endVAExclusive": "0x999cbd",
+      "fileOffset": 5871976,
+      "length": 853,
+      "sha256": "30b2b1d1102789e396e14967c7424e3a59f74b148afaaf88b7705ba5eb8df0f7"
+    },
+    {
+      "name": "player-additem-wrapper",
+      "startVA": "0x4ead6e",
+      "endVAExclusive": "0x4ebae8",
+      "fileOffset": 961902,
+      "length": 3450,
+      "sha256": "3136edc62fd069a496d5fa56e6dcaf0dc3eb205a7493a9ad8b87c84fa45e9afd"
+    },
+    {
+      "name": "inventory-query-wrappers",
+      "startVA": "0x99a6b6",
+      "endVAExclusive": "0x99a874",
+      "fileOffset": 5875382,
+      "length": 446,
+      "sha256": "e6769cc9bebdc0bae17684cbb5da714e0b80190dc1351b6f1bf9002b49baf751"
+    },
+    {
+      "name": "free-grid-cells",
+      "startVA": "0x744c7c",
+      "endVAExclusive": "0x744cef",
+      "fileOffset": 3427452,
+      "length": 115,
+      "sha256": "649c86ce9df89b3c6422aee94eeabbc0711ed717889eaf350b7d0d294913eb97"
+    },
+    {
+      "name": "current-weight-getter",
+      "startVA": "0x4d4972",
+      "endVAExclusive": "0x4d4983",
+      "fileOffset": 870770,
+      "length": 17,
+      "sha256": "3315c4783fd14d54d3d4da3ed52eb103850b07e8d8a4db7e91d6391bf82e17e4"
+    },
+    {
+      "name": "flags-setter",
+      "startVA": "0x74cee6",
+      "endVAExclusive": "0x74cf32",
+      "fileOffset": 3460838,
+      "length": 76,
+      "sha256": "00dbcd1ee34cb3f589215fd93e2d044aac3aec8751f157c439ea07342a6f23b6"
+    },
+    {
+      "name": "max-count-helper",
+      "startVA": "0x4a2a40",
+      "endVAExclusive": "0x4a2a68",
+      "fileOffset": 666176,
+      "length": 40,
+      "sha256": "8bb4e9816b69ac15b97ae66976aebeaf01b82638b5c769d67cbec8bbc92eba31"
+    },
+    {
+      "name": "template-file-calls",
+      "startVA": "0x78a0be",
+      "endVAExclusive": "0x78a0e4",
+      "fileOffset": 3711166,
+      "length": 38,
+      "sha256": "0be926376c5149716b87f1364cf2776127cf4b4e92eaecf35eedd9613dd85f1b"
+    },
+    {
+      "name": "template-loader-columns",
+      "startVA": "0x78a288",
+      "endVAExclusive": "0x78a53c",
+      "fileOffset": 3711624,
+      "length": 692,
+      "sha256": "f39b8b791cac04c4fb5f83116c5440c90d365ad80d83cb23db40c9cca07df4a8"
+    },
+    {
+      "name": "template-lookup-entry",
+      "startVA": "0x77aea6",
+      "endVAExclusive": "0x77b035",
+      "fileOffset": 3649190,
+      "length": 399,
+      "sha256": "197545a577898be1c0fc8ef9c9468e0b033e45ea90c11ce33a3d5e51424ffb71"
+    },
+    {
+      "name": "template-key-lookup",
+      "startVA": "0x78c5c2",
+      "endVAExclusive": "0x78c678",
+      "fileOffset": 3720642,
+      "length": 182,
+      "sha256": "e2ab00e8ba469c1700b36535e4d175bc7609907e7b88e504c76223015ca5e516"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "settings/item/other.txt",
+      "localPath": "originals/other.txt",
+      "size": 1917130,
+      "gitBlob": "9e3571b29c42198aedd71b76e5984ca1b6be45d5",
+      "sha256": "06fb4e0834ff35e85a2d883ff4363c80422fc76ce2ae8533798ed862a7a31378",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/item/other.txt"
+    },
+    {
+      "path": "settings/item/usable.txt",
+      "localPath": "originals/usable.txt",
+      "size": 115583,
+      "gitBlob": "55597aab9f4d748a925bdc056cccb6c22c6d3dcb",
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/item/usable.txt"
+    },
+    {
+      "path": "script/lib/globalcallback.lua",
+      "localPath": "originals/globalcallback.lua",
+      "size": 231,
+      "gitBlob": "89a030c78b4b361efeb0ea27e13fc0a2b40ace10",
+      "sha256": "492caa637c769a2daea6864941303bd58c6c9ff40d187f647d6f6e1174597baf",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/lib/globalcallback.lua"
+    },
+    {
+      "path": "script/lib/globalfunctions.lua",
+      "localPath": "../rewards/verified-originals/script/lib/globalfunctions.lua",
+      "size": 123837,
+      "gitBlob": "ad7881bad03bc7b8a2d4af627899b694ca70f7f6",
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/lib/globalfunctions.lua"
+    },
+    {
+      "path": "script/class/clause3.lua",
+      "localPath": "../rewards/verified-originals/script/class/clause3.lua",
+      "size": 2641,
+      "gitBlob": "5fe39e3c9f22edf328b21359485a59ec722bb522",
+      "sha256": "8ee4ab88ba0cd1817ccb74098c38126eac03d3186198561c0042c615abeb4b26",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/class/clause3.lua"
+    },
+    {
+      "path": "script/class/clause2.lua",
+      "localPath": "../rewards/verified-originals/script/class/clause2.lua",
+      "size": 6573,
+      "gitBlob": "43d839e2f6562a2a6c8954633c6a4f5bf1632a36",
+      "sha256": "5c72eb8aa871dd24a11d849ce4028de953c34323a93886c91e837c6c005ff9e6",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/class/clause2.lua"
+    },
+    {
+      "path": "script/server_allaward.lua",
+      "localPath": "../rewards/verified-originals/script/server_allaward.lua",
+      "size": 16357,
+      "gitBlob": "1d2efa4432b4b227cab9c58aeaeeff048a137daa",
+      "sha256": "5b7ec128d92c943611bcb5009129aef257b394a3aab57f7a3e06ac4c23f9642f",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/server_allaward.lua"
+    }
+  ],
+  "registration": [
+    {
+      "name": "AddItem",
+      "pairVA": "0x1e97010",
+      "fileOffset": 25784336,
+      "length": 16,
+      "hex": "6ac04501000000006899990000000000",
+      "sha256": "2c9d247d649029572077b94e39f0a6f90ac027b1c77a9ccbdea2036412e054f7"
+    },
+    {
+      "name": "GetFreeItemRoom",
+      "pairVA": "0x1e97020",
+      "fileOffset": 25784352,
+      "length": 16,
+      "hex": "72c0450100000000b6a6990000000000",
+      "sha256": "cd37ec8b23d8b6819ac2b7b082df1f5aca0977d71139858440cbdb0b7113c6d2"
+    },
+    {
+      "name": "GetCurItemWeight",
+      "pairVA": "0x1e97030",
+      "fileOffset": 25784368,
+      "length": 16,
+      "hex": "82c04501000000003aa7990000000000",
+      "sha256": "36777b44df4cd73a52485221d5548cf44533cb7a5855f92664b8949fa3980dee"
+    },
+    {
+      "name": "GetMaxItemWeight",
+      "pairVA": "0x1e97040",
+      "fileOffset": 25784384,
+      "length": 16,
+      "hex": "93c0450100000000bea7990000000000",
+      "sha256": "da43d2247851f4824675e6c86bb4d8b0d39aea3ba82bd4307bd4abab8edcea14"
+    },
+    {
+      "name": "GetItemName",
+      "pairVA": "0x1e974a0",
+      "fileOffset": 25785504,
+      "length": 16,
+      "hex": "bdc4450100000000a8a2990000000000",
+      "sha256": "ecad421f3f18ef157c5d86703bf033e2c8b12b95682725022dc750a41a0ffd02"
+    }
+  ]
+}

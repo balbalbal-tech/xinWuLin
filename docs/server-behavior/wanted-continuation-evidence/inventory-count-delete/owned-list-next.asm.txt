@@ -1,0 +1,41 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004a2746 <_ZN6KMutexD1Ev@@Base+0x4703a>:
+  4a2746:	55                   	push   rbp
+  4a2747:	48 89 e5             	mov    rbp,rsp
+  4a274a:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+  4a274e:	89 75 e4             	mov    DWORD PTR [rbp-0x1c],esi
+  4a2751:	83 7d e4 00          	cmp    DWORD PTR [rbp-0x1c],0x0
+  4a2755:	78 4e                	js     4a27a5 <_ZN6KMutexD1Ev@@Base+0x47099>
+  4a2757:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a275b:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+  4a275e:	3b 45 e4             	cmp    eax,DWORD PTR [rbp-0x1c]
+  4a2761:	7e 42                	jle    4a27a5 <_ZN6KMutexD1Ev@@Base+0x47099>
+  4a2763:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a2767:	48 8b 00             	mov    rax,QWORD PTR [rax]
+  4a276a:	8b 55 e4             	mov    edx,DWORD PTR [rbp-0x1c]
+  4a276d:	48 63 d2             	movsxd rdx,edx
+  4a2770:	48 c1 e2 03          	shl    rdx,0x3
+  4a2774:	48 01 d0             	add    rax,rdx
+  4a2777:	8b 40 04             	mov    eax,DWORD PTR [rax+0x4]
+  4a277a:	89 45 fc             	mov    DWORD PTR [rbp-0x4],eax
+  4a277d:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a2781:	8b 40 0c             	mov    eax,DWORD PTR [rax+0xc]
+  4a2784:	3b 45 fc             	cmp    eax,DWORD PTR [rbp-0x4]
+  4a2787:	7e 1c                	jle    4a27a5 <_ZN6KMutexD1Ev@@Base+0x47099>
+  4a2789:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  4a278d:	48 8b 00             	mov    rax,QWORD PTR [rax]
+  4a2790:	8b 55 fc             	mov    edx,DWORD PTR [rbp-0x4]
+  4a2793:	48 63 d2             	movsxd rdx,edx
+  4a2796:	48 83 c2 01          	add    rdx,0x1
+  4a279a:	48 c1 e2 03          	shl    rdx,0x3
+  4a279e:	48 01 d0             	add    rax,rdx
+  4a27a1:	8b 00                	mov    eax,DWORD PTR [rax]
+  4a27a3:	eb 05                	jmp    4a27aa <_ZN6KMutexD1Ev@@Base+0x4709e>
+  4a27a5:	b8 00 00 00 00       	mov    eax,0x0
+  4a27aa:	c9                   	leave
+  4a27ab:	c3                   	ret

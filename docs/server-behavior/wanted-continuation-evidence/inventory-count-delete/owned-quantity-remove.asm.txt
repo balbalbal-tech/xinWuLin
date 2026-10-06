@@ -1,0 +1,245 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000769a8c <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x39eb8>:
+  769a8c:	55                   	push   rbp
+  769a8d:	48 89 e5             	mov    rbp,rsp
+  769a90:	53                   	push   rbx
+  769a91:	48 83 ec 58          	sub    rsp,0x58
+  769a95:	48 89 7d b8          	mov    QWORD PTR [rbp-0x48],rdi
+  769a99:	89 75 b4             	mov    DWORD PTR [rbp-0x4c],esi
+  769a9c:	89 55 b0             	mov    DWORD PTR [rbp-0x50],edx
+  769a9f:	83 7d b0 00          	cmp    DWORD PTR [rbp-0x50],0x0
+  769aa3:	79 0a                	jns    769aaf <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x39edb>
+  769aa5:	b8 00 00 00 00       	mov    eax,0x0
+  769aaa:	e9 5b 03 00 00       	jmp    769e0a <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a236>
+  769aaf:	83 7d b4 00          	cmp    DWORD PTR [rbp-0x4c],0x0
+  769ab3:	0f 8e 4c 03 00 00    	jle    769e05 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a231>
+  769ab9:	c7 45 cc 00 00 00 00 	mov    DWORD PTR [rbp-0x34],0x0
+  769ac0:	8b 45 b4             	mov    eax,DWORD PTR [rbp-0x4c]
+  769ac3:	48 8b 4d b8          	mov    rcx,QWORD PTR [rbp-0x48]
+  769ac7:	48 63 d0             	movsxd rdx,eax
+  769aca:	48 89 d0             	mov    rax,rdx
+  769acd:	48 c1 e0 02          	shl    rax,0x2
+  769ad1:	48 01 d0             	add    rax,rdx
+  769ad4:	48 c1 e0 02          	shl    rax,0x2
+  769ad8:	48 8d 04 01          	lea    rax,[rcx+rax*1]
+  769adc:	48 05 a0 02 00 00    	add    rax,0x2a0
+  769ae2:	8b 50 08             	mov    edx,DWORD PTR [rax+0x8]
+  769ae5:	48 8b 05 dc 49 72 01 	mov    rax,QWORD PTR [rip+0x17249dc]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  769aec:	48 8b 80 f8 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9f8]
+  769af3:	89 d6                	mov    esi,edx
+  769af5:	48 89 c7             	mov    rdi,rax
+  769af8:	e8 83 a3 d8 ff       	call   4f3e80 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xada>
+  769afd:	48 89 45 d0          	mov    QWORD PTR [rbp-0x30],rax
+  769b01:	48 83 7d d0 00       	cmp    QWORD PTR [rbp-0x30],0x0
+  769b06:	0f 84 f9 02 00 00    	je     769e05 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a231>
+  769b0c:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769b10:	48 89 c7             	mov    rdi,rax
+  769b13:	e8 38 34 fe ff       	call   74cf50 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d37c>
+  769b18:	85 c0                	test   eax,eax
+  769b1a:	0f 94 c0             	sete   al
+  769b1d:	0f b6 c0             	movzx  eax,al
+  769b20:	89 45 d8             	mov    DWORD PTR [rbp-0x28],eax
+  769b23:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769b27:	48 89 c7             	mov    rdi,rax
+  769b2a:	e8 21 34 fe ff       	call   74cf50 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d37c>
+  769b2f:	69 d8 00 e1 f5 05    	imul   ebx,eax,0x5f5e100
+  769b35:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769b39:	48 89 c7             	mov    rdi,rax
+  769b3c:	e8 45 34 fe ff       	call   74cf86 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d3b2>
+  769b41:	69 c0 a0 86 01 00    	imul   eax,eax,0x186a0
+  769b47:	01 c3                	add    ebx,eax
+  769b49:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769b4d:	48 89 c7             	mov    rdi,rax
+  769b50:	e8 69 34 fe ff       	call   74cfbe <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d3ea>
+  769b55:	8d 04 03             	lea    eax,[rbx+rax*1]
+  769b58:	89 45 dc             	mov    DWORD PTR [rbp-0x24],eax
+  769b5b:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769b5f:	0f b7 80 96 00 00 00 	movzx  eax,WORD PTR [rax+0x96]
+  769b66:	98                   	cwde
+  769b67:	3b 45 b0             	cmp    eax,DWORD PTR [rbp-0x50]
+  769b6a:	0f 8e c9 00 00 00    	jle    769c39 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a065>
+  769b70:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769b74:	0f b7 80 96 00 00 00 	movzx  eax,WORD PTR [rax+0x96]
+  769b7b:	89 c2                	mov    edx,eax
+  769b7d:	8b 45 b0             	mov    eax,DWORD PTR [rbp-0x50]
+  769b80:	89 d1                	mov    ecx,edx
+  769b82:	66 29 c1             	sub    cx,ax
+  769b85:	89 c8                	mov    eax,ecx
+  769b87:	89 c2                	mov    edx,eax
+  769b89:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769b8d:	66 89 90 96 00 00 00 	mov    WORD PTR [rax+0x96],dx
+  769b94:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769b98:	48 89 c7             	mov    rdi,rax
+  769b9b:	e8 b0 33 fe ff       	call   74cf50 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d37c>
+  769ba0:	85 c0                	test   eax,eax
+  769ba2:	74 18                	je     769bbc <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x39fe8>
+  769ba4:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769ba8:	0f b7 80 8a 00 00 00 	movzx  eax,WORD PTR [rax+0x8a]
+  769baf:	66 83 f8 01          	cmp    ax,0x1
+  769bb3:	7e 07                	jle    769bbc <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x39fe8>
+  769bb5:	b8 01 00 00 00       	mov    eax,0x1
+  769bba:	eb 05                	jmp    769bc1 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x39fed>
+  769bbc:	b8 00 00 00 00       	mov    eax,0x0
+  769bc1:	84 c0                	test   al,al
+  769bc3:	74 2e                	je     769bf3 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a01f>
+  769bc5:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+  769bc9:	8b 50 14             	mov    edx,DWORD PTR [rax+0x14]
+  769bcc:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769bd0:	0f b7 80 cc 04 00 00 	movzx  eax,WORD PTR [rax+0x4cc]
+  769bd7:	98                   	cwde
+  769bd8:	0f af 45 b0          	imul   eax,DWORD PTR [rbp-0x50]
+  769bdc:	89 d1                	mov    ecx,edx
+  769bde:	29 c1                	sub    ecx,eax
+  769be0:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+  769be4:	ba 00 00 00 00       	mov    edx,0x0
+  769be9:	89 ce                	mov    esi,ecx
+  769beb:	48 89 c7             	mov    rdi,rax
+  769bee:	e8 bf 23 00 00       	call   76bfb2 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3c3de>
+  769bf3:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769bf7:	0f b7 80 96 00 00 00 	movzx  eax,WORD PTR [rax+0x96]
+  769bfe:	0f bf d8             	movsx  ebx,ax
+  769c01:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769c05:	48 89 c7             	mov    rdi,rax
+  769c08:	e8 bd 02 d5 ff       	call   4b9eca <Decrypt@@Base+0xc6fb>
+  769c0d:	89 c2                	mov    edx,eax
+  769c0f:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+  769c13:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+  769c17:	8b 80 fc 02 00 00    	mov    eax,DWORD PTR [rax+0x2fc]
+  769c1d:	89 d9                	mov    ecx,ebx
+  769c1f:	89 c6                	mov    esi,eax
+  769c21:	48 8b 05 c0 2d 72 01 	mov    rax,QWORD PTR [rip+0x1722dc0]        # 1e8c9e8 <g_GlobalFunction@@Base-0x27e4d8>
+  769c28:	48 8d b8 50 29 00 00 	lea    rdi,[rax+0x2950]
+  769c2f:	e8 fe 44 ee ff       	call   64e132 <_ZN11KNetCommand27NpcSyncMinWitoutPosModifierEPcP4KNpcS2_@@Base+0x3612>
+  769c34:	e9 e6 00 00 00       	jmp    769d1f <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a14b>
+  769c39:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769c3d:	0f b7 80 96 00 00 00 	movzx  eax,WORD PTR [rax+0x96]
+  769c44:	98                   	cwde
+  769c45:	3b 45 b0             	cmp    eax,DWORD PTR [rbp-0x50]
+  769c48:	0f 85 c7 00 00 00    	jne    769d15 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a141>
+  769c4e:	8b 45 b4             	mov    eax,DWORD PTR [rbp-0x4c]
+  769c51:	48 8b 4d b8          	mov    rcx,QWORD PTR [rbp-0x48]
+  769c55:	48 63 d0             	movsxd rdx,eax
+  769c58:	48 89 d0             	mov    rax,rdx
+  769c5b:	48 c1 e0 02          	shl    rax,0x2
+  769c5f:	48 01 d0             	add    rax,rdx
+  769c62:	48 c1 e0 02          	shl    rax,0x2
+  769c66:	48 8d 04 01          	lea    rax,[rcx+rax*1]
+  769c6a:	48 05 a0 02 00 00    	add    rax,0x2a0
+  769c70:	8b 40 0c             	mov    eax,DWORD PTR [rax+0xc]
+  769c73:	83 f8 01             	cmp    eax,0x1
+  769c76:	75 3a                	jne    769cb2 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a0de>
+  769c78:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769c7c:	48 89 c7             	mov    rdi,rax
+  769c7f:	e8 cc 32 fe ff       	call   74cf50 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d37c>
+  769c84:	83 f8 02             	cmp    eax,0x2
+  769c87:	75 29                	jne    769cb2 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a0de>
+  769c89:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769c8d:	48 89 c7             	mov    rdi,rax
+  769c90:	e8 f1 32 fe ff       	call   74cf86 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d3b2>
+  769c95:	83 f8 0b             	cmp    eax,0xb
+  769c98:	74 11                	je     769cab <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a0d7>
+  769c9a:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769c9e:	48 89 c7             	mov    rdi,rax
+  769ca1:	e8 e0 32 fe ff       	call   74cf86 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d3b2>
+  769ca6:	83 f8 0f             	cmp    eax,0xf
+  769ca9:	75 07                	jne    769cb2 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a0de>
+  769cab:	b8 01 00 00 00       	mov    eax,0x1
+  769cb0:	eb 05                	jmp    769cb7 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a0e3>
+  769cb2:	b8 00 00 00 00       	mov    eax,0x0
+  769cb7:	84 c0                	test   al,al
+  769cb9:	74 51                	je     769d0c <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a138>
+  769cbb:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+  769cbf:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+  769cc3:	48 85 c0             	test   rax,rax
+  769cc6:	74 44                	je     769d0c <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a138>
+  769cc8:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+  769ccc:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+  769cd0:	8b 90 78 01 00 00    	mov    edx,DWORD PTR [rax+0x178]
+  769cd6:	48 8b 05 eb 47 72 01 	mov    rax,QWORD PTR [rip+0x17247eb]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  769cdd:	48 8b 80 e8 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9e8]
+  769ce4:	89 d6                	mov    esi,edx
+  769ce6:	48 89 c7             	mov    rdi,rax
+  769ce9:	e8 40 17 d5 ff       	call   4bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>
+  769cee:	48 89 45 e0          	mov    QWORD PTR [rbp-0x20],rax
+  769cf2:	48 83 7d e0 00       	cmp    QWORD PTR [rbp-0x20],0x0
+  769cf7:	74 13                	je     769d0c <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a138>
+  769cf9:	48 8b 55 e0          	mov    rdx,QWORD PTR [rbp-0x20]
+  769cfd:	48 8b 45 d0          	mov    rax,QWORD PTR [rbp-0x30]
+  769d01:	48 89 d6             	mov    rsi,rdx
+  769d04:	48 89 c7             	mov    rdi,rax
+  769d07:	e8 b0 23 fe ff       	call   74c0bc <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1c4e8>
+  769d0c:	c7 45 cc 01 00 00 00 	mov    DWORD PTR [rbp-0x34],0x1
+  769d13:	eb 0a                	jmp    769d1f <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a14b>
+  769d15:	b8 00 00 00 00       	mov    eax,0x0
+  769d1a:	e9 eb 00 00 00       	jmp    769e0a <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a236>
+  769d1f:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+  769d23:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+  769d27:	48 85 c0             	test   rax,rax
+  769d2a:	74 22                	je     769d4e <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a17a>
+  769d2c:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+  769d30:	48 8b 40 08          	mov    rax,QWORD PTR [rax+0x8]
+  769d34:	48 89 c7             	mov    rdi,rax
+  769d37:	e8 16 97 d7 ff       	call   4e3452 <_ZN12KNpcTemplateD1Ev@@Base+0xaca8>
+  769d3c:	48 85 c0             	test   rax,rax
+  769d3f:	74 0d                	je     769d4e <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a17a>
+  769d41:	83 7d d8 00          	cmp    DWORD PTR [rbp-0x28],0x0
+  769d45:	75 07                	jne    769d4e <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a17a>
+  769d47:	b8 01 00 00 00       	mov    eax,0x1
+  769d4c:	eb 05                	jmp    769d53 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a17f>
+  769d4e:	b8 00 00 00 00       	mov    eax,0x0
+  769d53:	84 c0                	test   al,al
+  769d55:	74 41                	je     769d98 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a1c4>
+  769d57:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+  769d5b:	48 8b 58 08          	mov    rbx,QWORD PTR [rax+0x8]
+  769d5f:	e8 e4 3b 52 00       	call   c8d948 <_ZN16KRuntimeDataStatD1Ev@@Base+0x26c>
+  769d64:	48 8b 4d d0          	mov    rcx,QWORD PTR [rbp-0x30]
+  769d68:	8b 55 b0             	mov    edx,DWORD PTR [rbp-0x50]
+  769d6b:	c7 44 24 08 00 00 00 	mov    DWORD PTR [rsp+0x8],0x0
+  769d72:	00 
+  769d73:	48 c7 04 24 00 00 00 	mov    QWORD PTR [rsp],0x0
+  769d7a:	00 
+  769d7b:	49 89 c9             	mov    r9,rcx
+  769d7e:	41 89 d0             	mov    r8d,edx
+  769d81:	48 89 d9             	mov    rcx,rbx
+  769d84:	48 8d 15 e9 19 c8 00 	lea    rdx,[rip+0xc819e9]        # 13eb774 <_ZN9KItemList21m_ItemPart2ForbidSoltE@@Base+0x2f4>
+  769d8b:	be 01 00 00 00       	mov    esi,0x1
+  769d90:	48 89 c7             	mov    rdi,rax
+  769d93:	e8 92 3c 52 00       	call   c8da2a <_ZN16KRuntimeDataStatD1Ev@@Base+0x34e>
+  769d98:	83 7d cc 00          	cmp    DWORD PTR [rbp-0x34],0x0
+  769d9c:	74 60                	je     769dfe <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a22a>
+  769d9e:	8b 45 b4             	mov    eax,DWORD PTR [rbp-0x4c]
+  769da1:	48 8b 4d b8          	mov    rcx,QWORD PTR [rbp-0x48]
+  769da5:	48 63 d0             	movsxd rdx,eax
+  769da8:	48 89 d0             	mov    rax,rdx
+  769dab:	48 c1 e0 02          	shl    rax,0x2
+  769daf:	48 01 d0             	add    rax,rdx
+  769db2:	48 c1 e0 02          	shl    rax,0x2
+  769db6:	48 8d 04 01          	lea    rax,[rcx+rax*1]
+  769dba:	48 05 a0 02 00 00    	add    rax,0x2a0
+  769dc0:	8b 40 08             	mov    eax,DWORD PTR [rax+0x8]
+  769dc3:	89 45 ec             	mov    DWORD PTR [rbp-0x14],eax
+  769dc6:	8b 5d b4             	mov    ebx,DWORD PTR [rbp-0x4c]
+  769dc9:	48 8b 45 b8          	mov    rax,QWORD PTR [rbp-0x48]
+  769dcd:	b9 00 00 00 00       	mov    ecx,0x0
+  769dd2:	ba 00 00 00 00       	mov    edx,0x0
+  769dd7:	89 de                	mov    esi,ebx
+  769dd9:	48 89 c7             	mov    rdi,rax
+  769ddc:	e8 73 98 ff ff       	call   763654 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x33a80>
+  769de1:	8b 45 ec             	mov    eax,DWORD PTR [rbp-0x14]
+  769de4:	ba 00 00 00 00       	mov    edx,0x0
+  769de9:	89 c6                	mov    esi,eax
+  769deb:	48 8b 05 d6 46 72 01 	mov    rax,QWORD PTR [rip+0x17246d6]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  769df2:	48 8d b8 00 aa 12 00 	lea    rdi,[rax+0x12aa00]
+  769df9:	e8 1a 00 01 00       	call   779e18 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x4a244>
+  769dfe:	b8 01 00 00 00       	mov    eax,0x1
+  769e03:	eb 05                	jmp    769e0a <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3a236>
+  769e05:	b8 00 00 00 00       	mov    eax,0x0
+  769e0a:	48 83 c4 58          	add    rsp,0x58
+  769e0e:	5b                   	pop    rbx
+  769e0f:	c9                   	leave
+  769e10:	c3                   	ret

@@ -1,0 +1,45 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000005b5dfc:
+  5b5dfc:	55                   	push   rbp
+  5b5dfd:	48 89 e5             	mov    rbp,rsp
+  5b5e00:	53                   	push   rbx
+  5b5e01:	48 81 ec 98 00 00 00 	sub    rsp,0x98
+  5b5e08:	48 89 7d a8          	mov    QWORD PTR [rbp-0x58],rdi
+  5b5e0c:	89 75 a4             	mov    DWORD PTR [rbp-0x5c],esi
+  5b5e0f:	89 55 a0             	mov    DWORD PTR [rbp-0x60],edx
+  5b5e12:	89 4d 9c             	mov    DWORD PTR [rbp-0x64],ecx
+  5b5e15:	44 89 45 98          	mov    DWORD PTR [rbp-0x68],r8d
+  5b5e19:	44 89 c8             	mov    eax,r9d
+  5b5e1c:	88 45 94             	mov    BYTE PTR [rbp-0x6c],al
+  5b5e1f:	48 8b 05 a2 86 8d 01 	mov    rax,QWORD PTR [rip+0x18d86a2]        # 1e8e4c8
+  5b5e26:	48 8b 80 e8 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9e8]
+  5b5e2d:	8b 55 a4             	mov    edx,DWORD PTR [rbp-0x5c]
+  5b5e30:	89 d6                	mov    esi,edx
+  5b5e32:	48 89 c7             	mov    rdi,rax
+  5b5e35:	e8 f4 55 f0 ff       	call   4bb42e
+  5b5e3a:	48 89 45 c8          	mov    QWORD PTR [rbp-0x38],rax
+  5b5e3e:	8b 55 9c             	mov    edx,DWORD PTR [rbp-0x64]
+  5b5e41:	8b 45 a0             	mov    eax,DWORD PTR [rbp-0x60]
+  5b5e44:	41 b8 ff ff ff ff    	mov    r8d,0xffffffff
+  5b5e4a:	b9 00 00 00 00       	mov    ecx,0x0
+  5b5e4f:	89 c6                	mov    esi,eax
+  5b5e51:	48 8b 05 c8 7a 8d 01 	mov    rax,QWORD PTR [rip+0x18d7ac8]        # 1e8d920
+  5b5e58:	48 89 c7             	mov    rdi,rax
+  5b5e5b:	e8 e0 a2 10 00       	call   6c0140
+  5b5e60:	48 89 45 d0          	mov    QWORD PTR [rbp-0x30],rax
+  5b5e64:	48 83 7d d0 00       	cmp    QWORD PTR [rbp-0x30],0x0
+  5b5e69:	74 07                	je     5b5e72
+  5b5e6b:	48 83 7d c8 00       	cmp    QWORD PTR [rbp-0x38],0x0
+  5b5e70:	75 0a                	jne    5b5e7c
+  5b5e72:	b8 00 00 00 00       	mov    eax,0x0
+  5b5e77:	e9 f0 03 00 00       	jmp    5b626c
+  5b5e7c:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  5b5e80:	48 89 c7             	mov    rdi,rax
+  5b5e83:	e8 54 40 f0 ff       	call   4b9edc
+  5b5e88:	48 8b 55 a8          	mov    rdx,QWORD PTR [rbp-0x58]
+  5b5e8c:	89 82 40 12 00 00    	mov    DWORD PTR [rdx+0x1240],eax

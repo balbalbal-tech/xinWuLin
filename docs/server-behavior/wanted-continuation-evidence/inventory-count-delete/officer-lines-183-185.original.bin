@@ -1,0 +1,3 @@
+		if GetItemCount(2,0,338) <= 0 then
+			AddItem(2,0,338,1,1);
+		end;

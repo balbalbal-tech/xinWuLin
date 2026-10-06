@@ -1,0 +1,75 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000005b8188:
+  5b8188:	48 8b 85 b8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x148]
+  5b818f:	8b 80 40 12 00 00    	mov    eax,DWORD PTR [rax+0x1240]
+  5b8195:	85 c0                	test   eax,eax
+  5b8197:	0f 8e 21 03 00 00    	jle    5b84be
+  5b819d:	48 8b 85 b8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x148]
+  5b81a4:	8b 90 40 12 00 00    	mov    edx,DWORD PTR [rax+0x1240]
+  5b81aa:	48 8b 05 17 63 8d 01 	mov    rax,QWORD PTR [rip+0x18d6317]        # 1e8e4c8
+  5b81b1:	48 8b 80 e8 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9e8]
+  5b81b8:	89 d6                	mov    esi,edx
+  5b81ba:	48 89 c7             	mov    rdi,rax
+  5b81bd:	e8 6c 32 f0 ff       	call   4bb42e
+  5b81c2:	48 89 45 a8          	mov    QWORD PTR [rbp-0x58],rax
+  5b81c6:	48 83 7d a8 00       	cmp    QWORD PTR [rbp-0x58],0x0
+  5b81cb:	74 0e                	je     5b81db
+  5b81cd:	48 8b 45 a8          	mov    rax,QWORD PTR [rbp-0x58]
+  5b81d1:	48 89 c7             	mov    rdi,rax
+  5b81d4:	e8 b3 89 01 00       	call   5d0b8c
+  5b81d9:	eb 04                	jmp    5b81df
+  5b81db:	48 8b 45 a8          	mov    rax,QWORD PTR [rbp-0x58]
+  5b81df:	48 89 45 a8          	mov    QWORD PTR [rbp-0x58],rax
+  5b81e3:	48 83 7d a8 00       	cmp    QWORD PTR [rbp-0x58],0x0
+  5b81e8:	0f 84 d0 02 00 00    	je     5b84be
+  5b81ee:	48 8b 45 a8          	mov    rax,QWORD PTR [rbp-0x58]
+  5b81f2:	48 89 c7             	mov    rdi,rax
+  5b81f5:	e8 f4 1c f0 ff       	call   4b9eee
+  5b81fa:	85 c0                	test   eax,eax
+  5b81fc:	0f 95 c0             	setne  al
+  5b81ff:	84 c0                	test   al,al
+  5b8201:	0f 84 1d 02 00 00    	je     5b8424
+  5b8207:	48 8b 45 a8          	mov    rax,QWORD PTR [rbp-0x58]
+  5b820b:	48 89 c7             	mov    rdi,rax
+  5b820e:	e8 81 79 04 00       	call   5ffb94
+  5b8213:	48 89 45 b0          	mov    QWORD PTR [rbp-0x50],rax
+  5b8217:	48 8b 85 b8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x148]
+  5b821e:	48 89 c7             	mov    rdi,rax
+  5b8221:	e8 a8 c6 f1 ff       	call   4d48ce
+  5b8226:	89 45 bc             	mov    DWORD PTR [rbp-0x44],eax
+  5b8229:	48 8b 45 b0          	mov    rax,QWORD PTR [rbp-0x50]
+  5b822d:	48 8d 88 00 5f 00 00 	lea    rcx,[rax+0x5f00]
+  5b8234:	48 8b 85 b8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x148]
+  5b823b:	48 89 c2             	mov    rdx,rax
+  5b823e:	be ff ff ff ff       	mov    esi,0xffffffff
+  5b8243:	48 89 cf             	mov    rdi,rcx
+  5b8246:	e8 2f 7d f4 ff       	call   4fff7a
+  5b824b:	48 8b 85 b8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x148]
+  5b8252:	0f b6 80 58 10 00 00 	movzx  eax,BYTE PTR [rax+0x1058]
+  5b8259:	84 c0                	test   al,al
+  5b825b:	74 67                	je     5b82c4
+  5b825d:	48 8b 85 b8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x148]
+  5b8264:	48 89 c7             	mov    rdi,rax
+  5b8267:	e8 70 1c f0 ff       	call   4b9edc
+  5b826c:	89 c2                	mov    edx,eax
+  5b826e:	48 8d 85 c0 fe ff ff 	lea    rax,[rbp-0x140]
+  5b8275:	48 8d 35 82 f3 dc 00 	lea    rsi,[rip+0xdcf382]        # 13875fe
+  5b827c:	48 89 c7             	mov    rdi,rax
+  5b827f:	b8 00 00 00 00       	mov    eax,0x0
+  5b8284:	e8 2f 3d e9 ff       	call   44bfb8
+  5b8289:	48 8b 85 b8 fe ff ff 	mov    rax,QWORD PTR [rbp-0x148]
+  5b8290:	48 8d 90 58 10 00 00 	lea    rdx,[rax+0x1058]
+  5b8297:	48 8b 45 a8          	mov    rax,QWORD PTR [rbp-0x58]
+  5b829b:	48 8d 8d c0 fe ff ff 	lea    rcx,[rbp-0x140]
+  5b82a2:	41 b9 00 00 00 00    	mov    r9d,0x0
+  5b82a8:	49 89 c8             	mov    r8,rcx
+  5b82ab:	48 8d 0d 0d f6 dc 00 	lea    rcx,[rip+0xdcf60d]        # 13878bf
+  5b82b2:	48 89 c6             	mov    rsi,rax
+  5b82b5:	48 8b 05 2c 47 8d 01 	mov    rax,QWORD PTR [rip+0x18d472c]        # 1e8c9e8
+  5b82bc:	48 89 c7             	mov    rdi,rax
+  5b82bf:	e8 20 93 ef ff       	call   4b15e4

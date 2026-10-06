@@ -1,0 +1,120 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000099a6b6 <_ZN22KRelayShareDataProcessD1Ev@@Base+0x908c>:
+  99a6b6:	55                   	push   rbp
+  99a6b7:	48 89 e5             	mov    rbp,rsp
+  99a6ba:	48 83 ec 20          	sub    rsp,0x20
+  99a6be:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+  99a6c2:	c7 45 f0 00 00 00 00 	mov    DWORD PTR [rbp-0x10],0x0
+  99a6c9:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  99a6cd:	48 89 c7             	mov    rdi,rax
+  99a6d0:	e8 95 ab 49 00       	call   e3526a <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x299e6>
+  99a6d5:	89 45 f4             	mov    DWORD PTR [rbp-0xc],eax
+  99a6d8:	83 7d f4 00          	cmp    DWORD PTR [rbp-0xc],0x0
+  99a6dc:	7e 44                	jle    99a722 <_ZN22KRelayShareDataProcessD1Ev@@Base+0x90f8>
+  99a6de:	81 7d f4 07 07 00 00 	cmp    DWORD PTR [rbp-0xc],0x707
+  99a6e5:	7f 3b                	jg     99a722 <_ZN22KRelayShareDataProcessD1Ev@@Base+0x90f8>
+  99a6e7:	48 8b 05 da 3d 4f 01 	mov    rax,QWORD PTR [rip+0x14f3dda]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  99a6ee:	48 8b 80 e0 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9e0]
+  99a6f5:	8b 55 f4             	mov    edx,DWORD PTR [rbp-0xc]
+  99a6f8:	89 d6                	mov    esi,edx
+  99a6fa:	48 89 c7             	mov    rdi,rax
+  99a6fd:	e8 3a a8 b3 ff       	call   4d4f3c <_ZN9KBlueBossD1Ev@@Base+0x456>
+  99a702:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  99a706:	48 83 7d f8 00       	cmp    QWORD PTR [rbp-0x8],0x0
+  99a70b:	74 15                	je     99a722 <_ZN22KRelayShareDataProcessD1Ev@@Base+0x90f8>
+  99a70d:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  99a711:	48 05 28 04 00 00    	add    rax,0x428
+  99a717:	48 89 c7             	mov    rdi,rax
+  99a71a:	e8 5d a5 da ff       	call   744c7c <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x150a8>
+  99a71f:	89 45 f0             	mov    DWORD PTR [rbp-0x10],eax
+  99a722:	f2 0f 2a 45 f0       	cvtsi2sd xmm0,DWORD PTR [rbp-0x10]
+  99a727:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  99a72b:	48 89 c7             	mov    rdi,rax
+  99a72e:	e8 d1 b2 5e 00       	call   f85a04 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x40c0>
+  99a733:	b8 01 00 00 00       	mov    eax,0x1
+  99a738:	c9                   	leave
+  99a739:	c3                   	ret
+  99a73a:	55                   	push   rbp
+  99a73b:	48 89 e5             	mov    rbp,rsp
+  99a73e:	48 83 ec 20          	sub    rsp,0x20
+  99a742:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+  99a746:	c7 45 f0 00 00 00 00 	mov    DWORD PTR [rbp-0x10],0x0
+  99a74d:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  99a751:	48 89 c7             	mov    rdi,rax
+  99a754:	e8 11 ab 49 00       	call   e3526a <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x299e6>
+  99a759:	89 45 f4             	mov    DWORD PTR [rbp-0xc],eax
+  99a75c:	83 7d f4 00          	cmp    DWORD PTR [rbp-0xc],0x0
+  99a760:	7e 44                	jle    99a7a6 <_ZN22KRelayShareDataProcessD1Ev@@Base+0x917c>
+  99a762:	81 7d f4 07 07 00 00 	cmp    DWORD PTR [rbp-0xc],0x707
+  99a769:	7f 3b                	jg     99a7a6 <_ZN22KRelayShareDataProcessD1Ev@@Base+0x917c>
+  99a76b:	48 8b 05 56 3d 4f 01 	mov    rax,QWORD PTR [rip+0x14f3d56]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  99a772:	48 8b 80 e0 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9e0]
+  99a779:	8b 55 f4             	mov    edx,DWORD PTR [rbp-0xc]
+  99a77c:	89 d6                	mov    esi,edx
+  99a77e:	48 89 c7             	mov    rdi,rax
+  99a781:	e8 b6 a7 b3 ff       	call   4d4f3c <_ZN9KBlueBossD1Ev@@Base+0x456>
+  99a786:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  99a78a:	48 83 7d f8 00       	cmp    QWORD PTR [rbp-0x8],0x0
+  99a78f:	74 15                	je     99a7a6 <_ZN22KRelayShareDataProcessD1Ev@@Base+0x917c>
+  99a791:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  99a795:	48 05 a8 03 00 00    	add    rax,0x3a8
+  99a79b:	48 89 c7             	mov    rdi,rax
+  99a79e:	e8 cf a1 b3 ff       	call   4d4972 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x158f8>
+  99a7a3:	89 45 f0             	mov    DWORD PTR [rbp-0x10],eax
+  99a7a6:	f2 0f 2a 45 f0       	cvtsi2sd xmm0,DWORD PTR [rbp-0x10]
+  99a7ab:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  99a7af:	48 89 c7             	mov    rdi,rax
+  99a7b2:	e8 4d b2 5e 00       	call   f85a04 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x40c0>
+  99a7b7:	b8 01 00 00 00       	mov    eax,0x1
+  99a7bc:	c9                   	leave
+  99a7bd:	c3                   	ret
+  99a7be:	55                   	push   rbp
+  99a7bf:	48 89 e5             	mov    rbp,rsp
+  99a7c2:	48 83 ec 30          	sub    rsp,0x30
+  99a7c6:	48 89 7d d8          	mov    QWORD PTR [rbp-0x28],rdi
+  99a7ca:	c7 45 e8 00 00 00 00 	mov    DWORD PTR [rbp-0x18],0x0
+  99a7d1:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  99a7d5:	48 89 c7             	mov    rdi,rax
+  99a7d8:	e8 8d aa 49 00       	call   e3526a <_ZN7KAIBase13EnumNpcHandleEP4KNpcS1_@@Base+0x299e6>
+  99a7dd:	89 45 ec             	mov    DWORD PTR [rbp-0x14],eax
+  99a7e0:	83 7d ec 00          	cmp    DWORD PTR [rbp-0x14],0x0
+  99a7e4:	7e 76                	jle    99a85c <_ZN22KRelayShareDataProcessD1Ev@@Base+0x9232>
+  99a7e6:	81 7d ec 07 07 00 00 	cmp    DWORD PTR [rbp-0x14],0x707
+  99a7ed:	7f 6d                	jg     99a85c <_ZN22KRelayShareDataProcessD1Ev@@Base+0x9232>
+  99a7ef:	48 8b 05 d2 3c 4f 01 	mov    rax,QWORD PTR [rip+0x14f3cd2]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  99a7f6:	48 8b 80 e0 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9e0]
+  99a7fd:	8b 55 ec             	mov    edx,DWORD PTR [rbp-0x14]
+  99a800:	89 d6                	mov    esi,edx
+  99a802:	48 89 c7             	mov    rdi,rax
+  99a805:	e8 32 a7 b3 ff       	call   4d4f3c <_ZN9KBlueBossD1Ev@@Base+0x456>
+  99a80a:	48 89 45 f0          	mov    QWORD PTR [rbp-0x10],rax
+  99a80e:	48 83 7d f0 00       	cmp    QWORD PTR [rbp-0x10],0x0
+  99a813:	74 47                	je     99a85c <_ZN22KRelayShareDataProcessD1Ev@@Base+0x9232>
+  99a815:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  99a819:	8b 90 78 01 00 00    	mov    edx,DWORD PTR [rax+0x178]
+  99a81f:	48 8b 05 a2 3c 4f 01 	mov    rax,QWORD PTR [rip+0x14f3ca2]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  99a826:	48 8b 80 e8 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9e8]
+  99a82d:	89 d6                	mov    esi,edx
+  99a82f:	48 89 c7             	mov    rdi,rax
+  99a832:	e8 f7 0b b2 ff       	call   4bb42e <_ZN16KSmartReleasePtrI8ITabFileED1Ev@@Base+0x91a>
+  99a837:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  99a83b:	48 83 7d f8 00       	cmp    QWORD PTR [rbp-0x8],0x0
+  99a840:	74 1a                	je     99a85c <_ZN22KRelayShareDataProcessD1Ev@@Base+0x9232>
+  99a842:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  99a846:	48 05 c0 01 00 00    	add    rax,0x1c0
+  99a84c:	be 17 00 00 00       	mov    esi,0x17
+  99a851:	48 89 c7             	mov    rdi,rax
+  99a854:	e8 e1 9f b3 ff       	call   4d483a <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x157c0>
+  99a859:	89 45 e8             	mov    DWORD PTR [rbp-0x18],eax
+  99a85c:	f2 0f 2a 45 e8       	cvtsi2sd xmm0,DWORD PTR [rbp-0x18]
+  99a861:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  99a865:	48 89 c7             	mov    rdi,rax
+  99a868:	e8 97 b1 5e 00       	call   f85a04 <_ZN11KRecycleBinI10KAloneFileLi4EL25RECYCLEBIN_ALLOCFREE_MANA1EED1Ev@@Base+0x40c0>
+  99a86d:	b8 01 00 00 00       	mov    eax,0x1
+  99a872:	c9                   	leave
+  99a873:	c3                   	ret

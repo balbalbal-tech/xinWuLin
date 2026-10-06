@@ -1,0 +1,208 @@
+{
+  "method": "Static binary64 arithmetic, matching modern Lua default float expressions; no Lua or GS executed. Native final truncation supplied by existing SetTask cvttsd2si evidence.",
+  "examples": [
+    {
+      "level": 70,
+      "bucket": 70,
+      "coefficient": 2.0,
+      "oldTotal": 0,
+      "productDecimal17": "200",
+      "productBinary64Hex": "4069000000000000",
+      "sumDecimal17": "200",
+      "sumBinary64Hex": "4069000000000000",
+      "finiteInt32Stored": 200
+    },
+    {
+      "level": 75,
+      "bucket": 70,
+      "coefficient": 2.0,
+      "oldTotal": 0,
+      "productDecimal17": "200",
+      "productBinary64Hex": "4069000000000000",
+      "sumDecimal17": "200",
+      "sumBinary64Hex": "4069000000000000",
+      "finiteInt32Stored": 200
+    },
+    {
+      "level": 76,
+      "bucket": 75,
+      "coefficient": 2.1,
+      "oldTotal": 0,
+      "productDecimal17": "210",
+      "productBinary64Hex": "406a400000000000",
+      "sumDecimal17": "210",
+      "sumBinary64Hex": "406a400000000000",
+      "finiteInt32Stored": 210
+    },
+    {
+      "level": 79,
+      "bucket": 75,
+      "coefficient": 2.1,
+      "oldTotal": 0,
+      "productDecimal17": "210",
+      "productBinary64Hex": "406a400000000000",
+      "sumDecimal17": "210",
+      "sumBinary64Hex": "406a400000000000",
+      "finiteInt32Stored": 210
+    },
+    {
+      "level": 80,
+      "bucket": 80,
+      "coefficient": 2.2,
+      "oldTotal": 0,
+      "productDecimal17": "220.00000000000003",
+      "productBinary64Hex": "406b800000000001",
+      "sumDecimal17": "220.00000000000003",
+      "sumBinary64Hex": "406b800000000001",
+      "finiteInt32Stored": 220
+    },
+    {
+      "level": 85,
+      "bucket": 80,
+      "coefficient": 2.2,
+      "oldTotal": 0,
+      "productDecimal17": "220.00000000000003",
+      "productBinary64Hex": "406b800000000001",
+      "sumDecimal17": "220.00000000000003",
+      "sumBinary64Hex": "406b800000000001",
+      "finiteInt32Stored": 220
+    },
+    {
+      "level": 86,
+      "bucket": 85,
+      "coefficient": 2.3,
+      "oldTotal": 0,
+      "productDecimal17": "229.99999999999997",
+      "productBinary64Hex": "406cbfffffffffff",
+      "sumDecimal17": "229.99999999999997",
+      "sumBinary64Hex": "406cbfffffffffff",
+      "finiteInt32Stored": 229
+    },
+    {
+      "level": 86,
+      "bucket": 85,
+      "coefficient": 2.3,
+      "oldTotal": 1,
+      "productDecimal17": "229.99999999999997",
+      "productBinary64Hex": "406cbfffffffffff",
+      "sumDecimal17": "230.99999999999997",
+      "sumBinary64Hex": "406cdfffffffffff",
+      "finiteInt32Stored": 230
+    },
+    {
+      "level": 86,
+      "bucket": 85,
+      "coefficient": 2.3,
+      "oldTotal": 25,
+      "productDecimal17": "229.99999999999997",
+      "productBinary64Hex": "406cbfffffffffff",
+      "sumDecimal17": "254.99999999999997",
+      "sumBinary64Hex": "406fdfffffffffff",
+      "finiteInt32Stored": 254
+    },
+    {
+      "level": 86,
+      "bucket": 85,
+      "coefficient": 2.3,
+      "oldTotal": 26,
+      "productDecimal17": "229.99999999999997",
+      "productBinary64Hex": "406cbfffffffffff",
+      "sumDecimal17": "255.99999999999997",
+      "sumBinary64Hex": "406fffffffffffff",
+      "finiteInt32Stored": 255
+    },
+    {
+      "level": 86,
+      "bucket": 85,
+      "coefficient": 2.3,
+      "oldTotal": 27,
+      "productDecimal17": "229.99999999999997",
+      "productBinary64Hex": "406cbfffffffffff",
+      "sumDecimal17": "257",
+      "sumBinary64Hex": "4070100000000000",
+      "finiteInt32Stored": 257
+    },
+    {
+      "level": 86,
+      "bucket": 85,
+      "coefficient": 2.3,
+      "oldTotal": 100,
+      "productDecimal17": "229.99999999999997",
+      "productBinary64Hex": "406cbfffffffffff",
+      "sumDecimal17": "330",
+      "sumBinary64Hex": "4074a00000000000",
+      "finiteInt32Stored": 330
+    },
+    {
+      "level": 86,
+      "bucket": 85,
+      "coefficient": 2.3,
+      "oldTotal": 230,
+      "productDecimal17": "229.99999999999997",
+      "productBinary64Hex": "406cbfffffffffff",
+      "sumDecimal17": "460",
+      "sumBinary64Hex": "407cc00000000000",
+      "finiteInt32Stored": 460
+    },
+    {
+      "level": 89,
+      "bucket": 85,
+      "coefficient": 2.3,
+      "oldTotal": 0,
+      "productDecimal17": "229.99999999999997",
+      "productBinary64Hex": "406cbfffffffffff",
+      "sumDecimal17": "229.99999999999997",
+      "sumBinary64Hex": "406cbfffffffffff",
+      "finiteInt32Stored": 229
+    },
+    {
+      "level": 90,
+      "bucket": 90,
+      "coefficient": 2.4,
+      "oldTotal": 0,
+      "productDecimal17": "240",
+      "productBinary64Hex": "406e000000000000",
+      "sumDecimal17": "240",
+      "sumBinary64Hex": "406e000000000000",
+      "finiteInt32Stored": 240
+    },
+    {
+      "level": 95,
+      "bucket": 90,
+      "coefficient": 2.4,
+      "oldTotal": 0,
+      "productDecimal17": "240",
+      "productBinary64Hex": "406e000000000000",
+      "sumDecimal17": "240",
+      "sumBinary64Hex": "406e000000000000",
+      "finiteInt32Stored": 240
+    },
+    {
+      "level": 96,
+      "bucket": 95,
+      "coefficient": 2.5,
+      "oldTotal": 0,
+      "productDecimal17": "250",
+      "productBinary64Hex": "406f400000000000",
+      "sumDecimal17": "250",
+      "sumBinary64Hex": "406f400000000000",
+      "finiteInt32Stored": 250
+    },
+    {
+      "level": 99,
+      "bucket": 95,
+      "coefficient": 2.5,
+      "oldTotal": 0,
+      "productDecimal17": "250",
+      "productBinary64Hex": "406f400000000000",
+      "sumDecimal17": "250",
+      "sumBinary64Hex": "406f400000000000",
+      "finiteInt32Stored": 250
+    },
+    {
+      "level": 100,
+      "bucket": 100,
+      "outcome": "nil-table-index error before SetTask(1115)"
+    }
+  ]
+}

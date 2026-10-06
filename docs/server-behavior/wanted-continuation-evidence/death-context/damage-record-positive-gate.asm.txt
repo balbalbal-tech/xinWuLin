@@ -1,0 +1,34 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000005e0a46:
+  5e0a46:	55                   	push   rbp
+  5e0a47:	48 89 e5             	mov    rbp,rsp
+  5e0a4a:	41 54                	push   r12
+  5e0a4c:	53                   	push   rbx
+  5e0a4d:	48 81 ec 00 01 00 00 	sub    rsp,0x100
+  5e0a54:	48 89 bd 08 ff ff ff 	mov    QWORD PTR [rbp-0xf8],rdi
+  5e0a5b:	89 b5 04 ff ff ff    	mov    DWORD PTR [rbp-0xfc],esi
+  5e0a61:	89 95 00 ff ff ff    	mov    DWORD PTR [rbp-0x100],edx
+  5e0a67:	89 8d fc fe ff ff    	mov    DWORD PTR [rbp-0x104],ecx
+  5e0a6d:	48 8b 05 54 da 8a 01 	mov    rax,QWORD PTR [rip+0x18ada54]        # 1e8e4c8
+  5e0a74:	48 8b 80 e8 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9e8]
+  5e0a7b:	8b 95 04 ff ff ff    	mov    edx,DWORD PTR [rbp-0xfc]
+  5e0a81:	89 d6                	mov    esi,edx
+  5e0a83:	48 89 c7             	mov    rdi,rax
+  5e0a86:	e8 a3 a9 ed ff       	call   4bb42e
+  5e0a8b:	48 89 45 b0          	mov    QWORD PTR [rbp-0x50],rax
+  5e0a8f:	48 83 7d b0 00       	cmp    QWORD PTR [rbp-0x50],0x0
+  5e0a94:	74 09                	je     5e0a9f
+  5e0a96:	83 bd 00 ff ff ff 00 	cmp    DWORD PTR [rbp-0x100],0x0
+  5e0a9d:	7f 0a                	jg     5e0aa9
+  5e0a9f:	b8 00 00 00 00       	mov    eax,0x0
+  5e0aa4:	e9 86 0c 00 00       	jmp    5e172f
+  5e0aa9:	48 8b 85 08 ff ff ff 	mov    rax,QWORD PTR [rbp-0xf8]
+  5e0ab0:	48 8b 80 a8 00 00 00 	mov    rax,QWORD PTR [rax+0xa8]
+  5e0ab7:	8b 80 5c 01 00 00    	mov    eax,DWORD PTR [rax+0x15c]
+  5e0abd:	83 f8 05             	cmp    eax,0x5
+  5e0ac0:	0f 85 d3 04 00 00    	jne    5e0f99

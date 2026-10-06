@@ -1,0 +1,225 @@
+{
+  "originalGsExecuted": false,
+  "luaExecuted": false,
+  "buildsRun": false,
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "elf": {
+    "path": "/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked",
+    "bytes": 26589960,
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf"
+  },
+  "registrationTable": {
+    "name": "GameScriptFuns",
+    "va": "0x1e98900",
+    "bytes": 15936,
+    "entryBytes": 16
+  },
+  "ranges": [
+    {
+      "name": "getitemcount-entry",
+      "startVA": "0xe3e554",
+      "endVAExclusive": "0xe3e6a7",
+      "fileOffset": 10741076,
+      "bytes": 339,
+      "sha256": "bee746778c5b56f73926009f05739e8fc0072de1b320e259362e872bd8ea34d6",
+      "completeFunction": true,
+      "fdeRangeVerified": true,
+      "disassemblySha256": "02b0bff878d3ba8bc2f17c7eca08f9e469509bd59d3c81feef1ba35d82097c1a"
+    },
+    {
+      "name": "delitem-entry",
+      "startVA": "0xe3e96b",
+      "endVAExclusive": "0xe3eb23",
+      "fileOffset": 10742123,
+      "bytes": 440,
+      "sha256": "f2840fc666f4e5bb7a7e7a2373bd65f38b0d462e2be4486d5bf52624c92b03be",
+      "completeFunction": true,
+      "fdeRangeVerified": true,
+      "disassemblySha256": "33f3b80551dbade6338948dd1b2872517f4622e7d7a6e1175536a7beb3bd738e"
+    },
+    {
+      "name": "owned-inventory-count",
+      "startVA": "0x766042",
+      "endVAExclusive": "0x76618f",
+      "fileOffset": 3563586,
+      "bytes": 333,
+      "sha256": "dfc500a43bff22cb5de3eca90a67d41cb554b7a03ae81dab7a275d344acf1c92",
+      "completeFunction": true,
+      "fdeRangeVerified": true,
+      "disassemblySha256": "570e5ca49169e9659c860711137bb41099c032ba12e64ffeda9a3cb476b08b97"
+    },
+    {
+      "name": "owned-inventory-delete",
+      "startVA": "0x76a31e",
+      "endVAExclusive": "0x76a7e7",
+      "fileOffset": 3580702,
+      "bytes": 1225,
+      "sha256": "91e4e0d13c73994cce27ec138c747b60db4f100046234a3e416719aaf614befd",
+      "completeFunction": true,
+      "fdeRangeVerified": true,
+      "disassemblySha256": "8264a8e60a2f8b878d3eb8357d4603bf4d1529f077d95e14cf296c6f29e67147"
+    },
+    {
+      "name": "owned-quantity-remove",
+      "startVA": "0x769a8c",
+      "endVAExclusive": "0x769e11",
+      "fileOffset": 3578508,
+      "bytes": 901,
+      "sha256": "cf44f92f20c9eb4a4da4fbdb44d8d0a8a110fe4d6af18e28a56d426d1fd0a1a0",
+      "completeFunction": true,
+      "fdeRangeVerified": true,
+      "disassemblySha256": "2c79ea82c2f5b17c88563d2d94a35f94e90580c7ac47eef4862bb736641eac2e"
+    },
+    {
+      "name": "owned-list-next",
+      "startVA": "0x4a2746",
+      "endVAExclusive": "0x4a27ac",
+      "fileOffset": 665414,
+      "bytes": 102,
+      "sha256": "057b9910e919305f3c5c4a1d09c8cb49dbcfa13edd58fd78c2af6f15a413ea67",
+      "completeFunction": true,
+      "fdeRangeVerified": true,
+      "disassemblySha256": "0fd50b7ab5f05f67b189aa74ff59e074739ddf35f22dbc76d2145fb6ff769da7"
+    },
+    {
+      "name": "item-object-resolver",
+      "startVA": "0x4f3e80",
+      "endVAExclusive": "0x4f3ebd",
+      "fileOffset": 999040,
+      "bytes": 61,
+      "sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1",
+      "completeFunction": true,
+      "fdeRangeVerified": true,
+      "disassemblySha256": "ea9e076c62d11a494c86b8cce9abb0e237c9a86ab317bc3bd3a8474fd8869c64"
+    },
+    {
+      "name": "item-genre-getter",
+      "startVA": "0x74cf50",
+      "endVAExclusive": "0x74cf68",
+      "fileOffset": 3460944,
+      "bytes": 24,
+      "sha256": "99068d2342757bd0d9886477a7702d5635d2be2e1224d1738708095cc32842af",
+      "completeFunction": true,
+      "fdeRangeVerified": true,
+      "disassemblySha256": "f6d6295e3fefb2bd4dd82b167df6db16de7e9939a8634791c1556726e9a41d75"
+    },
+    {
+      "name": "item-detail-getter",
+      "startVA": "0x74cf86",
+      "endVAExclusive": "0x74cf9e",
+      "fileOffset": 3460998,
+      "bytes": 24,
+      "sha256": "9d3443b5830dce55e3371c1b803db99fcf5a2d26f0c55eb3094fe6fce529fa96",
+      "completeFunction": true,
+      "fdeRangeVerified": true,
+      "disassemblySha256": "d7178103c5cad129fc7baa640d436c24c9910dbf02a9d09d8af2afd0ab18aecd"
+    },
+    {
+      "name": "item-particular-getter",
+      "startVA": "0x74cfbe",
+      "endVAExclusive": "0x74cfd6",
+      "fileOffset": 3461054,
+      "bytes": 24,
+      "sha256": "2281dfbe5acbd5f94adb90661a514f46649c3a95e2e870693855d55e1b0c16af",
+      "completeFunction": true,
+      "fdeRangeVerified": true,
+      "disassemblySha256": "a1785695bbf1dd8b7ce08079db7da0a6e99b143a4971c6be2b7a4480d290febc"
+    },
+    {
+      "name": "prior-additem-descriptor",
+      "startVA": "0x999a87",
+      "endVAExclusive": "0x999b33",
+      "fileOffset": 5872263,
+      "bytes": 172,
+      "sha256": "88adc4d37846f04d567283709b2ca5430ade9754d3a6798d53937b8b8728e432",
+      "completeFunction": false,
+      "fdeRangeVerified": false,
+      "disassemblySha256": "b58f7814733d4db5ba04e7efdae41189476af12f9a1b02991e2ce4e9cac41257"
+    },
+    {
+      "name": "prior-additem-raw74-override",
+      "startVA": "0x4eb68f",
+      "endVAExclusive": "0x4eb6b1",
+      "fileOffset": 964239,
+      "bytes": 34,
+      "sha256": "450de623387e6d26020d66b07abbbc59fbcefc9cb9021ee3a30df6cabbc706ae",
+      "completeFunction": false,
+      "fdeRangeVerified": false,
+      "disassemblySha256": "cb6cc8b74e7c9685ca5b7078ed52617b2490252a010560ebe7020c67c9809eed"
+    }
+  ],
+  "registration": [
+    {
+      "name": "GetItemCount",
+      "index": 375,
+      "pairVA": "0x1e9a070",
+      "fileOffset": 25796720,
+      "bytes": 16,
+      "hex": "5bce54010000000054e5e30000000000",
+      "sha256": "be6bfc29dbde1f37fdec904ecfc00883621436529a6e2e73ef02a83e2bc23865",
+      "nameVA": "0x154ce5b",
+      "nameBytesSha256": "1d6934da9f1e2e190bc506e42ce6dc49ad804ea317c6a54b998212cbe3a052bc",
+      "functionVA": "0xe3e554"
+    },
+    {
+      "name": "DelItem",
+      "index": 378,
+      "pairVA": "0x1e9a0a0",
+      "fileOffset": 25796768,
+      "bytes": 16,
+      "hex": "8ace5401000000006be9e30000000000",
+      "sha256": "cb55f854bac8ded341efce4acf34b22469bf90947bdd1311e24befdb26b43faa",
+      "nameVA": "0x154ce8a",
+      "nameBytesSha256": "f5eec06f58f6bf648c75034a55ab865ba5e2a011b6a25a129823c2d66dcf285d",
+      "functionVA": "0xe3e96b"
+    }
+  ],
+  "sourceFiles": [
+    {
+      "source": "script/中原二区/成都/npc/捕头.lua",
+      "localPath": "../quest/original/script/中原二区/成都/npc/捕头.lua",
+      "bytes": 9395,
+      "gitBlob": "4f2be387a03fe03dbb7bab26d90ea42de40ee4e0",
+      "sha256": "c19c9015f51efc8eba0e1a4c393a7d315a225d391c24de166bf8a28654e877b3",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/中原二区/成都/npc/捕头.lua",
+      "excerpts": [
+        {
+          "firstLine": 183,
+          "lastLine": 185,
+          "byteOffset": 6265,
+          "bytes": 72,
+          "sha256": "d6b38679ca3cd70bf820634444adad22773eacb8ce3077197026430d84967ea8"
+        },
+        {
+          "firstLine": 195,
+          "lastLine": 216,
+          "byteOffset": 6504,
+          "bytes": 880,
+          "sha256": "4e093cafcbfd99516b29a169eeb4d1646ada88b480add722a77a763fbac45a08"
+        }
+      ]
+    },
+    {
+      "source": "settings/item/quest.txt",
+      "localPath": "../turnin-dependencies/originals/settings/item/quest.txt",
+      "bytes": 334979,
+      "gitBlob": "04ae9189bc726ac5a0d04ada3de9f90a7f1fa7db",
+      "sha256": "ac86bcdf2e2c5262da90306a66609b37b220cfab66901eaaf136e9c7fa8b78e5",
+      "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/item/quest.txt",
+      "selectedRow": {
+        "line": 321,
+        "sha256": "c883c9d43cab06a1c75c35b7a784a62eb2c99a853f1c3e08a238421be3f33b98",
+        "bytes": 186
+      }
+    }
+  ],
+  "constants": [
+    {
+      "name": "delitem-numeric-success",
+      "va": "0x1551048",
+      "hex": "000000000000f03f",
+      "value": 1.0,
+      "sha256": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712"
+    }
+  ]
+}

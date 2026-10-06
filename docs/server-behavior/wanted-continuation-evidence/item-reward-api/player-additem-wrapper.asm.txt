@@ -1,0 +1,839 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004ead6e <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x1eec>:
+  4ead6e:	55                   	push   rbp
+  4ead6f:	48 89 e5             	mov    rbp,rsp
+  4ead72:	41 55                	push   r13
+  4ead74:	41 54                	push   r12
+  4ead76:	53                   	push   rbx
+  4ead77:	48 81 ec c8 07 00 00 	sub    rsp,0x7c8
+  4ead7e:	48 89 bd 68 f8 ff ff 	mov    QWORD PTR [rbp-0x798],rdi
+  4ead85:	48 89 b5 60 f8 ff ff 	mov    QWORD PTR [rbp-0x7a0],rsi
+  4ead8c:	48 89 95 58 f8 ff ff 	mov    QWORD PTR [rbp-0x7a8],rdx
+  4ead93:	48 89 8d 50 f8 ff ff 	mov    QWORD PTR [rbp-0x7b0],rcx
+  4ead9a:	48 8d 05 07 b1 ca 01 	lea    rax,[rip+0x1cab107]        # 2195ea8 <_ZN19KPlayerOfflineTrade22dwOfflineTradeScriptIDE@@Base+0x20828>
+  4eada1:	0f b6 00             	movzx  eax,BYTE PTR [rax]
+  4eada4:	84 c0                	test   al,al
+  4eada6:	75 5e                	jne    4eae06 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x1f84>
+  4eada8:	48 8d 3d f9 b0 ca 01 	lea    rdi,[rip+0x1cab0f9]        # 2195ea8 <_ZN19KPlayerOfflineTrade22dwOfflineTradeScriptIDE@@Base+0x20828>
+  4eadaf:	e8 44 05 f6 ff       	call   44b2f8 <__cxa_guard_acquire@plt>
+  4eadb4:	85 c0                	test   eax,eax
+  4eadb6:	0f 95 c0             	setne  al
+  4eadb9:	84 c0                	test   al,al
+  4eadbb:	74 49                	je     4eae06 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x1f84>
+  4eadbd:	bb 00 00 00 00       	mov    ebx,0x0
+  4eadc2:	48 8d 3d af 92 e7 00 	lea    rdi,[rip+0xe792af]        # 1364078 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0xb78>
+  4eadc9:	e8 3d ba a6 00       	call   f5680b <_ZN17KStateChessConfigD1Ev@@Base+0x2945>
+  4eadce:	89 05 dc b0 ca 01    	mov    DWORD PTR [rip+0x1cab0dc],eax        # 2195eb0 <_ZN19KPlayerOfflineTrade22dwOfflineTradeScriptIDE@@Base+0x20830>
+  4eadd4:	48 8d 3d cd b0 ca 01 	lea    rdi,[rip+0x1cab0cd]        # 2195ea8 <_ZN19KPlayerOfflineTrade22dwOfflineTradeScriptIDE@@Base+0x20828>
+  4eaddb:	e8 68 08 f6 ff       	call   44b648 <__cxa_guard_release@plt>
+  4eade0:	eb 24                	jmp    4eae06 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x1f84>
+  4eade2:	41 89 d4             	mov    r12d,edx
+  4eade5:	49 89 c5             	mov    r13,rax
+  4eade8:	84 db                	test   bl,bl
+  4eadea:	75 0c                	jne    4eadf8 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x1f76>
+  4eadec:	48 8d 3d b5 b0 ca 01 	lea    rdi,[rip+0x1cab0b5]        # 2195ea8 <_ZN19KPlayerOfflineTrade22dwOfflineTradeScriptIDE@@Base+0x20828>
+  4eadf3:	e8 20 06 f6 ff       	call   44b418 <__cxa_guard_abort@plt>
+  4eadf8:	4c 89 e8             	mov    rax,r13
+  4eadfb:	49 63 d4             	movsxd rdx,r12d
+  4eadfe:	48 89 c7             	mov    rdi,rax
+  4eae01:	e8 22 0a f6 ff       	call   44b828 <_Unwind_Resume@plt>
+  4eae06:	c7 45 98 00 00 00 00 	mov    DWORD PTR [rbp-0x68],0x0
+  4eae0d:	c7 45 9c 00 00 00 00 	mov    DWORD PTR [rbp-0x64],0x0
+  4eae14:	c7 45 a0 00 00 00 00 	mov    DWORD PTR [rbp-0x60],0x0
+  4eae1b:	c7 45 a4 00 00 00 00 	mov    DWORD PTR [rbp-0x5c],0x0
+  4eae22:	48 c7 45 a8 00 00 00 	mov    QWORD PTR [rbp-0x58],0x0
+  4eae29:	00 
+  4eae2a:	c7 45 b0 00 00 00 00 	mov    DWORD PTR [rbp-0x50],0x0
+  4eae31:	c7 45 b4 00 00 00 00 	mov    DWORD PTR [rbp-0x4c],0x0
+  4eae38:	c6 45 bb 00          	mov    BYTE PTR [rbp-0x45],0x0
+  4eae3c:	48 8d 85 60 ff ff ff 	lea    rax,[rbp-0xa0]
+  4eae43:	ba 20 00 00 00       	mov    edx,0x20
+  4eae48:	be 00 00 00 00       	mov    esi,0x0
+  4eae4d:	48 89 c7             	mov    rdi,rax
+  4eae50:	e8 13 04 f6 ff       	call   44b268 <memset@plt>
+  4eae55:	48 83 bd 60 f8 ff ff 	cmp    QWORD PTR [rbp-0x7a0],0x0
+  4eae5c:	00 
+  4eae5d:	0f 84 66 0c 00 00    	je     4ebac9 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2c47>
+  4eae63:	48 83 bd 58 f8 ff ff 	cmp    QWORD PTR [rbp-0x7a8],0x0
+  4eae6a:	00 
+  4eae6b:	0f 84 58 0c 00 00    	je     4ebac9 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2c47>
+  4eae71:	48 8b 85 68 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x798]
+  4eae78:	48 89 c7             	mov    rdi,rax
+  4eae7b:	e8 d2 85 ff ff       	call   4e3452 <_ZN12KNpcTemplateD1Ev@@Base+0xaca8>
+  4eae80:	48 89 45 a8          	mov    QWORD PTR [rbp-0x58],rax
+  4eae84:	48 83 7d a8 00       	cmp    QWORD PTR [rbp-0x58],0x0
+  4eae89:	0f 84 3a 0c 00 00    	je     4ebac9 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2c47>
+  4eae8f:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eae96:	8b 40 0c             	mov    eax,DWORD PTR [rax+0xc]
+  4eae99:	89 45 a0             	mov    DWORD PTR [rbp-0x60],eax
+  4eae9c:	83 7d a0 00          	cmp    DWORD PTR [rbp-0x60],0x0
+  4eaea0:	0f 8e 23 0c 00 00    	jle    4ebac9 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2c47>
+  4eaea6:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eaead:	8b 40 10             	mov    eax,DWORD PTR [rax+0x10]
+  4eaeb0:	83 f8 ff             	cmp    eax,0xffffffff
+  4eaeb3:	75 10                	jne    4eaec5 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2043>
+  4eaeb5:	c7 45 b0 00 00 00 00 	mov    DWORD PTR [rbp-0x50],0x0
+  4eaebc:	c7 45 b4 63 00 00 00 	mov    DWORD PTR [rbp-0x4c],0x63
+  4eaec3:	eb 4b                	jmp    4eaf10 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x208e>
+  4eaec5:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eaecc:	8b 40 10             	mov    eax,DWORD PTR [rax+0x10]
+  4eaecf:	89 85 48 f8 ff ff    	mov    DWORD PTR [rbp-0x7b8],eax
+  4eaed5:	ba 1f 85 eb 51       	mov    edx,0x51eb851f
+  4eaeda:	8b 85 48 f8 ff ff    	mov    eax,DWORD PTR [rbp-0x7b8]
+  4eaee0:	f7 e2                	mul    edx
+  4eaee2:	89 d0                	mov    eax,edx
+  4eaee4:	c1 e8 05             	shr    eax,0x5
+  4eaee7:	89 45 b0             	mov    DWORD PTR [rbp-0x50],eax
+  4eaeea:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eaef1:	8b 40 10             	mov    eax,DWORD PTR [rax+0x10]
+  4eaef4:	89 c1                	mov    ecx,eax
+  4eaef6:	ba 1f 85 eb 51       	mov    edx,0x51eb851f
+  4eaefb:	89 c8                	mov    eax,ecx
+  4eaefd:	f7 e2                	mul    edx
+  4eaeff:	89 d0                	mov    eax,edx
+  4eaf01:	c1 e8 05             	shr    eax,0x5
+  4eaf04:	6b c0 64             	imul   eax,eax,0x64
+  4eaf07:	89 ca                	mov    edx,ecx
+  4eaf09:	29 c2                	sub    edx,eax
+  4eaf0b:	89 d0                	mov    eax,edx
+  4eaf0d:	89 45 b4             	mov    DWORD PTR [rbp-0x4c],eax
+  4eaf10:	c7 45 bc 00 00 00 00 	mov    DWORD PTR [rbp-0x44],0x0
+  4eaf17:	e9 76 0b 00 00       	jmp    4eba92 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2c10>
+  4eaf1c:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eaf23:	48 89 c7             	mov    rdi,rax
+  4eaf26:	e8 d9 fb 25 00       	call   74ab04 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1af30>
+  4eaf2b:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eaf32:	8b 58 38             	mov    ebx,DWORD PTR [rax+0x38]
+  4eaf35:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eaf3c:	8b 48 08             	mov    ecx,DWORD PTR [rax+0x8]
+  4eaf3f:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eaf46:	8b 50 04             	mov    edx,DWORD PTR [rax+0x4]
+  4eaf49:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eaf50:	8b 00                	mov    eax,DWORD PTR [rax]
+  4eaf52:	48 8d b5 70 f8 ff ff 	lea    rsi,[rbp-0x790]
+  4eaf59:	49 89 f1             	mov    r9,rsi
+  4eaf5c:	41 89 d8             	mov    r8d,ebx
+  4eaf5f:	89 c6                	mov    esi,eax
+  4eaf61:	48 8b 05 60 35 9a 01 	mov    rax,QWORD PTR [rip+0x19a3560]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  4eaf68:	48 8d b8 00 aa 12 00 	lea    rdi,[rax+0x12aa00]
+  4eaf6f:	e8 32 ff 28 00       	call   77aea6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x4b2d2>
+  4eaf74:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eaf7b:	48 89 c7             	mov    rdi,rax
+  4eaf7e:	e8 3b 20 26 00       	call   74cfbe <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d3ea>
+  4eaf83:	89 c3                	mov    ebx,eax
+  4eaf85:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eaf8c:	48 89 c7             	mov    rdi,rax
+  4eaf8f:	e8 f2 1f 26 00       	call   74cf86 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d3b2>
+  4eaf94:	41 89 c4             	mov    r12d,eax
+  4eaf97:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eaf9e:	48 89 c7             	mov    rdi,rax
+  4eafa1:	e8 aa 1f 26 00       	call   74cf50 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d37c>
+  4eafa6:	89 c2                	mov    edx,eax
+  4eafa8:	0f b7 85 e4 f8 ff ff 	movzx  eax,WORD PTR [rbp-0x71c]
+  4eafaf:	98                   	cwde
+  4eafb0:	48 8d 8d 70 f8 ff ff 	lea    rcx,[rbp-0x790]
+  4eafb7:	48 8d b9 5a 05 00 00 	lea    rdi,[rcx+0x55a]
+  4eafbe:	48 8d 8d 70 f8 ff ff 	lea    rcx,[rbp-0x790]
+  4eafc5:	48 8d b1 54 05 00 00 	lea    rsi,[rcx+0x554]
+  4eafcc:	89 1c 24             	mov    DWORD PTR [rsp],ebx
+  4eafcf:	45 89 e1             	mov    r9d,r12d
+  4eafd2:	41 89 d0             	mov    r8d,edx
+  4eafd5:	89 c1                	mov    ecx,eax
+  4eafd7:	48 89 fa             	mov    rdx,rdi
+  4eafda:	48 8b 05 e7 34 9a 01 	mov    rax,QWORD PTR [rip+0x19a34e7]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  4eafe1:	48 8d b8 00 aa 12 00 	lea    rdi,[rax+0x12aa00]
+  4eafe8:	e8 3b 20 29 00       	call   77d028 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x4d454>
+  4eafed:	89 45 a4             	mov    DWORD PTR [rbp-0x5c],eax
+  4eaff0:	c7 45 c4 00 00 00 00 	mov    DWORD PTR [rbp-0x3c],0x0
+  4eaff7:	e9 9f 02 00 00       	jmp    4eb29b <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2419>
+  4eaffc:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eb003:	48 89 c7             	mov    rdi,rax
+  4eb006:	e8 45 1f 26 00       	call   74cf50 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d37c>
+  4eb00b:	83 f8 02             	cmp    eax,0x2
+  4eb00e:	75 28                	jne    4eb038 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x21b6>
+  4eb010:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eb017:	48 89 c7             	mov    rdi,rax
+  4eb01a:	e8 67 1f 26 00       	call   74cf86 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d3b2>
+  4eb01f:	83 f8 04             	cmp    eax,0x4
+  4eb022:	74 56                	je     4eb07a <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x21f8>
+  4eb024:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eb02b:	48 89 c7             	mov    rdi,rax
+  4eb02e:	e8 53 1f 26 00       	call   74cf86 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d3b2>
+  4eb033:	83 f8 14             	cmp    eax,0x14
+  4eb036:	74 42                	je     4eb07a <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x21f8>
+  4eb038:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eb03f:	48 89 c7             	mov    rdi,rax
+  4eb042:	e8 09 1f 26 00       	call   74cf50 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d37c>
+  4eb047:	85 c0                	test   eax,eax
+  4eb049:	75 28                	jne    4eb073 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x21f1>
+  4eb04b:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eb052:	48 89 c7             	mov    rdi,rax
+  4eb055:	e8 2c 1f 26 00       	call   74cf86 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d3b2>
+  4eb05a:	83 f8 6b             	cmp    eax,0x6b
+  4eb05d:	74 1b                	je     4eb07a <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x21f8>
+  4eb05f:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eb066:	48 89 c7             	mov    rdi,rax
+  4eb069:	e8 18 1f 26 00       	call   74cf86 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d3b2>
+  4eb06e:	83 f8 70             	cmp    eax,0x70
+  4eb071:	74 07                	je     4eb07a <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x21f8>
+  4eb073:	b8 01 00 00 00       	mov    eax,0x1
+  4eb078:	eb 05                	jmp    4eb07f <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x21fd>
+  4eb07a:	b8 00 00 00 00       	mov    eax,0x0
+  4eb07f:	84 c0                	test   al,al
+  4eb081:	0f 84 10 02 00 00    	je     4eb297 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2415>
+  4eb087:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  4eb08a:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb091:	48 63 d2             	movsxd rdx,edx
+  4eb094:	48 83 c2 04          	add    rdx,0x4
+  4eb098:	8b 44 90 04          	mov    eax,DWORD PTR [rax+rdx*4+0x4]
+  4eb09c:	83 f8 ff             	cmp    eax,0xffffffff
+  4eb09f:	7d 0a                	jge    4eb0ab <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2229>
+  4eb0a1:	bb 00 00 00 00       	mov    ebx,0x0
+  4eb0a6:	e9 ca 09 00 00       	jmp    4eba75 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2bf3>
+  4eb0ab:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  4eb0ae:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb0b5:	48 63 d2             	movsxd rdx,edx
+  4eb0b8:	48 83 c2 08          	add    rdx,0x8
+  4eb0bc:	8b 04 90             	mov    eax,DWORD PTR [rax+rdx*4]
+  4eb0bf:	83 f8 ff             	cmp    eax,0xffffffff
+  4eb0c2:	7d 0a                	jge    4eb0ce <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x224c>
+  4eb0c4:	bb 00 00 00 00       	mov    ebx,0x0
+  4eb0c9:	e9 a7 09 00 00       	jmp    4eba75 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2bf3>
+  4eb0ce:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  4eb0d1:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb0d8:	48 63 d2             	movsxd rdx,edx
+  4eb0db:	48 83 c2 04          	add    rdx,0x4
+  4eb0df:	8b 44 90 04          	mov    eax,DWORD PTR [rax+rdx*4+0x4]
+  4eb0e3:	83 f8 ff             	cmp    eax,0xffffffff
+  4eb0e6:	0f 84 a7 01 00 00    	je     4eb293 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2411>
+  4eb0ec:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  4eb0ef:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb0f6:	48 63 d2             	movsxd rdx,edx
+  4eb0f9:	48 83 c2 08          	add    rdx,0x8
+  4eb0fd:	8b 04 90             	mov    eax,DWORD PTR [rax+rdx*4]
+  4eb100:	83 f8 ff             	cmp    eax,0xffffffff
+  4eb103:	0f 84 8d 01 00 00    	je     4eb296 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2414>
+  4eb109:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  4eb10c:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb113:	48 63 d2             	movsxd rdx,edx
+  4eb116:	48 83 c2 08          	add    rdx,0x8
+  4eb11a:	8b 04 90             	mov    eax,DWORD PTR [rax+rdx*4]
+  4eb11d:	85 c0                	test   eax,eax
+  4eb11f:	75 44                	jne    4eb165 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x22e3>
+  4eb121:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  4eb124:	8b 4d c4             	mov    ecx,DWORD PTR [rbp-0x3c]
+  4eb127:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb12e:	48 63 c9             	movsxd rcx,ecx
+  4eb131:	48 83 c1 04          	add    rcx,0x4
+  4eb135:	8b 44 88 04          	mov    eax,DWORD PTR [rax+rcx*4+0x4]
+  4eb139:	48 63 d2             	movsxd rdx,edx
+  4eb13c:	48 81 c2 a8 02 00 00 	add    rdx,0x2a8
+  4eb143:	66 89 84 55 74 f8 ff 	mov    WORD PTR [rbp+rdx*2-0x78c],ax
+  4eb14a:	ff 
+  4eb14b:	8b 45 c4             	mov    eax,DWORD PTR [rbp-0x3c]
+  4eb14e:	48 98                	cdqe
+  4eb150:	48 05 a8 02 00 00    	add    rax,0x2a8
+  4eb156:	66 c7 84 45 7a f8 ff 	mov    WORD PTR [rbp+rax*2-0x786],0x800
+  4eb15d:	ff 00 08 
+  4eb160:	e9 32 01 00 00       	jmp    4eb297 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2415>
+  4eb165:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  4eb168:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb16f:	48 63 d2             	movsxd rdx,edx
+  4eb172:	48 83 c2 08          	add    rdx,0x8
+  4eb176:	8b 04 90             	mov    eax,DWORD PTR [rax+rdx*4]
+  4eb179:	83 f8 07             	cmp    eax,0x7
+  4eb17c:	7f 68                	jg     4eb1e6 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2364>
+  4eb17e:	8b 4d c4             	mov    ecx,DWORD PTR [rbp-0x3c]
+  4eb181:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  4eb184:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb18b:	48 63 d2             	movsxd rdx,edx
+  4eb18e:	48 83 c2 04          	add    rdx,0x4
+  4eb192:	8b 44 90 04          	mov    eax,DWORD PTR [rax+rdx*4+0x4]
+  4eb196:	8d 90 00 40 00 00    	lea    edx,[rax+0x4000]
+  4eb19c:	48 63 c1             	movsxd rax,ecx
+  4eb19f:	48 05 a8 02 00 00    	add    rax,0x2a8
+  4eb1a5:	66 89 94 45 74 f8 ff 	mov    WORD PTR [rbp+rax*2-0x78c],dx
+  4eb1ac:	ff 
+  4eb1ad:	8b 4d c4             	mov    ecx,DWORD PTR [rbp-0x3c]
+  4eb1b0:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  4eb1b3:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb1ba:	48 63 d2             	movsxd rdx,edx
+  4eb1bd:	48 83 c2 08          	add    rdx,0x8
+  4eb1c1:	8b 04 90             	mov    eax,DWORD PTR [rax+rdx*4]
+  4eb1c4:	89 c2                	mov    edx,eax
+  4eb1c6:	c1 e2 0b             	shl    edx,0xb
+  4eb1c9:	48 63 c1             	movsxd rax,ecx
+  4eb1cc:	48 05 a8 02 00 00    	add    rax,0x2a8
+  4eb1d2:	66 89 94 45 7a f8 ff 	mov    WORD PTR [rbp+rax*2-0x786],dx
+  4eb1d9:	ff 
+  4eb1da:	c7 45 a4 01 00 00 00 	mov    DWORD PTR [rbp-0x5c],0x1
+  4eb1e1:	e9 b1 00 00 00       	jmp    4eb297 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2415>
+  4eb1e6:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  4eb1e9:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb1f0:	48 63 d2             	movsxd rdx,edx
+  4eb1f3:	48 83 c2 08          	add    rdx,0x8
+  4eb1f7:	8b 04 90             	mov    eax,DWORD PTR [rax+rdx*4]
+  4eb1fa:	83 f8 0e             	cmp    eax,0xe
+  4eb1fd:	7f 68                	jg     4eb267 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x23e5>
+  4eb1ff:	8b 4d c4             	mov    ecx,DWORD PTR [rbp-0x3c]
+  4eb202:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  4eb205:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb20c:	48 63 d2             	movsxd rdx,edx
+  4eb20f:	48 83 c2 04          	add    rdx,0x4
+  4eb213:	8b 44 90 04          	mov    eax,DWORD PTR [rax+rdx*4+0x4]
+  4eb217:	8d 90 00 80 ff ff    	lea    edx,[rax-0x8000]
+  4eb21d:	48 63 c1             	movsxd rax,ecx
+  4eb220:	48 05 a8 02 00 00    	add    rax,0x2a8
+  4eb226:	66 89 94 45 74 f8 ff 	mov    WORD PTR [rbp+rax*2-0x78c],dx
+  4eb22d:	ff 
+  4eb22e:	8b 4d c4             	mov    ecx,DWORD PTR [rbp-0x3c]
+  4eb231:	8b 55 c4             	mov    edx,DWORD PTR [rbp-0x3c]
+  4eb234:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb23b:	48 63 d2             	movsxd rdx,edx
+  4eb23e:	48 83 c2 08          	add    rdx,0x8
+  4eb242:	8b 04 90             	mov    eax,DWORD PTR [rax+rdx*4]
+  4eb245:	83 e8 07             	sub    eax,0x7
+  4eb248:	89 c2                	mov    edx,eax
+  4eb24a:	c1 e2 0b             	shl    edx,0xb
+  4eb24d:	48 63 c1             	movsxd rax,ecx
+  4eb250:	48 05 a8 02 00 00    	add    rax,0x2a8
+  4eb256:	66 89 94 45 7a f8 ff 	mov    WORD PTR [rbp+rax*2-0x786],dx
+  4eb25d:	ff 
+  4eb25e:	c7 45 a4 01 00 00 00 	mov    DWORD PTR [rbp-0x5c],0x1
+  4eb265:	eb 30                	jmp    4eb297 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2415>
+  4eb267:	8b 45 c4             	mov    eax,DWORD PTR [rbp-0x3c]
+  4eb26a:	48 98                	cdqe
+  4eb26c:	48 05 a8 02 00 00    	add    rax,0x2a8
+  4eb272:	66 c7 84 45 74 f8 ff 	mov    WORD PTR [rbp+rax*2-0x78c],0x0
+  4eb279:	ff 00 00 
+  4eb27c:	8b 45 c4             	mov    eax,DWORD PTR [rbp-0x3c]
+  4eb27f:	48 98                	cdqe
+  4eb281:	48 05 a8 02 00 00    	add    rax,0x2a8
+  4eb287:	66 c7 84 45 7a f8 ff 	mov    WORD PTR [rbp+rax*2-0x786],0x0
+  4eb28e:	ff 00 00 
+  4eb291:	eb 04                	jmp    4eb297 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2415>
+  4eb293:	90                   	nop
+  4eb294:	eb 01                	jmp    4eb297 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2415>
+  4eb296:	90                   	nop
+  4eb297:	83 45 c4 01          	add    DWORD PTR [rbp-0x3c],0x1
+  4eb29b:	83 7d c4 02          	cmp    DWORD PTR [rbp-0x3c],0x2
+  4eb29f:	0f 9e c0             	setle  al
+  4eb2a2:	84 c0                	test   al,al
+  4eb2a4:	0f 85 52 fd ff ff    	jne    4eaffc <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x217a>
+  4eb2aa:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb2b1:	8b 40 2c             	mov    eax,DWORD PTR [rax+0x2c]
+  4eb2b4:	85 c0                	test   eax,eax
+  4eb2b6:	78 21                	js     4eb2d9 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2457>
+  4eb2b8:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb2bf:	8b 40 2c             	mov    eax,DWORD PTR [rax+0x2c]
+  4eb2c2:	83 f8 05             	cmp    eax,0x5
+  4eb2c5:	7f 12                	jg     4eb2d9 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2457>
+  4eb2c7:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb2ce:	8b 40 2c             	mov    eax,DWORD PTR [rax+0x2c]
+  4eb2d1:	89 85 e0 f8 ff ff    	mov    DWORD PTR [rbp-0x720],eax
+  4eb2d7:	eb 20                	jmp    4eb2f9 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2477>
+  4eb2d9:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eb2e0:	48 89 c7             	mov    rdi,rax
+  4eb2e3:	e8 16 1f 26 00       	call   74d1fe <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d62a>
+  4eb2e8:	83 f0 01             	xor    eax,0x1
+  4eb2eb:	84 c0                	test   al,al
+  4eb2ed:	74 0a                	je     4eb2f9 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2477>
+  4eb2ef:	c7 85 e0 f8 ff ff 00 	mov    DWORD PTR [rbp-0x720],0x0
+  4eb2f6:	00 00 00 
+  4eb2f9:	83 7d b4 63          	cmp    DWORD PTR [rbp-0x4c],0x63
+  4eb2fd:	75 20                	jne    4eb31f <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x249d>
+  4eb2ff:	83 7d a4 00          	cmp    DWORD PTR [rbp-0x5c],0x0
+  4eb303:	0f 94 c0             	sete   al
+  4eb306:	0f b6 d0             	movzx  edx,al
+  4eb309:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eb310:	be 01 00 00 00       	mov    esi,0x1
+  4eb315:	48 89 c7             	mov    rdi,rax
+  4eb318:	e8 c9 1b 26 00       	call   74cee6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d312>
+  4eb31d:	eb 1e                	jmp    4eb33d <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x24bb>
+  4eb31f:	83 7d b4 00          	cmp    DWORD PTR [rbp-0x4c],0x0
+  4eb323:	0f 95 c0             	setne  al
+  4eb326:	0f b6 d0             	movzx  edx,al
+  4eb329:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eb330:	be 01 00 00 00       	mov    esi,0x1
+  4eb335:	48 89 c7             	mov    rdi,rax
+  4eb338:	e8 a9 1b 26 00       	call   74cee6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d312>
+  4eb33d:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb344:	8b 40 30             	mov    eax,DWORD PTR [rax+0x30]
+  4eb347:	85 c0                	test   eax,eax
+  4eb349:	7e 10                	jle    4eb35b <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x24d9>
+  4eb34b:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb352:	8b 40 30             	mov    eax,DWORD PTR [rax+0x30]
+  4eb355:	88 85 f0 fd ff ff    	mov    BYTE PTR [rbp-0x210],al
+  4eb35b:	c7 45 90 01 00 00 00 	mov    DWORD PTR [rbp-0x70],0x1
+  4eb362:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb369:	8b 00                	mov    eax,DWORD PTR [rax]
+  4eb36b:	83 f8 01             	cmp    eax,0x1
+  4eb36e:	74 12                	je     4eb382 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2500>
+  4eb370:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb377:	8b 00                	mov    eax,DWORD PTR [rax]
+  4eb379:	83 f8 02             	cmp    eax,0x2
+  4eb37c:	0f 85 31 01 00 00    	jne    4eb4b3 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2631>
+  4eb382:	83 7d a0 01          	cmp    DWORD PTR [rbp-0x60],0x1
+  4eb386:	0f 8e 27 01 00 00    	jle    4eb4b3 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2631>
+  4eb38c:	8b 45 bc             	mov    eax,DWORD PTR [rbp-0x44]
+  4eb38f:	8b 55 a0             	mov    edx,DWORD PTR [rbp-0x60]
+  4eb392:	89 d1                	mov    ecx,edx
+  4eb394:	29 c1                	sub    ecx,eax
+  4eb396:	89 c8                	mov    eax,ecx
+  4eb398:	89 45 90             	mov    DWORD PTR [rbp-0x70],eax
+  4eb39b:	0f b7 85 fa f8 ff ff 	movzx  eax,WORD PTR [rbp-0x706]
+  4eb3a2:	0f bf d0             	movsx  edx,ax
+  4eb3a5:	8b 45 90             	mov    eax,DWORD PTR [rbp-0x70]
+  4eb3a8:	39 c2                	cmp    edx,eax
+  4eb3aa:	0f 4e c2             	cmovle eax,edx
+  4eb3ad:	89 45 90             	mov    DWORD PTR [rbp-0x70],eax
+  4eb3b0:	c7 45 8c 00 00 00 00 	mov    DWORD PTR [rbp-0x74],0x0
+  4eb3b7:	48 8b 85 68 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x798]
+  4eb3be:	48 8d 98 a8 03 00 00 	lea    rbx,[rax+0x3a8]
+  4eb3c5:	48 8d 55 8c          	lea    rdx,[rbp-0x74]
+  4eb3c9:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eb3d0:	48 89 d1             	mov    rcx,rdx
+  4eb3d3:	ba 02 00 00 00       	mov    edx,0x2
+  4eb3d8:	48 89 c6             	mov    rsi,rax
+  4eb3db:	48 89 df             	mov    rdi,rbx
+  4eb3de:	e8 7b 6c 27 00       	call   76205e <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3248a>
+  4eb3e3:	89 45 c8             	mov    DWORD PTR [rbp-0x38],eax
+  4eb3e6:	8b 45 90             	mov    eax,DWORD PTR [rbp-0x70]
+  4eb3e9:	3b 45 c8             	cmp    eax,DWORD PTR [rbp-0x38]
+  4eb3ec:	7d 05                	jge    4eb3f3 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2571>
+  4eb3ee:	8b 45 90             	mov    eax,DWORD PTR [rbp-0x70]
+  4eb3f1:	eb 03                	jmp    4eb3f6 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2574>
+  4eb3f3:	8b 45 c8             	mov    eax,DWORD PTR [rbp-0x38]
+  4eb3f6:	89 45 90             	mov    DWORD PTR [rbp-0x70],eax
+  4eb3f9:	48 8b 45 a8          	mov    rax,QWORD PTR [rbp-0x58]
+  4eb3fd:	48 05 c0 01 00 00    	add    rax,0x1c0
+  4eb403:	be 17 00 00 00       	mov    esi,0x17
+  4eb408:	48 89 c7             	mov    rdi,rax
+  4eb40b:	e8 2a 94 fe ff       	call   4d483a <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x157c0>
+  4eb410:	89 45 cc             	mov    DWORD PTR [rbp-0x34],eax
+  4eb413:	48 8b 85 68 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x798]
+  4eb41a:	48 05 a8 03 00 00    	add    rax,0x3a8
+  4eb420:	48 89 c7             	mov    rdi,rax
+  4eb423:	e8 4a 95 fe ff       	call   4d4972 <_ZN19tagGLOBAL_FUNCTIONSD1Ev@@Base+0x158f8>
+  4eb428:	89 45 d0             	mov    DWORD PTR [rbp-0x30],eax
+  4eb42b:	c7 45 d4 ff ff ff 7f 	mov    DWORD PTR [rbp-0x2c],0x7fffffff
+  4eb432:	0f b7 85 3c fd ff ff 	movzx  eax,WORD PTR [rbp-0x2c4]
+  4eb439:	66 85 c0             	test   ax,ax
+  4eb43c:	7e 2d                	jle    4eb46b <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x25e9>
+  4eb43e:	8b 45 d0             	mov    eax,DWORD PTR [rbp-0x30]
+  4eb441:	8b 55 cc             	mov    edx,DWORD PTR [rbp-0x34]
+  4eb444:	89 d1                	mov    ecx,edx
+  4eb446:	29 c1                	sub    ecx,eax
+  4eb448:	89 c8                	mov    eax,ecx
+  4eb44a:	0f b7 95 3c fd ff ff 	movzx  edx,WORD PTR [rbp-0x2c4]
+  4eb451:	0f bf d2             	movsx  edx,dx
+  4eb454:	89 95 4c f8 ff ff    	mov    DWORD PTR [rbp-0x7b4],edx
+  4eb45a:	89 c2                	mov    edx,eax
+  4eb45c:	c1 fa 1f             	sar    edx,0x1f
+  4eb45f:	f7 bd 4c f8 ff ff    	idiv   DWORD PTR [rbp-0x7b4]
+  4eb465:	83 e8 01             	sub    eax,0x1
+  4eb468:	89 45 d4             	mov    DWORD PTR [rbp-0x2c],eax
+  4eb46b:	8b 45 90             	mov    eax,DWORD PTR [rbp-0x70]
+  4eb46e:	3b 45 d4             	cmp    eax,DWORD PTR [rbp-0x2c]
+  4eb471:	7d 05                	jge    4eb478 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x25f6>
+  4eb473:	8b 45 90             	mov    eax,DWORD PTR [rbp-0x70]
+  4eb476:	eb 03                	jmp    4eb47b <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x25f9>
+  4eb478:	8b 45 d4             	mov    eax,DWORD PTR [rbp-0x2c]
+  4eb47b:	89 45 90             	mov    DWORD PTR [rbp-0x70],eax
+  4eb47e:	8b 45 90             	mov    eax,DWORD PTR [rbp-0x70]
+  4eb481:	85 c0                	test   eax,eax
+  4eb483:	7f 24                	jg     4eb4a9 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2627>
+  4eb485:	8b 45 bc             	mov    eax,DWORD PTR [rbp-0x44]
+  4eb488:	8b 55 a0             	mov    edx,DWORD PTR [rbp-0x60]
+  4eb48b:	89 d1                	mov    ecx,edx
+  4eb48d:	29 c1                	sub    ecx,eax
+  4eb48f:	89 c8                	mov    eax,ecx
+  4eb491:	89 45 90             	mov    DWORD PTR [rbp-0x70],eax
+  4eb494:	0f b7 85 fa f8 ff ff 	movzx  eax,WORD PTR [rbp-0x706]
+  4eb49b:	0f bf d0             	movsx  edx,ax
+  4eb49e:	8b 45 90             	mov    eax,DWORD PTR [rbp-0x70]
+  4eb4a1:	39 c2                	cmp    edx,eax
+  4eb4a3:	0f 4e c2             	cmovle eax,edx
+  4eb4a6:	89 45 90             	mov    DWORD PTR [rbp-0x70],eax
+  4eb4a9:	8b 45 90             	mov    eax,DWORD PTR [rbp-0x70]
+  4eb4ac:	66 89 85 06 f9 ff ff 	mov    WORD PTR [rbp-0x6fa],ax
+  4eb4b3:	c7 45 94 01 00 00 00 	mov    DWORD PTR [rbp-0x6c],0x1
+  4eb4ba:	48 8d 55 90          	lea    rdx,[rbp-0x70]
+  4eb4be:	48 8d 45 94          	lea    rax,[rbp-0x6c]
+  4eb4c2:	48 89 d6             	mov    rsi,rdx
+  4eb4c5:	48 89 c7             	mov    rdi,rax
+  4eb4c8:	e8 73 75 fb ff       	call   4a2a40 <_ZN6KMutexD1Ev@@Base+0x47334>
+  4eb4cd:	8b 00                	mov    eax,DWORD PTR [rax]
+  4eb4cf:	89 45 90             	mov    DWORD PTR [rbp-0x70],eax
+  4eb4d2:	8b 45 90             	mov    eax,DWORD PTR [rbp-0x70]
+  4eb4d5:	01 45 bc             	add    DWORD PTR [rbp-0x44],eax
+  4eb4d8:	8b 85 e0 fd ff ff    	mov    eax,DWORD PTR [rbp-0x220]
+  4eb4de:	41 89 c4             	mov    r12d,eax
+  4eb4e1:	e8 90 6d 76 00       	call   c52276 <_ZN10KEquipFeedD1Ev@@Base+0x9b0>
+  4eb4e6:	48 8d 95 70 f8 ff ff 	lea    rdx,[rbp-0x790]
+  4eb4ed:	48 8b 9d 68 f8 ff ff 	mov    rbx,QWORD PTR [rbp-0x798]
+  4eb4f4:	48 89 d1             	mov    rcx,rdx
+  4eb4f7:	44 89 e2             	mov    edx,r12d
+  4eb4fa:	48 89 de             	mov    rsi,rbx
+  4eb4fd:	48 89 c7             	mov    rdi,rax
+  4eb500:	e8 cb 63 76 00       	call   c518d0 <_ZN10KEquipFeedD1Ev@@Base+0xa>
+  4eb505:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eb50c:	ba 00 00 00 00       	mov    edx,0x0
+  4eb511:	48 89 c6             	mov    rsi,rax
+  4eb514:	48 8b 05 ad 2f 9a 01 	mov    rax,QWORD PTR [rip+0x19a2fad]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  4eb51b:	48 8d b8 00 aa 12 00 	lea    rdi,[rax+0x12aa00]
+  4eb522:	e8 d1 d3 28 00       	call   7788f8 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x48d24>
+  4eb527:	89 45 c0             	mov    DWORD PTR [rbp-0x40],eax
+  4eb52a:	83 7d c0 00          	cmp    DWORD PTR [rbp-0x40],0x0
+  4eb52e:	0f 84 18 05 00 00    	je     4eba4c <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2bca>
+  4eb534:	8b 45 c0             	mov    eax,DWORD PTR [rbp-0x40]
+  4eb537:	89 45 9c             	mov    DWORD PTR [rbp-0x64],eax
+  4eb53a:	48 8b 05 87 2f 9a 01 	mov    rax,QWORD PTR [rip+0x19a2f87]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  4eb541:	48 8b 80 f8 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9f8]
+  4eb548:	8b 55 c0             	mov    edx,DWORD PTR [rbp-0x40]
+  4eb54b:	89 d6                	mov    esi,edx
+  4eb54d:	48 89 c7             	mov    rdi,rax
+  4eb550:	e8 2b 89 00 00       	call   4f3e80 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xada>
+  4eb555:	48 89 45 d8          	mov    QWORD PTR [rbp-0x28],rax
+  4eb559:	48 83 7d d8 00       	cmp    QWORD PTR [rbp-0x28],0x0
+  4eb55e:	0f 84 e8 04 00 00    	je     4eba4c <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2bca>
+  4eb564:	83 7d b0 00          	cmp    DWORD PTR [rbp-0x50],0x0
+  4eb568:	7e 2f                	jle    4eb599 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2717>
+  4eb56a:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  4eb56e:	ba 01 00 00 00       	mov    edx,0x1
+  4eb573:	be 00 01 00 00       	mov    esi,0x100
+  4eb578:	48 89 c7             	mov    rdi,rax
+  4eb57b:	e8 66 19 26 00       	call   74cee6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d312>
+  4eb580:	48 8b 05 41 2f 9a 01 	mov    rax,QWORD PTR [rip+0x19a2f41]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  4eb587:	8b 40 24             	mov    eax,DWORD PTR [rax+0x24]
+  4eb58a:	89 c2                	mov    edx,eax
+  4eb58c:	03 55 b0             	add    edx,DWORD PTR [rbp-0x50]
+  4eb58f:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  4eb593:	89 90 50 05 00 00    	mov    DWORD PTR [rax+0x550],edx
+  4eb599:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  4eb59d:	48 89 c7             	mov    rdi,rax
+  4eb5a0:	e8 11 1b 26 00       	call   74d0b6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d4e2>
+  4eb5a5:	48 89 c1             	mov    rcx,rax
+  4eb5a8:	48 8d 85 60 ff ff ff 	lea    rax,[rbp-0xa0]
+  4eb5af:	ba 20 00 00 00       	mov    edx,0x20
+  4eb5b4:	48 89 ce             	mov    rsi,rcx
+  4eb5b7:	48 89 c7             	mov    rdi,rax
+  4eb5ba:	e8 49 fa f5 ff       	call   44b008 <strncpy@plt>
+  4eb5bf:	c6 85 7f ff ff ff 00 	mov    BYTE PTR [rbp-0x81],0x0
+  4eb5c6:	83 7d b4 02          	cmp    DWORD PTR [rbp-0x4c],0x2
+  4eb5ca:	0f 94 c0             	sete   al
+  4eb5cd:	0f b6 d0             	movzx  edx,al
+  4eb5d0:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  4eb5d4:	be 02 00 00 00       	mov    esi,0x2
+  4eb5d9:	48 89 c7             	mov    rdi,rax
+  4eb5dc:	e8 05 19 26 00       	call   74cee6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d312>
+  4eb5e1:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  4eb5e5:	be 04 00 00 00       	mov    esi,0x4
+  4eb5ea:	48 89 c7             	mov    rdi,rax
+  4eb5ed:	e8 2a e9 fc ff       	call   4b9f1c <Decrypt@@Base+0xc74d>
+  4eb5f2:	85 c0                	test   eax,eax
+  4eb5f4:	0f 94 c0             	sete   al
+  4eb5f7:	84 c0                	test   al,al
+  4eb5f9:	74 1b                	je     4eb616 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2794>
+  4eb5fb:	83 7d b4 03          	cmp    DWORD PTR [rbp-0x4c],0x3
+  4eb5ff:	0f 94 c0             	sete   al
+  4eb602:	0f b6 d0             	movzx  edx,al
+  4eb605:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  4eb609:	be 04 00 00 00       	mov    esi,0x4
+  4eb60e:	48 89 c7             	mov    rdi,rax
+  4eb611:	e8 d0 18 26 00       	call   74cee6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d312>
+  4eb616:	83 7d b4 04          	cmp    DWORD PTR [rbp-0x4c],0x4
+  4eb61a:	0f 94 c0             	sete   al
+  4eb61d:	0f b6 d0             	movzx  edx,al
+  4eb620:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  4eb624:	be 08 00 00 00       	mov    esi,0x8
+  4eb629:	48 89 c7             	mov    rdi,rax
+  4eb62c:	e8 b5 18 26 00       	call   74cee6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d312>
+  4eb631:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  4eb635:	ba 01 00 00 00       	mov    edx,0x1
+  4eb63a:	be 00 20 00 00       	mov    esi,0x2000
+  4eb63f:	48 89 c7             	mov    rdi,rax
+  4eb642:	e8 9f 18 26 00       	call   74cee6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d312>
+  4eb647:	83 7d b4 05          	cmp    DWORD PTR [rbp-0x4c],0x5
+  4eb64b:	0f 94 c0             	sete   al
+  4eb64e:	0f b6 d0             	movzx  edx,al
+  4eb651:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  4eb655:	be 00 08 00 00       	mov    esi,0x800
+  4eb65a:	48 89 c7             	mov    rdi,rax
+  4eb65d:	e8 84 18 26 00       	call   74cee6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d312>
+  4eb662:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb669:	8b 40 30             	mov    eax,DWORD PTR [rax+0x30]
+  4eb66c:	89 c2                	mov    edx,eax
+  4eb66e:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  4eb672:	88 90 80 05 00 00    	mov    BYTE PTR [rax+0x580],dl
+  4eb678:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb67f:	8b 40 34             	mov    eax,DWORD PTR [rax+0x34]
+  4eb682:	89 c2                	mov    edx,eax
+  4eb684:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  4eb688:	66 89 90 aa 00 00 00 	mov    WORD PTR [rax+0xaa],dx
+  4eb68f:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb696:	8b 40 40             	mov    eax,DWORD PTR [rax+0x40]
+  4eb699:	85 c0                	test   eax,eax
+  4eb69b:	7e 14                	jle    4eb6b1 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x282f>
+  4eb69d:	48 8b 85 60 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7a0]
+  4eb6a4:	8b 40 40             	mov    eax,DWORD PTR [rax+0x40]
+  4eb6a7:	89 c2                	mov    edx,eax
+  4eb6a9:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  4eb6ad:	66 89 50 74          	mov    WORD PTR [rax+0x74],dx
+  4eb6b1:	e8 92 22 7a 00       	call   c8d948 <_ZN16KRuntimeDataStatD1Ev@@Base+0x26c>
+  4eb6b6:	48 8b 5d d8          	mov    rbx,QWORD PTR [rbp-0x28]
+  4eb6ba:	48 8b 8d 68 f8 ff ff 	mov    rcx,QWORD PTR [rbp-0x798]
+  4eb6c1:	48 8b 95 58 f8 ff ff 	mov    rdx,QWORD PTR [rbp-0x7a8]
+  4eb6c8:	c7 44 24 08 00 00 00 	mov    DWORD PTR [rsp+0x8],0x0
+  4eb6cf:	00 
+  4eb6d0:	48 c7 04 24 00 00 00 	mov    QWORD PTR [rsp],0x0
+  4eb6d7:	00 
+  4eb6d8:	49 89 d9             	mov    r9,rbx
+  4eb6db:	41 b8 ff ff ff ff    	mov    r8d,0xffffffff
+  4eb6e1:	be 00 00 00 00       	mov    esi,0x0
+  4eb6e6:	48 89 c7             	mov    rdi,rax
+  4eb6e9:	e8 3c 23 7a 00       	call   c8da2a <_ZN16KRuntimeDataStatD1Ev@@Base+0x34e>
+  4eb6ee:	48 8b 85 68 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x798]
+  4eb6f5:	48 8d 98 a8 03 00 00 	lea    rbx,[rax+0x3a8]
+  4eb6fc:	8b 45 c0             	mov    eax,DWORD PTR [rbp-0x40]
+  4eb6ff:	41 b9 00 00 00 00    	mov    r9d,0x0
+  4eb705:	41 b8 ff ff ff ff    	mov    r8d,0xffffffff
+  4eb70b:	b9 ff ff ff ff       	mov    ecx,0xffffffff
+  4eb710:	ba 02 00 00 00       	mov    edx,0x2
+  4eb715:	89 c6                	mov    esi,eax
+  4eb717:	48 89 df             	mov    rdi,rbx
+  4eb71a:	e8 3f 76 27 00       	call   762d5e <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3318a>
+  4eb71f:	85 c0                	test   eax,eax
+  4eb721:	0f 9e c0             	setle  al
+  4eb724:	84 c0                	test   al,al
+  4eb726:	0f 84 88 02 00 00    	je     4eb9b4 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2b32>
+  4eb72c:	48 8b 85 68 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x798]
+  4eb733:	48 8d 98 a8 03 00 00 	lea    rbx,[rax+0x3a8]
+  4eb73a:	8b 45 c0             	mov    eax,DWORD PTR [rbp-0x40]
+  4eb73d:	41 b9 00 00 00 00    	mov    r9d,0x0
+  4eb743:	41 b8 ff ff ff ff    	mov    r8d,0xffffffff
+  4eb749:	b9 ff ff ff ff       	mov    ecx,0xffffffff
+  4eb74e:	ba 00 00 00 00       	mov    edx,0x0
+  4eb753:	89 c6                	mov    esi,eax
+  4eb755:	48 89 df             	mov    rdi,rbx
+  4eb758:	e8 01 76 27 00       	call   762d5e <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3318a>
+  4eb75d:	85 c0                	test   eax,eax
+  4eb75f:	0f 9e c0             	setle  al
+  4eb762:	84 c0                	test   al,al
+  4eb764:	0f 84 ab 01 00 00    	je     4eb915 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2a93>
+  4eb76a:	0f b6 45 bb          	movzx  eax,BYTE PTR [rbp-0x45]
+  4eb76e:	83 f0 01             	xor    eax,0x1
+  4eb771:	84 c0                	test   al,al
+  4eb773:	74 27                	je     4eb79c <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x291a>
+  4eb775:	8b 45 c0             	mov    eax,DWORD PTR [rbp-0x40]
+  4eb778:	ba 00 00 00 00       	mov    edx,0x0
+  4eb77d:	89 c6                	mov    esi,eax
+  4eb77f:	48 8b 05 42 2d 9a 01 	mov    rax,QWORD PTR [rip+0x19a2d42]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  4eb786:	48 8d b8 00 aa 12 00 	lea    rdi,[rax+0x12aa00]
+  4eb78d:	e8 86 e6 28 00       	call   779e18 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x4a244>
+  4eb792:	bb 00 00 00 00       	mov    ebx,0x0
+  4eb797:	e9 d9 02 00 00       	jmp    4eba75 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2bf3>
+  4eb79c:	48 8b 45 a8          	mov    rax,QWORD PTR [rbp-0x58]
+  4eb7a0:	8b b0 90 00 00 00    	mov    esi,DWORD PTR [rax+0x90]
+  4eb7a6:	48 8b 45 a8          	mov    rax,QWORD PTR [rbp-0x58]
+  4eb7aa:	8b 98 8c 00 00 00    	mov    ebx,DWORD PTR [rax+0x8c]
+  4eb7b0:	48 8b 45 a8          	mov    rax,QWORD PTR [rbp-0x58]
+  4eb7b4:	8b 88 84 00 00 00    	mov    ecx,DWORD PTR [rax+0x84]
+  4eb7ba:	48 8b 45 a8          	mov    rax,QWORD PTR [rbp-0x58]
+  4eb7be:	44 8b 80 80 00 00 00 	mov    r8d,DWORD PTR [rax+0x80]
+  4eb7c5:	48 8b 45 a8          	mov    rax,QWORD PTR [rbp-0x58]
+  4eb7c9:	8b 78 7c             	mov    edi,DWORD PTR [rax+0x7c]
+  4eb7cc:	48 8b 45 a8          	mov    rax,QWORD PTR [rbp-0x58]
+  4eb7d0:	8b 50 74             	mov    edx,DWORD PTR [rax+0x74]
+  4eb7d3:	8b 45 c0             	mov    eax,DWORD PTR [rbp-0x40]
+  4eb7d6:	89 74 24 10          	mov    DWORD PTR [rsp+0x10],esi
+  4eb7da:	89 5c 24 08          	mov    DWORD PTR [rsp+0x8],ebx
+  4eb7de:	89 0c 24             	mov    DWORD PTR [rsp],ecx
+  4eb7e1:	45 89 c1             	mov    r9d,r8d
+  4eb7e4:	41 89 f8             	mov    r8d,edi
+  4eb7e7:	89 d1                	mov    ecx,edx
+  4eb7e9:	89 c2                	mov    edx,eax
+  4eb7eb:	be 00 00 00 00       	mov    esi,0x0
+  4eb7f0:	48 8b 05 d1 2c 9a 01 	mov    rax,QWORD PTR [rip+0x19a2cd1]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  4eb7f7:	48 8d b8 00 aa 12 00 	lea    rdi,[rax+0x12aa00]
+  4eb7fe:	e8 83 f4 28 00       	call   77ac86 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x4b0b2>
+  4eb803:	85 c0                	test   eax,eax
+  4eb805:	0f 9e c0             	setle  al
+  4eb808:	84 c0                	test   al,al
+  4eb80a:	74 67                	je     4eb873 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x29f1>
+  4eb80c:	e8 37 21 7a 00       	call   c8d948 <_ZN16KRuntimeDataStatD1Ev@@Base+0x26c>
+  4eb811:	48 8b 4d d8          	mov    rcx,QWORD PTR [rbp-0x28]
+  4eb815:	48 8b 95 68 f8 ff ff 	mov    rdx,QWORD PTR [rbp-0x798]
+  4eb81c:	c7 44 24 08 00 00 00 	mov    DWORD PTR [rsp+0x8],0x0
+  4eb823:	00 
+  4eb824:	48 c7 04 24 00 00 00 	mov    QWORD PTR [rsp],0x0
+  4eb82b:	00 
+  4eb82c:	49 89 c9             	mov    r9,rcx
+  4eb82f:	41 b8 ff ff ff ff    	mov    r8d,0xffffffff
+  4eb835:	48 89 d1             	mov    rcx,rdx
+  4eb838:	48 8d 15 58 88 e7 00 	lea    rdx,[rip+0xe78858]        # 1364097 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0xb97>
+  4eb83f:	be 01 00 00 00       	mov    esi,0x1
+  4eb844:	48 89 c7             	mov    rdi,rax
+  4eb847:	e8 de 21 7a 00       	call   c8da2a <_ZN16KRuntimeDataStatD1Ev@@Base+0x34e>
+  4eb84c:	8b 45 c0             	mov    eax,DWORD PTR [rbp-0x40]
+  4eb84f:	ba 00 00 00 00       	mov    edx,0x0
+  4eb854:	89 c6                	mov    esi,eax
+  4eb856:	48 8b 05 6b 2c 9a 01 	mov    rax,QWORD PTR [rip+0x19a2c6b]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  4eb85d:	48 8d b8 00 aa 12 00 	lea    rdi,[rax+0x12aa00]
+  4eb864:	e8 af e5 28 00       	call   779e18 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x4a244>
+  4eb869:	bb 00 00 00 00       	mov    ebx,0x0
+  4eb86e:	e9 02 02 00 00       	jmp    4eba75 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2bf3>
+  4eb873:	e8 d0 20 7a 00       	call   c8d948 <_ZN16KRuntimeDataStatD1Ev@@Base+0x26c>
+  4eb878:	48 8b 4d d8          	mov    rcx,QWORD PTR [rbp-0x28]
+  4eb87c:	48 8b 95 68 f8 ff ff 	mov    rdx,QWORD PTR [rbp-0x798]
+  4eb883:	c7 44 24 08 00 00 00 	mov    DWORD PTR [rsp+0x8],0x0
+  4eb88a:	00 
+  4eb88b:	48 c7 04 24 00 00 00 	mov    QWORD PTR [rsp],0x0
+  4eb892:	00 
+  4eb893:	49 89 c9             	mov    r9,rcx
+  4eb896:	41 b8 ff ff ff ff    	mov    r8d,0xffffffff
+  4eb89c:	48 89 d1             	mov    rcx,rdx
+  4eb89f:	48 8d 15 03 88 e7 00 	lea    rdx,[rip+0xe78803]        # 13640a9 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0xba9>
+  4eb8a6:	be 03 00 00 00       	mov    esi,0x3
+  4eb8ab:	48 89 c7             	mov    rdi,rax
+  4eb8ae:	e8 77 21 7a 00       	call   c8da2a <_ZN16KRuntimeDataStatD1Ev@@Base+0x34e>
+  4eb8b3:	48 8b 85 68 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x798]
+  4eb8ba:	48 89 c7             	mov    rdi,rax
+  4eb8bd:	e8 32 16 ff ff       	call   4dcef4 <_ZN12KNpcTemplateD1Ev@@Base+0x474a>
+  4eb8c2:	89 c1                	mov    ecx,eax
+  4eb8c4:	8b 05 e6 a5 ca 01    	mov    eax,DWORD PTR [rip+0x1caa5e6]        # 2195eb0 <_ZN19KPlayerOfflineTrade22dwOfflineTradeScriptIDE@@Base+0x20830>
+  4eb8ca:	8b 55 9c             	mov    edx,DWORD PTR [rbp-0x64]
+  4eb8cd:	41 89 c8             	mov    r8d,ecx
+  4eb8d0:	89 d1                	mov    ecx,edx
+  4eb8d2:	48 8d 15 c7 82 e7 00 	lea    rdx,[rip+0xe782c7]        # 1363ba0 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x6a0>
+  4eb8d9:	48 8d 35 de 87 e7 00 	lea    rsi,[rip+0xe787de]        # 13640be <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0xbbe>
+  4eb8e0:	89 c7                	mov    edi,eax
+  4eb8e2:	b8 00 00 00 00       	mov    eax,0x0
+  4eb8e7:	e8 29 23 30 00       	call   7edc15 <_ZN17KPlayerTaskConfigD1Ev@@Base+0x6e7b>
+  4eb8ec:	48 8b 05 d5 2b 9a 01 	mov    rax,QWORD PTR [rip+0x19a2bd5]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  4eb8f3:	48 8b 80 f8 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9f8]
+  4eb8fa:	8b 55 c0             	mov    edx,DWORD PTR [rbp-0x40]
+  4eb8fd:	89 d6                	mov    esi,edx
+  4eb8ff:	48 89 c7             	mov    rdi,rax
+  4eb902:	e8 79 85 00 00       	call   4f3e80 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xada>
+  4eb907:	48 89 45 d8          	mov    QWORD PTR [rbp-0x28],rax
+  4eb90b:	bb 01 00 00 00       	mov    ebx,0x1
+  4eb910:	e9 60 01 00 00       	jmp    4eba75 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2bf3>
+  4eb915:	48 8b 85 68 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x798]
+  4eb91c:	48 89 c7             	mov    rdi,rax
+  4eb91f:	e8 d0 15 ff ff       	call   4dcef4 <_ZN12KNpcTemplateD1Ev@@Base+0x474a>
+  4eb924:	89 c1                	mov    ecx,eax
+  4eb926:	8b 05 84 a5 ca 01    	mov    eax,DWORD PTR [rip+0x1caa584]        # 2195eb0 <_ZN19KPlayerOfflineTrade22dwOfflineTradeScriptIDE@@Base+0x20830>
+  4eb92c:	8b 55 9c             	mov    edx,DWORD PTR [rbp-0x64]
+  4eb92f:	41 89 c8             	mov    r8d,ecx
+  4eb932:	89 d1                	mov    ecx,edx
+  4eb934:	48 8d 15 65 82 e7 00 	lea    rdx,[rip+0xe78265]        # 1363ba0 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x6a0>
+  4eb93b:	48 8d 35 7c 87 e7 00 	lea    rsi,[rip+0xe7877c]        # 13640be <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0xbbe>
+  4eb942:	89 c7                	mov    edi,eax
+  4eb944:	b8 00 00 00 00       	mov    eax,0x0
+  4eb949:	e8 c7 22 30 00       	call   7edc15 <_ZN17KPlayerTaskConfigD1Ev@@Base+0x6e7b>
+  4eb94e:	48 8b 05 73 2b 9a 01 	mov    rax,QWORD PTR [rip+0x19a2b73]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  4eb955:	48 8b 80 f8 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9f8]
+  4eb95c:	8b 55 c0             	mov    edx,DWORD PTR [rbp-0x40]
+  4eb95f:	89 d6                	mov    esi,edx
+  4eb961:	48 89 c7             	mov    rdi,rax
+  4eb964:	e8 17 85 00 00       	call   4f3e80 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xada>
+  4eb969:	48 89 45 d8          	mov    QWORD PTR [rbp-0x28],rax
+  4eb96d:	8b 45 bc             	mov    eax,DWORD PTR [rbp-0x44]
+  4eb970:	3b 45 a0             	cmp    eax,DWORD PTR [rbp-0x60]
+  4eb973:	0f 85 d3 00 00 00    	jne    4eba4c <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2bca>
+  4eb979:	48 8b 85 68 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x798]
+  4eb980:	8b 80 fc 02 00 00    	mov    eax,DWORD PTR [rax+0x2fc]
+  4eb986:	48 8d 95 60 ff ff ff 	lea    rdx,[rbp-0xa0]
+  4eb98d:	48 89 d1             	mov    rcx,rdx
+  4eb990:	ba 04 00 00 00       	mov    edx,0x4
+  4eb995:	89 c6                	mov    esi,eax
+  4eb997:	48 8b 05 4a 10 9a 01 	mov    rax,QWORD PTR [rip+0x19a104a]        # 1e8c9e8 <g_GlobalFunction@@Base-0x27e4d8>
+  4eb99e:	48 8d b8 50 29 00 00 	lea    rdi,[rax+0x2950]
+  4eb9a5:	e8 b0 28 16 00       	call   64e25a <_ZN11KNetCommand27NpcSyncMinWitoutPosModifierEPcP4KNpcS2_@@Base+0x373a>
+  4eb9aa:	bb 02 00 00 00       	mov    ebx,0x2
+  4eb9af:	e9 c1 00 00 00       	jmp    4eba75 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2bf3>
+  4eb9b4:	48 8b 85 68 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x798]
+  4eb9bb:	48 89 c7             	mov    rdi,rax
+  4eb9be:	e8 31 15 ff ff       	call   4dcef4 <_ZN12KNpcTemplateD1Ev@@Base+0x474a>
+  4eb9c3:	89 c1                	mov    ecx,eax
+  4eb9c5:	8b 05 e5 a4 ca 01    	mov    eax,DWORD PTR [rip+0x1caa4e5]        # 2195eb0 <_ZN19KPlayerOfflineTrade22dwOfflineTradeScriptIDE@@Base+0x20830>
+  4eb9cb:	8b 55 9c             	mov    edx,DWORD PTR [rbp-0x64]
+  4eb9ce:	41 89 c8             	mov    r8d,ecx
+  4eb9d1:	89 d1                	mov    ecx,edx
+  4eb9d3:	48 8d 15 c6 81 e7 00 	lea    rdx,[rip+0xe781c6]        # 1363ba0 <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0x6a0>
+  4eb9da:	48 8d 35 dd 86 e7 00 	lea    rsi,[rip+0xe786dd]        # 13640be <_ZN7KPlayer18ms_nDailyTaskGroupE@@Base+0xbbe>
+  4eb9e1:	89 c7                	mov    edi,eax
+  4eb9e3:	b8 00 00 00 00       	mov    eax,0x0
+  4eb9e8:	e8 28 22 30 00       	call   7edc15 <_ZN17KPlayerTaskConfigD1Ev@@Base+0x6e7b>
+  4eb9ed:	48 8b 05 d4 2a 9a 01 	mov    rax,QWORD PTR [rip+0x19a2ad4]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  4eb9f4:	48 8b 80 f8 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9f8]
+  4eb9fb:	8b 55 c0             	mov    edx,DWORD PTR [rbp-0x40]
+  4eb9fe:	89 d6                	mov    esi,edx
+  4eba00:	48 89 c7             	mov    rdi,rax
+  4eba03:	e8 78 84 00 00       	call   4f3e80 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xada>
+  4eba08:	48 89 45 d8          	mov    QWORD PTR [rbp-0x28],rax
+  4eba0c:	8b 45 bc             	mov    eax,DWORD PTR [rbp-0x44]
+  4eba0f:	3b 45 a0             	cmp    eax,DWORD PTR [rbp-0x60]
+  4eba12:	75 38                	jne    4eba4c <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2bca>
+  4eba14:	48 8b 85 68 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x798]
+  4eba1b:	8b 80 fc 02 00 00    	mov    eax,DWORD PTR [rax+0x2fc]
+  4eba21:	48 8d 95 60 ff ff ff 	lea    rdx,[rbp-0xa0]
+  4eba28:	48 89 d1             	mov    rcx,rdx
+  4eba2b:	ba 04 00 00 00       	mov    edx,0x4
+  4eba30:	89 c6                	mov    esi,eax
+  4eba32:	48 8b 05 af 0f 9a 01 	mov    rax,QWORD PTR [rip+0x19a0faf]        # 1e8c9e8 <g_GlobalFunction@@Base-0x27e4d8>
+  4eba39:	48 8d b8 50 29 00 00 	lea    rdi,[rax+0x2950]
+  4eba40:	e8 15 28 16 00       	call   64e25a <_ZN11KNetCommand27NpcSyncMinWitoutPosModifierEPcP4KNpcS2_@@Base+0x373a>
+  4eba45:	bb 02 00 00 00       	mov    ebx,0x2
+  4eba4a:	eb 29                	jmp    4eba75 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2bf3>
+  4eba4c:	bb 03 00 00 00       	mov    ebx,0x3
+  4eba51:	eb 22                	jmp    4eba75 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2bf3>
+  4eba53:	89 d3                	mov    ebx,edx
+  4eba55:	49 89 c4             	mov    r12,rax
+  4eba58:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eba5f:	48 89 c7             	mov    rdi,rax
+  4eba62:	e8 7f f2 25 00       	call   74ace6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1b112>
+  4eba67:	4c 89 e0             	mov    rax,r12
+  4eba6a:	48 63 d3             	movsxd rdx,ebx
+  4eba6d:	48 89 c7             	mov    rdi,rax
+  4eba70:	e8 b3 fd f5 ff       	call   44b828 <_Unwind_Resume@plt>
+  4eba75:	48 8d 85 70 f8 ff ff 	lea    rax,[rbp-0x790]
+  4eba7c:	48 89 c7             	mov    rdi,rax
+  4eba7f:	e8 62 f2 25 00       	call   74ace6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1b112>
+  4eba84:	83 fb 01             	cmp    ebx,0x1
+  4eba87:	74 1a                	je     4ebaa3 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2c21>
+  4eba89:	83 fb 02             	cmp    ebx,0x2
+  4eba8c:	74 28                	je     4ebab6 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2c34>
+  4eba8e:	85 db                	test   ebx,ebx
+  4eba90:	74 37                	je     4ebac9 <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2c47>
+  4eba92:	8b 45 bc             	mov    eax,DWORD PTR [rbp-0x44]
+  4eba95:	3b 45 a0             	cmp    eax,DWORD PTR [rbp-0x60]
+  4eba98:	0f 9c c0             	setl   al
+  4eba9b:	84 c0                	test   al,al
+  4eba9d:	0f 85 79 f4 ff ff    	jne    4eaf1c <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x209a>
+  4ebaa3:	48 8b 85 50 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7b0]
+  4ebaaa:	8b 55 9c             	mov    edx,DWORD PTR [rbp-0x64]
+  4ebaad:	89 10                	mov    DWORD PTR [rax],edx
+  4ebaaf:	b8 02 00 00 00       	mov    eax,0x2
+  4ebab4:	eb 24                	jmp    4ebada <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2c58>
+  4ebab6:	48 8b 85 50 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7b0]
+  4ebabd:	8b 55 9c             	mov    edx,DWORD PTR [rbp-0x64]
+  4ebac0:	89 10                	mov    DWORD PTR [rax],edx
+  4ebac2:	b8 01 00 00 00       	mov    eax,0x1
+  4ebac7:	eb 11                	jmp    4ebada <_ZN19KPlayerRestrictions29_ProcessTitleAttrRestrictionsEi@@Base+0x2c58>
+  4ebac9:	48 8b 85 50 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x7b0]
+  4ebad0:	8b 55 9c             	mov    edx,DWORD PTR [rbp-0x64]
+  4ebad3:	89 10                	mov    DWORD PTR [rax],edx
+  4ebad5:	b8 00 00 00 00       	mov    eax,0x0
+  4ebada:	48 81 c4 c8 07 00 00 	add    rsp,0x7c8
+  4ebae1:	5b                   	pop    rbx
+  4ebae2:	41 5c                	pop    r12
+  4ebae4:	41 5d                	pop    r13
+  4ebae6:	c9                   	leave
+  4ebae7:	c3                   	ret

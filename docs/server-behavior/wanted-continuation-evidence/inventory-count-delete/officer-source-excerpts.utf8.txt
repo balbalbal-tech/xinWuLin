@@ -1,0 +1,25 @@
+183: 		if GetItemCount(2,0,338) <= 0 then
+184: 			AddItem(2,0,338,1,1);
+185: 		end;
+195: function Task_Finish()
+196: 	local strButouTitle = "<color=green>捕头<color>：";
+197: 	local task_state = GetTask(TASK_KILLER_STATE_ID);
+198: 	if task_state == 2 then
+199: 		Say(strButouTitle.."我代官府上下以及各地百姓感谢阁下出手帮忙，这是你应得的奖励！",0);
+200: 		KillerAward();
+201: 		SetTask(TASK_KILLER_STATE_ID,0);--完成任务，任务状态置0
+202: 		SetTask(TASK_KILLER_DONUM_yanzheng,0);--完成任务，验证判断置0
+203: 		PlayerFunLib:AddTaskDaily(TASK_KILLER_DONUM, 1);--完成任务，次数加1
+204: 		--积分累计处理
+205: 		local nTotalPoint = GetTask(TASK_POINT_TOTAL);
+206: 		local nPointCoefficient = GetPointCoefficient();
+207: 		nTotalPoint = nTotalPoint + 100*nPointCoefficient;
+208: 		SetTask(TASK_POINT_TOTAL,nTotalPoint);
+209: 		--删去通缉令
+210: 		if GetItemCount(2,0,338) > 0 then
+211: 			DelItem(2,0,338,1,1);
+212: 		end;
+213: 	else
+214: 		Say(strButouTitle.."<color=green>捕头<color>：年纪轻轻就学会说谎，让你成了大侠还得了！！！",0);
+215: 	end;
+216: end;

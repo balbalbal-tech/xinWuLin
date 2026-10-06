@@ -1,0 +1,100 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000766042 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3646e>:
+  766042:	55                   	push   rbp
+  766043:	48 89 e5             	mov    rbp,rsp
+  766046:	48 83 ec 30          	sub    rsp,0x30
+  76604a:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+  76604e:	89 75 e4             	mov    DWORD PTR [rbp-0x1c],esi
+  766051:	89 55 e0             	mov    DWORD PTR [rbp-0x20],edx
+  766054:	89 4d dc             	mov    DWORD PTR [rbp-0x24],ecx
+  766057:	44 89 45 d8          	mov    DWORD PTR [rbp-0x28],r8d
+  76605b:	44 89 4d d4          	mov    DWORD PTR [rbp-0x2c],r9d
+  76605f:	c7 45 f8 00 00 00 00 	mov    DWORD PTR [rbp-0x8],0x0
+  766066:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+  76606d:	e9 ee 00 00 00       	jmp    766160 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3658c>
+  766072:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  766075:	48 8b 4d e8          	mov    rcx,QWORD PTR [rbp-0x18]
+  766079:	48 63 d0             	movsxd rdx,eax
+  76607c:	48 89 d0             	mov    rax,rdx
+  76607f:	48 c1 e0 02          	shl    rax,0x2
+  766083:	48 01 d0             	add    rax,rdx
+  766086:	48 c1 e0 02          	shl    rax,0x2
+  76608a:	48 8d 04 01          	lea    rax,[rcx+rax*1]
+  76608e:	48 05 a0 02 00 00    	add    rax,0x2a0
+  766094:	8b 40 0c             	mov    eax,DWORD PTR [rax+0xc]
+  766097:	3b 45 e4             	cmp    eax,DWORD PTR [rbp-0x1c]
+  76609a:	74 0a                	je     7660a6 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x364d2>
+  76609c:	83 7d e4 ff          	cmp    DWORD PTR [rbp-0x1c],0xffffffff
+  7660a0:	0f 85 ba 00 00 00    	jne    766160 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3658c>
+  7660a6:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  7660a9:	48 8b 4d e8          	mov    rcx,QWORD PTR [rbp-0x18]
+  7660ad:	48 63 d0             	movsxd rdx,eax
+  7660b0:	48 89 d0             	mov    rax,rdx
+  7660b3:	48 c1 e0 02          	shl    rax,0x2
+  7660b7:	48 01 d0             	add    rax,rdx
+  7660ba:	48 c1 e0 02          	shl    rax,0x2
+  7660be:	48 8d 04 01          	lea    rax,[rcx+rax*1]
+  7660c2:	48 05 a0 02 00 00    	add    rax,0x2a0
+  7660c8:	8b 50 08             	mov    edx,DWORD PTR [rax+0x8]
+  7660cb:	48 8b 05 f6 83 72 01 	mov    rax,QWORD PTR [rip+0x17283f6]        # 1e8e4c8 <g_GlobalVariable@@Base-0xd99d8>
+  7660d2:	48 8b 80 f8 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9f8]
+  7660d9:	89 d6                	mov    esi,edx
+  7660db:	48 89 c7             	mov    rdi,rax
+  7660de:	e8 9d dd d8 ff       	call   4f3e80 <_ZNSt3mapIiiSt4lessIiESaISt4pairIKiiEEED1Ev@@Base+0xada>
+  7660e3:	48 89 45 f0          	mov    QWORD PTR [rbp-0x10],rax
+  7660e7:	48 83 7d f0 00       	cmp    QWORD PTR [rbp-0x10],0x0
+  7660ec:	74 3a                	je     766128 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x36554>
+  7660ee:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  7660f2:	48 89 c7             	mov    rdi,rax
+  7660f5:	e8 56 6e fe ff       	call   74cf50 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d37c>
+  7660fa:	3b 45 e0             	cmp    eax,DWORD PTR [rbp-0x20]
+  7660fd:	75 29                	jne    766128 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x36554>
+  7660ff:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  766103:	48 89 c7             	mov    rdi,rax
+  766106:	e8 7b 6e fe ff       	call   74cf86 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d3b2>
+  76610b:	3b 45 dc             	cmp    eax,DWORD PTR [rbp-0x24]
+  76610e:	75 18                	jne    766128 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x36554>
+  766110:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  766114:	48 89 c7             	mov    rdi,rax
+  766117:	e8 a2 6e fe ff       	call   74cfbe <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x1d3ea>
+  76611c:	3b 45 d8             	cmp    eax,DWORD PTR [rbp-0x28]
+  76611f:	75 07                	jne    766128 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x36554>
+  766121:	b8 01 00 00 00       	mov    eax,0x1
+  766126:	eb 05                	jmp    76612d <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x36559>
+  766128:	b8 00 00 00 00       	mov    eax,0x0
+  76612d:	84 c0                	test   al,al
+  76612f:	74 2f                	je     766160 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3658c>
+  766131:	83 7d d4 00          	cmp    DWORD PTR [rbp-0x2c],0x0
+  766135:	74 0e                	je     766145 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x36571>
+  766137:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  76613b:	0f b7 40 74          	movzx  eax,WORD PTR [rax+0x74]
+  76613f:	98                   	cwde
+  766140:	3b 45 d4             	cmp    eax,DWORD PTR [rbp-0x2c]
+  766143:	7c 1b                	jl     766160 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3658c>
+  766145:	83 7d e0 00          	cmp    DWORD PTR [rbp-0x20],0x0
+  766149:	75 06                	jne    766151 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3657d>
+  76614b:	83 45 fc 01          	add    DWORD PTR [rbp-0x4],0x1
+  76614f:	eb 0f                	jmp    766160 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3658c>
+  766151:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  766155:	0f b7 80 96 00 00 00 	movzx  eax,WORD PTR [rax+0x96]
+  76615c:	98                   	cwde
+  76615d:	01 45 fc             	add    DWORD PTR [rbp-0x4],eax
+  766160:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  766164:	48 8d 90 e0 4c 00 00 	lea    rdx,[rax+0x4ce0]
+  76616b:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  76616e:	89 c6                	mov    esi,eax
+  766170:	48 89 d7             	mov    rdi,rdx
+  766173:	e8 ce c5 d3 ff       	call   4a2746 <_ZN6KMutexD1Ev@@Base+0x4703a>
+  766178:	89 45 f8             	mov    DWORD PTR [rbp-0x8],eax
+  76617b:	83 7d f8 00          	cmp    DWORD PTR [rbp-0x8],0x0
+  76617f:	0f 95 c0             	setne  al
+  766182:	84 c0                	test   al,al
+  766184:	0f 85 e8 fe ff ff    	jne    766072 <_ZN17KSpecialAttribute27FUNC_COST_LINGLI_PER_SECONDEiP4KNpci@@Base+0x3649e>
+  76618a:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  76618d:	c9                   	leave
+  76618e:	c3                   	ret

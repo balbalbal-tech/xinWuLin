@@ -1,0 +1,19 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000005ccb9c:
+  5ccb9c:	83 bd 64 ff ff ff 00 	cmp    DWORD PTR [rbp-0x9c],0x0
+  5ccba3:	75 33                	jne    5ccbd8
+  5ccba5:	8b 85 64 ff ff ff    	mov    eax,DWORD PTR [rbp-0x9c]
+  5ccbab:	48 98                	cdqe
+  5ccbad:	8b 94 85 f0 fb ff ff 	mov    edx,DWORD PTR [rbp+rax*4-0x410]
+  5ccbb4:	48 8b 85 f8 f8 ff ff 	mov    rax,QWORD PTR [rbp-0x708]
+  5ccbbb:	48 8d 98 40 12 00 00 	lea    rbx,[rax+0x1240]
+  5ccbc2:	8b 8d 14 fd ff ff    	mov    ecx,DWORD PTR [rbp-0x2ec]
+  5ccbc8:	8b 85 d4 fc ff ff    	mov    eax,DWORD PTR [rbp-0x32c]
+  5ccbce:	89 c6                	mov    esi,eax
+  5ccbd0:	48 89 df             	mov    rdi,rbx
+  5ccbd3:	e8 6e 3e 01 00       	call   5e0a46

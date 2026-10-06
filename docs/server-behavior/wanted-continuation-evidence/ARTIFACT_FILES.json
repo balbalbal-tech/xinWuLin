@@ -1,0 +1,919 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3880,
+      "sha256": "f8a6abce5d3aa4d865259dd7e08c1217ce0c3140ebc5b8a1bf8f265d6e595780"
+    },
+    {
+      "path": "SOURCE_CATALOG.json",
+      "bytes": 13779,
+      "sha256": "2c6349cebfb2d3371daf0aff6d88329607229250fb3bc0d8a4c74b60249b3dec"
+    },
+    {
+      "path": "acceptance-plan/REPORT.md",
+      "bytes": 22864,
+      "sha256": "9e4c90685e2f735aae2e4ba1aa614153fa9e4fd13cbd28c6103a3bcbb919a7fb"
+    },
+    {
+      "path": "acceptance-plan/acceptance-config.json",
+      "bytes": 33504,
+      "sha256": "0434d7abe2aa1e69e312f09802189eaab62e05eb32b66c44618582bcc5ed50e3"
+    },
+    {
+      "path": "acceptance-plan/name-source-metadata.json",
+      "bytes": 775,
+      "sha256": "e38d52570f683336e735fc53481be642ac401f5ca16eb1ba14fe9504325fab23"
+    },
+    {
+      "path": "acceptance-plan/new-source-manifest.json",
+      "bytes": 2189,
+      "sha256": "f46732fc0a6270a15946b20694de657d2e19d21778c2e4eaf9cb2165ff607636"
+    },
+    {
+      "path": "acceptance-plan/source-excerpts.utf8.txt",
+      "bytes": 23379,
+      "sha256": "11cd0d44decea271927fde25f8a38e43d4256b530eae48d9bab9ff694c8df493"
+    },
+    {
+      "path": "acceptance-plan/source-manifest.json",
+      "bytes": 8021,
+      "sha256": "b659aa5e0b550af48b92eda167478e2ec8fec25603b555ad7aeb90068110e429"
+    },
+    {
+      "path": "death-context/README.md",
+      "bytes": 9229,
+      "sha256": "65da38e48ecfc519564ea9e875880ec9e7678a039903f081e3f8e7012b29567d"
+    },
+    {
+      "path": "death-context/actor-array-lookup.asm.txt",
+      "bytes": 1318,
+      "sha256": "7d8ef0eb6641da6c7c54fa3bf719819a3a3106e094abf408a1dc48174d51b881"
+    },
+    {
+      "path": "death-context/actor-array-lookup.bin",
+      "bytes": 62,
+      "sha256": "3f03f4e82c23ff2dd3ea33e482d0e44d77016fc143dbcde7eb9ca963e0d24e8f"
+    },
+    {
+      "path": "death-context/actor-index-getter.asm.txt",
+      "bytes": 559,
+      "sha256": "e3a027eba9fb2adcc2fd8e26b26820389d4167972d82f392ff0e6cce74f8d4ab"
+    },
+    {
+      "path": "death-context/actor-index-getter.bin",
+      "bytes": 18,
+      "sha256": "ffe14a056cae0bd1a2828bc9b91b233d991a1208f6c50cf069b82b9cabe04383"
+    },
+    {
+      "path": "death-context/actor-to-player.asm.txt",
+      "bytes": 1296,
+      "sha256": "6b62b1f2de4246c43167b71db3961653651c183c1e1e7cef6391c9c93902cb56"
+    },
+    {
+      "path": "death-context/actor-to-player.bin",
+      "bytes": 76,
+      "sha256": "2621c70ded49bdee1f2750ac123282f4e804fb9740506ef61cdab03b0df3dd29"
+    },
+    {
+      "path": "death-context/additional-attribution-writer.asm.txt",
+      "bytes": 2321,
+      "sha256": "2f02b1805bff5af63e7578066a1aba328c3e7028e9ac703d5cb6ee23a5b68f7c"
+    },
+    {
+      "path": "death-context/additional-attribution-writer.bin",
+      "bytes": 150,
+      "sha256": "f6182b5f4c65cf7ba04cf30134cfdd15a1775d6030a175c0de9bb2bf295687ae"
+    },
+    {
+      "path": "death-context/callback-arg-format.bin",
+      "bytes": 3,
+      "sha256": "8564f152b34cb9e796a6133102cfcb3bcb5e99cb3a5bf3eb76e486936c35f3c3"
+    },
+    {
+      "path": "death-context/callback-arg-format.hex.txt",
+      "bytes": 212,
+      "sha256": "7222f840fa27f91f3a1c05add429b0b6caea1348ea3d558ad8bb241045b2ff93"
+    },
+    {
+      "path": "death-context/context-global-names.bin",
+      "bytes": 30,
+      "sha256": "95f8b2a1f1bf0c6e18a7a1c904ccb04c7ca20cab9238a765de89bc212e7e01b7"
+    },
+    {
+      "path": "death-context/context-global-names.hex.txt",
+      "bytes": 275,
+      "sha256": "1a6f7fa578563aa23009576fa658dac7209f9a9085224cba2078ec56373fcc30"
+    },
+    {
+      "path": "death-context/damage-attacker-index-input.asm.txt",
+      "bytes": 393,
+      "sha256": "4b624f95eebb6da238c6409ae8f5288656345da46d67a539000bb680256a77de"
+    },
+    {
+      "path": "death-context/damage-attacker-index-input.bin",
+      "bytes": 21,
+      "sha256": "d96bb481e0e31769538057d305c5eea5f3eaa51828be9ab9da3999d3d57396cb"
+    },
+    {
+      "path": "death-context/damage-attribution-call.asm.txt",
+      "bytes": 843,
+      "sha256": "ccbdf5d74c0cf3b930a03cc27ad939d80a855330fa70216a325b0f46837bcd0c"
+    },
+    {
+      "path": "death-context/damage-attribution-call.bin",
+      "bytes": 60,
+      "sha256": "bec62bfe08bb298c138c7e633470d17da50bc67c35a0f7869da7a419824e1bd0"
+    },
+    {
+      "path": "death-context/damage-record-owner-field-write.asm.txt",
+      "bytes": 5771,
+      "sha256": "5b7420365eadd2b16ffba836d44d10c3bea05ff37b6931078ebe7f2f43f66b95"
+    },
+    {
+      "path": "death-context/damage-record-owner-field-write.bin",
+      "bytes": 427,
+      "sha256": "fc5384ecbafb0790d90085e8bc8d32be17f82c2d85461c48d277e047890c8fb2"
+    },
+    {
+      "path": "death-context/damage-record-positive-gate.asm.txt",
+      "bytes": 1675,
+      "sha256": "96e8f04ff3b81b6b39697a41060e90f2232054576f28829e3c69ce933506d35f"
+    },
+    {
+      "path": "death-context/damage-record-positive-gate.bin",
+      "bytes": 128,
+      "sha256": "7dffccdcc6490db78339c4cbb04e32acbf5501b10863db526c772c90ae4773ea"
+    },
+    {
+      "path": "death-context/death-object-entry.asm.txt",
+      "bytes": 1019,
+      "sha256": "dd4cc0abb554d96ca03585d1b01cbacb403f9bdeff5580c82e967d79b7f009d2"
+    },
+    {
+      "path": "death-context/death-object-entry.bin",
+      "bytes": 64,
+      "sha256": "7077e49e3d153e1720163af0eb7023939a19a42d9270eac9e05e0710a0f520ba"
+    },
+    {
+      "path": "death-context/death-player-branch-gate.asm.txt",
+      "bytes": 508,
+      "sha256": "861b51b5b19fe68c5cbe687b4699698024a89b6aec44da699e52b4a23e1a2eff"
+    },
+    {
+      "path": "death-context/death-player-branch-gate.bin",
+      "bytes": 28,
+      "sha256": "d0d98232c8e6f99c02527f8c6d7a5c14fd59a744a22d55070ca8603bf022aadb"
+    },
+    {
+      "path": "death-context/decimal-format.bin",
+      "bytes": 3,
+      "sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f"
+    },
+    {
+      "path": "death-context/decimal-format.hex.txt",
+      "bytes": 212,
+      "sha256": "0f902a3aada3b68976ca9c280947f0f09f1ace514b2eb7c333f83ebcfbe8f217"
+    },
+    {
+      "path": "death-context/evidence-manifest.json",
+      "bytes": 20045,
+      "sha256": "0be9e611316262cd4c378ac023084a6c47567581a1ad52afa32d504ddc4e0f54"
+    },
+    {
+      "path": "death-context/gettask-host.asm.txt",
+      "bytes": 3546,
+      "sha256": "5899aebc943db3439e8ec9416922092c962b8a2797cc5f88ff763fb7014bc3f3"
+    },
+    {
+      "path": "death-context/gettask-host.bin",
+      "bytes": 238,
+      "sha256": "6a29e8cc8fb5774f0dac66e030ed7fd14058c37e90518f203df347830c520047"
+    },
+    {
+      "path": "death-context/gettask-name.bin",
+      "bytes": 8,
+      "sha256": "20b40e42e7b97af5fd9238de73d4f7926d0eb7bd9fc7dc7232ffdb384717dde4"
+    },
+    {
+      "path": "death-context/gettask-name.hex.txt",
+      "bytes": 212,
+      "sha256": "fbfbb11d294dcbf4846e7fd287603e2e47e3f5231a671691c459158e1586fb39"
+    },
+    {
+      "path": "death-context/gettask-playerindex-context.asm.txt",
+      "bytes": 3491,
+      "sha256": "00b2a878fb7769bfa06aba9e29383928c465e3b8c7f38af8112688a9da2d0761"
+    },
+    {
+      "path": "death-context/gettask-playerindex-context.bin",
+      "bytes": 224,
+      "sha256": "6c2374e0e3163e88574fc6cfcb38d29ee62fa7d01283762129be29d4b2cf72e0"
+    },
+    {
+      "path": "death-context/gettask-playerindex-name.bin",
+      "bytes": 12,
+      "sha256": "c29f98542b763d20ce47aedfa5c7d6f491c29972ce67fa346af0b71cc8b5b5f8"
+    },
+    {
+      "path": "death-context/gettask-playerindex-name.hex.txt",
+      "bytes": 212,
+      "sha256": "8bbb352d441a3591377518ca578d9680e323d3aaac7219dc7590cd3b3a470f13"
+    },
+    {
+      "path": "death-context/gettask-registration.bin",
+      "bytes": 16,
+      "sha256": "2b6424af45f78a4b95903de8cf15ce7a4495224f32a483f2257e07f70c94dde8"
+    },
+    {
+      "path": "death-context/gettask-registration.hex.txt",
+      "bytes": 210,
+      "sha256": "4febf3c8c9042d2c69a10fc81de2aa8cfe8234894f4a32dcfbc4efab721ecfe2"
+    },
+    {
+      "path": "death-context/killer_fight.lua.numbered.utf8.txt",
+      "bytes": 3363,
+      "sha256": "1120108f8b2985e3900fe28291e6e6d6843ca7881c023efe60b4b9cce33e813f"
+    },
+    {
+      "path": "death-context/killer_head.lua.numbered.utf8.txt",
+      "bytes": 20012,
+      "sha256": "d9caef523e58f3a26edda5c619b5d02ec766af4a09e828477877cb529798985a"
+    },
+    {
+      "path": "death-context/killer_talk.lua.numbered.utf8.txt",
+      "bytes": 2051,
+      "sha256": "984ee1329bcb5c25191788d492cf208d6a4051f8e84694ed5c0281d684a4ffdf"
+    },
+    {
+      "path": "death-context/knpc-vtable.bin",
+      "bytes": 48,
+      "sha256": "3a6e3ef8fca3346af73ea143d3b212967b07f51b52fc86801aeb65847e286318"
+    },
+    {
+      "path": "death-context/knpc-vtable.hex.txt",
+      "bytes": 343,
+      "sha256": "55347fb0d04265df8f1d9e0dc20334a02ba1440c74983c277ce8afe40f0e9076"
+    },
+    {
+      "path": "death-context/kplayer-vtable.bin",
+      "bytes": 48,
+      "sha256": "38bb77578449d1bcdef769de098a63af6eb1c6ee3be3d17cf32e609ff7e9fd92"
+    },
+    {
+      "path": "death-context/kplayer-vtable.hex.txt",
+      "bytes": 343,
+      "sha256": "484abd21121640e12294f2d51f6f4fb96589b52fbd60c9d7589e76dae83e87c5"
+    },
+    {
+      "path": "death-context/npc-basic-getters.asm.txt",
+      "bytes": 1743,
+      "sha256": "947c4d30c62615c5681a966cd2766648398a32ded80c46dc87c80ae59e66daa2"
+    },
+    {
+      "path": "death-context/npc-basic-getters.bin",
+      "bytes": 82,
+      "sha256": "8f6b4184385bdad0e93e21c9301d47ee7f91fbddaefff01d6f9ccb3e4220647a"
+    },
+    {
+      "path": "death-context/npc-death-prefix.asm.txt",
+      "bytes": 3103,
+      "sha256": "a6e5aed8d768b44901e40bb30ac7a45a7a6f544519f984c89785c175dc05c33a"
+    },
+    {
+      "path": "death-context/npc-death-prefix.bin",
+      "bytes": 242,
+      "sha256": "a103867cf2ef9656b83c57f4039835b1429ed07cc4d8ac2f2c9d958f9fec2e01"
+    },
+    {
+      "path": "death-context/npc-false-type-query.asm.txt",
+      "bytes": 480,
+      "sha256": "9790c477a64179f0f0fc49e727983cccf4588c27e8bfa8b3377de4496f585e18"
+    },
+    {
+      "path": "death-context/npc-false-type-query.bin",
+      "bytes": 16,
+      "sha256": "55718536e9bd1d83c689468a5335886857607063b15ba00ff365901c6dddfe78"
+    },
+    {
+      "path": "death-context/npc-ondeath-attributed-player.asm.txt",
+      "bytes": 3923,
+      "sha256": "dfd8faff0c01f5622f574fe187ea8977d94cc76d90f59d32126b30f152ef2642"
+    },
+    {
+      "path": "death-context/npc-ondeath-attributed-player.bin",
+      "bytes": 316,
+      "sha256": "8b95160dfceff99636bbd218fc762a09f9e991ea91ca2946186c04fe7206089d"
+    },
+    {
+      "path": "death-context/npc-ondeath-nonplayer-fallback.asm.txt",
+      "bytes": 1895,
+      "sha256": "7ebee5b1dec05703a77118cb053b0aef3b1f9cc482aaac9f9f21bb725c6f165e"
+    },
+    {
+      "path": "death-context/npc-ondeath-nonplayer-fallback.bin",
+      "bytes": 154,
+      "sha256": "f01d462721c9801370361f525edcb184f5a1e4ed06ce2be1d30111563a7a7ec9"
+    },
+    {
+      "path": "death-context/npc-true-type-query.asm.txt",
+      "bytes": 480,
+      "sha256": "1cb16441639b82600535c243b13d0baea2021e02eb67622994c63b8a0d2df678"
+    },
+    {
+      "path": "death-context/npc-true-type-query.bin",
+      "bytes": 16,
+      "sha256": "6a3bb47dfef0c376ec72dc861282c98aafd94e140e2008de9e79fba194d99e8c"
+    },
+    {
+      "path": "death-context/ondeath-name.bin",
+      "bytes": 8,
+      "sha256": "e375a50d858f951ac9c0c57c41107c30aab43b9f1de4dd8341f39a132a64d726"
+    },
+    {
+      "path": "death-context/ondeath-name.hex.txt",
+      "bytes": 212,
+      "sha256": "907559d432ef61ed1fefda026115ed7bdb3e86c0c836a76a06cffbf3875901aa"
+    },
+    {
+      "path": "death-context/owner-resolver.asm.txt",
+      "bytes": 2230,
+      "sha256": "8d927d1504dfc9e82245b1b7eef808faa0ecf615783d7eeaec5a632fbc6ea986"
+    },
+    {
+      "path": "death-context/owner-resolver.bin",
+      "bytes": 141,
+      "sha256": "40b5fd8bda6a6eb5d804ae6847a7aa01f05ed3d6947a853bfb0e673482a1ae46"
+    },
+    {
+      "path": "death-context/player-index-getter.asm.txt",
+      "bytes": 559,
+      "sha256": "e35f56fe423a4fcad203af114a199761a0a3e67a8328c9f706d6ef727368e2ba"
+    },
+    {
+      "path": "death-context/player-index-getter.bin",
+      "bytes": 18,
+      "sha256": "ffe14a056cae0bd1a2828bc9b91b233d991a1208f6c50cf069b82b9cabe04383"
+    },
+    {
+      "path": "death-context/player-task-getter.asm.txt",
+      "bytes": 866,
+      "sha256": "62087c8333fee98d89353b0aff0fc6a1aa0fb8cded1b6802f964265be5a27380"
+    },
+    {
+      "path": "death-context/player-task-getter.bin",
+      "bytes": 42,
+      "sha256": "6c000057c00da26d13c7ae6230b0f348d2fc338a66d6adf5db3dfd36c517c398"
+    },
+    {
+      "path": "death-context/player-victim-ondeath-not-wanted.asm.txt",
+      "bytes": 3180,
+      "sha256": "15a85201381a4f8438e5a3a8e98e8cf8e3c3e8de083f3a8883c29d746f9d9d90"
+    },
+    {
+      "path": "death-context/player-victim-ondeath-not-wanted.bin",
+      "bytes": 265,
+      "sha256": "8651f6fadf2673838f5dd1e47d4cadb26d11caee36abf0c57fdb654142df2e80"
+    },
+    {
+      "path": "death-context/script-path-wrapper.asm.txt",
+      "bytes": 4658,
+      "sha256": "7ff66f93c9dd837127fbc9bcab419d77fd432ea338982239e7d92863d1b131d1"
+    },
+    {
+      "path": "death-context/script-path-wrapper.bin",
+      "bytes": 296,
+      "sha256": "c2109f57236f00ebe7e96bb97433b8573bfac2241e8a61dc9edb6b7386d0ec3c"
+    },
+    {
+      "path": "death-context/script-player-context-wrapper.asm.txt",
+      "bytes": 19587,
+      "sha256": "303e9a26e15e39837f3c1766f568299a260b3eeee085931893f492e090ceb656"
+    },
+    {
+      "path": "death-context/script-player-context-wrapper.bin",
+      "bytes": 1401,
+      "sha256": "bcc2e418066ef94ded1e714175690ee56e92d3b05355d83f5895dcc3178be0bd"
+    },
+    {
+      "path": "death-context/separate-maximum-loop.asm.txt",
+      "bytes": 2396,
+      "sha256": "7b5455be127ba018500cdb653d7f40d00fc6c72365f84b7a7c0448ecb3af14b4"
+    },
+    {
+      "path": "death-context/separate-maximum-loop.bin",
+      "bytes": 132,
+      "sha256": "ecd18b7fabdcbb694c87228004128ffeb4c784184cad73405394e9162eb2ecec"
+    },
+    {
+      "path": "death-context/separate-selector-call.asm.txt",
+      "bytes": 749,
+      "sha256": "4b4b20b2f5a4ff18763861abad563a3b49f28a5a144cb9fed12b02c01d45b184"
+    },
+    {
+      "path": "death-context/separate-selector-call.bin",
+      "bytes": 55,
+      "sha256": "1043dd1838ac8cc87a3445948dd7b6f10977c42465f0a3f409465f2503d73873"
+    },
+    {
+      "path": "death-context/setnpcscript-host.asm.txt",
+      "bytes": 8310,
+      "sha256": "48b281409595911967e12232acc5daf957cad63d0f244ae18a039002780da9e1"
+    },
+    {
+      "path": "death-context/setnpcscript-host.bin",
+      "bytes": 596,
+      "sha256": "4b87b5564396bb985f48f4b9b0f3f550a996f4e5fec7221931c080fbcd447fb3"
+    },
+    {
+      "path": "death-context/setnpcscript-name.bin",
+      "bytes": 13,
+      "sha256": "057db5fed49613fc9bbc0cc0b26403ad9e2d2fea87edb8e4d4f431154cba5b73"
+    },
+    {
+      "path": "death-context/setnpcscript-name.hex.txt",
+      "bytes": 212,
+      "sha256": "0cc5fad172d8191b1c9988b12883e7d643682994389763ebc6a009abb0544657"
+    },
+    {
+      "path": "death-context/setnpcscript-registration-1.bin",
+      "bytes": 16,
+      "sha256": "6f9ffbabc7e3f86e425c2216a4594342024c580dae1d0062a5c902a3f9e1b44a"
+    },
+    {
+      "path": "death-context/setnpcscript-registration-1.hex.txt",
+      "bytes": 210,
+      "sha256": "7dd1f7966eaf735f63c6dac237b0f53cb479c387eb9bba1769a7ffc60a9fcce1"
+    },
+    {
+      "path": "death-context/setnpcscript-registration-2.bin",
+      "bytes": 16,
+      "sha256": "6f9ffbabc7e3f86e425c2216a4594342024c580dae1d0062a5c902a3f9e1b44a"
+    },
+    {
+      "path": "death-context/setnpcscript-registration-2.hex.txt",
+      "bytes": 210,
+      "sha256": "156fa77d240c3c57d7cfb508d90d463148bffdfe5ca3e73b9eb8b1caeae4bb46"
+    },
+    {
+      "path": "death-context/validation.json",
+      "bytes": 310,
+      "sha256": "319bd14b4b7422392f17e6b1334fcd331bbe394345f58bb087b9ff305b198b18"
+    },
+    {
+      "path": "inventory-count-delete/REPORT.md",
+      "bytes": 15541,
+      "sha256": "e02c2c048ddc48c7c82c996e86b36eb4469cd55b7743648590e386568d40f33e"
+    },
+    {
+      "path": "inventory-count-delete/delitem-entry.asm.txt",
+      "bytes": 8228,
+      "sha256": "33f3b80551dbade6338948dd1b2872517f4622e7d7a6e1175536a7beb3bd738e"
+    },
+    {
+      "path": "inventory-count-delete/delitem-entry.bin",
+      "bytes": 440,
+      "sha256": "f2840fc666f4e5bb7a7e7a2373bd65f38b0d462e2be4486d5bf52624c92b03be"
+    },
+    {
+      "path": "inventory-count-delete/evidence-manifest.json",
+      "bytes": 8041,
+      "sha256": "56762048a057c1fb7701c7d74c41e934bef881ee652017dccdab8938098d63c9"
+    },
+    {
+      "path": "inventory-count-delete/getitemcount-entry.asm.txt",
+      "bytes": 6458,
+      "sha256": "02b0bff878d3ba8bc2f17c7eca08f9e469509bd59d3c81feef1ba35d82097c1a"
+    },
+    {
+      "path": "inventory-count-delete/getitemcount-entry.bin",
+      "bytes": 339,
+      "sha256": "bee746778c5b56f73926009f05739e8fc0072de1b320e259362e872bd8ea34d6"
+    },
+    {
+      "path": "inventory-count-delete/item-detail-getter.asm.txt",
+      "bytes": 647,
+      "sha256": "d7178103c5cad129fc7baa640d436c24c9910dbf02a9d09d8af2afd0ab18aecd"
+    },
+    {
+      "path": "inventory-count-delete/item-detail-getter.bin",
+      "bytes": 24,
+      "sha256": "9d3443b5830dce55e3371c1b803db99fcf5a2d26f0c55eb3094fe6fce529fa96"
+    },
+    {
+      "path": "inventory-count-delete/item-genre-getter.asm.txt",
+      "bytes": 647,
+      "sha256": "f6d6295e3fefb2bd4dd82b167df6db16de7e9939a8634791c1556726e9a41d75"
+    },
+    {
+      "path": "inventory-count-delete/item-genre-getter.bin",
+      "bytes": 24,
+      "sha256": "99068d2342757bd0d9886477a7702d5635d2be2e1224d1738708095cc32842af"
+    },
+    {
+      "path": "inventory-count-delete/item-object-resolver.asm.txt",
+      "bytes": 1514,
+      "sha256": "ea9e076c62d11a494c86b8cce9abb0e237c9a86ab317bc3bd3a8474fd8869c64"
+    },
+    {
+      "path": "inventory-count-delete/item-object-resolver.bin",
+      "bytes": 61,
+      "sha256": "12926e35fced528c0574c33cc8b0effd90af68ad36b0db2a366bcf8fbd92c2a1"
+    },
+    {
+      "path": "inventory-count-delete/item-particular-getter.asm.txt",
+      "bytes": 647,
+      "sha256": "a1785695bbf1dd8b7ce08079db7da0a6e99b143a4971c6be2b7a4480d290febc"
+    },
+    {
+      "path": "inventory-count-delete/item-particular-getter.bin",
+      "bytes": 24,
+      "sha256": "2281dfbe5acbd5f94adb90661a514f46649c3a95e2e870693855d55e1b0c16af"
+    },
+    {
+      "path": "inventory-count-delete/officer-lines-183-185.original.bin",
+      "bytes": 72,
+      "sha256": "d6b38679ca3cd70bf820634444adad22773eacb8ce3077197026430d84967ea8"
+    },
+    {
+      "path": "inventory-count-delete/officer-lines-195-216.original.bin",
+      "bytes": 880,
+      "sha256": "4e093cafcbfd99516b29a169eeb4d1646ada88b480add722a77a763fbac45a08"
+    },
+    {
+      "path": "inventory-count-delete/officer-source-excerpts.utf8.txt",
+      "bytes": 1149,
+      "sha256": "914241095f3bf9d752ed6c1c53572b0b96681ca0a63326886495d63edd9a534f"
+    },
+    {
+      "path": "inventory-count-delete/owned-inventory-count.asm.txt",
+      "bytes": 6706,
+      "sha256": "570e5ca49169e9659c860711137bb41099c032ba12e64ffeda9a3cb476b08b97"
+    },
+    {
+      "path": "inventory-count-delete/owned-inventory-count.bin",
+      "bytes": 333,
+      "sha256": "dfc500a43bff22cb5de3eca90a67d41cb554b7a03ae81dab7a275d344acf1c92"
+    },
+    {
+      "path": "inventory-count-delete/owned-inventory-delete.asm.txt",
+      "bytes": 23831,
+      "sha256": "8264a8e60a2f8b878d3eb8357d4603bf4d1529f077d95e14cf296c6f29e67147"
+    },
+    {
+      "path": "inventory-count-delete/owned-inventory-delete.bin",
+      "bytes": 1225,
+      "sha256": "91e4e0d13c73994cce27ec138c747b60db4f100046234a3e416719aaf614befd"
+    },
+    {
+      "path": "inventory-count-delete/owned-list-next.asm.txt",
+      "bytes": 2180,
+      "sha256": "0fd50b7ab5f05f67b189aa74ff59e074739ddf35f22dbc76d2145fb6ff769da7"
+    },
+    {
+      "path": "inventory-count-delete/owned-list-next.bin",
+      "bytes": 102,
+      "sha256": "057b9910e919305f3c5c4a1d09c8cb49dbcfa13edd58fd78c2af6f15a413ea67"
+    },
+    {
+      "path": "inventory-count-delete/owned-quantity-remove.asm.txt",
+      "bytes": 16438,
+      "sha256": "2c79ea82c2f5b17c88563d2d94a35f94e90580c7ac47eef4862bb736641eac2e"
+    },
+    {
+      "path": "inventory-count-delete/owned-quantity-remove.bin",
+      "bytes": 901,
+      "sha256": "cf44f92f20c9eb4a4da4fbdb44d8d0a8a110fe4d6af18e28a56d426d1fd0a1a0"
+    },
+    {
+      "path": "inventory-count-delete/predicate-examples.json",
+      "bytes": 1310,
+      "sha256": "2d107f00793ec98fb949df237d9d50d78e5f0c908e4d5267cbfc40923cec3da8"
+    },
+    {
+      "path": "inventory-count-delete/prior-additem-descriptor.asm.txt",
+      "bytes": 2392,
+      "sha256": "b58f7814733d4db5ba04e7efdae41189476af12f9a1b02991e2ce4e9cac41257"
+    },
+    {
+      "path": "inventory-count-delete/prior-additem-descriptor.bin",
+      "bytes": 172,
+      "sha256": "88adc4d37846f04d567283709b2ca5430ade9754d3a6798d53937b8b8728e432"
+    },
+    {
+      "path": "inventory-count-delete/prior-additem-raw74-override.asm.txt",
+      "bytes": 840,
+      "sha256": "cb6cc8b74e7c9685ca5b7078ed52617b2490252a010560ebe7020c67c9809eed"
+    },
+    {
+      "path": "inventory-count-delete/prior-additem-raw74-override.bin",
+      "bytes": 34,
+      "sha256": "450de623387e6d26020d66b07abbbc59fbcefc9cb9021ee3a30df6cabbc706ae"
+    },
+    {
+      "path": "inventory-count-delete/warrant-row.original.bin",
+      "bytes": 186,
+      "sha256": "c883c9d43cab06a1c75c35b7a784a62eb2c99a853f1c3e08a238421be3f33b98"
+    },
+    {
+      "path": "item-reward-api/REPORT.md",
+      "bytes": 19356,
+      "sha256": "f047f988465ddb3d0e67c7c0315913e1112c38f808af4e0cc33eaff3524775a3"
+    },
+    {
+      "path": "item-reward-api/additem-entry.asm.txt",
+      "bytes": 13133,
+      "sha256": "6e152e4a622223da692a07ef6a56a8a82cbd06e50aad998ca25dc5f962f22045"
+    },
+    {
+      "path": "item-reward-api/current-weight-getter.asm.txt",
+      "bytes": 569,
+      "sha256": "4df3c4288720a62883a6d3079cd243849a4636eeae3d34c684c3f7dac55d5529"
+    },
+    {
+      "path": "item-reward-api/evidence-manifest.json",
+      "bytes": 7302,
+      "sha256": "13d7af1122a4d7e586a1c6910d03b20b487ab09afbeda4c75b4d40e16d83fcca"
+    },
+    {
+      "path": "item-reward-api/flags-setter.asm.txt",
+      "bytes": 1686,
+      "sha256": "34b50d0b483a9f6c8c6713c818fdd30dafae92156067b239eb7534f9813efafb"
+    },
+    {
+      "path": "item-reward-api/free-grid-cells.asm.txt",
+      "bytes": 2624,
+      "sha256": "3364adbfd8cc3799b2d9072c43d68ac0a2755a417c3ffb86e7184861916b0cc3"
+    },
+    {
+      "path": "item-reward-api/inventory-query-wrappers.asm.txt",
+      "bytes": 7740,
+      "sha256": "5baa6b512f5b877ab6467f1e591cd68e7d5cf777de68acd5cf2027b49125b691"
+    },
+    {
+      "path": "item-reward-api/max-count-helper.asm.txt",
+      "bytes": 1065,
+      "sha256": "5ce3245cb140b87391162e3b6121e4433994d41a9139001e4376498e064c0027"
+    },
+    {
+      "path": "item-reward-api/native-strings.json",
+      "bytes": 2658,
+      "sha256": "79f4c983bdb7bdc48a4dee1d6f7dca8939b708f9297b236fd6164e35297b5056"
+    },
+    {
+      "path": "item-reward-api/other.txt.selected-lines.txt",
+      "bytes": 1330,
+      "sha256": "faab660d8e0a2852d5a9b632bb1ab1b50a8c97b53344c46e54fe2d27efebfdd3"
+    },
+    {
+      "path": "item-reward-api/player-additem-wrapper.asm.txt",
+      "bytes": 55288,
+      "sha256": "6044bdddf92759e5513edecda87df432b2c8975d3f88f895d1148d1a1a47d4fe"
+    },
+    {
+      "path": "item-reward-api/registered-api-selection.json",
+      "bytes": 1801,
+      "sha256": "994a7c8c154cd5129ea8bcd7e6bc4f5b458dfee57bbc47812f664405107ac612"
+    },
+    {
+      "path": "item-reward-api/reward-item-records.json",
+      "bytes": 8184,
+      "sha256": "cdf7920b1580710e36058166b4d43930459b36c827ace15ed56bc1d2a8d61b6a"
+    },
+    {
+      "path": "item-reward-api/template-file-calls.asm.txt",
+      "bytes": 848,
+      "sha256": "93426a33513bf2f35e1c1a34a9c63d1a24997ed415dde580d45ef31347bc884c"
+    },
+    {
+      "path": "item-reward-api/template-key-lookup.asm.txt",
+      "bytes": 3620,
+      "sha256": "efe6e2d0d065c16db457df74c6980902600bb0a52e6be16e3b0f970e486db788"
+    },
+    {
+      "path": "item-reward-api/template-loader-columns.asm.txt",
+      "bytes": 9448,
+      "sha256": "2e5ab5313e83d2473455cab44d7741e49b88d1108d61b5b6eefe8408afe143de"
+    },
+    {
+      "path": "item-reward-api/template-lookup-entry.asm.txt",
+      "bytes": 5626,
+      "sha256": "471ea52182bd9abd82479664314b966c506c1f4edcf10dd7296b220cfaf25c6b"
+    },
+    {
+      "path": "item-reward-api/usable.txt.selected-lines.txt",
+      "bytes": 748,
+      "sha256": "5c7006146b4f4a967d3c556c5b8f6e381081df2d6fccd481337de018687c465a"
+    },
+    {
+      "path": "script-encounter-selection/decision.json",
+      "bytes": 671,
+      "sha256": "560200780008b7541b60d261732408f176e21848a5ab1dc8d9fa5366dc69ec86"
+    },
+    {
+      "path": "script-encounter-selection/selection-gap-report.md",
+      "bytes": 9208,
+      "sha256": "229a8f03990ae227e373bae8ea5b54185de3794e52f7c7e561d38e46cf94cb8d"
+    },
+    {
+      "path": "script-encounter-selection/sources.json",
+      "bytes": 6434,
+      "sha256": "f63323de6424ed759b57c77d9665f84287ddd8905a0e0b97e1420102ec2349b0"
+    },
+    {
+      "path": "sources/script/battles/emulation_battle.lua",
+      "bytes": 4078,
+      "sha256": "6af0661612e40ab40fb81e592e2060885d9930e909e50293ca64591baff73097"
+    },
+    {
+      "path": "sources/script/class/clause2.lua",
+      "bytes": 6573,
+      "sha256": "5c72eb8aa871dd24a11d849ce4028de953c34323a93886c91e837c6c005ff9e6"
+    },
+    {
+      "path": "sources/script/class/clause3.lua",
+      "bytes": 2641,
+      "sha256": "8ee4ab88ba0cd1817ccb74098c38126eac03d3186198561c0042c615abeb4b26"
+    },
+    {
+      "path": "sources/script/class/ktabfile.lua",
+      "bytes": 9666,
+      "sha256": "60599d507bfb83e79f875c0422bdf7d25c25ca1139d6235554e8f9a608738160"
+    },
+    {
+      "path": "sources/script/function/world_boss/wb_head.lua",
+      "bytes": 3693,
+      "sha256": "a3fbc6c094ceb620e625f020c1808cbb6feaa8191ed1cb8008b27b33204f54db"
+    },
+    {
+      "path": "sources/script/isolate/online_activites/2019/spring_festival/firework_skill.lua",
+      "bytes": 3334,
+      "sha256": "f49a34adfb8d51067b775b7c33217aa729797968a2ba983a3322b320d046c703"
+    },
+    {
+      "path": "sources/script/isolate/online_activites/2019/spring_festival/nian_monster.lua",
+      "bytes": 5608,
+      "sha256": "991be2f75ceec91f543c6ac150509ee626273ddffd2ac89eb9464ed57feb2909"
+    },
+    {
+      "path": "sources/script/isolate/online_activites/liyu_challenge/liyu_mission2.lua",
+      "bytes": 6916,
+      "sha256": "ddf0059f970d003e734e546539eeb8e46c30e09117153db2b95eb451c489b625"
+    },
+    {
+      "path": "sources/script/lib/functionlib.lua",
+      "bytes": 4386,
+      "sha256": "438955d6fd9e65ff58471557469c2ec8efa3307ddacae68f63d38ef85cbd3a1d"
+    },
+    {
+      "path": "sources/script/lib/globalcallback.lua",
+      "bytes": 231,
+      "sha256": "492caa637c769a2daea6864941303bd58c6c9ff40d187f647d6f6e1174597baf"
+    },
+    {
+      "path": "sources/script/lib/globalfunctions.lua",
+      "bytes": 123837,
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae"
+    },
+    {
+      "path": "sources/script/lib/playerfunlib.lua",
+      "bytes": 10729,
+      "sha256": "b286c32e631cf471c05c7806ccb9164ae31bb6575074a5ce733a958e1966bebd"
+    },
+    {
+      "path": "sources/script/server_allaward.lua",
+      "bytes": 16357,
+      "sha256": "5b7ec128d92c943611bcb5009129aef257b394a3aab57f7a3e06ac4c23f9642f"
+    },
+    {
+      "path": "sources/script/system_switch_config.lua",
+      "bytes": 6989,
+      "sha256": "e8aba782e0b8e3dff1ef18374d0c37ef51e5c0de6151c321ce139b78ca981eee"
+    },
+    {
+      "path": "sources/script/task/killer/killer_fight.lua",
+      "bytes": 2997,
+      "sha256": "6100e0c9e36b946d96fdd0aad42a1740d721514d4d0492e53de5ec61ba8f96de"
+    },
+    {
+      "path": "sources/script/task/killer/killer_head.lua",
+      "bytes": 17305,
+      "sha256": "fe4a4f7f2e3e15bca14d22eb07eabaaf7d35beaa8f2b0b3d89879fd0940a032e"
+    },
+    {
+      "path": "sources/script/task/killer/killer_talk.lua",
+      "bytes": 1783,
+      "sha256": "d3f62ec2fb8e527e2759e68a1dd1c81ce1442fde02e9447536565779faa8a73b"
+    },
+    {
+      "path": "sources/script/task/killer/killyanzheng.lua",
+      "bytes": 2386,
+      "sha256": "79a263c827a43372c949c633735d1953ffd437f1c34a2a90d4cb2ebb0ef39eb0"
+    },
+    {
+      "path": "sources/script/task/practice/practice_head.lua",
+      "bytes": 1946,
+      "sha256": "2457bf2492c489d7943a98e0ab895fc21c79a956203e7bbba1ef4a1c7503a55e"
+    },
+    {
+      "path": "sources/script/中原二区/成都/npc/捕头.lua",
+      "bytes": 9395,
+      "sha256": "c19c9015f51efc8eba0e1a4c393a7d315a225d391c24de166bf8a28654e877b3"
+    },
+    {
+      "path": "sources/settings/item/other.txt",
+      "bytes": 1917130,
+      "sha256": "06fb4e0834ff35e85a2d883ff4363c80422fc76ce2ae8533798ed862a7a31378"
+    },
+    {
+      "path": "sources/settings/item/quest.txt",
+      "bytes": 334979,
+      "sha256": "ac86bcdf2e2c5262da90306a66609b37b220cfab66901eaaf136e9c7fa8b78e5"
+    },
+    {
+      "path": "sources/settings/item/usable.txt",
+      "bytes": 115583,
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7"
+    },
+    {
+      "path": "sources/settings/player/taskid_status.txt",
+      "bytes": 139423,
+      "sha256": "703bb89236cf50c6eca0d72a5ed34180d9c9630925aed6c1c1244820ea66cbcd"
+    },
+    {
+      "path": "sources/settings/task/killer/killer_firstname.txt",
+      "bytes": 842,
+      "sha256": "b7d220cb9ba627faa0aea80af983fbcbddf4fe75cefcf73b198a65be59184767"
+    },
+    {
+      "path": "sources/settings/task/killer/killer_mode.txt",
+      "bytes": 605,
+      "sha256": "f47208fa870248f9c3e59daaf0a3c134bcd8de03eb692108939d21e72d6bfe78"
+    },
+    {
+      "path": "sources/settings/task/killer/killer_pos.txt",
+      "bytes": 12629,
+      "sha256": "4cbabd9e54ede019a486362bbdb20ed413235cb676727d3a16ce02087109447f"
+    },
+    {
+      "path": "sources/settings/task/killer/killer_surname.txt",
+      "bytes": 796,
+      "sha256": "4fe46655c62b8f0d4b01d1b65b122314f21ba7273d823db99b99bef5b58366b5"
+    },
+    {
+      "path": "sources/settings/task/killer/pos_trigger_id.txt",
+      "bytes": 1039,
+      "sha256": "27fdc99afb1c0ded09b340ec02ccf300d4478db63ba05a9b75a79a8b6da3ae3f"
+    },
+    {
+      "path": "sources/settings/trigger/rect.txt",
+      "bytes": 9742,
+      "sha256": "5be681fcfd9aae9879853fe6bbb87c13c0a00c6682dcb447c482e58db0e60c10"
+    },
+    {
+      "path": "sources/settings/trigger/time.txt",
+      "bytes": 3082,
+      "sha256": "6d0107e2f74cf3bcc014401c84600f99a74cc5b5a367998b108f4a65c638e177"
+    },
+    {
+      "path": "turnin-dependencies/REPORT.md",
+      "bytes": 18124,
+      "sha256": "55bea3b479d6a420e0fca5f39d021a90d40ff4a8e64d19734ef2829c42d90096"
+    },
+    {
+      "path": "turnin-dependencies/daily-examples.json",
+      "bytes": 1143,
+      "sha256": "0835a8779ae90b19493993aae6fdf5927040a2cb70094165bceb8413b9c0d199"
+    },
+    {
+      "path": "turnin-dependencies/evidence-manifest.json",
+      "bytes": 4012,
+      "sha256": "445fbf0e34bcbe1bc51b108e83bc3599d96c5b313269a91c7988b521fe477c33"
+    },
+    {
+      "path": "turnin-dependencies/literal-source-graph.json",
+      "bytes": 33467,
+      "sha256": "290729b1408ed5e7c8aa5c888f2c26137e651dc8a0ae4428de7913a0a9bb9feb"
+    },
+    {
+      "path": "turnin-dependencies/point-binary64-examples.json",
+      "bytes": 5699,
+      "sha256": "7bb747aae53aa10407e447bb7f4f39447b77eb91ff0ecd0141e34231493665f8"
+    },
+    {
+      "path": "turnin-dependencies/source-excerpts.utf8.txt",
+      "bytes": 6086,
+      "sha256": "beee4b77d84aab1671ac70d70359518ee75414c25bc531a780ded92e66299b55"
+    },
+    {
+      "path": "turnin-dependencies/warrant-record.json",
+      "bytes": 3382,
+      "sha256": "2f7e9a4af1f45dbf9974bfd5bc785599e5d095b96c4502ef26229e92d0a59916"
+    },
+    {
+      "path": "verify_package.py",
+      "bytes": 3717,
+      "sha256": "c71299bf3d5705b78228464ec446d8e5820bdd55bccb02d9a54766d64bccd9e8"
+    }
+  ]
+}

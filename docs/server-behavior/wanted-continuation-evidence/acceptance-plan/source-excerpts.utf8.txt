@@ -1,0 +1,620 @@
+
+=== script/中原二区/成都/npc/捕头.lua:5-81 ===
+5: Include("\\script\\task\\killer\\killer_head.lua");
+6: Include("\\script\\task\\killer\\killyanzheng.lua");--验证机制
+7: Include("\\script\\task\\world\\task_award.lua");
+8: Include("\\script\\system_switch_config.lua")
+9: function main()
+10: 	local nMap, nX, nY = GetWorldPos()
+11: 	if nMap  == 5100 then 
+12: 	return
+13: 	end
+14: 	if IsSSstemOpen() ~= 1 then
+15: 		Talk(1,"","当前尚未开启");
+16: 		return 
+17: 	end
+18: 
+19: 
+20: 
+21: 	local nLevel = GetLevel()
+22: 	local strButouTitle = "<color=green>捕头<color>：";
+23: 	local task_state = GetTask(TASK_KILLER_STATE_ID);
+24: 	local nTotalPoint = GetTask(TASK_POINT_TOTAL); 
+25: 	local nDoNum = PlayerFunLib:GetTaskDaily(TASK_KILLER_DONUM)--获取玩家已经完成任务数
+26: 	
+27: 	--优先处理通缉任务
+28: 	--积分补偿
+29: 	if nTotalPoint == 0 then
+30:     	local nPointCoefficient = GetPointCoefficient();
+31: 		nTotalPoint = nDoNum*100*nPointCoefficient;
+32: 		SetTask(TASK_POINT_TOTAL,nTotalPoint);
+33: 	end;
+34: 	
+35: 	--检查时间是否为10点至24点
+36: 	if CheckTime() == 1 then
+37: 		--接收任务的等级最低为70级
+38: 		if nLevel >= 70 then	
+39: 			if task_state == 0 then
+40: 				Say(strButouTitle.."近日来,各地犯案人数不断增多,衙门的人都忙得快喘不过气来了。不知阁下能够出手相助，以解我官府燃眉之急？",
+41: 					4,
+42: 					"好，既然已危机百姓安危我等练武之人岂能坐视不理！/Task_Confirm",
+43: --                    "好，既然已危机百姓安危我等练武之人岂能坐视不理！/Task_yanzheng2",
+44: 					"任务流程/Task_Show",
+45: 					"任务背景/Task_Backdrop",
+46: 					"在下还有要事要办，下次吧/Taks_Exit");	
+47: 			end;
+48: 			if task_state >= 1 then
+49: 				local nSurnameID = GetTask(TASK_KILLER_SURNAME_ID);
+50: 				local nFirstnameID = GetTask(TASK_KILLER_FIRSTNAME_ID);
+51: 				local nKillerName = getKillerName(nSurnameID,nFirstnameID);
+52: 				local nPosID = GetTask(TASK_KILLER_MAP_ID);
+53: 				local nMapName,nMapID,nWx,nYx,nMx,nMy = getPosData(nPosID);
+54: 				Say(strButouTitle.."阁下是否已经帮我杀了位于<color=yellow>"..nMapName.."("..nMx..", "..nMy..")<color>: <color=yellow>"..nKillerName.."<color>了？",
+55: 					3,
+56: 					"我已经杀了/Task_Finish",
+57: 					"暂时还没/Taks_Exit",
+58: 					"我不杀了/Task_Cancel");		
+59: 			end;	
+60: 		else
+61: 			Say(strButouTitle.."阁下资历尚法，况且江湖险恶。等你到了<color=yellow>70级<color>后再来找我吧，我自然有任务分派给你！",0)			
+62: 		end;
+63: 	elseif task_state >= 1 then	
+64: 		local nSurnameID = GetTask(TASK_KILLER_SURNAME_ID);
+65: 		local nFirstnameID = GetTask(TASK_KILLER_FIRSTNAME_ID);
+66: 		local nKillerName = getKillerName(nSurnameID,nFirstnameID);		
+67: 		local nPosID = GetTask(TASK_KILLER_MAP_ID);
+68: 		local nMapName,nMapID,nWx,nYx,nMx,nMy = getPosData(nPosID);	
+69: 		Say(strButouTitle.."阁下是否已经帮我杀了位于<color=yellow>"..nMapName.."("..nMx..", "..nMy..")<color>: <color=yellow>"..nKillerName.."<color>了？",
+70: 			3,
+71: 			"我已经杀了/Task_Finish",
+72: 			"暂时还没/Taks_Exit",
+73: 			"我不杀了/Task_Cancel");	
+74: 	else
+75: 		Say(strButouTitle.."每日<color=yellow>10:00<color>至<color=yellow>23:59<color>才可以抓捕逃犯，阁下等等再来！",
+76: 			3,
+77: 			"任务流程/Task_Show",
+78: 			"任务背景/Task_Backdrop",
+79: 			"在下还有要事要办，下次吧/Taks_Exit");	
+80: 	end;
+81: end;
+
+=== script/中原二区/成都/npc/捕头.lua:94-102 ===
+94: 
+95: function Task_yanzheng2()
+96: if GetTask(TASK_KILLER_DONUM_yanzheng) ~= 1     then
+97: Task_yanzheng();
+98: return 
+99: else
+100: Task_Confirm();
+101: end;
+102: end
+
+=== script/中原二区/成都/npc/捕头.lua:111-191 ===
+111: --接受任务
+112: function Task_Confirm()
+113:  --   Task_yanzheng2();
+114: 	local nKillerName = "";
+115: 	local nKillerMode = "";
+116: 	local nMapName = "";
+117: 	local nMapID = 0;
+118: 	local nWx,nWy,nMx,nMy = 0,0,0,0;
+119: 	local strButouTitle = "<color=green>捕头<color>：";
+120: 	local nTriggerID = 0;
+121: 	local nCustomID = 0;
+122: 	local nTime = 0;
+123: 	local nBuTouMapID = GetWorldPos();
+124: 	local nTotal_DoNum = 0;
+125: 	local i=0;
+126: 	local nNowTime = GetTime();
+127: 	local nLastTime = GetTask(TASK_ACCEPT_TIME);--获取上一次接获任务时间
+128: 	local nCoolTime = 1 - (nNowTime-nLastTime);
+129: 	if nLastTime == nil or nCoolTime < 0 then
+130: 		nCoolTime = 0;
+131: 	end;
+132: 	local strCoolTime = TurnTime(nCoolTime);
+133: 	local nDoNum = PlayerFunLib:GetTaskDaily(TASK_KILLER_DONUM)--获取玩家已经完成任务数
+134: 	
+135: 	--根据地点读取该地点目前接获通缉任务的人数
+136: --	if nBuTouMapID == 100 then nTotal_DoNum = GetMapTaskTemp(100,1);i=1;end;--泉州
+137: --	if nBuTouMapID == 150 then nTotal_DoNum = GetMapTaskTemp(150,1);i=2;end;--扬州
+138: --	if nBuTouMapID == 200 then nTotal_DoNum = GetMapTaskTemp(200,1);i=3;end;--汴京
+139: --	if nBuTouMapID == 300 then nTotal_DoNum = GetMapTaskTemp(300,1);i=4;end;--成都
+140: --	if nBuTouMapID == 350 then nTotal_DoNum = GetMapTaskTemp(350,1);i=5;end;--襄阳
+141: --	
+142: --	--一天内同一地点捕快出接获任务次数少于100
+143: --	if nTotal_DoNum < 100 then 
+144: 		--每日只能领取20次任务
+145: 		if nDoNum >= 20 then
+146: 			Talk(1,"",strButouTitle.."阁下今日已经领取了20次杀手任务，还是把机会先让给后辈们吧！")
+147: 			return
+148: 		end;
+149: 
+150: 		--接获任务后需要5分钟方能接下一次任务
+151: 		if nCoolTime ~= 0 then
+152: 			Talk(1,"",strButouTitle.."别着急，阁下还有 "..strCoolTime.."能领取下一次任务，还是把机会先让给后辈们吧！")
+153: 			return
+154: 		end;
+155: 		
+156: 		--生成一个杀手数据
+157: 		nKillerName,nKillerMode,nMapName,nMapID,nWx,nWy,nMx,nMy = createKillerData();
+158: 				
+159: 		SetTask(TASK_KILLER_STATE_ID,1);--接受一个通缉任务，置变量为 1
+160: 		--SetMapTaskTemp(nBuTouMapID,1,nTotal_DoNum+1);--记录一天内容易地点捕快接获任务次数
+161: 		SetTask(TASK_PLAYER_LEVEL,GetLevel());--记录玩家接获任务时的等级
+162: 		
+163: 		--nTotal_DoNum = GetMapTaskTemp(BuTouMapData[i][1],1);
+164: 		Say(strButouTitle.."根据早前获得密报，杀手<color=yellow>"..nKillerName.."<color>近日将出现在<color=yellow>"..nMapName.."("..nMx..","..nMy..")<color>附近，望阁下迅速前往将其截杀，以免祸害无辜！",0);--（这是本次该捕头发布的的第<color=yellow>"..nTotal_DoNum.."<color>次任务，每次发布任务上限为<color=yellow>100<color>次。）",0);
+165: 		
+166: 		--生成时间触发器，计数值为1800
+167: 		CreateTrigger(1,400,500);
+168: 		ContinueTimer(GetTrigger(500));
+169: 		
+170: 		--保存当前时间
+171: 		nTime = GetTime();--获取1970年至今经过的秒数
+172: 		SetTask(TASK_ACCEPT_TIME,nTime);
+173: 		
+174: 		--生成地图触发器
+175: 		nTriggerID,nCustomID = GetTriggerID(nMapID);
+176: 		CreateTrigger(2,nTriggerID,600);
+177: 		
+178: 		--保存地图触发器ID
+179: 		SetTask(TASK_TRIGGER_ID,nTriggerID);
+180: 
+181: 		TaskTip("必须在30分钟完成任务，详细信息可通过物品通辑令查询！");
+182: 		
+183: 		if GetItemCount(2,0,338) <= 0 then
+184: 			AddItem(2,0,338,1,1);
+185: 		end;
+186: 				
+187: --	else
+188: --		Say(strButouTitle.."<color=yellow>"..BuTouMapData[i][2].."<color>本批通缉名单已发布完毕！",0);
+189: --				 
+190: --	end;
+191: 		
+
+=== script/中原二区/成都/npc/捕头.lua:229-244 ===
+229: function Task_CancelConfirm()
+230: 	local strButouTitle = "<color=green>捕头<color>：";
+231: 	SetTask(TASK_KILLER_STATE_ID,0);--取消任务，任务状态置0
+232: 	SetTask(TASK_KILLER_STATE_STAR,0);
+233: 	Say(strButouTitle.."唉，没出息的家伙！",0);
+234: 	TaskPunish();
+235: 	--删去通缉令
+236: 	if GetItemCount(2,0,338) > 0 then
+237: 		DelItem(2,0,338,1,1);
+238: 	end;	
+239: 	--删掉该地图触发器
+240: 	RemoveTrigger(GetTrigger(600));
+241: 	--删掉时间触发器
+242: 	RemoveTrigger(GetTrigger(500));
+243: end;
+244: 
+
+=== script/中原二区/成都/npc/捕头.lua:248-253 ===
+248: 	local str2 = "一旦领取通缉名单则在<color=yellow>30分钟内<color>前往目的地将该名通缉杀手击毙方为通缉成功，超时或取消任务算任务失败。";
+249: 	local str3 = "<color=green>捕头<color>：无论是完成任务，取消任务还是任务失败，均需间隔<color=yellow>5分钟<color>方能领取下一个通缉任务。";
+250: 	Talk(3,"",str1,str2,str3);
+251: end;
+252: 
+253: --通缉任务背景说明
+
+=== script/task/killer/killer_head.lua:18-52 ===
+18: tabKillerSurname = new(KTabFile, "\\settings\\task\\killer\\killer_surname.txt");
+19: tabKillerFirstname = new(KTabFile, "\\settings\\task\\killer\\killer_firstname.txt");
+20: tabKillerMode = new(KTabFile, "\\settings\\task\\killer\\killer_mode.txt");
+21: tabKillerPos = new(KTabFile, "\\settings\\task\\killer\\killer_pos.txt");
+22: tabKillerParMode = new(KTabFile, "\\settings\\task\\killer\\killer_par_mode.txt");
+23: tabAwardMedicine = new(KTabFile, "\\settings\\task\\killer\\award_medicine.txt");
+24: tabKillerPosTop = new(KTabFile, "\\settings\\task\\killer\\killer_top_pos.txt");
+25: tabTopKillerMode = new(KTabFile, "\\settings\\task\\killer\\killer_top_mode.txt");
+26: tabTaskPay = new(KTabFile, "\\settings\\task\\killer\\killer_pay.txt");
+27: tabAwardEquip = new(KTabFile, "\\settings\\task\\killer\\topkiller_equip.txt");
+28: tabTriggerID = new(KTabFile, "\\settings\\task\\killer\\pos_trigger_id.txt");
+29: 
+30: --定义任务相关参数
+31: 
+32: TASK_KILLER_STATE_ID        = 1100; -- 通缉任务状态
+33: TASK_KILLER_MAP_ID          = 1101; -- 地图ID
+34:                             
+35: TASK_KILLER_NPCMODE_ID      = 1102; -- 杀手模板ID
+36: TASK_KILLER_SURNAME_ID      = 1103; -- 杀手姓ID
+37: TASK_KILLER_FIRSTNAME_ID    = 1104; -- 杀手名ID
+38:                             
+39: TASK_KILLER_NPCINDEX_ID     = 1105; -- 临时生成的杀手索引
+40: TASK_KILLER_PAR_NPCINDEX_ID = 1106; -- 临时生成的杀手同伴索引
+41: TASK_KILLER_STATE_STAR      = 1107; -- 通缉任务开关 1 为开始；0 为关闭
+42: TASK_KILLER_DONUM           = 1108; -- 玩家完成通缉任务次数                          
+43: TAKS_KILLER_START_TIME      = 1109; -- 记录玩家开始任务的时间（日期）
+44: TASK_PLAYER_LEVEL						= 1110; -- 玩家接获任务时的等级
+45: TASK_TRIGGER_ID             = 1111; -- 记录生成杀手的地图触发器ID
+46: TASK_ACCEPT_TIME            = 1112; -- 记录玩家接获任务的时间（从1970年至今经过的秒数）
+47: TASK_KILLER_DONUM_LIMIT     = 1113; -- 记录该地图上所有玩家接获任务次数
+48: TASK_USEYANHUO_TIME         = 1114; -- 记录使用传信烟火的时间
+49: TASK_POINT_TOTAL            = 1115; -- 记录玩家通缉任务积分
+50: 
+51: TASK_TRIGGER_RECT           = 600;  -- 杀手的地图触发器
+52: TASK_TRIGGER_TIME           = 500;  -- 杀手计时器
+
+=== script/task/killer/killer_head.lua:64-81 ===
+64: KillerPointData = {
+65: 	[20]={1.0},
+66: 	[25]={1.1},
+67: 	[30]={1.2},
+68: 	[35]={1.3},
+69: 	[40]={1.4},
+70: 	[45]={1.5},
+71: 	[50]={1.6},
+72: 	[55]={1.7},
+73: 	[60]={1.8},
+74: 	[65]={1.9},
+75: 	[70]={2.0},
+76: 	[75]={2.1},
+77: 	[80]={2.2},
+78: 	[85]={2.3},
+79: 	[90]={2.4},
+80: 	[95]={2.5},
+81: }
+
+=== script/task/killer/killer_head.lua:91-267 ===
+91: --构造杀手姓名
+92: --返回：杀手姓ID，杀手名ID
+93: function getKillerNameID()
+94: 	local nXRow = tabKillerSurname:getRow();
+95: 	local nMRow = tabKillerFirstname:getRow();
+96: 	local nSurnameID = tonumber(tabKillerSurname:getCell(random(3,nXRow),"SurnameID"));
+97: 	local nFirstnameID = tonumber(tabKillerFirstname:getCell(random(3,nMRow),"FirstnameID"));
+98: 	return nSurnameID,nFirstnameID;
+99: end;
+100: 
+101: 
+102: --根据杀手姓名ID获取杀手姓名
+103: function getKillerName(nSurnameID,nFirstnameID)
+104: 	local nName = "";
+105: 	local nSurname = "";
+106: 	local nFirstname = "";
+107: 	local nXRow = 0;
+108: 	local nMrow = 0;
+109: 	nXRow = tabKillerSurname:selectRowNum("SurnameID",nSurnameID);
+110: 	nMRow = tabKillerFirstname:selectRowNum("FirstnameID",nFirstnameID);
+111: 	nSurname = tabKillerSurname:getCell(nXRow,"Text");
+112: 	nFirstname = tabKillerFirstname:getCell(nMRow,"Text");
+113: 	nName = nSurname..nFirstname;
+114: 	return nName;
+115: end;
+116: 
+117: 
+118: --根据玩家等级选取任务等级（任务区间）
+119: function selectLevelArea()
+120: 	local playerLevel = GetLevel();
+121: 	if playerLevel < 10 then 
+122: 		return 10;
+123: 	end;
+124: 	if playerLevel > 70 then 
+125: 		return 70;
+126: 	else 
+127: 		return floor(playerLevel/10)*10;
+128: 	end;
+129: end;
+130: 
+131: 
+132: --根据玩家等级构造杀手等级数组
+133: --返回值：杀手ID数组
+134: function getKillerLevelArg(nLevel)
+135: 	local argKillerID = {};
+136: 	local i = 0;
+137: 	for i=3,tabKillerMode:getRow() do
+138: 		if tonumber(tabKillerMode:getCell(i,"Level"))==nLevel then
+139: 			tinsert(argKillerID,tonumber(tabKillerMode:getCell(i,"KillerID")));
+140: 		end;
+141: 	end;
+142: 	return argKillerID;
+143: end;
+144: 
+145:  
+146: --根据玩家等级选选取并返回一个杀手模板ID
+147: function getKillerID(nLevel)
+148: 	local argKillerID = getKillerLevelArg(nLevel);
+149: 	local nKillerModeID = argKillerID[random(1,getn(argKillerID))];
+150: 	return nKillerModeID;
+151: end;
+152: 
+153: 
+154: --根据杀手模板ID返回一个杀手模板名字
+155: function getKillerMode(nKillerModeID)
+156: 	local nRow = tabKillerMode:selectRowNum("KillerID",nKillerModeID);
+157: 	local nKillerMode = tabKillerMode:getCell(nRow,"KillerMode");
+158: 	return nKillerMode;
+159: end;
+160: 
+161: 
+162: --根据玩家等级构造地图等级数组
+163: --返回值：地图ID数组
+164: function getPosLevelArg(nLevel)
+165: 	local argPosID = {};
+166: 	local i = 0;
+167: 
+168: 	for i=3,tabKillerPos:getRow() do
+169: 		if tonumber(tabKillerPos:getCell(i,"Level")) <= nLevel then
+170: 			tinsert(argPosID,tonumber(tabKillerPos:getCell(i,"PosID")));
+171: 		end;
+172: 	end;
+173: 	return argPosID;
+174: end;
+175: 
+176: --根据玩家等级返回一个地图ID
+177: function getPosID(nLevel)
+178: 
+179: 	local argPosID = 0;
+180: 	local nPosID = 0;
+181: 	if nLevel >= 70 then
+182: 		nLevel = 70;
+183: 	end;
+184: 	argPosID = getPosLevelArg(nLevel);
+185: 	nPosID = argPosID[random(1,getn(argPosID))];
+186: 	return nPosID;
+187: end;
+188: 	
+189: 
+190: --根据地图ID获取地图相关信息
+191: --（地图名，地图号ID，世界坐标X，世界坐标Y，地图坐标x，地图坐标y）
+192: function getPosData(nPosID)
+193: 	local nRow = tabKillerPos:selectRowNum("PosID",nPosID);
+194: 	local nMapName = tabKillerPos:getCell(nRow,"MapName");
+195: 	local nMapID = tonumber(tabKillerPos:getCell(nRow,"MapID"));
+196: 	local nWx = tonumber(tabKillerPos:getCell(nRow,"WorldX"));
+197: 	local nWy = tonumber(tabKillerPos:getCell(nRow,"WorldY"));
+198: 	local nMx = tonumber(tabKillerPos:getCell(nRow,"MapX"));
+199: 	local nMy = tonumber(tabKillerPos:getCell(nRow,"MapY"));
+200: 	return nMapName,nMapID,nWx,nWy,nMx,nMy;
+201: end;
+202: 
+203: 
+204: --构建一个杀手
+205: --返回（杀手名字，杀手模板，地图名称，地图ID，世界坐标x，世界坐标y，地图坐标x，地图坐标y）
+206: function createKillerData()
+207: 	--获取杀手姓名
+208: 	local nSurnameID,nFirstnameID = getKillerNameID();
+209: 	local nKillerName = getKillerName(nSurnameID,nFirstnameID);
+210: 	--保存杀手姓名ID
+211: 	SetTask(TASK_KILLER_SURNAME_ID,nSurnameID);
+212: 	SetTask(TASK_KILLER_FIRSTNAME_ID,nFirstnameID);
+213: 	--获取玩家任务等级区间
+214: 	local nLevel = selectLevelArea();
+215: 	--获取杀手模板
+216: 	local nKillerModeID = getKillerID(nLevel);
+217: 	local nKillerMode = getKillerMode(nKillerModeID);
+218: 	--保存杀手模板ID
+219: 	SetTask(TASK_KILLER_NPCMODE_ID,nKillerModeID);	
+220: 	--获取地图相关信息
+221: 	local nKillerPosID = getPosID(nLevel);
+222: 	local nMapName,nMapID,nWx,nWy,nMx,nMy = getPosData(nKillerPosID);
+223: 	--保存地图ID
+224: 	SetTask(TASK_KILLER_MAP_ID,nKillerPosID);
+225: 	--记录接或任务日期
+226: 	local nStartTime = tonumber(date("%y")..date("%m")..date("%d"));
+227: 	--保存接获任务的时间
+228: 	SetTask(TAKS_KILLER_START_TIME,nStartTime);
+229: 	return nKillerName,nKillerMode,nMapName,nMapID,nWx,nWy,nMx,nMy;		
+230: end;
+231: 
+232: 
+233: --在地图指定地方生成一个杀手
+234: function CreateKiller()
+235: 	--获取杀手姓名ID
+236: 	local nSurnameID = GetTask(TASK_KILLER_SURNAME_ID);
+237: 	local nFirstnameID = GetTask(TASK_KILLER_FIRSTNAME_ID);
+238: 	--获取杀手姓名
+239: 	local nKillerName = "杀手"..getKillerName(nSurnameID,nFirstnameID);	
+240: 	--获取杀手模板ID
+241: 	local nKillerModeID = GetTask(TASK_KILLER_NPCMODE_ID);			
+242: 	--获取杀手模板
+243: 	local nKillerMode = getKillerMode(nKillerModeID);	
+244: 	--获取地图ID
+245: 	local nKillerPosID = GetTask(TASK_KILLER_MAP_ID);	
+246: 	--获取地图相关信息
+247: 	local nMapName,nMapID,nWx,nWy,nMx,nMy = getPosData(nKillerPosID);
+248: 	--在指定地方产生一个杀手,返回其Npc索引
+249: 	local nKillerIndex = 0;
+250: 	local nKillerIndex = CreateNpc(nKillerMode,nKillerName,nMapID,nWx,nWy,-1,1,1,450);
+251: 
+252: 	--设置杀手生存时间
+253: 	local	nAcceptTime = GetTask(TASK_ACCEPT_TIME);
+254: 	local nNowTime = GetTime();
+255: 	local nTime = 1800-(nNowTime - nAcceptTime);
+256: 	if nTime < 0 then
+257: 		nTime = 0;
+258: 	end;
+259: 	SetNpcLifeTime(nKillerIndex,nTime); 
+260: 	--设置该Npc杀手脚本
+261: 	SetNpcScript(nKillerIndex,"\\script\\task\\killer\\killer_talk.lua");
+262: 	--删掉该地图触发器
+263: 	RemoveTrigger(GetTrigger(600)); 
+264: 	--保存杀手临时ID
+265: 	SetTask(TASK_KILLER_NPCINDEX_ID,nKillerIndex);
+266: end;
+267: 
+
+=== script/task/killer/killer_head.lua:411-497 ===
+411: 
+412: --获取地图触发器ID
+413: function GetTriggerID(nMapID)
+414: 	local nRow = tabTriggerID:selectRowNum("PosID",nMapID);
+415: 	local nTriggerID = tonumber(tabTriggerID:getCell(nRow,"TriggerID"));
+416: 	local nCustomID = tonumber(tabTriggerID:getCell(nRow,"CustomID"));
+417: 	return nTriggerID,nCustomID;
+418: end;
+419: 
+420: --杀手任务计时器,指定时间（900）内没有到达指定地图则任务失败
+421: function TimeOut()
+422: 	RemoveTrigger(GetTrigger(600));
+423: 	RemoveTrigger(GetTrigger(500));
+424: 	TaskTip("抱歉，你在指定时间内并没有到达指定地图，任务失败，通缉令消失!");
+425: 	TaskPunish();
+426: 	SetTask(TASK_KILLER_STATE_STAR,0);
+427: 	SetTask(TASK_KILLER_STATE_ID,0);
+428: 	DelItem(2,0,338,1,1);
+429: end;
+430: 
+431: -- 任务的惩罚
+432: function TaskPunish()
+433: 	local nReputation = GetReputation();
+434: 	-- 减少声望 2 点
+435: 	if nReputation < 2 then
+436: 		if nReputation >= 0 then
+437: 			ModifyReputation(-nReputation,0);
+438: 		end
+439: 	else
+440: 		ModifyReputation(-2,0);
+441: 	end
+442: 	Msg2Player("你的杀手任务失败，扣除2点声望！");
+443: 	TaskTip("你的杀手任务失败，扣除2点声望");
+444: end;
+445: 
+446: -- 获取玩家积分系数
+447: function GetPointCoefficient()
+448: 	local nLevel = GetTask(TASK_PLAYER_LEVEL);
+449: 	local nTaskLevel = floor(nLevel/10)*10
+450: 	local nLevelCoefficient = 0;
+451: 	if nLevel-nTaskLevel > 5 then	
+452: 		nTaskLevel = nTaskLevel + 5;
+453: 	end;
+454: 	if nTaskLevel~=0  then
+455: 		nLevelCoefficient = KillerPointData[nTaskLevel][1];
+456: 	end;
+457: 	if nLevelCoefficient~=nil then
+458: 	end
+459: 	return 	nLevelCoefficient 
+460: end;
+461: 
+462: --把一个秒数转换为时：分：秒
+463: function TurnTime(nSec)
+464: 	local nHour = floor(nSec/3600);
+465: 	local nMinute = floor(mod(nSec,3600)/60); 
+466: 	local nSecond = floor(mod((mod(nSec,3600)),60));
+467: 	local str = "";
+468: 	str = " <color=yellow>"..nHour.."<color>时<color=yellow>"..nMinute.."<color>分<color=yellow>"..nSecond.."<color>秒 ";
+469: 	return str
+470: end
+471: 
+472: --获取当前星期，返回0～6（星期天～星期六）
+473: function GetWeekDay()
+474: 	return tonumber(date("%w"))
+475: end;
+476: 
+477: --返回当前小时和分钟
+478: function GetLocalTime()
+479: 	nHour = date("%H");
+480: 	nMin = date("%M");
+481: 	return tonumber(nHour), tonumber(nMin)
+482: end;
+483: 
+484: --周一至周四20点 - 24点
+485: function CheckTime()
+486: 	local nWeek = GetWeekDay();
+487: --	if nWeek == 6 or nWeek ==0 then
+488: --		return 0
+489: --	end;
+490: 
+491: 	--换算10:01 ～ 23:59 改成1点了
+492: 	local nBegin = 01 * 60 + 1;
+493: 	local nEnd = 23 * 60 + 59;
+494: 	
+495: 	local nHour, nMin = GetLocalTime();
+496: 	local nValue = nHour * 60 + nMin;
+497: 	if nValue >= nBegin and nValue <= nEnd then
+
+=== script/system_switch_config.lua:31-32 ===
+31: SYS_SWITCH_JIANDANGYANYUAN = 29 -- 剑荡烟云
+32: SYS_SWITCH_YUNZHONGSHILI = 30 -- 云中势力
+
+=== script/system_switch_config.lua:76-76 ===
+76: 	{32, 1, "ziguangge"},--紫光阁
+
+=== script/system_switch_config.lua:98-110 ===
+98: 	
+99: 	return 1
+100: end
+101: 
+102: function IsMeridianSystemOpen()
+103: 	return IsSubSystemOpen(SYS_SWITCH_MERIDIAN)
+104: end
+105: 
+106: function IsNewTaskSystemOpen()
+107: 	return IsSubSystemOpen(SYS_SWITCH_NEW_TASK)
+108: end
+109: 
+110: function IsWanJianZhongMissionSystemOpen()
+
+=== script/system_switch_config.lua:163-165 ===
+163: function IsSSstemOpen()
+164: 	return IsSubSystemOpen(SYS_SWITCH_SHASHOU);
+165: end
+
+=== script/lib/playerfunlib.lua:12-22 ===
+12: function PlayerFunLib:GetActivityTask(nTaskId)
+13: 	return GetTask(nTaskId)
+14: end
+15: 
+16: function PlayerFunLib:GetActivityTaskBit(nTaskId, nBit)
+17: 	return GetBit(self:GetActivityTask(nTaskId), nBit)
+18: end
+19: 
+20: function PlayerFunLib:SetActivityTask(nTaskId, nValue)
+21: 	return SetTask(nTaskId, nValue)
+22: end
+
+=== script/lib/playerfunlib.lua:110-118 ===
+110: function PlayerFunLib:GetTaskDaily(nTaskId)
+111: 	local nTaskValue =  self:GetActivityTask(nTaskId)
+112: 	local nCurDate = tonumber(date("%y%m%d"))
+113: 	if floor(nTaskValue/256) ~= nCurDate then
+114: 		nTaskValue = nCurDate * 256
+115: 		self:SetActivityTask(nTaskId, nTaskValue)
+116: 	end
+117: 	return mod(nTaskValue, 256)
+118: end
+
+=== script/class/ktabfile.lua:29-54 ===
+29: KTabFile = {
+30: 	__encodeType = 0,
+31: 	__new = function(self,arg)
+32: 		if (not arg) then return end
+33: 		self:load(arg[1])
+34: 	end,
+35: 
+36: 	load = function(self,filename)
+37: 		self.__filename = filename
+38: 		if(TabFile_Load(filename) ==0) then
+39: 			return nil
+40: 		end
+41: 		self.__bOpen = 1;
+42: 		return 1
+43: 	end,
+44: 
+45: 	getCell = function(self,row,col)
+46: 		return TabFile_GetData(self.__filename,row,col, "", self.__encodeType)
+47: 	end,
+48: 
+49: 	getRow = function(self)
+50: 		return TabFile_GetRowCount(self.__filename)
+51: 	end,
+52: 	
+53: 	getCol = function(self)
+54: 		return TabFile_GetColCount(self.__filename)
+
+=== script/class/ktabfile.lua:73-87 ===
+73: 		local nRow = self:getRow();
+74: 		local i=0;
+75: 
+76: 		for i=3, nRow do
+77: 			if tonumber(self:getCell(i, col))==value then
+78: 				return i;
+79: 			end;
+80: 		end;
+81: 
+82: 		return 0;
+83: 	end,
+84: 
+85: 	-- 根据列来确定该数值的行为第几行（字符）
+86: 	selectRowString = function(self, col, value)
+87: 		local nRow = self:getRow();

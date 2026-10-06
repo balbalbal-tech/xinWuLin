@@ -1,0 +1,63 @@
+{
+  "nativeExecution": false,
+  "warning": "Synthetic raw-field fixtures. Reachability of these states in the original engine is not established.",
+  "examples": [
+    {
+      "raw74InListOrder": [
+        0
+      ],
+      "locationCodes": [
+        2
+      ],
+      "sourceCountForQuantity1Each": 1,
+      "deletePreflightQuantity": 0,
+      "firstConsumptionCandidateRaw74": null
+    },
+    {
+      "raw74InListOrder": [
+        1
+      ],
+      "locationCodes": [
+        2
+      ],
+      "sourceCountForQuantity1Each": 1,
+      "deletePreflightQuantity": 1,
+      "firstConsumptionCandidateRaw74": 1
+    },
+    {
+      "raw74InListOrder": [
+        2
+      ],
+      "locationCodes": [
+        2
+      ],
+      "sourceCountForQuantity1Each": 1,
+      "deletePreflightQuantity": 1,
+      "firstConsumptionCandidateRaw74": null
+    },
+    {
+      "raw74InListOrder": [
+        0,
+        2
+      ],
+      "locationCodes": [
+        2,
+        2
+      ],
+      "sourceCountForQuantity1Each": 2,
+      "deletePreflightQuantity": 1,
+      "firstConsumptionCandidateRaw74": 0
+    },
+    {
+      "raw74InListOrder": [
+        1
+      ],
+      "locationCodes": [
+        0
+      ],
+      "sourceCountForQuantity1Each": 0,
+      "deletePreflightQuantity": 0,
+      "firstConsumptionCandidateRaw74": null
+    }
+  ]
+}
