@@ -1,0 +1,37 @@
+{
+  "scenarios": 21,
+  "assertions": 464,
+  "passed": [
+    "explicit-player-import-without-assignment-or-triggers",
+    "real-auth-owned-menu-and-strict-wire-boundaries",
+    "source-acceptance-four-draws-warrant-and-durable-resources",
+    "source-cancel-and-new-acceptance-without-replay",
+    "actual-background-timeout-push-and-once-only-penalty",
+    "offline-wall-time-catchup-after-process-reopen",
+    "authoritative-held-world-entry-stops-at-real-spawn-boundary",
+    "arrival-write-failure-retains-real-transition-and-retries-once",
+    "arrival-pre-store-failure-captured-and-dispatched-by-real-ticker",
+    "arrival-budget-refusal-survives-departure-and-reopen",
+    "arrival-failed-dispatch-reservation-keeps-safe-nonreplayed-prefix",
+    "expiry-preempts-queued-arrival-without-late-spawn-attempt",
+    "arrival-receipt-schema-negatives-preserve-canonical-state",
+    "existing-target-map-residence-is-not-an-arrival",
+    "archive-failure-before-movement-never-fabricates-arrival",
+    "expired-ticket-never-receives-new-pushed-state",
+    "unexpected-ticker-fault-observable-and-all-owners-released",
+    "save-failure-retains-real-prefix-and-allows-fresh-acceptance",
+    "shared-snapshot-admission-protects-two-real-timeout-owners",
+    "required-history-archive-restores-protected-shared-headroom",
+    "shared-capacity-rejects-growth-and-preserves-staged-import-auth-legacy-state"
+  ],
+  "transport": "Actual authenticated loopback TCP and real BusinessServer scheduler; no client clock/map/task injection",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "fixture": "Explicit isolated player-state initialization only; no target assignment or trigger resources imported",
+  "boundaries": [
+    "NEW1800 wall-second scheduler continues offline",
+    "No original world NPC or combat created",
+    "Region observation follows trusted actual held-world position change",
+    "No original UI rendering or manual mouse acceptance",
+    "No credentials, tokens or private saves exported"
+  ]
+}

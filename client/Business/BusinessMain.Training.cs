@@ -111,11 +111,13 @@ public partial class BusinessMain
         if (_cachedBusinessState is { } newer && newer.CharacterId == state.CharacterId && newer.Generation == state.Generation &&
             state.Revision < newer.Revision) return;
         bool changed = _cachedBusinessState is { } old && (old.CharacterId != state.CharacterId || old.Generation != state.Generation);
+        bool moved = _cachedBusinessState is { } prior && (prior.GsMap != state.GsMap || prior.X != state.X || prior.Y != state.Y);
         _cachedBusinessState = state;
         if (_inTraining && changed) RetireTraining();
-        if (_inWanted && changed) RetireWanted();
+        if (_inWanted && (changed || _inWantedCombat && moved)) RetireWanted();
         if (!_inTraining && !_inWanted) { _ui.ShowBusinessState(state); if(!WantedEnvelopeProbeOnly)_station.Bind(state, _authenticationGeneration); }
         WantedWarrantActorObserved(state);
+        WantedRecoveryActorObserved(state);
         RequestEvents();
     }
 }

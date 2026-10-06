@@ -44,6 +44,8 @@ public partial class GameUi
         _wantedCombatAttack.Name = "WantedCombatAttack"; left.AddChild(_wantedCombatAttack);
         _wantedCombatRefresh = Ui.Button("刷新服务器状态", () => WantedCombatRefreshRequested?.Invoke());
         _wantedCombatRefresh.Name = "WantedCombatRefresh"; left.AddChild(_wantedCombatRefresh);
+        var recovery = Ui.Button("NEW · 查看倒地恢复条件", () => WantedRecoveryEnterRequested?.Invoke());
+        recovery.Name = "WantedCombatRecovery"; left.AddChild(recovery);
         left.AddChild(Ui.Button("返回业务场景", () => WantedCombatReturnRequested?.Invoke()));
         left.AddChild(Ui.Button("退出登录", () => Logout?.Invoke()));
         _wantedCombatNotice = Ui.Wrap("等待服务器确认，未知HP不会显示为零", 16, Ui.Muted); left.AddChild(_wantedCombatNotice);

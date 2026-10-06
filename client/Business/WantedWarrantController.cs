@@ -210,6 +210,7 @@ public partial class BusinessMain
         if (!WantedWarrantContextMatches() || reply.CharacterId != _selected || reply.Generation != _cachedBusinessState?.Generation ||
             !WantedWarrantStateValid(reply)) return;
         var shown = _wantedWarrantReply?.State; var state = reply.State;
+        if (state is not null && !WantedRecoveryLifecycleCurrent(state.ProfileGeneration, state.LifecycleRevision)) return;
         if (shown is not null && (state is null || state.ProfileGeneration < shown.ProfileGeneration ||
             state.ProfileGeneration == shown.ProfileGeneration && (state.Revision < shown.Revision || state.LifecycleRevision < shown.LifecycleRevision || state.ActorRevision < shown.ActorRevision))) return;
         if (changed)

@@ -203,6 +203,7 @@ public partial class BusinessMain
         if (!WantedLifecycleContextMatches() || reply.CharacterId != _selected || reply.Generation != _cachedBusinessState?.Generation ||
             !WantedLifecycleStateValid(reply)) return;
         var shown = _wantedLifecycleReply?.State;
+        if (reply.State is { } incoming && !WantedRecoveryLifecycleCurrent(incoming.ProfileGeneration, incoming.Revision)) return;
         if (changed)
         {
             // Unsolicited updates need a known profile and a newer revision. No

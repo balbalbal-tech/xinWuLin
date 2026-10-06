@@ -1,0 +1,78 @@
+{
+  "testedSourceFrozen": true,
+  "tcpScenarios": 33,
+  "tcpAssertions": 650,
+  "godotAssertions": 20,
+  "tcpSuccess": true,
+  "godotSuccess": true,
+  "sourceAndBinariesStable": true,
+  "allPrivateFixturesRemoved": true,
+  "sensitiveReportKeysAbsent": true,
+  "files": {
+    "client/QA/WantedRecoveryControllerLiveAcceptance.cs": "4fcf212a1ea7fc1fafa13cdf773013f7a3891a3c32e8918291e412806fe0959a",
+    "client/QA/WantedRecoveryLiveAcceptance.cs": "fee5279faa3fab7984d2d32d453ad07c46118e9048303806d399fd8a11c2a796",
+    "client/QA/WantedRecoveryLiveAcceptance.tscn": "fdf77835e5fc0c1d04322be14ac299ef8b0f1dadb1b89ea4fda0bc25cfa52ca5",
+    "tests/WantedRecoveryHost/FailureCases.cs": "3c99f0b3097826559ee9ba015c314d7175e69428e99fd5ab3ebd8cd46a479b0e",
+    "tests/WantedRecoveryHost/FreshProcess.cs": "a6d7ab16bc58f7a1e73210e14d40ea2cf47b767af0e75eb46b24b2f92d9bc8e9",
+    "tests/WantedRecoveryHost/Program.cs": "a19c6bc2d9df2dc96fddd56063d2e332a360e47f7873779fad6bb5283da01f34",
+    "tests/WantedRecoveryHost/README.md": "6e5fa20eb0d2ca53ecf9c308fa1f5bb94faa8dfd917f8692e9bb54a8f43461e4",
+    "tests/WantedRecoveryHost/RecoveryFixture.cs": "acc3d383982493985e9bda41218c9eb508d78fb8c75d0850196afa284df7d586",
+    "tests/WantedRecoveryHost/ReturnToPlay.cs": "16899a64784d29c22c60b8dbbbbe749e4b78311e71437698b5810ce57c2144bb",
+    "tests/WantedRecoveryHost/ServeFixture.cs": "2c9ce2a644247d7e78c11374ea1a4af3a51e948393d6bccea2547ca677505b67",
+    "tests/WantedRecoveryHost/TerminalCases.cs": "a75709a057d67a2eea64612d8233758507adc0f4f7f4b7a0ec3e01b22078e5f3",
+    "tests/WantedRecoveryHost/WantedRecoveryHost.Tests.csproj": "680517a28ca79349e0208a2785229bc6d7702ab967211a204be4da9c58caf449",
+    "tests/WantedRecoveryHost/run_godot_live.py": "f6ccb0cedc24adc51f24eed2d2a09368f5aa47593534d7a2f59220663ff89860",
+    "tests/WantedRecoveryHost/run_tcp.py": "2f63bab7ba5fbd911a7aca0822f0843e8142a94da5035bc4804cb5ba1a457ced"
+  },
+  "executedReports": [
+    "tests/WantedRecoveryHost/results/tcp-final-v2-20261006/report.json",
+    "tests/WantedRecoveryHost/results/tcp-final-v2-20261006/runner.json",
+    "tests/WantedRecoveryHost/results/live-final-v2-20261006/runner.json",
+    "tests/WantedRecoveryHost/results/live-final-v2-20261006/downed/controller.json",
+    "tests/WantedRecoveryHost/results/live-final-v2-20261006/downed/runner.json"
+  ],
+  "publicationAllowlist": [
+    "tests/WantedRecoveryHost/results/VALIDATION.md",
+    "tests/WantedRecoveryHost/results/host-build-final-v2.log",
+    "tests/WantedRecoveryHost/results/recovery-live-evidence.json",
+    "tests/WantedRecoveryHost/results/tcp-final-v2-20261006/report.json",
+    "tests/WantedRecoveryHost/results/tcp-final-v2-20261006/runner.json",
+    "tests/WantedRecoveryHost/results/tcp-final-v2-20261006/source-binary-hashes.json",
+    "tests/WantedRecoveryHost/results/live-final-v2-20261006/runner.json",
+    "tests/WantedRecoveryHost/results/live-final-v2-20261006/source-hashes.json",
+    "tests/WantedRecoveryHost/results/live-final-v2-20261006/downed/controller.json",
+    "tests/WantedRecoveryHost/results/live-final-v2-20261006/downed/runner.json"
+  ],
+  "reportSha256": {
+    "tests/WantedRecoveryHost/results/VALIDATION.md": "0ec23f0001ab6cc51960859846699b0d6a7285272d577e978b616e8145c1a05b",
+    "tests/WantedRecoveryHost/results/host-build-final-v2.log": "f87990fd6f5c2c2a5f29d03704d0128a41ff7ac271f78805269bad9f974e3b03",
+    "tests/WantedRecoveryHost/results/tcp-final-v2-20261006/report.json": "508ebbacb8e962f4b146d843049b62b9014ca614e0e9f3c943850631f9162410",
+    "tests/WantedRecoveryHost/results/tcp-final-v2-20261006/runner.json": "b54e5686742247fd75e1a7c2a12f6760dfeaca533aae60fd207ca909cde187ee",
+    "tests/WantedRecoveryHost/results/tcp-final-v2-20261006/source-binary-hashes.json": "d9aea16f47622a1c2ee642c6947a210eaead5d1173f8cc92e851852f0b130609",
+    "tests/WantedRecoveryHost/results/live-final-v2-20261006/runner.json": "1512323d2b1a5df73cf60d73f502646fea0aa2d75cb2d6c237071f30e50d5201",
+    "tests/WantedRecoveryHost/results/live-final-v2-20261006/source-hashes.json": "3295cad573534e36d944adb09fbb00e2cd5f19d59266c6977bac8c3f1491ed63",
+    "tests/WantedRecoveryHost/results/live-final-v2-20261006/downed/controller.json": "05d79d90647c2c9b7b53fb9915a3737c1af7bbccb4008ba50ee3c4d5337fbb39",
+    "tests/WantedRecoveryHost/results/live-final-v2-20261006/downed/runner.json": "618329c2b254fba8d5a0850d1fb154f764bcb9dd4d31b5c88bacfbe52dd5deae"
+  },
+  "tcpAndGodotSharedClosureMatches": true,
+  "sharedClosureFiles": 172,
+  "pinnedInputSha256": {
+    "native/libbusiness_lua.so": "eda52a710d036192a6832ca7e3ef0db08f3674d37547af4640c22e63356a8381",
+    "input/maps_s.pak": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585"
+  },
+  "testedDllSha256": {
+    "tests/WantedRecoveryHost/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll": "f1208948125c35b13084f0f1f61ff0fe2bc52a8cb7306522f72016d6f3d3c77e",
+    "tests/WantedRecoveryHost/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "38e4d940ed5885a125a6740c6727bcdd21aeeac076b27aad895c5c7927add151",
+    "tests/WantedRecoveryHost/bin/Debug/net8.0/Jianxia2.Shared.dll": "9b00a98ab8717f5a22e1c17c9f0792ac380517d729d5aa1e5c2fb16ccab81ab2",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "53b9d5ea49b641e752d03ce8c85bf9d01474f79c8358ce67b55897f4b3d04ef1",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "9b00a98ab8717f5a22e1c17c9f0792ac380517d729d5aa1e5c2fb16ccab81ab2"
+  },
+  "finalEvidenceRevision": "final-v2-20261006",
+  "historicalExcluded": [
+    "tests/WantedRecoveryHost/results/tcp-first-20261006/",
+    "tests/WantedRecoveryHost/results/tcp-final-20261006/",
+    "tests/WantedRecoveryHost/results/live-final-20261006/",
+    "tests/WantedRecoveryHost/results/host-build-first.log",
+    "tests/WantedRecoveryHost/results/host-build-second.log"
+  ]
+}

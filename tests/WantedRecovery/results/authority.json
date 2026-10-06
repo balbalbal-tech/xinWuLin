@@ -1,0 +1,46 @@
+{
+  "status": "pass",
+  "assertions": 230,
+  "checks": [
+    "old no-profile envelope stays Unknown",
+    "known alive future safe acceptance required; legacy and downed point stays Unknown",
+    "source cancellation reputation -3/0/1/2/7, cash and prior XP retained, exact cooldowns, full known HP, duplicate receipt",
+    "unsafe later acceptance invalidates older checkpoint",
+    "failed new source acceptance destroys stale captured point durably",
+    "successful acceptance capture shares final source commit and dirty barrier",
+    "interrupted source prefix survives restart and never reexecutes source",
+    "all six NEW phase persistence failures retain truthful prefix and resume once",
+    "recovery-enabled healthy scheduler checkpoints ordinary pre-store movement failure and dispatches arrival",
+    "actual undelivered map-arrival receipt blocks recovery without mutation",
+    "owner/assignment validation, five request fences, source and recovery protected capacity exact boundary",
+    "actual valid whole snapshot at shared protected budget rejects recovery with state and disk unchanged",
+    "valid near1MiB recovery section rejects receipt/capture unchanged; lifecycle2MiB independently forbids whole synthetic aggregate"
+  ],
+  "capacityEvidence": [
+    {
+      "kind": "admitted-whole-snapshot",
+      "snapshotBytes": 5061230,
+      "protectedBytes": 8338030,
+      "snapshotLimit": 8388608,
+      "recoveryCode": "wanted_recovery_capacity",
+      "stateAndDiskBytesUnchanged": true,
+      "fullSnapshotAdmitted": true
+    },
+    {
+      "profiles": 902,
+      "sectionBytes": 1033303,
+      "sectionLimit": 1048576,
+      "headroomBytes": 15273,
+      "lifecycleBytes": 2432523,
+      "snapshotBytes": 5843087,
+      "recoveryCode": "wanted_recovery_store_budget",
+      "captureCode": "wanted_recovery_capacity",
+      "stateBytesUnchanged": true,
+      "recoverySectionSchemaValidated": true,
+      "fullSnapshotAdmitted": false,
+      "dominantAggregateLimit": "wanted_lifecycle_store_budget"
+    }
+  ],
+  "policy": "new-manual-downed-safe-return-v1",
+  "scope": "NEW isolated authority units; direct downed setup explicitly limited to this suite; TCP suite separately proves real combat downing; no original GS executed"
+}

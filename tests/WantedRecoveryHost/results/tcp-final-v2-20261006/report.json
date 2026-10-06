@@ -1,0 +1,172 @@
+{
+  "success": true,
+  "scenarios": 33,
+  "assertions": 650,
+  "passed": [
+    "actual-source-travel-downing-cancel-recover-fresh-process",
+    "state2-source-earned-experience-retained-no-turnin",
+    "actual-recovery-return-to-play-new-assignment-travel-strike",
+    "original-one-second-source-cooldown-clock-only",
+    "old-profile-no-checkpoint-remains-unknown",
+    "expired-source-not-penalized-twice",
+    "cancelled-source-not-penalized-twice",
+    "durable-phase-Reserved-restart",
+    "durable-phase-Cancelling-restart",
+    "durable-phase-Cancelled-restart",
+    "durable-phase-Cleaned-restart",
+    "durable-phase-Returned-restart",
+    "durable-phase-Completed-restart",
+    "source-cancel-durable-prefix-1-restart",
+    "source-cancel-durable-prefix-2-restart",
+    "source-cancel-durable-prefix-3-restart",
+    "source-cancel-durable-prefix-4-restart",
+    "source-cancel-durable-prefix-5-restart",
+    "source-cancel-durable-prefix-6-restart",
+    "source-cancel-durable-prefix-7-restart",
+    "source-cancel-durable-prefix-8-restart",
+    "source-cancel-durable-prefix-9-restart",
+    "source-cancel-durable-prefix-10-restart",
+    "source-cancel-durable-prefix-11-restart",
+    "source-cancel-durable-prefix-12-restart",
+    "source-cancel-durable-prefix-13-restart",
+    "source-cancel-durable-prefix-14-restart",
+    "source-cancel-durable-prefix-15-restart",
+    "source-cancel-durable-prefix-16-restart",
+    "source-cancel-durable-prefix-17-restart",
+    "source-cancel-durable-prefix-18-restart",
+    "source-cancel-durable-prefix-19-restart",
+    "source-cancel-durable-prefix-20-restart"
+  ],
+  "outcomes": [
+    {
+      "mode": "downed",
+      "sourceTrace": [
+        "SetTask",
+        "SetTask",
+        "Say",
+        "GetReputation",
+        "ModifyReputation",
+        "Msg2Player",
+        "TaskTip",
+        "GetItemCount",
+        "DelItem",
+        "GetTrigger",
+        "RemoveTrigger",
+        "GetTrigger",
+        "RemoveTrigger"
+      ],
+      "actualDowned": true,
+      "sourceCancellation": true,
+      "actualSafeReturn": true,
+      "fullHp": 1500,
+      "retainedExperience": 100,
+      "freshProcessAuthenticated": true
+    },
+    {
+      "mode": "earned",
+      "sourceTrace": [
+        "SetTask",
+        "SetTask",
+        "Say",
+        "GetReputation",
+        "ModifyReputation",
+        "Msg2Player",
+        "TaskTip",
+        "GetItemCount",
+        "DelItem",
+        "GetTrigger",
+        "RemoveTrigger",
+        "GetTrigger",
+        "RemoveTrigger"
+      ],
+      "actualDowned": true,
+      "sourceCancellation": true,
+      "actualSafeReturn": true,
+      "fullHp": 1500,
+      "retainedExperience": 88852,
+      "freshProcessAuthenticated": true
+    },
+    {
+      "mode": "return-to-play",
+      "originalCooldownSeconds": 1,
+      "realNpcCadenceMilliseconds": 1500,
+      "preservedCooldownTask": 1112,
+      "actualNewAcceptance": true,
+      "freshSameAssignmentCapture": true,
+      "actualNewWarrantTravel": true,
+      "actualNewDamageStrike": true
+    },
+    {
+      "mode": "phase-fault",
+      "phase": "Reserved",
+      "reached": true,
+      "exactDurablePrefixPreserved": true,
+      "noPartialAttacks": true,
+      "authenticatedRestartCompleted": true
+    },
+    {
+      "mode": "phase-fault",
+      "phase": "Cancelling",
+      "reached": true,
+      "exactDurablePrefixPreserved": true,
+      "noPartialAttacks": true,
+      "authenticatedRestartCompleted": true
+    },
+    {
+      "mode": "phase-fault",
+      "phase": "Cancelled",
+      "reached": true,
+      "exactDurablePrefixPreserved": true,
+      "noPartialAttacks": true,
+      "authenticatedRestartCompleted": true
+    },
+    {
+      "mode": "phase-fault",
+      "phase": "Cleaned",
+      "reached": true,
+      "exactDurablePrefixPreserved": true,
+      "noPartialAttacks": true,
+      "authenticatedRestartCompleted": true
+    },
+    {
+      "mode": "phase-fault",
+      "phase": "Returned",
+      "reached": true,
+      "exactDurablePrefixPreserved": true,
+      "noPartialAttacks": true,
+      "authenticatedRestartCompleted": true
+    },
+    {
+      "mode": "phase-fault",
+      "phase": "Completed",
+      "reached": true,
+      "exactDurablePrefixPreserved": true,
+      "noPartialAttacks": true,
+      "authenticatedRestartCompleted": true
+    },
+    {
+      "mode": "source-durable-prefixes",
+      "durableWrites": 20,
+      "allPrefixesRestarted": true,
+      "blindReplayForbidden": true
+    }
+  ],
+  "transport": "real authenticated production BusinessServer TCP",
+  "policy": "NEW manual downed recovery; original GS resurrection not claimed",
+  "fixture": "NEW stopped initial HP1/MaxHp1500, RNG1, known UTC clock, safe-station idle actor; earned mode Attack500 only",
+  "actualSourceAcceptance": true,
+  "actualSourceWarrantTravel": true,
+  "actualTargetDamageDowned": true,
+  "testTeleportUsed": false,
+  "seededDownedState": false,
+  "liveHpSetterUsed": false,
+  "arrivalInjectionUsed": false,
+  "injectedResponses": false,
+  "freshOsProcessAuthenticated": true,
+  "privateFixtureRemoved": true,
+  "boundaries": [
+    "No original GS/stopped NPC16/oldLua execution",
+    "Scripted TCP/controller acceptance is not original rendered/manual UI acceptance",
+    "No credentials, raw saves or logs exported"
+  ]
+}

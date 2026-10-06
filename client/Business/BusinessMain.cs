@@ -41,6 +41,7 @@ public partial class BusinessMain : Node
         InitializeWantedLifecycle();
         InitializeWantedCombat();
         InitializeWantedWarrant();
+        InitializeWantedRecovery();
         _ui.ShowBusinessLogin("Lua业务联机 · 仅连接本机测试服务器，原新角色初值需可信导入");
     }
 
@@ -84,7 +85,8 @@ public partial class BusinessMain : Node
         if (IsTrainingOpcode(opcode) && (!_inTraining || !_authenticated || _selected == 0 || _pendingTraining is not null)) return;
         if (IsWantedOpcode(opcode) && !CanSendWanted(opcode)) return;
         if (IsWantedTurnInOpcode(opcode) && !CanSendWantedTurnIn(opcode)) return;
-        if (opcode is WantedLifecycleOp.Reply or WantedLifecycleOp.Changed or WantedCombatOp.Reply or WantedCombatOp.Changed or WantedWarrantOp.Reply or WantedWarrantOp.Changed) return;
+        if (opcode is WantedLifecycleOp.Reply or WantedLifecycleOp.Changed or WantedCombatOp.Reply or WantedCombatOp.Changed or WantedWarrantOp.Reply or WantedWarrantOp.Changed or WantedRecoveryOp.Reply or WantedRecoveryOp.Changed) return;
+        if (IsWantedRecoveryOpcode(opcode) && !CanSendWantedRecovery(opcode)) return;
         if (IsWantedCombatOpcode(opcode) && !CanSendWantedCombat(opcode)) return;
         if (IsWantedWarrantOpcode(opcode) && !CanSendWantedWarrant(opcode)) return;
         if (IsWantedLifecycleOpcode(opcode) && !CanSendWantedLifecycle(opcode)) return;
@@ -101,6 +103,7 @@ public partial class BusinessMain : Node
         TrackWantedLifecycleRequest(id, opcode);
         TrackWantedCombatRequest(id, opcode);
         TrackWantedWarrantRequest(id, opcode);
+        TrackWantedRecoveryRequest(id, opcode);
         _ = _connection.SendAsync(opcode, request);
     }
     private bool Match(string id, ushort opcode, out Pending pending)
@@ -168,7 +171,11 @@ public partial class BusinessMain : Node
                 _ui.ShowCharacters(list.Characters, "已认证账号"); break;
             }
             case Op.Result:
-                if (_inWantedWarrant)
+                if (_inWantedRecovery)
+                {
+                    if (TryDecodeWantedLifecycleAction(packet, out var recoveryAction)) HandleAction(recoveryAction);
+                }
+                else if (_inWantedWarrant)
                 {
                     if (TryDecodeWantedLifecycleAction(packet, out var warrantAction)) HandleAction(warrantAction);
                 }
@@ -191,6 +198,8 @@ public partial class BusinessMain : Node
             case WantedTurnInOp.Reply: HandleWantedTurnInPacket(packet); break;
             case WantedWarrantOp.Reply:
             case WantedWarrantOp.Changed: HandleWantedWarrantPacket(packet); break;
+            case WantedRecoveryOp.Reply:
+            case WantedRecoveryOp.Changed: HandleWantedRecoveryPacket(packet); break;
             case WantedCombatOp.Reply:
             case WantedCombatOp.Changed: HandleWantedCombatPacket(packet); break;
             case WantedLifecycleOp.Reply:
@@ -232,6 +241,7 @@ public partial class BusinessMain : Node
         if(result.Version!=1||result.RequestId is null||result.Error is null)return;
         if (result.RequestId.Length == 0 && result.Error == "session_replaced" && _authenticated) { ConnectionLost("角色会话已被另一连接接替，请重新登录"); return; }
         if (IsWantedWarrantOpcode(result.RequestOpcode) && !WantedWarrantActionMatches(result)) return;
+        if (IsWantedRecoveryOpcode(result.RequestOpcode) && !WantedRecoveryActionMatches(result)) return;
         if (IsWantedCombatOpcode(result.RequestOpcode) && !WantedCombatActionMatches(result)) return;
         if (IsWantedLifecycleOpcode(result.RequestOpcode) && !WantedLifecycleActionMatches(result)) return;
         if (!Match(result.RequestId, result.RequestOpcode, out var pending)) return;
@@ -243,6 +253,7 @@ public partial class BusinessMain : Node
         WantedLifecycleActionFailure(result);
         WantedCombatActionFailure(result);
         WantedWarrantActionFailure(result);
+        WantedRecoveryActionFailure(result);
         if (result.RequestId == _pendingDialogue)
         {
             _pendingDialogue = null; _ui.SetBusinessBusy(false); _ui.CloseBusinessLocally();

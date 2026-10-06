@@ -1,0 +1,183 @@
+{
+  "success": true,
+  "assertions": 20,
+  "stage": "complete",
+  "error": null,
+  "trace": [
+    {
+      "stage": "normal-production-recovery-request",
+      "Accepted": true,
+      "Saved": true,
+      "Code": "",
+      "State": {
+        "ProfileGeneration": 1692055731,
+        "Revision": 8,
+        "LifecycleRevision": 7,
+        "CombatRevision": 11,
+        "ActorRevision": 10,
+        "PolicyId": "new-manual-downed-safe-return-v1",
+        "CanRecover": false,
+        "AvailabilityCode": "wanted_recovery_player_not_downed",
+        "Phase": "Completed",
+        "RecoveryBlocked": false,
+        "TrustedReturnPoint": {
+          "SourceMap": 100,
+          "RawWorldX": 1607,
+          "RawWorldY": 2970,
+          "Provenance": "NEW captured successful source acceptance at held safe station"
+        },
+        "CancelApplied": true,
+        "CleanupApplied": true,
+        "ReturnApplied": true,
+        "HpRestored": true
+      },
+      "Actor": {
+        "PresentationStation": {
+          "Id": "new-li-feng-shou-quanzhou-station-v1",
+          "Version": 1,
+          "ConfigurationSha256": "e82ed8eb53829e81cc78f55b5f8a18d8f9e4e7e8bb2f89cddc22dbb02dfdfa52"
+        },
+        "RuntimeMode": "gs-business-lua55-online-v1",
+        "CharacterId": 1,
+        "Generation": 1,
+        "Name": "任务验收甲",
+        "InitializationProvenance": "new-test-fixture",
+        "Level": 86,
+        "GsMap": 100,
+        "MapName": "泉州",
+        "X": 1607,
+        "Y": 2970,
+        "CoordinateSpace": "GS script integers; no 3D projection verified",
+        "Revision": 10,
+        "Cash": 1234567,
+        "ForgetTask1941": 0,
+        "Recipes": [
+          501,
+          502
+        ],
+        "Skills": [
+          {
+            "Id": 3,
+            "Level": 69,
+            "Maximum": 79
+          }
+        ],
+        "FightState": 0,
+        "PartyId": null,
+        "TravelKnown": true,
+        "Saved": true,
+        "CanContactLiFengShou": true,
+        "Version": 1
+      },
+      "Lifecycle": {
+        "ProfileGeneration": 1692055731,
+        "Revision": 7,
+        "Provenance": "new-test-fixture: NEW explicit player-state initialization only: no assignment, target, draws or triggers imported; known-nil is injected fixture observation",
+        "CanOpen": true,
+        "AvailabilityCode": "",
+        "Cash": 1234567,
+        "Reputation": 5,
+        "Tasks": {
+          "1100": 0,
+          "1101": 1001,
+          "1102": 1036,
+          "1103": 1,
+          "1104": 1,
+          "1105": 1,
+          "1106": 0,
+          "1107": 0,
+          "1108": 66817536,
+          "1109": 261006,
+          "1110": 86,
+          "1111": 1600,
+          "1112": 1791288001,
+          "1113": 0,
+          "1114": 0,
+          "1115": 0,
+          "0": 0
+        },
+        "InventoryItems": [],
+        "FreeCells": 4,
+        "CurrentWeight": 0,
+        "MaxWeight": 101,
+        "PendingEntry": "",
+        "Stage": "cancelled",
+        "Selection": {
+          "SurnameId": 1,
+          "FirstnameId": 1,
+          "KillerId": 1036,
+          "PositionId": 1001,
+          "TargetName": "赵俊",
+          "TemplateName": "杀手70",
+          "Map": 204,
+          "RawWorldX": 1453,
+          "RawWorldY": 3468
+        },
+        "Timer500": {
+          "Handle": 1,
+          "CustomId": 500,
+          "TriggerId": 400,
+          "State": "cancelled",
+          "StartedAtUtc": "2026-10-06T12:00:01.804+00:00",
+          "DeadlineUtc": "2026-10-06T12:30:01.804+00:00",
+          "Callback": "TimeOut"
+        },
+        "Region600": {
+          "Handle": 2,
+          "CustomId": 600,
+          "TriggerId": 1600,
+          "State": "fired",
+          "StartedAtUtc": null,
+          "DeadlineUtc": null,
+          "Callback": "CreateKiller"
+        }
+      },
+      "Combat": {
+        "ProfileGeneration": 1692055731,
+        "ProfileRevision": 7,
+        "CombatRevision": 11,
+        "ProfileSetId": "new-wanted-combat-v1",
+        "ConfigurationRevision": 3,
+        "ConfigurationSha256": "88bc32e4d8d447b61d8d9cf259cc46882033911f597c73bd783dbb19f2f43bf9",
+        "Player": {
+          "ProfileId": "new-recovery-acceptance-player-v1",
+          "ProfileRevision": 1,
+          "Provenance": "NEW isolated test input: MaxHp1500, initial HP1, Dodge1, optional Attack500 for finite real combat. Not original GS statistics.",
+          "Stats": {
+            "MaxHp": 1500,
+            "AttackMinimum": 60,
+            "AttackMaximumExclusive": 101,
+            "Hit": 70,
+            "Dodge": 1,
+            "FixedDefense": 16,
+            "PercentDefense": 20,
+            "PenetrationPercent": 10,
+            "Series": 0
+          },
+          "Hp": 1500,
+          "MaxHp": 1500,
+          "SourceMap": 100,
+          "RawWorldX": 1607,
+          "RawWorldY": 2970,
+          "Level": 86,
+          "Experience": 100,
+          "NextLevelExperience": 10000000,
+          "ExperiencePolicy": "explicit-known-no-level-change-v1"
+        },
+        "Entities": [],
+        "LastEventSequence": 6
+      }
+    }
+  ],
+  "actualSourceAcceptance": true,
+  "actualSourceTravel": true,
+  "actualHpDamageDowned": true,
+  "transport": "actual production BusinessMain/GameConnection methods with authenticated selected session and real separately-running BusinessServer",
+  "fixture": "NEW initial HP1/MaxHp1500, Dodge1/RNG1/UTC clock; no seeded downed state or live HP writes",
+  "originalUiRendered": false,
+  "rendering": false,
+  "arrivalInjectionUsed": false,
+  "testTeleportUsed": false,
+  "injectedResponses": false,
+  "limits": "Scripted headless production controller acceptance; independent original UI gap. No manual mouse/rendered original UI, GS, stopped NPC16 or oldLua proof."
+}

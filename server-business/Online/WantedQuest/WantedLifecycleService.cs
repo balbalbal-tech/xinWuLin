@@ -5,6 +5,7 @@ using System.Text.Json;
 using Jianxia2.BusinessScripts;
 using Jianxia2.BusinessHost.WantedCombat;
 using Jianxia2.Shared;
+using Jianxia2.BusinessHost.WantedRecovery;
 
 namespace Jianxia2.BusinessHost.WantedQuest;
 
@@ -25,6 +26,7 @@ internal sealed partial class WantedLifecycleService : IDisposable
     private static readonly HashSet<string> RecoverableIdleEntries = ["WantedOfficerMain", "Task_Confirm", "Task_Show", "Task_Backdrop", "Taks_Exit", "Task_Exit"];
     private static readonly HashSet<string> EffectNames = ["SetTask", "date", "random", "Say", "Talk", "TaskTip", "Msg2Player", "CreateTrigger", "ContinueTimer", "RemoveTrigger", "ModifyReputation", "AddItem", "DelItem", "Earn", "CreateNpc", "SetNpcLifeTime", "SetNpcScript", "ChangeNpcToFight", "ModifyExp"];
     private static readonly HashSet<string> Stages = ["idle", "ready", "accepting", "waiting-arrival", "spawn-unsupported", "cancelled", "expired", "completed", "interrupted", "world-active"];
+    internal WantedRecoveryService? Recovery { get; set; }
     private readonly OnlineState _state;
     private readonly Action _save;
     private readonly TimeProvider _clock;
@@ -81,6 +83,19 @@ internal sealed partial class WantedLifecycleService : IDisposable
     internal Action<WantedHostCall>? ObserveHostForTest { get; set; }
     internal void SetSwitchForTest(int value) { lock (_gate) { Guard(); if (value is not (0 or 1)) throw new ArgumentOutOfRangeException(nameof(value)); _switches[26] = value; } }
     internal bool IsSaved { get { lock (_gate) return !_dirty; } }
+    internal bool RetryCheckpoint() { lock (_gate) { Guard(); RetrySave(); return !_dirty; } }
+    internal string RecoveryCancellationAdmission(uint id) { lock (_gate) { Guard(); var p = _state.WantedLifecycles[id]; return p.Tasks[1100] is 1 or 2 ? Budget(p, Actor(id), "Task_CancelConfirm") : ""; } }
+    internal WantedLifecycleReply CancelForRecovery(uint id, StoredWantedRecoveryReceipt receipt)
+    {
+        lock (_gate)
+        {
+            Guard(); var actor = Actor(id); var p = _state.WantedLifecycles[id];
+            if (_dirty || !WantedRecoveryService.IsIsolated(_state, id) || p.RecoveryBlocked || p.RecoveryRequired || p.Tasks[1100] is not (1 or 2) ||
+                !_state.WantedRecoveries.TryGetValue(id, out var recovery) || !ReferenceEquals(recovery.Receipt, receipt) || receipt.Phase != "Cancelling" || receipt.CancelOperationId.Length != 0)
+                return Reply(id, WantedRecoveryOp.Recover, false, "wanted_recovery_cancel_unavailable");
+            _sessions.Remove(id); return Execute(p, actor, null, "Task_CancelConfirm", WantedRecoveryOp.Recover);
+        }
+    }
     // Read-only view for the independent item journal, without retrying a shared
     // failed write or dispatching lifecycle source while a warrant VM is borrowed.
     internal WantedLifecycleStateView? WarrantView(uint actorId)
@@ -161,11 +176,11 @@ internal sealed partial class WantedLifecycleService : IDisposable
     {
         lock (_gate)
         {
-            Guard(); RetrySave(); if (_dirty) return [];
+            Guard(); if (Recovery?.IsSaved == false) return []; RetrySave(); if (_dirty) return [];
             var changed = new List<uint>(); var now = _clock.GetUtcNow();
             foreach (var p in _state.WantedLifecycles.Values.Where(p => p.Timer500 is { State: "running", DeadlineUtc: not null } t && t.DeadlineUtc <= now).ToArray())
             {
-                if (p.RecoveryBlocked) continue;
+                if (p.RecoveryBlocked || WantedRecoveryService.IsIsolated(_state, p.CharacterId)) continue;
                 long before = p.Revision; _sessions.Remove(p.CharacterId);
                 Execute(p, Actor(p.CharacterId), null, "TimeOut", WantedLifecycleOp.Changed, trigger: p.Timer500);
                 if (p.Revision != before) changed.Add(p.CharacterId);
@@ -182,7 +197,7 @@ internal sealed partial class WantedLifecycleService : IDisposable
         {
             Guard(); var actor = Actor(actorId); RetrySave();
             if (_dirty || actor.Map == previousMap || !_state.WantedLifecycles.TryGetValue(actorId, out var p) || p.RecoveryBlocked ||
-                p.Region600 is not { State: "registered" } region || actor.Map != region.TargetMap) return false;
+                WantedRecoveryService.IsIsolated(_state, actorId) || p.Region600 is not { State: "registered" } region || actor.Map != region.TargetMap) return false;
             if (p.Timer500 is { State: "running", DeadlineUtc: not null } t && t.DeadlineUtc <= _clock.GetUtcNow())
             { long before = p.Revision; Execute(p, actor, null, "TimeOut", WantedLifecycleOp.Changed, trigger: t); return p.Revision != before; }
             _sessions.Remove(actorId); long revision = p.Revision;
@@ -204,7 +219,7 @@ internal sealed partial class WantedLifecycleService : IDisposable
                 receipt.PreviousMap == receipt.EnteredMap || !WantedLifecycleWorlds.All.Contains(receipt.PreviousMap) ||
                 !WantedLifecycleWorlds.Source.Contains(receipt.EnteredMap) || !_state.WantedLifecycles.TryGetValue(receipt.CharacterId, out var p) ||
                 p.CharacterId != receipt.CharacterId || p.CharacterGeneration != receipt.CharacterGeneration || p.ProfileGeneration != receipt.ProfileGeneration ||
-                receipt.ProfileRevision < 2 || p.Revision < receipt.ProfileRevision || p.RecoveryBlocked ||
+                receipt.ProfileRevision < 2 || p.Revision < receipt.ProfileRevision || p.RecoveryBlocked || WantedRecoveryService.IsIsolated(_state, receipt.CharacterId) ||
                 p.Region600 is not { State: "registered" } region || region.Handle != receipt.RegionHandle ||
                 region.RegistrationId != receipt.RegionRegistrationId || region.TargetMap != receipt.EnteredMap)
                 return false;
@@ -232,16 +247,19 @@ internal sealed partial class WantedLifecycleService : IDisposable
         }
         string budget = Budget(p, actor, entry);
         if (budget.Length != 0) return Reply(p.CharacterId, opcode, false, budget);
+        bool captureRecovery = entry == "Task_Confirm" && Recovery?.AcceptanceCandidate(p) == true;
         var recovery = RecoveryProof(p);
         if (recovery is not null) p.PreActiveFailure = recovery;
-        p.OperationId = Token(); p.AcceptedOpcode = opcode; p.AcceptedRevision = p.Revision; p.Revision++; actor.Revision++;
+        p.OperationId = Token();
+        if (opcode == WantedRecoveryOp.Recover) _state.WantedRecoveries[p.CharacterId].Receipt!.CancelOperationId = p.OperationId;
+        p.AcceptedOpcode = opcode; p.AcceptedRevision = p.Revision; p.Revision++; actor.Revision++;
         p.AcceptedSession = choice?.Session ?? targetChoice?.Session ?? ""; p.AcceptedOption = choice?.Option ?? targetChoice?.Option ?? ""; p.AcceptedDialogueRevision = choice?.DialogueRevision ?? targetChoice?.DialogueRevision ?? 0;
         p.WorldOperation = worldOperation;
         p.PendingEntry = entry; p.PendingEffect = ""; p.ScriptSucceeded = false; p.ResultCode = "wanted_lifecycle_interrupted_call";
         p.Events.Clear(); p.NextEventSequence = 1; p.Draws.Clear();
         // The dispatch reservation survives a crash before any source instruction.
         if (trigger is not null) { trigger.State = "fired"; trigger.DispatchOperationId = p.OperationId; }
-        if (entry == "Task_Confirm") { p.Stage = "accepting"; p.Selection = null; p.RecoveryRequired = true; }
+        if (entry == "Task_Confirm") { Recovery?.BeginAcceptance(p); p.Stage = "accepting"; p.Selection = null; p.RecoveryRequired = true; }
         if (entry == "Task_Finish" || worldOperation is not null) p.RecoveryBlocked = true;
         if (entry is "TimeOut" or "Task_CancelConfirm") p.RecoveryBlocked = true;
         _dirty = true;
@@ -274,7 +292,7 @@ internal sealed partial class WantedLifecycleService : IDisposable
                 p.RecoveryBlocked = false; p.RecoveryRequired = false; p.PreActiveFailure = null;
                 p.Stage = WorldStage(p);
             }
-            if (entry == "Task_Confirm") { p.Stage = p.Tasks[1100] == 1 ? "waiting-arrival" : "idle"; p.RecoveryRequired = false; p.PreActiveFailure = null; }
+            if (entry == "Task_Confirm") { p.Stage = p.Tasks[1100] == 1 ? "waiting-arrival" : "idle"; p.RecoveryRequired = false; p.PreActiveFailure = null; Recovery?.CompleteAcceptance(p, captureRecovery); }
             if (entry is "TimeOut" or "Task_CancelConfirm") { p.Stage = entry == "TimeOut" ? "expired" : "cancelled"; p.RecoveryRequired = false; p.RecoveryBlocked = false; p.PreActiveFailure = null; }
             if (entry == "Task_Finish") { if (p.Tasks[1100] == 0) p.Stage = "completed"; p.RecoveryBlocked = false; p.PreActiveFailure = null; }
         }
@@ -474,12 +492,13 @@ internal sealed partial class WantedLifecycleService : IDisposable
     private string Budget(StoredWantedLifecycle p, LearningActor actor, string entry)
     {
         if (p.Revision >= MaximumRevision || actor.Revision == long.MaxValue) return "wanted_lifecycle_revision_budget";
+        if (entry == "Task_Confirm" && Recovery?.AcceptanceAdmission(p.CharacterId) is { Length: > 0 } admission) return admission;
         uint? spending = entry is "TimeOut" or "Task_CancelConfirm" or "OnDeath" or "Killer_Fight" ? p.CharacterId : null;
         bool adds = entry == "Task_Confirm" && !OnlineSnapshotCapacity.HasLifecycleReservation(p);
         if (!OnlineSnapshotCapacity.CanAdmitActor(_state, 64, spending, adds)) return "wanted_lifecycle_actor_data_budget";
         var retired = ProjectedReceiptRetirement(p);
         long section = JsonSerializer.SerializeToUtf8Bytes(_state.WantedLifecycles, BusinessStore.Json).Length - retired.LifecycleBytes;
-        long future = OnlineSnapshotCapacity.LifecycleReserveBytes(_state, InvocationReserveBytes, spending, adds);
+        long future = OnlineSnapshotCapacity.LifecycleReserveBytes(_state, InvocationReserveBytes, spending, adds) + OnlineSnapshotCapacity.RecoverySourceReserveBytes(_state, InvocationReserveBytes, spending);
         if (section + InvocationReserveBytes + future > MaximumBytes) return "wanted_lifecycle_metadata_budget";
         if (!OnlineSnapshotCapacity.CanAdmit(_state, SnapshotGrowthReserveBytes, retired.SnapshotBytes, spending, adds))
             return "wanted_lifecycle_snapshot_budget";
@@ -503,7 +522,8 @@ internal sealed partial class WantedLifecycleService : IDisposable
     }
     private string Availability(StoredWantedLifecycle p, LearningActor actor)
     {
-        if (_dirty) return "wanted_lifecycle_save_failed";
+        if (_dirty || Recovery?.IsSaved == false) return "wanted_lifecycle_save_failed";
+        if (WantedRecoveryService.IsIsolated(_state, p.CharacterId)) return "wanted_recovery_in_progress";
         if (p.CharacterId != actor.Id || p.CharacterGeneration != actor.Generation) return "wanted_lifecycle_context_stale";
         if (!p.OfficerAuthorized) return "wanted_lifecycle_officer_unauthorized";
         if (p.RecoveryBlocked) return "wanted_lifecycle_interrupted_call";
@@ -676,7 +696,7 @@ internal sealed partial class WantedLifecycleService : IDisposable
                     p.WorldOperation is not null || p.PreActiveFailure is not null || p.RecoveryBlocked || p.RecoveryRequired || p.ScriptSucceeded || p.ResultCode != "" || p.Draws.Count != 0 || p.Events.Count != 0 || p.Timer500 is not null || p.Region600 is not null || p.Selection is not null)
                     throw new InvalidDataException("wanted_lifecycle_unused_receipt");
             }
-            else if (!TokenValid(p.OperationId) || p.AcceptedRevision != p.Revision - 1 || p.AcceptedOpcode is not (WantedLifecycleOp.Open or WantedLifecycleOp.Choose or WantedLifecycleOp.Changed or WantedCombatOp.OpenTarget or WantedCombatOp.ChooseTarget) ||
+            else if (!TokenValid(p.OperationId) || p.AcceptedRevision != p.Revision - 1 || p.AcceptedOpcode is not (WantedLifecycleOp.Open or WantedLifecycleOp.Choose or WantedLifecycleOp.Changed or WantedCombatOp.OpenTarget or WantedCombatOp.ChooseTarget or WantedRecoveryOp.Recover) ||
                 (p.AcceptedOpcode is WantedLifecycleOp.Choose or WantedCombatOp.ChooseTarget ? !TokenValid(p.AcceptedSession) || !TokenValid(p.AcceptedOption) || p.AcceptedDialogueRevision < 1 : p.AcceptedSession != "" || p.AcceptedOption != "" || p.AcceptedDialogueRevision != 0) ||
                 (p.ScriptSucceeded && (p.PendingEntry != "" || p.PendingEffect != "")) || (!p.ScriptSucceeded && p.PendingEntry == ""))
                 throw new InvalidDataException("wanted_lifecycle_operation_schema");

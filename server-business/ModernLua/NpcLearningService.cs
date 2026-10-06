@@ -226,6 +226,53 @@ public sealed class NpcLearningService : IDisposable
             Emit(actor.Id,"fight-state",[],[],value:1);CloseSession(actor.Id);
         }
     }
+    // NEW recovery uses this same held-world authority as ordinary movement. This
+    // is a fixed server policy, never a destination/HP supplied by a client.
+    internal bool IsAtRecoveryStation(ActorToken token)
+    {
+        lock(_gate)
+        {
+            Guard();return _state.Actors.TryGetValue(token.Id,out var actor)&&actor.Generation==token.Generation&&
+                actor.Map==100&&actor.X==1607&&actor.Y==2970&&_worlds?.IsActive(100)==true&&
+                _worldMembers.TryGetValue(100,out var members)&&members.Contains(actor.Id)&&
+                _worldMembers.Values.Count(set=>set.Contains(actor.Id))==1;
+        }
+    }
+    internal string RecoveryReturnAvailability(ActorToken token)
+    {
+        lock(_gate)
+        {
+            GuardIdle();
+            if(!_state.Actors.TryGetValue(token.Id,out var actor)||actor.Generation!=token.Generation)return "unknown_or_stale_actor";
+            if(_dirty)return "wanted_recovery_save_failed";
+            if(actor.Revision>long.MaxValue-2)return "revision_admission_refused";
+            if(actor.Travel is not {FightState:0 or 1,PartyId:null,InteractionDomain:"owned-npc-only"})return "wanted_recovery_travel_unknown";
+            if(_worlds?.IsActive(100)!=true||!_worldMembers.ContainsKey(100))return "world_resources_unavailable";
+            if(!_worldMembers.TryGetValue(actor.Map,out var origin)||!origin.Contains(actor.Id)||_worldMembers.Values.Count(set=>set.Contains(actor.Id))!=1)return "actor_world_membership_missing";
+            if(_state.NextSequence>long.MaxValue-2)return "wanted_recovery_event_budget";
+            return "";
+        }
+    }
+    internal string PrepareRecoveryReturn(ActorToken token)
+    {
+        lock(_gate)
+        {
+            string code=RecoveryReturnAvailability(token);if(code.Length!=0)return code;
+            if(_externalAdmission?.Invoke("wanted-recovery") is { } admission)return admission;
+            if(!PrepareEventRoom())return "history_checkpoint_failed_before_effects";
+            _worldMembers[100].EnsureCapacity(_worldMembers[100].Count+1);return "";
+        }
+    }
+    internal void ApplyRecoveryReturn(ActorToken token,Action applied)
+    {
+        lock(_gate)
+        {
+            string code=RecoveryReturnAvailability(token);if(code.Length!=0)throw new InvalidOperationException(code);
+            if(_state.Events.Count>=EventWindow)throw new InvalidOperationException("wanted_recovery_event_budget");
+            var actor=_state.Actors[token.Id];_dirty=true;
+            MoveWorld(actor,null,100,1607,2970,"new-wanted-recovery-return");actor.Travel!.FightState=0;CloseSession(actor.Id);applied();
+        }
+    }
     public LearningHistoryPage ReadHistory(string? olderArchiveCursor=null)
     {
         lock(_gate)
@@ -567,7 +614,7 @@ public sealed class NpcLearningService : IDisposable
         long sequence=state.FirstRetainedSequence-1;
         foreach(var e in state.Events)
         {
-            if(e is null||e.Sequence!=++sequence||!state.Actors.ContainsKey(e.Player)||e.Kind is not("Say" or "Talk" or "Msg2Player" or "skill-learned" or "cash" or "skill-maximum" or "sound" or "actor-sfx" or "task1941" or "skill-forgotten" or "interaction-cleared" or "party-left" or "fight-state" or "world-changed" or "position-updated" or "warrant-new-world")||e.ChoicesBase64 is null||e.ChoicesBase64.Count>16||e.RecipeIds is {Count:>256})throw new InvalidDataException("learning_event_state");
+            if(e is null||e.Sequence!=++sequence||!state.Actors.ContainsKey(e.Player)||e.Kind is not("Say" or "Talk" or "Msg2Player" or "skill-learned" or "cash" or "skill-maximum" or "sound" or "actor-sfx" or "task1941" or "skill-forgotten" or "interaction-cleared" or "party-left" or "fight-state" or "world-changed" or "position-updated" or "warrant-new-world" or "new-wanted-recovery-return")||e.ChoicesBase64 is null||e.ChoicesBase64.Count>16||e.RecipeIds is {Count:>256})throw new InvalidDataException("learning_event_state");
             if(Convert.FromBase64String(e.TextBase64).Length>4096||e.ChoicesBase64.Any(x=>Convert.FromBase64String(x).Length>4096))throw new InvalidDataException("learning_event_size");
         }
         if(state.NextSequence!=sequence+1)throw new InvalidDataException("learning_event_sequence");

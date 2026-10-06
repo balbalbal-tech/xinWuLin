@@ -245,6 +245,7 @@ public partial class BusinessMain
     {
         if (!WantedCombatContextMatches() || reply.CharacterId != _selected || reply.Generation != _cachedBusinessState?.Generation || !WantedCombatStateValid(reply)) return;
         var shown = _wantedCombatReply?.Snapshot; var state = reply.Snapshot;
+        if (!WantedCombatNotOlder(state, ObservedWantedCombat) || state is not null && !WantedRecoveryLifecycleCurrent(state.ProfileGeneration, state.ProfileRevision)) return;
         if (shown is not null && (state is null || state.ProfileGeneration < shown.ProfileGeneration || state.ProfileGeneration == shown.ProfileGeneration &&
             (state.ProfileRevision < shown.ProfileRevision || state.CombatRevision < shown.CombatRevision || state.LastEventSequence < shown.LastEventSequence ||
              state.ProfileSetId != shown.ProfileSetId || state.ConfigurationRevision != shown.ConfigurationRevision || state.ConfigurationSha256 != shown.ConfigurationSha256))) return;
@@ -275,6 +276,7 @@ public partial class BusinessMain
         }
         if (shown?.ProfileGeneration != state?.ProfileGeneration) { _ui.ResetWantedCombatEvents(); _wantedCombatSelectedId = _wantedCombatSelectedGeneration = 0; }
         _wantedCombatReply = reply;
+        ObserveWantedCombat(state);
         if (WantedCombatTarget is null)
         {
             var selected = state?.Entities.OrderBy(entity => entity.Kind == "main" ? 0 : 1).ThenBy(entity => entity.EntityId).FirstOrDefault();

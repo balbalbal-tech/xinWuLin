@@ -1,0 +1,48 @@
+{
+  "status": "pass",
+  "policy": "new-manual-downed-safe-return-v1",
+  "authorityAssertions": 230,
+  "authorityGroups": 13,
+  "compatibilityAssertions": 2012,
+  "compatibilityScenarios": 75,
+  "defaultServerBuild": "pass",
+  "builds": [
+    {
+      "project": "experience-build",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "project": "default-server-build",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "project": "warrant-build",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "project": "combat-build",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "project": "business-build",
+      "warnings": 0,
+      "errors": 0
+    },
+    {
+      "project": "lifecycle-build",
+      "warnings": 0,
+      "errors": 0
+    }
+  ],
+  "nativeCodeChanged": false,
+  "originalGsExecuted": false,
+  "sourceFilesManifest": "authority-files.json",
+  "sharedBudgetBoundary": "admitted whole snapshot; recovery rejected with unchanged memory and disk",
+  "journalSectionBoundary": "defensive section-only near1MiB test; whole synthetic aggregate rejected by prior lifecycle2MiB cap",
+  "historicalFailure": "compatibility-20261006 is historical; opt-out retry regression fixed and passed in compatibility-final-20261006",
+  "hostVerificationScope": "This file covers authority and opt-out compatibility; separate WantedRecoveryHost reports establish final authenticated TCP and Godot verification."
+}

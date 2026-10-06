@@ -1,0 +1,140 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS WANTED_EXPERIENCE_BOUNDARY invalid_source_domain_or_exact_policy_preserves_pending_0
+PASS WANTED_EXPERIENCE_BOUNDARY invalid_source_domain_or_exact_policy_preserves_pending_1
+PASS WANTED_EXPERIENCE_BOUNDARY invalid_source_domain_or_exact_policy_preserves_pending_2
+PASS WANTED_EXPERIENCE_BOUNDARY invalid_source_domain_or_exact_policy_preserves_pending_3
+PASS WANTED_EXPERIENCE_BOUNDARY invalid_source_domain_or_exact_policy_preserves_pending_4
+PASS WANTED_EXPERIENCE_BOUNDARY invalid_source_domain_or_exact_policy_preserves_pending_5
+PASS WANTED_EXPERIENCE_BOUNDARY invalid_source_domain_or_exact_policy_preserves_pending_6
+PASS WANTED_EXPERIENCE_BOUNDARY invalid_source_domain_or_exact_policy_preserves_pending_7
+PASS WANTED_EXPERIENCE_BOUNDARY invalid_source_domain_or_exact_policy_preserves_pending_8
+PASS WANTED_EXPERIENCE_BOUNDARY invalid_source_domain_or_exact_policy_preserves_pending_9
+PASS WANTED_EXPERIENCE_BOUNDARY invalid_source_domain_or_exact_policy_preserves_pending_10
+PASS WANTED_EXPERIENCE_BOUNDARY source_missing_required_level
+PASS WANTED_EXPERIENCE_BOUNDARY source_null_required_level
+PASS WANTED_EXPERIENCE_BOUNDARY source_quoted_numeric_level
+PASS WANTED_EXPERIENCE_BOUNDARY source_missing_required_experience
+PASS WANTED_EXPERIENCE_BOUNDARY source_null_required_experience
+PASS WANTED_EXPERIENCE_BOUNDARY source_quoted_numeric_experience
+PASS WANTED_EXPERIENCE_BOUNDARY source_missing_required_nextLevelExperience
+PASS WANTED_EXPERIENCE_BOUNDARY source_null_required_nextLevelExperience
+PASS WANTED_EXPERIENCE_BOUNDARY source_quoted_numeric_nextLevelExperience
+PASS WANTED_EXPERIENCE_BOUNDARY source_missing_required_experiencePolicy
+PASS WANTED_EXPERIENCE_BOUNDARY source_null_required_experiencePolicy
+PASS WANTED_EXPERIENCE_BOUNDARY source_identity_fence_preserves_pending_22
+PASS WANTED_EXPERIENCE_BOUNDARY source_identity_fence_preserves_pending_23
+PASS WANTED_EXPERIENCE_BOUNDARY source_identity_fence_preserves_pending_24
+PASS WANTED_EXPERIENCE_BOUNDARY source_identity_fence_preserves_pending_25
+PASS WANTED_EXPERIENCE_BOUNDARY valid_source_player_accepted_without_mutation
+PASS WANTED_EXPERIENCE_BOUNDARY below_threshold_shows_actual_exp_and_remaining
+PASS WANTED_EXPERIENCE_BOUNDARY request_alone_cannot_change_exp_or_level_28
+PASS WANTED_EXPERIENCE_BOUNDARY source_actual_level_and_full_stored_exp_displayed_29
+PASS WANTED_EXPERIENCE_BOUNDARY source_manual_upgrade_unavailable_and_no_auto_level_30
+PASS WANTED_EXPERIENCE_BOUNDARY source_readiness_uses_actual_exp_31
+PASS WANTED_EXPERIENCE_BOUNDARY qa_hud_honest_actual_exp_and_level_32
+PASS WANTED_EXPERIENCE_BOUNDARY request_alone_cannot_change_exp_or_level_33
+PASS WANTED_EXPERIENCE_BOUNDARY source_actual_level_and_full_stored_exp_displayed_34
+PASS WANTED_EXPERIENCE_BOUNDARY source_manual_upgrade_unavailable_and_no_auto_level_35
+PASS WANTED_EXPERIENCE_BOUNDARY source_readiness_uses_actual_exp_36
+PASS WANTED_EXPERIENCE_BOUNDARY qa_hud_honest_actual_exp_and_level_37
+PASS WANTED_EXPERIENCE_BOUNDARY request_alone_cannot_change_exp_or_level_38
+PASS WANTED_EXPERIENCE_BOUNDARY source_actual_level_and_full_stored_exp_displayed_39
+PASS WANTED_EXPERIENCE_BOUNDARY source_manual_upgrade_unavailable_and_no_auto_level_40
+PASS WANTED_EXPERIENCE_BOUNDARY source_readiness_uses_actual_exp_41
+PASS WANTED_EXPERIENCE_BOUNDARY qa_hud_honest_actual_exp_and_level_42
+PASS WANTED_EXPERIENCE_BOUNDARY request_alone_cannot_change_exp_or_level_43
+PASS WANTED_EXPERIENCE_BOUNDARY source_actual_level_and_full_stored_exp_displayed_44
+PASS WANTED_EXPERIENCE_BOUNDARY source_manual_upgrade_unavailable_and_no_auto_level_45
+PASS WANTED_EXPERIENCE_BOUNDARY source_readiness_uses_actual_exp_46
+PASS WANTED_EXPERIENCE_BOUNDARY qa_hud_honest_actual_exp_and_level_47
+PASS WANTED_EXPERIENCE_BOUNDARY request_alone_cannot_change_exp_or_level_48
+PASS WANTED_EXPERIENCE_BOUNDARY source_actual_level_and_full_stored_exp_displayed_49
+PASS WANTED_EXPERIENCE_BOUNDARY source_manual_upgrade_unavailable_and_no_auto_level_50
+PASS WANTED_EXPERIENCE_BOUNDARY level99_row100_is_storage_cap_only
+PASS WANTED_EXPERIENCE_BOUNDARY qa_hud_honest_actual_exp_and_level_52
+PASS WANTED_EXPERIENCE_BOUNDARY qa_hud_level99_has_no_upgrade_readiness
+PASS WANTED_EXPERIENCE_BOUNDARY source_stale_revision_cannot_rollback_exp
+PASS WANTED_EXPERIENCE_BOUNDARY source_connection_generation_fence
+PASS WANTED_EXPERIENCE_BOUNDARY source_authentication_generation_fence
+PASS WANTED_EXPERIENCE_BOUNDARY valid_source_push_retires_owned_pending
+PASS WANTED_EXPERIENCE_BOUNDARY late_source_reply_cannot_undo_threshold_crossing
+PASS WANTED_EXPERIENCE_BOUNDARY legacy_presentation_is_unchanged
+PASS WANTED_EXPERIENCE_BOUNDARY legacy_exact_threshold_remains_rejected
+PASS WANTED_EXPERIENCE_BOUNDARY legacy_domain_is_not_silently_replaced_by_source_domain
+PASS WANTED_EXPERIENCE_BOUNDARY logout_retires_source_exp_reply
+PASS WANTED_EXPERIENCE_BOUNDARY experience_boundary_does_not_claim_original_ui_or_models
+{
+  "success": true,
+  "assertions": 64,
+  "cases": [
+    "invalid_source_domain_or_exact_policy_preserves_pending_0",
+    "invalid_source_domain_or_exact_policy_preserves_pending_1",
+    "invalid_source_domain_or_exact_policy_preserves_pending_2",
+    "invalid_source_domain_or_exact_policy_preserves_pending_3",
+    "invalid_source_domain_or_exact_policy_preserves_pending_4",
+    "invalid_source_domain_or_exact_policy_preserves_pending_5",
+    "invalid_source_domain_or_exact_policy_preserves_pending_6",
+    "invalid_source_domain_or_exact_policy_preserves_pending_7",
+    "invalid_source_domain_or_exact_policy_preserves_pending_8",
+    "invalid_source_domain_or_exact_policy_preserves_pending_9",
+    "invalid_source_domain_or_exact_policy_preserves_pending_10",
+    "source_missing_required_level",
+    "source_null_required_level",
+    "source_quoted_numeric_level",
+    "source_missing_required_experience",
+    "source_null_required_experience",
+    "source_quoted_numeric_experience",
+    "source_missing_required_nextLevelExperience",
+    "source_null_required_nextLevelExperience",
+    "source_quoted_numeric_nextLevelExperience",
+    "source_missing_required_experiencePolicy",
+    "source_null_required_experiencePolicy",
+    "source_identity_fence_preserves_pending_22",
+    "source_identity_fence_preserves_pending_23",
+    "source_identity_fence_preserves_pending_24",
+    "source_identity_fence_preserves_pending_25",
+    "valid_source_player_accepted_without_mutation",
+    "below_threshold_shows_actual_exp_and_remaining",
+    "request_alone_cannot_change_exp_or_level_28",
+    "source_actual_level_and_full_stored_exp_displayed_29",
+    "source_manual_upgrade_unavailable_and_no_auto_level_30",
+    "source_readiness_uses_actual_exp_31",
+    "qa_hud_honest_actual_exp_and_level_32",
+    "request_alone_cannot_change_exp_or_level_33",
+    "source_actual_level_and_full_stored_exp_displayed_34",
+    "source_manual_upgrade_unavailable_and_no_auto_level_35",
+    "source_readiness_uses_actual_exp_36",
+    "qa_hud_honest_actual_exp_and_level_37",
+    "request_alone_cannot_change_exp_or_level_38",
+    "source_actual_level_and_full_stored_exp_displayed_39",
+    "source_manual_upgrade_unavailable_and_no_auto_level_40",
+    "source_readiness_uses_actual_exp_41",
+    "qa_hud_honest_actual_exp_and_level_42",
+    "request_alone_cannot_change_exp_or_level_43",
+    "source_actual_level_and_full_stored_exp_displayed_44",
+    "source_manual_upgrade_unavailable_and_no_auto_level_45",
+    "source_readiness_uses_actual_exp_46",
+    "qa_hud_honest_actual_exp_and_level_47",
+    "request_alone_cannot_change_exp_or_level_48",
+    "source_actual_level_and_full_stored_exp_displayed_49",
+    "source_manual_upgrade_unavailable_and_no_auto_level_50",
+    "level99_row100_is_storage_cap_only",
+    "qa_hud_honest_actual_exp_and_level_52",
+    "qa_hud_level99_has_no_upgrade_readiness",
+    "source_stale_revision_cannot_rollback_exp",
+    "source_connection_generation_fence",
+    "source_authentication_generation_fence",
+    "valid_source_push_retires_owned_pending",
+    "late_source_reply_cannot_undo_threshold_crossing",
+    "legacy_presentation_is_unchanged",
+    "legacy_exact_threshold_remains_rejected",
+    "legacy_domain_is_not_silently_replaced_by_source_domain",
+    "logout_retires_source_exp_reply",
+    "experience_boundary_does_not_claim_original_ui_or_models"
+  ],
+  "mode": "explicit-synthetic-experience-controller-envelopes",
+  "originalUiRendered": false,
+  "engine": "4.6.3-stable (official)",
+  "limits": "Controller validation and text only; no source execution, real host rewards, manual upgrade, original UI or rendered model claim."
+}

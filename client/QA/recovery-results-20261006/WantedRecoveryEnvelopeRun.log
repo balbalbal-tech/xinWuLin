@@ -1,0 +1,618 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS WANTED_RECOVERY_BOUNDARY synthetic_probe_does_not_claim_original_ui
+PASS WANTED_RECOVERY_BOUNDARY authentication_required
+PASS WANTED_RECOVERY_BOUNDARY selected_character_required
+PASS WANTED_RECOVERY_BOUNDARY enter_recovery_retires_pending_attack_targets_and_replay
+PASS WANTED_RECOVERY_BOUNDARY late_attack_cannot_reanimate_or_unlock_recovery
+PASS WANTED_RECOVERY_BOUNDARY exclusive_recovery_controller
+PASS WANTED_RECOVERY_BOUNDARY missing_/characterId
+PASS WANTED_RECOVERY_BOUNDARY missing_/generation
+PASS WANTED_RECOVERY_BOUNDARY missing_/requestOpcode
+PASS WANTED_RECOVERY_BOUNDARY missing_/accepted
+PASS WANTED_RECOVERY_BOUNDARY missing_/saved
+PASS WANTED_RECOVERY_BOUNDARY missing_/code
+PASS WANTED_RECOVERY_BOUNDARY missing_/notice
+PASS WANTED_RECOVERY_BOUNDARY missing_/state
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/profileGeneration
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/revision
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/lifecycleRevision
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/combatRevision
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/actorRevision
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/policyId
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/canRecover
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/availabilityCode
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/phase
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/recoveryBlocked
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/trustedReturnPoint
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/trustedReturnPoint/sourceMap
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/trustedReturnPoint/rawWorldX
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/trustedReturnPoint/rawWorldY
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/trustedReturnPoint/provenance
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/cancelApplied
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/cleanupApplied
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/returnApplied
+PASS WANTED_RECOVERY_BOUNDARY missing_/state/hpRestored
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/presentationStation
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/runtimeMode
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/characterId
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/generation
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/name
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/initializationProvenance
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/level
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/gsMap
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/mapName
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/x
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/y
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/coordinateSpace
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/revision
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/cash
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/forgetTask1941
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/recipes
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/skills
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/skills/0/id
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/skills/0/level
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/skills/0/maximum
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/fightState
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/partyId
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/travelKnown
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/saved
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/canContactLiFengShou
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/version
+PASS WANTED_RECOVERY_BOUNDARY missing_/actor/requestId
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/profileGeneration
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/revision
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/provenance
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/canOpen
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/availabilityCode
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/cash
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/reputation
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/1100
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/1101
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/1102
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/1103
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/1104
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/1105
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/1106
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/1107
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/1108
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/1109
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/1110
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/1111
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/1112
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/1113
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/1114
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/1115
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/tasks/0
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/inventoryItems
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/freeCells
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/currentWeight
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/maxWeight
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/pendingEntry
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/stage
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/selection
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/timer500
+PASS WANTED_RECOVERY_BOUNDARY missing_/lifecycle/region600
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/profileGeneration
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/profileRevision
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/combatRevision
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/profileSetId
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/configurationRevision
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/configurationSha256
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/profileId
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/profileRevision
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/provenance
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/stats
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/stats/maxHp
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/stats/attackMinimum
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/stats/attackMaximumExclusive
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/stats/hit
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/stats/dodge
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/stats/fixedDefense
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/stats/percentDefense
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/stats/penetrationPercent
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/stats/series
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/hp
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/maxHp
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/sourceMap
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/rawWorldX
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/rawWorldY
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/level
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/experience
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/nextLevelExperience
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/player/experiencePolicy
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/entityId
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/entityGeneration
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/templateId
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/kind
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/name
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/profileId
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/profileRevision
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/provenance
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/stats
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/stats/maxHp
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/stats/attackMinimum
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/stats/attackMaximumExclusive
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/stats/hit
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/stats/dodge
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/stats/fixedDefense
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/stats/percentDefense
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/stats/penetrationPercent
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/stats/series
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/sourceMap
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/rawWorldX
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/rawWorldY
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/status
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/hp
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/maxHp
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/deadlineUtc
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/canTalk
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/entities/0/canAttack
+PASS WANTED_RECOVERY_BOUNDARY missing_/combat/lastEventSequence
+PASS WANTED_RECOVERY_BOUNDARY missing_/version
+PASS WANTED_RECOVERY_BOUNDARY missing_/requestId
+PASS WANTED_RECOVERY_BOUNDARY quoted_/characterId
+PASS WANTED_RECOVERY_BOUNDARY quoted_/generation
+PASS WANTED_RECOVERY_BOUNDARY quoted_/requestOpcode
+PASS WANTED_RECOVERY_BOUNDARY quoted_/state/profileGeneration
+PASS WANTED_RECOVERY_BOUNDARY quoted_/state/revision
+PASS WANTED_RECOVERY_BOUNDARY quoted_/state/lifecycleRevision
+PASS WANTED_RECOVERY_BOUNDARY quoted_/state/combatRevision
+PASS WANTED_RECOVERY_BOUNDARY quoted_/state/actorRevision
+PASS WANTED_RECOVERY_BOUNDARY quoted_/state/trustedReturnPoint/sourceMap
+PASS WANTED_RECOVERY_BOUNDARY quoted_/state/trustedReturnPoint/rawWorldX
+PASS WANTED_RECOVERY_BOUNDARY quoted_/state/trustedReturnPoint/rawWorldY
+PASS WANTED_RECOVERY_BOUNDARY quoted_/actor/characterId
+PASS WANTED_RECOVERY_BOUNDARY quoted_/actor/generation
+PASS WANTED_RECOVERY_BOUNDARY quoted_/actor/level
+PASS WANTED_RECOVERY_BOUNDARY quoted_/actor/gsMap
+PASS WANTED_RECOVERY_BOUNDARY quoted_/actor/x
+PASS WANTED_RECOVERY_BOUNDARY quoted_/actor/y
+PASS WANTED_RECOVERY_BOUNDARY quoted_/actor/revision
+PASS WANTED_RECOVERY_BOUNDARY quoted_/actor/cash
+PASS WANTED_RECOVERY_BOUNDARY quoted_/actor/skills/0/id
+PASS WANTED_RECOVERY_BOUNDARY quoted_/actor/skills/0/level
+PASS WANTED_RECOVERY_BOUNDARY quoted_/actor/skills/0/maximum
+PASS WANTED_RECOVERY_BOUNDARY quoted_/actor/fightState
+PASS WANTED_RECOVERY_BOUNDARY quoted_/actor/partyId
+PASS WANTED_RECOVERY_BOUNDARY quoted_/actor/version
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/profileGeneration
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/revision
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/cash
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/reputation
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/1100
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/1101
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/1102
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/1103
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/1104
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/1105
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/1106
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/1107
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/1108
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/1109
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/1110
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/1111
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/1112
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/1113
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/1114
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/1115
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/tasks/0
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/freeCells
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/currentWeight
+PASS WANTED_RECOVERY_BOUNDARY quoted_/lifecycle/maxWeight
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/profileGeneration
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/profileRevision
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/combatRevision
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/configurationRevision
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/profileRevision
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/stats/maxHp
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/stats/attackMinimum
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/stats/attackMaximumExclusive
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/stats/hit
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/stats/dodge
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/stats/fixedDefense
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/stats/percentDefense
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/stats/penetrationPercent
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/stats/series
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/hp
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/maxHp
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/sourceMap
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/rawWorldX
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/rawWorldY
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/level
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/experience
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/player/nextLevelExperience
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/entityId
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/entityGeneration
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/templateId
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/profileRevision
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/stats/maxHp
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/stats/attackMinimum
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/stats/attackMaximumExclusive
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/stats/hit
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/stats/dodge
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/stats/fixedDefense
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/stats/percentDefense
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/stats/penetrationPercent
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/stats/series
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/sourceMap
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/rawWorldX
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/rawWorldY
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/hp
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/entities/0/maxHp
+PASS WANTED_RECOVERY_BOUNDARY quoted_/combat/lastEventSequence
+PASS WANTED_RECOVERY_BOUNDARY quoted_/version
+PASS WANTED_RECOVERY_BOUNDARY malformed_duplicate_or_noncanonical_248
+PASS WANTED_RECOVERY_BOUNDARY malformed_duplicate_or_noncanonical_249
+PASS WANTED_RECOVERY_BOUNDARY malformed_duplicate_or_noncanonical_250
+PASS WANTED_RECOVERY_BOUNDARY malformed_duplicate_or_noncanonical_251
+PASS WANTED_RECOVERY_BOUNDARY malformed_duplicate_or_noncanonical_252
+PASS WANTED_RECOVERY_BOUNDARY malformed_duplicate_or_noncanonical_253
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_254
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_255
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_256
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_257
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_258
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_259
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_260
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_261
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_262
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_263
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_264
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_265
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_266
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_267
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_268
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_269
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_270
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_271
+PASS WANTED_RECOVERY_BOUNDARY invalid_snapshot_keeps_pending_272
+PASS WANTED_RECOVERY_BOUNDARY push_cannot_bootstrap_profile
+PASS WANTED_RECOVERY_BOUNDARY connection_fence
+PASS WANTED_RECOVERY_BOUNDARY authentication_fence
+PASS WANTED_RECOVERY_BOUNDARY epoch_fence
+PASS WANTED_RECOVERY_BOUNDARY actual_downed_hp_and_trusted_point_enable_manual_recovery
+PASS WANTED_RECOVERY_BOUNDARY double_click_sends_only_five_server_fences_once
+PASS WANTED_RECOVERY_BOUNDARY recovery_wire_has_no_hp_position_cost_task_or_reward
+PASS WANTED_RECOVERY_BOUNDARY missing_action_version
+PASS WANTED_RECOVERY_BOUNDARY missing_action_requestId
+PASS WANTED_RECOVERY_BOUNDARY missing_action_requestOpcode
+PASS WANTED_RECOVERY_BOUNDARY missing_action_success
+PASS WANTED_RECOVERY_BOUNDARY missing_action_error
+PASS WANTED_RECOVERY_BOUNDARY changed_shows_cancel_prefix_without_acknowledging_or_unlocking_action
+PASS WANTED_RECOVERY_BOUNDARY partial_return_displays_actual_location_hp0_and_unsaved_without_success_claim
+PASS WANTED_RECOVERY_BOUNDARY replay_and_blocked_click_cannot_repeat_effects
+PASS WANTED_RECOVERY_BOUNDARY new_refresh_retires_old_request_epoch
+PASS WANTED_RECOVERY_BOUNDARY complete_snapshot_updates_hp_preserves_exp_and_has_no_ghost_enemy
+PASS WANTED_RECOVERY_BOUNDARY late_actor_cannot_undo_committed_return
+PASS WANTED_RECOVERY_BOUNDARY reopen_combat_rejects_pre_recovery_hp_and_entities
+PASS WANTED_RECOVERY_BOUNDARY fresh_reopened_combat_uses_full_hp
+PASS WANTED_RECOVERY_BOUNDARY reopen_recovery_preserves_journal_and_component_floors
+PASS WANTED_RECOVERY_BOUNDARY newer_actor_consumes_owned_older_reply_then_reads_without_resending_recovery
+PASS WANTED_RECOVERY_BOUNDARY owner_generation_change_retires_recovery
+PASS WANTED_RECOVERY_BOUNDARY unknown_profile_never_means_hp0_or_default_safe_point
+PASS WANTED_RECOVERY_BOUNDARY logout_retires_late_recovery_frames
+PASS WANTED_RECOVERY_BOUNDARY selected_character_required
+PASS WANTED_RECOVERY_BOUNDARY known_lifecycle_unknown_combat_is_displayed_without_fabricated_hp
+PASS WANTED_RECOVERY_BOUNDARY legacy_checkpoint_unknown_is_honest_and_disabled
+PASS WANTED_RECOVERY_BOUNDARY disconnect_retires_every_recovery_envelope
+PASS WANTED_RECOVERY_BOUNDARY probe_has_no_original_ui_or_model_claim
+{
+  "success": true,
+  "assertions": 303,
+  "cases": [
+    "synthetic_probe_does_not_claim_original_ui",
+    "authentication_required",
+    "selected_character_required",
+    "enter_recovery_retires_pending_attack_targets_and_replay",
+    "late_attack_cannot_reanimate_or_unlock_recovery",
+    "exclusive_recovery_controller",
+    "missing_/characterId",
+    "missing_/generation",
+    "missing_/requestOpcode",
+    "missing_/accepted",
+    "missing_/saved",
+    "missing_/code",
+    "missing_/notice",
+    "missing_/state",
+    "missing_/state/profileGeneration",
+    "missing_/state/revision",
+    "missing_/state/lifecycleRevision",
+    "missing_/state/combatRevision",
+    "missing_/state/actorRevision",
+    "missing_/state/policyId",
+    "missing_/state/canRecover",
+    "missing_/state/availabilityCode",
+    "missing_/state/phase",
+    "missing_/state/recoveryBlocked",
+    "missing_/state/trustedReturnPoint",
+    "missing_/state/trustedReturnPoint/sourceMap",
+    "missing_/state/trustedReturnPoint/rawWorldX",
+    "missing_/state/trustedReturnPoint/rawWorldY",
+    "missing_/state/trustedReturnPoint/provenance",
+    "missing_/state/cancelApplied",
+    "missing_/state/cleanupApplied",
+    "missing_/state/returnApplied",
+    "missing_/state/hpRestored",
+    "missing_/actor",
+    "missing_/actor/presentationStation",
+    "missing_/actor/runtimeMode",
+    "missing_/actor/characterId",
+    "missing_/actor/generation",
+    "missing_/actor/name",
+    "missing_/actor/initializationProvenance",
+    "missing_/actor/level",
+    "missing_/actor/gsMap",
+    "missing_/actor/mapName",
+    "missing_/actor/x",
+    "missing_/actor/y",
+    "missing_/actor/coordinateSpace",
+    "missing_/actor/revision",
+    "missing_/actor/cash",
+    "missing_/actor/forgetTask1941",
+    "missing_/actor/recipes",
+    "missing_/actor/skills",
+    "missing_/actor/skills/0/id",
+    "missing_/actor/skills/0/level",
+    "missing_/actor/skills/0/maximum",
+    "missing_/actor/fightState",
+    "missing_/actor/partyId",
+    "missing_/actor/travelKnown",
+    "missing_/actor/saved",
+    "missing_/actor/canContactLiFengShou",
+    "missing_/actor/version",
+    "missing_/actor/requestId",
+    "missing_/lifecycle",
+    "missing_/lifecycle/profileGeneration",
+    "missing_/lifecycle/revision",
+    "missing_/lifecycle/provenance",
+    "missing_/lifecycle/canOpen",
+    "missing_/lifecycle/availabilityCode",
+    "missing_/lifecycle/cash",
+    "missing_/lifecycle/reputation",
+    "missing_/lifecycle/tasks",
+    "missing_/lifecycle/tasks/1100",
+    "missing_/lifecycle/tasks/1101",
+    "missing_/lifecycle/tasks/1102",
+    "missing_/lifecycle/tasks/1103",
+    "missing_/lifecycle/tasks/1104",
+    "missing_/lifecycle/tasks/1105",
+    "missing_/lifecycle/tasks/1106",
+    "missing_/lifecycle/tasks/1107",
+    "missing_/lifecycle/tasks/1108",
+    "missing_/lifecycle/tasks/1109",
+    "missing_/lifecycle/tasks/1110",
+    "missing_/lifecycle/tasks/1111",
+    "missing_/lifecycle/tasks/1112",
+    "missing_/lifecycle/tasks/1113",
+    "missing_/lifecycle/tasks/1114",
+    "missing_/lifecycle/tasks/1115",
+    "missing_/lifecycle/tasks/0",
+    "missing_/lifecycle/inventoryItems",
+    "missing_/lifecycle/freeCells",
+    "missing_/lifecycle/currentWeight",
+    "missing_/lifecycle/maxWeight",
+    "missing_/lifecycle/pendingEntry",
+    "missing_/lifecycle/stage",
+    "missing_/lifecycle/selection",
+    "missing_/lifecycle/timer500",
+    "missing_/lifecycle/region600",
+    "missing_/combat",
+    "missing_/combat/profileGeneration",
+    "missing_/combat/profileRevision",
+    "missing_/combat/combatRevision",
+    "missing_/combat/profileSetId",
+    "missing_/combat/configurationRevision",
+    "missing_/combat/configurationSha256",
+    "missing_/combat/player",
+    "missing_/combat/player/profileId",
+    "missing_/combat/player/profileRevision",
+    "missing_/combat/player/provenance",
+    "missing_/combat/player/stats",
+    "missing_/combat/player/stats/maxHp",
+    "missing_/combat/player/stats/attackMinimum",
+    "missing_/combat/player/stats/attackMaximumExclusive",
+    "missing_/combat/player/stats/hit",
+    "missing_/combat/player/stats/dodge",
+    "missing_/combat/player/stats/fixedDefense",
+    "missing_/combat/player/stats/percentDefense",
+    "missing_/combat/player/stats/penetrationPercent",
+    "missing_/combat/player/stats/series",
+    "missing_/combat/player/hp",
+    "missing_/combat/player/maxHp",
+    "missing_/combat/player/sourceMap",
+    "missing_/combat/player/rawWorldX",
+    "missing_/combat/player/rawWorldY",
+    "missing_/combat/player/level",
+    "missing_/combat/player/experience",
+    "missing_/combat/player/nextLevelExperience",
+    "missing_/combat/player/experiencePolicy",
+    "missing_/combat/entities",
+    "missing_/combat/entities/0/entityId",
+    "missing_/combat/entities/0/entityGeneration",
+    "missing_/combat/entities/0/templateId",
+    "missing_/combat/entities/0/kind",
+    "missing_/combat/entities/0/name",
+    "missing_/combat/entities/0/profileId",
+    "missing_/combat/entities/0/profileRevision",
+    "missing_/combat/entities/0/provenance",
+    "missing_/combat/entities/0/stats",
+    "missing_/combat/entities/0/stats/maxHp",
+    "missing_/combat/entities/0/stats/attackMinimum",
+    "missing_/combat/entities/0/stats/attackMaximumExclusive",
+    "missing_/combat/entities/0/stats/hit",
+    "missing_/combat/entities/0/stats/dodge",
+    "missing_/combat/entities/0/stats/fixedDefense",
+    "missing_/combat/entities/0/stats/percentDefense",
+    "missing_/combat/entities/0/stats/penetrationPercent",
+    "missing_/combat/entities/0/stats/series",
+    "missing_/combat/entities/0/sourceMap",
+    "missing_/combat/entities/0/rawWorldX",
+    "missing_/combat/entities/0/rawWorldY",
+    "missing_/combat/entities/0/status",
+    "missing_/combat/entities/0/hp",
+    "missing_/combat/entities/0/maxHp",
+    "missing_/combat/entities/0/deadlineUtc",
+    "missing_/combat/entities/0/canTalk",
+    "missing_/combat/entities/0/canAttack",
+    "missing_/combat/lastEventSequence",
+    "missing_/version",
+    "missing_/requestId",
+    "quoted_/characterId",
+    "quoted_/generation",
+    "quoted_/requestOpcode",
+    "quoted_/state/profileGeneration",
+    "quoted_/state/revision",
+    "quoted_/state/lifecycleRevision",
+    "quoted_/state/combatRevision",
+    "quoted_/state/actorRevision",
+    "quoted_/state/trustedReturnPoint/sourceMap",
+    "quoted_/state/trustedReturnPoint/rawWorldX",
+    "quoted_/state/trustedReturnPoint/rawWorldY",
+    "quoted_/actor/characterId",
+    "quoted_/actor/generation",
+    "quoted_/actor/level",
+    "quoted_/actor/gsMap",
+    "quoted_/actor/x",
+    "quoted_/actor/y",
+    "quoted_/actor/revision",
+    "quoted_/actor/cash",
+    "quoted_/actor/skills/0/id",
+    "quoted_/actor/skills/0/level",
+    "quoted_/actor/skills/0/maximum",
+    "quoted_/actor/fightState",
+    "quoted_/actor/partyId",
+    "quoted_/actor/version",
+    "quoted_/lifecycle/profileGeneration",
+    "quoted_/lifecycle/revision",
+    "quoted_/lifecycle/cash",
+    "quoted_/lifecycle/reputation",
+    "quoted_/lifecycle/tasks/1100",
+    "quoted_/lifecycle/tasks/1101",
+    "quoted_/lifecycle/tasks/1102",
+    "quoted_/lifecycle/tasks/1103",
+    "quoted_/lifecycle/tasks/1104",
+    "quoted_/lifecycle/tasks/1105",
+    "quoted_/lifecycle/tasks/1106",
+    "quoted_/lifecycle/tasks/1107",
+    "quoted_/lifecycle/tasks/1108",
+    "quoted_/lifecycle/tasks/1109",
+    "quoted_/lifecycle/tasks/1110",
+    "quoted_/lifecycle/tasks/1111",
+    "quoted_/lifecycle/tasks/1112",
+    "quoted_/lifecycle/tasks/1113",
+    "quoted_/lifecycle/tasks/1114",
+    "quoted_/lifecycle/tasks/1115",
+    "quoted_/lifecycle/tasks/0",
+    "quoted_/lifecycle/freeCells",
+    "quoted_/lifecycle/currentWeight",
+    "quoted_/lifecycle/maxWeight",
+    "quoted_/combat/profileGeneration",
+    "quoted_/combat/profileRevision",
+    "quoted_/combat/combatRevision",
+    "quoted_/combat/configurationRevision",
+    "quoted_/combat/player/profileRevision",
+    "quoted_/combat/player/stats/maxHp",
+    "quoted_/combat/player/stats/attackMinimum",
+    "quoted_/combat/player/stats/attackMaximumExclusive",
+    "quoted_/combat/player/stats/hit",
+    "quoted_/combat/player/stats/dodge",
+    "quoted_/combat/player/stats/fixedDefense",
+    "quoted_/combat/player/stats/percentDefense",
+    "quoted_/combat/player/stats/penetrationPercent",
+    "quoted_/combat/player/stats/series",
+    "quoted_/combat/player/hp",
+    "quoted_/combat/player/maxHp",
+    "quoted_/combat/player/sourceMap",
+    "quoted_/combat/player/rawWorldX",
+    "quoted_/combat/player/rawWorldY",
+    "quoted_/combat/player/level",
+    "quoted_/combat/player/experience",
+    "quoted_/combat/player/nextLevelExperience",
+    "quoted_/combat/entities/0/entityId",
+    "quoted_/combat/entities/0/entityGeneration",
+    "quoted_/combat/entities/0/templateId",
+    "quoted_/combat/entities/0/profileRevision",
+    "quoted_/combat/entities/0/stats/maxHp",
+    "quoted_/combat/entities/0/stats/attackMinimum",
+    "quoted_/combat/entities/0/stats/attackMaximumExclusive",
+    "quoted_/combat/entities/0/stats/hit",
+    "quoted_/combat/entities/0/stats/dodge",
+    "quoted_/combat/entities/0/stats/fixedDefense",
+    "quoted_/combat/entities/0/stats/percentDefense",
+    "quoted_/combat/entities/0/stats/penetrationPercent",
+    "quoted_/combat/entities/0/stats/series",
+    "quoted_/combat/entities/0/sourceMap",
+    "quoted_/combat/entities/0/rawWorldX",
+    "quoted_/combat/entities/0/rawWorldY",
+    "quoted_/combat/entities/0/hp",
+    "quoted_/combat/entities/0/maxHp",
+    "quoted_/combat/lastEventSequence",
+    "quoted_/version",
+    "malformed_duplicate_or_noncanonical_248",
+    "malformed_duplicate_or_noncanonical_249",
+    "malformed_duplicate_or_noncanonical_250",
+    "malformed_duplicate_or_noncanonical_251",
+    "malformed_duplicate_or_noncanonical_252",
+    "malformed_duplicate_or_noncanonical_253",
+    "invalid_snapshot_keeps_pending_254",
+    "invalid_snapshot_keeps_pending_255",
+    "invalid_snapshot_keeps_pending_256",
+    "invalid_snapshot_keeps_pending_257",
+    "invalid_snapshot_keeps_pending_258",
+    "invalid_snapshot_keeps_pending_259",
+    "invalid_snapshot_keeps_pending_260",
+    "invalid_snapshot_keeps_pending_261",
+    "invalid_snapshot_keeps_pending_262",
+    "invalid_snapshot_keeps_pending_263",
+    "invalid_snapshot_keeps_pending_264",
+    "invalid_snapshot_keeps_pending_265",
+    "invalid_snapshot_keeps_pending_266",
+    "invalid_snapshot_keeps_pending_267",
+    "invalid_snapshot_keeps_pending_268",
+    "invalid_snapshot_keeps_pending_269",
+    "invalid_snapshot_keeps_pending_270",
+    "invalid_snapshot_keeps_pending_271",
+    "invalid_snapshot_keeps_pending_272",
+    "push_cannot_bootstrap_profile",
+    "connection_fence",
+    "authentication_fence",
+    "epoch_fence",
+    "actual_downed_hp_and_trusted_point_enable_manual_recovery",
+    "double_click_sends_only_five_server_fences_once",
+    "recovery_wire_has_no_hp_position_cost_task_or_reward",
+    "missing_action_version",
+    "missing_action_requestId",
+    "missing_action_requestOpcode",
+    "missing_action_success",
+    "missing_action_error",
+    "changed_shows_cancel_prefix_without_acknowledging_or_unlocking_action",
+    "partial_return_displays_actual_location_hp0_and_unsaved_without_success_claim",
+    "replay_and_blocked_click_cannot_repeat_effects",
+    "new_refresh_retires_old_request_epoch",
+    "complete_snapshot_updates_hp_preserves_exp_and_has_no_ghost_enemy",
+    "late_actor_cannot_undo_committed_return",
+    "reopen_combat_rejects_pre_recovery_hp_and_entities",
+    "fresh_reopened_combat_uses_full_hp",
+    "reopen_recovery_preserves_journal_and_component_floors",
+    "newer_actor_consumes_owned_older_reply_then_reads_without_resending_recovery",
+    "owner_generation_change_retires_recovery",
+    "unknown_profile_never_means_hp0_or_default_safe_point",
+    "logout_retires_late_recovery_frames",
+    "selected_character_required",
+    "known_lifecycle_unknown_combat_is_displayed_without_fabricated_hp",
+    "legacy_checkpoint_unknown_is_honest_and_disabled",
+    "disconnect_retires_every_recovery_envelope",
+    "probe_has_no_original_ui_or_model_claim"
+  ],
+  "originalUiRendered": false,
+  "mode": "synthetic-recovery-controller-envelope-boundaries",
+  "transport": "production GameConnection scripted loopback TCP and explicit receive-queue race injection",
+  "limits": "No real-host/source recovery, original assets, rendered death clip, or manual input claim."
+}

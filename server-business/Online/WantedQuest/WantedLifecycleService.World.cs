@@ -2,6 +2,7 @@ using System.Globalization;
 using Jianxia2.BusinessHost.WantedCombat;
 using Jianxia2.BusinessScripts;
 using Jianxia2.Shared;
+using Jianxia2.BusinessHost.WantedRecovery;
 
 namespace Jianxia2.BusinessHost.WantedQuest;
 
@@ -157,7 +158,7 @@ internal sealed partial class WantedLifecycleService
     {
         lock (_gate)
         {
-            Guard(); RetrySave();
+            Guard(); if (Recovery?.IsSaved == false) return []; RetrySave();
             if (_world is null || _dirty || (!_world.IsSaved && !_world.RetrySave())) return [];
             HashSet<uint> changed = [];
             foreach (var p in _state.WantedLifecycles.Values.ToArray())
@@ -169,7 +170,7 @@ internal sealed partial class WantedLifecycleService
                     try { _world.CompleteDeath(p.CharacterId, prior.EntityId, prior.EntityGeneration, p.ScriptSucceeded, p.ResultCode); changed.Add(p.CharacterId); }
                     catch (Exception ex) when (PersistenceError(ex)) { return changed.ToArray(); }
                 }
-                if (p.RecoveryBlocked) continue;
+                if (p.RecoveryBlocked || WantedRecoveryService.IsIsolated(_state, p.CharacterId)) continue;
                 foreach (var death in _world.PendingDeaths(p.CharacterId))
                 {
                     if (p.WorldOperation?.DeathReceiptId == death.ReceiptId) continue;

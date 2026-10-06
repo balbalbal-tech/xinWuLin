@@ -1,0 +1,236 @@
+{
+  "success": true,
+  "scenarios": 17,
+  "assertions": 269,
+  "passed": [
+    "stop-only-vip-import-atomic-required-observations-and-generation-fences",
+    "nonvip-original-item-use-fails-closed-without-arrival",
+    "expired-original-item-use-fails-closed-without-arrival",
+    "unknown-original-item-use-fails-closed-without-arrival",
+    "authenticated-ownership-strict-wire-stale-close-and-replay",
+    "vip-expiry-revalidated-at-choice",
+    "deadline-equality-timeout-before-choice",
+    "same-map-without-encounter-no-fabricated-arrival",
+    "validated-near-warrant-capacity-use-denies-with-other-owner-reserve",
+    "real-source-item-travel-arrival-combat-turnin-and-fresh-restart",
+    "missing-resource-preflight-and-exact-NewWorld-no-effects",
+    "persistent-save-failure-at-Reserved-direct-restart",
+    "persistent-save-failure-at-NewWorldPending-direct-restart",
+    "persistent-save-failure-at-NewWorldApplied-direct-restart",
+    "persistent-save-failure-at-FightPending-direct-restart",
+    "persistent-save-failure-at-FightApplied-direct-restart",
+    "persistent-save-failure-at-Finished-direct-restart"
+  ],
+  "outcomes": [
+    {
+      "mode": "nonvip",
+      "noMovement": true,
+      "noEntity": true,
+      "sourceTrace": [
+        "GetTask(1100)",
+        "GetTask(1103)",
+        "GetTask(1104)",
+        "GetTask(1101)",
+        "GetTask(1112)",
+        "GetTime",
+        "GetTime",
+        "GetTask(1300)",
+        "GetTask(1301)",
+        "Say"
+      ]
+    },
+    {
+      "mode": "expired",
+      "noMovement": true,
+      "noEntity": true,
+      "sourceTrace": [
+        "GetTask(1100)",
+        "GetTask(1103)",
+        "GetTask(1104)",
+        "GetTask(1101)",
+        "GetTask(1112)",
+        "GetTime",
+        "GetTime",
+        "GetTask(1300)",
+        "GetTask(1301)",
+        "Say"
+      ]
+    },
+    {
+      "mode": "unknown",
+      "noMovement": true,
+      "noEntity": true,
+      "sourceTrace": [
+        "GetTask(1100)",
+        "GetTask(1103)",
+        "GetTask(1104)",
+        "GetTask(1101)",
+        "GetTask(1112)",
+        "GetTime",
+        "GetTime",
+        "GetTask(1300)"
+      ]
+    },
+    {
+      "mode": "capacity",
+      "passiveOwners": 148,
+      "warrantBytes": 510869,
+      "warrantSectionLimit": 524288,
+      "sourceCalls": 0,
+      "actualUseDenied": true,
+      "wholeSaveByteStable": true,
+      "otherOwnerCancellationSucceeded": true
+    },
+    {
+      "mode": "vip",
+      "sourceTrace": [
+        "NewWorld",
+        "SetFightState"
+      ],
+      "durableReceiptBeforeFight": true,
+      "sourceMap": 204,
+      "sourceBaseX": 1453,
+      "sourceBaseY": 3468,
+      "actualX": 1456,
+      "actualY": 3471,
+      "actualFightState": 1,
+      "arrivalDispatchAfterSourceUnwinds": true,
+      "sourceTargetCount": 1
+    },
+    {
+      "mode": "complete-chain",
+      "actualSourceAcceptance": true,
+      "actualSourceTravel": true,
+      "sameMapNoSecondEntry": true,
+      "actualHpDeath": true,
+      "sourceCompanionDeaths": 3,
+      "sourceRewards": true,
+      "originalOfficerTurnIn": true,
+      "diskReloadAndRestartedAuth": true,
+      "actualFreshProcessAuthenticated": true,
+      "experienceBefore": 100,
+      "experienceAfter": 88852,
+      "actualLevel": 86
+    },
+    {
+      "mode": "save-failure",
+      "phase": "Reserved",
+      "sourceCalls": [],
+      "durableMoved": false,
+      "durableFightState": 0,
+      "callsAfterRestart": 0,
+      "continuedWritesDeniedThroughShutdown": true,
+      "directDiskAndHostRestart": true,
+      "actualArrivalRecoveredOnce": false,
+      "noInventedArrival": true,
+      "lifecycleTimeoutStillWorks": true,
+      "durablePrefixSha256": "e47a259d2118887d2f5fa196be4d42cefd514a83a75d7adc3397addb3b1ba146"
+    },
+    {
+      "mode": "save-failure",
+      "phase": "NewWorldPending",
+      "sourceCalls": [
+        "NewWorld"
+      ],
+      "durableMoved": false,
+      "durableFightState": 0,
+      "callsAfterRestart": 0,
+      "continuedWritesDeniedThroughShutdown": true,
+      "directDiskAndHostRestart": true,
+      "actualArrivalRecoveredOnce": false,
+      "noInventedArrival": true,
+      "lifecycleTimeoutStillWorks": true,
+      "durablePrefixSha256": "33863964b73ca12192c6dcff1ad3fa5051aa74cf74afee268e64bd805312da3f"
+    },
+    {
+      "mode": "save-failure",
+      "phase": "NewWorldApplied",
+      "sourceCalls": [
+        "NewWorld"
+      ],
+      "durableMoved": false,
+      "durableFightState": 0,
+      "callsAfterRestart": 0,
+      "continuedWritesDeniedThroughShutdown": true,
+      "directDiskAndHostRestart": true,
+      "actualArrivalRecoveredOnce": false,
+      "noInventedArrival": true,
+      "lifecycleTimeoutStillWorks": true,
+      "durablePrefixSha256": "ecdb06c5f3ba65ee120b19f183f811a18a875824e93dbd32e3ee3296738ded65"
+    },
+    {
+      "mode": "save-failure",
+      "phase": "FightPending",
+      "sourceCalls": [
+        "NewWorld",
+        "SetFightState"
+      ],
+      "durableMoved": true,
+      "durableFightState": 0,
+      "callsAfterRestart": 0,
+      "continuedWritesDeniedThroughShutdown": true,
+      "directDiskAndHostRestart": true,
+      "actualArrivalRecoveredOnce": true,
+      "noInventedArrival": false,
+      "lifecycleTimeoutStillWorks": true,
+      "durablePrefixSha256": "5ba0ac0433fdf2de3174d3927aab72d2129f1bd563a7e6881d333d4319e89408"
+    },
+    {
+      "mode": "save-failure",
+      "phase": "FightApplied",
+      "sourceCalls": [
+        "NewWorld",
+        "SetFightState"
+      ],
+      "durableMoved": true,
+      "durableFightState": 0,
+      "callsAfterRestart": 0,
+      "continuedWritesDeniedThroughShutdown": true,
+      "directDiskAndHostRestart": true,
+      "actualArrivalRecoveredOnce": true,
+      "noInventedArrival": false,
+      "lifecycleTimeoutStillWorks": true,
+      "durablePrefixSha256": "0c59b00335848e43bd630cad146a91f8af9ff31e337b97d6afbf8de068ffe852"
+    },
+    {
+      "mode": "save-failure",
+      "phase": "Finished",
+      "sourceCalls": [
+        "NewWorld",
+        "SetFightState"
+      ],
+      "durableMoved": true,
+      "durableFightState": 1,
+      "callsAfterRestart": 0,
+      "continuedWritesDeniedThroughShutdown": true,
+      "directDiskAndHostRestart": true,
+      "actualArrivalRecoveredOnce": true,
+      "noInventedArrival": false,
+      "lifecycleTimeoutStillWorks": true,
+      "durablePrefixSha256": "78e8040aa939fa7569a344d2c7c7dcd582116448c3bbdb4c1c2c2d8208543f7c"
+    }
+  ],
+  "transport": "Production BusinessServer authentication and opaque warrant Use/Choose over loopback TCP",
+  "fixture": "NEW idle task1100=0, no held item, assignment, receipt, target, death or reward imported",
+  "vipObservation": "NEW isolated signed-int32 task1300=0 and explicit task1301; absence remains Unknown",
+  "clockPolicyId": "new-utc-unix-seconds-int32-v1",
+  "testClock": "2026-10-06T12:00:00+00:00",
+  "sourceAcceptance": true,
+  "sourceNewWorld": true,
+  "sourceFightState": true,
+  "testHostArrivalUsed": false,
+  "clientCoordinatesAccepted": false,
+  "playerProfile": "new-wanted-acceptance-player-1500-v1",
+  "playerMaxHp": 1500,
+  "initialFightState": 0,
+  "combatConfiguration": "config/wanted-combat-v1.json; explicitly NEW provisional own combat values",
+  "combatRngUnmodified": true,
+  "sourceDraws": "Existing finite friend-test source draw seam chooses minimum; no combat RNG or HP writes",
+  "fullOriginalGsOrUiParity": false,
+  "privateFixtureRemoved": true,
+  "boundaries": [
+    "No walking, terrain collision or GS-to-Unity coordinate proof",
+    "No original GS runtime or prohibited NPC/oldLua branch executed",
+    "No credentials, opaque tokens, raw logs or saves exported"
+  ]
+}

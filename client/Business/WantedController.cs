@@ -39,6 +39,7 @@ public partial class BusinessMain
         RetireWantedLifecycle();
         RetireWantedCombat();
         RetireWantedWarrant();
+        RetireWantedRecovery();
         _wantedEpoch++; _inWanted = false;
         if (_pendingWanted is { } pending) _pending.Remove(pending.Id);
         _pendingWanted = null; _wantedReply = null; _ui?.ResetWantedUi();
@@ -52,7 +53,7 @@ public partial class BusinessMain
         { _ui.ShowBusinessState(state); if (!WantedEnvelopeProbeOnly) _station.Bind(state, _authenticationGeneration); }
         Send(BusinessOp.StateRequest, new EmptyRequest());
     }
-    private bool CanSendWanted(ushort opcode) => _inWanted && !_inWantedTurnIn && !_inWantedLifecycle && !_inWantedCombat && !_inWantedWarrant && !_inTraining && _authenticated && !_leaving &&
+    private bool CanSendWanted(ushort opcode) => _inWanted && !_inWantedTurnIn && !_inWantedLifecycle && !_inWantedCombat && !_inWantedWarrant && !_inWantedRecovery && !_inTraining && _authenticated && !_leaving &&
         _selected != 0 && _cachedBusinessState?.CharacterId == _selected && _pendingWanted is null &&
         (opcode is WantedOp.StateRequest or WantedOp.Close || _wantedReply?.State?.CanOpen == true);
     private void RequestWanted(ushort opcode)

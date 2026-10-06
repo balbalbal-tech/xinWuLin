@@ -1,0 +1,11 @@
+# NEW manual downed recovery authority tests
+
+Build `WantedRecovery.Tests.csproj` with .NET 8, one build worker, shared compilation disabled. Run the output with repository root, the verified `maps_s.pak` path, and the JSON report path. Use the already-built official modern-Lua library exposing the pinned wanted lifecycle/death/warrant API; this suite never executes original GS or old Lua.
+
+The fixtures explicitly import small known living HP and use real source acceptance/cancellation. Direct downed-state setup exists only in these isolated authority units. `tests/WantedRecoveryHost` separately proves actual source warrant travel, actual NPC damage to zero HP, authenticated recovery, durable-prefix failures, and restart.
+
+Coverage includes legacy Unknown checkpoints; no capture by downed or unsafe actors; stale checkpoint invalidation on failed/new acceptance; capture committed with successful source acceptance; the original cancellation reputation penalty for negative, zero, one, two, and higher values; retention of cash, EXP, source cooldowns and player attack deadline; exact held membership return; duplicate/five-fence rejection; source interruption without replay; all six NEW phase persistence boundaries; owner/assignment validation; protected aggregate budgets; and independent journal admission before mutation.
+
+Policy: `new-manual-downed-safe-return-v1`, enabled by `--wanted-recovery`. Only a genuinely captured successful future acceptance at held GS100/(1607,2970) grants a trusted return point. Completed-awaiting-turnin task2 is cancelled through the source; existing terminal task0 does not incur a new penalty. Safe return sets peace mode0 and only then restores the current known profile MaxHp. No resurrection rule is attributed to original GS.
+
+The near1MiB recovery-section case is a defensive section test: its required lifecycle records exceed the independent2MiB lifecycle limit, and the suite proves that the whole synthetic aggregate is rejected. It is never claimed to be an admitted production save. A separate whole-snapshot case passes all schema and import-reservation checks, is durably saved near the shared8MiB protected budget, then proves denied recovery leaves memory and disk unchanged.

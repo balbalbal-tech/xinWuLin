@@ -2,6 +2,7 @@ using System.Runtime.ExceptionServices;
 using Jianxia2.BusinessHost.WantedQuest;
 using Jianxia2.BusinessScripts;
 using Jianxia2.Shared;
+using Jianxia2.BusinessHost.WantedRecovery;
 
 namespace Jianxia2.BusinessHost;
 
@@ -42,6 +43,10 @@ public sealed partial class BusinessServer
                     {
                         BeforeLifecycleTick?.Invoke();
                         if(_wantedWarrant is not null&&!_wantedWarrant.Checkpoint())continue;
+                        if(_wantedRecovery is not null&&!_wantedRecovery.Checkpoint())continue;
+                        var recovered=_wantedRecovery?.ResumePending()??[];
+                        foreach(uint actor in recovered)PublishRecoveryChanged(actor);
+                        if(_wantedRecovery is not null&&!AllBusinessSaved)continue;
                         // Earlier committed death precedes saved arrivals and
                         // later deadlines, including the first poll after restart.
                         var changed=_wantedLifecycle!.DispatchPendingDeaths().ToHashSet();
@@ -79,6 +84,7 @@ public sealed partial class BusinessServer
         Send(peer,WantedLifecycleOp.Changed,reply with{RequestId="",RequestOpcode=WantedLifecycleOp.Changed,Saved=reply.Saved&&AllBusinessSaved});
         State(peer,"");
         PublishWarrantChanged(actor);
+        PublishRecoveryChanged(actor);
     }
 
     private HashSet<uint> ReplayWantedMapEntries()
@@ -106,6 +112,8 @@ public sealed partial class BusinessServer
             ObjectDisposedException.ThrowIf(_disposed,this);
             if(!_store.State.Gameplay.Actors.TryGetValue(actorId,out var actor)||!_store.State.Characters.ContainsKey(actorId))
                 throw new InvalidOperationException("unknown_or_unowned_actor");
+            if(_wantedRecovery is not null&&!_wantedRecovery.Checkpoint())return new(false,false,"wanted_recovery_save_failed",null,null);
+            if(WantedRecoveryService.IsIsolated(_store.State,actorId))return new(false,AllBusinessSaved,"wanted_recovery_in_progress",null,null);
             if(_store.PendingWantedMapEntry is not null)throw new InvalidOperationException("wanted_map_entry_movement_reentry");
             foreach(uint changed in ReplayWantedMapEntries())PublishLifecycleChanged(changed);
             string admission=WantedMapEntryPersistence.Prepare(_store.State,actorId,map,x,y,out var movement);

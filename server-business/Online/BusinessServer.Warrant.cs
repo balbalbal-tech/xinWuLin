@@ -18,7 +18,7 @@ public sealed partial class BusinessServer
             WantedWarrantOp.Close => Read<WantedWarrantCloseRequest>(packet),
             _ => throw new InvalidOperationException("wanted_warrant_opcode")
         };
-        if (service.IsSaved) DrainBeforeWarrant();
+        if (service.IsSaved && (_wantedRecovery is null || AllBusinessSaved)) DrainBeforeWarrant();
         if (packet.Opcode == WantedWarrantOp.StateRequest) service.Detach(id);
         WantedWarrantReply result = request switch
         {
@@ -30,7 +30,7 @@ public sealed partial class BusinessServer
         // This executes only after the item Lua stack is gone. Even a partial
         // NewWorld prefix is an actual arrival; dirty prefixes wait for checkpoint.
         HashSet<uint> arrived = [];
-        if (service.IsSaved)
+        if (service.IsSaved && (_wantedRecovery is null || AllBusinessSaved))
         {
             arrived = ReplayWantedMapEntries();
             result = service.Refresh(result);

@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Json;
 using Jianxia2.BusinessHost.Training;
 using Jianxia2.BusinessHost.WantedQuest;
+using Jianxia2.BusinessHost.WantedRecovery;
 using Jianxia2.BusinessScripts;
 using Jianxia2.Shared;
 using Jianxia2.BusinessHost.WantedCombat.Experience;
@@ -339,14 +340,14 @@ internal sealed class WantedWorldService
         foreach (uint id in authenticatedOnlineOwners) if (_online.Add(id)) _onlineSince[id] = now;
         if (!_saved || _state.WantedCombat is null) return [];
         var changed = new HashSet<uint>();
-        bool any = _state.WantedCombat.Entities.Values.Any(e => e.Status is "talk" or "fighting" &&
+        bool any = _state.WantedCombat.Entities.Values.Any(e => !WantedRecoveryService.IsIsolated(_state, e.OwnerCharacterId) && e.Status is "talk" or "fighting" &&
             (e.DeadlineUtc <= now || CanNpcStrike(e, now)));
         if (!any) return [];
         string? failed = Stage(next =>
         {
             foreach (var e in next.Entities.Values.OrderBy(e => e.EntityId))
             {
-                if (e.Status is not ("talk" or "fighting")) continue;
+                if (e.Status is not ("talk" or "fighting") || WantedRecoveryService.IsIsolated(_state, e.OwnerCharacterId)) continue;
                 var p = next.Players[e.OwnerCharacterId];
                 if (e.DeadlineUtc <= now)
                 {
@@ -369,6 +370,27 @@ internal sealed class WantedWorldService
             foreach (uint id in changed) next.Players[id].Revision = checked(next.Players[id].Revision + 1);
         });
         return failed is null ? changed.Order().ToArray() : [];
+    }
+
+    internal void RetireForRecovery(uint id, Action applied)
+    {
+        RequireSaved();var player=Player(id);
+        if(!WantedRecoveryService.IsIsolated(_state,id)||player.Hp!=0||player.Status!="downed"||
+            Store().Entities.Values.Any(e=>e.OwnerCharacterId==id&&e.Death is {State:"pending" or "dispatching"}))
+            throw new InvalidOperationException("wanted_recovery_cleanup_context");
+        // Retire all owned encounter entities without damage, death callbacks or rewards.
+        // Never clear the player's existing attack deadline or any source task cooldown.
+        foreach(int entity in Store().Entities.Values.Where(e=>e.OwnerCharacterId==id).Select(e=>e.EntityId).ToArray())Store().Entities.Remove(entity);
+        player.Revision=checked(player.Revision+1);
+        try{applied();SaveSourceEffect();}catch{_saved=false;throw;}
+    }
+    internal void RestoreRecoveryHp(uint id, Action applied)
+    {
+        RequireSaved();var player=Player(id);
+        if(!WantedRecoveryService.IsIsolated(_state,id)||player.Hp!=0||player.Status!="downed"||Store().Entities.Values.Any(e=>e.OwnerCharacterId==id))
+            throw new InvalidOperationException("wanted_recovery_hp_context");
+        player.Hp=player.Profile.Stats.MaxHp;player.Status="alive";player.Revision=checked(player.Revision+1);
+        try{applied();SaveSourceEffect();}catch{_saved=false;throw;}
     }
 
     internal IReadOnlyList<StoredWantedDeathReceipt> PendingDeaths(uint actorId) => _state.WantedCombat?.Entities.Values
@@ -488,7 +510,7 @@ internal sealed class WantedWorldService
         (e.Kind != "main" || p.Tasks[1105] == e.EntityId);
     private bool CanReach(uint actorId, StoredWantedEntity e) => _state.Gameplay.Actors.TryGetValue(actorId, out var actor) &&
         _profiles.Policy.IsWithinAttackRadius(actor.Map, actor.X, actor.Y, e.Map, e.RawWorldX, e.RawWorldY);
-    private bool ExternalActionsAllowed(uint actorId) => _saved && _state.WantedLifecycles.TryGetValue(actorId, out var p) && !p.RecoveryBlocked && !p.RecoveryRequired;
+    private bool ExternalActionsAllowed(uint actorId) => _saved && !WantedRecoveryService.IsIsolated(_state, actorId) && _state.WantedLifecycles.TryGetValue(actorId, out var p) && !p.RecoveryBlocked && !p.RecoveryRequired;
     private bool PrimaryAdmissionAvailable(uint actorId, StoredWantedEntity entity)
     {
         if (entity.Kind != "main") return true;
