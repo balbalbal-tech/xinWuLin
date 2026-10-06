@@ -1,6 +1,13 @@
 # 有限捕头交付：2026-10-06验收
 
-本地候选已通过下面的实际执行和独立只读复核。GitHub写入仍暂停，不能把本报告理解为main已更新。基线为 `bab31f21e19f84fff887ca24a2725df02c8ebb85`，还依赖同一增量备份中的通缉来源/对话片。
+本报告保留有限捕头交付阶段的实际执行和独立只读复核结果。该阶段已发布到私有仓库 `balbalbal-tech/xinWuLin` 的 `main`，发布记录如下：
+
+- 通缉来源：`9ffdb1bdd4a902a65f7cad9535b05491d2d77d43`
+- 通缉对话：`db6b5a0aa6a562298025a4515ba3f19f4bb2783d`
+- 有限交付：`c48b8055a80ea42ecb0ccb4f50e5fa7d57d10206`
+- 后续来源与静态分析证据：`0b77835c81770e1ed79bbbfb89dc05a001cf5a35`
+
+当时验收候选以 `bab31f21e19f84fff887ca24a2725df02c8ebb85` 为基线，并依赖通缉来源/对话增量。下列断言、构建与联机样例都是该阶段的历史记录；本次文档状态校正没有重新运行这些测试。后续接取/取消/超时的当前结果和限制见[有限生命周期](WANTED_LIFECYCLE.md)及其[汇总证据](../../tests/WantedLifecycleHost/results/verification.json)。有限生命周期另已发布为[37f268a](https://github.com/balbalbal-tech/xinWuLin/commit/37f268ac49e4dd0c3c10445efafa1b2d356b170a)；它的当前报告与本页历史测试记录分别保留。
 
 ## 实际验收结果
 
