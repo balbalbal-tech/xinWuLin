@@ -11,7 +11,7 @@ public partial class GameUi : Control
     public event Action<string>? WorldAction;
     public string Page {get;private set;}="login";
     public uint TargetId {get;set;}
-    public bool ModalOpen=>_modal.Visible;
+    public bool ModalOpen=>_modal?.Visible==true;
     public bool TextFocused=>GetViewport().GuiGetFocusOwner() is LineEdit or TextEdit;
     private Control _page=null!,_modal=null!;
     private Label _status=null!,_hero=null!,_stats=null!,_location=null!,_mapTitle=null!,_target=null!,_quest=null!,_chatLog=null!,_network=null!;
@@ -27,6 +27,7 @@ public partial class GameUi : Control
     private bool _musicMuted;
     public override void _Ready()
     {
+        if(WantedEnvelopeProbeOnly)return;
         Theme=Ui.MakeTheme();Ui.Fill(this);MouseFilter=MouseFilterEnum.Ignore;
         _page=new Control{MouseFilter=MouseFilterEnum.Ignore};AddChild(_page);Ui.Fill(_page);
         _modal=new Control{Visible=false,MouseFilter=MouseFilterEnum.Stop};AddChild(_modal);Ui.Fill(_modal);
@@ -55,7 +56,8 @@ public partial class GameUi : Control
         if(_username.Text.Trim().Length<3||_password.Text.Length<8){SetStatus("账号至少3位，测试密码至少8位",true);return;}
         SetStatus(register?"正在创建账号…":"正在连接服务器…");Authenticate?.Invoke(_username.Text.Trim(),_password.Text,register);
     }
-    public void ShowCharacters(IReadOnlyList<CharacterSummary> characters,string username,IReadOnlyList<CharacterSummary>? archived=null)=>ShowSourceCharacters(characters,username,archived);
+    public void ShowCharacters(IReadOnlyList<CharacterSummary> characters,string username,IReadOnlyList<CharacterSummary>? archived=null)
+    {if(WantedEnvelopeProbeOnly){Page="characters";_sourceActiveCharacters=characters.ToArray();return;}ShowSourceCharacters(characters,username,archived);}
     public void ShowWorld()=>BuildSourceWorld();
     private static void AddMenu(Node parent,string text,string icon,Action action,string name)
     {var b=Ui.IconButton(text,icon,action,new Vector2(138,38));b.Name=name;b.AddThemeFontSizeOverride("font_size",17);parent.AddChild(b);}

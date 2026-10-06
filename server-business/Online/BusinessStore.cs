@@ -3,6 +3,8 @@ using System.Text.Json.Serialization;
 using Jianxia2.Shared;
 using Jianxia2.BusinessScripts;
 using Jianxia2.BusinessHost.Training;
+using Jianxia2.BusinessHost.WantedQuest;
+using Jianxia2.BusinessHost.MonsterConfiguration;
 namespace Jianxia2.BusinessHost;
 
 internal sealed class LocalAccount
@@ -18,6 +20,9 @@ internal sealed class OnlineState
     // Additive optional field: old saves contain no training rounds. This never
     // supplies missing production actor HP or combat initialization values.
     public Dictionary<uint,StoredTrainingRound> Training{get;set;}=[];
+    // Absent in older saves means no trusted wanted-dialogue assignment.
+    // It never supplies missing tasks, native monster attributes or kill rights.
+    public Dictionary<uint,StoredWantedAssignment> Wanted{get;set;}=[];
 }
 public sealed class ImportedEconomy
 {
@@ -60,6 +65,7 @@ internal sealed class BusinessStore:IDisposable
         if(s.Gameplay.Actors.Count!=s.Characters.Count||s.Characters.Values.GroupBy(c=>c.Account).Any(g=>g.Count()>4))throw new InvalidDataException("online_character_membership");
         if(MetadataBytes(s)>MetadataLimit)throw new InvalidDataException("online_metadata_budget");
         TrainingService.Validate(s.Training,s);
+        WantedDialogueService.Validate(s.Wanted,s);
     }
     internal void Save()=>Write(State);
     private void Write(OnlineState state)
@@ -80,6 +86,13 @@ internal sealed class BusinessStore:IDisposable
             uint id=next.NextCharacterId;next.NextCharacterId=checked(id+1);next.Characters.Add(id,new(id,entry.Account,entry.Name,input.ProvenanceKind,input.ProvenanceDescription,entry.AuthorizedBusinessNpcs.ToList()));
             next.Gameplay.Actors.Add(id,new(){Id=id,Generation=1,Level=entry.Level,Map=entry.Map,X=entry.X,Y=entry.Y,Skills=entry.Skills.ToDictionary(s=>s.Id),Economy=entry.Economy is null?null:new(){Cash=entry.Economy.Cash,ForgetTask1941=entry.Economy.ForgetTask1941,Skill3Recipes=entry.Economy.Skill3Recipes?.ToList()},Travel=entry.Travel is null?null:new(){FightState=entry.Travel.FightState,PartyId=entry.Travel.PartyId,InteractionDomain=entry.Travel.InteractionDomain}});added.Add(id);
         }
+        Write(next);State=next;return added;
+    }
+    internal IReadOnlyList<uint> ImportWanted(TrustedWantedImport input,WantedKillerCatalog catalog)
+    {
+        // Same stop-only exclusive store lease and whole-snapshot commit as actor import.
+        OnlineState next=JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State,Json),Json)!;
+        var added=WantedDialogueService.Import(next,input,catalog);
         Write(next);State=next;return added;
     }
     public void Dispose()=>_lease.Dispose();

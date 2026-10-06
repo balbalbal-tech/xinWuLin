@@ -1,0 +1,112 @@
+{
+  "validatedUtc": "2026-10-06T04:34:26Z",
+  "scope": "New WantedLuaVm / wanted_lua.c scalar bridge on official Lua 5.5.1; no original GS binary or VM execution",
+  "passed": true,
+  "managed": {
+    "groups": 16,
+    "assertions": 493,
+    "checks": [
+      {
+        "name": "codec: bit-exact scalar and raw GBK round trip",
+        "passed": true
+      },
+      {
+        "name": "codec: count, string, and exact 32768-byte boundaries",
+        "passed": true
+      },
+      {
+        "name": "codec: all truncations and malformed scalar domains",
+        "passed": true
+      },
+      {
+        "name": "codec: strict integer conversions",
+        "passed": true
+      },
+      {
+        "name": "real ABI: official version and scalar reply-to-argument round trip",
+        "passed": true
+      },
+      {
+        "name": "real ABI: native argument caps and exact-cap reply",
+        "passed": true
+      },
+      {
+        "name": "real ABI: invalid managed replies are caught before native return",
+        "passed": true
+      },
+      {
+        "name": "real ABI: thrown callbacks and throwing Message getter remain contained",
+        "passed": true
+      },
+      {
+        "name": "real ABI: callback reentry, active disposal, and disposed guards",
+        "passed": true
+      },
+      {
+        "name": "sandbox: complete entry and host API allowlists",
+        "passed": true
+      },
+      {
+        "name": "sandbox: embedded NUL cannot alias an allowed entry",
+        "passed": true
+      },
+      {
+        "name": "sandbox: unavailable libraries and non-scalar API arguments",
+        "passed": true
+      },
+      {
+        "name": "sandbox: context tampering and load-time host call rejection",
+        "passed": true
+      },
+      {
+        "name": "sandbox: text-only loading, source cap, and one-shot load",
+        "passed": true
+      },
+      {
+        "name": "budgets: infinite load/run and bounded memory exhaustion",
+        "passed": true
+      },
+      {
+        "name": "lifetime: callback survives GC and concurrent calls serialize",
+        "passed": true
+      }
+    ],
+    "buildWarnings": 0,
+    "buildErrors": 0
+  },
+  "native": {
+    "suite": "WantedLuaBridge native ASan/UBSan",
+    "passed": true,
+    "checks": 35748,
+    "protectedRuns": 7059,
+    "callbacks": 9034,
+    "repeatedLifetimes": 250,
+    "sanitizers": [
+      "address",
+      "undefined"
+    ],
+    "leakSanitizer": false,
+    "stderrBytes": 0
+  },
+  "officialSourceSha256": "1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce",
+  "sourceSha256": {
+    "server-business/ModernLua/WantedLuaVm.cs": "8623beca0b67c38af8c45cb074b8a7a15796d906a959b97640f5bb1a7bddba44",
+    "server-business/ModernLua/LuaVm.cs": "76cb510974fd158e7e40d1afddef5c6ae4b5a3cd0b0a946405033ae96877b827",
+    "server-business/ModernLua/native/wanted_lua.c": "afcae631b7d787e536a03b27abaf8cd7b839147453e0e2837c768c7757148968",
+    "server-business/ModernLua/native/business_lua.c": "e75ea2b358c974b0a65c5520ad9bf9157cedd6ef1b8769fabcf47a69c833c863",
+    "tests/WantedLuaBridge/Program.cs": "1e3284783b2cb721795db078b7c9a07da9aa41251fecaf8a2607fd9c076451b3",
+    "tests/WantedLuaBridge/native_bridge_test.c": "8789717fc53723623e9f6a2ad3a6ed00b032fc63e785afb8f57e49faec9e3005",
+    "tests/WantedLuaBridge/run_native.py": "f4933f3d5da926a0feaa175b5a73e09e656b9395df78672f565732c2bcc439b8",
+    "tests/WantedLuaBridge/WantedLuaBridge.Tests.csproj": "49229dfa3793b3c0cb68c00945672b2c50803912950c6150b9fcc4fe8ac0d2f4"
+  },
+  "regression": {
+    "issue": "Embedded NUL in managed entry name was truncated at P/Invoke and executed a whitelisted prefix",
+    "status": "Production owner rejected NUL before marshalling; final managed regression passes"
+  },
+  "limits": [
+    "No LeakSanitizer result",
+    "No original GS VM equivalence claim",
+    "No gameplay, persistence, client, or combat acceptance",
+    "Raw native handle ownership is trusted; managed active-dispose guard is tested"
+  ]
+}

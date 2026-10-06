@@ -9,9 +9,12 @@ using System.Threading.Channels;
 using Jianxia2.BusinessScripts;
 using Jianxia2.Shared;
 using Jianxia2.BusinessHost.Training;
+using Jianxia2.BusinessHost.WantedQuest;
+using Jianxia2.BusinessHost.MonsterConfiguration;
 namespace Jianxia2.BusinessHost;
 
-public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001);
+public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001,
+    string? WantedSourceRoot=null,string? WantedCatalogRoot=null);
 public sealed class BusinessServer:IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
@@ -25,6 +28,8 @@ public sealed class BusinessServer:IAsyncDisposable
     internal NpcLearningService Npc=>_npc;internal BusinessStore Store=>_store;
     private readonly TrainingService _training;
     internal TrainingService Training=>_training;
+    private readonly WantedDialogueService? _wanted;
+    internal WantedDialogueService? Wanted=>_wanted;
     public BusinessServer(BusinessServerOptions options,TimeProvider? time=null)
     {
         if(options.Port is <0 or >65535)throw new ArgumentOutOfRangeException(nameof(options));_time=time??TimeProvider.System;
@@ -33,6 +38,16 @@ public sealed class BusinessServer:IAsyncDisposable
         try{_store=new(options.SaveDirectory);}catch{_worlds.Dispose();throw;}
         try{_npc=new(options.ScriptData,_store.State.Gameplay,Path.Combine(options.SaveDirectory,"business-history"),s=>{if(!ReferenceEquals(s,_store.State.Gameplay))throw new InvalidOperationException("snapshot_owner_mismatch");_store.Save();},_worlds,_time);}catch{_store.Dispose();_worlds.Dispose();throw;}
         _training=new(_store,_npc);
+        try
+        {
+            if(options.WantedSourceRoot is not null||options.WantedCatalogRoot is not null)
+            {
+                if(options.WantedSourceRoot is null||options.WantedCatalogRoot is null)throw new InvalidDataException("wanted_source_and_catalog_required");
+                _wanted=new(_store.State,WantedKillerCatalog.Load(options.WantedCatalogRoot),options.WantedSourceRoot,_store.Save,_time);
+            }
+            else if(_store.State.Wanted.Count!=0)throw new InvalidDataException("wanted_sources_required_for_loaded_assignments");
+        }
+        catch{_npc.Dispose();_store.Dispose();_worlds.Dispose();throw;}
         _listener=new TcpListener(IPAddress.Loopback,options.Port);
     }
     public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;_accept=Task.Run(AcceptLoop);return Task.CompletedTask;}}
@@ -128,6 +143,16 @@ public sealed class BusinessServer:IAsyncDisposable
             var actor=new ActorToken(cid,_store.State.Gameplay.Actors[cid].Generation);
             switch(packet.Opcode)
             {
+                case WantedOp.StateRequest:Read<EmptyRequest>(packet);WantedReply(p,packet.Opcode,id,RequireWanted().State(cid));break;
+                case WantedOp.Open:
+                    var wantedOpen=Read<WantedOpenRequest>(packet);
+                    if(wantedOpen.AssignmentId is not{Length:64}||wantedOpen.TargetGeneration<1||wantedOpen.Revision<1)throw new InvalidDataException("malformed_payload");
+                    WantedReply(p,packet.Opcode,id,RequireWanted().Open(cid,wantedOpen));break;
+                case WantedOp.Choose:
+                    var wantedChoose=Read<WantedChooseRequest>(packet);
+                    if(wantedChoose.AssignmentId is not{Length:64}||wantedChoose.Session is not{Length:64}||wantedChoose.Option is not{Length:64}||wantedChoose.DialogueRevision<1)throw new InvalidDataException("malformed_payload");
+                    WantedReply(p,packet.Opcode,id,RequireWanted().Choose(cid,wantedChoose));break;
+                case WantedOp.Close:Read<EmptyRequest>(packet);var wantedClosed=RequireWanted().Close(cid);p.ClearReplies();WantedReply(p,packet.Opcode,id,wantedClosed);break;
                 case TrainingOp.StateRequest:Read<EmptyRequest>(packet);Send(p,TrainingOp.Reply,_training.Read(cid,packet.Opcode,id));break;
                 case TrainingOp.Start:Send(p,TrainingOp.Reply,_training.Start(cid,Read<TrainingCommandRequest>(packet),packet.Opcode,id));break;
                 case TrainingOp.Strike:Send(p,TrainingOp.Reply,_training.Strike(cid,Read<TrainingCommandRequest>(packet),packet.Opcode,id));break;
@@ -149,6 +174,8 @@ public sealed class BusinessServer:IAsyncDisposable
         finally{if(p.Capture is { } frames){p.Cache(id,packet.Opcode,hash,frames);p.Capture=null;}}
     }
     private static void CheckNpc(BusinessNpcIdentity? npc){if(npc is null||npc.Key!=NpcLearningService.LiFengShou.Token.Key||npc.Generation!=NpcLearningService.LiFengShou.Token.Generation)throw new InvalidOperationException("unknown_or_stale_npc");}
+    private WantedDialogueService RequireWanted()=>_wanted??throw new InvalidOperationException("wanted_source_profile_not_enabled");
+    private static void WantedReply(Peer p,ushort op,string id,WantedReply reply)=>Send(p,WantedOp.Reply,reply with{RequestId=id,RequestOpcode=op});
     private void Authenticate(Peer p,AuthRequest request,bool register,string id)
     {
         if(Now-p.AuthWindow>=60000){p.AuthWindow=Now;p.AuthAttempts=0;}if(++p.AuthAttempts>10){AuthFailure(p,id,"auth_rate_limited");return;}
@@ -182,7 +209,7 @@ public sealed class BusinessServer:IAsyncDisposable
     }
     private void Unselect(Peer p)
     {
-        if(p.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==p.Id){_npc.Detach(new(id,_store.State.Gameplay.Actors[id].Generation));_selected.Remove(id);}p.Character=null;
+        if(p.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==p.Id){_npc.Detach(new(id,_store.State.Gameplay.Actors[id].Generation));_wanted?.Detach(id);_selected.Remove(id);}p.Character=null;
     }
     private bool HasContactGrant(uint id)=>_store.State.Characters[id].AuthorizedBusinessNpcs.Contains(NpcLearningService.LiFengShou.Token.Key);
     private void State(Peer p,string id)
@@ -245,6 +272,7 @@ public sealed class BusinessServer:IAsyncDisposable
             lock(_gate)
             {
                 try{if(!_npc.Checkpoint())errors.Add(ExceptionDispatchInfo.Capture(new IOException("shutdown_snapshot_failed")));}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                try{_wanted?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_npc.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_store.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_worlds.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}

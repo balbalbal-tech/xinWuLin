@@ -1,0 +1,33 @@
+
+/workspace/scratch/82170c2f696a/inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004e76e0 <_ZN12KNpcTemplateD1Ev@@Base+0xef36>:
+  4e76e0:	55                   	push   rbp
+  4e76e1:	48 89 e5             	mov    rbp,rsp
+  4e76e4:	53                   	push   rbx
+  4e76e5:	48 83 ec 38          	sub    rsp,0x38
+  4e76e9:	48 89 7d d8          	mov    QWORD PTR [rbp-0x28],rdi
+  4e76ed:	89 75 d4             	mov    DWORD PTR [rbp-0x2c],esi
+  4e76f0:	89 55 d0             	mov    DWORD PTR [rbp-0x30],edx
+  4e76f3:	89 4d cc             	mov    DWORD PTR [rbp-0x34],ecx
+  4e76f6:	44 89 45 c8          	mov    DWORD PTR [rbp-0x38],r8d
+  4e76fa:	c7 45 ec 00 00 00 00 	mov    DWORD PTR [rbp-0x14],0x0
+  4e7701:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  4e7705:	48 8d 98 f8 68 00 00 	lea    rbx,[rax+0x68f8]
+  4e770c:	8b 75 c8             	mov    esi,DWORD PTR [rbp-0x38]
+  4e770f:	8b 4d cc             	mov    ecx,DWORD PTR [rbp-0x34]
+  4e7712:	8b 55 d0             	mov    edx,DWORD PTR [rbp-0x30]
+  4e7715:	8b 45 d4             	mov    eax,DWORD PTR [rbp-0x2c]
+  4e7718:	41 89 f0             	mov    r8d,esi
+  4e771b:	89 c6                	mov    esi,eax
+  4e771d:	48 89 df             	mov    rdi,rbx
+  4e7720:	e8 ed ea 2f 00       	call   7e6212 <_Z25g_MissionTimerCallBackFunPvPc@@Base+0x6f84>
+  4e7725:	89 45 ec             	mov    DWORD PTR [rbp-0x14],eax
+  4e7728:	8b 45 ec             	mov    eax,DWORD PTR [rbp-0x14]
+  4e772b:	48 83 c4 38          	add    rsp,0x38
+  4e772f:	5b                   	pop    rbx
+  4e7730:	c9                   	leave
+  4e7731:	c3                   	ret

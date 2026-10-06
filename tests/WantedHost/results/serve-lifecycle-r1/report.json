@@ -1,0 +1,31 @@
+{
+  "scenarios": 4,
+  "passed": [
+    {
+      "mode": "stdin-stop",
+      "passed": true,
+      "credentialsRemoved": true,
+      "accountStoresRemoved": true
+    },
+    {
+      "mode": "stdin-eof",
+      "passed": true,
+      "credentialsRemoved": true,
+      "accountStoresRemoved": true
+    },
+    {
+      "mode": "SIGTERM",
+      "passed": true,
+      "credentialsRemoved": true,
+      "accountStoresRemoved": true
+    },
+    {
+      "mode": "startup-failure",
+      "passed": true,
+      "credentialsRemoved": true,
+      "accountStoresRemoved": true
+    }
+  ],
+  "hostAssemblySha256": "f356ef9bda7a51a776887ade60efc373dc6d9b1e9981d3cca0af371ee16a74d7",
+  "credentialOrSaveFilesRetained": false
+}

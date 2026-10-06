@@ -28,7 +28,7 @@ with tarfile.open(archive, 'r:gz') as tar:
 source = build/'lua-5.5.1'/'src'
 bridge = root/'server-business/ModernLua/native/business_lua.c'
 command = ['cc','-std=c99','-O2','-fPIC','-fvisibility=hidden','-shared','-Wall','-Wextra','-Werror',
-           '-I'+str(source),str(bridge)]
+           '-I'+str(source),str(bridge),str(bridge.with_name('wanted_lua.c'))]
 excluded = {'lua.c','luac.c','linit.c','lbaselib.c','lcorolib.c','ldblib.c','liolib.c',
             'lmathlib.c','loadlib.c','loslib.c','lutf8lib.c'}
 command += [str(f) for f in sorted(source.glob('*.c')) if f.name not in excluded]
@@ -38,6 +38,7 @@ subprocess.run(command, check=True)
 notice = build/'lua-5.5.1'/'doc'/'readme.html'
 (out/'LUA-5.5.1-README.html').write_bytes(notice.read_bytes())
 report = dict(lua='5.5.1',url=URL,sourceSha256=SHA256,bridgeSha256=hashlib.sha256(bridge.read_bytes()).hexdigest(),
+              wantedBridgeSha256=hashlib.sha256(bridge.with_name('wanted_lua.c').read_bytes()).hexdigest(),
               librarySha256=hashlib.sha256(library.read_bytes()).hexdigest(),library=str(library),command=command)
 (out/'build.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))

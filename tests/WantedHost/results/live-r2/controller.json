@@ -1,0 +1,290 @@
+{
+  "success": true,
+  "stage": "complete",
+  "assertions": 26,
+  "error": null,
+  "mode": "real-server-headless-production-controller",
+  "uiRendered": false,
+  "sourceAssetsTested": false,
+  "engine": "4.6.3-stable (official)",
+  "transport": "production GameConnection to separately running real BusinessServer; real authenticated owner and trusted test import",
+  "trace": [
+    {
+      "stage": "read-imported-state",
+      "RequestOpcode": 1940,
+      "CharacterId": 1,
+      "Generation": 1,
+      "ScriptSucceeded": true,
+      "Saved": true,
+      "Code": "",
+      "revision": 1,
+      "tasks": {
+        "1100": 1,
+        "1105": 8801
+      },
+      "timer500Active": true,
+      "target": {
+        "Generation": 3,
+        "ScriptBinding": "\\script\\task\\killer\\killer_talk.lua",
+        "LifetimeSeconds": 450,
+        "Active": true
+      },
+      "events": []
+    },
+    {
+      "stage": "open-source-dialogue",
+      "RequestOpcode": 1941,
+      "CharacterId": 1,
+      "Generation": 1,
+      "ScriptSucceeded": true,
+      "Saved": true,
+      "Code": "",
+      "revision": 2,
+      "tasks": {
+        "1100": 1,
+        "1105": 8801
+      },
+      "timer500Active": true,
+      "target": {
+        "Generation": 3,
+        "ScriptBinding": "\\script\\task\\killer\\killer_talk.lua",
+        "LifetimeSeconds": 450,
+        "Active": true
+      },
+      "events": [
+        {
+          "Sequence": 1,
+          "Kind": "Say",
+          "TaskId": 0,
+          "Value": 2
+        }
+      ]
+    },
+    {
+      "stage": "choose-source-option",
+      "RequestOpcode": 1942,
+      "CharacterId": 1,
+      "Generation": 1,
+      "ScriptSucceeded": true,
+      "Saved": true,
+      "Code": "",
+      "revision": 3,
+      "tasks": {
+        "1100": 2,
+        "1105": 8801
+      },
+      "timer500Active": false,
+      "target": {
+        "Generation": 3,
+        "ScriptBinding": "",
+        "LifetimeSeconds": 0,
+        "Active": false
+      },
+      "events": [
+        {
+          "Sequence": 2,
+          "Kind": "Random",
+          "TaskId": 0,
+          "Value": 91
+        },
+        {
+          "Sequence": 3,
+          "Kind": "Say",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 4,
+          "Kind": "SetTask",
+          "TaskId": 1100,
+          "Value": 2
+        },
+        {
+          "Sequence": 5,
+          "Kind": "TaskTip",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 6,
+          "Kind": "GetTrigger",
+          "TaskId": 0,
+          "Value": 9501
+        },
+        {
+          "Sequence": 7,
+          "Kind": "RemoveTrigger",
+          "TaskId": 0,
+          "Value": 9501
+        },
+        {
+          "Sequence": 8,
+          "Kind": "SetNpcScript",
+          "TaskId": 0,
+          "Value": 8801
+        },
+        {
+          "Sequence": 9,
+          "Kind": "SetNpcLifeTime",
+          "TaskId": 0,
+          "Value": 0
+        }
+      ]
+    },
+    {
+      "stage": "refresh-saved-state",
+      "RequestOpcode": 1940,
+      "CharacterId": 1,
+      "Generation": 1,
+      "ScriptSucceeded": true,
+      "Saved": true,
+      "Code": "",
+      "revision": 3,
+      "tasks": {
+        "1100": 2,
+        "1105": 8801
+      },
+      "timer500Active": false,
+      "target": {
+        "Generation": 3,
+        "ScriptBinding": "",
+        "LifetimeSeconds": 0,
+        "Active": false
+      },
+      "events": [
+        {
+          "Sequence": 1,
+          "Kind": "Say",
+          "TaskId": 0,
+          "Value": 2
+        },
+        {
+          "Sequence": 2,
+          "Kind": "Random",
+          "TaskId": 0,
+          "Value": 91
+        },
+        {
+          "Sequence": 3,
+          "Kind": "Say",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 4,
+          "Kind": "SetTask",
+          "TaskId": 1100,
+          "Value": 2
+        },
+        {
+          "Sequence": 5,
+          "Kind": "TaskTip",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 6,
+          "Kind": "GetTrigger",
+          "TaskId": 0,
+          "Value": 9501
+        },
+        {
+          "Sequence": 7,
+          "Kind": "RemoveTrigger",
+          "TaskId": 0,
+          "Value": 9501
+        },
+        {
+          "Sequence": 8,
+          "Kind": "SetNpcScript",
+          "TaskId": 0,
+          "Value": 8801
+        },
+        {
+          "Sequence": 9,
+          "Kind": "SetNpcLifeTime",
+          "TaskId": 0,
+          "Value": 0
+        }
+      ]
+    },
+    {
+      "stage": "relogin-and-confirm",
+      "RequestOpcode": 1940,
+      "CharacterId": 1,
+      "Generation": 1,
+      "ScriptSucceeded": true,
+      "Saved": true,
+      "Code": "",
+      "revision": 3,
+      "tasks": {
+        "1100": 2,
+        "1105": 8801
+      },
+      "timer500Active": false,
+      "target": {
+        "Generation": 3,
+        "ScriptBinding": "",
+        "LifetimeSeconds": 0,
+        "Active": false
+      },
+      "events": [
+        {
+          "Sequence": 1,
+          "Kind": "Say",
+          "TaskId": 0,
+          "Value": 2
+        },
+        {
+          "Sequence": 2,
+          "Kind": "Random",
+          "TaskId": 0,
+          "Value": 91
+        },
+        {
+          "Sequence": 3,
+          "Kind": "Say",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 4,
+          "Kind": "SetTask",
+          "TaskId": 1100,
+          "Value": 2
+        },
+        {
+          "Sequence": 5,
+          "Kind": "TaskTip",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 6,
+          "Kind": "GetTrigger",
+          "TaskId": 0,
+          "Value": 9501
+        },
+        {
+          "Sequence": 7,
+          "Kind": "RemoveTrigger",
+          "TaskId": 0,
+          "Value": 9501
+        },
+        {
+          "Sequence": 8,
+          "Kind": "SetNpcScript",
+          "TaskId": 0,
+          "Value": 8801
+        },
+        {
+          "Sequence": 9,
+          "Kind": "SetNpcLifeTime",
+          "TaskId": 0,
+          "Value": 0
+        }
+      ]
+    }
+  ],
+  "limits": "Presentation suppressed; no original UI, fonts, models, screenshots, mouse, formal combat, kill or drop validation. Test host owns deterministic source draw; production client sends only opaque server options."
+}

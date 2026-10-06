@@ -1,0 +1,122 @@
+{
+  "review": "finite static-only task write boundary",
+  "elf_sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+  "elf_bytes": 26589960,
+  "source_repository": "balbalbal-tech/gs",
+  "source_commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "source_path": "settings/player/taskid_status.txt",
+  "source_local_file": "taskid_status.original.txt",
+  "source_git_blob": "c9d93bd498498e5870c5fec3647bc56a99939987",
+  "source_sha256": "703bb89236cf50c6eca0d72a5ed34180d9c9630925aed6c1c1244820ea66cbcd",
+  "source_bytes": 139423,
+  "source_encoding": "GBK, original CRLF preserved",
+  "source_lines": 5902,
+  "task0_line": 3,
+  "task0_fields": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "",
+    "old system",
+    "记录任务值"
+  ],
+  "task_id_sequence": [
+    0,
+    5899
+  ],
+  "task0_permission": 0,
+  "ranges": [
+    {
+      "name": "task-config-singleton.asm.txt",
+      "start_va": "0x7e6cd4",
+      "end_va_exclusive": "0x7e6d76",
+      "file_offset": "0x3e6cd4",
+      "byte_count": 162,
+      "sha256": "5b9293bb0236401b9ea679e3e019d20e831a2bbbd845910eb4012ed92cde4bf1",
+      "artifact_sha256": "4d4c7677de269883d4cd72305bdc4976fbb5f63f22c7373a2b3c1e57ed5938ea"
+    },
+    {
+      "name": "task-config-init-load.asm.txt",
+      "start_va": "0x7e6d76",
+      "end_va_exclusive": "0x7e70d8",
+      "file_offset": "0x3e6d76",
+      "byte_count": 866,
+      "sha256": "f9fc36dfdeab27afc54cc4cf0be24cc736877e99dc496c5d155d19bce9649126",
+      "artifact_sha256": "d6c234b1cbe18866091ce05a2d58418110ae7f7dbae000653b526ff8656606f8"
+    },
+    {
+      "name": "task-store.asm.txt",
+      "start_va": "0x7e6212",
+      "end_va_exclusive": "0x7e64fe",
+      "file_offset": "0x3e6212",
+      "byte_count": 748,
+      "sha256": "8bdf16e872afd62b718cfe68e4713f6ca8eb9b018ac7a71e3b414337bf560fec",
+      "artifact_sha256": "0d411f2a6651f77d6874934420a74782697b5f8fa546ca3a678dbecc2cf0a6dd"
+    },
+    {
+      "name": "task-access-getter.asm.txt",
+      "start_va": "0x7ed03c",
+      "end_va_exclusive": "0x7ed086",
+      "file_offset": "0x3ed03c",
+      "byte_count": 74,
+      "sha256": "cf6592bb620c52ea02b13caa661628e91ff991f422dd9b2b89ca47330eb479d2",
+      "artifact_sha256": "2c4e9487fe1e228b0d341e9f2b06d9d63ddd2446c032d8008bb5a6e7024442fe"
+    },
+    {
+      "name": "player-settask-wrapper.asm.txt",
+      "start_va": "0x4e76e0",
+      "end_va_exclusive": "0x4e7732",
+      "file_offset": "0xe76e0",
+      "byte_count": 82,
+      "sha256": "57d2ecf77c6b6266740bfc7b6c45519d745067f96e73c9e4bed6aed34551a807",
+      "artifact_sha256": "04707671ba0b68ebd9b9065b58b279a9f8868e4a5e87ab095151b576bee2ad69"
+    },
+    {
+      "name": "lua-settask-entry.asm.txt",
+      "start_va": "0xe3b60b",
+      "end_va_exclusive": "0xe3b83b",
+      "file_offset": "0xa3b60b",
+      "byte_count": 560,
+      "sha256": "7dda83bd401f1f9855925bb083ff678494003d5bfe8e7b2f203e976c6b966b7c",
+      "artifact_sha256": "b42818dd05fed39e2b659c64157b8b518b7c022b701ac6f17f124610195fb7c6"
+    },
+    {
+      "name": "task-config-load-callsite.asm.txt",
+      "start_va": "0x4b0d3b",
+      "end_va_exclusive": "0x4b0d48",
+      "file_offset": "0xb0d3b",
+      "byte_count": 13,
+      "sha256": "25d25d4442105e597ab69b2742aae993faded0c984432683bff9c9fd140e3719",
+      "artifact_sha256": "8b4d10cf2389c02e251039833bf585e9e463ce2d6ebdeeada24294b64e2904d4"
+    },
+    {
+      "name": "task-config-reset-callsite.asm.txt",
+      "start_va": "0x4b122e",
+      "end_va_exclusive": "0x4b123b",
+      "file_offset": "0xb122e",
+      "byte_count": 13,
+      "sha256": "cac8ddfc17b199d6909815951db6116fd3658f0cc2b16e023c8ac4965759df05",
+      "artifact_sha256": "60cb9fa3dc1be42b3bf7833860c3d085dfb7eddee3d8e84e8651ac4782e04a49"
+    },
+    {
+      "name": "task-config-field-strings.hex.txt",
+      "start_va": "0x1401e18",
+      "end_va_exclusive": "0x1401e73",
+      "file_offset": "0x1001e18",
+      "byte_count": 91,
+      "sha256": "a138d2cce5f15b69a4c5a76b226a95c3e84d541c937db3d98d3a31d7cf8868a4",
+      "artifact_sha256": "9bac080e58b4d2593d687718bd0691649ccf8b38f8a2be1ac52d98ee0dc708b5"
+    },
+    {
+      "name": "task-store-strings.hex.txt",
+      "start_va": "0x1401c00",
+      "end_va_exclusive": "0x1401c8b",
+      "file_offset": "0x1001c00",
+      "byte_count": 139,
+      "sha256": "391477cb4aabaeebe911a52159a0985044cda6af3fe805a4e83af74811c65970",
+      "artifact_sha256": "858c7172bc93ca7f363916790c78eaffde35355423a25f414dbbbd4cea8dfe88"
+    }
+  ],
+  "elf_input": "Supply a separately verified data file with --elf; no executable is distributed or run."
+}

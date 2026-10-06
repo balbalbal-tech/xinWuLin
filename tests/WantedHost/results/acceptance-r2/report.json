@@ -1,0 +1,45 @@
+{
+  "scenarios": 12,
+  "assertions": 323,
+  "passed": [
+    "trusted-import-exact-source-tuple-and-single-store",
+    "real-tcp-auth-selection-ownership-strict-payloads",
+    "original-surrender-draw-91-persistent-order-and-relogin",
+    "original-surrender-draw-100-persistent-order-and-relogin",
+    "draw-90-preserves-source-prefix-without-combat-or-rewards",
+    "original-task-and-target-guard-does-not-draw",
+    "stale-expired-generation-and-revision-capabilities",
+    "replace-close-logout-relogin-revoke-dialogue-capabilities",
+    "failed-reservation-never-enters-random-or-source-effects",
+    "failed-random-checkpoint-remains-blocked-after-recovery",
+    "durable-interrupted-reservation-reload-prevents-reroll",
+    "older-save-without-wanted-preserves-business-and-training"
+  ],
+  "transport": "actual loopback TCP through BusinessServer and one BusinessStore",
+  "authentication": "real isolated local registration and password login; random memory-only fixture passwords",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceRuntime": "official Lua 5.5.1 finite GBK wanted main/Fight/Exit module",
+  "fixture": "NEW explicit logical audited target context; no spawned world monster or original combat actor",
+  "verifiedTuple": {
+    "level": 70,
+    "killerId": 1036,
+    "positionId": 1001,
+    "map": 204,
+    "x": 1453,
+    "y": 3468,
+    "rawArguments": [
+      204,
+      1453,
+      3468,
+      -1,
+      1,
+      1,
+      450
+    ]
+  },
+  "boundaries": [
+    "No original GS process executed",
+    "No original monster HP, movement, combat, kill attribution or rewards implemented",
+    "No credentials, credential hashes, tokens or save snapshots exported"
+  ]
+}

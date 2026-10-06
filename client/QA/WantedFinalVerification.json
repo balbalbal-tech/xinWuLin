@@ -1,0 +1,49 @@
+{
+  "success": true,
+  "clientBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "serialized": true
+  },
+  "envelope": {
+    "assertions": 54,
+    "report": "client/QA/WantedEnvelopeReport.json",
+    "sha256": "83a478f4c0fb1ea535fd8b18132f37723c0eb9bc0f87f5c036faa02fc1925109"
+  },
+  "realServerController": {
+    "assertions": 26,
+    "controllerReport": "tests/WantedHost/results/live-r2/controller.json",
+    "runnerReport": "tests/WantedHost/results/live-r2/runner.json",
+    "sourceHashManifest": "tests/WantedHost/results/live-r2/source-hashes.json",
+    "controllerReportSha256": "13ffaead32d303e911d4f023e3438932d1a14419ef17edfd52aa4f7000b7e17e",
+    "runnerReportSha256": "a638e0053aaa55de248d87e017368a96ce49145bb301fa0e885626eff7da94e5",
+    "sourceHashManifestSha256": "1432c56221f978124987f00b3fd26ae3cac465aa69f36ad66ac3ab635f7b1986"
+  },
+  "sourceAndAssemblyHashVerification": {
+    "checked": 89,
+    "mismatches": [],
+    "matchesFinalSource": true
+  },
+  "reviewFixes": [
+    "reject null required presentation strings before clearing pending",
+    "only Open and Choose replies may contain a dialogue",
+    "reject malformed ActionResult version/request/error before shared pending mutation"
+  ],
+  "uiRendered": false,
+  "sourceAssetsTested": false,
+  "originalUiAcceptance": "not_run_missing_original_assets",
+  "missingUiPaths": [
+    "client/assets/ui/source/UI_BG_2_75b384c0e0.png",
+    "client/assets/ui/source/UI_BG_5_18edb99587.png",
+    "client/assets/ui/source/UI_BG_9edae7ec1a.png",
+    "client/assets/ui/source/UI_Icon_0329f7e3ca.png",
+    "client/assets/ui/source/bgcuiyan_5399afd2f2.png",
+    "client/assets/ui/source/bgcuiyan_xj_4402ecb596.png",
+    "client/assets/ui/source/loginbg_56e1d41520.png",
+    "client/assets/ui/source/simhei_aa4560dd8f.ttf",
+    "client/assets/fonts/simhei.ttf",
+    "client/assets/ui/loginbg.png"
+  ],
+  "limits": "No original UI/model/pixel acceptance, formal combat, kill, movement or rewards. Real source surrender run uses deterministic draw only inside explicit test host.",
+  "pathsRelativeTo": "target project root"
+}

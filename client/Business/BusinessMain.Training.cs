@@ -24,7 +24,7 @@ public partial class BusinessMain
     }
     private void EnterTraining()
     {
-        if (_inTraining || !_authenticated || _leaving || _selected == 0 || _cachedBusinessState?.CharacterId != _selected || _ui.Page != "business") return;
+        if (_inTraining || _inWanted || !_authenticated || _leaving || _selected == 0 || _cachedBusinessState?.CharacterId != _selected || _ui.Page != "business") return;
         CloseDialogue(); _ui.CloseBusinessLocally(); _stationClick.Cancel(); _station.Clear(false);
         _trainingEpoch++; _inTraining = true; _trainingReply = null; _pendingTraining = null;
         _ui.ShowTraining(); _training.Bind(); RequestTraining(TrainingOp.StateRequest);
@@ -42,7 +42,7 @@ public partial class BusinessMain
         RetireTraining();
         if (!_authenticated || _selected == 0) return;
         if (_cachedBusinessState is { } state && state.CharacterId == _selected)
-        { _ui.ShowBusinessState(state); _station.Bind(state, _authenticationGeneration); }
+        { _ui.ShowBusinessState(state); if(!WantedEnvelopeProbeOnly)_station.Bind(state, _authenticationGeneration); }
         Send(BusinessOp.StateRequest, new EmptyRequest());
     }
     private void RequestTraining(ushort opcode)
@@ -110,7 +110,8 @@ public partial class BusinessMain
         bool changed = _cachedBusinessState is { } old && (old.CharacterId != state.CharacterId || old.Generation != state.Generation);
         _cachedBusinessState = state;
         if (_inTraining && changed) RetireTraining();
-        if (!_inTraining) { _ui.ShowBusinessState(state); _station.Bind(state, _authenticationGeneration); }
+        if (_inWanted && changed) RetireWanted();
+        if (!_inTraining && !_inWanted) { _ui.ShowBusinessState(state); if(!WantedEnvelopeProbeOnly)_station.Bind(state, _authenticationGeneration); }
         RequestEvents();
     }
 }

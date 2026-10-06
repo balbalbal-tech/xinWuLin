@@ -1,0 +1,20 @@
+{
+  "method": "read-only source and targeted diff review; execution results belong to test runners",
+  "server": {
+    "closed": [
+      "checkpoint callback reentry during reservation/completion/retry",
+      "signed int32 task values and positive int32 target; explicit NEW timer bound"
+    ],
+    "remainingBlockers": []
+  },
+  "client": {
+    "closed": [
+      "null required presentation strings before pending removal",
+      "dialogue allowed only on Open/Choose",
+      "ActionResult version and null fields before pending mutation"
+    ],
+    "remainingBlockers": []
+  },
+  "bridgeRegression": "embedded NUL rejected before managed-to-native marshalling; executable regression passed",
+  "uiRendering": "not tested; exact original resource closure missing"
+}

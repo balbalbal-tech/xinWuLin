@@ -22,6 +22,7 @@ public partial class GameUi
     public string BusinessDetails=>_businessDetails?.Text??"";public string BusinessMessages=>_businessLog?.Text??"";public BusinessDialogue? BusinessDialogue=>_businessDialogue;
     public void ShowBusinessLogin(string message="")
     {
+        if(WantedEnvelopeProbeOnly){Page="login";return;}
         ShowLogin();_sourceLogin!.SetVisible("$Tips",false);_sourceLogin.SetText("$vsLabel","Lua业务联机");
         if(_username is not null)_username.MaxLength=32;if(_password is not null){_password.Secret=true;_password.MaxLength=128;}
         var panel=Ui.Panel(_page,new(24,14),new(1368,72));panel.Name="BusinessLoginNotice";var box=Ui.Column(panel,0);_status=Ui.Wrap(message,18,Ui.Gold);_status.Name="BusinessLoginStatus";box.AddChild(_status);
@@ -46,6 +47,7 @@ public partial class GameUi
     public void ShowBusinessState(BusinessActorState state)
     {
         if(!BusinessUiEnabled)throw new InvalidOperationException("not_business_ui");
+        if(WantedEnvelopeProbeOnly){_businessState=state;Page="business";return;}
         if(Page!="business")
         {
             ResetBusinessUi();Page="business";Ui.Clear(_page);Background(.55f);_businessBackdrop.AddRange(_page.GetChildren().OfType<CanvasItem>());_sourceLogin=null;_self=null;_snapshot=null;
@@ -54,6 +56,7 @@ public partial class GameUi
             _businessPresentationStatus=Ui.Wrap("当前位置没有已验证的站点展示绑定，保留真实业务状态界面",16,Ui.Gold);_businessPresentationStatus.Name="BusinessPresentationStatus";box.AddChild(_businessPresentationStatus);
             _businessDetails=Ui.Wrap("",18);_businessDetails.Name="BusinessDetails";box.AddChild(_businessDetails);
             var row=new VBoxContainer();box.AddChild(row);_businessOpen=Ui.Button("与李丰收交谈",()=>BusinessOpenRequested?.Invoke(),new(400,36));_businessOpen.Name="BusinessOpenNpc";row.AddChild(_businessOpen);
+            var wanted=Ui.Button("原通缉 · 对话规则验收",()=>WantedEnterRequested?.Invoke(),new(400,36));wanted.Name="BusinessWanted";row.AddChild(wanted);
             var training=Ui.Button("NEW · 双人训练回放",()=>TrainingEnterRequested?.Invoke(),new(400,36));training.Name="BusinessTraining";row.AddChild(training);
             var leave=Ui.Button("返回角色列表",()=>BusinessLeaveRequested?.Invoke(),new(400,36));leave.Name="BusinessLeave";row.AddChild(leave);var logout=Ui.Button("退出登录",()=>Logout?.Invoke(),new(400,36));logout.Name="BusinessLogout";row.AddChild(logout);
             _status=Ui.Wrap("",18,Ui.Gold);_status.Name="BusinessStatus";box.AddChild(_status);box.AddChild(Ui.Label("服务器事件",20,Ui.Jade));_businessEventScroll=new(){Name="BusinessEventScroll",CustomMinimumSize=new(0,160),SizeFlagsVertical=SizeFlags.ExpandFill,HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled};box.AddChild(_businessEventScroll);_businessLog=Ui.Wrap("",17,Ui.Muted);_businessLog.CustomMinimumSize=new(412,0);_businessLog.Name="BusinessEvents";_businessEventScroll.AddChild(_businessLog);

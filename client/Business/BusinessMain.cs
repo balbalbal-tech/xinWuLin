@@ -27,7 +27,7 @@ public partial class BusinessMain : Node
         int at = Array.IndexOf(args, "--business-port");
         if (at >= 0) _port = int.Parse(args[at + 1]);
         _station = new(); AddChild(_station); _station.Changed += PresentationChanged;
-        _ui = new() { BusinessUiEnabled = true }; AddChild(_ui);
+        _ui = new() { BusinessUiEnabled = true, WantedEnvelopeProbeOnly = WantedEnvelopeProbeOnly }; AddChild(_ui);
         _ui.Authenticate += Authenticate; _ui.Logout += Logout; _ui.Request += OnRequest;
         _ui.BusinessAuthenticationCancelled += CancelPendingAuthentication;
         _ui.BusinessOpenRequested += () => Send(BusinessOp.NpcOpen, new BusinessOpenRequest { Npc = _npc });
@@ -36,6 +36,7 @@ public partial class BusinessMain : Node
         _ui.BusinessCloseRequested += CloseDialogue;
         _ui.BusinessLeaveRequested += LeaveCharacter;
         InitializeTraining();
+        InitializeWanted();
         _ui.ShowBusinessLogin("Lua业务联机 · 仅连接本机测试服务器，原新角色初值需可信导入");
     }
 
@@ -44,6 +45,7 @@ public partial class BusinessMain : Node
     private void RetireConnection()
     {
         _connectionGeneration++; _authenticationGeneration++;
+        RetireWanted();
         RetireTraining(clearBusinessState: true);
         _station?.Clear(false); _stationClick.Cancel();
         var retired = _connection; _connection = new(); retired.Dispose();
@@ -74,8 +76,9 @@ public partial class BusinessMain : Node
     private void Send(ushort opcode, Versioned request)
     {
         if (!_connection.Connected) { ConnectionLost(); return; }
-        if (opcode is BusinessOp.NpcOpen or BusinessOp.NpcChoose && (_inTraining || !_authenticated || _selected == 0 || _pendingDialogue is not null)) return;
+        if (opcode is BusinessOp.NpcOpen or BusinessOp.NpcChoose && (_inTraining || _inWanted || !_authenticated || _selected == 0 || _pendingDialogue is not null)) return;
         if (IsTrainingOpcode(opcode) && (!_inTraining || !_authenticated || _selected == 0 || _pendingTraining is not null)) return;
+        if (IsWantedOpcode(opcode) && !CanSendWanted(opcode)) return;
         if (_pending.Count >= 32) { _ui.SetStatus("正在等待服务器回复，请稍后再试", true); return; }
         string id = Guid.NewGuid().ToString("N"); request = request with { RequestId = id };
         _pending.Add(id, new(opcode, _connectionGeneration, _authenticationGeneration,
@@ -84,6 +87,7 @@ public partial class BusinessMain : Node
         if (opcode == Op.CharacterSelect) { _pendingSelection = id; _ui.SetBusinessBusy(true); }
         if (opcode == BusinessOp.EventsRequest) _pendingEvents = id;
         TrackTrainingRequest(id, opcode);
+        TrackWantedRequest(id, opcode);
         _ = _connection.SendAsync(opcode, request);
     }
     private bool Match(string id, ushort opcode, out Pending pending)
@@ -101,6 +105,7 @@ public partial class BusinessMain : Node
     private void LeaveCharacter()
     {
         if (!_authenticated || _leaving || _selected == 0) return;
+        RetireWanted();
         RetireTraining(clearBusinessState: true);
         _pending.Clear(); _pendingDialogue = _pendingSelection = _pendingEvents = null;
         _station.Clear(false); _stationClick.Cancel();
@@ -111,6 +116,7 @@ public partial class BusinessMain : Node
     {
         if (_logoutPending) return;
         if (!_authenticated) { ConnectionLost("已取消登录"); return; }
+        RetireWanted();
         RetireTraining(clearBusinessState: true);
         _authenticationGeneration++; _pending.Clear(); _authPending = _authenticated = _leaving = false;
         _station.Clear(false); _stationClick.Cancel();
@@ -150,6 +156,7 @@ public partial class BusinessMain : Node
             }
             case Op.Result: HandleAction(packet.Json<ActionResult>()); break;
             case TrainingOp.Reply: HandleTrainingReply(packet.Json<TrainingReply>()); break;
+            case WantedOp.Reply: HandleWantedReply(packet.Json<WantedReply>()); break;
             case BusinessOp.State:
             {
                 var state = packet.Json<BusinessActorState>();
@@ -184,11 +191,13 @@ public partial class BusinessMain : Node
     }
     private void HandleAction(ActionResult result)
     {
+        if(result.Version!=1||result.RequestId is null||result.Error is null)return;
         if (result.RequestId.Length == 0 && result.Error == "session_replaced" && _authenticated) { ConnectionLost("角色会话已被另一连接接替，请重新登录"); return; }
         if (!Match(result.RequestId, result.RequestOpcode, out var pending)) return;
         _pending.Remove(result.RequestId);
         if (!result.Success && result.Error is "session_expired_or_revoked" or "authentication_required") { ConnectionLost("登录已失效：" + result.Error); return; }
         TrainingActionFailure(result);
+        WantedActionFailure(result);
         if (result.RequestId == _pendingDialogue)
         {
             _pendingDialogue = null; _ui.SetBusinessBusy(false); _ui.CloseBusinessLocally();
@@ -238,5 +247,5 @@ public partial class BusinessMain : Node
         if(_stationClick.TryRelease(mouse)&&_station.HitNpc(mouse.Position))
         {Send(BusinessOp.NpcOpen,new BusinessOpenRequest{Npc=_npc});GetViewport().SetInputAsHandled();}
     }
-    public override void _ExitTree() { RetireTraining(clearBusinessState: true); _connectionGeneration++; _authenticationGeneration++; _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); }
+    public override void _ExitTree() { RetireWanted(); RetireTraining(clearBusinessState: true); _connectionGeneration++; _authenticationGeneration++; _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); }
 }
