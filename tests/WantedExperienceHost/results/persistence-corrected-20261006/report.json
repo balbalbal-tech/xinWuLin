@@ -1,0 +1,65 @@
+{
+  "success": true,
+  "scenarios": 2,
+  "assertions": 90,
+  "passed": [
+    "real-death-exp-write-fails-before-commit-direct-restart-no-replay",
+    "real-death-exp-commits-before-checkpoint-fails-direct-restart-no-replay"
+  ],
+  "scope": "two real death experience persistence-failure prefixes and direct restart",
+  "outcomes": [],
+  "persistenceFaults": [
+    {
+      "window": "before-exp-commit",
+      "requestedDelta": 88752,
+      "experienceBefore": 477675627,
+      "experienceAfterRequested": 477764379,
+      "durableExperience": 477675627,
+      "actualLevel": 86,
+      "pendingEffect": "ModifyExp",
+      "deathState": "dispatching",
+      "companionCount": 0,
+      "sourceCallsAfterRestart": 0,
+      "sourcePolicy": "source-ordinary-exp-v1",
+      "continuedWritesDeniedThroughShutdown": true,
+      "directDiskAndHostRestart": true,
+      "durablePrefixSha256": "2e4efdd14f455c15c8c4dae84de9263396ab9f5352dde175aea6ab7afcc5b83e"
+    },
+    {
+      "window": "after-exp-commit",
+      "requestedDelta": 88752,
+      "experienceBefore": 477675627,
+      "experienceAfterRequested": 477764379,
+      "durableExperience": 477764379,
+      "actualLevel": 86,
+      "pendingEffect": "ModifyExp",
+      "deathState": "dispatching",
+      "companionCount": 0,
+      "sourceCallsAfterRestart": 0,
+      "sourcePolicy": "source-ordinary-exp-v1",
+      "continuedWritesDeniedThroughShutdown": true,
+      "directDiskAndHostRestart": true,
+      "durablePrefixSha256": "f9c7d6b269d7a5c60ced668abf7827e31c3f948aca48a2bfd9c502ab2707de36"
+    }
+  ],
+  "transport": "Production BusinessServer authentication and complete source workflow over loopback TCP",
+  "fixture": "NEW explicit level86 player state only; idle task1100=0, no assignment, world target, completion or death is injected",
+  "trustedExperienceImport": true,
+  "sourceAcceptance": true,
+  "trustedHostArrival": true,
+  "actualHpDeath": true,
+  "sourceDeathReward": false,
+  "sourceCompanions": false,
+  "officerTurnIn": false,
+  "diskReloadAndRestartedAuthentication": true,
+  "combatRngUnmodified": true,
+  "sourceDraws": "Existing friend-test seam only; post-ModifyExp source branch observes unchanged actual level86",
+  "manualLevelUpImplemented": false,
+  "privateFixtureRemoved": true,
+  "boundaries": [
+    "Finite actor ordinary EXP projection with explicit known native context",
+    "Native bookkeeping and full GS execution remain outside scope",
+    "TCP tests make no rendering or original UI parity claim",
+    "No credentials, tokens or saves exported"
+  ]
+}

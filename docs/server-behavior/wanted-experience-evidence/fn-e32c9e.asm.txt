@@ -1,0 +1,90 @@
+
+inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000e32c9e :
+  e32c9e:	55                   	push   rbp
+  e32c9f:	48 89 e5             	mov    rbp,rsp
+  e32ca2:	48 83 ec 30          	sub    rsp,0x30
+  e32ca6:	48 89 7d d8          	mov    QWORD PTR [rbp-0x28],rdi
+  e32caa:	c7 45 e8 00 00 00 00 	mov    DWORD PTR [rbp-0x18],0x0
+  e32cb1:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  e32cb5:	48 89 c7             	mov    rdi,rax
+  e32cb8:	e8 3a 20 15 00       	call   f84cf7 
+  e32cbd:	85 c0                	test   eax,eax
+  e32cbf:	0f 9f c0             	setg   al
+  e32cc2:	84 c0                	test   al,al
+  e32cc4:	74 1a                	je     e32ce0 
+  e32cc6:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  e32cca:	be 01 00 00 00       	mov    esi,0x1
+  e32ccf:	48 89 c7             	mov    rdi,rax
+  e32cd2:	e8 c3 29 15 00       	call   f8569a 
+  e32cd7:	f2 0f 2c c0          	cvttsd2si eax,xmm0
+  e32cdb:	89 45 e8             	mov    DWORD PTR [rbp-0x18],eax
+  e32cde:	eb 0f                	jmp    e32cef 
+  e32ce0:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  e32ce4:	48 89 c7             	mov    rdi,rax
+  e32ce7:	e8 7e 25 00 00       	call   e3526a 
+  e32cec:	89 45 e8             	mov    DWORD PTR [rbp-0x18],eax
+  e32cef:	83 7d e8 00          	cmp    DWORD PTR [rbp-0x18],0x0
+  e32cf3:	7e 09                	jle    e32cfe 
+  e32cf5:	81 7d e8 07 07 00 00 	cmp    DWORD PTR [rbp-0x18],0x707
+  e32cfc:	7e 16                	jle    e32d14 
+  e32cfe:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  e32d02:	48 89 c7             	mov    rdi,rax
+  e32d05:	e8 a8 2c 15 00       	call   f859b2 
+  e32d0a:	b8 01 00 00 00       	mov    eax,0x1
+  e32d0f:	e9 c8 00 00 00       	jmp    e32ddc 
+  e32d14:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  e32d18:	48 89 c7             	mov    rdi,rax
+  e32d1b:	e8 d7 1f 15 00       	call   f84cf7 
+  e32d20:	83 e8 01             	sub    eax,0x1
+  e32d23:	89 45 ec             	mov    DWORD PTR [rbp-0x14],eax
+  e32d26:	83 7d ec 00          	cmp    DWORD PTR [rbp-0x14],0x0
+  e32d2a:	74 16                	je     e32d42 
+  e32d2c:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  e32d30:	48 89 c7             	mov    rdi,rax
+  e32d33:	e8 7a 2c 15 00       	call   f859b2 
+  e32d38:	b8 01 00 00 00       	mov    eax,0x1
+  e32d3d:	e9 9a 00 00 00       	jmp    e32ddc 
+  e32d42:	48 8b 05 7f b7 05 01 	mov    rax,QWORD PTR [rip+0x105b77f]        # 1e8e4c8 
+  e32d49:	48 8b 80 e0 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9e0]
+  e32d50:	8b 55 e8             	mov    edx,DWORD PTR [rbp-0x18]
+  e32d53:	89 d6                	mov    esi,edx
+  e32d55:	48 89 c7             	mov    rdi,rax
+  e32d58:	e8 df 21 6a ff       	call   4d4f3c 
+  e32d5d:	48 89 45 f0          	mov    QWORD PTR [rbp-0x10],rax
+  e32d61:	48 83 7d f0 00       	cmp    QWORD PTR [rbp-0x10],0x0
+  e32d66:	75 13                	jne    e32d7b 
+  e32d68:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  e32d6c:	48 89 c7             	mov    rdi,rax
+  e32d6f:	e8 3e 2c 15 00       	call   f859b2 
+  e32d74:	b8 01 00 00 00       	mov    eax,0x1
+  e32d79:	eb 61                	jmp    e32ddc 
+  e32d7b:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  e32d7f:	8b 90 78 01 00 00    	mov    edx,DWORD PTR [rax+0x178]
+  e32d85:	48 8b 05 3c b7 05 01 	mov    rax,QWORD PTR [rip+0x105b73c]        # 1e8e4c8 
+  e32d8c:	48 8b 80 e8 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9e8]
+  e32d93:	89 d6                	mov    esi,edx
+  e32d95:	48 89 c7             	mov    rdi,rax
+  e32d98:	e8 91 86 68 ff       	call   4bb42e 
+  e32d9d:	48 89 45 f8          	mov    QWORD PTR [rbp-0x8],rax
+  e32da1:	48 83 7d f8 00       	cmp    QWORD PTR [rbp-0x8],0x0
+  e32da6:	75 13                	jne    e32dbb 
+  e32da8:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  e32dac:	48 89 c7             	mov    rdi,rax
+  e32daf:	e8 fe 2b 15 00       	call   f859b2 
+  e32db4:	b8 01 00 00 00       	mov    eax,0x1
+  e32db9:	eb 21                	jmp    e32ddc 
+  e32dbb:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  e32dbf:	0f b7 80 d6 00 00 00 	movzx  eax,WORD PTR [rax+0xd6]
+  e32dc6:	98                   	cwde
+  e32dc7:	f2 0f 2a c0          	cvtsi2sd xmm0,eax
+  e32dcb:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  e32dcf:	48 89 c7             	mov    rdi,rax
+  e32dd2:	e8 2d 2c 15 00       	call   f85a04 
+  e32dd7:	b8 01 00 00 00       	mov    eax,0x1
+  e32ddc:	c9                   	leave
+  e32ddd:	c3                   	ret

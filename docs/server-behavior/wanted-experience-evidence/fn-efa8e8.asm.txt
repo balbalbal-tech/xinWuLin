@@ -1,0 +1,49 @@
+
+inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000efa8e8 :
+  efa8e8:	55                   	push   rbp
+  efa8e9:	48 89 e5             	mov    rbp,rsp
+  efa8ec:	48 83 ec 20          	sub    rsp,0x20
+  efa8f0:	48 89 7d e8          	mov    QWORD PTR [rbp-0x18],rdi
+  efa8f4:	89 75 e4             	mov    DWORD PTR [rbp-0x1c],esi
+  efa8f7:	c7 45 f8 00 00 00 00 	mov    DWORD PTR [rbp-0x8],0x0
+  efa8fe:	c7 45 fc 00 00 00 00 	mov    DWORD PTR [rbp-0x4],0x0
+  efa905:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  efa909:	48 83 c0 04          	add    rax,0x4
+  efa90d:	ba 08 00 00 00       	mov    edx,0x8
+  efa912:	be 00 00 00 00       	mov    esi,0x0
+  efa917:	48 89 c7             	mov    rdi,rax
+  efa91a:	e8 49 09 55 ff       	call   44b268 
+  efa91f:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  efa923:	c7 00 00 00 00 00    	mov    DWORD PTR [rax],0x0
+  efa929:	83 7d e4 00          	cmp    DWORD PTR [rbp-0x1c],0x0
+  efa92d:	78 42                	js     efa971 
+  efa92f:	83 7d e4 05          	cmp    DWORD PTR [rbp-0x1c],0x5
+  efa933:	7f 3f                	jg     efa974 
+  efa935:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  efa939:	8b 55 e4             	mov    edx,DWORD PTR [rbp-0x1c]
+  efa93c:	89 10                	mov    DWORD PTR [rax],edx
+  efa93e:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  efa942:	48 89 c7             	mov    rdi,rax
+  efa945:	e8 2c 01 00 00       	call   efaa76 
+  efa94a:	89 45 fc             	mov    DWORD PTR [rbp-0x4],eax
+  efa94d:	83 7d fc 00          	cmp    DWORD PTR [rbp-0x4],0x0
+  efa951:	74 22                	je     efa975 
+  efa953:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  efa957:	48 89 c7             	mov    rdi,rax
+  efa95a:	e8 1b 00 00 00       	call   efa97a 
+  efa95f:	89 45 fc             	mov    DWORD PTR [rbp-0x4],eax
+  efa962:	83 7d fc 00          	cmp    DWORD PTR [rbp-0x4],0x0
+  efa966:	74 0d                	je     efa975 
+  efa968:	c7 45 f8 01 00 00 00 	mov    DWORD PTR [rbp-0x8],0x1
+  efa96f:	eb 04                	jmp    efa975 
+  efa971:	90                   	nop
+  efa972:	eb 01                	jmp    efa975 
+  efa974:	90                   	nop
+  efa975:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  efa978:	c9                   	leave
+  efa979:	c3                   	ret

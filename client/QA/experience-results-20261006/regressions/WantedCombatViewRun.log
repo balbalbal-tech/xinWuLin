@@ -1,0 +1,21 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS WANTED_COMBAT_VIEW no_model_or_entity_before_authoritative_snapshot
+PASS WANTED_COMBAT_VIEW clear_before_build_prevents_late_scene
+PASS WANTED_COMBAT_VIEW candidate_hidden_before_publication
+PASS WANTED_COMBAT_VIEW clear_before_publish_releases_candidate
+PASS WANTED_COMBAT_VIEW empty_authoritative_view_never_invents_combatants
+PASS WANTED_COMBAT_VIEW repeat_navigation_releases_scene_and_replay
+WANTED_COMBAT_PRESENTATION_FAILED InvalidDataException
+PASS WANTED_COMBAT_VIEW asset_failure_fails_closed_without_substitute
+PASS WANTED_COMBAT_VIEW overlapping_rebind_generations_cannot_resurrect_scene
+PASS WANTED_COMBAT_VIEW no_original_ui_or_font_dependency
+{
+  "success": true,
+  "assertions": 9,
+  "mode": "production-wanted-view-loader-and-cancellation",
+  "uiRendered": false,
+  "actualCombatTested": false,
+  "sourceAssetsVerified": true,
+  "limits": "No fabricated target/HP; no real host, source callback, rendered character or gameplay acceptance."
+}

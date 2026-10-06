@@ -1,0 +1,22 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS WANTED_COMBAT_REPLAY production_loader_ready_for_explicit_synthetic_replay_fixture
+PASS WANTED_COMBAT_REPLAY both_fixture_identities_own_loaded_source_models
+PASS WANTED_COMBAT_REPLAY A_is_playing_while_B_is_queued
+PASS WANTED_COMBAT_REPLAY queued_B_expiry_cancels_stale_suffix_without_presentation_failure
+PASS WANTED_COMBAT_REPLAY later_process_steps_preserve_actual_snapshot_and_do_not_index_retired_B
+PASS WANTED_COMBAT_REPLAY queued_B_generation_replacement_cannot_borrow_old_animation
+PASS WANTED_COMBAT_REPLAY current_A_removal_also_retires_replay
+PASS WANTED_COMBAT_REPLAY valid_future_B_appends_without_cancelling_A
+PASS WANTED_COMBAT_REPLAY append_preserves_A_elapsed_clip_time
+PASS WANTED_COMBAT_REPLAY valid_A_B_queue_finishes_without_stale_identity
+PASS WANTED_COMBAT_REPLAY replay_fixture_releases_all_models
+{
+  "success": true,
+  "assertions": 11,
+  "mode": "explicit-synthetic-replay-queue-identity-boundary",
+  "uiRendered": false,
+  "actualCombatTested": false,
+  "sourceModelsLoaded": true,
+  "limits": "Synthetic identities and events used only for headless negative presentation tests; no live host, source callback, gameplay or video claim."
+}

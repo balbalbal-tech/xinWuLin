@@ -1,0 +1,29 @@
+
+inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000ae3356 :
+  ae3356:	55                   	push   rbp
+  ae3357:	48 89 e5             	mov    rbp,rsp
+  ae335a:	48 83 ec 10          	sub    rsp,0x10
+  ae335e:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  ae3362:	89 75 f4             	mov    DWORD PTR [rbp-0xc],esi
+  ae3365:	89 55 f0             	mov    DWORD PTR [rbp-0x10],edx
+  ae3368:	83 7d f4 00          	cmp    DWORD PTR [rbp-0xc],0x0
+  ae336c:	78 25                	js     ae3393 
+  ae336e:	83 7d f4 05          	cmp    DWORD PTR [rbp-0xc],0x5
+  ae3372:	7f 1f                	jg     ae3393 
+  ae3374:	8b 45 f4             	mov    eax,DWORD PTR [rbp-0xc]
+  ae3377:	48 98                	cdqe
+  ae3379:	48 69 c0 70 09 00 00 	imul   rax,rax,0x970
+  ae3380:	48 03 45 f8          	add    rax,QWORD PTR [rbp-0x8]
+  ae3384:	8b 55 f0             	mov    edx,DWORD PTR [rbp-0x10]
+  ae3387:	89 d6                	mov    esi,edx
+  ae3389:	48 89 c7             	mov    rdi,rax
+  ae338c:	e8 b9 79 41 00       	call   efad4a 
+  ae3391:	eb 05                	jmp    ae3398 
+  ae3393:	b8 00 00 00 00       	mov    eax,0x0
+  ae3398:	c9                   	leave
+  ae3399:	c3                   	ret

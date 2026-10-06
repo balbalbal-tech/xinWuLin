@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "scope": "Sanitized synthetic local gameplay test reports; no account store, credentials, tickets, private fixtures, runtime binaries, screenshots or video.",
+  "compression": "controller.json files are published losslessly as controller.json.gz. Run records retain their original local paths; this index maps published paths and both exact hashes.",
+  "media": "Actual rendered video and captures remain separate user artifacts; media identity is recorded by the reviewed validation documents.",
+  "files": [
+    {
+      "originalPath": "tests/WantedExperienceHost/results/live-20261006-1443/already-ready/controller.json",
+      "publishedPath": "tests/WantedExperienceHost/results/live-20261006-1443/already-ready/controller.json.gz",
+      "originalBytes": 365795,
+      "originalSha256": "3fe82c47c914d808993659198f92fae5bdf3466533f007e6d4a020151708d8e7",
+      "compressedBytes": 7598,
+      "compressedSha256": "bc11496999cb384946412254cd7d4df272ab72f5f251ff74c8368cbef86cfe5f"
+    },
+    {
+      "originalPath": "tests/WantedExperienceHost/results/live-20261006-1443/capped/controller.json",
+      "publishedPath": "tests/WantedExperienceHost/results/live-20261006-1443/capped/controller.json.gz",
+      "originalBytes": 234408,
+      "originalSha256": "1c1851e50d37d1fc6bf8e80e9b1cb0751f3e92ee37780dd7048534911cea2a10",
+      "compressedBytes": 6215,
+      "compressedSha256": "8569f7fd071c8069f8b592abdfdb385f0a1f814955bc7211e75e7fc73f81c170"
+    },
+    {
+      "originalPath": "tests/WantedExperienceHost/results/live-20261006-1443/exact86/controller.json",
+      "publishedPath": "tests/WantedExperienceHost/results/live-20261006-1443/exact86/controller.json.gz",
+      "originalBytes": 215771,
+      "originalSha256": "cf5092a5ef7f7575e9585a40ef0c688594178df8aa942d78ebae53965f00c46e",
+      "compressedBytes": 5977,
+      "compressedSha256": "a788eb86e6d7f84b48b04b37f84cb249f91f0db10614f5239138c0f1d5a07431"
+    },
+    {
+      "originalPath": "tests/WantedExperienceHost/results/live-20261006-1443/gate-cap/controller.json",
+      "publishedPath": "tests/WantedExperienceHost/results/live-20261006-1443/gate-cap/controller.json.gz",
+      "originalBytes": 171451,
+      "originalSha256": "8d0043a90de3b010324ba175357d04275b22c4887231355194f363322aabd3a8",
+      "compressedBytes": 5421,
+      "compressedSha256": "3221ded12c80cc556b06b0a574d553e5a2cc0b38615c9ae9ef05caf1941b9abd"
+    },
+    {
+      "originalPath": "tests/WantedExperienceHost/results/live-20261006-1443/gate-predicate/controller.json",
+      "publishedPath": "tests/WantedExperienceHost/results/live-20261006-1443/gate-predicate/controller.json.gz",
+      "originalBytes": 180275,
+      "originalSha256": "0460bffbbd19d44c610b1856bcfc2c8b706161bd1a5dab345dfc7603530ccc77",
+      "compressedBytes": 5556,
+      "compressedSha256": "be256189a5b6e8560c537db3df3bf2e3ceb7dc97c275f6ef33eacffc4b7ac12f"
+    },
+    {
+      "originalPath": "tests/WantedExperienceHost/results/render-20261006-exact86/exact86/controller.json",
+      "publishedPath": "tests/WantedExperienceHost/results/render-20261006-exact86/exact86/controller.json.gz",
+      "originalBytes": 196218,
+      "originalSha256": "99f979c1cc91e2d226c6cd4a4f62e31ea8d29fef13f9d5f5573332fe8544bbe2",
+      "compressedBytes": 6339,
+      "compressedSha256": "d9073ca991285af713623debd59575cdf43b509bbc14b825014f9ca01f8384f0"
+    }
+  ]
+}

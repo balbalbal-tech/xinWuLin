@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using Jianxia2.Shared;
+using Jianxia2.BusinessHost.WantedCombat.Experience;
 
 namespace Jianxia2.BusinessHost.WantedCombat;
 
@@ -35,6 +36,8 @@ internal sealed class StoredWantedCombat
     [JsonRequired] public string ConfigurationSha256 { get; set; } = "";
     [JsonRequired] public Dictionary<uint, StoredWantedCombatPlayer> Players { get; set; } = [];
     [JsonRequired] public Dictionary<int, StoredWantedEntity> Entities { get; set; } = [];
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public KnownExperiencePolicy? ExperiencePolicy { get; set; }
 }
 internal sealed class StoredWantedCombatPlayer
 {
@@ -49,6 +52,8 @@ internal sealed class StoredWantedCombatPlayer
     [JsonRequired] public long Experience { get; set; }
     [JsonRequired] public long NextLevelExperience { get; set; }
     [JsonRequired] public string ExperienceObservation { get; set; } = "";
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public KnownExperienceFacts? ExperienceFacts { get; set; }
     [JsonRequired] public Dictionary<int, long> LingShiCounters { get; set; } = [];
     [JsonRequired] public long Revision { get; set; } = 1;
     [JsonRequired] public uint AttackRng { get; set; }

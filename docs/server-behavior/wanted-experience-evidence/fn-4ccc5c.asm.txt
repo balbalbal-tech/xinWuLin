@@ -1,0 +1,48 @@
+
+inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004ccc5c :
+  4ccc5c:	55                   	push   rbp
+  4ccc5d:	48 89 e5             	mov    rbp,rsp
+  4ccc60:	53                   	push   rbx
+  4ccc61:	48 83 ec 38          	sub    rsp,0x38
+  4ccc65:	48 89 7d d8          	mov    QWORD PTR [rbp-0x28],rdi
+  4ccc69:	89 75 d4             	mov    DWORD PTR [rbp-0x2c],esi
+  4ccc6c:	89 55 d0             	mov    DWORD PTR [rbp-0x30],edx
+  4ccc6f:	48 89 4d c8          	mov    QWORD PTR [rbp-0x38],rcx
+  4ccc73:	44 89 45 c4          	mov    DWORD PTR [rbp-0x3c],r8d
+  4ccc77:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  4ccc7b:	48 8d 88 c8 6f 12 00 	lea    rcx,[rax+0x126fc8]
+  4ccc82:	8b 55 d4             	mov    edx,DWORD PTR [rbp-0x2c]
+  4ccc85:	8b 45 d0             	mov    eax,DWORD PTR [rbp-0x30]
+  4ccc88:	89 c6                	mov    esi,eax
+  4ccc8a:	48 89 cf             	mov    rdi,rcx
+  4ccc8d:	e8 c4 66 61 00       	call   ae3356 
+  4ccc92:	48 89 45 e0          	mov    QWORD PTR [rbp-0x20],rax
+  4ccc96:	48 83 7d e0 00       	cmp    QWORD PTR [rbp-0x20],0x0
+  4ccc9b:	74 3e                	je     4cccdb 
+  4ccc9d:	48 83 7d c8 00       	cmp    QWORD PTR [rbp-0x38],0x0
+  4ccca2:	74 37                	je     4cccdb 
+  4ccca4:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  4ccca8:	c6 00 00             	mov    BYTE PTR [rax],0x0
+  4cccab:	e8 2c 50 88 00       	call   d51cdc 
+  4cccb0:	48 8b 55 e0          	mov    rdx,QWORD PTR [rbp-0x20]
+  4cccb4:	48 89 d6             	mov    rsi,rdx
+  4cccb7:	48 89 c7             	mov    rdi,rax
+  4cccba:	e8 cf 56 88 00       	call   d5238e 
+  4cccbf:	89 45 ec             	mov    DWORD PTR [rbp-0x14],eax
+  4cccc2:	e8 15 50 88 00       	call   d51cdc 
+  4cccc7:	8b 4d c4             	mov    ecx,DWORD PTR [rbp-0x3c]
+  4cccca:	48 8b 55 c8          	mov    rdx,QWORD PTR [rbp-0x38]
+  4cccce:	8b 5d ec             	mov    ebx,DWORD PTR [rbp-0x14]
+  4cccd1:	89 de                	mov    esi,ebx
+  4cccd3:	48 89 c7             	mov    rdi,rax
+  4cccd6:	e8 b1 5e 88 00       	call   d52b8c 
+  4cccdb:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+  4cccdf:	48 83 c4 38          	add    rsp,0x38
+  4ccce3:	5b                   	pop    rbx
+  4ccce4:	c9                   	leave
+  4ccce5:	c3                   	ret

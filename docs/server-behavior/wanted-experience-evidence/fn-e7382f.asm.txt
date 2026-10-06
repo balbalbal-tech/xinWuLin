@@ -1,0 +1,44 @@
+
+inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000e7382f :
+  e7382f:	55                   	push   rbp
+  e73830:	48 89 e5             	mov    rbp,rsp
+  e73833:	48 83 ec 30          	sub    rsp,0x30
+  e73837:	48 89 7d d8          	mov    QWORD PTR [rbp-0x28],rdi
+  e7383b:	c7 45 ec 00 00 00 00 	mov    DWORD PTR [rbp-0x14],0x0
+  e73842:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  e73846:	48 89 c7             	mov    rdi,rax
+  e73849:	e8 a9 14 11 00       	call   f84cf7 
+  e7384e:	85 c0                	test   eax,eax
+  e73850:	0f 9f c0             	setg   al
+  e73853:	84 c0                	test   al,al
+  e73855:	74 4a                	je     e738a1 
+  e73857:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  e7385b:	48 89 c7             	mov    rdi,rax
+  e7385e:	e8 35 1b fc ff       	call   e35398 
+  e73863:	48 89 45 f0          	mov    QWORD PTR [rbp-0x10],rax
+  e73867:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  e7386b:	be 01 00 00 00       	mov    esi,0x1
+  e73870:	48 89 c7             	mov    rdi,rax
+  e73873:	e8 22 1e 11 00       	call   f8569a 
+  e73878:	f2 0f 2c c0          	cvttsd2si eax,xmm0
+  e7387c:	89 45 fc             	mov    DWORD PTR [rbp-0x4],eax
+  e7387f:	48 83 7d f0 00       	cmp    QWORD PTR [rbp-0x10],0x0
+  e73884:	74 1b                	je     e738a1 
+  e73886:	8b 55 fc             	mov    edx,DWORD PTR [rbp-0x4]
+  e73889:	48 8b 45 f0          	mov    rax,QWORD PTR [rbp-0x10]
+  e7388d:	be 00 02 00 00       	mov    esi,0x200
+  e73892:	48 89 c7             	mov    rdi,rax
+  e73895:	e8 62 10 67 ff       	call   4e48fc 
+  e7389a:	c7 45 ec 01 00 00 00 	mov    DWORD PTR [rbp-0x14],0x1
+  e738a1:	f2 0f 2a 45 ec       	cvtsi2sd xmm0,DWORD PTR [rbp-0x14]
+  e738a6:	48 8b 45 d8          	mov    rax,QWORD PTR [rbp-0x28]
+  e738aa:	48 89 c7             	mov    rdi,rax
+  e738ad:	e8 52 21 11 00       	call   f85a04 
+  e738b2:	b8 01 00 00 00       	mov    eax,0x1
+  e738b7:	c9                   	leave
+  e738b8:	c3                   	ret

@@ -1,0 +1,125 @@
+{
+  "success": true,
+  "verifiedAtUtc": "2026-10-06T14:56:32Z",
+  "build": {
+    "success": true,
+    "warnings": 0,
+    "errors": 0,
+    "log": "client/QA/experience-results-20261006/WantedExperienceBuild.log"
+  },
+  "controllerAndRegressionAssertions": 638,
+  "controllerAndRegressionSuites": {
+    "WantedCombatReplayReport": 11,
+    "WantedCombatRegression-WantedTurnInEnvelopeAcceptance": 102,
+    "WantedCombatRegression-WantedLifecycleEnvelopeAcceptance": 212,
+    "WantedCombatEnvelopeReport": 186,
+    "WantedCombatViewReport": 9,
+    "WantedCombatRegression-WantedEnvelopeAcceptance": 54,
+    "WantedExperienceEnvelopeReport": 64
+  },
+  "realHostGodot": {
+    "success": true,
+    "sourceAndBinariesStable": true,
+    "modes": [
+      "exact86",
+      "already-ready",
+      "capped",
+      "gate-cap",
+      "gate-predicate"
+    ],
+    "assertions": 623,
+    "uiRendered": false,
+    "originalUiRendered": false,
+    "sourceAssetsTested": false,
+    "targetNpcCreated": true,
+    "combatOrKillTested": true
+  },
+  "realHostEvidenceDirectory": "tests/WantedExperienceHost/results/live-20261006-1443",
+  "sourceAndBinarySha256": {
+    "client/Business/WantedCombatController.cs": "7852cf888c3ac8afcf89329121e258c1abe5b86060a0f9fafce53e34c80368e2",
+    "client/UI/GameUi.WantedCombat.cs": "057c6a5bec6302f0f1e5a73df9e3516ce416213a894118f3203310390648f43d",
+    "client/QA/WantedCombatLiveHud.cs": "5eaa1f5bf3cf41949c8159cb07c1c3273eb5e7e4a48e77aa41d50a569ef32a96",
+    "client/Business/WantedCombatView.cs": "39dc2250b98e0ccfcf4d72361776affc4e0ddd09f3c5a0582b93b113ae3a2870",
+    "client/QA/WantedExperienceControllerAcceptance.cs": "95ca281078874558b246a22255c85b50d67bf495c0ad35982d4dd6308ebb5aff",
+    "client/QA/WantedExperienceControllerLiveAcceptance.cs": "e8c990a48c52e490a5901bbaa6145555eecb85769c2e2168a221d252d59a631f",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "4d2427c5c1c0dce0585992de87d344269c01d3af7295d595f027472f750b2412"
+  },
+  "originalUiRendered": false,
+  "renderedExperienceEvidence": {
+    "runner": {
+      "success": true,
+      "sourceAndBinariesStable": true,
+      "modes": [
+        "exact86"
+      ],
+      "assertions": 127,
+      "uiRendered": true,
+      "originalUiRendered": false,
+      "sourceAssetsTested": true,
+      "targetNpcCreated": true,
+      "combatOrKillTested": true
+    },
+    "directory": "tests/WantedExperienceHost/results/render-20261006-exact86",
+    "video": "tests/WantedExperienceHost/results/render-20261006-exact86/exact86/captures/wanted-experience-real-server.mp4",
+    "videoSha256": "94854d3831c650aa85940a96fc276431e25f7245845053d0bbe25b4256b7a128",
+    "videoProbe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1180,
+          "height": 812,
+          "r_frame_rate": "30/1",
+          "nb_frames": "1241"
+        }
+      ],
+      "format": {
+        "duration": "41.366667",
+        "size": "1762454"
+      }
+    },
+    "decodedVideoQa": {
+      "success": true,
+      "samples": [
+        {
+          "file": "video-qa-before.png",
+          "atSeconds": 3.0,
+          "storedExperience": 477675627,
+          "actualLevel": 86,
+          "readiness": "88752 remaining"
+        },
+        {
+          "file": "video-qa-complete.png",
+          "atSeconds": 40.5,
+          "storedExperience": 477764379,
+          "actualLevel": 86,
+          "readiness": "EXP threshold reached"
+        }
+      ],
+      "bothShowManualUpgradeUnavailable": true,
+      "method": "Decoded actual H.264 video frames inspected visually; no compositing or reconstructed footage."
+    },
+    "historicalFiveModeClosureChanges": {
+      "tests/WantedExperienceHost/PersistenceFaultTests.cs": {
+        "historical": null,
+        "rendered": "9ab99a1484fc01f50d465fcfc57054572e079067e85736a32161c174e94768b7"
+      },
+      "tests/WantedExperienceHost/Program.cs": {
+        "historical": "a16ce4b628d50199cc3e3e02991733b091be06143111c4bcdaa77d63e6c68fe2",
+        "rendered": "587469ce557b34097aa3ac369e5307f66dbeee044cb1e105a3358b14f97439d1"
+      },
+      "tests/WantedExperienceHost/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll": {
+        "historical": "2a7543fac3fa7e211d6ef3cdd04cd61c4ef37c0af31f1b76d3a39f65909c31f1",
+        "rendered": "6ad7c812c07ce542837013643e6d65632edd3b3081f626f35e6987c8fa518949"
+      },
+      "tests/WantedExperienceHost/run_tcp.py": {
+        "historical": "55d1122b798a77ad78e5380949c0daa858ea9422ca089a2bb9b19f19f958b3fb",
+        "rendered": "04732327917bd808ed25d8ce592187c294e3e7c0e05f60b89927a947a1a39be8"
+      }
+    },
+    "originalUiRendered": false,
+    "processCleanupVerified": true
+  },
+  "limits": "Original model rendering with explicitly NEW provisional target mappings and QA HUD; original UI and manual mouse flow remain unavailable. No manual level-up or original GS execution. Five-mode headless and final single-mode render retain separate exact source/binary closure records."
+}

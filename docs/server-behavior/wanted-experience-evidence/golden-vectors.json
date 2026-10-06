@@ -1,0 +1,663 @@
+{
+  "evidenceKind": "static expectations, not executed original-GS observations",
+  "prerequisites": [
+    "Valid player/actor relationship and same actor for ModifyExp, GetLevel, GetExp and LevelUp",
+    "Table selector c=0; exact catalog loads with requested numeric-zero and string-empty defaults",
+    "Award gates default to global level cap0 and actor predicates5/6 false; vectors with awardGates explicitly override those defaults to check early returns",
+    "Ordinary ModifyExp mode=0; integer starting EXP in0..2000000000 inclusive; finite positive award; the bounded pre-clamp actor sum is at most4000000000 and cannot overflow signed64; no concurrency or reentrant mutation",
+    "LevelUp has no nonempty target-row condition string; native refresh and other side calls complete normally",
+    "Potential starts at zero; this field means only the target-row potential accumulation traced here",
+    "Callback dispatch arguments are observed at the native call boundary; callback execution and effects are not simulated"
+  ],
+  "vectors": [
+    {
+      "name": "exact equality is deferred until explicit request",
+      "initial": {
+        "level": 1,
+        "exp": 9,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 1,
+          "expected": {
+            "level": 1,
+            "exp": 10,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 10,
+            "dispatch": null,
+            "actorExpWritten": true
+          }
+        },
+        {
+          "action": "LevelUp",
+          "expected": {
+            "level": 2,
+            "exp": 0,
+            "potential": 3,
+            "forbid": false,
+            "nativeSuccess": true,
+            "dispatch": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "one less than threshold",
+      "initial": {
+        "level": 1,
+        "exp": 0,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 9,
+          "expected": {
+            "level": 1,
+            "exp": 9,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 9,
+            "dispatch": null,
+            "actorExpWritten": true
+          }
+        },
+        {
+          "action": "LevelUp",
+          "expected": {
+            "level": 1,
+            "exp": 9,
+            "potential": 0,
+            "forbid": false,
+            "nativeSuccess": false,
+            "dispatch": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "multi-level balance requires separate requests",
+      "initial": {
+        "level": 1,
+        "exp": 0,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 35,
+          "expected": {
+            "level": 1,
+            "exp": 35,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 35,
+            "dispatch": null,
+            "actorExpWritten": true
+          }
+        },
+        {
+          "action": "LevelUp",
+          "expected": {
+            "level": 2,
+            "exp": 25,
+            "potential": 3,
+            "forbid": false,
+            "nativeSuccess": true,
+            "dispatch": 2
+          }
+        },
+        {
+          "action": "LevelUp",
+          "expected": {
+            "level": 3,
+            "exp": 5,
+            "potential": 6,
+            "forbid": false,
+            "nativeSuccess": true,
+            "dispatch": 3
+          }
+        },
+        {
+          "action": "LevelUp",
+          "expected": {
+            "level": 3,
+            "exp": 5,
+            "potential": 6,
+            "forbid": false,
+            "nativeSuccess": false,
+            "dispatch": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "target row31 rather than current row30",
+      "initial": {
+        "level": 30,
+        "exp": 32048,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 1,
+          "expected": {
+            "level": 30,
+            "exp": 32049,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 32049,
+            "dispatch": null,
+            "actorExpWritten": true
+          }
+        },
+        {
+          "action": "LevelUp",
+          "expected": {
+            "level": 31,
+            "exp": 0,
+            "potential": 6,
+            "forbid": false,
+            "nativeSuccess": true,
+            "dispatch": 31
+          }
+        }
+      ]
+    },
+    {
+      "name": "forbid blocks level request but not ordinary award",
+      "initial": {
+        "level": 1,
+        "exp": 9,
+        "potential": 0,
+        "forbid": true
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 1,
+          "expected": {
+            "level": 1,
+            "exp": 10,
+            "potential": 0,
+            "forbid": true,
+            "returnExp": 10,
+            "dispatch": null,
+            "actorExpWritten": true
+          }
+        },
+        {
+          "action": "LevelUp",
+          "expected": {
+            "level": 1,
+            "exp": 10,
+            "potential": 0,
+            "forbid": true,
+            "nativeSuccess": false,
+            "dispatch": null
+          }
+        },
+        {
+          "action": "ForbitLevelUp",
+          "value": 0,
+          "expected": {
+            "level": 1,
+            "exp": 10,
+            "potential": 0,
+            "forbid": false,
+            "dispatch": null
+          }
+        },
+        {
+          "action": "LevelUp",
+          "expected": {
+            "level": 2,
+            "exp": 0,
+            "potential": 3,
+            "forbid": false,
+            "nativeSuccess": true,
+            "dispatch": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "native hard cap99 independently of callback forbid",
+      "initial": {
+        "level": 98,
+        "exp": 1950000000,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "LevelUp",
+          "expected": {
+            "level": 99,
+            "exp": 0,
+            "potential": 12,
+            "forbid": false,
+            "nativeSuccess": true,
+            "dispatch": 99
+          }
+        },
+        {
+          "action": "ModifyExp",
+          "award": 2000000000,
+          "expected": {
+            "level": 99,
+            "exp": 2000000000,
+            "potential": 12,
+            "forbid": false,
+            "returnExp": 2000000000,
+            "dispatch": null,
+            "actorExpWritten": true
+          }
+        },
+        {
+          "action": "LevelUp",
+          "expected": {
+            "level": 99,
+            "exp": 2000000000,
+            "potential": 12,
+            "forbid": false,
+            "nativeSuccess": false,
+            "dispatch": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "row100 caps EXP balance",
+      "initial": {
+        "level": 30,
+        "exp": 1999999999,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 100,
+          "expected": {
+            "level": 30,
+            "exp": 2000000000,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 2000000000,
+            "dispatch": null,
+            "actorExpWritten": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "finite award upper clamp",
+      "initial": {
+        "level": 1,
+        "exp": 0,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 3000000000,
+          "expected": {
+            "level": 1,
+            "exp": 2000000000,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 2000000000,
+            "dispatch": null,
+            "actorExpWritten": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "fraction truncates toward zero",
+      "initial": {
+        "level": 1,
+        "exp": 9,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 1.9,
+          "expected": {
+            "level": 1,
+            "exp": 10,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 10,
+            "dispatch": null,
+            "actorExpWritten": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "current wanted actor86 to87 boundary",
+      "initial": {
+        "level": 86,
+        "exp": 477764378,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 1,
+          "expected": {
+            "level": 86,
+            "exp": 477764379,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 477764379,
+            "dispatch": null,
+            "actorExpWritten": true
+          }
+        },
+        {
+          "action": "LevelUp",
+          "expected": {
+            "level": 87,
+            "exp": 0,
+            "potential": 11,
+            "forbid": false,
+            "nativeSuccess": true,
+            "dispatch": 87
+          }
+        }
+      ]
+    },
+    {
+      "name": "potential uses new target row",
+      "initial": {
+        "level": 9,
+        "exp": 965,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "LevelUp",
+          "expected": {
+            "level": 10,
+            "exp": 0,
+            "potential": 4,
+            "forbid": false,
+            "nativeSuccess": true,
+            "dispatch": 10
+          }
+        }
+      ]
+    },
+    {
+      "name": "wanted86 exact threshold with award88752",
+      "initial": {
+        "level": 86,
+        "exp": 477675627,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 88752,
+          "expected": {
+            "level": 86,
+            "exp": 477764379,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 477764379,
+            "dispatch": null,
+            "actorExpWritten": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "wanted86 one above threshold with award88752",
+      "initial": {
+        "level": 86,
+        "exp": 477675628,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 88752,
+          "expected": {
+            "level": 86,
+            "exp": 477764380,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 477764380,
+            "dispatch": null,
+            "actorExpWritten": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "wanted86 already ready accumulates more EXP",
+      "initial": {
+        "level": 86,
+        "exp": 477764379,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 88752,
+          "expected": {
+            "level": 86,
+            "exp": 477853131,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 477853131,
+            "dispatch": null,
+            "actorExpWritten": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "wanted86 award reaches row100 EXP cap",
+      "initial": {
+        "level": 86,
+        "exp": 1999950000,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 88752,
+          "expected": {
+            "level": 86,
+            "exp": 2000000000,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 2000000000,
+            "dispatch": null,
+            "actorExpWritten": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "wanted86 already capped still reaches add and clamp",
+      "initial": {
+        "level": 86,
+        "exp": 2000000000,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 88752,
+          "expected": {
+            "level": 86,
+            "exp": 2000000000,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 2000000000,
+            "dispatch": null,
+            "actorExpWritten": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "wanted86 global cap equals level exits without actor EXP write",
+      "initial": {
+        "level": 86,
+        "exp": 477675627,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 88752,
+          "expected": {
+            "level": 86,
+            "exp": 477675627,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 477675627,
+            "dispatch": null,
+            "actorExpWritten": false
+          }
+        }
+      ],
+      "awardGates": {
+        "globalLevelCap": 86
+      }
+    },
+    {
+      "name": "wanted86 global cap below level exits without actor EXP write",
+      "initial": {
+        "level": 86,
+        "exp": 477675627,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 88752,
+          "expected": {
+            "level": 86,
+            "exp": 477675627,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 477675627,
+            "dispatch": null,
+            "actorExpWritten": false
+          }
+        }
+      ],
+      "awardGates": {
+        "globalLevelCap": 85
+      }
+    },
+    {
+      "name": "wanted86 global cap above level permits award",
+      "initial": {
+        "level": 86,
+        "exp": 477675627,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 88752,
+          "expected": {
+            "level": 86,
+            "exp": 477764379,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 477764379,
+            "dispatch": null,
+            "actorExpWritten": true
+          }
+        }
+      ],
+      "awardGates": {
+        "globalLevelCap": 87
+      }
+    },
+    {
+      "name": "wanted86 predicate5 exits without actor EXP write",
+      "initial": {
+        "level": 86,
+        "exp": 477675627,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 88752,
+          "expected": {
+            "level": 86,
+            "exp": 477675627,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 477675627,
+            "dispatch": null,
+            "actorExpWritten": false
+          }
+        }
+      ],
+      "awardGates": {
+        "predicate5": true
+      }
+    },
+    {
+      "name": "wanted86 predicate6 exits without actor EXP write",
+      "initial": {
+        "level": 86,
+        "exp": 477675627,
+        "potential": 0,
+        "forbid": false
+      },
+      "steps": [
+        {
+          "action": "ModifyExp",
+          "award": 88752,
+          "expected": {
+            "level": 86,
+            "exp": 477675627,
+            "potential": 0,
+            "forbid": false,
+            "returnExp": 477675627,
+            "dispatch": null,
+            "actorExpWritten": false
+          }
+        }
+      ],
+      "awardGates": {
+        "predicate6": true
+      }
+    }
+  ]
+}

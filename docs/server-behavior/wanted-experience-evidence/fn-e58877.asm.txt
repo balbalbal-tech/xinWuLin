@@ -1,0 +1,91 @@
+
+inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000e58877 :
+  e58877:	55                   	push   rbp
+  e58878:	48 89 e5             	mov    rbp,rsp
+  e5887b:	48 83 ec 40          	sub    rsp,0x40
+  e5887f:	48 89 7d c8          	mov    QWORD PTR [rbp-0x38],rdi
+  e58883:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e58887:	48 89 c7             	mov    rdi,rax
+  e5888a:	e8 db c9 fd ff       	call   e3526a 
+  e5888f:	89 45 dc             	mov    DWORD PTR [rbp-0x24],eax
+  e58892:	83 7d dc 00          	cmp    DWORD PTR [rbp-0x24],0x0
+  e58896:	7f 16                	jg     e588ae 
+  e58898:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e5889c:	48 89 c7             	mov    rdi,rax
+  e5889f:	e8 0e d1 12 00       	call   f859b2 
+  e588a4:	b8 01 00 00 00       	mov    eax,0x1
+  e588a9:	e9 12 01 00 00       	jmp    e589c0 
+  e588ae:	48 8b 05 13 5c 03 01 	mov    rax,QWORD PTR [rip+0x1035c13]        # 1e8e4c8 
+  e588b5:	48 8b 80 e0 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9e0]
+  e588bc:	8b 55 dc             	mov    edx,DWORD PTR [rbp-0x24]
+  e588bf:	89 d6                	mov    esi,edx
+  e588c1:	48 89 c7             	mov    rdi,rax
+  e588c4:	e8 73 c6 67 ff       	call   4d4f3c 
+  e588c9:	48 89 45 e0          	mov    QWORD PTR [rbp-0x20],rax
+  e588cd:	48 83 7d e0 00       	cmp    QWORD PTR [rbp-0x20],0x0
+  e588d2:	75 16                	jne    e588ea 
+  e588d4:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e588d8:	48 89 c7             	mov    rdi,rax
+  e588db:	e8 d2 d0 12 00       	call   f859b2 
+  e588e0:	b8 01 00 00 00       	mov    eax,0x1
+  e588e5:	e9 d6 00 00 00       	jmp    e589c0 
+  e588ea:	48 8b 45 e0          	mov    rax,QWORD PTR [rbp-0x20]
+  e588ee:	8b 90 78 01 00 00    	mov    edx,DWORD PTR [rax+0x178]
+  e588f4:	48 8b 05 cd 5b 03 01 	mov    rax,QWORD PTR [rip+0x1035bcd]        # 1e8e4c8 
+  e588fb:	48 8b 80 e8 a9 12 00 	mov    rax,QWORD PTR [rax+0x12a9e8]
+  e58902:	89 d6                	mov    esi,edx
+  e58904:	48 89 c7             	mov    rdi,rax
+  e58907:	e8 22 2b 66 ff       	call   4bb42e 
+  e5890c:	48 89 45 e8          	mov    QWORD PTR [rbp-0x18],rax
+  e58910:	48 83 7d e8 00       	cmp    QWORD PTR [rbp-0x18],0x0
+  e58915:	75 16                	jne    e5892d 
+  e58917:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e5891b:	48 89 c7             	mov    rdi,rax
+  e5891e:	e8 8f d0 12 00       	call   f859b2 
+  e58923:	b8 01 00 00 00       	mov    eax,0x1
+  e58928:	e9 93 00 00 00       	jmp    e589c0 
+  e5892d:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  e58931:	be 05 00 00 00       	mov    esi,0x5
+  e58936:	48 89 c7             	mov    rdi,rax
+  e58939:	e8 c8 bf 67 ff       	call   4d4906 
+  e5893e:	89 45 f4             	mov    DWORD PTR [rbp-0xc],eax
+  e58941:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  e58945:	be 06 00 00 00       	mov    esi,0x6
+  e5894a:	48 89 c7             	mov    rdi,rax
+  e5894d:	e8 b4 bf 67 ff       	call   4d4906 
+  e58952:	89 45 f8             	mov    DWORD PTR [rbp-0x8],eax
+  e58955:	83 7d f4 00          	cmp    DWORD PTR [rbp-0xc],0x0
+  e58959:	75 06                	jne    e58961 
+  e5895b:	83 7d f8 00          	cmp    DWORD PTR [rbp-0x8],0x0
+  e5895f:	74 13                	je     e58974 
+  e58961:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e58965:	48 89 c7             	mov    rdi,rax
+  e58968:	e8 45 d0 12 00       	call   f859b2 
+  e5896d:	b8 01 00 00 00       	mov    eax,0x1
+  e58972:	eb 4c                	jmp    e589c0 
+  e58974:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e58978:	48 89 c7             	mov    rdi,rax
+  e5897b:	e8 77 c3 12 00       	call   f84cf7 
+  e58980:	83 e8 01             	sub    eax,0x1
+  e58983:	89 45 fc             	mov    DWORD PTR [rbp-0x4],eax
+  e58986:	83 7d fc 00          	cmp    DWORD PTR [rbp-0x4],0x0
+  e5898a:	74 13                	je     e5899f 
+  e5898c:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e58990:	48 89 c7             	mov    rdi,rax
+  e58993:	e8 1a d0 12 00       	call   f859b2 
+  e58998:	b8 01 00 00 00       	mov    eax,0x1
+  e5899d:	eb 21                	jmp    e589c0 
+  e5899f:	48 8b 45 e8          	mov    rax,QWORD PTR [rbp-0x18]
+  e589a3:	48 8b 80 00 18 00 00 	mov    rax,QWORD PTR [rax+0x1800]
+  e589aa:	f2 48 0f 2a c0       	cvtsi2sd xmm0,rax
+  e589af:	48 8b 45 c8          	mov    rax,QWORD PTR [rbp-0x38]
+  e589b3:	48 89 c7             	mov    rdi,rax
+  e589b6:	e8 49 d0 12 00       	call   f85a04 
+  e589bb:	b8 01 00 00 00       	mov    eax,0x1
+  e589c0:	c9                   	leave
+  e589c1:	c3                   	ret

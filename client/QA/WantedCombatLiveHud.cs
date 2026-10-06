@@ -23,11 +23,11 @@ internal partial class WantedCombatLiveHud : CanvasLayer
         Text(title, "WANTED ENCOUNTER  /  LIVE SERVER", 29, new Color("efd08a"));
         _stage = Text(title, "Connecting to authenticated local server", 20, Colors.White);
         Text(title, "NEW combat stats / HUD / anchored player1011 targets | Original UI, NPC appearance and GS placement unverified", 17, new Color("a6bec4"));
-        var left = Panel(root, new(24, 158), new(328, 180));
+        var left = Panel(root, new(24, 158), new(680, 180));
         Text(left, "NEW ACCEPTANCE PLAYER", 19, new Color("84d7c1"));
-        _player = Text(left, "Awaiting actual player profile", 20, Colors.White);
+        _player = Text(left, "Awaiting actual player profile", 18, Colors.White);
         _hp = new ProgressBar { CustomMinimumSize = new(290, 19), ShowPercentage = false }; left.AddChild(_hp);
-        var right = Panel(root, new(370, 158), new(1046, 140));
+        var right = Panel(root, new(722, 158), new(694, 140));
         Text(right, "OWNED WORLD TARGETS", 19, new Color("efd08a"));
         _targets = Text(right, "No server entity yet", 18, Colors.White);
         var bottom = Panel(root, new(24, 752), new(1392, 128));
@@ -55,7 +55,7 @@ internal partial class WantedCombatLiveHud : CanvasLayer
         if (lifecycle is not null) _lastLifecycle = lifecycle;
         if (_lastSnapshot?.Player is { } player)
         {
-            _player.Text = $"HP {player.Hp} / {player.MaxHp}\nLevel {player.Level}   EXP {player.Experience}";
+            _player.Text = $"HP {player.Hp} / {player.MaxHp}\n" + ExperienceText(player);
             _hp.MaxValue = player.MaxHp; _hp.Value = player.Hp;
         }
         _targets.Text = _lastSnapshot?.Entities.Count > 0 ? string.Join("   |   ", _lastSnapshot.Entities.OrderBy(entity => entity.Kind == "main" ? 0 : 1).Select(entity =>
@@ -71,5 +71,14 @@ internal partial class WantedCombatLiveHud : CanvasLayer
             while (_lines.Count > 3) _lines.Dequeue();
         }
         if (_lines.Count > 0) _events.Text = string.Join("\n", _lines);
+    }
+    internal static string ExperienceText(WantedCombatPlayerView player)
+    {
+        string actual = $"Actual level {player.Level}   Stored EXP {player.Experience}";
+        if (player.ExperiencePolicy != "source-ordinary-exp-v1") return actual;
+        if (player.Level == 99)
+            return actual + $"\nStorage cap {player.NextLevelExperience}; row 100 does not unlock level 100\nManual upgrade unavailable; no automatic level change";
+        string readiness = player.Experience >= player.NextLevelExperience ? "EXP threshold reached" : $"{player.NextLevelExperience - player.Experience} remaining";
+        return actual + $"\nNext threshold {player.NextLevelExperience}: {readiness}\nManual upgrade unavailable; no automatic level change";
     }
 }

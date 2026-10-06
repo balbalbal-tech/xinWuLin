@@ -273,7 +273,13 @@ internal sealed partial class WantedLifecycleService
                 Count(1); if (!death) throw new InvalidOperationException("wanted_combat_experience_context");
                 double amount = call.Arguments[0].Kind == 1 ? call.Arguments[0].Integer : call.Arguments[0].Kind == 2 ? call.Arguments[0].Number : double.NaN;
                 if (!double.IsFinite(amount) || amount != (long)i.Actor.Level * i.Actor.Level * 12) throw new InvalidDataException("wanted_combat_experience_source_amount");
-                Reserve(p, call.Name); _world.ModifyExperience(p.CharacterId, amount); Effect(p, call.Name, "NEW owned experience; actual source order", value: (long)amount); return [];
+                Reserve(p, call.Name);
+                long experienceBefore = _world.GetExperience(p.CharacterId);
+                _world.ModifyExperience(p.CharacterId, amount);
+                long experienceAfter = _world.GetExperience(p.CharacterId);
+                Effect(p, call.Name, "requested=" + (long)amount + "; before=" + experienceBefore + "; after=" + experienceAfter +
+                    "; applied=" + (experienceAfter - experienceBefore) + "; actualLevel=" + i.Actor.Level, value: experienceAfter - experienceBefore);
+                return [WantedValue.Num((double)experienceAfter)];
         }
         if (companionDeath) throw new InvalidOperationException("wanted_combat_companion_api_scope");
         return null;

@@ -1,0 +1,722 @@
+{
+  "original": {
+    "path": "inputs/original-gs-static-20261006/SO2GameSvrD.unpacked",
+    "bytes": 26589960,
+    "sha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "executed": false
+  },
+  "ranges": [
+    {
+      "name": "fn-4ccc1a",
+      "startVA": "0x4ccc1a",
+      "endVAExclusive": "0x4ccc5c",
+      "fileOffset": "0xccc1a",
+      "bytes": 66,
+      "sha256": "3d58e80910461de3164ac2712cdf05ec6d136afcebe57c62909de51a712f2f2e",
+      "rawFile": "fn-4ccc1a.bin",
+      "disassemblyFile": "fn-4ccc1a.asm.txt"
+    },
+    {
+      "name": "fn-4ccc5c",
+      "startVA": "0x4ccc5c",
+      "endVAExclusive": "0x4ccce6",
+      "fileOffset": "0xccc5c",
+      "bytes": 138,
+      "sha256": "9d56c8414643eb9f9cbd3d7ed87f8a8b0b2883bc4941bdf2f9625930722e237f",
+      "rawFile": "fn-4ccc5c.bin",
+      "disassemblyFile": "fn-4ccc5c.asm.txt"
+    },
+    {
+      "name": "fn-4ccce6",
+      "startVA": "0x4ccce6",
+      "endVAExclusive": "0x4ccd28",
+      "fileOffset": "0xccce6",
+      "bytes": 66,
+      "sha256": "0a005cf27091ec539a5f360374e5181eed8927f334e8b453a99aeb5cde77ac52",
+      "rawFile": "fn-4ccce6.bin",
+      "disassemblyFile": "fn-4ccce6.asm.txt"
+    },
+    {
+      "name": "fn-4e1040",
+      "startVA": "0x4e1040",
+      "endVAExclusive": "0x4e12fa",
+      "fileOffset": "0xe1040",
+      "bytes": 698,
+      "sha256": "196c6c24c396857fd449a137819bc9b9e78ca059f35081af10040607efa8df78",
+      "rawFile": "fn-4e1040.bin",
+      "disassemblyFile": "fn-4e1040.asm.txt"
+    },
+    {
+      "name": "fn-4e12fa",
+      "startVA": "0x4e12fa",
+      "endVAExclusive": "0x4e14b2",
+      "fileOffset": "0xe12fa",
+      "bytes": 440,
+      "sha256": "a3485e3048b3a51ec83b98e0cdc3a9a2cc86717066669c840033e265705901a7",
+      "rawFile": "fn-4e12fa.bin",
+      "disassemblyFile": "fn-4e12fa.asm.txt"
+    },
+    {
+      "name": "fn-4e48fc",
+      "startVA": "0x4e48fc",
+      "endVAExclusive": "0x4e4a02",
+      "fileOffset": "0xe48fc",
+      "bytes": 262,
+      "sha256": "76f120f1c55b27427e3b2de72360686487bc58ac32a67f5c7017c27203531bc4",
+      "rawFile": "fn-4e48fc.bin",
+      "disassemblyFile": "fn-4e48fc.asm.txt"
+    },
+    {
+      "name": "fn-4e4a02",
+      "startVA": "0x4e4a02",
+      "endVAExclusive": "0x4e4a5c",
+      "fileOffset": "0xe4a02",
+      "bytes": 90,
+      "sha256": "be944c541d4f88d76ef0477f7b898ae0a472ed8fbb7ca5897e14e88632b7ab72",
+      "rawFile": "fn-4e4a02.bin",
+      "disassemblyFile": "fn-4e4a02.asm.txt"
+    },
+    {
+      "name": "fn-4e6992",
+      "startVA": "0x4e6992",
+      "endVAExclusive": "0x4e6bc6",
+      "fileOffset": "0xe6992",
+      "bytes": 564,
+      "sha256": "3757b682ec0b384d1812c7dff33068485e9c59bc532054102c17704b48ffd434",
+      "rawFile": "fn-4e6992.bin",
+      "disassemblyFile": "fn-4e6992.asm.txt"
+    },
+    {
+      "name": "fn-4f2662",
+      "startVA": "0x4f2662",
+      "endVAExclusive": "0x4f268c",
+      "fileOffset": "0xf2662",
+      "bytes": 42,
+      "sha256": "025b738d074e79b99d4e2a61e33f7eb1306174ba3169b7addcae6faed119699f",
+      "rawFile": "fn-4f2662.bin",
+      "disassemblyFile": "fn-4f2662.asm.txt"
+    },
+    {
+      "name": "fn-5a94c2",
+      "startVA": "0x5a94c2",
+      "endVAExclusive": "0x5a95d8",
+      "fileOffset": "0x1a94c2",
+      "bytes": 278,
+      "sha256": "11e7f37faa0c6e07c2ac4d81e60a049d248bf29cf5f48f682c2fc72d61dca513",
+      "rawFile": "fn-5a94c2.bin",
+      "disassemblyFile": "fn-5a94c2.asm.txt"
+    },
+    {
+      "name": "fn-5c3346",
+      "startVA": "0x5c3346",
+      "endVAExclusive": "0x5c3696",
+      "fileOffset": "0x1c3346",
+      "bytes": 848,
+      "sha256": "ccc399be0fb5a5b13cbf5491dc40ffcd202670adc445e2fa44aa5f5a972557c3",
+      "rawFile": "fn-5c3346.bin",
+      "disassemblyFile": "fn-5c3346.asm.txt"
+    },
+    {
+      "name": "fn-5cf434",
+      "startVA": "0x5cf434",
+      "endVAExclusive": "0x5cf79c",
+      "fileOffset": "0x1cf434",
+      "bytes": 872,
+      "sha256": "b1a61ba4aae1421b779dba5306c825e522efea0fa9f989700cae78fa134d3cca",
+      "rawFile": "fn-5cf434.bin",
+      "disassemblyFile": "fn-5cf434.asm.txt"
+    },
+    {
+      "name": "fn-ae32ce",
+      "startVA": "0xae32ce",
+      "endVAExclusive": "0xae3312",
+      "fileOffset": "0x6e32ce",
+      "bytes": 68,
+      "sha256": "ee1c859c4e06b62573763da1254c3cfb7a2740cb80dab5067a22665ff9278344",
+      "rawFile": "fn-ae32ce.bin",
+      "disassemblyFile": "fn-ae32ce.asm.txt"
+    },
+    {
+      "name": "fn-ae3312",
+      "startVA": "0xae3312",
+      "endVAExclusive": "0xae3356",
+      "fileOffset": "0x6e3312",
+      "bytes": 68,
+      "sha256": "90efa40fd410bec5855e85fb81d9ae760084aac7441a0109cc519718ccf42219",
+      "rawFile": "fn-ae3312.bin",
+      "disassemblyFile": "fn-ae3312.asm.txt"
+    },
+    {
+      "name": "fn-ae3356",
+      "startVA": "0xae3356",
+      "endVAExclusive": "0xae339a",
+      "fileOffset": "0x6e3356",
+      "bytes": 68,
+      "sha256": "3b6977013597bae48a605fd3eda337c6c657ae6a9da192631ab3454814dab816",
+      "rawFile": "fn-ae3356.bin",
+      "disassemblyFile": "fn-ae3356.asm.txt"
+    },
+    {
+      "name": "fn-e32c9e",
+      "startVA": "0xe32c9e",
+      "endVAExclusive": "0xe32dde",
+      "fileOffset": "0xa32c9e",
+      "bytes": 320,
+      "sha256": "85abf999d844faa3bf9e8a68be7bd7d55fc3d17a0f942f1cbb3c4d0268759bf8",
+      "rawFile": "fn-e32c9e.bin",
+      "disassemblyFile": "fn-e32c9e.asm.txt"
+    },
+    {
+      "name": "fn-e570ff",
+      "startVA": "0xe570ff",
+      "endVAExclusive": "0xe57167",
+      "fileOffset": "0xa570ff",
+      "bytes": 104,
+      "sha256": "7f254b4068475a2872e5c543a72e23d0f6db7e4604fd5aa6c5455344cd888d37",
+      "rawFile": "fn-e570ff.bin",
+      "disassemblyFile": "fn-e570ff.asm.txt"
+    },
+    {
+      "name": "fn-e576ff",
+      "startVA": "0xe576ff",
+      "endVAExclusive": "0xe579fc",
+      "fileOffset": "0xa576ff",
+      "bytes": 765,
+      "sha256": "aa40bfaf76d426e0c3e747c709eaae838fc58e7b774b4021b43899fd888ea113",
+      "rawFile": "fn-e576ff.bin",
+      "disassemblyFile": "fn-e576ff.asm.txt"
+    },
+    {
+      "name": "fn-e58877",
+      "startVA": "0xe58877",
+      "endVAExclusive": "0xe589c2",
+      "fileOffset": "0xa58877",
+      "bytes": 331,
+      "sha256": "c193f901555db35ce4ac5274cb71708f3b4ca05d8f85af1b3f75993e0c28010d",
+      "rawFile": "fn-e58877.bin",
+      "disassemblyFile": "fn-e58877.asm.txt"
+    },
+    {
+      "name": "fn-e7382f",
+      "startVA": "0xe7382f",
+      "endVAExclusive": "0xe738b9",
+      "fileOffset": "0xa7382f",
+      "bytes": 138,
+      "sha256": "465e78f121a6334082257847c2dfb87c2ff6989e518bf19d7461c8fd546212ec",
+      "rawFile": "fn-e7382f.bin",
+      "disassemblyFile": "fn-e7382f.asm.txt"
+    },
+    {
+      "name": "fn-efa8e8",
+      "startVA": "0xefa8e8",
+      "endVAExclusive": "0xefa97a",
+      "fileOffset": "0xafa8e8",
+      "bytes": 146,
+      "sha256": "35dca6b3206bbddf2d7b1700703ec3c93fd6ae6672b831de2323a96411cbde88",
+      "rawFile": "fn-efa8e8.bin",
+      "disassemblyFile": "fn-efa8e8.asm.txt"
+    },
+    {
+      "name": "fn-efa97a",
+      "startVA": "0xefa97a",
+      "endVAExclusive": "0xefaa76",
+      "fileOffset": "0xafa97a",
+      "bytes": 252,
+      "sha256": "2c45a8d49485e73ba061f39408aa44002f7302952259ebb5ea7f1e801531bd60",
+      "rawFile": "fn-efa97a.bin",
+      "disassemblyFile": "fn-efa97a.asm.txt"
+    },
+    {
+      "name": "fn-efaa76",
+      "startVA": "0xefaa76",
+      "endVAExclusive": "0xefaca2",
+      "fileOffset": "0xafaa76",
+      "bytes": 556,
+      "sha256": "af3593f20f0b9c88ea2ef4fac6329878d63272aa2c5c6a531352d8581d767724",
+      "rawFile": "fn-efaa76.bin",
+      "disassemblyFile": "fn-efaa76.asm.txt"
+    },
+    {
+      "name": "fn-efacd4",
+      "startVA": "0xefacd4",
+      "endVAExclusive": "0xefad0e",
+      "fileOffset": "0xafacd4",
+      "bytes": 58,
+      "sha256": "8d3fa4ec35c623ec10fa953fd8bfe26b6fda157bae685321eedcde54273c5b86",
+      "rawFile": "fn-efacd4.bin",
+      "disassemblyFile": "fn-efacd4.asm.txt"
+    },
+    {
+      "name": "fn-efad0e",
+      "startVA": "0xefad0e",
+      "endVAExclusive": "0xefad4a",
+      "fileOffset": "0xafad0e",
+      "bytes": 60,
+      "sha256": "cb68b79688ac37b5db6b929caa8f05f98c61d842c2668b667ef3dd0a1747a340",
+      "rawFile": "fn-efad0e.bin",
+      "disassemblyFile": "fn-efad0e.asm.txt"
+    },
+    {
+      "name": "fn-efad4a",
+      "startVA": "0xefad4a",
+      "endVAExclusive": "0xefad82",
+      "fileOffset": "0xafad4a",
+      "bytes": 56,
+      "sha256": "828a56e8d79153ae4db988f0f1f26183462e63aadb904c3c773ac256656d21c9",
+      "rawFile": "fn-efad4a.bin",
+      "disassemblyFile": "fn-efad4a.asm.txt"
+    },
+    {
+      "name": "protocol-levelup-call",
+      "startVA": "0x664f53",
+      "endVAExclusive": "0x664f67",
+      "fileOffset": "0x264f53",
+      "bytes": 20,
+      "sha256": "7e8ff18552aa1fc9622a4db2301b8613c3a4c9ceb8c49515a8c94a023fb1277b",
+      "rawFile": "protocol-levelup-call.bin",
+      "disassemblyFile": "protocol-levelup-call.asm.txt"
+    }
+  ],
+  "registration": [
+    {
+      "name": "ModifyExp",
+      "functionVA": "0xe576ff",
+      "pairVA": "0x1e997e0",
+      "fileOffset": "0x18997e0",
+      "hex": "00c6540100000000ff76e50000000000"
+    },
+    {
+      "name": "LevelUp",
+      "functionVA": "0xe570ff",
+      "pairVA": "0x1e995a0",
+      "fileOffset": "0x18995a0",
+      "hex": "3fc4540100000000ff70e50000000000"
+    },
+    {
+      "name": "ForbitLevelUp",
+      "functionVA": "0xe7382f",
+      "pairVA": "0x1e99160",
+      "fileOffset": "0x1899160",
+      "hex": "7ac05401000000002f38e70000000000"
+    },
+    {
+      "name": "GetLevel",
+      "functionVA": "0xe32c9e",
+      "pairVA": "0x1e99570",
+      "fileOffset": "0x1899570",
+      "hex": "1fc45401000000009e2ce30000000000"
+    },
+    {
+      "name": "GetExp",
+      "functionVA": "0xe58877",
+      "pairVA": "0x1e99790",
+      "fileOffset": "0x1899790",
+      "hex": "c4c55401000000007788e50000000000"
+    }
+  ],
+  "constants": [
+    {
+      "name": "ModifyExp name",
+      "va": "0x154c600",
+      "fileOffset": "0x114c600",
+      "hex": "4d6f6469667945787000"
+    },
+    {
+      "name": "LevelUp name",
+      "va": "0x154c43f",
+      "fileOffset": "0x114c43f",
+      "hex": "4c6576656c557000"
+    },
+    {
+      "name": "ForbitLevelUp name",
+      "va": "0x154c07a",
+      "fileOffset": "0x114c07a",
+      "hex": "466f726269744c6576656c557000"
+    },
+    {
+      "name": "GetLevel name",
+      "va": "0x154c41f",
+      "fileOffset": "0x114c41f",
+      "hex": "4765744c6576656c00"
+    },
+    {
+      "name": "GetExp name",
+      "va": "0x154c5c4",
+      "fileOffset": "0x114c5c4",
+      "hex": "47657445787000"
+    },
+    {
+      "name": "positive delta limit",
+      "va": "0x1551070",
+      "fileOffset": "0x1151070",
+      "hex": "0000000065cddd41"
+    },
+    {
+      "name": "negative delta limit",
+      "va": "0x1551078",
+      "fileOffset": "0x1151078",
+      "hex": "0000000065cdddc1"
+    },
+    {
+      "name": "callback script",
+      "va": "0x1363628",
+      "fileOffset": "0xf63628",
+      "hex": "5c7363726970745c676c6f62616c5c706c617965725f6c6576656c5f75702e6c756100"
+    },
+    {
+      "name": "callback format",
+      "va": "0x136364b",
+      "fileOffset": "0xf6364b",
+      "hex": "6400"
+    },
+    {
+      "name": "callback function",
+      "va": "0x136364d",
+      "fileOffset": "0xf6364d",
+      "hex": "4f6e4c6576656c557000"
+    },
+    {
+      "name": "table filename",
+      "va": "0x15693fc",
+      "fileOffset": "0x11693fc",
+      "hex": "5c73657474696e67735c75706c6576656c2e74787400"
+    },
+    {
+      "name": "empty table string",
+      "va": "0x1569412",
+      "fileOffset": "0x1169412",
+      "hex": "00"
+    }
+  ],
+  "configuration": {
+    "path": "settings/uplevel.txt",
+    "artifactPath": "uplevel.txt",
+    "sourceUrl": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/uplevel.txt",
+    "gitBlob": "5bfe179827e1549ff43eb6aa71668dfb56fab64d",
+    "bytes": 1383,
+    "sha256": "48253d936e687e54cc4c52d7e2f0ece05809a68f249178680cab5e43f8eb8511"
+  },
+  "supportingSources": [
+    {
+      "path": "script/global/player_level_up.lua",
+      "artifactPath": "source-player_level_up.lua",
+      "gitBlob": "2af7147dd2bd61f193923cc1f525b8bb2e26f76f",
+      "originalBytes": true
+    },
+    {
+      "path": "script/global/playerloginin.lua",
+      "artifactPath": "source-playerloginin-excerpt.json",
+      "gitBlob": "cc4214d6c746588652b578076abc72bde0f8215d",
+      "startLine": 1527,
+      "endLine": 1680,
+      "originalBytes": false
+    }
+  ],
+  "artifactFiles": [
+    {
+      "path": "HANDOFF.md",
+      "bytes": 18440,
+      "sha256": "08209a50cf058d67f99016de4e21098a572a9ee0e595839def9636919ccac853"
+    },
+    {
+      "path": "fn-4ccc1a.asm.txt",
+      "bytes": 1245,
+      "sha256": "2db15326bf6144040b70e366820a57517c48123ae7427dc4c015e7605f749e14"
+    },
+    {
+      "path": "fn-4ccc1a.bin",
+      "bytes": 66,
+      "sha256": "3d58e80910461de3164ac2712cdf05ec6d136afcebe57c62909de51a712f2f2e"
+    },
+    {
+      "path": "fn-4ccc5c.asm.txt",
+      "bytes": 2364,
+      "sha256": "751516256b90a20d8a92c17ebab44e3080349ab2791edbdeebe27d049c1fc919"
+    },
+    {
+      "path": "fn-4ccc5c.bin",
+      "bytes": 138,
+      "sha256": "9d56c8414643eb9f9cbd3d7ed87f8a8b0b2883bc4941bdf2f9625930722e237f"
+    },
+    {
+      "path": "fn-4ccce6.asm.txt",
+      "bytes": 1245,
+      "sha256": "cbf00715a035033c001b6f56a5dfc8a39a61f07dd33f4b1ef79d4c1250c23028"
+    },
+    {
+      "path": "fn-4ccce6.bin",
+      "bytes": 66,
+      "sha256": "0a005cf27091ec539a5f360374e5181eed8927f334e8b453a99aeb5cde77ac52"
+    },
+    {
+      "path": "fn-4e1040.asm.txt",
+      "bytes": 9455,
+      "sha256": "778d16e2c2592cfc0c4ac8f1aa8ddcd7866b196c0df7b7c41c99bc557ca41844"
+    },
+    {
+      "path": "fn-4e1040.bin",
+      "bytes": 698,
+      "sha256": "196c6c24c396857fd449a137819bc9b9e78ca059f35081af10040607efa8df78"
+    },
+    {
+      "path": "fn-4e12fa.asm.txt",
+      "bytes": 5953,
+      "sha256": "d192141e770615a24f24300d6718fce181a91a7aa2622efcad2915a331e85942"
+    },
+    {
+      "path": "fn-4e12fa.bin",
+      "bytes": 440,
+      "sha256": "a3485e3048b3a51ec83b98e0cdc3a9a2cc86717066669c840033e265705901a7"
+    },
+    {
+      "path": "fn-4e48fc.asm.txt",
+      "bytes": 3867,
+      "sha256": "349b7e89effb6bb6a5cc3df207fa2c32c2083e72fb1abb0af27864b76897e0f8"
+    },
+    {
+      "path": "fn-4e48fc.bin",
+      "bytes": 262,
+      "sha256": "76f120f1c55b27427e3b2de72360686487bc58ac32a67f5c7017c27203531bc4"
+    },
+    {
+      "path": "fn-4e4a02.asm.txt",
+      "bytes": 1588,
+      "sha256": "1e10e4523c345f7d7b3e8c0eb28f1d8ceaa59f96303757200b462e6c0337e04b"
+    },
+    {
+      "path": "fn-4e4a02.bin",
+      "bytes": 90,
+      "sha256": "be944c541d4f88d76ef0477f7b898ae0a472ed8fbb7ca5897e14e88632b7ab72"
+    },
+    {
+      "path": "fn-4e6992.asm.txt",
+      "bytes": 7814,
+      "sha256": "64f4a61a52b2b284ae0b29d398a7afc0dcb4c2d6885895847f95e4373702e22f"
+    },
+    {
+      "path": "fn-4e6992.bin",
+      "bytes": 564,
+      "sha256": "3757b682ec0b384d1812c7dff33068485e9c59bc532054102c17704b48ffd434"
+    },
+    {
+      "path": "fn-4f2662.asm.txt",
+      "bytes": 777,
+      "sha256": "e79d31ab34892f4b6783a6a955ea22936dd0c7b84812141d2b1d7ea467d40b6f"
+    },
+    {
+      "path": "fn-4f2662.bin",
+      "bytes": 42,
+      "sha256": "025b738d074e79b99d4e2a61e33f7eb1306174ba3169b7addcae6faed119699f"
+    },
+    {
+      "path": "fn-5a94c2.asm.txt",
+      "bytes": 3632,
+      "sha256": "304783b7d3181b5286a7c02702e2470d0ba1cf39320471a09413d5e720af5dc0"
+    },
+    {
+      "path": "fn-5a94c2.bin",
+      "bytes": 278,
+      "sha256": "11e7f37faa0c6e07c2ac4d81e60a049d248bf29cf5f48f682c2fc72d61dca513"
+    },
+    {
+      "path": "fn-5c3346.asm.txt",
+      "bytes": 12799,
+      "sha256": "c3614e809a3d66b632d3642dac3c21d959ac01cb876b99a07ad9fe77e2e3e24d"
+    },
+    {
+      "path": "fn-5c3346.bin",
+      "bytes": 848,
+      "sha256": "ccc399be0fb5a5b13cbf5491dc40ffcd202670adc445e2fa44aa5f5a972557c3"
+    },
+    {
+      "path": "fn-5cf434.asm.txt",
+      "bytes": 9714,
+      "sha256": "18df3e581b8b4f07374bd65dbb3191e8b13c84a563cbcdf9223383e6256b2e14"
+    },
+    {
+      "path": "fn-5cf434.bin",
+      "bytes": 872,
+      "sha256": "b1a61ba4aae1421b779dba5306c825e522efea0fa9f989700cae78fa134d3cca"
+    },
+    {
+      "path": "fn-ae32ce.asm.txt",
+      "bytes": 1276,
+      "sha256": "668a9df1b0ce3a1e1b5d7e0c0b97031fec37b40a88e415b311f5458afcae4dee"
+    },
+    {
+      "path": "fn-ae32ce.bin",
+      "bytes": 68,
+      "sha256": "ee1c859c4e06b62573763da1254c3cfb7a2740cb80dab5067a22665ff9278344"
+    },
+    {
+      "path": "fn-ae3312.asm.txt",
+      "bytes": 1276,
+      "sha256": "86b20736ca6a1ea946700fc73cc2dc7363ea9cdf46f44403aa8ee9b04d432194"
+    },
+    {
+      "path": "fn-ae3312.bin",
+      "bytes": 68,
+      "sha256": "90efa40fd410bec5855e85fb81d9ae760084aac7441a0109cc519718ccf42219"
+    },
+    {
+      "path": "fn-ae3356.asm.txt",
+      "bytes": 1276,
+      "sha256": "bf2029fcd129382144a755385e9bf4e9f18976ec99c366fc1582edd8caacce37"
+    },
+    {
+      "path": "fn-ae3356.bin",
+      "bytes": 68,
+      "sha256": "3b6977013597bae48a605fd3eda337c6c657ae6a9da192631ab3454814dab816"
+    },
+    {
+      "path": "fn-e32c9e.asm.txt",
+      "bytes": 4570,
+      "sha256": "bca2414365fe529018d19d65958f44ff8df7c98baf450dfd776a2250c8bcf595"
+    },
+    {
+      "path": "fn-e32c9e.bin",
+      "bytes": 320,
+      "sha256": "85abf999d844faa3bf9e8a68be7bd7d55fc3d17a0f942f1cbb3c4d0268759bf8"
+    },
+    {
+      "path": "fn-e570ff.asm.txt",
+      "bytes": 1670,
+      "sha256": "2c73b5078b4f34cc710805733564f5126928579eab017197f6f0835987a921d4"
+    },
+    {
+      "path": "fn-e570ff.bin",
+      "bytes": 104,
+      "sha256": "7f254b4068475a2872e5c543a72e23d0f6db7e4604fd5aa6c5455344cd888d37"
+    },
+    {
+      "path": "fn-e576ff.asm.txt",
+      "bytes": 10836,
+      "sha256": "10ef4fff7c52436c7663de7bf031a734ebf5d79ad1e5ac82ead9d750273dd3ee"
+    },
+    {
+      "path": "fn-e576ff.bin",
+      "bytes": 765,
+      "sha256": "aa40bfaf76d426e0c3e747c709eaae838fc58e7b774b4021b43899fd888ea113"
+    },
+    {
+      "path": "fn-e58877.asm.txt",
+      "bytes": 4662,
+      "sha256": "b20578c5b66f24aa4b999331e2b8943fa33a0202eb7f4ab8af9879113c6eda2f"
+    },
+    {
+      "path": "fn-e58877.bin",
+      "bytes": 331,
+      "sha256": "c193f901555db35ce4ac5274cb71708f3b4ca05d8f85af1b3f75993e0c28010d"
+    },
+    {
+      "path": "fn-e7382f.asm.txt",
+      "bytes": 2076,
+      "sha256": "39aa1e4075aa511a8bfb494394c6afa63efbbc88eea3c3b14441c15bd3213746"
+    },
+    {
+      "path": "fn-e7382f.bin",
+      "bytes": 138,
+      "sha256": "465e78f121a6334082257847c2dfb87c2ff6989e518bf19d7461c8fd546212ec"
+    },
+    {
+      "path": "fn-efa8e8.asm.txt",
+      "bytes": 2390,
+      "sha256": "55893df2fc2db8f257893ae24d72ac684f5a497a6ab9912f1376a2f7dd0e3143"
+    },
+    {
+      "path": "fn-efa8e8.bin",
+      "bytes": 146,
+      "sha256": "35dca6b3206bbddf2d7b1700703ec3c93fd6ae6672b831de2323a96411cbde88"
+    },
+    {
+      "path": "fn-efa97a.asm.txt",
+      "bytes": 3867,
+      "sha256": "da214aa493fe0b6fc3e2a7c988c8093b8c29713b6b8a9e303ab46d200f204a1a"
+    },
+    {
+      "path": "fn-efa97a.bin",
+      "bytes": 252,
+      "sha256": "2c45a8d49485e73ba061f39408aa44002f7302952259ebb5ea7f1e801531bd60"
+    },
+    {
+      "path": "fn-efaa76.asm.txt",
+      "bytes": 8009,
+      "sha256": "b0258f942495567f9da2db88b7e789b1a9b9270e6b0cd17c04ad971383150390"
+    },
+    {
+      "path": "fn-efaa76.bin",
+      "bytes": 556,
+      "sha256": "af3593f20f0b9c88ea2ef4fac6329878d63272aa2c5c6a531352d8581d767724"
+    },
+    {
+      "path": "fn-efacd4.asm.txt",
+      "bytes": 1165,
+      "sha256": "e2923f75926804ab6febc25d3d2fe32514542229c8b32d4c87e6e2a651d31791"
+    },
+    {
+      "path": "fn-efacd4.bin",
+      "bytes": 58,
+      "sha256": "8d3fa4ec35c623ec10fa953fd8bfe26b6fda157bae685321eedcde54273c5b86"
+    },
+    {
+      "path": "fn-efad0e.asm.txt",
+      "bytes": 1207,
+      "sha256": "a22bd284a5d5eb216293dabf01a8a95aba2204deb41f1bc90c1e5054e2803e3c"
+    },
+    {
+      "path": "fn-efad0e.bin",
+      "bytes": 60,
+      "sha256": "cb68b79688ac37b5db6b929caa8f05f98c61d842c2668b667ef3dd0a1747a340"
+    },
+    {
+      "path": "fn-efad4a.asm.txt",
+      "bytes": 1083,
+      "sha256": "63c1bee18f5a200ae6f11b54668578c46f6f8601e022e7cc88dbb4d15576f247"
+    },
+    {
+      "path": "fn-efad4a.bin",
+      "bytes": 56,
+      "sha256": "828a56e8d79153ae4db988f0f1f26183462e63aadb904c3c773ac256656d21c9"
+    },
+    {
+      "path": "golden-vectors.json",
+      "bytes": 15730,
+      "sha256": "d8b2c809f1ff5696b26561f3d4d26ea25ab7b4688192633908493ce0f6de86ca"
+    },
+    {
+      "path": "protocol-levelup-call.asm.txt",
+      "bytes": 345,
+      "sha256": "c04c65d267d71658bb98967f2a795fc7c5e5dcf65fb70cdb9dcd7ff2ce48c8cb"
+    },
+    {
+      "path": "protocol-levelup-call.bin",
+      "bytes": 20,
+      "sha256": "7e8ff18552aa1fc9622a4db2301b8613c3a4c9ceb8c49515a8c94a023fb1277b"
+    },
+    {
+      "path": "source-player_level_up.lua",
+      "bytes": 300,
+      "sha256": "df03af3f2f712a20ea326d5f19fb43ef44435860d8655c7b507ccdb663de145f"
+    },
+    {
+      "path": "source-playerloginin-excerpt.json",
+      "bytes": 5601,
+      "sha256": "2cc4154e089fa89f172f328f7b6ec6648cbae2b6c6a6986bd464000b214211bb"
+    },
+    {
+      "path": "uplevel.txt",
+      "bytes": 1383,
+      "sha256": "48253d936e687e54cc4c52d7e2f0ece05809a68f249178680cab5e43f8eb8511"
+    },
+    {
+      "path": "verification-result.json",
+      "bytes": 248,
+      "sha256": "60ce27688c9708c6b5f4bedfefa65131d9b61645c9073732d5f08838e38be4c0"
+    },
+    {
+      "path": "verify_evidence.py",
+      "bytes": 6259,
+      "sha256": "228caeb93c667e691fae491485e698bbdb739a6d6ea0c715f06d437b5b7f53b8"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+
+inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000efa97a :
+  efa97a:	55                   	push   rbp
+  efa97b:	48 89 e5             	mov    rbp,rsp
+  efa97e:	41 54                	push   r12
+  efa980:	53                   	push   rbx
+  efa981:	48 83 ec 20          	sub    rsp,0x20
+  efa985:	48 89 7d d8          	mov    QWORD PTR [rbp-0x28],rdi
+  efa989:	c7 45 e8 00 00 00 00 	mov    DWORD PTR [rbp-0x18],0x0
+  efa990:	48 8d 45 e0          	lea    rax,[rbp-0x20]
+  efa994:	48 89 c7             	mov    rdi,rax
+  efa997:	e8 62 01 5c ff       	call   4baafe 
+  efa99c:	ba 00 00 00 00       	mov    edx,0x0
+  efa9a1:	be 00 00 00 00       	mov    esi,0x0
+  efa9a6:	48 8d 3d 33 ea 66 00 	lea    rdi,[rip+0x66ea33]        # 15693e0 
+  efa9ad:	e8 22 f7 05 00       	call   f5a0d4 
+  efa9b2:	48 89 c2             	mov    rdx,rax
+  efa9b5:	48 8d 45 e0          	lea    rax,[rbp-0x20]
+  efa9b9:	48 89 d6             	mov    rsi,rdx
+  efa9bc:	48 89 c7             	mov    rdi,rax
+  efa9bf:	e8 0a 01 5c ff       	call   4baace 
+  efa9c4:	48 8d 45 e0          	lea    rax,[rbp-0x20]
+  efa9c8:	48 89 c7             	mov    rdi,rax
+  efa9cb:	e8 5e 01 5c ff       	call   4bab2e 
+  efa9d0:	83 f0 01             	xor    eax,0x1
+  efa9d3:	84 c0                	test   al,al
+  efa9d5:	75 65                	jne    efaa3c 
+  efa9d7:	c7 45 ec 00 00 00 00 	mov    DWORD PTR [rbp-0x14],0x0
+  efa9de:	eb 4a                	jmp    efaa2a 
+  efa9e0:	48 8d 45 e0          	lea    rax,[rbp-0x20]
+  efa9e4:	48 89 c7             	mov    rdi,rax
+  efa9e7:	e8 5a 01 5c ff       	call   4bab46 
+  efa9ec:	48 8b 10             	mov    rdx,QWORD PTR [rax]
+  efa9ef:	48 83 c2 50          	add    rdx,0x50
+  efa9f3:	48 8b 1a             	mov    rbx,QWORD PTR [rdx]
+  efa9f6:	8b 55 ec             	mov    edx,DWORD PTR [rbp-0x14]
+  efa9f9:	48 63 d2             	movsxd rdx,edx
+  efa9fc:	48 c1 e2 02          	shl    rdx,0x2
+  efaa00:	48 03 55 d8          	add    rdx,QWORD PTR [rbp-0x28]
+  efaa04:	48 8d 4a 04          	lea    rcx,[rdx+0x4]
+  efaa08:	8b 55 ec             	mov    edx,DWORD PTR [rbp-0x14]
+  efaa0b:	8d 7a 02             	lea    edi,[rdx+0x2]
+  efaa0e:	48 8b 55 d8          	mov    rdx,QWORD PTR [rbp-0x28]
+  efaa12:	8b 12                	mov    edx,DWORD PTR [rdx]
+  efaa14:	8d 72 01             	lea    esi,[rdx+0x1]
+  efaa17:	49 89 c8             	mov    r8,rcx
+  efaa1a:	b9 00 00 00 00       	mov    ecx,0x0
+  efaa1f:	89 fa                	mov    edx,edi
+  efaa21:	48 89 c7             	mov    rdi,rax
+  efaa24:	ff d3                	call   rbx
+  efaa26:	83 45 ec 01          	add    DWORD PTR [rbp-0x14],0x1
+  efaa2a:	83 7d ec 01          	cmp    DWORD PTR [rbp-0x14],0x1
+  efaa2e:	0f 9e c0             	setle  al
+  efaa31:	84 c0                	test   al,al
+  efaa33:	75 ab                	jne    efa9e0 
+  efaa35:	c7 45 e8 01 00 00 00 	mov    DWORD PTR [rbp-0x18],0x1
+  efaa3c:	8b 5d e8             	mov    ebx,DWORD PTR [rbp-0x18]
+  efaa3f:	48 8d 45 e0          	lea    rax,[rbp-0x20]
+  efaa43:	48 89 c7             	mov    rdi,rax
+  efaa46:	e8 c9 00 5c ff       	call   4bab14 
+  efaa4b:	89 d8                	mov    eax,ebx
+  efaa4d:	48 83 c4 20          	add    rsp,0x20
+  efaa51:	5b                   	pop    rbx
+  efaa52:	41 5c                	pop    r12
+  efaa54:	c9                   	leave
+  efaa55:	c3                   	ret
+  efaa56:	89 d3                	mov    ebx,edx
+  efaa58:	49 89 c4             	mov    r12,rax
+  efaa5b:	48 8d 45 e0          	lea    rax,[rbp-0x20]
+  efaa5f:	48 89 c7             	mov    rdi,rax
+  efaa62:	e8 ad 00 5c ff       	call   4bab14 
+  efaa67:	4c 89 e0             	mov    rax,r12
+  efaa6a:	48 63 d3             	movsxd rdx,ebx
+  efaa6d:	48 89 c7             	mov    rdi,rax
+  efaa70:	e8 b3 0d 55 ff       	call   44b828 
+  efaa75:	90                   	nop

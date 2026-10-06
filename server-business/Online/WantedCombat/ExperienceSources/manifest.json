@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "repository": "https://github.com/balbalbal-tech/gs",
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "source": {
+    "path": "settings/uplevel.txt",
+    "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/uplevel.txt",
+    "gitBlob": "5bfe179827e1549ff43eb6aa71668dfb56fab64d",
+    "sha256": "48253d936e687e54cc4c52d7e2f0ece05809a68f249178680cab5e43f8eb8511",
+    "byteLength": 1383,
+    "encoding": "GBK (code page936)",
+    "lineEndings": "LF",
+    "physicalRows": 101,
+    "dataRows": 100,
+    "columns": [
+      "等级",
+      "人物升级经验",
+      "ExpAdd0",
+      "潜能点"
+    ],
+    "acquisition": "Original bytes copied without transformation from the verified experience-transition evidence package. That package reconstructed GBK from connector-transcoded UTF-8 and verified both the original Git blob and SHA256."
+  },
+  "evidence": {
+    "kind": "Finite static analysis, not original-GS execution or native runtime observations",
+    "date": "2026-10-06",
+    "originalElfSha256": "ecc288502bfbfd5df3bf8e844d67bf9f97d00b518043d7951d68d0b893a225cf",
+    "loader": "0xefaa76",
+    "thresholdAccessor": "0xefacd4",
+    "potentialAccessor": "0xefad0e",
+    "modifyExpWrapper": "0xe576ff",
+    "ordinaryAwardHelper": "0x5c3346",
+    "clampHelper": "0x5cf434",
+    "levelUpHelperNotImplemented": "0x4e1040"
+  },
+  "bounds": {
+    "selector": 0,
+    "actualLevelMin": 1,
+    "actualLevelMax": 99,
+    "thresholdTargetLevelMin": 1,
+    "thresholdTargetLevelMax": 100,
+    "potentialTargetLevelMin": 1,
+    "potentialTargetLevelMax": 99,
+    "experienceMin": 0,
+    "experienceMax": 2000000000,
+    "award": "finite and strictly positive; clamp to2000000000 then truncate toward zero",
+    "globalCap": "explicit signed int32; zero disables this award gate",
+    "predicates": "explicit known booleans5 and6"
+  },
+  "scope": "Immutable exact catalog and bounded actor-EXP projection only. No implicit/manual LevelUp, stat refresh, potential grant, callback, shadow bookkeeping, logging or persistence is implemented here."
+}

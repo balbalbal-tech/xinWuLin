@@ -12,11 +12,12 @@ using Jianxia2.BusinessHost.Training;
 using Jianxia2.BusinessHost.WantedQuest;
 using Jianxia2.BusinessHost.MonsterConfiguration;
 using Jianxia2.BusinessHost.WantedCombat;
+using Jianxia2.BusinessHost.WantedCombat.Experience;
 namespace Jianxia2.BusinessHost;
 
 public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001,
     string? WantedSourceRoot=null,string? WantedCatalogRoot=null,string? WantedTurnInRoot=null,string? WantedLifecycleRoot=null,
-    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null);
+    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null);
 public sealed partial class BusinessServer:IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
@@ -63,9 +64,11 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 if(options.WantedCombatConfig is null||options.WantedDeathSourceRoot is null||options.WantedLifecycleRoot is null)
                     throw new InvalidDataException("wanted_combat_sources_and_lifecycle_required");
                 WantedLuaVm.RequireDeathApi();
-                _wantedWorld=new(_store.State,WantedCombatProfiles.Load(options.WantedCombatConfig),_store.Save,_time);
+                var experienceCatalog=options.WantedExperienceRoot is null?null:OrdinaryExperienceCatalog.Load(options.WantedExperienceRoot);
+                _wantedWorld=new(_store.State,WantedCombatProfiles.Load(options.WantedCombatConfig),_store.Save,_time,experienceCatalog);
             }
             else if(_store.State.WantedCombat is not null)throw new InvalidDataException("wanted_combat_config_required_for_loaded_state");
+            else if(options.WantedExperienceRoot is not null)throw new InvalidDataException("wanted_experience_requires_world_combat");
             if(options.WantedLifecycleRoot is not null)
                 _wantedLifecycle=new(_store.State,options.WantedLifecycleRoot,_store.Save,_time,world:_wantedWorld,deathSourceRoot:options.WantedDeathSourceRoot);
             else if(_store.State.WantedLifecycles.Count!=0)throw new InvalidDataException("wanted_lifecycle_sources_required_for_loaded_profiles");

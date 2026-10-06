@@ -18,6 +18,17 @@ public partial class GameUi
     public string WantedCombatEventsText { get; private set; } = "";
     public bool WantedCombatBusy => _wantedBusy;
 
+    internal static string WantedCombatExperienceText(WantedCombatPlayerView player)
+    {
+        if (player.ExperiencePolicy != "source-ordinary-exp-v1")
+            return $"等级 {player.Level} · 经验 {player.Experience}/{player.NextLevelExperience}";
+        string actual = $"实际等级 {player.Level} · 已存经验 {player.Experience}";
+        if (player.Level == 99)
+            return actual + $"\n经验存储上限 {player.NextLevelExperience}（表第100级行，不代表可升至100级）\n手动升级暂未支持；经验不会自动提升等级";
+        string readiness = player.Experience >= player.NextLevelExperience ? "已达经验门槛" : $"还差 {player.NextLevelExperience - player.Experience}";
+        return actual + $"\n下级经验门槛 {player.NextLevelExperience} · {readiness}\n手动升级暂未支持；经验不会自动提升等级";
+    }
+
     public void ShowWantedCombat(string actorName)
     {
         ResetBusinessUi(); ResetWantedUi(); ResetWantedCombatUi(); Page = "wanted-combat"; _wantedActorName = actorName;
@@ -71,7 +82,7 @@ public partial class GameUi
         else
         {
             string player = snapshot.Player is { } known ?
-                $"{_wantedActorName} · HP {known.Hp}/{known.MaxHp}\n等级 {known.Level} · 经验 {known.Experience}/{known.NextLevelExperience}\nNEW攻击 {known.Stats.AttackMinimum}–{known.Stats.AttackMaximumExclusive - 1} · 固定防御 {known.Stats.FixedDefense} · 百分比防御 {known.Stats.PercentDefense}%\n档案 {known.ProfileId} · {known.Provenance}\nGS地图 {known.SourceMap} · 原坐标 ({known.RawWorldX}, {known.RawWorldY})" :
+                $"{_wantedActorName} · HP {known.Hp}/{known.MaxHp}\n{WantedCombatExperienceText(known)}\nNEW攻击 {known.Stats.AttackMinimum}–{known.Stats.AttackMaximumExclusive - 1} · 固定防御 {known.Stats.FixedDefense} · 百分比防御 {known.Stats.PercentDefense}%\n档案 {known.ProfileId} · {known.Provenance}\nGS地图 {known.SourceMap} · 原坐标 ({known.RawWorldX}, {known.RawWorldY})" :
                 "角色战斗档案未知；HP与攻击能力未知";
             string targets = snapshot.Entities.Count == 0 ? "服务器当前未保留本人的通缉目标实体" :
                 string.Join("\n", snapshot.Entities.Select(entity =>

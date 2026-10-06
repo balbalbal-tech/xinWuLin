@@ -1,0 +1,35 @@
+
+inputs/original-gs-static-20261006/SO2GameSvrD.unpacked:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000004e4a02 :
+  4e4a02:	55                   	push   rbp
+  4e4a03:	48 89 e5             	mov    rbp,rsp
+  4e4a06:	48 83 ec 10          	sub    rsp,0x10
+  4e4a0a:	48 89 7d f8          	mov    QWORD PTR [rbp-0x8],rdi
+  4e4a0e:	89 75 f4             	mov    DWORD PTR [rbp-0xc],esi
+  4e4a11:	83 7d f4 20          	cmp    DWORD PTR [rbp-0xc],0x20
+  4e4a15:	75 2b                	jne    4e4a42 
+  4e4a17:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  4e4a1b:	48 05 f8 68 00 00    	add    rax,0x68f8
+  4e4a21:	be db 09 00 00       	mov    esi,0x9db
+  4e4a26:	48 89 c7             	mov    rdi,rax
+  4e4a29:	e8 b4 17 30 00       	call   7e61e2 
+  4e4a2e:	48 8b 15 93 9a 9a 01 	mov    rdx,QWORD PTR [rip+0x19a9a93]        # 1e8e4c8 
+  4e4a35:	8b 52 24             	mov    edx,DWORD PTR [rdx+0x24]
+  4e4a38:	39 d0                	cmp    eax,edx
+  4e4a3a:	0f 9f c0             	setg   al
+  4e4a3d:	0f b6 c0             	movzx  eax,al
+  4e4a40:	eb 17                	jmp    4e4a59 
+  4e4a42:	48 8b 45 f8          	mov    rax,QWORD PTR [rbp-0x8]
+  4e4a46:	8b 90 1c 72 08 00    	mov    edx,DWORD PTR [rax+0x8721c]
+  4e4a4c:	8b 45 f4             	mov    eax,DWORD PTR [rbp-0xc]
+  4e4a4f:	21 d0                	and    eax,edx
+  4e4a51:	85 c0                	test   eax,eax
+  4e4a53:	0f 95 c0             	setne  al
+  4e4a56:	0f b6 c0             	movzx  eax,al
+  4e4a59:	c9                   	leave
+  4e4a5a:	c3                   	ret
+  4e4a5b:	90                   	nop

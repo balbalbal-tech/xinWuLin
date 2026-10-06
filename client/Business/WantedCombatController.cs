@@ -197,6 +197,18 @@ public partial class BusinessMain
         stats.AttackMaximumExclusive > stats.AttackMinimum && stats.AttackMaximumExclusive <= 100_001 &&
         stats.Hit is >= 0 and <= 1_000_000 && stats.Dodge is >= 1 and <= 1_000_000 && stats.FixedDefense is >= 0 and <= 100_000 &&
         stats.PercentDefense is >= 0 and <= 100 && stats.PenetrationPercent is >= 0 and <= 100 && stats.Series == 0;
+    private static bool WantedCombatExperienceValid(WantedCombatPlayerView player) => player.ExperiencePolicy switch
+    {
+        // Existing profiles retain their declared no-level-change boundary.
+        "explicit-known-no-level-change-v1" => player.Level >= 1 && player.Experience >= 0 &&
+            player.NextLevelExperience > player.Experience,
+        // Ordinary source EXP is stored independently from actual level. A
+        // crossed threshold is legal; only the host can change either value.
+        "source-ordinary-exp-v1" => player.Level is >= 1 and <= 99 &&
+            player.Experience is >= 0 and <= 2_000_000_000 &&
+            player.NextLevelExperience is > 0 and <= 2_000_000_000,
+        _ => false
+    };
     private static bool WantedCombatStateValid(WantedCombatReply reply)
     {
         if (reply.Version != 1 || reply.Code is null || reply.Notice is null || reply.Events is null || reply.Events.Count > 256 ||
@@ -216,8 +228,8 @@ public partial class BusinessMain
             state.ConfigurationSha256.Any(c => !char.IsAsciiHexDigit(c)) || state.Entities is null || state.Entities.Count > 16 || state.Entities.Any(entity => entity is null) || state.Entities.Select(entity => entity.EntityId).Distinct().Count() != state.Entities.Count ||
             reply.Events.Any(entry => entry.Sequence > state.LastEventSequence)) return false;
         if (state.Player is { } player && (string.IsNullOrWhiteSpace(player.ProfileId) || player.ProfileRevision < 1 ||
-            string.IsNullOrWhiteSpace(player.Provenance) || !WantedCombatStatsValid(player.Stats, player.MaxHp) || player.Hp < 0 || player.Hp > player.MaxHp || player.SourceMap < 1 || player.Level < 1 || player.Experience < 0 ||
-            player.NextLevelExperience <= player.Experience || player.ExperiencePolicy != "explicit-known-no-level-change-v1")) return false;
+            string.IsNullOrWhiteSpace(player.Provenance) || !WantedCombatStatsValid(player.Stats, player.MaxHp) || player.Hp < 0 || player.Hp > player.MaxHp || player.SourceMap < 1 ||
+            !WantedCombatExperienceValid(player))) return false;
         foreach (var target in state.Entities)
             if (target is null || target.EntityId is <= 0 or > int.MaxValue || target.EntityGeneration <= 0 || target.TemplateId < 1 || target.Kind is not ("main" or "companion") ||
                 string.IsNullOrWhiteSpace(target.Name) || string.IsNullOrWhiteSpace(target.ProfileId) || target.ProfileRevision < 1 || string.IsNullOrWhiteSpace(target.Provenance) ||

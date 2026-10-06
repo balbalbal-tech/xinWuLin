@@ -5,6 +5,7 @@ using Jianxia2.BusinessHost.Training;
 using Jianxia2.BusinessHost.WantedQuest;
 using Jianxia2.BusinessScripts;
 using Jianxia2.Shared;
+using Jianxia2.BusinessHost.WantedCombat.Experience;
 
 namespace Jianxia2.BusinessHost.WantedCombat;
 
@@ -19,6 +20,7 @@ internal sealed class WantedWorldService
     internal const string TalkScript = "\\script\\task\\killer\\killer_talk.lua";
     private readonly OnlineState _state;
     private readonly WantedCombatProfiles _profiles;
+    private readonly OrdinaryExperienceCatalog? _experienceCatalog;
     private readonly Action _save;
     private readonly TimeProvider _clock;
     // Connection transitions are runtime facts. Every new online interval waits one cadence;
@@ -33,10 +35,13 @@ internal sealed class WantedWorldService
     private bool _saved = true;
     internal bool IsSaved => _saved;
 
-    internal WantedWorldService(OnlineState state, WantedCombatProfiles profiles, Action save, TimeProvider clock)
+    internal WantedWorldService(OnlineState state, WantedCombatProfiles profiles, Action save, TimeProvider clock,
+        OrdinaryExperienceCatalog? experienceCatalog = null)
     {
-        _state = state; _profiles = profiles; _save = save; _clock = clock;
-        Validate(state.WantedCombat, state, profiles);
+        _state = state; _profiles = profiles; _save = save; _clock = clock; _experienceCatalog = experienceCatalog;
+        if (state.WantedCombat?.ExperiencePolicy is not null && experienceCatalog is null)
+            throw new InvalidDataException("wanted_experience_catalog_required_for_loaded_policy");
+        Validate(state.WantedCombat, state, profiles, experienceCatalog);
     }
     internal bool RetrySave()
     {
@@ -96,7 +101,7 @@ internal sealed class WantedWorldService
         var view = player is null || actor is null ? null : new WantedCombatPlayerView(player.Profile.Id, player.Profile.Revision,
             player.Profile.Provenance, Stats(player.Profile.Stats), player.Hp, player.Profile.Stats.MaxHp, actor.Map, actor.X, actor.Y,
             actor.Level, player.Experience, player.NextLevelExperience,
-            "explicit-known-no-level-change-v1");
+            player.ExperienceFacts is null ? "explicit-known-no-level-change-v1" : ExperienceAuthority.SourcePolicy);
         var entities = store is null ? [] : store.Entities.Values.Where(e => e.OwnerCharacterId == actorId &&
                 lifecycle is not null && e.ProfileGeneration == lifecycle.ProfileGeneration && e.EncounterId == lifecycle.Region600?.RegistrationId).OrderBy(e => e.EntityId)
             .Select(e => new WantedCombatEntityView(e.EntityId, e.EntityGeneration, e.TemplateId, e.Kind, e.Name,
@@ -409,7 +414,19 @@ internal sealed class WantedWorldService
     {
         RequireSaved(); var p = Player(actorId); RequirePrimaryRewardRoom(actorId);
         if (amount != ExpectedPrimaryReward(actorId)) throw new InvalidDataException("wanted_combat_experience_source_amount");
-        p.Experience = checked(p.Experience + amount); p.Revision = checked(p.Revision + 1); SaveSourceEffect();
+        long nextRevision = checked(p.Revision + 1);
+        if (p.ExperienceFacts is { } facts)
+        {
+            var policy = RequireKnownExperience(actorId);
+            var result = OrdinaryExperienceProjection.Apply(_experienceCatalog!, p.ObservedLevel, p.Experience, amount,
+                facts.Selector, facts.Predicate5, facts.Predicate6, policy.ConfiguredGlobalCap);
+            // Native ordinary ModifyExp does not advance the actual actor level.
+            // Gate denial and storage saturation are successful source calls with
+            // unchanged/limited EXP, not a fabricated full requested award.
+            p.Experience = result.After;
+        }
+        else p.Experience = checked(p.Experience + amount);
+        p.Revision = nextRevision; SaveSourceEffect();
     }
     internal void ModifyExperience(uint actorId, double amount)
     {
@@ -426,8 +443,24 @@ internal sealed class WantedWorldService
     {
         var p = Player(actorId);
         if (p.Hp == 0) throw new InvalidOperationException("wanted_combat_player_downed");
-        if (p.ObservedLevel != _state.Gameplay.Actors[actorId].Level || p.NextLevelExperience - p.Experience <= ExpectedPrimaryReward(actorId))
+        if (p.ObservedLevel != _state.Gameplay.Actors[actorId].Level)
+            throw new InvalidOperationException("wanted_combat_level_observation_stale");
+        _ = ExpectedPrimaryReward(actorId);
+        if (p.ExperienceFacts is not null) { _ = RequireKnownExperience(actorId); return; }
+        if (p.NextLevelExperience - p.Experience <= ExpectedPrimaryReward(actorId))
             throw new InvalidOperationException("wanted_combat_level_advancement_unsupported");
+    }
+    private KnownExperiencePolicy RequireKnownExperience(uint actorId)
+    {
+        var p = Player(actorId);
+        var policy = Store().ExperiencePolicy ?? throw new InvalidOperationException("wanted_experience_policy_unknown");
+        var facts = p.ExperienceFacts ?? throw new InvalidOperationException("wanted_experience_facts_unknown");
+        if (_experienceCatalog is null) throw new InvalidOperationException("wanted_experience_catalog_unavailable");
+        policy.Validate(); facts.Validate();
+        if (policy.CatalogSha256 != _experienceCatalog.Sha256 || p.ObservedLevel is < 1 or > 99 ||
+            p.Experience is < 0 or > 2_000_000_000 || p.NextLevelExperience != _experienceCatalog.Threshold(p.ObservedLevel + 1))
+            throw new InvalidOperationException("wanted_experience_source_context_invalid");
+        return policy;
     }
     private long ExpectedPrimaryReward(uint actorId)
     {
@@ -472,7 +505,7 @@ internal sealed class WantedWorldService
     private void RequireSaved() { if (!_saved) throw new InvalidOperationException("wanted_combat_save_retry_required"); }
     private void SaveSourceEffect()
     {
-        try { Validate(_state.WantedCombat, _state, _profiles); _save(); _saved = true; }
+        try { Validate(_state.WantedCombat, _state, _profiles, _experienceCatalog); _save(); _saved = true; }
         catch { _saved = false; throw; }
     }
     private string? Stage(Action<StoredWantedCombat> action)
@@ -487,7 +520,7 @@ internal sealed class WantedWorldService
             long combatAfter = actualBytes + SnapshotReserveBytes(_state);
             if (actualBytes > MaximumBytes || (combatAfter > MaximumBytes && combatAfter > combatBefore))
             { _state.WantedCombat = old; return "wanted_combat_world_capacity"; }
-            Validate(next, _state, _profiles);
+            Validate(next, _state, _profiles, _experienceCatalog);
             if (!OnlineSnapshotCapacity.CanCommitStaged(_state, before)) { _state.WantedCombat = old; return "online_snapshot_budget"; }
             _save(); _saved = true; return null;
         }
@@ -595,7 +628,8 @@ internal sealed class WantedWorldService
         { throw new InvalidDataException("wanted_combat_creation_source_encoding", e); }
     }
 
-    internal static void Validate(StoredWantedCombat? store, OnlineState state, WantedCombatProfiles? profiles = null)
+    internal static void Validate(StoredWantedCombat? store, OnlineState state, WantedCombatProfiles? profiles = null,
+        OrdinaryExperienceCatalog? experienceCatalog = null)
     {
         if (store is null) return;
         if (store.Version != 1 || store.NextEntityId is < 1 or > (long)int.MaxValue + 1 || store.NextEntityGeneration < 1 ||
@@ -604,19 +638,31 @@ internal sealed class WantedWorldService
             store.Players is null || store.Players.Count > MaximumPlayers || store.Entities is null || store.Entities.Count > MaximumEntities)
             throw new InvalidDataException("wanted_combat_store_schema");
         profiles?.RequireBinding(store.ProfileSetId, store.ConfigurationRevision, store.ConfigurationSha256);
+        store.ExperiencePolicy?.Validate();
+        if (store.ExperiencePolicy is { } policy && experienceCatalog is not null && policy.CatalogSha256 != experienceCatalog.Sha256)
+            throw new InvalidDataException("wanted_experience_catalog_binding");
         foreach (var (id, p) in store.Players)
         {
             if (p is null || p.CharacterId != id || !state.Characters.ContainsKey(id) || !state.Gameplay.Actors.TryGetValue(id, out var actor) ||
                 p.CharacterGeneration != actor.Generation || p.Profile?.Stats is null || p.ProvenanceKind is not ("new-test-fixture" or "trusted-existing-state") ||
                 !Text(p.ProvenanceDescription, 512) || p.ObservedLevel != actor.Level || p.ObservedLevel < 1 ||
                 p.Hp < 0 || p.Hp > p.Profile.Stats.MaxHp || p.Status != (p.Hp == 0 ? "downed" : "alive") ||
-                p.Experience < 0 || p.NextLevelExperience <= p.Experience || !Text(p.ExperienceObservation, 512) ||
+                p.Experience < 0 || p.NextLevelExperience <= 0 ||
+                (p.ExperienceFacts is null && p.NextLevelExperience <= p.Experience) || !Text(p.ExperienceObservation, 512) ||
                 p.LingShiCounters is not { Count: 6 } || !Enumerable.Range(2320, 6).All(p.LingShiCounters.ContainsKey) ||
                 p.LingShiCounters.Values.Any(value => value is < 0 or > int.MaxValue) ||
                 p.Revision < 1 || p.AttackRng == 0 || p.NextEventSequence < 1 || p.Events is null || p.Events.Count > MaximumEventsPerOwner ||
                 WireJson.Encode(p.Events).Length > MaximumEventWireBytes)
                 throw new InvalidDataException("wanted_combat_player_schema");
             p.Profile.Validate();
+            if (p.ExperienceFacts is { } facts)
+            {
+                facts.Validate();
+                if (store.ExperiencePolicy is null || p.ObservedLevel is < 1 or > 99 || p.Experience > 2_000_000_000 ||
+                    p.NextLevelExperience > 2_000_000_000 ||
+                    (experienceCatalog is not null && p.NextLevelExperience != experienceCatalog.Threshold(p.ObservedLevel + 1)))
+                    throw new InvalidDataException("wanted_experience_player_binding");
+            }
             long previous = p.NextEventSequence - p.Events.Count - 1;
             foreach (var e in p.Events)
             {
