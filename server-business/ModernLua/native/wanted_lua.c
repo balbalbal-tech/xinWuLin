@@ -14,7 +14,7 @@
 typedef int (*wanted_callback)(void *,const char *,int64_t,const unsigned char *,size_t,unsigned char *,size_t,size_t *);
 typedef struct {
     lua_State *L; wanted_callback callback; void *context;
-    size_t used,limit; int active,loaded,budget,remaining; int64_t player;
+    size_t used,limit; int active,loaded,budget,remaining; int64_t player; int32_t dead_npc;
     const char *entry; char error[512];
 } wanted_lua;
 static wanted_lua *owner(lua_State *L){return *(wanted_lua **)lua_getextraspace(L);}
@@ -60,6 +60,11 @@ static int host_call(lua_State *L){
     if(status!=0)return luaL_error(L,"wanted_host_failed_%d",status);
     if(length<4||length>CAP)return luaL_error(L,"wanted_reply_limit");
     uint32_t result=get32(output);if(result>VALUES)return luaL_error(L,"wanted_result_limit");
+    /* NEW finite death-only creation reply. The managed host returns real count
+       and five scalar index slots, nil-padded; a local source adapter builds the
+       zero-based table. Single-target creation on ordinary entries is unchanged. */
+    if(r->dead_npc>0&&strcmp(name,"CreateNpc")==0&&result!=6)
+        return luaL_error(L,"wanted_death_create_reply_count");
     if(!lua_checkstack(L,(int)result))return luaL_error(L,"wanted_result_stack");
     used=4;
     for(uint32_t i=0;i<result;i++)decode(L,output,&used,length);
@@ -106,15 +111,35 @@ EXPORT int wanted_lua_load(wanted_lua *r,const unsigned char *source,size_t leng
     int status=luaL_loadbufferx(r->L,(const char *)source,length,"@verified-wanted-module","t");
     if(status==LUA_OK){r->remaining=r->budget;lua_sethook(r->L,hook,LUA_MASKCOUNT,100);status=lua_pcall(r->L,0,0,0);lua_sethook(r->L,NULL,0,0);}if(status!=LUA_OK)capture(r,status);lua_settop(r->L,0);r->loaded=status==LUA_OK?1:-1;return status;
 }
-static int invoke(lua_State *L){wanted_lua *r=owner(L);lua_pushinteger(L,r->player);lua_setglobal(L,"PlayerIndex");lua_getglobal(L,r->entry);if(!lua_isfunction(L,-1))return luaL_error(L,"wanted_missing_entry");lua_call(L,0,0);return 0;}
+static int invoke(lua_State *L){
+    wanted_lua *r=owner(L);lua_pushinteger(L,r->player);lua_setglobal(L,"PlayerIndex");
+    lua_getglobal(L,r->entry);if(!lua_isfunction(L,-1))return luaL_error(L,"wanted_missing_entry");
+    int arguments=0;
+    if(r->dead_npc>0){char index[16];snprintf(index,sizeof index,"%d",(int)r->dead_npc);lua_pushstring(L,index);arguments=1;}
+    lua_call(L,arguments,0);return 0;
+}
+static int run_entry(wanted_lua *r,int64_t player,const char *entry,int32_t dead_npc){
+    r->active=1;r->player=player;r->entry=entry;r->dead_npc=dead_npc;r->remaining=r->budget;r->error[0]=0;
+    lua_sethook(r->L,hook,LUA_MASKCOUNT,100);lua_pushcfunction(r->L,invoke);int status=lua_pcall(r->L,0,0,0);
+    lua_sethook(r->L,NULL,0,0);if(status!=LUA_OK)capture(r,status);lua_settop(r->L,0);
+    r->active=0;r->player=0;r->entry=NULL;r->dead_npc=0;return status;
+}
 EXPORT int wanted_lua_run(wanted_lua *r,int64_t player,const char *entry){
     const char *allowed[]={"WantedTargetMain","Killer_Fight","Killer_Exit","WantedOfficerMain","Task_Confirm","Task_Finish","Task_Cancel","Task_CancelConfirm","Task_Show","Task_Backdrop","Taks_Exit","Task_Exit","CreateKiller","TimeOut"};
     if(!r||r->active||r->loaded!=1||player<=0||!entry)return -1;
     const char *found=NULL;
     for(size_t i=0;i<sizeof allowed/sizeof *allowed;i++)if(strcmp(entry,allowed[i])==0)found=allowed[i];
     if(!found)return -1;
-    r->active=1;r->player=player;r->entry=found;r->remaining=r->budget;r->error[0]=0;lua_sethook(r->L,hook,LUA_MASKCOUNT,100);lua_pushcfunction(r->L,invoke);int status=lua_pcall(r->L,0,0,0);lua_sethook(r->L,NULL,0,0);if(status!=LUA_OK)capture(r,status);lua_settop(r->L,0);r->active=0;r->player=0;r->entry=NULL;return status;
+    return run_entry(r,player,found,0);
 }
+EXPORT int wanted_lua_run_death(wanted_lua *r,int64_t player,int32_t dead_npc){
+    if(!r||r->active||r->loaded!=1||player<=0||dead_npc<=0)return -1;
+    return run_entry(r,player,"OnDeath",dead_npc);
+}
+/* NEW fixed world-mode startup probe. No VM, callback, allocation or state change.
+   Version 1 includes fixed decimal-string death dispatch and the six-scalar
+   death-only CreateNpc reply contract. Ordinary modes need not require it. */
+EXPORT int wanted_lua_death_api_version(void){return 1;}
 EXPORT const char *wanted_lua_error(wanted_lua *r){return r?r->error:"wanted_invalid_runtime";}
 EXPORT size_t wanted_lua_memory(wanted_lua *r){return r?r->used:0;}
 EXPORT void wanted_lua_close(wanted_lua *r){if(r){lua_close(r->L);free(r);}}

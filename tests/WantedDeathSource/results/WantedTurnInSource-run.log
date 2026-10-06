@@ -1,0 +1,18 @@
+PASS source: all pinned bytes, exact GBK text, original spans and explicit NEW binding
+PASS source: modified, truncated and over-budget originals fail closed
+PASS source order: complete observed call sequence and raw success dialogue
+PASS state gate: non-complete quest only reads state and rejects through Say
+PASS reward: every draw endpoint, exact four/thirteen argument shape and explicit nils
+PASS reward: normal AddItem returns 0, 1 and 2 are retained without success interpretation
+PASS reward: room/weight return-zero short circuit still performs completion suffix
+PASS daily: same-day one write, rollover two writes and local snapshot across observer mutation
+PASS daily getter: original reset side effect, date ordering, returned local remainder
+PASS points: strict greater-than-five coefficient and final binary64 sum truncation
+PASS points: missing level100 row errors after daily and before point/warrant operations
+PASS late reads: task observer changes are consumed only at actual source positions
+PASS binding: explicit known nil repeats task0; Unknown stops at actual read after quest reset
+PASS binding: zero/multiple/integer/string/boolean replies cannot silently become known nil
+PASS warrant: absent and nonpositive counts skip deletion; positive count deletes once
+PASS failures: every actual host call stops immediately and preserves only accepted prefix
+PASS finite environment: string NumberParamTrans cannot execute dynamic source
+17/17 tests; 469 assertions; report /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-wanted-combat-20261006/tests/WantedDeathSource/results/turn-in-regression.json

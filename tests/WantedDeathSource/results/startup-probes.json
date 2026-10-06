@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "probes": [
+    {
+      "library": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/runtime/wanted-death-native-api1-20261006/libbusiness_lua.so",
+      "sha256": "1ddce1163e9ae37be351fa00ed66ca14a5be235c68bc2d90da7de2d2060841b1",
+      "exitCode": 0,
+      "output": "wanted_death_api_v1",
+      "vmAllocated": false,
+      "deathInvoked": false
+    },
+    {
+      "library": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/runtime/wanted-death-native-20261006/libbusiness_lua.so",
+      "sha256": "275bb1e5286ee320420e4014a89ce0ef4122dbd0e0bcb7423f04063623d69cd2",
+      "exitCode": 2,
+      "output": "wanted_death_api_unavailable",
+      "vmAllocated": false,
+      "deathInvoked": false
+    }
+  ]
+}

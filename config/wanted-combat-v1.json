@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "profileSetId": "new-wanted-combat-v1",
+  "revision": 3,
+  "provenanceKind": "NEW-user-approved-provisional-design",
+  "provenance": "NEW provisional owned-wanted combat design approved by the user on 2026-10-06. Template identities come from pinned ordinary GS configuration; every combat value and admission/lifecycle rule here is NEW, not recovered original GS behavior.",
+  "policy": {
+    "contract": "new-wanted-ordinary-v1",
+    "targetPermission": "current-owned-quest-actor-only",
+    "requireSameAuthoritativeMap": true,
+    "coordinateSpace": "source-raw-world-coordinates",
+    "attackRadiusRawCoordinates": 32,
+    "playerCooldownMilliseconds": 600,
+    "npcCadenceMilliseconds": 1500,
+    "magicType": 10,
+    "ordinaryNonProxy": true,
+    "specialStates": "none",
+    "killAttribution": "current-owned-quest-actor-only",
+    "deathReceipt": "persistent-once-per-actor",
+    "lifecycleOwner": "server-host",
+    "legacyBranchesEnabled": false
+  },
+  "monsters": [
+    {
+      "templateId": 1036,
+      "sourceTemplateName": "杀手70",
+      "profile": {
+        "id": "new-wanted-monster-1036-v1",
+        "revision": 1,
+        "provenance": "NEW provisional design for source template 1036; not original effective monster statistics.",
+        "stats": { "maxHp": 240, "attackMinimum": 30, "attackMaximumExclusive": 46, "hit": 65, "dodge": 90, "fixedDefense": 12, "percentDefense": 10, "penetrationPercent": 0, "series": 0 }
+      }
+    },
+    {
+      "templateId": 1037,
+      "sourceTemplateName": "杀手71",
+      "profile": {
+        "id": "new-wanted-monster-1037-v1",
+        "revision": 1,
+        "provenance": "NEW provisional design for source template 1037; not original effective monster statistics.",
+        "stats": { "maxHp": 270, "attackMinimum": 32, "attackMaximumExclusive": 48, "hit": 70, "dodge": 95, "fixedDefense": 14, "percentDefense": 12, "penetrationPercent": 0, "series": 0 }
+      }
+    },
+    {
+      "templateId": 1038,
+      "sourceTemplateName": "杀手72",
+      "profile": {
+        "id": "new-wanted-monster-1038-v1",
+        "revision": 1,
+        "provenance": "NEW provisional design for source template 1038; not original effective monster statistics.",
+        "stats": { "maxHp": 300, "attackMinimum": 34, "attackMaximumExclusive": 51, "hit": 75, "dodge": 100, "fixedDefense": 16, "percentDefense": 15, "penetrationPercent": 0, "series": 0 }
+      }
+    },
+    {
+      "templateId": 1039,
+      "sourceTemplateName": "杀手73",
+      "profile": {
+        "id": "new-wanted-monster-1039-v1",
+        "revision": 1,
+        "provenance": "NEW provisional design for source template 1039; not original effective monster statistics.",
+        "stats": { "maxHp": 330, "attackMinimum": 36, "attackMaximumExclusive": 54, "hit": 80, "dodge": 105, "fixedDefense": 18, "percentDefense": 18, "penetrationPercent": 0, "series": 0 }
+      }
+    }
+  ],
+  "companions": [
+    {
+      "templateId": 1006,
+      "sourceTemplateName": "杀手同伴70",
+      "profile": {
+        "id": "new-wanted-companion-1006-v1",
+        "revision": 1,
+        "provenance": "NEW provisional companion combat design. Source primary table Level bucket70 selects companion template1006; this is not effective actor level or original combat statistics. Host encounter ownership persists across primary task completion and never grants primary rewards on companion death.",
+        "stats": { "maxHp": 120, "attackMinimum": 22, "attackMaximumExclusive": 35, "hit": 60, "dodge": 85, "fixedDefense": 8, "percentDefense": 8, "penetrationPercent": 0, "series": 0 }
+      }
+    }
+  ],
+  "testPlayerProfile": {
+    "id": "new-test-player-wanted-v1",
+    "revision": 1,
+    "provenance": "NEW explicit test player profile reusing the accepted training fixture. Requires separate trusted explicit import for the actual player and generation; never a default or recovered legacy-player statistic.",
+    "stats": { "maxHp": 180, "attackMinimum": 60, "attackMaximumExclusive": 101, "hit": 70, "dodge": 100, "fixedDefense": 16, "percentDefense": 20, "penetrationPercent": 10, "series": 0 }
+  }
+}

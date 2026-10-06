@@ -11,7 +11,10 @@ namespace Jianxia2.BusinessHost.Training;
 public enum TrainingArithmeticContract
 {
     Unspecified = 0,
-    NewTrainingNoSpecialStateV1 = 1
+    NewTrainingNoSpecialStateV1 = 1,
+    // User-approved own world-combat domain. This selects the same finite
+    // arithmetic only; the world host owns identity, HP, death and rewards.
+    NewWantedOrdinaryV1 = 2
 }
 
 public enum AttackOverride { None = 0, Maximum = 1, Midpoint = 2 }
@@ -197,8 +200,8 @@ public static class TrainingArithmetic
     /// </summary>
     public static SettlementResult ResolveSettlement(SettlementInput input, uint probabilitySeed)
     {
-        if (input.Contract != TrainingArithmeticContract.NewTrainingNoSpecialStateV1)
-            throw new ArgumentException("explicit_new_training_no_special_state_contract_required", nameof(input));
+        if (input.Contract is not (TrainingArithmeticContract.NewTrainingNoSpecialStateV1 or TrainingArithmeticContract.NewWantedOrdinaryV1))
+            throw new ArgumentException("explicit_finite_no_special_state_contract_required", nameof(input));
         Range(input.CurrentHp, 0, int.MaxValue, nameof(input.CurrentHp));
         Range(input.CallerPercent, 0, 100, nameof(input.CallerPercent));
         Range(input.CallerFlat, 0, int.MaxValue, nameof(input.CallerFlat));
