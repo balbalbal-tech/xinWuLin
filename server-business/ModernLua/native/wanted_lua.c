@@ -64,19 +64,26 @@ static int host_call(lua_State *L){
     used=4;
     for(uint32_t i=0;i<result;i++)decode(L,output,&used,length);
     if(used!=length)return luaL_error(L,"wanted_reply_trailing");
+    /* NEW explicit observation adapter: no-return must never mean known nil.
+       Numeric observations use binary64; unknown is a throwing host callback. */
+    if(strcmp(name,"GetWantedVerificationBinding")==0&&
+       (result!=1||(!lua_isnil(L,-1)&&(lua_type(L,-1)!=LUA_TNUMBER||lua_isinteger(L,-1)))))
+        return luaL_error(L,"wanted_verification_binding_reply");
     return (int)result;
 }
 static int unknown(lua_State *L){return luaL_error(L,"wanted_unknown_global: %s",lua_tostring(L,2));}
+static int value_type(lua_State *L){if(lua_gettop(L)!=1)return luaL_error(L,"type_argument_count");lua_pushstring(L,lua_typename(L,lua_type(L,1)));return 1;}
 static int to_number(lua_State *L){if(lua_gettop(L)!=1)return luaL_error(L,"tonumber_argument_count");if(lua_type(L,1)==LUA_TNUMBER){lua_pushvalue(L,1);return 1;}int ok=0;double n=lua_tonumberx(L,1,&ok);if(ok&&isfinite(n))lua_pushnumber(L,n);else lua_pushnil(L);return 1;}
 static int to_string(lua_State *L){if(lua_gettop(L)!=1)return luaL_error(L,"tostring_argument_count");if(lua_type(L,1)==LUA_TSTRING||lua_type(L,1)==LUA_TNUMBER){lua_pushvalue(L,1);lua_tolstring(L,-1,NULL);}else if(lua_isnil(L,1))lua_pushliteral(L,"nil");else if(lua_isboolean(L,1))lua_pushstring(L,lua_toboolean(L,1)?"true":"false");else return luaL_error(L,"wanted_tostring_scalar");return 1;}
 static int floor_number(lua_State *L){if(lua_gettop(L)!=1)return luaL_error(L,"floor_argument_count");double n=luaL_checknumber(L,1);if(!isfinite(n))return luaL_error(L,"floor_finite");lua_pushnumber(L,floor(n));return 1;}
 static int mod_number(lua_State *L){if(lua_gettop(L)!=2)return luaL_error(L,"mod_argument_count");double a=luaL_checknumber(L,1),b=luaL_checknumber(L,2);if(!isfinite(a)||!isfinite(b)||b==0)return luaL_error(L,"mod_domain");lua_pushnumber(L,fmod(a,b));return 1;}
 static int length_table(lua_State *L){if(lua_gettop(L)!=1||!lua_istable(L,1))return luaL_error(L,"getn_table_required");size_t n=lua_rawlen(L,1);if(n>10000)return luaL_error(L,"getn_table_limit");lua_pushinteger(L,(lua_Integer)n);return 1;}
 static int initialize(lua_State *L){
-    const char *names[]={"GetTask","SetTask","GetLevel","GetWorldPos","GetTime","date","random","GetTargetNpcName","GetTargetNpc","GetPlayerSex","Say","Talk","TaskTip","GetTrigger","RemoveTrigger","CreateTrigger","ContinueTimer","CreateNpc","SetNpcScript","SetNpcLifeTime","ChangeNpcToFight","GetItemCount","AddItem","DelItem","GetReputation","ModifyReputation","Msg2Player","IsSSstemOpen","gf_Judge_Room_Weight","gf_Modify","Earn","ModifyExp","GetName","__WantedTableCell","__WantedTableRows","__WantedTableSelectRow","__WantedDailyGet","__WantedDailyAdd","__WantedGiveClause"};
+    const char *names[]={"GetTask","SetTask","GetLevel","GetWorldPos","GetTime","date","random","GetTargetNpcName","GetTargetNpc","GetPlayerSex","Say","Talk","TaskTip","GetTrigger","RemoveTrigger","CreateTrigger","ContinueTimer","CreateNpc","SetNpcScript","SetNpcLifeTime","ChangeNpcToFight","GetItemCount","AddItem","DelItem","GetReputation","ModifyReputation","Msg2Player","IsSSstemOpen","gf_Judge_Room_Weight","gf_Modify","Earn","ModifyExp","GetName","__WantedTableCell","__WantedTableRows","__WantedTableSelectRow","__WantedDailyGet","__WantedDailyAdd","__WantedGiveClause","GetFreeItemRoom","GetMaxItemWeight","GetCurItemWeight","GetWantedVerificationBinding"};
     for(size_t i=0;i<sizeof names/sizeof *names;i++){lua_pushstring(L,names[i]);lua_pushcclosure(L,host_call,1);lua_setglobal(L,names[i]);}
     lua_pushcfunction(L,to_number);lua_setglobal(L,"tonumber");lua_pushcfunction(L,to_string);lua_setglobal(L,"tostring");lua_pushcfunction(L,floor_number);lua_setglobal(L,"floor");lua_pushcfunction(L,mod_number);lua_setglobal(L,"mod");lua_pushcfunction(L,length_table);lua_setglobal(L,"getn");
-    luaopen_string(L);lua_getfield(L,-1,"format");lua_setglobal(L,"format");lua_pop(L,1);lua_pushliteral(L,"");lua_pushnil(L);lua_setmetatable(L,-2);lua_pop(L,1);
+    lua_pushcfunction(L,value_type);lua_setglobal(L,"type");
+    luaopen_string(L);lua_getfield(L,-1,"format");lua_setglobal(L,"format");lua_getfield(L,-1,"gsub");lua_setglobal(L,"gsub");lua_pop(L,1);lua_pushliteral(L,"");lua_pushnil(L);lua_setmetatable(L,-2);lua_pop(L,1);
     luaopen_table(L);lua_getfield(L,-1,"insert");lua_setglobal(L,"tinsert");lua_pop(L,1);
     lua_pushglobaltable(L);lua_newtable(L);lua_pushcfunction(L,unknown);lua_setfield(L,-2,"__index");lua_setmetatable(L,-2);lua_pop(L,1);return 0;
 }

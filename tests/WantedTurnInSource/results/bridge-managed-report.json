@@ -1,0 +1,74 @@
+{
+  "suite": "WantedLuaBridge",
+  "runtime": "Lua 5.5.1",
+  "scope": "New official Lua scalar bridge only; no original GS runtime",
+  "passed": true,
+  "assertions": 493,
+  "checks": [
+    {
+      "name": "codec: bit-exact scalar and raw GBK round trip",
+      "passed": true
+    },
+    {
+      "name": "codec: count, string, and exact 32768-byte boundaries",
+      "passed": true
+    },
+    {
+      "name": "codec: all truncations and malformed scalar domains",
+      "passed": true
+    },
+    {
+      "name": "codec: strict integer conversions",
+      "passed": true
+    },
+    {
+      "name": "real ABI: official version and scalar reply-to-argument round trip",
+      "passed": true
+    },
+    {
+      "name": "real ABI: native argument caps and exact-cap reply",
+      "passed": true
+    },
+    {
+      "name": "real ABI: invalid managed replies are caught before native return",
+      "passed": true
+    },
+    {
+      "name": "real ABI: thrown callbacks and throwing Message getter remain contained",
+      "passed": true
+    },
+    {
+      "name": "real ABI: callback reentry, active disposal, and disposed guards",
+      "passed": true
+    },
+    {
+      "name": "sandbox: complete entry and host API allowlists",
+      "passed": true
+    },
+    {
+      "name": "sandbox: embedded NUL cannot alias an allowed entry",
+      "passed": true
+    },
+    {
+      "name": "sandbox: unavailable libraries and non-scalar API arguments",
+      "passed": true
+    },
+    {
+      "name": "sandbox: context tampering and load-time host call rejection",
+      "passed": true
+    },
+    {
+      "name": "sandbox: text-only loading, source cap, and one-shot load",
+      "passed": true
+    },
+    {
+      "name": "budgets: infinite load/run and bounded memory exhaustion",
+      "passed": true
+    },
+    {
+      "name": "lifetime: callback survives GC and concurrent calls serialize",
+      "passed": true
+    }
+  ],
+  "failures": []
+}

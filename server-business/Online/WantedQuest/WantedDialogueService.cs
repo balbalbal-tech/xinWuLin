@@ -310,8 +310,8 @@ internal sealed class WantedDialogueService : IDisposable
                 !MetadataText(a.TargetName, 128) || a.PlayerSex is not ("少侠" or "女侠") || a.Map <= 0 || a.RawWorldX <= 0 || a.RawWorldY <= 0 ||
                 a.RawSpawnArguments is not { Length: 7 } || !a.RawSpawnArguments.SequenceEqual(new long[] { a.Map, a.RawWorldX, a.RawWorldY, -1, 1, 1, 450 }) ||
                 a.ScriptBinding is not (WantedQuestContext.TalkScript or WantedQuestContext.FightScript or "") || a.LifetimeSeconds is <0 or >1800 ||
-                a.Active != (a.LifetimeSeconds > 0) || a.Timer500Handle is <=0 or >int.MaxValue || a.Tasks is null || a.Tasks.Count is <2 or >16 ||
-                a.Tasks.Keys.Any(x => x is <1100 or >1115) || a.Tasks.Values.Any(x => x is <int.MinValue or >int.MaxValue) || !a.Tasks.TryGetValue(1100, out long taskState) || taskState is <0 or >2 ||
+                a.Active != (a.LifetimeSeconds > 0) || a.Timer500Handle is <=0 or >int.MaxValue || a.Tasks is null || a.Tasks.Count is <2 or >17 ||
+                a.Tasks.Keys.Any(x => x != 0 && (x is <1100 or >1115)) || a.Tasks.Values.Any(x => x is <int.MinValue or >int.MaxValue) || !a.Tasks.TryGetValue(1100, out long taskState) || taskState is <0 or >2 ||
                 !a.Tasks.ContainsKey(1105) ||
                 a.PendingEntry is not ("" or "WantedTargetMain" or "Killer_Fight" or "Killer_Exit") ||
                 a.NextEventSequence <1 || a.Events is null || a.Events.Count > MaximumEvents)

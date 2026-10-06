@@ -1,0 +1,18 @@
+# Wanted logical-officer turn-in client acceptance
+
+This is a NEW logical business handoff to the explicit speaker `捕头`. It does not bind a map NPC, create an officer actor, prove a conversation radius, execute original GS, or establish combat, kill or drop behavior. The ordinary target dialogue remains a separate mode. Original `Assets/Resources/NpcMainWindow.prefab` is reused for the officer confirmation/receipt when the genuine resource closure is present. No replacement artwork, font or model is supplied.
+
+The production transport adds StateRequest 1945, Finish 1946, and Reply 1947. StateRequest has only the version and request ID. Finish adds only the trusted assignment ID, expected assignment revision and expected profile revision. There are no actor IDs, item quantities, reward amounts, random results, script names or callback names in a finish request. The authenticated server owns those values.
+
+The client displays server cash, reputation, explicitly known tasks (including 0/1100/1108/1110/1115), actually held inventory, free cells, weight and pending source entry. Native item argument five remains `RawStatus` / `原始标志`; bound/unbound semantics are not asserted. A failed source call displays its actual retained prefix. `Saved=false` means persistence is unconfirmed and is not by itself styled as an operation failure.
+
+Turn-in replies use a local strict numeric JSON decoder, including nested task values, items and events. Every event must explicitly carry sequence, kind, text, task ID and value. While a turn-in request is pending, common action-result packets also require all envelope fields with correct JSON types before they can clear that request. Missing fields and quoted numbers remain invalid; they cannot become implicit zero values or unlock the controls. A missing profile is always displayed as unknown, even when the global server snapshot is saved.
+
+## Verification levels
+
+- `WantedTurnInEnvelopeAcceptance.tscn`: actual production BusinessMain/GameConnection over loopback TCP with a scripted peer. Deterministic negative packets are explicitly inserted into the receive queue. Tests cover malformed/foreign envelopes, missing profile fields, duplicate and old revisions, repeated finish clicks, failed source-prefix snapshots, pending save wording, dismissal, return, logout, disconnect and actor/auth/connection generation fences. Report: `WANTED_TURNIN_QA_REPORT`.
+- `WantedTurnInLiveEnvelopeAcceptance.tscn`: actual production controller over TCP to a separately running real BusinessServer, with no packet injection. Private fixture config: `WANTED_TURNIN_LIVE_CONFIG`; output: `WANTED_TURNIN_LIVE_REPORT`. The host supplies a trusted stopped-server profile, fixed test clock and deterministic source draws. The client authenticates, selects its owned actor, runs original target surrender, enters officer mode, submits Finish, confirms actual reward/task/item changes, returns to business, logs out, relogs in and verifies persistence.
+
+Both scenes deliberately set the existing internal init-only presentation suppression flag. Their reports must say `uiRendered: false` and `sourceAssetsTested: false`. Formatted text assertions validate projection of authoritative values, not rendered UI. Full original UI/art/font/model/mouse/pixel acceptance remains blocked until the exact source assets are restored and inspected.
+
+Use only the task's approved, serialized build lease for .NET 8 / official Godot .NET 4.6.3 builds and runs. The controller worker prepares the files; the coordinating test owner runs them and records actual results. The presence of these scenes is not evidence they passed.

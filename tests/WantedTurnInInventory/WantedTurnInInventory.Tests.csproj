@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../server-business/Online/WantedQuest/TurnInInventory.cs" Link="TurnInInventory.cs" />
+    <Compile Include="../../server-business/Online/WantedQuest/TurnInItemCatalog.cs" Link="TurnInItemCatalog.cs" />
+    <None Include="../../server-business/Online/WantedQuest/ItemSources/*" Link="ItemSources/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

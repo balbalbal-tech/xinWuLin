@@ -1,0 +1,54 @@
+{
+  "dateUtc": "2026-10-06T06:21:18.111054+00:00",
+  "baseline": "bab31f21e19f84fff887ca24a2725df02c8ebb85",
+  "publication": "NOT published; GitHub writes paused awaiting cancellation clarification",
+  "independentReview": "Read-only core and client/bridge reviews closed identified defects; reviewers did not execute the tests",
+  "builds": {
+    "serverAndLegacy": {
+      "warnings": 0,
+      "errors": 0
+    },
+    "turnInHost": {
+      "warnings": 0,
+      "errors": 0
+    },
+    "clientFinal": {
+      "warnings": 0,
+      "errors": 0,
+      "packages": "Existing official Godot vendor nupkgs; first restore hit unwritable global audit cache and was replaced by workspace/vendor restore. No online vulnerability-audit pass claimed."
+    }
+  },
+  "tests": {
+    "inventoryAssertions": 193,
+    "sourceChecks": 17,
+    "sourceAssertions": 469,
+    "managedBridgeAssertions": 493,
+    "nativeSanitizerChecks": 35748,
+    "serviceAssertions": 352,
+    "realTcpScenarios": 12,
+    "realTcpAssertions": 150,
+    "godotInjectedEnvelopeAssertions": 102,
+    "godotRealServerAssertions": 42,
+    "legacyBusinessScenarios": 20,
+    "legacyBusinessAssertions": 683,
+    "legacyWantedServiceAssertions": 443,
+    "legacyWantedTcpAssertions": 323,
+    "legacyWantedGodotInjectedEnvelopeAssertions": 54,
+    "legacyWantedGodotRealServerAssertions": 26
+  },
+  "scope": {
+    "uiRendered": false,
+    "sourceAssetsTested": false,
+    "manualUiTested": false,
+    "originalGsExecuted": false,
+    "nativeOriginalInventoryParity": false,
+    "productionGlobalVerificationBindingKnown": false
+  },
+  "remainingCoverageGap": "No dedicated near-8MiB whole-root fixture; exact root-size guard was independently reviewed. Actual near-limit actor, assignment and profile fixtures pass. LeakSanitizer was not run.",
+  "nativeSha256": "a8650d96a010900434358321ff0b344f55725a8d05f206641a5a69674098d11f",
+  "clientAssemblySha256": "7a84e332e35db7fe36b02cc41056d755832054cc93ed8de11e8e76960a0509a2",
+  "liveDigestVerification": {
+    "files": 115,
+    "mismatches": 0
+  }
+}

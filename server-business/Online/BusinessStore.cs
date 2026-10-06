@@ -23,6 +23,8 @@ internal sealed class OnlineState
     // Absent in older saves means no trusted wanted-dialogue assignment.
     // It never supplies missing tasks, native monster attributes or kill rights.
     public Dictionary<uint,StoredWantedAssignment> Wanted{get;set;}=[];
+    // Optional additive profile. Absence leaves turn-in prerequisites Unknown.
+    public Dictionary<uint,StoredWantedTurnIn> WantedTurnIns{get;set;}=[];
 }
 public sealed class ImportedEconomy
 {
@@ -66,6 +68,7 @@ internal sealed class BusinessStore:IDisposable
         if(MetadataBytes(s)>MetadataLimit)throw new InvalidDataException("online_metadata_budget");
         TrainingService.Validate(s.Training,s);
         WantedDialogueService.Validate(s.Wanted,s);
+        WantedTurnInService.Validate(s.WantedTurnIns,s);
     }
     internal void Save()=>Write(State);
     private void Write(OnlineState state)
@@ -93,6 +96,13 @@ internal sealed class BusinessStore:IDisposable
         // Same stop-only exclusive store lease and whole-snapshot commit as actor import.
         OnlineState next=JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State,Json),Json)!;
         var added=WantedDialogueService.Import(next,input,catalog);
+        Write(next);State=next;return added;
+    }
+    internal IReadOnlyList<uint> ImportWantedTurnIn(TrustedWantedTurnInImport input,string dataRoot)
+    {
+        // Same exclusive stopped-server lease. No wire command supplies this state.
+        OnlineState next=JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State,Json),Json)!;
+        var added=WantedTurnInService.Import(next,input,dataRoot);
         Write(next);State=next;return added;
     }
     public void Dispose()=>_lease.Dispose();

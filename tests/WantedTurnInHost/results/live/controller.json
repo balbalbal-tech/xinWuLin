@@ -1,0 +1,438 @@
+{
+  "success": true,
+  "assertions": 42,
+  "stage": "complete",
+  "error": null,
+  "mode": "real-server-headless-production-turnin-controller",
+  "uiRendered": false,
+  "sourceAssetsTested": false,
+  "engine": "4.6.3-stable (official)",
+  "trace": [
+    {
+      "stage": "read-officer-profile",
+      "RequestOpcode": 1945,
+      "ScriptSucceeded": true,
+      "Saved": true,
+      "Code": "",
+      "CharacterId": 1,
+      "Generation": 1,
+      "state": {
+        "AssignmentRevision": 3,
+        "Revision": 1,
+        "Cash": 1234567,
+        "Reputation": 7,
+        "Tasks": {
+          "1100": 2,
+          "1105": 8801,
+          "0": 0,
+          "1108": 66817299,
+          "1110": 86,
+          "1115": 0
+        },
+        "CanFinish": true,
+        "AvailabilityCode": "",
+        "InventoryItems": [
+          {
+            "Key": "1",
+            "Genre": 2,
+            "Detail": 0,
+            "Particular": 338,
+            "Quantity": 1,
+            "RawStatus": 1,
+            "Name": "\u901A\u7F09\u4EE4",
+            "UnitWeight": 1
+          }
+        ],
+        "FreeCells": 3,
+        "CurrentWeight": 1,
+        "MaxWeight": 101,
+        "PendingEntry": ""
+      },
+      "events": []
+    },
+    {
+      "stage": "finish-source-turnin",
+      "RequestOpcode": 1946,
+      "ScriptSucceeded": true,
+      "Saved": true,
+      "Code": "",
+      "CharacterId": 1,
+      "Generation": 1,
+      "state": {
+        "AssignmentRevision": 4,
+        "Revision": 2,
+        "Cash": 1254567,
+        "Reputation": 17,
+        "Tasks": {
+          "1100": 0,
+          "1105": 8801,
+          "0": 0,
+          "1108": 66817537,
+          "1110": 86,
+          "1115": 229
+        },
+        "CanFinish": false,
+        "AvailabilityCode": "wanted_turnin_already_processed",
+        "InventoryItems": [
+          {
+            "Key": "2",
+            "Genre": 2,
+            "Detail": 2,
+            "Particular": 8,
+            "Quantity": 1,
+            "RawStatus": 1,
+            "Name": "\u9668\u94C1",
+            "UnitWeight": 0
+          }
+        ],
+        "FreeCells": 3,
+        "CurrentWeight": 0,
+        "MaxWeight": 101,
+        "PendingEntry": ""
+      },
+      "events": [
+        {
+          "Sequence": 1,
+          "Kind": "Say",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 2,
+          "Kind": "Earn",
+          "TaskId": 0,
+          "Value": 20000
+        },
+        {
+          "Sequence": 3,
+          "Kind": "ModifyReputation",
+          "TaskId": 0,
+          "Value": 10
+        },
+        {
+          "Sequence": 4,
+          "Kind": "Random",
+          "TaskId": 0,
+          "Value": 1
+        },
+        {
+          "Sequence": 5,
+          "Kind": "AddItem",
+          "TaskId": 0,
+          "Value": 2
+        },
+        {
+          "Sequence": 6,
+          "Kind": "SetTask",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 7,
+          "Kind": "SetTask",
+          "TaskId": 1100,
+          "Value": 0
+        },
+        {
+          "Sequence": 8,
+          "Kind": "VerificationBinding",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 9,
+          "Kind": "SetTask",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 10,
+          "Kind": "Calendar",
+          "TaskId": 0,
+          "Value": 261006
+        },
+        {
+          "Sequence": 11,
+          "Kind": "SetTask",
+          "TaskId": 1108,
+          "Value": 66817536
+        },
+        {
+          "Sequence": 12,
+          "Kind": "SetTask",
+          "TaskId": 1108,
+          "Value": 66817537
+        },
+        {
+          "Sequence": 13,
+          "Kind": "SetTask",
+          "TaskId": 1115,
+          "Value": 229
+        },
+        {
+          "Sequence": 14,
+          "Kind": "DelItem",
+          "TaskId": 0,
+          "Value": 1
+        }
+      ]
+    },
+    {
+      "stage": "refresh-saved-turnin",
+      "RequestOpcode": 1945,
+      "ScriptSucceeded": true,
+      "Saved": true,
+      "Code": "",
+      "CharacterId": 1,
+      "Generation": 1,
+      "state": {
+        "AssignmentRevision": 4,
+        "Revision": 2,
+        "Cash": 1254567,
+        "Reputation": 17,
+        "Tasks": {
+          "1100": 0,
+          "1105": 8801,
+          "0": 0,
+          "1108": 66817537,
+          "1110": 86,
+          "1115": 229
+        },
+        "CanFinish": false,
+        "AvailabilityCode": "wanted_turnin_already_processed",
+        "InventoryItems": [
+          {
+            "Key": "2",
+            "Genre": 2,
+            "Detail": 2,
+            "Particular": 8,
+            "Quantity": 1,
+            "RawStatus": 1,
+            "Name": "\u9668\u94C1",
+            "UnitWeight": 0
+          }
+        ],
+        "FreeCells": 3,
+        "CurrentWeight": 0,
+        "MaxWeight": 101,
+        "PendingEntry": ""
+      },
+      "events": [
+        {
+          "Sequence": 1,
+          "Kind": "Say",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 2,
+          "Kind": "Earn",
+          "TaskId": 0,
+          "Value": 20000
+        },
+        {
+          "Sequence": 3,
+          "Kind": "ModifyReputation",
+          "TaskId": 0,
+          "Value": 10
+        },
+        {
+          "Sequence": 4,
+          "Kind": "Random",
+          "TaskId": 0,
+          "Value": 1
+        },
+        {
+          "Sequence": 5,
+          "Kind": "AddItem",
+          "TaskId": 0,
+          "Value": 2
+        },
+        {
+          "Sequence": 6,
+          "Kind": "SetTask",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 7,
+          "Kind": "SetTask",
+          "TaskId": 1100,
+          "Value": 0
+        },
+        {
+          "Sequence": 8,
+          "Kind": "VerificationBinding",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 9,
+          "Kind": "SetTask",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 10,
+          "Kind": "Calendar",
+          "TaskId": 0,
+          "Value": 261006
+        },
+        {
+          "Sequence": 11,
+          "Kind": "SetTask",
+          "TaskId": 1108,
+          "Value": 66817536
+        },
+        {
+          "Sequence": 12,
+          "Kind": "SetTask",
+          "TaskId": 1108,
+          "Value": 66817537
+        },
+        {
+          "Sequence": 13,
+          "Kind": "SetTask",
+          "TaskId": 1115,
+          "Value": 229
+        },
+        {
+          "Sequence": 14,
+          "Kind": "DelItem",
+          "TaskId": 0,
+          "Value": 1
+        }
+      ]
+    },
+    {
+      "stage": "relogin-verify",
+      "RequestOpcode": 1945,
+      "ScriptSucceeded": true,
+      "Saved": true,
+      "Code": "",
+      "CharacterId": 1,
+      "Generation": 1,
+      "state": {
+        "AssignmentRevision": 4,
+        "Revision": 2,
+        "Cash": 1254567,
+        "Reputation": 17,
+        "Tasks": {
+          "1100": 0,
+          "1105": 8801,
+          "0": 0,
+          "1108": 66817537,
+          "1110": 86,
+          "1115": 229
+        },
+        "CanFinish": false,
+        "AvailabilityCode": "wanted_turnin_already_processed",
+        "InventoryItems": [
+          {
+            "Key": "2",
+            "Genre": 2,
+            "Detail": 2,
+            "Particular": 8,
+            "Quantity": 1,
+            "RawStatus": 1,
+            "Name": "\u9668\u94C1",
+            "UnitWeight": 0
+          }
+        ],
+        "FreeCells": 3,
+        "CurrentWeight": 0,
+        "MaxWeight": 101,
+        "PendingEntry": ""
+      },
+      "events": [
+        {
+          "Sequence": 1,
+          "Kind": "Say",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 2,
+          "Kind": "Earn",
+          "TaskId": 0,
+          "Value": 20000
+        },
+        {
+          "Sequence": 3,
+          "Kind": "ModifyReputation",
+          "TaskId": 0,
+          "Value": 10
+        },
+        {
+          "Sequence": 4,
+          "Kind": "Random",
+          "TaskId": 0,
+          "Value": 1
+        },
+        {
+          "Sequence": 5,
+          "Kind": "AddItem",
+          "TaskId": 0,
+          "Value": 2
+        },
+        {
+          "Sequence": 6,
+          "Kind": "SetTask",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 7,
+          "Kind": "SetTask",
+          "TaskId": 1100,
+          "Value": 0
+        },
+        {
+          "Sequence": 8,
+          "Kind": "VerificationBinding",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 9,
+          "Kind": "SetTask",
+          "TaskId": 0,
+          "Value": 0
+        },
+        {
+          "Sequence": 10,
+          "Kind": "Calendar",
+          "TaskId": 0,
+          "Value": 261006
+        },
+        {
+          "Sequence": 11,
+          "Kind": "SetTask",
+          "TaskId": 1108,
+          "Value": 66817536
+        },
+        {
+          "Sequence": 12,
+          "Kind": "SetTask",
+          "TaskId": 1108,
+          "Value": 66817537
+        },
+        {
+          "Sequence": 13,
+          "Kind": "SetTask",
+          "TaskId": 1115,
+          "Value": 229
+        },
+        {
+          "Sequence": 14,
+          "Kind": "DelItem",
+          "TaskId": 0,
+          "Value": 1
+        }
+      ]
+    }
+  ],
+  "transport": "production BusinessMain and GameConnection over TCP to separately running real BusinessServer; no packet injection",
+  "fixture": "trusted stopped-server import; explicit known-nil script variables and fixed test clock 2026-10-06T04:00:00Z; test host alone owns source draws",
+  "limits": "NEW logical officer handoff; no map NPC binding, radius, original GS execution, original UI/art/fonts/models, screenshots, mouse, combat, kill or drop validation."
+}

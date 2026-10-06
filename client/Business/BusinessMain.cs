@@ -37,6 +37,7 @@ public partial class BusinessMain : Node
         _ui.BusinessLeaveRequested += LeaveCharacter;
         InitializeTraining();
         InitializeWanted();
+        InitializeWantedTurnIn();
         _ui.ShowBusinessLogin("Lua业务联机 · 仅连接本机测试服务器，原新角色初值需可信导入");
     }
 
@@ -79,6 +80,7 @@ public partial class BusinessMain : Node
         if (opcode is BusinessOp.NpcOpen or BusinessOp.NpcChoose && (_inTraining || _inWanted || !_authenticated || _selected == 0 || _pendingDialogue is not null)) return;
         if (IsTrainingOpcode(opcode) && (!_inTraining || !_authenticated || _selected == 0 || _pendingTraining is not null)) return;
         if (IsWantedOpcode(opcode) && !CanSendWanted(opcode)) return;
+        if (IsWantedTurnInOpcode(opcode) && !CanSendWantedTurnIn(opcode)) return;
         if (_pending.Count >= 32) { _ui.SetStatus("正在等待服务器回复，请稍后再试", true); return; }
         string id = Guid.NewGuid().ToString("N"); request = request with { RequestId = id };
         _pending.Add(id, new(opcode, _connectionGeneration, _authenticationGeneration,
@@ -88,6 +90,7 @@ public partial class BusinessMain : Node
         if (opcode == BusinessOp.EventsRequest) _pendingEvents = id;
         TrackTrainingRequest(id, opcode);
         TrackWantedRequest(id, opcode);
+        TrackWantedTurnInRequest(id, opcode);
         _ = _connection.SendAsync(opcode, request);
     }
     private bool Match(string id, ushort opcode, out Pending pending)
@@ -154,9 +157,16 @@ public partial class BusinessMain : Node
                 if (!list.Success) { _ui.SetStatus(list.Error, true); return; }
                 _ui.ShowCharacters(list.Characters, "已认证账号"); break;
             }
-            case Op.Result: HandleAction(packet.Json<ActionResult>()); break;
+            case Op.Result:
+                if (_inWantedTurnIn && _pendingWantedTurnIn is not null)
+                {
+                    if (TryDecodeWantedTurnInAction(packet, out var turnInAction)) HandleAction(turnInAction);
+                }
+                else HandleAction(packet.Json<ActionResult>());
+                break;
             case TrainingOp.Reply: HandleTrainingReply(packet.Json<TrainingReply>()); break;
             case WantedOp.Reply: HandleWantedReply(packet.Json<WantedReply>()); break;
+            case WantedTurnInOp.Reply: HandleWantedTurnInPacket(packet); break;
             case BusinessOp.State:
             {
                 var state = packet.Json<BusinessActorState>();
@@ -198,6 +208,7 @@ public partial class BusinessMain : Node
         if (!result.Success && result.Error is "session_expired_or_revoked" or "authentication_required") { ConnectionLost("登录已失效：" + result.Error); return; }
         TrainingActionFailure(result);
         WantedActionFailure(result);
+        WantedTurnInActionFailure(result);
         if (result.RequestId == _pendingDialogue)
         {
             _pendingDialogue = null; _ui.SetBusinessBusy(false); _ui.CloseBusinessLocally();

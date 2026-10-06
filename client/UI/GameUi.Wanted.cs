@@ -35,6 +35,7 @@ public partial class GameUi
         left.AddChild(Ui.Wrap("尚未接通正式怪物战斗、HP、移动、击杀或掉落奖励；此页不展示替代NPC模型。", 17, Ui.Gold));
         left.AddChild(Ui.Wrap("源随机分支1–90进入战斗前缀后明确停止；91–100才执行投降分支。不能保证投降。", 17, Ui.Muted));
         _wantedOpen = Ui.Button("与服务器指定目标交谈", () => WantedOpenRequested?.Invoke()); _wantedOpen.Name = "WantedOpen"; left.AddChild(_wantedOpen);
+        var turnIn = Ui.Button("向捕头交付", () => WantedTurnInEnterRequested?.Invoke()); turnIn.Name = "WantedTurnInEnter"; left.AddChild(turnIn);
         _wantedRefresh = Ui.Button("刷新服务器状态", () => WantedRefreshRequested?.Invoke()); _wantedRefresh.Name = "WantedRefresh"; left.AddChild(_wantedRefresh);
         var back = Ui.Button("返回原业务场景", () => WantedReturnRequested?.Invoke()); back.Name = "WantedReturn"; left.AddChild(back);
         var logout = Ui.Button("退出登录", () => Logout?.Invoke()); logout.Name = "WantedLogout"; left.AddChild(logout);
@@ -53,7 +54,7 @@ public partial class GameUi
     public void SetWantedControls(bool canOpen, bool busy)
     {
         _wantedBusy = busy;
-        if (Page != "wanted") return;
+        if (Page is not ("wanted" or "wanted-turnin")) return;
         if (_wantedOpen is not null && GodotObject.IsInstanceValid(_wantedOpen)) _wantedOpen.Disabled = busy || !canOpen;
         if (_wantedRefresh is not null && GodotObject.IsInstanceValid(_wantedRefresh)) _wantedRefresh.Disabled = busy;
         for (int i = 0; i < _wantedChoices.Count; i++)
@@ -100,7 +101,7 @@ public partial class GameUi
     public void ShowWantedDialogue(BusinessDialogue? dialogue, string speaker)
     {
         if (dialogue is null) { CloseWantedLocally(); return; }
-        if (Page != "wanted" || string.IsNullOrWhiteSpace(speaker)) return;
+        if (Page is not ("wanted" or "wanted-turnin") || string.IsNullOrWhiteSpace(speaker) || WantedEnvelopeProbeOnly) return;
         _wantedRendering = true;
         try
         {
@@ -129,7 +130,8 @@ public partial class GameUi
                 slot.Position = template.Position + new Vector2(0, start + i * row); TextIn(slot, "$nameLbl", option.Text);
                 var button = FirstButton(slot) ?? throw new InvalidDataException("source_npc_button_missing");
                 button.Name = "WantedOption_" + i; button.TooltipText = option.UnavailableReason ?? option.Text;
-                button.Pressed += () => { if (_wantedBusy || !option.Available || !ReferenceEquals(_wantedDialogue, dialogue)) return; WantedChoiceRequested?.Invoke(dialogue, option); };
+                button.Pressed += () => { if (_wantedBusy || !option.Available || !ReferenceEquals(_wantedDialogue, dialogue)) return;
+                    if (Page == "wanted-turnin") WantedTurnInFinishRequested?.Invoke(); else WantedChoiceRequested?.Invoke(dialogue, option); };
                 _wantedChoices.Add(button);
             }
             if (original is not null)
@@ -147,7 +149,7 @@ public partial class GameUi
     {
         if (_section != "wanted-npc") return;
         _wantedDialogue = null; WantedSpeaker = ""; _wantedChoices.Clear();
-        if (!_wantedRendering) WantedCloseRequested?.Invoke();
+        if (!_wantedRendering) { if (Page == "wanted-turnin") WantedTurnInCloseRequested?.Invoke(); else WantedCloseRequested?.Invoke(); }
     }
     public void CloseWantedLocally()
     {
