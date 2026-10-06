@@ -1,0 +1,77 @@
+{
+  "success": true,
+  "existingNonGeneratedFilesVerified": 1463,
+  "changedExistingFiles": [],
+  "addedOutsideOwnedScopes": [],
+  "tcpFinal": {
+    "scenarios": 6,
+    "assertions": 278
+  },
+  "godotFinal": {
+    "modes": [
+      "exact86",
+      "capped"
+    ],
+    "assertions": 286,
+    "rendered": false
+  },
+  "commonTcpGodotFingerprintsVerified": 163,
+  "commonFingerprintMismatches": [],
+  "finalFileFingerprintMismatches": [],
+  "productionCodeModified": false,
+  "priorTestsOrReportsModified": false,
+  "originalGsExecuted": false,
+  "arrivalInjectionUsed": false,
+  "publicationPerformed": false,
+  "privateCleanupVerified": true,
+  "serialBuildRuntimeLeaseReleased": true,
+  "verifiedInputs": {
+    "native": {
+      "sha256": "eda52a710d036192a6832ca7e3ef0db08f3674d37547af4640c22e63356a8381",
+      "bytes": 267544
+    },
+    "maps": {
+      "sha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+      "bytes": 27162910
+    }
+  },
+  "artifactSha256": {
+    "client/QA/WantedWarrantExperienceControllerLiveAcceptance.cs": "372c7f8e6e1a8f1cc16dbde2447ac30784bd4c2840659683420a7d25d583f05c",
+    "client/QA/WantedWarrantExperienceLiveAcceptance.cs": "affc6e733615a34e01fa4f6c2777a013466a3f7ef6635d5f858611d7669e318e",
+    "client/QA/WantedWarrantExperienceLiveAcceptance.tscn": "49d677728bd8a915ee19681bedf9b9c4f9f8a3d44d89b4d24ed86c2ed31fff34",
+    "tests/WantedWarrantExperienceHost/CompositionFixture.cs": "5667d95d2bf215e87a37040d33fd0a03b109af48d857fa7e624eb8011890f15b",
+    "tests/WantedWarrantExperienceHost/FreshProcess.cs": "2993c5911f47242e0de78b16acc46c16e22ec4fa1f22070faa7e45bcd42b56d4",
+    "tests/WantedWarrantExperienceHost/Program.cs": "7274a343cde1f29a0896d9e35f641cbf127e41352ff438db5c861bd58c5214b0",
+    "tests/WantedWarrantExperienceHost/README.md": "a32f7c17d4894f419a75faf72f8a8fd4135e7d45b64b4ac1ff29f7c333f53735",
+    "tests/WantedWarrantExperienceHost/ServeFixture.cs": "b5a5d81193d9241f6a567252b8b5724d587ecc0df2d02b991520db96ae926b70",
+    "tests/WantedWarrantExperienceHost/Terminal.cs": "c7c0acff6143fef329135cd8451e67fbe246803d7a52db10a1c1ed7f6ba7bb54",
+    "tests/WantedWarrantExperienceHost/VALIDATION.md": "86502d245310b79c6aa44f51b72716c782a39ccad710cbe93ba2df5d2f0254bf",
+    "tests/WantedWarrantExperienceHost/WantedWarrantExperienceHost.Tests.csproj": "a9b9ef1cd8c17b883e83ce4ffdd2da3ac0780e81914f5e461781ec0c19ed024c",
+    "tests/WantedWarrantExperienceHost/baseline-existing-files.json": "cc1422e6bd8e2a7bdf5efd1c6f8cb6dcf9c12ccaca00d7c9439afe50021a41c4",
+    "tests/WantedWarrantExperienceHost/results/build-client-composition.log": "e9e17e05d29eb25c6c83327f9a4929a9bcf57e8a630fea1558e90bbf1ec5209e",
+    "tests/WantedWarrantExperienceHost/results/build-first.log": "ec43252679c4f1e1d09945a987c9de37bfb299912f80a6c73fa5a3835459c843",
+    "tests/WantedWarrantExperienceHost/results/build-host-final.log": "eb822e3728c1ee5d03e5aec88bee7b7972b1896fc8db5aaa36b176f7c528a30c",
+    "tests/WantedWarrantExperienceHost/results/build-host-report-final.log": "bad12884f4c57f8c397b42a36c6fc9bef44fe28ba2b1843b4c71b5c25ceb94f4",
+    "tests/WantedWarrantExperienceHost/results/live-final-20261006/capped/controller.json": "8eadc8bed54275ea4026eaed6ca4541aca7900b2fa3835c9f7ac2a420430a2ef",
+    "tests/WantedWarrantExperienceHost/results/live-final-20261006/capped/runner.json": "53dc441aa819c1c27c9bcd31bae0b7051df6bc1e87fce1c81ee26a47035cf338",
+    "tests/WantedWarrantExperienceHost/results/live-final-20261006/exact86/controller.json": "4f6380a7dda0f650fde038430fe6699f85b2f29688a55eec4219b7776a2458da",
+    "tests/WantedWarrantExperienceHost/results/live-final-20261006/exact86/runner.json": "0f5fb8d9197d30f84da024aecdd8156e09b941541c4bed333cd5b240328078b9",
+    "tests/WantedWarrantExperienceHost/results/live-final-20261006/runner.json": "5af625b5d2d0b09610f78518c0a80f9222608e08bdbc1cce1c032125be172ca7",
+    "tests/WantedWarrantExperienceHost/results/live-final-20261006/source-hashes.json": "7b7abe24f99347819c7f354a57dc230dd618451158576f82a0364bacc0da7c5e",
+    "tests/WantedWarrantExperienceHost/results/live-first-20261006/capped/controller.json": "66f74babafa1cd06e3b48640b6b280e66ab2b1dbcd383446ae08e6a3f03d929c",
+    "tests/WantedWarrantExperienceHost/results/live-first-20261006/capped/runner.json": "00e15ab7c7c5acf97613d525dc2765251038a1eb4de00c47f1c2a6594736ef07",
+    "tests/WantedWarrantExperienceHost/results/live-first-20261006/exact86/controller.json": "889a7510ccd9b9fff1d28d5e7651e2179691a0d63daf386b6f8a56ef9de49b4b",
+    "tests/WantedWarrantExperienceHost/results/live-first-20261006/exact86/runner.json": "f1b52a81816b3112bbe6abbfee82aaa31a45882cd1a6df2f9a636a6ec495e833",
+    "tests/WantedWarrantExperienceHost/results/live-first-20261006/runner.json": "f36e64abfef28d63c6bc0e29b43929f35e8b50362737a70a28352077ffa94786",
+    "tests/WantedWarrantExperienceHost/results/live-first-20261006/source-hashes.json": "9c173eede1f2594a6fe30456a91bac509fbd7212a2967e0d4d9c79a4a935a84b",
+    "tests/WantedWarrantExperienceHost/results/tcp-final-20261006/report.json": "a56d6284402b2df2d484ecdd95b556afb70b6ae4e6a8d738cd4c1ae26553f811",
+    "tests/WantedWarrantExperienceHost/results/tcp-final-20261006/runner.json": "20e910a234fc9aa75b7491d8f821fff736fc890165f1aa25a0fd736e5dca9ca9",
+    "tests/WantedWarrantExperienceHost/results/tcp-final-20261006/source-binary-hashes.json": "62c16be38c8b11306f5f9603c88ad990135bf330f825170949a9569067c3f3ec",
+    "tests/WantedWarrantExperienceHost/results/tcp-first-20261006/report.json": "6167011b9c3df467ba787c77096cc006c97c1205913897244257287d90d04de6",
+    "tests/WantedWarrantExperienceHost/results/tcp-first-20261006/runner.json": "ed86226fc69d55ee20e3e163ece9751c2b70247f8b853b37daa5c62faa42cea5",
+    "tests/WantedWarrantExperienceHost/results/tcp-first-20261006/source-binary-hashes.json": "770f8efbcd0a99f80e3fee5af9b4abda979c7305f948d525feee30a2a5dfd01b",
+    "tests/WantedWarrantExperienceHost/results/verified-inputs.json": "9b6ffbf6cdb1f0ea75b18d93bdcf331dacfd716f6d79e97ccf4765974aa07737",
+    "tests/WantedWarrantExperienceHost/run_godot_live.py": "b07f83955c469bb5198b82cb0c9e6a5f961cf9664fdffcbdcb84838cefe19060",
+    "tests/WantedWarrantExperienceHost/run_tcp.py": "06b7a85ba8008548db56d17384d6054d2a84905832453fbd9c2754563b2b01bb"
+  }
+}

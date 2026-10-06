@@ -1,0 +1,32 @@
+{
+  "scope": "Only new composition tests, final sanitized reports and finite source recovery evidence. No production code changes, private fixtures, credentials, runtime binaries or media.",
+  "historicalReports": "Original first-run fingerprints remain in final-manifest metadata, but superseded tcp-first/live-first folders are excluded from this final publication.",
+  "compression": "Final controller JSON reports are losslessly gzip encoded; unchanged raw report hashes remain in the original final manifest. This index maps the published paths and exact hashes.",
+  "publicationTransforms": [
+    {
+      "path": "tests/WantedWarrantExperienceHost/VALIDATION.md",
+      "originalArtifactPath": "tests/WantedWarrantExperienceHost/results/VALIDATION.original-run.md",
+      "originalSha256": "86502d245310b79c6aa44f51b72716c782a39ccad710cbe93ba2df5d2f0254bf",
+      "publishedSha256": "f3e6ebe28c70ddbb3395be79b18f39cc381540b333e75acde34abbfaa0ed0d72",
+      "change": "Only two report links now address published controller.json.gz. The verbatim original run document is preserved for immutable final-manifest hash verification; its links reflect the original local layout."
+    }
+  ],
+  "files": [
+    {
+      "originalPath": "tests/WantedWarrantExperienceHost/results/live-final-20261006/exact86/controller.json",
+      "publishedPath": "tests/WantedWarrantExperienceHost/results/live-final-20261006/exact86/controller.json.gz",
+      "originalBytes": 250695,
+      "originalSha256": "4f6380a7dda0f650fde038430fe6699f85b2f29688a55eec4219b7776a2458da",
+      "compressedBytes": 7032,
+      "compressedSha256": "69256f46a2a57e62432a6bb40f1a3b871b4ba25950130fa95f1ba296677db994"
+    },
+    {
+      "originalPath": "tests/WantedWarrantExperienceHost/results/live-final-20261006/capped/controller.json",
+      "publishedPath": "tests/WantedWarrantExperienceHost/results/live-final-20261006/capped/controller.json.gz",
+      "originalBytes": 265892,
+      "originalSha256": "8eadc8bed54275ea4026eaed6ca4541aca7900b2fa3835c9f7ac2a420430a2ef",
+      "compressedBytes": 7153,
+      "compressedSha256": "faac37df1d373775d3207beebeade3ff864f2c8dbc80f4e575cba2f5cc9f41a4"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../server-business/Online/Jianxia2.BusinessHost.csproj" />
+    <Compile Include="../WantedCombatHost/TcpFixture.cs" Link="TcpFixture.cs" />
+    <Compile Include="../WantedCombatHost/FixtureData.cs" Link="FixtureData.cs" />
+    <Compile Include="../WantedWarrantHost/WarrantFixture.cs" Link="WarrantFixture.cs" />
+    <Compile Include="../WantedExperienceHost/ExperienceFixture.cs" Link="ExperienceFixture.cs" />
+  </ItemGroup>
+</Project>
