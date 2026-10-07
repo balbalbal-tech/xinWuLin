@@ -1,0 +1,42 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>简化版动画剪辑管理器：原始版走 Addressables（AnimationClipManager.LoadBaseAnimClips 预加载 + GetAnimationClip 同步取），
+/// NewClient 无 Addressables 资源，全部 .anim 放在 Resources 根目录，改为 Resources.Load 按名取，失败返回 null（调用方容错）。</summary>
+public class AnimationClipManager
+{
+	public static AnimationClipManager Instance { get; } = new AnimationClipManager();
+
+	private readonly Dictionary<string, AnimationClip> m_loadedClip = new Dictionary<string, AnimationClip>();
+
+	public void LoadBaseAnimClips()
+	{
+	}
+
+	public AnimationClip GetAnimationClip(string name)
+	{
+		if (string.IsNullOrEmpty(name))
+		{
+			return null;
+		}
+		if (m_loadedClip.TryGetValue(name, out var clip))
+		{
+			return clip;
+		}
+		clip = Resources.Load<AnimationClip>(name);
+		m_loadedClip[name] = clip;
+		return clip;
+	}
+
+	public static string GetBdoySubName(BodyType bodyType)
+	{
+		return bodyType switch
+		{
+			BodyType.Man_1 => "_m1",
+			BodyType.Man_2 => "_m2",
+			BodyType.Woman_1 => "_w1",
+			BodyType.Woman_2 => "_w2",
+			_ => string.Empty,
+		};
+	}
+}

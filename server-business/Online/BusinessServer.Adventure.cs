@@ -1,0 +1,120 @@
+using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.Shared;
+namespace Jianxia2.BusinessHost;
+
+public sealed partial class BusinessServer
+{
+    private readonly AdventureNavigation? _adventureNavigation;
+    private readonly AdventureCreationService? _adventureCreation;
+    private readonly AdventureMovementService? _adventureMovement;
+    private long _adventureWorldSequence;
+    internal AdventureCreationService? AdventureCreation=>_adventureCreation;
+    internal AdventureMovementService? AdventureMovement=>_adventureMovement;
+
+    private AdventurePlayerSummary? AdventureSummary(uint id)
+    {
+        if(!_store.State.AdventurePlayers.TryGetValue(id,out var p))return null;
+        return new(){CharacterId=id,CharacterGeneration=p.CharacterGeneration,Revision=p.Revision,
+            AppearanceId=p.AppearanceId,Gender=p.Gender,Sect=p.Sect,Route=p.Route,Hp=p.Hp,MaxHp=p.MaxHp,
+            Experience=p.Experience,PolicyId=p.PolicyId,PolicyVersion=p.PolicyVersion,PolicySha256=p.PolicySha256};
+    }
+    private void AdventureCatalog(Peer peer,string requestId)
+    {
+        int count=_store.State.Characters.Values.Count(c=>c.Account==peer.Account);
+        string code=_adventureCreation is null?"adventure_not_enabled":peer.Character is not null?"leave_character_first":
+            !AllBusinessSaved?"world_save_pending":count>=AdventureInitialPolicy.MaximumCharactersPerAccount?"adventure_character_slots_full":"";
+        Send(peer,AdventureOp.CreationCatalog,new AdventureCreationCatalog{RequestId=requestId,Enabled=_adventureCreation is not null,
+            CanCreate=code.Length==0,Code=code,PolicyId=_adventureCreation is null?"":AdventureInitialPolicy.Id,
+            PolicyVersion=_adventureCreation is null?0:AdventureInitialPolicy.Version,PolicySha256=_adventureCreation is null?"":AdventureInitialPolicy.Sha256,
+            MaximumCharacters=AdventureInitialPolicy.MaximumCharactersPerAccount,OwnedCharacters=count,
+            Choices=_adventureCreation is null?[]:[new(AdventureInitialPolicy.AppearanceId,"male","江湖新人")]});
+    }
+    private void CreateAdventure(Peer peer,AdventureCreateRequest request,string requestId)
+    {
+        string code=_adventureCreation is null?"adventure_not_enabled":peer.Character is not null?"leave_character_first":
+            request.PolicyId!=AdventureInitialPolicy.Id||request.PolicyVersion!=AdventureInitialPolicy.Version?"adventure_policy_mismatch":
+            !AllBusinessSaved?"world_save_pending":"";
+        if(code.Length!=0)
+        {Send(peer,AdventureOp.CreateResult,new AdventureCreateResult{RequestId=requestId,Code=code,Saved=AllBusinessSaved,Characters=Characters(peer.Account!)});return;}
+        var result=_adventureCreation!.Create(peer.Account!,request.CreationId,request.Name,request.AppearanceId,request.Gender);
+        Send(peer,AdventureOp.CreateResult,new AdventureCreateResult{RequestId=requestId,Accepted=result.Accepted,Saved=result.Saved&&AllBusinessSaved,
+            Code=result.Code,CharacterId=result.CharacterId,WasReplay=result.WasReplay,Characters=Characters(peer.Account!)});
+    }
+    private string? AdventureMovementAdmission(uint id)
+    {
+        if(!NonMovementBusinessSaved)return "world_save_pending";
+        if(_npc.HasOwnedInteraction(new(id,_store.State.Gameplay.Actors[id].Generation)))return "interaction_active";
+        return null;
+    }
+    private void HandleAdventureMovement(Peer peer,uint id,Packet packet,string requestId)
+    {
+        if(_adventureMovement is null||!_store.State.AdventurePlayers.ContainsKey(id))
+        {Result(peer,packet.Opcode,requestId,false,"adventure_character_required");return;}
+        AdventureMovementReply result;
+        switch(packet.Opcode)
+        {
+            case AdventureMovementOp.StateRequest:
+                Read<EmptyRequest>(packet);
+                var state=_adventureMovement.State(id,peer.Id);
+                result=new(){RequestOpcode=packet.Opcode,Accepted=state is not null,Code=state is null?"movement_session_required":"",State=state};break;
+            case AdventureMovementOp.Move:result=_adventureMovement.Move(id,peer.Id,Read<AdventureMoveRequest>(packet));break;
+            case AdventureMovementOp.Stop:result=_adventureMovement.Stop(id,peer.Id,Read<AdventureStopRequest>(packet));break;
+            default:throw new InvalidOperationException("adventure_movement_opcode");
+        }
+        Send(peer,AdventureMovementOp.Reply,result with{RequestId=requestId,RequestOpcode=packet.Opcode});
+        if(packet.Opcode!=AdventureMovementOp.StateRequest)PublishAdventureWorlds();
+    }
+    private void AdventureWorld(Peer peer,string requestId)
+    {
+        if(_adventureNavigation is null||_adventureMovement is null||peer.Character is not uint id||
+            !_store.State.AdventurePlayers.TryGetValue(id,out var self))
+        {Result(peer,AdventureOp.WorldRequest,requestId,false,"adventure_character_required");return;}
+        var players=new List<AdventureVisiblePlayer>();
+        foreach(uint visibleId in AuthenticatedWorldOwners().Order())
+        {
+            if(!_store.State.AdventurePlayers.TryGetValue(visibleId,out var p)||p.Position.Map!=self.Position.Map)continue;
+            var actor=_store.State.Gameplay.Actors[visibleId];var owned=_store.State.Characters[visibleId];
+            var movement=_adventureMovement.State(visibleId,_selected[visibleId]);
+            var position=AdventureNavigation.Project(p.Position);
+            players.Add(new(visibleId,p.CharacterGeneration,owned.Name,p.AppearanceId,p.Gender,actor.Level,p.Hp,p.MaxHp,p.Revision,
+                position,movement?.Destination??position,movement?.Moving==true));
+        }
+        var response=new AdventureWorldState{RequestId=requestId,CharacterId=id,CharacterGeneration=self.CharacterGeneration,
+            Sequence=checked(++_adventureWorldSequence),PolicyId=AdventureNavigation.PolicyId,PolicyVersion=AdventureNavigation.PolicyVersion,
+            NavigationSha256=AdventureNavigation.NavigationSha256,GsMap=self.Position.Map,ClientMap=AdventureNavigation.ClientMap,MapName="泉州",
+            Saved=AllBusinessSaved,Self=AdventureSummary(id)!,Movement=_adventureMovement.State(id,peer.Id),Players=players,
+            // Contact geometry is known under the NEW policy; quest/shop callbacks
+            // remain unavailable until their actual source service is connected.
+            Npcs=AdventureNavigation.Npcs.Select(n=>new AdventureVisibleNpc(n.Key,n.Name,n.ModelResource,n.Position,n.Heading,
+                _adventureNavigation.CanContact(self.Position,n.Key),false)).ToArray()};
+        if(WireJson.Encode(response).Length>FrameCodec.MaxPayload)throw new InvalidDataException("adventure_world_wire_budget");
+        Send(peer,AdventureOp.World,response);
+    }
+    private void PublishAdventureWorlds()
+    {
+        if(_adventureMovement is null)return;
+        foreach(var peer in _peers.Values.ToArray())
+        {
+            if(peer.Character is not uint id||!_store.State.AdventurePlayers.ContainsKey(id)||!HasLiveIdentity(peer)||
+                !_selected.TryGetValue(id,out long owner)||owner!=peer.Id)continue;
+            var capture=peer.Capture;peer.Capture=null;
+            try{AdventureWorld(peer,"");}finally{peer.Capture=capture;}
+        }
+    }
+    private void TickAdventure(IReadOnlySet<uint> owners)
+    {
+        if(_adventureMovement is null)return;
+        var changed=_adventureMovement.Tick(owners);
+        foreach(uint id in changed)
+        {
+            if(!_selected.TryGetValue(id,out long owner)||!_peers.TryGetValue(owner,out var peer)||!HasLiveIdentity(peer))continue;
+            var state=_adventureMovement.State(id,peer.Id);
+            if(state is null)continue;
+            var capture=peer.Capture;peer.Capture=null;
+            try{Send(peer,AdventureMovementOp.Changed,new AdventureMovementReply{RequestOpcode=AdventureMovementOp.Changed,
+                Accepted=true,State=state,Code=state.Code});}
+            finally{peer.Capture=capture;}
+        }
+        if(changed.Count>0)PublishAdventureWorlds();
+    }
+}

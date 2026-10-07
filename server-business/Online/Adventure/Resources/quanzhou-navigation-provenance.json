@@ -1,0 +1,185 @@
+{
+  "interpretation": "Explicit NEW affine design, not recovered source GS coordinate transform",
+  "gsMap": 100,
+  "clientMap": 10025,
+  "anchorGs": [
+    1607,
+    2970
+  ],
+  "anchorUnity": [
+    125.55599975585938,
+    52.40060043334961
+  ],
+  "matrix": [
+    [
+      0.32,
+      0
+    ],
+    [
+      0,
+      -0.16
+    ]
+  ],
+  "newSpawnGs": [
+    1450,
+    2805
+  ],
+  "anchors": {
+    "yesou": {
+      "point": [
+        74.35599975585937,
+        79.60060043334961
+      ],
+      "walkable": true,
+      "polygons": [
+        1054
+      ]
+    },
+    "weapons": {
+      "point": [
+        54.835999755859376,
+        47.28060043334961
+      ],
+      "walkable": true,
+      "polygons": [
+        651
+      ]
+    },
+    "wang_ye_wei": {
+      "point": [
+        113.39599975585938,
+        52.08060043334961
+      ],
+      "walkable": true,
+      "polygons": [
+        1639
+      ]
+    },
+    "xia_jie": {
+      "point": [
+        37.555999755859375,
+        59.28060043334961
+      ],
+      "walkable": true,
+      "polygons": [
+        298
+      ]
+    },
+    "li_feng_shou": {
+      "point": [
+        125.55599975585938,
+        52.40060043334961
+      ],
+      "walkable": true,
+      "polygons": [
+        1773
+      ]
+    },
+    "new_spawn": {
+      "point": [
+        75.31599975585937,
+        78.80060043334962
+      ],
+      "walkable": true,
+      "polygons": [
+        1054
+      ]
+    }
+  },
+  "originalNpcPresentation": {
+    "yesou": {
+      "point": [
+        74.41600036621094,
+        79.4822998046875
+      ],
+      "walkable": true,
+      "polygons": [
+        1054
+      ],
+      "newProjectionErrorUnity": 0.1326465679330277
+    },
+    "weapons": {
+      "point": [
+        54.6072998046875,
+        47.74769973754883
+      ],
+      "walkable": true,
+      "polygons": [
+        651
+      ],
+      "newProjectionErrorUnity": 0.52008213548382
+    },
+    "wang_ye_wei": {
+      "point": [
+        113.73699951171875,
+        52.42610168457031
+      ],
+      "walkable": true,
+      "polygons": [
+        1639
+      ],
+      "newProjectionErrorUnity": 0.48543995312625704
+    },
+    "xia_jie": {
+      "point": [
+        38.144798278808594,
+        59.57590103149414
+      ],
+      "walkable": true,
+      "polygons": [
+        298
+      ],
+      "newProjectionErrorUnity": 0.6587003445358884
+    },
+    "li_feng_shou": {
+      "point": [
+        125.55599975585938,
+        52.40060043334961
+      ],
+      "walkable": true,
+      "polygons": [
+        1773
+      ],
+      "newProjectionErrorUnity": 0.0
+    }
+  },
+  "gsLocationSource": {
+    "repo": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "path": "settings/npc_search.ini",
+    "gitBlob": "17049117a036d1fd7d686cd187606fb9cffac2dd",
+    "limitation": "Search locator hints, not original NPC spawn engine proof; LiFengShou instead uses previously proven CreateNpc(100,1607,2970)."
+  },
+  "unityNpcSource": {
+    "repo": "balbalbal-tech/jianxia2",
+    "commit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "convertedFile": "server/data/unity_npcs.json",
+    "convertedSha256": "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686"
+  },
+  "navigation": {
+    "file": "quanzhou-navigation.json.gz",
+    "bytes": 77338,
+    "sha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+    "source": "Assets/NavMeshData/NavMesh_16.asset",
+    "scene": "Assets/AssetUse/Scene/10025_quanzhou.unity",
+    "gitBlob": "66aceba08f191c3d8a1540faf255c22bf8969b7d",
+    "convertedAssetCommit": "734547111a317ff8f5a90921732b79f7bcfe398f"
+  },
+  "movementPolicy": {
+    "units": "Unity navigation units",
+    "speed": 4,
+    "maximumTickSeconds": 0.1,
+    "maximumCatchUpTicks": 1,
+    "maximumPathLength": 256,
+    "maximumWaypoints": 256,
+    "maximumMoveIntentsPerSecondWindow": 10,
+    "interactionRadius": 1,
+    "persistentAuthority": "StoredAdventurePlayer.Position GS Q16.16; int script coordinates floor; Unity position derived only",
+    "restart": "No movement intentions or sessions persisted; reconnect requires a fresh selected-owner binding",
+    "mapEntryReceipt": "Same-map movement never creates arrival receipts",
+    "maximumConcurrentMovingActors": 32,
+    "maximumWaypointTransitionsPerActorTick": 16,
+    "maximumWholeStateSavesPerTick": 1,
+    "maximumSaveAttemptsPerSecond": 10
+  }
+}

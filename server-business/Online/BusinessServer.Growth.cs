@@ -71,13 +71,20 @@ public sealed partial class BusinessServer
 
     private bool RetryLegacySourceCheckpoints()
     {
+        // These owners all save the same snapshot. Retry their retained state
+        // before the shared admission barrier, without invoking source effects.
+        // Movement owns its separate dirty-actor notification in TickAdventure.
+        if (!_npc.IsSaved && !_npc.Checkpoint()) return false;
         if (_wanted is not null && !_wanted.RetryCheckpoint()) return false;
-        return _wantedTurnIn?.RetryCheckpoint() ?? true;
+        if (_wantedTurnIn is not null && !_wantedTurnIn.RetryCheckpoint()) return false;
+        if (_wantedWorld is not null && !_wantedWorld.IsSaved && !_wantedWorld.RetrySave()) return false;
+        return _wantedLifecycle?.RetryCheckpoint() ?? true;
     }
 
     private static bool SnapshotReadOnlyOpcode(ushort opcode) => opcode is BusinessOp.StateRequest or BusinessOp.EventsRequest or
         WantedOp.StateRequest or WantedTurnInOp.StateRequest or WantedLifecycleOp.StateRequest or WantedCombatOp.StateRequest or
-        WantedWarrantOp.StateRequest or WantedRecoveryOp.StateRequest or PlayerGrowthOp.StateRequest or TrainingOp.StateRequest;
+        WantedWarrantOp.StateRequest or WantedRecoveryOp.StateRequest or PlayerGrowthOp.StateRequest or TrainingOp.StateRequest or
+        AdventureOp.WorldRequest or AdventureMovementOp.StateRequest or AdventureMovementOp.Stop;
 
     private static bool GrowthReadOnlyOpcode(ushort opcode) => opcode is PlayerGrowthOp.StateRequest or PlayerGrowthOp.Upgrade or
         BusinessOp.StateRequest or BusinessOp.EventsRequest or WantedCombatOp.StateRequest or WantedLifecycleOp.StateRequest or

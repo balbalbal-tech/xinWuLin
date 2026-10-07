@@ -1,0 +1,185 @@
+{
+  "success": true,
+  "warrantOnly": false,
+  "travel": "Canonical reward cases use trusted private host arrival; this is not user-driven warrant travel",
+  "scenarios": 30,
+  "assertions": 317,
+  "passed": [
+    "trusted-import-facts-owner-revisions-and-atomic-rejections",
+    "exact-upgrade-real-next-wanted-reward-fresh-process",
+    "surplus-upgrade-real-next-wanted-reward-fresh-process",
+    "insufficient-atomic-refusal-fresh-process",
+    "forbidden-atomic-refusal-fresh-process",
+    "unknown-atomic-refusal-fresh-process",
+    "source-timer-lua-truthiness-number",
+    "source-timer-lua-truthiness-true",
+    "source-timer-lua-truthiness-false",
+    "source-timer-lua-truthiness-nil",
+    "runtime-pk-potential-revision-cooldown-refusals",
+    "genuine-source-combat-and-npc-downed-refusals",
+    "mixed-legacy-wanted-failure-scheduler-drains-without-source-replay",
+    "mixed-legacy-turnin-failure-scheduler-drains-without-source-replay",
+    "scheduler-resume-publishes-business-and-combat-Reserved",
+    "scheduler-resume-publishes-business-and-combat-ArithmeticApplied",
+    "completed-save-retry-clears-transient-code-without-source-replay",
+    "growth-durable-prefix-1-separate-os-reopen",
+    "growth-durable-prefix-2-separate-os-reopen",
+    "growth-durable-prefix-3-separate-os-reopen",
+    "growth-durable-prefix-4-separate-os-reopen",
+    "growth-durable-prefix-5-separate-os-reopen",
+    "growth-durable-prefix-6-separate-os-reopen",
+    "growth-durable-prefix-7-separate-os-reopen",
+    "growth-durable-prefix-8-separate-os-reopen",
+    "growth-durable-prefix-9-separate-os-reopen",
+    "timer-durable-prefix-1-separate-os-reopen",
+    "timer-durable-prefix-2-separate-os-reopen",
+    "timer-durable-prefix-3-separate-os-reopen",
+    "timer-durable-prefix-4-separate-os-reopen"
+  ],
+  "outcomes": [
+    {
+      "mode": "exact",
+      "actualLevel": 87,
+      "potentialBefore": 37,
+      "potentialAfter": 48,
+      "consumed": 477764379,
+      "surplusRetained": 0,
+      "testHostArrivalUsed": true,
+      "nextWantedAward": 90828,
+      "nextThreshold": 554206680,
+      "separateAuthenticatedOsReopen": true
+    },
+    {
+      "mode": "surplus",
+      "actualLevel": 87,
+      "potentialBefore": 37,
+      "potentialAfter": 48,
+      "consumed": 477764379,
+      "surplusRetained": 12345,
+      "testHostArrivalUsed": true,
+      "nextWantedAward": 90828,
+      "nextThreshold": 554206680,
+      "separateAuthenticatedOsReopen": true
+    },
+    {
+      "mode": "insufficient",
+      "code": "player_growth_insufficient_experience",
+      "balance": 477764378
+    },
+    {
+      "mode": "forbidden",
+      "code": "player_growth_forbidden",
+      "balance": 477764379
+    },
+    {
+      "mode": "unknown",
+      "code": "player_growth_context_unknown",
+      "balance": 477764379
+    },
+    {
+      "mode": "growth-prefix",
+      "failAt": 1,
+      "phase": "None",
+      "separateAuthenticatedOsReopen": true,
+      "noBlindSourceReplay": true
+    },
+    {
+      "mode": "growth-prefix",
+      "failAt": 2,
+      "phase": "Reserved",
+      "separateAuthenticatedOsReopen": true,
+      "noBlindSourceReplay": true
+    },
+    {
+      "mode": "growth-prefix",
+      "failAt": 3,
+      "phase": "ArithmeticApplied",
+      "separateAuthenticatedOsReopen": true,
+      "noBlindSourceReplay": true
+    },
+    {
+      "mode": "growth-prefix",
+      "failAt": 4,
+      "phase": "CallbackDispatching",
+      "separateAuthenticatedOsReopen": true,
+      "noBlindSourceReplay": true
+    },
+    {
+      "mode": "growth-prefix",
+      "failAt": 5,
+      "phase": "CallbackDispatching",
+      "separateAuthenticatedOsReopen": true,
+      "noBlindSourceReplay": true
+    },
+    {
+      "mode": "growth-prefix",
+      "failAt": 6,
+      "phase": "CallbackDispatching",
+      "separateAuthenticatedOsReopen": true,
+      "noBlindSourceReplay": true
+    },
+    {
+      "mode": "growth-prefix",
+      "failAt": 7,
+      "phase": "CallbackDispatching",
+      "separateAuthenticatedOsReopen": true,
+      "noBlindSourceReplay": true
+    },
+    {
+      "mode": "growth-prefix",
+      "failAt": 8,
+      "phase": "CallbackDispatching",
+      "separateAuthenticatedOsReopen": true,
+      "noBlindSourceReplay": true
+    },
+    {
+      "mode": "growth-prefix",
+      "failAt": 9,
+      "phase": "CallbackDispatching",
+      "separateAuthenticatedOsReopen": true,
+      "noBlindSourceReplay": true
+    },
+    {
+      "mode": "timer-prefix",
+      "failAt": 1,
+      "phase": "Waiting",
+      "separateAuthenticatedOsReopen": true,
+      "noBlindSourceReplay": true
+    },
+    {
+      "mode": "timer-prefix",
+      "failAt": 2,
+      "phase": "Dispatching",
+      "separateAuthenticatedOsReopen": true,
+      "noBlindSourceReplay": true
+    },
+    {
+      "mode": "timer-prefix",
+      "failAt": 3,
+      "phase": "Dispatching",
+      "separateAuthenticatedOsReopen": true,
+      "noBlindSourceReplay": true
+    },
+    {
+      "mode": "timer-prefix",
+      "failAt": 4,
+      "phase": "Dispatching",
+      "separateAuthenticatedOsReopen": true,
+      "noBlindSourceReplay": true
+    },
+    {
+      "growthWrites": 9,
+      "timerWrites": 4,
+      "everyObservedDurableWriteFaulted": true,
+      "failedWritesHeldThroughShutdown": true
+    }
+  ],
+  "transport": "Production authenticated loopback TCP and actual source wanted acceptance/combat/death/turn-in after manual growth",
+  "fixture": "NEW explicit level86 initial facts. Canonical actor1 has no imported assignment, entity, arrival, completed task, death or reward. Separate mixed-compatibility actor2 has an explicitly imported legacy logical target and held warrant; neither is used by the canonical growth/reward workflow.",
+  "exactUpgrade": "477764379 EXP consumed, potential37 to48, actual level86 to87, next threshold554206680",
+  "refreshPolicy": "NEW base-plus-gains and source destiny flat-attack effect with preserved HP; not original GS refresh parity",
+  "separateAuthenticatedOsReopen": true,
+  "originalGsExecuted": false,
+  "originalUiRendered": false,
+  "privateFixtureRemoved": true
+}

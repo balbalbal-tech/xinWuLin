@@ -1,0 +1,32 @@
+{
+  "reviewedUtc": "2026-10-07T01:49:47.469497+00:00",
+  "reviewer": "run_click_only_acceptance",
+  "screenshotsInspected": [
+    "01-original-login.png",
+    "02-original-creator.png",
+    "03-original-selector.png",
+    "04-original-quanzhou-idle.png",
+    "05-original-player-running.png",
+    "06-original-player-stopped.png",
+    "07-persisted-quanzhou-relogin.png"
+  ],
+  "pixelEvidence": true,
+  "observations": [
+    "All 7 images were opened and visually inspected.",
+    "Retained source login, creator and selector were visibly rendered.",
+    "Quanzhou ground, original player and NPCs are visible in idle, running, stopped and persisted-relogin captures.",
+    "Visible hint says click ground to move; WASD movement is not advertised."
+  ],
+  "knownLimitations": [
+    "Character creator has no bound 3D preview.",
+    "Several HUD image bindings show green placeholders.",
+    "Creator/selector labels overlap.",
+    "Some retained source labels remain Vietnamese.",
+    "Scripted engine inputs; this is not a human mouse acceptance or a claim of complete original UI restoration."
+  ],
+  "visualRestorationComplete": false,
+  "engineErrors": [],
+  "engineWarnings": [
+    "V-Sync mode change unsupported by graphics driver"
+  ]
+}

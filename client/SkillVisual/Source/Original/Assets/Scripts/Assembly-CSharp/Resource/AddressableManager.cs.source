@@ -1,0 +1,138 @@
+using System;
+using System.IO;
+using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
+using Object = UnityEngine.Object;
+
+/// <summary>
+/// 简化版 AddressableManager：对外接口对齐原始工程（Instantiate / LoadAssetAsync / Destroy / Release / Clear），
+/// 内部实现全部走 Resources.Load（NewClient 无 Addressables 资源体系，现阶段不引入 AssetBundle）。
+/// 相比原始版裁剪：GoCachePool 缓存池、AddressablesInfo 引用计数、场景加载（LoadSceneAsync）、
+/// 批量加载（LoadAssetAsync(MergeMode,...)）、InstantiateById（内部等价逻辑可直接查 DBMgr）。
+/// 资源名统一按"文件名（去扩展名）"解析，兼容 strFile 带目录/扩展名的情况。
+/// </summary>
+public class AddressableManager
+{
+	public static AddressableManager Instance { get; } = new AddressableManager();
+
+	/// <summary>
+	/// 把资源 key 归一化为 Resources.Load 可用的短名：取文件名并去掉扩展名。
+	/// 例："AssetUse/Role/mod_m1_1001_0.prefab" → "mod_m1_1001_0"。
+	/// </summary>
+	public static string NormalizePath(string assetName)
+	{
+		if (string.IsNullOrEmpty(assetName))
+		{
+			return null;
+		}
+		string fileName = Path.GetFileName(assetName);
+		return Path.GetFileNameWithoutExtension(fileName);
+	}
+
+	/// <summary>
+	/// 解析 Resources.Load 可用的路径（候选回退）：
+	/// ① "Model/文件名"（模型资源统一放 Assets/Resources/Model/）；
+	/// ② 纯短名（兼容 Resources 根目录既有资产，如 .anim）；
+	/// ③ 原样路径（兼容带路径的既有用法，如 "BuiltIn/..."）。
+	/// 说明：Unity Resources.Load 的短名只在资产位于 Resources 根目录时可靠，
+	/// 子目录资产必须带目录前缀。
+	/// </summary>
+	private static string ResolveLoadPath(string assetName)
+	{
+		if (string.IsNullOrEmpty(assetName))
+		{
+			return null;
+		}
+		string normalized = assetName.Replace('\\', '/');
+		string fileName = Path.GetFileNameWithoutExtension(normalized);
+		string modelPath = "Model/" + fileName;
+		if (Resources.Load<GameObject>(modelPath) != null)
+		{
+			return modelPath;
+		}
+		if (Resources.Load<GameObject>(fileName) != null)
+		{
+			return fileName;
+		}
+		if (Resources.Load<GameObject>(normalized) != null)
+		{
+			return normalized;
+		}
+		return modelPath;
+	}
+
+	public void Instantiate(string assetName, GameObject parent, Action<GameObject> onLoadFinish = null, Action onLoadFailed = null)
+	{
+		if (parent == null)
+		{
+			parent = AppGame.Instance != null ? AppGame.Instance._UnitRoot : null;
+		}
+		if (parent == null)
+		{
+			Debug.LogWarning("[AddressableManager] Instantiate 失败, parent 为空: " + assetName);
+			onLoadFailed?.Invoke();
+			return;
+		}
+		string path = ResolveLoadPath(assetName);
+		GameObject template = Resources.Load<GameObject>(path);
+		if (template == null)
+		{
+			Debug.LogWarning("[AddressableManager] 资源加载失败(Resources.Load 返回 null): " + assetName + " (path=" + path + ")");
+			onLoadFailed?.Invoke();
+			return;
+		}
+		GameObject val = Object.Instantiate(template, parent.transform);
+		val.AddComponent<AddressableObject>().Init(assetName);
+		onLoadFinish?.Invoke(val);
+	}
+
+	public void LoadAssetAsync<T>(string name, Action<AsyncOperationHandle<T>> callBack, Action onLoadFailed = null)
+	{
+		// 模拟层 Addressables.LoadAssetAsync 为同步 Resources.Load，此处直接回调
+		string keyName = name + "_" + typeof(T).Name;
+		string path = ResolveLoadPath(name);
+		AsyncOperationHandle<T> handle = Addressables.LoadAssetAsync<T>(path);
+		if (handle.Status == AsyncOperationStatus.Succeeded && handle.Result != null)
+		{
+			callBack?.Invoke(handle);
+		}
+		else
+		{
+			Debug.LogWarning("[AddressableManager] 资源加载失败: " + keyName);
+			onLoadFailed?.Invoke();
+		}
+	}
+
+	public static void Destroy(GameObject go)
+	{
+		if (go == null)
+		{
+			return;
+		}
+		AddressableObject[] componentsInChildren = go.GetComponentsInChildren<AddressableObject>(true);
+		if (componentsInChildren == null || componentsInChildren.Length == 0)
+		{
+			// 无 AddressableObject 标记：直接销毁（简化版不做缓存池回池）
+			Object.Destroy(go);
+			return;
+		}
+		foreach (AddressableObject addressableObject in componentsInChildren)
+		{
+			if (!addressableObject.isCached)
+			{
+				Object.Destroy(addressableObject.gameObject);
+			}
+		}
+	}
+
+	public void Release<T>(string name)
+	{
+		// Resources 体系无引用计数，保留接口为空实现
+	}
+
+	public void Clear()
+	{
+		Resources.UnloadUnusedAssets();
+	}
+}

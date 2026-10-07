@@ -1,0 +1,58 @@
+{
+  "baseCommit": "a9c4d9ac93a39efd1959392d7848916a9ea05205",
+  "scope": "Authenticated NEW normal-player creation, source Quanzhou scene, click-only authoritative navigation and persistence; directional keys intentionally do not move either player entry; independently tested original Unity visual component, not a completed GS skill.",
+  "acceptance": {
+    "realTcp": [
+      10,
+      725
+    ],
+    "oldGrowthCompatibility": [
+      30,
+      317
+    ],
+    "creation": 46,
+    "movement": [
+      11,
+      1686
+    ],
+    "clientWire": 42,
+    "clientController": 10,
+    "realGodot": 102,
+    "realCaptures": 7,
+    "visualComponentHeadless": 131,
+    "visualComponentRendered": 138,
+    "completeSchoolSkills": 0
+  },
+  "visualEvidence": "Original PNGs remain separate deliverables. Their exact pixel/file hashes are retained. No screenshots are altered or represented as manual input.",
+  "versions": "Each run retains its exact DLL/native/source hashes. The visual component and later normal-input QA use distinct recorded full client DLLs; no cross-version screenshot claim is made.",
+  "excluded": [
+    "runtime binaries",
+    "account stores",
+    "private fixtures",
+    "credentials",
+    "tickets",
+    "source asset duplicates already in base",
+    "unbuilt StarterStory candidate",
+    "unreviewed school runtime implementation"
+  ],
+  "redactions": [
+    {
+      "path": "client/QA/adventure-results-20261006/render-click-only-r1/adventure-live-report.json",
+      "originalSha256": "a16ae08bb55a7357af2f40e823100aba46aa80653dde2c59b12b20a89cc87d97",
+      "publishedSha256": "f6a772e9430f134af23770de143a71d89ffd208e6d1ffadbaff1d09cb2b68c4b",
+      "transformation": "Only explicitly named ephemeral account/session string values are redacted; case outcomes and gameplay data remain unchanged."
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/render-current-native-r4/adventure-live-report.json",
+      "originalSha256": "303fb584863e6cf697364416fea88de3026df623f5edba527c99ae4cc9a1027b",
+      "publishedSha256": "be99d4c06dcf60bcb922d7685af1ee5db5f76dc7dd3e5ab9a917ba667eacfb46",
+      "transformation": "Only explicitly named ephemeral account/session string values are redacted; case outcomes and gameplay data remain unchanged."
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/render-final-r3/adventure-live-report.json",
+      "originalSha256": "c4875d5d41866f4884fb53d094912504824a708e855d6da7e28060e34e8bd399",
+      "publishedSha256": "baf395042f79a46ea80faff2fc51ba1bf47540c87e5e8cbd13ce2c53f0bb8ad3",
+      "transformation": "Only explicitly named ephemeral account/session string values are redacted; case outcomes and gameplay data remain unchanged."
+    }
+  ]
+}

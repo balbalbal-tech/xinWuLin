@@ -1,0 +1,53 @@
+[
+  {
+    "name": "client-build",
+    "argv": [
+      "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+      "build",
+      "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Jianxia2.Client.csproj",
+      "--no-restore",
+      "-m:1",
+      "-p:UseSharedCompilation=false",
+      "-v:minimal"
+    ],
+    "startedUtc": "2026-10-07T01:46:25.264286+00:00",
+    "exit": 0
+  },
+  {
+    "name": "wire-build",
+    "argv": [
+      "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+      "build",
+      "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/tests/AdventureClientWire/AdventureClientWire.Tests.csproj",
+      "--no-restore",
+      "-m:1",
+      "-p:UseSharedCompilation=false",
+      "-v:minimal"
+    ],
+    "startedUtc": "2026-10-07T01:46:34.771003+00:00",
+    "exit": 0
+  },
+  {
+    "name": "wire",
+    "argv": [
+      "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+      "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/tests/AdventureClientWire/bin/Debug/net8.0/AdventureClientWire.Tests.dll"
+    ],
+    "startedUtc": "2026-10-07T01:46:35.588346+00:00",
+    "exit": 0
+  },
+  {
+    "name": "controller",
+    "argv": [
+      "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+      "--headless",
+      "--audio-driver",
+      "Dummy",
+      "--path",
+      "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client",
+      "res://QA/AdventureEnvelopeAcceptance.tscn"
+    ],
+    "startedUtc": "2026-10-07T01:46:35.754033+00:00",
+    "exit": 0
+  }
+]

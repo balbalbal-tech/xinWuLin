@@ -1,0 +1,485 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SpellExhibitionMgr
+{
+	private ObjGUID mCasterGuid;
+
+	private Vector3 mPos;
+
+	private Vector3 mDir;
+
+	private ulong mSpellInstGuid;
+
+	private uint mSpellID;
+
+	private uint mSpellLevel;
+
+	private ObjGUID mTargetGuid;
+
+	private Vector3 mTgtEffPos;
+
+	private int mSpellCastFlags;
+
+	private uint mAnimTime;
+
+	private SpellStageType mStageType;
+
+	private double mAttackSpeed;
+
+	private string mAnimStr = string.Empty;
+
+	private SpellPrototype mSpellPrototype;
+
+	private SpellLevelPrototype mSpellLevelPrototype;
+
+	private UnitController mCasterController;
+
+	private Dictionary<ulong, Spell_Cast> spellCastInfo;
+
+	private Spell_Cast currSpell;
+
+	private int m_subSkillId;
+
+	private float m_castSpeed;
+
+	public static SpellExhibitionMgr Instance { get; } = new SpellExhibitionMgr();
+
+	public void SetSpellData(ObjGUID objGuid, Vector3 pos, Vector3 dir, ulong spellInstGuid, uint spellID, uint spellLevel, ObjGUID targetGuid, Vector3 tgtEffPos, uint spellSN, int spellCastFlags, uint animTime, int subSkillId, float castSpeed, SpellStageType stageType)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0009: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0038: Unknown result type (might be due to invalid IL or missing references)
+		mCasterGuid = objGuid;
+		mPos = pos;
+		mDir = dir;
+		mSpellInstGuid = spellInstGuid;
+		mSpellID = spellID;
+		mSpellLevel = spellLevel;
+		mTargetGuid = targetGuid;
+		mTgtEffPos = tgtEffPos;
+		mSpellCastFlags = spellCastFlags;
+		mAnimTime = animTime;
+		m_subSkillId = subSkillId;
+		m_castSpeed = castSpeed;
+		mStageType = stageType;
+		mAnimStr = string.Empty;
+		mSpellPrototype = SpellMgr.Instance.GetSpellPrototype(mSpellID);
+		mSpellLevelPrototype = SpellDef.GetSpellLevelPrototype(mSpellPrototype, mSpellLevel);
+		mCasterController = AppGame.Instance.GetController<UnitController>(mCasterGuid);
+		if (mCasterController != null)
+		{
+			mCasterController.OnCastingSpellStageChanged(spellID, stageType);
+			if (stageType == SpellStageType.Chant)
+			{
+				mCasterController.CurSubSkillid = m_subSkillId;
+				// M5: UnitIcon2DManager 未移植
+				//if (m_subSkillId > 0)
+				//{
+				//	UnitIcon2DManager.Instance.GetUnitIcon2D(mCasterController)?.SetSubSkillText(mSpellID, mSpellLevel, m_subSkillId);
+				//}
+			}
+		}
+		ShowAll();
+	}
+
+	public static bool IsSprintSpell(uint spellId)
+	{
+		SpellMissileInfo entry = DBMgr.Instance.tblSpellMissileInfo.GetEntry(spellId);
+		if (entry != null)
+		{
+			foreach (SpellMissileInfo.StageMissile spellMissile in entry.spellMissiles)
+			{
+				if (spellMissile.instMissiles == null)
+				{
+					continue;
+				}
+				foreach (SpellMissileInfo.Missile instMissile in spellMissile.instMissiles)
+				{
+					if (instMissile.instType == 6 || instMissile.instType == 7)
+					{
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+
+	public static void SpellStop(ObjGUID objGuid, Vector3 pos, Vector3 dir, ulong spellInstGuid, uint spellID, uint spellLevel, ObjGUID targetGuid, Vector3 tgtEffPos, uint spellSN, int spellCastFlags, bool isCanceled, SpellInterruptBy interruptType)
+	{
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+		SpellPrototype spellPrototype = SpellMgr.Instance.GetSpellPrototype(spellID);
+		SpellDef.GetSpellLevelPrototype(spellPrototype, spellLevel);
+		UnitController controller = AppGame.Instance.GetController<UnitController>(objGuid);
+		if (spellPrototype == null || controller == null)
+		{
+			return;
+		}
+		Unit locatable = controller.GetLocatable<Unit>();
+		controller.OnCastingSpellStageStop(spellID);
+		if (spellID == 50004 && objGuid == Hero.Instance.Guid && AppGame.Instance.IsAutoControl)
+		{
+			AutoState.Instance.isCastbarCD = true;
+			AutoState.Instance.CDtime = AppTime.Instance.RealServerTime + 4;
+		}
+		if (spellPrototype.siInfo.spellFlags.isExclusive && (spellCastFlags & 0x100) == 0)
+		{
+			locatable.SetIsCastSpell(enable: false, 0u);
+			if (objGuid == Hero.Instance.Guid)
+			{
+				SpellCasting.Instance.SyncFgSpellCasting(0uL, null, 0u, SpellStageType.Chant);
+			}
+			else
+			{
+				controller.PositionReal = pos;
+				controller.DirectionReal = dir;
+				locatable.GetSmoothMoveComponent().Abort();
+			}
+		}
+		if (objGuid == Hero.Instance.Guid)
+		{
+			Hero.Instance.Controller.OnSpellCastStoped(spellSN, spellInstGuid, isCanceled, interruptType);
+		}
+		if (locatable.IsDead() || AutoState.Instance.IsspecialID(spellPrototype) || !spellPrototype.siInfo.spellFlags.isExclusive || AutoState.Instance.IsSprintSkillID(spellPrototype))
+		{
+			return;
+		}
+		if (spellPrototype.siInfo.spellID == 11363)
+		{
+			if (!locatable.HasAuraState(ObjectDef.AURA_STATE.AURA_STATE_SIT_IN_MEDITATION))
+			{
+				controller.m_AnimationComponent.EnterState(STATE_ID.Normal_Stand);
+			}
+		}
+		else if (!controller.m_AnimationComponent.isPlayBreakspell)
+		{
+			controller.m_AnimationComponent.EnterState(STATE_ID.Normal_Stand);
+		}
+	}
+
+	private void ShowAll()
+	{
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		if (mSpellPrototype == null || mCasterController == null)
+		{
+			return;
+		}
+		if (mSpellPrototype.siInfo.spellFlags.isExclusive && (mSpellCastFlags & 0x100) == 0)
+		{
+			if (mCasterGuid == Hero.Instance.Guid)
+			{
+				SpellCasting.Instance.SyncFgSpellCasting(mSpellInstGuid, mSpellPrototype, mSpellLevel, mStageType);
+			}
+			else
+			{
+				mCasterController.PositionReal = mPos;
+				mCasterController.DirectionReal = mDir;
+				mCasterController.GetLocatable<Unit>().GetSmoothMoveComponent().Abort();
+			}
+			if (mStageType <= SpellStageType.Cast)
+			{
+				mCasterController.GetLocatable<Unit>().SetIsCastSpell(enable: true, mSpellID);
+			}
+		}
+		if (mCasterController == Hero.Instance.Controller)
+		{
+			if (mStageType == SpellStageType.Chant)
+			{
+				float realtimeSinceStartup = Time.realtimeSinceStartup;
+				float num = realtimeSinceStartup + (float)mSpellLevelPrototype.sliInfo.spellStageTime[0] / 1000f;
+				MPEventManager.Instance.AddNewEvent(MPETypes.Spell_Start_Chant, 0uL, mSpellID, realtimeSinceStartup, num);
+			}
+			else if (mStageType == SpellStageType.Stop)
+			{
+				MPEventManager.Instance.AddNewEvent(MPETypes.Spell_Stop_Cast, 0uL, mSpellID);
+			}
+		}
+		PlayEffect();
+		PlayAnim();
+		Spell_Cast sciInfo = mSpellLevelPrototype.sciInfo;
+		if (sciInfo != null && sciInfo.ProgressStage != 0)
+		{
+			if (sciInfo.ProgressStage - 1 == (uint)mStageType)
+			{
+				PlayUI();
+			}
+		}
+		else if (mStageType == SpellStageType.Chant)
+		{
+			PlayUI();
+		}
+		if (mStageType == SpellStageType.Channel)
+		{
+			PlayAudio();
+		}
+	}
+
+	private void PlayAudio()
+	{
+		//IL_009e: Unknown result type (might be due to invalid IL or missing references)
+		Spell_Cast sciInfo = mSpellLevelPrototype.sciInfo;
+		if (sciInfo == null || string.IsNullOrEmpty(sciInfo.soundGo))
+		{
+			return;
+		}
+		MoveableController controller = AppGame.Instance.GetController<MoveableController>(mCasterGuid);
+		if (controller == null)
+		{
+			return;
+		}
+		ParserCache.SpellCast_soundGo[][] array = ParserCache.Instance.Parse_SpellCast_soundGo(sciInfo.soundGo);
+		ParserCache.SpellCast_soundGo[] array2;
+		if (controller is PlayerController playerController)
+		{
+			if (array.Length == 1)
+			{
+				array2 = array[0];
+			}
+			else
+			{
+				uint sizeId = playerController.player.RoleCreateData.sizeId;
+				array2 = array[sizeId - 1];
+			}
+		}
+		else
+		{
+			array2 = array[0];
+		}
+		ParserCache.SpellCast_soundGo[] array3 = array2;
+		foreach (ParserCache.SpellCast_soundGo spellCast_soundGo in array3)
+		{
+			AppGame.Instance.PlayAudio(spellCast_soundGo.soundName, bCutScene: false, controller.PositionReal, spellCast_soundGo.delayTime);
+		}
+	}
+
+	private void PlayAnim()
+	{
+		//IL_02c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_02e0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_03bf: Unknown result type (might be due to invalid IL or missing references)
+		MoveableController controller = AppGame.Instance.GetController<MoveableController>(mCasterGuid);
+		if (controller == null || ((mSpellPrototype.siInfo.spellFlags.isCastMovable || mSpellPrototype.siInfo.spellFlags.isCanCancel) && Utils.BIT_ISSET(mSpellPrototype.siInfo.spellInterruptBys, 1) && controller.m_AnimationComponent.IsMovingAnimState()))
+		{
+			return;
+		}
+		Spell_Cast sciInfo = mSpellLevelPrototype.sciInfo;
+		if (sciInfo == null)
+		{
+			return;
+		}
+		string text = string.Empty;
+		if (mStageType == SpellStageType.Chant)
+		{
+			text = sciInfo.animIdChant;
+		}
+		else if (mStageType == SpellStageType.Cast)
+		{
+			text = sciInfo.animIdGo;
+		}
+		if (controller is PlayerController)
+		{
+			if (!string.IsNullOrEmpty(text))
+			{
+				uint sizeId = (controller as PlayerController).player.RoleCreateData.sizeId;
+				int mountID = (controller as PlayerController).player.MountID;
+				if (mountID != 0 && !mSpellPrototype.siInfo.spellFlags.isMountNecessary)
+				{
+					ItemMountPrototype entry = DBMgr.Instance.tblItemMountPrototype.GetEntry((uint)mountID);
+					controller.m_AnimationComponent.PlaySpellAnim(entry.text1 + text + AnimationClipManager.GetBdoySubName((BodyType)sizeId), mSpellPrototype.siInfo.spellSpeedType, mSpellPrototype.siInfo.spellID);
+				}
+				else if (GameState.Instance.MapInfo.type == 9 && (controller as PlayerController).IsShapeShift())
+				{
+					controller.m_AnimationComponent.PlaySpellAnim("act", mSpellPrototype.siInfo.spellSpeedType, mSpellPrototype.siInfo.spellID);
+				}
+				else if (mountID != 0 && mSpellPrototype.siInfo.spellID == 11303)
+				{
+					controller.m_AnimationComponent.PlayMountAnimStr("pet_skill_ym_2007");
+					controller.m_AnimationComponent.PlaySpellAnim(text + AnimationClipManager.GetBdoySubName((BodyType)sizeId), mSpellPrototype.siInfo.spellSpeedType, mSpellPrototype.siInfo.spellID);
+				}
+				else
+				{
+					controller.m_AnimationComponent.PlaySpellAnim(text + AnimationClipManager.GetBdoySubName((BodyType)sizeId), mSpellPrototype.siInfo.spellSpeedType, mSpellPrototype.siInfo.spellID);
+				}
+			}
+			return;
+		}
+		CharPrototype proto = (controller as UnitController).GetLocatable<Unit>().GetProto();
+		// M5: GameConfig 未移植
+		uint value = 0;
+		//GameConfig.Instance.m_npcBodyType.TryGetValue((int)proto.charTypeId, out var value);
+		ulong key = ((ulong)proto.charTypeId << 32) + mSpellID;
+		CharSpellCover entry2 = DBMgr.Instance.tblCharSpellCover.GetEntry(key);
+		// M5: SwordController 未移植
+		//SwordController swordController = controller as SwordController;
+		//if (swordController != null)
+		//{
+		//	UnitController controller2 = AppGame.Instance.GetController<UnitController>(mTargetGuid);
+		//	if (controller2 != null)
+		//	{
+		//		Vector3 v = controller2.PositionReal - swordController.PositionReal;
+		//		if (vector3f.Has2DAngle(in v))
+		//		{
+		//			swordController.DirectionReal = v.normalized;
+		//		}
+		//	}
+		//}
+		(controller as UnitController).GetLocatable<Unit>().GetProto();
+		if (entry2 != null)
+		{
+			if (string.IsNullOrEmpty(entry2.animIdGo))
+			{
+				return;
+			}
+			controller.m_AnimationComponent.PlaySpellAnim(entry2.animIdGo + AnimationClipManager.GetBdoySubName((BodyType)value), mSpellPrototype.siInfo.spellSpeedType, mSpellPrototype.siInfo.spellID);
+		}
+		else
+		{
+			if (string.IsNullOrEmpty(text))
+			{
+				return;
+			}
+			controller.m_AnimationComponent.PlaySpellAnim(text + AnimationClipManager.GetBdoySubName((BodyType)value), mSpellPrototype.siInfo.spellSpeedType, mSpellPrototype.siInfo.spellID);
+		}
+		ModleSound entry3 = DBMgr.Instance.tblModleSound.GetEntry(proto.modelId);
+		if (entry3 != null)
+		{
+			AppGame.Instance.PlayAudio(entry3.attacksound, bCutScene: false, mCasterController.PositionReal);
+		}
+	}
+
+	private void AddEffect(uint resId)
+	{
+		// M5: 2D 精灵特效（SpriteRendererEffect）未移植，整体注释
+		//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Expected O, but got Unknown
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//GameObject val = new GameObject();
+		//((Object)val).name = "effectObj";
+		//UnitController controller = AppGame.Instance.GetController<UnitController>(mTargetGuid);
+		//val.transform.eulerAngles = new Vector3(90f, 0f, 0f);
+		//if (controller != null)
+		//{
+		//	val.transform.position = controller.transform.position;
+		//}
+		//val.transform.position = new Vector3(controller.transform.position.x, controller.transform.position.y, controller.mGoNoRotation.transform.position.z);
+		//val.transform.parent = AppGame.Instance._UnitRoot.transform;
+		//MonoPhysicsAdapter.New<SpriteRendererEffect>(val).PlayEffect(resId, loot: false);
+	}
+
+	private void PlayEffect()
+	{
+		//IL_017e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0183: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0166: Unknown result type (might be due to invalid IL or missing references)
+		Spell_Cast sciInfo = mSpellLevelPrototype.sciInfo;
+		SpellLevelInfo sliInfo = mSpellLevelPrototype.sliInfo;
+		if (sciInfo == null)
+		{
+			return;
+		}
+		if (sciInfo.shadowSign - 1 == (uint)mStageType)
+		{
+			uint num = 0u;
+			uint[] spellStageTime = sliInfo.spellStageTime;
+			foreach (uint num2 in spellStageTime)
+			{
+				num += num2;
+			}
+			// M5: ObjectGhost(残影) 未移植
+			//ObjectGhost.CreateObjectGhost(mCasterController.m_MeshObject, (float)num / 1000f, 0.1f, 0.3f);
+		}
+		// M5: GameSettingMgr 未移植
+		//if ((mCasterController is PlayerController && mCasterController.Guid != Hero.Instance.Guid && GameSettingMgr.Instance.IsHideOtherPlayerEff()) || (mCasterController is CreatureController && GameSettingMgr.Instance.IsHideMonsterEff()))
+		//{
+		//	return;
+		//}
+		string text = string.Empty;
+		uint num3 = ((mStageType != SpellStageType.Chant) ? 100000000u : 0u);
+		if (mStageType == SpellStageType.Chant)
+		{
+			text = sciInfo.sfxReady;
+		}
+		else if (mStageType == SpellStageType.Cast)
+		{
+			text = sciInfo.sfxGo;
+		}
+		if (string.IsNullOrWhiteSpace(text))
+		{
+			return;
+		}
+		if (sciInfo.casterType != 0)
+		{
+			if (mTargetGuid != ObjGUID.ObjGUID_NULL)
+			{
+				UnitController controller = AppGame.Instance.GetController<UnitController>(mTargetGuid);
+				if (controller != null)
+				{
+					mCasterController.m_spellEffectComponent.PlayNoTargetSpellEffect(text, controller.PositionReal, mCasterController.DirectionReal);
+				}
+			}
+			else
+			{
+				mCasterController.m_spellEffectComponent.PlayNoTargetSpellEffect(text, mTgtEffPos, Vector3.forward);
+			}
+		}
+		else
+		{
+			ParserCache.SfxCfg[] array = ParserCache.Instance.Parse_SfxCfg(text);
+			int j = 0;
+			for (int num4 = array.Length; j < num4; j++)
+			{
+				mCasterController.m_spellEffectComponent.AddSpellEffect(num3 + mSpellID + (uint)(j * 10000000), 0u, (uint)j, mAnimStr, 0u, array[j], 1, 0, mTargetGuid, mTgtEffPos);
+			}
+		}
+	}
+
+	private void PlayUI()
+	{
+		// M5: Castbar(读条 UI) 未移植，整体注释
+		//if (mCasterGuid != Hero.Instance.Guid)
+		//{
+		//	return;
+		//}
+		//if (DBMgr.Instance.tblGlobalValue.GetEntry(375uL).key == mSpellID)
+		//{
+		//	uint itemAmount = Hero.Instance.GetItemStorage().GetItemAmount(DBMgr.Instance.tblGlobalValue.GetEntry(375uL).value);
+		//	if (itemAmount != 0)
+		//	{
+		//		float num = (float)itemAmount * 500f;
+		//		Castbar.Instance.Run(mSpellPrototype.siInfo.spellID, "", num / 1000f);
+		//		Hero.Instance.Controller.AddSpellCastStoped4SpellInstGuid(onSpellCastStoped, mSpellInstGuid);
+		//		return;
+		//	}
+		//}
+		//if (mAnimTime >= 100)
+		//{
+		//	string name = null;
+		//	if (mSpellLevelPrototype.sciInfo != null)
+		//	{
+		//		name = mSpellLevelPrototype.sciInfo.UiSpecial;
+		//	}
+		//	Castbar.Instance.Run(mSpellPrototype.siInfo.spellID, name, (float)mAnimTime / 1000f);
+		//	Hero.Instance.Controller.AddSpellCastStoped4SpellInstGuid(onSpellCastStoped, mSpellInstGuid);
+		//}
+		//static void onSpellCastStoped(bool isCanceled, SpellInterruptBy interruptType)
+		//{
+		//	Castbar.Instance.StopProgress();
+		//}
+	}
+}

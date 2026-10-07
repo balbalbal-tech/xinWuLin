@@ -13,7 +13,7 @@ public partial class GameUi
     private readonly Dictionary<uint,Control> _sourceCharacterSlots=[];
     private void ShowSourceCharacters(IReadOnlyList<CharacterSummary> active,string account,IReadOnlyList<CharacterSummary>? archived)
     {
-        Page="characters";CloseModal();HideSourceLoading();_self=null;_snapshot=null;_knownMap=0;ResetCatalogs();_sourceActiveCharacters=active.ToArray();_sourceArchivedCharacters=archived?.ToArray()??[];_sourceAccountName=account;_sourceShowArchived=false;
+        Page="characters";_adventureCreatorOpen=false;CloseModal();HideSourceLoading();_self=null;_snapshot=null;_knownMap=0;ResetCatalogs();_sourceActiveCharacters=active.ToArray();_sourceArchivedCharacters=archived?.ToArray()??[];_sourceAccountName=account;_sourceShowArchived=false;
         if(!BusinessUiEnabled&&active.Count==0&&_sourceArchivedCharacters.Count==0)OpenSourceCharacterCreator();else BuildSourceCharacterSelector();
         if(BusinessUiEnabled)ApplyBusinessCharacterRestrictions();
     }
@@ -22,7 +22,7 @@ public partial class GameUi
         CloseModal();if(_sourceNotice!=null&&GodotObject.IsInstanceValid(_sourceNotice))_sourceNotice.Visible=false;Ui.Clear(_page);_sourceHud=null;_sourceLogin=null;_sourceCreateName=null;_sourceCharacterSlots.Clear();
         var view=SourcePrefabView.Create(_page,form);_sourceCharacterView=view;view.ShowRoot();_status=new Label{Name="ServerCharacterStatus",Visible=false};_page.AddChild(_status);return view;
     }
-    private string SourceCharacterCareer(CharacterSummary character)=>BusinessUiEnabled?"业务角色":UnityRuntimeEnabled?"少林俗家":ClassName(character.Archetype);
+    private string SourceCharacterCareer(CharacterSummary character)=>BusinessUiEnabled?(character.Archetype=="adventure"?"未入门派":"业务角色"):UnityRuntimeEnabled?"少林俗家":ClassName(character.Archetype);
     private void BuildSourceCharacterSelector()
     {
         var p=OpenSourceCharacterPage("LegacyRoleSelectorForm");var characters=_sourceShowArchived?_sourceArchivedCharacters:_sourceActiveCharacters;
@@ -66,6 +66,7 @@ public partial class GameUi
     }
     private void OpenSourceCharacterCreator()
     {
+        if(BusinessUiEnabled&&AdventureUiEnabled){OpenAdventureCharacterCreator();return;}
         var p=OpenSourceCharacterPage("LegacyRoleCreatorForm");_sourceCreateAppearance=1011;_sourceCreateGender="male";_sourceCreateClass="sword";
         _sourceCreateName=p.Component<LineEdit>("$inputLbl")!;_sourceCreateName.Name="CharacterName";_sourceCreateName.PlaceholderText="侠客姓名（2–16字）";_sourceCreateName.MaxLength=16;
         p.Bind("$returnBtn",BuildSourceCharacterSelector,"CharacterCreateBack");SourceCaption(p,"$createBtn","创建角色");SourceCaption(p,"$returnBtn","返回");

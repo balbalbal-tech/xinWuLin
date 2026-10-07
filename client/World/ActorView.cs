@@ -34,6 +34,8 @@ public partial class ActorView : Node3D
     private float _heading;
     private float _desiredHeading;
     public void Initialize(uint id,string title,string path,Color nameColor,bool nativePresentation=false)
+        =>Initialize(id,title,path,nameColor,nativePresentation,null);
+    internal void Initialize(uint id,string title,string path,Color nameColor,bool nativePresentation,SourceModelLoader? sourceLoader)
     {
         if(_facing is not null)throw new InvalidOperationException("Actor cannot be initialized twice");
         ModelPath=path;NativePresentation=nativePresentation;
@@ -41,13 +43,13 @@ public partial class ActorView : Node3D
         var pose=new Node3D{Name="SourceProjectionPose"};AddChild(pose);
         _facing=new Node3D{Name="Facing"};pose.AddChild(_facing);
         pose.RotationDegrees=new Vector3(-60,0,0);
-        _model=SourceModelLoader.Instantiate(path);
+        _model=sourceLoader is null?SourceModelLoader.Instantiate(path):sourceLoader.Create(path);
         if(_model is not null)
         {
             _facing.AddChild(_model);_originalModelTransform=_model.Transform;_anim=FindAnimation(_model);
             if(_anim is not null)foreach(var animName in _anim.GetAnimationList())if(animName=="idle"||animName=="run"||animName=="ride_idle"||animName=="ride_run"||animName.EndsWith("/idle")||animName.EndsWith("/run"))_anim.GetAnimation(animName).LoopMode=Animation.LoopModeEnum.Linear;
         }
-        else throw new InvalidDataException("Original model load failed: "+path+" "+SourceModelLoader.LastError);
+        else throw new InvalidDataException("Original model load failed: "+path+" "+(sourceLoader?.Error??SourceModelLoader.LastError));
         if (_model is not null) RegisterSourceModel(_model);
         if(!NativePresentation)
         {
@@ -207,7 +209,7 @@ public partial class ActorView : Node3D
     {
         Position=Position.Lerp(DesiredPosition,Mathf.Min(1,(float)delta*14));
         _heading=Mathf.LerpAngle(_heading,_desiredHeading,Mathf.Min(1,(float)delta*12));if(_facing is not null)_facing.Rotation=new Vector3(0,_heading,0);
-        if(_trainingPlayback)return;
+        if(_trainingPlayback||SourceSkillHoldsAnimation)return;
         if(_actionTime>0){_actionTime-=delta;return;}if(!Dead)Play(_moving?"run":"idle");
     }
     private void Play(string name)

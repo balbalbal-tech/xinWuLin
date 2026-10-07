@@ -31,7 +31,7 @@ public sealed partial class BusinessServer
     // per second. Source callback invocation and network actions share the same gate.
     private async Task LifecycleLoop()
     {
-        using var timer=new PeriodicTimer(_wantedWorld is null ? TimeSpan.FromSeconds(1) : TimeSpan.FromMilliseconds(100));
+        using var timer=new PeriodicTimer(_wantedWorld is null&&_adventureMovement is null ? TimeSpan.FromSeconds(1) : TimeSpan.FromMilliseconds(100));
         try
         {
             while(await timer.WaitForNextTickAsync(_stop.Token))
@@ -43,24 +43,29 @@ public sealed partial class BusinessServer
                     try
                     {
                         BeforeLifecycleTick?.Invoke();
-                        if((_wantedRecovery is not null||_playerGrowth is not null)&&!RetryLegacySourceCheckpoints())continue;
+                        // Let the owning movement tick retain its dirty actor set
+                        // until recovery is published; a separate pre-checkpoint
+                        // would silently consume the Saved=false→true notification.
+                        TickAdventure(AuthenticatedWorldOwners());
+                        if(_adventureMovement is not null&&!_adventureMovement.IsSaved)continue;
+                        if((_wantedRecovery is not null||_playerGrowth is not null||_adventureMovement is not null)&&!RetryLegacySourceCheckpoints())continue;
                         if(_wantedWarrant is not null&&!_wantedWarrant.Checkpoint())continue;
                         if(_wantedRecovery is not null&&!_wantedRecovery.Checkpoint())continue;
                         if(_playerGrowth is not null&&!_playerGrowth.Checkpoint())continue;
                         var recovered=_wantedRecovery?.ResumePending()??[];
                         foreach(uint actor in recovered)PublishRecoveryChanged(actor);
                         foreach(uint actor in _playerGrowth?.ResumePending()??[])PublishGrowthResumeChanged(actor);
-                        if((_wantedRecovery is not null||_playerGrowth is not null)&&!AllBusinessSaved)continue;
+                        if((_wantedRecovery is not null||_playerGrowth is not null||_adventureMovement is not null)&&!AllBusinessSaved)continue;
                         // Earlier committed death precedes saved arrivals and
                         // later deadlines, including the first poll after restart.
-                        var changed=_wantedLifecycle!.DispatchPendingDeaths().ToHashSet();
+                        var changed=(_wantedLifecycle?.DispatchPendingDeaths()??[]).ToHashSet();
                         changed.UnionWith(ReplayWantedMapEntries());
-                        changed.UnionWith(_wantedLifecycle!.TickDue());
+                        changed.UnionWith(_wantedLifecycle?.TickDue()??[]);
                         var onlineOwners=AuthenticatedWorldOwners();
                         foreach(uint actor in _playerGrowth?.Tick(onlineOwners)??[])PublishGrowthChanged(actor);
                         if(_playerGrowth is not null&&!AllBusinessSaved)continue;
                         var combatChanged=_wantedWorld?.Tick(onlineOwners).ToHashSet() ?? [];
-                        var deaths=_wantedLifecycle.DispatchPendingDeaths();
+                        var deaths=_wantedLifecycle?.DispatchPendingDeaths()??[];
                         changed.UnionWith(deaths);combatChanged.UnionWith(deaths);combatChanged.UnionWith(changed);
                         foreach(uint actor in changed)PublishLifecycleChanged(actor);
                         foreach(uint actor in combatChanged)PublishCombatChanged(actor);
@@ -120,6 +125,7 @@ public sealed partial class BusinessServer
             ObjectDisposedException.ThrowIf(_disposed,this);
             if(!_store.State.Gameplay.Actors.TryGetValue(actorId,out var actor)||!_store.State.Characters.ContainsKey(actorId))
                 throw new InvalidOperationException("unknown_or_unowned_actor");
+            if(_store.State.AdventurePlayers.ContainsKey(actorId))return new(false,AllBusinessSaved,"adventure_position_authority_required",null,null);
             if(_wantedRecovery is not null&&!_wantedRecovery.Checkpoint())return new(false,false,"wanted_recovery_save_failed",null,null);
             if(WantedRecoveryService.IsIsolated(_store.State,actorId))return new(false,AllBusinessSaved,"wanted_recovery_in_progress",null,null);
             if(_playerGrowth is not null&&!_playerGrowth.Checkpoint())return new(false,false,"player_growth_save_failed",null,null);

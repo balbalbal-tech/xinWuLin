@@ -1,0 +1,53 @@
+{
+  "repository": "balbalbal-tech/xinWuLin",
+  "commit": "bab31f21e19f84fff887ca24a2725df02c8ebb85",
+  "source": "server/data/unity_skills.json",
+  "sourceGitBlob": "0dd5cde58559f31d53077998bb5fbb8b4c1670a0",
+  "sourceSha256": "a155c0c712e12da40d23957fc6f25ee34e043792e04702dcb2302c3a9f905d9e",
+  "usage": "Unity presentation evidence only; never GS gameplay authority",
+  "spellId": 11069,
+  "name": "罗汉拳",
+  "script": "skills/shaolin_wuseng/LuoHanQuan.lua",
+  "casts": [
+    {
+      "id": 11069,
+      "castName": "罗汉拳",
+      "casterType": 0,
+      "animIdChant": "skill_sl_3011",
+      "animIdGo": null,
+      "sfxReady": null,
+      "sfxGo": null,
+      "sfxMissile": null,
+      "sfxMissileSpeed": 0,
+      "sfxMissileType": 0,
+      "sfxMissileHit": null,
+      "targetType": 0,
+      "readyTime": 0,
+      "chantTime": 0,
+      "channelTime": 0,
+      "goTime": 466,
+      "soundGo": null,
+      "missileSoundGo": null,
+      "spellHintType": 0,
+      "spellHintRange": 0,
+      "spellHintSfx": null,
+      "spellHurtSfx": "sfx_sl_skr3003_hit|0",
+      "spellSoundCatalog": "lhq",
+      "spellNameSfx": null,
+      "UiSfxMisse": null,
+      "UiSfxAction": null,
+      "UiSpecial": null,
+      "UiXianJin": null,
+      "shadowSign": 0,
+      "ProgressStage": 0
+    }
+  ],
+  "stageTimes": [
+    [
+      0,
+      166,
+      300,
+      0
+    ]
+  ]
+}

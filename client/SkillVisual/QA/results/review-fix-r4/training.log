@@ -1,0 +1,258 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS TRAINING authentication_required_for_training
+PASS TRAINING typed_disabled_creation_catalog_preserves_imported_training_fixture
+PASS TRAINING character_selection_required_for_training
+ERROR: No loader found for resource: res://assets/ui/loginbg.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:358)
+   C# backtrace (most recent call first):
+       [0] Godot.GodotObject Godot.NativeCalls.godot_icall_3_1224(nint, nint, string, string, int) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:11254)
+       [1] Godot.Resource Godot.ResourceLoader.Load(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/ResourceLoader.cs:120)
+       [2] T Godot.ResourceLoader.Load<T>(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Extensions/ResourceLoaderExtensions.cs:27)
+       [3] T Godot.GD.Load<T>(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:129)
+       [4] void Jianxia2.Client.UI.GameUi.Background(float) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.cs:44)
+       [5] void Jianxia2.Client.UI.GameUi.ShowBusinessState(Jianxia2.Shared.BusinessActorState) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.Business.cs:61)
+       [6] void Jianxia2.Client.Business.BusinessMain.PresentBusinessState(Jianxia2.Shared.BusinessActorState) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.Training.cs:121)
+       [7] void Jianxia2.Client.Business.BusinessMain.Handle(Jianxia2.Shared.Packet) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.cs:246)
+       [8] void Jianxia2.Client.Business.BusinessMain._Process(double) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.cs:168)
+       [9] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2640)
+       [10] bool Jianxia2.Client.Business.BusinessMain.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.BusinessMain_ScriptMethods.generated.cs:1320)
+       [11] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+ERROR: Error loading resource: 'res://assets/ui/loginbg.png'.
+   at: load (core/core_bind.cpp:78)
+   C# backtrace (most recent call first):
+       [0] Godot.GodotObject Godot.NativeCalls.godot_icall_3_1224(nint, nint, string, string, int) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:11254)
+       [1] Godot.Resource Godot.ResourceLoader.Load(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/ResourceLoader.cs:120)
+       [2] T Godot.ResourceLoader.Load<T>(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Extensions/ResourceLoaderExtensions.cs:27)
+       [3] T Godot.GD.Load<T>(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:129)
+       [4] void Jianxia2.Client.UI.GameUi.Background(float) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.cs:44)
+       [5] void Jianxia2.Client.UI.GameUi.ShowBusinessState(Jianxia2.Shared.BusinessActorState) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.Business.cs:61)
+       [6] void Jianxia2.Client.Business.BusinessMain.PresentBusinessState(Jianxia2.Shared.BusinessActorState) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.Training.cs:121)
+       [7] void Jianxia2.Client.Business.BusinessMain.Handle(Jianxia2.Shared.Packet) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.cs:246)
+       [8] void Jianxia2.Client.Business.BusinessMain._Process(double) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.cs:168)
+       [9] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2640)
+       [10] bool Jianxia2.Client.Business.BusinessMain.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.BusinessMain_ScriptMethods.generated.cs:1320)
+       [11] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+PASS TRAINING entry_clears_npc_and_station
+PASS TRAINING unmatched_reply_does_not_clear_busy
+PASS TRAINING wrong_character_reply_does_not_clear_busy
+PASS TRAINING wrong_character_generation_does_not_clear_busy
+PASS TRAINING initial_null_round_has_no_invented_hp
+PASS TRAINING actual_imported_lengths_not_manifest_one_second
+PASS TRAINING two_exact_original_four_part_test_figures
+PASS TRAINING first_start_uses_empty_round_identity
+PASS TRAINING repeated_start_keeps_one_pending_request
+PASS TRAINING accepted_start_replaces_pending_replay_message
+PASS TRAINING strike_sends_server_identity_and_revision_only
+PASS TRAINING hp_snapshot_immediate_but_attack_precedes_hurt
+PASS TRAINING hit_and_miss_result_feedback_visible
+PASS TRAINING miss_sentinels_display_not_sampled_instead_of_false_numbers
+PASS TRAINING restart_cancels_animation_and_uses_current_revision
+PASS TRAINING late_strike_does_not_unlock_restart
+PASS TRAINING new_round_restores_authoritative_hp
+PASS TRAINING repeated_same_clip_restarts_at_zero
+PASS TRAINING unmatched_action_error_does_not_unlock_strike
+PASS TRAINING older_snapshot_cannot_roll_back_visible_state
+ERROR: No loader found for resource: res://assets/ui/loginbg.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:358)
+   C# backtrace (most recent call first):
+       [0] Godot.GodotObject Godot.NativeCalls.godot_icall_3_1224(nint, nint, string, string, int) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:11254)
+       [1] Godot.Resource Godot.ResourceLoader.Load(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/ResourceLoader.cs:120)
+       [2] T Godot.ResourceLoader.Load<T>(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Extensions/ResourceLoaderExtensions.cs:27)
+       [3] T Godot.GD.Load<T>(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:129)
+       [4] void Jianxia2.Client.UI.GameUi.Background(float) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.cs:44)
+       [5] void Jianxia2.Client.UI.GameUi.ShowBusinessState(Jianxia2.Shared.BusinessActorState) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.Business.cs:61)
+       [6] void Jianxia2.Client.Business.BusinessMain.ReturnFromTraining() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.Training.cs:45)
+       [7] void Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass360_0+<<RunTrainingAcceptance>g__Return|9>d.MoveNext() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/QA/BusinessMain.TrainingAcceptance.cs:57)
+       [8] void System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<TStateMachine>(TStateMachine&)
+       [9] System.Threading.Tasks.Task Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass360_0.<RunTrainingAcceptance>g__Return|9(Jianxia2.Client.Business.BusinessMain+UiScriptedPeer)
+       [10] void Jianxia2.Client.Business.BusinessMain+<RunTrainingAcceptance>d__360.MoveNext() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/QA/BusinessMain.TrainingAcceptance.cs:113)
+       [11] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [12] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [13] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [14] void System.Threading.Tasks.Task.RunContinuations(object)
+       [15] bool System.Threading.Tasks.Task`1.TrySetResult(TResult)
+       [16] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetExistingTaskResult(System.Threading.Tasks.Task`1[TResult], TResult)
+       [17] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
+       [18] void Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass360_0+<<RunTrainingAcceptance>g__Until|1>d.MoveNext() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/QA/BusinessMain.TrainingAcceptance.cs:18)
+       [19] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [20] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [21] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
+ERROR: Error loading resource: 'res://assets/ui/loginbg.png'.
+   at: load (core/core_bind.cpp:78)
+   C# backtrace (most recent call first):
+       [0] Godot.GodotObject Godot.NativeCalls.godot_icall_3_1224(nint, nint, string, string, int) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:11254)
+       [1] Godot.Resource Godot.ResourceLoader.Load(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/ResourceLoader.cs:120)
+       [2] T Godot.ResourceLoader.Load<T>(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Extensions/ResourceLoaderExtensions.cs:27)
+       [3] T Godot.GD.Load<T>(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:129)
+       [4] void Jianxia2.Client.UI.GameUi.Background(float) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.cs:44)
+       [5] void Jianxia2.Client.UI.GameUi.ShowBusinessState(Jianxia2.Shared.BusinessActorState) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.Business.cs:61)
+       [6] void Jianxia2.Client.Business.BusinessMain.ReturnFromTraining() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.Training.cs:45)
+       [7] void Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass360_0+<<RunTrainingAcceptance>g__Return|9>d.MoveNext() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/QA/BusinessMain.TrainingAcceptance.cs:57)
+       [8] void System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<TStateMachine>(TStateMachine&)
+       [9] System.Threading.Tasks.Task Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass360_0.<RunTrainingAcceptance>g__Return|9(Jianxia2.Client.Business.BusinessMain+UiScriptedPeer)
+       [10] void Jianxia2.Client.Business.BusinessMain+<RunTrainingAcceptance>d__360.MoveNext() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/QA/BusinessMain.TrainingAcceptance.cs:113)
+       [11] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [12] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [13] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [14] void System.Threading.Tasks.Task.RunContinuations(object)
+       [15] bool System.Threading.Tasks.Task`1.TrySetResult(TResult)
+       [16] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetExistingTaskResult(System.Threading.Tasks.Task`1[TResult], TResult)
+       [17] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
+       [18] void Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass360_0+<<RunTrainingAcceptance>g__Until|1>d.MoveNext() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/QA/BusinessMain.TrainingAcceptance.cs:18)
+       [19] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [20] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [21] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
+PASS TRAINING return_restores_business_state_and_removes_render_registry
+PASS TRAINING late_reply_after_return_cannot_reopen_training
+PASS TRAINING reload_terminal_round_shows_training_end
+PASS TRAINING terminal_round_cannot_attack
+PASS TRAINING lethal_authoritative_hp_is_immediate_before_visual_death
+PASS TRAINING lethal_attack_replays_hurt_before_death
+PASS TRAINING lethal_hurt_transitions_to_full_death_clip
+PASS TRAINING death_clip_finishes_without_restarting_or_altering_hp
+PASS TRAINING two_way_exchange_starts_with_player_even_when_player_will_lose
+PASS TRAINING missed_player_attack_precedes_mirror_counterattack
+PASS TRAINING mirror_counterattack_hurt_death_finishes_training_only
+PASS TRAINING logout_cleans_actors_clips_and_render_registry
+PASS TRAINING typed_disabled_creation_catalog_preserves_imported_training_fixture
+PASS TRAINING character_selection_required_for_training
+ERROR: No loader found for resource: res://assets/ui/loginbg.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:358)
+   C# backtrace (most recent call first):
+       [0] Godot.GodotObject Godot.NativeCalls.godot_icall_3_1224(nint, nint, string, string, int) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:11254)
+       [1] Godot.Resource Godot.ResourceLoader.Load(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/ResourceLoader.cs:120)
+       [2] T Godot.ResourceLoader.Load<T>(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Extensions/ResourceLoaderExtensions.cs:27)
+       [3] T Godot.GD.Load<T>(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:129)
+       [4] void Jianxia2.Client.UI.GameUi.Background(float) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.cs:44)
+       [5] void Jianxia2.Client.UI.GameUi.ShowBusinessState(Jianxia2.Shared.BusinessActorState) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.Business.cs:61)
+       [6] void Jianxia2.Client.Business.BusinessMain.PresentBusinessState(Jianxia2.Shared.BusinessActorState) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.Training.cs:121)
+       [7] void Jianxia2.Client.Business.BusinessMain.Handle(Jianxia2.Shared.Packet) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.cs:246)
+       [8] void Jianxia2.Client.Business.BusinessMain._Process(double) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.cs:168)
+       [9] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2640)
+       [10] bool Jianxia2.Client.Business.BusinessMain.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.BusinessMain_ScriptMethods.generated.cs:1320)
+       [11] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+ERROR: Error loading resource: 'res://assets/ui/loginbg.png'.
+   at: load (core/core_bind.cpp:78)
+   C# backtrace (most recent call first):
+       [0] Godot.GodotObject Godot.NativeCalls.godot_icall_3_1224(nint, nint, string, string, int) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:11254)
+       [1] Godot.Resource Godot.ResourceLoader.Load(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/ResourceLoader.cs:120)
+       [2] T Godot.ResourceLoader.Load<T>(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Extensions/ResourceLoaderExtensions.cs:27)
+       [3] T Godot.GD.Load<T>(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:129)
+       [4] void Jianxia2.Client.UI.GameUi.Background(float) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.cs:44)
+       [5] void Jianxia2.Client.UI.GameUi.ShowBusinessState(Jianxia2.Shared.BusinessActorState) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.Business.cs:61)
+       [6] void Jianxia2.Client.Business.BusinessMain.PresentBusinessState(Jianxia2.Shared.BusinessActorState) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.Training.cs:121)
+       [7] void Jianxia2.Client.Business.BusinessMain.Handle(Jianxia2.Shared.Packet) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.cs:246)
+       [8] void Jianxia2.Client.Business.BusinessMain._Process(double) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.cs:168)
+       [9] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2640)
+       [10] bool Jianxia2.Client.Business.BusinessMain.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.BusinessMain_ScriptMethods.generated.cs:1320)
+       [11] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+PASS TRAINING disconnect_before_publish_cleans_candidate_and_prevents_late_scene
+PASS TRAINING typed_disabled_creation_catalog_preserves_imported_training_fixture
+PASS TRAINING character_selection_required_for_training
+ERROR: No loader found for resource: res://assets/ui/loginbg.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:358)
+   C# backtrace (most recent call first):
+       [0] Godot.GodotObject Godot.NativeCalls.godot_icall_3_1224(nint, nint, string, string, int) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:11254)
+       [1] Godot.Resource Godot.ResourceLoader.Load(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/ResourceLoader.cs:120)
+       [2] T Godot.ResourceLoader.Load<T>(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Extensions/ResourceLoaderExtensions.cs:27)
+       [3] T Godot.GD.Load<T>(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:129)
+       [4] void Jianxia2.Client.UI.GameUi.Background(float) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.cs:44)
+       [5] void Jianxia2.Client.UI.GameUi.ShowBusinessState(Jianxia2.Shared.BusinessActorState) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.Business.cs:61)
+       [6] void Jianxia2.Client.Business.BusinessMain.PresentBusinessState(Jianxia2.Shared.BusinessActorState) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.Training.cs:121)
+       [7] void Jianxia2.Client.Business.BusinessMain.Handle(Jianxia2.Shared.Packet) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.cs:246)
+       [8] void Jianxia2.Client.Business.BusinessMain._Process(double) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.cs:168)
+       [9] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2640)
+       [10] bool Jianxia2.Client.Business.BusinessMain.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.BusinessMain_ScriptMethods.generated.cs:1320)
+       [11] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+ERROR: Error loading resource: 'res://assets/ui/loginbg.png'.
+   at: load (core/core_bind.cpp:78)
+   C# backtrace (most recent call first):
+       [0] Godot.GodotObject Godot.NativeCalls.godot_icall_3_1224(nint, nint, string, string, int) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:11254)
+       [1] Godot.Resource Godot.ResourceLoader.Load(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/ResourceLoader.cs:120)
+       [2] T Godot.ResourceLoader.Load<T>(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Extensions/ResourceLoaderExtensions.cs:27)
+       [3] T Godot.GD.Load<T>(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:129)
+       [4] void Jianxia2.Client.UI.GameUi.Background(float) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.cs:44)
+       [5] void Jianxia2.Client.UI.GameUi.ShowBusinessState(Jianxia2.Shared.BusinessActorState) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.Business.cs:61)
+       [6] void Jianxia2.Client.Business.BusinessMain.PresentBusinessState(Jianxia2.Shared.BusinessActorState) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.Training.cs:121)
+       [7] void Jianxia2.Client.Business.BusinessMain.Handle(Jianxia2.Shared.Packet) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.cs:246)
+       [8] void Jianxia2.Client.Business.BusinessMain._Process(double) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.cs:168)
+       [9] bool Godot.Node.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/Node.cs:2640)
+       [10] bool Jianxia2.Client.Business.BusinessMain.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/.godot/mono/temp/obj/Debug/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/Jianxia2.Client.Business.BusinessMain_ScriptMethods.generated.cs:1320)
+       [11] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+TRAINING_PRESENTATION_FAILED InvalidDataException
+PASS TRAINING asset_integrity_failure_leaves_no_scene_pending_or_animation
+ERROR: No loader found for resource: res://assets/ui/loginbg.png (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:358)
+   C# backtrace (most recent call first):
+       [0] Godot.GodotObject Godot.NativeCalls.godot_icall_3_1224(nint, nint, string, string, int) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:11254)
+       [1] Godot.Resource Godot.ResourceLoader.Load(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/ResourceLoader.cs:120)
+       [2] T Godot.ResourceLoader.Load<T>(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Extensions/ResourceLoaderExtensions.cs:27)
+       [3] T Godot.GD.Load<T>(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:129)
+       [4] void Jianxia2.Client.UI.GameUi.Background(float) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.cs:44)
+       [5] void Jianxia2.Client.UI.GameUi.ShowBusinessState(Jianxia2.Shared.BusinessActorState) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.Business.cs:61)
+       [6] void Jianxia2.Client.Business.BusinessMain.ReturnFromTraining() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.Training.cs:45)
+       [7] void Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass360_0+<<RunTrainingAcceptance>g__Return|9>d.MoveNext() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/QA/BusinessMain.TrainingAcceptance.cs:57)
+       [8] void System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<TStateMachine>(TStateMachine&)
+       [9] System.Threading.Tasks.Task Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass360_0.<RunTrainingAcceptance>g__Return|9(Jianxia2.Client.Business.BusinessMain+UiScriptedPeer)
+       [10] void Jianxia2.Client.Business.BusinessMain+<RunTrainingAcceptance>d__360.MoveNext() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/QA/BusinessMain.TrainingAcceptance.cs:156)
+       [11] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [12] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [13] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [14] void System.Threading.Tasks.Task.RunContinuations(object)
+       [15] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetResult(TResult)
+       [16] void Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass360_0+<<RunTrainingAcceptance>g__Begin|7>d.MoveNext() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/QA/BusinessMain.TrainingAcceptance.cs:48)
+       [17] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.ExecutionContextCallback(object)
+       [18] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [19] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [20] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [21] void System.Threading.Tasks.Task.RunContinuations(object)
+       [22] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
+       [23] void Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass360_0+<<RunTrainingAcceptance>g__Until|1>d.MoveNext() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/QA/BusinessMain.TrainingAcceptance.cs:18)
+       [24] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [25] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [26] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
+ERROR: Error loading resource: 'res://assets/ui/loginbg.png'.
+   at: load (core/core_bind.cpp:78)
+   C# backtrace (most recent call first):
+       [0] Godot.GodotObject Godot.NativeCalls.godot_icall_3_1224(nint, nint, string, string, int) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/NativeCalls.cs:11254)
+       [1] Godot.Resource Godot.ResourceLoader.Load(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Generated/GodotObjects/ResourceLoader.cs:120)
+       [2] T Godot.ResourceLoader.Load<T>(string, string, Godot.ResourceLoader+CacheMode) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Extensions/ResourceLoaderExtensions.cs:27)
+       [3] T Godot.GD.Load<T>(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:129)
+       [4] void Jianxia2.Client.UI.GameUi.Background(float) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.cs:44)
+       [5] void Jianxia2.Client.UI.GameUi.ShowBusinessState(Jianxia2.Shared.BusinessActorState) (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/UI/GameUi.Business.cs:61)
+       [6] void Jianxia2.Client.Business.BusinessMain.ReturnFromTraining() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/Business/BusinessMain.Training.cs:45)
+       [7] void Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass360_0+<<RunTrainingAcceptance>g__Return|9>d.MoveNext() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/QA/BusinessMain.TrainingAcceptance.cs:57)
+       [8] void System.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<TStateMachine>(TStateMachine&)
+       [9] System.Threading.Tasks.Task Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass360_0.<RunTrainingAcceptance>g__Return|9(Jianxia2.Client.Business.BusinessMain+UiScriptedPeer)
+       [10] void Jianxia2.Client.Business.BusinessMain+<RunTrainingAcceptance>d__360.MoveNext() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/QA/BusinessMain.TrainingAcceptance.cs:156)
+       [11] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [12] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [13] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [14] void System.Threading.Tasks.Task.RunContinuations(object)
+       [15] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetResult(TResult)
+       [16] void Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass360_0+<<RunTrainingAcceptance>g__Begin|7>d.MoveNext() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/QA/BusinessMain.TrainingAcceptance.cs:48)
+       [17] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.ExecutionContextCallback(object)
+       [18] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [19] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [20] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [21] void System.Threading.Tasks.Task.RunContinuations(object)
+       [22] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
+       [23] void Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass360_0+<<RunTrainingAcceptance>g__Until|1>d.MoveNext() (/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/QA/BusinessMain.TrainingAcceptance.cs:18)
+       [24] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [25] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [26] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
+PASS TRAINING asset_failure_can_return_to_true_business_state
+{
+  "assertions": 42,
+  "clips": {
+    "idle": 2.5333335399627686,
+    "attack": 1,
+    "hurt": 1,
+    "death": 1.3333333730697632
+  },
+  "createdScenes": 3,
+  "releasedScenes": 3,
+  "engine": "4.6.3-stable (official)",
+  "limits": "scripted loopback transport and real local original models; real server and mouse acceptance separate"
+}

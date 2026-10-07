@@ -1,0 +1,32 @@
+{
+  "status": "Passed final reviewed component image review",
+  "actualRun": "render-desktop-r2",
+  "assertions": 138,
+  "clientDllSha256": "d3a69a4063ce9d498c78eeedc986383f9f46946df74c95d31f6ace1f5b474b74",
+  "reviewedAllThreeOriginalPngs": true,
+  "pixelHashesAllMatchEngine": true,
+  "observations": [
+    {
+      "file": "original-luohan-clip-zero.png",
+      "observed": "Two intact original male1 actors; left actor is in source clip opening pose."
+    },
+    {
+      "file": "original-luohan-clip-033.png",
+      "observed": "Left actor has the visibly changed lowered/turning pose at source sample0.33; original meshes and textures remain intact."
+    },
+    {
+      "file": "original-luohan-mesh-hit-010.png",
+      "observed": "The original mesh/texture particle impact is visible beside the target at age0.1; visible burst geometry is not missing."
+    }
+  ],
+  "sourceBindingChecks": "Final engine asserts all123 source tracks and actual six-file importer/cache/instance provenance; same-path replacements and poisoned-cache restoration are refused.",
+  "lifecycleChecks": "Final engine asserts ordinary hurt returns idle, death recovery runs, newer training owner survives, capacity is bounded, detached nodes do not accumulate or resurrect.",
+  "captureLimit": "Impact image samples first two burst layers; later two layers verified by engine schedule checks, not separate PNGs.",
+  "warning": "Software driver does not support VSync control; no Godot errors.",
+  "limits": [
+    "No reference-frame pixel comparison against native original Unity runtime",
+    "No GS35/177/178 cross-version stage binding",
+    "No authenticated server skill or complete-skill video",
+    "Native original visible-end/idle timing Unknown; playback and cleanup policies explicitly NEW"
+  ]
+}

@@ -1,0 +1,13 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS ADVENTURE_ENVELOPE wrong_request_keeps_pending
+PASS ADVENTURE_ENVELOPE wrong_character_generation
+PASS ADVENTURE_ENVELOPE matched_state_establishes_session
+PASS ADVENTURE_ENVELOPE destination_request_uses_server_owner_session_sequence
+PASS ADVENTURE_ENVELOPE wrong_session_cannot_unlock_or_move
+PASS ADVENTURE_ENVELOPE matched_move_changes_animation_state_only
+PASS ADVENTURE_ENVELOPE late_sequence_cannot_stop_newer_intent
+PASS ADVENTURE_ENVELOPE save_failure_freezes_client_intent
+PASS ADVENTURE_ENVELOPE world_poll_recovers_saved_state_without_new_tick_or_route
+PASS ADVENTURE_ENVELOPE retired_changed_cannot_resurrect_scene
+{"passed":["wrong_request_keeps_pending","wrong_character_generation","matched_state_establishes_session","destination_request_uses_server_owner_session_sequence","wrong_session_cannot_unlock_or_move","matched_move_changes_animation_state_only","late_sequence_cannot_stop_newer_intent","save_failure_freezes_client_intent","world_poll_recovers_saved_state_without_new_tick_or_route","retired_changed_cannot_resurrect_scene"],"count":10,"limit":"Production controller with scripted TCP boundary fixtures; no original rendering claim."}

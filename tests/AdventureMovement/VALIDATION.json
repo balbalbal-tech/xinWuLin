@@ -1,0 +1,80 @@
+{
+  "verifiedUtc": "2026-10-06T22:24:15Z",
+  "build": {
+    "succeeded": true,
+    "warnings": 0,
+    "errors": 0,
+    "command": "dotnet build tests/AdventureMovement/AdventureMovement.Tests.csproj -m:1 --disable-build-servers /p:UseSharedCompilation=false"
+  },
+  "tests": {
+    "passed": true,
+    "scenarios": 11,
+    "assertions": 1686,
+    "command": "dotnet run --project tests/AdventureMovement/AdventureMovement.Tests.csproj --no-build -- <repository-root>"
+  },
+  "limits": {
+    "speedUnityUnitsPerSecond": 4,
+    "minimumScheduledTickMs": 100,
+    "maximumCatchUpTicks": 1,
+    "maximumMovingActors": 32,
+    "maximumWaypointTransitionsPerActorTick": 16,
+    "maximumWholeStateSaveAttemptsPerSecond": 10,
+    "maximumWholeStateSavesPerBatch": 1,
+    "wholeSnapshot8MiBMaximumWorstCaseMiBPerSecond": 80
+  },
+  "verifiedBehaviors": [
+    "five retained original NPC paths using actual authoritative service ticks",
+    "each position segment inside native navigation and each tick bounded to 0.4 units",
+    "intent does not change canonical position",
+    "no catch-up teleport after 30-second lag",
+    "old sequence/wrong owner/forged session/other character/generation/policy rejected",
+    "disconnect and restart restore saved position without path or session",
+    "production BusinessStore.Validate on persisted state before file replacement",
+    "save failure retains exact prefix, freezes routes, and replay saves without a second movement effect",
+    "32 simultaneous actors plus 100 one-millisecond scheduler calls produce one snapshot save",
+    "33rd simultaneous path is refused",
+    "same-map movement never produces map-entry receipts"
+  ],
+  "notVerified": [
+    "BusinessServer network/scheduler integration",
+    "Godot rendering and complete map texture/font/model closure",
+    "original GS movement/collision equivalence"
+  ],
+  "files": [
+    {
+      "path": "server-business/Online/Adventure/AdventureNavigation.cs",
+      "bytes": 9935,
+      "sha256": "d4ba46617630a2d04eaf38f723c1ff75058c811a52cb26fdc0aff3959d369590"
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureMovementService.cs",
+      "bytes": 16694,
+      "sha256": "90ef9d2ec99822fc9e82912ead29323da0fe5af8b916d006fcbdf5655fbb006b"
+    },
+    {
+      "path": "server-business/Online/Adventure/Resources/quanzhou-navigation.json.gz",
+      "bytes": 77338,
+      "sha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293"
+    },
+    {
+      "path": "server-business/Online/Adventure/Resources/quanzhou-navigation-provenance.json",
+      "bytes": 4347,
+      "sha256": "e32fcaa367303764c6fd3dfe1f6b9ddbf2dd2cdf11b50e743e66f74e4e118aa4"
+    },
+    {
+      "path": "shared/AdventureMovementProtocol.cs",
+      "bytes": 1961,
+      "sha256": "c4d04d1d84571303351a9fc6e3a0146fde6a10b4ed06fc8098b7ab7ec037bb88"
+    },
+    {
+      "path": "tests/AdventureMovement/Program.cs",
+      "bytes": 17813,
+      "sha256": "0847f828ed04afa1f01f4be659b77466244835391dc0e585a4746a1877dba61c"
+    },
+    {
+      "path": "tests/AdventureMovement/AdventureMovement.Tests.csproj",
+      "bytes": 517,
+      "sha256": "3d19408914411c5c2ee1ade633b08a82b19b76633dec81e5bdc61915e66c4315"
+    }
+  ]
+}

@@ -147,6 +147,21 @@ public sealed class NpcLearningService : IDisposable
     internal bool Checkpoint(){lock(_gate){GuardIdle();_dirty=true;try{Save();return true;}catch(Exception){return false;}}}
     internal bool IsSaved {get{lock(_gate){Guard();return !_dirty;}}}
     internal void Detach(ActorToken actor){lock(_gate){GuardIdle();if(_sessions.TryGetValue(actor.Id,out var s)&&s.Actor==actor)CloseSession(actor.Id);}}
+    // The online owner holds its serialization gate across preparation, the
+    // durable snapshot write and this preallocated membership commit.
+    internal Action PrepareNewActorMembership(long actorId,int map)
+    {
+        lock(_gate)
+        {
+            GuardIdle();
+            if(_dirty||actorId<1||_state.Actors.ContainsKey(actorId))
+                throw new InvalidOperationException("adventure_actor_membership_context");
+            if(_worlds is null||!_worlds.IsActive(map)||!_worldMembers.TryGetValue(map,out var members)||members.Contains(actorId))
+                throw new InvalidOperationException("adventure_actor_world_unavailable");
+            members.EnsureCapacity(checked(members.Count+1));
+            return ()=>members.Add(actorId);
+        }
+    }
     internal void ApplyPlayerGrowth(ActorToken token, long potentialGain, Action applyCombinedState)
     {
         lock(_gate)

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "engine",
+    "exitCode": 0,
+    "command": [
+      "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+      "--headless",
+      "--path",
+      "client",
+      "--scene",
+      "res://SkillVisual/QA/LuohanUnityVisualAcceptance.tscn"
+    ]
+  },
+  {
+    "name": "training",
+    "exitCode": 0,
+    "command": [
+      "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+      "--headless",
+      "--path",
+      "client",
+      "--scene",
+      "res://QA/TrainingAcceptance.tscn"
+    ]
+  },
+  {
+    "name": "normal-wire-build",
+    "exitCode": 0,
+    "command": [
+      "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+      "build",
+      "tests/AdventureClientWire/AdventureClientWire.Tests.csproj",
+      "--no-restore",
+      "-v",
+      "minimal"
+    ]
+  },
+  {
+    "name": "normal-wire",
+    "exitCode": 0,
+    "command": [
+      "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+      "tests/AdventureClientWire/bin/Debug/net8.0/AdventureClientWire.Tests.dll"
+    ]
+  },
+  {
+    "name": "normal-controller",
+    "exitCode": 0,
+    "command": [
+      "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64",
+      "--headless",
+      "--path",
+      "client",
+      "--scene",
+      "res://QA/AdventureEnvelopeAcceptance.tscn"
+    ]
+  }
+]

@@ -14,12 +14,13 @@ using Jianxia2.BusinessHost.MonsterConfiguration;
 using Jianxia2.BusinessHost.WantedCombat;
 using Jianxia2.BusinessHost.WantedRecovery;
 using Jianxia2.BusinessHost.PlayerGrowth;
+using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.BusinessHost.WantedCombat.Experience;
 namespace Jianxia2.BusinessHost;
 
 public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001,
     string? WantedSourceRoot=null,string? WantedCatalogRoot=null,string? WantedTurnInRoot=null,string? WantedLifecycleRoot=null,
-    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null);
+    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null);
 public sealed partial class BusinessServer:IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
@@ -37,7 +38,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
     internal WantedDialogueService? Wanted=>_wanted;
     private readonly WantedTurnInService? _wantedTurnIn;
     internal WantedTurnInService? WantedTurnIn=>_wantedTurnIn;
-    private bool AllBusinessSaved=>_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true);
+    private bool NonMovementBusinessSaved=>_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true);
+    private bool AllBusinessSaved=>NonMovementBusinessSaved&&(_adventureMovement?.IsSaved??true);
     private readonly OrdinaryExperienceCatalog? _experienceCatalog;
     public BusinessServer(BusinessServerOptions options,TimeProvider? time=null)
     {
@@ -94,11 +96,18 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 _playerGrowth=new(_store.State,_npc,_wantedLifecycle,_wantedWorld,ActorState,options.PlayerGrowthRoot,_experienceCatalog,_time);
             }
             else if(_store.State.PlayerGrowth.Count!=0)throw new InvalidDataException("player_growth_required_for_loaded_state");
+            if(options.AdventureNavigationPath is not null)
+            {
+                _adventureNavigation=AdventureNavigation.Load(options.AdventureNavigationPath);
+                _adventureCreation=new(_store,_npc,_time,_adventureNavigation.Contains);
+                _adventureMovement=new(_store.State,_adventureNavigation,_store.Save,AdventureMovementAdmission,_time);
+            }
+            else if(_store.State.AdventurePlayers.Count!=0)throw new InvalidDataException("adventure_navigation_required_for_loaded_players");
         }
         catch{_wantedWarrant?.Dispose();_wantedLifecycle?.Dispose();_wantedTurnIn?.Dispose();_wanted?.Dispose();_npc.Dispose();_store.Dispose();_worlds.Dispose();throw;}
         _listener=new TcpListener(IPAddress.Loopback,options.Port);
     }
-    public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;_accept=Task.Run(AcceptLoop);if(_wantedLifecycle is not null)_lifecycleTick=Task.Run(LifecycleLoop);return Task.CompletedTask;}}
+    public Task StartAsync(){lock(_gate){ObjectDisposedException.ThrowIf(_disposed,this);if(_started)throw new InvalidOperationException("already_started");_listener.Start();_started=true;_accept=Task.Run(AcceptLoop);if(_wantedLifecycle is not null||_adventureMovement is not null)_lifecycleTick=Task.Run(LifecycleLoop);return Task.CompletedTask;}}
     private long Now=>_time.GetUtcNow().ToUnixTimeMilliseconds();
     private async Task AcceptLoop()
     {
@@ -182,13 +191,17 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(p.Account is null){Result(p,packet.Opcode,id,false,"authentication_required");return;}
             switch(packet.Opcode)
             {
+                case AdventureOp.CreationCatalogRequest:Read<EmptyRequest>(packet);AdventureCatalog(p,id);return;
+                case AdventureOp.Create:CreateAdventure(p,Read<AdventureCreateRequest>(packet),id);return;
                 case Op.CharacterList:Read<EmptyRequest>(packet);Send(p,Op.CharacterListResult,new CharacterListResult{RequestId=id,Characters=Characters(p.Account)});return;
                 case Op.CharacterCreate:Read<CharacterCreateRequest>(packet);Result(p,packet.Opcode,id,false,"trusted_character_import_required");return;
                 case Op.CharacterSelect:Select(p,Read<CharacterSelectRequest>(packet),id);return;
                 case Op.CharacterLeave:Read<EmptyRequest>(packet);Unselect(p);p.ClearReplies();Result(p,packet.Opcode,id,true,"");return;
             }
             if(p.Character is not uint cid||!_selected.TryGetValue(cid,out long peer)||peer!=p.Id){Result(p,packet.Opcode,id,false,"character_required");return;}
-            if((_wantedRecovery is not null||_playerGrowth is not null)&&!RetryLegacySourceCheckpoints()&&!SnapshotReadOnlyOpcode(packet.Opcode))
+            if(_adventureMovement is not null&&!_adventureMovement.IsSaved&&packet.Opcode is not (AdventureMovementOp.StateRequest or AdventureMovementOp.Stop or AdventureOp.WorldRequest or BusinessOp.StateRequest or BusinessOp.EventsRequest))
+            {Result(p,packet.Opcode,id,false,"movement_save_failed");return;}
+            if((_wantedRecovery is not null||_playerGrowth is not null||_adventureMovement is not null)&&!RetryLegacySourceCheckpoints()&&!SnapshotReadOnlyOpcode(packet.Opcode))
             {Result(p,packet.Opcode,id,false,"business_source_save_failed");return;}
             if(_wantedRecovery is not null&&!_wantedRecovery.Checkpoint()&&!RecoveryReadOnlyOpcode(packet.Opcode))
             {Result(p,packet.Opcode,id,false,"wanted_recovery_save_failed");return;}
@@ -203,12 +216,14 @@ public sealed partial class BusinessServer:IAsyncDisposable
             // A committed earlier kill is dispatched before a later command can
             // cancel or replace its task. This also closes the restart window.
             if(_wantedWorld is not null&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true)&&
-                ((_wantedRecovery is null&&_playerGrowth is null)||AllBusinessSaved))
+                ((_wantedRecovery is null&&_playerGrowth is null&&_adventureMovement is null)||AllBusinessSaved))
                 foreach(uint changed in RequireLifecycle().DispatchPendingDeaths())
                     if(changed!=cid)PublishCombatChanged(changed);
             var actor=new ActorToken(cid,_store.State.Gameplay.Actors[cid].Generation);
             switch(packet.Opcode)
             {
+                case AdventureOp.WorldRequest:Read<EmptyRequest>(packet);AdventureWorld(p,id);break;
+                case AdventureMovementOp.StateRequest:case AdventureMovementOp.Move:case AdventureMovementOp.Stop:HandleAdventureMovement(p,cid,packet,id);break;
                 case PlayerGrowthOp.StateRequest:case PlayerGrowthOp.Upgrade:
                     HandleGrowth(p,cid,packet,id);break;
                 case WantedRecoveryOp.StateRequest:case WantedRecoveryOp.Recover:
@@ -286,17 +301,23 @@ public sealed partial class BusinessServer:IAsyncDisposable
     }
     private void AuthFailure(Peer p,string id,string code)=>Send(p,Op.AuthResult,new AuthResult{RequestId=id,RuntimeMode=BusinessStore.Mode,Error=code});
     private static string TokenHash(string token)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
-    private List<CharacterSummary> Characters(string user)=>_store.State.Characters.Values.Where(c=>c.Account==user).OrderBy(c=>c.Id).Select(c=>new CharacterSummary{Id=c.Id,Name=c.Name,Level=_store.State.Gameplay.Actors[c.Id].Level,MapId=checked((uint)_store.State.Gameplay.Actors[c.Id].Map)}).ToList();
+    private List<CharacterSummary> Characters(string user)=>_store.State.Characters.Values.Where(c=>c.Account==user).OrderBy(c=>c.Id).Select(c=>
+    {
+        _store.State.AdventurePlayers.TryGetValue(c.Id,out var player);
+        return new CharacterSummary{Id=c.Id,Name=c.Name,Level=_store.State.Gameplay.Actors[c.Id].Level,
+            MapId=checked((uint)_store.State.Gameplay.Actors[c.Id].Map),Archetype=player is null?"sword":"adventure",
+            AppearanceId=player?.AppearanceId??1011,Gender=player?.Gender??"male"};
+    }).ToList();
     private void Select(Peer p,CharacterSelectRequest request,string id)
     {
         if(!_store.State.Characters.TryGetValue(request.CharacterId,out var c)||c.Account!=p.Account){Result(p,Op.CharacterSelect,id,false,"character_not_owned");return;}
         Unselect(p);p.ClearReplies();
         if(_selected.TryGetValue(c.Id,out long prior)&&_peers.TryGetValue(prior,out var old)){Unselect(old);old.ClearReplies();Result(old,Op.CharacterSelect,"",false,"session_replaced");}
-        p.Character=c.Id;_selected[c.Id]=p.Id;Result(p,Op.CharacterSelect,id,true,"");State(p,"");
+        p.Character=c.Id;_selected[c.Id]=p.Id;if(_store.State.AdventurePlayers.ContainsKey(c.Id))_adventureMovement!.Bind(c.Id,p.Id);Result(p,Op.CharacterSelect,id,true,"");State(p,"");PublishAdventureWorlds();
     }
     private void Unselect(Peer p)
     {
-        if(p.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==p.Id){_npc.Detach(new(id,_store.State.Gameplay.Actors[id].Generation));_wanted?.Detach(id);_wantedTurnIn?.Detach(id);_wantedLifecycle?.Detach(id);_wantedWorld?.Detach(id);_wantedWarrant?.Detach(id);_selected.Remove(id);}p.Character=null;
+        if(p.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==p.Id){_npc.Detach(new(id,_store.State.Gameplay.Actors[id].Generation));_wanted?.Detach(id);_wantedTurnIn?.Detach(id);_wantedLifecycle?.Detach(id);_wantedWorld?.Detach(id);_wantedWarrant?.Detach(id);_adventureMovement?.Unbind(id,p.Id);_selected.Remove(id);}p.Character=null;PublishAdventureWorlds();
     }
     private bool HasContactGrant(uint id)=>_store.State.Characters[id].AuthorizedBusinessNpcs.Contains(NpcLearningService.LiFengShou.Token.Key);
     private void State(Peer p,string id)=>Send(p,BusinessOp.State,ActorState(p.Character!.Value) with{RequestId=id});
@@ -304,7 +325,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     {
         var a=_npc.ActorSnapshot(new(cid,_store.State.Gameplay.Actors[cid].Generation));
         bool canContact=HasContactGrant(cid)&&a.Map==100&&a.X==1607&&a.Y==2970;
-        return new BusinessActorState{PresentationStation=canContact?new(BusinessPresentationContract.StationId,BusinessPresentationContract.Version,BusinessPresentationContract.ConfigurationSha256):null,CharacterId=cid,Generation=a.Generation,Name=_store.State.Characters[cid].Name,InitializationProvenance=_store.State.Characters[cid].ProvenanceKind,Level=a.Level,GsMap=a.Map,MapName=_worlds.Snapshot().SingleOrDefault(w=>w.Map==a.Map)?.Stem.Split('\\').Last()??"待证地图",X=a.X,Y=a.Y,Revision=a.Revision,Cash=a.Economy?.Cash,ForgetTask1941=a.Economy?.ForgetTask1941,Recipes=a.Economy?.Skill3Recipes,Skills=a.Skills.Values.Select(s=>new BusinessSkill(s.Id,s.Level,s.Maximum)).ToArray(),FightState=a.Travel?.FightState,PartyId=a.Travel?.PartyId,TravelKnown=a.Travel is not null,Saved=AllBusinessSaved,CanContactLiFengShou=canContact};
+        return new BusinessActorState{Adventure=AdventureSummary(cid),PresentationStation=canContact?new(BusinessPresentationContract.StationId,BusinessPresentationContract.Version,BusinessPresentationContract.ConfigurationSha256):null,CharacterId=cid,Generation=a.Generation,Name=_store.State.Characters[cid].Name,InitializationProvenance=_store.State.Characters[cid].ProvenanceKind,Level=a.Level,GsMap=a.Map,MapName=_worlds.Snapshot().SingleOrDefault(w=>w.Map==a.Map)?.Stem.Split('\\').Last()??"待证地图",X=a.X,Y=a.Y,Revision=a.Revision,Cash=a.Economy?.Cash,ForgetTask1941=a.Economy?.ForgetTask1941,Recipes=a.Economy?.Skill3Recipes,Skills=a.Skills.Values.Select(s=>new BusinessSkill(s.Id,s.Level,s.Maximum)).ToArray(),FightState=a.Travel?.FightState,PartyId=a.Travel?.PartyId,TravelKnown=a.Travel is not null,Saved=AllBusinessSaved,CanContactLiFengShou=canContact};
     }
     private void Events(Peer p,ActorToken actor,long after,string id)
     {

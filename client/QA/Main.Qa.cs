@@ -20,6 +20,7 @@ public partial class Main
     private List<CharacterSummary> _qaCharacters=[];
     private bool _qaAuthSucceeded;
     private long _qaReplySequence;
+    private int _qaMoveRequests;
     private double _qaLastProgress;
     private readonly List<string> _qaScreenshots=[];
     private sealed record QaCheck(string Name,string Status,string Detail,double ElapsedSeconds);
@@ -27,7 +28,9 @@ public partial class Main
     private sealed record QaSavedState(string Username,uint CharacterId,string CharacterName,uint MapId,int Level,int Experience,int Gold,
         Vec3 Position,bool Mounted,List<InventoryItem> Inventory,List<QuestState> Quests,QuestState Quest);
 
-    // These three methods are deliberately no-ops in an ordinary game session.
+    // These methods are deliberately no-ops in an ordinary game session.
+    partial void QaObserveMoveRequested(Vec3 point)
+    {if(_qaEnabled&&!_qaFinished)_qaMoveRequests++;}
     partial void QaReady()
     {
         var args=OS.GetCmdlineUserArgs();
@@ -85,6 +88,13 @@ public partial class Main
             if(_qaMapTour){await QaRunMapTour();return;}
             if(_qaNative){await QaRunNative();return;}
             await QaCapture("01-login");
+            if(_qaPhase=="click-only")
+            {
+                await QaClickOnlySetup();
+                await QaMovement();
+                await QaCapture("02-click-only-world");
+                return;
+            }
             if(_qaPhase=="verify")await QaVerifyRestart();
             else
             {
@@ -108,6 +118,22 @@ public partial class Main
             if(_qaChecks.LastOrDefault()?.Status!="fail")QaRecord(_qaCase,false,e is TimeoutException?e.Message:e.GetType().Name+": "+e.Message);
         }
         finally{QaFinish();}
+    }
+    // Focused opt-in regression using the retained current login/creator/selector.
+    // This uses the ordinary legacy server and client; no world state is injected.
+    private async Task QaClickOnlySetup()
+    {
+        _qaCase="click-only-production-setup";
+        QaAssert(DisplayServer.GetName()!="headless","Click-only held-key acceptance requires a rendered window");
+        QaPress("RegisterButton");QaFill("RegistrationUsername",_qaUsername);QaFill("RegistrationPassword",_qaPassword);QaPress("RegisterConfirmButton");
+        await QaUntil(()=>_qaAuthSucceeded&&QaFind<Button>("CreateCharacterButton")!=null,12,"Fresh registration did not open the original creator");
+        QaAssert(_qaCharacters.Count==0,"Fresh disposable account has no imported or seeded characters");
+        QaFill("CharacterName","Click"+Guid.NewGuid().ToString("N")[..8]);QaPress("CreateCharacterButton");
+        await QaUntil(()=>_qaCharacters.Count==1&&QaFind<Button>("EnterSelectedCharacter")is {Disabled:false},10,"Character creation did not persist and open selector");
+        uint selected=_qaCharacters[0].Id;QaPress("EnterSelectedCharacter");
+        await QaUntil(()=>QaSelf()?.Id==selected&&_world.Visible&&!_mapLoading&&_ui.Page=="world",90,"Selected character did not enter a ready rendered world");
+        GetViewport().GuiReleaseFocus();await QaFrames(5);
+        QaAssert(_actors.ContainsKey(selected)&&_map?.MapId==QaSelf()!.MapId,"Actual map and player agree with authoritative selection");
     }
     private async Task QaRegisterAndCreate()
     {
@@ -152,17 +178,40 @@ public partial class Main
     }
     private async Task QaMovement()
     {
-        _qaCase="wasd-input";
-        foreach(var (key,axis,sign) in new[]{(Key.D,"x",1f),(Key.A,"x",-1f),(Key.W,"z",1f),(Key.S,"z",-1f)})
+        _qaCase="directional-keys-do-not-move";
+        await QaUntil(()=>QaSelf() is {Moving:false},4,"Player did not settle before ignored directional-key checks");
+        foreach(var key in new[]{Key.W,Key.A,Key.S,Key.D,Key.Up,Key.Left,Key.Down,Key.Right})
         {
-            var start=QaSelf()!.Position;GetViewport().GuiReleaseFocus();QaInputKey(key,true);
-            try{await QaSeconds(.45);}finally{QaInputKey(key,false);}
-            await QaSeconds(.3);var after=QaSelf()!.Position;
-            QaAssert(((axis=="x"?after.X-start.X:after.Z-start.Z)*sign)>.1f,$"{key} physical-key event moves authoritative {axis} in expected direction");
+            var start=QaSelf()!;int requestsBefore=_qaMoveRequests;long repliesBefore=_qaReplySequence;
+            GetViewport().GuiReleaseFocus();
+            QaAssert(GetWindow().HasFocus()&&_connection.Connected&&!_mapLoading&&_ui.Page=="world"&&!_ui.ModalOpen&&!_ui.TextFocused&&!start.Dead,
+                $"{key} begins in an active world with movement input gates open");
+            var hold=Stopwatch.StartNew();int heldFrames=0;
+            bool physicalHeld=true,unchanged=true;
+            QaInputKey(key,true);
+            try
+            {
+                do
+                {
+                    await QaFrames(1);heldFrames++;
+                    physicalHeld&=Input.IsPhysicalKeyPressed(key);
+                    unchanged&=QaSelf() is {Moving:false} current&&current.Position==start.Position&&current.Destination==start.Destination&&
+                        _qaMoveRequests==requestsBefore&&GetWindow().HasFocus()&&_connection.Connected&&!_mapLoading&&!_ui.ModalOpen&&!_ui.TextFocused;
+                }while(hold.Elapsed.TotalSeconds<.45||heldFrames<3);
+            }
+            finally{QaInputKey(key,false);}
+            QaAssert(physicalHeld&&heldFrames>=3&&hold.Elapsed.TotalSeconds>=.45,$"{key} physical key stayed pressed for at least 0.45 seconds and multiple process frames");
+            QaAssert(unchanged,$"{key} held input sends no Move request and preserves authoritative position/destination");
+            await QaSeconds(.2);var after=QaSelf()!;
+            QaAssert(!Input.IsPhysicalKeyPressed(key)&&_qaMoveRequests==requestsBefore&&!after.Moving&&after.Position==start.Position&&after.Destination==start.Destination,
+                $"{key} release sends no Move request and leaves the player stopped at the same position");
+            QaAssert(!_qaReplies.Any(r=>r.Sequence>repliesBefore&&r.Opcode==Op.Move),$"{key} has no server Move result while held or released");
         }
         _qaCase="click-movement-input";
         var before=QaSelf()!.Position;var target=before with{X=before.X+1.2f,Z=before.Z+.5f};
+        int clickRequestsBefore=_qaMoveRequests;
         QaWorldClick(target);await QaUntil(()=>Vec3.Distance(QaSelf()!.Position,target)<.5f,6,"Right-click input did not move to requested world point");
+        QaAssert(_qaMoveRequests>clickRequestsBefore,"Right-click gesture submits an observed production Move request");
         QaAssert(Vec3.Distance(before,QaSelf()!.Position)>.6f,"Right-click movement changed authoritative position");
         await QaUntil(()=>!QaSelf()!.Moving,4,"Click destination did not settle");
     }
@@ -329,9 +378,13 @@ public partial class Main
     {
         GetViewport().GuiReleaseFocus();
         var pos=_camera.UnprojectPosition(new Vector3(target.X,0,-target.Z));
-        // Direct application input callback keeps distant world points testable even when
-        // their projection is under an HUD panel. This is not a desktop mouse test.
-        _UnhandledInput(new InputEventMouseButton{ButtonIndex=MouseButton.Right,Pressed=true,Position=pos,GlobalPosition=pos});
+        // Invoke both production callbacks for press and release so the source click
+        // gesture observes the same complete event pair. This is not a desktop mouse test.
+        foreach(bool pressed in new[]{true,false})
+        {
+            var input=new InputEventMouseButton{ButtonIndex=MouseButton.Right,Pressed=pressed,Position=pos,GlobalPosition=pos};
+            _Input(input);_UnhandledInput(input);
+        }
     }
     private async Task QaReplyAfter(ushort op,long after,bool success=true)
     {
@@ -361,7 +414,7 @@ public partial class Main
     private void QaFinish()
     {
         if(_qaFinished)return;_qaFinished=true;
-        foreach(var key in new[]{Key.W,Key.A,Key.S,Key.D})QaInputKey(key,false);
+        foreach(var key in new[]{Key.W,Key.A,Key.S,Key.D,Key.Up,Key.Left,Key.Down,Key.Right})QaInputKey(key,false);
         if(_qaMapTour)QaTourFinish();
         if(_qaNative)QaNativeFinish();
         bool ok=_qaChecks.All(c=>c.Status!="fail");

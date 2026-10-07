@@ -27,7 +27,7 @@ public partial class BusinessMain : Node
         int at = Array.IndexOf(args, "--business-port");
         if (at >= 0) _port = int.Parse(args[at + 1]);
         _station = new(); AddChild(_station); _station.Changed += PresentationChanged;
-        _ui = new() { BusinessUiEnabled = true, WantedEnvelopeProbeOnly = WantedEnvelopeProbeOnly }; AddChild(_ui);
+        _ui = new() { BusinessUiEnabled = true, AdventureUiEnabled = !WantedEnvelopeProbeOnly || AdventureProbeEnabled, WantedEnvelopeProbeOnly = WantedEnvelopeProbeOnly }; AddChild(_ui);
         _ui.Authenticate += Authenticate; _ui.Logout += Logout; _ui.Request += OnRequest;
         _ui.BusinessAuthenticationCancelled += CancelPendingAuthentication;
         _ui.BusinessOpenRequested += () => Send(BusinessOp.NpcOpen, new BusinessOpenRequest { Npc = _npc });
@@ -35,6 +35,7 @@ public partial class BusinessMain : Node
             new BusinessChooseRequest { Npc = _npc, Session = dialogue.Session, Revision = dialogue.Revision, Option = choice.Token });
         _ui.BusinessCloseRequested += CloseDialogue;
         _ui.BusinessLeaveRequested += LeaveCharacter;
+        InitializeAdventure();
         InitializeTraining();
         InitializeWanted();
         InitializeWantedTurnIn();
@@ -43,7 +44,7 @@ public partial class BusinessMain : Node
         InitializeWantedWarrant();
         InitializeWantedRecovery();
         InitializePlayerGrowth();
-        _ui.ShowBusinessLogin("Lua业务联机 · 仅连接本机测试服务器，原新角色初值需可信导入");
+        _ui.ShowBusinessLogin("本机开发服务器 · 注册或登录后创建侠客，从泉州出发");
     }
 
     // Each connection has its own receive queues. A retired reader can never
@@ -51,6 +52,7 @@ public partial class BusinessMain : Node
     private void RetireConnection()
     {
         _connectionGeneration++; _authenticationGeneration++;
+        RetireAdventure();
         RetireWanted();
         RetireTraining(clearBusinessState: true);
         _station?.Clear(false); _stationClick.Cancel();
@@ -76,13 +78,21 @@ public partial class BusinessMain : Node
     private void OnRequest(ushort opcode, object request)
     {
         if (!_authenticated || _leaving || request is not Versioned value) return;
-        if (value is CharacterSelectRequest && _pendingSelection is not null) return;
+        if (value is CharacterSelectRequest)
+        {
+            if (_pendingSelection is not null || _selected != 0) return;
+            RetireAdventure();
+        }
         Send(opcode, value);
     }
     private void Send(ushort opcode, Versioned request)
     {
         if (!_connection.Connected) { ConnectionLost(); return; }
         if (opcode is BusinessOp.NpcOpen or BusinessOp.NpcChoose && (_inTraining || _inWanted || !_authenticated || _selected == 0 || _pendingDialogue is not null)) return;
+        if (IsAdventureCreationOpcode(opcode) && !CanSendAdventureCreation(opcode)) return;
+        if (IsAdventureMovementOpcode(opcode) && !CanSendAdventureMovement(opcode)) return;
+        if (opcode == AdventureOp.WorldRequest && !CanSendAdventureWorld()) return;
+        if (opcode is AdventureOp.CreationCatalog or AdventureOp.CreateResult or AdventureOp.World or AdventureMovementOp.Reply or AdventureMovementOp.Changed) return;
         if (IsTrainingOpcode(opcode) && (!_inTraining || !_authenticated || _selected == 0 || _pendingTraining is not null)) return;
         if (IsWantedOpcode(opcode) && !CanSendWanted(opcode)) return;
         if (IsWantedTurnInOpcode(opcode) && !CanSendWantedTurnIn(opcode)) return;
@@ -99,6 +109,9 @@ public partial class BusinessMain : Node
         if (opcode is BusinessOp.NpcOpen or BusinessOp.NpcChoose) { _pendingDialogue = id; _ui.SetBusinessBusy(true); }
         if (opcode == Op.CharacterSelect) { _pendingSelection = id; _ui.SetBusinessBusy(true); }
         if (opcode == BusinessOp.EventsRequest) _pendingEvents = id;
+        TrackAdventureCreationRequest(id, opcode);
+        TrackAdventureMovementRequest(id, opcode);
+        TrackAdventureWorldRequest(id, opcode);
         TrackTrainingRequest(id, opcode);
         TrackWantedRequest(id, opcode);
         TrackWantedTurnInRequest(id, opcode);
@@ -124,6 +137,7 @@ public partial class BusinessMain : Node
     private void LeaveCharacter()
     {
         if (!_authenticated || _leaving || _selected == 0) return;
+        RetireAdventure();
         RetireWanted();
         RetireTraining(clearBusinessState: true);
         _pending.Clear(); _pendingDialogue = _pendingSelection = _pendingEvents = null;
@@ -135,6 +149,7 @@ public partial class BusinessMain : Node
     {
         if (_logoutPending) return;
         if (!_authenticated) { ConnectionLost("已取消登录"); return; }
+        RetireAdventure();
         RetireWanted();
         RetireTraining(clearBusinessState: true);
         _authenticationGeneration++; _pending.Clear(); _authPending = _authenticated = _leaving = false;
@@ -151,6 +166,7 @@ public partial class BusinessMain : Node
         var connection = _connection; long generation = _connectionGeneration;
         if (connection.Notices.TryDequeue(out _)) { ConnectionLost(); return; }
         while (ReferenceEquals(connection, _connection) && generation == _connectionGeneration && connection.Incoming.TryDequeue(out var packet)) Handle(packet);
+        ProcessAdventureWorld(delta);
     }
     private void Handle(Packet packet)
     {
@@ -163,7 +179,7 @@ public partial class BusinessMain : Node
                 _pending.Remove(auth.RequestId); _authPending = false;
                 if (auth.RuntimeMode != "gs-business-lua55-online-v1") { ConnectionLost("服务器不是已选择的业务模式"); return; }
                 if (!auth.Success) { _ui.SetStatus(auth.Error, true); return; }
-                _authenticated = true; _ui.ShowCharacters(auth.Characters, auth.Username); break;
+                _authenticated = true; _ui.ShowCharacters(auth.Characters, auth.Username); AdventureAuthenticated(auth.Username); break;
             }
             case Op.CharacterListResult:
             {
@@ -171,10 +187,14 @@ public partial class BusinessMain : Node
                 if (!_authenticated || _selected != 0 || _leaving || !Match(list.RequestId, Op.CharacterList, out _)) return;
                 _pending.Remove(list.RequestId);
                 if (!list.Success) { _ui.SetStatus(list.Error, true); return; }
-                _ui.ShowCharacters(list.Characters, "已认证账号"); break;
+                _ui.ShowCharacters(list.Characters, "已认证账号"); if (!WantedEnvelopeProbeOnly || AdventureProbeEnabled) RequestAdventureCatalog(); break;
             }
             case Op.Result:
-                if (_inPlayerGrowth)
+                if (_pendingAdventureCatalog is not null || _pendingAdventureCreate is not null || _pendingAdventureMovement is not null || _pendingAdventureWorld is not null)
+                {
+                    if (TryDecodeWantedLifecycleAction(packet, out var adventureAction)) HandleAction(adventureAction);
+                }
+                else if (_inPlayerGrowth)
                 {
                     if (TryDecodeWantedLifecycleAction(packet, out var growthAction)) HandleAction(growthAction);
                 }
@@ -200,6 +220,11 @@ public partial class BusinessMain : Node
                 }
                 else HandleAction(packet.Json<ActionResult>());
                 break;
+            case AdventureOp.CreationCatalog: HandleAdventureCatalog(packet); break;
+            case AdventureOp.CreateResult: HandleAdventureCreateResult(packet); break;
+            case AdventureOp.World: HandleAdventureWorld(packet); break;
+            case AdventureMovementOp.Reply:
+            case AdventureMovementOp.Changed: HandleAdventureMovementPacket(packet); break;
             case TrainingOp.Reply: HandleTrainingReply(packet.Json<TrainingReply>()); break;
             case WantedOp.Reply: HandleWantedReply(packet.Json<WantedReply>()); break;
             case WantedTurnInOp.Reply: HandleWantedTurnInPacket(packet); break;
@@ -257,6 +282,7 @@ public partial class BusinessMain : Node
         if (!Match(result.RequestId, result.RequestOpcode, out var pending)) return;
         _pending.Remove(result.RequestId);
         if (!result.Success && result.Error is "session_expired_or_revoked" or "authentication_required") { ConnectionLost("登录已失效：" + result.Error); return; }
+        AdventureActionFailure(result);
         TrainingActionFailure(result);
         WantedActionFailure(result);
         WantedTurnInActionFailure(result);
@@ -274,6 +300,7 @@ public partial class BusinessMain : Node
         {
             _pendingSelection = null; _ui.SetBusinessBusy(false);
             if (result.Success) { _selected = pending.Character; _eventCursor = 0; _pendingEvents = null; }
+            else if (!WantedEnvelopeProbeOnly || AdventureProbeEnabled) RequestAdventureCatalog();
         }
         if (result.RequestId == _pendingEvents) _pendingEvents = null;
         if (!result.Success) { _ui.SetStatus("操作未完成：" + result.Error, true); if (result.RequestOpcode == Op.CharacterLeave) _leaving = false; return; }
@@ -292,7 +319,8 @@ public partial class BusinessMain : Node
             if(_pendingDialogue is not null||_ui.BusinessDialogue is not null){CloseDialogue();_ui.CloseBusinessLocally();}
         }
     }
-    public override void _Input(InputEvent e)=>_stationClick.Observe(e,GetViewport().GetScreenTransform());
+    public override void _Input(InputEvent e)
+    { _stationClick.Observe(e,GetViewport().GetScreenTransform()); _adventureClick.Observe(e,GetViewport().GetScreenTransform()); }
     public override void _UnhandledInput(InputEvent e)
     {
         if (e is InputEventKey { Pressed: true, Keycode: Key.F12 })
@@ -306,6 +334,7 @@ public partial class BusinessMain : Node
             }
             GetViewport().SetInputAsHandled(); return;
         }
+        if (AdventureInput(e)) return;
         if (e is InputEventKey { Pressed: true, Keycode: Key.Escape } && _inWantedWarrant &&
             (_pendingWantedWarrant is not null || _wantedWarrantReply?.Dialogue is not null))
         { CloseWantedWarrantDialogue(); _stationClick.Cancel(); GetViewport().SetInputAsHandled(); return; }
@@ -317,5 +346,5 @@ public partial class BusinessMain : Node
         if(_stationClick.TryRelease(mouse)&&_station.HitNpc(mouse.Position))
         {Send(BusinessOp.NpcOpen,new BusinessOpenRequest{Npc=_npc});GetViewport().SetInputAsHandled();}
     }
-    public override void _ExitTree() { RetireWanted(); RetireTraining(clearBusinessState: true); _connectionGeneration++; _authenticationGeneration++; _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); }
+    public override void _ExitTree() { RetireAdventure(); RetireWanted(); RetireTraining(clearBusinessState: true); _connectionGeneration++; _authenticationGeneration++; _station?.Clear(false); _stationClick.Cancel(); _connection.Dispose(); }
 }

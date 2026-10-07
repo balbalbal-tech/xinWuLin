@@ -23,6 +23,13 @@ public partial class GameUi
     public void ShowBusinessLogin(string message="")
     {
         if(WantedEnvelopeProbeOnly){Page="login";return;}
+        if(AdventureUiEnabled)
+        {
+            ShowLogin(message); _sourceLogin!.SetText("$vsLabel","本机开发服务器");
+            if(_username is not null)_username.MaxLength=32;
+            if(_password is not null){_password.Secret=true;_password.MaxLength=128;}
+            return;
+        }
         ShowLogin();_sourceLogin!.SetVisible("$Tips",false);_sourceLogin.SetText("$vsLabel","Lua业务联机");
         if(_username is not null)_username.MaxLength=32;if(_password is not null){_password.Secret=true;_password.MaxLength=128;}
         var panel=Ui.Panel(_page,new(24,14),new(1368,72));panel.Name="BusinessLoginNotice";var box=Ui.Column(panel,0);_status=Ui.Wrap(message,18,Ui.Gold);_status.Name="BusinessLoginStatus";box.AddChild(_status);
@@ -30,6 +37,7 @@ public partial class GameUi
     public void ClearBusinessPassword(){if(_password is not null)_password.Text="";}
     private void ApplyBusinessCharacterRestrictions()
     {
+        if(AdventureUiEnabled){ApplyAdventureCharacterRestrictions();return;}
         if(_sourceCharacterView is not { } p)return;
         p.SetVisible("Info",false);
         var details=Ui.Panel(_page,new(82,180),new(850,190));var detailBox=Ui.Column(details,12);_businessCharacterDetails=Ui.Wrap("",22,Ui.Gold);detailBox.AddChild(_businessCharacterDetails);_status=Ui.Wrap("",18,Ui.Gold);_status.Name="BusinessCharacterStatus";detailBox.AddChild(_status);RefreshBusinessCharacterDetails();

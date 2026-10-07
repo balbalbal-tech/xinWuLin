@@ -117,7 +117,8 @@ public partial class BusinessMain
         if (levelChanged && (_pendingDialogue is not null || _ui.BusinessDialogue is not null)) { CloseDialogue(); _ui.CloseBusinessLocally(); }
         if (_inTraining && (changed || levelChanged)) RetireTraining();
         if (_inWanted && (changed || _inWantedCombat && (moved || levelChanged))) RetireWanted();
-        if (!_inTraining && !_inWanted) { _ui.ShowBusinessState(state); if(!WantedEnvelopeProbeOnly)_station.Bind(state, _authenticationGeneration); }
+        bool adventure = AdventureActorObserved(state);
+        if (!adventure && !_inTraining && !_inWanted) { _ui.ShowBusinessState(state); if(!WantedEnvelopeProbeOnly)_station.Bind(state, _authenticationGeneration); }
         WantedWarrantActorObserved(state);
         WantedRecoveryActorObserved(state);
         PlayerGrowthActorObserved(state);

@@ -1,0 +1,560 @@
+[
+  {
+    "stage": "planned_click",
+    "detail": {
+      "start": {
+        "X": 75.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "candidate": {
+        "X": 77.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "viewportScreen": {
+        "x": 977.1429,
+        "y": 449.9999
+      },
+      "directPick": {
+        "X": 77.31736,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "roundTrip": true,
+      "directError": 0.0013580322,
+      "renderGround": 0.29,
+      "windowSize": {
+        "x": 1180,
+        "y": 812
+      },
+      "viewportSize": {
+        "x": 1440,
+        "y": 900
+      },
+      "screenTransform": {
+        "x": {
+          "x": 0.8194444,
+          "y": 0
+        },
+        "y": {
+          "x": 0,
+          "y": 0.8188889
+        },
+        "origin": {
+          "x": 0,
+          "y": 38
+        }
+      },
+      "finalTransform": {
+        "x": {
+          "x": 0.8194444,
+          "y": 0
+        },
+        "y": {
+          "x": 0,
+          "y": 0.8188889
+        },
+        "origin": {
+          "x": 0,
+          "y": 38
+        }
+      },
+      "injection": "Input.ParseInputEvent with unprojected viewport coordinates (unchanged diagnostic reproduction)"
+    },
+    "movement": {
+      "PositionRevision": 1,
+      "LastSequence": 0,
+      "Position": {
+        "X": 75.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "Destination": {
+        "X": 75.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "Moving": false,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95027200,
+      "YQ16": 183828480
+    },
+    "frame": 77
+  },
+  {
+    "stage": "received_viewport_mouse",
+    "detail": {
+      "Pressed": true,
+      "position": {
+        "x": 1192.4457,
+        "y": 503.12064
+      },
+      "globalPosition": {
+        "x": 1192.4457,
+        "y": 503.12064
+      },
+      "picked": true,
+      "target": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      }
+    },
+    "movement": {
+      "PositionRevision": 1,
+      "LastSequence": 0,
+      "Position": {
+        "X": 75.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "Destination": {
+        "X": 75.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "Moving": false,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95027200,
+      "YQ16": 183828480
+    },
+    "frame": 78
+  },
+  {
+    "stage": "server_movement_observed",
+    "detail": null,
+    "movement": {
+      "PositionRevision": 1,
+      "LastSequence": 0,
+      "Position": {
+        "X": 75.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "Destination": {
+        "X": 75.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "Moving": false,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95027200,
+      "YQ16": 183828480
+    },
+    "frame": 78
+  },
+  {
+    "stage": "received_viewport_mouse",
+    "detail": {
+      "Pressed": false,
+      "position": {
+        "x": 1192.4457,
+        "y": 503.12064
+      },
+      "globalPosition": {
+        "x": 1192.4457,
+        "y": 503.12064
+      },
+      "picked": true,
+      "target": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      }
+    },
+    "movement": {
+      "PositionRevision": 1,
+      "LastSequence": 0,
+      "Position": {
+        "X": 75.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "Destination": {
+        "X": 75.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "Moving": false,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95027200,
+      "YQ16": 183828480
+    },
+    "frame": 79
+  },
+  {
+    "stage": "actual_move_request",
+    "detail": {
+      "TargetX": 78.99307250976562,
+      "TargetZ": 78.38743591308594,
+      "Sequence": 1,
+      "CharacterId": 1,
+      "CharacterGeneration": 1
+    },
+    "movement": {
+      "PositionRevision": 1,
+      "LastSequence": 0,
+      "Position": {
+        "X": 75.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "Destination": {
+        "X": 75.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "Moving": false,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95027200,
+      "YQ16": 183828480
+    },
+    "frame": 79
+  },
+  {
+    "stage": "server_movement_observed",
+    "detail": null,
+    "movement": {
+      "PositionRevision": 1,
+      "LastSequence": 1,
+      "Position": {
+        "X": 75.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "Destination": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "Moving": true,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95027200,
+      "YQ16": 183828480
+    },
+    "frame": 80
+  },
+  {
+    "stage": "server_movement_observed",
+    "detail": null,
+    "movement": {
+      "PositionRevision": 2,
+      "LastSequence": 1,
+      "Position": {
+        "X": 75.463554,
+        "Y": 0,
+        "Z": 78.78402
+      },
+      "Destination": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "Moving": true,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95057419,
+      "YQ16": 183835272
+    },
+    "frame": 81
+  },
+  {
+    "stage": "accepted_click_in_motion",
+    "detail": {
+      "candidate": {
+        "X": 77.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "serverDestination": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "destinationError": 1.7272141
+    },
+    "movement": {
+      "PositionRevision": 2,
+      "LastSequence": 1,
+      "Position": {
+        "X": 75.463554,
+        "Y": 0,
+        "Z": 78.78402
+      },
+      "Destination": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "Moving": true,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95057419,
+      "YQ16": 183835272
+    },
+    "frame": 82
+  },
+  {
+    "stage": "server_movement_observed",
+    "detail": null,
+    "movement": {
+      "PositionRevision": 4,
+      "LastSequence": 1,
+      "Position": {
+        "X": 76.258354,
+        "Y": 0,
+        "Z": 78.69471
+      },
+      "Destination": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "Moving": true,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95220194,
+      "YQ16": 183871852
+    },
+    "frame": 83
+  },
+  {
+    "stage": "server_movement_observed",
+    "detail": null,
+    "movement": {
+      "PositionRevision": 5,
+      "LastSequence": 1,
+      "Position": {
+        "X": 76.655754,
+        "Y": 0,
+        "Z": 78.650055
+      },
+      "Destination": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "Moving": true,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95301582,
+      "YQ16": 183890142
+    },
+    "frame": 84
+  },
+  {
+    "stage": "server_movement_observed",
+    "detail": null,
+    "movement": {
+      "PositionRevision": 6,
+      "LastSequence": 1,
+      "Position": {
+        "X": 77.053154,
+        "Y": 0,
+        "Z": 78.6054
+      },
+      "Destination": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "Moving": true,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95382969,
+      "YQ16": 183908433
+    },
+    "frame": 88
+  },
+  {
+    "stage": "server_movement_observed",
+    "detail": null,
+    "movement": {
+      "PositionRevision": 7,
+      "LastSequence": 1,
+      "Position": {
+        "X": 77.450554,
+        "Y": 0,
+        "Z": 78.56075
+      },
+      "Destination": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "Moving": true,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95464357,
+      "YQ16": 183926723
+    },
+    "frame": 91
+  },
+  {
+    "stage": "server_movement_observed",
+    "detail": null,
+    "movement": {
+      "PositionRevision": 8,
+      "LastSequence": 1,
+      "Position": {
+        "X": 77.84795,
+        "Y": 0,
+        "Z": 78.5161
+      },
+      "Destination": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "Moving": true,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95545744,
+      "YQ16": 183945011
+    },
+    "frame": 94
+  },
+  {
+    "stage": "server_movement_observed",
+    "detail": null,
+    "movement": {
+      "PositionRevision": 9,
+      "LastSequence": 1,
+      "Position": {
+        "X": 78.24535,
+        "Y": 0,
+        "Z": 78.47145
+      },
+      "Destination": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "Moving": true,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95627132,
+      "YQ16": 183963301
+    },
+    "frame": 100
+  },
+  {
+    "stage": "server_movement_observed",
+    "detail": null,
+    "movement": {
+      "PositionRevision": 10,
+      "LastSequence": 1,
+      "Position": {
+        "X": 78.64275,
+        "Y": 0,
+        "Z": 78.426796
+      },
+      "Destination": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "Moving": true,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95708519,
+      "YQ16": 183981589
+    },
+    "frame": 104
+  },
+  {
+    "stage": "server_movement_observed",
+    "detail": null,
+    "movement": {
+      "PositionRevision": 11,
+      "LastSequence": 1,
+      "Position": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "Destination": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "Moving": false,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95780265,
+      "YQ16": 183997712
+    },
+    "frame": 108
+  },
+  {
+    "stage": "stopped_after_click",
+    "detail": {
+      "candidate": {
+        "X": 77.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "actualFinal": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "finalError": 1.7272141,
+      "Code": ""
+    },
+    "movement": {
+      "PositionRevision": 11,
+      "LastSequence": 1,
+      "Position": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "Destination": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "Moving": false,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95780265,
+      "YQ16": 183997712
+    },
+    "frame": 109
+  },
+  {
+    "stage": "failure",
+    "detail": {
+      "kind": "InvalidOperationException",
+      "check": "server_arrived_at_click_destination"
+    },
+    "movement": {
+      "PositionRevision": 11,
+      "LastSequence": 1,
+      "Position": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "Destination": {
+        "X": 78.99307,
+        "Y": 0,
+        "Z": 78.387436
+      },
+      "Moving": false,
+      "Saved": true,
+      "Code": "",
+      "XQ16": 95780265,
+      "YQ16": 183997712
+    },
+    "frame": 109
+  }
+]

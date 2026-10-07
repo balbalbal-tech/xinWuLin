@@ -1,0 +1,79 @@
+{
+  "success": true,
+  "engine": "4.6.3-stable (official)",
+  "display": "X11",
+  "account": "<isolated-fixture-value-redacted>",
+  "characterId": 1,
+  "cases": [
+    "actual_rendering_required",
+    "01-original-login_real_rendered_pixels",
+    "01-original-login_capture_saved",
+    "registered_empty_account_catalog",
+    "02-original-creator_real_rendered_pixels",
+    "02-original-creator_capture_saved",
+    "saved_creation_result_received",
+    "03-original-selector_real_rendered_pixels",
+    "03-original-selector_capture_saved",
+    "server_new_player_without_school",
+    "original_map_and_four_part_player",
+    "five_actual_world_npcs",
+    "04-original-quanzhou-idle_real_rendered_pixels",
+    "04-original-quanzhou-idle_capture_saved",
+    "camera_ground_round_trip_within_original_tolerance",
+    "ground_click_outside_original_ui",
+    "injected_window_click_received_in_expected_viewport_domain",
+    "actual_click_request_matches_original_candidate_tolerance",
+    "server_destination_matches_actual_click_request",
+    "mouse_destination_did_not_teleport",
+    "05-original-player-running_real_rendered_pixels",
+    "05-original-player-running_capture_saved",
+    "server_arrived_at_click_destination",
+    "06-original-player-stopped_real_rendered_pixels",
+    "06-original-player-stopped_capture_saved",
+    "back_releases_scene_ownership",
+    "back_clears_static_renderer_registry",
+    "cancelled_load_never_publishes_scene",
+    "same_persisted_character_position",
+    "relogin_new_session_no_latent_path",
+    "07-persisted-quanzhou-relogin_real_rendered_pixels",
+    "07-persisted-quanzhou-relogin_capture_saved"
+  ],
+  "captures": [
+    {
+      "name": "01-original-login",
+      "colors": 8700,
+      "pixelSha256": "6b43778282a1abc665875eab4f5e932489199b795d6f8a6caf2171eb5c89de30"
+    },
+    {
+      "name": "02-original-creator",
+      "colors": 3058,
+      "pixelSha256": "94e5da69fe92db776a1d6d05721970eeaa2170851e3c8a26aecdb3e0fd3ee639"
+    },
+    {
+      "name": "03-original-selector",
+      "colors": 1301,
+      "pixelSha256": "33762a918998341fda102410be420a9ac8d9172d6781ad0695d116ac5a876e24"
+    },
+    {
+      "name": "04-original-quanzhou-idle",
+      "colors": 7188,
+      "pixelSha256": "41d74268a07292d946356d7255ae75fcc3978cb7113e46c127950efc8e44390d"
+    },
+    {
+      "name": "05-original-player-running",
+      "colors": 7131,
+      "pixelSha256": "fa9f2dec7fbbeb6ca70853f521370e689395782f54b4a29265a7d62ca62f45f2"
+    },
+    {
+      "name": "06-original-player-stopped",
+      "colors": 7258,
+      "pixelSha256": "2d454f675f785d072831dff56158a685e1b14d5b69ed631adc19eae7818ad97e"
+    },
+    {
+      "name": "07-persisted-quanzhou-relogin",
+      "colors": 7201,
+      "pixelSha256": "91d104bd07db0a5e2243e733044b859a5ec6577f00d854b2d615de4bc8de7fdb"
+    }
+  ],
+  "limits": "Original UI and production TCP tested by scripted engine input. No human mouse test, original GS movement equivalence, NPC quest interaction, school membership or combat claim."
+}

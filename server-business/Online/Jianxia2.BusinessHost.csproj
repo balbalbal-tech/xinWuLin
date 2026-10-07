@@ -2,4 +2,5 @@
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow></PropertyGroup>
   <ItemGroup><ProjectReference Include="../ModernLua/Jianxia2.BusinessScripts.csproj" /><ProjectReference Include="../../shared/Jianxia2.Shared.csproj" /></ItemGroup>
   <ItemGroup><InternalsVisibleTo Include="Jianxia2.BusinessHost.Tests" /></ItemGroup>
+  <ItemGroup><Content Include="Adventure/Resources/*" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 </Project>

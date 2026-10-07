@@ -11,6 +11,7 @@ public partial class Main : Node
     partial void QaReady();
     partial void QaObservePacket(Packet packet);
     partial void QaProcess(double delta);
+    partial void QaObserveMoveRequested(Vec3 point);
     private readonly GameConnection _connection=new();
     private GameUi _ui=null!;
     private GameAudio _audio=null!;
@@ -31,7 +32,7 @@ public partial class Main : Node
     private uint _selfId,_selectedTarget;
     private double _moveTick,_pingTick,_autoTick;
     private bool _autoAttack,_quitting;
-    private bool _wasMoving,_awaitingResume,_authPending;
+    private bool _awaitingResume,_authPending;
     private double _authTimeout;
     // Camera2DController: half-height3.5, feet offset4, near-10/far10.
     // Shift the orthographic camera/slab to represent negative Unity near in Godot.
@@ -123,16 +124,9 @@ public partial class Main : Node
         if(!_connection.Connected||_ui.ModalOpen||_ui.TextFocused)return;
         _autoTick+=delta;if(_autoAttack&&_autoTick>=.8){_autoTick=0;WorldAction("strike");}
         var self=_snapshot.Players.FirstOrDefault(p=>p.Id==_selfId);if(self is null||self.Dead)return;
-        var dir=Vector2.Zero;
-        if(Input.IsPhysicalKeyPressed(Key.W)||Input.IsPhysicalKeyPressed(Key.Up))dir.Y+=1;
-        if(Input.IsPhysicalKeyPressed(Key.S)||Input.IsPhysicalKeyPressed(Key.Down))dir.Y-=1;
-        if(Input.IsPhysicalKeyPressed(Key.A)||Input.IsPhysicalKeyPressed(Key.Left))dir.X-=1;
-        if(Input.IsPhysicalKeyPressed(Key.D)||Input.IsPhysicalKeyPressed(Key.Right))dir.X+=1;
         if(_moveTick>.12)
         {
             _moveTick=0;
-            if(dir.LengthSquared()>0){dir=dir.Normalized();SendMove(new Vec3(self.Position.X+dir.X*2,0,self.Position.Z+dir.Y*2));_wasMoving=true;_pendingSkill=null;}
-            else if(_wasMoving){SendMove(self.Position);_wasMoving=false;}
             if(_pendingSkill is not null)
             {
                 var target=_snapshot.Monsters.FirstOrDefault(m=>m.Id==_selectedTarget&&!m.Dead);var skill=self.Skills.FirstOrDefault(s=>s.Id==_pendingSkill);
@@ -243,7 +237,7 @@ public partial class Main : Node
                 string? folder=DirAccess.GetDirectoriesAt("res://assets/maps").FirstOrDefault(n=>n.StartsWith(next.MapId+"_",StringComparison.Ordinal));
                 if(folder is null)throw new InvalidDataException("Server selected a map without source assets");
                 string path="res://assets/maps/"+folder+"/map.json";
-                _clickGesture.Cancel();_pendingSkill=null;_autoAttack=false;_wasMoving=false;
+                _clickGesture.Cancel();_pendingSkill=null;_autoAttack=false;
                 _world.Visible=false;_audio.StopAmbient();_ui.CloseModal();_ui.ShowSourceLoading(0,"正在释放上一场景");
                 foreach(var actor in _actors.Values)actor.QueueFree();_actors.Clear();
                 foreach(var loot in _loot.Values)loot.QueueFree();_loot.Clear();
@@ -356,6 +350,7 @@ public partial class Main : Node
     private void SendMove(Vec3 point)
     {
         if(_map is not null&&!_map.IsWalkable(new Vector2(point.X,point.Z))){_ui.SetStatus("前方不可通行");return;}
+        QaObserveMoveRequested(point);
         _=_connection.SendAsync(Op.Move,new MoveRequest{Target=point});
     }
     private void SelectNearestTarget()

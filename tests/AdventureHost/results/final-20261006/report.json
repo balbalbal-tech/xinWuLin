@@ -1,0 +1,90 @@
+{
+  "success": true,
+  "scenarios": 10,
+  "assertions": 725,
+  "passed": [
+    "registration-create-policy-wire-validation",
+    "owned-creation-four-slots-global-name-and-logout-replay",
+    "creation-save-failure-has-no-half-actor-and-retry-is-durable",
+    "failed-registration-shared-npc-save-recovers-existing-adventure",
+    "mixed-legacy-lifecycle-combat-dirty-checkpoints-recover-adventure",
+    "disabled-existing-profile-remains-unmodified",
+    "movement-wire-context-rate-sequence-and-cancel",
+    "actual-original-navigation-obstruction-route-and-server-speed",
+    "movement-save-fault-freezes-and-checkpoints-exact-prefix",
+    "disconnect-replacement-expiry-and-fresh-os-restart"
+  ],
+  "evidence": [
+    {
+      "scenario": "failed-registration-shared-save",
+      "fault": "Npc.BeforeSave",
+      "automaticRecovery": true,
+      "retainedActorMoved": true,
+      "stagedAccountRolledBack": true
+    },
+    {
+      "scenario": "failed-registration-shared-save",
+      "fault": "Store.BeforeReplace",
+      "automaticRecovery": true,
+      "retainedActorMoved": true,
+      "stagedAccountRolledBack": true
+    },
+    {
+      "scenario": "mixed-legacy-shared-checkpoints",
+      "legacyInitialProfiles": 2,
+      "normalActorsCreatedByWire": 1,
+      "lifecycleFaultThroughRealOpen": true,
+      "combatFaultThroughRealCheckpointProbe": true,
+      "sourceCallsReplayed": 0,
+      "automaticRecovery": true,
+      "retainedNormalActorMoved": true
+    },
+    {
+      "scenario": "navigation-obstruction-route",
+      "ticks": 128,
+      "travelled": 50.90753517746779,
+      "planned": 51.047043715962936,
+      "start": {
+        "X": 75.316,
+        "Y": 0,
+        "Z": 78.8006
+      },
+      "destination": {
+        "X": 54.6073,
+        "Y": 0,
+        "Z": 47.7477
+      },
+      "final": {
+        "X": 54.6073,
+        "Y": 0,
+        "Z": 47.7477
+      },
+      "directSegmentBlocked": true
+    },
+    {
+      "scenario": "movement-checkpoint-recovery",
+      "Saved": true,
+      "Code": "",
+      "changedPushObserved": true
+    },
+    {
+      "scenario": "fresh-os-reopen",
+      "separateProcess": true,
+      "authenticated": true,
+      "creationReplay": true,
+      "fixedX": 94879173,
+      "fixedY": 183968738,
+      "PositionRevision": 3,
+      "routeResumed": false
+    }
+  ],
+  "transport": "Real authenticated production loopback TCP with production 100ms scheduler and actual pinned navigation",
+  "authority": "Every account is really registered and every normal actor created through production wire; no normal-player imports, seeded normal actors, trusted teleport, injected reply, direct movement tick or worlddb authority. Separate mixed compatibility case imports two explicitly labelled legacy initial profiles only, with no assignment, entity, death or reward.",
+  "time": "Controlled TimeProvider; all movement advancement still executes in the real production background scheduler",
+  "faults": "Actual BeforeReplace and NPC BeforeSave faults armed through BeforeHandle during a real Ping under the host serialization gate",
+  "separateAuthenticatedOsReopen": true,
+  "privateStateRemoved": true,
+  "originalGsExecuted": false,
+  "godotRenderingTestedHere": false,
+  "compatibility": "Disabled legacy profile behavior and mixed legacy dirty-checkpoint recovery are covered; broader imported-actor preservation is covered by AdventureCreation"
+}

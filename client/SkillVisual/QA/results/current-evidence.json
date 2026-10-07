@@ -1,0 +1,1095 @@
+{
+  "scope": "Final reviewed original Unity component engine verification only",
+  "headless": {
+    "success": true,
+    "assertions": 131,
+    "engine": "4.6.3-stable (official)",
+    "display": "headless",
+    "renderingTested": false,
+    "captures": [],
+    "profileSha256": "a3337c09ec8b72b93d8ded276588992c25d6a22ed5ef8496f543d12c6f4fc4df",
+    "textureSha256": "1e007527279f8f57460713e7c31b14d9b7fdd07806a52a8be45399535e1999c3",
+    "scope": "Original Unity11069 animation and mesh-particle module reproduction only. No GS35 binding, gameplay, real-server acceptance or complete skill claim."
+  },
+  "rendering": {
+    "status": "Passed138 final reviewed version on existing desktop",
+    "output": "render-desktop-r2",
+    "report": {
+      "success": true,
+      "assertions": 138,
+      "engine": "4.6.3-stable (official)",
+      "display": "X11",
+      "renderingTested": true,
+      "captures": [
+        {
+          "name": "original-luohan-clip-zero",
+          "colors": 192,
+          "pixelSha256": "3d548a7204df38cde7be8c5eb16ac3db07a5c0f47030796ef833227c3334d466"
+        },
+        {
+          "name": "original-luohan-clip-033",
+          "colors": 193,
+          "pixelSha256": "863c40970ed42fa9b3fa2094f6c058679958165daa8e59ae324b7e3992c9be83"
+        },
+        {
+          "name": "original-luohan-mesh-hit-010",
+          "colors": 512,
+          "pixelSha256": "a28a7d1290077088dddc816706d7859b38220056ce3c3a580d74213b0d4cbd8f"
+        }
+      ],
+      "profileSha256": "a3337c09ec8b72b93d8ded276588992c25d6a22ed5ef8496f543d12c6f4fc4df",
+      "textureSha256": "1e007527279f8f57460713e7c31b14d9b7fdd07806a52a8be45399535e1999c3",
+      "scope": "Original Unity11069 animation and mesh-particle module reproduction only. No GS35 binding, gameplay, real-server acceptance or complete skill claim."
+    },
+    "launchManifest": "render-desktop-r2/launch-manifest.json",
+    "visualReview": "render-desktop-r2/visual-review.json",
+    "artifactHashes": "render-desktop-r2/artifact-hashes.json",
+    "sameDllAsHeadless": true
+  },
+  "dll": {
+    "path": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+    "bytes": 2348544,
+    "sha256": "d3a69a4063ce9d498c78eeedc986383f9f46946df74c95d31f6ace1f5b474b74"
+  },
+  "sharedDll": {
+    "path": "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll",
+    "bytes": 414720,
+    "sha256": "5581066747c3df169cc01b68bdd13224e9f0409e7cb28844997a87a6cfa97d78"
+  },
+  "sourceFilesNewerThanDll": [],
+  "moduleFiles": [
+    {
+      "path": "client/SkillVisual/ActorView.SkillVisual.cs",
+      "bytes": 1551,
+      "sha256": "aa2e91875e4c60f65266599092c4297b167c18a025a5d15b954e3570b7fc5bb1"
+    },
+    {
+      "path": "client/SkillVisual/LuohanMeshImpact.cs",
+      "bytes": 6673,
+      "sha256": "22acd0a0d162d93d2bedf894fcb27d7ab7a8f876bc7412fc98af71046ab79443"
+    },
+    {
+      "path": "client/SkillVisual/LuohanSourceAnimation.cs",
+      "bytes": 6936,
+      "sha256": "28743645d1b12624999aecc422dce3db352e90da842c740526a30b334491b627"
+    },
+    {
+      "path": "client/SkillVisual/LuohanSourceData.cs",
+      "bytes": 6701,
+      "sha256": "52cfc9d719fd680f3537d17b883b64b2613d182f4433e437fd62850be485b442"
+    },
+    {
+      "path": "client/SkillVisual/LuohanSourceHashes.cs",
+      "bytes": 354,
+      "sha256": "8508fcd52a8eb55233c0834e2b305f2e728e6877664d9da3e7097bfd84d307d7"
+    },
+    {
+      "path": "client/SkillVisual/LuohanUnityVisuals.cs",
+      "bytes": 7044,
+      "sha256": "483ce627ff4d23f3f627a6580a606e1dc4de9ccc28904122a8d23dc8e1c5328b"
+    },
+    {
+      "path": "client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs",
+      "bytes": 20915,
+      "sha256": "a4eb265919b127ab29b0607c91df0cbe28b7a445db0e6d4e02c9c59a3423e78b"
+    },
+    {
+      "path": "client/SkillVisual/QA/LuohanUnityVisualAcceptance.tscn",
+      "bytes": 220,
+      "sha256": "c455d5cb7b2e11c5122f7e003dbe25347b1edcd20addbbaaa0088c274922f8f1"
+    },
+    {
+      "path": "client/SkillVisual/README.md",
+      "bytes": 10342,
+      "sha256": "cb3d852c036699dbe2dc5839ba38ef76e1147f9cf24c329a6bc9852a02d19aab"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/.gdignore",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/AssetUse/Effect/sfx_sl_skr3003_hit.prefab.source",
+      "bytes": 272635,
+      "sha256": "a37acff4a49c5cec4e4521146f54fe6c1f5a1448117aa7098132250061cd5041"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Material/烟雾1_13.mat.meta.source",
+      "bytes": 227,
+      "sha256": "ad4b770a7c07024cf2ddd1bf23281cf4466df3710651a4e2c4c0710152c5d046"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Material/烟雾1_13.mat.source",
+      "bytes": 780,
+      "sha256": "687c14fb871899bb1fa780af64995d66148b89847d39d28d28484be0be7c790e"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Mesh/pfq_yanwu_11.asset.meta.source",
+      "bytes": 227,
+      "sha256": "64be50eb8f23cb8f114e39db7760874e82e7ba7aad91f26d50c0dc75df0ed604"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Mesh/pfq_yanwu_11.asset.source",
+      "bytes": 5592,
+      "sha256": "e269ac0ebe40b6346c9c04c02e8f3a63416640a29e2d5c6a9cef6398e59d0797"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Resources/skill_sl_3011_m1.anim.source",
+      "bytes": 330484,
+      "sha256": "8a3fe6ec82643baaf81ea0ef8f9b825a553a0d114cd7d1a828bc5ddc8332c110"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Scripts/Assembly-CSharp/Character/AnimationClipManager.cs.source",
+      "bytes": 1169,
+      "sha256": "46c79c6933056d97f88cdd302359bc4cb3e9cbbfc37c695c3ca66ee6f1c40020"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Scripts/Assembly-CSharp/Character/AnimationComponent.cs.source",
+      "bytes": 21383,
+      "sha256": "14ce5a11ced140ad33a51ce050572060df8140e0652d20f2c09ee81fb8fd06f2"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Scripts/Assembly-CSharp/Combat/Effect/EffectInstance.cs.meta.source",
+      "bytes": 278,
+      "sha256": "2234b5d54df7190a5afbb38d82f5eb12d8179475dc4f75de2ee5b7bc1cc03186"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Scripts/Assembly-CSharp/Combat/Effect/EffectInstance.cs.source",
+      "bytes": 5609,
+      "sha256": "45a3d290444e20a90985138a0e335bc595555486c76d2c7204cb3e8ce818e89d"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Scripts/Assembly-CSharp/Combat/Effect/SpellExhibitionMgr.cs.source",
+      "bytes": 17275,
+      "sha256": "b313e325831cb438547dd95555a6a24f00f1d8e87b37b820765c5c386221487d"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Scripts/Assembly-CSharp/Combat/HealthComponent.cs.source",
+      "bytes": 7950,
+      "sha256": "66dd7e402997c36384736f530d050e2840be5ae3eab3fde2282cd848db2e45a7"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Scripts/Assembly-CSharp/Resource/AddressableManager.cs.source",
+      "bytes": 4566,
+      "sha256": "8e2f5f49450d8f9410777da385f07a042046bc3e022481d837a056484d8cbd43"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Scripts/Assembly-CSharp/Resource/GoLifeTime.cs.source",
+      "bytes": 1691,
+      "sha256": "e2e66b69f389f29fce22d9821110b1660dde032b66647323feda9238a11fe507"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Shader/UnlitTransparent.shader.meta.source",
+      "bytes": 202,
+      "sha256": "e131235bf8aba99e821f6ea576e8253208bf52639b741c648f695c9ace4876f8"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Shader/UnlitTransparent.shader.source",
+      "bytes": 824,
+      "sha256": "43f82b23fac9cdc07c65494bd5019d80fbd5960f9f13c427a3d7e0264546a034"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Texture2D/烟雾1_13.png.meta.source",
+      "bytes": 2519,
+      "sha256": "199193137e58cb5276edc9c1cffa1c4d168e2d6098fbdb80aa354cd0a31a2da7"
+    },
+    {
+      "path": "client/SkillVisual/Source/Original/Assets/Texture2D/烟雾1_13.png.source",
+      "bytes": 376027,
+      "sha256": "1e007527279f8f57460713e7c31b14d9b7fdd07806a52a8be45399535e1999c3"
+    },
+    {
+      "path": "client/SkillVisual/Source/luohan-unity.json",
+      "bytes": 108149,
+      "sha256": "a3337c09ec8b72b93d8ded276588992c25d6a22ed5ef8496f543d12c6f4fc4df"
+    },
+    {
+      "path": "client/SkillVisual/Source/provenance.json",
+      "bytes": 6431,
+      "sha256": "e91515a915e69397e5a8f867239eae7444c78fd28cee34894fae75ecd87f9982"
+    },
+    {
+      "path": "client/SkillVisual/Source/unity11069-cast-evidence.json",
+      "bytes": 1366,
+      "sha256": "ec8596a04a69047cd02d8b4e904b2f91818edef1546e33e47f18cfe82bf47406"
+    },
+    {
+      "path": "client/SkillVisual/Source/yanwu1_13.png",
+      "bytes": 376027,
+      "sha256": "1e007527279f8f57460713e7c31b14d9b7fdd07806a52a8be45399535e1999c3"
+    },
+    {
+      "path": "client/SkillVisual/UnitySourceCurve.cs",
+      "bytes": 4084,
+      "sha256": "6cfa8a60b47760c7a94ba21761e6a2026f875158f85aa833bbc19afc432e789b"
+    },
+    {
+      "path": "client/World/SourceModelLoader.cs",
+      "bytes": 13058,
+      "sha256": "3fb7fed33cec0327a9e77feebd28bfa8f28cf8638aeb1026dcd53a30686c0a84"
+    },
+    {
+      "path": "client/World/ActorView.cs",
+      "bytes": 14550,
+      "sha256": "b78078a89b8070b20f43ac3abba41ffeb757461b11ac1aeb507b047da754c361"
+    },
+    {
+      "path": "client/Business/TrainingAssets.cs",
+      "bytes": 2471,
+      "sha256": "85c8606a7315ca3a0e9acb12a3af5c3fcaaae63d9db616e4f6bec06d1028174a"
+    },
+    {
+      "path": "client/QA/BusinessMain.TrainingAcceptance.cs",
+      "bytes": 18081,
+      "sha256": "bc216c146e1c9068953517a51d77c85308a3a7d8d6f40f5ee6539e4421196521"
+    }
+  ],
+  "allCurrentClientSharedSources": [
+    {
+      "path": "client/Business/AdventureCreationController.cs",
+      "bytes": 6334,
+      "sha256": "835895033aa36e9cc1e17954532c5db66355c69f9e3930f28a3bef17616533bf"
+    },
+    {
+      "path": "client/Business/AdventureEnvelope.cs",
+      "bytes": 11434,
+      "sha256": "e0cbb87084e827fd8fc5573f09ae3767a7b7152015bf9b8174430adf954daed8"
+    },
+    {
+      "path": "client/Business/AdventureMovementController.cs",
+      "bytes": 10136,
+      "sha256": "1ef3dc23cd9824e3f2f58c8318dd8e5a228bd286588bf2344ca1e6e735f7771e"
+    },
+    {
+      "path": "client/Business/AdventureNpcAssets.cs",
+      "bytes": 4018,
+      "sha256": "1a75d0aae6670828e6c8f4633ba2ed03df95f01f5b1f4f75580f10b08d2e4490"
+    },
+    {
+      "path": "client/Business/AdventureView.cs",
+      "bytes": 12108,
+      "sha256": "a87840eabe160a4ec95728565bdb13139253466592f443233f1c22443607946d"
+    },
+    {
+      "path": "client/Business/AdventureWorldController.cs",
+      "bytes": 5299,
+      "sha256": "e183b3b8796a0155aea7fd0bc42d45913c39051cbc4c527fb1953840c2f8effc"
+    },
+    {
+      "path": "client/Business/BusinessMain.Training.cs",
+      "bytes": 7839,
+      "sha256": "7654aef62035aee27eb636e0e46ba9baf9f0902ed10a6a67769886533a95766e"
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "bytes": 21934,
+      "sha256": "b56a937197b6af32b5bc09af91f610f59ea9dfb5bdec41d5fd7c4c9e5d62aaff"
+    },
+    {
+      "path": "client/Business/PlayerGrowthController.cs",
+      "bytes": 20628,
+      "sha256": "7132140dc67a31e6e1b74c78419c5391414740f727858699290d5ef6df93888a"
+    },
+    {
+      "path": "client/Business/StationAssets.cs",
+      "bytes": 6710,
+      "sha256": "60c300bb59eae3212fb9739050f2ca7cef5fa23e78742386eb5dfda5848f6680"
+    },
+    {
+      "path": "client/Business/StationView.cs",
+      "bytes": 8762,
+      "sha256": "9e1ec1e940fac0a4e99a2fbb98b940256ae927a750ad619334e389d472cb2c7e"
+    },
+    {
+      "path": "client/Business/TrainingAssets.cs",
+      "bytes": 2471,
+      "sha256": "85c8606a7315ca3a0e9acb12a3af5c3fcaaae63d9db616e4f6bec06d1028174a"
+    },
+    {
+      "path": "client/Business/TrainingView.cs",
+      "bytes": 10148,
+      "sha256": "2f954c81dde33d31163802570e58e7cbd87d4033ca8615796ae1763a3bb255a8"
+    },
+    {
+      "path": "client/Business/WantedCombatController.cs",
+      "bytes": 24888,
+      "sha256": "e2c68957d9b571415e93a477df69d3de1fafd7de33de0283b134b2524a04d30e"
+    },
+    {
+      "path": "client/Business/WantedCombatView.cs",
+      "bytes": 14337,
+      "sha256": "39dc2250b98e0ccfcf4d72361776affc4e0ddd09f3c5a0582b93b113ae3a2870"
+    },
+    {
+      "path": "client/Business/WantedController.cs",
+      "bytes": 9549,
+      "sha256": "8d3fdd96adfc949367e3bac91b49f0f14e8cea64d81bf291893c308ccc4d83db"
+    },
+    {
+      "path": "client/Business/WantedLifecycleController.cs",
+      "bytes": 18305,
+      "sha256": "466ae66a1da49ffeec095febc3becc04dfbf310df26c436de70f98913887c085"
+    },
+    {
+      "path": "client/Business/WantedRecoveryController.cs",
+      "bytes": 19412,
+      "sha256": "ba0c68b4b900d726231916ec3f55fca962d61d9cdbf322025dfadb19c1c5828a"
+    },
+    {
+      "path": "client/Business/WantedTurnInController.cs",
+      "bytes": 11120,
+      "sha256": "adb6cc608d29f2888fe0d923baaa365d5fc337be3e1705cea83b59335b2e1096"
+    },
+    {
+      "path": "client/Business/WantedWarrantController.cs",
+      "bytes": 20857,
+      "sha256": "3a755aff459628f6ffd29765f94d16ebb4809bc70cde48b246d8067e45f0344e"
+    },
+    {
+      "path": "client/Jianxia2.Client.csproj",
+      "bytes": 400,
+      "sha256": "6bd8249ebeb3f133e73b1e023438019aff1e864be90d0a92fdf505347ddaf578"
+    },
+    {
+      "path": "client/Main.cs",
+      "bytes": 30024,
+      "sha256": "43a1a2d1a2a32bad4a7a227260c67443e58022dac07e3ee68921d38523f32e5c"
+    },
+    {
+      "path": "client/Networking/GameConnection.cs",
+      "bytes": 3639,
+      "sha256": "c9a69c37957973bf461df2829beb3fc4e9b2767e6a0113d87e0938772cb77866"
+    },
+    {
+      "path": "client/QA/AdventureEnvelopeAcceptance.cs",
+      "bytes": 523,
+      "sha256": "9ed34682549a0a9d341b85d99daa6dd3fb08974b779dd75e2f8e6c2549ab952d"
+    },
+    {
+      "path": "client/QA/AdventureEnvelopeControllerAcceptance.cs",
+      "bytes": 7622,
+      "sha256": "59a8e185ae60180b8f3400f2f56bf23619e8f8f8b35b5308a6a751a345bc69ef"
+    },
+    {
+      "path": "client/QA/AdventureLiveAcceptance.cs",
+      "bytes": 603,
+      "sha256": "b7a5646c9da4689f2823a575a38d2ec1de3b13f827e9b36f01a8dbd8c381429e"
+    },
+    {
+      "path": "client/QA/AdventureLiveControllerAcceptance.cs",
+      "bytes": 9248,
+      "sha256": "067f9c6bc91ac21077cc02989d3e4f548620e488105fe738c33abd8a8162c0c7"
+    },
+    {
+      "path": "client/QA/BusinessMain.Acceptance.cs",
+      "bytes": 15468,
+      "sha256": "bbacc9afdae89bbfbc56be7c1a1fe9320394f25501fc36da9cb8d26e0409c2d2"
+    },
+    {
+      "path": "client/QA/BusinessMain.StationAcceptance.cs",
+      "bytes": 9322,
+      "sha256": "dac266cf0abe5d40b410939b46bc670e7639fa9da2985a1b78368a8b2e66bc75"
+    },
+    {
+      "path": "client/QA/BusinessMain.TrainingAcceptance.cs",
+      "bytes": 18081,
+      "sha256": "bc216c146e1c9068953517a51d77c85308a3a7d8d6f40f5ee6539e4421196521"
+    },
+    {
+      "path": "client/QA/BusinessMain.TrainingBoundaryAcceptance.cs",
+      "bytes": 9256,
+      "sha256": "5544c96c2e719a210a8171f50c86b7767d9b218d8295de16ca0b45a430d56a80"
+    },
+    {
+      "path": "client/QA/BusinessMain.TrainingLiveAcceptance.cs",
+      "bytes": 16885,
+      "sha256": "229bec14e02e4e29b12c357075a039bff6cf840425ae66692c3462b40b21070d"
+    },
+    {
+      "path": "client/QA/BusinessUiAcceptance.cs",
+      "bytes": 580,
+      "sha256": "0f818534dac6047a6aefe18c1d23f373aeb27d05221ab14efafb176a3e90dc89"
+    },
+    {
+      "path": "client/QA/Main.Qa.MapTour.cs",
+      "bytes": 16990,
+      "sha256": "554d51250b421b51ddc96a5207dccfbb7cf49a5bb7bac303af7b702ecb5eb838"
+    },
+    {
+      "path": "client/QA/Main.Qa.Native.cs",
+      "bytes": 16668,
+      "sha256": "604bff11aea72d67858d195572739ba8cd5971e0475b6aacaaa19eb4c85c6c6e"
+    },
+    {
+      "path": "client/QA/Main.Qa.Phase2.cs",
+      "bytes": 29814,
+      "sha256": "3def149c35541acfb427cedde379d56414d9dff9f44d7fed3555b8ec8b2965fb"
+    },
+    {
+      "path": "client/QA/Main.Qa.cs",
+      "bytes": 28929,
+      "sha256": "7b4baecdbc9e7f0a6a5edb2db75b03dbba4fece56e2050b5c1b3274e59923190"
+    },
+    {
+      "path": "client/QA/PlayerGrowthControllerLiveAcceptance.cs",
+      "bytes": 39827,
+      "sha256": "fc52576aad10297066bf5355b638378d43bdaa5afe67dafcdf00b2a9bd8b6744"
+    },
+    {
+      "path": "client/QA/PlayerGrowthEnvelopeAcceptance.cs",
+      "bytes": 503,
+      "sha256": "8421a1dbdda2bb7290dd258d3134ed839c9d00fbd8de77a6717bf55b44db2ea2"
+    },
+    {
+      "path": "client/QA/PlayerGrowthEnvelopeControllerAcceptance.cs",
+      "bytes": 27789,
+      "sha256": "a5cc1cae496c7f70cb5cca646d44fc18f01abc6760325e6e3da108a80a3b442d"
+    },
+    {
+      "path": "client/QA/PlayerGrowthLiveAcceptance.cs",
+      "bytes": 562,
+      "sha256": "410d578e32edf86bdc59a563f16b079e54ee34b96e21c1f5bf1273ee6a11954e"
+    },
+    {
+      "path": "client/QA/QaEngineLogger.cs",
+      "bytes": 1355,
+      "sha256": "8d763b4a14b312da0ab4a3a35d185ad0813bdef0a5657d968e09b2d055d3e175"
+    },
+    {
+      "path": "client/QA/QuanzhouVisualAudit.cs",
+      "bytes": 6533,
+      "sha256": "2c74418240ed5c9447aabb7b2d282af1b3360e55fa525022affff84578647adb"
+    },
+    {
+      "path": "client/QA/SourceFontRawProbe.cs",
+      "bytes": 4456,
+      "sha256": "ce93ed1893c0b16657c713ec732eaa67be74b98a18de427586b79b1a745c90e5"
+    },
+    {
+      "path": "client/QA/SourceGroundProbe.cs",
+      "bytes": 1718,
+      "sha256": "f23a470105e710bc8e9b1f7edc5f8243e6c5a5679e58c6f89493af9fde7a7be2"
+    },
+    {
+      "path": "client/QA/SourceRendererCapacityProbe.cs",
+      "bytes": 5941,
+      "sha256": "7540914e91a422e6706509ddb7f5655093c4474ad14c5da69a529de4dc89f732"
+    },
+    {
+      "path": "client/QA/SourceRenderingProbe.cs",
+      "bytes": 6123,
+      "sha256": "a65ab7006ba08774cb99506bea73ab4fc9a6415aace94df78c2de5f37df6890d"
+    },
+    {
+      "path": "client/QA/SourceSamplerProbe.cs",
+      "bytes": 6191,
+      "sha256": "6baebaba58cb9b47827112f96a32b733fc11f8a943c77fb645ccd0a3469690c1"
+    },
+    {
+      "path": "client/QA/SourceUiConfigurationProbe.cs",
+      "bytes": 5327,
+      "sha256": "c952ae6b0e68e3fa179d76b2a37a50ef06b902564b9a07938d9f42d7c123c02a"
+    },
+    {
+      "path": "client/QA/SourceUiScrollProbe.cs",
+      "bytes": 6377,
+      "sha256": "4723ceb1ea09b165e1ce39dc03c4499ae60a8949f04735b3d949b0a5516d95ac"
+    },
+    {
+      "path": "client/QA/SourceUiSlice1Probe.cs",
+      "bytes": 5533,
+      "sha256": "75e05684fd9b41a4cb4409562428d458aa684f75860906e8faf2e7dec33632d8"
+    },
+    {
+      "path": "client/QA/SourceUiSlice2Probe.cs",
+      "bytes": 9354,
+      "sha256": "78243773a5a1eb584576ca6bc95a55411c8f2d0004ced941773508c0dac23da3"
+    },
+    {
+      "path": "client/QA/SourceUiSlice3Probe.cs",
+      "bytes": 9944,
+      "sha256": "587387669f7718ebd4c6e950128cd2e9792f1f220943857273d901b8e4dfa751"
+    },
+    {
+      "path": "client/QA/StationPresentationAcceptance.cs",
+      "bytes": 10194,
+      "sha256": "8509ec0df36497f768b332c9f248c6c7a4e107edf0e06b2a89ae9b1ae4979fb8"
+    },
+    {
+      "path": "client/QA/TrainingAcceptance.cs",
+      "bytes": 671,
+      "sha256": "6285bf4559f0554857acb9a105e945d476cc897a7f69dbfc8869585717d1c3c9"
+    },
+    {
+      "path": "client/QA/TrainingLiveAcceptance.cs",
+      "bytes": 786,
+      "sha256": "9c55b5dd37a89f87aebd5b944c12d251d39c0fda9949b657a1ef1df5dc5c1e8d"
+    },
+    {
+      "path": "client/QA/WantedAcceptance.cs",
+      "bytes": 696,
+      "sha256": "2e4ea5e9a60d19263abf35a5419b4631f2c274b26b0c2dd9747f8173e25e5ebb"
+    },
+    {
+      "path": "client/QA/WantedCombatControllerAcceptance.cs",
+      "bytes": 20392,
+      "sha256": "b1d547341fa0016d65114c7761b36ddf5d26ef98e979da24ae9b6f0f18732882"
+    },
+    {
+      "path": "client/QA/WantedCombatControllerLiveAcceptance.cs",
+      "bytes": 25541,
+      "sha256": "5a72865f3d12369b4a2de2044ac65e458110ed676fdd5ba1d2a96e35d9e26b07"
+    },
+    {
+      "path": "client/QA/WantedCombatEnvelopeAcceptance.cs",
+      "bytes": 503,
+      "sha256": "738d16cb48c0f2fad8f34bc2f50f99a3f5dab1af9a1221e80f5c5a0f102631a8"
+    },
+    {
+      "path": "client/QA/WantedCombatLiveAcceptance.cs",
+      "bytes": 735,
+      "sha256": "6667d5bf841be80cb4dece75cbb90c128dde161d027b1c40897232766fa5c3bf"
+    },
+    {
+      "path": "client/QA/WantedCombatLiveHud.cs",
+      "bytes": 5702,
+      "sha256": "4cecd8dea4554416e262e62ac9f740034c98d7dffbeb767de8b4ef3bc65b7817"
+    },
+    {
+      "path": "client/QA/WantedCombatReplayAcceptance.cs",
+      "bytes": 5958,
+      "sha256": "0c49a9d0b5be2fee13e88a59591d46523b6a7049526017a295584dc19b3d1d12"
+    },
+    {
+      "path": "client/QA/WantedCombatViewAcceptance.cs",
+      "bytes": 4532,
+      "sha256": "e704e7f17f0d6ff9323c05c16ec1dc27cc28f935595822bf520df7ef34e3e220"
+    },
+    {
+      "path": "client/QA/WantedControllerAcceptance.cs",
+      "bytes": 22856,
+      "sha256": "b773f711a9dd35032c7ba23b633823a12bf0e1a5068b6fe7f4a1f7526c6e44e0"
+    },
+    {
+      "path": "client/QA/WantedControllerLiveAcceptance.cs",
+      "bytes": 9860,
+      "sha256": "5384ea87d79ca260a08f2ed4e98ef2821c38122055ed9f9df5e1d9274a39c452"
+    },
+    {
+      "path": "client/QA/WantedEnvelopeAcceptance.cs",
+      "bytes": 687,
+      "sha256": "16ff744947c925c3d0d1be60913a7c43d18e1917b7e1dd46f1ff7542e8fd18ab"
+    },
+    {
+      "path": "client/QA/WantedExperienceControllerAcceptance.cs",
+      "bytes": 12446,
+      "sha256": "05bde6e971ef4ab392458bcb9a44225a210742d0942e191611173c7824c7f0e9"
+    },
+    {
+      "path": "client/QA/WantedExperienceControllerLiveAcceptance.cs",
+      "bytes": 27463,
+      "sha256": "fa44c15b01bbe493727bac133e65bdba1416120f1445438049bc982447fdbcc5"
+    },
+    {
+      "path": "client/QA/WantedExperienceEnvelopeAcceptance.cs",
+      "bytes": 516,
+      "sha256": "f44060cc239e49628b5b17ac80e01910bb79cb1aeff2fcdb3ee43cddd9f266d8"
+    },
+    {
+      "path": "client/QA/WantedExperienceLiveAcceptance.cs",
+      "bytes": 759,
+      "sha256": "a24e54a73910e3b6e2da64121ed9fe27868a95c0529acdecf34d79dcbed04ba4"
+    },
+    {
+      "path": "client/QA/WantedLifecycleControllerAcceptance.cs",
+      "bytes": 22179,
+      "sha256": "f7aac649afc826392124417094463e1b5226b9ab59444e39caea06b7d992d5d3"
+    },
+    {
+      "path": "client/QA/WantedLifecycleControllerLiveAcceptance.cs",
+      "bytes": 13127,
+      "sha256": "7d32c8bffa41113180efd853314bb0ad1a300aa7e4549db400fe46dc863d2547"
+    },
+    {
+      "path": "client/QA/WantedLifecycleEnvelopeAcceptance.cs",
+      "bytes": 512,
+      "sha256": "eac58ee224166a7b5591251d592bec7cab094633899547aff7a88fff9bc518b1"
+    },
+    {
+      "path": "client/QA/WantedLifecycleLiveEnvelopeAcceptance.cs",
+      "bytes": 546,
+      "sha256": "dcc22fcfbc4ab63df3b70aa417f1e33751add1c60714b9df04316469cb4c3e0e"
+    },
+    {
+      "path": "client/QA/WantedLiveEnvelopeAcceptance.cs",
+      "bytes": 715,
+      "sha256": "9d111ee0aaf28ee6368e34f912f07e77f6b0ddbc52aa641da3912910417dc20e"
+    },
+    {
+      "path": "client/QA/WantedOriginalUiPrerequisites.cs",
+      "bytes": 2460,
+      "sha256": "8e1cd430462c28be172162221e8468e4461880c5770eb6bb419f29211d95eaa5"
+    },
+    {
+      "path": "client/QA/WantedPlayerAssetAcceptance.cs",
+      "bytes": 6725,
+      "sha256": "d9bee1f24ffc7bfbccdbf4eae8397047701b5c732f248fca3153234fb1dcdf68"
+    },
+    {
+      "path": "client/QA/WantedRecoveryControllerAcceptance.cs",
+      "bytes": 22778,
+      "sha256": "63be34bf37efe4a634407fe894fc7a38cfab6756bf30fd819819f65f84d00ab3"
+    },
+    {
+      "path": "client/QA/WantedRecoveryControllerLiveAcceptance.cs",
+      "bytes": 11209,
+      "sha256": "4fcf212a1ea7fc1fafa13cdf773013f7a3891a3c32e8918291e412806fe0959a"
+    },
+    {
+      "path": "client/QA/WantedRecoveryEnvelopeAcceptance.cs",
+      "bytes": 509,
+      "sha256": "a55b4d80f84d5e051c5c6c9dcde044034cc2288c83d3de1f23dcd187004d2930"
+    },
+    {
+      "path": "client/QA/WantedRecoveryLiveAcceptance.cs",
+      "bytes": 568,
+      "sha256": "fee5279faa3fab7984d2d32d453ad07c46118e9048303806d399fd8a11c2a796"
+    },
+    {
+      "path": "client/QA/WantedTurnInControllerAcceptance.cs",
+      "bytes": 22069,
+      "sha256": "38bdb1dfb41c03ceb667df5904dd0e9296a1c80c12fbaf04e189333633a95e66"
+    },
+    {
+      "path": "client/QA/WantedTurnInControllerLiveAcceptance.cs",
+      "bytes": 12126,
+      "sha256": "efd5900a56ace39a51e231be98bcca6acb72cee8f22ba532802d1f353d84c460"
+    },
+    {
+      "path": "client/QA/WantedTurnInEnvelopeAcceptance.cs",
+      "bytes": 504,
+      "sha256": "81088a15a9fddff42d17a12f2a2f6e99646436af9a8136261078620e933a663f"
+    },
+    {
+      "path": "client/QA/WantedTurnInLiveEnvelopeAcceptance.cs",
+      "bytes": 538,
+      "sha256": "f1598743fdf3e463d2951be6ce2b3813322960a5fa65d42d703fc2028e687b60"
+    },
+    {
+      "path": "client/QA/WantedWarrantControllerAcceptance.cs",
+      "bytes": 25340,
+      "sha256": "8c5e15e96ab089855a23ae56cce0da7c0d3c493403b884af31091501fed1aca9"
+    },
+    {
+      "path": "client/QA/WantedWarrantControllerLiveAcceptance.cs",
+      "bytes": 29943,
+      "sha256": "2d6b11a0fe953aee1a98be7dbf204a19cf4b2f377b62861985d72d86804bf66a"
+    },
+    {
+      "path": "client/QA/WantedWarrantEnvelopeAcceptance.cs",
+      "bytes": 507,
+      "sha256": "9ca79a4e770353204e78b6094d699241600950bae9f52c532c0985e83fd6f2cd"
+    },
+    {
+      "path": "client/QA/WantedWarrantExperienceControllerLiveAcceptance.cs",
+      "bytes": 32452,
+      "sha256": "43c94424f9f59858856e48bdebf7436acfc8b5993a5638c041ba4fa30112192e"
+    },
+    {
+      "path": "client/QA/WantedWarrantExperienceLiveAcceptance.cs",
+      "bytes": 794,
+      "sha256": "affc6e733615a34e01fa4f6c2777a013466a3f7ef6635d5f858611d7669e318e"
+    },
+    {
+      "path": "client/QA/WantedWarrantLiveAcceptance.cs",
+      "bytes": 741,
+      "sha256": "0cb3da7ee6f0df43e48de4498c729f989738699989547e1e758a2bdac7813700"
+    },
+    {
+      "path": "client/SkillVisual/ActorView.SkillVisual.cs",
+      "bytes": 1551,
+      "sha256": "aa2e91875e4c60f65266599092c4297b167c18a025a5d15b954e3570b7fc5bb1"
+    },
+    {
+      "path": "client/SkillVisual/LuohanMeshImpact.cs",
+      "bytes": 6673,
+      "sha256": "22acd0a0d162d93d2bedf894fcb27d7ab7a8f876bc7412fc98af71046ab79443"
+    },
+    {
+      "path": "client/SkillVisual/LuohanSourceAnimation.cs",
+      "bytes": 6936,
+      "sha256": "28743645d1b12624999aecc422dce3db352e90da842c740526a30b334491b627"
+    },
+    {
+      "path": "client/SkillVisual/LuohanSourceData.cs",
+      "bytes": 6701,
+      "sha256": "52cfc9d719fd680f3537d17b883b64b2613d182f4433e437fd62850be485b442"
+    },
+    {
+      "path": "client/SkillVisual/LuohanSourceHashes.cs",
+      "bytes": 354,
+      "sha256": "8508fcd52a8eb55233c0834e2b305f2e728e6877664d9da3e7097bfd84d307d7"
+    },
+    {
+      "path": "client/SkillVisual/LuohanUnityVisuals.cs",
+      "bytes": 7044,
+      "sha256": "483ce627ff4d23f3f627a6580a606e1dc4de9ccc28904122a8d23dc8e1c5328b"
+    },
+    {
+      "path": "client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs",
+      "bytes": 20915,
+      "sha256": "a4eb265919b127ab29b0607c91df0cbe28b7a445db0e6d4e02c9c59a3423e78b"
+    },
+    {
+      "path": "client/SkillVisual/UnitySourceCurve.cs",
+      "bytes": 4084,
+      "sha256": "6cfa8a60b47760c7a94ba21761e6a2026f875158f85aa833bbc19afc432e789b"
+    },
+    {
+      "path": "client/UI/GameUi.Adventure.cs",
+      "bytes": 4202,
+      "sha256": "c5c794dd49741a6d237332d9cacee9b33521a7eaa241fe5cd05ae96655f19e32"
+    },
+    {
+      "path": "client/UI/GameUi.AdventureCreation.cs",
+      "bytes": 4891,
+      "sha256": "639d2df0eb2112fa38c079e7ce3d0940fe3950ab523a6b92b2c2425142ffe316"
+    },
+    {
+      "path": "client/UI/GameUi.Business.cs",
+      "bytes": 14133,
+      "sha256": "052276edcd76c0c301052cb01998cd553adb9c290f42c81d895a35dafe3ec437"
+    },
+    {
+      "path": "client/UI/GameUi.Characters.cs",
+      "bytes": 1243,
+      "sha256": "cd9b80d7ceb9702631a94040c724896649d60fd5a4e5ed34d8262e6609c5fa1c"
+    },
+    {
+      "path": "client/UI/GameUi.PlayerGrowth.cs",
+      "bytes": 11219,
+      "sha256": "b49a8c707d0bc86aceaaa9d752c42fb123d8d0714d2c3c8c3d553e7f6a2ddad1"
+    },
+    {
+      "path": "client/UI/GameUi.Progression.cs",
+      "bytes": 15460,
+      "sha256": "e43eb7661984f6bb417516e4dc2f52ce4b3e4520f3598a3d082d6eab932e5514"
+    },
+    {
+      "path": "client/UI/GameUi.Social.cs",
+      "bytes": 17041,
+      "sha256": "979e7764b1c88a8303de3295640dfae0f3fef9232e690744778261976a1d7d76"
+    },
+    {
+      "path": "client/UI/GameUi.Source.cs",
+      "bytes": 11681,
+      "sha256": "a9a13fd708e507fc564650604bacf4c78e597b20b3813a38d97d88be96d81948"
+    },
+    {
+      "path": "client/UI/GameUi.SourceCharacters.cs",
+      "bytes": 12712,
+      "sha256": "1b33cde7377e1053ab70cd59bd8dab84ca72041f4a38cc79769ecd20f2f9d677"
+    },
+    {
+      "path": "client/UI/GameUi.SourceConfiguration.cs",
+      "bytes": 2264,
+      "sha256": "da20fd9f09f15b908233029de41dfde5f04b89217cd5c8e77a39ac8c45a8326e"
+    },
+    {
+      "path": "client/UI/GameUi.SourcePanels.cs",
+      "bytes": 7208,
+      "sha256": "42503b9eada2b38d9f6c1617dc10c6cec3ef9674af400e02eb16d74955e096ae"
+    },
+    {
+      "path": "client/UI/GameUi.SourceQuests.cs",
+      "bytes": 16507,
+      "sha256": "7ce20ca84dd847d7435c772fa5af5b6fdc704807d49c480a1e387c2b64db9056"
+    },
+    {
+      "path": "client/UI/GameUi.Training.cs",
+      "bytes": 7002,
+      "sha256": "6e161f6bc9c0ae949a36f8c77461e3e24f0b0fb3804318deef61336b07325d38"
+    },
+    {
+      "path": "client/UI/GameUi.Views.cs",
+      "bytes": 14527,
+      "sha256": "ab8b8c46fbf484b6fae6b1719db4892b12939c5dfb1567817546b48b2da98f6d"
+    },
+    {
+      "path": "client/UI/GameUi.Wanted.cs",
+      "bytes": 13422,
+      "sha256": "a3d900daf249d5c48b2248c2fa61efe3278453bc0a4a6139365fe0946720c736"
+    },
+    {
+      "path": "client/UI/GameUi.WantedCombat.cs",
+      "bytes": 10982,
+      "sha256": "d8d298a9e317368bc501d2be8dbdb12156ab1d27d3227045a66d99fa2523db23"
+    },
+    {
+      "path": "client/UI/GameUi.WantedLifecycle.cs",
+      "bytes": 10243,
+      "sha256": "ddf21c1ecd9d5d88ecd55342e66ccdca2caf16d27c809c5fb6c5cc30f9b5b2b3"
+    },
+    {
+      "path": "client/UI/GameUi.WantedRecovery.cs",
+      "bytes": 8690,
+      "sha256": "4e5b853eb70fc7a61cafff18100787e04afe1b6716e072454213497d35ac348b"
+    },
+    {
+      "path": "client/UI/GameUi.WantedTurnIn.cs",
+      "bytes": 9878,
+      "sha256": "21f003ff6f3a11efc5a1061701c89662c6cb25e79907a6aca8bd438c3889774f"
+    },
+    {
+      "path": "client/UI/GameUi.WantedWarrant.cs",
+      "bytes": 11143,
+      "sha256": "e6b56eb94372dee5419d3ccd58d9e980320b1bc7fbbf5db24206aeb2521b5b9f"
+    },
+    {
+      "path": "client/UI/GameUi.cs",
+      "bytes": 8233,
+      "sha256": "237076d25b03927b846cc3fa3f0e409f78a1db1592b30adedc413eb949dcbb71"
+    },
+    {
+      "path": "client/UI/SourceFonts.cs",
+      "bytes": 1965,
+      "sha256": "f39f0303e54c55edf7a778815b505dbf317e035ef4ff3c653127e4690eadf957"
+    },
+    {
+      "path": "client/UI/SourceIcons.cs",
+      "bytes": 10433,
+      "sha256": "f60c15b958d072d41280d1a67559a73646a00d2e0857f6fd8b03f9d5a36b4035"
+    },
+    {
+      "path": "client/UI/SourcePrefabView.Layout.cs",
+      "bytes": 10089,
+      "sha256": "cf712dad226976c2e46990bb21a05280d93aaa3e070a102b7cf2f852b9cf5ceb"
+    },
+    {
+      "path": "client/UI/SourcePrefabView.cs",
+      "bytes": 23067,
+      "sha256": "f5fc196fe5058971e4e01553fe84a3c5cff1f9bbdebee0600f334875c95355e6"
+    },
+    {
+      "path": "client/UI/Ui.cs",
+      "bytes": 7370,
+      "sha256": "5410d47bf322df5d7ce5597c2e314963c50d86e08573b2d0edeaa54316f37d05"
+    },
+    {
+      "path": "client/World/ActorView.Training.cs",
+      "bytes": 1421,
+      "sha256": "7c45f1417a6506119127bd69b70f55ef258e810e06ae647e3a1444025a2a8102"
+    },
+    {
+      "path": "client/World/ActorView.cs",
+      "bytes": 14550,
+      "sha256": "b78078a89b8070b20f43ac3abba41ffeb757461b11ac1aeb507b047da754c361"
+    },
+    {
+      "path": "client/World/CombatFx.cs",
+      "bytes": 10700,
+      "sha256": "dc7bcda2ae03ee5d4b6fda4f775d711ea26ae472162764db0d5bc20bfcb222e6"
+    },
+    {
+      "path": "client/World/GameAudio.cs",
+      "bytes": 2573,
+      "sha256": "2aa8c4e50e48e7f95c045e50353c5c75b16511db1a17f0a893476133cc92b544"
+    },
+    {
+      "path": "client/World/MapAmbientAudio.cs",
+      "bytes": 9669,
+      "sha256": "6dfe994a1b88919fd2c4a85e389a69d5dc0d306bb778221d006181cfc0530f9f"
+    },
+    {
+      "path": "client/World/MapLoader.cs",
+      "bytes": 15223,
+      "sha256": "54a7739d5ff128b3903a530a1839edb700f8250d39353b4b1d41df2012d377bb"
+    },
+    {
+      "path": "client/World/SourceActorBindings.cs",
+      "bytes": 1840,
+      "sha256": "0bf80c6bfe3c8de53ae39ba98399e2ebea903208ed438b91821f4c1a308cf323"
+    },
+    {
+      "path": "client/World/SourceClickGesture.cs",
+      "bytes": 4726,
+      "sha256": "ff72fd5f9bc4c5eaf8d1468e9cba8bc3ca0e68b40c46f82593a42d3a7621052e"
+    },
+    {
+      "path": "client/World/SourceGroundSampler.cs",
+      "bytes": 7708,
+      "sha256": "be4247f7c41c80ebc0a8240db7bdffd084a498d575818864e150675c3134f01f"
+    },
+    {
+      "path": "client/World/SourceMaterials.cs",
+      "bytes": 3275,
+      "sha256": "326ff297ec593d35717beed98b078741032a6a553fd99fbeb00ec8f172657541"
+    },
+    {
+      "path": "client/World/SourceModelLoader.cs",
+      "bytes": 13058,
+      "sha256": "3fb7fed33cec0327a9e77feebd28bfa8f28cf8638aeb1026dcd53a30686c0a84"
+    },
+    {
+      "path": "client/World/SourceRenderOrder.cs",
+      "bytes": 2627,
+      "sha256": "e489cfe83386a9968d8fe3f50f38b337c342f0d5706c2ecb56181413114abc53"
+    },
+    {
+      "path": "client/World/SourceSpellEffects.cs",
+      "bytes": 15245,
+      "sha256": "7b5abfdd1df844687185a10315cf4dd0a92a184edefb46933f8910c1fb6d5601"
+    },
+    {
+      "path": "shared/AdventureMovementProtocol.cs",
+      "bytes": 1961,
+      "sha256": "c4d04d1d84571303351a9fc6e3a0146fde6a10b4ed06fc8098b7ab7ec037bb88"
+    },
+    {
+      "path": "shared/AdventureProtocol.cs",
+      "bytes": 3187,
+      "sha256": "9ab20a0460bb44cd26f01a9e4317473b685e38ee7c7dc21a3118cd8cb7b1bbd2"
+    },
+    {
+      "path": "shared/BusinessProtocol.cs",
+      "bytes": 3360,
+      "sha256": "bbd6346ad1fcb56cff07fb31fea09a898468ba56b41b4ff641440bcebc7aa87f"
+    },
+    {
+      "path": "shared/FrameCodec.cs",
+      "bytes": 1804,
+      "sha256": "c2459a821d2026bdd2cea6f6b243c708e83a8126b91adb604d74a6a353562bdc"
+    },
+    {
+      "path": "shared/Jianxia2.Shared.csproj",
+      "bytes": 186,
+      "sha256": "b74e2ed65b0ed73188135dd3ff266ab11d29d0d4b990a473f6e467ec097aa497"
+    },
+    {
+      "path": "shared/LegacyCodec.cs",
+      "bytes": 3394,
+      "sha256": "54b61d74e19fdf7f2ac03544e78c786d53facebbe4c675f1907af235febf4e17"
+    },
+    {
+      "path": "shared/NativeCombatProtocol.cs",
+      "bytes": 1255,
+      "sha256": "fba57ccec4335282879eac08424dc1743354b6a18caae859d58be93a9999b1b4"
+    },
+    {
+      "path": "shared/NavigationMesh.cs",
+      "bytes": 14520,
+      "sha256": "8506abeb6502efbcabdcded26d31907b8ec48b9d44234a4ef27bf0d417a7b576"
+    },
+    {
+      "path": "shared/PasswordCredentials.cs",
+      "bytes": 801,
+      "sha256": "3dd3f5a7da7eb92580ff7554413e74ae8572e406d7850c3e8ca8490f8dd25f0f"
+    },
+    {
+      "path": "shared/PlayerGrowthProtocol.cs",
+      "bytes": 3926,
+      "sha256": "4a0e6c7e0b60c3834ff75d7fdc6b1ec56c3627d002341ef495e16c48d414d19d"
+    },
+    {
+      "path": "shared/ProgressionProtocol.cs",
+      "bytes": 2192,
+      "sha256": "27090aee9154ea538c403248fe008d8b54d087dad16327b8b68fde7caad78d61"
+    },
+    {
+      "path": "shared/Protocol.cs",
+      "bytes": 18126,
+      "sha256": "301816c267f05e5bde9b9558b9a0f833bf0a1e62926ed5b555849982d16e6a21"
+    },
+    {
+      "path": "shared/RuntimeConfigurationProtocol.cs",
+      "bytes": 689,
+      "sha256": "e52e4af6e59f65f1cc601cf78afee01371ea177957b80764f39eb1f095771a1e"
+    },
+    {
+      "path": "shared/SocialProtocol.cs",
+      "bytes": 3596,
+      "sha256": "9a68f5f06db6f2d1f604c8f824fbf47dbc7117a9fc3c55b007085662dcd34595"
+    },
+    {
+      "path": "shared/TrainingProtocol.cs",
+      "bytes": 1484,
+      "sha256": "00ae4705894b9e5328f6a36d10d8fbc3f6ac663cb68a5ce109bfd42958f79253"
+    },
+    {
+      "path": "shared/WantedCombatProtocol.cs",
+      "bytes": 5155,
+      "sha256": "73d341f966c6f108298ba1652afeecf7f7b0eea9a9cb84f7c12c25cf0fa820f5"
+    },
+    {
+      "path": "shared/WantedLifecycleProtocol.cs",
+      "bytes": 3959,
+      "sha256": "3b48c6be75fa4142f8a46169c6bc91ecf6f02e803ce15d9bafbe01af50f93c90"
+    },
+    {
+      "path": "shared/WantedProtocol.cs",
+      "bytes": 1852,
+      "sha256": "b1462fb96676f5d7ef9424e63437059260ded8817c249b7743a189eaa3600496"
+    },
+    {
+      "path": "shared/WantedRecoveryProtocol.cs",
+      "bytes": 2635,
+      "sha256": "2cede88fd5b37d48c126cae5c9b9d2eb4bf1e57a2168882be4043eccadd0a664"
+    },
+    {
+      "path": "shared/WantedTurnInProtocol.cs",
+      "bytes": 2486,
+      "sha256": "16c29d1468d21efacaca98f3c473e1ebfc9f3ce2375e0271a47f060e8b391c4f"
+    },
+    {
+      "path": "shared/WantedWarrantProtocol.cs",
+      "bytes": 3101,
+      "sha256": "1aeae0409ae06c2c01c98cdf3a014e45365abce72b01721760bb4ef2b90fc4df"
+    }
+  ],
+  "regressions": {
+    "normalWire": 42,
+    "normalController": 10,
+    "training": {
+      "assertions": 42,
+      "clips": {
+        "idle": 2.5333335399627686,
+        "attack": 1,
+        "hurt": 1,
+        "death": 1.3333333730697632
+      },
+      "createdScenes": 3,
+      "releasedScenes": 3,
+      "engine": "4.6.3-stable (official)",
+      "limits": "scripted loopback transport and real local original models; real server and mouse acceptance separate"
+    },
+    "commands": "review-fix-r4/commands.json",
+    "logObservations": "review-fix-r4/log-observations.json",
+    "trainingUiLimit": "Retained loginbg.png import errors are recorded; passing42 clip/controller assertions are not a training UI visual pass."
+  },
+  "reviewFixes": [
+    "Independent source-skill hold preserves newer training owner while ordinary hurt/death timers resume",
+    "Loaded source closure proof travels with importer inputs, cache and weak instance association",
+    "Detached animation/effect nodes retire and repeated reentry returns node counts to baseline",
+    "Training synthetic peer explicitly handles disabled CreationCatalogRequest2000"
+  ],
+  "historicalVersion": {
+    "headlessAssertions": 52,
+    "renderAssertions": 59,
+    "dll": {
+      "path": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "sha256": "97a1d3f1922eed8c83f6081478ab0269a7b3e86d32221c4959b44e4762129e2a"
+    },
+    "evidence": "render-desktop-r1/launch-manifest.json",
+    "sourceArchive": "analysis-inputs/school-skills-20261006/client-vfx/history/luohan59-source/manifest.json",
+    "binaryArchive": "analysis-inputs/school-skills-20261006/client-vfx/history/luohan59-binaries"
+  },
+  "claimsNotMade": [
+    "Complete GS35 skill",
+    "Cross-version stage mapping",
+    "Native Unity AnimationClip.length or original idle switch timing",
+    "Real authenticated server skill pass",
+    "Full-skill video pass",
+    "Pixel-identical comparison to native original Unity runtime"
+  ],
+  "documentationUpdatedAfterRender": "Only README changed after render; every executed C# and resource byte still matches the preserved launch manifest."
+}

@@ -1,0 +1,49 @@
+using System.Text.Json;
+using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.BusinessHost.WantedQuest;
+using Jianxia2.BusinessScripts;
+namespace Jianxia2.BusinessHost;
+
+internal sealed partial class BusinessStore
+{
+    // The live owner must hold the BusinessServer serialization gate. Unlike
+    // stopped imports this never replaces OnlineState or LearningState references.
+    internal uint CreateAdventurePlayer(string account, string key, string nonceHash, string requestHash, string name, uint appearanceId, string gender,
+        DateTimeOffset now, Func<long, int, Action> prepareMembership)
+    {
+        if (PendingWantedMapEntry is not null) throw new InvalidOperationException("adventure_existing_map_entry_pending");
+        Validate(State);
+        var next = JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State, Json), Json)!;
+        uint id = next.NextCharacterId, nextId = checked(id + 1);
+        var owned = new OwnedCharacter(id, account, name, AdventureInitialPolicy.ProvenanceKind, AdventureInitialPolicy.Provenance, []);
+        var actor = new LearningActor { Id = id, Generation = 1, Level = AdventureInitialPolicy.InitialLevel, Potential = 0,
+            Map = AdventureInitialPolicy.Spawn.Map, X = AdventureInitialPolicy.Spawn.ScriptX, Y = AdventureInitialPolicy.Spawn.ScriptY,
+            Economy = new() { Cash = 0, ForgetTask1941 = 0, Skill3Recipes = [] }, Travel = new() { FightState = 0, PartyId = null, InteractionDomain = "owned-npc-only" } };
+        var player = AdventureInitialPolicy.NewPlayer(id, now, appearanceId, gender);
+        var receipt = new StoredAdventureCreation { Account = account, NonceSha256 = nonceHash, RequestSha256 = requestHash, Name = name,
+            CharacterId = id, CharacterGeneration = 1, AppearanceId = appearanceId, Gender = gender, PolicyId = player.PolicyId,
+            PolicySha256 = player.PolicySha256, CreatedUtc = now };
+        next.Characters.Add(id, owned); next.Gameplay.Actors.Add(id, actor); next.AdventurePlayers.Add(id, player); next.AdventureCreations.Add(key, receipt); next.NextCharacterId = nextId;
+        // Write() also removes resolved arrivals. Remove them from this private
+        // proposal first so the exact old-owner deletions are prepared before the
+        // durable write and can be mirrored without allocation after success.
+        var resolved = WantedMapEntryPersistence.RemoveResolved(next);
+        Validate(next); ValidateHeldDomain(next); OnlineSnapshotCapacity.RequireImportRoom(next);
+        if (AdventureCreationService.SectionBytes(next) + AdventureInitialPolicy.CreationAdmissionReserveBytes > AdventureInitialPolicy.MaximumSectionBytes ||
+            !OnlineSnapshotCapacity.CanAdmit(next, AdventureInitialPolicy.CreationAdmissionReserveBytes) || !OnlineSnapshotCapacity.CanAdmitActor(next, 1024))
+            throw new InvalidDataException("adventure_creation_capacity");
+        State.Characters.EnsureCapacity(State.Characters.Count + 1);
+        State.Gameplay.Actors.EnsureCapacity(State.Gameplay.Actors.Count + 1);
+        State.AdventurePlayers.EnsureCapacity(State.AdventurePlayers.Count + 1);
+        State.AdventureCreations.EnsureCapacity(State.AdventureCreations.Count + 1);
+        Action commitMembership = prepareMembership(id, actor.Map) ?? throw new InvalidOperationException("adventure_membership_preparation_missing");
+        Write(next);
+        // Everything below is preallocated and has no business validation/callback
+        // beyond the trusted prepared HashSet add. No source script is invoked.
+        State.Characters.Add(id, owned); State.Gameplay.Actors.Add(id, actor);
+        State.AdventurePlayers.Add(id, player); State.AdventureCreations.Add(key, receipt); State.NextCharacterId = nextId;
+        foreach (var movement in resolved) State.WantedMapEntries.Remove(movement.CharacterId);
+        commitMembership();
+        return id;
+    }
+}

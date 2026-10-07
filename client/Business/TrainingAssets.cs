@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using Jianxia2.Client.World;
 namespace Jianxia2.Client.Business;
 
 // Exact six-file closure from the accepted, pinned avatar evidence. Local reads
@@ -16,6 +17,8 @@ internal static class TrainingAssets
         ("textures/4b84bbe1fba37b93.png",34050,"4b84bbe1fba37b93ca8c5fe6ad1d3e21e3068fc6f93cbce751403efed45ed93e"),
         ("textures/3ed8a31e4e6956c4.png",23511,"3ed8a31e4e6956c44690e59a690a60ca938e06ddf952d86504f75daec44f5e95")
     ];
+    // Checks the actual imported instance closure, including cache hits. Disk files cannot replace that proof.
+    internal static bool IsExactLoadedAvatar(Godot.Node3D model)=>SourceModelLoader.HasExactLoadedSource(model,Model,Files);
     internal static void Verify(string project, CancellationToken stop)
     {
         string root = Path.GetFullPath(project).TrimEnd(Path.DirectorySeparatorChar);

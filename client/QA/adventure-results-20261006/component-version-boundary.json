@@ -1,0 +1,11 @@
+{
+  "componentRunDll": "d3a69a4063ce9d498c78eeedc986383f9f46946df74c95d31f6ace1f5b474b74",
+  "normalRunDll": "4823ff1314ec15b7a0a0d03a5dd59364f73ef2fc278cdb58dd6a859a3f47aebf",
+  "componentFileDifferences": [],
+  "laterNormalQaChanges": [
+    "client/Business/AdventureMovementController.cs",
+    "client/QA/AdventureLiveAcceptance.cs",
+    "client/QA/AdventureLiveControllerAcceptance.cs"
+  ],
+  "meaning": "The original visual component source/resource closure is separate from the later normal-input diagnostic QA. Old component PNGs retain their actual DLL identity."
+}

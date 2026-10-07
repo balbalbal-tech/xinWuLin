@@ -1,0 +1,250 @@
+using System;
+using CodeShare;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+public class HealthComponent
+{
+	private enum SoundType
+	{
+		hit,
+		die
+	}
+
+	public enum SpellBuffEvent
+	{
+		OnHit,
+		OnHited,
+		OnAffect,
+		OnAffected,
+		OnStrike,
+		OnStriked,
+		OnHurt,
+		OnHurted,
+		OnAttachBuff,
+		OnDetachBuff,
+		OnRefreshTime,
+		CanApplyEffect,
+		Count
+	}
+
+	private bool m_IsHero;
+
+	private UnitController m_UnitController;
+
+	public void ConfigureComponent(UnitController unitController)
+	{
+		m_UnitController = unitController;
+		m_IsHero = Hero.Instance.Guid == unitController.Guid;
+	}
+
+	private void PlaySound(SoundType type, uint m_spellId = 0u, uint modleid = 0u)
+	{
+		string text = string.Empty;
+		if (m_spellId != 0)
+		{
+			Spell_Cast entry = DBMgr.Instance.tblSpellCast.GetEntry(m_spellId);
+			if (entry != null)
+			{
+				text = entry.spellSoundCatalog;
+			}
+		}
+		if (!string.IsNullOrEmpty(text))
+		{
+			AudioController.Play(text);
+		}
+		ModleSound entry2 = DBMgr.Instance.tblModleSound.GetEntry(modleid);
+		if (entry2 != null)
+		{
+			switch (type)
+			{
+			case SoundType.hit:
+				AudioController.Play(entry2.hitsound);
+				break;
+			case SoundType.die:
+				AudioController.Play(entry2.diesound);
+				break;
+			}
+		}
+	}
+
+	public void OnNetDamage(UnitController attacker, CombatLog combatLog, string sfx)
+	{
+		//IL_02b2: Unknown result type (might be due to invalid IL or missing references)
+		if (m_UnitController == null)
+		{
+			return;
+		}
+		bool flag = false;
+		if (combatLog.m_damage != 0L)
+		{
+			if (m_UnitController is CreatureController || m_UnitController is PlayerController)
+			{
+				CharPrototype proto = m_UnitController.GetLocatable<Unit>().GetProto();
+				PlaySound(SoundType.hit, combatLog.m_spellId, proto.modelId);
+			}
+			if (m_UnitController.GetLocatable<Unit>().HP + combatLog.m_damage > 0)
+			{
+				if (AppGame.Instance.IsAutoControl && combatLog.m_defender == Hero.Instance.Guid && combatLog.m_attacker.TID == 11)
+				{
+					PlayerController playerController = m_UnitController as PlayerController;
+					if (!(playerController == null) && playerController.GetChoosedTargetId().TID != 11)
+					{
+						LocatableController locatableController = AppGame.Instance.GetLocatableController(combatLog.m_attacker);
+						if (locatableController != null)
+						{
+							UnitController parent = locatableController as UnitController;
+							Hero.Instance.Controller.ShowChoosedEffect(parent, display: true, force: false);
+						}
+					}
+				}
+				if (combatLog.m_attacker == Hero.Instance.Guid || combatLog.m_defender == Hero.Instance.Guid)
+				{
+					if (m_UnitController != null)
+					{
+						// M5: UnitIcon2DManager(头顶图标) 未移植
+						//UnitIcon2DManager.Instance.ShowUnitIconByOp(m_UnitController, 15f);
+					}
+					if (SpellMgr.Instance.GetSpellPrototype(combatLog.m_spellId, out var pSpellProto))
+					{
+						if (pSpellProto.sliList[0].sciInfo != null)
+						{
+							AppGame.Instance.PlayAudio(pSpellProto.sliList[0].sciInfo.spellNameSfx);
+						}
+						foreach (SpellLevelEffectPrototype slei in pSpellProto.sliList[0].sleiList)
+						{
+							if (Utils.BIT_ISSET(slei.sleiInfo.spellEffectLabels, 3))
+							{
+								flag = true;
+								break;
+							}
+						}
+					}
+				}
+			}
+			else
+			{
+				PlayerController playerController2 = m_UnitController as PlayerController;
+				if (playerController2 != null)
+				{
+					playerController2.SetInCombat(InCombat: false);
+				}
+			}
+			if (!string.IsNullOrEmpty(sfx))
+			{
+				UnitController controller = AppGame.Instance.GetController<UnitController>(combatLog.m_defender);
+				if (controller != null)
+				{
+					if (controller.allGOs.TryGetValue("$hit", out var value))
+					{
+						string[] array = sfx.Split(';');
+						for (int i = 0; i < array.Length; i++)
+						{
+							string[] array2 = array[i].Split('|');
+							GameObject gameObjectInChildren = X0.GetGameObjectInChildren(value, array2[1]);
+							if ((Object)(object)gameObjectInChildren != (Object)null)
+							{
+								gameObjectInChildren.transform.rotation = Quaternion.identity;
+								// M5: SfxMgr(依赖 AssetContextCancelable 未移植) → AddressableManager 等价替代
+								AddressableManager.Instance.Instantiate(array2[0], gameObjectInChildren, delegate(GameObject sfxt)
+								{
+									//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+									sfxt.transform.rotation = Quaternion.identity;
+								});
+							}
+							else
+							{
+								Debug.LogErrorFormat("{0} $hit.{1} not found.", new object[2]
+								{
+									controller.locatable().Name,
+									array2[1]
+								});
+							}
+						}
+					}
+					else
+					{
+						Debug.LogErrorFormat("{0} $hit not found.", new object[1] { controller.locatable().Name });
+					}
+				}
+			}
+		}
+		if (combatLog.m_defender == Hero.Instance.Guid)
+		{
+			LocatableController locatableController2 = AppGame.Instance.GetLocatableController(combatLog.m_attacker);
+			if (locatableController2 != null)
+			{
+				CreatureController creatureController = locatableController2 as CreatureController;
+				if (creatureController != null && (Utils.BIT_ISSET(creatureController.m_Creature.GetProto().charSpecial, 0) || creatureController.m_Creature.IsBOSS()) && GameState.Instance.MapInfo.type == 23)
+				{
+					AutoState.Instance.Attackplayer = creatureController;
+				}
+			}
+		}
+		BattleTipType battleTipType = BattleTipType.Attack;
+		int attackResult = combatLog.m_attackResult;
+		bool flag2 = true;
+		battleTipType = attackResult switch
+		{
+			2 => (combatLog.m_defender == Hero.Instance.Guid) ? BattleTipType.BeAttack : BattleTipType.Attack, 
+			4 => (!(combatLog.m_defender == Hero.Instance.Guid)) ? BattleTipType.Fatal : BattleTipType.BeFatal, 
+			7 => (!(combatLog.m_defender == Hero.Instance.Guid)) ? BattleTipType.Bounce : BattleTipType.BeBounce, 
+			1 => (!(combatLog.m_defender == Hero.Instance.Guid)) ? BattleTipType.Dodge : BattleTipType.PlayerDodge, 
+			3 => (!(combatLog.m_defender == Hero.Instance.Guid)) ? BattleTipType.CriticalStrike : BattleTipType.BeCriticalStrike, 
+			13 => BattleTipType.Recover, 
+			14 => (!(combatLog.m_defender == Hero.Instance.Guid)) ? BattleTipType.BeResist : BattleTipType.Resist, 
+			15 => BattleTipType.FunnySport, 
+			_ => (combatLog.m_defender == Hero.Instance.Guid) ? BattleTipType.BeAttack : BattleTipType.Attack, 
+		};
+		if (!flag2)
+		{
+			return;
+		}
+		PlayerController playerController3 = m_UnitController as PlayerController;
+		// M5: TransportManager(过场) 未移植
+		if ((!(playerController3 != null) || !m_UnitController.IsDead()))
+		{
+			// M5: 飘字 UI（MessageManager.PopBattleTip）未移植，注释
+			//int num = 0;
+			//if (flag)
+			//{
+			//	num = 1;
+			//}
+			//if (Math.Abs((int)combatLog.m_damage) > m_UnitController.GetLocatable<Unit>().HP)
+			//{
+			//	MessageManager.Instance.PopBattleTip(battleTipType, -(int)m_UnitController.GetLocatable<Unit>().HP, m_UnitController, attacker.CurSubSkillid, num);
+			//}
+			//else
+			//{
+			//	MessageManager.Instance.PopBattleTip(battleTipType, (int)combatLog.m_damage, m_UnitController, attacker.CurSubSkillid, num);
+			//}
+		}
+	}
+
+	public void Die(ObjGUID killerGuid)
+	{
+		if (m_UnitController is CreatureController || m_UnitController is PlayerController)
+		{
+			CharPrototype proto = m_UnitController.GetLocatable<Unit>().GetProto();
+			PlaySound(SoundType.die, 0u, proto.modelId);
+		}
+		m_UnitController.m_AnimationComponent.EnterState(STATE_ID.Dead);
+		m_UnitController.ResetShadowSize(0f);
+		MPEventArgs e = new MPEventArgs();
+		e.Type = MPETypes.REMOVE_OBJECT;
+		e.Params.Add(m_UnitController.Guid);
+		MPEventManager.Instance.AddNewEvent(e);
+	}
+
+	public void Revive()
+	{
+		if (m_IsHero)
+		{
+			Form.SafeClose(FormType.FORM_TYPE_RELIVE);
+		}
+		m_UnitController.CreateShadow();
+		m_UnitController.m_AnimationComponent.EnterState(STATE_ID.Normal_Stand);
+		// M5: UnitIcon2DManager 未移植
+		//UnitIcon2DManager.Instance.HidePlyaerInfo(isShow: true, m_UnitController.Guid, 2);
+	}
+}

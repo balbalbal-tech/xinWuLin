@@ -8,6 +8,7 @@ using Jianxia2.BusinessHost.MonsterConfiguration;
 using Jianxia2.BusinessHost.WantedCombat;
 using Jianxia2.BusinessHost.WantedRecovery;
 using Jianxia2.BusinessHost.PlayerGrowth;
+using Jianxia2.BusinessHost.Adventure;
 namespace Jianxia2.BusinessHost;
 
 internal sealed class LocalAccount
@@ -40,6 +41,9 @@ internal sealed class OnlineState
     public Dictionary<uint,StoredWantedWarrantState> WantedWarrants{get;set;}=[];
     public Dictionary<uint,StoredWantedRecovery> WantedRecoveries{get;set;}=[];
     public Dictionary<uint,StoredPlayerGrowth> PlayerGrowth{get;set;}=[];
+    // Explicit fresh-player policy; old imports receive no inferred actor values.
+    public Dictionary<uint,StoredAdventurePlayer> AdventurePlayers{get;set;}=[];
+    public Dictionary<string,StoredAdventureCreation> AdventureCreations{get;set;}=[];
 }
 public sealed class ImportedEconomy
 {
@@ -81,7 +85,7 @@ internal sealed partial class BusinessStore:IDisposable
         if(s.Gameplay.Parties is not{Count:0}||s.Gameplay.WorldProfile!=TransferWorldCatalog.PackageSha256)throw new InvalidDataException("online_party_profile_unsupported");
         foreach(var p in s.Accounts){var a=p.Value;if(a is null||p.Key!=a.Username||!AccountNameValid(a.Username)||a.Iterations!=PasswordCredentials.Iterations||Convert.FromBase64String(a.Salt).Length!=16||Convert.FromBase64String(a.PasswordHash).Length!=32)throw new InvalidDataException("online_account_schema");}
         HashSet<string> names=new(StringComparer.OrdinalIgnoreCase);
-        foreach(var p in s.Characters){var c=p.Value;if(c is null||c.Id!=p.Key||c.Id<1||c.Id>=s.NextCharacterId||!CharacterNameValid(c.Name)||c.ProvenanceKind is not("new-test-fixture" or "trusted-existing-state")||c.ProvenanceDescription.Length is <1 or >512||c.AuthorizedBusinessNpcs is null||c.AuthorizedBusinessNpcs.Count>1||c.AuthorizedBusinessNpcs.Any(n=>n!=NpcLearningService.LiFengShou.Token.Key)||!names.Add(c.Name)||!s.Accounts.ContainsKey(c.Account)||!s.Gameplay.Actors.TryGetValue(c.Id,out var a)||a.Generation!=1||a.Travel?.PartyId is not null||!WantedLifecycleWorlds.All.Contains(a.Map))throw new InvalidDataException("online_character_ownership");}
+        foreach(var p in s.Characters){var c=p.Value;if(c is null||c.Id!=p.Key||c.Id<1||c.Id>=s.NextCharacterId||!CharacterNameValid(c.Name)||c.ProvenanceKind is not("new-test-fixture" or "trusted-existing-state" or AdventureInitialPolicy.ProvenanceKind)||c.ProvenanceDescription.Length is <1 or >512||c.AuthorizedBusinessNpcs is null||c.AuthorizedBusinessNpcs.Count>1||c.AuthorizedBusinessNpcs.Any(n=>n!=NpcLearningService.LiFengShou.Token.Key)||!names.Add(c.Name)||!s.Accounts.ContainsKey(c.Account)||!s.Gameplay.Actors.TryGetValue(c.Id,out var a)||a.Generation!=1||a.Travel?.PartyId is not null||!WantedLifecycleWorlds.All.Contains(a.Map))throw new InvalidDataException("online_character_ownership");}
         if(s.Gameplay.Actors.Count!=s.Characters.Count||s.Characters.Values.GroupBy(c=>c.Account).Any(g=>g.Count()>4))throw new InvalidDataException("online_character_membership");
         if(MetadataBytes(s)>MetadataLimit)throw new InvalidDataException("online_metadata_budget");
         TrainingService.Validate(s.Training,s);
@@ -93,6 +97,7 @@ internal sealed partial class BusinessStore:IDisposable
         WantedWarrantService.Validate(s);
         WantedRecoveryService.Validate(s);
         PlayerGrowthService.Validate(s);
+        AdventureCreationService.Validate(s);
     }
     internal void Save(){PendingWantedMapEntry?.Capture(State);Write(State);}
     private void Write(OnlineState state)

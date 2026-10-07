@@ -28,6 +28,16 @@ public partial class BusinessMain
             await peer.Accept(); var auth = (await peer.Read(Op.AuthLogin)).Json<AuthRequest>();
             await peer.Send(Op.AuthResult, new AuthResult { RequestId = auth.RequestId, Success = true, RuntimeMode = "gs-business-lua55-online-v1", Characters = [new() { Id = 1, Name = "本人业务角色", Level = 90, MapId = 100 }] });
             await Until(() => _authenticated && _ui.Page == "characters");
+            // This retained imported-character fixture has no normal-player creation policy.
+            // Match the current typed server-disabled catalog before the unchanged select/events flow.
+            var catalog = (await peer.Read(AdventureOp.CreationCatalogRequest)).Json<EmptyRequest>();
+            await peer.Send(AdventureOp.CreationCatalog, new AdventureCreationCatalog
+            {
+                RequestId = catalog.RequestId, Enabled = false, CanCreate = false, Code = "adventure_not_enabled",
+                MaximumCharacters = 4, OwnedCharacters = 1, PolicyId = "", PolicyVersion = 0, PolicySha256 = "", Choices = []
+            });
+            await Until(() => _pendingAdventureCatalog is null && _adventureCatalog is not null);
+            Check(_adventureCatalog is { Enabled: false, CanCreate: false, Code: "adventure_not_enabled" }, "typed_disabled_creation_catalog_preserves_imported_training_fixture");
             EnterTraining(); Check(!_inTraining, "character_selection_required_for_training");
             OnRequest(Op.CharacterSelect, new CharacterSelectRequest { CharacterId = 1 }); var select = (await peer.Read(Op.CharacterSelect)).Json<CharacterSelectRequest>();
             await peer.Send(Op.Result, new ActionResult { RequestId = select.RequestId, RequestOpcode = Op.CharacterSelect, Success = true });

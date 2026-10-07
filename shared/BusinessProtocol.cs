@@ -21,6 +21,8 @@ public static class BusinessPresentationContract
 }
 public sealed record BusinessActorState:Versioned
 {
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public AdventurePlayerSummary? Adventure{get;init;}
     public BusinessPresentationStation? PresentationStation{get;init;}
     public string RuntimeMode{get;init;}="gs-business-lua55-online-v1";public uint CharacterId{get;init;}public int Generation{get;init;}public string Name{get;init;}="";public string InitializationProvenance{get;init;}="";public int Level{get;init;}
     public int GsMap{get;init;}public string MapName{get;init;}="";public int X{get;init;}public int Y{get;init;}public string CoordinateSpace{get;init;}="GS script integers; no 3D projection verified";

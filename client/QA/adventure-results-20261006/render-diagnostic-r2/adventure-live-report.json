@@ -1,0 +1,54 @@
+{
+  "success": false,
+  "errorType": "InvalidOperationException",
+  "failedCheck": "server_arrived_at_click_destination",
+  "cases": [
+    "actual_rendering_required",
+    "01-original-login_real_rendered_pixels",
+    "01-original-login_capture_saved",
+    "registered_empty_account_catalog",
+    "02-original-creator_real_rendered_pixels",
+    "02-original-creator_capture_saved",
+    "saved_creation_result_received",
+    "03-original-selector_real_rendered_pixels",
+    "03-original-selector_capture_saved",
+    "server_new_player_without_school",
+    "original_map_and_four_part_player",
+    "five_actual_world_npcs",
+    "04-original-quanzhou-idle_real_rendered_pixels",
+    "04-original-quanzhou-idle_capture_saved",
+    "camera_ground_round_trip_within_original_tolerance",
+    "ground_click_outside_original_ui",
+    "mouse_destination_did_not_teleport",
+    "05-original-player-running_real_rendered_pixels",
+    "05-original-player-running_capture_saved"
+  ],
+  "captures": [
+    {
+      "name": "01-original-login",
+      "colors": 8700,
+      "pixelSha256": "6b43778282a1abc665875eab4f5e932489199b795d6f8a6caf2171eb5c89de30"
+    },
+    {
+      "name": "02-original-creator",
+      "colors": 3058,
+      "pixelSha256": "94e5da69fe92db776a1d6d05721970eeaa2170851e3c8a26aecdb3e0fd3ee639"
+    },
+    {
+      "name": "03-original-selector",
+      "colors": 1297,
+      "pixelSha256": "d422552a6b4a27f4d9ef6b823cac0c9b9a01b94931cfe959fe43104be152c4ac"
+    },
+    {
+      "name": "04-original-quanzhou-idle",
+      "colors": 7187,
+      "pixelSha256": "ee4ae6bda377497b5114516039c87df9450412de47553760dd392e68280a94bc"
+    },
+    {
+      "name": "05-original-player-running",
+      "colors": 7192,
+      "pixelSha256": "e501b487e0f4cabce2a09940b1304d8f1b352517a9aa44daf067680058d77629"
+    }
+  ],
+  "limits": "Partial rendered production-host run. No full-flow pass is claimed."
+}

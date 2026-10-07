@@ -1,0 +1,12 @@
+{
+  "exitCode": 0,
+  "command": [
+    "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+    "build",
+    "server/Jianxia2.Server.csproj",
+    "-m:1",
+    "--disable-build-servers",
+    "/p:UseSharedCompilation=false"
+  ],
+  "purpose": "Compile unchanged default server with additive shared/BusinessHost changes; no server process launched"
+}

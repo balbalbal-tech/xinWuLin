@@ -1,0 +1,266 @@
+{
+  "createdUtc": "2026-10-07T01:49:47.469497+00:00",
+  "status": "CLICK_ONLY_ADVENTURE_VERIFIED_LEGACY_DEFAULT_RUNTIME_NOT_RUN",
+  "scope": "Remove unsolicited directional-key movement; retain ordinary ground click and explicit manual stop",
+  "candidate": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006",
+  "toolProfile": {
+    "path": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/analysis-inputs/player-onboarding-20261006/ADVENTURE_TOOLS.json",
+    "sha256": "baa6cef66b615bd6da2cf1ae23eddc1db147ecd871a5b6763a3c5ee62ec43ee1"
+  },
+  "build": {
+    "exit": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "wireAssertions": 42,
+  "headlessControllerAssertions": 10,
+  "actualRenderedProductionHost": {
+    "success": true,
+    "assertions": 102,
+    "captures": 7,
+    "clientExit": 0,
+    "hostExit": 0,
+    "inputMethod": "Godot Input.ParseInputEvent; actual production controller and TCP host, no imported/seeded character",
+    "clickTargetError": 0.0013580322,
+    "clickTolerance": 0.01,
+    "heldKeyEvidence": [
+      {
+        "key": "W",
+        "heldFrames": 20,
+        "heldSeconds": 0.4593617,
+        "physicalHeld": true,
+        "gatesOpen": true,
+        "moveRequests": 0
+      },
+      {
+        "key": "A",
+        "heldFrames": 20,
+        "heldSeconds": 0.4551614,
+        "physicalHeld": true,
+        "gatesOpen": true,
+        "moveRequests": 0
+      },
+      {
+        "key": "S",
+        "heldFrames": 21,
+        "heldSeconds": 0.4697792,
+        "physicalHeld": true,
+        "gatesOpen": true,
+        "moveRequests": 0
+      },
+      {
+        "key": "D",
+        "heldFrames": 19,
+        "heldSeconds": 0.4751285,
+        "physicalHeld": true,
+        "gatesOpen": true,
+        "moveRequests": 0
+      },
+      {
+        "key": "Up",
+        "heldFrames": 20,
+        "heldSeconds": 0.4583638,
+        "physicalHeld": true,
+        "gatesOpen": true,
+        "moveRequests": 0
+      },
+      {
+        "key": "Left",
+        "heldFrames": 19,
+        "heldSeconds": 0.4713797,
+        "physicalHeld": true,
+        "gatesOpen": true,
+        "moveRequests": 0
+      },
+      {
+        "key": "Down",
+        "heldFrames": 19,
+        "heldSeconds": 0.4647008,
+        "physicalHeld": true,
+        "gatesOpen": true,
+        "moveRequests": 0
+      },
+      {
+        "key": "Right",
+        "heldFrames": 20,
+        "heldSeconds": 0.4660509,
+        "physicalHeld": true,
+        "gatesOpen": true,
+        "moveRequests": 0
+      }
+    ]
+  },
+  "defaultLegacyRuntime": {
+    "status": "NOT_RUN",
+    "report": "client/QA/adventure-results-20261006/legacy-click-only-r1/preflight.NOT_RUN.json"
+  },
+  "binaries": {
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "1177d95ba6f9af1977350396354a0a5912aa81d58889d5cf30cd5fc33c535591",
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "289d5df854e46a0d5a5995e39398d47e891b7c0bd8c46beb06882c5868c7f7bf",
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "5581066747c3df169cc01b68bdd13224e9f0409e7cb28844997a87a6cfa97d78",
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-player-onboarding-20261006/server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll": "5581066747c3df169cc01b68bdd13224e9f0409e7cb28844997a87a6cfa97d78",
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/runtime/player-growth-native-api1-20261006/production-r1/libbusiness_lua.so": "90bdb6295f36c7107eaa3ef2bc1566df860bd815473f570cabfc70348dea91c0"
+  },
+  "binaryStability": true,
+  "changedSourceMirrors": [
+    {
+      "path": "client/Main.cs",
+      "onboardingSha256": "274f8bebb26b5345b31e027cd8700e37ce74cfd91ea1ae300176d3d9568c18c5",
+      "starterStorySha256": "274f8bebb26b5345b31e027cd8700e37ce74cfd91ea1ae300176d3d9568c18c5",
+      "identical": true
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "onboardingSha256": "788341bc720c042a806d7cd625c4bc3d7782b6aed93d0efb2b99dc956bd42709",
+      "starterStorySha256": "0cbb360ece7b8bc4839bbccb09202e595bd840828eaf7cff4a56159e5cb721cc",
+      "identical": false
+    },
+    {
+      "path": "client/Business/AdventureMovementController.cs",
+      "onboardingSha256": "8e06e41ae9d72b37a47284d47bdf52d12d6510c165fb8a3ec512688e3c0164aa",
+      "starterStorySha256": "19fc7f4fa5753b4cc07dcab05df26bd1a6ce2c8d870e8498523825f6637b5714",
+      "identical": false
+    },
+    {
+      "path": "client/Business/AdventureView.cs",
+      "onboardingSha256": "6835b5220e8e71a39724e4b44362e2f91a2ed741c49701318ce1b4c72551a79b",
+      "starterStorySha256": "6835b5220e8e71a39724e4b44362e2f91a2ed741c49701318ce1b4c72551a79b",
+      "identical": true
+    },
+    {
+      "path": "client/QA/Main.Qa.cs",
+      "onboardingSha256": "9c785b4560c11e6c440e5f9e22770aec9e078d685828974e71bc2349413ec55f",
+      "starterStorySha256": "9c785b4560c11e6c440e5f9e22770aec9e078d685828974e71bc2349413ec55f",
+      "identical": true
+    },
+    {
+      "path": "client/QA/AdventureLiveControllerAcceptance.cs",
+      "onboardingSha256": "b6c3211d90a77466371315f82545bbbeb0a702bdee7b028384bd6d00f09c45ec",
+      "starterStorySha256": "b6c3211d90a77466371315f82545bbbeb0a702bdee7b028384bd6d00f09c45ec",
+      "identical": true
+    },
+    {
+      "path": "client/QA/AdventureClientAcceptance.md",
+      "onboardingSha256": "b4de8a490e50eed187567f843f2cb840dcb49cfeaf7c7d30ab0f3923628f599c",
+      "starterStorySha256": "b4de8a490e50eed187567f843f2cb840dcb49cfeaf7c7d30ab0f3923628f599c",
+      "identical": true
+    }
+  ],
+  "sourceManifest": "client/QA/adventure-results-20261006/click-only-checks-r1/source-manifest.json",
+  "newerSourcesThanClientDll": [],
+  "visualReview": "client/QA/adventure-results-20261006/render-click-only-r1/visual-review.json",
+  "visualRestorationComplete": false,
+  "artifacts": [
+    {
+      "path": "client/QA/adventure-results-20261006/click-only-checks-r1/client-build.log",
+      "bytes": 408,
+      "sha256": "7e22a0a4656143a31ccaf95fef07078968bc515f9df0ff8a738b64fd22a09a42"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/click-only-checks-r1/commands.json",
+      "bytes": 1838,
+      "sha256": "b1e50067a56a7cda5d9bcb4e858c32da0327c4947075961cecbc8f64d0aa9828"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/click-only-checks-r1/controller.log",
+      "bytes": 2686,
+      "sha256": "287d1cb38bef6069bf4e769ca96d203ffd7476678461890f1b28fab00acc8d9d"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/click-only-checks-r1/envelope-report.json",
+      "bytes": 534,
+      "sha256": "8786d89e3a0c55e21b7463465f3267b53785e7ffd4c9f512d7f3e0f7fc315b70"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/click-only-checks-r1/source-manifest.json",
+      "bytes": 37875,
+      "sha256": "1c192b358a3d97aeab0caab5d4d13c7dbc83ad46c2431f68dfdae214e9646691"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/click-only-checks-r1/wire-build.log",
+      "bytes": 437,
+      "sha256": "c1b4dcb76a928b18a25081af091c0e1f0228874306fd0fa490614551eddaedae"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/click-only-checks-r1/wire.log",
+      "bytes": 1103,
+      "sha256": "5d3299c15b08c66ed6a8e97a3109abd5efb37fbd2d54bf7919a90ea352094e02"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/render-click-only-r1/01-original-login.png",
+      "bytes": 1009623,
+      "sha256": "8103707578b679f89a60b5c49ca40ebf915a7b2a82c39b7c30dcec625e27ec3a"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/render-click-only-r1/02-original-creator.png",
+      "bytes": 374001,
+      "sha256": "4a72905cb32908a1e63708c59ecab8bfc441d39da03e5d1ad317e26b0885c2b2"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/render-click-only-r1/03-original-selector.png",
+      "bytes": 145218,
+      "sha256": "7a523c0513ba77d6b776a6daef96d2772071928326718102f86938842e34fa99"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/render-click-only-r1/04-original-quanzhou-idle.png",
+      "bytes": 1687559,
+      "sha256": "b9921a24da813270ab365ae2ff1994a6d10d810add8117793e174747b48fcbea"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/render-click-only-r1/05-original-player-running.png",
+      "bytes": 1686331,
+      "sha256": "03c0752427eee88befdc288827873c04b58779c9c6d78a2a889bd7623ffc421d"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/render-click-only-r1/06-original-player-stopped.png",
+      "bytes": 1690243,
+      "sha256": "53ae182f907fc0a33ec42858ab025e14ac5ec703382803057caa6dce248c8800"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/render-click-only-r1/07-persisted-quanzhou-relogin.png",
+      "bytes": 1689953,
+      "sha256": "78bd63de32011f999f09d59df9fc7bafd70007f0eebb826e4e781027e1fee709"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/render-click-only-r1/adventure-live-report.json",
+      "bytes": 6334,
+      "sha256": "a16ae08bb55a7357af2f40e823100aba46aa80653dde2c59b12b20a89cc87d97"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/render-click-only-r1/client-engine.log",
+      "bytes": 6939,
+      "sha256": "4d8d23d10d364ca9bd283e4dab9a878f65f08db5308f8603ef896813e971cbd3"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/render-click-only-r1/exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/render-click-only-r1/movement-diagnostics.json",
+      "bytes": 16675,
+      "sha256": "152bb94cc9d91e0d9c1b0899e3c5eb617c922d9e31f4d4506e74a675d5ccc94a"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/render-click-only-r1/production-host.log",
+      "bytes": 131,
+      "sha256": "4fb0560a9c5fccd7f537d0067ea6a31ef062eaaef04c95c211d1243148fcdda4"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/render-click-only-r1/runner-report.json",
+      "bytes": 2625,
+      "sha256": "a476307326cde9d1144530c0fb06d43807ef11d7b520c41c5a4ac6542f9ae2ac"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/render-click-only-r1/visual-review.json",
+      "bytes": 1245,
+      "sha256": "8f840b2c1b88848aff6d6af7f341a34f45d9ed9afcaa1f3fb8b275e271489026"
+    },
+    {
+      "path": "client/QA/adventure-results-20261006/legacy-click-only-r1/preflight.NOT_RUN.json",
+      "bytes": 986,
+      "sha256": "4e772895efa0f3ae155e0f27ccbe1486b5fc5b30001f8c90627527b7c4208d9d"
+    }
+  ],
+  "publication": "None performed"
+}
