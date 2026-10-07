@@ -1,0 +1,1892 @@
+{
+  "createdUtc": "2026-10-07T08:52:20.268801+00:00",
+  "base": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-female-story-20261007",
+  "projects": [
+    "server-business/ModernLua/Jianxia2.BusinessScripts.csproj",
+    "server-business/Online/Jianxia2.BusinessHost.csproj",
+    "server/GS/ActorInitialization/GsFoundation.ActorInitialization.csproj",
+    "server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj",
+    "server/GS/AsyncStream/GsFoundation.AsyncStream.csproj",
+    "server/GS/AttributeConstruction/GsFoundation.AttributeConstruction.csproj",
+    "server/GS/AttributeFreshReset/GsFoundation.AttributeFreshReset.csproj",
+    "server/GS/CharacterConstruction/GsFoundation.CharacterConstruction.csproj",
+    "server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj",
+    "server/GS/Lifecycle/GsFoundation.Lifecycle.csproj",
+    "server/GS/Pak/Recovered.GsPak.csproj",
+    "server/GS/PassiveAdmission1228/Admission1228.csproj",
+    "server/GS/PassiveRegeneration1228/GsFoundation.PassiveRegeneration1228.csproj",
+    "server/GS/SetupPayload/GsFoundation.SetupPayload.csproj",
+    "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj",
+    "server/GS/SocketStartup/GsFoundation.SocketStartup.csproj",
+    "server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj",
+    "server/Jianxia2.Server.csproj",
+    "shared/Jianxia2.Shared.csproj"
+  ],
+  "files": [
+    {
+      "path": "server/CharacterLifecycle.cs",
+      "sha256": "71c2580e46ddd18056927cc2acddbbaea97f6f903756c92daba9256f5f8d5112",
+      "bytes": 1349
+    },
+    {
+      "path": "server/Commands.cs",
+      "sha256": "a9585a3cd8983b9c82c4f2b819b53161ed59612721b6453ea6251d4bc8885b05",
+      "bytes": 20142
+    },
+    {
+      "path": "server/Dungeons.cs",
+      "sha256": "8a6566ac762d86bcd60fc9e3455f3269a5377b67c5728e25258a493e636676aa",
+      "bytes": 10703
+    },
+    {
+      "path": "server/Economy.cs",
+      "sha256": "ec34cf6afee6d69a01d01642e51b5e48050d1be0571a94f601b846d26d511fea",
+      "bytes": 14077
+    },
+    {
+      "path": "server/GS/ActorInitialization/GsFoundation.ActorInitialization.csproj",
+      "sha256": "64f93460a2a11e5bc300fbcc48d9b4681c4f76b8039f31e8f7b7617a926e57da",
+      "bytes": 855
+    },
+    {
+      "path": "server/GS/ActorInitialization/Recovered_CharacterResetFragment.cs",
+      "sha256": "efd3014785d8c36bfa9ca0eed55b35b1e220b2b8c392036fa3202b4704f1710a",
+      "bytes": 4920
+    },
+    {
+      "path": "server/GS/ActorSubobjects/GsFoundation.ActorSubobjects.csproj",
+      "sha256": "82c53cafe721a7a6333adab3ee7360f8b4cc59314ddd42ff0800b2c5b1460f05",
+      "bytes": 847
+    },
+    {
+      "path": "server/GS/ActorSubobjects/Recovered_NpcIndexSetupFragment.cs",
+      "sha256": "58ce159ca3270a1f50235b78dff24ba838c9b4b96bda0fd4307f2e21cd2d8800",
+      "bytes": 1908
+    },
+    {
+      "path": "server/GS/ActorSubobjects/Recovered_OwnerSubobject.cs",
+      "sha256": "0cfabec20671e41b94ac290f1d3c9e999f84975d0cce0f12de242d6a6e013a07",
+      "bytes": 1968
+    },
+    {
+      "path": "server/GS/AsyncStream/GsFoundation.AsyncStream.csproj",
+      "sha256": "1f81c575cbfe1972c0c61876e7c6be0b44076c387ead1b7f84db37642ffb4ee8",
+      "bytes": 787
+    },
+    {
+      "path": "server/GS/AsyncStream/KG_AsyncSocketStream.cs",
+      "sha256": "b5e893a0f015564abced43684b31d5d227bdd3d33b8407598e8823a51f962ee9",
+      "bytes": 9878
+    },
+    {
+      "path": "server/GS/AsyncStream/New_AsyncBatchField98.cs",
+      "sha256": "179004e32cacd8f19b96c49a3817553f67c0dd775f94ba0c16501d4d6db8ab3b",
+      "bytes": 1486
+    },
+    {
+      "path": "server/GS/AsyncStream/New_AsyncEventBorrow.cs",
+      "sha256": "0fb3c90398a7e9d19335774008446da6981dd99ce818605adf0c01074c76f06a",
+      "bytes": 2176
+    },
+    {
+      "path": "server/GS/AsyncStream/New_AsyncResourceRelease.cs",
+      "sha256": "825ba249e98f36e682127401bae9b7c791394cb0b538c2fea049b6c90afa63c5",
+      "bytes": 5576
+    },
+    {
+      "path": "server/GS/AsyncStream/New_AsyncResourceSession.cs",
+      "sha256": "894ce735cca8f8ee0a9e26960fd714b59a7e443899ecaf63595c1f60ed4b48e2",
+      "bytes": 12245
+    },
+    {
+      "path": "server/GS/AsyncStream/New_InstalledAsyncOwnership.cs",
+      "sha256": "fe5a7a69a13c6f60322544e681df979d54529f2e9c0ec50efe6779de59c8d777",
+      "bytes": 6124
+    },
+    {
+      "path": "server/GS/AsyncStream/New_UnpublishedAsyncArena.cs",
+      "sha256": "9b466dc9cdf95d9f99c95e1d12c208648a973ae7d8f11f0b3d1cda29131e23e8",
+      "bytes": 7994
+    },
+    {
+      "path": "server/GS/AsyncStream/Recovered_AsyncStreamArena.cs",
+      "sha256": "186224219f014981f75b139678ace2d723a0fd7284f77768aa6b5e4f16500f4e",
+      "bytes": 8438
+    },
+    {
+      "path": "server/GS/AttributeConstruction/GsFoundation.AttributeConstruction.csproj",
+      "sha256": "58cfa56daade1b422ba1380b8e1d3208ab042489915e2f94dd8fb4b4c3f6157d",
+      "bytes": 1320
+    },
+    {
+      "path": "server/GS/AttributeConstruction/Recovered_AttributeConstruction.cs",
+      "sha256": "7ee257a8bf963e673f455f26600cfb61c0f8c8506279ab031cf799f6fcb528de",
+      "bytes": 5674
+    },
+    {
+      "path": "server/GS/AttributeConstruction/Recovered_FreshAttributeParts.cs",
+      "sha256": "c3f1203eb1dbbf64ef7bfeccea24e4cb5c2607c6869ce6df7cd3b113173bb580",
+      "bytes": 4811
+    },
+    {
+      "path": "server/GS/AttributeFreshReset/GsFoundation.AttributeFreshReset.csproj",
+      "sha256": "a15ff9db7b4370b6d88933fc2cdc2583235078c6569490ac7e8499d56bc12bad",
+      "bytes": 1201
+    },
+    {
+      "path": "server/GS/AttributeFreshReset/NpcFreshConstructionFriend.cs",
+      "sha256": "028b44f55531ac07a85cb4fc767889f5c7012be3aa4ef56249b7b0b5eefbb936",
+      "bytes": 108
+    },
+    {
+      "path": "server/GS/AttributeFreshReset/Recovered_FreshAttributeReset.cs",
+      "sha256": "7cd0a9102d0a0ac5ec317971d675125465adc8a048e1b3306ebc955d16ab9230",
+      "bytes": 8858
+    },
+    {
+      "path": "server/GS/CharacterConstruction/GsFoundation.CharacterConstruction.csproj",
+      "sha256": "60d1f90f10f72b639ea6fb9d718246c17aae440ed0dbc405fd5a82aad3bbbfbb",
+      "bytes": 1318
+    },
+    {
+      "path": "server/GS/CharacterConstruction/Recovered_CoreCharacterConstruction.cs",
+      "sha256": "a9149ead6755c62057e2c63a5028a71cd0b8da43cc2ba91fbda1659466f43bbf",
+      "bytes": 3326
+    },
+    {
+      "path": "server/GS/CharacterConstruction/Recovered_FreshConstructionParts.cs",
+      "sha256": "24269f9fe7f708308547f7a2cb1f9443e27701400badcf7349aa6eb07e5916bb",
+      "bytes": 4394
+    },
+    {
+      "path": "server/GS/IntrusiveLists/GsFoundation.IntrusiveLists.csproj",
+      "sha256": "35a7563697db28f08dd4c0fe55d74020ec23099f442fbe6afd6aee0094add187",
+      "bytes": 708
+    },
+    {
+      "path": "server/GS/IntrusiveLists/Recovered_IntrusiveLists.cs",
+      "sha256": "5e8b8551b19d914b09d93ee1fb78a71b41cbf929c2a3a2c32b9f5e04f48778c5",
+      "bytes": 7921
+    },
+    {
+      "path": "server/GS/Lifecycle/Entities.cs",
+      "sha256": "9ddf67ac72a67ebb98cef779348d41d2a0214d1d34e691fe0ad4891fae578d6a",
+      "bytes": 3955
+    },
+    {
+      "path": "server/GS/Lifecycle/GsFoundation.Lifecycle.csproj",
+      "sha256": "2208b18ca3b40c82766b9cad8542e4a7d6d043b86999a908d083c751991815d1",
+      "bytes": 907
+    },
+    {
+      "path": "server/GS/Lifecycle/Lifecycle.cs",
+      "sha256": "aa7ebbe694b9a75cb5f09aabfa28c21643b745a4f262de29e78f44ed944cc7c5",
+      "bytes": 10956
+    },
+    {
+      "path": "server/GS/Lifecycle/WorldLoop.cs",
+      "sha256": "291fdee70267bc6167725b4d8efdac174cb7b3e6714c047a142eb57a79621653",
+      "bytes": 7960
+    },
+    {
+      "path": "server/GS/Pak/Recovered.GsPak.csproj",
+      "sha256": "399d48fe23c85b9e4f6062d23ee8f41c6c0e322a8485fa9fc626da866a44d09c",
+      "bytes": 699
+    },
+    {
+      "path": "server/GS/Pak/Recovered_KapkArchive.cs",
+      "sha256": "30dcb26ceda531dab4d1dccefe6becfbdc24255ef0b4e56403b81c402c6d7170",
+      "bytes": 14984
+    },
+    {
+      "path": "server/GS/PassiveAdmission1228/Admission1228.csproj",
+      "sha256": "eb8ec7a7d319edcd7133aa599ca2fc5e48e8416f65ccbb91853dd4ac60f9869a",
+      "bytes": 441
+    },
+    {
+      "path": "server/GS/PassiveAdmission1228/New_ExistingPassiveAdapter.cs",
+      "sha256": "78a3d3d5083751ad8b708472b793e92e5c6201a8d184b8afd1a029f8166efc49",
+      "bytes": 4928
+    },
+    {
+      "path": "server/GS/PassiveAdmission1228/New_FiniteSelfAdmission.cs",
+      "sha256": "cb88ff0f179242240716740de3e0d1759afce6edf3714c30dbeeec08a67121d4",
+      "bytes": 11493
+    },
+    {
+      "path": "server/GS/PassiveAdmission1228/Pinned1228Catalog.cs",
+      "sha256": "ff654e3fe5fb3f3a6be7d1a1502245db2c7db4bfc66b89934991957b9e87d440",
+      "bytes": 1479
+    },
+    {
+      "path": "server/GS/PassiveAdmission1228/Recovered_LevelAndRandom.cs",
+      "sha256": "26e6e03a435e32ad7d896e0ab33c8e31d6fb918c5cded63a1f30276a029efebb",
+      "bytes": 4086
+    },
+    {
+      "path": "server/GS/PassiveRegeneration1228/GsFoundation.PassiveRegeneration1228.csproj",
+      "sha256": "1df9c6f63dc2e55c34e25b50727707a70d6a73618ac513f0eded1c7247418d7c",
+      "bytes": 677
+    },
+    {
+      "path": "server/GS/PassiveRegeneration1228/New_HpHostBoundary.cs",
+      "sha256": "7a7829e8994afebb4cdf53ded1069a910d25ebe399693d540c4673ca67d1c6f2",
+      "bytes": 1196
+    },
+    {
+      "path": "server/GS/PassiveRegeneration1228/New_KnownInputs.cs",
+      "sha256": "ccadb55106f2b8d195dbf6606530f3eaf430e3263bc312f2d1ddab4bd5d44d2e",
+      "bytes": 3678
+    },
+    {
+      "path": "server/GS/PassiveRegeneration1228/New_Passive1228Owner.cs",
+      "sha256": "2118abbf20d9742c0b228ec63fc9f0ae6d386670d689c0423e55333019bcf63c",
+      "bytes": 11826
+    },
+    {
+      "path": "server/GS/PassiveRegeneration1228/Recovered_RegenerationMath.cs",
+      "sha256": "828be659e8ec028a09c55d07e451ae8fff3757cfbfe0c2eaf8e517efc7c5ccd2",
+      "bytes": 5581
+    },
+    {
+      "path": "server/GS/SetupPayload/GsFoundation.SetupPayload.csproj",
+      "sha256": "be771113fddd19b04298a014b97d989fed13ea50995be74dbfb511a5535c363f",
+      "bytes": 789
+    },
+    {
+      "path": "server/GS/SetupPayload/Recovered_Mode0SetupFields.cs",
+      "sha256": "84a0eb7b24ad87b9ad9b9ae80db46c110f08313b189ef1274f809a251b11cafb",
+      "bytes": 1491
+    },
+    {
+      "path": "server/GS/SetupPayload/Recovered_Mode0SetupProducer.cs",
+      "sha256": "bf3cd7cd0b8d62ea04208a61dc15696c0b35b147e7c95bda4ab71bb55fb61cbc",
+      "bytes": 17072
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj",
+      "sha256": "7a98a2b240420378327686cd0a1284f7cbda658ee3e4dc50d178c9a4b3a77edc",
+      "bytes": 998
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxAcceptCandidate.cs",
+      "sha256": "497d10b26e7e3a7d1ab0ac0d8ea507f5ae4bbe6ea783df300b3b7edd70114d49",
+      "bytes": 15192
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxCandidateMode0Setup.cs",
+      "sha256": "3b9da7dc3c70e08faa952801f383d29a72c699a34fdafc127b2a8f099541e714",
+      "bytes": 5032
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxProcessMode0Setup.cs",
+      "sha256": "91d7d5e6ae902f1c832d2aa2a3c36ef8040947fd855b39af21698617291c836d",
+      "bytes": 2707
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewLinuxSend44.cs",
+      "sha256": "64a3ddf0d4bf8a828305e23595397b308b993be63cfce19e29b6a85b1c65c3c6",
+      "bytes": 4797
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewOwnedEpoll.cs",
+      "sha256": "edc0105c551adbd914b08ac7d5c3c56bf1f34ba9855bd7933ce6d3e0f1ce61b0",
+      "bytes": 2174
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/NewPinnedSystemLibc.cs",
+      "sha256": "963561bcffd7bcdb9bc1ff13b13d00dc65368532e64f011aae56b7a988c72cb3",
+      "bytes": 3954
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_AsyncCandidateAccess.cs",
+      "sha256": "68ec2c6ee284d61eeb84259482647d5775d8f14b9401ac665c645f9cf1e5e91e",
+      "bytes": 7126
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_EpollCandidateControl.cs",
+      "sha256": "2ac820a9f00f9e19dd9478a5cfc56bfa3e1d41d4bbabdd8b752571483a33c6a7",
+      "bytes": 6498
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_EpollRegistration.cs",
+      "sha256": "04d5a6e68f49dbccd07bdafbbd85059fc69aeec215568878a688733829e05e38",
+      "bytes": 16719
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAcceptBatch.cs",
+      "sha256": "84d78b8bb56b5287ccb36d7a981bed83c94fe53422564ed5bc0781990d800cd7",
+      "bytes": 17413
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceCore.cs",
+      "sha256": "9311c2d44f34194c8644a0acf2280d09cce6ccaf27da40369f893738ed6216ff",
+      "bytes": 5415
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxAsyncResourceRelease.cs",
+      "sha256": "706c8023c379d05dc60a084d855fbe30bfb4d3389dc90bf0c0198a1ecc6a0be1",
+      "bytes": 3508
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxEpollEvents.cs",
+      "sha256": "0521d26c04caab4b970164be92787ad42040469befd8a52bc874c7605f448034",
+      "bytes": 19331
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxFormalAccept.cs",
+      "sha256": "3b1b9dcf85ae87a42e78bf1e5bd98e0963bce7cf025879a61093ba3681dcec68",
+      "bytes": 17807
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxInstalledAsyncOwner.cs",
+      "sha256": "722d4adab44b71c26a766dedb2774469988b8f44d55677dec0182ce3dd05a5d8",
+      "bytes": 9583
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/New_LinuxMixedAccept.cs",
+      "sha256": "9331bcaec1fca33b9191bd37a28fc7328c005c87b47a9b45117c69c972b53bbd",
+      "bytes": 24180
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/Recovered_KG_SocketServerAcceptor.cs",
+      "sha256": "c164baa8076f12f85b768bdd8d713be8a433c9510894a45d8a39d3113ebd43a9",
+      "bytes": 9532
+    },
+    {
+      "path": "server/GS/SetupSendLinuxX64/Recovered_LinuxMode0SetupSender.cs",
+      "sha256": "f30fb3792ec698f4bcf316fab89591254a3832d95c934f4e142e59ce8f48a9d9",
+      "bytes": 5879
+    },
+    {
+      "path": "server/GS/SocketStartup/GsFoundation.SocketStartup.csproj",
+      "sha256": "e9422bfb0a84524be22c2e040d1faf8df18edd7e94dbe502e07dc2261f2798e6",
+      "bytes": 684
+    },
+    {
+      "path": "server/GS/SocketStartup/Recovered_LinuxX64LoopbackListener.cs",
+      "sha256": "82e25b196b9e5b9ef170ae87a7d0e394d31fa62d7eef3a31d73e4c9045a6b187",
+      "bytes": 12088
+    },
+    {
+      "path": "server/GS/TransportBuffer/GsFoundation.TransportBuffer.csproj",
+      "sha256": "c0fe5b57c4fe13dc1c105aad207c7547ed0f3019e148a5df5fae5b1da32cd30d",
+      "bytes": 684
+    },
+    {
+      "path": "server/GS/TransportBuffer/Recovered_KgBufferAllocator.cs",
+      "sha256": "7da58fccd3e83c72403bb07e9b16266e5fe8a6aab0acd72876e64f537174ba6b",
+      "bytes": 25426
+    },
+    {
+      "path": "server/GameServer.cs",
+      "sha256": "a6032190a0f0e7992c4f19a16a3992d1299f78238b131e0b9cac67a774612f70",
+      "bytes": 16341
+    },
+    {
+      "path": "server/Jianxia2.Server.csproj",
+      "sha256": "2ef6801d13a75522c0bd727675d962aa9828307d70af31e203f49ad19c2715ef",
+      "bytes": 888
+    },
+    {
+      "path": "server/NavigationSurface.cs",
+      "sha256": "9ac69197e736e5eefd5b6c96bda284343d109541bf4d787b5dcd665d1b2b45a2",
+      "bytes": 2267
+    },
+    {
+      "path": "server/Program.cs",
+      "sha256": "b8c24270d9ed6a5edbcfcbba9c14b23b328440c361b7cecc71c48ee52d160799",
+      "bytes": 2776
+    },
+    {
+      "path": "server/Progression.cs",
+      "sha256": "91ff2daf55ddfdad9df1611af820b5eb4c498d11b1ddf808ee6affde3856834c",
+      "bytes": 4165
+    },
+    {
+      "path": "server/Social.cs",
+      "sha256": "539d3004db51833e55e1d5c6081d20f874374318598966e1ceda0a3ee388d3c3",
+      "bytes": 31788
+    },
+    {
+      "path": "server/Storage.cs",
+      "sha256": "5faf96ac185fa9b64c21cee632749387cb2361e68a50ba869ef69084c2d39376",
+      "bytes": 6113
+    },
+    {
+      "path": "server/UnityCombat.cs",
+      "sha256": "6fd233fb3165675d2338f15d1af87b9afa99c4dd7bc3ae7d0bb45db2f8d74d9e",
+      "bytes": 24277
+    },
+    {
+      "path": "server/UnityConfiguration.cs",
+      "sha256": "4efba9c16998eddc7960f297d2f66bb446ffe76d53ad40388b8e7d8f5560a407",
+      "bytes": 7382
+    },
+    {
+      "path": "server/UnityNpcs.cs",
+      "sha256": "8ee86f0e4390cdeaddcf8e6950e2ccb6321035177e070868650e532e2b1092c8",
+      "bytes": 978
+    },
+    {
+      "path": "server/UnityQuests.cs",
+      "sha256": "380771cee2dcaa692d9e15bbf26afbb5911e7fa9f5fcbc9a1d06e71925ec1482",
+      "bytes": 13045
+    },
+    {
+      "path": "server/UnityRuntime.cs",
+      "sha256": "7df7a1d369379bd93c7c02f6347e0e55875790fec8fb329d74e7802668b0c7d0",
+      "bytes": 14212
+    },
+    {
+      "path": "server/World.cs",
+      "sha256": "ca326a7b171cc8cf9fb92839f47d2c9cc81a8f5376b57974c9187803d9b1251c",
+      "bytes": 11277
+    },
+    {
+      "path": "server/WorldZones.cs",
+      "sha256": "dec712021d9f6ecdf9857f2d97b176841b5760d7a45068db85517a715749cfa0",
+      "bytes": 9018
+    },
+    {
+      "path": "server/config/gs-npc-capacity-2000/.gitattributes",
+      "sha256": "e3965d1be78179d8236756399110f00a002fe7917f45a69c7d931ac47d231b4d",
+      "bytes": 44
+    },
+    {
+      "path": "server/config/gs-npc-capacity-2000/profile.json",
+      "sha256": "959f31a6bb9c2c87387590ee9cde5aca3346b0068b9b16dd6d4be1f12b0d4641",
+      "bytes": 1025
+    },
+    {
+      "path": "server/config/gs-npc-capacity-2000/settings/game_setting.ini",
+      "sha256": "1eca4abab64e1807227cb9affee0115f5ea140b5075deab78d6cdd3667069fa8",
+      "bytes": 140
+    },
+    {
+      "path": "server/config/items.csv",
+      "sha256": "124c5a7a465e730632b4edf7a3f23c2d4d0d75cbcb7838e4ea4d907293de9ece",
+      "bytes": 650
+    },
+    {
+      "path": "server/config/npcs.csv",
+      "sha256": "5635e201f738ad23184868739c77c3f2bf12b9f96ddbe7c8b755b4eb5f72d117",
+      "bytes": 2517
+    },
+    {
+      "path": "server/config/quests.csv",
+      "sha256": "5fd88b47344d9f975b4b79773c01ebbfc425f6c38b7fe9a84c567f2a4427c7da",
+      "bytes": 310
+    },
+    {
+      "path": "server/config/skill_levels_reference.csv",
+      "sha256": "641376a67d61ab4401b5cf29fc4e767e64de5a15e3c1b7ea62cbd11c742913a9",
+      "bytes": 16900
+    },
+    {
+      "path": "server/config/skills.csv",
+      "sha256": "63ef5684f14d119a21dc4a750d5cd95a4c2f5209dd7053d1222d8965a4d5a2f2",
+      "bytes": 40618
+    },
+    {
+      "path": "server/config/sources.lock.json",
+      "sha256": "8cac698dd66e6e28da66ba60fbb8ba8e6b985962b8f7e57e9926da216860c13e",
+      "bytes": 1233
+    },
+    {
+      "path": "server/config/spawns.csv",
+      "sha256": "c44f6e2bc5fd08b12bfcbeaeaeb10dc7e31d6deb863491dbd3786298dcf90221",
+      "bytes": 20861
+    },
+    {
+      "path": "server/data/dungeon_rules.json",
+      "sha256": "488c0cb09a16833de72d5051dbb1681f79c0eb5b4993d3075c7d39846c7e6727",
+      "bytes": 229
+    },
+    {
+      "path": "server/data/economy_rules.json",
+      "sha256": "b44eead95508f80d194439d77aa162ae29adee0abca112eee4b8a7de47f02f40",
+      "bytes": 6713
+    },
+    {
+      "path": "server/data/game_rules.json",
+      "sha256": "e7af29bb2daef99aa1b481d18a6392b3cc34d0c17a3b88333d7159d7e2a293f3",
+      "bytes": 1265
+    },
+    {
+      "path": "server/data/native_combat_rules.json",
+      "sha256": "bc5390cc03e97d081fa2409ddd918775d9e9c60f1b2455380785607aedb34ecd",
+      "bytes": 716
+    },
+    {
+      "path": "server/data/unity_bootstrap_text.json",
+      "sha256": "e9ad047c21b65db42556c9fa2aa2b7cc76d0be5589c11cf87d6cf87ddf2debae",
+      "bytes": 7790
+    },
+    {
+      "path": "server/data/unity_item_icons.json",
+      "sha256": "c16f544b02befce4f820c8b4ee4e8bb4856a0eddc5ebe73c9fce8190bc40c43b",
+      "bytes": 45775
+    },
+    {
+      "path": "server/data/unity_items.json",
+      "sha256": "b34f19aa91fa0684c32154ec4a1ac7cffdd7645491767cf98c696dfa8d6519f4",
+      "bytes": 72056
+    },
+    {
+      "path": "server/data/unity_monsters.json",
+      "sha256": "d75647684c7df1cd078e4d53b46b257692153d0e372847b66f52020ba9d6dbbc",
+      "bytes": 104656
+    },
+    {
+      "path": "server/data/unity_npcs.json",
+      "sha256": "2baf1987c56ad70e17e33201a828c6d32bf3b6bfb9f10ef9206f152a972c8686",
+      "bytes": 283415
+    },
+    {
+      "path": "server/data/unity_quests.json",
+      "sha256": "f1452d64e685a8e2916f7e46810862b2dad6fc0588d7428531cceb79be3b231d",
+      "bytes": 31362
+    },
+    {
+      "path": "server/data/unity_roles.json",
+      "sha256": "66a9e2789762039a8880b47afb049220214576959c8492ebdb0a0b2af5d89168",
+      "bytes": 1286064
+    },
+    {
+      "path": "server/data/unity_script_literals.json",
+      "sha256": "49c4a55735b452fcd9771bcdaff403e20ab4606f67f8df9b07301f6800d1c283",
+      "bytes": 1650429
+    },
+    {
+      "path": "server/data/world_rules.json",
+      "sha256": "eb9dbfef549db779f80091b71ed55b99daabec382a9f3fee1b88930f82c3be78",
+      "bytes": 10948
+    },
+    {
+      "path": "server-business/ModernLua/BoundedFile.cs",
+      "sha256": "3376735f0e6be7675d3116e5e8ae5540d5be0873aa971b469e0c3df5ec0c726e",
+      "bytes": 984
+    },
+    {
+      "path": "server-business/ModernLua/FishTaskService.cs",
+      "sha256": "02be8f10b399967cc53a9f408c41ef4986661648aee1b40cfeb8ef523d0025c5",
+      "bytes": 10635
+    },
+    {
+      "path": "server-business/ModernLua/Jianxia2.BusinessScripts.csproj",
+      "sha256": "b1f0d30ffd6ff5473c88a4d23d9e6cc4fb36716a17c4a5dc4a7b5b2a4514ad70",
+      "bytes": 611
+    },
+    {
+      "path": "server-business/ModernLua/LUA-LICENSE.txt",
+      "sha256": "d1f51991ae78b089d96ed969246ddaa2b95fccda29a567b4235dfbd3335b81f3",
+      "bytes": 1066
+    },
+    {
+      "path": "server-business/ModernLua/LuaVm.cs",
+      "sha256": "76cb510974fd158e7e40d1afddef5c6ae4b5a3cd0b0a946405033ae96877b827",
+      "bytes": 9602
+    },
+    {
+      "path": "server-business/ModernLua/NpcLearningService.cs",
+      "sha256": "98907f21ca094e52888cbadf27e363e556773a002a15c6d415263a6113376443",
+      "bytes": 52716
+    },
+    {
+      "path": "server-business/ModernLua/PlayerGrowthHostContract.cs",
+      "sha256": "0536050b74b1500ad4d8cf43028133a68b6116872d7d8e734e8fbf299ab8bc2d",
+      "bytes": 2993
+    },
+    {
+      "path": "server-business/ModernLua/PlayerGrowthLuaVm.cs",
+      "sha256": "19d92e11871c8d1784a2a43502c3b17915dd2e7776ac015bd87ca5f4b32d22f9",
+      "bytes": 6575
+    },
+    {
+      "path": "server-business/ModernLua/TransferWorldCatalog.cs",
+      "sha256": "0922382b1d28d545c799e094fea81eb0617e2b5bc86d9437348fb204c22d3e39",
+      "bytes": 11752
+    },
+    {
+      "path": "server-business/ModernLua/TravelState.cs",
+      "sha256": "bacc52e8de33b73072f09e8fc765c1d9b1992d4b954652aff5442197a7f76d35",
+      "bytes": 804
+    },
+    {
+      "path": "server-business/ModernLua/VerifiedEntry.cs",
+      "sha256": "8c2f0fb1f6e5e9ae03fb58b1206a94a1199fafbb47d568589c2e18dcb2d387be",
+      "bytes": 1805
+    },
+    {
+      "path": "server-business/ModernLua/VerifiedLearningEntry.cs",
+      "sha256": "194656b56ddfd94b78b0944581fcc49f20d7bb40f41a98801beb5f5a40137a9b",
+      "bytes": 2209
+    },
+    {
+      "path": "server-business/ModernLua/VerifiedPlayerGrowthEntry.cs",
+      "sha256": "2610caa64dfc1305eab8f137ebc55cb16ce898aa7e9333701f51fbc5e4174ebe",
+      "bytes": 4562
+    },
+    {
+      "path": "server-business/ModernLua/WantedLuaVm.cs",
+      "sha256": "025633d90b509cfbea0fb5f373a937d2df18a84aa5f4d5ff4fdcc28526117f7e",
+      "bytes": 12293
+    },
+    {
+      "path": "server-business/ModernLua/data/fish-chief.ondeath.base64",
+      "sha256": "6ca89db06a61b545a8ba83a85012fcb4298c01d2cc2c22001ba1ba5702acbb95",
+      "bytes": 429
+    },
+    {
+      "path": "server-business/ModernLua/data/fish-chief.source.base64",
+      "sha256": "e7dd135f31c3385fbad0af666359d65f1e72b5871cacebbd7381db1aa6e49f40",
+      "bytes": 597
+    },
+    {
+      "path": "server-business/ModernLua/data/npc-learning/autoexec.source.base64",
+      "sha256": "899b7048ccd7798ebe9c6864f6ead1ab279c4a63309a0db36c483d27d6492d71",
+      "bytes": 178181
+    },
+    {
+      "path": "server-business/ModernLua/data/npc-learning/functions.source.base64",
+      "sha256": "9c2d4b0d4bd7e4c68304f06d2b1c26c57f06d913730959fc7d3bec3ffb0b06fe",
+      "bytes": 1525
+    },
+    {
+      "path": "server-business/ModernLua/data/npc-learning/gather-skills.source.base64",
+      "sha256": "367611bfbad6770c774ab742bfb88a153ade4af962a938ed7d0a2041004dc2d9",
+      "bytes": 2437
+    },
+    {
+      "path": "server-business/ModernLua/data/npc-learning/learning.module.base64",
+      "sha256": "9c8510e251831181c47f04a556da0f4d5a54dd5220d480d2534978b490eea4d9",
+      "bytes": 10421
+    },
+    {
+      "path": "server-business/ModernLua/data/npc-learning/learning.source.base64",
+      "sha256": "e39243e84070f1ef073178d5f6cff32dfc571dad365a28b17ea539a0c6c57404",
+      "bytes": 10229
+    },
+    {
+      "path": "server-business/ModernLua/data/npc-learning/old-system.source.base64",
+      "sha256": "b7cbfab4a2653d39bca5714dbc14b36f46c2b443430248375e1c2b0f3bb83642",
+      "bytes": 5769
+    },
+    {
+      "path": "server-business/ModernLua/data/npc-learning/sources.json",
+      "sha256": "e3e4b799b392522b32272cac88a06ba11c1f52552c5704315a0ab05e2382dee9",
+      "bytes": 1757
+    },
+    {
+      "path": "server-business/ModernLua/data/npc-learning/switch.source.base64",
+      "sha256": "1001712efe34aa59dc494797d7e6039318aabd86ee36a814c4f8da4cd61a25fe",
+      "bytes": 9321
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/README.md",
+      "sha256": "f12fb4708c35d5d1c202d3af475e4d3999cc5ce64e55e16adea1c70ce0e3aac7",
+      "bytes": 2091
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/growth.module.lua",
+      "sha256": "dc04adfbce5b756fa4b98eb692720890d24b947406f09433e22984f07113e6a5",
+      "bytes": 4787
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/manifest.json",
+      "sha256": "dbbd21a126030222dadc0e7e4206fae9f346c85cc78790eece7fec413d5e3469",
+      "bytes": 5190
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/script/global/gm/creen_capture.lua",
+      "sha256": "75a011a813b23bac95f0d752075281ab60696e6e64a87a9c81a61418c146c534",
+      "bytes": 2329
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/script/global/player_level_up.lua",
+      "sha256": "df03af3f2f712a20ea326d5f19fb43ef44435860d8655c7b507ccdb663de145f",
+      "bytes": 300
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/script/global/playerloginin.lua",
+      "sha256": "332a18129b05a61ce8537882cddefffc6cb1d8341c29a6c99a98ac8ccb967349",
+      "bytes": 53725
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/script/lib/globalfunctions.lua",
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "bytes": 123837
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/script/online_activites/xinshouzhiyin/head.lua",
+      "sha256": "56ef058d28756d966b9ca684cc63c8f8e2d45ffe521f2f02ab7d7f6ef12c6b96",
+      "bytes": 31348
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/settings/static_script/lib/item_define.lua",
+      "sha256": "53d33660c8884d969239699dbaf77e1e184ecec8b24d7672d3041218cfe578ca",
+      "bytes": 7288
+    },
+    {
+      "path": "server-business/ModernLua/data/player-growth/settings/trigger/time.txt",
+      "sha256": "6d0107e2f74cf3bcc014401c84600f99a74cc5b5a367998b108f4a65c638e177",
+      "bytes": 3082
+    },
+    {
+      "path": "server-business/ModernLua/data/sources.json",
+      "sha256": "294ff2216650f3f76afcb9677d8c5892257441a2e485f087b4a94e8e831a4e7b",
+      "bytes": 1124
+    },
+    {
+      "path": "server-business/ModernLua/data/task-var-id.source.base64",
+      "sha256": "1ae4b0001a5beb9196883e02d98fe92604e557308a256cdeee1d300245461bac",
+      "bytes": 1577
+    },
+    {
+      "path": "server-business/ModernLua/native/business_lua.c",
+      "sha256": "e75ea2b358c974b0a65c5520ad9bf9157cedd6ef1b8769fabcf47a69c833c863",
+      "bytes": 13901
+    },
+    {
+      "path": "server-business/ModernLua/native/growth_lua.c",
+      "sha256": "5a0516b507d3159c0807c6632c215718ae00e53609b2941a4cb90a28a99b92fe",
+      "bytes": 9251
+    },
+    {
+      "path": "server-business/ModernLua/native/wanted_lua.c",
+      "sha256": "47caada6a624fe6585a35c90661e785693767300ecc79f80efb9a75a1f260937",
+      "bytes": 15745
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureCreationService.cs",
+      "sha256": "0f5d2bab112f01f8964be96846bbc6855939ab2190505ba87ebd80de4136b5c4",
+      "bytes": 11222
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureInitialPolicy.cs",
+      "sha256": "ffc43424e8e65a84c08316f9f561393bdf2225ca497f736e147e0bd7a7f1c639",
+      "bytes": 5784
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureMovementService.cs",
+      "sha256": "610a649ad0be16d87f11e754d109aba01318bcedfa5265085b458f6b4af282d9",
+      "bytes": 17928
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureNavigation.cs",
+      "sha256": "d4ba46617630a2d04eaf38f723c1ff75058c811a52cb26fdc0aff3959d369590",
+      "bytes": 9935
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventurePlayerState.cs",
+      "sha256": "b45fed3d5cd46d3d3ed08d51bc892b116714962d9d79e6b4036c76da096b8605",
+      "bytes": 4764
+    },
+    {
+      "path": "server-business/Online/Adventure/Resources/quanzhou-navigation-provenance.json",
+      "sha256": "e32fcaa367303764c6fd3dfe1f6b9ddbf2dd2cdf11b50e743e66f74e4e118aa4",
+      "bytes": 4347
+    },
+    {
+      "path": "server-business/Online/Adventure/Resources/quanzhou-navigation.json.gz",
+      "sha256": "ff2144f41bddeb2e9f55f1076893e7d0776a91b9bfab05b5f1fdf8866e6ad293",
+      "bytes": 77338
+    },
+    {
+      "path": "server-business/Online/BusinessEntry.cs",
+      "sha256": "4352be72e5a7708b82bb0aac71d9f8508b1372e10bff0b9ef451ae74281d6c71",
+      "bytes": 12641
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Adventure.cs",
+      "sha256": "ecc6a2960f5b5069ae53d97d7ac3b1f25532305f305f565494995a1bcc7cfc30",
+      "bytes": 8884
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Combat.cs",
+      "sha256": "4f94e1651b582c0d1940ca4df2b65b5b1a489ee00e5b3509364a693ed4382783",
+      "bytes": 6037
+    },
+    {
+      "path": "server-business/Online/BusinessServer.CombatSkills.cs",
+      "sha256": "3fa4e66e59c3f9cf764bd1f35030c04d6f9046cbd0c9d5288869c2b81b912109",
+      "bytes": 3629
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Growth.cs",
+      "sha256": "4f483be32ac10e1847255ba26e2737900775ec97a416e327a4067afbf24cec9d",
+      "bytes": 5117
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Lifecycle.cs",
+      "sha256": "dee7cd32ef8f3a497196b48ac71524e64d319f474d2a884851bba40fb6b34fc9",
+      "bytes": 9890
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Recovery.cs",
+      "sha256": "d0666b00017221c1a71c16fe03ad4423bb77811edb6faef442755ff0918e784d",
+      "bytes": 2547
+    },
+    {
+      "path": "server-business/Online/BusinessServer.StarterStory.cs",
+      "sha256": "e3e7a9293ebcca9f23a78c6b94a944c5cc61b4ecd8096c376c6ca4cac91c6bbb",
+      "bytes": 17819
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Warrant.cs",
+      "sha256": "f21f78f2cf2a7ff3eae859c424a31194a759677fe39845b970e4683d1364dd20",
+      "bytes": 4023
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "sha256": "8aabc021452c8707e1fd262b3fb5311ae771e6a063caf7e5dadfc05718509184",
+      "bytes": 39732
+    },
+    {
+      "path": "server-business/Online/BusinessStore.Adventure.cs",
+      "sha256": "2c7509bb8537fcc049649a5b954c7b22e6a31d070986936f931b363b2d5c53c7",
+      "bytes": 3943
+    },
+    {
+      "path": "server-business/Online/BusinessStore.Combat.cs",
+      "sha256": "49e10ad0cf44dd83f2daa9a5add9a66e26aac14c0b47b51d07e197fe13c50d2b",
+      "bytes": 764
+    },
+    {
+      "path": "server-business/Online/BusinessStore.Experience.cs",
+      "sha256": "0a655c64b49559496d64d61adddf9200d6f85da63b9d547f8340f97e834e285e",
+      "bytes": 733
+    },
+    {
+      "path": "server-business/Online/BusinessStore.PlayerGrowth.cs",
+      "sha256": "fd466b145bad9b5ca8d528ab893b468be5cf0d5f20b8762749b2afbaf3563f1f",
+      "bytes": 590
+    },
+    {
+      "path": "server-business/Online/BusinessStore.StarterStory.cs",
+      "sha256": "63a15810e33b2ff75fe7337e4efc29043fcbf2895a4276bbf22e0c9081343d59",
+      "bytes": 761
+    },
+    {
+      "path": "server-business/Online/BusinessStore.Warrant.cs",
+      "sha256": "88af0b6ef2c15ceb959f8beb799c5397ab41bf197d45f885e076bd1b3a8d6013",
+      "bytes": 3036
+    },
+    {
+      "path": "server-business/Online/BusinessStore.cs",
+      "sha256": "ab945c1060ddb4a1ac2344d75ffd6b39368ef538e7e35cf8e78c0af9906b6a18",
+      "bytes": 13721
+    },
+    {
+      "path": "server-business/Online/CityTour/CityTourCatalog.cs",
+      "sha256": "c248858e433ff4252e0d5c2ecd39be361937b65c7f87bed7cb940cf98e0953f9",
+      "bytes": 10263
+    },
+    {
+      "path": "server-business/Online/CityTour/CityTourContacts.cs",
+      "sha256": "2d532bffa62b3e6bd3233fb719e29725ef20cbd3bedf17b46795e061af71bfb5",
+      "bytes": 3598
+    },
+    {
+      "path": "server-business/Online/CityTour/CityTourPolicy.cs",
+      "sha256": "771a856278da8addd0cbdfbf2bca2340d4863ab77e9fd35fd0eae6bedf0a6252",
+      "bytes": 10827
+    },
+    {
+      "path": "server-business/Online/CityTour/FemaleStoryCatalog.cs",
+      "sha256": "1598039a73bd58f0dd77ed979323ee64ad3cf14111f48d02e311e59e215e6d1b",
+      "bytes": 4008
+    },
+    {
+      "path": "server-business/Online/CityTour/INTEGRATION.md",
+      "sha256": "5e8ed649896fd4a822c99e9cc074c6ef2e70a33f98b0b7b971e5d6833be36765",
+      "bytes": 8876
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/city-source-contract.json",
+      "sha256": "97f3b65ebf106d53e49a74495527fed4d8b5ffc8b1cfd733a6bf6b9b4ef07085",
+      "bytes": 25121
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/female-source-contract.json",
+      "sha256": "d5db7cc602d0a8b32064a8cc3470ec65b14871fc20d444e177944f54bb776941",
+      "bytes": 7177
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/female-visual-identity.json",
+      "sha256": "b9a3440a07bde164424718784c1441ea7e74c4af951cfeec99828d7354d876dc",
+      "bytes": 4617
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/manifest.json",
+      "sha256": "f7e2bdc98c3af7daedfa0fcdf2f2919b40fd0067f5f7afe85c78e90226851a7d",
+      "bytes": 3163
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/original/settings/gtask/gtask_condition.txt",
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+      "bytes": 83139
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/original/settings/gtask/gtask_dialog.txt",
+      "sha256": "32bc47c3e363fb6b984f190d69725f6ae60259c5465fc4dad935127d7034bbea",
+      "bytes": 846291
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/original/settings/gtask/gtask_main.txt",
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "bytes": 98596
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/original/settings/gtask/gtask_prize.txt",
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f",
+      "bytes": 61985
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/original/settings/item/other.txt",
+      "sha256": "06fb4e0834ff35e85a2d883ff4363c80422fc76ce2ae8533798ed862a7a31378",
+      "bytes": 1917130
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/original/settings/item/ring.txt",
+      "sha256": "a20dd1585d628da9c5a3eb7ac571a4231221d71338df3e8c821790bba33fd448",
+      "bytes": 481617
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/original/settings/item/usable.txt",
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+      "bytes": 115583
+    },
+    {
+      "path": "server-business/Online/CityTour/Resources/original/settings/npc_search.ini",
+      "sha256": "5312e90d6b72a6fd95f975cb5e8f55c33ad625461f1ee2fc78b001fca034998a",
+      "bytes": 29141
+    },
+    {
+      "path": "server-business/Online/CityTour/client-integration-manifest.json",
+      "sha256": "9534eaf47d55034b6727872516438578e10edc094cfe14096fe1e45780949ec8",
+      "bytes": 2053
+    },
+    {
+      "path": "server-business/Online/CityTour/client-integration.patch",
+      "sha256": "5a5d1be2a2f0440ab659e547a946e40efc86a80d5ab6fe6aa558160599520fd9",
+      "bytes": 27518
+    },
+    {
+      "path": "server-business/Online/CityTour/host-integration-manifest.json",
+      "sha256": "a2f548556aa9317ed7e3992084e7bf6137346dd2ddae73ee9a75ff20eee9e2f1",
+      "bytes": 2244
+    },
+    {
+      "path": "server-business/Online/CityTour/host-integration.patch",
+      "sha256": "04ca62a8d02a1052b3e5d203af1d6da1e1baad25a9dd3849e19345beca68e2d3",
+      "bytes": 20032
+    },
+    {
+      "path": "server-business/Online/CombatSkills/CombatKnownJson.cs",
+      "sha256": "1131e8ab81900d7a38d81fb6d0a8a0d95f5c6566bebc7c8f7913393947d674c1",
+      "bytes": 2832
+    },
+    {
+      "path": "server-business/Online/CombatSkills/CombatSharedFrames.cs",
+      "sha256": "598f11acec995f6650ff49d5dd6c502602e24c5732215247f6f04c2f337b03cc",
+      "bytes": 1571
+    },
+    {
+      "path": "server-business/Online/CombatSkills/CombatSkillModels.cs",
+      "sha256": "62780cff5d2b20d1ed9e89a12b1830359f1f52329d3a009be686bc1376149441",
+      "bytes": 2671
+    },
+    {
+      "path": "server-business/Online/CombatSkills/CombatSkillProfiles.cs",
+      "sha256": "d09ca88574eb3df21643d5a64e60cd33d05caca3402f6c4d44ba4d1b42523998",
+      "bytes": 5140
+    },
+    {
+      "path": "server-business/Online/CombatSkills/CombatSkillService.Persistence.cs",
+      "sha256": "1c9405d79d5b9d6172b06b7deb86473c3f17436a7cedad69ffff04dbe48f83d9",
+      "bytes": 5754
+    },
+    {
+      "path": "server-business/Online/CombatSkills/CombatSkillService.cs",
+      "sha256": "1782a20c91b6dc0ab42699fabc03487ca0bd8f2f669a7ef3aec1c01cc6aef1cc",
+      "bytes": 17738
+    },
+    {
+      "path": "server-business/Online/CombatSkills/CombatTeacher1228.cs",
+      "sha256": "5321d323b4a457143cc80d9af51f1f5339398c0db7985ddb91c159d42d4f60fc",
+      "bytes": 2747
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/gs1228.lua",
+      "sha256": "42941014c7df51ea1dd876fae8cf114875cb291d5c618cf2c6ca45f5bfc6a621",
+      "bytes": 1064
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/magic_attenuation.txt",
+      "sha256": "9024823eb1a87e65056641c008ca037f458c1a46331316f348287efdf9873eea",
+      "bytes": 455
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/manifest.json",
+      "sha256": "878e958181d9487d2952a38abb3225bd16dfc8244d3f03835d6c7c43c366d752",
+      "bytes": 1568
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skill_process_callback_s.lua",
+      "sha256": "903117c75ae86b487ff776bee01e434a85a8980bc3bf6b0c60628d2e0ecb683a",
+      "bytes": 24358
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skillfunctions.lua",
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+      "bytes": 7016
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/native/skills.txt",
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "bytes": 470245
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/teacher/faction_head.lua",
+      "sha256": "5bedf6886a05fcad40f1014592d71fddad72dc245baa7060774d6361f3c66b41",
+      "bytes": 39510
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/teacher/manifest.json",
+      "sha256": "95363aeb438ba892170ac79328442d22e58ff56041b75f7be44f1238cccb5670",
+      "bytes": 745
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/teacher/skill_tree.lua",
+      "sha256": "e00f08664e7e00b68f30326e767edbf6db5038b469599fc05ca36317847db361",
+      "bytes": 3661
+    },
+    {
+      "path": "server-business/Online/CombatSkills/Resources/teacher/teacher.lua",
+      "sha256": "dade0a4b34c7c095f5888fd2120bf0a4fb9add8a911ed1c5a8f6fe48fd3863e7",
+      "bytes": 3176
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "sha256": "fac0f42fae74bf6d1bac5a3addc83bd2fdf2cf8616d3f694a58f2de78a2e1284",
+      "bytes": 1326
+    },
+    {
+      "path": "server-business/Online/MonsterConfiguration/README.md",
+      "sha256": "48cb860122a4b6b2d91a0c65d342ebda013da5379b20d78f1812e4ec31e81017",
+      "bytes": 4294
+    },
+    {
+      "path": "server-business/Online/MonsterConfiguration/Sources/killer_head.lua",
+      "sha256": "fe4a4f7f2e3e15bca14d22eb07eabaaf7d35beaa8f2b0b3d89879fd0940a032e",
+      "bytes": 17305
+    },
+    {
+      "path": "server-business/Online/MonsterConfiguration/Sources/killer_mode.txt",
+      "sha256": "f47208fa870248f9c3e59daaf0a3c134bcd8de03eb692108939d21e72d6bfe78",
+      "bytes": 605
+    },
+    {
+      "path": "server-business/Online/MonsterConfiguration/Sources/killer_pos.txt",
+      "sha256": "4cbabd9e54ede019a486362bbdb20ed413235cb676727d3a16ce02087109447f",
+      "bytes": 12629
+    },
+    {
+      "path": "server-business/Online/MonsterConfiguration/Sources/pos_trigger_id.txt",
+      "sha256": "27fdc99afb1c0ded09b340ec02ccf300d4478db63ba05a9b75a79a8b6da3ae3f",
+      "bytes": 1039
+    },
+    {
+      "path": "server-business/Online/MonsterConfiguration/WantedKillerCatalog.cs",
+      "sha256": "1cb27aea7078d58869fb0b3816d2e6a65a65a8d20ec93995bca2ff955ab326fe",
+      "bytes": 7850
+    },
+    {
+      "path": "server-business/Online/OnlineSnapshotCapacity.cs",
+      "sha256": "3c4493b3a000060300a1e1cc71aa2f03ec8bdd9867fb41bfee7b8290505803dc",
+      "bytes": 5927
+    },
+    {
+      "path": "server-business/Online/PlayerGrowth/PlayerGrowthModels.cs",
+      "sha256": "a1dbac4fcf2e65b9eb0ff5d4e33c41a8f9e38b815edc2ae7162659798b442bf9",
+      "bytes": 8605
+    },
+    {
+      "path": "server-business/Online/PlayerGrowth/PlayerGrowthService.Persistence.cs",
+      "sha256": "09ed3e0796532ff2cf7a2bb6f05aff0598c6091410b1a3bf904b0ef6058f5869",
+      "bytes": 12959
+    },
+    {
+      "path": "server-business/Online/PlayerGrowth/PlayerGrowthService.Source.cs",
+      "sha256": "170b77e16693f1cb39584da2e0acef5d9c5091b03a51b824c44a036e4d5542ae",
+      "bytes": 6217
+    },
+    {
+      "path": "server-business/Online/PlayerGrowth/PlayerGrowthService.cs",
+      "sha256": "2be6bdf9a92f7923935256ef6abdd150a8a71a2e1e4b39c6602426a3474b53d4",
+      "bytes": 16967
+    },
+    {
+      "path": "server-business/Online/Program.cs",
+      "sha256": "45f000bad0f5d6ca5ff69eb057240079e2921f9601734472858f595882d480ba",
+      "bytes": 72
+    },
+    {
+      "path": "server-business/Online/Rewards/KillerDeathRewards.cs",
+      "sha256": "09bb9847cc9ddac977ca110d726a28daf702b00c773bef7e58612c1a236286ef",
+      "bytes": 5346
+    },
+    {
+      "path": "server-business/Online/Rewards/SOURCE_BOUNDARIES.md",
+      "sha256": "7461267ad965beeacec489c51f0bf366b9efe07cbaa43c69a7e7eddac340fefd",
+      "bytes": 6981
+    },
+    {
+      "path": "server-business/Online/Rewards/TURN_IN_PREFIX_CONTRACT.md",
+      "sha256": "4ce9fadd03a3231ef811e3721fe27eab01e71de480d3f11de07e9af51a4503dd",
+      "bytes": 7334
+    },
+    {
+      "path": "server-business/Online/SNAPSHOT_CAPACITY.md",
+      "sha256": "1009b8bd314ae72bcb467b727a7d7c2a8fc1fddff496e100089896be38f3819a",
+      "bytes": 3233
+    },
+    {
+      "path": "server-business/Online/StarterStory/HOST_PROTOCOL.md",
+      "sha256": "fb8ca4927aace2312c7f7c04b7ac9fa9bade125b99e4eb6c71f91383180f512b",
+      "bytes": 3559
+    },
+    {
+      "path": "server-business/Online/StarterStory/INTEGRATION.md",
+      "sha256": "269f9ac7a8f06c51f56f709a2dc68ae17f577a600c826fc00cb2ce2800be3c11",
+      "bytes": 10813
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/first-slice-source-contract.json",
+      "sha256": "a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec",
+      "bytes": 13324
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/manifest.json",
+      "sha256": "bfb37d6cad40025f5217d1a05db81146a331ce5117211d34ed3cf51ebab7deaf",
+      "bytes": 3878
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/lib/globalfunctions.lua",
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "bytes": 123837
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/system_switch_config.lua",
+      "sha256": "e8aba782e0b8e3dff1ef18374d0c37ef51e5c0de6151c321ce139b78ca981eee",
+      "bytes": 6989
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/task/global_task/gtask_data.lua",
+      "sha256": "5249a533167622ba59b208a504c6c912b99ed759a8c24e1d3c6c8f75b95680c9",
+      "bytes": 14637
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/task/global_task/gtask_head.lua",
+      "sha256": "5a6eca0e91455ccaa047e3aea7362813789d733047ce1d39199bdb455f528026",
+      "bytes": 56090
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/script/task/global_task/npc_talk.lua",
+      "sha256": "ead81f132e327080f33e9c05688397c3a63afa784f8b88c34e343a8961677dfb",
+      "bytes": 2238
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_condition.txt",
+      "sha256": "07142c8fc043276b71d4c61b16cfaadc86f86006f7c07672938e90ecc93af025",
+      "bytes": 83139
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_dialog.txt",
+      "sha256": "32bc47c3e363fb6b984f190d69725f6ae60259c5465fc4dad935127d7034bbea",
+      "bytes": 846291
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_main.txt",
+      "sha256": "7cdfe0a965c935fa7805b99f6277025f040a5f49cdcd98eae350f26b4842f926",
+      "bytes": 98596
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/settings/gtask/gtask_prize.txt",
+      "sha256": "2d0886728481f1f28d62b1bb35b8ca5f523c975e0767b7e5edfaa85fa951680f",
+      "bytes": 61985
+    },
+    {
+      "path": "server-business/Online/StarterStory/Resources/original/settings/item/weapon.txt",
+      "sha256": "6938f4d9574da3e1dd0b3a3a6c9efd5eadb59b1da270b18c36077f2a2e46442e",
+      "bytes": 671894
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryCatalog.cs",
+      "sha256": "a7f1a1ad3f95b80ebc625020d387423202c526a0dbbd8a21eb74486f7a93ddb6",
+      "bytes": 8389
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryModels.cs",
+      "sha256": "5ff81b936d5cc5f85569d1c07b46e1126f9e5703155ee63c2e912bec96eb6f5c",
+      "bytes": 2979
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.CityTour.cs",
+      "sha256": "187a11267e2fb394606bd6fdd49f99efbe9bd010af95ac7e8eb6d9435dbc5c24",
+      "bytes": 3914
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Validation.cs",
+      "sha256": "3d9f33d3fe1d445e2c7997f77c4ed4c66c4c0624d095845007e98ec6a6b8f1e5",
+      "bytes": 7594
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.cs",
+      "sha256": "b108a9102450ece3641cf145de9d7dacbc0e3a93083326935d227cfc9c1a574e",
+      "bytes": 21054
+    },
+    {
+      "path": "server-business/Online/StarterStory/integration.patch",
+      "sha256": "d1a25279af20cccae3f9fcd71e6110cca669942bd5f2f20542b5fce9fa865856",
+      "bytes": 2274
+    },
+    {
+      "path": "server-business/Online/Training/TrainingArithmetic.cs",
+      "sha256": "2c7f311f79724eee9048e330f750facbfec4c9aa7173078907389a0157b0261d",
+      "bytes": 12920
+    },
+    {
+      "path": "server-business/Online/Training/TrainingService.cs",
+      "sha256": "46750e4fea767ede6cbe11775dbd77f52a513747850abb25bec3734523d6c299",
+      "bytes": 11388
+    },
+    {
+      "path": "server-business/Online/WantedCombat/CombatProfiles.cs",
+      "sha256": "3fb719d13f00721198f38fcc35bb3af35020db547ed54e41ee3a9b4e29aab53e",
+      "bytes": 15164
+    },
+    {
+      "path": "server-business/Online/WantedCombat/DeathSources/README.md",
+      "sha256": "15a887a54b04f159f776e0684329da8142e52efa5e948e16fe501b999bfd395e",
+      "bytes": 10172
+    },
+    {
+      "path": "server-business/Online/WantedCombat/DeathSources/manifest.json",
+      "sha256": "ccf25f2bb7865b8668a8532d1e143d43041bca8186133636ea69c46640ef3e72",
+      "bytes": 7681
+    },
+    {
+      "path": "server-business/Online/WantedCombat/DeathSources/script/class/ktabfile.lua",
+      "sha256": "60599d507bfb83e79f875c0422bdf7d25c25ca1139d6235554e8f9a608738160",
+      "bytes": 9666
+    },
+    {
+      "path": "server-business/Online/WantedCombat/DeathSources/script/lib/lingshi_head.lua",
+      "sha256": "61bc1057293c4a83cd69fc64b1e54f18b1ff8247aee16846f1eaa69fca3af7b4",
+      "bytes": 1926
+    },
+    {
+      "path": "server-business/Online/WantedCombat/DeathSources/script/task/killer/killer_fight.lua",
+      "sha256": "6100e0c9e36b946d96fdd0aad42a1740d721514d4d0492e53de5ec61ba8f96de",
+      "bytes": 2997
+    },
+    {
+      "path": "server-business/Online/WantedCombat/DeathSources/script/task/killer/killer_head.lua",
+      "sha256": "fe4a4f7f2e3e15bca14d22eb07eabaaf7d35beaa8f2b0b3d89879fd0940a032e",
+      "bytes": 17305
+    },
+    {
+      "path": "server-business/Online/WantedCombat/DeathSources/script/task/killer/killer_par_fight.lua",
+      "sha256": "f63a76b554ceadf69f0e166db06822617934420ae50ba38b38b157d00fbf7052",
+      "bytes": 583
+    },
+    {
+      "path": "server-business/Online/WantedCombat/DeathSources/settings/task/killer/killer_firstname.txt",
+      "sha256": "b7d220cb9ba627faa0aea80af983fbcbddf4fe75cefcf73b198a65be59184767",
+      "bytes": 842
+    },
+    {
+      "path": "server-business/Online/WantedCombat/DeathSources/settings/task/killer/killer_mode.txt",
+      "sha256": "f47208fa870248f9c3e59daaf0a3c134bcd8de03eb692108939d21e72d6bfe78",
+      "bytes": 605
+    },
+    {
+      "path": "server-business/Online/WantedCombat/DeathSources/settings/task/killer/killer_par_mode.txt",
+      "sha256": "9660f7aa446103fa87d3f9e624177aa59083b568df49e3b076f955779eca6bec",
+      "bytes": 215
+    },
+    {
+      "path": "server-business/Online/WantedCombat/DeathSources/settings/task/killer/killer_surname.txt",
+      "sha256": "4fe46655c62b8f0d4b01d1b65b122314f21ba7273d823db99b99bef5b58366b5",
+      "bytes": 796
+    },
+    {
+      "path": "server-business/Online/WantedCombat/Experience/ExperienceAuthority.cs",
+      "sha256": "175adcdfeb4459262c51d57bc17db62a31920983a1fa642537f7c9c63838b414",
+      "bytes": 7418
+    },
+    {
+      "path": "server-business/Online/WantedCombat/Experience/OrdinaryExperienceCatalog.cs",
+      "sha256": "fa9c08ba6b7272aa836a649bbb6cd73053aaa8601c072d0b0795c3ebde079198",
+      "bytes": 4979
+    },
+    {
+      "path": "server-business/Online/WantedCombat/Experience/OrdinaryExperienceProjection.cs",
+      "sha256": "414acb1f7df834097053a8eae69424680f1fe23033eeed55820c95a277de9207",
+      "bytes": 3823
+    },
+    {
+      "path": "server-business/Online/WantedCombat/ExperienceSources/README.md",
+      "sha256": "d396058aa2566ca7565bfba5f40346fbc1b42441f21c844a5ff0c49c758a6f17",
+      "bytes": 4680
+    },
+    {
+      "path": "server-business/Online/WantedCombat/ExperienceSources/manifest.json",
+      "sha256": "1369b94008bbbd3684ac9cbad0edcd2dc23512eb790ac9ec6e5b15c0902b4931",
+      "bytes": 2117
+    },
+    {
+      "path": "server-business/Online/WantedCombat/ExperienceSources/settings/uplevel.txt",
+      "sha256": "48253d936e687e54cc4c52d7e2f0ece05809a68f249178680cab5e43f8eb8511",
+      "bytes": 1383
+    },
+    {
+      "path": "server-business/Online/WantedCombat/StoredWantedCombat.cs",
+      "sha256": "c424443ca1df698b3a208ea4cab59e05993567996957b2ab05df74180ee65ddd",
+      "bytes": 6541
+    },
+    {
+      "path": "server-business/Online/WantedCombat/WantedDeathSource.cs",
+      "sha256": "7c1f8152611ec23d51a0b6d4c03ba72895862d7a12004925c80f7e43a32ca068",
+      "bytes": 12299
+    },
+    {
+      "path": "server-business/Online/WantedCombat/WantedWorldService.cs",
+      "sha256": "19360d3c24ade3dffb01795d916da586418ac9fd4af2b626f1c8c88252a57b52",
+      "bytes": 55977
+    },
+    {
+      "path": "server-business/Online/WantedQuest/ItemSources/README.md",
+      "sha256": "6e67acf2dab8f33cd0b9163c23d9c528ed25451776e0acf1cdca48e3dd3df1f2",
+      "bytes": 4291
+    },
+    {
+      "path": "server-business/Online/WantedQuest/ItemSources/reward-1-0-32.row",
+      "sha256": "719110c548ca37f12b0aae2afe8d64a4213935772b9a1f56c8632688b1f8d145",
+      "bytes": 345
+    },
+    {
+      "path": "server-business/Online/WantedQuest/ItemSources/reward-2-1-1009.row",
+      "sha256": "b3579427747cf75f3be3382b45c8fa19cc552f37795b2f2d010a9ce0f5004673",
+      "bytes": 213
+    },
+    {
+      "path": "server-business/Online/WantedQuest/ItemSources/reward-2-1-195.row",
+      "sha256": "15febfe1b6c5f24f611dd33612def3e7a8473a696ea68c850c76fc4844e443a5",
+      "bytes": 182
+    },
+    {
+      "path": "server-business/Online/WantedQuest/ItemSources/reward-2-2-7.row",
+      "sha256": "a6f8e8230e264b258c0adbcbacae249f28b252a6c77333e69dbe9c70a20cdb59",
+      "bytes": 247
+    },
+    {
+      "path": "server-business/Online/WantedQuest/ItemSources/reward-2-2-8.row",
+      "sha256": "e9ad99ddc85b2a7b63c0dd756fe665935f12bf84c6dab04d51ca861ac465d833",
+      "bytes": 243
+    },
+    {
+      "path": "server-business/Online/WantedQuest/ItemSources/reward-item-records.json",
+      "sha256": "cdf7920b1580710e36058166b4d43930459b36c827ace15ed56bc1d2a8d61b6a",
+      "bytes": 8184
+    },
+    {
+      "path": "server-business/Online/WantedQuest/ItemSources/row-manifest.json",
+      "sha256": "77b344e2b7fc6122a9ceb7c429727376f828475863b3bf238d266d8943fae6e5",
+      "bytes": 2053
+    },
+    {
+      "path": "server-business/Online/WantedQuest/ItemSources/warrant-2-0-338.row",
+      "sha256": "c883c9d43cab06a1c75c35b7a784a62eb2c99a853f1c3e08a238421be3f33b98",
+      "bytes": 186
+    },
+    {
+      "path": "server-business/Online/WantedQuest/ItemSources/warrant-record.json",
+      "sha256": "2f7e9a4af1f45dbf9974bfd5bc785599e5d095b96c4502ef26229e92d0a59916",
+      "bytes": 3382
+    },
+    {
+      "path": "server-business/Online/WantedQuest/LifecycleSources/README.md",
+      "sha256": "5eccbe1a723b0b043ece1fd8717120beb47fee3d7e24bec458e9df354eb914d5",
+      "bytes": 4379
+    },
+    {
+      "path": "server-business/Online/WantedQuest/LifecycleSources/manifest.json",
+      "sha256": "fc5f7219902ff047ee0580054ab63eff9ffa262aa2a982e904f13f21647ae005",
+      "bytes": 8975
+    },
+    {
+      "path": "server-business/Online/WantedQuest/LifecycleSources/script/class/ktabfile.lua",
+      "sha256": "60599d507bfb83e79f875c0422bdf7d25c25ca1139d6235554e8f9a608738160",
+      "bytes": 9666
+    },
+    {
+      "path": "server-business/Online/WantedQuest/LifecycleSources/script/system_switch_config.lua",
+      "sha256": "e8aba782e0b8e3dff1ef18374d0c37ef51e5c0de6151c321ce139b78ca981eee",
+      "bytes": 6989
+    },
+    {
+      "path": "server-business/Online/WantedQuest/LifecycleSources/script/task/killer/killer_head.lua",
+      "sha256": "fe4a4f7f2e3e15bca14d22eb07eabaaf7d35beaa8f2b0b3d89879fd0940a032e",
+      "bytes": 17305
+    },
+    {
+      "path": "server-business/Online/WantedQuest/LifecycleSources/script/中原二区/成都/npc/捕头.lua",
+      "sha256": "c19c9015f51efc8eba0e1a4c393a7d315a225d391c24de166bf8a28654e877b3",
+      "bytes": 9395
+    },
+    {
+      "path": "server-business/Online/WantedQuest/LifecycleSources/settings/task/killer/killer_firstname.txt",
+      "sha256": "b7d220cb9ba627faa0aea80af983fbcbddf4fe75cefcf73b198a65be59184767",
+      "bytes": 842
+    },
+    {
+      "path": "server-business/Online/WantedQuest/LifecycleSources/settings/task/killer/killer_mode.txt",
+      "sha256": "f47208fa870248f9c3e59daaf0a3c134bcd8de03eb692108939d21e72d6bfe78",
+      "bytes": 605
+    },
+    {
+      "path": "server-business/Online/WantedQuest/LifecycleSources/settings/task/killer/killer_pos.txt",
+      "sha256": "4cbabd9e54ede019a486362bbdb20ed413235cb676727d3a16ce02087109447f",
+      "bytes": 12629
+    },
+    {
+      "path": "server-business/Online/WantedQuest/LifecycleSources/settings/task/killer/killer_surname.txt",
+      "sha256": "4fe46655c62b8f0d4b01d1b65b122314f21ba7273d823db99b99bef5b58366b5",
+      "bytes": 796
+    },
+    {
+      "path": "server-business/Online/WantedQuest/LifecycleSources/settings/task/killer/pos_trigger_id.txt",
+      "sha256": "27fdc99afb1c0ded09b340ec02ccf300d4478db63ba05a9b75a79a8b6da3ae3f",
+      "bytes": 1039
+    },
+    {
+      "path": "server-business/Online/WantedQuest/LifecycleSources/settings/trigger/rect.txt",
+      "sha256": "5be681fcfd9aae9879853fe6bbb87c13c0a00c6682dcb447c482e58db0e60c10",
+      "bytes": 9742
+    },
+    {
+      "path": "server-business/Online/WantedQuest/LifecycleSources/settings/trigger/time.txt",
+      "sha256": "6d0107e2f74cf3bcc014401c84600f99a74cc5b5a367998b108f4a65c638e177",
+      "bytes": 3082
+    },
+    {
+      "path": "server-business/Online/WantedQuest/README.md",
+      "sha256": "c26474e96ded1041673cdd4b6f625562fdf2aea1138f847489130f24e24c8965",
+      "bytes": 5973
+    },
+    {
+      "path": "server-business/Online/WantedQuest/Sources/script/task/killer/killer_head.lua",
+      "sha256": "fe4a4f7f2e3e15bca14d22eb07eabaaf7d35beaa8f2b0b3d89879fd0940a032e",
+      "bytes": 17305
+    },
+    {
+      "path": "server-business/Online/WantedQuest/Sources/script/task/killer/killer_talk.lua",
+      "sha256": "d3f62ec2fb8e527e2759e68a1dd1c81ce1442fde02e9447536565779faa8a73b",
+      "bytes": 1783
+    },
+    {
+      "path": "server-business/Online/WantedQuest/StoredWantedAssignment.cs",
+      "sha256": "6eb5fe67ea0edc333ec00f7e7f764ee06c8d50df79bac3e6d19abb467a012ca9",
+      "bytes": 3688
+    },
+    {
+      "path": "server-business/Online/WantedQuest/StoredWantedLifecycle.cs",
+      "sha256": "cd115dd39e4546259c8cd2a3e53ce84bf742402d3d8f816adea5db1b008b48e2",
+      "bytes": 6499
+    },
+    {
+      "path": "server-business/Online/WantedQuest/StoredWantedTurnIn.cs",
+      "sha256": "553bedc13ca65007a8854013425d2eaefe4315a9a49106c1511de95f81be3f9c",
+      "bytes": 3754
+    },
+    {
+      "path": "server-business/Online/WantedQuest/StoredWantedWarrant.cs",
+      "sha256": "a9a49839eadd14bcacd696ca038843d1d8bd0d8616a17b81c7a420ffc27eed64",
+      "bytes": 3705
+    },
+    {
+      "path": "server-business/Online/WantedQuest/TaskSources/taskid_status.txt",
+      "sha256": "703bb89236cf50c6eca0d72a5ed34180d9c9630925aed6c1c1244820ea66cbcd",
+      "bytes": 139423
+    },
+    {
+      "path": "server-business/Online/WantedQuest/TurnInInventory.cs",
+      "sha256": "8d5d46011db5008012e8885ceeba276a562800f354064270ed314c6aa18ed40c",
+      "bytes": 10681
+    },
+    {
+      "path": "server-business/Online/WantedQuest/TurnInItemCatalog.cs",
+      "sha256": "45cbae5e0b20e77408266191e138c2c0cf31350e1855595daef07c9bce451cec",
+      "bytes": 5432
+    },
+    {
+      "path": "server-business/Online/WantedQuest/TurnInSources/README.md",
+      "sha256": "c500c349cf662c2ab8496a725d36d806fd5200567926b1773f1634a8998b086d",
+      "bytes": 4782
+    },
+    {
+      "path": "server-business/Online/WantedQuest/TurnInSources/manifest.json",
+      "sha256": "42a8b5b90e2773360f9dafbaee0c531b820128bb05c12456de659a44f68616f9",
+      "bytes": 9474
+    },
+    {
+      "path": "server-business/Online/WantedQuest/TurnInSources/script/class/clause2.lua",
+      "sha256": "5c72eb8aa871dd24a11d849ce4028de953c34323a93886c91e837c6c005ff9e6",
+      "bytes": 6573
+    },
+    {
+      "path": "server-business/Online/WantedQuest/TurnInSources/script/class/clause3.lua",
+      "sha256": "8ee4ab88ba0cd1817ccb74098c38126eac03d3186198561c0042c615abeb4b26",
+      "bytes": 2641
+    },
+    {
+      "path": "server-business/Online/WantedQuest/TurnInSources/script/lib/functionlib.lua",
+      "sha256": "438955d6fd9e65ff58471557469c2ec8efa3307ddacae68f63d38ef85cbd3a1d",
+      "bytes": 4386
+    },
+    {
+      "path": "server-business/Online/WantedQuest/TurnInSources/script/lib/globalfunctions.lua",
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "bytes": 123837
+    },
+    {
+      "path": "server-business/Online/WantedQuest/TurnInSources/script/lib/playerfunlib.lua",
+      "sha256": "b286c32e631cf471c05c7806ccb9164ae31bb6575074a5ce733a958e1966bebd",
+      "bytes": 10729
+    },
+    {
+      "path": "server-business/Online/WantedQuest/TurnInSources/script/server_allaward.lua",
+      "sha256": "5b7ec128d92c943611bcb5009129aef257b394a3aab57f7a3e06ac4c23f9642f",
+      "bytes": 16357
+    },
+    {
+      "path": "server-business/Online/WantedQuest/TurnInSources/script/task/killer/killer_head.lua",
+      "sha256": "fe4a4f7f2e3e15bca14d22eb07eabaaf7d35beaa8f2b0b3d89879fd0940a032e",
+      "bytes": 17305
+    },
+    {
+      "path": "server-business/Online/WantedQuest/TurnInSources/script/中原二区/成都/npc/捕头.lua",
+      "sha256": "c19c9015f51efc8eba0e1a4c393a7d315a225d391c24de166bf8a28654e877b3",
+      "bytes": 9395
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedDialogueService.cs",
+      "sha256": "0e8f5127d864bd11e0ad46ed88b867ea94c2561fe34bbacc6eea1388f723f8e3",
+      "bytes": 27073
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedLifecycleService.World.cs",
+      "sha256": "62f6e268659c3ae8c0b292e319ee8bbb2a30d0de973e1a7cad0067f4ec3e6080",
+      "bytes": 28755
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedLifecycleService.cs",
+      "sha256": "0ec494720f4682cc4f8cc48901a1c60572681699178e9bd22a3b64c7f0e12376",
+      "bytes": 62157
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedLifecycleSource.cs",
+      "sha256": "b8306c4985f4f6cb120f09ebe90a3876899851cfc93af22b9b4fb2056c654375",
+      "bytes": 14687
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedLifecycleWorlds.cs",
+      "sha256": "d7976de58aca744380269179ef1974783bb5c98b6e22a315af2a4afec1acf718",
+      "bytes": 1016
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedMapEntryPersistence.cs",
+      "sha256": "62e6b9a6a8a357e9734a518c3ef979aaa1f95717915b141c9fd679d937e1ce44",
+      "bytes": 6700
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedQuestContext.cs",
+      "sha256": "bc7af42b0412d53a83e050ff570737cf19045a1117f787f4d5062a53199df0fa",
+      "bytes": 2189
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedQuestSource.cs",
+      "sha256": "b4166f0ce9e584615cae3ae35f5fb0be0cb241cc7433259486ba0d31ba9468ea",
+      "bytes": 7789
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedTaskAccess.cs",
+      "sha256": "fc092a2bd3332fa662c7db76936a9ed7a2e2c6a22e52ba0afa5e4dd5041385ac",
+      "bytes": 4763
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedTurnInService.cs",
+      "sha256": "e67d17a719ed672601e0c732f5709a9d7688fe158fd3fc29880c2d67a1f2e281",
+      "bytes": 29628
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedTurnInSource.cs",
+      "sha256": "36e5832edf8ee7e7281d79b1a87b7a627049ad3e8dacd3137a3b1a61739d36d9",
+      "bytes": 6725
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedWarrantService.Persistence.cs",
+      "sha256": "14e9ce2020409920dff77aa04aea6e05b988c56855cd16de897cefa3679acb97",
+      "bytes": 6537
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedWarrantService.cs",
+      "sha256": "33aa996e42c9a569749e7f87c61e0a31ec33fe6a10ec65fca6b7d5b13709d930",
+      "bytes": 29001
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WantedWarrantSource.cs",
+      "sha256": "f76e0a624cd97b91a690fb0405531bb1373c969fb305ae1e107ce9af16c17bc1",
+      "bytes": 9781
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WarrantSources/README.md",
+      "sha256": "8a7fc386bb5ffc93121bb2f9030042e955f1f159a7ac0fd89d04657b97191c38",
+      "bytes": 3523
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WarrantSources/manifest.json",
+      "sha256": "b82387d58b78bc24f8b882d39f818c71e8bab4e6d3317b8bf235ca9a56cd360a",
+      "bytes": 6689
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WarrantSources/script/class/ktabfile.lua",
+      "sha256": "60599d507bfb83e79f875c0422bdf7d25c25ca1139d6235554e8f9a608738160",
+      "bytes": 9666
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WarrantSources/script/item/tongjiling.lua",
+      "sha256": "992eedcd80face61eca584a523c6b7c4e7140bbdce7cee495c3e881ee7f657f7",
+      "bytes": 1853
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WarrantSources/script/lib/globalfunctions.lua",
+      "sha256": "2bc3f7c1ab77174760b28a7677874d7dbf6e63f7efd2edec63eb781f7b2da4ae",
+      "bytes": 123837
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WarrantSources/script/task/killer/killer_head.lua",
+      "sha256": "fe4a4f7f2e3e15bca14d22eb07eabaaf7d35beaa8f2b0b3d89879fd0940a032e",
+      "bytes": 17305
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WarrantSources/settings/item/warrant-2-0-338.row",
+      "sha256": "c883c9d43cab06a1c75c35b7a784a62eb2c99a853f1c3e08a238421be3f33b98",
+      "bytes": 186
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WarrantSources/settings/task/killer/killer_firstname.txt",
+      "sha256": "b7d220cb9ba627faa0aea80af983fbcbddf4fe75cefcf73b198a65be59184767",
+      "bytes": 842
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WarrantSources/settings/task/killer/killer_pos.txt",
+      "sha256": "4cbabd9e54ede019a486362bbdb20ed413235cb676727d3a16ce02087109447f",
+      "bytes": 12629
+    },
+    {
+      "path": "server-business/Online/WantedQuest/WarrantSources/settings/task/killer/killer_surname.txt",
+      "sha256": "4fe46655c62b8f0d4b01d1b65b122314f21ba7273d823db99b99bef5b58366b5",
+      "bytes": 796
+    },
+    {
+      "path": "server-business/Online/WantedRecovery/StoredWantedRecovery.cs",
+      "sha256": "7b957808686a8bdafb001661556e5cd421e204b890e69e494283426e663bbe1d",
+      "bytes": 1947
+    },
+    {
+      "path": "server-business/Online/WantedRecovery/WantedRecoveryPolicy.cs",
+      "sha256": "fd2484dcad695acad77d1eb1133bdf0668eef14bfccaf08b110bdd1828f1ba57",
+      "bytes": 750
+    },
+    {
+      "path": "server-business/Online/WantedRecovery/WantedRecoveryService.Persistence.cs",
+      "sha256": "aeb61dd7ad7a190e926a08a1845fa487b5eaf853fd3c2d0aad4a671d4c8d4fe6",
+      "bytes": 6201
+    },
+    {
+      "path": "server-business/Online/WantedRecovery/WantedRecoveryService.cs",
+      "sha256": "93b04fbef64a82b8a14c4c7e5f95cd5d4a06323e37c6493e56e9b8ca24d87d19",
+      "bytes": 14265
+    },
+    {
+      "path": "shared/AdventureMovementProtocol.cs",
+      "sha256": "c4d04d1d84571303351a9fc6e3a0146fde6a10b4ed06fc8098b7ab7ec037bb88",
+      "bytes": 1961
+    },
+    {
+      "path": "shared/AdventureProtocol.cs",
+      "sha256": "8601a484a1e4ef279e6b0342797bc8275456c79703edac39ef203525e5cde436",
+      "bytes": 3262
+    },
+    {
+      "path": "shared/BusinessProtocol.cs",
+      "sha256": "bbd6346ad1fcb56cff07fb31fea09a898468ba56b41b4ff641440bcebc7aa87f",
+      "bytes": 3360
+    },
+    {
+      "path": "shared/CombatSkillProtocol.cs",
+      "sha256": "1ee7c2c1afca1c83f03f9af337213e923619f1c0b381c8ee0d4a64e85972a32b",
+      "bytes": 2753
+    },
+    {
+      "path": "shared/FrameCodec.cs",
+      "sha256": "c2459a821d2026bdd2cea6f6b243c708e83a8126b91adb604d74a6a353562bdc",
+      "bytes": 1804
+    },
+    {
+      "path": "shared/Jianxia2.Shared.csproj",
+      "sha256": "b74e2ed65b0ed73188135dd3ff266ab11d29d0d4b990a473f6e467ec097aa497",
+      "bytes": 186
+    },
+    {
+      "path": "shared/LegacyCodec.cs",
+      "sha256": "54b61d74e19fdf7f2ac03544e78c786d53facebbe4c675f1907af235febf4e17",
+      "bytes": 3394
+    },
+    {
+      "path": "shared/NativeCombatProtocol.cs",
+      "sha256": "fba57ccec4335282879eac08424dc1743354b6a18caae859d58be93a9999b1b4",
+      "bytes": 1255
+    },
+    {
+      "path": "shared/NavigationMesh.cs",
+      "sha256": "8506abeb6502efbcabdcded26d31907b8ec48b9d44234a4ef27bf0d417a7b576",
+      "bytes": 14520
+    },
+    {
+      "path": "shared/PROTOCOL.md",
+      "sha256": "c9877b7e0f29723fea7e832d9eddbf75698a614f201bbd6d83e01b308de70208",
+      "bytes": 13335
+    },
+    {
+      "path": "shared/PasswordCredentials.cs",
+      "sha256": "3dd3f5a7da7eb92580ff7554413e74ae8572e406d7850c3e8ca8490f8dd25f0f",
+      "bytes": 801
+    },
+    {
+      "path": "shared/PlayerGrowthProtocol.cs",
+      "sha256": "4a0e6c7e0b60c3834ff75d7fdc6b1ec56c3627d002341ef495e16c48d414d19d",
+      "bytes": 3926
+    },
+    {
+      "path": "shared/ProgressionProtocol.cs",
+      "sha256": "27090aee9154ea538c403248fe008d8b54d087dad16327b8b68fde7caad78d61",
+      "bytes": 2192
+    },
+    {
+      "path": "shared/Protocol.cs",
+      "sha256": "4de4d893a4aa60eb64743ec86cc8393f02a4fbfc92f648abf547bfb4f24ee33f",
+      "bytes": 19159
+    },
+    {
+      "path": "shared/RuntimeConfigurationProtocol.cs",
+      "sha256": "e52e4af6e59f65f1cc601cf78afee01371ea177957b80764f39eb1f095771a1e",
+      "bytes": 689
+    },
+    {
+      "path": "shared/SocialProtocol.cs",
+      "sha256": "9a68f5f06db6f2d1f604c8f824fbf47dbc7117a9fc3c55b007085662dcd34595",
+      "bytes": 3596
+    },
+    {
+      "path": "shared/StarterStoryProtocol.cs",
+      "sha256": "42d796964567bd684ecc1cae6cd2ad3d34bd6d3ffe196b8371089c10e84a715b",
+      "bytes": 3551
+    },
+    {
+      "path": "shared/TrainingProtocol.cs",
+      "sha256": "00ae4705894b9e5328f6a36d10d8fbc3f6ac663cb68a5ce109bfd42958f79253",
+      "bytes": 1484
+    },
+    {
+      "path": "shared/WantedCombatProtocol.cs",
+      "sha256": "73d341f966c6f108298ba1652afeecf7f7b0eea9a9cb84f7c12c25cf0fa820f5",
+      "bytes": 5155
+    },
+    {
+      "path": "shared/WantedLifecycleProtocol.cs",
+      "sha256": "3b48c6be75fa4142f8a46169c6bc91ecf6f02e803ce15d9bafbe01af50f93c90",
+      "bytes": 3959
+    },
+    {
+      "path": "shared/WantedProtocol.cs",
+      "sha256": "b1462fb96676f5d7ef9424e63437059260ded8817c249b7743a189eaa3600496",
+      "bytes": 1852
+    },
+    {
+      "path": "shared/WantedRecoveryProtocol.cs",
+      "sha256": "2cede88fd5b37d48c126cae5c9b9d2eb4bf1e57a2168882be4043eccadd0a664",
+      "bytes": 2635
+    },
+    {
+      "path": "shared/WantedTurnInProtocol.cs",
+      "sha256": "16c29d1468d21efacaca98f3c473e1ebfc9f3ce2375e0271a47f060e8b391c4f",
+      "bytes": 2486
+    },
+    {
+      "path": "shared/WantedWarrantProtocol.cs",
+      "sha256": "1aeae0409ae06c2c01c98cdf3a014e45365abce72b01721760bb4ef2b90fc4df",
+      "bytes": 3101
+    },
+    {
+      "path": "tests/BusinessHost/Jianxia2.BusinessHost.Tests.csproj",
+      "sha256": "a811b18c0bc8fa7a6b9ca9b9010a0bf1d41487a1c7bf6353773c9135ede44f1a",
+      "bytes": 438
+    },
+    {
+      "path": "tests/BusinessHost/MonsterConfigurationChecks.cs",
+      "sha256": "3c055a565fe9c21f7f52c94ffbdf78de4afd45d9efdb9bdc4db532233af6485d",
+      "bytes": 5401
+    },
+    {
+      "path": "tests/BusinessHost/Program.cs",
+      "sha256": "0dad0235326cb4430b20d1ed8fc2c4d01bf92a40174715fffe83500b5e43d117",
+      "bytes": 30811
+    },
+    {
+      "path": "tests/BusinessHost/ScriptedRewardChecks.cs",
+      "sha256": "cc18f3e2cc7eae30f6ad21c121ad8c10dcadb5f80c0cbe4ff4a9da1a16c1bbec",
+      "bytes": 5660
+    },
+    {
+      "path": "tests/BusinessHost/TrainingArithmeticChecks.cs",
+      "sha256": "81474c4018395064b4f274c15f95165342eced68e2890a8538fd2fbaebed56d4",
+      "bytes": 20532
+    },
+    {
+      "path": "tests/BusinessHost/TrainingHostChecks.cs",
+      "sha256": "53e63d057f723dec34bcfa803d6ffa0084f1c41efb25fd68a9fb64c94a9ed100",
+      "bytes": 9922
+    },
+    {
+      "path": "tests/BusinessHost/TrainingLifecycleChecks.cs",
+      "sha256": "6bfbc600be907f0acdc045201627f7ea9e3d09b0f8a586b6edee59b42f1b888e",
+      "bytes": 19536
+    },
+    {
+      "path": "tests/BusinessHost/WantedQuestChecks.cs",
+      "sha256": "1016e8dcbb73c6675934acc7885ba32bf89468d22056a692712736aa8ef9f5f2",
+      "bytes": 5357
+    },
+    {
+      "path": "tests/BusinessHost/legacy-help.golden.txt",
+      "sha256": "c5d108327ae30341884fcf6afc52148e81f527fd5819a74e188a7ea3192576a2",
+      "bytes": 468
+    }
+  ]
+}

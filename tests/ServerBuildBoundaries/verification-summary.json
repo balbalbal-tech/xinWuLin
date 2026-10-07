@@ -1,0 +1,85 @@
+{
+  "completedUtc": "2026-10-07T09:06:02.148541+00:00",
+  "status": "passed",
+  "candidate": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-server-build-boundaries-20261007",
+  "productionChanges": [
+    "server/Jianxia2.Server.csproj"
+  ],
+  "copiedBaselineSourceChanges": [],
+  "runtimeOrGameplaySourceChanged": false,
+  "requiredProjectCount": 19,
+  "restoredMissingDependencies": [],
+  "defaultBuild": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0,
+    "negativeCompileProbesExcluded": 3
+  },
+  "compileBoundary": {
+    "passed": true,
+    "baselineCompileCount": 41,
+    "fixedCompileCount": 17,
+    "defaultSources": [
+      "CharacterLifecycle.cs",
+      "Commands.cs",
+      "Dungeons.cs",
+      "Economy.cs",
+      "GameServer.cs",
+      "NavigationSurface.cs",
+      "Program.cs",
+      "Progression.cs",
+      "Social.cs",
+      "Storage.cs",
+      "UnityCombat.cs",
+      "UnityConfiguration.cs",
+      "UnityNpcs.cs",
+      "UnityQuests.cs",
+      "UnityRuntime.cs",
+      "World.cs",
+      "WorldZones.cs"
+    ],
+    "excludedCount": 24,
+    "projectReferencesUnchanged": true,
+    "contentItemsUnchanged": true,
+    "negativeCompileProbes": [
+      "server/GS/DefaultServerBoundaryProbe/IndependentSource.cs",
+      "server/BoundaryProbe/obj/Debug/Probe.AssemblyInfo.cs",
+      "server/BoundaryProbe/bin/Debug/Probe.cs"
+    ],
+    "buildWithNegativeProbesPassed": true
+  },
+  "originalBusinessHost": {
+    "passed": true,
+    "scenarios": 20,
+    "assertions": 683,
+    "warnings": 0,
+    "errors": 0
+  },
+  "entryChecks": {
+    "passed": true,
+    "demoHelpPassed": true,
+    "businessHelpMatchesDirectHost": true,
+    "demoStartedOnEphemeralLoopbackPort": true,
+    "gracefulSigtermSavedDemoState": true,
+    "defaultDllSha256": "f32eea844d9e6a6bbba4c5750745ffcfc7930be8932fef25462c79aa4caaa4d9"
+  },
+  "toolsConfig": "analysis-inputs/player-onboarding-20261006/ADVENTURE_TOOLS.json",
+  "nativeAndMapsPinnedHashesVerified": true,
+  "sourceFeatureRemoval": false,
+  "pausedSourceModifiedOrExecuted": false,
+  "originalGsExecuted": false,
+  "activeVisualCandidateTouched": false,
+  "githubWrites": false,
+  "limits": [
+    "Original full GS startup is not claimed.",
+    "Unity runtime/combat gameplay paths were preserved in source and compiled but not exercised by this verification.",
+    "Compile-item counts describe the minimal explicit project closure, not the full archive tree."
+  ],
+  "artifactSha256": {
+    "server/Jianxia2.Server.csproj": "9417d0b34fbdb7a11143bb6ceddad453ecb51601a3a9d14febafe0525fdba826",
+    "tests/ServerBuildBoundaries/default-server-boundary.patch": "009244b1b76069bd3d31cb515e2dbac2b3f5dc3e847b2b0d2680275b650b9a30",
+    "server/bin/Debug/net8.0/Jianxia2.Server.dll": "f32eea844d9e6a6bbba4c5750745ffcfc7930be8932fef25462c79aa4caaa4d9",
+    "tests/BusinessHost/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll": "3246321253e0ac5d698fa7f1803cf4a7157e07479b575daf4560fd5ef6305a0d",
+    "tests/ServerBuildBoundaries/source-manifest.json": "26fdd44dc3159eec44c4f9631fca08a023257c36f5b36b7e010df50e8f3b1084"
+  }
+}

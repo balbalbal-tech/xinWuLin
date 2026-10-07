@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+    "build",
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-server-build-boundaries-20261007/tests/BusinessHost/Jianxia2.BusinessHost.Tests.csproj",
+    "-m:1",
+    "--disable-build-servers",
+    "-p:UseSharedCompilation=false",
+    "--nologo"
+  ],
+  "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-server-build-boundaries-20261007",
+  "exitCode": 0,
+  "seconds": 7.786
+}

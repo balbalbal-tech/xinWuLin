@@ -1,0 +1,12 @@
+--- a/server/Jianxia2.Server.csproj
++++ b/server/Jianxia2.Server.csproj
+@@ -3,7 +3,8 @@
+   <ItemGroup><ProjectReference Include="../shared/Jianxia2.Shared.csproj"/><ProjectReference Include="../server-business/Online/Jianxia2.BusinessHost.csproj"/><None Update="data/*.json" CopyToOutputDirectory="PreserveNewest"/></ItemGroup>
+   <ItemGroup><None Include="config/sources.lock.json" Link="data/unity_sources.lock.json" CopyToOutputDirectory="PreserveNewest"/></ItemGroup>
+   <ItemGroup>
+-    <Compile Remove="GS/Pak/**/*.cs;GS/TransportBuffer/**/*.cs;GS/SetupPayload/**/*.cs;GS/SetupSendLinuxX64/**/*.cs;GS/SocketStartup/**/*.cs;GS/AsyncStream/**/*.cs" />
++    <!-- GS modules own their compilation units; use project references for required foundations. -->
++    <Compile Remove="GS/**/*.cs;**/bin/**/*.cs;**/obj/**/*.cs" />
+     <ProjectReference Include="GS/SetupSendLinuxX64/GsFoundation.SetupSend.LinuxX64.csproj" />
+   </ItemGroup>
+ </Project>
