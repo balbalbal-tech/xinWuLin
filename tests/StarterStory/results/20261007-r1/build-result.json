@@ -1,0 +1,13 @@
+{
+  "sdk": "8.0.425",
+  "command": [
+    "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+    "build",
+    "tests/StarterStory/StarterStory.Tests.csproj",
+    "-m:1",
+    "--disable-build-servers",
+    "/p:UseSharedCompilation=false"
+  ],
+  "exitCode": 0,
+  "seconds": 11.208
+}

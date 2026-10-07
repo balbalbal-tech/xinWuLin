@@ -36,6 +36,7 @@ public partial class BusinessMain : Node
         _ui.BusinessCloseRequested += CloseDialogue;
         _ui.BusinessLeaveRequested += LeaveCharacter;
         InitializeAdventure();
+        InitializeStarterStory();
         InitializeTraining();
         InitializeWanted();
         InitializeWantedTurnIn();
@@ -91,6 +92,8 @@ public partial class BusinessMain : Node
         if (opcode is BusinessOp.NpcOpen or BusinessOp.NpcChoose && (_inTraining || _inWanted || !_authenticated || _selected == 0 || _pendingDialogue is not null)) return;
         if (IsAdventureCreationOpcode(opcode) && !CanSendAdventureCreation(opcode)) return;
         if (IsAdventureMovementOpcode(opcode) && !CanSendAdventureMovement(opcode)) return;
+        if (IsStarterStoryOpcode(opcode) && !CanSendStarterStory(opcode)) return;
+        if (opcode is StarterStoryOp.Reply or StarterStoryOp.Changed) return;
         if (opcode == AdventureOp.WorldRequest && !CanSendAdventureWorld()) return;
         if (opcode is AdventureOp.CreationCatalog or AdventureOp.CreateResult or AdventureOp.World or AdventureMovementOp.Reply or AdventureMovementOp.Changed) return;
         if (IsTrainingOpcode(opcode) && (!_inTraining || !_authenticated || _selected == 0 || _pendingTraining is not null)) return;
@@ -112,6 +115,7 @@ public partial class BusinessMain : Node
         TrackAdventureCreationRequest(id, opcode);
         TrackAdventureMovementRequest(id, opcode);
         TrackAdventureWorldRequest(id, opcode);
+        TrackStarterStoryRequest(id, opcode, request);
         TrackTrainingRequest(id, opcode);
         TrackWantedRequest(id, opcode);
         TrackWantedTurnInRequest(id, opcode);
@@ -166,7 +170,7 @@ public partial class BusinessMain : Node
         var connection = _connection; long generation = _connectionGeneration;
         if (connection.Notices.TryDequeue(out _)) { ConnectionLost(); return; }
         while (ReferenceEquals(connection, _connection) && generation == _connectionGeneration && connection.Incoming.TryDequeue(out var packet)) Handle(packet);
-        ProcessAdventureWorld(delta);
+        ProcessAdventureWorld(delta); ProcessStarterStory();
     }
     private void Handle(Packet packet)
     {
@@ -223,6 +227,8 @@ public partial class BusinessMain : Node
             case AdventureOp.CreationCatalog: HandleAdventureCatalog(packet); break;
             case AdventureOp.CreateResult: HandleAdventureCreateResult(packet); break;
             case AdventureOp.World: HandleAdventureWorld(packet); break;
+            case StarterStoryOp.Reply:
+            case StarterStoryOp.Changed: HandleStarterStoryPacket(packet); break;
             case AdventureMovementOp.Reply:
             case AdventureMovementOp.Changed: HandleAdventureMovementPacket(packet); break;
             case TrainingOp.Reply: HandleTrainingReply(packet.Json<TrainingReply>()); break;
@@ -272,6 +278,7 @@ public partial class BusinessMain : Node
     }
     private void HandleAction(ActionResult result)
     {
+        if (IsStarterStoryOpcode(result.RequestOpcode) && !StarterStoryActionMatches(result)) return;
         if(result.Version!=1||result.RequestId is null||result.Error is null)return;
         if (result.RequestId.Length == 0 && result.Error == "session_replaced" && _authenticated) { ConnectionLost("角色会话已被另一连接接替，请重新登录"); return; }
         if (IsWantedWarrantOpcode(result.RequestOpcode) && !WantedWarrantActionMatches(result)) return;
@@ -283,6 +290,7 @@ public partial class BusinessMain : Node
         _pending.Remove(result.RequestId);
         if (!result.Success && result.Error is "session_expired_or_revoked" or "authentication_required") { ConnectionLost("登录已失效：" + result.Error); return; }
         AdventureActionFailure(result);
+        StarterStoryActionFailure(result);
         TrainingActionFailure(result);
         WantedActionFailure(result);
         WantedTurnInActionFailure(result);
@@ -320,7 +328,7 @@ public partial class BusinessMain : Node
         }
     }
     public override void _Input(InputEvent e)
-    { _stationClick.Observe(e,GetViewport().GetScreenTransform()); _adventureClick.Observe(e,GetViewport().GetScreenTransform()); }
+    { _stationClick.Observe(e,GetViewport().GetScreenTransform()); _adventureClick.Observe(e,GetViewport().GetScreenTransform()); _starterNpcClick.Observe(e,GetViewport().GetScreenTransform()); }
     public override void _UnhandledInput(InputEvent e)
     {
         if (e is InputEventKey { Pressed: true, Keycode: Key.F12 })
@@ -334,7 +342,7 @@ public partial class BusinessMain : Node
             }
             GetViewport().SetInputAsHandled(); return;
         }
-        if (AdventureInput(e)) return;
+        if (StarterStoryInput(e) || AdventureInput(e)) return;
         if (e is InputEventKey { Pressed: true, Keycode: Key.Escape } && _inWantedWarrant &&
             (_pendingWantedWarrant is not null || _wantedWarrantReply?.Dialogue is not null))
         { CloseWantedWarrantDialogue(); _stationClick.Cancel(); GetViewport().SetInputAsHandled(); return; }

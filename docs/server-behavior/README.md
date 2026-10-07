@@ -4,7 +4,6 @@
 
 - [产品路线与原文证据](MODERN_LUA_MIGRATION_PLAN.md)
 - [完整功能覆盖矩阵](FEATURE_COVERAGE.md)
-- [普通账号创角、泉州入场与NEW服务端行走](NORMAL_PLAYER_ADVENTURE.md)
 - [NEW手动86→87成长：原经验／潜能与明确自有刷新](PLAYER_GROWTH_VALIDATION.md)
 - [NEW倒地恢复：可信安全点、原取消处罚与持久前缀](WANTED_RECOVERY_VALIDATION.md)
 - [原通缉令VIP传送：物品、真实到达、运行与验收](WANTED_WARRANT_VALIDATION.md)

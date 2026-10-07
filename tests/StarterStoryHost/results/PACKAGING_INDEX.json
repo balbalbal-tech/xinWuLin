@@ -1,0 +1,40 @@
+{
+  "baseCommit": "7a2758aa89e4042fa2edd744b1f81147fb3c3c3d",
+  "scope": "Original261-263 story through normal account-owned creation, click movement, NPC dialogue, real inventory/equipment and durable rewards; original character preview and bounded UI fixes",
+  "acceptance": {
+    "module": 99,
+    "realTcp": 290,
+    "movementTicks": 154,
+    "realGodot": 397,
+    "realCaptures": 10,
+    "normalWire": 42,
+    "normalController": 10,
+    "storyWire": 126,
+    "originalUi": 875,
+    "uiCycles": 9,
+    "uiPointerActions": 81,
+    "legacyUiSlices": [
+      32,
+      49
+    ],
+    "completeSchoolSkills": 0
+  },
+  "uiProbeBoundary": "UI875 and legacy32/49 use isolated synthetic presentation values and original assets, distinct from production TCP/Godot397.",
+  "originalSourceFiles": 10,
+  "originalSourceBytes": 1965696,
+  "redactions": [],
+  "visualEvidence": "PNG files remain separate artifacts; exact file/pixel hashes are retained in per-run reports. No manual-input claim. Rejected historical pixels are explicitly historical.",
+  "binaryIdentity": "Final Story-r6 and original-UI-r5 use saved client bf0d0d9b6511708b5c0c8321b70eef6c8d674749e312dd9af63594498953b40c. Each older run retains its own fixed identity; historical post-run attribution error is preserved and corrected.",
+  "toolLimits": "Legacy editor imports recorded SDK/MSBuild lookup errors; subsequent explicit SDK builds and runtime probes passed. Not every tool stage was error-free.",
+  "excluded": [
+    "runtime binaries",
+    "account stores",
+    "credentials",
+    "tickets",
+    "private fixtures",
+    "PNG duplication",
+    "already published assets",
+    "unbuilt city-tour extension",
+    "unintegrated skill1228 work"
+  ]
+}

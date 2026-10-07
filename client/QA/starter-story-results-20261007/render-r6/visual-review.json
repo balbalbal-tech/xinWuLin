@@ -1,0 +1,61 @@
+{
+  "reviewedUtc": "2026-10-07T02:22:00Z",
+  "allFinalCapturesInspected": true,
+  "captures": [
+    {
+      "name": "01-empty-original-bag",
+      "fileSha256": "7b0ec8293517e4783a8082eee85911860986dba45db04674d48a0776fa03533a",
+      "review": "readable source dialogue or owned inventory state; no source-green-cover regression"
+    },
+    {
+      "name": "task261-accept",
+      "fileSha256": "ecd1ce99f05c8cba7c7c6aa5c6affc162386c5a8ea8c05682e4367eb88baf523",
+      "review": "readable source dialogue or owned inventory state; no source-green-cover regression"
+    },
+    {
+      "name": "task262-accept",
+      "fileSha256": "33b754fcc96b98566215ded40054fe71d6ca19124660cdc793e5ba771cf0ebcf",
+      "review": "readable source dialogue or owned inventory state; no source-green-cover regression"
+    },
+    {
+      "name": "task263-accept",
+      "fileSha256": "25e85e5f1beb5dc25c880be1129641c7bee594d604fae5c88934baa696c3fbda",
+      "review": "readable source dialogue or owned inventory state; no source-green-cover regression"
+    },
+    {
+      "name": "02-owned-bracer-original-bag",
+      "fileSha256": "786031117d174b29809fc892fcb383307a8b4a6457841b30bb719a823b1414df",
+      "review": "readable source dialogue or owned inventory state; no source-green-cover regression"
+    },
+    {
+      "name": "03-original-bracer-item-tip",
+      "fileSha256": "54fd6f3a3dbac38a2ece99a30ab729084f4710763e458e84e5cf15d4b9f60000",
+      "review": "readable source dialogue or owned inventory state; no source-green-cover regression"
+    },
+    {
+      "name": "04-equipped-bracer-original-bag",
+      "fileSha256": "ca9dc4f6bd58ab967621929bb777b301dc769e939dc72292eb23abf1bb881f51",
+      "review": "readable source dialogue or owned inventory state; no source-green-cover regression"
+    },
+    {
+      "name": "task263-finish",
+      "fileSha256": "dac40e9c4e765ff929f0919e5f0d0ad1da08c145b78e6e43320c3904df05dfb5",
+      "review": "readable source dialogue or owned inventory state; no source-green-cover regression"
+    },
+    {
+      "name": "05-finished-source-chain",
+      "fileSha256": "7dcc2d1cfc167536221da9a6118f77606749e1fdd2044ce9bf5c9c568364f34c",
+      "review": "readable source dialogue or owned inventory state; no source-green-cover regression"
+    },
+    {
+      "name": "06-relogin-persisted-source-chain",
+      "fileSha256": "2dcb3bb2e541db73e129163b91c568162d6fd5f4202d6b3b227a00e96cd360cd",
+      "review": "readable source dialogue or owned inventory state; no source-green-cover regression"
+    }
+  ],
+  "limits": [
+    "GS bracer is text-only in the original control; original Unity item-icon or model equivalence is unproven",
+    "Original gray role backdrop remains source art, and unknown/unimplemented statistics are not fabricated",
+    "Actual pointer verification covers NPC selection and bag/item equip; dialogue/onboarding use original button callbacks"
+  ]
+}

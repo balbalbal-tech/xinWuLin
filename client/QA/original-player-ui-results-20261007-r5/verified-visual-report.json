@@ -1,0 +1,129 @@
+{
+  "verifiedUtc": "2026-10-07T02:30:53.234156+00:00",
+  "pass": true,
+  "rendered": true,
+  "syntheticServerValues": true,
+  "tcp": false,
+  "assertions": 875,
+  "cycles": 9,
+  "pointerDispatches": 81,
+  "viewportSizes": [
+    [
+      1180,
+      737
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "resourceSamples": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "binarySha256": {
+    "Jianxia2.Client.dll": "bf0d0d9b6511708b5c0c8321b70eef6c8d674749e312dd9af63594498953b40c",
+    "Jianxia2.Shared.dll": "e09cf53d0b8e745484b83c3b3505bdca8505d25cf0059768fcc245478181c8df"
+  },
+  "binaryIdentitySource": "This run's saved binaries.sha256, written before the r5 engine run; NOT the mutable current build directory",
+  "reusedBuildIdentitySource": {
+    "client": "bf0d0d9b6511708b5c0c8321b70eef6c8d674749e312dd9af63594498953b40c",
+    "shared": "e09cf53d0b8e745484b83c3b3505bdca8505d25cf0059768fcc245478181c8df",
+    "identitySource": "client/QA/starter-story-results-20261007/render-r6/runner-report.json",
+    "identitySourceSha256": "9255e1c6ed3de6e36debaf2a212e10238d5a33d75e00d3b5910dd05a8e6ee4e0"
+  },
+  "builtClientDuringThisRun": false,
+  "binaryHashesStableDuringRun": true,
+  "postLegacySameBinaryVerificationPassed": true,
+  "sourceInputHashesStableDuringRun": true,
+  "originalRenderedInputsStillMatchAtFinalReview": true,
+  "visualReview": {
+    "reviewedAllNineScreenshots": true,
+    "original1011WholeBodyInsideViewport": true,
+    "creatorHeadingsAndDescriptionReadable": true,
+    "longSelectorRowNameReadableWithEllipsis": true,
+    "minimumGlobalScaledNameFontPixels": 14,
+    "fullNameRetainedInTextTooltipAndSelectedDetails": true,
+    "detailFieldsNonoverlapping": true,
+    "fourUnboundBg0027ImagesHidden": true,
+    "hpUsesProvided73of100": true,
+    "unknownMpJlAndXpFractionsUnfilled": true,
+    "sourceArtUnchanged": true
+  },
+  "legacyRegression": {
+    "slice1": {
+      "assertions": 32,
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    "slice2": {
+      "assertions": 49,
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    "isolatedClosure": "Real ActorView/model loader/material/order + TrainingAssets + animation compile dependencies; no preview stub, host or TCP",
+    "sourceAssetRestorationReport": "../original-player-ui-legacy-resource-restore.json",
+    "restoredResourceCount": 9,
+    "restoredResourcesTotalBytes": 25981221,
+    "failuresRetained": "Missing legacy input form/font/icon-catalog attempts retained separately; final complete-closure run passes"
+  },
+  "screenshots": [
+    {
+      "file": "creator-1180.png",
+      "bytes": 385048,
+      "sha256": "3bd00635f510fc03e45855caa5509e62aeedd1c8259a56f919067e5b82746bd3"
+    },
+    {
+      "file": "creator-1440.png",
+      "bytes": 505203,
+      "sha256": "2e6717a473b16d363bfb570e6b9dc031bd004c15cd7cb4e2d130568db5843958"
+    },
+    {
+      "file": "creator-1920.png",
+      "bytes": 749496,
+      "sha256": "788a4e846f6cbcf60e778fe09be74c35845925b5019c22ba8beddbc89949fe78"
+    },
+    {
+      "file": "hud-1180.png",
+      "bytes": 140212,
+      "sha256": "6ede4fee303592dfccb763868293989bec2be745b6992c7fe52b2a55bb7ea5b7"
+    },
+    {
+      "file": "hud-1440.png",
+      "bytes": 195762,
+      "sha256": "3cd7bcb26ee4bba450073021db623462dbdc5b95efb31837492c520eccde76ef"
+    },
+    {
+      "file": "hud-1920.png",
+      "bytes": 293227,
+      "sha256": "df52053e33910c843a87128c264c0546e6705a0af9b17d5aa734911fac7081ee"
+    },
+    {
+      "file": "selector-1180.png",
+      "bytes": 156863,
+      "sha256": "5d272d40ce97a8c44f7b65c2e65d646ba440e5ce27c7865d7121b92dbd49e85d"
+    },
+    {
+      "file": "selector-1440.png",
+      "bytes": 215931,
+      "sha256": "b465650376bca4446fe82102bd793d76654c106f6deb8414aeb76a81329365ed"
+    },
+    {
+      "file": "selector-1920.png",
+      "bytes": 327188,
+      "sha256": "ca44b2b1542ece1384a5c9c635c5d69835a737a90335260e75eff3241126173c"
+    }
+  ],
+  "supersedes": "r4 final visual rejection for tiny long selector-row name; all historical logs/reports retained"
+}

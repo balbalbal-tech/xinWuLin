@@ -19,8 +19,10 @@ public partial class GameUi
     }
     private SourcePrefabView OpenSourceCharacterPage(string form)
     {
-        CloseModal();if(_sourceNotice!=null&&GodotObject.IsInstanceValid(_sourceNotice))_sourceNotice.Visible=false;Ui.Clear(_page);_sourceHud=null;_sourceLogin=null;_sourceCreateName=null;_sourceCharacterSlots.Clear();
-        var view=SourcePrefabView.Create(_page,form);_sourceCharacterView=view;view.ShowRoot();_status=new Label{Name="ServerCharacterStatus",Visible=false};_page.AddChild(_status);return view;
+        CloseModal();if(_sourceNotice!=null&&GodotObject.IsInstanceValid(_sourceNotice))_sourceNotice.Visible=false;Ui.Clear(_page);_sourceHud=null;_sourceLogin=null;_sourceCreateName=null;_sourceRolePreview=null;_sourceCharacterSlots.Clear();
+        var view=SourcePrefabView.Create(_page,form);_sourceCharacterView=view;
+        view.TreeExiting+=()=>{if(ReferenceEquals(_sourceCharacterView,view)){_sourceRolePreview=null;_sourceCharacterView=null;}};
+        view.ShowRoot();_status=new Label{Name="ServerCharacterStatus",Visible=false};_page.AddChild(_status);return view;
     }
     private string SourceCharacterCareer(CharacterSummary character)=>BusinessUiEnabled?(character.Archetype=="adventure"?"未入门派":"业务角色"):UnityRuntimeEnabled?"少林俗家":ClassName(character.Archetype);
     private void BuildSourceCharacterSelector()
@@ -38,6 +40,7 @@ public partial class GameUi
                 var slot=p.CloneSubtree(template,grid);slot.Position=template.Position+new Vector2(0,i++*cell.Y);_sourceCharacterSlots[character.Id]=slot;
                 VisibleIn(slot,"$createRole",false);TextIn(slot,"$roleName",character.Name);TextIn(slot,"$clsName",SourceCharacterCareer(character));TextIn(slot,"$lv",character.Level.ToString());TextIn(slot,"$createTime",_sourceShowArchived?"存档保留":"");TextIn(slot,"$index",i.ToString());
                 foreach(var unused in Tree(slot).OfType<Button>())unused.MouseFilter=MouseFilterEnum.Ignore;
+                ArrangeCharacterSlot(slot);
                 if(FirstButton(slot)is {} button){uint id=character.Id;button.Name="SelectCharacter_"+id;button.TooltipText=character.Name+" · "+SourceCharacterCareer(character)+"\n点击选中，再用原进入/封存按钮操作";button.Pressed+=()=>SelectSourceCharacter(id);}
             }
             var clipRect=p.PanelClip(grid);var content=p.ClipPanel(grid);
@@ -53,7 +56,7 @@ public partial class GameUi
         p.Bind("RenameBtn",()=>{_sourceShowArchived=true;BuildSourceCharacterSelector();},"OpenArchivedCharacters");
         p.Bind("DelBtn",()=>{var selected=_sourceActiveCharacters.FirstOrDefault(c=>c.Id==_sourceSelectedCharacter);if(selected!=null)ShowCharacterLifecycle(selected,false);},"ArchiveSelectedCharacter");
         var recover=p.Bind("$RecoverRole",()=>{var selected=_sourceArchivedCharacters.FirstOrDefault(c=>c.Id==_sourceSelectedCharacter);if(selected!=null)ShowCharacterLifecycle(selected,true);},"RestoreSelectedCharacter");if(recover!=null)recover.Disabled=characters.Count==0||_sourceActiveCharacters.Count>=4;
-        if(p.Component<Button>("$RoleModel")is {} model){model.Disabled=true;model.TooltipText="原角色模型预览尚未接通；未用替代画像";}
+        ArrangeCharacterDetails(p);
         SelectSourceCharacter(_sourceSelectedCharacter);
     }
     private void SelectSourceCharacter(uint id)
@@ -63,6 +66,7 @@ public partial class GameUi
         // base frame visible and toggle only the selected overlay.
         foreach(var (key,slot)in _sourceCharacterSlots){VisibleIn(slot,"$unselect",true);VisibleIn(slot,"$select",key==id);}
         p.SetText("$RoleName",selected.Name);p.SetText("$RoleCareer",UnityRuntimeEnabled?"俗家":SourceCharacterCareer(selected));p.SetText("$RoleLevel",selected.Level.ToString());p.SetText("$RoleMap",BusinessUiEnabled?BusinessMapName(selected.MapId):MapName(selected.MapId));p.SetText("$ip","—");p.SetText("$time","—");p.SetText("$expLbl",UnityRuntimeEnabled?"待恢复":"待同步");RefreshBusinessCharacterDetails();
+        ShowCharacterPreview(p, selected.AppearanceId, selected.Gender, false);
     }
     private void OpenSourceCharacterCreator()
     {

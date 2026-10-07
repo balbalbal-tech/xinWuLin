@@ -1,0 +1,165 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+ERROR: .NET Sdk not found. The required version is '8.0.31'.
+   at: void GodotTools.GodotSharpEditor._EnablePlugin() (/root/godot/modules/mono/editor/GodotTools/GodotTools/GodotSharpEditor.cs:484)
+   C# backtrace (most recent call first):
+       [0] void Godot.GD.PushError(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:366)
+       [1] void GodotTools.GodotSharpEditor._EnablePlugin() (/root/godot/modules/mono/editor/GodotTools/GodotTools/GodotSharpEditor.cs:484)
+       [2] bool Godot.EditorPlugin.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharpEditor/Generated/GodotObjects/EditorPlugin.cs:1444)
+       [3] bool GodotTools.GodotSharpEditor.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/editor/GodotTools/GodotTools/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/GodotTools.GodotSharpEditor_ScriptMethods.generated.cs:210)
+       [4] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+ERROR: System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.Build, Version=15.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. The system cannot find the file specified.
+
+File name: 'Microsoft.Build, Version=15.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'
+   at GodotTools.ProjectEditor.ProjectUtils.Open(String path)
+   at GodotTools.GodotSharpEditor.ApplyNecessaryChangesToSolution() in /root/godot/modules/mono/editor/GodotTools/GodotTools/GodotSharpEditor.cs:line 440
+   at: void GodotTools.GodotSharpEditor.ApplyNecessaryChangesToSolution() (/root/godot/modules/mono/editor/GodotTools/GodotTools/GodotSharpEditor.cs:440)
+   C# backtrace (most recent call first):
+       [0] void Godot.GD.PushError(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:366)
+       [1] void GodotTools.GodotSharpEditor.ApplyNecessaryChangesToSolution() (/root/godot/modules/mono/editor/GodotTools/GodotTools/GodotSharpEditor.cs:440)
+       [2] void GodotTools.GodotSharpEditor._EnablePlugin() (/root/godot/modules/mono/editor/GodotTools/GodotTools/GodotSharpEditor.cs:538)
+       [3] bool Godot.EditorPlugin.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/glue/GodotSharp/GodotSharpEditor/Generated/GodotObjects/EditorPlugin.cs:1444)
+       [4] bool GodotTools.GodotSharpEditor.InvokeGodotClassMethod(Godot.NativeInterop.godot_string_name&, Godot.NativeInterop.NativeVariantPtrArgs, Godot.NativeInterop.godot_variant&) (/root/godot/modules/mono/editor/GodotTools/GodotTools/Godot.SourceGenerators/Godot.SourceGenerators.ScriptMethodsGenerator/GodotTools.GodotSharpEditor_ScriptMethods.generated.cs:210)
+       [5] Godot.NativeInterop.godot_bool Godot.Bridge.CSharpInstanceBridge.Call(nint, Godot.NativeInterop.godot_string_name*, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_variant_call_error*, Godot.NativeInterop.godot_variant*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/Bridge/CSharpInstanceBridge.cs:24)
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (45 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   2% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   4% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   8% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  13% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  15% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  17% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  19% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  21% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  23% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  26% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  28% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  32% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  34% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  36% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  39% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  41% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  43% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  45% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  47% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  52% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  54% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  58% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  63% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  65% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  67% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  69% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  71% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  73% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  76% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  78% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  82% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  84% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  86% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  89% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  91% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  93% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  95% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (59 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | 3ed8a31e4e6956c4.png[39m[0m
+[   1% ] [90m[1m_update_scan_actions[22m | 4b84bbe1fba37b93.png[39m[0m
+[   3% ] [90m[1m_update_scan_actions[22m | 4f4ab5e83064641f.png[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | af1faf2ca7b9174e.png[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | player_unity_1011.gltf[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | simhei.ttf[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | beibaogezi_bg001_fbad40f8eb.png[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | bgcuiyan_5399afd2f2.png[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | bgcuiyan_xj_4402ecb596.png[39m[0m
+[  15% ] [90m[1m_update_scan_actions[22m | bgemei_89a4d94e94.png[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | bgemei_xj_676f6f244b.png[39m[0m
+[  18% ] [90m[1m_update_scan_actions[22m | bggaibang_0101c6207a.png[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | bggaibang_xj_466e9de0fb.png[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | bgkunlun_fc4070f69e.png[39m[0m
+[  23% ] [90m[1m_update_scan_actions[22m | bgkunlun_xj_83940f88c7.png[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | bgmingjiao_e6e9ddc775.png[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | bgmingjiao_xj_6bf9f955b9.png[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | bgshaolin_3d32fa0808.png[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | bgshaolin_xj_5f923a73f8.png[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | bgtangmen_0ac1f5d72b.png[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | bgtangmen_xj_9201611b63.png[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | bgwudang_37ec7c9523.png[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | bgwudang_xj_1c34d597ab.png[39m[0m
+[  38% ] [90m[1m_update_scan_actions[22m | bgwudu_d46c6b3e1e.png[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | bgwudu_xj_04254e9d60.png[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | bgyangmen_e1717d670d.png[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | bgyangmen_xj_20eac84bd8.png[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | chuangjue_bg01_88b95cac89.png[39m[0m
+[  46% ] [90m[1m_update_scan_actions[22m | chuangjue_bg02_a81b7a3bf3.png[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | chuangjue_bg03_1e66d9e34e.png[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | form_tbg_33bc8db3e7.png[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | loading_bg001_699c834860.png[39m[0m
+[  53% ] [90m[1m_update_scan_actions[22m | loginbg_56e1d41520.png[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | NPCduihua_bg02_f7a14d2dce.png[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | simhei_aa4560dd8f.ttf[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | UI_BG_1_389440ff29.png[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | UI_BG_2_75b384c0e0.png[39m[0m
+[  61% ] [90m[1m_update_scan_actions[22m | UI_BG_5_18edb99587.png[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | UI_BG_9edae7ec1a.png[39m[0m
+[  65% ] [90m[1m_update_scan_actions[22m | UI_Button_f88be553bf.png[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | UI_Common_ad1d1c5a29.png[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | UI_Icon_0329f7e3ca.png[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | UI_Item_1_48766e6738.png[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | UI_Item_2_d95c5f0aa4.png[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | UI_Item_3_b3c11bbe84.png[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | UI_Item_4_cf87ba3a63.png[39m[0m
+[  76% ] [90m[1m_update_scan_actions[22m | UI_Item_d6c2b728b1.png[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | UI_Login_73fd9578ab.png[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | UI_PKMode_0c4358206c.png[39m[0m
+[  81% ] [90m[1m_update_scan_actions[22m | UTM CAFETA_70_04d2424978.ttf[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | UTM CAFETA_72_04d2424978.ttf[39m[0m
+[  85% ] [90m[1m_update_scan_actions[22m | UTM CAFETA_73_04d2424978.ttf[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | UTM CAFETA_79_04d2424978.ttf[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | UTM CAFETA_85_04d2424978.ttf[39m[0m
+[  90% ] [90m[1m_update_scan_actions[22m | UTM CAFETA_107_04d2424978.ttf[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | UTM CAFETA_108_04d2424978.ttf[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | UTM CAFETA_115_04d2424978.ttf[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | loginbg.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | source_icons.png[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (4 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  20% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  40% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  60% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mreimport[22m | UI_Item_1_48766e6738.png[39m[0m
+[   0% ] [90m[1mreimport[22m | UI_Item_1_48766e6738.png[39m[0m
+[  20% ] [90m[1mreimport[22m | UI_Item_2_d95c5f0aa4.png[39m[0m
+[  40% ] [90m[1mreimport[22m | UI_Item_3_b3c11bbe84.png[39m[0m
+[  60% ] [90m[1mreimport[22m | UI_Item_4_cf87ba3a63.png[39m[0m
+[  80% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (4 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m

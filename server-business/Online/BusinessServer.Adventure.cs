@@ -61,7 +61,10 @@ public sealed partial class BusinessServer
             case AdventureMovementOp.Stop:result=_adventureMovement.Stop(id,peer.Id,Read<AdventureStopRequest>(packet));break;
             default:throw new InvalidOperationException("adventure_movement_opcode");
         }
+        bool invalidateStory=packet.Opcode==AdventureMovementOp.Move&&result.Accepted;
+        if(invalidateStory)InvalidateStarterSessions(peer);
         Send(peer,AdventureMovementOp.Reply,result with{RequestId=requestId,RequestOpcode=packet.Opcode});
+        if(invalidateStory&&_starterStoryEnabled)PublishStarterStoryChanged(peer);
         if(packet.Opcode!=AdventureMovementOp.StateRequest)PublishAdventureWorlds();
     }
     private void AdventureWorld(Peer peer,string requestId)
@@ -83,10 +86,9 @@ public sealed partial class BusinessServer
             Sequence=checked(++_adventureWorldSequence),PolicyId=AdventureNavigation.PolicyId,PolicyVersion=AdventureNavigation.PolicyVersion,
             NavigationSha256=AdventureNavigation.NavigationSha256,GsMap=self.Position.Map,ClientMap=AdventureNavigation.ClientMap,MapName="泉州",
             Saved=AllBusinessSaved,Self=AdventureSummary(id)!,Movement=_adventureMovement.State(id,peer.Id),Players=players,
-            // Contact geometry is known under the NEW policy; quest/shop callbacks
-            // remain unavailable until their actual source service is connected.
+            // Only the explicitly enabled, source-pinned starter NPC callbacks are available.
             Npcs=AdventureNavigation.Npcs.Select(n=>new AdventureVisibleNpc(n.Key,n.Name,n.ModelResource,n.Position,n.Heading,
-                _adventureNavigation.CanContact(self.Position,n.Key),false)).ToArray()};
+                _adventureNavigation.CanContact(self.Position,n.Key),_starterStoryEnabled&&n.Key is "yesou" or "weapons")).ToArray()};
         if(WireJson.Encode(response).Length>FrameCodec.MaxPayload)throw new InvalidDataException("adventure_world_wire_budget");
         Send(peer,AdventureOp.World,response);
     }
@@ -105,6 +107,7 @@ public sealed partial class BusinessServer
     {
         if(_adventureMovement is null)return;
         var changed=_adventureMovement.Tick(owners);
+        ExpireStarterSessions();
         foreach(uint id in changed)
         {
             if(!_selected.TryGetValue(id,out long owner)||!_peers.TryGetValue(owner,out var peer)||!HasLiveIdentity(peer))continue;

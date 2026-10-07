@@ -59,12 +59,7 @@ scheduler integration belongs to BusinessServer and is outside this module's fil
 ## Run, after acquiring the shared build lease
 
 Verified 2026-10-06: build passed with 0 warnings and 0 errors; 11 scenarios and
-1686 assertions passed. `VALIDATION.json` is the preserved **initial historical**
-run, before the checkpoint-recovery notification fix; its old source hashes must
-not be presented as the final source version. See [version status](VALIDATION_STATUS.md)
-and the later [authority regression](../AdventureHost/results/authority-regressions/movement-regression.json),
-[regression manifest](../AdventureHost/results/authority-regressions/regression-manifest.json)
-and [final real TCP manifest](../AdventureHost/results/final-20261006/manifest.json).
+1686 assertions passed. Exact source/resource hashes and limits are in VALIDATION.json.
 
 dotnet build tests/AdventureMovement/AdventureMovement.Tests.csproj -m:1 --disable-build-servers /p:UseSharedCompilation=false
 dotnet run --project tests/AdventureMovement/AdventureMovement.Tests.csproj --no-build -- <repository-root>

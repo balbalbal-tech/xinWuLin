@@ -1,0 +1,711 @@
+{
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "scope": "Original source rules only; not executed or original birth proven",
+  "tasks": [
+    {
+      "line": 216,
+      "cells": [
+        "拜见野叟",
+        "261",
+        "0",
+        "野叟",
+        "野叟",
+        "296&303&822",
+        "",
+        "241",
+        "243&964",
+        "3;50",
+        "3;50",
+        "-1",
+        "-1",
+        ""
+      ]
+    },
+    {
+      "line": 217,
+      "cells": [
+        "拜见武器店老板",
+        "262",
+        "0",
+        "野叟",
+        "武器店老板",
+        "1",
+        "",
+        "241",
+        "243&244",
+        "3;50",
+        "3;50",
+        "-1",
+        "-1",
+        ""
+      ]
+    },
+    {
+      "line": 218,
+      "cells": [
+        "第一次装备",
+        "263",
+        "0",
+        "武器店老板",
+        "武器店老板",
+        "1",
+        "7000",
+        "241&657",
+        "243&245&657",
+        "3;50",
+        "3;50",
+        "-1",
+        "-1",
+        ""
+      ]
+    }
+  ],
+  "mainHeader": [
+    "Task_Name",
+    "Task_ID",
+    "Task_Flag",
+    "From_NPC",
+    "To_NPC",
+    "Ex_Condition",
+    "Finish_Condition",
+    "Task_Action",
+    "Task_Prize",
+    "Action_Room_Weight",
+    "Prize_Room_Weight",
+    "Cancel_Task",
+    "Skip_Task",
+    "Cancel_Action"
+  ],
+  "conditions": [
+    {
+      "line": 3,
+      "cells": [
+        "1",
+        "ExTask",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Lv（等级检测，填70表示大于等于70级）",
+        ""
+      ]
+    },
+    {
+      "line": 247,
+      "cells": [
+        "296",
+        "Lv",
+        "1",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "line": 254,
+      "cells": [
+        "303",
+        "Tv",
+        "3359",
+        "0",
+        "1",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "line": 772,
+      "cells": [
+        "822",
+        "CheckPlayerRoute",
+        "1",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "line": 1860,
+      "cells": [
+        "7000",
+        "Equip",
+        "2",
+        "0",
+        "0",
+        "10015",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "conditionHeader": [
+    "Condition_ID",
+    "Type",
+    "Value_1",
+    "Value_2",
+    "Value_3",
+    "Value_4",
+    "Value_5",
+    "Value_6",
+    "Remark",
+    ""
+  ],
+  "actionsAndRewards": [
+    {
+      "line": 172,
+      "cells": [
+        "241",
+        "Tv",
+        "3359",
+        "1",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "line": 174,
+      "cells": [
+        "243",
+        "Exp",
+        "10",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "line": 175,
+      "cells": [
+        "244",
+        "Item",
+        "0,0,10015,1,1,-1,-1,-1,-1,-1,-1",
+        "侠少护腕",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "line": 176,
+      "cells": [
+        "245",
+        "Money",
+        "50",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "line": 550,
+      "cells": [
+        "657",
+        "Tv",
+        "3378",
+        "0",
+        "1",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "line": 844,
+      "cells": [
+        "964",
+        "Stat",
+        "MainTask_New1B",
+        "1",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "prizeHeader": [
+    "Prize_ID",
+    "Type",
+    "Value_1",
+    "Value_2",
+    "Value_3",
+    "Value_4",
+    "Value_5",
+    "Value_6",
+    "Remark",
+    ""
+  ],
+  "dialogs": [
+    {
+      "line": 429,
+      "cells": [
+        "261",
+        "get_talk",
+        "<color=green>NpcName<color>：欢迎来到剑侠情缘网络版2的武侠世界！初来乍到的大侠们一定摩拳擦掌，想好好闯荡一番了吧！那就赶紧去找传说中的游戏新手指引人---<color=yellow>野叟<color>吧。（点击游戏右端<color=yellow>任务追踪<color>中的<color=yellow>对应名字<color>可以进行自动寻路哦！）",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "你不是要去见武器店老板吗？还在这里做什么？"
+      ]
+    },
+    {
+      "line": 430,
+      "cells": [
+        "261",
+        "finish_talk",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "line": 431,
+      "cells": [
+        "262",
+        "get_talk",
+        "<color=green>野叟<color>：城中的<color=yellow>武器店老板<color>、<color=yellow>饰品店老板<color>、<color=yellow>药店老板<color>、<color=yellow>杂货店老板<color>都是本地数一数二的人物，他们交游广阔，见多识广，热心助人，少侠若想行走江湖，不如登门造访一下。（按<color=yellow>快捷键G<color>可以查看<color=yellow>世界地图<color>，按<color=yellow>快捷键H<color>可以查看<color=yellow>当前地图的大地图<color>）",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "line": 432,
+      "cells": [
+        "262",
+        "finish_talk",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "line": 433,
+      "cells": [
+        "263",
+        "get_talk",
+        "<color=green>武器店老板<color>：我刚刚给你打造了一把武器，你穿上后再来找我吧！（按<color=yellow>快捷键F4<color>可以<color=yellow>打开你的背包<color>，右键点击对应武器侠少护腕便可以装备到你的身上，按<color=yellow>快捷键F3<color>可以查看你当前的装备哦！）",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "line": 434,
+      "cells": [
+        "263",
+        "finish_talk",
+        "<color=green>武器店老板<color>：恩，这样总算是有点样子了！           ",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    }
+  ],
+  "dialogHeader": [
+    "Task_ID",
+    "dialog_diff",
+    "dialog_1",
+    "dialog_2",
+    "dialog_3",
+    "dialog_4",
+    "dialog_5",
+    "dialog_6",
+    "dialog_7",
+    "dialog_8",
+    "dialog_9",
+    "dialog_10",
+    "dialog_11",
+    "dialog_12",
+    "dialog_13",
+    "dialog_14",
+    "dialog_15",
+    "dialog_16",
+    "dialog_17",
+    "dialog_18",
+    "dialog_19",
+    "dialog_20",
+    "Description",
+    "Task_Tip",
+    "Unfinish_Talk"
+  ],
+  "weapon": {
+    "path": "settings/item/weapon.txt",
+    "gitBlob": "3b72aac497c8687abc3d743d7547ceb8c5904b3e",
+    "rows": [
+      {
+        "line": 988,
+        "cells": [
+          "侠少护腕",
+          "0",
+          "0",
+          "10015",
+          "35",
+          "",
+          "0",
+          "40",
+          "0",
+          "10;20",
+          "9;17",
+          "1",
+          "90",
+          "",
+          "1",
+          "",
+          "",
+          "",
+          "\\image\\item\\weapon\\wea_han_001a1.spr",
+          "\\image\\item\\weapon\\wea_han_001a0.spr",
+          "银丝绞接制成，质轻而弹性极佳，佩戴舒适",
+          "空手",
+          "护手",
+          "",
+          "1",
+          "0",
+          "0",
+          "",
+          "0",
+          "999"
+        ],
+        "fields": [
+          {
+            "column": 1,
+            "header": "武器名字",
+            "value": "侠少护腕"
+          },
+          {
+            "column": 2,
+            "header": "大类型",
+            "value": "0"
+          },
+          {
+            "column": 3,
+            "header": "副类型",
+            "value": "0"
+          },
+          {
+            "column": 4,
+            "header": "详细类别",
+            "value": "10015"
+          },
+          {
+            "column": 5,
+            "header": "重量",
+            "value": "35"
+          },
+          {
+            "column": 6,
+            "header": "",
+            "value": ""
+          },
+          {
+            "column": 7,
+            "header": "五行",
+            "value": "0"
+          },
+          {
+            "column": 8,
+            "header": "耐久",
+            "value": "40"
+          },
+          {
+            "column": 9,
+            "header": "拿在手上的类型",
+            "value": "0"
+          },
+          {
+            "column": 10,
+            "header": "外功伤害",
+            "value": "10;20"
+          },
+          {
+            "column": 11,
+            "header": "内功伤害",
+            "value": "9;17"
+          },
+          {
+            "column": 12,
+            "header": "锋利度",
+            "value": "1"
+          },
+          {
+            "column": 13,
+            "header": "挥舞速度",
+            "value": "90"
+          },
+          {
+            "column": 14,
+            "header": "套装编号",
+            "value": ""
+          },
+          {
+            "column": 15,
+            "header": "要求等级",
+            "value": "1"
+          },
+          {
+            "column": 16,
+            "header": "要求性别",
+            "value": ""
+          },
+          {
+            "column": 17,
+            "header": "要求体型",
+            "value": ""
+          },
+          {
+            "column": 18,
+            "header": "要求门派",
+            "value": ""
+          },
+          {
+            "column": 19,
+            "header": "在界面上显示的小图",
+            "value": "\\image\\item\\weapon\\wea_han_001a1.spr"
+          },
+          {
+            "column": 20,
+            "header": "在界面上显示的大图",
+            "value": "\\image\\item\\weapon\\wea_han_001a0.spr"
+          },
+          {
+            "column": 21,
+            "header": "说明文字",
+            "value": "银丝绞接制成，质轻而弹性极佳，佩戴舒适"
+          },
+          {
+            "column": 22,
+            "header": "装备在身上的时候,使用的显示类型名字",
+            "value": "空手"
+          },
+          {
+            "column": 23,
+            "header": "丢落在地面的时候,使用哪一个物件资源",
+            "value": "护手"
+          },
+          {
+            "column": 24,
+            "header": "脚本文件",
+            "value": ""
+          },
+          {
+            "column": 25,
+            "header": "等级",
+            "value": "1"
+          },
+          {
+            "column": 26,
+            "header": "是否能交易(0能1不能)",
+            "value": "0"
+          },
+          {
+            "column": 27,
+            "header": "是否能丢弃(0能1不能)",
+            "value": "0"
+          },
+          {
+            "column": 28,
+            "header": "流派需求",
+            "value": ""
+          },
+          {
+            "column": 29,
+            "header": "是否可维修（0是/1否）",
+            "value": "0"
+          },
+          {
+            "column": 30,
+            "header": "价值量",
+            "value": "999"
+          }
+        ]
+      }
+    ],
+    "stackLimit": "Not explicitly present in source table; no inferred cap",
+    "lookalikeWarning": "Same name at line25 has particular1; tutorial requires10015."
+  },
+  "storage": {
+    "activeSlots": [
+      2968,
+      2969,
+      2970,
+      2971,
+      2972,
+      2973,
+      2974,
+      2975,
+      2976,
+      2977
+    ],
+    "triggerCountOffset": 10,
+    "triggerStateOffset": 20,
+    "extraOffset": 30,
+    "completion": [
+      {
+        "task": 261,
+        "variable": 3016,
+        "bit": 13
+      },
+      {
+        "task": 262,
+        "variable": 3016,
+        "bit": 14
+      },
+      {
+        "task": 263,
+        "variable": 3016,
+        "bit": 15
+      }
+    ]
+  },
+  "creationBoundary": "NEW initial level1/EXP0/route0/cash0 is project design, not source-proven original birth; task261 can be offered at source NPC if eligibility holds."
+}

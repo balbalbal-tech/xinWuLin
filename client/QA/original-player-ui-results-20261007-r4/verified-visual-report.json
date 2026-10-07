@@ -1,0 +1,117 @@
+{
+  "verifiedUtc": "2026-10-07T02:07:28.829010+00:00",
+  "rendered": true,
+  "syntheticServerValues": true,
+  "tcp": false,
+  "pass": false,
+  "assertions": 839,
+  "cycles": 9,
+  "pointerDispatches": 81,
+  "viewportSizes": [
+    [
+      1180,
+      737
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "resourceSamples": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "visualReview": {
+    "reviewedAllNine": true,
+    "original1011Complete": true,
+    "creatorHeadingsReadable": true,
+    "descriptionFitsSourcePanel": true,
+    "selectorDetailsNonoverlapping": true,
+    "unboundGreenPlaceholderImagesHidden": true,
+    "hpUsesProvided73of100": true,
+    "unknownMpJlNotFilled": true,
+    "notes": [
+      "Exact original atlas lettering remains unchanged",
+      "Long names shrink in selector rows; full selected name remains visible in the details and tooltip",
+      "Synthetic HUD has no world backdrop by design"
+    ],
+    "acceptedAsFinalUi": false,
+    "longSelectorRowNameReadable": false,
+    "remainingDefect": "Independent review found the long right-hand selector-row name shrinks to approximately8–9px at1180. Full details remain readable. A source-font-height ellipsis correction and >=14 global-pixel regression assertion are prepared; rerun is pending."
+  },
+  "sourceInputsStillMatchR4": true,
+  "changedSourceInputs": [],
+  "binarySha256": {
+    "Jianxia2.Client.dll": "7435a387adcf46e5a71c36f02d2dac3f859ada209f4f5ce18fe3bd03c24ac1a6",
+    "Jianxia2.Shared.dll": "e09cf53d0b8e745484b83c3b3505bdca8505d25cf0059768fcc245478181c8df"
+  },
+  "screenshots": [
+    {
+      "file": "creator-1180.png",
+      "bytes": 385128,
+      "sha256": "9455a32eddaffd77df90481d8abd746d4cf7793dfa153e4fd9dd4b696cf1427c"
+    },
+    {
+      "file": "creator-1440.png",
+      "bytes": 505156,
+      "sha256": "ae8571127ce4775f2b970c052d03ecbbd1968489706a47319009ad4574fe4a56"
+    },
+    {
+      "file": "creator-1920.png",
+      "bytes": 749520,
+      "sha256": "64445b0f283d47d6568b813b5b8be84782e440bb00578591871b3dbeef963489"
+    },
+    {
+      "file": "hud-1180.png",
+      "bytes": 140212,
+      "sha256": "6ede4fee303592dfccb763868293989bec2be745b6992c7fe52b2a55bb7ea5b7"
+    },
+    {
+      "file": "hud-1440.png",
+      "bytes": 195762,
+      "sha256": "3cd7bcb26ee4bba450073021db623462dbdc5b95efb31837492c520eccde76ef"
+    },
+    {
+      "file": "hud-1920.png",
+      "bytes": 293227,
+      "sha256": "df52053e33910c843a87128c264c0546e6705a0af9b17d5aa734911fac7081ee"
+    },
+    {
+      "file": "selector-1180.png",
+      "bytes": 155361,
+      "sha256": "bcad23b3650df6cecc10dcdb597667f346fe6d4ceefa687b497cefab5f9564b9"
+    },
+    {
+      "file": "selector-1440.png",
+      "bytes": 213901,
+      "sha256": "841c4b441c0446e009e054d28e4aade76697f40d7b370fc2234fd14bf11f4506"
+    },
+    {
+      "file": "selector-1920.png",
+      "bytes": 325719,
+      "sha256": "f29684090f89fcb23d24cd6adf409522294a07fc20c02b40c7ed0865a9863c3f"
+    }
+  ],
+  "binaryIdentitySource": "Saved r4/binaries.sha256, written immediately after the r4 build and before its engine run",
+  "evidenceCorrection": {
+    "correctedUtc": "2026-10-07T02:08:55.140263+00:00",
+    "historicalIncorrectReport": "verified-visual-report.historical-post-run-binary-error.json",
+    "error": "The first visual summary incorrectly read binaries from the shared current build directory after Story had rebuilt it. Those later identities did not render the r4 screenshots. The recorded r4 binaries.sha256 and all screenshots, logs, assertions and source snapshots are unchanged.",
+    "laterObservedBinarySha256NotRenderedByR4": {
+      "Jianxia2.Client.dll": "1a157d5ed1fc313951077f6861f03d8c92251be14b6191f87726528328665fa6",
+      "Jianxia2.Shared.dll": "e09cf53d0b8e745484b83c3b3505bdca8505d25cf0059768fcc245478181c8df"
+    }
+  },
+  "numericalProbePassed": true
+}

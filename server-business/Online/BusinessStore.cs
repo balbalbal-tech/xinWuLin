@@ -98,6 +98,7 @@ internal sealed partial class BusinessStore:IDisposable
         WantedRecoveryService.Validate(s);
         PlayerGrowthService.Validate(s);
         AdventureCreationService.Validate(s);
+        StarterStory.StarterStoryService.Validate(s);
     }
     internal void Save(){PendingWantedMapEntry?.Capture(State);Write(State);}
     private void Write(OnlineState state)

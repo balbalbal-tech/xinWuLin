@@ -69,6 +69,7 @@ public partial class BusinessMain
             if (!WantedEnvelopeProbeOnly) _adventure.Apply(actor, ownMovement, _authenticationGeneration);
         }
         _ui.UpdateAdventurePlayer(world.Self);
+        StarterStoryMovementObserved();
         if (!WantedEnvelopeProbeOnly) _adventure.ApplyWorld(world);
     }
     private void AdventureWorldActionFailure(ActionResult result)

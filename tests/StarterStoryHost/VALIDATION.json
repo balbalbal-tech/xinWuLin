@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "validatedUtc": "2026-10-07T00:41:33.364319+00:00",
+  "sdk": "8.0.425",
+  "host": {
+    "assertions": 290,
+    "productionMovementTicks": 154,
+    "scenarios": 4,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "firstCompilationPassed": true,
+    "firstTestRunPassed": true,
+    "report": "results/20261007-r1/report.json"
+  },
+  "moduleRegression": {
+    "assertions": 99,
+    "buildWarnings": 0,
+    "buildErrors": 0,
+    "report": "results/20261007-r1/module-regression-report.json",
+    "testOnlyCompatibilityFix": "Explicit alias for internal StarterStoryReply in tests/StarterStory/StoryFixture.cs to resolve the newly added wire reply name; no module behavior changed"
+  },
+  "buildEnvironmentRecovery": "Initial SDK invocation found read-only /home/agent/.dotnet; using existing writable DOTNET_CLI_HOME succeeded without source changes",
+  "options": [
+    "--adventure-navigation VERIFIED_NAVIGATION",
+    "--starter-story-data VERIFIED_STARTER_RESOURCES",
+    "--enable-starter-story"
+  ],
+  "opcodes": {
+    "stateRequest": 2100,
+    "open": 2101,
+    "accept": 2102,
+    "finish": 2103,
+    "equip": 2104,
+    "unequip": 2105,
+    "close": 2106,
+    "reply": 2107,
+    "changed": 2108
+  },
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceCatalogSha256": "a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec",
+  "ownedSourceManifestSha256": "18f905e17140f777015a35474427ad9ffee12415ae849cd6a5866cddaa197a51",
+  "manifest": "results/20261007-r1/source-binary-hashes.json",
+  "sourceBinaryManifestSha256": "83e240b62543d7135347f23caca5d72d1d4a107c53c6acd362f12234c3a70233",
+  "originalGsExecuted": false,
+  "worlddbAuthorityUsed": false,
+  "happyPathActorImportOrTeleport": false,
+  "buildLeaseReleased": true,
+  "limitations": "This suite validates server/shared TCP and persistence. Godot UI and source publication are separate coordinated lanes."
+}

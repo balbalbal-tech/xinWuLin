@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "validatedUtc": "2026-10-07T00:13:30.937723+00:00",
+  "assertions": 99,
+  "build": {
+    "sdk": "8.0.425",
+    "command": [
+      "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+      "build",
+      "tests/StarterStory/StarterStory.Tests.csproj",
+      "-m:1",
+      "--disable-build-servers",
+      "/p:UseSharedCompilation=false"
+    ],
+    "exitCode": 0,
+    "seconds": 11.208
+  },
+  "run": {
+    "command": [
+      "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+      "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-starter-story-20261006/tests/StarterStory/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-starter-story-20261006",
+      "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-starter-story-20261006/tests/StarterStory/results/20261007-r1/report.json"
+    ],
+    "exitCode": 0,
+    "seconds": 1.918,
+    "testDllSha256": "9cfad90b7005c0961e157ad73ea6e1b4b2a7fa6e31b1e9245d899ecdf0c4b4cb"
+  },
+  "warnings": 0,
+  "errors": 0,
+  "productionCommitHelper": "Jianxia2.BusinessHost.BusinessStore.CommitStarterStory",
+  "productionHelperSha256": "63a15810e33b2ff75fe7337e4efc29043fcbf2895a4276bbf22e0c9081343d59",
+  "reflectionWriterUsed": false,
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceCatalogSha256": "a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec",
+  "policy": "new-original-starter261-263-atomic-v1",
+  "originalGsExecuted": false,
+  "resourceVerification": {
+    "passed": true,
+    "rawOriginals": 10,
+    "exactRows": 21,
+    "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "originalExecuted": false,
+    "csharpBuildInvokedByVerifier": false
+  },
+  "logs": "tests/StarterStory/results/20261007-r1",
+  "sourceBinaryHashes": "tests/StarterStory/results/20261007-r1/source-binary-hashes.json",
+  "sourceBinaryHashesSha256": "919cd67a66a6725a54f341f5413493f71e6233227968e28249b47085cd3b94e2",
+  "firstBuildAndRunPassed": true,
+  "buildLeaseReleased": true,
+  "remainingScope": "MainStory UI/TCP integration and acceptance are not covered by these module tests."
+}

@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "scope": "Finite original-source 261-263 production host-to-Godot integration and current client regressions",
+  "validatedUtc": "2026-10-07T02:22:00Z",
+  "build": {
+    "log": "build-r6.log",
+    "warnings": 0,
+    "errors": 0
+  },
+  "rendered": {
+    "directory": "render-r6",
+    "assertions": 397,
+    "captures": 10,
+    "movementRequests": 23,
+    "observedMovementRevisionChanges": 141,
+    "acceptedStoryMutations": 7,
+    "clientExitCode": 0,
+    "hostExitCode": 0,
+    "durableSummary": {
+      "characterId": 1,
+      "experience": 30,
+      "cash": 50,
+      "revision": 152,
+      "items": 1,
+      "itemInstance": 1,
+      "itemGdp": [
+        0,
+        0,
+        10015
+      ],
+      "equippedSourceSlot": 2,
+      "completedTasks": [
+        261,
+        262,
+        263
+      ],
+      "saveSha256": "0ed001ed4b941b9d25d9f88d49bdc4612b89787e90507e01f1fbf11eb0f16d7f"
+    },
+    "allCapturesInspected": true
+  },
+  "regressions": {
+    "normal-wire": 42,
+    "normal-controller": 10,
+    "story-wire": 126
+  },
+  "regressionDirectory": "final-regressions-r6",
+  "retainedBackendValidation": {
+    "serviceAssertions": 99,
+    "hostAssertions": 290,
+    "hostProductionMovementTicks": 154,
+    "hostScenarios": 4,
+    "note": "Retained backend tests; client-only changes did not change server/shared source"
+  },
+  "sourceCatalogSha256": "a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec",
+  "currentSourceAndBinaryMatchRun": true,
+  "binarySha256": {
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-starter-story-20261006/client/.godot/mono/temp/bin/Debug/GodotSharp.dll": "2142e62894176d7340f50581f8b2fe84e36ae64e1a85f1b2bd7737a7e8a5c8ba",
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-starter-story-20261006/client/.godot/mono/temp/bin/Debug/GodotSharpEditor.dll": "77c61b007a70309cada2180c90ecc93c5ca559760be3c7e381b2e1f2f34cd4e9",
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-starter-story-20261006/client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "bf0d0d9b6511708b5c0c8321b70eef6c8d674749e312dd9af63594498953b40c",
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-starter-story-20261006/client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "e09cf53d0b8e745484b83c3b3505bdca8505d25cf0059768fcc245478181c8df",
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-starter-story-20261006/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "1f6fd8f3d9f9a542826d78748db1f6ba1ab42fa0676daf5ff701f60bfcd931d9",
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-starter-story-20261006/server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessScripts.dll": "f90fdb7426e52a431a373b289188eb3c5147d9261df8d573c55dec0a6728b5eb",
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-starter-story-20261006/server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll": "e09cf53d0b8e745484b83c3b3505bdca8505d25cf0059768fcc245478181c8df",
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-starter-story-20261006/server-business/Online/bin/Debug/net8.0/Recovered.GsPak.dll": "55d3984ba64b2f632ca5e2e171d6b158f2a2178978abe8b70eea28ae26424ae6",
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/runtime/player-growth-native-api1-20261006/production-r1/libbusiness_lua.so": "90bdb6295f36c7107eaa3ef2bc1566df860bd815473f570cabfc70348dea91c0",
+    "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet": "7dda7a639bc35fba05c40d308b0296450aa4e628d109245a6312c385da9b0931",
+    "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/godot/Godot_v4.6.3-stable_mono_linux_x86_64/Godot_v4.6.3-stable_mono_linux.x86_64": "cabf9ac16c55f8ca662da62e1f5908d3c35f765e312be62f104097bd8f78b987"
+  },
+  "evidenceSha256": {
+    "render-r6/runner-report.json": "9255e1c6ed3de6e36debaf2a212e10238d5a33d75e00d3b5910dd05a8e6ee4e0",
+    "render-r6/starter-story-live-report.json": "07064a791268dcdc6de9fee1ad4a4fb902fc95e0dc53933b7c36f683f5d3e246",
+    "render-r6/story-events.json": "7af79071325d1f5ca0b61ba1357f716474bf1a65b21f085f3d398fffa1cd9a98",
+    "render-r6/visual-review.json": "46dfb5af29a6bdd07a5a94f0151e575b0c877cfd54b53359014a03e161924c46",
+    "build-r6.log": "d6b25b7e89e86216a17e49e4a0ecf8caf50a05a2f80f764c031604ed54661ff6",
+    "final-regressions-r6/normal-wire.json": "537e8a1ffbf98f677dbc9671a0f16fdfff7a8f9f6bbca9567133538b64e12bcb",
+    "final-regressions-r6/normal-controller.json": "8786d89e3a0c55e21b7463465f3267b53785e7ffd4c9f512d7f3e0f7fc315b70",
+    "final-regressions-r6/story-wire.json": "b45d462311b410e0f233ec0da312c7349e1e41b21d35cdc9ebeb671b4dc09478"
+  },
+  "previousEvidence": [
+    {
+      "directory": "render-r1",
+      "status": "failed",
+      "reason": "QA callback fired before queued Escape closed the page"
+    },
+    {
+      "directory": "render-r2",
+      "status": "failed",
+      "reason": "QA next click planned before rendered camera settled; .01 tolerance retained"
+    },
+    {
+      "directory": "render-r3",
+      "status": "passed before item readability/pointer refinements"
+    },
+    {
+      "directory": "render-r4",
+      "status": "passed before final source-cover review"
+    },
+    {
+      "directory": "render-r5",
+      "status": "numerical pass but pixels rejected: inactive source green cover was misidentified as frame; restored hidden in final"
+    }
+  ],
+  "originalGsExecuted": false,
+  "actorImportOrTeleport": false,
+  "syntheticStoryReplies": false,
+  "unprovenItemArtAdded": false,
+  "published": false,
+  "buildRunLease": "released to UI worker for same-DLL 3-viewport and Slice1/2 verification",
+  "combinedUiValidation": "owned separately by original UI lane; pending final same-DLL results",
+  "limitations": [
+    "GS bracer is text-only in the original control; original Unity item-icon or model equivalence is unproven",
+    "Original gray role backdrop remains source art, and unknown/unimplemented statistics are not fabricated",
+    "Actual pointer verification covers NPC selection and bag/item equip; dialogue/onboarding use original button callbacks",
+    "Original switch remains Unknown; explicit NEW enable policy only",
+    "No task264, generalized original task runtime, school/combat or full-original-parity claim"
+  ]
+}

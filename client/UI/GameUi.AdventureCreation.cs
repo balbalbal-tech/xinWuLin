@@ -52,12 +52,14 @@ public partial class GameUi
         _sourceCreateName.PlaceholderText = "侠客姓名（2–16字）"; _sourceCreateName.MaxLength = 16;
         SourceCaption(p, "$createBtn", "创建角色"); SourceCaption(p, "$returnBtn", "返回");
         p.Bind("$returnBtn", () => { _adventureCreationDismissed = true; _adventureCreatorOpen = false; BuildSourceCharacterSelector(); ApplyAdventureCharacterRestrictions(); AdventureCreationCancelled?.Invoke(); }, "CharacterCreateBack");
-        foreach (string name in new[] { "$RightRotation", "$LeftRotation", "$RoleModel", "$randNameBtn", "bzMan", "big_Man", "bzWoman", "small_Woman" })
+        foreach (string name in new[] { "$randNameBtn", "bzMan", "big_Man", "bzWoman", "small_Woman" })
             if (p.Component<Button>(name) is { } button) { button.Disabled = true; button.TooltipText = name == "bzMan" ? "当前可用外观" : "此选项尚未开放"; }
         foreach (string name in new[] { "$itemGrid?", "$LiuPaiGrid?" })
             if (p.Object(name) is { } grid)
                 foreach (var button in SourcePrefabView.Descendants(grid).OfType<Button>()) { button.Disabled = true; button.TooltipText = "尚未加入门派"; }
-        p.SetText("$miaosu", "未入门派\n男体型\n\n角色创建后从泉州出发。\n门派须在江湖中拜师加入。\n\n当前仅开放这一外观。\n角色预览尚未接通。");
+        ArrangeAdventureCreator(p);
+        bool previewReady = ShowCharacterPreview(p, choice.AppearanceId, choice.Gender, true);
+        p.SetText("$miaosu", "未入门派\n男体型\n\n角色创建后从泉州出发。\n门派须在江湖中拜师加入。\n\n当前仅开放这一外观。" + (previewReady ? "\n可点击模型或箭头旋转。" : "\n原角色资源加载失败。"));
         _adventureCreateButton = p.Bind("$createBtn", () =>
         {
             if (_adventureCreationBusy || _sourceCreateName is null) return;

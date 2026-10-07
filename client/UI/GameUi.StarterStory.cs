@@ -1,0 +1,230 @@
+using Godot;
+using Jianxia2.Shared;
+namespace Jianxia2.Client.UI;
+
+public partial class GameUi
+{
+    public event Action? StarterStoryTalkRequested, StarterStoryInventoryRequested, StarterStoryCloseRequested;
+    public event Action<StarterStoryMenu, StarterStoryTaskState, bool>? StarterStoryTaskRequested;
+    public event Action<StarterStoryInventoryContext, StarterStoryItemState, bool>? StarterStoryEquipmentRequested;
+    private StarterStoryMenu? _starterMenu;
+    private StarterStoryState? _starterInventory;
+    private StarterStoryInventoryContext? _starterInventoryContext;
+    private readonly List<Button> _starterButtons = [];
+    private bool _starterRendering, _starterBusy;
+    private string _starterActorName = "";
+    private int _starterBagPage;
+    public string StarterStoryText { get; private set; } = "";
+    public int StarterStoryTaskId { get; private set; }
+    public int StarterStoryDialoguePage { get; private set; } = -1;
+    private void BindStarterStoryHud(SourcePrefabView hud)
+    {
+        void Bind(string name, Action action, string qa, string hint)
+        { if (hud.Bind(name, action, qa) is { } button) { button.Disabled = false; button.TooltipText = hint; } }
+        Bind("$bagBtn", () => StarterStoryInventoryRequested?.Invoke(), "StarterOpenInventory", "背包 · F4 / I");
+        Bind("$AttributeBtn", () => StarterStoryInventoryRequested?.Invoke(), "StarterOpenEquipment", "装备 · F3");
+        Bind("$taskBtn", () => StarterStoryTalkRequested?.Invoke(), "StarterTalkNearby", "与附近的野叟或武器店老板交谈 · E");
+    }
+    public void SetStarterStoryBusy(bool busy)
+    {
+        _starterBusy = busy;
+        foreach (var button in _starterButtons.Where(GodotObject.IsInstanceValid)) button.Disabled = busy || button.HasMeta("starter_unavailable");
+    }
+    public void ShowStarterStoryMenu(StarterStoryMenu menu, string actor)
+    {
+        if (Page != "adventure") return;
+        // Preserve an uncommitted page on identical server publication. A Changed
+        // echo must not restart reading after every successful reply.
+        if (ReferenceEquals(menu, _starterMenu) || _starterMenu?.Session == menu.Session && _section == "starter-npc") return;
+        _starterMenu = menu; _starterActorName = actor; StarterStoryTaskId = 0; StarterStoryDialoguePage = -1;
+        var options = new List<(string Text, string Name, Action Action, bool Available)>();
+        foreach (var task in menu.Tasks)
+        {
+            if (task.Completed) continue;
+            bool finish = task.Accepted;
+            if ((finish ? task.ToNpcKey : task.FromNpcKey) != menu.NpcKey || !finish && !task.CanAccept) continue;
+            string text = task.Name + (finish ? task.CanFinish ? "（完成）" : "（进行中）" : "（接受）");
+            options.Add((text, "StarterTask_" + task.TaskId, () => BeginStarterDialogue(menu, task, finish), finish ? task.CanFinish : task.CanAccept));
+        }
+        options.Add(("离开", "StarterDialogueClose", CloseModal, true));
+        RenderStarterDialogue(menu, "", options);
+    }
+    private void BeginStarterDialogue(StarterStoryMenu menu, StarterStoryTaskState task, bool finish)
+    {
+        if (_starterBusy || !ReferenceEquals(menu, _starterMenu)) return;
+        var pages = finish ? task.FinishDialogue : task.AcceptDialogue;
+        StarterStoryTaskId = task.TaskId;
+        if (pages.Count == 0)
+        {
+            // Empty source finish_talk remains empty. Completion is acknowledged
+            // only by a server status after the action, never invented narration.
+            StarterStoryDialoguePage = -1; StarterStoryTaskRequested?.Invoke(menu, task, finish); return;
+        }
+        ShowPage(0);
+        void ShowPage(int index)
+        {
+            if (_starterBusy || !ReferenceEquals(menu, _starterMenu)) return;
+            StarterStoryDialoguePage = index;
+            bool last = index == pages.Count - 1;
+            var choices = new List<(string Text, string Name, Action Action, bool Available)> {
+                (last ? finish ? "完成任务" : "接受任务" : "继续", "StarterDialogueContinue", () => {
+                    if (_starterBusy || !ReferenceEquals(menu, _starterMenu)) return;
+                    if (last) StarterStoryTaskRequested?.Invoke(menu, task, finish); else ShowPage(index + 1);
+                }, true),
+                ("返回", "StarterDialogueBack", () => { _starterMenu = null; ShowStarterStoryMenu(menu, _starterActorName); }, true) };
+            RenderStarterDialogue(menu, pages[index], choices);
+        }
+    }
+    private void RenderStarterDialogue(StarterStoryMenu menu, string sourceText, IReadOnlyList<(string Text, string Name, Action Action, bool Available)> options)
+    {
+        StarterStoryText = sourceText;
+        if (WantedEnvelopeProbeOnly) return;
+        _starterRendering = true;
+        try
+        {
+            var panel = OpenRetainedPanel("LegacyNpcMainWindow", "starter-npc"); _starterButtons.Clear(); panel.Bind("$bgBtn", () => { });
+            var grid = panel.Object("$selectGrid?") ?? throw new InvalidDataException("starter_source_npc_grid");
+            var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("starter_source_npc_option"); template.Visible = false;
+            var rich = panel.SetRichText("$connectLbl", GsText(sourceText), menu.NpcName, _starterActorName);
+            Rect2? original = panel.PanelClip(grid); Rect2 bounds = original ?? default; float row = panel.GridCell(grid).Y;
+            if (rich is not null && original is Rect2 clip)
+            {
+                rich.Name = "StarterDialogueText"; var owner = (Control)rich.GetParent();
+                var rect = SourcePrefabView.BoundsIn(rich, (Control)grid.GetParent());
+                float maximum = Math.Max(30, grid.Position.Y + clip.End.Y - rect.Position.Y - 17 - row);
+                float shown = Math.Min(rich.Size.Y, maximum);
+                var content = new Control { Name = "StarterDialogueTextContent", Position = rich.Position, MouseFilter = MouseFilterEnum.Ignore };
+                owner.AddChild(content); rich.Reparent(content, false); rich.Position = Vector2.Zero;
+                var scroll = panel.MakeScroll(owner, new Rect2(content.Position, new Vector2(rich.Size.X, shown)), content, "StarterDialogueScroll");
+                scroll.ZIndex = rich.ZIndex; scroll.ZAsRelative = false;
+                float top = rect.Position.Y + shown + 17 - grid.Position.Y;
+                bounds = new Rect2(clip.Position.X, top, clip.Size.X, Math.Max(0, clip.End.Y - top));
+            }
+            for (int index = 0; index < options.Count; index++)
+            {
+                var option = options[index]; var slot = panel.CloneSubtree(template, grid);
+                slot.Position = template.Position + new Vector2(0, bounds.Position.Y - (original?.Position.Y ?? 0) + index * row);
+                TextIn(slot, "$nameLbl", option.Text);
+                var button = FirstButton(slot) ?? throw new InvalidDataException("starter_source_npc_button"); button.Name = option.Name;
+                if (!option.Available) button.SetMeta("starter_unavailable", true);
+                button.TooltipText = option.Text; button.Pressed += () => { if (!_starterBusy && option.Available && ReferenceEquals(menu, _starterMenu)) option.Action(); };
+                _starterButtons.Add(button);
+            }
+            if (original is not null)
+            {
+                var content = new Control { Name = "StarterDialogueOptions", MouseFilter = MouseFilterEnum.Ignore }; grid.AddChild(content);
+                foreach (var child in grid.GetChildren().OfType<Control>().Where(c => c.HasMeta("unity_file_id")).ToArray())
+                { var position = child.Position; child.Reparent(content, false); child.Position = position; }
+                panel.MakeScroll(grid, bounds, content, "StarterOptionsScroll");
+            }
+            SetStarterStoryBusy(_starterBusy);
+        }
+        finally { _starterRendering = false; }
+    }
+    public void ShowStarterInventory(StarterStoryState state, StarterStoryInventoryContext context)
+    {
+        if (Page != "adventure") return;
+        _starterInventory = state; _starterInventoryContext = context; _starterMenu = null;
+        if (WantedEnvelopeProbeOnly) return;
+        _starterRendering = true;
+        try
+        {
+            var panel = OpenRetainedPanel("LegacyRoleBagForm", "starter-inventory"); _starterButtons.Clear();
+            foreach (var (_, button) in panel.Buttons()) { button.Disabled = true; button.TooltipText = "此入口尚未开放"; }
+            foreach (string name in new[] { "$CloseBtn", "$closeBtn" }) foreach (var close in panel.Objects(name)) if (FirstButton(close) is { } button) { button.Disabled = false; button.Name = "StarterBagClose"; button.TooltipText = "关闭背包"; }
+            foreach (string name in new[] { "$MaIntensify", "$ma", "$hideFashion?", "$ManuallevelupBtn", "$RoleModel", "$sfx", "$moneyPageObj?", "$moneyPageTgt" }) panel.SetVisible(name, false);
+            foreach (var label in SourcePrefabView.Descendants(panel).OfType<Label>())
+                if (label.GetParent() is Control owner && owner.HasMeta("unity_name") && owner.GetMeta("unity_name").AsString().StartsWith('$')) SourcePrefabView.SetSourceText(label, "—");
+            panel.SetText("$dollarTxt", state.Cash.ToString()); panel.SetText("$PresentExpLabel", state.Experience.ToString()); panel.SetText("$NeedExpLabel", "—");
+            int capacity = state.FreeCells + state.Items.Count(i => i.BagCell >= 0);
+            foreach (var grid in panel.Objects("$bagGrid?"))
+            {
+                var template = panel.GridTemplate(grid) ?? throw new InvalidDataException("starter_source_bag_template"); template.Visible = false;
+                var cell = panel.GridCell(grid); bool secondary = grid.GetParent()?.GetParent() == panel.Object("$SubBagForm?");
+                int offset = secondary ? 30 + _starterBagPage * 30 : 0, count = secondary ? Math.Clamp(capacity - offset, 0, 30) : Math.Min(capacity, 30);
+                for (int index = 0; index < count; index++)
+                {
+                    var slot = panel.CloneSubtree(template, grid); slot.Position = new(index % 5 * cell.X, index / 5 * cell.Y);
+                    var item = state.Items.SingleOrDefault(i => i.BagCell == offset + index);
+                    foreach (string name in new[] { "$lock", "$don", "$careerLimitObj", "$attLimitObj", "$bindObj", "$flag", "select", "$quality", "$icon" }) VisibleIn(slot, name, false);
+                    VisibleIn(slot, "$itemObj", item is not null);
+                    var button = FirstButton(slot); if (button is null) continue;
+                    button.Disabled = item is null;
+                    if (item is null) continue;
+                    BindStarterItemButton(button, item, context, "StarterBagItem_"); TextIn(slot, "$num", item.Quantity.ToString());
+                    VisibleIn(slot, "$num", item.Quantity > 1);
+                }
+            }
+            panel.SetText("$pageLbl", (_starterBagPage + 1).ToString());
+            var next = panel.Bind("$pageNext", () => { if (!_starterBusy && 60 + _starterBagPage * 30 < capacity) { _starterBagPage++; ShowStarterInventory(state, context); } }, "StarterBagNext");
+            var previous = panel.Bind("$pagePervious", () => { if (!_starterBusy && _starterBagPage > 0) { _starterBagPage--; ShowStarterInventory(state, context); } }, "StarterBagPrevious");
+            if (next is not null) next.Disabled = 60 + _starterBagPage * 30 >= capacity;
+            if (previous is not null) previous.Disabled = _starterBagPage == 0;
+            // Use the retained equipment grid as a container. A text-only owned
+            // item occupies the original weapon control; no Unity item icon or
+            // weapon model is asserted to represent the GS 0/0/10015 reward.
+            if (panel.Object("$EquipGrid?") is { } equipment)
+                foreach (var slot in equipment.GetChildren().OfType<Control>().Where(c => c.HasMeta("unity_name")))
+                {
+                    // The prefab's bg_0038 is an inactive green cover, not an
+                    // empty socket. Keep it inactive and do not substitute an
+                    // unproven Unity item image for this GS-owned item.
+                    VisibleIn(slot, "$icon", false); VisibleIn(slot, "$bgCover", false);
+                    if (slot.GetMeta("unity_name").AsString() != "wuqi" || state.Items.SingleOrDefault(i => i.EquipmentSlot == 2) is not { } item || FirstButton(slot) is not { } button) continue;
+                    BindStarterItemButton(button, item, context, "StarterEquippedItem_");
+                }
+            SetStarterStoryBusy(_starterBusy);
+        }
+        finally { _starterRendering = false; }
+    }
+    private void BindStarterItemButton(Button button, StarterStoryItemState item, StarterStoryInventoryContext context, string prefix)
+    {
+        button.Name = prefix + item.InstanceId; button.Disabled = false; button.TooltipText = item.Name + (item.EquipmentSlot > 0 ? " · 已装备" : " · 点击查看，右键装备");
+        int slotDepth = button.GetParent() is Control owner
+            ? SourcePrefabView.Descendants(owner).OfType<CanvasItem>().Select(c => c.ZIndex).DefaultIfEmpty(button.ZIndex).Max() : button.ZIndex;
+        var label = new Label { Name = "StarterOwnedItemName", Text = item.Name, MouseFilter = MouseFilterEnum.Ignore,
+            HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.Arbitrary,
+            ZAsRelative = false, ZIndex = Math.Min(4000, slotDepth + 1) };
+        label.AddThemeFontSizeOverride("font_size", 28); label.AddThemeColorOverride("font_color", Ui.Gold);
+        label.AddThemeColorOverride("font_outline_color", Colors.Black); label.AddThemeConstantOverride("outline_size", 4);
+        button.AddChild(label); Ui.Fill(label);
+        button.Pressed += () => { if (!_starterBusy && ReferenceEquals(context, _starterInventoryContext)) OpenStarterItem(item, context); };
+        button.GuiInput += input => { if (input is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true } && !_starterBusy && ReferenceEquals(context, _starterInventoryContext)) StarterStoryEquipmentRequested?.Invoke(context, item, item.EquipmentSlot == 0); };
+        _starterButtons.Add(button);
+    }
+    private void OpenStarterItem(StarterStoryItemState item, StarterStoryInventoryContext context)
+    {
+        if (_sourceItemTip is not null && GodotObject.IsInstanceValid(_sourceItemTip)) _sourceItemTip.QueueFree();
+        var tip = SourcePrefabView.Create(_modal, "LegacyItemTips"); _sourceItemTip = tip; tip.ShowRoot(); tip.SetLegacyLayerOffset(1500); tip.MouseFilter = MouseFilterEnum.Stop;
+        tip.SetText("$itemName", item.Name); tip.SetText("$itemClass", "装备"); tip.SetText("$itemDurable", "—"); tip.SetText("$itemCount_Bag", (item.BagCell >= 0 ? item.Quantity : 0).ToString()); tip.SetText("$itemCount_Bank", "—");
+        tip.SetText("$itemStack", item.Quantity.ToString()); tip.SetText("$itemDes", $"需要等级 {item.RequiredLevel}\n负重 {item.Weight}"); tip.SetText("$itemFlagInfo", item.EquipmentSlot > 0 ? "已装备" : "在背包中");
+        foreach (string name in new[] { "$gold", "$sliver", "$coin" }) tip.SetText(name, "—");
+        foreach (string name in new[] { "$itemIcon", "$miJiAttr", "$LinshiEquipInfo" }) tip.SetVisible(name, false);
+        var grid = tip.Object("$btnGrid?") ?? throw new InvalidDataException("starter_source_item_actions");
+        var template = tip.GridTemplate(grid) ?? grid.GetChildren().OfType<Control>().First(c => c.HasMeta("unity_name")); template.Visible = false;
+        var action = tip.CloneSubtree(template, grid); bool equip = item.EquipmentSlot == 0; TextIn(action, "$name", equip ? "装备" : "卸下");
+        var button = FirstButton(action) ?? throw new InvalidDataException("starter_source_item_button"); button.Name = "StarterEquipItem_" + item.InstanceId;
+        button.Pressed += () => { if (_starterBusy || !ReferenceEquals(context, _starterInventoryContext)) return; StarterStoryEquipmentRequested?.Invoke(context, item, equip); tip.QueueFree(); _sourceItemTip = null; };
+        _starterButtons.Add(button); SetStarterStoryBusy(_starterBusy);
+    }
+    private void StarterStoryModalClosing()
+    {
+        if (_starterRendering || _section is not ("starter-npc" or "starter-inventory")) return;
+        // Clear the local identity before notifying the controller; its local
+        // close may reenter CloseModal without recursively requesting a close.
+        _starterRendering = true;
+        try { _starterMenu = null; _starterInventory = null; _starterInventoryContext = null; _starterButtons.Clear(); StarterStoryCloseRequested?.Invoke(); }
+        finally { _starterRendering = false; }
+    }
+    public void CloseStarterStoryLocally()
+    {
+        bool wasRendering = _starterRendering; _starterRendering = true;
+        try
+        {
+            if (_section is "starter-npc" or "starter-inventory") CloseModal();
+            _starterMenu = null; _starterInventory = null; _starterInventoryContext = null; _starterButtons.Clear(); StarterStoryText = ""; StarterStoryTaskId = 0; StarterStoryDialoguePage = -1;
+        }
+        finally { _starterRendering = wasRendering; }
+    }
+    public void ResetStarterStoryUi() { CloseStarterStoryLocally(); _starterBusy = false; _starterActorName = ""; _starterBagPage = 0; }
+}

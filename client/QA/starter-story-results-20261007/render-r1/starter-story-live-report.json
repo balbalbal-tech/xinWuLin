@@ -1,0 +1,53 @@
+{
+  "success": false,
+  "stage": "failure",
+  "errorType": "InvalidOperationException",
+  "failedCheck": "dismissed_source_callback_cannot_submit",
+  "engine": "4.6.3-stable (official)",
+  "display": "X11",
+  "cases": [
+    "actual_rendering_required",
+    "normal_registration_has_no_imported_character",
+    "inventory_does_not_require_or_open_npc_menu",
+    "fresh_source_story_without_seeded_progress",
+    "01-empty-original-bag_rendered_pixels",
+    "01-empty-original-bag_capture_saved",
+    "route_projection_round_trip",
+    "mouse_target_inside_viewport",
+    "mouse_target_outside_retained_gui",
+    "ground_click_actual_request_matches_target",
+    "ground_route_starts_before_arrival_without_teleport",
+    "route_revision_saved_and_monotonic",
+    "route_revision_saved_and_monotonic",
+    "route_revision_saved_and_monotonic",
+    "ground_click_arrival_matches_target_without_teleport",
+    "walking_keeps_story_ownership_closed",
+    "yesou_production_contact_implemented",
+    "npc_negative_input_gates_open",
+    "npc_press_captures_source_identity",
+    "npc_drag_return_release_opens_no_dialogue_or_ground_route",
+    "second_npc_press_captures_identity",
+    "scene_leave_retires_held_npc_identity",
+    "old_npc_release_cannot_open_new_scene_dialogue",
+    "source_npc_hitbox_identity",
+    "mouse_target_inside_viewport",
+    "mouse_target_outside_retained_gui",
+    "npc_click_does_not_submit_ground_movement",
+    "source_menu_saved_under_explicit_new_switch",
+    "pinned_yesou_source_identity"
+  ],
+  "captures": [
+    {
+      "name": "01-empty-original-bag",
+      "colors": 5276,
+      "pixelSha256": "e533fedaf4af753b31b2ff880178f2d5d55bb0e62671ed4aa327ac4cffd6c5ec"
+    }
+  ],
+  "movementRequests": 1,
+  "movementTicks": 3,
+  "acceptedMutations": 0,
+  "sourceCatalogSha256": "a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec",
+  "authority": "Fresh normal registration and creation; production TCP, scheduler movement, source-backed task state, owned inventory and persistence. No actor import, teleport, synthetic reply or direct reward mutation.",
+  "input": "Engine-injected mouse press/release for ground travel and NPC selection; retained original UI button callbacks for onboarding, dialogue and item actions; real E/I/F3/F4/Esc shortcuts.",
+  "limits": "Finite source-pinned 261-263 under explicit NEW enable policy. Scripted rendered acceptance, not a human mouse pass or full original GS parity. Original GS is never executed."
+}

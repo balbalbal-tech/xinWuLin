@@ -22,6 +22,7 @@ public partial class GameUi
         // state. Do not fabricate a full health bar or a network/player count.
         foreach (string name in new[] { "$hpLbl", "$mpLbl", "$lblexp", "$JlLbl", "$WorldLevel" }) _adventureHud.SetText(name, "—");
         foreach (string name in new[] { "$myHpSlider/fg", "$myMpSlider/fg", "$myJlSlider/fg", "$expSlider/Foreground" }) _adventureHud.SetFill(name, 0);
+        HideAdventureUnboundGraphics(_adventureHud);
         _adventureHud.SetText("$playerName", actor.Name); _adventureHud.SetText("$HeroLevel", actor.Level.ToString());
         _adventureHud.SetText("$timeLabel", "泉州");
         if(actor.Adventure is { } self) UpdateAdventurePlayer(self);
@@ -35,6 +36,7 @@ public partial class GameUi
         Bind("$moveBtn", () => AdventureStopRequested?.Invoke(), "AdventureStop", "停止行走 · 空格");
         _status = new Label { Name = "AdventureStatus", Visible = false }; _page.AddChild(_status);
         SetAdventureNotice("正在载入泉州…可按 Esc 返回角色列表");
+        BindStarterStoryHud(_adventureHud);
     }
     public void UpdateAdventureWorld(BusinessActorState actor, AdventureMovementState movement)
     {
@@ -57,6 +59,24 @@ public partial class GameUi
         if (Page != "adventure" || WantedEnvelopeProbeOnly) return;
         _adventureHud?.SetText("$chatLabel", message);
         if (_status is not null && GodotObject.IsInstanceValid(_status)) _status.Text = message;
+    }
+    private static void HideAdventureUnboundGraphics(SourcePrefabView hud)
+    {
+        // Exact source dynamic-icon placeholders. Keep controls and authored
+        // feature icons; only suppress the bg_0027 graphic without a binding.
+        foreach (string name in new[] { "$ptotoBtn", "$taskBtn", "$ActivityShowBtn" })
+        {
+            if (hud.Component<SourcePrefabImage>(name) is { } graphic) graphic.Visible = false;
+            if (hud.Component<Button>(name) is { } button) button.TooltipText = name == "$ptotoBtn" ? "角色头像尚未开放" : "此入口尚未开放";
+        }
+        if (hud.At<SourcePrefabImage>("$HongQi/bg") is { } iconBackground) iconBackground.Visible = false;
+        // The original bar backgrounds reuse the colored fill texture. A zero
+        // fill alone would still show full MP/JL/XP that the server never sent.
+        if (hud.At<SourcePrefabImage>("$myHpSlider/bg") is { } hpBackground) hpBackground.Modulate = new Color(.18f, .18f, .18f, 1);
+        foreach (string path in new[] { "$myMpSlider/bg", "$myJlSlider/bg", "$expSlider/Background1" })
+            if (hud.At<SourcePrefabImage>(path) is { } background) background.Visible = false;
+        foreach (var (name, text) in new[] { ("$mpLbl", "内力未开放"), ("$JlLbl", "精力未开放") })
+        { hud.SetText(name, text); if (hud.Component<Label>(name) is { } label) label.TooltipText = "服务器尚未提供此数值"; }
     }
     public void ResetAdventureWorld() { _adventureHud = null; AdventureNotice = ""; }
 }

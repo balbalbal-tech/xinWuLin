@@ -34,6 +34,8 @@ public partial class BusinessMain
         Inject(first with { State = state with { CharacterGeneration = 2 } }); Check(!_inAdventure, "wrong_character_generation");
         Inject(first); Check(_inAdventure && _adventureMovement?.Session == state.Session, "matched_state_establishes_session");
         var worldRequest = (await peer.Read(AdventureOp.WorldRequest)).Json<EmptyRequest>();
+        var storyRequest = (await peer.Read(StarterStoryOp.StateRequest)).Json<EmptyRequest>();
+        await peer.Send(StarterStoryOp.Reply, new StarterStoryReply { RequestId = storyRequest.RequestId, RequestOpcode = StarterStoryOp.StateRequest, Code = "starter_not_enabled", Saved = true });
         await peer.Send(AdventureOp.World, new AdventureWorldState { RequestId = worldRequest.RequestId, CharacterId = 1, CharacterGeneration = 1, Sequence = 1,
             PolicyId = state.PolicyId, PolicyVersion = 1, NavigationSha256 = state.NavigationSha256, GsMap = 100, ClientMap = 10025, MapName = "泉州", Saved = true, Self = player, Movement = state });
         await Until(() => _adventureWorld is not null);
