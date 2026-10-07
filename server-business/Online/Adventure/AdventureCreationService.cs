@@ -80,6 +80,7 @@ internal sealed class AdventureCreationService
                 state.WantedCombat?.Players.ContainsKey(id) == true || state.WantedWarrants.ContainsKey(id) || state.WantedRecoveries.ContainsKey(id) ||
                 state.WantedMapEntries.ContainsKey(id) || state.PlayerGrowth.ContainsKey(id)) throw new InvalidDataException("adventure_parallel_authority_forbidden");
             // Training rounds are independent diagnostic fixtures, not actual HP/EXP/task authority.
+            CityTour.CityTourPolicy.ValidateAdoption(p);
             ValidateInventory(p.Inventory, actor.Level);
         }
         if (state.Characters.Values.Any(c => c.ProvenanceKind == AdventureInitialPolicy.ProvenanceKind && !state.AdventurePlayers.ContainsKey(c.Id)))
@@ -101,7 +102,7 @@ internal sealed class AdventureCreationService
     internal static int SectionBytes(OnlineState state) => JsonSerializer.SerializeToUtf8Bytes(new { state.AdventurePlayers, state.AdventureCreations }, BusinessStore.Json).Length;
     internal static void ValidateInventory(StoredAdventureInventory? inventory, int level)
     {
-        if (inventory is null || inventory.Version != 1 || inventory.Width != AdventureInitialPolicy.BagWidth || inventory.Height != AdventureInitialPolicy.BagHeight ||
+        if (inventory is null || inventory.Version is not (1 or 2) || inventory.Width != AdventureInitialPolicy.BagWidth || inventory.Height != AdventureInitialPolicy.BagHeight ||
             inventory.MaximumWeight != AdventureInitialPolicy.MaximumWeight || inventory.NextInstanceId is < 1 or > (long)int.MaxValue + 1 ||
             inventory.BagSlots is not { Count: AdventureInitialPolicy.BagWidth * AdventureInitialPolicy.BagHeight } ||
             inventory.Equipment is null || inventory.Equipment.Count > 16 || inventory.Items is null || inventory.Items.Count > 80)
@@ -109,7 +110,7 @@ internal sealed class AdventureCreationService
         foreach (var (id, item) in inventory.Items)
             if (item is null || id < 1 || id >= inventory.NextInstanceId || id > int.MaxValue || item.InstanceId != id || item.Generation < 1 ||
                 item.Genre is < 0 or > 1000000 || item.Detail is < 0 or > 1000000 || item.Particular is < 0 or > 1000000 ||
-                item.Name is not { Length: >= 1 and <= 128 } || item.Name.Any(char.IsControl) || item.Quantity != 1 || item.Weight is < 0 or > 1000000 ||
+                item.Name is not { Length: >= 1 and <= 128 } || item.Name.Any(char.IsControl) || !CityTour.CityTourPolicy.QuantityValid(item, inventory.Version) || item.Weight is < 0 or > 1000000 ||
                 item.RequiredLevel is < 1 or > 99 || item.EquipmentSlot is < 0 or > 16 || !AdventureInitialPolicy.HashValid(item.SourceCatalogSha256))
                 throw new InvalidDataException("adventure_item_schema");
         HashSet<long> located = [];

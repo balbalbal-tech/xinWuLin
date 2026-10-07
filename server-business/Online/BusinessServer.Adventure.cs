@@ -87,8 +87,9 @@ public sealed partial class BusinessServer
             NavigationSha256=AdventureNavigation.NavigationSha256,GsMap=self.Position.Map,ClientMap=AdventureNavigation.ClientMap,MapName="泉州",
             Saved=AllBusinessSaved,Self=AdventureSummary(id)!,Movement=_adventureMovement.State(id,peer.Id),Players=players,
             // Only the explicitly enabled, source-pinned starter NPC callbacks are available.
-            Npcs=AdventureNavigation.Npcs.Select(n=>new AdventureVisibleNpc(n.Key,n.Name,n.ModelResource,n.Position,n.Heading,
-                _adventureNavigation.CanContact(self.Position,n.Key),_starterStoryEnabled&&n.Key is "yesou" or "weapons")).ToArray()};
+            Npcs=(_starterStory?.NpcBindings??AdventureNavigation.Npcs).Select(n=>new AdventureVisibleNpc(n.Key,n.Name,n.ModelResource,n.Position,n.Heading,
+                _starterStory?.CanContact(self.Position,n.Key)??_adventureNavigation.CanContact(self.Position,n.Key),
+                _starterStoryEnabled&&_starterStory?.OffersNpc(n.Key)==true)).ToArray()};
         if(WireJson.Encode(response).Length>FrameCodec.MaxPayload)throw new InvalidDataException("adventure_world_wire_budget");
         Send(peer,AdventureOp.World,response);
     }

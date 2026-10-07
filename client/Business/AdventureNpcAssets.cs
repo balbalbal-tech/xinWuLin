@@ -27,6 +27,7 @@ internal static class AdventureNpcAssets
     internal static void Verify(string project, CancellationToken stop)
     {
         string root = Path.GetFullPath(project).TrimEnd(Path.DirectorySeparatorChar);
+        CityTourNpcAssets.Verify(project, stop);
         foreach (var file in Files)
         {
             stop.ThrowIfCancellationRequested(); string path = Path.Combine(root, file.Path);
@@ -40,6 +41,7 @@ internal static class AdventureNpcAssets
     internal static bool NpcValid(AdventureVisibleNpc npc)
     {
         if (!npc.Position.IsFinite || !float.IsFinite(npc.HeadingDegrees)) return false;
+        if (CityTourNpcAssets.IsCityModel(npc.ModelResource)) return CityTourNpcAssets.NpcValid(npc);
         var expected = npc.ModelResource switch
         {
             "npc_10069" => new Vec3(54.6072998046875f, 0.0f, 47.74769973754883f),

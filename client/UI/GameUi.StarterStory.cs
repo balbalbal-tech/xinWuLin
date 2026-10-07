@@ -23,7 +23,7 @@ public partial class GameUi
         { if (hud.Bind(name, action, qa) is { } button) { button.Disabled = false; button.TooltipText = hint; } }
         Bind("$bagBtn", () => StarterStoryInventoryRequested?.Invoke(), "StarterOpenInventory", "背包 · F4 / I");
         Bind("$AttributeBtn", () => StarterStoryInventoryRequested?.Invoke(), "StarterOpenEquipment", "装备 · F3");
-        Bind("$taskBtn", () => StarterStoryTalkRequested?.Invoke(), "StarterTalkNearby", "与附近的野叟或武器店老板交谈 · E");
+        Bind("$taskBtn", () => StarterStoryTalkRequested?.Invoke(), "StarterTalkNearby", "与附近的任务人物交谈 · E");
     }
     public void SetStarterStoryBusy(bool busy)
     {
@@ -177,31 +177,35 @@ public partial class GameUi
         }
         finally { _starterRendering = false; }
     }
+    private static bool StarterCanEquip(StarterStoryItemState item) => item.Genre == 0 && item.Detail == 0 && item.Particular == 10015 &&
+        item.SourceCatalogSha256 == "a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec";
     private void BindStarterItemButton(Button button, StarterStoryItemState item, StarterStoryInventoryContext context, string prefix)
     {
-        button.Name = prefix + item.InstanceId; button.Disabled = false; button.TooltipText = item.Name + (item.EquipmentSlot > 0 ? " · 已装备" : " · 点击查看，右键装备");
+        button.Name = prefix + item.InstanceId; button.Disabled = false; button.TooltipText = item.Name + (item.EquipmentSlot > 0 ? " · 已装备" : StarterCanEquip(item) ? " · 点击查看，右键装备" : " · 点击查看");
         int slotDepth = button.GetParent() is Control owner
             ? SourcePrefabView.Descendants(owner).OfType<CanvasItem>().Select(c => c.ZIndex).DefaultIfEmpty(button.ZIndex).Max() : button.ZIndex;
-        var label = new Label { Name = "StarterOwnedItemName", Text = item.Name, MouseFilter = MouseFilterEnum.Ignore,
+        var label = new Label { Name = "StarterOwnedItemName", Text = item.Quantity > 1 ? item.Name + "\n×" + item.Quantity : item.Name, MouseFilter = MouseFilterEnum.Ignore,
             HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center, AutowrapMode = TextServer.AutowrapMode.Arbitrary,
             ZAsRelative = false, ZIndex = Math.Min(4000, slotDepth + 1) };
         label.AddThemeFontSizeOverride("font_size", 28); label.AddThemeColorOverride("font_color", Ui.Gold);
         label.AddThemeColorOverride("font_outline_color", Colors.Black); label.AddThemeConstantOverride("outline_size", 4);
         button.AddChild(label); Ui.Fill(label);
         button.Pressed += () => { if (!_starterBusy && ReferenceEquals(context, _starterInventoryContext)) OpenStarterItem(item, context); };
-        button.GuiInput += input => { if (input is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true } && !_starterBusy && ReferenceEquals(context, _starterInventoryContext)) StarterStoryEquipmentRequested?.Invoke(context, item, item.EquipmentSlot == 0); };
+        button.GuiInput += input => { if (StarterCanEquip(item) && input is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true } && !_starterBusy && ReferenceEquals(context, _starterInventoryContext)) StarterStoryEquipmentRequested?.Invoke(context, item, item.EquipmentSlot == 0); };
         _starterButtons.Add(button);
     }
     private void OpenStarterItem(StarterStoryItemState item, StarterStoryInventoryContext context)
     {
         if (_sourceItemTip is not null && GodotObject.IsInstanceValid(_sourceItemTip)) _sourceItemTip.QueueFree();
         var tip = SourcePrefabView.Create(_modal, "LegacyItemTips"); _sourceItemTip = tip; tip.ShowRoot(); tip.SetLegacyLayerOffset(1500); tip.MouseFilter = MouseFilterEnum.Stop;
-        tip.SetText("$itemName", item.Name); tip.SetText("$itemClass", "装备"); tip.SetText("$itemDurable", "—"); tip.SetText("$itemCount_Bag", (item.BagCell >= 0 ? item.Quantity : 0).ToString()); tip.SetText("$itemCount_Bank", "—");
-        tip.SetText("$itemStack", item.Quantity.ToString()); tip.SetText("$itemDes", $"需要等级 {item.RequiredLevel}\n负重 {item.Weight}"); tip.SetText("$itemFlagInfo", item.EquipmentSlot > 0 ? "已装备" : "在背包中");
+        tip.SetText("$itemName", item.Name); tip.SetText("$itemClass", item.Genre == 0 ? "装备" : item.Genre == 1 ? "药品" : "物品"); tip.SetText("$itemDurable", "—"); tip.SetText("$itemCount_Bag", (item.BagCell >= 0 ? item.Quantity : 0).ToString()); tip.SetText("$itemCount_Bank", "—");
+        tip.SetText("$itemStack", item.Quantity.ToString()); tip.SetText("$itemDes", item.Genre == 0 ? $"需要等级 {item.RequiredLevel}\n负重 {item.Weight}" : $"数量 {item.Quantity}\n负重 {item.Weight}"); tip.SetText("$itemFlagInfo", item.EquipmentSlot > 0 ? "已装备" : "在背包中");
         foreach (string name in new[] { "$gold", "$sliver", "$coin" }) tip.SetText(name, "—");
         foreach (string name in new[] { "$itemIcon", "$miJiAttr", "$LinshiEquipInfo" }) tip.SetVisible(name, false);
         var grid = tip.Object("$btnGrid?") ?? throw new InvalidDataException("starter_source_item_actions");
         var template = tip.GridTemplate(grid) ?? grid.GetChildren().OfType<Control>().First(c => c.HasMeta("unity_name")); template.Visible = false;
+        if (!StarterCanEquip(item))
+        { tip.SetText("$itemFlagInfo", item.Genre == 0 ? "装备暂未开放" : "使用暂未开放"); return; }
         var action = tip.CloneSubtree(template, grid); bool equip = item.EquipmentSlot == 0; TextIn(action, "$name", equip ? "装备" : "卸下");
         var button = FirstButton(action) ?? throw new InvalidDataException("starter_source_item_button"); button.Name = "StarterEquipItem_" + item.InstanceId;
         button.Pressed += () => { if (_starterBusy || !ReferenceEquals(context, _starterInventoryContext)) return; StarterStoryEquipmentRequested?.Invoke(context, item, equip); tip.QueueFree(); _sourceItemTip = null; };

@@ -1,0 +1,281 @@
+{
+  "status": "passed-finite-city-story-client-integration",
+  "verifiedUtc": "2026-10-07T05:11:34.982851+00:00",
+  "candidate": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-main-story-citytour-20261007",
+  "scope": "fresh male normal account261→262→263→264→266→268→269→270→271→272, original owned rewards, actual click movement, real cold restart and relogin",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceCatalogSha256": "97f3b65ebf106d53e49a74495527fed4d8b5ffc8b1cfd733a6bf6b9b4ef07085",
+  "build": {
+    "record": "build-r3.json",
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "sourceFiles": 258
+  },
+  "runtime": {
+    "directory": "render-r3",
+    "assertions": 2028,
+    "movementRequests": 130,
+    "observedMovementUpdates": 774,
+    "acceptedStoryMutations": 21,
+    "captures": 29,
+    "allCapturesVisuallyReviewed": true,
+    "clientExitCode": 0,
+    "firstHostExitCode": 0,
+    "secondHostExitCode": 0,
+    "restart": {
+      "firstPid": 269579,
+      "secondPid": 270092,
+      "samePort": 45055,
+      "samePrivateSave": true
+    },
+    "privateSaveRemoved": true
+  },
+  "finalState": {
+    "characterId": 1,
+    "experience": 310,
+    "cash": 200,
+    "revision": 829,
+    "inventoryVersion": 2,
+    "items": [
+      {
+        "instance": 1,
+        "gdp": [
+          0,
+          0,
+          10015
+        ],
+        "quantity": 1
+      },
+      {
+        "instance": 2,
+        "gdp": [
+          2,
+          96,
+          1
+        ],
+        "quantity": 1
+      },
+      {
+        "instance": 3,
+        "gdp": [
+          0,
+          102,
+          45
+        ],
+        "quantity": 1
+      },
+      {
+        "instance": 4,
+        "gdp": [
+          1,
+          0,
+          2
+        ],
+        "quantity": 20
+      }
+    ],
+    "equippedSourceSlot": 2,
+    "completedTasks": [
+      261,
+      262,
+      263,
+      264,
+      266,
+      268,
+      269,
+      270,
+      271,
+      272
+    ],
+    "receipts": [
+      264,
+      266,
+      268,
+      269,
+      270,
+      271,
+      272
+    ],
+    "saveSha256": "3913bd67a7609c1fa66c8f89f5d90596444b340d0b49f3095423d369872efe29"
+  },
+  "binarySha256": {
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "90dd7f8682a1e4dc9bd6e393fa3148c3c653aaf87dfbe6531f923fc351c2958e",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "ef4f4a75640fb0122a4e8056a5af742c226f44fd789ac3080f6d6e356c7005d5"
+  },
+  "closure": {
+    "sourceBeforeAfterEqual": true,
+    "binaryBeforeAfterEqual": true,
+    "currentSourceAndBinaryMatchRun": true,
+    "cityNpcFiles": 21,
+    "cityNpcBytes": 1217945,
+    "assetRestorationManifestSha256": "ae092f12388d5bcb7b68e87c6919832c21ce7831f958306d128485b38a9f543f",
+    "runtimeVisualBindings": [
+      {
+        "key": "mens-clothing",
+        "Name": "男装店老板",
+        "ModelResource": "npc_10072",
+        "EntityId": 24831,
+        "ModelPath": "res://assets/characters/npc_10072.gltf",
+        "CurrentClip": "idle",
+        "SourceHeadingDegrees": 180,
+        "SourceMeshCount": 1,
+        "bodyNode": "/root/CityTourLiveAcceptance/@Node@2/@Node3D@7/AdventureQuanzhou/Actor_24831/SourceProjectionPose/Facing/@Node3D@181",
+        "exactLoadedClosure": true,
+        "socketPath": null,
+        "rightPropIdentity": null,
+        "guardDefaultAnimation": null
+      },
+      {
+        "key": "accessories",
+        "Name": "饰品店老板",
+        "ModelResource": "npc_10074",
+        "EntityId": 24855,
+        "ModelPath": "res://assets/characters/npc_10074.gltf",
+        "CurrentClip": "idle",
+        "SourceHeadingDegrees": 180,
+        "SourceMeshCount": 1,
+        "bodyNode": "/root/CityTourLiveAcceptance/@Node@2/@Node3D@7/AdventureQuanzhou/Actor_24855/SourceProjectionPose/Facing/@Node3D@185",
+        "exactLoadedClosure": true,
+        "socketPath": null,
+        "rightPropIdentity": null,
+        "guardDefaultAnimation": null
+      },
+      {
+        "key": "medicine",
+        "Name": "药店老板",
+        "ModelResource": "npc_10070",
+        "EntityId": 24884,
+        "ModelPath": "res://assets/characters/npc_10070.gltf",
+        "CurrentClip": "idle",
+        "SourceHeadingDegrees": 180,
+        "SourceMeshCount": 1,
+        "bodyNode": "/root/CityTourLiveAcceptance/@Node@2/@Node3D@7/AdventureQuanzhou/Actor_24884/SourceProjectionPose/Facing/@Node3D@189",
+        "exactLoadedClosure": true,
+        "socketPath": null,
+        "rightPropIdentity": null,
+        "guardDefaultAnimation": null
+      },
+      {
+        "key": "general-store",
+        "Name": "杂货店老板",
+        "ModelResource": "npc_10071",
+        "EntityId": 24879,
+        "ModelPath": "res://assets/characters/npc_10071.gltf",
+        "CurrentClip": "idle",
+        "SourceHeadingDegrees": 180,
+        "SourceMeshCount": 1,
+        "bodyNode": "/root/CityTourLiveAcceptance/@Node@2/@Node3D@7/AdventureQuanzhou/Actor_24879/SourceProjectionPose/Facing/@Node3D@193",
+        "exactLoadedClosure": true,
+        "socketPath": null,
+        "rightPropIdentity": null,
+        "guardDefaultAnimation": null
+      },
+      {
+        "key": "city-guard",
+        "Name": "城门卫兵",
+        "ModelResource": "npc_10093",
+        "EntityId": 24854,
+        "ModelPath": "res://assets/characters/npc_10093.gltf",
+        "CurrentClip": "idle",
+        "SourceHeadingDegrees": 180,
+        "SourceMeshCount": 2,
+        "bodyNode": "/root/CityTourLiveAcceptance/@Node@2/@Node3D@7/AdventureQuanzhou/Actor_24854/SourceProjectionPose/Facing/@Node3D@197",
+        "exactLoadedClosure": true,
+        "socketPath": "/root/CityTourLiveAcceptance/@Node@2/@Node3D@7/AdventureQuanzhou/Actor_24854/SourceProjectionPose/Facing/@Node3D@197/npc_10093/npc_100932/Bip001/Skeleton3D/$youshou",
+        "rightPropIdentity": true,
+        "guardDefaultAnimation": "Current converted idle=stand_133; original Unity default=walk_21. This proves selected idle and exact prop binding, not default-animation equivalence or the three unmatched run left-hand tracks."
+      },
+      {
+        "key": "martial-teacher",
+        "Name": "武师",
+        "ModelResource": "npc_10094",
+        "EntityId": 24843,
+        "ModelPath": "res://assets/characters/npc_10094.gltf",
+        "CurrentClip": "idle",
+        "SourceHeadingDegrees": 180,
+        "SourceMeshCount": 1,
+        "bodyNode": "/root/CityTourLiveAcceptance/@Node@2/@Node3D@7/AdventureQuanzhou/Actor_24843/SourceProjectionPose/Facing/@Node3D@202",
+        "exactLoadedClosure": true,
+        "socketPath": null,
+        "rightPropIdentity": null,
+        "guardDefaultAnimation": null
+      }
+    ]
+  },
+  "regressions": {
+    "cityModule": 88,
+    "starterModule": 99,
+    "cityHostTcp": 995,
+    "cityHostMovementTicks": 857,
+    "cityHostMovementRoutes": 16,
+    "storyCityClientWire": 213,
+    "adventureClientWire": 42,
+    "scope": "Separate earlier validations of unchanged module/host/envelope source; final UI is covered by final full graphical run, not a relabeled historical875 UI probe."
+  },
+  "input": "Engine-injected ground/NPC/item mouse events; original onboarding/dialogue callbacks; legitimate E/I/F3/F4/Esc UI shortcuts; no WASD/arrows movement. No imported completed save, teleport, mock protocol reply or direct reward mutation.",
+  "limitations": [
+    "Finite explicit NEW city enable policy; original switch remains Unknown; no original GS/Lua execution",
+    "Scripted graphical acceptance, not human manual full-game/original GS parity",
+    "Guard idle stand_133 is not original default walk_21 parity; three unmatched run left-hand tracks remain",
+    "No bag/medicine use, jade equip, Body, ordinary growth,273/274 or regional652"
+  ],
+  "originalGsOrLuaExecuted": false,
+  "publishedExternally": false,
+  "historicalRuns": {
+    "r1": "failed QA oracle; preserved",
+    "r2": "2014 numeric assertions passed; pixel review rejected; preserved",
+    "r3": "final2028 and29 pixel reviews passed"
+  },
+  "evidenceSha256": {
+    "client/QA/city-tour-results-20261007/build-r3.json": "18e8ce502fbfe5c76e9c5895b34105b2bf8b69e63c2892ea9e5721303fda45ad",
+    "client/QA/city-tour-results-20261007/build-r3.log": "99527d56f46e6235142c2bbe023fd04b53410bcf39deacfc9d097173344ba745",
+    "client/QA/city-tour-results-20261007/render-r3/runner-report.json": "0a45a0186fe92c2378e9eda9526469bc823c8861e788e6474134ad76b27aac30",
+    "client/QA/city-tour-results-20261007/render-r3/city-tour-live-report.json": "70bf541217f9d82ac951eadeed1ee5e5d3e93c175b844f05a64ff5101b3a7557",
+    "client/QA/city-tour-results-20261007/render-r3/city-events.json": "9e5e075fbe06772080ee4be931b81147b12293159bb2323302006cb4dc8d9f2e",
+    "client/QA/city-tour-results-20261007/render-r3/visual-review.json": "97e1e5b7d4d4574ace50766143565ddc3d8cfb4ee8a0f27176a8a5a351db6809",
+    "client/QA/city-tour-results-20261007/render-r3/client-engine.log": "390033af6e6537e5b1ccd90f76f592a4989395f0883af90949d2bbf1a09cfe81",
+    "client/QA/city-tour-results-20261007/render-r3/production-host.log": "705a89f8bb30a7fc7b18c4b47e115cb4b3744428b47866e2af83f3777b35a479",
+    "client/QA/city-tour-results-20261007/render-r3/exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "client/QA/city-tour-results-20261007/render-r3/restart-request.json": "2959187ceef2549c5a6c0afafa56af790b642a951f7ab6de53633adc598b5339",
+    "client/QA/city-tour-results-20261007/render-r3/restart-ready.json": "ce10ff943725b6ae8b774dbb5c504dfafc8b7b8eddb5e32581f4ec3f0dd3d492",
+    "client/QA/city-tour-client-checkpoint.json": "5ae9339bb17737fe522fed526daa09205b7fca138c8a22ac8875695528593316",
+    "client/QA/CityTourClientAcceptance.md": "3b0c73a987a5b7d380314272b2b4ee1d1659787460f5ecaf354ab505b781f3e0",
+    "client/QA/city-tour-results-20261007/lease.json": "c6c3c84bad9183e5190dcf1db8df597798ecd63ba1c16e2d600efa26b3bc9c56",
+    "client/QA/city-tour-source-visual-review.json": "28d24678cc0b855b3d711787a86fa2573a7e8c645f76349ff9b5a5c4d6d9df87",
+    "tests/CityTourHost/results/20261007-r3/host-report/report.json": "eaa749de957c074252e9e261e4c4290a1d5b01fb89d092af5584b9ae3a677823",
+    "tests/CityTourHost/results/20261007-r3/client-wire-report.json": "b441030dd80c28ceeab5ec2435be3b8e700c45aeef1aee470720d6df4d218f05",
+    "tests/CityTourHost/results/20261007-r3/adventure-client-wire-report.json": "537e8a1ffbf98f677dbc9671a0f16fdfff7a8f9f6bbca9567133538b64e12bcb",
+    "tests/CityTour/results/20261007-r1/module-report.json": "6533f48a3d769290bf23529cc7c90ffe9e41547941e2751d37d5d7783c66504d",
+    "tests/CityTour/results/20261007-r1/starter-regression-report.json": "dd718967d3c5781fb357f87b73c7137e9f06147545dd4a1e07057dfd2d67c112",
+    "client/QA/city-tour-results-20261007/render-r3/01-empty-original-bag.png": "a467d80db7db89813c31e96460e76c20c75ab1cfe720896a9894c399d1667340",
+    "client/QA/city-tour-results-20261007/render-r3/02-owned-bracer-original-bag.png": "ddb178b9158a05549dc4b40c395e8ed10dc226e34d1894560b94188c514ab2b7",
+    "client/QA/city-tour-results-20261007/render-r3/03-original-bracer-item-tip.png": "9f3868db60e61fdd281f2f4ea38f8bb493e1d3ddbec7a24c2059cb2d41ac6890",
+    "client/QA/city-tour-results-20261007/render-r3/04-equipped-bracer-original-bag.png": "0d49f0c65811af59b8242816160c0f2dadd52900c2fe233fa7d5ae91ef65c8d0",
+    "client/QA/city-tour-results-20261007/render-r3/05-complete-city-original-bag.png": "e9e929b36b5a1be0f623bfa30843194840abd18d1fe4a128401f00f56e3de683",
+    "client/QA/city-tour-results-20261007/render-r3/06-cold-relogin-persisted-city-chain.png": "64d7e8464eca032ff75e7614763f799f2e013db69e6881ccf125ddf080e80d94",
+    "client/QA/city-tour-results-20261007/render-r3/item-0-102-45-unavailable-action.png": "8c50b6f695c13ed010158f40a762698c23c19abd4616fd6231eb36b0e8d1220a",
+    "client/QA/city-tour-results-20261007/render-r3/item-1-0-2-unavailable-action.png": "e408061c227a37eba912a4ac8733de74d73ff70f790c22a7a344bd5311e60f79",
+    "client/QA/city-tour-results-20261007/render-r3/item-2-96-1-unavailable-action.png": "bc2def30425c16b8bf657e704ceff6cd5063f35efe51473e376c29b33ed28111",
+    "client/QA/city-tour-results-20261007/render-r3/npc-accessories-original-model.png": "fc1b2c48a9d9fce6df71aeaf2b93cb07d601ce596349a6805aedb50e63a52cb3",
+    "client/QA/city-tour-results-20261007/render-r3/npc-city-guard-original-model.png": "cc15a111888d92c97f7a9d34a8dcede5a9782cb6e153de5b8483fcf88ee2052f",
+    "client/QA/city-tour-results-20261007/render-r3/npc-general-store-original-model.png": "4edce7e3f5624f1f28644d660b71cbf71414d69e0017472a305569a09a762710",
+    "client/QA/city-tour-results-20261007/render-r3/npc-martial-teacher-original-model.png": "e34c96b58fd8b9610fa29db8300a6a0c15958bdcc9fd2779f52ebb018c4c74d0",
+    "client/QA/city-tour-results-20261007/render-r3/npc-medicine-original-model.png": "1b688e856a4c1225884482354bcbcfc7355940a364dfc4fe4637c10fc56a52b4",
+    "client/QA/city-tour-results-20261007/render-r3/npc-mens-clothing-original-model.png": "837bdb22d01f2ff36a305f6ddd1feb80242577a45e2054f8c5dfaea0c7074dd2",
+    "client/QA/city-tour-results-20261007/render-r3/task261-accept.png": "06dc39efdd17abb045da65f53b23f78df2b97b11716ec33a1d46dfa451f029af",
+    "client/QA/city-tour-results-20261007/render-r3/task262-accept.png": "6c391fb92d5fed4dfa2a58808553cef2c5adb31ac00f710fd72feb3da6509872",
+    "client/QA/city-tour-results-20261007/render-r3/task263-accept.png": "31d9e302d748f76bb97bfff077a0e845139b7ef046c109f345cf7ac5c0bc83b9",
+    "client/QA/city-tour-results-20261007/render-r3/task263-finish.png": "9d11464efae3afad0043ae8ce7a6ddacde43db0ddab5314c5a0fd008f99d15f8",
+    "client/QA/city-tour-results-20261007/render-r3/task264-accept.png": "e1933cbba29e546371bb22d32cc25318509d37b49ad88bffe4f66237261eda67",
+    "client/QA/city-tour-results-20261007/render-r3/task266-accept.png": "d755bec4ba2b3f50605d849456bd0a006248c349516e421fa9edddf879de3801",
+    "client/QA/city-tour-results-20261007/render-r3/task268-accept.png": "6498e28c1f50beec7dde5bf6b3d4036980c5e3be6272dec67986c4742b6e68bb",
+    "client/QA/city-tour-results-20261007/render-r3/task269-accept.png": "d54fd10f5a63582ed8f4e4ac342f1e5926798009b05528441053ff73106e041c",
+    "client/QA/city-tour-results-20261007/render-r3/task270-accept.png": "4707073b22740e8f048baa68f838f8673db5c40c0f0061a06e6b52ecc902e157",
+    "client/QA/city-tour-results-20261007/render-r3/task270-finish.png": "1131f7b51ae1368240f09079eceaece56f9ebb6bef5f8780778ab4517d47a454",
+    "client/QA/city-tour-results-20261007/render-r3/task271-accept.png": "d45c7e49013518fb7916dce9bc583d84999d1822515c0381114ef606e313f5c3",
+    "client/QA/city-tour-results-20261007/render-r3/task271-finish.png": "ff84b0f13d2c5b851f6abfbad650215c180f7485815f5244442cc5192a174266",
+    "client/QA/city-tour-results-20261007/render-r3/task272-accept.png": "c949f55caf517ebf6dc5cdbb39eef33862ea1a581d544ad160191d4bf0e9f0cd",
+    "client/QA/city-tour-results-20261007/render-r3/task272-finish.png": "992bf32e9f8d8f190a36ef460ec8fc068f94e29395cfaa37276978b40267f845"
+  }
+}

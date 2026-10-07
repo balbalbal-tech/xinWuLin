@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.BusinessHost.CityTour;
 using Jianxia2.BusinessScripts;
 
 namespace Jianxia2.BusinessHost.StarterStory;
@@ -36,17 +37,32 @@ internal sealed partial class StarterStoryService
         this.isSaved = isSaved ?? throw new ArgumentNullException(nameof(isSaved));
         this.awardExperience = awardExperience ?? StarterStoryPolicy.AwardExperience;
         Validate(state);
+        if (catalog.CityTour is null && state.AdventurePlayers.Values.Any(p => p.CityTour is not null))
+            throw new InvalidDataException("city_catalog_required_for_existing_state");
+        if (catalog.CityTour is not null) CityTourContacts.Validate(navigation);
     }
+
+    internal IReadOnlyList<AdventureNavigationNpc> NpcBindings => catalog.CityTour is null ? AdventureNavigation.Npcs : CityTourContacts.AllNpcs;
+    internal bool CityTourEnabled => catalog.CityTour is not null;
+    internal bool OffersNpc(string key) => catalog.Definitions.Values.Any(d => d.FromKey == key || d.ToKey == key);
+    internal bool CanContact(AdventurePosition position, string key) => navigation.CanContact(position, key) ||
+        catalog.CityTour is not null && CityTourContacts.CanContact(navigation, position, key);
 
     internal StarterStoryReply Accept(StarterStoryCaller caller, string npcKey, int taskId, long expectedRevision) =>
         Execute(caller, expectedRevision, (player, actor) => AcceptCode(player, actor, npcKey, taskId), (next, player, actor, effects) =>
         {
+            if (taskId == 264 && player.CityTour is null)
+            {
+                CityTourPolicy.AdoptOn264(player);
+                effects.Add(new("city-adoption", 264, 1, 2, CityTourPolicy.AdoptionKind));
+            }
             int slot = Enumerable.Range(2968, 10).First(slot => player.Tasks[slot] == 0);
             long prior = player.Tasks[3016]; player.Tasks[3016] &= ~StarterStoryPolicy.CompletionMask(taskId);
             effects.Add(new("completion-bit-clear", taskId, prior, player.Tasks[3016]));
             player.Tasks[slot] = taskId; effects.Add(new("active-task", slot, 0, taskId));
             prior = player.Tasks[3359]; player.Tasks[3359] = checked(prior + 1); effects.Add(new("task-variable-add", 241, prior, player.Tasks[3359], "3359"));
             if (taskId == 263) Reset3378(player, effects);
+            if (taskId == 268) effects.Add(new("statistic", 965, 0, 1, "MainTask_New6B"));
         });
 
     internal StarterStoryReply Finish(StarterStoryCaller caller, string npcKey, int taskId, long expectedRevision) =>
@@ -62,6 +78,11 @@ internal sealed partial class StarterStoryService
             }
             long prior = player.Tasks[3016]; player.Tasks[3016] |= StarterStoryPolicy.CompletionMask(taskId);
             effects.Add(new("completion-bit-set", taskId, prior, player.Tasks[3016]));
+            if (CityTourPolicy.IsCityTask(taskId))
+            {
+                ApplyCityRewards(player, actor, taskId, effects);
+                return;
+            }
             prior = player.Experience; player.Experience = awardExperience(prior, 10);
             if (player.Experience < prior || player.Experience > Math.Min(StarterStoryPolicy.ExperienceCap, checked(prior + 10)))
                 throw new InvalidDataException("starter_experience_adapter_domain");
@@ -138,7 +159,7 @@ internal sealed partial class StarterStoryService
             var success = new StarterStoryReply(true, true, "", Project(player, actor, ""), effects.AsReadOnly());
             Action publish = () =>
             {
-                heldPlayer.Tasks = player.Tasks; heldPlayer.Inventory = player.Inventory;
+                heldPlayer.Tasks = player.Tasks; heldPlayer.Inventory = player.Inventory; heldPlayer.CityTour = player.CityTour;
                 heldPlayer.Experience = player.Experience; heldPlayer.Revision = player.Revision;
                 heldActor.Economy!.Cash = actor.Economy!.Cash; heldActor.Revision = actor.Revision;
                 published = true;
@@ -184,6 +205,7 @@ internal sealed partial class StarterStoryService
         try { ValidatePlayer(p, a); }
         catch (Exception error) when (error is InvalidDataException or OverflowException)
         { code = "starter_state_invalid"; return false; }
+        if (p.CityTour is not null && catalog.CityTour is null) { code = "city_catalog_required_for_existing_state"; return false; }
         player = p; actor = a; code = ""; return true;
     }
 
@@ -196,7 +218,12 @@ internal sealed partial class StarterStoryService
         if (!Enumerable.Range(2968, 10).Any(slot => player.Tasks[slot] == 0)) return "starter_task_slots_full";
         if (!HasRoom(player)) return "starter_inventory_reserve";
         if (taskId == 261 && (actor.Level < 1 || player.Tasks[3359] != 0 || StarterStoryPolicy.ValidRoute(player.Route))) return "starter_prerequisite";
-        if (taskId > 261 && !Complete(player, taskId - 1)) return "starter_prerequisite";
+        if (CityTourPolicy.IsCityTask(taskId))
+        {
+            if (catalog.CityTour is null || player.Gender != "male" || !Complete(player, CityTourPolicy.PreviousTask(taskId))) return "starter_prerequisite";
+            if (taskId != 264 && player.CityTour is null) return "city_adoption_required";
+        }
+        else if (taskId > 261 && !Complete(player, taskId - 1)) return "starter_prerequisite";
         if (player.Tasks[3359] == int.MaxValue) return "starter_task_counter_exhausted";
         return "";
     }
@@ -208,14 +235,14 @@ internal sealed partial class StarterStoryService
         if (ActiveSlot(player, taskId) == 0) return "starter_task_not_accepted";
         if (taskId == 263 && !ObjectiveMet(player, taskId)) return "starter_equipment_required";
         if (!HasRoom(player)) return "starter_inventory_reserve";
-        if (taskId == 262 && player.Inventory.NextInstanceId > int.MaxValue) return "starter_item_identity_exhausted";
-        if (taskId == 263 && actor.Economy!.Cash > long.MaxValue - 50) return "starter_cash_overflow";
+        if ((taskId is 262 or 264 or 266 or 268) && player.Inventory.NextInstanceId > int.MaxValue) return "starter_item_identity_exhausted";
+        if ((taskId is 263 or 269 or 270 or 271) && actor.Economy!.Cash > long.MaxValue - 50) return "starter_cash_overflow";
         return "";
     }
     private string ContactCode(StoredAdventurePlayer player, string actualKey, string expectedKey)
     {
         if (actualKey != expectedKey) return "starter_wrong_npc";
-        return navigation.CanContact(player.Position, actualKey) ? "" : "starter_npc_contact_required";
+        return CanContact(player.Position, actualKey) ? "" : "starter_npc_contact_required";
     }
     private static string EquipCode(StoredAdventurePlayer player, LearningActor actor, long id, int generation, int slot)
     {

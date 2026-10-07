@@ -1,0 +1,262 @@
+--- a/client/Business/BusinessMain.StarterStory.cs
++++ b/client/Business/BusinessMain.StarterStory.cs
+@@ -54,9 +54,9 @@
+     private void RequestStarterStoryState() { if (CanSendStarterStory(StarterStoryOp.StateRequest)) Send(StarterStoryOp.StateRequest, new EmptyRequest()); }
+     private void TalkToNearestStarterNpc()
+     {
+-        var npc = _adventureWorld?.Npcs.Where(n => n.Key is "yesou" or "weapons" && n.CanContact && n.InteractionImplemented)
++        var npc = _adventureWorld?.Npcs.Where(n => n.CanContact && n.InteractionImplemented)
+             .OrderBy(n => Vec3.Distance(n.Position, _adventureMovement!.Position)).FirstOrDefault();
+-        if (npc is null) { _ui.SetAdventureNotice("请先走到野叟或武器店老板身旁，再按 E 交谈"); return; }
++        if (npc is null) { _ui.SetAdventureNotice("请先走到任务人物身旁，再按 E 交谈"); return; }
+         OpenStarterNpc(npc.Key);
+     }
+     private void OpenStarterNpc(string key)
+@@ -81,6 +81,7 @@
+     }
+     private void CommitStarterEquipment(StarterStoryInventoryContext context, StarterStoryItemState item, bool equip)
+     {
++        if (item.Genre != 0 || item.Detail != 0 || item.Particular != 10015 || item.SourceCatalogSha256 != StarterStoryEnvelope.Catalog) return;
+         ushort opcode = equip ? StarterStoryOp.Equip : StarterStoryOp.Unequip;
+         if (!CanSendStarterStory(opcode) || _starterStoryView != "inventory" || !ReferenceEquals(context, _starterStoryReply?.InventoryContext) ||
+             _starterStoryReply?.State?.Items.Contains(item) != true || context.ExpiresUnixMs <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) return;
+--- a/client/Business/StarterStoryView.cs
++++ b/client/Business/StarterStoryView.cs
+@@ -7,7 +7,7 @@
+     {
+         key = "";
+         if (!IsReady || _camera is null) return false;
+-        foreach (var (name, actor) in _npcs.Where(n => n.Key is "yesou" or "weapons"))
++        foreach (var (name, actor) in _npcs.Where(n => _world?.Npcs.Any(v => v.Key == n.Key && v.InteractionImplemented) == true))
+         {
+             Vector2 feet = _camera.UnprojectPosition(actor.GlobalPosition);
+             Vector2 head = _camera.UnprojectPosition(actor.GlobalPosition + new Vector3(0, .08f, -1.12f));
+--- a/client/Business/AdventureEnvelope.cs
++++ b/client/Business/AdventureEnvelope.cs
+@@ -103,7 +103,7 @@
+             if (parsed.Version != 1 || parsed.RequestId is null || parsed.CharacterId == 0 || parsed.CharacterGeneration <= 0 || parsed.Sequence < 1 ||
+                 parsed.PolicyId != MovementPolicy || parsed.PolicyVersion != 1 || parsed.NavigationSha256 != NavigationHash || parsed.GsMap != 100 || parsed.ClientMap != 10025 ||
+                 parsed.MapName is null || !PlayerValid(parsed.Self) || parsed.Self.CharacterId != parsed.CharacterId || parsed.Self.CharacterGeneration != parsed.CharacterGeneration ||
+-                parsed.Players is null || parsed.Npcs is null || parsed.Players.Count > 16 || parsed.Npcs.Count > 5 ||
++                parsed.Players is null || parsed.Npcs is null || parsed.Players.Count > 16 || parsed.Npcs.Count > 11 ||
+                 parsed.Players.Any(p => p is null || p.CharacterId == 0 || p.CharacterGeneration <= 0 || p.Name is null || p.AppearanceId != 1011 || p.Gender != "male" || p.Level < 1 || p.MaxHp <= 0 || p.Hp < 0 || p.Hp > p.MaxHp || p.PositionRevision < 1 || !p.Position.IsFinite || !p.Destination.IsFinite) ||
+                 parsed.Players.Select(p => p.CharacterId).Distinct().Count() != parsed.Players.Count ||
+                 parsed.Npcs.Any(n => n is null || string.IsNullOrEmpty(n.Key) || n.Name is null || !AdventureNpcAssets.NpcValid(n)) || parsed.Npcs.Select(n => n.Key).Distinct().Count() != parsed.Npcs.Count) return false;
+--- a/client/Business/AdventureNpcAssets.cs
++++ b/client/Business/AdventureNpcAssets.cs
+@@ -27,6 +27,7 @@
+     internal static void Verify(string project, CancellationToken stop)
+     {
+         string root = Path.GetFullPath(project).TrimEnd(Path.DirectorySeparatorChar);
++        CityTourNpcAssets.Verify(project, stop);
+         foreach (var file in Files)
+         {
+             stop.ThrowIfCancellationRequested(); string path = Path.Combine(root, file.Path);
+@@ -40,6 +41,7 @@
+     internal static bool NpcValid(AdventureVisibleNpc npc)
+     {
+         if (!npc.Position.IsFinite || !float.IsFinite(npc.HeadingDegrees)) return false;
++        if (CityTourNpcAssets.IsCityModel(npc.ModelResource)) return CityTourNpcAssets.NpcValid(npc);
+         var expected = npc.ModelResource switch
+         {
+             "npc_10069" => new Vec3(54.6072998046875f, 0.0f, 47.74769973754883f),
+--- a/client/Business/AdventureView.cs
++++ b/client/Business/AdventureView.cs
+@@ -145,9 +145,10 @@
+             if (!_npcs.TryGetValue(state.Key, out var npc))
+             {
+                 npc = new ActorView(); _held.AddChild(npc);
+-                uint sourceId = state.ModelResource switch { "npc_10045" => 24849u, "npc_10069" => 24834u, "npc_10075" => 24859u, "npc_10124" => 24836u, "npc_10088" => 24860u, _ => throw new InvalidDataException("adventure_npc_model") };
++                uint sourceId = state.ModelResource switch { "npc_10045" => 24849u, "npc_10069" => 24834u, "npc_10075" => 24859u, "npc_10124" => 24836u, "npc_10088" => 24860u, _ => CityTourNpcAssets.SourceSpawnId(state.ModelResource) };
+                 npc.Initialize(sourceId, state.Name, "res://assets/characters/" + state.ModelResource + ".gltf", Colors.LightGreen, nativePresentation: true);
+                 if (state.ModelResource == "npc_10045") npc.SetSourceProps(null, new NativeModelState { ModelId = 3035, ResourceName = "wea_npc_10040_spear", ModelPath = "res://assets/characters/wea_npc_10040_spear.gltf" });
++                if (state.ModelResource == "npc_10093") npc.SetSourceProps(null, new NativeModelState { ModelId = 3069, ResourceName = "wea_npc_10093_spear", ModelPath = "res://assets/characters/wea_npc_10093_spear.gltf" });
+                 AddName(npc, state.Name, Colors.LightGreen); _npcs.Add(state.Key, npc);
+             }
+             npc.UpdateState(_map.RenderActorPosition(state.Position), false, false, snap: true); npc.SetSourceHeading(state.HeadingDegrees);
+--- a/client/UI/GameUi.StarterStory.cs
++++ b/client/UI/GameUi.StarterStory.cs
+@@ -177,9 +177,11 @@
+         }
+         finally { _starterRendering = false; }
+     }
++    private static bool StarterCanEquip(StarterStoryItemState item) => item.Genre == 0 && item.Detail == 0 && item.Particular == 10015 &&
++        item.SourceCatalogSha256 == "a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec";
+     private void BindStarterItemButton(Button button, StarterStoryItemState item, StarterStoryInventoryContext context, string prefix)
+     {
+-        button.Name = prefix + item.InstanceId; button.Disabled = false; button.TooltipText = item.Name + (item.EquipmentSlot > 0 ? " · 已装备" : " · 点击查看，右键装备");
++        button.Name = prefix + item.InstanceId; button.Disabled = false; button.TooltipText = item.Name + (item.EquipmentSlot > 0 ? " · 已装备" : StarterCanEquip(item) ? " · 点击查看，右键装备" : " · 点击查看");
+         int slotDepth = button.GetParent() is Control owner
+             ? SourcePrefabView.Descendants(owner).OfType<CanvasItem>().Select(c => c.ZIndex).DefaultIfEmpty(button.ZIndex).Max() : button.ZIndex;
+         var label = new Label { Name = "StarterOwnedItemName", Text = item.Name, MouseFilter = MouseFilterEnum.Ignore,
+@@ -189,19 +191,21 @@
+         label.AddThemeColorOverride("font_outline_color", Colors.Black); label.AddThemeConstantOverride("outline_size", 4);
+         button.AddChild(label); Ui.Fill(label);
+         button.Pressed += () => { if (!_starterBusy && ReferenceEquals(context, _starterInventoryContext)) OpenStarterItem(item, context); };
+-        button.GuiInput += input => { if (input is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true } && !_starterBusy && ReferenceEquals(context, _starterInventoryContext)) StarterStoryEquipmentRequested?.Invoke(context, item, item.EquipmentSlot == 0); };
++        button.GuiInput += input => { if (StarterCanEquip(item) && input is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true } && !_starterBusy && ReferenceEquals(context, _starterInventoryContext)) StarterStoryEquipmentRequested?.Invoke(context, item, item.EquipmentSlot == 0); };
+         _starterButtons.Add(button);
+     }
+     private void OpenStarterItem(StarterStoryItemState item, StarterStoryInventoryContext context)
+     {
+         if (_sourceItemTip is not null && GodotObject.IsInstanceValid(_sourceItemTip)) _sourceItemTip.QueueFree();
+         var tip = SourcePrefabView.Create(_modal, "LegacyItemTips"); _sourceItemTip = tip; tip.ShowRoot(); tip.SetLegacyLayerOffset(1500); tip.MouseFilter = MouseFilterEnum.Stop;
+-        tip.SetText("$itemName", item.Name); tip.SetText("$itemClass", "装备"); tip.SetText("$itemDurable", "—"); tip.SetText("$itemCount_Bag", (item.BagCell >= 0 ? item.Quantity : 0).ToString()); tip.SetText("$itemCount_Bank", "—");
+-        tip.SetText("$itemStack", item.Quantity.ToString()); tip.SetText("$itemDes", $"需要等级 {item.RequiredLevel}\n负重 {item.Weight}"); tip.SetText("$itemFlagInfo", item.EquipmentSlot > 0 ? "已装备" : "在背包中");
++        tip.SetText("$itemName", item.Name); tip.SetText("$itemClass", item.Genre == 0 ? "装备" : item.Genre == 1 ? "药品" : "物品"); tip.SetText("$itemDurable", "—"); tip.SetText("$itemCount_Bag", (item.BagCell >= 0 ? item.Quantity : 0).ToString()); tip.SetText("$itemCount_Bank", "—");
++        tip.SetText("$itemStack", item.Quantity.ToString()); tip.SetText("$itemDes", item.Genre == 0 ? $"需要等级 {item.RequiredLevel}\n负重 {item.Weight}" : $"数量 {item.Quantity}\n负重 {item.Weight}"); tip.SetText("$itemFlagInfo", item.EquipmentSlot > 0 ? "已装备" : "在背包中");
+         foreach (string name in new[] { "$gold", "$sliver", "$coin" }) tip.SetText(name, "—");
+         foreach (string name in new[] { "$itemIcon", "$miJiAttr", "$LinshiEquipInfo" }) tip.SetVisible(name, false);
+         var grid = tip.Object("$btnGrid?") ?? throw new InvalidDataException("starter_source_item_actions");
+         var template = tip.GridTemplate(grid) ?? grid.GetChildren().OfType<Control>().First(c => c.HasMeta("unity_name")); template.Visible = false;
++        if (!StarterCanEquip(item))
++        { tip.SetText("$itemFlagInfo", "在背包中 · 暂未开放使用，可继续当前任务"); return; }
+         var action = tip.CloneSubtree(template, grid); bool equip = item.EquipmentSlot == 0; TextIn(action, "$name", equip ? "装备" : "卸下");
+         var button = FirstButton(action) ?? throw new InvalidDataException("starter_source_item_button"); button.Name = "StarterEquipItem_" + item.InstanceId;
+         button.Pressed += () => { if (_starterBusy || !ReferenceEquals(context, _starterInventoryContext)) return; StarterStoryEquipmentRequested?.Invoke(context, item, equip); tip.QueueFree(); _sourceItemTip = null; };
+--- a/client/Business/StarterStoryEnvelope.cs
++++ b/client/Business/StarterStoryEnvelope.cs
+@@ -7,6 +7,9 @@
+ internal static class StarterStoryEnvelope
+ {
+     internal const string Catalog = "a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec";
++    internal const string CityCatalog = "97f3b65ebf106d53e49a74495527fed4d8b5ffc8b1cfd733a6bf6b9b4ef07085";
++    private static readonly int[] CityTasks = [261,262,263,264,266,268,269,270,271,272];
++    private static readonly string[] NpcKeys = ["yesou","weapons","mens-clothing","accessories","medicine","general-store","city-guard","martial-teacher"];
+     internal static bool Token(string? value) => value is { Length: 64 } && value.All(Uri.IsHexDigit);
+     private static bool TaskShape(JsonElement task) => AdventureEnvelope.Object(task, "taskId", "name", "fromNpcKey", "toNpcKey", "accepted", "completed", "objectiveMet", "canAccept", "canFinish", "acceptCode", "finishCode", "acceptDialogue", "finishDialogue");
+     private static bool Array(JsonElement value, Func<JsonElement, bool> check, int maximum) => value.ValueKind == JsonValueKind.Array && value.GetArrayLength() <= maximum && value.EnumerateArray().All(check);
+@@ -18,33 +21,57 @@
+         {
+             using var document = JsonDocument.Parse(packet.Payload); var root = document.RootElement;
+             if (!AdventureEnvelope.Object(root, "version", "requestId", "requestOpcode", "enabled", "accepted", "saved", "wasReplay", "code", "switchPolicy", "state", "menu", "inventoryContext", "effects")) return false;
+-            if (!Optional(root.GetProperty("state"), s => AdventureEnvelope.Object(s, "characterId", "generation", "revision", "level", "experience", "cash", "freeCells", "currentWeight", "maximumWeight", "task3359", "task3378", "tasks", "items", "mainTaskNew1B", "sourceCatalogSha256", "policyId") &&
+-                Array(s.GetProperty("tasks"), TaskShape, 3) && Array(s.GetProperty("items"), i => AdventureEnvelope.Object(i, "instanceId", "generation", "genre", "detail", "particular", "name", "quantity", "bagCell", "equipmentSlot", "weight", "requiredLevel", "sourceCatalogSha256"), 120))) return false;
+-            if (!Optional(root.GetProperty("menu"), m => AdventureEnvelope.Object(m, "session", "characterId", "generation", "revision", "npcKey", "npcName", "sourceSpawnId", "sourceEntryId", "expiresUnixMs", "tasks") && Array(m.GetProperty("tasks"), TaskShape, 3))) return false;
++            if (!Optional(root.GetProperty("state"), s => StateShape(s) &&
++                Array(s.GetProperty("tasks"), TaskShape, 10) && Array(s.GetProperty("items"), i => AdventureEnvelope.Object(i, "instanceId", "generation", "genre", "detail", "particular", "name", "quantity", "bagCell", "equipmentSlot", "weight", "requiredLevel", "sourceCatalogSha256"), 120))) return false;
++            if (!Optional(root.GetProperty("menu"), m => AdventureEnvelope.Object(m, "session", "characterId", "generation", "revision", "npcKey", "npcName", "sourceSpawnId", "sourceEntryId", "expiresUnixMs", "tasks") && Array(m.GetProperty("tasks"), TaskShape, 10))) return false;
+             if (!Optional(root.GetProperty("inventoryContext"), c => AdventureEnvelope.Object(c, "session", "characterId", "generation", "revision", "expiresUnixMs"))) return false;
+             if (!Array(root.GetProperty("effects"), e => AdventureEnvelope.Object(e, "kind", "sourceId", "before", "after", "detail"), 32)) return false;
+             var parsed = packet.Json<StarterStoryReply>();
+             if (parsed.Version != 1 || parsed.RequestId is null || parsed.RequestId.Length > 128 || parsed.Code is null || parsed.Code.Length > 256 || parsed.Effects is null ||
+                 parsed.RequestOpcode is not (>= StarterStoryOp.StateRequest and <= StarterStoryOp.Close) and not StarterStoryOp.Changed ||
+-                parsed.SwitchPolicy != (parsed.Enabled ? "new-explicit-starter261-263-enable-v1" : "original-switch-unknown") ||
++                !SwitchValid(parsed) ||
+                 parsed.Accepted && (!parsed.Enabled || parsed.State is null) || !parsed.Accepted && parsed.Effects.Count != 0 || parsed.WasReplay && parsed.Effects.Count != 0) return false;
+             if (parsed.State is { } s && !StateValid(s)) return false;
+-            if (parsed.Menu is { } m && (parsed.State is not { } owner || !SameOwner(owner, m.CharacterId, m.Generation, m.Revision) || !Token(m.Session) || m.ExpiresUnixMs <= 0 || !TasksValid(m.Tasks) ||
+-                (m.NpcKey, m.NpcName, m.SourceSpawnId, m.SourceEntryId) is not ("yesou", "野叟", 24849, 1116) and not ("weapons", "武器店老板", 24834, 1438))) return false;
++            if (parsed.Menu is { } m && (parsed.State is not { } owner || !SameOwner(owner, m.CharacterId, m.Generation, m.Revision) || !Token(m.Session) || m.ExpiresUnixMs <= 0 || !TasksValid(m.Tasks) || m.Tasks.Count != owner.Tasks.Count || !MenuNpcValid(m))) return false;
+             if (parsed.InventoryContext is { } inventory && (parsed.State is not { } inventoryOwner || !SameOwner(inventoryOwner, inventory.CharacterId, inventory.Generation, inventory.Revision) || !Token(inventory.Session) || inventory.ExpiresUnixMs <= 0 || inventory.Session == parsed.Menu?.Session)) return false;
+             if (parsed.Effects.Any(e => e is null || string.IsNullOrEmpty(e.Kind) || e.Kind.Length > 64 || e.Detail is null || e.Detail.Length > 512)) return false;
+             reply = parsed; return true;
+         }
+         catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException or OverflowException or KeyNotFoundException) { return false; }
+     }
++    private static bool StateShape(JsonElement s)
++    {
++        bool extended = AdventureEnvelope.Object(s, "characterId", "generation", "revision", "level", "experience", "cash", "freeCells", "currentWeight", "maximumWeight", "task3359", "task3378", "tasks", "items", "mainTaskNew1B", "sourceCatalogSha256", "policyId", "mainTaskNew6B", "inventoryVersion");
++        return extended || s.TryGetProperty("sourceCatalogSha256", out var hash) && hash.GetString() == Catalog &&
++            AdventureEnvelope.Object(s, "characterId", "generation", "revision", "level", "experience", "cash", "freeCells", "currentWeight", "maximumWeight", "task3359", "task3378", "tasks", "items", "mainTaskNew1B", "sourceCatalogSha256", "policyId");
++    }
++    private static bool SwitchValid(StarterStoryReply reply) => !reply.Enabled ? reply.SwitchPolicy == "original-switch-unknown" :
++        reply.SwitchPolicy is "new-explicit-starter261-263-enable-v1" or "new-explicit-starter261-272-enable-v1" &&
++        (reply.State is null || (reply.State.SourceCatalogSha256 == CityCatalog) == (reply.SwitchPolicy == "new-explicit-starter261-272-enable-v1"));
++    private static bool SourceStateValid(StarterStoryState s)
++    {
++        if (s.SourceCatalogSha256 == Catalog) return s.PolicyId == "new-original-starter261-263-atomic-v1" &&
++            s.Tasks is { Count: 3 } && s.MainTaskNew6B == 0 && s.InventoryVersion == 1;
++        if (s.SourceCatalogSha256 != CityCatalog || s.PolicyId != "new-original-citytour264-272-unopened-rewards-v1" || s.Tasks is not { Count: 10 } ||
++            s.MainTaskNew6B is not (0 or 1)) return false;
++        bool adopted = s.Tasks.Any(t => t is not null && t.TaskId >= 264 && (t.Accepted || t.Completed));
++        return s.InventoryVersion == (adopted ? 2 : 1) && s.MainTaskNew6B ==
++            (s.Tasks.Any(t => t is { TaskId: 268 } && (t.Accepted || t.Completed)) ? 1 : 0);
++    }
++    private static bool MenuNpcValid(StarterStoryMenu m) => (m.NpcKey, m.NpcName, m.SourceSpawnId, m.SourceEntryId) is
++        ("yesou", "野叟", 24849, 1116) or ("weapons", "武器店老板", 24834, 1438) or
++        ("mens-clothing", "男装店老板", 24831, 1441) or ("accessories", "饰品店老板", 24855, 1443) or
++        ("medicine", "药店老板", 24884, 1439) or ("general-store", "杂货店老板", 24879, 1440) or
++        ("city-guard", "城门卫兵", 24854, 1484) or ("martial-teacher", "武师", 24843, 1152);
+     private static bool SameOwner(StarterStoryState state, uint id, int generation, long revision) => state.CharacterId == id && state.Generation == generation && state.Revision == revision;
+     internal static bool StateValid(StarterStoryState s) => s.CharacterId > 0 && s.Generation > 0 && s.Revision > 0 && s.Level > 0 && s.Experience >= 0 && s.Cash >= 0 &&
+-        s.FreeCells is >= 0 and <= 120 && s.CurrentWeight >= 0 && s.MaximumWeight >= s.CurrentWeight && s.Task3359 is >= 0 and <= 3 && s.Task3378 is >= int.MinValue and <= int.MaxValue &&
+-        s.MainTaskNew1B is 0 or 1 && s.SourceCatalogSha256 == Catalog && s.PolicyId == "new-original-starter261-263-atomic-v1" && TasksValid(s.Tasks) && s.Items is not null && s.Items.Count <= 120 &&
++        s.FreeCells is >= 0 and <= 120 && s.CurrentWeight >= 0 && s.MaximumWeight >= s.CurrentWeight && s.Task3359 >= 0 && s.Task3359 <= (s.SourceCatalogSha256 == CityCatalog ? 10 : 3) && s.Task3378 is >= int.MinValue and <= int.MaxValue &&
++        s.MainTaskNew1B is 0 or 1 && SourceStateValid(s) && TasksValid(s.Tasks) && s.Items is not null && s.Items.Count <= 120 &&
+         s.Items.Select(i => i?.InstanceId).Distinct().Count() == s.Items.Count && s.Items.All(i => i is not null && i.InstanceId > 0 && i.Generation > 0 && i.Quantity > 0 && i.BagCell >= -1 && i.EquipmentSlot >= 0 &&
+             (i.BagCell >= 0) != (i.EquipmentSlot > 0) && !string.IsNullOrEmpty(i.Name) && i.Name.Length <= 128 && i.Weight >= 0 && i.RequiredLevel >= 0 && i.SourceCatalogSha256 is not null);
+-    private static bool TasksValid(IReadOnlyList<StarterStoryTaskState>? tasks) => tasks is { Count: 3 } && tasks.Select(t => t?.TaskId).Order().SequenceEqual(new int?[] { 261, 262, 263 }) &&
+-        tasks.All(t => t is not null && !string.IsNullOrEmpty(t.Name) && t.Name.Length <= 128 && t.FromNpcKey is "yesou" or "weapons" && t.ToNpcKey is "yesou" or "weapons" &&
++    private static bool TasksValid(IReadOnlyList<StarterStoryTaskState>? tasks) => tasks is not null && (tasks.Count == 3 && tasks.Select(t => t?.TaskId).Order().SequenceEqual(new int?[] { 261, 262, 263 }) ||
++            tasks.Count == 10 && tasks.Select(t => t?.TaskId).Order().SequenceEqual(CityTasks.Select(i => (int?)i))) &&
++        tasks.All(t => t is not null && !string.IsNullOrEmpty(t.Name) && t.Name.Length <= 128 && NpcKeys.Contains(t.FromNpcKey) && NpcKeys.Contains(t.ToNpcKey) &&
+             !(t.Accepted && t.Completed) && !(t.CanAccept && (t.Accepted || t.Completed)) && !(t.CanFinish && (!t.Accepted || t.Completed || !t.ObjectiveMet)) &&
+             t.AcceptCode is not null && t.FinishCode is not null && DialogValid(t.AcceptDialogue) && DialogValid(t.FinishDialogue));
+     private static bool DialogValid(IReadOnlyList<string>? pages) => pages is not null && pages.Count <= 20 && pages.All(p => p is not null && p.Length <= 8192);
+--- /dev/null
++++ b/client/Business/CityTourNpcAssets.cs
+@@ -0,0 +1,63 @@
++using System.Security.Cryptography;
++using Jianxia2.Shared;
++namespace Jianxia2.Client.Business;
++
++// Original Unity display resources at converted7345471, GS semantic mapping is NEW.
++// Verified source blobs/PNG closure are retained in the city resource manifest.
++internal static class CityTourNpcAssets
++{
++    private static readonly (string Path, int Bytes, string Sha256)[] Files =
++    [
++        ("assets/characters/npc_10070.gltf", 42169, "ee5e927a59ce44dcfeaafbf51d83c69e347414ffcc84fcc78bbe45c612dea182"),
++        ("assets/characters/npc_10070.bin", 88016, "6fc7e8d028f1b7ecc6aeabf5393b3d6f13aa720d2d7df6085f5dcfbe4e069d31"),
++        ("assets/characters/textures/158eccdb9efa506b.png", 19891, "158eccdb9efa506bcd34fc6c773f4051e0b88143fa7ec797ec73e1eefcbaf3d8"),
++        ("assets/characters/npc_10071.gltf", 42141, "b8b634c68668e6908ffc24579dfe97d167418bd58269ba496ca49f76b705ec6e"),
++        ("assets/characters/npc_10071.bin", 88016, "3fc7c5e8543d9b62a48cddfa19782f6fc7e1ecbdfceab9a20d5df4d81d849a16"),
++        ("assets/characters/textures/58e5751b46625f65.png", 19334, "58e5751b46625f6539d1fb5ae3eea80f66be1148bf27b452cc5a671bbfe3d092"),
++        ("assets/characters/npc_10072.gltf", 42120, "5111f381ad5d1fbb6cdaabd5e937640fb61d502f2395aed78ebc8aab913db72d"),
++        ("assets/characters/npc_10072.bin", 102628, "c9cb82a5866472b40f8dbbd01e42ab08b3136dfc67adcb56ccce46d9bf599be1"),
++        ("assets/characters/textures/08b0605fd80929c3.png", 20019, "08b0605fd80929c35b8166557e9603eb89a003587573827402e8899487a53052"),
++        ("assets/characters/npc_10074.gltf", 42198, "0f8160952ef68c224b477c1a9395385b5f2bcaf72f42fb0faa21f8ecea0dc616"),
++        ("assets/characters/npc_10074.bin", 95952, "593c1047cde86ae42368b5ac184c4ad15654c45530de1c92595c1f85a50a60d8"),
++        ("assets/characters/textures/fd1a434126ea9ba4.png", 23715, "fd1a434126ea9ba43ac0855b2884b464fd3c1d4ba6f87448a35c04bf65561e78"),
++        ("assets/characters/npc_10093.gltf", 96754, "b22f2bd91c28c5d35d9185481e16b0e9f73a4483de6ccdabbaabdeab904510d1"),
++        ("assets/characters/npc_10093.bin", 221608, "6dd02225fe97dfb05b398b1265a893772ced84d73efc2173f0ee5e809c50dbde"),
++        ("assets/characters/textures/aca849472eac1d55.png", 20510, "aca849472eac1d558e68b03c0ca7ebed61dc5239b7a5480f3bb36a80b9b522b8"),
++        ("assets/characters/npc_10094.gltf", 52943, "5d8fa4c36efc7e7d153269dc69aa2d9a95a3760412c5a8fde2041ad12745eb9d"),
++        ("assets/characters/npc_10094.bin", 175432, "0e2fc931809e38e422f39d6c047f2972d324215815a89d67ae0e128758a44fc2"),
++        ("assets/characters/textures/d89da3de78c5b617.png", 19450, "d89da3de78c5b617ea09bec3efda6bc5190153af680cff148c58fd26979eea05"),
++        ("assets/characters/wea_npc_10093_spear.gltf", 1831, "4f3a69d80bbdc3eab8106f6f9ba7519d308a0a13d3a69de850f8cc516e1fd1ca"),
++        ("assets/characters/wea_npc_10093_spear.bin", 2068, "465e4aca9104f9249e23161c95c619fb165009aa38b078448e9d0da4cb1ebdea"),
++        ("assets/characters/textures/16a7ac6d9e21a35d.png", 1150, "16a7ac6d9e21a35d4101d18dfd621bafafb6761133fa40c2074df1d254b0bd52"),
++    ];
++    internal static void Verify(string root, CancellationToken stop)
++    {
++        string fullRoot = Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar);
++        foreach (var f in Files)
++        {
++            stop.ThrowIfCancellationRequested(); string path = Path.Combine(fullRoot, f.Path);
++            for (string? at = path; at is not null && at.Length >= fullRoot.Length; at = Path.GetDirectoryName(at))
++                if ((File.GetAttributes(at) & FileAttributes.ReparsePoint) != 0) throw new InvalidDataException("city_npc_symlink_refused");
++            using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
++            if (stream.Length != f.Bytes || Convert.ToHexString(SHA256.HashData(stream)).ToLowerInvariant() != f.Sha256)
++                throw new InvalidDataException("city_npc_resource_hash");
++        }
++    }
++    internal static bool IsCityModel(string model) => model is "npc_10072" or "npc_10074" or "npc_10070" or "npc_10071" or "npc_10093" or "npc_10094";
++    internal static uint SourceSpawnId(string model) => model switch
++    { "npc_10072" => 24831u, "npc_10074" => 24855u, "npc_10070" => 24884u, "npc_10071" => 24879u, "npc_10093" => 24854u, "npc_10094" => 24843u, _ => throw new InvalidDataException("city_npc_model") };
++    internal static bool NpcValid(AdventureVisibleNpc npc)
++    {
++        var expected = npc.ModelResource switch
++        {
++            "npc_10072" => ("mens-clothing", "男装店老板", new Vec3(40.494300842285156f,0,45.32830047607422f)),
++            "npc_10074" => ("accessories", "饰品店老板", new Vec3(98.22570037841797f,0,60.675498962402344f)),
++            "npc_10070" => ("medicine", "药店老板", new Vec3(71.91259765625f,0,58.49720001220703f)),
++            "npc_10071" => ("general-store", "杂货店老板", new Vec3(84.7780990600586f,0,48.216400146484375f)),
++            "npc_10093" => ("city-guard", "城门卫兵", new Vec3(101.875f,0,68.70130157470703f)),
++            "npc_10094" => ("martial-teacher", "武师", new Vec3(66.97689819335938f,0,79.5916976928711f)),
++            _ => ("", "", new Vec3(float.NaN,0,0))
++        };
++        return npc.Key == expected.Item1 && npc.Name == expected.Item2 && npc.Position == expected.Item3 && npc.HeadingDegrees == 180;
++    }
++}

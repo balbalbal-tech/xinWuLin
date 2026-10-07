@@ -1,0 +1,24 @@
+{
+  "numericPass": true,
+  "acceptedForFinal": false,
+  "issue": "Unavailable-action note wraps over original item counts; medicine stack20 is not clearly displayed in the bag cell.",
+  "correctivePlan": "One-line source-tip availability note and quantity in existing text-only owned bag label; repeat actual fresh full city flow and cold restart.",
+  "inspected": [
+    "npc-accessories-original-model.png",
+    "task268-accept.png",
+    "npc-medicine-original-model.png",
+    "npc-general-store-original-model.png",
+    "npc-city-guard-original-model.png",
+    "npc-martial-teacher-original-model.png",
+    "05-complete-city-original-bag.png",
+    "item-2-96-1-unavailable-action.png",
+    "item-0-102-45-unavailable-action.png"
+  ],
+  "confirmed": [
+    "All inspected new NPC bodies are rendered with original textures",
+    "Guard spear is visible at the right hand; runtime source proof bound to exact body/prop files",
+    "Task dialogue fits retained source dialogue window",
+    "310EXP and200cash are visible in retained bag UI; bag/jade names remain original"
+  ],
+  "unproved": "Guard default walk_21 and unmatched left run tracks remain unresolved; current stand_133 idle is explicit."
+}

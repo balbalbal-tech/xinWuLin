@@ -1,0 +1,1126 @@
+{
+  "schemaVersion": 1,
+  "createdUtc": "2026-10-07T05:14:38.043739+00:00",
+  "candidate": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-main-story-citytour-20261007",
+  "base": {
+    "starterSlice": "candidate-starter-story-frozen-20261007-r2",
+    "frozenManifestSha256": "8d7218f70a5bfc0bec383eac1af378fb029b2dd6376e1ec3fff86d24840e3eea",
+    "syncIndex": "analysis-inputs/next-main-story-20261007/FINAL_BASELINE_SYNC.json",
+    "syncIndexSha256": "aaa629055cecd1a103e11034a8e31ca3536ad7c3205530230cc1052b219c0cfc",
+    "syncedFiles": 127,
+    "collisions": 0,
+    "important": "The frozen-r2 directory is a127-file slice overlay, not a complete project tree. Absence there is not evidence that an inherited file is new in the city increment. Apply this bounded city client increment to the verified complete tree with the frozen-r2 overlay; do not rebuild a project from this list alone.",
+    "unchangedStarterFiles": [
+      {
+        "path": "client/QA/StarterStoryControllerLiveAcceptance.cs",
+        "currentSha256": "d7057c1fc81086ebd918da23c4c0a973e4a80c39368c18e9e44877140f7c4fc0",
+        "frozenR2Sha256": "d7057c1fc81086ebd918da23c4c0a973e4a80c39368c18e9e44877140f7c4fc0",
+        "matchesFrozenWherePresent": true
+      },
+      {
+        "path": "client/QA/StarterStoryLiveAcceptance.cs",
+        "currentSha256": "a7125f70b64ad28a13312fd41e4b69a9648f8c3f8f9440bb5371d7d56a58cb9b",
+        "frozenR2Sha256": "a7125f70b64ad28a13312fd41e4b69a9648f8c3f8f9440bb5371d7d56a58cb9b",
+        "matchesFrozenWherePresent": true
+      },
+      {
+        "path": "client/QA/StarterStoryLiveAcceptance.tscn",
+        "currentSha256": "cb4a77ae3636de214d3d89b9456895933c15ee000ecfa993605e6c4e5db36f2d",
+        "frozenR2Sha256": "cb4a77ae3636de214d3d89b9456895933c15ee000ecfa993605e6c4e5db36f2d",
+        "matchesFrozenWherePresent": true
+      },
+      {
+        "path": "client/QA/run_starter_story_live.py",
+        "currentSha256": "8177d073b6726f3baec24bf037da57b6eab709af552a8cb2ff3735cfe4080e11",
+        "frozenR2Sha256": "8177d073b6726f3baec24bf037da57b6eab709af552a8cb2ff3735cfe4080e11",
+        "matchesFrozenWherePresent": true
+      },
+      {
+        "path": "client/Business/BusinessMain.cs",
+        "currentSha256": "0cbb360ece7b8bc4839bbccb09202e595bd840828eaf7cff4a56159e5cb721cc",
+        "frozenR2Sha256": "0cbb360ece7b8bc4839bbccb09202e595bd840828eaf7cff4a56159e5cb721cc",
+        "matchesFrozenWherePresent": true
+      },
+      {
+        "path": "client/UI/SourcePrefabView.cs",
+        "currentSha256": "f5fc196fe5058971e4e01553fe84a3c5cff1f9bbdebee0600f334875c95355e6",
+        "frozenR2Sha256": null,
+        "matchesFrozenWherePresent": null
+      }
+    ]
+  },
+  "scope": "Client side264→266→268→269→270→271→272 extension on completed261–263; server/shared changes belong to server owner and are intentionally indexed separately by that owner.",
+  "clientCodeTestsQaDocuments": [
+    {
+      "path": "client/Business/AdventureEnvelope.cs",
+      "bytes": 11435,
+      "sha256": "690c55829f49076f6144577000a2dae2ed9a3a03546b96162406f30aedf2ad3f",
+      "baselineSha256": "e0cbb87084e827fd8fc5573f09ae3767a7b7152015bf9b8174430adf954daed8",
+      "baselineEvidence": "prepared client patch base",
+      "role": "production-client"
+    },
+    {
+      "path": "client/Business/AdventureNpcAssets.cs",
+      "bytes": 4169,
+      "sha256": "b15752a4132d592a8cf819eee28dae4201886ca17175dd6af04a9746418c8cde",
+      "baselineSha256": "1a75d0aae6670828e6c8f4633ba2ed03df95f01f5b1f4f75580f10b08d2e4490",
+      "baselineEvidence": "prepared client patch base",
+      "role": "production-client"
+    },
+    {
+      "path": "client/Business/AdventureView.cs",
+      "bytes": 12312,
+      "sha256": "7b476f672ed19e717e89056519fd0f08edf84153bb984de10654235ded5a88e6",
+      "baselineSha256": "6835b5220e8e71a39724e4b44362e2f91a2ed741c49701318ce1b4c72551a79b",
+      "baselineEvidence": "prepared client patch base",
+      "role": "production-client"
+    },
+    {
+      "path": "client/Business/BusinessMain.StarterStory.cs",
+      "bytes": 14423,
+      "sha256": "7362e59ab912cba836722d4092454a0cb699abbb6b4cd4be88aca09bd95bc992",
+      "baselineSha256": "4d36756ee389845d5221a8cb6b501c1ef1e6e9d5dba2132338d7aa9d39c5ac4e",
+      "baselineEvidence": "prepared client patch base",
+      "role": "production-client"
+    },
+    {
+      "path": "client/Business/CityTourNpcAssets.cs",
+      "bytes": 5820,
+      "sha256": "e751bdd14ca92a5be1ae151439283b40d90fbaa5ce2a2b4d8c9e9f28cac9e5cd",
+      "baselineSha256": null,
+      "baselineEvidence": "prepared client patch base",
+      "role": "production-client"
+    },
+    {
+      "path": "client/Business/StarterStoryEnvelope.cs",
+      "bytes": 10797,
+      "sha256": "ea83f9c067ef28325606a63072bfca05b4e1b4255664d87682f2fd069548f646",
+      "baselineSha256": "0ef6cad1bb8c03f38f9a9a628387a1e2085a8f271e99cefef4237ca8c7c1c65c",
+      "baselineEvidence": "prepared client patch base",
+      "role": "production-client"
+    },
+    {
+      "path": "client/Business/StarterStoryView.cs",
+      "bytes": 824,
+      "sha256": "bf08d83e1c0196775806385abc3f5893668de4a9faff646511ac9a2fc904f83f",
+      "baselineSha256": "ed96c43b8a0fbe8cccb539a8e9d73add5171de1dd2345015f439c01a9ea154f0",
+      "baselineEvidence": "prepared client patch base",
+      "role": "production-client"
+    },
+    {
+      "path": "client/QA/CityTourClientAcceptance.md",
+      "bytes": 5950,
+      "sha256": "3b0c73a987a5b7d380314272b2b4ee1d1659787460f5ecaf354ab505b781f3e0",
+      "baselineSha256": null,
+      "baselineEvidence": "new client QA artifact",
+      "role": "client-QA-and-documentation"
+    },
+    {
+      "path": "client/QA/CityTourControllerLiveAcceptance.cs",
+      "bytes": 35045,
+      "sha256": "d651e304be51d58974d8da36f6bc5dfea46c919e755ec3843d7780cff4a046c2",
+      "baselineSha256": null,
+      "baselineEvidence": "new client QA artifact",
+      "role": "client-QA-and-documentation"
+    },
+    {
+      "path": "client/QA/CityTourLiveAcceptance.cs",
+      "bytes": 714,
+      "sha256": "337da559f8fc4a63f3acfae9e26b1ea2430b6ecce10d3a6474b5a118cd345d1d",
+      "baselineSha256": null,
+      "baselineEvidence": "new client QA artifact",
+      "role": "client-QA-and-documentation"
+    },
+    {
+      "path": "client/QA/CityTourLiveAcceptance.tscn",
+      "bytes": 196,
+      "sha256": "c4c019772e0ddc29a6b91cd167c4f0241e9cb51b2615859025cf812e46964eaf",
+      "baselineSha256": null,
+      "baselineEvidence": "new client QA artifact",
+      "role": "client-QA-and-documentation"
+    },
+    {
+      "path": "client/QA/CityTourViewAcceptance.cs",
+      "bytes": 2784,
+      "sha256": "235bc4ed98044d495f6bbddbc6b07442429ac018d09951ca777e811a513bccf7",
+      "baselineSha256": null,
+      "baselineEvidence": "new client QA artifact",
+      "role": "client-QA-and-documentation"
+    },
+    {
+      "path": "client/QA/city-tour-client-checkpoint.json",
+      "bytes": 5133,
+      "sha256": "5ae9339bb17737fe522fed526daa09205b7fca138c8a22ac8875695528593316",
+      "baselineSha256": null,
+      "baselineEvidence": "new client QA artifact",
+      "role": "client-QA-and-documentation"
+    },
+    {
+      "path": "client/QA/city-tour-source-visual-review.json",
+      "bytes": 1549,
+      "sha256": "28d24678cc0b855b3d711787a86fa2573a7e8c645f76349ff9b5a5c4d6d9df87",
+      "baselineSha256": null,
+      "baselineEvidence": "new client QA artifact",
+      "role": "client-QA-and-documentation"
+    },
+    {
+      "path": "client/QA/run_city_tour_live.py",
+      "bytes": 14152,
+      "sha256": "b79aad4b4283b65a2d5718d88d8c99461cf08d854c17e147794c655cdb931510",
+      "baselineSha256": null,
+      "baselineEvidence": "new client QA artifact",
+      "role": "client-QA-and-documentation"
+    },
+    {
+      "path": "client/UI/GameUi.StarterStory.cs",
+      "bytes": 18278,
+      "sha256": "803415c164510155b73151f63f461a6b379333c6201f11e3508dd1d37805d735",
+      "baselineSha256": "81fa980b16f2b4b09aabd0424b8484a18fe9ed6b7218bb31a73b22ca7aee7726",
+      "baselineEvidence": "prepared client patch base",
+      "role": "production-client"
+    },
+    {
+      "path": "tests/AdventureClientWire/AdventureClientWire.Tests.csproj",
+      "bytes": 580,
+      "sha256": "38cb88761910bebf99a083cb28c727756ec1c160bd0884b39a208ad027b3f764",
+      "baselineSha256": null,
+      "baselineEvidence": "new client QA artifact",
+      "role": "client-wire-test"
+    },
+    {
+      "path": "tests/StarterStoryClientWire/Program.cs",
+      "bytes": 12521,
+      "sha256": "7c1b6ed52d1b1c843562e3571173cfaa3ad2f2f80a9f9ee4a27446b949f84255",
+      "baselineSha256": "0ed3073785ae823e67f61d2fade4869e9971a302a77338f382f64d82a5d6f948",
+      "baselineEvidence": "frozen-r2 slice",
+      "role": "client-wire-test"
+    },
+    {
+      "path": "tests/StarterStoryClientWire/StarterStoryClientWire.Tests.csproj",
+      "bytes": 677,
+      "sha256": "85228dd6f266ccdcfaddd16f9c582f203feaa0f4260986b5724d1bf890d782b3",
+      "baselineSha256": "e587e2962ae27fe51024612be6cf9be87bee6791398f449427957113e7616750",
+      "baselineEvidence": "frozen-r2 slice",
+      "role": "client-wire-test"
+    }
+  ],
+  "restoredOriginalNpcResources": [
+    {
+      "path": "client/assets/characters/npc_10070.gltf",
+      "bytes": 42169,
+      "sha256": "ee5e927a59ce44dcfeaafbf51d83c69e347414ffcc84fcc78bbe45c612dea182",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "dc4550a530ed54e5a969da55ff8a8d0f7a0503f6"
+    },
+    {
+      "path": "client/assets/characters/npc_10070.bin",
+      "bytes": 88016,
+      "sha256": "6fc7e8d028f1b7ecc6aeabf5393b3d6f13aa720d2d7df6085f5dcfbe4e069d31",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "9e1efa3628995199e5a692321aaf328eab050ae1"
+    },
+    {
+      "path": "client/assets/characters/textures/158eccdb9efa506b.png",
+      "bytes": 19891,
+      "sha256": "158eccdb9efa506bcd34fc6c773f4051e0b88143fa7ec797ec73e1eefcbaf3d8",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "63542e9b5fb9a7910d31ab4de9232bf1e44aadeb"
+    },
+    {
+      "path": "client/assets/characters/npc_10071.gltf",
+      "bytes": 42141,
+      "sha256": "b8b634c68668e6908ffc24579dfe97d167418bd58269ba496ca49f76b705ec6e",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "fc4db5e2b20b01e3f4ce963038f1739d8f7fee0b"
+    },
+    {
+      "path": "client/assets/characters/npc_10071.bin",
+      "bytes": 88016,
+      "sha256": "3fc7c5e8543d9b62a48cddfa19782f6fc7e1ecbdfceab9a20d5df4d81d849a16",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "67d55b63f50b9c167bd7031ef32084ad0390a688"
+    },
+    {
+      "path": "client/assets/characters/textures/58e5751b46625f65.png",
+      "bytes": 19334,
+      "sha256": "58e5751b46625f6539d1fb5ae3eea80f66be1148bf27b452cc5a671bbfe3d092",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "57d1e38f89b1869ff0a8c4a925ef796e6b62c2c2"
+    },
+    {
+      "path": "client/assets/characters/npc_10072.gltf",
+      "bytes": 42120,
+      "sha256": "5111f381ad5d1fbb6cdaabd5e937640fb61d502f2395aed78ebc8aab913db72d",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "6ea92b064f75a0d65df8604bd2216cc1e5204904"
+    },
+    {
+      "path": "client/assets/characters/npc_10072.bin",
+      "bytes": 102628,
+      "sha256": "c9cb82a5866472b40f8dbbd01e42ab08b3136dfc67adcb56ccce46d9bf599be1",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "f905d5d9600678e04483d883a39374036c596d0a"
+    },
+    {
+      "path": "client/assets/characters/textures/08b0605fd80929c3.png",
+      "bytes": 20019,
+      "sha256": "08b0605fd80929c35b8166557e9603eb89a003587573827402e8899487a53052",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "f28badc3ecdb0f604ad6fab60acf68c3745a7adb"
+    },
+    {
+      "path": "client/assets/characters/npc_10074.gltf",
+      "bytes": 42198,
+      "sha256": "0f8160952ef68c224b477c1a9395385b5f2bcaf72f42fb0faa21f8ecea0dc616",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "d8b6b908a94a3afe78cace84f7f394887a3d4e34"
+    },
+    {
+      "path": "client/assets/characters/npc_10074.bin",
+      "bytes": 95952,
+      "sha256": "593c1047cde86ae42368b5ac184c4ad15654c45530de1c92595c1f85a50a60d8",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "71958edc562b8df81dbfdaf6cfc0a47ebdebdd1c"
+    },
+    {
+      "path": "client/assets/characters/textures/fd1a434126ea9ba4.png",
+      "bytes": 23715,
+      "sha256": "fd1a434126ea9ba43ac0855b2884b464fd3c1d4ba6f87448a35c04bf65561e78",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "ee9783d3d44674952d1fc69a3b81da1aa1fc19f0"
+    },
+    {
+      "path": "client/assets/characters/npc_10093.gltf",
+      "bytes": 96754,
+      "sha256": "b22f2bd91c28c5d35d9185481e16b0e9f73a4483de6ccdabbaabdeab904510d1",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "f72eef8df344e950c61ce913f3f7e4554acab1ed"
+    },
+    {
+      "path": "client/assets/characters/npc_10093.bin",
+      "bytes": 221608,
+      "sha256": "6dd02225fe97dfb05b398b1265a893772ced84d73efc2173f0ee5e809c50dbde",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "50eed21a765ce3e932efcacee55be2108cd79910"
+    },
+    {
+      "path": "client/assets/characters/textures/aca849472eac1d55.png",
+      "bytes": 20510,
+      "sha256": "aca849472eac1d558e68b03c0ca7ebed61dc5239b7a5480f3bb36a80b9b522b8",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "7b5edb83b64767f517d7940a1e1647abb03e86c9"
+    },
+    {
+      "path": "client/assets/characters/npc_10094.gltf",
+      "bytes": 52943,
+      "sha256": "5d8fa4c36efc7e7d153269dc69aa2d9a95a3760412c5a8fde2041ad12745eb9d",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "9fc821dbc2f493c24c206c665023072664f1842a"
+    },
+    {
+      "path": "client/assets/characters/npc_10094.bin",
+      "bytes": 175432,
+      "sha256": "0e2fc931809e38e422f39d6c047f2972d324215815a89d67ae0e128758a44fc2",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "738fdcd6bbf43399a5b9d8b60cf23516d58b2b2f"
+    },
+    {
+      "path": "client/assets/characters/textures/d89da3de78c5b617.png",
+      "bytes": 19450,
+      "sha256": "d89da3de78c5b617ea09bec3efda6bc5190153af680cff148c58fd26979eea05",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "51a6f304f7d903145e9d0fdea1148e0cc52a8688"
+    },
+    {
+      "path": "client/assets/characters/wea_npc_10093_spear.gltf",
+      "bytes": 1831,
+      "sha256": "4f3a69d80bbdc3eab8106f6f9ba7519d308a0a13d3a69de850f8cc516e1fd1ca",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "dfa21066b0a79badbdd38e31fe9bba4ed8916bfa"
+    },
+    {
+      "path": "client/assets/characters/wea_npc_10093_spear.bin",
+      "bytes": 2068,
+      "sha256": "465e4aca9104f9249e23161c95c619fb165009aa38b078448e9d0da4cb1ebdea",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "062a982c2289ded060ff5a9d88b8825908c5689e"
+    },
+    {
+      "path": "client/assets/characters/textures/16a7ac6d9e21a35d.png",
+      "bytes": 1150,
+      "sha256": "16a7ac6d9e21a35d4101d18dfd621bafafb6761133fa40c2074df1d254b0bd52",
+      "role": "exact-original-city-NPC-resource",
+      "originalGitBlob": "79716380f293b619a3e634d9c85ea1fa8ac0c5d1"
+    }
+  ],
+  "preservedClientEvidence": [
+    {
+      "path": "client/QA/city-tour-results-20261007/build-r1.json",
+      "bytes": 34694,
+      "sha256": "781787459af1f2c2a04d3ba685c68b1239acc8fd429f700b9d9b864c89346705",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/build-r1.log",
+      "bytes": 412,
+      "sha256": "b6636254b63d209e6ceb0ce320c029da090629fe023f46d9d0d545952fa30e46",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/build-r2.json",
+      "bytes": 61402,
+      "sha256": "907e926b0b41679ee974ecdb301db40150475cf7b0c22cc3af23624d67e4493d",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/build-r2.log",
+      "bytes": 412,
+      "sha256": "0c4befd0cc0217197a752cae78fee19fea05aedf820894d32b5acb3e5dd28e08",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/build-r3.json",
+      "bytes": 61402,
+      "sha256": "18e8ce502fbfe5c76e9c5895b34105b2bf8b69e63c2892ea9e5721303fda45ad",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/build-r3.log",
+      "bytes": 412,
+      "sha256": "99527d56f46e6235142c2bbe023fd04b53410bcf39deacfc9d097173344ba745",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/final-manifest.json",
+      "bytes": 15045,
+      "sha256": "f39f74b22af69f6fb607c740e691f053ec990f2fc9d5dcfd3ad32f0fde04217c",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/lease.json",
+      "bytes": 831,
+      "sha256": "c6c3c84bad9183e5190dcf1db8df597798ecd63ba1c16e2d600efa26b3bc9c56",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/01-empty-original-bag.png",
+      "bytes": 932669,
+      "sha256": "7d0b0eeea4670b37da80fe1dfbfca37e237de8c77ef8e5f5c9b9b01e412fa278",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/02-owned-bracer-original-bag.png",
+      "bytes": 913896,
+      "sha256": "5c03e87506fa11c526e821dc8511efe69dc5a5605eb2bca154b4be7bd819ef90",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/03-original-bracer-item-tip.png",
+      "bytes": 903548,
+      "sha256": "e38e9bdc17d53c073eff8521d6ff3739aee1764ff0f9d046e3440add79084c87",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/04-equipped-bracer-original-bag.png",
+      "bytes": 914457,
+      "sha256": "e09ffca6fdae8988fbca05d202a9677074e789ef70b2f905c5ef37d5ad114296",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/city-events.json",
+      "bytes": 104191,
+      "sha256": "50451a0487d007a7b6062c0b5729e0a0e759c083618dcd978f2c279e120a5273",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/city-tour-live-report.json",
+      "bytes": 26068,
+      "sha256": "4432d812fb756edec1cdf1c8e3b56866424d4d5a0b6596d6041fe32119279c36",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/client-engine.log",
+      "bytes": 31478,
+      "sha256": "0d3915adce97c23f99ff6a68647bb539d99c534cff47307f156798e46c9222ea",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/exit-code.txt",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/npc-mens-clothing-original-model.png",
+      "bytes": 1884391,
+      "sha256": "570245b376adb62d0293d926421b921b56f2955ce5f59a9fd86545fc6439f81c",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/production-host.log",
+      "bytes": 131,
+      "sha256": "9a79aef11264345ec51779da43e0033212b840603d8b0f4d30f60db9fe7ef37f",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/runner-report.json",
+      "bytes": 36188,
+      "sha256": "be36ba0cc886fda5237b4a0586eb90313bbfff36704e804c13ef1600708a6312",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/task261-accept.png",
+      "bytes": 1598007,
+      "sha256": "70673c5435cfa66c291e4680947749703f43b70b676c65eff4581852633e0290",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/task262-accept.png",
+      "bytes": 1602215,
+      "sha256": "7e65c907007555c60dfee5cedba478737a9e56f24a0347e4a1e6d07be3999d4c",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/task263-accept.png",
+      "bytes": 1617213,
+      "sha256": "73c58db5d05c6df49bd9328384ef368ac890f5f1e3907735dca2eae6bfe5a4a1",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/task263-finish.png",
+      "bytes": 1588350,
+      "sha256": "570a3b0e5d130203058e78c01b32abef1683a20a5ebb386bdf9735598d609bf4",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/task264-accept.png",
+      "bytes": 1603564,
+      "sha256": "0c2959eed817ce8c63363ea8762a6a1a41245cf962440e28a8edb3f1c3e1efa8",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r1/visual-review.json",
+      "bytes": 585,
+      "sha256": "5290641a39fe25cdb3826f7d6a6376b1b1e90545934262bc7256d55372d43ee3",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/01-empty-original-bag.png",
+      "bytes": 932510,
+      "sha256": "60a1b0fd66b54d59d5227db20219250aade1e69481acfc0e91f09dd2aee9dbfd",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/02-owned-bracer-original-bag.png",
+      "bytes": 913875,
+      "sha256": "c8cd1b27fb86d85b729679edd53d483b677fccdd6a1a54531d140632872152ce",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/03-original-bracer-item-tip.png",
+      "bytes": 903519,
+      "sha256": "3594913c052f3f4897510d99b664d42aef5825c582ed1c069b0560657b1e59b3",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/04-equipped-bracer-original-bag.png",
+      "bytes": 914548,
+      "sha256": "bd958239b5fa7fca399d9290952af48ae7eb6bdeb24b86d83b5b905d6f1a616d",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/05-complete-city-original-bag.png",
+      "bytes": 1007558,
+      "sha256": "0b8e2434e199271872795c9c683b1c9ef8a2b4ba09f7f9c7c2536fab1a8f3a99",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/06-cold-relogin-persisted-city-chain.png",
+      "bytes": 1007900,
+      "sha256": "a6abd26fbbbfe5ccaf11c75d185307fbd4375b84adb3fcbab526ba49a5b3506a",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/city-events.json",
+      "bytes": 395377,
+      "sha256": "696172e4837e3aa93e8b51fee6421af8fc4185da19eeb382aa730d9c8357145e",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/city-tour-live-report.json",
+      "bytes": 96211,
+      "sha256": "cf433ac9f3169a5416ad525a3de2aef0a833a58600128f05ac294a40e488605b",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/client-engine.log",
+      "bytes": 117437,
+      "sha256": "9cd4c68d9b4cab96da704a765645b99d3b488a767a7a5e5f49d47cb915fce984",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/item-0-102-45-unavailable-action.png",
+      "bytes": 999160,
+      "sha256": "ebadb1f841a0f7341a6a2564ecec28ad489bab813f04b8f1a7e8beeba8d0f413",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/item-1-0-2-unavailable-action.png",
+      "bytes": 999091,
+      "sha256": "9b6b5def9d1814f2df0979fe69f0ca2ad1f0c9bd2d817ed63487206ad4526b1e",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/item-2-96-1-unavailable-action.png",
+      "bytes": 998340,
+      "sha256": "ae257259428be868fa06a80ed3a90598caae4e3039b615c6cebf076925e7247f",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/npc-accessories-original-model.png",
+      "bytes": 1891625,
+      "sha256": "42b324d815e85c34ab6bc4a1eec9db4ae1e5f79cc2d9dd28015fe128b56f5d1e",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/npc-city-guard-original-model.png",
+      "bytes": 1742563,
+      "sha256": "1489c09aa10cd82795717aa10424a827d7e3faf0a15c997b2d1943ce7c248d0c",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/npc-general-store-original-model.png",
+      "bytes": 1749955,
+      "sha256": "dbab1fc7be6a62443781b9ce0af2d6204331eb2f0cb507ed0303981c3790f8cd",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/npc-martial-teacher-original-model.png",
+      "bytes": 1867248,
+      "sha256": "134e6e1d10ff8c59c157f8636b0faedfdf201c9d54a5e6b58d7ce5bf2a3ff0b7",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/npc-medicine-original-model.png",
+      "bytes": 1825021,
+      "sha256": "70caab08a0b6160ad41a7eff3a4fd380d670cf2f2aa7f3a033ab37f5781ec9b5",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/npc-mens-clothing-original-model.png",
+      "bytes": 1894559,
+      "sha256": "d475602f63a94439195e5ac27744392c1a1e4b51d99ac1993f24be21241a799b",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/production-host.log",
+      "bytes": 262,
+      "sha256": "5922687110efff4ce4e94d14803e422ede2068b3603f068228c07cceb5b65325",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/restart-ready.json",
+      "bytes": 86,
+      "sha256": "86cbe95e030d97d22cb0f9189f788ed44931777fe117edecfc32b962ae417a53",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/restart-request.json",
+      "bytes": 107,
+      "sha256": "fb4b623c4742226e0ebcd17755d7e1b192758786a90fc077150897994cf1dc6f",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/runner-report.json",
+      "bytes": 71363,
+      "sha256": "9757cd0df2d1ffaf9a484b23f4fe088482dcdfbd1895a6595bb50cfe77b81237",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/task261-accept.png",
+      "bytes": 1597986,
+      "sha256": "7ded9bbf5b63dd31883ca9d01ab704433b1e35c433b6b439d54fd6c7e9d84561",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/task262-accept.png",
+      "bytes": 1602066,
+      "sha256": "1bd85969fa6b0749d338c03e19f3a9a077ce3530b3af3a1beeda01583a575f44",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/task263-accept.png",
+      "bytes": 1617458,
+      "sha256": "1628849e3487d0848111ca3e226da87e9d3f02d4b3761e909f743c31c421d9ed",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/task263-finish.png",
+      "bytes": 1588620,
+      "sha256": "3d24ea67698a88e0ca9214544f628ec711e106f8a65d9b9e9c7ef014ea6eee7d",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/task264-accept.png",
+      "bytes": 1603984,
+      "sha256": "1a33c861ad8819dc9c4c5b4bb89d5c38759fb76fe205db148402809d5863aa57",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/task266-accept.png",
+      "bytes": 1754364,
+      "sha256": "0eced736421f84d143a724e036fb76a11fe361185cbc9ed9a2366405d9ff1218",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/task268-accept.png",
+      "bytes": 1746762,
+      "sha256": "4b341bfffc0ee541d0ff3226da85a6ab469e98d911093253e200610651337d04",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/task269-accept.png",
+      "bytes": 1702688,
+      "sha256": "d7701d57fd72ff1d7ffb609174f1f1fd618f7dbc6dcdd3e0be7a140eea2aa0bd",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/task270-accept.png",
+      "bytes": 1649123,
+      "sha256": "a0e425ea6d2f782d27148e2c38723ee6d4a3a7a367cd777ae655c86b5f0cafa2",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/task270-finish.png",
+      "bytes": 1564716,
+      "sha256": "4a515022f9d0208a7dd1386b92a1593e9513298d50df285a149af273a91c7930",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/task271-accept.png",
+      "bytes": 1589187,
+      "sha256": "f12892b32e76c36cb71f3a0005379561207877fd61031eb94b535ce32578e3bf",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/task271-finish.png",
+      "bytes": 1645839,
+      "sha256": "8b8f0d7ca285981ae29e0766e7a91a1329fd546bf57ca5d164d09c3d59796de0",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/task272-accept.png",
+      "bytes": 1641245,
+      "sha256": "920a11c6e7f4693fb250e723ad3e54100df50c044afe8b3dc14dd4a37824938b",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/task272-finish.png",
+      "bytes": 1724851,
+      "sha256": "ea43cbba26d2d8cbd3b7bf746b01867eb66d92b895534a679649d4d9205b6f98",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r2/visual-review.json",
+      "bytes": 1201,
+      "sha256": "575211990e1cc71ca045eb0da08e3612aeddee53c7c6c5b5b98369bbfc4c0d4c",
+      "role": "preserved-historical-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/01-empty-original-bag.png",
+      "bytes": 932468,
+      "sha256": "a467d80db7db89813c31e96460e76c20c75ab1cfe720896a9894c399d1667340",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/02-owned-bracer-original-bag.png",
+      "bytes": 913824,
+      "sha256": "ddb178b9158a05549dc4b40c395e8ed10dc226e34d1894560b94188c514ab2b7",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/03-original-bracer-item-tip.png",
+      "bytes": 903439,
+      "sha256": "9f3868db60e61fdd281f2f4ea38f8bb493e1d3ddbec7a24c2059cb2d41ac6890",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/04-equipped-bracer-original-bag.png",
+      "bytes": 914434,
+      "sha256": "0d49f0c65811af59b8242816160c0f2dadd52900c2fe233fa7d5ae91ef65c8d0",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/05-complete-city-original-bag.png",
+      "bytes": 1008214,
+      "sha256": "e9e929b36b5a1be0f623bfa30843194840abd18d1fe4a128401f00f56e3de683",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/06-cold-relogin-persisted-city-chain.png",
+      "bytes": 1009010,
+      "sha256": "64d7e8464eca032ff75e7614763f799f2e013db69e6881ccf125ddf080e80d94",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/city-events.json",
+      "bytes": 395646,
+      "sha256": "9e5e075fbe06772080ee4be931b81147b12293159bb2323302006cb4dc8d9f2e",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/city-tour-live-report.json",
+      "bytes": 96881,
+      "sha256": "70bf541217f9d82ac951eadeed1ee5e5d3e93c175b844f05a64ff5101b3a7557",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/client-engine.log",
+      "bytes": 118289,
+      "sha256": "390033af6e6537e5b1ccd90f76f592a4989395f0883af90949d2bbf1a09cfe81",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/item-0-102-45-unavailable-action.png",
+      "bytes": 997083,
+      "sha256": "8c50b6f695c13ed010158f40a762698c23c19abd4616fd6231eb36b0e8d1220a",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/item-1-0-2-unavailable-action.png",
+      "bytes": 996243,
+      "sha256": "e408061c227a37eba912a4ac8733de74d73ff70f790c22a7a344bd5311e60f79",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/item-2-96-1-unavailable-action.png",
+      "bytes": 995783,
+      "sha256": "bc2def30425c16b8bf657e704ceff6cd5063f35efe51473e376c29b33ed28111",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/npc-accessories-original-model.png",
+      "bytes": 1890673,
+      "sha256": "fc1b2c48a9d9fce6df71aeaf2b93cb07d601ce596349a6805aedb50e63a52cb3",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/npc-city-guard-original-model.png",
+      "bytes": 1743360,
+      "sha256": "cc15a111888d92c97f7a9d34a8dcede5a9782cb6e153de5b8483fcf88ee2052f",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/npc-general-store-original-model.png",
+      "bytes": 1760164,
+      "sha256": "4edce7e3f5624f1f28644d660b71cbf71414d69e0017472a305569a09a762710",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/npc-martial-teacher-original-model.png",
+      "bytes": 1872788,
+      "sha256": "e34c96b58fd8b9610fa29db8300a6a0c15958bdcc9fd2779f52ebb018c4c74d0",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/npc-medicine-original-model.png",
+      "bytes": 1819538,
+      "sha256": "1b688e856a4c1225884482354bcbcfc7355940a364dfc4fe4637c10fc56a52b4",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/npc-mens-clothing-original-model.png",
+      "bytes": 1894696,
+      "sha256": "837bdb22d01f2ff36a305f6ddd1feb80242577a45e2054f8c5dfaea0c7074dd2",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/production-host.log",
+      "bytes": 262,
+      "sha256": "705a89f8bb30a7fc7b18c4b47e115cb4b3744428b47866e2af83f3777b35a479",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/restart-ready.json",
+      "bytes": 86,
+      "sha256": "ce10ff943725b6ae8b774dbb5c504dfafc8b7b8eddb5e32581f4ec3f0dd3d492",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/restart-request.json",
+      "bytes": 107,
+      "sha256": "2959187ceef2549c5a6c0afafa56af790b642a951f7ab6de53633adc598b5339",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/runner-report.json",
+      "bytes": 71363,
+      "sha256": "0a45a0186fe92c2378e9eda9526469bc823c8861e788e6474134ad76b27aac30",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/task261-accept.png",
+      "bytes": 1597942,
+      "sha256": "06dc39efdd17abb045da65f53b23f78df2b97b11716ec33a1d46dfa451f029af",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/task262-accept.png",
+      "bytes": 1602048,
+      "sha256": "6c391fb92d5fed4dfa2a58808553cef2c5adb31ac00f710fd72feb3da6509872",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/task263-accept.png",
+      "bytes": 1617279,
+      "sha256": "31d9e302d748f76bb97bfff077a0e845139b7ef046c109f345cf7ac5c0bc83b9",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/task263-finish.png",
+      "bytes": 1588848,
+      "sha256": "9d11464efae3afad0043ae8ce7a6ddacde43db0ddab5314c5a0fd008f99d15f8",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/task264-accept.png",
+      "bytes": 1603829,
+      "sha256": "e1933cbba29e546371bb22d32cc25318509d37b49ad88bffe4f66237261eda67",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/task266-accept.png",
+      "bytes": 1754204,
+      "sha256": "d755bec4ba2b3f50605d849456bd0a006248c349516e421fa9edddf879de3801",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/task268-accept.png",
+      "bytes": 1746132,
+      "sha256": "6498e28c1f50beec7dde5bf6b3d4036980c5e3be6272dec67986c4742b6e68bb",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/task269-accept.png",
+      "bytes": 1702997,
+      "sha256": "d54fd10f5a63582ed8f4e4ac342f1e5926798009b05528441053ff73106e041c",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/task270-accept.png",
+      "bytes": 1648938,
+      "sha256": "4707073b22740e8f048baa68f838f8673db5c40c0f0061a06e6b52ecc902e157",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/task270-finish.png",
+      "bytes": 1564835,
+      "sha256": "1131f7b51ae1368240f09079eceaece56f9ebb6bef5f8780778ab4517d47a454",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/task271-accept.png",
+      "bytes": 1589059,
+      "sha256": "d45c7e49013518fb7916dce9bc583d84999d1822515c0381114ef606e313f5c3",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/task271-finish.png",
+      "bytes": 1645665,
+      "sha256": "ff84b0f13d2c5b851f6abfbad650215c180f7485815f5244442cc5192a174266",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/task272-accept.png",
+      "bytes": 1640998,
+      "sha256": "c949f55caf517ebf6dc5cdbb39eef33862ea1a581d544ad160191d4bf0e9f0cd",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/task272-finish.png",
+      "bytes": 1724879,
+      "sha256": "992bf32e9f8d8f190a36ef460ec8fc068f94e29395cfaa37276978b40267f845",
+      "role": "final-acceptance-evidence"
+    },
+    {
+      "path": "client/QA/city-tour-results-20261007/render-r3/visual-review.json",
+      "bytes": 6007,
+      "sha256": "97e1e5b7d4d4574ace50766143565ddc3d8cfb4ee8a0f27176a8a5a351db6809",
+      "role": "final-acceptance-evidence"
+    }
+  ],
+  "sourceAndAssetFileCount": 40,
+  "evidenceFileCount": 101,
+  "applyPathList": [
+    "client/Business/AdventureEnvelope.cs",
+    "client/Business/AdventureNpcAssets.cs",
+    "client/Business/AdventureView.cs",
+    "client/Business/BusinessMain.StarterStory.cs",
+    "client/Business/CityTourNpcAssets.cs",
+    "client/Business/StarterStoryEnvelope.cs",
+    "client/Business/StarterStoryView.cs",
+    "client/QA/CityTourClientAcceptance.md",
+    "client/QA/CityTourControllerLiveAcceptance.cs",
+    "client/QA/CityTourLiveAcceptance.cs",
+    "client/QA/CityTourLiveAcceptance.tscn",
+    "client/QA/CityTourViewAcceptance.cs",
+    "client/QA/city-tour-client-checkpoint.json",
+    "client/QA/city-tour-source-visual-review.json",
+    "client/QA/run_city_tour_live.py",
+    "client/UI/GameUi.StarterStory.cs",
+    "tests/AdventureClientWire/AdventureClientWire.Tests.csproj",
+    "tests/StarterStoryClientWire/Program.cs",
+    "tests/StarterStoryClientWire/StarterStoryClientWire.Tests.csproj",
+    "client/assets/characters/npc_10070.gltf",
+    "client/assets/characters/npc_10070.bin",
+    "client/assets/characters/textures/158eccdb9efa506b.png",
+    "client/assets/characters/npc_10071.gltf",
+    "client/assets/characters/npc_10071.bin",
+    "client/assets/characters/textures/58e5751b46625f65.png",
+    "client/assets/characters/npc_10072.gltf",
+    "client/assets/characters/npc_10072.bin",
+    "client/assets/characters/textures/08b0605fd80929c3.png",
+    "client/assets/characters/npc_10074.gltf",
+    "client/assets/characters/npc_10074.bin",
+    "client/assets/characters/textures/fd1a434126ea9ba4.png",
+    "client/assets/characters/npc_10093.gltf",
+    "client/assets/characters/npc_10093.bin",
+    "client/assets/characters/textures/aca849472eac1d55.png",
+    "client/assets/characters/npc_10094.gltf",
+    "client/assets/characters/npc_10094.bin",
+    "client/assets/characters/textures/d89da3de78c5b617.png",
+    "client/assets/characters/wea_npc_10093_spear.gltf",
+    "client/assets/characters/wea_npc_10093_spear.bin",
+    "client/assets/characters/textures/16a7ac6d9e21a35d.png",
+    "client/QA/city-tour-results-20261007/build-r1.json",
+    "client/QA/city-tour-results-20261007/build-r1.log",
+    "client/QA/city-tour-results-20261007/build-r2.json",
+    "client/QA/city-tour-results-20261007/build-r2.log",
+    "client/QA/city-tour-results-20261007/build-r3.json",
+    "client/QA/city-tour-results-20261007/build-r3.log",
+    "client/QA/city-tour-results-20261007/final-manifest.json",
+    "client/QA/city-tour-results-20261007/lease.json",
+    "client/QA/city-tour-results-20261007/render-r1/01-empty-original-bag.png",
+    "client/QA/city-tour-results-20261007/render-r1/02-owned-bracer-original-bag.png",
+    "client/QA/city-tour-results-20261007/render-r1/03-original-bracer-item-tip.png",
+    "client/QA/city-tour-results-20261007/render-r1/04-equipped-bracer-original-bag.png",
+    "client/QA/city-tour-results-20261007/render-r1/city-events.json",
+    "client/QA/city-tour-results-20261007/render-r1/city-tour-live-report.json",
+    "client/QA/city-tour-results-20261007/render-r1/client-engine.log",
+    "client/QA/city-tour-results-20261007/render-r1/exit-code.txt",
+    "client/QA/city-tour-results-20261007/render-r1/npc-mens-clothing-original-model.png",
+    "client/QA/city-tour-results-20261007/render-r1/production-host.log",
+    "client/QA/city-tour-results-20261007/render-r1/runner-report.json",
+    "client/QA/city-tour-results-20261007/render-r1/task261-accept.png",
+    "client/QA/city-tour-results-20261007/render-r1/task262-accept.png",
+    "client/QA/city-tour-results-20261007/render-r1/task263-accept.png",
+    "client/QA/city-tour-results-20261007/render-r1/task263-finish.png",
+    "client/QA/city-tour-results-20261007/render-r1/task264-accept.png",
+    "client/QA/city-tour-results-20261007/render-r1/visual-review.json",
+    "client/QA/city-tour-results-20261007/render-r2/01-empty-original-bag.png",
+    "client/QA/city-tour-results-20261007/render-r2/02-owned-bracer-original-bag.png",
+    "client/QA/city-tour-results-20261007/render-r2/03-original-bracer-item-tip.png",
+    "client/QA/city-tour-results-20261007/render-r2/04-equipped-bracer-original-bag.png",
+    "client/QA/city-tour-results-20261007/render-r2/05-complete-city-original-bag.png",
+    "client/QA/city-tour-results-20261007/render-r2/06-cold-relogin-persisted-city-chain.png",
+    "client/QA/city-tour-results-20261007/render-r2/city-events.json",
+    "client/QA/city-tour-results-20261007/render-r2/city-tour-live-report.json",
+    "client/QA/city-tour-results-20261007/render-r2/client-engine.log",
+    "client/QA/city-tour-results-20261007/render-r2/exit-code.txt",
+    "client/QA/city-tour-results-20261007/render-r2/item-0-102-45-unavailable-action.png",
+    "client/QA/city-tour-results-20261007/render-r2/item-1-0-2-unavailable-action.png",
+    "client/QA/city-tour-results-20261007/render-r2/item-2-96-1-unavailable-action.png",
+    "client/QA/city-tour-results-20261007/render-r2/npc-accessories-original-model.png",
+    "client/QA/city-tour-results-20261007/render-r2/npc-city-guard-original-model.png",
+    "client/QA/city-tour-results-20261007/render-r2/npc-general-store-original-model.png",
+    "client/QA/city-tour-results-20261007/render-r2/npc-martial-teacher-original-model.png",
+    "client/QA/city-tour-results-20261007/render-r2/npc-medicine-original-model.png",
+    "client/QA/city-tour-results-20261007/render-r2/npc-mens-clothing-original-model.png",
+    "client/QA/city-tour-results-20261007/render-r2/production-host.log",
+    "client/QA/city-tour-results-20261007/render-r2/restart-ready.json",
+    "client/QA/city-tour-results-20261007/render-r2/restart-request.json",
+    "client/QA/city-tour-results-20261007/render-r2/runner-report.json",
+    "client/QA/city-tour-results-20261007/render-r2/task261-accept.png",
+    "client/QA/city-tour-results-20261007/render-r2/task262-accept.png",
+    "client/QA/city-tour-results-20261007/render-r2/task263-accept.png",
+    "client/QA/city-tour-results-20261007/render-r2/task263-finish.png",
+    "client/QA/city-tour-results-20261007/render-r2/task264-accept.png",
+    "client/QA/city-tour-results-20261007/render-r2/task266-accept.png",
+    "client/QA/city-tour-results-20261007/render-r2/task268-accept.png",
+    "client/QA/city-tour-results-20261007/render-r2/task269-accept.png",
+    "client/QA/city-tour-results-20261007/render-r2/task270-accept.png",
+    "client/QA/city-tour-results-20261007/render-r2/task270-finish.png",
+    "client/QA/city-tour-results-20261007/render-r2/task271-accept.png",
+    "client/QA/city-tour-results-20261007/render-r2/task271-finish.png",
+    "client/QA/city-tour-results-20261007/render-r2/task272-accept.png",
+    "client/QA/city-tour-results-20261007/render-r2/task272-finish.png",
+    "client/QA/city-tour-results-20261007/render-r2/visual-review.json",
+    "client/QA/city-tour-results-20261007/render-r3/01-empty-original-bag.png",
+    "client/QA/city-tour-results-20261007/render-r3/02-owned-bracer-original-bag.png",
+    "client/QA/city-tour-results-20261007/render-r3/03-original-bracer-item-tip.png",
+    "client/QA/city-tour-results-20261007/render-r3/04-equipped-bracer-original-bag.png",
+    "client/QA/city-tour-results-20261007/render-r3/05-complete-city-original-bag.png",
+    "client/QA/city-tour-results-20261007/render-r3/06-cold-relogin-persisted-city-chain.png",
+    "client/QA/city-tour-results-20261007/render-r3/city-events.json",
+    "client/QA/city-tour-results-20261007/render-r3/city-tour-live-report.json",
+    "client/QA/city-tour-results-20261007/render-r3/client-engine.log",
+    "client/QA/city-tour-results-20261007/render-r3/exit-code.txt",
+    "client/QA/city-tour-results-20261007/render-r3/item-0-102-45-unavailable-action.png",
+    "client/QA/city-tour-results-20261007/render-r3/item-1-0-2-unavailable-action.png",
+    "client/QA/city-tour-results-20261007/render-r3/item-2-96-1-unavailable-action.png",
+    "client/QA/city-tour-results-20261007/render-r3/npc-accessories-original-model.png",
+    "client/QA/city-tour-results-20261007/render-r3/npc-city-guard-original-model.png",
+    "client/QA/city-tour-results-20261007/render-r3/npc-general-store-original-model.png",
+    "client/QA/city-tour-results-20261007/render-r3/npc-martial-teacher-original-model.png",
+    "client/QA/city-tour-results-20261007/render-r3/npc-medicine-original-model.png",
+    "client/QA/city-tour-results-20261007/render-r3/npc-mens-clothing-original-model.png",
+    "client/QA/city-tour-results-20261007/render-r3/production-host.log",
+    "client/QA/city-tour-results-20261007/render-r3/restart-ready.json",
+    "client/QA/city-tour-results-20261007/render-r3/restart-request.json",
+    "client/QA/city-tour-results-20261007/render-r3/runner-report.json",
+    "client/QA/city-tour-results-20261007/render-r3/task261-accept.png",
+    "client/QA/city-tour-results-20261007/render-r3/task262-accept.png",
+    "client/QA/city-tour-results-20261007/render-r3/task263-accept.png",
+    "client/QA/city-tour-results-20261007/render-r3/task263-finish.png",
+    "client/QA/city-tour-results-20261007/render-r3/task264-accept.png",
+    "client/QA/city-tour-results-20261007/render-r3/task266-accept.png",
+    "client/QA/city-tour-results-20261007/render-r3/task268-accept.png",
+    "client/QA/city-tour-results-20261007/render-r3/task269-accept.png",
+    "client/QA/city-tour-results-20261007/render-r3/task270-accept.png",
+    "client/QA/city-tour-results-20261007/render-r3/task270-finish.png",
+    "client/QA/city-tour-results-20261007/render-r3/task271-accept.png",
+    "client/QA/city-tour-results-20261007/render-r3/task271-finish.png",
+    "client/QA/city-tour-results-20261007/render-r3/task272-accept.png",
+    "client/QA/city-tour-results-20261007/render-r3/task272-finish.png",
+    "client/QA/city-tour-results-20261007/render-r3/visual-review.json"
+  ],
+  "noDeletionsRequested": true,
+  "excludeFromSourceAppend": [
+    "client/.godot/**",
+    "**/bin/**",
+    "**/obj/**",
+    "**/__pycache__/**",
+    "private saves/credentials",
+    "parent-directory cityqa.py desktop wrapper (absolute local convenience path; reusable runner is client/QA/run_city_tour_live.py)"
+  ],
+  "finalAcceptanceManifest": {
+    "path": "client/QA/city-tour-results-20261007/final-manifest.json",
+    "sha256": "f39f74b22af69f6fb607c740e691f053ec990f2fc9d5dcfd3ad32f0fde04217c"
+  },
+  "finalClientDllSha256": "90dd7f8682a1e4dc9bd6e393fa3148c3c653aaf87dfbe6531f923fc351c2958e",
+  "finalHostDllSha256": "ef4f4a75640fb0122a4e8056a5af742c226f44fd789ac3080f6d6e356c7005d5",
+  "publishedExternally": false,
+  "requiredCompanionWork": "Include the independently validated server/shared/module city increment and original source resources; this client index never replaces that ownership manifest."
+}

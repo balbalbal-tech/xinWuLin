@@ -1,0 +1,19 @@
+{
+  "label": "starter-regression-build",
+  "command": [
+    "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+    "build",
+    "tests/StarterStory/StarterStory.Tests.csproj",
+    "-m:1",
+    "--disable-build-servers",
+    "-p:UseSharedCompilation=false"
+  ],
+  "startedUtc": "2026-10-07T03:29:46.127256+00:00",
+  "elapsedSeconds": 3.234,
+  "exitCode": 0,
+  "sourceUnchanged": true,
+  "sourceFiles": 247,
+  "originalGsExecuted": false,
+  "godotExecuted": false,
+  "nativeLibrarySha256": "90bdb6295f36c7107eaa3ef2bc1566df860bd815473f570cabfc70348dea91c0"
+}

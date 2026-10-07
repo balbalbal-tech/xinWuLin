@@ -38,6 +38,9 @@ internal sealed class StoredAdventurePlayer
     [JsonRequired] public int MovementProfileRevision { get; set; }
     [JsonRequired] public StoredAdventureInventory Inventory { get; set; } = new();
     [JsonRequired] public Dictionary<int, long> Tasks { get; set; } = [];
+    // Absent means a fully validated legacy starter profile, never unknown state.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Jianxia2.BusinessHost.CityTour.StoredCityTourAdoption? CityTour { get; set; }
 }
 
 // Instances have one actual location: one bag cell or one equipment slot. Slots,

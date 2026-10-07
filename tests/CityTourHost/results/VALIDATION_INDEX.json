@@ -1,0 +1,434 @@
+{
+  "currentRound": "20261007-r3",
+  "results": {
+    "cityModule": {
+      "path": "tests/CityTour/results/20261007-r1/module-report.json",
+      "sha256": "6533f48a3d769290bf23529cc7c90ffe9e41547941e2751d37d5d7783c66504d",
+      "passed": true,
+      "assertions": 88
+    },
+    "starterRegression": {
+      "path": "tests/CityTour/results/20261007-r1/starter-regression-report.json",
+      "sha256": "dd718967d3c5781fb357f87b73c7137e9f06147545dd4a1e07057dfd2d67c112",
+      "passed": true,
+      "assertions": 99
+    },
+    "cityHost": {
+      "path": "tests/CityTourHost/results/20261007-r3/host-report/report.json",
+      "sha256": "eaa749de957c074252e9e261e4c4290a1d5b01fb89d092af5584b9ae3a677823",
+      "passed": true,
+      "assertions": 995
+    },
+    "cityClientWire": {
+      "path": "tests/CityTourHost/results/20261007-r3/client-wire-report.json",
+      "sha256": "b441030dd80c28ceeab5ec2435be3b8e700c45aeef1aee470720d6df4d218f05",
+      "passed": true,
+      "assertions": 213
+    },
+    "adventureClientWire": {
+      "path": "tests/CityTourHost/results/20261007-r3/adventure-client-wire-report.json",
+      "sha256": "537e8a1ffbf98f677dbc9671a0f16fdfff7a8f9f6bbca9567133538b64e12bcb",
+      "passed": true,
+      "assertions": 42
+    }
+  },
+  "compilerLeaseReleased": true,
+  "files": [
+    {
+      "path": "tests/CityTour/results/20261007-r1/starter-regression-build-result.json",
+      "bytes": 585,
+      "sha256": "26a2306701e159100a6e91f08b853db00d260b1d8758ef831f9caef1b97caffa"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/starter-regression-run-source-before.json",
+      "bytes": 45674,
+      "sha256": "0d398275a7300ab376a502f0c2659f6ebe3c1e9ee8c4b251eb1d4d995b515bc3"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/city-module-run-source-before.json",
+      "bytes": 45674,
+      "sha256": "0d398275a7300ab376a502f0c2659f6ebe3c1e9ee8c4b251eb1d4d995b515bc3"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/city-module-run.log",
+      "bytes": 195,
+      "sha256": "8dcb56a5d656c1f882b55217deb70b0f972ae54261b8f2e0355b0288d420a546"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/starter-regression-build.log",
+      "bytes": 1258,
+      "sha256": "b3dad8931d27f7365ee3902029459ce8348e6a8d015db75f770397d2ff913050"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/starter-regression-run-binaries.json",
+      "bytes": 12683,
+      "sha256": "b249df72c16b17d1969b8f3c6bede361225bbaa26ad57c8a3978a2f17cb7f174"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/city-module-build.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/city-module-build-configured-binaries.json",
+      "bytes": 8618,
+      "sha256": "40849db2c98e3d60b919ae24af065b7f07b2a63cf4b7368fc4fbb9fb6c9db573"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/city-module-build-configured-result.json",
+      "bytes": 582,
+      "sha256": "ab40df6669b6e6f25597411199763bd824e818e415a6f117fe62699ec0b623d0"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/starter-regression-build-binaries.json",
+      "bytes": 12683,
+      "sha256": "b249df72c16b17d1969b8f3c6bede361225bbaa26ad57c8a3978a2f17cb7f174"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/starter-regression-build-source-after.json",
+      "bytes": 45674,
+      "sha256": "0d398275a7300ab376a502f0c2659f6ebe3c1e9ee8c4b251eb1d4d995b515bc3"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/module-report.json",
+      "bytes": 961,
+      "sha256": "6533f48a3d769290bf23529cc7c90ffe9e41547941e2751d37d5d7783c66504d"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/starter-regression-report.json",
+      "bytes": 1216,
+      "sha256": "dd718967d3c5781fb357f87b73c7137e9f06147545dd4a1e07057dfd2d67c112"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/city-module-build-configured.log",
+      "bytes": 1862,
+      "sha256": "d1ea1b7552f9a1ec5711acf383b1b42ec23413a46f1d05ce984de931049cf522"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/city-module-build-configured-source-before.json",
+      "bytes": 45674,
+      "sha256": "0d398275a7300ab376a502f0c2659f6ebe3c1e9ee8c4b251eb1d4d995b515bc3"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/city-module-build-source-before.json",
+      "bytes": 45674,
+      "sha256": "fbf2c5a864eb0dd1f4e82cd0c114658fe993e16946f6a8a355fda1c9a03e1ef9"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/city-module-build-result.json",
+      "bytes": 346,
+      "sha256": "99106ec9d08ba9a33d6c34e01a812560496cc417ee01c5ea537515b04511d790"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/starter-regression-run-result.json",
+      "bytes": 789,
+      "sha256": "310a9a03f93db1ad1302d3eb4358dcbfd9cf92c9ba9b7f6926108717342469f4"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/city-module-build-configured-source-after.json",
+      "bytes": 45674,
+      "sha256": "0d398275a7300ab376a502f0c2659f6ebe3c1e9ee8c4b251eb1d4d995b515bc3"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/starter-regression-build-source-before.json",
+      "bytes": 45674,
+      "sha256": "0d398275a7300ab376a502f0c2659f6ebe3c1e9ee8c4b251eb1d4d995b515bc3"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/city-module-run-binaries.json",
+      "bytes": 8618,
+      "sha256": "40849db2c98e3d60b919ae24af065b7f07b2a63cf4b7368fc4fbb9fb6c9db573"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/starter-regression-run.log",
+      "bytes": 207,
+      "sha256": "b536a386886c4889d2458a04cb46c3c861500790696ef4ac089e6d05c26a6ecc"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/starter-regression-run-source-after.json",
+      "bytes": 45674,
+      "sha256": "0d398275a7300ab376a502f0c2659f6ebe3c1e9ee8c4b251eb1d4d995b515bc3"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/city-module-run-result.json",
+      "bytes": 766,
+      "sha256": "037eed92b5d50f8e6398ff8a12c98524e8793c4a7a0fe48753db4e1cad767d07"
+    },
+    {
+      "path": "tests/CityTour/results/20261007-r1/city-module-run-source-after.json",
+      "bytes": 45674,
+      "sha256": "0d398275a7300ab376a502f0c2659f6ebe3c1e9ee8c4b251eb1d4d995b515bc3"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r1/city-host-build-binaries.json",
+      "bytes": 12683,
+      "sha256": "b249df72c16b17d1969b8f3c6bede361225bbaa26ad57c8a3978a2f17cb7f174"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r1/city-host-build-result.json",
+      "bytes": 576,
+      "sha256": "3b90b20da830a64de5b28305dc0dabfeb6e11cdc2d65c69598aa47771b0a3243"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r1/city-host-build-source-after.json",
+      "bytes": 46151,
+      "sha256": "57f835d5abc8ae58ad1f17df06ba7d820874bc54d6690171f4b8ab8c8e3b48d9"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r1/city-host-build-source-before.json",
+      "bytes": 46151,
+      "sha256": "57f835d5abc8ae58ad1f17df06ba7d820874bc54d6690171f4b8ab8c8e3b48d9"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r1/city-host-build.log",
+      "bytes": 1742,
+      "sha256": "561071a9da6441f0ee2d3c32ba426224baf28a5131736cb9ad0d2b72e1341106"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r2/city-host-build-binaries.json",
+      "bytes": 16748,
+      "sha256": "ee2c13b2db9a1c22e4aa7f2378094cde1a5cb94b44392e6ba7da59584ac548fb"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r2/city-host-run-source-after.json",
+      "bytes": 46151,
+      "sha256": "25f27556435470d42264f2d7595bde64cfadd5cd370b196f340467eba14b1e41"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r2/city-host-run-result.json",
+      "bytes": 865,
+      "sha256": "65c4a094f54fba9173487c87cbf6a8a22fe956a691fc0723ba7020b63839edc2"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r2/city-host-build-result.json",
+      "bytes": 576,
+      "sha256": "625cc8cea13798216d1083d53cb05b25b0b76d66bbae29f6309410b0745fb3da"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r2/city-host-run-binaries.json",
+      "bytes": 16748,
+      "sha256": "ee2c13b2db9a1c22e4aa7f2378094cde1a5cb94b44392e6ba7da59584ac548fb"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r2/city-host-run.log",
+      "bytes": 2824,
+      "sha256": "ac806f49920065159ade3759809b3ab287e57886029a33706309097c14a3560d"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r2/city-host-build-source-after.json",
+      "bytes": 46151,
+      "sha256": "25f27556435470d42264f2d7595bde64cfadd5cd370b196f340467eba14b1e41"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r2/city-host-build-source-before.json",
+      "bytes": 46151,
+      "sha256": "25f27556435470d42264f2d7595bde64cfadd5cd370b196f340467eba14b1e41"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r2/city-host-build.log",
+      "bytes": 1089,
+      "sha256": "626bacd5e0bd8aa3833a4b7d7bdd6eca56fbcac617b481cc2dc9728051aee390"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r2/city-host-run-source-before.json",
+      "bytes": 46151,
+      "sha256": "25f27556435470d42264f2d7595bde64cfadd5cd370b196f340467eba14b1e41"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r2/host-report/failure.json",
+      "bytes": 238,
+      "sha256": "df9378f388d98d8eac8fea76d1bfaeb9816dfff4ad2b5663cb5c58a2699a3eff"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/adventure-client-wire-build-source-after.json",
+      "bytes": 283654,
+      "sha256": "34d359022e32df34522fc4c3491f0c21f2ed5c52849dd1f0aa45b1d0a5ece150"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-client-wire-build.log",
+      "bytes": 719,
+      "sha256": "7497f8d57d09e4677c1ac84a92289b8cd84fb578fad156a4545576c677dbed9c"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-client-wire-build-result.json",
+      "bytes": 604,
+      "sha256": "8e8c0b52b026c573ea856409a8a20a086c65a365d77647d8d8ef420a39f19f2a"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/adventure-client-wire-build-source-before.json",
+      "bytes": 283654,
+      "sha256": "34d359022e32df34522fc4c3491f0c21f2ed5c52849dd1f0aa45b1d0a5ece150"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-client-wire-build-binaries.json",
+      "bytes": 19417,
+      "sha256": "54f0448dbfa9882384433f982f90e72066f12769351143cf478a75119a4f7aba"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/adventure-client-wire-run-source-before.json",
+      "bytes": 283654,
+      "sha256": "34d359022e32df34522fc4c3491f0c21f2ed5c52849dd1f0aa45b1d0a5ece150"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/adventure-client-wire-build.log",
+      "bytes": 704,
+      "sha256": "a1efd8e3093fc8a6d783a8b828d2ddfdd3d2ada6444b7310bd74d2a27537f3f8"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/adventure-client-wire-build-result.json",
+      "bytes": 603,
+      "sha256": "5447cb0f41161c074f4e92f8ea12452ec27a42299afd5941c724cefeb85bb088"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/adventure-client-wire-run.log",
+      "bytes": 1103,
+      "sha256": "5d3299c15b08c66ed6a8e97a3109abd5efb37fbd2d54bf7919a90ea352094e02"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/client-wire-report.json",
+      "bytes": 8147,
+      "sha256": "b441030dd80c28ceeab5ec2435be3b8e700c45aeef1aee470720d6df4d218f05"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-host-build-binaries.json",
+      "bytes": 16748,
+      "sha256": "e14779f186bc3963e181108692e42af203ebfd7a18a238d468eb95090a3225bb"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-host-run-source-after.json",
+      "bytes": 46152,
+      "sha256": "5c76e860213476bd00db8eebdc56ccbfbd1ca9621061379e79f3a31dd05b0dbd"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-host-run-result.json",
+      "bytes": 864,
+      "sha256": "a975bf84bce80469c1e31a39baa2a645283cacf6e589edb8a1fb0ae326d12517"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-client-wire-build-source-after.json",
+      "bytes": 283654,
+      "sha256": "34d359022e32df34522fc4c3491f0c21f2ed5c52849dd1f0aa45b1d0a5ece150"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-host-build-result.json",
+      "bytes": 576,
+      "sha256": "3c500d05d3f9008b291ef4bc3139de41c294394308ab6288cd8378d54bb007eb"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-client-build-binaries.json",
+      "bytes": 18201,
+      "sha256": "335229f33a126e7738344c3bc53a0b519c0413b0c020a4565ce880fed586d2b4"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-host-run-binaries.json",
+      "bytes": 16748,
+      "sha256": "e14779f186bc3963e181108692e42af203ebfd7a18a238d468eb95090a3225bb"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-host-run.log",
+      "bytes": 194,
+      "sha256": "1165bac4e7c79a65597d094071036cfaffcf7095a89739f17b18994fa3df38df"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/adventure-client-wire-build-binaries.json",
+      "bytes": 20603,
+      "sha256": "eedefd0c82d8b9be9f7dd7e2a4af558a398d23678e37034999bd45fb14f03448"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-client-wire-run.log",
+      "bytes": 8147,
+      "sha256": "b441030dd80c28ceeab5ec2435be3b8e700c45aeef1aee470720d6df4d218f05"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/adventure-client-wire-report.json",
+      "bytes": 1325,
+      "sha256": "537e8a1ffbf98f677dbc9671a0f16fdfff7a8f9f6bbca9567133538b64e12bcb"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-client-build-source-after.json",
+      "bytes": 283654,
+      "sha256": "34d359022e32df34522fc4c3491f0c21f2ed5c52849dd1f0aa45b1d0a5ece150"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-client-wire-build-source-before.json",
+      "bytes": 283654,
+      "sha256": "34d359022e32df34522fc4c3491f0c21f2ed5c52849dd1f0aa45b1d0a5ece150"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-host-build-source-after.json",
+      "bytes": 46152,
+      "sha256": "5c76e860213476bd00db8eebdc56ccbfbd1ca9621061379e79f3a31dd05b0dbd"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-host-build-source-before.json",
+      "bytes": 46152,
+      "sha256": "5c76e860213476bd00db8eebdc56ccbfbd1ca9621061379e79f3a31dd05b0dbd"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-client-build-result.json",
+      "bytes": 565,
+      "sha256": "411d5be2fd12e9ee02fe7d6c4b6b5f20d237a27c301a0c7e3a83b0c4e26b7ec2"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-client-wire-run-source-before.json",
+      "bytes": 283654,
+      "sha256": "34d359022e32df34522fc4c3491f0c21f2ed5c52849dd1f0aa45b1d0a5ece150"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-client-wire-run-binaries.json",
+      "bytes": 19417,
+      "sha256": "54f0448dbfa9882384433f982f90e72066f12769351143cf478a75119a4f7aba"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-client-wire-run-source-after.json",
+      "bytes": 283654,
+      "sha256": "34d359022e32df34522fc4c3491f0c21f2ed5c52849dd1f0aa45b1d0a5ece150"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-host-build.log",
+      "bytes": 1089,
+      "sha256": "923be040fe87f3872318794a8cf5d54e36b74e6bdedb709b2f344b25b15b430f"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-host-run-source-before.json",
+      "bytes": 46152,
+      "sha256": "5c76e860213476bd00db8eebdc56ccbfbd1ca9621061379e79f3a31dd05b0dbd"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/adventure-client-wire-run-result.json",
+      "bytes": 522,
+      "sha256": "6edd08e97dbd75a126996ed5d883e181e436ecbd3b76881a96a2e3082bcf0708"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/adventure-client-wire-run-binaries.json",
+      "bytes": 20603,
+      "sha256": "eedefd0c82d8b9be9f7dd7e2a4af558a398d23678e37034999bd45fb14f03448"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/adventure-client-wire-run-source-after.json",
+      "bytes": 283654,
+      "sha256": "34d359022e32df34522fc4c3491f0c21f2ed5c52849dd1f0aa45b1d0a5ece150"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-client-build.log",
+      "bytes": 649,
+      "sha256": "f98d9614197ddcc96ca0ed0909d59199e2c8ae96e74de650aa3247a51b88d5f9"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-client-build-source-before.json",
+      "bytes": 283654,
+      "sha256": "34d359022e32df34522fc4c3491f0c21f2ed5c52849dd1f0aa45b1d0a5ece150"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/city-client-wire-run-result.json",
+      "bytes": 691,
+      "sha256": "6bde8fab98b04e3f9506ee642a03bf0f4130a0a40f0fe33a911173dd65221e23"
+    },
+    {
+      "path": "tests/CityTourHost/results/20261007-r3/host-report/report.json",
+      "bytes": 981,
+      "sha256": "eaa749de957c074252e9e261e4c4290a1d5b01fb89d092af5584b9ae3a677823"
+    }
+  ],
+  "privateFixtureWorldsPackaged": false
+}

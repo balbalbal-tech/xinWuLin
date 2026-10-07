@@ -1,0 +1,18 @@
+PASS old-default-five-NPC-and-three-task-mode
+Unhandled exception. System.OperationCanceledException: The operation was canceled.
+   at System.Threading.CancellationToken.ThrowOperationCanceledException()
+   at System.Threading.CancellationToken.ThrowIfCancellationRequested()
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at Jianxia2.Shared.FrameCodec.ReadAsync(Stream stream, CancellationToken cancellationToken) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-main-story-citytour-20261007/shared/FrameCodec.cs:line 20
+   at CityHostWire.Receive(Func`2 predicate, CancellationToken cancellation) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-main-story-citytour-20261007/tests/CityTourHost/Harness.cs:line 58
+   at CityHostWire.ChangedAfter(Int64 revision) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-main-story-citytour-20261007/tests/CityTourHost/Harness.cs:line 65
+   at CityHostFixture.Step(CityHostWire client, AdventureMovementState previous) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-main-story-citytour-20261007/tests/CityTourHost/Harness.cs:line 147
+   at CityTourHostSuite.Walk(CityHostFixture fixture, CityHostWire client, String npc) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-main-story-citytour-20261007/tests/CityTourHost/Program.cs:line 55
+   at CityTourHostSuite.Step(CityHostFixture fixture, CityHostWire client, Int32 task, String from, String to, Boolean failFinish) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-main-story-citytour-20261007/tests/CityTourHost/Program.cs:line 94
+   at CityTourHostSuite.FullCityChain() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-main-story-citytour-20261007/tests/CityTourHost/Program.cs:line 193
+   at CityTourHostSuite.FullCityChain() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-main-story-citytour-20261007/tests/CityTourHost/Program.cs:line 198
+   at CityTourHostSuite.FullCityChain() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-main-story-citytour-20261007/tests/CityTourHost/Program.cs:line 199
+   at CityTourHostSuite.Run() in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-main-story-citytour-20261007/tests/CityTourHost/Program.cs:line 106
+   at Program.<Main>$(String[] args) in /workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-main-story-citytour-20261007/tests/CityTourHost/Program.cs:line 10
+   at Program.<Main>(String[] args)

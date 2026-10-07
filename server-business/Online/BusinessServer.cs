@@ -20,7 +20,7 @@ namespace Jianxia2.BusinessHost;
 
 public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001,
     string? WantedSourceRoot=null,string? WantedCatalogRoot=null,string? WantedTurnInRoot=null,string? WantedLifecycleRoot=null,
-    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false);
+    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null);
 public sealed partial class BusinessServer:IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
@@ -46,6 +46,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         if(options.Port is <0 or >65535)throw new ArgumentOutOfRangeException(nameof(options));_time=time??TimeProvider.System;
         if(options.StarterStoryEnabled&&options.StarterStoryRoot is null)throw new InvalidDataException("starter_source_data_required");
         if(options.StarterStoryRoot is not null&&options.AdventureNavigationPath is null)throw new InvalidDataException("starter_requires_adventure_navigation");
+        if(options.CityTourRoot is not null&&(!options.StarterStoryEnabled||options.StarterStoryRoot is null))throw new InvalidDataException("city_requires_enabled_starter_sources");
         _starterStoryEnabled=options.StarterStoryEnabled;
         if(LuaVm.Version!="Lua 5.5.1")throw new InvalidOperationException("official_lua_version_mismatch");
         _worlds=TransferWorldCatalog.Load(options.MapsPackage,options.WantedLifecycleRoot is null?null:WantedLifecycleWorlds.Resolve(options.WantedLifecycleRoot));
@@ -55,6 +56,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         _training=new(_store,_npc);
         try
         {
+            if(options.CityTourRoot is null&&_store.State.AdventurePlayers.Values.Any(p=>p.CityTour is not null))
+                throw new InvalidDataException("city_sources_required_for_loaded_state");
             if(options.WantedSourceRoot is not null||options.WantedCatalogRoot is not null)
             {
                 if(options.WantedSourceRoot is null||options.WantedCatalogRoot is null)throw new InvalidDataException("wanted_source_and_catalog_required");
@@ -107,8 +110,12 @@ public sealed partial class BusinessServer:IAsyncDisposable
             }
             else if(_store.State.AdventurePlayers.Count!=0)throw new InvalidDataException("adventure_navigation_required_for_loaded_players");
             if(options.StarterStoryRoot is not null)
-                _starterStory=new(_store.State,StarterStory.StarterStoryCatalog.Load(options.StarterStoryRoot),_adventureNavigation!,
+            {
+                var storyCatalog=StarterStory.StarterStoryCatalog.Load(options.StarterStoryRoot);
+                if(options.CityTourRoot is not null)storyCatalog=storyCatalog.WithCityTour(options.CityTourRoot);
+                _starterStory=new(_store.State,storyCatalog,_adventureNavigation!,
                     StarterStoryAdmission,_store.CommitStarterStory,()=>AllBusinessSaved);
+            }
         }
         catch{_wantedWarrant?.Dispose();_wantedLifecycle?.Dispose();_wantedTurnIn?.Dispose();_wanted?.Dispose();_npc.Dispose();_store.Dispose();_worlds.Dispose();throw;}
         _listener=new TcpListener(IPAddress.Loopback,options.Port);

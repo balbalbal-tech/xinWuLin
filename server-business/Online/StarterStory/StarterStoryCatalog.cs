@@ -24,7 +24,17 @@ internal sealed class StarterStoryCatalog
     internal const string RewardName = "侠少护腕";
     private readonly ReadOnlyDictionary<int, StarterStoryDefinition> definitions;
     internal IReadOnlyDictionary<int, StarterStoryDefinition> Definitions => definitions;
-    private StarterStoryCatalog(Dictionary<int, StarterStoryDefinition> values) => definitions = new(values);
+    internal Jianxia2.BusinessHost.CityTour.CityTourCatalog? CityTour { get; }
+    private StarterStoryCatalog(Dictionary<int, StarterStoryDefinition> values, Jianxia2.BusinessHost.CityTour.CityTourCatalog? cityTour = null)
+    { definitions = new(values); CityTour = cityTour; }
+    internal StarterStoryCatalog WithCityTour(string root)
+    {
+        if (CityTour is not null) throw new InvalidOperationException("city_catalog_already_enabled");
+        var city = Jianxia2.BusinessHost.CityTour.CityTourCatalog.Load(root);
+        var combined = definitions.ToDictionary(pair => pair.Key, pair => pair.Value);
+        foreach (var task in city.Definitions.Values) combined.Add(task.Story.Id, task.Story);
+        return new(combined, city);
+    }
 
     internal static StarterStoryCatalog Load(string resourceRoot)
     {

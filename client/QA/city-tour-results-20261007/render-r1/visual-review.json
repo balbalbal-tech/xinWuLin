@@ -1,0 +1,13 @@
+{
+  "run": "render-r1",
+  "status": "partial; harness assertion corrected for next run",
+  "inspected": [
+    "task261-accept.png",
+    "npc-mens-clothing-original-model.png"
+  ],
+  "observations": [
+    "Original source NPC dialogue legible; retained UI visible",
+    "Male clothing original mesh and texture render at the expected source visual placement; server-driven approach and click hitbox passed"
+  ],
+  "failure": "The assertion checked CanFinish on context-free State tasks; production exposes NPC-specific finish availability in Menu.Tasks. No original rule is changed."
+}

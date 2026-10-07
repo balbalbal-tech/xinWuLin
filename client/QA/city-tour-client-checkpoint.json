@@ -1,0 +1,134 @@
+{
+  "status": "complete_finite_city_render_r3_and_pixel_review",
+  "compiled": true,
+  "godotRun": true,
+  "pythonSyntax": "passed",
+  "sourceBase": "candidate-starter-story-frozen-20261007-r2",
+  "appliedPatch": "all 8 base and proposed hashes matched",
+  "files": [
+    {
+      "path": "client/Business/BusinessMain.StarterStory.cs",
+      "sha256": "7362e59ab912cba836722d4092454a0cb699abbb6b4cd4be88aca09bd95bc992",
+      "bytes": 14423
+    },
+    {
+      "path": "client/Business/StarterStoryView.cs",
+      "sha256": "bf08d83e1c0196775806385abc3f5893668de4a9faff646511ac9a2fc904f83f",
+      "bytes": 824
+    },
+    {
+      "path": "client/Business/AdventureEnvelope.cs",
+      "sha256": "690c55829f49076f6144577000a2dae2ed9a3a03546b96162406f30aedf2ad3f",
+      "bytes": 11435
+    },
+    {
+      "path": "client/Business/AdventureNpcAssets.cs",
+      "sha256": "b15752a4132d592a8cf819eee28dae4201886ca17175dd6af04a9746418c8cde",
+      "bytes": 4169
+    },
+    {
+      "path": "client/Business/AdventureView.cs",
+      "sha256": "7b476f672ed19e717e89056519fd0f08edf84153bb984de10654235ded5a88e6",
+      "bytes": 12312
+    },
+    {
+      "path": "client/UI/GameUi.StarterStory.cs",
+      "sha256": "803415c164510155b73151f63f461a6b379333c6201f11e3508dd1d37805d735",
+      "bytes": 18278
+    },
+    {
+      "path": "client/Business/StarterStoryEnvelope.cs",
+      "sha256": "ea83f9c067ef28325606a63072bfca05b4e1b4255664d87682f2fd069548f646",
+      "bytes": 10797
+    },
+    {
+      "path": "client/Business/CityTourNpcAssets.cs",
+      "sha256": "e751bdd14ca92a5be1ae151439283b40d90fbaa5ce2a2b4d8c9e9f28cac9e5cd",
+      "bytes": 5820
+    },
+    {
+      "path": "tests/AdventureClientWire/AdventureClientWire.Tests.csproj",
+      "sha256": "38cb88761910bebf99a083cb28c727756ec1c160bd0884b39a208ad027b3f764",
+      "bytes": 580
+    },
+    {
+      "path": "tests/StarterStoryClientWire/StarterStoryClientWire.Tests.csproj",
+      "sha256": "85228dd6f266ccdcfaddd16f9c582f203feaa0f4260986b5724d1bf890d782b3",
+      "bytes": 677
+    },
+    {
+      "path": "tests/StarterStoryClientWire/Program.cs",
+      "sha256": "7c1b6ed52d1b1c843562e3571173cfaa3ad2f2f80a9f9ee4a27446b949f84255",
+      "bytes": 12521
+    },
+    {
+      "path": "client/QA/CityTourLiveAcceptance.cs",
+      "sha256": "337da559f8fc4a63f3acfae9e26b1ea2430b6ecce10d3a6474b5a118cd345d1d",
+      "bytes": 714
+    },
+    {
+      "path": "client/QA/CityTourControllerLiveAcceptance.cs",
+      "sha256": "d651e304be51d58974d8da36f6bc5dfea46c919e755ec3843d7780cff4a046c2",
+      "bytes": 35045
+    },
+    {
+      "path": "client/QA/CityTourClientAcceptance.md",
+      "sha256": "3b0c73a987a5b7d380314272b2b4ee1d1659787460f5ecaf354ab505b781f3e0",
+      "bytes": 5950
+    },
+    {
+      "path": "client/QA/CityTourViewAcceptance.cs",
+      "sha256": "235bc4ed98044d495f6bbddbc6b07442429ac018d09951ca777e811a513bccf7",
+      "bytes": 2784
+    },
+    {
+      "path": "client/QA/CityTourLiveAcceptance.tscn",
+      "sha256": "c4c019772e0ddc29a6b91cd167c4f0241e9cb51b2615859025cf812e46964eaf",
+      "bytes": 196
+    },
+    {
+      "path": "client/QA/run_city_tour_live.py",
+      "sha256": "b79aad4b4283b65a2d5718d88d8c99461cf08d854c17e147794c655cdb931510",
+      "bytes": 14152
+    }
+  ],
+  "preparedScope": [
+    "first3 + male city264/266/268/269/270/271/272 through real authenticated GameConnection",
+    "click-only travel, original models/right prop, original UI and item counts",
+    "cold production host restart and actual relogin",
+    "finite client envelope and legacy compatibility"
+  ],
+  "runtimeLimits": [
+    "Finite explicit NEW city enable policy; original switch remains Unknown; no original GS/Lua execution",
+    "Scripted graphical acceptance, not human manual full-game/original GS parity",
+    "Guard idle stand_133 is not original default walk_21 parity; three unmatched run left-hand tracks remain",
+    "No bag/medicine use, jade equip, Body, ordinary growth,273/274 or regional652"
+  ],
+  "staticVisualReview": "client/QA/city-tour-source-visual-review.json",
+  "staticVisualReviewSha256": "28d24678cc0b855b3d711787a86fa2573a7e8c645f76349ff9b5a5c4d6d9df87",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "wireAssertions": {
+    "starterPlusCity": 213,
+    "adventure": 42
+  },
+  "validationDirectory": "tests/CityTourHost/results/20261007-r3",
+  "productionBinarySha256": {
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "90dd7f8682a1e4dc9bd6e393fa3148c3c653aaf87dfbe6531f923fc351c2958e",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "ef4f4a75640fb0122a4e8056a5af742c226f44fd789ac3080f6d6e356c7005d5"
+  },
+  "lastRenderedResult": {
+    "path": "client/QA/city-tour-results-20261007/render-r3/city-tour-live-report.json",
+    "success": true,
+    "numericAssertions": 2028,
+    "acceptedFinal": true,
+    "pixelReviewPassed": true,
+    "captureCount": 29,
+    "movementRequests": 130,
+    "movementTicks": 774,
+    "acceptedMutations": 21,
+    "coldRestartAndRelogin": true
+  },
+  "verifiedUtc": "2026-10-07T05:11:34.982851+00:00",
+  "finalManifest": "client/QA/city-tour-results-20261007/final-manifest.json"
+}

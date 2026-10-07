@@ -7,7 +7,7 @@ internal partial class AdventureView
     {
         key = "";
         if (!IsReady || _camera is null) return false;
-        foreach (var (name, actor) in _npcs.Where(n => n.Key is "yesou" or "weapons"))
+        foreach (var (name, actor) in _npcs.Where(n => _world?.Npcs.Any(v => v.Key == n.Key && v.InteractionImplemented) == true))
         {
             Vector2 feet = _camera.UnprojectPosition(actor.GlobalPosition);
             Vector2 head = _camera.UnprojectPosition(actor.GlobalPosition + new Vector3(0, .08f, -1.12f));

@@ -54,9 +54,9 @@ public partial class BusinessMain
     private void RequestStarterStoryState() { if (CanSendStarterStory(StarterStoryOp.StateRequest)) Send(StarterStoryOp.StateRequest, new EmptyRequest()); }
     private void TalkToNearestStarterNpc()
     {
-        var npc = _adventureWorld?.Npcs.Where(n => n.Key is "yesou" or "weapons" && n.CanContact && n.InteractionImplemented)
+        var npc = _adventureWorld?.Npcs.Where(n => n.CanContact && n.InteractionImplemented)
             .OrderBy(n => Vec3.Distance(n.Position, _adventureMovement!.Position)).FirstOrDefault();
-        if (npc is null) { _ui.SetAdventureNotice("请先走到野叟或武器店老板身旁，再按 E 交谈"); return; }
+        if (npc is null) { _ui.SetAdventureNotice("请先走到任务人物身旁，再按 E 交谈"); return; }
         OpenStarterNpc(npc.Key);
     }
     private void OpenStarterNpc(string key)
@@ -81,6 +81,7 @@ public partial class BusinessMain
     }
     private void CommitStarterEquipment(StarterStoryInventoryContext context, StarterStoryItemState item, bool equip)
     {
+        if (item.Genre != 0 || item.Detail != 0 || item.Particular != 10015 || item.SourceCatalogSha256 != StarterStoryEnvelope.Catalog) return;
         ushort opcode = equip ? StarterStoryOp.Equip : StarterStoryOp.Unequip;
         if (!CanSendStarterStory(opcode) || _starterStoryView != "inventory" || !ReferenceEquals(context, _starterStoryReply?.InventoryContext) ||
             _starterStoryReply?.State?.Items.Contains(item) != true || context.ExpiresUnixMs <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) return;

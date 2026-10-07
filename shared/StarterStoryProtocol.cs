@@ -40,7 +40,7 @@ public sealed record StarterStoryEffect(string Kind, int SourceId, long Before, 
 public sealed record StarterStoryState(uint CharacterId, int Generation, long Revision, int Level, long Experience,
     long Cash, int FreeCells, long CurrentWeight, int MaximumWeight, long Task3359, long Task3378,
     IReadOnlyList<StarterStoryTaskState> Tasks, IReadOnlyList<StarterStoryItemState> Items,
-    int MainTaskNew1B, string SourceCatalogSha256, string PolicyId);
+    int MainTaskNew1B, string SourceCatalogSha256, string PolicyId, int MainTaskNew6B = 0, int InventoryVersion = 1);
 public sealed record StarterStoryMenu(string Session, uint CharacterId, int Generation, long Revision,
     string NpcKey, string NpcName, uint SourceSpawnId, uint SourceEntryId, long ExpiresUnixMs,
     IReadOnlyList<StarterStoryTaskState> Tasks);

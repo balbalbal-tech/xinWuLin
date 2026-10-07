@@ -82,9 +82,9 @@ public sealed partial class BusinessServer
             // A new open invalidates the previous conversation even if it fails.
             _starterMenus.Remove(peer.Id);
             var view = _starterStory!.View(caller!);
-            var npc = AdventureNavigation.Npcs.SingleOrDefault(n => n.Key == open.NpcKey && n.Key is "yesou" or "weapons");
+            var npc = _starterStory!.NpcBindings.SingleOrDefault(n => n.Key == open.NpcKey && _starterStory.OffersNpc(n.Key));
             code = view is null ? "starter_actor_unavailable" : open.ExpectedRevision != view.Revision ? "starter_revision_stale" :
-                npc is null ? "starter_npc_unsupported" : !_adventureNavigation!.CanContact(_store.State.AdventurePlayers[caller!.CharacterId].Position, npc.Key)
+                npc is null ? "starter_npc_unsupported" : !_starterStory!.CanContact(_store.State.AdventurePlayers[caller!.CharacterId].Position, npc.Key)
                 ? "starter_npc_contact_required" : null;
             if (code is null) CreateStarterMenu(peer, caller!, npc!);
             SendStarterReply(peer, packet.Opcode, requestId, code is null, code ?? "", caller); return;
@@ -139,10 +139,10 @@ public sealed partial class BusinessServer
         if (held.CharacterId != caller.CharacterId || held.Generation != caller.Generation ||
             !_store.State.AdventurePlayers.TryGetValue(caller.CharacterId, out var player) || player.CharacterGeneration != held.Generation ||
             player.Revision != held.Revision || player.Position != held.Position ||
-            AdventureNavigation.Npcs.SingleOrDefault(n => n.Key == held.Npc.Key) != held.Npc)
+            _starterStory!.NpcBindings.SingleOrDefault(n => n.Key == held.Npc.Key) != held.Npc)
         { _starterMenus.Remove(peer.Id); return "starter_session_stale"; }
         if (revision != held.Revision) return "starter_revision_stale";
-        if (!_adventureNavigation!.CanContact(player.Position, held.Npc.Key))
+        if (!_starterStory!.CanContact(player.Position, held.Npc.Key))
         { _starterMenus.Remove(peer.Id); return "starter_npc_contact_required"; }
         session = held; return null;
     }
@@ -158,7 +158,7 @@ public sealed partial class BusinessServer
     {
         var view = caller is null ? null : _starterStory?.View(caller);
         Send(peer, StarterStoryOp.Reply, new StoryReply { RequestId = requestId, RequestOpcode = opcode,
-            Enabled = _starterStoryEnabled, SwitchPolicy = _starterStoryEnabled ? "new-explicit-starter261-263-enable-v1" : "original-switch-unknown",
+            Enabled = _starterStoryEnabled, SwitchPolicy = _starterStoryEnabled ? _starterStory?.CityTourEnabled == true ? "new-explicit-starter261-272-enable-v1" : "new-explicit-starter261-263-enable-v1" : "original-switch-unknown",
             Accepted = accepted, Code = code, Saved = saved && AllBusinessSaved, State = view is null ? null : ProjectStarterState(view),
             Menu = caller is null ? null : CurrentStarterMenu(peer, caller),
             InventoryContext = caller is null || view is null ? null : CurrentStarterInventory(peer, caller), Effects = effects ?? [] });
@@ -170,7 +170,7 @@ public sealed partial class BusinessServer
         var view = _starterStory?.View(caller);
         var capture = peer.Capture; peer.Capture = null;
         try { Send(peer, StarterStoryOp.Changed, new StoryReply { RequestOpcode = StarterStoryOp.Changed,
-            Enabled = _starterStoryEnabled, SwitchPolicy = _starterStoryEnabled ? "new-explicit-starter261-263-enable-v1" : "original-switch-unknown",
+            Enabled = _starterStoryEnabled, SwitchPolicy = _starterStoryEnabled ? _starterStory?.CityTourEnabled == true ? "new-explicit-starter261-272-enable-v1" : "new-explicit-starter261-263-enable-v1" : "original-switch-unknown",
             Accepted = view is not null, Saved = AllBusinessSaved, State = view is null ? null : ProjectStarterState(view),
             Menu = CurrentStarterMenu(peer, caller),
             InventoryContext = view is null ? null : CurrentStarterInventory(peer, caller) }); }
@@ -247,5 +247,5 @@ public sealed partial class BusinessServer
         view.Task3359, view.Task3378, view.Tasks.Select(ProjectStarterTask).ToArray(), view.Items.Select(item =>
             new StarterStoryItemState(item.InstanceId, item.Generation, item.Genre, item.Detail, item.Particular, item.Name,
                 item.Quantity, item.BagCell, item.EquipmentSlot, item.Weight, item.RequiredLevel, item.SourceCatalogSha256)).ToArray(),
-        view.MainTaskNew1B, view.SourceCatalogSha256, view.PolicyId);
+        view.MainTaskNew1B, view.SourceCatalogSha256, view.PolicyId, view.MainTaskNew6B, view.InventoryVersion);
 }

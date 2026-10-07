@@ -1,0 +1,14 @@
+{
+  "label": "city-module-build",
+  "command": [
+    "dotnet",
+    "build",
+    "tests/CityTour/CityTour.Tests.csproj",
+    "-m:1",
+    "-p:UseSharedCompilation=false"
+  ],
+  "exitCode": 1,
+  "commandStarted": false,
+  "reason": "Bare dotnet executable was not on PATH; configured verified SDK used on subsequent attempt.",
+  "compiled": false
+}
