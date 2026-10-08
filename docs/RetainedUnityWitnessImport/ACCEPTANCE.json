@@ -1,0 +1,107 @@
+{
+  "schema": "retained-unity-witness-import-acceptance-v1",
+  "validatedUtc": "2026-10-08T11:18:26Z",
+  "engine": "Godot 4.6.3.stable.mono.official.7d41c59c4",
+  "platform": "Linux x86_64",
+  "productionDelta": [
+    "client/FemaleSource/Original/Assets/Resources/.gdignore",
+    "client/StarterTrainingSource/FemaleAttack/Original/Assets/Resources/.gdignore"
+  ],
+  "existingSourceFilesByteUnchanged": 4905,
+  "sourceOnlyWitnessCount": 8,
+  "convertedRuntimePayloadCount": 15,
+  "validation": {
+    "freshFullClientImport": {
+      "exitCode": 0,
+      "warnings": 0,
+      "errors": 0,
+      "assetImportCacheReused": false
+    },
+    "sameCompiledClientFemaleUi": {
+      "checks": 55,
+      "headless": true,
+      "syntheticTransport": true,
+      "newLiveTcpJourney": false
+    },
+    "localRawFileAccessAndModelGeneration": {
+      "checks": 60,
+      "originalWitnessesReadable": 8,
+      "convertedPayloadsByteExact": 15,
+      "femaleAttackImportedTracks": 50,
+      "femaleAttackSeconds": 1,
+      "femaleAttackLooping": false
+    },
+    "ordinarySourceRebuild": {
+      "passed": true,
+      "skins": 4,
+      "idleSourceTracks": 123,
+      "runSourceTracks": 123,
+      "allConvertedBytesMatch": true
+    },
+    "trainingSourceRebuild": {
+      "passed": true,
+      "skins": 4,
+      "vertices": 746,
+      "idleSourceTracks": 123,
+      "runSourceTracks": 123,
+      "attackSourceTracks": 123,
+      "allConvertedBytesMatch": true
+    },
+    "finiteNormalExport": {
+      "baselineAndFixedZipEntryDifference": "Exactly the eight source-only witnesses listed in SCOPE.json; no other entry removed or added.",
+      "convertedPayloadsByteExact": 15,
+      "fixedZipPackOnlyRuntimeChecks": 52,
+      "fixedPckOnlyRuntimeChecks": 52,
+      "sourceTreeFallbackAllowed": false,
+      "fixtureOnlyRawGltfPngKeepMetadata": true,
+      "productionImportMetadataChanged": false,
+      "productionExportConfigurationChanged": false
+    },
+    "negativeControls": {
+      "unmodifiedWitnessImportDiagnostics": 6,
+      "perFileKeepMetadataDiagnostics": 6,
+      "witnessAnimationFiles": 3
+    },
+    "validationStages": 16,
+    "allStageExitCodes": 0,
+    "unexpectedWarningsOrErrors": 0
+  },
+  "compiledCode": {
+    "newBuildPerformed": false,
+    "unchangedAcceptedCompiledClosureReused": true,
+    "sourceInputsReceiptSha256": "e4aab774d3eac58f5d328081d379622695828b4ecf89ba0bbf792208e02a51dc",
+    "assemblies": [
+      {
+        "name": "Jianxia2.Client.dll",
+        "sha256": "1ac857b758fd09f4e85864bc9149f35cde0cf6ba390694a67b69595e53102ddc"
+      },
+      {
+        "name": "Jianxia2.Client.pdb",
+        "sha256": "6b3ac5f09701f3bda4dc870455e60c8b2ac72b79cf6ff2fcd1a1965b9fac2298"
+      },
+      {
+        "name": "Jianxia2.Shared.dll",
+        "sha256": "97c6c73f8aaf1c6a7d39ac8e2769102b730f34f85c8af4fcbf55b3d25c6024e9"
+      },
+      {
+        "name": "Jianxia2.Shared.pdb",
+        "sha256": "7d14cffb77b2342c24973816d05b4bce17cef7631e221ece112947549ae7a6b8"
+      }
+    ]
+  },
+  "boundaries": {
+    "standalonePackagedGameVerified": false,
+    "windowsClientStartupVerified": false,
+    "newRenderedJourneyVerified": false,
+    "originalGsParityClaimed": false,
+    "shippingExportPresetAdded": false,
+    "sourceWitnessesRemainInRepository": true,
+    "sourceWitnessesRemainAccessibleInLooseFilesystem": true,
+    "sourceWitnessesIntentionallyExcludedFromStandardGodotPacks": true
+  },
+  "notes": [
+    "The accepted baseline has no shipping export preset. Its unchanged C# model loader uses System.IO and globalized loose files; finite pack tests do not establish a complete packaged game.",
+    "The eight ignored files are Unity YAML witnesses for source validation/conversion. Runtime models use the separate unchanged converted glTF/bin/PNG closure.",
+    "Fresh client resource import reused no asset import cache. Byte-identical accepted C# assemblies were reused only after source identity checks."
+  ]
+}
