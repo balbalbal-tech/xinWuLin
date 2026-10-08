@@ -1,0 +1,419 @@
+{
+  "schema": "DETACHED-GS-Shaolin-teacher-quotes-v1",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "teacherFaction": 1,
+  "teacherRoute": 4,
+  "skills": [
+    {
+      "skillId": 33,
+      "name": "少林罗汉功",
+      "configuredMaxLevel": 10,
+      "teacherMaxLevel": 10,
+      "relationship": 0,
+      "prerequisites": [],
+      "keypoints": [
+        {
+          "skillLevel": 1,
+          "playerLevel": 10,
+          "experience": 300,
+          "displayedReputation": 0
+        },
+        {
+          "skillLevel": 2,
+          "playerLevel": 11,
+          "experience": 50,
+          "displayedReputation": 0
+        },
+        {
+          "skillLevel": 10,
+          "playerLevel": 27,
+          "experience": 0,
+          "displayedReputation": 0
+        }
+      ]
+    },
+    {
+      "skillId": 34,
+      "name": "七宝神照心法",
+      "configuredMaxLevel": 10,
+      "teacherMaxLevel": 10,
+      "relationship": 0,
+      "prerequisites": [
+        {
+          "skillId": 33,
+          "effectiveLevel": 1
+        }
+      ],
+      "keypoints": [
+        {
+          "skillLevel": 1,
+          "playerLevel": 10,
+          "experience": 1000,
+          "displayedReputation": 0
+        },
+        {
+          "skillLevel": 2,
+          "playerLevel": 12,
+          "experience": 200,
+          "displayedReputation": 0
+        },
+        {
+          "skillLevel": 10,
+          "playerLevel": 28,
+          "experience": 0,
+          "displayedReputation": 0
+        }
+      ]
+    },
+    {
+      "skillId": 35,
+      "name": "罗汉拳",
+      "configuredMaxLevel": 7,
+      "teacherMaxLevel": 7,
+      "relationship": 0,
+      "prerequisites": [
+        {
+          "skillId": 34,
+          "effectiveLevel": 1
+        }
+      ],
+      "keypoints": [
+        {
+          "skillLevel": 1,
+          "playerLevel": 12,
+          "experience": 1500,
+          "displayedReputation": 30
+        },
+        {
+          "skillLevel": 2,
+          "playerLevel": 15,
+          "experience": 1200,
+          "displayedReputation": 30
+        },
+        {
+          "skillLevel": 7,
+          "playerLevel": 30,
+          "experience": 0,
+          "displayedReputation": 30
+        }
+      ]
+    },
+    {
+      "skillId": 36,
+      "name": "迦叶腿",
+      "configuredMaxLevel": 7,
+      "teacherMaxLevel": 7,
+      "relationship": 0,
+      "prerequisites": [
+        {
+          "skillId": 34,
+          "effectiveLevel": 2
+        }
+      ],
+      "keypoints": [
+        {
+          "skillLevel": 1,
+          "playerLevel": 15,
+          "experience": 2000,
+          "displayedReputation": 50
+        },
+        {
+          "skillLevel": 2,
+          "playerLevel": 18,
+          "experience": 1500,
+          "displayedReputation": 50
+        },
+        {
+          "skillLevel": 7,
+          "playerLevel": 33,
+          "experience": 0,
+          "displayedReputation": 50
+        }
+      ]
+    },
+    {
+      "skillId": 37,
+      "name": "慧眼咒",
+      "configuredMaxLevel": 6,
+      "teacherMaxLevel": 6,
+      "relationship": 0,
+      "prerequisites": [
+        {
+          "skillId": 33,
+          "effectiveLevel": 5
+        }
+      ],
+      "keypoints": [
+        {
+          "skillLevel": 1,
+          "playerLevel": 22,
+          "experience": 10000,
+          "displayedReputation": 100
+        },
+        {
+          "skillLevel": 2,
+          "playerLevel": 25,
+          "experience": 4000,
+          "displayedReputation": 100
+        },
+        {
+          "skillLevel": 6,
+          "playerLevel": 37,
+          "experience": 0,
+          "displayedReputation": 100
+        }
+      ]
+    },
+    {
+      "skillId": 38,
+      "name": "韦陀拳",
+      "configuredMaxLevel": 9,
+      "teacherMaxLevel": 9,
+      "relationship": 0,
+      "prerequisites": [
+        {
+          "skillId": 35,
+          "effectiveLevel": 4
+        }
+      ],
+      "keypoints": [
+        {
+          "skillLevel": 1,
+          "playerLevel": 28,
+          "experience": 20000,
+          "displayedReputation": 300
+        },
+        {
+          "skillLevel": 2,
+          "playerLevel": 30,
+          "experience": 3000,
+          "displayedReputation": 300
+        },
+        {
+          "skillLevel": 9,
+          "playerLevel": 44,
+          "experience": 0,
+          "displayedReputation": 300
+        }
+      ]
+    },
+    {
+      "skillId": 39,
+      "name": "文殊出云腿",
+      "configuredMaxLevel": 9,
+      "teacherMaxLevel": 9,
+      "relationship": 0,
+      "prerequisites": [
+        {
+          "skillId": 36,
+          "effectiveLevel": 4
+        }
+      ],
+      "keypoints": [
+        {
+          "skillLevel": 1,
+          "playerLevel": 31,
+          "experience": 28000,
+          "displayedReputation": 500
+        },
+        {
+          "skillLevel": 2,
+          "playerLevel": 33,
+          "experience": 4000,
+          "displayedReputation": 500
+        },
+        {
+          "skillLevel": 9,
+          "playerLevel": 47,
+          "experience": 0,
+          "displayedReputation": 500
+        }
+      ]
+    },
+    {
+      "skillId": 40,
+      "name": "罗汉阵",
+      "configuredMaxLevel": 6,
+      "teacherMaxLevel": 6,
+      "relationship": 0,
+      "prerequisites": [
+        {
+          "skillId": 37,
+          "effectiveLevel": 4
+        }
+      ],
+      "keypoints": [
+        {
+          "skillLevel": 1,
+          "playerLevel": 37,
+          "experience": 60000,
+          "displayedReputation": 600
+        },
+        {
+          "skillLevel": 2,
+          "playerLevel": 40,
+          "experience": 20000,
+          "displayedReputation": 600
+        },
+        {
+          "skillLevel": 6,
+          "playerLevel": 52,
+          "experience": 0,
+          "displayedReputation": 600
+        }
+      ]
+    },
+    {
+      "skillId": 41,
+      "name": "大须弥掌",
+      "configuredMaxLevel": 7,
+      "teacherMaxLevel": 7,
+      "relationship": 0,
+      "prerequisites": [
+        {
+          "skillId": 38,
+          "effectiveLevel": 6
+        }
+      ],
+      "keypoints": [
+        {
+          "skillLevel": 1,
+          "playerLevel": 44,
+          "experience": 140000,
+          "displayedReputation": 800
+        },
+        {
+          "skillLevel": 2,
+          "playerLevel": 47,
+          "experience": 40000,
+          "displayedReputation": 800
+        },
+        {
+          "skillLevel": 7,
+          "playerLevel": 62,
+          "experience": 0,
+          "displayedReputation": 800
+        }
+      ]
+    },
+    {
+      "skillId": 42,
+      "name": "无影脚",
+      "configuredMaxLevel": 9,
+      "teacherMaxLevel": 9,
+      "relationship": 0,
+      "prerequisites": [
+        {
+          "skillId": 39,
+          "effectiveLevel": 6
+        }
+      ],
+      "keypoints": [
+        {
+          "skillLevel": 1,
+          "playerLevel": 48,
+          "experience": 180000,
+          "displayedReputation": 1000
+        },
+        {
+          "skillLevel": 2,
+          "playerLevel": 50,
+          "experience": 30000,
+          "displayedReputation": 1000
+        },
+        {
+          "skillLevel": 9,
+          "playerLevel": 64,
+          "experience": 0,
+          "displayedReputation": 1000
+        }
+      ]
+    },
+    {
+      "skillId": 43,
+      "name": "少林龙爪手",
+      "configuredMaxLevel": 7,
+      "teacherMaxLevel": 7,
+      "relationship": 0,
+      "prerequisites": [
+        {
+          "skillId": 40,
+          "effectiveLevel": 4
+        }
+      ],
+      "keypoints": [
+        {
+          "skillLevel": 1,
+          "playerLevel": 55,
+          "experience": 500000,
+          "displayedReputation": 3000
+        },
+        {
+          "skillLevel": 2,
+          "playerLevel": 58,
+          "experience": 200000,
+          "displayedReputation": 3000
+        },
+        {
+          "skillLevel": 7,
+          "playerLevel": 73,
+          "experience": 0,
+          "displayedReputation": 3000
+        }
+      ]
+    },
+    {
+      "skillId": 44,
+      "name": "如来神掌",
+      "configuredMaxLevel": 1,
+      "teacherMaxLevel": 5,
+      "relationship": 1,
+      "prerequisites": [
+        {
+          "skillId": 41,
+          "effectiveLevel": 7
+        },
+        {
+          "skillId": 42,
+          "effectiveLevel": 9
+        },
+        {
+          "skillId": 43,
+          "effectiveLevel": 7
+        }
+      ],
+      "keypoints": [
+        {
+          "skillLevel": 1,
+          "playerLevel": 80,
+          "experience": 20000000,
+          "displayedReputation": 10000
+        },
+        {
+          "skillLevel": 2,
+          "playerLevel": 81,
+          "experience": 0,
+          "displayedReputation": 10000
+        },
+        {
+          "skillLevel": 3,
+          "playerLevel": 82,
+          "experience": 0,
+          "displayedReputation": 10000
+        },
+        {
+          "skillLevel": 4,
+          "playerLevel": 83,
+          "experience": 0,
+          "displayedReputation": 10000
+        },
+        {
+          "skillLevel": 5,
+          "playerLevel": 84,
+          "experience": 0,
+          "displayedReputation": 10000
+        }
+      ]
+    }
+  ]
+}

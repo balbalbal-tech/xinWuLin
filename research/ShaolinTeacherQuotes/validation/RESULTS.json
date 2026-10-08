@@ -1,0 +1,30 @@
+{
+  "schema": "detached-shaolin-teacher-validation-v1",
+  "utc": "2026-10-08T10:06:33.094968+00:00",
+  "status": "PASS",
+  "sourceAndWitnessChecks": 3262,
+  "sourceBlobs": 4,
+  "teacherRows": 12,
+  "admittedQuoteRows": 11,
+  "finiteVectors": 87,
+  "unitAssertions": 4825,
+  "gateCombinations": 1392,
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "command": "DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER=1 MSBUILDDISABLENODEREUSE=1 bash scripts/verify.sh",
+  "runtimeAdmission": false,
+  "productionFilesChanged": false,
+  "originalGsExecuted": false,
+  "freshFullElfVerification": false,
+  "serverOrGodotRun": false,
+  "sourceMaximumConflict": {
+    "skillId": 44,
+    "configuredMaximum": 1,
+    "teacherMaximum": 5,
+    "behavior": "refused"
+  },
+  "mainSourceSha256": "fcf3593cfbf0abf20381e91545e9f11852c34814255738e418b4d076e8003f79",
+  "testSourceSha256": "55166f19ae4dceed5e769ba487efe150382e43b993c21a72fe6046fdd5bc8a46",
+  "boundCatalogSha256": "13894f7f5224058878ab13e799148bbd0ec29c15bbe230c18d6737c25194f7ec",
+  "publicProjection": "Exact tested C# and source/catalog/vector bytes; documented path-only witness text sanitization; raw logs excluded."
+}
