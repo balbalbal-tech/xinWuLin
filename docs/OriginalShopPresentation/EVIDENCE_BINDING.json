@@ -1,0 +1,81 @@
+{
+  "schema": "original-shop-presentation-evidence-v1",
+  "scope": "isolated read-only component; no production merchant entry, transaction, host, network or save",
+  "verifiedAtUtc": "2026-10-08T10:23:53.307646+00:00",
+  "checks": {
+    "source": 413,
+    "model": 76,
+    "nativeDisplayUi": 71,
+    "exactByteGitRoundtrip": 3
+  },
+  "build": {
+    "modelWarnings": 0,
+    "modelErrors": 0,
+    "uiWarnings": 0,
+    "uiErrors": 0,
+    "graphicalExitCode": 0
+  },
+  "viewportPixels": [
+    1180,
+    812
+  ],
+  "originalMerchantsAdmitted": 0,
+  "originalOffersAdmitted": 0,
+  "sourceFiles": {
+    "client/Business/OriginalShopPresentation.cs": "090e1fd1d344ea403391a6611db2d2ff9c8bbd2dc67315e71782b60ea185a803",
+    "client/QA/OriginalShopPresentationProbe.cs": "1459f574be0903862a4d455daaf567a3ec0142f265dc3f22d2313f2301bab40e",
+    "client/QA/OriginalShopPresentationProbe.tscn": "73eb408e559f0430a2d959eca9c2e6415368e23ddb21f76ecc91382923977f94",
+    "client/QA/OriginalShopUiFixture.cs": "0337f9187116056ef6dafd51988baafe872020d67871b5d4f91675df3f78384b",
+    "client/UI/OriginalShopPresentationView.cs": "db1942195235c54eb5d70a060d75f7f38abba355606615b985b1338ac1ab8758",
+    "client/UI/SourceFormScope.cs": "0cce03581c39f038df5542b9894bcc99a2f19b52f1edf4c1dc6c860d4bac8496",
+    "client/assets/ui/source/.gitattributes": "615b595f6acd68c42c67277c7bf51bd5e1562bf2d704cfb225e5d4ef52fda416",
+    "client/assets/ui/source/LegacyBuyCostForm.json": "0b83a9672361313c14f6a59432b22c703415f7fe7070d9292b1816be09012626",
+    "client/assets/ui/source/LegacyNpcBackBuyForm.json": "1e03af4a70558a12649cfacff12c4986dc5b58ff13eddc422539256384fae614",
+    "client/assets/ui/source/LegacyNpcStoreForm.json": "17aa09cf015629d50da699da50a79ba7b8216379d30891c583eb2dbcae5aff17"
+  },
+  "compiledBinaries": {
+    "OriginalShopProbe.dll": {
+      "sha256": "5b3046b21ae6177a923fd7a968a0aa0087673e299b5f099d8f49741b06a71ed9",
+      "bytes": 156672,
+      "published": false
+    },
+    "OriginalShopProbe.pdb": {
+      "sha256": "f6d54479081bafc123b7918f2a7e5f811d4007b6db40cda2dad2e74d9ecfc233",
+      "bytes": 78676,
+      "published": false
+    },
+    "OriginalShopPresentation.Tests.dll": {
+      "sha256": "85dfb4eb68ee3e2ad9aab47b9fe87284b280836a1aff98752028205c5eb09257",
+      "bytes": 37376,
+      "published": false
+    },
+    "OriginalShopPresentation.Tests.pdb": {
+      "sha256": "2f7647fed8850f1716f0ad5a1299ef36793f4006d279d6cc00b9b9663a3ec5f5",
+      "bytes": 16148,
+      "published": false
+    }
+  },
+  "sanitizedReports": {
+    "docs/OriginalShopPresentation/verification/autocrlf-roundtrip.json": "34951aac7bc0f71be3ee60adb6d4ec61de406160fa091856ae31ed4e57d7b519",
+    "docs/OriginalShopPresentation/verification/model-test.json": "c123cc24a018ad4b767f930ecea6b9d5c5a4f2e05513b815e2640d5d1f23b78b",
+    "docs/OriginalShopPresentation/verification/runtime-inputs.json": "0efc078ad979ec0f71de635b31ed6066f529019183fa4439a1b5a45c885ed5df",
+    "docs/OriginalShopPresentation/verification/source-check.json": "7696eb0017e9aaf228e8aee4661dafd239d99f7509b096e0256705cf9736a6ed",
+    "docs/OriginalShopPresentation/verification/ui-engine.log": "09602cd312cc0b7f08190e8fdd01ab299dcb1624b678c7fede2d88d1348ce411",
+    "docs/OriginalShopPresentation/verification/ui-report.json": "71040b5ba6048967dfc1e907aa8f57f89b4fc05375ddfba0151ec544cc607d56"
+  },
+  "visuallyReviewedScreenshots": {
+    "docs/OriginalShopPresentation/screenshots/01-store-synthetic-ui.png": "8b68322fdd111d85a8516666219f2a4e29e55d8197d74c862921f0a98e75d3e9",
+    "docs/OriginalShopPresentation/screenshots/02-cost-synthetic-ui.png": "4ea7fed5e627010331e8c6f403e0df5fca32ccc7609d26ac0942ce80e003020d",
+    "docs/OriginalShopPresentation/screenshots/03-buyback-unbound-source-layout.png": "0fbba7b52f427ec5d06601a65453a2d81529c78017a1f52c5d50e1eaa419c27d"
+  },
+  "excluded": [
+    "root README",
+    "root/global .gitattributes",
+    "machine-local harnesses/manifests",
+    "failed/superseded runs",
+    "bin/obj/cache directories",
+    "compiled binaries",
+    "raw source archives",
+    "host/save/account fixtures"
+  ]
+}

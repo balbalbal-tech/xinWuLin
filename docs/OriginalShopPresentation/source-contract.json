@@ -1,0 +1,31 @@
+{
+  "schema": "original-shop-presentation-v1",
+  "scope": "read-only reusable UI component; no production merchant wiring",
+  "baseline": "candidate-second-gameplay-integration-20261008",
+  "admittedOriginalMerchants": [],
+  "admittedOriginalOffers": [],
+  "canTransact": false,
+  "sourceGraphs": {
+    "NpcStoreForm": 133,
+    "BuyCostForm": 28,
+    "NpcBackBuyForm": 25
+  },
+  "clientJoinSha256": "fa60d3a52b14739b1e3bcdb0b5155fe87c86802379e7629c09680e74a3bc8624",
+  "syntheticUiFixtureIsStockEvidence": false,
+  "productionOpenFormAdapter": null,
+  "inventoryOwner": "existing ordinary inventory controller; not bound here",
+  "cashOwner": "existing ordinary actor authority; not bound here",
+  "blockedEdges": [
+    "Sale to native stock identity/index",
+    "buysell/goods quantity defaults",
+    "authoritative currency/price/transaction rules",
+    "native stock to client uiType/row Id via server OpenForm",
+    "prototype ambiguity/unavailable rows",
+    "existing actor/session/inventory/cash integration"
+  ],
+  "sourceInputs": [
+    "analysis-inputs/ordinary-shop-source-20261008",
+    "analysis-inputs/shop-client-join-20261008",
+    "analysis-inputs/shop-stock-reconciliation-20261008"
+  ]
+}
