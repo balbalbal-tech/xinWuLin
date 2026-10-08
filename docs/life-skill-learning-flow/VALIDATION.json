@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "baselineCommit": "e921b5756b3ece7de53b45396c004fe12f86dbda",
+  "productionChanges": 0,
+  "acceptedScope": "Fresh normal male/female family1 NEW crafting adoption -> production TCP saved actor/crafting state -> original retained list -> entirely new host/client password relog",
+  "counts": {
+    "male": {
+      "learnUi": 50,
+      "coldUi": 37,
+      "runner": 32,
+      "clientExitCodes": [
+        0,
+        0
+      ],
+      "hostExitCodes": [
+        0,
+        0
+      ]
+    },
+    "female": {
+      "learnUi": 50,
+      "coldUi": 37,
+      "runner": 32,
+      "clientExitCodes": [
+        0,
+        0
+      ],
+      "hostExitCodes": [
+        0,
+        0
+      ]
+    }
+  },
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "sameBinaries": {
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "2711d7526d42eaa2f58c47901f18a610a7d26bc33624f8c77b24aa54b7a5859b",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "18b50c0525d4aa121c0c86b6eb6226150d7c9adc09d7f6e43cb6c9d5e9d9dff4",
+    "libbusiness_lua.so": "50a787f0c7d470028fcc31b5534c17ed3ba01ea3f11e88f96d075bd1af2eec4f",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll": "cfa9e8fe496a2e8dd1ff7a62e94b7c5a28ea60e54c5fc59c1a1e154214de8a2d",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "cfa9e8fe496a2e8dd1ff7a62e94b7c5a28ea60e54c5fc59c1a1e154214de8a2d"
+  },
+  "preservedExactlyAcrossColdRelog": [
+    "sole life skill 1/1/1/0",
+    "crafting adoption revisions",
+    "one completed recipe1 receipt",
+    "stamina98",
+    "product instance identity",
+    "full inventory",
+    "tasks"
+  ],
+  "sourceProof": "Existing tests/LifeSkillJournal/verify_sources.py passed before and after runtime; original CRLF/Git blob/-text, pinned GS category inputs and resource closure unchanged",
+  "visualQa": "Reviewed standalone male learned and female cold screenshots; original empty title absent with learned row; exact name/level/maximum visible. Existing source category-label crowding is unchanged.",
+  "attempts": {
+    "r1": "Passed both genders:46 learn UI +34 cold UI +32 runner each. Later added explicit no-stale-empty-title assertion.",
+    "r2": "Client build passed; first male client exited early after fresh account creation and before map-loaded/assertions, without engine/test error text. This older runner did not persist numeric child exit, so cause and numeric status remain unknown. Preserved logs; no production diagnosis made.",
+    "r3": "Final same-binary male/female passed; numeric host/client exits0. Initial build-server shutdown stalled then failed; later cleanup succeeded. Native process snapshot contains no live host/Godot."
+  },
+  "limits": [
+    "No ordinary skill3 learning; its existing source route requires level20 and explicit NPC grant not present on normal actors",
+    "No imported profile, direct player-state mutation, unknown namespace or source-map expansion",
+    "No original GS executable, NPC16, Lua4 or Windows runtime execution",
+    "No crash/power-loss consistency proof; host/client fully restarted after acknowledged durable completed craft and logout",
+    "No unrelated historical suite rerun or full-parity claim"
+  ],
+  "engineWarnings": "Existing llvmpipe V-Sync unsupported warning only; strict ERROR/FAILED gate clean",
+  "finalAttempt": "r3; new-process male/female runs on the same final client and host binaries",
+  "sourceSha256": {
+    "client/QA/BusinessMain.LifeSkillLearningLive.cs": "f2687ba07296ba5a867dd9093dfd5d1792b6d66c5b281e970fc6ef2e1d8fefcb",
+    "client/QA/LifeSkillLearningLiveAcceptance.cs": "442bd36527a2803d303729597ee1f09477d05a208bcdcd72032508def3d69fc3",
+    "client/QA/LifeSkillLearningLiveAcceptance.tscn": "27218ad886b0f7a644bbabe4ed2f9b68bc0f19b67b51cdc53509b9cc1050f0ea",
+    "client/QA/run_life_skill_learning_live.py": "4c1fb518b518467c54fa5df32c07ca615f56945902a292d17e7de1f0a8f6e88d"
+  },
+  "entryScript": {
+    "path": "scripts/check-life-skill-learning-live.sh",
+    "sha256": "33227ce24843320a707c60f91bc6412766b5e0912fa85ccdd3b5bdb2e5312ee8",
+    "validation": "Final shell syntax passed. Its project builds and final Python runner were exercised separately; UseSharedCompilation=false was added afterward as a build-process cleanup safeguard. No claim of rerunning the exact final shell wrapper."
+  },
+  "sourceBinding": "The two acceptance C# files were built before r2 and unchanged in r3; final 50/37 marker counts include the no-stale-title assertion. Both r3 genders verified before/after DLL digests. Runner SHA-256 names the code that captured all final numeric exits."
+}
