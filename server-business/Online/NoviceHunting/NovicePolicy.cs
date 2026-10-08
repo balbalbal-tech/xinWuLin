@@ -14,6 +14,7 @@ internal sealed class StoredNoviceHunting
     [JsonRequired] public List<StoredRabbit> Rabbits {get;set;}=[];
     [JsonRequired] public List<RabbitHit> Hits {get;set;}=[];
     [JsonRequired] public long NextAttackUnixMs {get;set;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public StoredLiveRabbitCombat? Combat {get;set;}
 }
 internal sealed class StoredRabbit
 {
@@ -63,7 +64,7 @@ internal static class NovicePolicy
     {
         var n=p.NoviceHunting;
         if(n is null){if(Enumerable.Range(279,4).Any(id=>complete(id)||active(id)!=0))throw new InvalidDataException("novice_adoption_required");return;}
-        if(n.Version!=1||n.PolicyId!=Id||n.SourceCatalogSha256!=NoviceCatalog.Sha256||n.CharacterId!=p.CharacterId||n.Generation!=p.CharacterGeneration||p.StarterTown?.Completions.ContainsKey(278)!=true||n.Acceptances is null||n.Completions is null||n.Acceptances.Count is <1 or >4||!n.Acceptances.ContainsKey(279)||n.Completions.Count>4||n.Acceptances.Keys.Any(id=>!IsTask(id))||n.Completions.Keys.Any(id=>!IsTask(id)))throw new InvalidDataException("novice_schema");
+        if(!((n.Version==1&&n.PolicyId==Id&&n.Combat is null)||(n.Version==2&&n.PolicyId==LiveRabbitPolicy.PolicyId&&n.Combat is not null))||n.SourceCatalogSha256!=NoviceCatalog.Sha256||n.CharacterId!=p.CharacterId||n.Generation!=p.CharacterGeneration||p.StarterTown?.Completions.ContainsKey(278)!=true||n.Acceptances is null||n.Completions is null||n.Acceptances.Count is <1 or >4||!n.Acceptances.ContainsKey(279)||n.Completions.Count>4||n.Acceptances.Keys.Any(id=>!IsTask(id))||n.Completions.Keys.Any(id=>!IsTask(id)))throw new InvalidDataException("novice_schema");
         long last=p.StarterTown.Completions[278].PlayerRevision;
         foreach(int id in Enumerable.Range(279,4))
         {
@@ -77,7 +78,7 @@ internal static class NovicePolicy
             if(id==282&&c.Consumed.Any(i=>p.OrdinaryCrafting!.Receipts.Single(r=>r.Status=="completed"&&r.ItemInstanceId==i.InstanceId).TerminalPlayerRevision>=c.Revision))throw new InvalidDataException("novice_loaf_production_order");
             last=c.Revision;
         }
-        ValidateRabbits(p,n);
+        if(n.Version==1)ValidateRabbits(p,n);else LiveRabbitPolicy.ValidateHunting(p);
         if(n.Completions.TryGetValue(279,out var tailTurnIn)&&tailTurnIn.Consumed.Any(i=>!n.Rabbits.Any(r=>r.ItemInstance==i.InstanceId&&r.PickupRevision>0&&r.PickupRevision<tailTurnIn.Revision)))throw new InvalidDataException("novice_tail_provenance");
         foreach(var i in p.Inventory.Items.Values.Where(i=>i.SourceCatalogSha256==NoviceCatalog.Sha256))
             if(!(IsTail(i)&&n.Rabbits.Any(r=>r.ItemInstance==i.InstanceId&&r.PickupRevision>0)||IsHeadgear(i)&&n.Completions.TryGetValue(281,out var gift)&&gift.GrantedItem==i.InstanceId))throw new InvalidDataException("novice_item_provenance");

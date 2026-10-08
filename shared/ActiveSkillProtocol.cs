@@ -7,8 +7,12 @@ public static class ActiveSkillOp
 {
     public const ushort StateRequest=2140,State=2141,Cast=2142,Reply=2143,Changed=2144;
 }
+public sealed record OwnedRabbitTargetRef(string PolicyId,string Kind,uint CharacterId,int CharacterGeneration,
+    long Admission279Revision,int LocalId,int TargetGeneration,int GsMap,int ClientMap);
+
 public sealed record ActiveSkillCastRequest:Versioned
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OwnedRabbitTargetRef? RabbitTarget{get;init;}
     // Preserve historical QA intent hashes when these optional ordinary fences
     // were absent. Real ordinary casts must provide both through host admission.
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? MovementSession{get;init;}
@@ -23,7 +27,10 @@ public sealed record ActiveSkillCastRequest:Versioned
     [JsonRequired] public int SkillLevel{get;init;}
 }
 public sealed record ActiveSkillTarget(long EntityId,int Generation,long Revision,int ModelResource,
-    int Hp,int MaxHp,string Lifecycle,Vec3 Position,int FetterCount,int StateFlags,long FetterDeadlineMs);
+    int Hp,int MaxHp,string Lifecycle,Vec3 Position,int FetterCount,int StateFlags,long FetterDeadlineMs)
+{
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OwnedRabbitTargetRef? RabbitTarget{get;init;}
+}
 
 // A Damage event is the sole numerical HP result. Hurt is a distinct cue with
 // the SAME result, never an additional subtraction. Death requires terminal HP0.
@@ -36,6 +43,8 @@ public sealed record ActiveSkillEvent(long EventId,string CastId,string Kind,
     int Damage,int HpBefore,int HpAfter,int GasBefore,int GasAfter,
     int FetterCount,int StateFlags,long FetterDeadlineMs,string CompatibilityPolicy)
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public OwnedRabbitTargetRef? RabbitTarget{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public long PlayerRevision{get;init;}
     public string ImpactId { get; init; } = "";
     public int StageSlot { get; init; }
     public string TerminalReason { get; init; } = "";
@@ -69,6 +78,7 @@ public sealed record ActiveSkillState:Versioned
     public long PendingImpactAtMs{get;init;}
     public long LastEventId{get;init;}
     public ActiveSkillTarget? Target{get;init;}
+    public IReadOnlyList<ActiveSkillTarget> RabbitTargets{get;init;}=[];
     public IReadOnlyList<ActiveSkillEvent> Events{get;init;}=[];
 }
 public sealed record ActiveSkillReply:Versioned

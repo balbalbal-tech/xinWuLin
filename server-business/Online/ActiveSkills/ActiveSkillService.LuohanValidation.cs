@@ -1,9 +1,16 @@
 using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.Shared;
+using Jianxia2.BusinessHost.NoviceHunting;
 namespace Jianxia2.BusinessHost.ActiveSkills;
 
 internal sealed partial class ActiveSkillService
 {
+    internal static void ValidateCapturedWholeOwner(OnlineState historical,uint id)
+    {
+        if(historical.AdventurePlayers[id].NoviceHunting?.Combat is not null||historical.ActiveSkills[id].OrdinaryTraining is null)
+            throw new InvalidDataException("rabbit_captured_practice_owner_required");
+        ValidateWholeOwner(historical,id,historical.ActiveSkills[id]);
+    }
     private static void RequireWhole([System.Diagnostics.CodeAnalysis.DoesNotReturnIf(false)] bool condition,string code){if(!condition)throw new InvalidDataException("luohan_"+code);}
     private static void ValidateWholeProfile(LuohanQaProfile p)
     {
@@ -28,7 +35,8 @@ internal sealed partial class ActiveSkillService
         RequireWhole(s.CharacterId==id&&(ordinary||s.Policy==LuohanWholePolicy.Id&&s.Provenance==LuohanWholePolicy.Provenance)&&
             state.Characters.TryGetValue(id,out var c)&&(ordinary||c.Account.StartsWith("qa35_",StringComparison.Ordinal))&&
             state.AdventurePlayers.ContainsKey(id)&&state.Gameplay.Actors.ContainsKey(id)&&!state.CombatSkills.ContainsKey(id),"owner");
-        var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];var t=s.Target;
+        var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];var t=s.Target;bool mixed=p.NoviceHunting?.Combat is not null;
+        if(mixed)LiveRabbitPolicy.ValidateOwner(state,id);
         RequireWhole(s.Generation==p.CharacterGeneration&&s.Generation==a.Generation&&s.Revision is >=1 and <=1000000&&
             s.Revision<=3+16*s.LastCastSequence&&s.InitialGas is >=0 and <=10&&s.LastCastSequence is >=0 and <=32&&
             (ordinary?s.Learned is{Count:1}:s.Learned is{Count:2}&&s.Learned.GetValueOrDefault(34) is{Id:34,BaseLevel:1,EffectiveLevel:1})&&
@@ -44,12 +52,18 @@ internal sealed partial class ActiveSkillService
             w.ExternalTargetDeath==w.TargetLifecycle.Any(x=>x.Reason=="external_target_death")&&w.TargetPresent==!w.TargetLifecycle.Any(x=>x.Reason=="target_despawned")&&
             w.TargetLifecycle.All(x=>x.ServerTimeMs>=0&&x.HpBefore>=0&&x.HpBefore<=q.TargetMaxHp&&x.HpAfter==(x.Reason=="external_target_death"?0:x.HpBefore)&&
                 x.Reason is "external_target_death" or "target_despawned"&&(x.PendingCastId==""||w.Casts!.Any(c=>c.CastId==x.PendingCastId&&c.TerminalReason==x.Reason))),"target_lifecycle_receipts");
-        int hp=q.TargetMaxHp,gas=s.InitialGas;long sequence=0,lastAccepted=-q.Clock.CooldownMs;
+        int hp=q.TargetMaxHp,practiceHp=q.TargetMaxHp,gas=s.InitialGas;long sequence=0,lastAccepted=-q.Clock.CooldownMs;
         uint probability=w.InitialProbabilitySeed,bytes=w.InitialByteSeed;List<ActiveSkillEvent> all=[];
         foreach(var cast in w.Casts!)
         {
-            var i=cast.Intent;RequireWhole(i is not null&&i.CastSequence==++sequence&&i.SkillId==35&&i.SkillLevel is >=1 and <=7&&(!ordinary||i.SkillLevel==1)&&
-                i.CasterGeneration==s.Generation&&i.TargetId==t!.Id&&i.TargetGeneration==t.Generation&&i.Version==1&&i.RequestId==""&&
+            var i=cast.Intent;bool rabbit=i?.RabbitTarget is not null;
+            RequireWhole(!rabbit||mixed,"rabbit_scope_promotion_required");
+            if(rabbit)RequireWhole(i!.RabbitTarget!.LocalId is >=1 and <=10&&i.RabbitTarget==LiveRabbitPolicy.Reference(p,i.RabbitTarget.LocalId),"rabbit_typed_reference");
+            long targetId=rabbit?i!.RabbitTarget!.LocalId:t!.Id;
+            int targetGeneration=rabbit?1:t!.Generation,targetMax=rabbit?50:q.TargetMaxHp;
+            hp=rabbit?LiveRabbitPolicy.HpAtRevision(p,(int)targetId,i!.PositionRevision):practiceHp;
+            RequireWhole(i is not null&&i.CastSequence==++sequence&&i.SkillId==35&&i.SkillLevel is >=1 and <=7&&(!ordinary||i.SkillLevel==1)&&
+                i.CasterGeneration==s.Generation&&i.TargetId==targetId&&i.TargetGeneration==targetGeneration&&i.Version==1&&i.RequestId==""&&
                 i.ExpectedRevision>0&&i.TargetRevision>0&&(!ordinary||i.MovementSession is{Length:OrdinaryCombatContract.MovementSessionHexLength}&&i.MovementSession.All(char.IsAsciiHexDigit)&&
                 i.PositionRevision>s.OrdinaryTraining!.ExpectedPlayerRevision&&i.PositionRevision<p.Revision)&&cast.CastId==$"35-{id}-{s.Generation}-{sequence}"&&cast.IntentSha256==Fingerprint(i)&&
                 cast.AcceptedMs>=0&&cast.AcceptedMs>=lastAccepted+q.Clock.CooldownMs&&AdventureInitialPolicy.PositionDomain(cast.CasterPosition)&&
@@ -83,7 +97,7 @@ internal sealed partial class ActiveSkillService
                 {RequireWhole(slot.Impact is null&&cast.TerminalReason=="child_target_rejected","rejected_slot");kinds.Add("StageRejected");}
                 else
                 {
-                    var expected=LuohanSource.Resolve(slot.Source!,q,hp,probability);RequireWhole(slot.Impact==expected,"impact_arithmetic");probability=expected.SeedAfter;
+                    var expected=LuohanSource.Resolve(slot.Source!,rabbit?RabbitCombatPolicy.Profile:q,hp,probability);RequireWhole(slot.Impact==expected,"impact_arithmetic");probability=expected.SeedAfter;
                     if(expected.Damage is{} d)
                     {
                         kinds.Add("Damage");kinds.Add("Hurt");
@@ -108,9 +122,10 @@ internal sealed partial class ActiveSkillService
             foreach(var e in cast.Events)
             {
                 RequireWhole(e.EventId>prev&&e.ServerTimeMs>=time&&e.EventId<=s.LastEventId&&e.CastId==cast.CastId&&e.CasterId==id&&e.CasterGeneration==s.Generation&&
-                    e.TargetId==t!.Id&&e.TargetGeneration==t.Generation&&e.RootSkillId==35&&e.SkillLevel is >=1 and <=7&&e.StageSkillId is 35 or 177 or 178&&
+                    e.TargetId==targetId&&e.TargetGeneration==targetGeneration&&e.RabbitTarget==i.RabbitTarget&&
+                    (rabbit?e.PlayerRevision>0&&e.PlayerRevision<=p.Revision:e.PlayerRevision==0)&&e.RootSkillId==35&&e.SkillLevel is >=1 and <=7&&e.StageSkillId is 35 or 177 or 178&&
                     e.SourcePresentationId==(e.StageSkillId==35?11069:0)&&e.CompatibilityPolicy==s.Policy&&e.Revision>=1&&e.Revision<=s.Revision&&
-                    e.GasBefore==cast.GasBefore&&e.GasAfter==cast.GasAfter&&e.HpBefore>=0&&e.HpBefore<=q.TargetMaxHp&&e.HpAfter>=0&&e.HpAfter<=e.HpBefore&&
+                    e.GasBefore==cast.GasBefore&&e.GasAfter==cast.GasAfter&&e.HpBefore>=0&&e.HpBefore<=targetMax&&e.HpAfter>=0&&e.HpAfter<=e.HpBefore&&
                     e.ImpactId==(e.StageSlot==0?"":$"{cast.CastId}:{e.StageSlot}")&&e.StateFlags is 0 or 2&&e.FetterCount is >=0 and <=96,"event");
                 RequireWhole(e.Kind switch{
                     "Cast"=>e.StageSlot==0&&e.StageSkillId==35&&e.SkillLevel==i.SkillLevel&&e.Lifecycle=="casting"&&e.Damage==0&&e.HpBefore==e.HpAfter,
@@ -125,25 +140,66 @@ internal sealed partial class ActiveSkillService
                 if(e.Kind=="FetterApplied")RequireWhole(e.FetterDeadlineMs==e.ServerTimeMs+q.Clock.FetterMs&&e.FetterCount>0&&e.StateFlags==2,"fetter_application");
                 if(e.Kind=="FetterExpired")RequireWhole(cast.Events.Any(x=>x.Kind=="FetterApplied"&&x.ImpactId==e.ImpactId&&e.ServerTimeMs>=x.FetterDeadlineMs)&&
                     cast.Events.Count(x=>x.Kind=="FetterExpired"&&x.ImpactId==e.ImpactId)==1,"fetter_expiry");
+                if(rabbit)
+                {
+                    if(e.Kind=="Cast")RequireWhole(e.PlayerRevision==i.PositionRevision+1&&e.Revision==i.ExpectedRevision+1,"rabbit_admission_event_revision");
+                    else if(e.StageSlot>0&&e.Kind!="FetterExpired")
+                    {
+                        var receipt=p.NoviceHunting!.Combat!.Receipts.Single(r=>r.Source?.Cast.CastId==cast.CastId&&r.Source.Slot==e.StageSlot);
+                        RequireWhole(e.PlayerRevision==receipt.Revisions.PlayerAfter&&e.Revision==receipt.Revisions.ActiveAfter,"rabbit_stage_event_revision");
+                    }
+                    else if(e.Kind=="Completed"&&cast.TerminalReason is "target_dead" or "resolved")
+                    {
+                        var receipt=p.NoviceHunting!.Combat!.Receipts.Last(r=>r.Source?.Cast.CastId==cast.CastId);
+                        RequireWhole(e.PlayerRevision==receipt.Revisions.PlayerAfter&&e.Revision==receipt.Revisions.ActiveAfter,"rabbit_completion_revision");
+                    }
+                    else RequireWhole(e.Revision>i.ExpectedRevision+1&&e.PlayerRevision>=i.PositionRevision+1,"rabbit_lifecycle_event_revision");
+                }
                 prev=e.EventId;time=e.ServerTimeMs;all.Add(e);
             }
+            if(!rabbit)practiceHp=hp;
         }
-        RequireWhole(t!.Hp==(w.ExternalTargetDeath?0:hp)&&p.CombatResources!.Gas==gas&&w.ProbabilitySeed==probability&&w.ByteSeed==bytes&&
+        RequireWhole(t!.Hp==(w.ExternalTargetDeath?0:practiceHp)&&p.CombatResources!.Gas==gas&&w.ProbabilitySeed==probability&&w.ByteSeed==bytes&&
             s.LastEventId==all.Count&&all.Select(e=>e.EventId).Order().SequenceEqual(Enumerable.Range(1,all.Count).Select(x=>(long)x))&&
             s.Events!.SequenceEqual(all.OrderBy(e=>e.EventId).TakeLast(128))&&s.CooldownUntilMs==(w.Casts!.Count==0?0:lastAccepted+q.Clock.CooldownMs)&&
             w.Casts.Count(c=>c.Status=="pending")== (s.PendingCastId.Length==0?0:1)&&
             (s.PendingCastId.Length==0||w.Casts.Any(c=>c.CastId==s.PendingCastId&&c.Status=="pending")),"authority_replay");
-        var liveFetters=new Dictionary<string,long>();
+        if(mixed)
+        {
+            long playerFloor=0,activeFloor=0;
+            foreach(var e in all.OrderBy(e=>e.EventId))
+            {
+                RequireWhole(e.Revision>=activeFloor,"mixed_event_active_revision_order");activeFloor=e.Revision;
+                long? observed=e.RabbitTarget is not null?e.PlayerRevision:
+                    e.Kind=="Cast"?w.Casts.Single(c=>c.CastId==e.CastId).Intent.PositionRevision+1:null;
+                if(observed is long revision)
+                {RequireWhole(revision>=playerFloor&&revision<=p.Revision,"mixed_event_player_revision_order");playerFloor=revision;}
+            }
+        }
+        var byTarget=new Dictionary<int,Dictionary<string,long>>();
         foreach(var e in all.OrderBy(e=>e.EventId))
         {
+            int key=e.RabbitTarget?.LocalId??0;
+            if(!byTarget.TryGetValue(key,out var liveFetters)){liveFetters=[];byTarget.Add(key,liveFetters);}
             if(e.Kind=="FetterApplied")RequireWhole(liveFetters.TryAdd(e.ImpactId,e.ServerTimeMs+q.Clock.FetterMs),"status_duplicate_application");
             if(e.Kind=="FetterExpired")RequireWhole(liveFetters.Remove(e.ImpactId,out long deadline)&&e.ServerTimeMs>=deadline,"status_expiry_order");
             if(e.Kind=="Death"||e.Kind=="Interrupted"&&e.TerminalReason is "external_target_death" or "target_despawned")liveFetters.Clear();
             RequireWhole(e.FetterCount==liveFetters.Count&&e.StateFlags==(liveFetters.Count==0?0:2)&&e.FetterDeadlineMs==(liveFetters.Count==0?0:liveFetters.Values.Max()),"event_status_projection");
         }
-        // A target can be retired after its cast completed, with a separate
-        // target-lifecycle receipt and no fabricated skill-impact event.
-        if(t.Hp==0||!w.TargetPresent)liveFetters.Clear();
-        RequireWhole(t.Fetters.OrderBy(f=>f.CastId).SequenceEqual(liveFetters.Select(f=>new StoredFetterApplication(f.Key,f.Value)).OrderBy(f=>f.CastId)),"fetter_authority");
+        var practiceFetters=byTarget.GetValueOrDefault(0)??[];
+        if(t.Hp==0||!w.TargetPresent)practiceFetters.Clear();
+        RequireWhole(t.Fetters.OrderBy(f=>f.CastId).SequenceEqual(practiceFetters.Select(f=>new StoredFetterApplication(f.Key,f.Value)).OrderBy(f=>f.CastId)),"fetter_authority");
+        if(mixed)
+        {
+            foreach(var rabbit in p.NoviceHunting!.Rabbits)
+            {
+                var facet=p.NoviceHunting.Combat!.Targets[rabbit.Id];
+                var expected=byTarget.GetValueOrDefault(rabbit.Id)??[];
+                if(rabbit.Hp==0)expected.Clear();
+                RequireWhole(facet.Fetters.OrderBy(f=>f.CastId).SequenceEqual(expected.Select(f=>new StoredFetterApplication(f.Key,f.Value)).OrderBy(f=>f.CastId))&&
+                    facet.FetterCount==expected.Count&&facet.StateFlags==(expected.Count==0?0:2)&&facet.FetterDeadlineMs==(expected.Count==0?0:expected.Values.Max()),"rabbit_fetter_authority");
+                RequireWhole(facet.Revision==1+p.NoviceHunting.Combat.Receipts.Count(r=>r.Target.LocalId==rabbit.Id)+all.Count(e=>e.RabbitTarget?.LocalId==rabbit.Id&&e.Kind=="FetterExpired"),"rabbit_target_revision");
+            }
+        }
     }
 }

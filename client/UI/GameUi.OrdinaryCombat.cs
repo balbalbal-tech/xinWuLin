@@ -115,10 +115,11 @@ public partial class GameUi
             owner.Position=new Vector2(owner.Position.X,nextY-label.Position.Y);nextY+=height+1;
         }
     }
-    public void UpdateOrdinaryCombatCast(ActiveSkillState? state,long remaining,bool selected,bool canCast,string notice)
+    public void UpdateOrdinaryCombatCast(ActiveSkillState? state,long remaining,bool selected,bool canCast,string notice,ActiveSkillTarget? selectedTarget=null)
     {
         _ordinarySkillCanCast=canCast;
-        OrdinaryCombatText=(state is null?"等待战斗状态同步":$"罗汉拳1级 · 练习怒气 {state.Gas}/{state.MaxGas} · 练习目标 {state.Target?.Hp}/{state.Target?.MaxHp}")+"\n"+notice;
+        var target=selectedTarget??state?.Target;
+        OrdinaryCombatText=(state is null?"等待战斗状态同步":$"罗汉拳1级 · 练习怒气 {state.Gas}/{state.MaxGas} · {(target?.RabbitTarget is not null?"小白兔":"练习目标")} {target?.Hp}/{target?.MaxHp}")+"\n"+notice;
         if(_ordinarySkillSlot is not {} slot||!GodotObject.IsInstanceValid(slot))return;
         slot.Visible=_ordinarySkillOwned;slot.TooltipText=OrdinaryCombatText+"\nNEW本地教学 · 点击目标选中，再点击技能图标\n177/178子特效未恢复";
         TextIn(slot,"$level","1");TextIn(slot,"$CDTime",remaining>0?$"{Math.Ceiling(remaining/100d)/10:0.0}":"");

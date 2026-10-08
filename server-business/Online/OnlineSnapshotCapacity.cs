@@ -45,6 +45,7 @@ internal static class OnlineSnapshotCapacity
     internal static long GrowthReserveBytes(OnlineState state) => checked((long)state.PlayerGrowth.Values.Count(PlayerGrowthService.Pending) * PlayerGrowthService.SnapshotGrowthReserveBytes);
 
     internal static long ActiveSkillReserveBytes(OnlineState state) =>
+        state.AdventurePlayers.Values.Sum(p => (long)(p.NoviceHunting?.Combat?.Targets.Values.Sum(f=>f.FetterCount)??0)*ActiveSkills.ActiveSkillService.WholeEventReserveBytes) +
         state.ActiveSkills.Values.Sum(s => s.Whole is not null ? ActiveSkills.ActiveSkillService.RemainingWholeReserve(s) :
             s.PendingCastId.Length != 0 || s.Target.FetterCount > 0 ? (long)ActiveSkills.ActiveSkillService.SnapshotReserveBytes : 0);
 

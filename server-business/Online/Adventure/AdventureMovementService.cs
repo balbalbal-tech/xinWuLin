@@ -99,8 +99,22 @@ internal sealed class AdventureMovementService
     {
         if (!TryContext(id, owner, out var player, out _, out var session, out _) || session.Waypoints.Count != 0 ||
             session.Generation != generation || player.CharacterGeneration != generation || player.Revision != afterRevision ||
-            afterRevision != beforeRevision + 1 || player.Position != position || session.ExpectedPosition != position) return false;
+            afterRevision != beforeRevision + 1 || session.ExpectedRevision != beforeRevision || player.Position != position || session.ExpectedPosition != position) return false;
         session.ExpectedRevision = afterRevision; return true;
+    }
+
+    // Read-only admission preflight used before staged spell cancellation. It
+    // changes no route, sequence, rate budget, position or canonical object.
+    internal string PrepareMoveCode(uint id,long owner,AdventureMoveRequest request,bool allowOwnedSpellCheckpoint=false)
+    {
+        if(!TryCommand(id,owner,request,out var player,out _,out var session,out string code))return code;
+        if(_dirty)return "movement_save_failed";
+        string? denial=CanMove(id,player);
+        if(denial is not null&&!(allowOwnedSpellCheckpoint&&denial=="world_save_pending"))return denial;
+        double window=_time.GetElapsedTime(session.RateStarted,_time.GetTimestamp()).TotalSeconds;
+        if(window is >=0 and <1&&session.RateCount>=10)return "movement_rate_limited";
+        if(session.Waypoints.Count==0&&_sessions.Values.Count(s=>s.Waypoints.Count>0)>=AdventureNavigation.MaximumMovingActors)return "movement_capacity";
+        return _navigation.TryPlan(player.Position,request.TargetX,request.TargetZ,out _,out code)?"":code;
     }
 
     internal AdventureMovementReply Move(uint selectedCharacter, long ownerToken, AdventureMoveRequest request)

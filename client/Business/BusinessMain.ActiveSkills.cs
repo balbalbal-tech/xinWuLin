@@ -10,7 +10,7 @@ public partial class BusinessMain
     private bool _activeSkillOpen;
     private readonly ActiveSkillCooldown _activeSkillCooldown=new(()=>checked((long)Time.GetTicksMsec()));
     private readonly ActiveSkillEventReceipts _activeSkillReceipts=new();
-    private sealed record ActiveSkillPending(string Id,ushort Opcode,long Epoch,uint Character,int Generation,string MovementSession,long PositionRevision,long Revision,long Sequence,long Target,int TargetGeneration);
+    private sealed record ActiveSkillPending(string Id,ushort Opcode,long Epoch,uint Character,int Generation,string MovementSession,long PositionRevision,long Revision,long Sequence,long Target,int TargetGeneration,OwnedRabbitTargetRef? RabbitTarget=null);
     internal Action<ActiveSkillState>? ActiveSkillObservedForQa {get;set;}
     internal Action<ActiveSkillEvent>? ActiveSkillEventObservedForQa {get;set;}
     private static bool IsActiveSkillRequest(ushort op)=>op is ActiveSkillOp.StateRequest or ActiveSkillOp.Cast;
@@ -18,7 +18,7 @@ public partial class BusinessMain
     {_ui.ActiveSkillsOpenRequested+=OpenActiveSkills;_ui.ActiveSkillsCloseRequested+=CloseActiveSkills;_ui.ActiveSkillCastRequested+=CastActiveSkill;}
     private void CloseActiveSkills()
     {
-        _activeSkillEpoch++;_activeSkillOpen=false;_ordinaryActiveSkill=false;_ordinaryTargetSelected=false;CancelOrdinaryTargetGesture();
+        _activeSkillEpoch++;_activeSkillOpen=false;_ordinaryActiveSkill=false;_ordinaryTargetSelected=false;_ordinaryRabbitSelection=null;CancelOrdinaryTargetGesture();
         if(_pendingActiveSkill is{} p)_pending.Remove(p.Id);
         _pendingActiveSkill=null;_activeSkillState=null;_activeSkillCursor=0;_activeSkillReceipts.Clear();_activeSkillCooldown.Clear();
         _adventure?.ClearActiveSkill();_ui?.CloseActiveSkills();
@@ -32,8 +32,8 @@ public partial class BusinessMain
         _cachedBusinessState?.CharacterId==_selected&&_adventureMovement is{Moving:false,Saved:true} m&&m.CharacterGeneration==_cachedBusinessState.Generation&&
         _pendingAdventureMovement is null&&_pendingActiveSkill is null&&_adventure.IsReady&&
         (op==ActiveSkillOp.StateRequest?(!_ordinaryActiveSkill||HasOrdinaryCombatOwnership):
-            _activeSkillState is{Enabled:true,Saved:true,Hp:>0,Target.Lifecycle:"alive"} s&&s.PendingCastId.Length==0&&_adventure.ActiveSkillReady&&_activeSkillCooldown.Ready&&
-            (_ordinaryActiveSkill?OrdinaryActiveSkillCurrent(s)&&_ordinaryTargetSelected&&s.Gas>=1&&!_ui.ModalOpen:s.IsolatedQaProfile));
+            _activeSkillState is{Enabled:true,Saved:true,Hp:>0} s&&CurrentActiveSkillTarget(s) is {Lifecycle:"alive"}&&s.PendingCastId.Length==0&&_adventure.ActiveSkillReady&&_activeSkillCooldown.Ready&&
+            (_ordinaryActiveSkill?OrdinaryActiveSkillCurrent(s)&&_ordinaryTargetSelected&&s.Gas>=1&&!_ui.ModalOpen&&_pendingNoviceHunting is null&&_pendingStarterStory is null:s.IsolatedQaProfile));
     private void OpenActiveSkills()
     {
         if(_ordinaryCombatState?.Enabled==true){OpenOrdinarySkills();return;}
@@ -44,13 +44,13 @@ public partial class BusinessMain
     }
     private void CastActiveSkill()
     {
-        if(!CanSendActiveSkill(ActiveSkillOp.Cast)||_activeSkillState is not{} s||s.Target is not{} t)return;
-        Send(ActiveSkillOp.Cast,new ActiveSkillCastRequest{MovementSession=_ordinaryActiveSkill?s.MovementSession:null,PositionRevision=_ordinaryActiveSkill?s.PositionRevision:0,CastSequence=s.NextCastSequence,ExpectedRevision=s.Revision,CasterGeneration=s.Generation,TargetId=t.EntityId,TargetGeneration=t.Generation,TargetRevision=t.Revision,SkillId=35,SkillLevel=s.SkillLevel});
+        if(!CanSendActiveSkill(ActiveSkillOp.Cast)||_activeSkillState is not{} s||CurrentActiveSkillTarget(s) is not{} t)return;
+        Send(ActiveSkillOp.Cast,new ActiveSkillCastRequest{RabbitTarget=t.RabbitTarget,MovementSession=_ordinaryActiveSkill?s.MovementSession:null,PositionRevision=_ordinaryActiveSkill?s.PositionRevision:0,CastSequence=s.NextCastSequence,ExpectedRevision=s.Revision,CasterGeneration=s.Generation,TargetId=t.EntityId,TargetGeneration=t.Generation,TargetRevision=t.Revision,SkillId=35,SkillLevel=s.SkillLevel});
     }
     private void TrackActiveSkillRequest(string id,ushort opcode)
     {
         if(!IsActiveSkillRequest(opcode))return;
-        _pendingActiveSkill=new(id,opcode,_activeSkillEpoch,_selected,_cachedBusinessState!.Generation,_adventureMovement!.Session,_adventureMovement.PositionRevision,_activeSkillState?.Revision??0,_activeSkillState?.NextCastSequence??0,_activeSkillState?.Target?.EntityId??0,_activeSkillState?.Target?.Generation??0);
+        _pendingActiveSkill=new(id,opcode,_activeSkillEpoch,_selected,_cachedBusinessState!.Generation,_adventureMovement!.Session,_adventureMovement.PositionRevision,_activeSkillState?.Revision??0,_activeSkillState?.NextCastSequence??0,_activeSkillState is {} s?CurrentActiveSkillTarget(s)?.EntityId??0:0,_activeSkillState is {} g?CurrentActiveSkillTarget(g)?.Generation??0:0,_ordinaryRabbitSelection);
         if(_ordinaryActiveSkill)RefreshOrdinaryCombatCast("等待服务器确认…");
         else _ui.ShowActiveSkills(_activeSkillState,"等待服务器确认…",true,_adventure.ActiveSkillReady);
     }
@@ -69,11 +69,13 @@ public partial class BusinessMain
         bool ordinaryOwnAdvance=_ordinaryActiveSkill&&reply is {Accepted:true,WasReplay:false}&&pending is {Opcode:ActiveSkillOp.Cast}&&state is not null&&
             _ordinaryCombatState is {} ordinaryOwner&&state.PlayerRevision==ordinaryOwner.PlayerRevision+1&&state.PositionRevision==pending.PositionRevision+1&&
             state.MovementSession==pending.MovementSession&&state.Revision==pending.Revision+1;
-        if(state is not null&&(_ordinaryActiveSkill?!OrdinaryActiveSkillCurrent(state,ordinaryOwnAdvance):state.Enabled&&!state.IsolatedQaProfile))return;
+        bool ordinaryStageAdvance=_ordinaryActiveSkill&&changed&&state is not null&&(CanObserveOrdinaryActiveAdvance(state)||CanObserveOrdinaryRabbitProjectionAdvance(state));
+        if(state is not null&&(_ordinaryActiveSkill?!OrdinaryActiveSkillCurrent(state,ordinaryOwnAdvance||ordinaryStageAdvance):state.Enabled&&!state.IsolatedQaProfile))return;
+        if(state is not null&&!ActiveSkillEnvelope.AgreesWithHunting(state,_rabbitTrainingState))return;
         if(state is not null&&!ActiveSkillEnvelope.Follows(state,_activeSkillState,_selected,actor.Generation))return;
         if(reply?.Accepted==true)
         {
-            if(state is null||state.Target is not{} t||state.NextCastSequence<=pending!.Sequence||t.EntityId!=pending.Target||t.Generation!=pending.TargetGeneration||!reply.WasReplay&&state.Revision<=pending.Revision)return;
+            if(state is null||ActiveSkillEnvelope.TargetFor(state,pending!.RabbitTarget) is not{} t||state.NextCastSequence<=pending!.Sequence||t.EntityId!=pending.Target||t.Generation!=pending.TargetGeneration||t.RabbitTarget!=pending.RabbitTarget||!reply.WasReplay&&state.Revision<=pending.Revision)return;
             if(!reply.WasReplay&&(reply.Events.Count!=1||reply.Events[0].Kind!="Cast"||reply.Events[0].CastId!=$"35-{_selected}-{actor.Generation}-{pending.Sequence}"||!state.Events.Contains(reply.Events[0])))return;
         }
         if(state is not null&&!_activeSkillCooldown.Observe(state))return;
@@ -82,11 +84,13 @@ public partial class BusinessMain
         bool baseline=_activeSkillState is null;
         var fresh=state.Events.Where(e=>e.EventId>_activeSkillCursor).ToArray();
         bool gap=!baseline&&state.LastEventId>_activeSkillCursor&&(fresh.Length==0||fresh[0].EventId!=_activeSkillCursor+1||fresh[^1].EventId!=state.LastEventId||fresh.Zip(fresh.Skip(1),(a,b)=>b.EventId==a.EventId+1).Any(x=>!x));
-        bool prepared=state.Enabled&&_adventure.PrepareActiveSkill(state);
+        if(baseline&&state.PendingCastId.Length>0)
+            _ordinaryRabbitSelection=state.Events.Single(e=>e.CastId==state.PendingCastId&&e.Kind=="Cast").RabbitTarget;
+        bool prepared=state.Enabled&&_adventure.PrepareActiveSkill(state,_ordinaryRabbitSelection);
         if(baseline||gap||reply?.WasReplay==true)
         {
             // Retained server history reconciles HP/lifecycle only, never replays a historical cast.
-            if(gap||reply?.WasReplay==true){_adventure.ClearActiveSkill();prepared=_adventure.PrepareActiveSkill(state);_activeSkillReceipts.Clear();}
+            if(gap||reply?.WasReplay==true){_adventure.ClearActiveSkill();prepared=_adventure.PrepareActiveSkill(state,_ordinaryRabbitSelection);_activeSkillReceipts.Clear();}
             _activeSkillCursor=state.LastEventId;
             if(prepared)
             {
@@ -99,11 +103,14 @@ public partial class BusinessMain
                 }
             }
         }
-        else
+        else if(state.Saved||_ordinaryRabbitSelection is null)
         {
-            int runningHp=_activeSkillState!.Target?.Hp??state.Target?.Hp??0;
+            int runningHp=CurrentActiveSkillTarget(_activeSkillState!)?.Hp??CurrentActiveSkillTarget(state)?.Hp??0;
             foreach(var e in fresh)
             {
+                // One selected presentation, but one global server event cursor. Events
+                // for another typed target are history and never become visual effects.
+                if(e.RabbitTarget!=_ordinaryRabbitSelection){_activeSkillCursor=e.EventId;continue;}
                 bool liveCast=e.Kind=="Cast"&&reply is{Accepted:true,WasReplay:false}&&reply.Events.Contains(e)&&e.CasterId==_selected&&e.CasterGeneration==actor.Generation;
                 bool admitted=_activeSkillReceipts.TryAdmit(e,ref runningHp,liveCast);
                 if(admitted&&prepared)
@@ -113,19 +120,28 @@ public partial class BusinessMain
                     {
                         ActiveSkillEventObservedForQa?.Invoke(e);
                         if(_ordinaryActiveSkill&&e.Kind is "Damage" or "Miss" or "Interrupted" or "Death")
-                            _ui.SetAdventureNotice(e.Kind switch{"Damage"=>$"罗汉拳命中 · 伤害 {e.Damage} · 目标气血 {e.HpAfter}","Miss"=>"罗汉拳未命中 · 服务端确认","Interrupted"=>"施放已中断 · 服务端确认",_=>"练习目标已击倒 · 无掉落"});
+                            _ui.SetAdventureNotice(e.Kind switch{"Damage"=>$"罗汉拳命中 · 伤害 {e.Damage} · 目标气血 {e.HpAfter}","Miss"=>"罗汉拳未命中 · 服务端确认","Interrupted"=>"施放已中断 · 服务端确认",_=>e.RabbitTarget is not null?"小白兔已击倒 · 点击倒地小白兔查看拾取":"练习目标已击倒 · 无掉落"});
                     }
                 }
                 _activeSkillCursor=e.EventId;
             }
             if(prepared)_adventure.SyncActiveSkillSnapshot(state,false);
         }
-        if(ordinaryOwnAdvance&&_ordinaryCombatState is {} updatedOwner)
+        if(state.Saved&&prepared&&state.PendingCastId.Length>0&&!_activeSkillReceipts.ContainsCast(state.PendingCastId))
+        {
+            // An admission checkpoint recovered after a save failure may seed only
+            // future events. Neither the old Chant nor old impacts are replayed.
+            var seed=state.Events.SingleOrDefault(e=>e.CastId==state.PendingCastId&&e.Kind=="Cast");
+            if(seed is not null&&seed.RabbitTarget==_ordinaryRabbitSelection&&_activeSkillReceipts.SeedPending(state))
+                _adventure.SeedActiveSkillPending(seed,state.Events.Where(e=>e.CastId==seed.CastId).ToArray());
+        }
+        if((ordinaryOwnAdvance||ordinaryStageAdvance)&&_ordinaryCombatState is {} updatedOwner)
             _ordinaryCombatState=updatedOwner with{PlayerRevision=state.PlayerRevision,PositionRevision=state.PositionRevision,Combat=state};
+        if(_rabbitSkillHandoff is {} handoff&&state.PlayerRevision>=handoff.AfterRevision)_rabbitSkillHandoff=null;
         _activeSkillState=state;
         string notice=!state.Enabled?"当前账号没有成熟隔离验证配置":!prepared?"原动作暂不支持此角色："+_adventure.ActiveSkillDiagnostic:
-            reply is{Accepted:false}?ActiveSkillNotice(reply.Code):gap?"事件历史已更新，展示已同步服务器状态":state.Target?.Lifecycle=="despawned"?"目标已离场 · 服务端确认":
-            state.Target?.Lifecycle=="dead"?"目标已击倒 · 服务端确认":state.PendingCastId.Length>0?"服务器已接受施放":_ordinaryActiveSkill? $"NEW本地教学 · 练习怒气 {state.Gas}/{state.MaxGas} · 目标气血 {state.Target?.Hp}/{state.Target?.MaxHp}":"服务端气血与怒气已同步";
+            reply is{Accepted:false}?ActiveSkillNotice(reply.Code):gap?"事件历史已更新，展示已同步服务器状态":CurrentActiveSkillTarget(state)?.Lifecycle=="despawned"?"目标已离场 · 服务端确认":
+            CurrentActiveSkillTarget(state)?.Lifecycle=="dead"?"目标已击倒 · 服务端确认":state.PendingCastId.Length>0?"服务器已接受施放":_ordinaryActiveSkill? $"NEW本地教学 · 练习怒气 {state.Gas}/{state.MaxGas} · 目标气血 {CurrentActiveSkillTarget(state)?.Hp}/{CurrentActiveSkillTarget(state)?.MaxHp}":"服务端气血与怒气已同步";
         RefreshActiveSkillUi(notice);
         if(_ordinaryActiveSkill&&reply is {Accepted:false})_ui.SetAdventureNotice(notice);
         ActiveSkillObservedForQa?.Invoke(state);

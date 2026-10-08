@@ -46,7 +46,7 @@ var baseline=JsonNode.Parse(WireJson.Encode(owned))!.AsObject();
 foreach(string branch in new[]{"","learned.0","combat","combat.target"})
 {
  JsonObject Locate(JsonObject root){JsonNode n=root;foreach(string p in branch.Split('.',StringSplitOptions.RemoveEmptyEntries))n=int.TryParse(p,out int i)?n[i]!:n[p]!;return n.AsObject();}
- foreach(string f in Locate(baseline).Select(p=>p.Key).ToArray()){var copy=baseline.DeepClone().AsObject();Locate(copy).Remove(f);Check(!JsonState(copy.ToJsonString()),"missing "+branch+"."+f);}
+ foreach(string f in Locate(baseline).Select(p=>p.Key).Where(f=>branch!="combat"||f!="rabbitTargets").ToArray()){var copy=baseline.DeepClone().AsObject();Locate(copy).Remove(f);Check(!JsonState(copy.ToJsonString()),"missing "+branch+"."+f);}
  var extra=baseline.DeepClone().AsObject();Locate(extra)["grantAllSkills"]=true;Check(!JsonState(extra.ToJsonString()),"unknown field "+branch);
 }
 Check(!JsonState(Encoding.UTF8.GetString(WireJson.Encode(owned)).Replace("\"version\":1","\"version\":1,\"version\":1")),"duplicate fields rejected");

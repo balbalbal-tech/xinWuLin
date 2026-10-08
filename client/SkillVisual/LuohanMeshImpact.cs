@@ -35,7 +35,7 @@ public partial class LuohanMeshImpact : Node3D
         _socket.GlobalBasis = Basis.Identity.Scaled(_socket.GlobalBasis.Scale);
         Reparent(_socket, false); Transform = Transform3D.Identity;
         GlobalBasis = Basis.Identity.Scaled(GlobalBasis.Scale);
-        // NEW fixed per-effect translation in the world-aligned, unit-scale root space.
+        // NEW model-specific fixed translation in the world-aligned, unit-scale root space.
         // Only this root moves. Every original child position and authored curve is retained.
         Position = Placement.Offset;
         PlacementDiagnostic = Placement.Id;

@@ -17,12 +17,16 @@ public sealed partial class BusinessServer
             Send(peer,ActiveSkillOp.State,view with{RequestId=requestId,Saved=view.Saved&&AllBusinessSaved});return;
         }
         var request=Read<ActiveSkillCastRequest>(packet);
+        _ = RetryHostWholeProposals();
         bool retry=_activeSkills?.HasCastSequence(id,request.CastSequence)==true;
         string code=_activeSkills is null?"active_skill_not_enabled":!HasLiveIdentity(peer)?"active_owner_required":
             retry?"":!_activeSkills.Checkpoint()?"active_save_pending":!AllBusinessSaved?"active_other_source_save_pending":
             !_store.State.AdventurePlayers.ContainsKey(id)?"active_adventure_required":
             _adventureMovement?.State(id,peer.Id)?.Moving==true?"active_movement_active":
             _npc.HasOwnedInteraction(new(id,_store.State.Gameplay.Actors[id].Generation))?"active_other_interaction_active":OrdinaryCastFence(peer,id,request);
+        if(code.Length==0&&!retry)code=RabbitHostCastFence(peer,id,request);
+        if(code.Length==0&&!retry&&(request.RabbitTarget is not null||_store.State.AdventurePlayers[id].NoviceHunting?.Combat is not null))
+        {try{EnsureWholeHostContext(id);}catch(IOException){code="whole_proposal_save_pending";}}
         var reply=code.Length>0?new ActiveSkillReply{Accepted=false,Saved=AllBusinessSaved,Code=code,State=_activeSkills?.Snapshot(id)}:
             _activeSkills!.Cast(id,request);
         if(reply.Accepted&&!reply.WasReplay&&ActiveSkillService.IsOrdinaryOwner(_store.State,id))
@@ -55,6 +59,7 @@ public sealed partial class BusinessServer
     private void TickActiveSkills()
     {
         if(_activeSkills is null)return;
+        TickHostWholeProposals();
         var changed=_activeSkills.Tick().ToHashSet();
         if(AllBusinessSaved)changed.UnionWith(_activeSkills.TakeRecoveryNotices());
         PublishActiveSkillChanged(changed);

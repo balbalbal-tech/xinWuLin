@@ -145,6 +145,7 @@ internal sealed partial class ActiveSkillService
     // This is explicitly a mature QA precondition, never teacher acquisition.
     internal void PrepareIsolatedQa(uint id,int initialGas=10,bool deferCommit=false)
     {
+        RejectLegacyWholeLifecycle(id);
         if(id>uint.MaxValue-3_500_000_000U||initialGas is <0 or >10||!IsSaved||state.ActiveSkills.ContainsKey(id)||state.CombatSkills.ContainsKey(id)||
             !state.Characters.TryGetValue(id,out var c)||!c.Account.StartsWith("qa35_",StringComparison.Ordinal)||
             !state.AdventurePlayers.TryGetValue(id,out var p)||p.Sect!=0||p.Route!=0||p.Experience!=0||p.CombatResources is not null||

@@ -10,6 +10,7 @@ internal sealed partial class StarterStoryService
     {
         if(catalog.Novice is null || !TryContext(caller,out var p,out _,out _))return null;
         return new(){CharacterId=p.CharacterId,CharacterGeneration=p.CharacterGeneration,Revision=p.Revision,PositionRevision=p.Revision,
+          DamagePolicyId=p.NoviceHunting?.Combat?.PolicyId??"",CombatPromotionRevision=p.NoviceHunting?.Combat?.PromotionRevision??0,Admission279Revision=p.NoviceHunting?.Acceptances.GetValueOrDefault(279)??0,
           PolicyId=NovicePolicy.Id,SourceCatalogSha256=NoviceCatalog.Sha256,Adopted=p.NoviceHunting is not null,QuestAccepted=ActiveSlot(p,279)!=0,QuestCompleted=Complete(p,279),
           AttackDamage=NovicePolicy.AttackDamage,AttackCooldownMs=NovicePolicy.CooldownMs,AttackRange=1.5,ServerUnixMs=time.GetUtcNow().ToUnixTimeMilliseconds(),NextAttackUnixMs=p.NoviceHunting?.NextAttackUnixMs??0,
           Targets=p.NoviceHunting?.Rabbits.Select(r=>new NoviceHuntingTarget(r.Id,1,"小白兔",100,AdventureNavigation.ClientMap,AdventureNavigation.Project(NoviceContacts.RabbitPosition(r.Id)),r.Hp,50,r.Hp==0&&r.DropsTail&&r.PickupRevision==0,r.PickupRevision>0)).ToArray()??[]};

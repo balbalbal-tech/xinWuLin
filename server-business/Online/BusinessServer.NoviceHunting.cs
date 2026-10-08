@@ -2,6 +2,8 @@ using System.Buffers.Binary;
 using System.Security.Cryptography;
 using Jianxia2.BusinessHost.Adventure;
 using Jianxia2.BusinessHost.StarterStory;
+using Jianxia2.BusinessHost.ActiveSkills;
+using Jianxia2.BusinessHost.NoviceHunting;
 using Jianxia2.Shared;
 
 namespace Jianxia2.BusinessHost;
@@ -39,21 +41,52 @@ public sealed partial class BusinessServer
         if (code is not null) { SendNoviceHuntingReply(peer, packet.Opcode, requestId, false, code, caller); return; }
         var player = _store.State.AdventurePlayers[caller!.CharacterId];
         long beforeRevision = player.Revision; var position = player.Position;
-        var result = packet.Opcode==NoviceHuntingOp.Pickup ? _starterStory!.PickupRabbit(caller,command.TargetId,command.TargetGeneration,command.ExpectedRevision) : _starterStory!.AttackRabbit(caller, command.TargetId, command.TargetGeneration, command.ExpectedRevision);
-        if (result.Accepted)
+        StarterStory.StarterStoryReply result;NoviceHuntingRecovery? recovery=null;
+        if(packet.Opcode==NoviceHuntingOp.Attack&&_activeSkills?.HasPending(caller.CharacterId)==true)
+            result=new(false,AllBusinessSaved,"active_cast_pending",null,[]);
+        else if(packet.Opcode==NoviceHuntingOp.Attack&&player.NoviceHunting?.Combat is not null)
+            (result,recovery)=AttackLiveRabbit(peer,caller,command);
+        else result = packet.Opcode==NoviceHuntingOp.Pickup ? _starterStory!.PickupRabbit(caller,command.TargetId,command.TargetGeneration,command.ExpectedRevision) : _starterStory!.AttackRabbit(caller, command.TargetId, command.TargetGeneration, command.ExpectedRevision);
+        if (result.Accepted&&result.Saved)
         {
             InvalidateStarterSessions(peer);
             // The command required an actually stopped movement session. Updating
             // this observed revision preserves no route or movement budget.
             _adventureMovement!.ObserveStoppedRevision(caller.CharacterId, peer.Id, caller.Generation, beforeRevision, player.Revision, position);
         }
-        SendNoviceHuntingReply(peer, packet.Opcode, requestId, result.Accepted, result.Code, caller, result.Saved);
-        if (result.Accepted)
+        SendNoviceHuntingReply(peer, packet.Opcode, requestId, result.Accepted, result.Code, caller, result.Saved,recovery);
+        if (result.Accepted&&result.Saved)
         {
             var capture = peer.Capture; peer.Capture = null;
-            try { PublishStarterStoryChanged(peer); PublishNoviceHuntingChanged(peer); State(peer, ""); PublishAdventureWorlds(); }
+            try { if(player.NoviceHunting?.Combat is not null){if(packet.Opcode==NoviceHuntingOp.Attack)PublishActiveSkillMutations();else Send(peer,ActiveSkillOp.Changed,ActiveSkillView(peer,caller.CharacterId));} PublishStarterStoryChanged(peer); PublishNoviceHuntingChanged(peer); State(peer, ""); PublishAdventureWorlds(); }
             finally { peer.Capture = capture; }
         }
+    }
+    private (StarterStory.StarterStoryReply Result,NoviceHuntingRecovery? Recovery) AttackLiveRabbit(Peer peer,StarterStoryCaller caller,NoviceHuntingAttackRequest command)
+    {
+        if(!RabbitHostEnabled||_activeSkills is null)return(new(false,AllBusinessSaved,"rabbit_skill_not_enabled",null,[]),null);
+        if(command.TargetId is <1 or >10||command.TargetGeneration!=1)return(new(false,AllBusinessSaved,"rabbit_target_stale",null,[]),null);
+        var p=_store.State.AdventurePlayers[caller.CharacterId];var target=p.NoviceHunting!.Rabbits.Single(r=>r.Id==command.TargetId);
+        var position=NoviceContacts.RabbitPosition(command.TargetId);
+        string code=target.Hp<=0?"rabbit_dead":Now<p.NoviceHunting.NextAttackUnixMs?"rabbit_cooldown":
+            _adventureNavigation?.Contains(position)!=true||_adventureNavigation.ContainsSegment(p.Position,position)!=true||
+            AdventureNavigation.Distance(AdventureNavigation.Project(p.Position),AdventureNavigation.Project(position))>1.5?"rabbit_out_of_range":"";
+        if(code.Length>0)return(new(false,AllBusinessSaved,code,null,[]),null);
+        try
+        {
+            EnsureWholeHostContext(caller.CharacterId);
+            var proposal=_activeSkills.PrepareRabbitBasic(_activeSkills.CurrentWholeProposalContext(caller.CharacterId),command.TargetId,Now);
+            var applied=_activeSkills.ApplyWholeTransition(_store,proposal);
+            if(applied.Applied)return(new(true,true,"",null,[]),null);
+            if(_activeSkills.DiscardRejectedRabbitBasic(_store,proposal))
+                return(new(false,false,applied.Code=="whole_proposal_save_failed"?"rabbit_save_failed":applied.Code,null,[]),null);
+            _activeSkills.RequireRabbitBasicColdRecovery(_store,proposal);
+            return(new(true,false,"rabbit_commit_recovery_required",null,[]),
+                new(2,NoviceHuntingRecovery.ContractPolicy,LiveRabbitPolicy.Reference(p,command.TargetId),command.ExpectedRevision));
+        }
+        catch(InvalidOperationException e){return(new(false,AllBusinessSaved,e.Message,null,[]),null);}
+        catch(InvalidDataException e){return(new(false,AllBusinessSaved,e.Message,null,[]),null);}
+        catch(IOException){return(new(false,false,"rabbit_save_pending",null,[]),null);}
     }
     private string? NoviceHuntingSessionCode(Peer peer, StarterStoryCaller caller, string token, long revision)
     {
@@ -87,13 +120,13 @@ public sealed partial class BusinessServer
         return view with { Session = held.Token, SessionExpiresUnixMs = held.ExpiresUnixMs, MovementSession = movement.Session };
     }
     private void SendNoviceHuntingReply(Peer peer, ushort opcode, string requestId, bool accepted, string code,
-        StarterStoryCaller? caller, bool saved = true)
+        StarterStoryCaller? caller, bool saved = true,NoviceHuntingRecovery? recovery=null)
     {
-        var view = CurrentNoviceHunting(peer, caller);
+        var view = recovery is null?CurrentNoviceHunting(peer, caller):null;
         Send(peer, NoviceHuntingOp.Reply, new NoviceHuntingReply
         {
-            RequestId = requestId, RequestOpcode = opcode, Enabled = NoviceHuntingEnabled, Accepted = accepted && view is not null, Saved = saved && AllBusinessSaved,
-            Code = accepted && view is null ? "starter_actor_unavailable" : code, State = view
+            RequestId = requestId, RequestOpcode = opcode, Enabled = NoviceHuntingEnabled, Accepted = accepted && (view is not null||recovery is not null), Saved = saved && AllBusinessSaved,
+            Code = accepted && view is null&&recovery is null ? "starter_actor_unavailable" : code, State = view,Recovery=recovery
         });
     }
     private void PublishNoviceHuntingChanged(Peer peer)
@@ -112,9 +145,15 @@ public sealed partial class BusinessServer
         {
             if (BinaryPrimitives.ReadUInt16LittleEndian(frame.AsSpan(2)) != NoviceHuntingOp.Reply) { peer.Enqueue(frame); continue; }
             var reply = WireJson.Decode<NoviceHuntingReply>(frame.AsSpan(4));
+            if(reply.Recovery is {} recovery)
+            {
+                var session=CaptureWholeHostSession(recovery.Target.CharacterId);
+                if(session is null||session.PeerId!=peer.Id||session.Generation!=recovery.Target.CharacterGeneration)
+                    reply=reply with{Recovery=null,Accepted=false,Code="starter_owner_required",State=null};
+            }
             var view = CurrentNoviceHunting(peer, StarterCaller(peer));
             Send(peer, NoviceHuntingOp.Reply, reply with { WasReplay = true, Saved = AllBusinessSaved,
-                Accepted = reply.Accepted && view is not null, Code = reply.Accepted && view is null ? "starter_actor_unavailable" : reply.Code, State = view });
+                Accepted = reply.Accepted && (view is not null||reply.Recovery is not null), Code = reply.Accepted && view is null&&reply.Recovery is null ? "starter_actor_unavailable" : reply.Code, State = reply.Recovery is null?view:null });
         }
         return true;
     }

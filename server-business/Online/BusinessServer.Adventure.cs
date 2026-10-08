@@ -47,9 +47,9 @@ public sealed partial class BusinessServer
     private string? AdventureMovementAdmission(uint id)
     {
         if(Jianxia2.BusinessHost.OrdinaryGrowth.OrdinaryGrowthService.TimerRevisionReserved(_store.State,id))return "ordinary_growth_timer_revision_reserved";
-        if(!NonMovementBusinessSaved)return "world_save_pending";
         if(_activeSkills?.HasPending(id)==true&&!_activeSkills.WholeMode(id))return "active_cast_pending";
         if(_npc.HasOwnedInteraction(new(id,_store.State.Gameplay.Actors[id].Generation)))return "interaction_active";
+        if(!NonMovementBusinessSaved)return "world_save_pending";
         return null;
     }
     private void HandleAdventureMovement(Peer peer,uint id,Packet packet,string requestId)
@@ -63,12 +63,19 @@ public sealed partial class BusinessServer
                 Read<EmptyRequest>(packet);
                 var state=_adventureMovement.State(id,peer.Id);
                 result=new(){RequestOpcode=packet.Opcode,Accepted=state is not null,Code=state is null?"movement_session_required":"",State=state};break;
-            case AdventureMovementOp.Move:result=_adventureMovement.Move(id,peer.Id,Read<AdventureMoveRequest>(packet));break;
+            case AdventureMovementOp.Move:
+                var moveRequest=Read<AdventureMoveRequest>(packet);
+                string moveCode=_adventureMovement.PrepareMoveCode(id,peer.Id,moveRequest,
+                    _activeSkills?.OwnsWholeHold(id)==true&&CaptureWholeProposalSourcesSaved());
+                bool staged=_activeSkills?.HasWholeProposalContext(id)==true;
+                if(moveCode.Length==0&&staged&&!StageHostWholeLifecycle(id,Jianxia2.BusinessHost.ActiveSkills.WholeLifecycleChange.Movement))moveCode="whole_proposal_save_pending";
+                result=moveCode.Length>0?new AdventureMovementReply{RequestOpcode=packet.Opcode,Accepted=false,Code=moveCode,State=_adventureMovement.State(id,peer.Id)}:
+                    _adventureMovement.Move(id,peer.Id,moveRequest);break;
             case AdventureMovementOp.Stop:result=_adventureMovement.Stop(id,peer.Id,Read<AdventureStopRequest>(packet));break;
             default:throw new InvalidOperationException("adventure_movement_opcode");
         }
         bool invalidateStory=packet.Opcode==AdventureMovementOp.Move&&result.Accepted;
-        if(invalidateStory){_activeSkills?.InterruptWhole(id,"movement");InvalidateStarterSessions(peer);}
+        if(invalidateStory){if(_activeSkills?.HasWholeProposalContext(id)!=true)_activeSkills?.InterruptWhole(id,"movement");InvalidateStarterSessions(peer);}
         Send(peer,AdventureMovementOp.Reply,result with{RequestId=requestId,RequestOpcode=packet.Opcode});
         if(invalidateStory&&_starterStoryEnabled){PublishStarterStoryChanged(peer);PublishStarterTrainingChanged(peer); PublishNoviceHuntingChanged(peer);}
         if(packet.Opcode!=AdventureMovementOp.StateRequest){PublishOrdinaryGrowthChanged(peer);PublishAdventureWorlds();}

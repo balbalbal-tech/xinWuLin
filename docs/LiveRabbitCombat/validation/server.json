@@ -1,0 +1,146 @@
+{
+  "passed": true,
+  "hostSha256": "6f334c1b820a30794dc697abe8b1cb7ce94459dd672ecfe6bc6bc787cf5c8647",
+  "freshFullTcpAssertions": 4095,
+  "freshFullTcpMovementIntents": 74,
+  "sameBinaryNineSuites": {
+    "LiveRabbitHost": 4095,
+    "OrdinaryCombatHost": 1062,
+    "ActiveSkillHost": 106,
+    "LuohanWholeHost": 643,
+    "OrdinaryCombatPolicy": 229,
+    "OrdinaryGrowth": 302,
+    "OrdinaryProgression": 411,
+    "OrdinaryCrafting": 192,
+    "NoviceHuntingHost": 5470
+  },
+  "additionalSameHost": {
+    "AtomicWholeTransition": 5675,
+    "WholeLifecycleTransition": 4567,
+    "scopedEarnedFixture": 105
+  },
+  "wireChecks": {
+    "typedRabbitRecovery": 100,
+    "ordinary": 112,
+    "frozenLegacyByteEquality": 7
+  },
+  "historicalExecutionReports": [
+    {
+      "path": "validation/final-full-matrix-r1/LiveRabbitHost/report.json",
+      "bytes": 4665,
+      "sha256": "4bd6d3a90f98f4ad934339dbe9a44398a6e90c2d67c58cf31e869d46293d9e05",
+      "suite": "LiveRabbitHost",
+      "assertions": 4095,
+      "scope": "Fresh final serial matrix on exact host 6f334c1b820a30794dc697abe8b1cb7ce94459dd672ecfe6bc6bc787cf5c8647"
+    },
+    {
+      "path": "validation/final-full-matrix-r1/OrdinaryCombatHost/report.json",
+      "bytes": 508,
+      "sha256": "0ebc58ef2601ddf376fe141cc2b02b8a818cc961406453ff4105c8c02c65e31e",
+      "suite": "OrdinaryCombatHost",
+      "assertions": 1062,
+      "scope": "Fresh final serial matrix on exact host 6f334c1b820a30794dc697abe8b1cb7ce94459dd672ecfe6bc6bc787cf5c8647"
+    },
+    {
+      "path": "validation/final-full-matrix-r1/ActiveSkillHost/report.json",
+      "bytes": 734,
+      "sha256": "c4c15926b373618a395ec9a060a3ff7e11211cc2774c7c87c5bca59e066a3cfb",
+      "suite": "ActiveSkillHost",
+      "assertions": 106,
+      "scope": "Fresh final serial matrix on exact host 6f334c1b820a30794dc697abe8b1cb7ce94459dd672ecfe6bc6bc787cf5c8647"
+    },
+    {
+      "path": "validation/final-full-matrix-r1/LuohanWholeHost/report.json",
+      "bytes": 1077,
+      "sha256": "4a0405fe17120a9a4148e2ae88028afe081da3384d95b2d59e86b1a189750372",
+      "suite": "LuohanWholeHost",
+      "assertions": 643,
+      "scope": "Fresh final serial matrix on exact host 6f334c1b820a30794dc697abe8b1cb7ce94459dd672ecfe6bc6bc787cf5c8647"
+    },
+    {
+      "path": "validation/final-full-matrix-r1/OrdinaryCombatPolicy.json",
+      "bytes": 649,
+      "sha256": "b9d6bc7a8581ee59baed07e05e785bc4eb2552b6dea2f5ee67118392b1e2cecb",
+      "suite": "OrdinaryCombatPolicy",
+      "assertions": 229,
+      "scope": "Fresh final serial matrix on exact host 6f334c1b820a30794dc697abe8b1cb7ce94459dd672ecfe6bc6bc787cf5c8647"
+    },
+    {
+      "path": "validation/final-full-matrix-r1/OrdinaryGrowth.json",
+      "bytes": 892,
+      "sha256": "c8d8771ae6c900aa76951f6294ec2af2ea6b5297898836878cf753f7b94ced1b",
+      "suite": "OrdinaryGrowth",
+      "assertions": 302,
+      "scope": "Fresh final serial matrix on exact host 6f334c1b820a30794dc697abe8b1cb7ce94459dd672ecfe6bc6bc787cf5c8647"
+    },
+    {
+      "path": "validation/final-full-matrix-r1/OrdinaryProgression.json",
+      "bytes": 1221,
+      "sha256": "03f28091ed0b3346125e2cb2afcb5740bc7c91ea3c9915dbf6efc42f6a24cb51",
+      "suite": "OrdinaryProgression",
+      "assertions": 411,
+      "scope": "Fresh final serial matrix on exact host 6f334c1b820a30794dc697abe8b1cb7ce94459dd672ecfe6bc6bc787cf5c8647"
+    },
+    {
+      "path": "validation/final-full-matrix-r1/OrdinaryCrafting.json",
+      "bytes": 633,
+      "sha256": "91941408d868cff091f84d1de3899753e0ef27099d9fff4859ff842feb7e0838",
+      "suite": "OrdinaryCrafting",
+      "assertions": 192,
+      "scope": "Fresh final serial matrix on exact host 6f334c1b820a30794dc697abe8b1cb7ce94459dd672ecfe6bc6bc787cf5c8647"
+    },
+    {
+      "path": "validation/final-full-matrix-r1/NoviceHuntingHost/report.json",
+      "bytes": 942,
+      "sha256": "651fc7284d475b5694a7230c19b2c6f31b198afddd67b44e0149e0e216d307be",
+      "suite": "NoviceHuntingHost",
+      "assertions": 5470,
+      "scope": "Fresh final serial matrix on exact host 6f334c1b820a30794dc697abe8b1cb7ce94459dd672ecfe6bc6bc787cf5c8647"
+    },
+    {
+      "path": "validation/final-gates-r1/targeted-report/report.json",
+      "bytes": 2119,
+      "sha256": "2c3eb34523367591fc3e8484cdd55efaed0672fb94dbe05d46765e0c0ee547ba",
+      "scope": "105 scoped exact-earned-fixture checks; freshFullSuite=false"
+    },
+    {
+      "path": "validation/final-gates-r1/AtomicWholeTransition.json",
+      "bytes": 1665,
+      "sha256": "3fb71bea658b9213b0aa66d1d193ec3b8d4764b2298217426ff32a63a12e8a97",
+      "scope": "5675 assertions / 232 inherited atomic cases"
+    },
+    {
+      "path": "validation/final-gates-r1/WholeLifecycleTransition.json",
+      "bytes": 2062,
+      "sha256": "4960bb59de1262ace272d1e9c7ddf84bb09e2acc3095b468d7db1b72e1ee5548",
+      "scope": "4567 assertions / 224 inherited lifecycle cases"
+    },
+    {
+      "path": "validation/legacy-bytes-final/report.json",
+      "bytes": 610,
+      "sha256": "2d789ebfcc3f03a95fe9568047ef97dab4b7832cd40ae49ff641dfae7e2de9d2",
+      "scope": "7 frozen legacy active request/event byte checks"
+    },
+    {
+      "path": "validation/recovery-client-r1/LiveRabbitClientWire.json",
+      "bytes": 10736,
+      "sha256": "8872276642530f3ed3e4a05070d7b9bf459f2c78b4161f50b6847b31eca10c60",
+      "scope": "100 source-linked typed rabbit/recovery parser checks"
+    },
+    {
+      "path": "validation/recovery-client-r1/OrdinaryCombatClientWire.json",
+      "bytes": 3997,
+      "sha256": "78a21ae762fd8468ee13b8a9466c89e5e8d2f4b32a9786f9374a5a05b75cbbd7",
+      "scope": "112 source-linked ordinary parser checks"
+    }
+  ],
+  "rawReportsIncluded": false,
+  "note": "Report paths identify retained execution receipts only. Public verification requires only packaged manifests and project files, never these workspace paths. Scoped targeted reuse and foundation tests are not substitutes for the fresh complete 4095-assertion journey.",
+  "limitations": [
+    "Original GS executable never run; original fully completed skills remains 0.",
+    "Temporary reconstructed ordinary stats/timing/admission are documented; no original-equivalence claim.",
+    "Pre-promotion live practice-fetter overlap not positively observed by the full TCP journey.",
+    "Fault hooks exercise actual file replacement and same-process cold opens, not power-loss/process-kill or directory fsync.",
+    "Full-bag capacity negative uses a temporary validated inert inventory; does not claim earned acquisition."
+  ]
+}

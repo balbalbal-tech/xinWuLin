@@ -13,6 +13,8 @@ public partial class BusinessMain
     private bool _rabbitTrainingNeedsRefresh;
     private ulong _rabbitTrainingNextRefreshMs;
     private int _rabbitPressedTarget;
+    private NoviceHuntingSkillHandoff? _rabbitSkillHandoff;
+    private sealed record NoviceHuntingSkillHandoff(long ActiveEpoch,long OrdinaryEpoch,uint Character,int Generation,string MovementSession,long BeforeRevision,long AfterRevision);
     private readonly SourceClickGesture _rabbitTrainingClick=new();
     private sealed record NoviceHuntingPending(string Id,ushort Opcode,long Epoch,uint Character,int Generation,
         string MovementSession,long PositionRevision,long Revision,int TargetId,int TargetGeneration,string Session);
@@ -24,8 +26,9 @@ public partial class BusinessMain
         _cachedBusinessState?.CharacterId==_selected && _adventureMovement is {Moving:false,Saved:true} movement &&
         movement.CharacterGeneration==_cachedBusinessState.Generation && _pendingAdventureMovement is null && _pendingNoviceHunting is null &&
         _pendingStarterStory is null && HasNoviceHuntingCapability &&
-        (op==NoviceHuntingOp.StateRequest || !_ui.ModalOpen && _adventure.IsReady && _rabbitTrainingState is {Adopted:true} s &&
-            s.MovementSession==movement.Session && s.PositionRevision==movement.PositionRevision && s.Session.Length==64 &&
+        (op==NoviceHuntingOp.StateRequest || _pendingActiveSkill is null&&(_activeSkillState is null||_activeSkillState.PendingCastId.Length==0)&&!_ui.ModalOpen && _adventure.IsReady && _rabbitTrainingState is {Adopted:true} s &&
+            s.MovementSession==movement.Session && s.PositionRevision==movement.PositionRevision &&
+            (_activeSkillState is null||_activeSkillState.RabbitTargets.Count==0||_activeSkillState.PlayerRevision==s.Revision)&&s.Session.Length==64 &&
             s.SessionExpiresUnixMs>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
     private void TrackNoviceHuntingRequest(string id,ushort op,Versioned request)
     {
@@ -40,7 +43,7 @@ public partial class BusinessMain
     }
     private void InvalidateNoviceHunting()
     {
-        _rabbitTrainingEpoch++;
+        _rabbitTrainingEpoch++;_rabbitSkillHandoff=null;
         if(_pendingNoviceHunting is {} p)_pending.Remove(p.Id);
         _pendingNoviceHunting=null;_rabbitPressedTarget=0;_rabbitTrainingClick.Cancel();
         if(HasNoviceHuntingCapability)_rabbitTrainingNeedsRefresh=true;
@@ -87,13 +90,29 @@ public partial class BusinessMain
         }
         else if(pending is null || pending.Id!=reply.RequestId || pending.Opcode!=reply.RequestOpcode || !NoviceHuntingOwnerCurrent(pending) ||
             !Match(reply.RequestId,reply.RequestOpcode,out var owner) || owner.Character!=_selected)return;
-        var state=reply.State;
+        if(reply.Recovery is {} recovery)
+        {
+            if(changed||pending is not {Opcode:NoviceHuntingOp.Attack}||_rabbitTrainingState is not {Adopted:true,DamagePolicyId:NoviceHuntingEnvelope.DamagePolicy} held||
+                held.CharacterId!=pending.Character||held.CharacterGeneration!=pending.Generation||held.Revision!=pending.Revision||
+                held.MovementSession!=pending.MovementSession||held.Session!=pending.Session||
+                !NoviceHuntingEnvelope.RecoveryMatches(recovery,pending.Character,pending.Generation,pending.Revision,pending.TargetId,pending.TargetGeneration,held.Admission279Revision))return;
+            _pending.Remove(reply.RequestId);_pendingNoviceHunting=null;
+            NoviceHuntingObservedForQa?.Invoke(reply);
+            // The existing connection retirement fences every producer and old
+            // callback. Never infer HP/EXP/loot or retry this uncertain attack.
+            ConnectionLost("普通攻击的保存结果待核对，已断开连接以防继续操作。请在服务端完成冷恢复后重新登录核对；仅重新连接尚未恢复的服务端不能确认结果。");
+            return;
+        }
+        var state=reply.State;bool ownAttackAdvance=false;
         if(state is not null)
         {
-            bool ownAttackAdvance=!changed && reply.Accepted && !reply.WasReplay && pending is {Opcode:NoviceHuntingOp.Attack or NoviceHuntingOp.Pickup} &&
+            ownAttackAdvance=!changed && reply.Accepted && !reply.WasReplay && pending is {Opcode:NoviceHuntingOp.Attack or NoviceHuntingOp.Pickup} &&
                 pending.Revision<long.MaxValue && state.Revision==pending.Revision+1 && state.PositionRevision==state.Revision;
+            bool committedSkillAdvance=changed&&_activeSkillState is {Saved:true} active&&active.PlayerRevision==state.Revision&&active.PositionRevision==state.PositionRevision&&
+                active.MovementSession==state.MovementSession&&state.PositionRevision==movement.PositionRevision+1;
+            if(activeRabbitAdmissionMismatch(state))return;
             if(!NoviceHuntingEnvelope.Follows(state,_rabbitTrainingState,_selected,actor.Generation) ||
-                state.MovementSession!=movement.Session || !ownAttackAdvance && state.PositionRevision!=movement.PositionRevision || state.Revision<(pending?.Revision??0))return;
+                state.MovementSession!=movement.Session || !ownAttackAdvance&&!committedSkillAdvance && state.PositionRevision!=movement.PositionRevision || state.Revision<(pending?.Revision??0))return;
             if(!changed && reply.Accepted && !reply.WasReplay && pending!.Opcode==NoviceHuntingOp.Attack && state.Revision<=pending.Revision)return;
         }
         else if(reply.Accepted || changed)return;
@@ -101,7 +120,9 @@ public partial class BusinessMain
         if(!changed && reply.Accepted && !reply.WasReplay && pending!.Opcode==NoviceHuntingOp.Attack && state is not null &&
             _rabbitTrainingState?.Targets.SingleOrDefault(t=>t.TargetId==pending.TargetId) is {} before &&
             state.Targets.SingleOrDefault(t=>t.TargetId==pending.TargetId) is {} after && before.Generation==pending.TargetGeneration && after.Generation==before.Generation &&
-            before.Hp>0 && before.Hp-after.Hp==10)replayTarget=pending.TargetId;
+            before.Hp>0 && before.Hp-after.Hp==(state.DamagePolicyId==NoviceHuntingEnvelope.DamagePolicy?Math.Min(10,before.Hp):10))replayTarget=pending.TargetId;
+        if(ownAttackAdvance&&reply.Saved&&state is not null&&pending is not null)
+            _rabbitSkillHandoff=new(_activeSkillEpoch,_ordinaryCombatEpoch,state.CharacterId,state.CharacterGeneration,state.MovementSession,pending.Revision,state.Revision);
         if(!changed){_pending.Remove(reply.RequestId);_pendingNoviceHunting=null;}
         if(state is null && !changed && !reply.Accepted)
         {
@@ -118,11 +139,12 @@ public partial class BusinessMain
             _rabbitTrainingNextRefreshMs=0;
             _rabbitTrainingState=state;
             if(!WantedEnvelopeProbeOnly)_adventure.ApplyNoviceHunting(state,replayTarget);
-            if(state.Adopted && !_ui.ModalOpen && _starterStoryReply?.State?.Tasks.Any(t=>t.TaskId==279&&t.Accepted&&!t.Completed)==true)_ui.SetAdventureNotice($"收集兔尾 · 已拾取 {state.Targets.Count(t=>t.PickedUp)}/5 · 临时规则：每击10，间隔0.7秒；倒地后点击拾取");
+            if(state.Adopted && !_ui.ModalOpen && _starterStoryReply?.State?.Tasks.Any(t=>t.TaskId==279&&t.Accepted&&!t.Completed)==true)_ui.SetAdventureNotice($"收集兔尾 · 已拾取 {state.Targets.Count(t=>t.PickedUp)}/5 · 临时规则：普通攻击最多10，间隔0.7秒；倒地后点击拾取");
         }
         NoviceHuntingObservedForQa?.Invoke(reply);
         if(!reply.Accepted&&!changed)_ui.SetAdventureNotice(NoviceHuntingNotice(reply.Code));
     }
+    private bool activeRabbitAdmissionMismatch(NoviceHuntingState state)=>_activeSkillState is {} active&&!ActiveSkillEnvelope.AgreesWithHunting(active,state);
     private void ProcessNoviceHunting()
     {
         if(_rabbitTrainingState is {Adopted:true} s && s.Session.Length>0 && s.SessionExpiresUnixMs<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())_rabbitTrainingNeedsRefresh=true;
@@ -136,6 +158,7 @@ public partial class BusinessMain
     }
     private static string NoviceHuntingNotice(string code)=>code switch
     {
+        "rabbit_save_failed"=>"本次普通攻击未保存，未造成伤害；状态恢复后可重新点击",
         "rabbit_cooldown"=>"出招过快，请稍候再试",
         "rabbit_out_of_range"=>"请点击地面再走近小白兔",
         "rabbit_dead"=>"这座小白兔已击倒",

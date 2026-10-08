@@ -16,6 +16,7 @@ internal sealed partial class ActiveSkillService
             return "ordinary_combat_presentation_unavailable";
         if(!OrdinaryProgression.OrdinaryProgressionPolicy.GrowthProfileValid(p))return "ordinary_combat_profile_changed";
         var a=state.Gameplay.Actors[id];
+        if(a.Travel is not {FightState:0})return "ordinary_combat_actor_unavailable";
         if(p.OrdinaryGrowth is null&&(a.Level!=1||a.Potential!=0))return "ordinary_combat_growth_history_unknown";
         if(!OrdinaryCombatTrainingPolicy.IsResourceShapeValid(p.CombatResources))return "ordinary_combat_resources_invalid";
         if(s.Learned is not{Count:1}||s.Learned.GetValueOrDefault(35) is not{Id:35,BaseLevel:1,EffectiveLevel:1})return "ordinary_combat_skill_not_owned";

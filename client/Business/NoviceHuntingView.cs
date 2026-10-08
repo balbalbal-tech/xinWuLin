@@ -19,7 +19,7 @@ internal partial class AdventureView
     {
         if (_binding is null || state.CharacterId!=_binding.Character || state.CharacterGeneration!=_binding.Generation || state.MovementSession!=_binding.Session) return;
         _rabbitTraining=state;
-        try { SyncNoviceHunting(); }
+        try { SyncNoviceHunting(attackTarget); }
         catch(Exception error)
         {
             ClearNoviceHunting();Changed?.Invoke("ready","小白兔原资源加载失败，请返回角色列表重试");
@@ -34,7 +34,7 @@ internal partial class AdventureView
         if(target.Actor is {} hitActor && state.Targets.Single(t=>t.TargetId==attackTarget).Hp>0){hitActor.PlayTrainingClip("hurt","novice-hunting-target");_rabbitHurtTimers[attackTarget]=hitActor.TrainingClipLength("hurt");}
         NoviceHuntingHitEffects++;
     }
-    private void SyncNoviceHunting()
+    private void SyncNoviceHunting(int liveBasicTarget=0)
     {
         if(!IsReady || _held is null || _map is null)return;
         var state=_rabbitTraining;
@@ -65,8 +65,14 @@ internal partial class AdventureView
                 label.AddThemeFontSizeOverride("font_size",18);label.AddThemeConstantOverride("outline_size",5);label.AddThemeColorOverride("font_outline_color",Colors.Black);
                 _rabbitTargetCanvas.AddChild(label);shown=(actor,label);_rabbitTargets.Add(target.TargetId,shown);
             }
+            if(HoldRabbitPose(target.TargetId,state.Revision))continue;
             if(target.Hp==0){shown.Actor.EndTrainingPlayback("novice-hunting-target");_rabbitHurtTimers.Remove(target.TargetId);}
-            shown.Actor.UpdateState(_map.RenderActorPosition(target.Position),false,target.Hp==0,snap:true);
+            shown.Actor.UpdateState(_map.RenderActorPosition(target.Position),false,shown.Actor.Dead,snap:true);
+            if(target.Hp==0&&!shown.Actor.Dead)
+            {
+                if(liveBasicTarget==target.TargetId)shown.Actor.PlayActiveSkillReaction("death");
+                else shown.Actor.ReconcileActiveSkillLife(true);
+            }
             shown.Label.Text=$"{target.Name} {target.TargetId}\n气血 {target.Hp}/{target.MaxHp}"+(target.LootAvailable?" · 点击拾取兔尾":target.PickedUp?" · 已拾取":target.Hp==0?" · 无掉落":"");
             shown.Label.Modulate=target.Hp==0?Colors.LightGray:Colors.LightGreen;
         }
@@ -112,6 +118,7 @@ internal partial class AdventureView
     internal void ClearNoviceHunting()
     {
         CancelNoviceHuntingAttack();_rabbitTraining=null;
+        if(_activeSkillBorrowsRabbit)ClearActiveSkill();
         foreach(var target in _rabbitTargets.Values)ReleaseScene(target.Actor);
         _rabbitTargets.Clear();_rabbitHurtTimers.Clear();if(_ordinaryCombatAvatarOwner=="novice-hunting")_ordinaryCombatAvatarOwner="";
         if(_rabbitTargetCanvas is {} canvas){canvas.GetParent()?.RemoveChild(canvas);canvas.QueueFree();_rabbitTargetCanvas=null;}

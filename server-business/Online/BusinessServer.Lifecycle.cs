@@ -47,6 +47,7 @@ public sealed partial class BusinessServer
                         if(_ordinaryCrafting?.Faulted==true)throw new InvalidOperationException("craft_commit_contract_failed");
                         if(_ordinaryGrowth?.Faulted==true)throw new InvalidOperationException("ordinary_growth_commit_contract_failed");
                         PruneOrdinaryGrowthRetries();
+                        if(!RetryHostWholeProposals())continue;
                         PublishActiveSkillMutations();
                         if(_activeSkills is not null&&!_activeSkills.Checkpoint())continue;
                         if(_combatSkills?.Faulted==true)throw new InvalidOperationException("combat_incomplete_source_slice");

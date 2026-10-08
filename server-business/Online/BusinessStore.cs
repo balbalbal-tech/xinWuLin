@@ -116,8 +116,10 @@ internal sealed partial class BusinessStore:IDisposable
         ActiveSkillService.Validate(s);
     }
     internal void Save(){PendingWantedMapEntry?.Capture(State);Write(State);}
-    private void Write(OnlineState state)
+    private void Write(OnlineState state, string? wholeBeforeSha256 = null, Action? validateWholeContext = null)
     {
+        if (WholeTransitionUnpublished || wholeTransitionPending && wholeBeforeSha256 is null)
+            throw new InvalidOperationException("whole_proposal_unpublished_snapshot_write_forbidden");
         if(HasUnpublishedDurableSnapshot?.Invoke()==true)throw new InvalidOperationException("ordinary_growth_unpublished_snapshot_write_forbidden");
         if(HasIncompleteSourceSlice?.Invoke()==true)throw new InvalidOperationException("combat_incomplete_slice_checkpoint_forbidden");
         Validate(state);ValidateHeldDomain(state);
@@ -126,7 +128,12 @@ internal sealed partial class BusinessStore:IDisposable
         {
             byte[] bytes=JsonSerializer.SerializeToUtf8Bytes(state,Json);if(bytes.Length>OnlineSnapshotCapacity.MaximumBytes)throw new InvalidDataException("online_snapshot_budget");
             string temp=_file+"."+Guid.NewGuid().ToString("N")+".tmp";
-            try{using(var stream=new FileStream(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){stream.Write(bytes);stream.Flush(true);}BeforeReplace?.Invoke();File.Move(temp,_file,true);}finally{if(File.Exists(temp))File.Delete(temp);}
+            try{using(var stream=new FileStream(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){stream.Write(bytes);stream.Flush(true);}BeforeReplace?.Invoke();
+                if (wholeBeforeSha256 is not null && PreparedWholeTransition.Fingerprint(State) != wholeBeforeSha256)
+                    throw new InvalidOperationException("whole_proposal_stale_before_replace");
+                validateWholeContext?.Invoke();
+                if(wholeBeforeSha256 is not null)WholeTransitionReplacementAttempted=true;
+                File.Move(temp,_file,true);}finally{if(File.Exists(temp))File.Delete(temp);}
         }
         catch{WantedMapEntryPersistence.Restore(state,resolved);throw;}
     }

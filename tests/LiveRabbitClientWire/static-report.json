@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "checkCount": 23,
+  "checks": [
+    "borrowed rabbit selects separately reviewed NEW rabbit placement",
+    "NEW rabbit-only root placement preserves original source socket",
+    "NEW placement guards real actor socket scale and projection",
+    "skill retirement frees only its owned practice actor",
+    "novice view detaches loan then owns rabbit destruction",
+    "binding reuses exact existing novice actor",
+    "authority to rendering ID mapping stays explicit",
+    "typed scope names owner admission and map",
+    "gesture freezes cast and canonical target revisions",
+    "repeated-down double-click and pending-cast input gates exist",
+    "basic and selection are mutually exclusive gesture branches",
+    "status-only revision advance requires prior matching application",
+    "reply-first basic revision handoff is present",
+    "rabbit live receipt effects are durable-only while practice remains compatible",
+    "matched uncertain basic outcome retires whole connection without retry",
+    "exceptional recovery envelope cannot assert saved HP",
+    "historical rabbit death reconciles terminal pose",
+    "original rabbit asset bytes unchanged: client/assets/characters/monster_10025.gltf",
+    "original rabbit asset bytes unchanged: client/assets/characters/monster_10025.bin",
+    "original rabbit asset bytes unchanged: client/assets/characters/textures/9e62509d28bf11aa.png",
+    "exact original rabbit hit parent exists",
+    "original rabbit hit0 local translation and scale unchanged",
+    "exact disjoint eleven production client source files including NEW placement"
+  ],
+  "scope": "Static source/asset assertions only. C# compilation, host wire execution, Godot and native visuals were not run by this check.",
+  "changedProductionFiles": [
+    {
+      "path": "client/Business/ActiveSkillEnvelope.cs",
+      "baselineSha256": "0e65319f48b7bd5dce1adec4ae1bad37b1486ce255afbf2402933a2b5e7d14d7",
+      "candidateSha256": "376fd62b622cfd62b0a82a114a15dbab82139af6eafe201cfc6941d79f7aeb5c"
+    },
+    {
+      "path": "client/Business/ActiveSkillEventReceipts.cs",
+      "baselineSha256": "1c11383374fe37b24c4bd0359852cf34b5ee284dfe5acf7e19738427fedf573c",
+      "candidateSha256": "0f8a0db0fcdc916d86f24e3fce87c22cd3cc7d65bef2ff97010d28aac344f8de"
+    },
+    {
+      "path": "client/Business/AdventureView.ActiveSkill.cs",
+      "baselineSha256": "07f643fc6351e0646b3cc02598549fc0ce5e6aa724325dfd976d8f038e415732",
+      "candidateSha256": "15a53227091a291f4eedf06be1f6040a1074433c3c70b907f8d039ac8270ad76"
+    },
+    {
+      "path": "client/Business/BusinessMain.ActiveSkills.cs",
+      "baselineSha256": "4eebcf0799dfcbfd5dc0fbc3098f4c316557f1342274a0d436ce19393c791231",
+      "candidateSha256": "a2fc1c3cd473845df84d0da04a35b695e083c861c0fd716a26783f1536149764"
+    },
+    {
+      "path": "client/Business/BusinessMain.NoviceHunting.cs",
+      "baselineSha256": "e32af70b34b56b4bada5ba77a6495a281da71b798860e9bbe95b882d650dcd69",
+      "candidateSha256": "f6703ca375a09552bdd49208fd74e237941e255a31593a2dc9886b24d0134052"
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinaryCombat.cs",
+      "baselineSha256": "1e2176e8b13ad3218575f3f0da1c9d82fa5759837d4276ff77f1551644605313",
+      "candidateSha256": "8f20f2ca7b5bc6216d2e50db879989f57bfb697003f79b2ed15c82057f066e1e"
+    },
+    {
+      "path": "client/Business/NoviceHuntingEnvelope.cs",
+      "baselineSha256": "c3cbb199afddbf9cd3af2b158b865517e230f470ae8cc70157562433916d3f4a",
+      "candidateSha256": "2c51c19fd29f6b91e6f02b4bf660a5996bc72905f79f68e8156b921a5cd06012"
+    },
+    {
+      "path": "client/Business/NoviceHuntingView.cs",
+      "baselineSha256": "ddc46014d907000e96c7d91f0ee4b5168a0367446234d325c9fd9b6f993ea011",
+      "candidateSha256": "898b8700958a138e8c9fd9aca990c62054ee7686b017569e2f020bf7b41e791a"
+    },
+    {
+      "path": "client/SkillVisual/LuohanImpactPlacement.cs",
+      "baselineSha256": "311632235af2bc71518727f7c99a11339671124440c25ebc5617cd94ae045997",
+      "candidateSha256": "438a6fd6fd083a38c65afb74ca7b90a3b1fc2788b4cbfd682cb6ffaaafc61dc0"
+    },
+    {
+      "path": "client/SkillVisual/LuohanMeshImpact.cs",
+      "baselineSha256": "004610def51451406542e47e01a833a22a3f0192f47ea92f98f028e6f3a3025b",
+      "candidateSha256": "82397f057a8db45ee95d4a5b979ac0ffbd8301eb36c9f81377ef71a2ddb54591"
+    },
+    {
+      "path": "client/UI/GameUi.OrdinaryCombat.cs",
+      "baselineSha256": "8937cd766dd633c45090b5e51276cc338f4f39773fa261324bc340b5134fc79e",
+      "candidateSha256": "540939ca48d2285f2d7cc3fa68f680b1f4986bbb8a8e695dfa459d05390bf7e9"
+    }
+  ]
+}

@@ -15,7 +15,7 @@ internal sealed partial class ActiveSkillService
     private readonly Action save;
     private readonly TimeProvider time;
     private readonly HashSet<uint> recoveryNotices=[];
-    private readonly HashSet<uint> wholeMutationNotices=[];
+    private HashSet<uint> wholeMutationNotices=[];
     private readonly HashSet<uint> failedCheckpointOwners=[];
     internal bool IsSaved{get;private set;}=true;
     private long Now=>time.GetUtcNow().ToUnixTimeMilliseconds();
@@ -31,13 +31,16 @@ internal sealed partial class ActiveSkillService
     }
     internal bool Checkpoint()
     {
+        // A prepared impact failure leaves the canonical graph untouched. Never
+        // checkpoint that older graph over an unknown/new durable replacement.
+        if(wholeProposalApplying||pendingWholeProposal is not null||wholeProposalCommitFaulted||wholeLifecyclePending)return false;
         if(IsSaved)return true;
-        try{save();IsSaved=true;recoveryNotices.UnionWith(failedCheckpointOwners);failedCheckpointOwners.Clear();return true;}
+        try{save();IsSaved=true;wholeUnsavedAdmission=null;recoveryNotices.UnionWith(failedCheckpointOwners);failedCheckpointOwners.Clear();return true;}
         catch(Exception e)when(e is IOException or UnauthorizedAccessException){failedCheckpointOwners.UnionWith(state.ActiveSkills.Keys);return false;}
     }
     private void Commit(){IsSaved=false;_ = Checkpoint();}
-    internal IReadOnlySet<uint> TakeWholeMutationNotices(){var result=wholeMutationNotices.ToHashSet();wholeMutationNotices.Clear();return result;}
-    internal IReadOnlySet<uint> TakeRecoveryNotices(){var result=recoveryNotices.ToHashSet();recoveryNotices.Clear();return result;}
+    internal IReadOnlySet<uint> TakeWholeMutationNotices(){if(wholeProposalApplying)throw new InvalidOperationException("whole_proposal_notice_reentry");var result=wholeMutationNotices.ToHashSet();wholeMutationNotices.Clear();return result;}
+    internal IReadOnlySet<uint> TakeRecoveryNotices(){if(wholeProposalApplying)throw new InvalidOperationException("whole_proposal_notice_reentry");var result=recoveryNotices.ToHashSet();recoveryNotices.Clear();return result;}
     internal bool HasPending(uint id)=>state.ActiveSkills.TryGetValue(id,out var s)&&s.PendingCastId.Length!=0;
     internal bool HasCastSequence(uint id,long sequence)=>state.ActiveSkills.TryGetValue(id,out var s)&&sequence<=s.LastCastSequence;
     private string ProfileCode(uint id)
@@ -62,7 +65,7 @@ internal sealed partial class ActiveSkillService
             SkillId=s is null?0:35,SkillLevel=s?.Learned.GetValueOrDefault(35)?.EffectiveLevel??0,
             CasterPosition=p is null?new():AdventureNavigation.Project(p.Position),NextCastSequence=(s?.LastCastSequence??0)+1,
             CooldownUntilMs=s?.CooldownUntilMs??0,ServerTimeMs=Now,PendingCastId=s?.PendingCastId??"",PendingImpactAtMs=s?.Whole is not null?WholeNextDue(s):pending?.ImpactAtMs??0,
-            LastEventId=s?.LastEventId??0,Target=t is null?null:new(t.Id,t.Generation,t.Revision,t.ModelResource,t.Hp,t.MaxHp,t.Lifecycle,
+            RabbitTargets=RabbitTargetSnapshots(state,id),LastEventId=s?.LastEventId??0,Target=t is null?null:new(t.Id,t.Generation,t.Revision,t.ModelResource,t.Hp,t.MaxHp,t.Lifecycle,
                 AdventureNavigation.Project(t.Position),t.FetterCount,t.StateFlags,t.FetterDeadlineMs),Events=s?.Whole is not null?WholeSnapshotEvents(s):s?.Events.TakeLast(32).ToArray()??[]};
     }
     private ActiveSkillReply Reply(uint id,bool accepted,string code,IReadOnlyList<ActiveSkillEvent>? events=null,bool replay=false)=>
@@ -73,7 +76,13 @@ internal sealed partial class ActiveSkillService
     {
         bool checkpoint=Checkpoint();
         if(!state.ActiveSkills.TryGetValue(id,out var s))return Reply(id,false,"active_profile_not_admitted");
-        if(s.Whole is not null)return CastWhole(id,s,request,checkpoint);
+        if(s.Whole is not null)
+        {
+            if(wholeProposalContexts.TryGetValue(id,out var context) &&
+                (context.Session is null || readWholeHostSession!(id)!=context.Session))return Reply(id,false,"whole_proposal_session_stale");
+            var reply=CastWhole(id,s,request,checkpoint);
+            return reply;
+        }
         string fingerprint=Fingerprint(request);
         if(request.CastSequence<=s.LastCastSequence)
         {
@@ -140,7 +149,7 @@ internal sealed partial class ActiveSkillService
         HashSet<uint> changed=[];if(!Checkpoint())return changed;long now=Now;
         foreach(var (id,s) in state.ActiveSkills.OrderBy(x=>x.Key))
         {
-            if(s.Whole is not null){if(TickWhole(id,s,now))changed.Add(id);continue;}
+            if(s.Whole is not null){if(wholeProposalContexts.ContainsKey(id))continue;if(TickWhole(id,s,now))changed.Add(id);continue;}
             var t=s.Target;
             var expired=t.Fetters.Where(f=>f.DeadlineMs<=now).ToArray();
             if(expired.Length!=0)

@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "clientSha256": "fc4f789a3b6ad0b6c85e4d4a27cfa0e738022fbd212113bd847ab3e64c545658",
+  "hostSha256": "6f334c1b820a30794dc697abe8b1cb7ce94459dd672ecfe6bc6bc787cf5c8647",
+  "nativeGenuineUiChecks": 98,
+  "rabbitRendererChecks": 346,
+  "rabbitRendererImages": 48,
+  "existingLuohanPracticeRenderedChecks": 630,
+  "existingParserChecks": 68,
+  "existingLuohanImages": 7,
+  "sameDllAllThreeGates": true,
+  "allOriginalRabbitAndEffectAssetBytesUnchanged": true,
+  "newPlacement": "new-monster10025-hit-anchor-v1",
+  "configurationSha256": "00d86530951069cabb349e61b1ed44baf6e798975519f32d627591cab829b0d6",
+  "nativeSourceBindingCount": 442,
+  "componentAndRegressionBindingCount": 268,
+  "cleanImportTriplets": 1072,
+  "cleanImportReceiptSha256": "07f08d292b4d93791d660d28c48bf29b21837fb1d85e97410fd8d15c25cfd936",
+  "durableGameplay": {
+    "gasBefore": 9,
+    "gasAfter": 8,
+    "expBefore": 1110,
+    "expAfter": 1112,
+    "unchangedPlayerHpTasksSkillsEconomyPotential": true,
+    "rootDamage": 49,
+    "rootHpAfter": 1,
+    "childDamage": 1,
+    "terminalHp": 0,
+    "explicitPickup": true,
+    "reloginNoEffectsOrRewardsReplay": true
+  },
+  "video": {
+    "included": false,
+    "sha256": "286687598f95662c33c6417e661f5befd8bc9eba3b08ccc676da29185f90a0ae",
+    "bytes": 575475,
+    "frames": 237,
+    "fps": 30,
+    "durationSeconds": 7.9,
+    "width": 1180,
+    "height": 738,
+    "continuousActualViewport": true,
+    "decodedVisualAcceptance": true,
+    "interpolatedFrames": false,
+    "generatedFrames": false,
+    "authenticationFramesIncluded": false
+  },
+  "executionReceiptHashes": {
+    "validation/live-rabbit-native-r3/acceptance-summary.json": "118e7da8b1f08acda1a017d39b5ba15b1fc0d8c20ac38e80c4970f03891cd705",
+    "validation/live-rabbit-native-r3/execution-bindings.json": "f6ff0432dbb1b81903584248440defa46d57449e578a51e638e468fdbd640f5d",
+    "validation/live-rabbit-native-r3/video-proof.json": "b79f7a1b9e6b252873c46dd43cee1f04e619915c92a6bfb1e8ee15b70a7b770a",
+    "validation/live-rabbit-native-r3/durable-audit.json": "efd69bb0b455ed5337ac45382630e39a4c0e6372e4443282a9fe6fca775d5501",
+    "validation/rabbit-impact-placement-final.json": "5f40b332c01e7074f8b8bc8f8ca8d2efb8114c97d26e1667706ad373fbaa16e1",
+    "validation/rabbit-impact-full-regression-r1/luohan-unity-visual-report.json": "917965a256e257df3c11add4fb257eb847611a08ec80f4c27033c369f777ed4b",
+    "validation/rabbit-impact-full-regression-r1/envelope-pure-report.json": "3a07a5cdc852184f7e3bd1c2b38e1f91d5599dbf32d9d047eac04af0e6b94259"
+  },
+  "rawLogsPrivateFixturesSavesOrCredentialsIncluded": false,
+  "note": "Receipt paths/hashes bind retained execution evidence; they are not files required by the portable public verifier. First native r2 was diagnostic due to visible raw offset and is superseded by corrected r3.",
+  "limits": [
+    "NEW reconstructed gameplay and rabbit root-offset policy; no native Unity/original GS equivalence.",
+    "Later authored burst offsets and corpse skin motion remain unchanged.",
+    "Linux Godot/X11 acceptance; no new Windows-rendering or standalone distribution proof."
+  ],
+  "launcherPortability": {
+    "historicalNativeRunUsesOriginalPrivateLauncher": true,
+    "publicRunnerConfigChangedAfterNativeAcceptance": true,
+    "gameClientHostAndAssetsUnchanged": true,
+    "focusedPublicConfigChecks": "validation/portable-runner.json",
+    "nativeGameplayRerunForCliOnlyChange": false
+  }
+}

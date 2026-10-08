@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": 13,
+  "cases": [
+    "generic template refuses unresolved required files",
+    "explicit file/hash overrides with PATH commands",
+    "explicit executable overrides",
+    "renamed native library rejected",
+    "wrong native hash rejected",
+    "wrong maps hash rejected",
+    "malformed hash rejected",
+    "missing executable rejected",
+    "missing import proof rejected",
+    "wrong maps size rejected",
+    "private config paths relative to its directory",
+    "arbitrary environment config rejected",
+    "old positional invocation rejected before execution"
+  ],
+  "scope": "Synthetic tool-configuration preflight only; no gameplay, native import or executable launch.",
+  "programsLaunched": false,
+  "fixtureOrOutputCreatedByRunner": false
+}

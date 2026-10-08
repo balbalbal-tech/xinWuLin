@@ -64,6 +64,7 @@ internal sealed class StoredLuohanWhole
 }
 internal sealed class StoredLuohanCast
 {
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public long RabbitAdmissionActorRevision { get; set; }
     [JsonRequired] public string CastId { get; set; } = "";
     [JsonRequired] public ActiveSkillCastRequest Intent { get; set; } = null!;
     [JsonRequired] public string IntentSha256 { get; set; } = "";

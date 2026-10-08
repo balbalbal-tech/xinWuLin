@@ -1,0 +1,10 @@
+{
+  "Id": "new-monster10025-hit-anchor-v1",
+  "Effect": "sfx_sl_skr3003_hit",
+  "Model": "res://assets/characters/monster_10025.gltf",
+  "Socket": "$hit/0",
+  "CoordinateSpace": "world-aligned-effect-root-local-unit-scale",
+  "RootTranslation": [-0.7100001, -0.37, 0.050000012],
+  "Derivation": "NEW renderer placement: negate the first original paired visible emitters' reflected position (0.7100001,0.37,-0.050000012). With the original socket/effect world-rotation reset and admitted unit scale, the first mesh origins coincide exactly with the actual monster10025 $hit/0. The rabbit's retained socket local position is (0,0.0076,-0.0255); no monster10001 parent-body delta is reused.",
+  "Limitations": "Not recovered original Unity behavior or native parity. One fixed root translation per impact, no per-frame or per-burst centering. All later authored relative emitter displacement, mesh, texture, size, rotation, timing and lifetime remain unchanged. Only the exact monster10025 socket, unit actor/rig scale and current 60-degree source projection are admitted; facing yaw and original hurt/death are supported. Unsupported transforms reject or retire the visual. No server range, damage, loot or actor ownership changes."
+}
