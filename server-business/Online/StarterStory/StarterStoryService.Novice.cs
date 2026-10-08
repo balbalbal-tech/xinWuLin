@@ -25,7 +25,7 @@ internal sealed partial class StarterStoryService
         long granted=0;
         if(id==279)effects.Add(new("compatibility-omission",7003,0,0,"Unknown source7003 omitted; storage805 remains unavailable; NEW policy"));
         if(id==280){a.Economy.Cash=checked(cash+50);effects.Add(new("cash",245,cash,a.Economy.Cash.Value));}
-        if(id==281){granted=GrantNoviceItem(p,2,96,79,"新手头饰包");effects.Add(new("item-grant",256,0,granted,"Unopened original headgear bag; item-use script unavailable"));}
+        if(id==281){granted=GrantNoviceItem(p,2,96,79,"新手头饰包");effects.Add(new("item-grant",256,0,granted,"Original headgear bag; explicit NEW fixed-base use policy available, not native AddItem equivalence"));}
         if(id==282){effects.Add(new("statistic",968,0,1,"MainTask_New21B"));long prior=p.Tasks[3359];p.Tasks[3359]=20;effects.Add(new("task-variable-set",1099,prior,20,"3359"));}
         p.NoviceHunting!.Completions.Add(id,new(id,checked(p.Revision+1),before,p.Experience,cash,a.Economy.Cash.Value,consumed,granted,id==279));
         if(id==279&&storageEnabled)OrdinaryStorage.OrdinaryStoragePolicy.Adopt(p,checked(p.Revision+1));

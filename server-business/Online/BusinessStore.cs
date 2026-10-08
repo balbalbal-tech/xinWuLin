@@ -111,6 +111,7 @@ internal sealed partial class BusinessStore:IDisposable
         OrdinaryCrafting.OrdinaryCraftingService.Validate(s);
         StarterStory.StarterStoryService.Validate(s);
         OrdinaryStorage.OrdinaryStoragePolicy.Validate(s);
+        Headgear.HeadgearPolicy.Validate(s);
         CombatSkillService.Validate(s);
         ActiveSkillService.Validate(s);
     }

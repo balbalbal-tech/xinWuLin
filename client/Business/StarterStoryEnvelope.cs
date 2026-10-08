@@ -30,7 +30,7 @@ internal static class StarterStoryEnvelope
             if (!Array(root.GetProperty("effects"), e => AdventureEnvelope.Object(e, "kind", "sourceId", "before", "after", "detail"), 32)) return false;
             var parsed = packet.Json<StarterStoryReply>();
             if (parsed.Version != 1 || parsed.RequestId is null || parsed.RequestId.Length > 128 || parsed.Code is null || parsed.Code.Length > 256 || parsed.Effects is null ||
-                parsed.RequestOpcode is not (>= StarterStoryOp.StateRequest and <= StarterStoryOp.Close) and not (StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband) and not StarterStoryOp.Changed ||
+                parsed.RequestOpcode is not (>= StarterStoryOp.StateRequest and <= StarterStoryOp.Close) and not (StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband or StarterStoryOp.UseHeadgear) and not StarterStoryOp.Changed ||
                 !SwitchValid(parsed) ||
                 parsed.Accepted && (!parsed.Enabled || parsed.State is null) || !parsed.Accepted && parsed.Effects.Count != 0 || parsed.WasReplay && parsed.Effects.Count != 0) return false;
             if (parsed.State is { } s && !StateValid(s)) return false;
@@ -109,6 +109,7 @@ internal static class StarterStoryEnvelope
             (1, 0, 2, "金创散", 0, 1) => s.InventoryVersion == 2 && i.SourceCatalogSha256 == s.SourceCatalogSha256 && (s.SourceCatalogSha256 is CityCatalog or FemaleCityCatalog) && i.Quantity is >= 1 and <= 999 && i.EquipmentSlot == 0,
             (2,1,2,"兔尾",0,1) or (2,96,79,"新手头饰包",0,1) => s.NoviceHunting is not null && i.SourceCatalogSha256=="3862333bd45c21529acbd49ae43374566fee5c05f1d4409010484708798decc3" && i.Quantity==1 && i.EquipmentSlot==0,
             (1,1,1,"窝头",0,1) => i.SourceCatalogSha256=="fb57dbbf33fe4364a89ce5d1aafbe5b54b053436767a09b65c4a6b8904014812" && i.Quantity==1 && i.EquipmentSlot==0,
+            (0,103,2,"风雨巾",5,8) or (0,103,38,"彩木发簪",5,8) => s.NoviceHunting is not null && i.SourceCatalogSha256=="d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439" && i.Quantity==1 && i.EquipmentSlot==0,
             _ => false
         };
     private static bool TasksValid(IReadOnlyList<StarterStoryTaskState>? tasks) => tasks is not null &&

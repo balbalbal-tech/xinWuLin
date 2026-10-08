@@ -13,7 +13,7 @@ public partial class BusinessMain
     private sealed record StarterStoryPending(string Id, ushort Opcode, long Epoch, uint Character, int Generation,
         string MovementSession, long PositionRevision, long Revision, string Token, string NpcKey, ulong Sent = 0);
     internal Action<StarterStoryReply>? StarterStoryObservedForQa { get; set; }
-    private static bool IsStarterStoryOpcode(ushort opcode) => opcode is >= StarterStoryOp.StateRequest and <= StarterStoryOp.Close or StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband;
+    private static bool IsStarterStoryOpcode(ushort opcode) => opcode is >= StarterStoryOp.StateRequest and <= StarterStoryOp.Close or StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband or StarterStoryOp.UseHeadgear;
     private void InitializeStarterStory()
     {
         _ui.StarterJournalRequested += OpenTaskJournal;
@@ -22,6 +22,7 @@ public partial class BusinessMain
         _ui.StarterStoryCloseRequested += () => CloseStarterStory();
         _ui.StarterStoryTaskRequested += CommitStarterTask;
         _ui.StarterStoryEquipmentRequested += CommitStarterEquipment;
+        _ui.StarterHeadgearRequested += CommitStarterHeadgear;
         _ui.StarterTeacherOtherRequested += CommitStarterTeacher;
         _ui.StarterTeamRequested += CommitStarterTeam;
     }
@@ -86,6 +87,13 @@ public partial class BusinessMain
             !(finish ? offered.CanFinish : offered.CanAccept) || menu.ExpiresUnixMs <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) return;
         Send(opcode, new StarterStoryTaskRequest { Session = menu.Session, ExpectedRevision = menu.Revision, TaskId = task.TaskId });
     }
+    private void CommitStarterHeadgear(StarterStoryInventoryContext context,StarterStoryItemState item)
+    {
+        if(!CanSendStarterStory(StarterStoryOp.UseHeadgear)||_starterStoryView!="inventory"||!ReferenceEquals(context,_starterStoryReply?.InventoryContext)||
+            _starterStoryReply?.State?.Items.Contains(item)!=true||item.BagCell<0||context.ExpiresUnixMs<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())return;
+        Send(StarterStoryOp.UseHeadgear,new StarterHeadgearRequest{Session=context.Session,ExpectedRevision=context.Revision,
+            ExpectedActorRevision=_cachedBusinessState!.Revision,InstanceId=item.InstanceId,ItemGeneration=item.Generation,OperationId=Guid.NewGuid().ToString("N")});
+    }
     private void CommitStarterEquipment(StarterStoryInventoryContext context, StarterStoryItemState item, bool equip)
     {
         if (item.Genre != 0 || item.Detail != 0 || item.Particular != 10015 || item.SourceCatalogSha256 != StarterStoryEnvelope.Catalog) return;
@@ -129,7 +137,7 @@ public partial class BusinessMain
             pending = _pendingStarterStory;
             if (pending is null || pending.Id != reply.RequestId || pending.Opcode != reply.RequestOpcode || !StarterStoryOwnerCurrent(pending) ||
                 !Match(reply.RequestId, reply.RequestOpcode, out var owner) || owner.Character != _selected) return;
-            if (pending.Token.Length > 0 && pending.Token != (reply.RequestOpcode is StarterStoryOp.Equip or StarterStoryOp.Unequip
+            if (pending.Token.Length > 0 && pending.Token != (reply.RequestOpcode is StarterStoryOp.Equip or StarterStoryOp.Unequip or StarterStoryOp.UseHeadgear
                 ? _starterStoryReply?.InventoryContext?.Session : _starterStoryReply?.Menu?.Session)) return;
         }
         if (reply.State is { } state)
@@ -139,7 +147,7 @@ public partial class BusinessMain
             if (!StarterStoryEnvelope.MatchesPlayerBranch(state,actor.Adventure) || state.CharacterId != _selected || state.Generation != actor.Generation || state.Revision < (actor.Adventure?.Revision ?? 0) ||
                 state.Revision < (_starterStoryReply?.State?.Revision ?? 0) || state.Revision < (pending?.Revision ?? 0)) return;
             if (_starterStoryReply?.State is { } previous && state.Revision == previous.Revision && !WireJson.Encode(state).SequenceEqual(WireJson.Encode(previous))) return;
-            if (pending is not null && reply.Accepted && !reply.WasReplay && pending.Opcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip or StarterStoryOp.TeacherOther && state.Revision <= pending.Revision) return;
+            if (pending is not null && reply.Accepted && !reply.WasReplay && pending.Opcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip or StarterStoryOp.TeacherOther or StarterStoryOp.UseHeadgear && state.Revision <= pending.Revision) return;
         }
         else if (reply.Accepted) return;
         if (reply.Menu is { } menu)
@@ -174,9 +182,9 @@ public partial class BusinessMain
             _ui.ShowTaskJournal(journal, _adventureWorld?.Npcs ?? []);
         else if (_starterStoryView == "inventory" && reply.State is { } inventory && reply.InventoryContext is { } context)
             _ui.ShowStarterInventory(inventory, context);
-        if (!changed && pending?.Opcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip or StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband)
+        if (!changed && pending?.Opcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip or StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband or StarterStoryOp.UseHeadgear)
         {
-            string message = pending.Opcode switch { StarterStoryOp.Accept => "任务已接受", StarterStoryOp.Finish => "任务已完成", StarterStoryOp.Equip => "装备已穿戴", StarterStoryOp.TeacherOther => "已与武师交谈", StarterStoryOp.TeamCreate => "队伍已建立", StarterStoryOp.TeamDisband => "队伍已解散", _ => "装备已卸下" };
+            string message = pending.Opcode switch { StarterStoryOp.Accept => "任务已接受", StarterStoryOp.Finish => "任务已完成", StarterStoryOp.Equip => "装备已穿戴", StarterStoryOp.TeacherOther => "已与武师交谈", StarterStoryOp.TeamCreate => "队伍已建立", StarterStoryOp.TeamDisband => "队伍已解散", StarterStoryOp.UseHeadgear => "NEW固定基础头饰已领取（未装备）", _ => "装备已卸下" };
             var gains = reply.Effects.Where(e => e.Kind is "experience" or "cash").Select(e => (e.Kind == "experience" ? "经验 +" : "铜钱 +") + (e.After - e.Before));
             bool hasReward = reply.Effects.Any(e => (e.Kind is "experience" or "cash") && e.After > e.Before);
             _ui.SetAdventureNotice(message + " · 已保存" + (gains.Any() ? " · " + string.Join(" · ", gains) : "") + (reply.Effects.Any(e=>e.SourceId==7003)?" · 原7003待证；独立NEW仓库资格请向保管人确认":"") + (reply.Effects.Any(e=>e.SourceId==1099)?" · 后续283待少林原场景，尚未开放":""), hasReward);

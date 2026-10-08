@@ -202,7 +202,7 @@ internal sealed partial class StarterStoryService
             Action publish = () =>
             {
                 if(++published != 1) { commitContractFailed = true; return; }
-                heldPlayer.Tasks = player.Tasks; heldPlayer.Inventory = player.Inventory; heldPlayer.CityTour = player.CityTour; heldPlayer.StarterTraining = player.StarterTraining; heldPlayer.StarterTown = player.StarterTown; heldPlayer.NoviceHunting = player.NoviceHunting; heldPlayer.OrdinaryStorage = player.OrdinaryStorage;
+                heldPlayer.Tasks = player.Tasks; heldPlayer.Inventory = player.Inventory; heldPlayer.CityTour = player.CityTour; heldPlayer.StarterTraining = player.StarterTraining; heldPlayer.StarterTown = player.StarterTown; heldPlayer.NoviceHunting = player.NoviceHunting; heldPlayer.OrdinaryStorage = player.OrdinaryStorage; heldPlayer.HeadgearUse = player.HeadgearUse;
                 heldPlayer.Experience = player.Experience; heldPlayer.Revision = player.Revision;
                 heldActor.Economy!.Cash = actor.Economy!.Cash; heldActor.Revision = actor.Revision;
 

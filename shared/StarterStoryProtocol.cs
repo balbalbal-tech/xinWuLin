@@ -6,7 +6,7 @@ namespace Jianxia2.Shared;
 public static class StarterStoryOp
 {
     public const ushort StateRequest = 2100, Open = 2101, Accept = 2102, Finish = 2103,
-        Equip = 2104, Unequip = 2105, Close = 2106, Reply = 2107, Changed = 2108, TeacherOther = 2109, TeamCreate = 2110, TeamDisband = 2111;
+        Equip = 2104, Unequip = 2105, Close = 2106, Reply = 2107, Changed = 2108, TeacherOther = 2109, TeamCreate = 2110, TeamDisband = 2111, UseHeadgear = 2112;
 }
 public sealed record StarterStoryOpenRequest : Versioned
 {
@@ -32,6 +32,13 @@ public sealed record StarterStoryEquipmentRequest : StarterStoryCommand
     public long InstanceId { get; init; }
     public int ItemGeneration { get; init; }
     public int EquipmentSlot { get; init; }
+}
+public sealed record StarterHeadgearRequest : StarterStoryCommand
+{
+    public string OperationId {get;init;}="";
+    public long ExpectedActorRevision {get;init;}
+    public long InstanceId {get;init;}
+    public int ItemGeneration {get;init;}
 }
 public sealed record StarterStoryCloseRequest : Versioned
 {

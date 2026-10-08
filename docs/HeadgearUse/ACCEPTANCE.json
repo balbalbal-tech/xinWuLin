@@ -1,0 +1,103 @@
+{
+  "schema": "headgear-integration-acceptance-v1",
+  "date": "2026-10-08",
+  "productionBaseline": "e921b5756b3ece7de53b45396c004fe12f86dbda",
+  "windowsBootstrap": "ff9b84190080ea988e41bef2c79dabd0b48948a3",
+  "publicationBase": "3b1d2c354a07e40d5ba7578b17d59566ee9389ca",
+  "sourceOnly": true,
+  "productionSources": {
+    "client/Business/BusinessMain.StarterStory.cs": "9e02d993f471890cba8b7dbdafbb1d20e5e20a403220bf28f8165a7a1e3f37c1",
+    "client/Business/StarterStoryEnvelope.cs": "c2c265d5f82fe6ce9a518e163f84238b931a63a954f16197f093663ab5c39a1a",
+    "client/UI/GameUi.StarterStory.cs": "d23487b2c2e627731100183098a4eca6033d37fe4c9014622485fb5bbc24f1d2",
+    "server-business/Online/Adventure/AdventurePlayerState.cs": "67df9b0ff2437dfaf7019612c003e44f3fe7d459bf031455b4334e902b2f409a",
+    "server-business/Online/BusinessServer.StarterStory.cs": "ea3ff0c7e3699985706862935f80b64d3459a54eaf0bbafdbfdd5a642efc34b2",
+    "server-business/Online/BusinessStore.cs": "78c269d084a87835b3369d7ba4001211314b4e9c0b8dbdf99f4067ea57778ca2",
+    "server-business/Online/Headgear/HeadgearPolicy.cs": "d7e96049d4b606e1e8e8a62519d47bfd30614600845f4cff39f84e71d8474921",
+    "server-business/Online/OrdinaryStorage/OrdinaryStoragePolicy.cs": "d2294fb8d6a4fc808a6fbf7d674c0839c3d4f463d97dc674fb9c95c9f7e087e6",
+    "server-business/Online/StarterStory/StarterStoryService.Headgear.cs": "e21b5f541b639362a32dee38d8ea360ee1cdb7ef18daf0314bceeffe063ac3d1",
+    "server-business/Online/StarterStory/StarterStoryService.Novice.cs": "76c63600521860dffec52cc6e31724724f6c7d53845b2aa691a3dfa4060a91bb",
+    "server-business/Online/StarterStory/StarterStoryService.cs": "6ed0ee7e258ccec64fafacc48b9c942ef8cbebf2a3f35e3a90aeae9921c5f4c7",
+    "shared/StarterStoryProtocol.cs": "ecb69391f405359df1b140fae909a9194c57ce49ac596ed0ba9b3c5521a01d33"
+  },
+  "compiledSourceSet": {
+    "fileCount": 410,
+    "sha256": "dd45fda25092c3809f1a66833a2270fbd685db0d203c04cd7125111aea8cda42",
+    "scope": "All client/shared/server-business .cs and .csproj files, excluding generated/cache/build/runtime files; sorted compact JSON path-to-SHA256 map"
+  },
+  "finalBinaries": {
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "1e3dd29050608d5aea26b1fbfe15b469079503216645642749d4d8aa3ff9bc40",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "a1751f6d9bdccba2fa4e0df9d9422f4f767d8e530639f84dc8439c3f8a65ac7a",
+    "libbusiness_lua.so": "50a787f0c7d470028fcc31b5534c17ed3ba01ea3f11e88f96d075bd1af2eec4f"
+  },
+  "hostAssertions": {
+    "male": 3387,
+    "female": 2843,
+    "total": 6230,
+    "scope": "Complete real261-282 journeys and headgear/storage/conservation assertions; not independent headgear case count"
+  },
+  "freshUnconsumedFixtureChecks": 5884,
+  "actualRenderedHeadgear": {
+    "male": {
+      "useAndOwnership": 63,
+      "coldGui": 14,
+      "appearanceId": 1011,
+      "capParticular": 2
+    },
+    "female": {
+      "useAndOwnership": 63,
+      "coldGui": 14,
+      "appearanceId": 10212,
+      "capParticular": 38
+    },
+    "totalGuiChecks": 154,
+    "actualEnginePointerOnOriginalUse": true,
+    "humanMouseClaim": false,
+    "genuineTask281Bag": true,
+    "fakePositiveGrants": false,
+    "beforeUiSavedReceiptAndHash": true,
+    "sameFinalBinariesForBothGendersAndCold": true,
+    "separateHostAndClientColdProcesses": true,
+    "replayConflictAndRepeatRefusalPreserveDurableBytes": true,
+    "fullOtherPlayerActorFieldsPreserved": true,
+    "otherItemsPreserved": true,
+    "visualReview": {
+      "bothGendersBeforeAfterAndColdViewed": true,
+      "threeLinesClearOfCurrencyRow": true,
+      "originalGeometryAssetsChanged": false,
+      "worldCharacterAppearanceUnchanged": true,
+      "retainedEmptyIconFrame": true
+    }
+  },
+  "secondRoundRenderedSameFinalBinaries": {
+    "npcApproach": 389,
+    "taskJournal": 18,
+    "lifeJournal": 17,
+    "effects": 630,
+    "freshMaleFemaleJournalPreview": 126,
+    "exitCode": 0
+  },
+  "initialHeadlessTcpGate": {
+    "passed": true,
+    "clientSha256": "ae09582c703b06cfd10697ec8d129ab6cba24667bd3ca9508dbb5dca22298642",
+    "hostSha256": "1e3dd29050608d5aea26b1fbfe15b469079503216645642749d4d8aa3ff9bc40",
+    "laterDelta": "Two tooltip strings and a test-only synchronous inventory callback; final rendered gates bind the final client separately."
+  },
+  "preservedFailedRun": {
+    "phase": "initial integrated male GUI",
+    "passedChecksBeforeFailure": 29,
+    "actualUseCommitted": true,
+    "failure": "Test observed newer keyboard request before dispatch; corrected to original synchronous inventory-button callback for negative ownership probe",
+    "positiveUseInputChanged": false,
+    "treatedAsFullPass": false
+  },
+  "limitations": [
+    "NEW creation-appearance mapping only; original GS Body bridge unrecovered",
+    "Original AddItem arguments6-11 uninterpreted",
+    "No cap equip, stats, appearance restoration, storage, trade or repair",
+    "No human mouse or held-network in-flight Use cancellation proof",
+    "No full64-bag or exact1000-weight positive; unreachable in current finite actual item domain",
+    "No Windows runtime, concurrency stress, or old-binary write-back proof",
+    "No original GS/NPC16/Lua4 execution; no283/302/Route4 opening"
+  ],
+  "gitPublicationPerformedByThisWork": false
+}

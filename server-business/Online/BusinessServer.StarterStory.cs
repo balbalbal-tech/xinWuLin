@@ -22,7 +22,7 @@ public sealed partial class BusinessServer
     private sealed record StarterMenuSession(string Token, uint CharacterId, int Generation, long Revision,
         AdventurePosition Position, AdventureNavigationNpc Npc, long Started, long ExpiresUnixMs);
 
-    private static bool StarterStoryOpcode(ushort opcode) => opcode is >= StarterStoryOp.StateRequest and <= StarterStoryOp.Close or StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband;
+    private static bool StarterStoryOpcode(ushort opcode) => opcode is >= StarterStoryOp.StateRequest and <= StarterStoryOp.Close or StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband or StarterStoryOp.UseHeadgear;
     private string? StarterStoryAdmission(StarterStoryCaller caller)
     {
         if (!_starterStoryEnabled || _starterStory is null) return "starter_not_enabled";
@@ -60,6 +60,7 @@ public sealed partial class BusinessServer
             StarterStoryOp.Open => Read<StarterStoryOpenRequest>(packet),
             StarterStoryOp.Accept or StarterStoryOp.Finish => Read<StarterStoryTaskRequest>(packet),
             StarterStoryOp.Equip or StarterStoryOp.Unequip => Read<StarterStoryEquipmentRequest>(packet),
+            StarterStoryOp.UseHeadgear => Read<StarterHeadgearRequest>(packet),
             StarterStoryOp.Close => Read<StarterStoryCloseRequest>(packet),
             StarterStoryOp.TeacherOther => Read<StarterStoryCommand>(packet),
             StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband => Read<StarterTownTeamRequest>(packet),
@@ -109,6 +110,22 @@ public sealed partial class BusinessServer
                 try { PublishStarterStoryChanged(peer); PublishStarterTrainingChanged(peer); PublishNoviceHuntingChanged(peer); State(peer, ""); PublishAdventureWorlds(); }
                 finally { peer.Capture = capture; }
             }
+            return;
+        }
+        if(request is StarterHeadgearRequest headgear)
+        {
+            bool replay=_starterStory!.HeadgearReplay(caller!,headgear,out var prior);
+            var use=prior;
+            if(!replay)
+            {
+                code=StarterInventoryCode(peer,caller!,headgear.Session,headgear.ExpectedRevision);
+                if(code is not null){SendStarterReply(peer,packet.Opcode,requestId,false,code,caller);return;}
+                use=_starterStory.UseHeadgear(caller!,headgear);
+            }
+            if(use!.Accepted&&!replay)InvalidateStarterSessions(peer);
+            SendStarterReply(peer,packet.Opcode,requestId,use.Accepted,use.Code,caller,use.Saved,
+                use.Effects.Select(e=>new StoryEffect(e.Kind,e.SourceId,e.Before,e.After,e.Detail)).ToArray(),replay&&use.Accepted);
+            if(use.Accepted&&!replay)PublishCraftMutation(peer);
             return;
         }
         var command = (StarterStoryCommand)request;
@@ -179,12 +196,12 @@ public sealed partial class BusinessServer
     }
     private string StarterStorySwitchPolicy => !_starterStoryEnabled ? "original-switch-unknown" : _starterStory?.NoviceHuntingEnabled == true ? "new-explicit-starter261-282-enable-v1" : _starterStory?.StarterTownEnabled == true ? "new-explicit-starter261-278-enable-v1" : StarterTrainingEnabled ? "new-explicit-starter261-273-enable-v1" : _starterStory?.CityTourEnabled == true ? "new-explicit-starter261-272-enable-v1" : "new-explicit-starter261-263-enable-v1";
     private void SendStarterReply(Peer peer, ushort opcode, string requestId, bool accepted, string code,
-        StarterStoryCaller? caller, bool saved = true, IReadOnlyList<StoryEffect>? effects = null)
+        StarterStoryCaller? caller, bool saved = true, IReadOnlyList<StoryEffect>? effects = null, bool wasReplay = false)
     {
         var view = caller is null ? null : _starterStory?.View(caller);
         Send(peer, StarterStoryOp.Reply, new StoryReply { RequestId = requestId, RequestOpcode = opcode,
             Enabled = _starterStoryEnabled, SwitchPolicy = StarterStorySwitchPolicy,
-            Accepted = accepted, Code = code, Saved = saved && AllBusinessSaved, State = view is null ? null : ProjectStarterState(view),
+            WasReplay = wasReplay, Accepted = accepted, Code = code, Saved = saved && AllBusinessSaved, State = view is null ? null : ProjectStarterState(view),
             Menu = caller is null ? null : CurrentStarterMenu(peer, caller),
             InventoryContext = caller is null || view is null ? null : CurrentStarterInventory(peer, caller), Effects = effects ?? [] });
     }

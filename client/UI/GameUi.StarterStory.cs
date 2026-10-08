@@ -199,6 +199,8 @@ public partial class GameUi
         }
         finally { _starterRendering = false; }
     }
+    public event Action<StarterStoryInventoryContext,StarterStoryItemState>? StarterHeadgearRequested;
+    private static bool StarterCanUseHeadgear(StarterStoryItemState i)=>i.BagCell>=0&&i.Genre==2&&i.Detail==96&&i.Particular==79&&i.Quantity==1&&i.SourceCatalogSha256=="3862333bd45c21529acbd49ae43374566fee5c05f1d4409010484708798decc3";
     private static bool StarterCanEquip(StarterStoryItemState item) => item.Genre == 0 && item.Detail == 0 && item.Particular == 10015 &&
         item.SourceCatalogSha256 == "a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec";
     private static string? StarterVerifiedIcon(StarterStoryItemState item)=>(item.Genre,item.Detail,item.Particular,item.SourceCatalogSha256) switch
@@ -233,6 +235,15 @@ public partial class GameUi
         if(StarterVerifiedIcon(item) is {} verified){tip.SetVisible("$itemIcon",true);SpriteIn(tip,"$itemIcon",SourceIcons.Get(verified));}
         var grid = tip.Object("$btnGrid?") ?? throw new InvalidDataException("starter_source_item_actions");
         var template = tip.GridTemplate(grid) ?? grid.GetChildren().OfType<Control>().First(c => c.HasMeta("unity_name")); template.Visible = false;
+        if(StarterCanUseHeadgear(item))
+        {
+            tip.SetText("$itemDes","NEW固定基础，不自动装备\n限外观1011/10212，无加成\n原Body及额外参数待证");
+            var use=tip.CloneSubtree(template,grid);TextIn(use,"$name","使用");
+            var useButton=FirstButton(use)??throw new InvalidDataException("headgear_source_use_button");useButton.Name="StarterUseHeadgear_"+item.InstanceId;
+            useButton.Pressed+=()=>{if(_starterBusy||!ReferenceEquals(context,_starterInventoryContext))return;StarterHeadgearRequested?.Invoke(context,item);tip.QueueFree();_sourceItemTip=null;};
+            _starterButtons.Add(useButton);SetStarterStoryBusy(_starterBusy);return;
+        }
+        if(item.Genre==0&&item.Detail==103)tip.SetText("$itemDes","NEW固定基础，暂不装备\n等级8 负重5 耐久25\n源外防12 内防4，均未生效");
         if (!StarterCanEquip(item))
         { tip.SetText("$itemFlagInfo", item.Genre == 0 ? "装备暂未开放" : "使用暂未开放"); return; }
         var action = tip.CloneSubtree(template, grid); bool equip = item.EquipmentSlot == 0; TextIn(action, "$name", equip ? "装备" : "卸下");

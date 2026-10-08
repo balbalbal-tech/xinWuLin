@@ -41,7 +41,7 @@ internal static class OrdinaryStoragePolicy
     private static void ValidateItemTimeline(StoredAdventurePlayer p,StorageReceipt r)
     {
         var consumed=p.NoviceHunting!.Completions.Values.SingleOrDefault(c=>c.Consumed.Any(i=>i.InstanceId==r.InstanceId));
-        var item=p.Inventory.Items.GetValueOrDefault(r.InstanceId)??consumed?.Consumed.Single(i=>i.InstanceId==r.InstanceId);
+        var item=p.Inventory.Items.GetValueOrDefault(r.InstanceId)??consumed?.Consumed.Single(i=>i.InstanceId==r.InstanceId)??Headgear.HeadgearPolicy.Consumed(p,r.InstanceId);
         if(item is null||!Admitted(p,item)||item.Generation!=r.ItemGeneration)throw new InvalidDataException("storage_receipt_item_unowned");
         long born=0;
         if(NovicePolicy.IsTail(item))born=p.NoviceHunting.Rabbits.Single(x=>x.ItemInstance==r.InstanceId).PickupRevision;

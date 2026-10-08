@@ -46,6 +46,8 @@ internal sealed class StoredAdventurePlayer
     public Jianxia2.BusinessHost.OrdinaryProgression.StoredOrdinaryProgression? OrdinaryProgression { get; set; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Jianxia2.BusinessHost.OrdinaryStorage.StoredOrdinaryStorage? OrdinaryStorage { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Jianxia2.BusinessHost.Headgear.StoredHeadgearUse? HeadgearUse {get;set;}
     [JsonRequired] public AdventurePosition Position { get; set; }
     [JsonRequired] public string MovementProfileId { get; set; } = "";
     [JsonRequired] public int MovementProfileRevision { get; set; }
