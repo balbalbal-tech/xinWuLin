@@ -1,0 +1,2 @@
+extends RefCounted
+const CLOSURE_SHA256 = "7ec1cae4dcec09463e0ffc4d7fe1c95274e726992e6b7cbaaa3b7386dabf7416"

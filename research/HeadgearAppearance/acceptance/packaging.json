@@ -1,0 +1,36 @@
+{
+  "scope": "detached opaque-final-RGB research payload",
+  "sourceReproduction": {
+    "passed": true,
+    "checks": [
+      "exact original bytes and Git identities: source-manifest.json",
+      "exact original bytes and Git identities: consumer-manifest.json",
+      "all 28 assembled runtime files match accepted engine bytes",
+      "existing runtime refused without overwrite",
+      "changed repository dependency rejected before assembly",
+      "retained rendered evidence has complete roles and explicit scope limits",
+      "transparent alpha mismatch remains explicit",
+      "reviewed screenshot bytes unchanged"
+    ],
+    "engineExecuted": false,
+    "networkUsed": false,
+    "productionChanged": false
+  },
+  "runtimeBehaviorChangedDuringPackaging": false,
+  "acceptedRuntimeFiles": 28,
+  "renderingRerunNeeded": false,
+  "renderingRerunReason": "prepared runtime is byte-identical to every accepted runtime source and asset file",
+  "gitByteRoundtrip": {
+    "passed": true,
+    "payloadFiles": 71,
+    "allScopedTextAttributesUnset": true,
+    "coreAutocrlf": "true",
+    "indexBlobBytesEqual": true,
+    "checkedOutBytesEqual": true,
+    "remoteOperations": false,
+    "sourceRepositoryWrites": false
+  },
+  "noProductionIntegration": true,
+  "noTransparentActivation": true,
+  "notFullUnityImageParity": true
+}
