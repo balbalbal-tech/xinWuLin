@@ -1,0 +1,395 @@
+using Godot;
+using Jianxia2.Client.World;
+using Jianxia2.Shared;
+using System.Security.Cryptography;
+using System.Text.Json;
+using NavigationMesh = Jianxia2.Shared.NavigationMesh;
+using RandomNumberGenerator = System.Security.Cryptography.RandomNumberGenerator;
+namespace Jianxia2.Client.Business;
+
+public partial class BusinessMain
+{
+    private Action<Exception>? _npcApproachLiveFailureWriter;
+    internal void WriteNpcApproachLiveFailure(Exception error) => _npcApproachLiveFailureWriter?.Invoke(error);
+
+    internal async Task RunNpcApproachLiveAcceptance()
+    {
+        string output = OS.GetEnvironment("NPC_APPROACH_LIVE_QA_OUTPUT");
+        if (output.Length == 0) throw new InvalidOperationException("explicit_story_output_required");
+        Directory.CreateDirectory(output);
+        var cases = new List<string>(); var captures = new List<object>(); var events = new List<object>();
+        var replies = new List<StarterStoryReply>();
+        var options = new JsonSerializerOptions { WriteIndented = true };
+        int movementRequests = 0, movementTicks = 0, approachCount = 0;
+        AdventureMoveRequest? lastMove = null;
+        string stage = "startup";
+        void Check(bool value, string name)
+        {
+            if (!value) throw new InvalidOperationException(name);
+            cases.Add(name); GD.Print("PASS NPC_APPROACH_LIVE " + name);
+        }
+        object? Movement() => _adventureMovement is not { } s ? null : new
+        { s.Position, s.Destination, s.PositionRevision, s.LastSequence, s.Moving, s.Saved, s.Code };
+        void Trace(string name, object? detail = null)
+        {
+            stage = name; events.Add(new { stage, detail, movement = Movement(), frame = Engine.GetProcessFrames() });
+            File.WriteAllText(Path.Combine(output, "story-events.json"), JsonSerializer.Serialize(events, options));
+        }
+        void Report(bool success, Exception? error = null)
+        {
+            File.WriteAllText(Path.Combine(output, "npc-approach-live-report.json"), JsonSerializer.Serialize(new
+            {
+                success, stage, errorType = error?.GetType().Name, failedCheck = error?.Message,
+                engine = Engine.GetVersionInfo()["string"].AsString(), display = DisplayServer.GetName(),
+                cases, captures, movementRequests, movementTicks, approachCount,
+                acceptedMutations = replies.Count(r => r.Accepted && !r.WasReplay && r.RequestOpcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip),
+                sourceCatalogSha256 = StarterStoryEnvelope.Catalog,
+                authority = "Fresh normal registration and creation; production TCP, scheduler movement, source-backed task state, owned inventory and persistence. No actor import, teleport, synthetic reply or direct reward mutation.",
+                input = "Engine-injected mouse press/release for ground travel, NPC selection and retained bag/item actions; retained original UI button callbacks for onboarding and dialogue; real E/I/F3/F4/Esc shortcuts.",
+                limits = "Finite source-pinned 261-263 under explicit NEW enable policy. Scripted rendered acceptance, not a human mouse pass or full original GS parity. Original GS is never executed."
+            }, options) + "\n");
+        }
+        _npcApproachLiveFailureWriter = error => { Trace("failure", new { previousStage = stage, error.Message }); Report(false, error); };
+        StarterStoryObservedForQa = reply =>
+        {
+            replies.Add(reply);
+            Trace("production_story_reply", new { reply.RequestOpcode, reply.Accepted, reply.Saved, reply.WasReplay, reply.Code,
+                revision = reply.State?.Revision, experience = reply.State?.Experience, cash = reply.State?.Cash,
+                npc = reply.Menu?.NpcKey, effects = reply.Effects });
+        };
+        AdventureMoveRequestedForQa = request => { movementRequests++; lastMove = request; };
+        async Task Frame() => await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        async Task Frames(int count = 3) { for (int i = 0; i < count; i++) await Frame(); }
+        async Task Until(Func<bool> predicate, string name, double seconds = 30)
+        {
+            var deadline = DateTime.UtcNow.AddSeconds(seconds);
+            while (!predicate()) { if (DateTime.UtcNow >= deadline) throw new TimeoutException(name); await Frame(); }
+        }
+        IEnumerable<Node> CurrentTree(Node node)
+        {
+            if (node.IsQueuedForDeletion()) yield break;
+            yield return node;
+            foreach (var child in node.GetChildren()) foreach (var current in CurrentTree(child)) yield return current;
+        }
+        T UiNode<T>(string name) where T : Node => CurrentTree(_ui).OfType<T>().SingleOrDefault(n => n.Name == name) ?? throw new InvalidOperationException("missing_story_ui_" + name);
+        Button Press(string name)
+        {
+            var button = UiNode<Button>(name);
+            if (!button.IsVisibleInTree() || button.Disabled) throw new InvalidOperationException("unavailable_story_ui_" + name);
+            button.EmitSignal(Button.SignalName.Pressed); return button;
+        }
+        async Task<Button> PointerPress(string name)
+        {
+            var button = UiNode<Button>(name);
+            Vector2 point = button.GetGlobalTransformWithCanvas() * (button.Size / 2);
+            Check(button.IsVisibleInTree() && !button.Disabled && GetViewport().GetVisibleRect().HasPoint(point), name + "_real_pointer_target_visible");
+            GetViewport().GuiReleaseFocus();
+            GetViewport().PushInput(new InputEventMouseMotion { Position = point, GlobalPosition = point }, true);
+            GetViewport().PushInput(new InputEventMouseButton { Position = point, GlobalPosition = point, ButtonIndex = MouseButton.Left, ButtonMask = MouseButtonMask.Left, Pressed = true }, true);
+            await Frames(2);
+            GetViewport().PushInput(new InputEventMouseButton { Position = point, GlobalPosition = point, ButtonIndex = MouseButton.Left, Pressed = false }, true);
+            return button;
+        }
+        void ReadableOwnedItem(string name)
+        {
+            var button = UiNode<Button>(name);
+            var label = button.GetNode<Label>("StarterOwnedItemName");
+            Check(label.IsVisibleInTree() && label.GetThemeFontSize("font_size") * Math.Abs(label.GetGlobalTransformWithCanvas().Scale.Y) >= 14,
+                name + "_owned_name_at_least14_rendered_pixels");
+            if (name.StartsWith("StarterEquippedItem_", StringComparison.Ordinal))
+                Check(CurrentTree(button.GetParent()).OfType<Control>().Where(c => c.HasMeta("unity_name") && c.GetMeta("unity_name").AsString() is "$bgCover" or "$icon").All(c => !c.IsVisibleInTree()) &&
+                    CurrentTree(button.GetParent()).OfType<Jianxia2.Client.UI.SourcePrefabImage>().Where(i => i.IsVisibleInTree()).All(i => label.ZIndex > i.ZIndex),
+                    "equipped_unproven_icon_and_inactive_source_cover_remain_hidden");
+        }
+        void KeyPress(Key key)
+        {
+            GetViewport().GuiReleaseFocus();
+            Input.ParseInputEvent(new InputEventKey { Keycode = key, PhysicalKeycode = key, Pressed = true });
+            Input.ParseInputEvent(new InputEventKey { Keycode = key, PhysicalKeycode = key, Pressed = false });
+        }
+        async Task MouseClick(Vector2 screen)
+        {
+            GetViewport().GuiReleaseFocus();
+            Check(GetViewport().GetVisibleRect().HasPoint(screen), "mouse_target_inside_viewport");
+            Check(!SourceClickGesture.IsPointerOverGui(GetViewport(), screen), "mouse_target_outside_retained_gui");
+            // ParseInputEvent takes containing-window coordinates. The inverse
+            // embedder transform is applied by Godot before controller input.
+            Vector2 window = GetViewport().GetFinalTransform() * screen;
+            Input.ParseInputEvent(new InputEventMouseButton { Position = window, GlobalPosition = window, ButtonIndex = MouseButton.Left, Pressed = true });
+            await Frame();
+            Input.ParseInputEvent(new InputEventMouseButton { Position = window, GlobalPosition = window, ButtonIndex = MouseButton.Left, Pressed = false });
+        }
+        async Task Capture(string name)
+        {
+            await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+            using var pixels = GetViewport().GetTexture().GetImage();
+            var colors = new HashSet<uint>();
+            for (int y = 0; y < pixels.GetHeight(); y += 6) for (int x = 0; x < pixels.GetWidth(); x += 6) colors.Add(pixels.GetPixel(x, y).ToRgba32());
+            Check(colors.Count > 64, name + "_rendered_pixels");
+            Check(pixels.SavePng(Path.Combine(output, name + ".png")) == Error.Ok, name + "_capture_saved");
+            captures.Add(new { name, colors = colors.Count, pixelSha256 = Convert.ToHexString(SHA256.HashData(pixels.GetData())).ToLowerInvariant() });
+        }
+        StarterStoryState State() => _starterStoryReply?.State ?? throw new InvalidOperationException("story_state_required");
+        StarterStoryTaskState TaskState(int id) => State().Tasks.Single(t => t.TaskId == id);
+        async Task Close()
+        {
+            if (_starterStoryView != "" || _ui.ModalOpen) KeyPress(Key.Escape);
+            await Until(() => _starterStoryView == "" && !_ui.ModalOpen && _pendingStarterStory is null, "story_modal_closed");
+            await Frames();
+        }
+        async Task Inventory(Key key = Key.I)
+        {
+            await Close(); KeyPress(key);
+            await Until(() => _starterStoryView == "inventory" && _pendingStarterStory is null && _starterStoryReply?.InventoryContext is not null && _ui.ModalOpen, "inventory_server_context");
+            Check(_starterStoryReply!.Menu is null, "inventory_does_not_require_or_open_npc_menu");
+        }
+        using var navDocument = JsonDocument.Parse(NavigationMesh.DecodePayload(Godot.FileAccess.GetFileAsBytes("res://assets/maps/10025_quanzhou/navigation.json.gz"), true));
+        var navigation = NavigationMesh.FromJson(navDocument.RootElement.GetProperty("navigation"));
+        async Task WalkToNpc(string key)
+        {
+            await Close();
+            var deadline = DateTime.UtcNow.AddSeconds(150);
+            int clicks = 0;
+            while (_adventureWorld?.Npcs.Single(n => n.Key == key).CanContact != true)
+            {
+                if (DateTime.UtcNow >= deadline || ++clicks > 100) throw new TimeoutException("click_route_to_" + key);
+                await Until(() => CanSendAdventureMovement(AdventureMovementOp.Move) && _adventureMovement is { Moving: false, Saved: true } && _pendingAdventureMovement is null, "route_ready");
+                // A saved server arrival precedes the render actor's smooth
+                // convergence. Plan the next fixed-screen click only once the
+                // following camera is stable; keep the original .01 tolerance.
+                await Until(() => _adventure.Player is { } player && _adventure.Map is { } map &&
+                    player.Position.DistanceTo(map.RenderActorPosition(_adventureMovement!.Position)) < .0001f, "rendered_actor_settled_before_click");
+                await Frames(2);
+                if (_adventureWorld?.Npcs.Single(n => n.Key == key).CanContact == true) break;
+                Vec3 start = _adventureMovement!.Position;
+                Vec3 target = _adventureWorld!.Npcs.Single(n => n.Key == key).Position;
+                if (_adventure.ScreenPoint(target) is { } npcPoint && GetViewport().GetVisibleRect().Grow(-25).HasPoint(npcPoint) &&
+                    !SourceClickGesture.IsPointerOverGui(GetViewport(), npcPoint) && _adventure.TryStarterNpc(npcPoint, out var pickedNpc) && pickedNpc == key)
+                {
+                    Check(!_adventureWorld.Npcs.Single(n => n.Key == key).CanContact, "distant_npc_click_begins_outside_contact");
+                    int beforeApproach = movementRequests;
+                    await MouseClick(npcPoint);
+                    await Until(() => movementRequests == beforeApproach + 1 && _npcApproach is not null, "npc_approach_started");
+                    Check(_pendingStarterStory is null && !_ui.ModalOpen, "approach_does_not_open_remote_menu");
+                    if (approachCount == 0)
+                    {
+                        KeyPress(Key.Space);
+                        await Until(() => _pendingAdventureMovement is null && _adventureMovement is {Moving:false,Saved:true}, "npc_approach_space_stop");
+                        await Frames(10);
+                        Check(_npcApproach is null && _pendingStarterStory is null && !_ui.ModalOpen, "space_cancels_pending_auto_dialogue");
+                        await Until(() => _adventure.Player is {} ap && _adventure.Map is {} am && ap.Position.DistanceTo(am.RenderActorPosition(_adventureMovement!.Position)) < .0001f, "cancelled_actor_settled");
+                        npcPoint = _adventure.ScreenPoint(target) ?? throw new Exception("npc_reapproach_screen");
+                        await MouseClick(npcPoint);
+                    }
+                    await Until(() => _npcApproach is null && _pendingStarterStory is null && _starterStoryReply?.Menu?.NpcKey == key && _ui.ModalOpen,
+                        "npc_saved_arrival_auto_dialogue", 40);
+                    Check(_adventureMovement is {Moving:false,Saved:true} && _adventureWorld.Npcs.Single(n => n.Key == key).CanContact,
+                        "auto_dialogue_requires_real_saved_server_contact");
+                    Check(replies.Last(r => r.RequestOpcode == StarterStoryOp.Open).Accepted, "server_revalidated_auto_dialogue");
+                    approachCount++; await Capture("approach-" + approachCount + "-" + key); await Close(); break;
+                }
+                var route = navigation.FindPath(start, target) ?? throw new InvalidOperationException("source_route_missing_" + key);
+                Vec3 waypoint = route.First(p => Vec3.Distance(start, p) > .01f);
+                Vector2? screen = null; Vec3 destination = default;
+                // Keep each destination visible and clear of the retained HUD
+                // and NPC hitboxes. Authority remains the server path planner.
+                foreach (float distance in new[] { 2.2f, 1.8f, 1.3f, .8f, .4f })
+                {
+                    float fraction = Math.Min(1, distance / Vec3.Distance(start, waypoint));
+                    var candidate = new Vec3(start.X + (waypoint.X - start.X) * fraction, 0, start.Z + (waypoint.Z - start.Z) * fraction);
+                    var projected = _adventure.ScreenPoint(candidate);
+                    if (projected is not { } point || !GetViewport().GetVisibleRect().Grow(-20).HasPoint(point) ||
+                        SourceClickGesture.IsPointerOverGui(GetViewport(), point) || _adventure.TryStarterNpc(point, out _)) continue;
+                    screen = point; destination = candidate; break;
+                }
+                if (screen is not { } click) throw new InvalidOperationException("no_visible_source_route_click_" + key);
+                Check(_adventure.TryDestination(click, out var picked) && Vec3.Distance(picked, destination) < .01f, "route_projection_round_trip");
+                int before = movementRequests; long revision = _adventureMovement.PositionRevision; lastMove = null;
+                Trace("ground_click_planned", new { npc = key, clicks, start, destination, screen = new { x = click.X, y = click.Y } });
+                await MouseClick(click);
+                await Until(() => movementRequests == before + 1 && _adventureMovement is { Moving: true }, "ground_click_started_real_server_route");
+                Trace("ground_click_request", new { lastMove!.TargetX, lastMove.TargetZ, expected = destination });
+                Check(lastMove is not null && Vec3.Distance(new((float)lastMove.TargetX, 0, (float)lastMove.TargetZ), destination) < .01f, "ground_click_actual_request_matches_target");
+                Check(Vec3.Distance(start, _adventureMovement!.Position) < Vec3.Distance(start, destination), "ground_route_starts_before_arrival_without_teleport");
+                var previous = _adventureMovement;
+                var moveDeadline = DateTime.UtcNow.AddSeconds(10);
+                while (_adventureMovement!.Moving || _pendingAdventureMovement is not null)
+                {
+                    if (DateTime.UtcNow >= moveDeadline) throw new TimeoutException("bounded_ground_click_arrival");
+                    await Frame();
+                    if (_adventureMovement.PositionRevision != previous.PositionRevision)
+                    {
+                        Check(_adventureMovement.PositionRevision > previous.PositionRevision && _adventureMovement.Saved, "route_revision_saved_and_monotonic");
+                        movementTicks++; previous = _adventureMovement;
+                    }
+                }
+                Check(_adventureMovement.PositionRevision > revision && Vec3.Distance(_adventureMovement.Position, destination) < .01f, "ground_click_arrival_matches_target_without_teleport");
+                Check(_starterStoryView == "" && !_ui.ModalOpen, "walking_keeps_story_ownership_closed");
+                Trace("ground_click_arrived", new { npc = key, clicks, destination });
+            }
+            Check(_adventureWorld!.Npcs.Single(n => n.Key == key).InteractionImplemented, key + "_production_contact_implemented");
+        }
+        async Task Talk(string key, bool mouse = false)
+        {
+            await Close();
+            if (mouse)
+            {
+                var npc = _adventureWorld!.Npcs.Single(n => n.Key == key);
+                Vector2 screen = _adventure.ScreenPoint(npc.Position) ?? throw new InvalidOperationException("source_npc_projection");
+                Check(_adventure.TryStarterNpc(screen, out string picked) && picked == key, "source_npc_hitbox_identity");
+                int before = movementRequests; await MouseClick(screen);
+                Check(movementRequests == before, "npc_click_does_not_submit_ground_movement");
+            }
+            else KeyPress(Key.E);
+            await Until(() => _pendingStarterStory is null && _starterStoryReply?.Menu?.NpcKey == key && _ui.ModalOpen, "source_menu_" + key);
+            Check(_starterStoryReply!.Accepted && _starterStoryReply.Saved && _starterStoryReply.Enabled, "source_menu_saved_under_explicit_new_switch");
+        }
+        async Task NpcGestureBoundaries(string key)
+        {
+            await Close();
+            Vector2 NpcPoint() => _adventure.ScreenPoint(_adventureWorld!.Npcs.Single(n => n.Key == key).Position) ?? throw new InvalidOperationException("npc_gesture_projection");
+            void Mouse(Vector2 point, bool pressed)
+            {
+                Vector2 window = GetViewport().GetFinalTransform() * point;
+                Input.ParseInputEvent(new InputEventMouseButton { Position = window, GlobalPosition = window, ButtonIndex = MouseButton.Left, Pressed = pressed });
+            }
+            Vector2 point = NpcPoint();
+            Check(_adventure.TryStarterNpc(point, out var picked) && picked == key && !SourceClickGesture.IsPointerOverGui(GetViewport(), point), "npc_negative_input_gates_open");
+            int requests = movementRequests, observed = replies.Count;
+            Mouse(point, true); await Frame();
+            Check(_starterPressedNpc == key, "npc_press_captures_source_identity");
+            Vector2 excursion = GetViewport().GetFinalTransform() * (point + new Vector2(80, 0));
+            Input.ParseInputEvent(new InputEventMouseMotion { Position = excursion, GlobalPosition = excursion, ButtonMask = MouseButtonMask.Left });
+            await Frame();
+            // Returning to the original point does not undo the held drag.
+            Vector2 origin = GetViewport().GetFinalTransform() * point;
+            Input.ParseInputEvent(new InputEventMouseMotion { Position = origin, GlobalPosition = origin, ButtonMask = MouseButtonMask.Left });
+            Mouse(point, false); await Frames();
+            Check(_pendingStarterStory is null && _starterStoryView == "" && replies.Count == observed && movementRequests == requests, "npc_drag_return_release_opens_no_dialogue_or_ground_route");
+            Mouse(point, true); await Frame();
+            Check(_starterPressedNpc == key, "second_npc_press_captures_identity");
+            KeyPress(Key.Escape);
+            await Until(() => _selected == 0 && _ui.Page == "characters" && !_leaving, "leave_during_held_npc_press");
+            Check(_starterPressedNpc == "" && _pendingStarterStory is null, "scene_leave_retires_held_npc_identity");
+            Mouse(point, false); await Frames();
+            Press("EnterSelectedCharacter");
+            await Until(() => _inAdventure && _adventure.IsReady && _adventureWorld is not null && _adventureMovement is { Moving: false, Saved: true }, "reenter_after_held_npc_press", 90);
+            Mouse(NpcPoint(), false); await Frames();
+            Check(_starterPressedNpc == "" && _pendingStarterStory is null && _starterStoryView == "" && !_ui.ModalOpen && movementRequests == requests,
+                "old_npc_release_cannot_open_new_scene_dialogue");
+        }
+        async Task CommitTask(int id, bool finish)
+        {
+            var offered = _starterStoryReply!.Menu!.Tasks.Single(t => t.TaskId == id);
+            var pages = finish ? offered.FinishDialogue : offered.AcceptDialogue;
+            long revision = State().Revision; int responses = replies.Count;
+            Press("StarterTask_" + id);
+            for (int i = 0; i < pages.Count; i++)
+            {
+                Check(_ui.StarterStoryTaskId == id && _ui.StarterStoryDialoguePage == i && _ui.StarterStoryText == pages[i], "task" + id + "_" + (finish ? "finish" : "accept") + "_source_page_" + i);
+                Check(State().Revision == revision && _pendingStarterStory is null, "reading_source_page_is_read_only");
+                if (i == 0) await Capture("task" + id + (finish ? "-finish" : "-accept"));
+                var continueButton = Press("StarterDialogueContinue");
+                if (i == pages.Count - 1)
+                {
+                    string? pendingId = _pendingStarterStory?.Id;
+                    Check(pendingId is not null && continueButton.Disabled, "final_source_page_blocks_repeated_submission");
+                    continueButton.EmitSignal(Button.SignalName.Pressed);
+                    Check(_pendingStarterStory?.Id == pendingId, "repeated_source_callback_keeps_single_pending_command");
+                }
+            }
+            await Until(() => _pendingStarterStory is null && State().Revision > revision && (finish ? TaskState(id).Completed : TaskState(id).Accepted), "saved_task" + id + (finish ? "_finish" : "_accept"));
+            ushort opcode = finish ? StarterStoryOp.Finish : StarterStoryOp.Accept;
+            Check(replies.Skip(responses).Count(r => r.RequestOpcode == opcode && r.Accepted && !r.WasReplay) == 1, "one_actual_accepted_task_command_" + id + "_" + opcode);
+            Check(_starterStoryReply!.Saved && State().Level == 1, "task_commit_saved_without_invented_level_up");
+            await Frames();
+        }
+
+        Check(DisplayServer.GetName() != "headless", "actual_rendering_required");
+        string account = "story" + Guid.NewGuid().ToString("N")[..12];
+        string password = Convert.ToHexString(RandomNumberGenerator.GetBytes(20));
+        string character = "初入江湖" + Guid.NewGuid().ToString("N")[..8];
+        Press("RegisterButton");
+        UiNode<LineEdit>("RegistrationUsername").Text = account;
+        UiNode<LineEdit>("RegistrationPassword").Text = password; Press("RegisterConfirmButton");
+        await Until(() => _authenticated && _adventureCatalog is { CanCreate: true } && _ui.FindChild("CreateCharacterButton", true, false) is Button, "fresh_account_original_creator");
+        Check(_selected == 0 && _adventureCatalog!.OwnedCharacters == 0, "normal_registration_has_no_imported_character");
+        UiNode<LineEdit>("CharacterName").Text = character; Press("CreateCharacterButton");
+        await Until(() => _pendingAdventureCreate is null && _ui.FindChild("EnterSelectedCharacter", true, false) is Button { Disabled: false }, "normal_character_creation_saved");
+        Press("EnterSelectedCharacter");
+        await Until(() => _inAdventure && _adventure.IsReady && _adventureWorld is not null && _adventureMovement is { Moving: false, Saved: true }, "normal_quanzhou_loaded", 90);
+        uint characterId = _selected;
+        await Inventory();
+        Check(State() is { Experience: 0, Cash: 0, Level: 1, Task3359: 0 } && State().Items.Count == 0 && State().Tasks.All(t => !t.Accepted && !t.Completed), "fresh_source_story_without_seeded_progress");
+        await Capture("01-empty-original-bag");
+        await WalkToNpc("yesou"); Check(approachCount > 0, "at_least_one_real_distant_npc_approach"); await NpcGestureBoundaries("yesou"); await Talk("yesou", mouse: true);
+        Check(_starterStoryReply!.Menu is { SourceSpawnId: 24849, SourceEntryId: 1116, NpcName: "野叟" }, "pinned_yesou_source_identity");
+        // Leave before accepting, then prove a retired source-button callback
+        // cannot turn a dismissed page into a task command.
+        long untouched = State().Revision;
+        Press("StarterTask_261");
+        var retiredButton = UiNode<Button>("StarterDialogueContinue");
+        var retiredCallbacks = retiredButton.GetSignalConnectionList(Button.SignalName.Pressed)
+            .Select(connection => connection["callable"].AsCallable()).ToArray();
+        Check(retiredCallbacks.Length > 0, "original_dialogue_callback_captured_before_close");
+        KeyPress(Key.Escape);
+        await Until(() => _starterStoryView == "" && !_ui.ModalOpen && _pendingStarterStory is null, "escape_dismisses_uncommitted_source_page");
+        foreach (var callback in retiredCallbacks) callback.Call();
+        Check(_pendingStarterStory is null && _starterStoryView == "", "dismissed_source_callback_cannot_submit");
+        await Frames(); await Talk("yesou");
+        Check(State().Revision == untouched && !TaskState(261).Accepted, "abandoned_dialogue_preserves_server_state");
+        await CommitTask(261, false); Check(State().Experience == 0, "accept261_grants_no_reward");
+        await CommitTask(261, true); Check(State().Experience == 10 && State().MainTaskNew1B == 1, "finish261_exact10exp_and_source_metric");
+        await CommitTask(262, false); Check(State().Task3359 == 2 && State().Items.Count == 0, "accept262_does_not_grant_bracer");
+        await WalkToNpc("weapons"); await Talk("weapons");
+        Check(_starterStoryReply!.Menu is { SourceSpawnId: 24834, SourceEntryId: 1438, NpcName: "武器店老板" }, "pinned_weapons_source_identity");
+        await CommitTask(262, true);
+        Check(State().Experience == 20 && State().Items.Count == 1 && State().Items.Single() is
+            { Genre: 0, Detail: 0, Particular: 10015, Quantity: 1, EquipmentSlot: 0, Weight: 35 }, "finish262_exact10exp_and_single_owned_source_bracer");
+        long instance = State().Items.Single().InstanceId;
+        await CommitTask(263, false);
+        Check(!TaskState(263).ObjectiveMet && UiNode<Button>("StarterTask_263").Disabled, "task263_finish_unavailable_until_owned_bracer_equipped");
+        await Inventory(Key.F4); ReadableOwnedItem("StarterBagItem_" + instance); await Capture("02-owned-bracer-original-bag");
+        await PointerPress("StarterBagItem_" + instance);
+        await Until(() => CurrentTree(_ui).OfType<Button>().Any(b => b.Name == "StarterEquipItem_" + instance && b.IsVisibleInTree()), "actual_bag_pointer_opens_item_tip");
+        await Capture("03-original-bracer-item-tip");
+        long beforeEquip = State().Revision;
+        var equipButton = await PointerPress("StarterEquipItem_" + instance);
+        string? equipPending = _pendingStarterStory?.Id;
+        equipButton.EmitSignal(Button.SignalName.Pressed);
+        Check(equipPending is not null && _pendingStarterStory?.Id == equipPending, "repeated_equip_callback_keeps_single_pending_command");
+        await Until(() => _pendingStarterStory is null && State().Revision > beforeEquip && State().Items.Single().EquipmentSlot == 2, "real_owned_bracer_equipped");
+        Check(State().Items.Single().BagCell == -1 && TaskState(263).ObjectiveMet && State().Items.Single().InstanceId == instance, "source_slot2_updates_condition7000_without_new_item");
+        ReadableOwnedItem("StarterEquippedItem_" + instance); await Capture("04-equipped-bracer-original-bag");
+        await Close(); await Inventory(Key.F3);
+        Check(UiNode<Button>("StarterEquippedItem_" + instance).IsVisibleInTree(), "F3_reopens_owned_equipment");
+        await Talk("weapons"); await CommitTask(263, true);
+        Check(State() is { Experience: 30, Cash: 50, Level: 1, Task3359: 3, Task3378: 0, MainTaskNew1B: 1 } &&
+            State().Tasks.All(t => t.Completed && !t.Accepted) && State().Tasks.Count == 3, "finite_source_chain_exact30exp50cash_without_task264");
+        Check(State().Items.Count == 1 && State().Items.Single().InstanceId == instance && State().Items.Single().EquipmentSlot == 2, "final_reward_instance_remains_owned_and_equipped");
+        await Inventory(); await Capture("05-finished-source-chain");
+        var finalState = State();
+        Vec3 savedPosition = _adventureMovement!.Position;
+        string retiredMovementSession = _adventureMovement.Session;
+        await Close(); KeyPress(Key.Escape);
+        await Until(() => _selected == 0 && _ui.Page == "characters" && !_leaving, "leave_completed_story_character");
+        Press("CharacterLogoutButton");
+        await Until(() => _ui.Page == "login" && !_logoutPending && _adventure.ActiveLoads == 0, "logout_completed_story");
+        UiNode<LineEdit>("Username").Text = account; UiNode<LineEdit>("Password").Text = password; Press("LoginButton");
+        await Until(() => _authenticated && _ui.Page == "characters" && _adventureCatalog is not null, "relogin_completed_story_account");
+        Press("EnterSelectedCharacter");
+        await Until(() => _inAdventure && _adventure.IsReady && _adventureWorld is not null && _adventureMovement is { Moving: false, Saved: true }, "reenter_completed_story", 90);
+        await Inventory();
+        Check(_selected == characterId && _adventureMovement!.Session != retiredMovementSession && Vec3.Distance(_adventureMovement.Position, savedPosition) < .0001f, "relogin_same_saved_character_new_movement_session");
+        Check(WireJson.Encode(State()).SequenceEqual(WireJson.Encode(finalState)), "relogin_retains_exact_tasks_rewards_and_equipment");
+        await Capture("06-relogin-persisted-source-chain");
+        await Close(); KeyPress(Key.Escape);
+        await Until(() => _ui.Page == "characters" && !_leaving, "final_story_leave");
+        Press("CharacterLogoutButton"); await Until(() => _ui.Page == "login" && !_logoutPending, "final_story_logout");
+        Check(replies.Count(r => r.Accepted && !r.WasReplay && r.RequestOpcode == StarterStoryOp.Accept) == 3 &&
+            replies.Count(r => r.Accepted && !r.WasReplay && r.RequestOpcode == StarterStoryOp.Finish) == 3 &&
+            replies.Count(r => r.Accepted && !r.WasReplay && r.RequestOpcode == StarterStoryOp.Equip) == 1, "exactly_seven_real_story_mutations");
+        StarterStoryObservedForQa = null; AdventureMoveRequestedForQa = null;
+        Trace("completed", new { characterId, instance, finalState.Experience, finalState.Cash }); Report(true);
+    }
+}

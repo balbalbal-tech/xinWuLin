@@ -1,0 +1,95 @@
+using CodeShare;
+using UnityEngine;
+
+public class NpcStoreForm : TableForm
+{
+	public enum StoreFuncState
+	{
+		None,
+		RepairItem,
+		CheckItem,
+		BuyItem,
+		SellItem,
+		BuyBackItem
+	}
+
+	public StoreFuncState m_curStoreType;
+
+	public GameObject m_MainBagForm;
+
+	public GameObject m_SubBagForm;
+
+	public GameObject m_NpcSotreBagForm;
+
+	private NpcStoreMainBag m_mainBagForm;
+
+	private NpcStoreSubBag m_subBagForm;
+
+	private NpcStoreSellForm m_npcStoreBagForm;
+
+	private int m_uiType;
+
+	private ObjGUID m_npcGuid;
+
+	public override FormType GetFormType()
+	{
+		return FormType.NPC_STORE_FORM;
+	}
+
+	public override void SetupArg(FormParamter p)
+	{
+		base.SetupArg(p);
+		m_uiType = int.Parse((string)p.mArg0);
+		m_npcGuid = (ObjGUID)p.mArg1;
+	}
+
+	protected override void OnOpen()
+	{
+		base.OnOpen();
+		InitForm();
+		m_mainBagForm.SetupArg(new FormParamter(m_uiType, m_npcGuid));
+		m_mainBagForm.m_npcStoreForm = this;
+		m_mainBagForm.Open();
+		m_subBagForm.SetupArg(new FormParamter(m_uiType, m_npcGuid));
+		m_subBagForm.m_npcStoreForm = this;
+		m_subBagForm.Open();
+		m_npcStoreBagForm.SetupArg(new FormParamter(m_uiType, m_npcGuid));
+		m_npcStoreBagForm.m_npcStoreForm = this;
+		m_npcStoreBagForm.Open();
+	}
+
+	protected override void OnClose()
+	{
+		base.OnClose();
+		m_mainBagForm.Close();
+		m_subBagForm.Close();
+		m_npcStoreBagForm.Close();
+	}
+
+	private void InitForm()
+	{
+		if (m_mainBagForm == null)
+		{
+			m_mainBagForm = MonoNode.New<NpcStoreMainBag>(m_MainBagForm);
+			m_MainBagForm.SetActive(false);
+			m_mainBagForm.m_onCloseCallBack = OnClickClose;
+		}
+		if (m_subBagForm == null)
+		{
+			m_subBagForm = MonoNode.New<NpcStoreSubBag>(m_SubBagForm);
+			m_SubBagForm.SetActive(false);
+			m_subBagForm.m_onCloseCallBack = OnClickClose;
+		}
+		if (m_npcStoreBagForm == null)
+		{
+			m_npcStoreBagForm = MonoNode.New<NpcStoreSellForm>(m_NpcSotreBagForm);
+			m_NpcSotreBagForm.SetActive(false);
+			m_npcStoreBagForm.m_onCloseCallBack = OnClickClose;
+		}
+	}
+
+	private void OnClickClose()
+	{
+		SafeClose();
+	}
+}

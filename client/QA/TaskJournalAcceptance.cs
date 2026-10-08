@@ -57,6 +57,15 @@ public partial class TaskJournalAcceptance : Node
                 if (DisplayServer.GetName() != "headless") { await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw); using var image = GetViewport().GetTexture().GetImage(); image.SavePng(Path.Combine(output, "task-journal.png")); }
                 File.WriteAllText(Path.Combine(output, "task-journal-ui.json"), JsonSerializer.Serialize(new { success = true, display = DisplayServer.GetName(), checks }, new JsonSerializerOptions { WriteIndented = true }));
             }
+            // Let the rendered prefab/texture owners leave the tree before
+            // shutting down the renderer, matching the role-preview fixture.
+            ui.CloseModal(); ui.QueueFree(); await Frames();
+            // The async fixture retains managed wrappers in its state machine.
+            // Release those references and their texture finalizers before GL
+            // shutdown; this is fixture teardown, never a gameplay GC policy.
+            ui = null!; panel = null!; callbacks = [];
+            GC.Collect(); GC.WaitForPendingFinalizers(); await Frames();
+            GC.Collect(); GC.WaitForPendingFinalizers(); await Frames();
             GetTree().Quit(0);
         }
         catch (Exception e) { GD.PrintErr("TASK_JOURNAL_FAILED " + e); GetTree().Quit(1); }

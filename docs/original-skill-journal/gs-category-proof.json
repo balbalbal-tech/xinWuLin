@@ -1,0 +1,40 @@
+{
+  "commit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "files": [
+    {
+      "path": "script/中原二区/成都/npc/收耕学习.lua",
+      "gitBlob": "9d1d8115ab55358d39b7bd02e52681e77f9e9248",
+      "sha256": "52d8dd77bedddd307f7e4bd7a52fd099d0f252429fcd0917c08c66cdbdada51d",
+      "encoding": "GBK",
+      "storedAs": "base64",
+      "bytes": 7671
+    },
+    {
+      "path": "settings/skill/skills_gather.txt",
+      "gitBlob": "de50c940d1eadd015edcc704caea5094406458f7",
+      "sha256": "1902347f6f2cf86cd2fb4c65b162be927ee8aae11e8db6ed0251ce86c8332927",
+      "encoding": "GBK",
+      "storedAs": "base64",
+      "bytes": 1826
+    },
+    {
+      "path": "settings/skill/skills_compose.txt",
+      "gitBlob": "f010f5d92b716d1efec98235939e7c3d055702c1",
+      "sha256": "9c846c5c9ba6836932f68b96fa81bd8a03a1444d874f92bbf1534bc77d56ea25",
+      "encoding": "GBK",
+      "bytes": 1702
+    },
+    {
+      "path": "settings/skill/compose/recipe.txt",
+      "gitBlob": "311971930306e6724e35691c7bba45e02b30c749",
+      "sha256": "fb57dbbf33fe4364a89ce5d1aafbe5b54b053436767a09b65c4a6b8904014812",
+      "encoding": "GBK",
+      "bytes": 84458
+    }
+  ],
+  "differences": [
+    "gather table ID3 name 收耕; learning script same gather ID3 name 桑耕",
+    "compose ID3 is 短兵器锻造 and is not the admitted actor row3",
+    "actor row1 is NEW crafting adoption, not a source automatic grant"
+  ]
+}

@@ -76,10 +76,16 @@ public partial class BusinessMain
         OrdinaryCraftingObservedForQa?.Invoke(reply); RefreshOrdinaryCrafting();
         if (fresh && s!.LastReceipt is {Status:"completed"}) InvalidateOrdinaryGrowthConditions();
     }
-    private void RefreshOrdinaryCrafting() => _ui.ShowOrdinaryCrafting(_ordinaryCraftingState,_pendingOrdinaryCrafting is not null,CraftingFresh,_craftingNotice);
+    private void RefreshOrdinaryCrafting()
+    {
+        _ui.ObserveLifeSkillJournal(_cachedBusinessState, CraftingOwner && _cachedBusinessState is {} actor &&
+            actor.Revision >= _ordinaryGrowthActorRevision && (_ordinaryCraftingState is not {} craft || actor.Revision >= craft.ActorRevision), CraftingFresh && _ordinaryCraftingState is {Adopted:true});
+        _ui.ShowOrdinaryCrafting(_ordinaryCraftingState,_pendingOrdinaryCrafting is not null,CraftingFresh,_craftingNotice);
+    }
     private void ProcessOrdinaryCrafting()
     {
-        if (!CraftingOwner || _craftingUnavailable) return;
+        if (!CraftingOwner) return;
+        if (_craftingUnavailable) { RefreshOrdinaryCrafting(); return; }
         ulong now = Time.GetTicksMsec();
         if (_pendingOrdinaryCrafting is {} p)
         {

@@ -6,6 +6,7 @@ public partial class LuohanUnityVisualAcceptance
 {
     private async Task VerifyCastContracts(Action<bool, string> check, Func<Task> frame, ActorView target, LuohanSourceData data, Func<string, Task> capture)
     {
+        VerifyAuthoredTransformContracts(check);
         var defaults = SourceCastEffectBinding.Parse("asset")[0];
         check(!defaults.Follow && defaults.NoRotation && defaults.Target is null && defaults.Socket is null && defaults.DurationMs == 0 && defaults.Scale == 0 && defaults.DelayMs == 0 && !defaults.DelayTimeGetPos, "original_parser_defaults");
         var full = SourceCastEffectBinding.Parse("a&b|true|target|$hit/0|1500|2|Rotate|200|1,2,3|4,5,6|7|true")[0];

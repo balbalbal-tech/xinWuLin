@@ -1,0 +1,43 @@
+{
+  "scope": "Existing retained original SkillForm nodes and existing GS life-skill actor authority. No new textures, no Unity-to-GS skill ID/icon/proficiency mapping.",
+  "sourceComponents": [
+    "$shengHuoBtn",
+    "$fuSkillGrid?",
+    "$skillName",
+    "$skillLevel",
+    "$skillValue",
+    "$lastBtn",
+    "$nextBtn",
+    "$ShengHuoFuskillPage?/$titleName",
+    "$ShengHuoFuskillPage?/Bg/bg",
+    "$ShengHuoFuskillPage?/Bg/subbg",
+    "$ShengHuoFuskillPage?/Bg/Sprite (1)",
+    "$ShengHuoFuskillPage?/Rgiht"
+  ],
+  "dependencies": [
+    {
+      "path": "client/assets/ui/source/LegacySkillForm.json",
+      "sha256": "2c76c79703cc8ada3c1c0b1c378180627c06e691c3a30692b9cc674c83a3a43f"
+    },
+    {
+      "path": "client/assets/ui/source/UI_Skill_2d6a19a9b3.png",
+      "sha256": "2d6a19a9b3f1b89d90ab7de5e0afc18fb0ade7580db0b0b13d5dea9ad0eae947"
+    },
+    {
+      "path": "client/UI/SourcePrefabView.cs",
+      "sha256": "f5fc196fe5058971e4e01553fe84a3c5cff1f9bbdebee0600f334875c95355e6"
+    },
+    {
+      "path": "server-business/ModernLua/NpcLearningService.cs",
+      "sha256": "98907f21ca094e52888cbadf27e363e556773a002a15c6d415263a6113376443"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "sha256": "1e60305ae0bf4a08e8e6427d1b9f07d992d05f7679110fef00486cc85a50c88b"
+    },
+    {
+      "path": "server-business/Online/OrdinaryCrafting/OrdinaryCraftingService.cs",
+      "sha256": "8babc570ae7b1c11def9139fc5bc015d7eac6724f49f907a3ede5b336a8aeef0"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+using System.Collections.Generic;
+
+public class ShopPrototype : BinaryHelper.ISerializable
+{
+	public uint Id;
+
+	public uint uiType;
+
+	public uint goodsGroup;
+
+	public uint itemTypeID;
+
+	public uint itemCount;
+
+	public uint itemFlags;
+
+	public bool costOptional;
+
+	public List<uint> costType;
+
+	public List<uint> costPrice;
+
+	public uint goodsPrice;
+
+	public uint goodsFlags;
+
+	public uint bundleNumMax;
+
+	public uint genderLimit;
+
+	public uint careerLimit;
+
+	public uint dailyBuyLimit;
+
+	public uint weeklyBuyLimit;
+
+	public uint foreverBuyLimit;
+
+	public uint buyReqLevel;
+
+	public uint buyReqChequeType;
+
+	public uint buyReqChequeNum;
+
+	public uint GoodsOpeningDay;
+
+	public static TableDriverType GetTableDriverType()
+	{
+		return TableDriverType.Hash;
+	}
+
+	public static string GetTableName()
+	{
+		return "auto_shop_prototype";
+	}
+
+	public ulong GetTableKeyValue()
+	{
+		return Id;
+	}
+
+	public virtual void LoadFromBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.ReadFromBuffer(out Id, buffer);
+		BinaryHelper.ReadFromBuffer(out uiType, buffer);
+		BinaryHelper.ReadFromBuffer(out goodsGroup, buffer);
+		BinaryHelper.ReadFromBuffer(out itemTypeID, buffer);
+		BinaryHelper.ReadFromBuffer(out itemCount, buffer);
+		BinaryHelper.ReadFromBuffer(out itemFlags, buffer);
+		BinaryHelper.ReadFromBuffer(out costOptional, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out costType, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out costPrice, buffer);
+		BinaryHelper.ReadFromBuffer(out goodsPrice, buffer);
+		BinaryHelper.ReadFromBuffer(out goodsFlags, buffer);
+		BinaryHelper.ReadFromBuffer(out bundleNumMax, buffer);
+		BinaryHelper.ReadFromBuffer(out genderLimit, buffer);
+		BinaryHelper.ReadFromBuffer(out careerLimit, buffer);
+		BinaryHelper.ReadFromBuffer(out dailyBuyLimit, buffer);
+		BinaryHelper.ReadFromBuffer(out weeklyBuyLimit, buffer);
+		BinaryHelper.ReadFromBuffer(out foreverBuyLimit, buffer);
+		BinaryHelper.ReadFromBuffer(out buyReqLevel, buffer);
+		BinaryHelper.ReadFromBuffer(out buyReqChequeType, buffer);
+		BinaryHelper.ReadFromBuffer(out buyReqChequeNum, buffer);
+		BinaryHelper.ReadFromBuffer(out GoodsOpeningDay, buffer);
+	}
+
+	public virtual void SaveToBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.WriteToBuffer(Id, buffer);
+		BinaryHelper.WriteToBuffer(uiType, buffer);
+		BinaryHelper.WriteToBuffer(goodsGroup, buffer);
+		BinaryHelper.WriteToBuffer(itemTypeID, buffer);
+		BinaryHelper.WriteToBuffer(itemCount, buffer);
+		BinaryHelper.WriteToBuffer(itemFlags, buffer);
+		BinaryHelper.WriteToBuffer(costOptional, buffer);
+		BinaryHelper.SequenceWriteToBuffer(costType, buffer);
+		BinaryHelper.SequenceWriteToBuffer(costPrice, buffer);
+		BinaryHelper.WriteToBuffer(goodsPrice, buffer);
+		BinaryHelper.WriteToBuffer(goodsFlags, buffer);
+		BinaryHelper.WriteToBuffer(bundleNumMax, buffer);
+		BinaryHelper.WriteToBuffer(genderLimit, buffer);
+		BinaryHelper.WriteToBuffer(careerLimit, buffer);
+		BinaryHelper.WriteToBuffer(dailyBuyLimit, buffer);
+		BinaryHelper.WriteToBuffer(weeklyBuyLimit, buffer);
+		BinaryHelper.WriteToBuffer(foreverBuyLimit, buffer);
+		BinaryHelper.WriteToBuffer(buyReqLevel, buffer);
+		BinaryHelper.WriteToBuffer(buyReqChequeType, buffer);
+		BinaryHelper.WriteToBuffer(buyReqChequeNum, buffer);
+		BinaryHelper.WriteToBuffer(GoodsOpeningDay, buffer);
+	}
+}

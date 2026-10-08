@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "counts": {
+    "npcApproachController": 56,
+    "npcDeadline": 32,
+    "taskJournalHeadless": 18,
+    "lifeJournalModel": 37,
+    "lifeJournalHeadless": 17,
+    "effectsHeadless": 479,
+    "previewHeadless": 192,
+    "storageBoundary": 41,
+    "starterStoryHostTcp": 304,
+    "activeSkillCooldown": 38,
+    "activeSkillHostTcp": 106,
+    "ordinaryCraftingHostTcp": 32,
+    "activeSkillClientTcp": 25,
+    "activeSkillEnvelope": 67,
+    "lifeJournalRendered": 17,
+    "taskJournalRendered": 18,
+    "effectsRendered": 630,
+    "npcApproachRenderedTcp": 389,
+    "freshMaleFemaleJournalPreviewRenderedTcp": 126,
+    "protectedExactByteResources": 206
+  },
+  "sameBinaries": {
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "3fd29d0f0b606767ac7bd631761940ee9d90f6ee6ade1de485cea9329f5aec7a",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "b9a36cb498b1335ee30d29622b847781905e50f371fdc0ba1f1015b7a53abd30"
+  },
+  "headless": "verification/second-gameplay-headless-r4",
+  "rendered": "verification/second-gameplay-rendered-r3",
+  "byteRoundtrip": "verification/second-gameplay-byte-roundtrip.json",
+  "laneManifests": {
+    "npc": "78861cb55d8e06a7b94c552cdd26cb33fdae7f426dea03de09ea4ca11b9297d6",
+    "lifeJournal": "bb55f326c9f508a3a590bcd69ccff0f253ed60de5d9810010c7b89429f608ac6",
+    "effects": "d709bea6310ec2d9fbb50d0920c1209e8eefcab2a9d1b3be297d97dc0b368603"
+  },
+  "attempts": {
+    "headless-r1": "failed; exposed null modal in existing crafting probe branch",
+    "headless-r2": "passed before teardown-only QA edit",
+    "rendered-r1": "gameplay assertions passed; failed strict log gate for task-journal texture/RID lifetime at exit",
+    "headless-r3": "passed before final QA wrapper-release change",
+    "rendered-r2": "interrupted after recurring teardown error; trap exit0 does not signify acceptance; no final binary gate or PASS marker",
+    "headless-r4": "final passed",
+    "rendered-r3": "final passed"
+  }
+}

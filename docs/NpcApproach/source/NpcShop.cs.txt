@@ -1,0 +1,61 @@
+public class NpcShop : BinaryHelper.ISerializable
+{
+	public uint Id;
+
+	public uint uiType;
+
+	public uint order;
+
+	public uint itemTypeID;
+
+	public uint itemCount;
+
+	public uint costOptional;
+
+	public uint goodsPrice;
+
+	public uint contribution;
+
+	public uint isBinding;
+
+	public static TableDriverType GetTableDriverType()
+	{
+		return TableDriverType.Hash;
+	}
+
+	public static string GetTableName()
+	{
+		return "auto_npc_shop";
+	}
+
+	public ulong GetTableKeyValue()
+	{
+		return Id;
+	}
+
+	public virtual void LoadFromBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.ReadFromBuffer(out Id, buffer);
+		BinaryHelper.ReadFromBuffer(out uiType, buffer);
+		BinaryHelper.ReadFromBuffer(out order, buffer);
+		BinaryHelper.ReadFromBuffer(out itemTypeID, buffer);
+		BinaryHelper.ReadFromBuffer(out itemCount, buffer);
+		BinaryHelper.ReadFromBuffer(out costOptional, buffer);
+		BinaryHelper.ReadFromBuffer(out goodsPrice, buffer);
+		BinaryHelper.ReadFromBuffer(out contribution, buffer);
+		BinaryHelper.ReadFromBuffer(out isBinding, buffer);
+	}
+
+	public virtual void SaveToBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.WriteToBuffer(Id, buffer);
+		BinaryHelper.WriteToBuffer(uiType, buffer);
+		BinaryHelper.WriteToBuffer(order, buffer);
+		BinaryHelper.WriteToBuffer(itemTypeID, buffer);
+		BinaryHelper.WriteToBuffer(itemCount, buffer);
+		BinaryHelper.WriteToBuffer(costOptional, buffer);
+		BinaryHelper.WriteToBuffer(goodsPrice, buffer);
+		BinaryHelper.WriteToBuffer(contribution, buffer);
+		BinaryHelper.WriteToBuffer(isBinding, buffer);
+	}
+}

@@ -8,8 +8,14 @@ namespace Jianxia2.Client.SkillVisual;
 /// No shared timers: each request owns its delay, root lifetime, transform and cancellation.</summary>
 public partial class SourceCastEffectPlayer : Node
 {
-    public sealed record Asset(Func<Node3D> Create, double RootLifetimeSeconds, bool DependencyClosed = true);
-    public sealed record Actor(Node3D Root, Func<string?, Node3D?> ResolveSocket);
+    // Nonzero scale is admitted only when the registry proves no EffectInstance component-scale
+    // work is needed (absent component or m_UseSelfScale=true). Other component paths stay closed.
+    public sealed record Asset(Func<Node3D> Create, double RootLifetimeSeconds, bool DependencyClosed = true,
+        bool RootOnlyScaleVerified = false, Vector3? SourceRootScale = null);
+    // Source pose is sampled at load finish, independently of the captured socket position.
+    // Values are Unity source coordinates, BEFORE LocatableController.AmendQuat.
+    public sealed record Pose(Quaternion UnityRotationReal, Vector3 UnityDirectionReal);
+    public sealed record Actor(Node3D Root, Func<string?, Node3D?> ResolveSocket, Func<Pose>? ReadSourcePose = null);
     private sealed class Instance
     {
         public required long Cast;
@@ -24,6 +30,7 @@ public partial class SourceCastEffectPlayer : Node
         public Node3D? Visual;
         public double Age;
         public double LiveAge;
+        public Vector3 LocalScale;
     }
     private readonly Dictionary<string, Asset> _assets = new(StringComparer.Ordinal);
     private readonly List<Instance> _active = new();
@@ -62,10 +69,12 @@ public partial class SourceCastEffectPlayer : Node
             string name = b.Names[comboIndex];
             if (name == "sfx_sl_skr3001_sf") return Reject("unresolved_mesh:" + SourceCastEffectBinding.MissingSkill34Mesh);
             if (!_assets.TryGetValue(name, out var asset) || !asset.DependencyClosed) return Reject("unsupported_asset:" + name);
-            if (b.Scale != 0 || b.Rotation != Vector3.Zero || b.DirectionalOffset != 0)
-                return Reject("unsupported_authored_scale_rotation_directional_offset");
+            if (!SourceCastEffectTransform.Finite(b)) return Reject("invalid_sfx_number");
+            if (b.Scale != 0 && !asset.RootOnlyScaleVerified) return Reject("unverified_effect_instance_scale");
             var bound = b.Target == "self" ? self : b.Target is "target" or "targetpos" ? target : null;
             if (bound is null || !Valid(self.Root) || !Valid(bound.Root)) return Reject("missing_actor_or_unsupported_world_target");
+            if (SourceCastEffectTransform.NeedsPose(b) && bound.ReadSourcePose is null)
+                return Reject("missing_unamended_source_pose");
             var socket = bound.ResolveSocket(b.Socket);
             // Fail closed rather than silently replacing a named socket with a guessed mesh root.
             if (socket is null || !Valid(socket)) return Reject("missing_source_socket");
@@ -111,16 +120,20 @@ public partial class SourceCastEffectPlayer : Node
                 {
                     var visual = p.Asset.Create();
                     if (!GodotObject.IsInstanceValid(visual) || visual.GetParent() is not null) throw new InvalidOperationException("fresh_detached_asset_required");
+                    if (visual.TopLevel) { visual.QueueFree(); throw new InvalidOperationException("unsupported_top_level_asset"); }
                     if (!_active.Contains(p) || !_enabled) { visual.QueueFree(); continue; }
                     p.Visual = visual;
                     (p.Binding.Follow ? p.Socket : GetParent()).AddChild(visual);
-                    if (p.Binding.Follow) visual.Position = Vector3.Zero;
-                    else visual.GlobalPosition = p.CapturedPosition + new Vector3(p.Binding.Offset.X, p.Binding.Offset.Y, -p.Binding.Offset.Z);
-                    if (p.Binding.NoRotation) visual.GlobalBasis = Basis.Identity.Scaled(visual.GlobalBasis.Scale);
-                    else visual.Rotation = Vector3.Zero;
+                    if (!_active.Contains(p) || !_enabled) continue;
+                    var pose = SourceCastEffectTransform.NeedsPose(p.Binding) ? p.Bound.ReadSourcePose!() : null;
+                    if (!_active.Contains(p) || !_enabled) continue;
+                    p.LocalScale = p.Binding.Scale == 0 ? SourceCastEffectTransform.ReadFactoryScale(visual, p.Asset.SourceRootScale) : Vector3.One * p.Binding.Scale;
+                    SourceCastEffectTransform.Apply(visual, p.Binding, p.CapturedPosition, pose, p.LocalScale);
                     foreach (var mesh in Descendants(visual).OfType<MeshInstance3D>())
                         SourceRenderOrder.Track(mesh, 8, SourceCastEffectBinding.SortingOrder, 3000, -mesh.GlobalPosition.Z, boundsCenter: true);
-                    p.LiveAge = Math.Max(0, p.Age - p.Binding.DelayMs / 1000d);
+                    // Source lifetime begins in OnSfxLoadFinish / EffectInstance.OnEnable,
+                    // not at the scheduled delay deadline when a frame overshoots it.
+                    p.LiveAge = 0;
                 }
                 catch { Cancel(p.Cast); Diagnostic = "asset_instantiation_failed"; throw; }
             }
@@ -128,7 +141,11 @@ public partial class SourceCastEffectPlayer : Node
             if (!Valid(p.Visual!)) { Retire(p); continue; }
             double duration = p.Binding.DurationMs == 0 ? p.Asset.RootLifetimeSeconds : Math.Min(p.Asset.RootLifetimeSeconds, p.Binding.DurationMs / 1000d);
             if (p.LiveAge >= duration) { Retire(p); continue; }
-            if (p.Binding.NoRotation) p.Visual!.GlobalBasis = Basis.Identity.Scaled(p.Visual.GlobalBasis.Scale);
+            if (p.Binding.NoRotation)
+            {
+                try { SourceCastEffectTransform.SetWorldRotation(p.Visual!, Basis.Identity, p.LocalScale); }
+                catch { Cancel(p.Cast); Diagnostic = "unsupported_parent_transform"; throw; }
+            }
         }
     }
     public void Cancel(long cast)

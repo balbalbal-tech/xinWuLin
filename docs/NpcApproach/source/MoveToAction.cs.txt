@@ -1,0 +1,179 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class MoveToAction
+{
+	public enum MoveToType
+	{
+		MOVE_TO_NONE,
+		MOVE_TO_AVAILABLE_QUEST,
+		MOVE_TO_EXECUTE_QUEST,
+		MOVE_TO_FINISHED_QUEST,
+		MOVE_TO_SPAWN_POINT,
+		MOVE_TO_LOCATABLE,
+		MOVE_TO_POSITION
+	}
+
+	public QuestPrototype questPrototype;
+
+	public QuestLog questLog;
+
+	public List<QuestNavData> questNavDataList;
+
+	public QuestNavData questNavData;
+
+	public int questCondIdx;
+
+	public sbyte questNavIdx;
+
+	public bool isPending;
+
+	public Action questAction;
+
+	public MoveToType MoveType { get; set; }
+
+	public void OnMoveFinished(bool isAllReached)
+	{
+		if (!isAllReached)
+		{
+			return;
+		}
+		if (questNavIdx == -3)
+		{
+			ObjGUID objGuid = ObjGUID.ObjGUID_NULL;
+			if (!QuestDef.IsGuideType((QuestObjType)questNavData.objType))
+			{
+				LocatableController nearestLocatableController = AppGame.Instance.GetNearestLocatableController(questNavData.objType, questNavData.objID);
+				if (nearestLocatableController != null)
+				{
+					objGuid = nearestLocatableController.Guid;
+				}
+			}
+			questNavIdx = 0;
+			isPending = true;
+			GameSession.Instance.SendEnterQuestGuide(objGuid, this.questLog.GetQuestTypeID());
+			return;
+		}
+		switch (MoveType)
+		{
+		case MoveToType.MOVE_TO_AVAILABLE_QUEST:
+			if (Hero.Instance.GetQuestStorage().GetQuestStatus(questPrototype.questTypeID) == QUEST_STATUS.QMGR_QUEST_AVAILABLE)
+			{
+				QuestLog.RunAvailableQuest(questPrototype, questNavData.objType, questNavData.objID);
+			}
+			break;
+		case MoveToType.MOVE_TO_FINISHED_QUEST:
+		{
+			QuestLog questLog = Hero.Instance.GetQuestStorage().GetQuestLog(this.questLog.GetQuestTypeID());
+			if (questLog != null && questLog.IsFinished())
+			{
+				questLog.RunFinishedQuest(questNavData.objType, questNavData.objID);
+			}
+			break;
+		}
+		case MoveToType.MOVE_TO_EXECUTE_QUEST:
+		{
+			QuestLog questLog2 = Hero.Instance.GetQuestStorage().GetQuestLog(this.questLog.GetQuestTypeID());
+			if (questLog2 != null && !questLog2.IsConditionReached(questCondIdx))
+			{
+				questLog2.RunExecuteQuest(questCondIdx, questNavData.objType, questNavData.objID);
+			}
+			break;
+		}
+		case MoveToType.MOVE_TO_SPAWN_POINT:
+			if (questNavData.objType != 0)
+			{
+				LocatableController nearestLocatableController2 = AppGame.Instance.GetNearestLocatableController(questNavData.objType, questNavData.objID);
+				if (nearestLocatableController2 != null)
+				{
+					nearestLocatableController2.OnClick();
+				}
+			}
+			break;
+		case MoveToType.MOVE_TO_LOCATABLE:
+			if (questNavData.objType != 0)
+			{
+				ObjGUID objGuid2 = ObjGUID.MakeGuid(questNavData.objType, questNavData.objID);
+				GameObject gameObject = AppGame.Instance.GetGameObject(objGuid2);
+				LocatableController locatableController = AppGame.Instance.GetLocatableController(objGuid2);
+				if (locatableController != null)
+				{
+					locatableController.OnClick();
+				}
+				if ((Object)(object)gameObject != (Object)null)
+				{
+					gameObject.gameObject.SendMessage("OnClick", (SendMessageOptions)1);
+				}
+			}
+			break;
+		}
+		questAction?.Invoke();
+	}
+
+	public int Continue4OnHeroPushToWorld()
+	{
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0064: Unknown result type (might be due to invalid IL or missing references)
+		if (questNavData == null)
+		{
+			return -1;
+		}
+		if (isPending)
+		{
+			return 3;
+		}
+		if (questNavDataList != null && questNavDataList.Count != 0)
+		{
+			questNavData = Utils.PopList(questNavDataList);
+			if (questNavData.tgtPos.y > 2.1474836E+09f)
+			{
+				questNavData.tgtPos = Hero.Instance.GetNetPosition();
+			}
+			if (questNavData.instGuid.TID != GameState.Instance.TID || questNavData.instGuid.MAPID != GameState.Instance.MAPID)
+			{
+				return 0;
+			}
+		}
+		else if (questNavData.instGuid.TID == GameState.Instance.TID && questNavData.instGuid.MAPID == GameState.Instance.MAPID)
+		{
+			return 1;
+		}
+		return 2;
+	}
+
+	public bool IsStageReached()
+	{
+		//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		if (questNavData == null)
+		{
+			return false;
+		}
+		if (questNavData.instGuid.TID != GameState.Instance.TID || questNavData.instGuid.MAPID != GameState.Instance.MAPID)
+		{
+			return false;
+		}
+		Vector3 val = questNavData.tgtPos - Hero.Instance.GetNetPosition();
+		if (((Vector3)(ref val)).sqrMagnitude > Mathf.Pow(questNavData.keepDist + 0.4f, 2f))
+		{
+			return false;
+		}
+		return true;
+	}
+
+	public bool IsAllReached()
+	{
+		if (IsStageReached())
+		{
+			if (questNavDataList != null)
+			{
+				return questNavDataList.Count == 0;
+			}
+			return true;
+		}
+		return false;
+	}
+}

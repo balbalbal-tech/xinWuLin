@@ -31,6 +31,7 @@ public partial class BusinessMain
     }
     private void CloseStarterStory(bool notify = true)
     {
+        if (notify) CancelNpcApproach();
         if (_starterStoryView.Length > 0 || _pendingStarterStory is not null) InvalidateOrdinaryGrowthConditions();
         string token = _starterStoryReply?.Menu?.Session ?? "";
         _starterStoryEpoch++;
@@ -155,7 +156,9 @@ public partial class BusinessMain
         StarterTrainingStoryObserved(reply); NoviceHuntingStoryObserved(reply); StarterStoryObservedForQa?.Invoke(reply);
         if (!reply.Accepted || !reply.Saved)
         {
-            CloseStarterStory(); if (!changed) _ui.SetAdventureNotice("操作尚未完成：" + reply.Code, true); return;
+            // Background Changed while walking may revoke an already-closed story view.
+            // It has no authority to cancel the newer NPC movement intent.
+            CloseStarterStory(!changed || _starterStoryView.Length > 0); if (!changed) _ui.SetAdventureNotice("操作尚未完成：" + reply.Code, true); return;
         }
         if (pending?.Opcode == StarterStoryOp.StateRequest && _starterStoryView == "npc" && _starterNpcIntent.Length > 0 && reply.State is { } current)
         {
@@ -188,6 +191,7 @@ public partial class BusinessMain
     }
     private void ProcessStarterStory()
     {
+        ProcessNpcApproach();
         if (_starterStoryView == "") return;
         // NpcMainWindow.RunFunc bounds its RPC at 5f. Retire presentation ownership,
         // never infer failure or resend a possibly committed mutation with a new ID.
@@ -211,6 +215,7 @@ public partial class BusinessMain
         if (!_inAdventure || _ui.Page != "adventure") return false;
         if (input is InputEventKey { Pressed: true, Echo: false } key && !_ui.TextFocused)
         {
+            if (key.Keycode == Key.Escape && _npcApproach is not null) { StopAdventureMovement(); GetViewport().SetInputAsHandled(); return true; }
             if (key.Keycode == Key.Escape && (_starterStoryView != "" || _ui.ModalOpen)) { CloseStarterStory(); GetViewport().SetInputAsHandled(); return true; }
             if (key.Keycode == Key.F6) { OpenTaskJournal(); GetViewport().SetInputAsHandled(); return true; }
             if (key.Keycode is Key.I or Key.F4 or Key.F3) { OpenStarterInventory(); GetViewport().SetInputAsHandled(); return true; }
@@ -224,7 +229,7 @@ public partial class BusinessMain
         }
         if (_starterPressedNpc.Length == 0) return false;
         string pressed = _starterPressedNpc; _starterPressedNpc = "";
-        if (_starterNpcClick.TryRelease(mouse) && _adventure.TryStarterNpc(mouse.Position, out string released) && released == pressed) OpenStarterNpc(pressed);
+        if (_starterNpcClick.TryRelease(mouse) && _adventure.TryStarterNpc(mouse.Position, out string released) && released == pressed) ApproachStarterNpc(pressed);
         GetViewport().SetInputAsHandled(); return true;
     }
 }

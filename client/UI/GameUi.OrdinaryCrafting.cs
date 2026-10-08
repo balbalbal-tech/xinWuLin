@@ -7,7 +7,7 @@ public partial class GameUi
     private SourcePrefabView? _craftingPanel;
     private Button? _craftingStart, _craftingCancel;
     private Control? _craftingFamily, _craftingRecipe;
-    public bool OrdinaryCraftingOpen => _section == "ordinary-crafting" && _modal.Visible;
+    public bool OrdinaryCraftingOpen => _section == "ordinary-crafting" && (WantedEnvelopeProbeOnly || _modal?.Visible == true);
     public string OrdinaryCraftingText { get; private set; } = "";
     private void BindOrdinaryCraftingHud()
     {
@@ -26,7 +26,8 @@ public partial class GameUi
         p.SetVisible("$shengHuoPage?",true); p.SetVisible("$ShengHuoFuskillPage?",true); p.SetVisible("$SkiiShengcanPage?",true); p.SetVisible("$SkiiCaijiPage?",false);
         p.SetVisible("$caijiDashi?",false); p.SetVisible("$shengchanDashi?",false);
         foreach (var close in p.Objects("$closeBtn")) if (FirstButton(close) is {} b) { b.Disabled=false; }
-        if (p.Bind("$shengHuoBtn",()=>{},"OrdinaryCraftingLifeTab") is {} life) {life.Disabled=false;life.ButtonPressed=true;}
+        if (p.Bind("$shengHuoBtn",OpenLifeSkillJournal,"OrdinaryCraftingLifeTab") is {} life) {life.Disabled=false;life.ButtonPressed=true;}
+        BindLifeSkillJournal(p);
         var familyGrid=p.Object("$fuSkillGrid?");
         if(familyGrid is not null && p.GridTemplate(familyGrid) is {} family)
         {
@@ -64,7 +65,7 @@ public partial class GameUi
         p.SetText("$jingliAndJingduValue",status);
         FitCraftingButton(p,"$MakeBtn"); FitCraftingButton(p,"$MakeAllBtn");
         FitCraftingRow(p,"$JingliValue","jingli");FitCraftingRow(p,"$JingqianValue","jingqian");
-        if(_craftingFamily is {} family && GodotObject.IsInstanceValid(family))TextIn(family,"$skillLevel",state is null?"—":$"{state.Recipe.KnownLevel}级");
+        if(!_lifeSkillList && _craftingFamily is {} family && GodotObject.IsInstanceValid(family))TextIn(family,"$skillLevel",state is null?"—":$"{state.Recipe.KnownLevel}级");
         if(_craftingStart is not null) {_craftingStart.Disabled=busy||!fresh||state?.CanStart!=true;_craftingStart.TooltipText=OrdinaryCraftingText+"\n3秒为新增临时规则；服务端完成后入包。";}
         if(_craftingCancel is not null) _craftingCancel.Disabled=busy||!fresh||state?.Pending is null;
         foreach(string action in new[]{"$MakeBtn","$MakeAllBtn"})
@@ -89,7 +90,9 @@ public partial class GameUi
     }
     public void ResetOrdinaryCrafting()
     {
-        if(OrdinaryCraftingOpen)CloseModal();
+        if (WantedEnvelopeProbeOnly && _section == "ordinary-crafting") _section = "";
+        else if(OrdinaryCraftingOpen)CloseModal();
+        ResetLifeSkillJournal();
         _craftingPanel=null;_craftingStart=_craftingCancel=null;_craftingFamily=_craftingRecipe=null;OrdinaryCraftingText="";
     }
 }

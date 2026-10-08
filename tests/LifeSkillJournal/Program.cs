@@ -1,0 +1,28 @@
+using Jianxia2.Shared;
+using Jianxia2.Client.Business;
+int count=0;void Check(bool b,string text){if(!b)throw new Exception(text);count++;Console.WriteLine("PASS "+text);}
+BusinessActorState State(long revision,params BusinessSkill[] skills)=>new BusinessActorState(){CharacterId=1,Generation=1,Revision=revision,Saved=true,Skills=skills};
+var view=new LifeSkillJournal();Check(!view.Available&&view.Rows.Count==0,"initial unknown is not empty learned authority");
+Check(view.Observe(State(0),true)&&view.Available&&view.Rows.Count==0,"authoritative empty");
+Check(view.Observe(State(1,new BusinessSkill(3,1,79)),true),"learning snapshot");Check(view.Rows.Single()==new BusinessSkill(3,1,79),"exact learned level and maximum");
+Check(view.Observe(State(2,new BusinessSkill(3,1,99)),true)&&view.Rows[0].Maximum==99,"max upgrade is observed");
+Check(!view.Observe(State(1,new BusinessSkill(3,1,79)),true)&&!view.Available,"old revision hides rather than regresses");
+Check(view.Observe(State(2,new BusinessSkill(3,1,99)),true),"same valid revision restores display");
+Check(!view.Observe(State(2,new BusinessSkill(3,2,99)),true),"equal revision conflicting learned content rejected");
+Check(view.Observe(State(3),true)&&view.Rows.Count==0,"forget clears learned row");
+Check(!view.Observe(State(4,new BusinessSkill(3,1,79)) with{Saved=false},true),"unsaved is unavailable");
+Check(!view.Observe(State(4,new BusinessSkill(3,1,79)),false),"stale owner is unavailable");
+Check(!view.Observe(null,true),"null is unavailable");
+foreach(var bad in new[]{new BusinessSkill(0,1,1),new BusinessSkill(1,0,1),new BusinessSkill(1,2,1)})Check(!view.Observe(State(4,bad),true),"invalid row rejected "+bad);
+Check(!view.Observe(State(4,new BusinessSkill(3,1,79),new BusinessSkill(3,1,79)),true),"duplicates rejected");
+Check(!view.Observe(State(-1),true),"negative revision rejected");Check(!view.Observe(State(4) with{CharacterId=0},true),"empty character rejected");Check(!view.Observe(State(4) with{Generation=0},true),"empty generation rejected");
+Check(view.Observe(State(4,new BusinessSkill(3,1,79),new BusinessSkill(1,1,1)),true,true),"two learned families");Check(view.Rows.Select(x=>x.Id).SequenceEqual(new[]{1,3}),"stable id ordering");
+Check(view.Observe(State(4,new BusinessSkill(1,1,1),new BusinessSkill(3,1,79)),true,true),"same semantic revision accepts reordered wire");
+Check(!view.Observe(State(4,new BusinessSkill(1,1,1),new BusinessSkill(3,1,79)),true),"family1 without authoritative crafting adoption is unknown");Check(view.Observe(State(4,new BusinessSkill(1,1,1),new BusinessSkill(3,1,79)),true,true),"adopted family1 restores exact learned data");
+Check(view.PageCount==1&&view.Page(-99).Count==2&&view.Page(99).Count==2,"bounded page clamp");
+foreach(int unknown in new[]{2,33,34,175,176,1228})Check(!view.Observe(State(5,new BusinessSkill(unknown,1,1)),true)&&view.Rows.Count==0&&view.UnavailableReason=="生活技能来源待核实","unclosed namespace rejected "+unknown);
+Check(LifeSkillJournal.Name(1)=="家传技艺"&&LifeSkillJournal.Name(3)=="桑耕"&&LifeSkillJournal.Name(9)=="未核实技能","no guessed skill names");
+Check(!view.Observe(State(6,Enumerable.Range(1,257).Select(x=>new BusinessSkill(x,1,1)).ToArray()),true),"bound oversized payload");
+Check(view.Observe(State(0) with{Generation=2},true),"new generation reset");Check(!view.Observe(State(9),true),"older generation cannot restore skills");
+view.Clear();Check(!view.Available&&view.Rows.Count==0,"logout clears ownership");Check(view.Observe(State(0) with{CharacterId=2},true)&&view.Rows.Count==0,"new character no old rows");
+Console.WriteLine($"PASS {count} checks");

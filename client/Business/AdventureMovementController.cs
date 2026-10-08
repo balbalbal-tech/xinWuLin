@@ -22,6 +22,7 @@ public partial class BusinessMain
     }
     private void RetireAdventureMovement()
     {
+        CancelNpcApproach();
         RetireStarterStory(); RetireStarterTraining(); RetireNoviceHunting(); RetireCombatSkills(); CloseActiveSkills(); RetireOrdinaryGrowth();
         _adventureEpoch++; _inAdventure = false; RetireAdventureWorld();
         if (_pendingAdventureMovement is { } pending) _pending.Remove(pending.Id);
@@ -44,6 +45,7 @@ public partial class BusinessMain
     internal Action<AdventureMoveRequest>? AdventureMoveRequestedForQa { get; set; }
     private void MoveAdventure(Vec3 destination)
     {
+        CancelNpcApproach();
         if (!destination.IsFinite || !CanSendAdventureMovement(AdventureMovementOp.Move) || _adventureMovement is not { } state) return;
         if (_adventureSequence >= long.MaxValue - 1) return;
         var request = new AdventureMoveRequest
@@ -57,6 +59,7 @@ public partial class BusinessMain
     }
     private void StopAdventureMovement()
     {
+        CancelNpcApproach();
         if (!_inAdventure || _adventureMovement is null) return;
         if (_pendingAdventureMovement is not null) { _adventureStopQueued = true; return; }
         if (!CanSendAdventureMovement(AdventureMovementOp.Stop) || _adventureSequence >= long.MaxValue - 1) return;
@@ -109,7 +112,7 @@ public partial class BusinessMain
         StarterStoryMovementObserved();
         StarterTrainingMovementObserved(); NoviceHuntingMovementObserved();
         if (!WantedEnvelopeProbeOnly) _adventure.Apply(actor, reply.State, _authenticationGeneration);
-        if (!reply.Accepted) _ui.SetAdventureNotice("行走请求未完成：" + reply.Code);
+        if (!reply.Accepted) { CancelNpcApproach(); _ui.SetAdventureNotice("行走请求未完成：" + reply.Code); }
         else if (reply.State.Code.Length > 0) _ui.SetAdventureNotice("行走已停止：" + reply.State.Code);
         if (_adventureStopQueued && _pendingAdventureMovement is null) StopAdventureMovement();
     }
@@ -117,7 +120,7 @@ public partial class BusinessMain
     {
         if (_pendingAdventureMovement is not { } pending || pending.Id != result.RequestId || pending.Opcode != result.RequestOpcode ||
             pending.Epoch != _adventureEpoch || pending.Generation != _cachedBusinessState?.Generation) return;
-        _pendingAdventureMovement = null;
+        _pendingAdventureMovement = null; CancelNpcApproach();
         if (_inAdventure) _ui.SetAdventureNotice("行走请求未完成：" + result.Error);
     }
     private void AdventurePresentationChanged(string phase, string message)
