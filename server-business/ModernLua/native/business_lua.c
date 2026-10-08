@@ -7,7 +7,11 @@
 #include "lauxlib.h"
 #include "lualib.h"
 
+#if defined(_WIN32)
+#define EXPORT __declspec(dllexport)
+#else
 #define EXPORT __attribute__((visibility("default")))
+#endif
 typedef int (*host_callback)(void *, int, int64_t, int64_t, int64_t,
                              int64_t, int64_t, const unsigned char *, size_t,
                              int64_t *, int64_t *);

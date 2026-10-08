@@ -8,7 +8,11 @@
 #include "lua.h"
 #include "lauxlib.h"
 #include "lualib.h"
+#if defined(_WIN32)
+#define EXPORT __declspec(dllexport)
+#else
 #define EXPORT __attribute__((visibility("default")))
+#endif
 #define CAP 32768
 #define VALUES 16
 typedef int (*growth_callback)(void *,const char *,int64_t,const unsigned char *,size_t,unsigned char *,size_t,size_t *);
