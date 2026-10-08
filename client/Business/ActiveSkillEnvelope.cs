@@ -10,17 +10,18 @@ internal static class ActiveSkillEnvelope
     private static bool Vector(JsonElement x)=>AdventureEnvelope.Object(x,"x","y","z") && x.EnumerateObject().All(p=>p.Value.TryGetSingle(out float f)&&float.IsFinite(f));
     private static bool EventShape(JsonElement e)=>AdventureEnvelope.Object(e,"eventId","castId","kind","rootSkillId","stageSkillId","skillLevel","sourcePresentationId","casterId","casterGeneration","targetId","targetGeneration","revision","lifecycle","serverTimeMs","damage","hpBefore","hpAfter","gasBefore","gasAfter","fetterCount","stateFlags","fetterDeadlineMs","compatibilityPolicy","impactId","stageSlot","terminalReason");
     private static bool EventsShape(JsonElement x)=>x.ValueKind==JsonValueKind.Array&&x.GetArrayLength()<=128&&x.EnumerateArray().All(EventShape);
-    private static bool StateShape(JsonElement s)
+    internal static bool StateShape(JsonElement s)
     {
-        if(!AdventureEnvelope.Object(s,"version","requestId","characterId","generation","revision","playerRevision","enabled","isolatedQaProfile","saved","code","compatibilityPolicy","provenance","hp","maxHp","gas","maxGas","skillId","skillLevel","casterPosition","nextCastSequence","cooldownUntilMs","serverTimeMs","pendingCastId","pendingImpactAtMs","lastEventId","target","events")||!Vector(s.GetProperty("casterPosition"))||!EventsShape(s.GetProperty("events")))return false;
+        if(!AdventureEnvelope.Object(s,"version","requestId","movementSession","positionRevision","characterId","generation","revision","playerRevision","enabled","isolatedQaProfile","saved","code","compatibilityPolicy","provenance","hp","maxHp","gas","maxGas","skillId","skillLevel","casterPosition","nextCastSequence","cooldownUntilMs","serverTimeMs","pendingCastId","pendingImpactAtMs","lastEventId","target","events")||!Vector(s.GetProperty("casterPosition"))||!EventsShape(s.GetProperty("events")))return false;
         var t=s.GetProperty("target");return t.ValueKind==JsonValueKind.Null || AdventureEnvelope.Object(t,"entityId","generation","revision","modelResource","hp","maxHp","lifecycle","position","fetterCount","stateFlags","fetterDeadlineMs")&&Vector(t.GetProperty("position"));
     }
-    internal static bool Whole(string policy)=>policy==ActiveSkillVisualAdapter.WholeContract;
+    internal static bool Ordinary(ActiveSkillState s)=>s.Enabled&&!s.IsolatedQaProfile&&s.SkillId==35&&s.SkillLevel==1&&s.CompatibilityPolicy==ActiveSkillVisualAdapter.OrdinaryContract&&s.MovementSession.Length==OrdinaryCombatContract.MovementSessionHexLength&&s.MovementSession.All(Uri.IsHexDigit)&&s.PositionRevision>=0;
+    internal static bool Whole(string policy)=>policy is ActiveSkillVisualAdapter.WholeContract or ActiveSkillVisualAdapter.OrdinaryContract;
     private static bool Metadata(ActiveSkillEvent e)
     {
         if(!Text(e.ImpactId,160)||!Text(e.TerminalReason,128))return false;
         if(!Whole(e.CompatibilityPolicy))return e.CompatibilityPolicy==ActiveSkillVisualAdapter.Contract&&e.StageSkillId==35&&e.SkillLevel==1&&e.SourcePresentationId==11069&&e.ImpactId==""&&e.StageSlot==0&&e.TerminalReason=="";
-        if(e.SkillLevel is <1 or >7)return false;
+        if(e.SkillLevel is <1 or >7||e.CompatibilityPolicy==ActiveSkillVisualAdapter.OrdinaryContract&&e.SkillLevel!=1)return false;
         if(e.Kind is "Cast" or "Completed" or "Interrupted")
             return e.StageSkillId==35&&e.SourcePresentationId==11069&&e.StageSlot==0&&e.ImpactId==""&&(e.Kind=="Cast"?e.TerminalReason=="":e.TerminalReason is "resolved" or "target_dead" or "child_target_rejected" or "movement" or "logout" or "owner_dead" or "owner_changed" or "map_changed" or "target_despawned" or "target_changed" or "external_target_death" or "explicit_interrupt");
         if(e.StageSkillId==35 ? e.SourcePresentationId!=11069||e.StageSlot is <0 or >2 : e.StageSkillId is not(177 or 178)||e.SourcePresentationId!=0||e.StageSlot!=3)return false;
@@ -45,11 +46,12 @@ internal static class ActiveSkillEnvelope
             _=>false});
     internal static bool Valid(ActiveSkillState s)
     {
-        if(s.Version!=1||!Text(s.RequestId,128)||s.CharacterId==0||s.Generation<=0||s.Revision<0||s.PlayerRevision<0||!Text(s.Code)||!Text(s.Provenance,2048)||!Text(s.CompatibilityPolicy)||
+        if(s.Version!=1||!Text(s.MovementSession,64)||s.PositionRevision<0||!Text(s.RequestId,128)||s.CharacterId==0||s.Generation<=0||s.Revision<0||s.PlayerRevision<0||!Text(s.Code)||!Text(s.Provenance,2048)||!Text(s.CompatibilityPolicy)||
             s.Hp<0||s.MaxHp<s.Hp||s.Gas is <0||s.MaxGas is <0||s.Gas>s.MaxGas||!s.CasterPosition.IsFinite||s.NextCastSequence<0||s.CooldownUntilMs<0||s.ServerTimeMs<0||
             !Text(s.PendingCastId,128)||s.PendingImpactAtMs<0||s.LastEventId<0||s.Events is null||s.Events.Count>128)return false;
         if(!s.Enabled)return !s.IsolatedQaProfile&&s.Target is null&&s.CompatibilityPolicy==""&&s.Events.Count==0&&s.LastEventId==0&&s.PendingCastId==""&&s.PendingImpactAtMs==0;
-        if(s.NextCastSequence<=0||!s.IsolatedQaProfile||s.Revision<=0||s.PlayerRevision<=0||s.MaxHp<=0||s.Gas is null or >10||s.MaxGas!=10||s.SkillId!=35||(Whole(s.CompatibilityPolicy)?s.SkillLevel is <1 or >7:s.SkillLevel!=1||s.CompatibilityPolicy!=ActiveSkillVisualAdapter.Contract)||s.Target is not{} t)return false;
+        if(s.IsolatedQaProfile&&s.CompatibilityPolicy==ActiveSkillVisualAdapter.OrdinaryContract)return false;
+        if(s.NextCastSequence<=0||(!s.IsolatedQaProfile&&!Ordinary(s))||s.Revision<=0||s.PlayerRevision<=0||s.MaxHp<=0||s.Gas is null or >10||s.MaxGas!=10||s.SkillId!=35||(Whole(s.CompatibilityPolicy)?s.SkillLevel is <1 or >7:s.SkillLevel!=1||s.CompatibilityPolicy!=ActiveSkillVisualAdapter.Contract)||s.Target is not{} t)return false;
         if(t.EntityId is <=0 or >uint.MaxValue||t.Generation<=0||t.Revision<=0||t.ModelResource!=10001||t.Hp<0||(Whole(s.CompatibilityPolicy)?t.MaxHp is <1 or >10000:t.MaxHp!=120)||t.Hp>t.MaxHp||(t.Lifecycle!=(t.Hp==0?"dead":"alive")&&!(Whole(s.CompatibilityPolicy)&&t.Lifecycle=="despawned"))||!t.Position.IsFinite||(t.FetterCount<0||t.FetterCount>(Whole(s.CompatibilityPolicy)?96:32))||t.StateFlags is not(0 or 2)||t.FetterDeadlineMs<0)return false;
         long previous=0;
         foreach(var e in s.Events)
@@ -79,6 +81,7 @@ internal static class ActiveSkillEnvelope
     {
         if(!Valid(current)||current.CharacterId!=character||current.Generation!=generation)return false;
         if(previous is null)return true;
+        if(current.IsolatedQaProfile!=previous.IsolatedQaProfile||current.MovementSession!=previous.MovementSession||current.PositionRevision<previous.PositionRevision)return false;
         if(current.Revision<previous.Revision||current.PlayerRevision<previous.PlayerRevision||current.LastEventId<previous.LastEventId||current.ServerTimeMs<previous.ServerTimeMs||current.CooldownUntilMs<previous.CooldownUntilMs)return false;
         if(current.Target is{} t&&previous.Target is{} old&&(t.EntityId!=old.EntityId||t.Generation!=old.Generation||t.Revision<old.Revision||t.Hp>old.Hp))return false;
         if(current.Revision==previous.Revision&&(current.LastEventId!=previous.LastEventId||current.PendingCastId!=previous.PendingCastId||current.NextCastSequence!=previous.NextCastSequence||current.Target!=previous.Target||current.Gas!=previous.Gas||current.PendingImpactAtMs!=previous.PendingImpactAtMs||current.CooldownUntilMs!=previous.CooldownUntilMs||current.SkillLevel!=previous.SkillLevel||current.CompatibilityPolicy!=previous.CompatibilityPolicy))return false;

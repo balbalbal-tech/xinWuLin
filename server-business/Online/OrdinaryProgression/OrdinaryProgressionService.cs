@@ -43,8 +43,8 @@ internal sealed class OrdinaryProgressionService(
                 return "ordinary_progression_revision_stale";
             if (heldPlayer.OrdinaryProgression is not null) return "ordinary_progression_already_adopted";
             if (!AdventureInitialPolicy.ProfileValid(heldPlayer) || heldPlayer.Sect != 0 || heldPlayer.Route != 0 ||
-                heldPlayer.MaxHp != AdventureInitialPolicy.InitialHp || heldPlayer.CombatResources is not null ||
-                state.CombatSkills.ContainsKey(caller.CharacterId) || state.ActiveSkills.ContainsKey(caller.CharacterId)) return "ordinary_progression_profile_unsupported";
+                heldPlayer.MaxHp != AdventureInitialPolicy.InitialHp || (heldPlayer.CombatResources is not null&&!OrdinaryCombat.OrdinaryCombatTrainingPolicy.IsResourceShapeValid(heldPlayer.CombatResources)) ||
+                state.CombatSkills.ContainsKey(caller.CharacterId) || (state.ActiveSkills.ContainsKey(caller.CharacterId)&&!ActiveSkills.ActiveSkillService.IsOrdinaryOwner(state,caller.CharacterId))) return "ordinary_progression_profile_unsupported";
             if (heldPlayer.Gender != "male") return "ordinary_progression_shaolin_unavailable";
             if (heldPlayer.Hp <= 0 || heldActor.Level < 10 || heldActor.Level > 12 || heldPlayer.OrdinaryGrowth is null) return "ordinary_progression_actor_unavailable";
             if (heldPlayer.OrdinaryGrowth.Receipts.Any(r => !r.Timer.Completed)) return "ordinary_progression_timer_pending";
@@ -105,7 +105,7 @@ internal sealed class OrdinaryProgressionService(
             throw new InvalidDataException("ordinary_progression_stage_not_admitted");
         long nextPlayerRevision = checked(player.Revision + 1), nextActorRevision = checked(actor.Revision + 1);
         if (nextPlayerRevision > AdventureInitialPolicy.MaximumRevision || now < receipts[^1].Timer.CompletedUnixMs ||
-            player.MaxHp != AdventureInitialPolicy.InitialHp || player.CombatResources is not null || player.Hp <= 0)
+            player.MaxHp != AdventureInitialPolicy.InitialHp || (player.CombatResources is not null&&!OrdinaryCombat.OrdinaryCombatTrainingPolicy.IsResourceShapeValid(player.CombatResources)) || player.Hp <= 0)
             throw new InvalidDataException("ordinary_progression_stage_not_admitted");
         player.OrdinaryProgression = new()
         {

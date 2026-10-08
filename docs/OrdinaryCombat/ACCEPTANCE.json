@@ -1,0 +1,54 @@
+{
+  "schema": "ordinary-combat-public-acceptance-v1",
+  "passed": true,
+  "baseCommit": "352ce3266f22eb37ca42f907a0d872f6e91e388e",
+  "baseTree": "4f9640eddd1fe985e1676614cf714d37479ffc04",
+  "scope": "NEW finite ordinary male1 GS35L1 practice after genuine source273; original controls and source assets; no original sect acquisition or enemy rewards claim.",
+  "ordinaryHostAssertions": 1062,
+  "finalHostSha256": "c83999a5d4100d9191fc8250af38af95f8c18e9c56529c4c6a083d7f4c1d49ae",
+  "finalClientSha256": "07cad6e7f16790a85a339041af8e2dce31419a56a061f8774ec67498504b421b",
+  "sharedSha256": "e7ecf941391f9e9ffe75a090c84563b10ff729b86d1a33c5d12f7736633a8298",
+  "serverRegressions": {
+    "provider": 229,
+    "growth": 302,
+    "progression": 411,
+    "crafting": 192,
+    "legacyWhole": 643
+  },
+  "clientRegressions": {
+    "ordinaryNativeTcp": 49,
+    "originalUiSynthetic": 18,
+    "boundaryCooldownPure": 112,
+    "craftBoundary": 16,
+    "lifeJournal": 17,
+    "isolatedComponent": 479,
+    "lifeRenderedHarness": 32,
+    "lifeLearnClient": 53,
+    "lifeColdClient": 39,
+    "isolatedRenderedController": 24
+  },
+  "binding": "All listed server regressions ran against the final guarded host. All listed client regressions bind the final client above. Rendering includes a real GS177 child damage outcome, with no fabricated child VFX.",
+  "privateVideoEvidence": {
+    "included": false,
+    "sha256": "9f92a242c7bdc01ce519d568c33c08faa066685ef62ee965c20b29180cd39a53",
+    "bytes": 617650,
+    "framesPerSecond": 30,
+    "durationSeconds": 5.733,
+    "continuousActualViewport": true,
+    "interpolatedFrames": false,
+    "generatedFrames": false
+  },
+  "runtimeOrSaveFilesIncluded": false,
+  "credentialsIncluded": false,
+  "rawLogsOrDiagnosticArchivesIncluded": false,
+  "limitations": [
+    "NEW local GS35L1 practice ownership/admission, not original sect acquisition",
+    "male1 only, finite practice target and finite separate gas",
+    "GS35 to original client11069 is a NEW cross-version bridge",
+    "child177/178 logic only; no source-closed child VFX",
+    "fixed1x source animation playback pending original stat feed",
+    "skill34 active deadbeef mesh still missing",
+    "Single target generation1 and finite gas10; no reset/refill or rewards.",
+    "Linux validation; no new Windows rendered acceptance or packaged standalone game claim."
+  ]
+}

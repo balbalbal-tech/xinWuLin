@@ -11,8 +11,8 @@ public partial class GameUi
     public string OrdinaryCraftingText { get; private set; } = "";
     private void BindOrdinaryCraftingHud()
     {
-        if (_adventureHud?.Bind("$skillFormBtn",()=>OrdinaryCraftingOpenRequested?.Invoke(),"OrdinaryCraftingOpen") is {} b)
-        { b.Disabled=false; b.TooltipText="技能 · 生活 · F5"; }
+        if (_adventureHud?.Bind("$skillFormBtn",()=>OrdinarySkillsOpenRequested?.Invoke(),"OrdinarySkillsOpen") is {} b)
+        { b.Disabled=false; b.TooltipText="技能 · 基本 / 生活 · F5"; }
     }
     public void OpenOrdinaryCrafting()
     {
@@ -28,6 +28,7 @@ public partial class GameUi
         foreach (var close in p.Objects("$closeBtn")) if (FirstButton(close) is {} b) { b.Disabled=false; }
         if (p.Bind("$shengHuoBtn",OpenLifeSkillJournal,"OrdinaryCraftingLifeTab") is {} life) {life.Disabled=false;life.ButtonPressed=true;}
         BindLifeSkillJournal(p);
+        if(p.Bind("$jiBenBtn",()=>OrdinarySkillsOpenRequested?.Invoke(),"OrdinaryCombatBasicTab") is {} basic)basic.Disabled=false;
         var familyGrid=p.Object("$fuSkillGrid?");
         if(familyGrid is not null && p.GridTemplate(familyGrid) is {} family)
         {

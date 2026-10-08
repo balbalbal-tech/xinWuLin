@@ -67,6 +67,8 @@ public partial class BusinessMain
         async Task Open()
         {
             KeyPress(Key.F5);
+            await Until(() => _ui.OrdinarySkillsOpen, "f5_original_basic_page");
+            await Mouse("OrdinaryCombatLifeTab");
             await Until(() => _ui.OrdinaryCraftingOpen && CraftingFresh && _pendingOrdinaryCrafting is null, "f5_saved_authority");
         }
         bool LearnedAuthority() => CraftingFresh && _cachedBusinessState is { Saved: true } actor &&

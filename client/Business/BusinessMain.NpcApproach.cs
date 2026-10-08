@@ -12,7 +12,7 @@ public partial class BusinessMain
     private bool NpcApproachForeignBusy => _pendingStarterStory is not null || _pendingStarterTraining is not null ||
         _pendingNoviceHunting is not null || _pendingOrdinaryGrowth is not null || _pendingOrdinaryStorage is not null ||
         _pendingOrdinaryCrafting is not null || _ordinaryCraftingState?.Pending is not null ||
-        _pendingActiveSkill is not null || _pendingCombatSkill is not null;
+        _pendingOrdinaryCombat is not null || _pendingActiveSkill is not null || _pendingCombatSkill is not null;
     private bool NpcApproachMutationBusy =>
         _pendingStarterStory is { Opcode: not (StarterStoryOp.StateRequest or StarterStoryOp.Open) } ||
         _pendingStarterTraining is { Opcode: not StarterTrainingOp.StateRequest } ||
@@ -20,7 +20,7 @@ public partial class BusinessMain
         _pendingOrdinaryGrowth is { Opcode: not OrdinaryGrowthOp.StateRequest } ||
         _pendingOrdinaryStorage is { Opcode: not OrdinaryStorageOp.Open } ||
         _pendingOrdinaryCrafting is { Opcode: not OrdinaryCraftingOp.StateRequest } || _ordinaryCraftingState?.Pending is not null ||
-        _pendingActiveSkill is { Opcode: not ActiveSkillOp.StateRequest } || _pendingCombatSkill is { Opcode: not CombatSkillOp.StateRequest };
+        _pendingOrdinaryCombat is { Opcode: not OrdinaryCombatOp.StateRequest } || _pendingActiveSkill is { Opcode: not ActiveSkillOp.StateRequest } || _pendingCombatSkill is { Opcode: not CombatSkillOp.StateRequest };
     private void CancelNpcApproach()
     {
         if (_npcApproach is not null && _ui?.Page == "adventure") _ui.SetAdventureNotice("已取消自动交谈");

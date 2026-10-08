@@ -57,6 +57,7 @@ public partial class GameUi
                 options.Add(("我要处理其他事", "StarterTeacherOther", () => StarterTeacherOtherRequested?.Invoke(menu), true));
             options.Add((town.Team is null ? "建立队伍" : "解散队伍（1人）", "StarterTeamChange", () => StarterTeamRequested?.Invoke(menu, town.Team is null), true));
         }
+        if(menu.NpcKey=="martial-teacher")options.Add(("罗汉拳基础练习（NEW本地教学）", "OrdinaryCombatLessonOpen", ()=>OrdinaryCombatLessonRequested?.Invoke(menu), true));
         if(menu.NpcKey=="storage")options.Add(("打开储物箱（NEW物品存取）", "OrdinaryStorageNpcOpen", ()=>OrdinaryStorageOpenRequested?.Invoke(menu), true));
         options.Add(("离开", "StarterDialogueClose", CloseModal, true));
         RenderStarterDialogue(menu, "", options);

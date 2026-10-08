@@ -13,7 +13,7 @@ public sealed partial class BusinessServer
         if(packet.Opcode==ActiveSkillOp.StateRequest)
         {
             Read<EmptyRequest>(packet);
-            var view=_activeSkills?.Snapshot(id)??new ActiveSkillState{CharacterId=id,Generation=_store.State.Gameplay.Actors[id].Generation,Saved=AllBusinessSaved,Code="active_skill_not_enabled"};
+            var view=ActiveSkillView(peer,id);
             Send(peer,ActiveSkillOp.State,view with{RequestId=requestId,Saved=view.Saved&&AllBusinessSaved});return;
         }
         var request=Read<ActiveSkillCastRequest>(packet);
@@ -22,12 +22,14 @@ public sealed partial class BusinessServer
             retry?"":!_activeSkills.Checkpoint()?"active_save_pending":!AllBusinessSaved?"active_other_source_save_pending":
             !_store.State.AdventurePlayers.ContainsKey(id)?"active_adventure_required":
             _adventureMovement?.State(id,peer.Id)?.Moving==true?"active_movement_active":
-            _npc.HasOwnedInteraction(new(id,_store.State.Gameplay.Actors[id].Generation))?"active_other_interaction_active":"";
+            _npc.HasOwnedInteraction(new(id,_store.State.Gameplay.Actors[id].Generation))?"active_other_interaction_active":OrdinaryCastFence(peer,id,request);
         var reply=code.Length>0?new ActiveSkillReply{Accepted=false,Saved=AllBusinessSaved,Code=code,State=_activeSkills?.Snapshot(id)}:
             _activeSkills!.Cast(id,request);
+        if(reply.Accepted&&!reply.WasReplay&&ActiveSkillService.IsOrdinaryOwner(_store.State,id))
+        {var player=_store.State.AdventurePlayers[id];_adventureMovement!.ObserveStoppedRevision(id,peer.Id,player.CharacterGeneration,player.Revision-1,player.Revision,player.Position);}
         bool saved=reply.Saved&&AllBusinessSaved;
         Send(peer,ActiveSkillOp.Reply,reply with{RequestId=requestId,RequestOpcode=packet.Opcode,Saved=saved,
-            State=reply.State is { } s?s with{Saved=saved}:null});
+            State=reply.State is not null?ActiveSkillView(peer,id) with{Saved=saved}:null});
         if(reply.Accepted&&!reply.WasReplay){State(peer,"");PublishAdventureWorlds();}
     }
     private bool ReplayActiveSkill(Peer peer,Packet packet,string requestId,Cached cached)
@@ -40,7 +42,7 @@ public sealed partial class BusinessServer
         var original=WireJson.Decode<ActiveSkillReply>(frame.AsSpan(4));
         if(!original.Accepted)
         {
-            var current=_activeSkills?.Snapshot(id);
+            var current=_activeSkills is null?null:ActiveSkillView(peer,id);
             Send(peer,ActiveSkillOp.Reply,original with{WasReplay=true,Saved=AllBusinessSaved,Events=[],
                 State=current is null?null:current with{Saved=AllBusinessSaved}});
             return true;
@@ -67,7 +69,7 @@ public sealed partial class BusinessServer
         {
             if(!_selected.TryGetValue(id,out long owner)||!_peers.TryGetValue(owner,out var peer)||!HasLiveIdentity(peer))continue;
             var capture=peer.Capture;peer.Capture=null;
-            try{Send(peer,ActiveSkillOp.Changed,_activeSkills!.Snapshot(id) with{Saved=AllBusinessSaved});}
+            try{Send(peer,ActiveSkillOp.Changed,ActiveSkillView(peer,id));}
             finally{peer.Capture=capture;}
         }
     }

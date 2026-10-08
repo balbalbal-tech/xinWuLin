@@ -39,7 +39,7 @@ internal static class OrdinaryProgressionPolicy
     internal static string HistoryDigest(IEnumerable<StoredOrdinaryGrowthReceipt> receipts) =>
         AdventureInitialPolicy.Digest(JsonSerializer.Serialize(receipts.ToArray(), BusinessStore.Json));
     internal static bool GrowthProfileValid(StoredAdventurePlayer player) =>
-        player.Route == 0 && player.MaxHp == AdventureInitialPolicy.InitialHp && player.CombatResources is null &&
+        player.Route == 0 && player.MaxHp == AdventureInitialPolicy.InitialHp && (player.CombatResources is null || OrdinaryCombat.OrdinaryCombatTrainingPolicy.IsResourceShapeValid(player.CombatResources)) &&
         (player.OrdinaryProgression is null ? player.Sect == 0 : player.Sect == 1);
     internal static void Validate(OnlineState state)
     {
@@ -51,7 +51,7 @@ internal static class OrdinaryProgressionPolicy
                 !AdventureInitialPolicy.ProfileValid(p) || p.Gender != "male" || m.CreationSha256 != p.PolicySha256 ||
                 m.Generation != p.CharacterGeneration || m.Generation != a.Generation || !OrdinaryGrowthPolicy.RequestValid(m.RequestId) ||
                 m.FromSect != 0 || m.FromRoute != 0 || m.ToSect != 1 || m.ToRoute != 0 || !GrowthProfileValid(p) ||
-                state.CombatSkills.ContainsKey(id) || state.ActiveSkills.ContainsKey(id) ||
+                state.CombatSkills.ContainsKey(id) || (state.ActiveSkills.ContainsKey(id)&&!ActiveSkills.ActiveSkillService.IsOrdinaryOwner(state,id)) ||
                 growth?.Receipts is not { Count: >= 9 and <= 11 } receipts || m.HistoricalReceiptCount is < 9 or > 11 ||
                 m.HistoricalReceiptCount > receipts.Count || receipts.Any(r => r is null || r.Timer is null) ||
                 m.ExpectedActorRevision < 1 || m.ExpectedActorRevision >= a.Revision ||

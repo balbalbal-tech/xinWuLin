@@ -1,0 +1,98 @@
+{
+  "schema": "ordinary-combat-server-acceptance-v1",
+  "status": "passed-bounded-ordinary-practice",
+  "baseCommit": "ce0f1f2f3151a01346d3c0be11ede1f9282620c3",
+  "scope": "Genuine ordinary male1 creation and source261–273, authenticated local martial-teacher learning, separate combat ownership, GS35L1 whole practice cast, authoritative target HP/gas/cooldown/death and cold relog.",
+  "policyId": "new-ordinary-gs35-training-v1",
+  "combatNamespace": "new-local-training/gs35-v1",
+  "ordinaryHost": {
+    "assertions": 1062,
+    "report": "validation/ordinary-combat-host-r7/results/report.json",
+    "reportSha256": "0ebc58ef2601ddf376fe141cc2b02b8a818cc961406453ff4105c8c02c65e31e",
+    "buildWarnings": 0,
+    "buildErrors": 0
+  },
+  "binaries": {
+    "hostSha256": "c83999a5d4100d9191fc8250af38af95f8c18e9c56529c4c6a083d7f4c1d49ae",
+    "sharedSha256": "e7ecf941391f9e9ffe75a090c84563b10ff729b86d1a33c5d12f7736633a8298"
+  },
+  "scopeChecks": [
+    "No-growth ordinary profiles require level1/potential0; sect1 requires validated existing progression receipt.",
+    "Real NPC proximity;64hex lesson token distinct from existing32hex movement session.",
+    "Learning clone/validate/write/publish failure rollback and request replay.",
+    "Matching original menu Close/new Open revoke lesson; stale Close cannot revoke newer contact.",
+    "Historical base/effective/root/child L1; namespace, generation, target and revision validation.",
+    "No synthetic mature QA actor or forced faction/route; unchanged ordinary HP/EXP/cash/inventory/potential/life authority at learning.",
+    "Source35/177 numeric trace, server hit/miss/damage, source-capped final HP, exactly-once terminal death.",
+    "Single root gas debit and cooldown; repeat request/relogin never refill gas or repeat effects.",
+    "Ten actual interrupted casts exhaust gas, reject further cast, preserve live target.",
+    "Accepted-unsaved cast keeps exact debit/history and blocks mutation until checkpoint; no full-rollback claim.",
+    "Pending process-restart cast canceled before listener; backward-clock terminal events monotone.",
+    "Real post-combat ordinary upgrade and life crafting coexist without namespace/resource collision.",
+    "Actual State/Reply/Changed packets decoded by production ordinary/active client envelopes.",
+    "Independent pinned pre-extension QA intent JSON byte order preserved when optional fences absent."
+  ],
+  "focusedRegressions": [
+    {
+      "suite": "OrdinaryCombatPolicy",
+      "assertions": 229,
+      "report": "validation/ordinary-combat-final-regressions-r2/OrdinaryCombatPolicy.json",
+      "reportSha256": "b9d6bc7a8581ee59baed07e05e785bc4eb2552b6dea2f5ee67118392b1e2cecb",
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "finalHostSha256": "c83999a5d4100d9191fc8250af38af95f8c18e9c56529c4c6a083d7f4c1d49ae",
+      "finalSharedSha256": "e7ecf941391f9e9ffe75a090c84563b10ff729b86d1a33c5d12f7736633a8298"
+    },
+    {
+      "suite": "OrdinaryGrowth",
+      "assertions": 302,
+      "report": "validation/ordinary-combat-final-regressions-r2/OrdinaryGrowth.json",
+      "reportSha256": "c8d8771ae6c900aa76951f6294ec2af2ea6b5297898836878cf753f7b94ced1b",
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "finalHostSha256": "c83999a5d4100d9191fc8250af38af95f8c18e9c56529c4c6a083d7f4c1d49ae",
+      "finalSharedSha256": "e7ecf941391f9e9ffe75a090c84563b10ff729b86d1a33c5d12f7736633a8298"
+    },
+    {
+      "suite": "OrdinaryProgression",
+      "assertions": 411,
+      "report": "validation/ordinary-combat-final-regressions-r2/OrdinaryProgression.json",
+      "reportSha256": "03f28091ed0b3346125e2cb2afcb5740bc7c91ea3c9915dbf6efc42f6a24cb51",
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "finalHostSha256": "c83999a5d4100d9191fc8250af38af95f8c18e9c56529c4c6a083d7f4c1d49ae",
+      "finalSharedSha256": "e7ecf941391f9e9ffe75a090c84563b10ff729b86d1a33c5d12f7736633a8298"
+    },
+    {
+      "suite": "OrdinaryCrafting",
+      "assertions": 192,
+      "report": "validation/ordinary-combat-final-regressions-r2/OrdinaryCrafting.json",
+      "reportSha256": "91941408d868cff091f84d1de3899753e0ef27099d9fff4859ff842feb7e0838",
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "finalHostSha256": "c83999a5d4100d9191fc8250af38af95f8c18e9c56529c4c6a083d7f4c1d49ae",
+      "finalSharedSha256": "e7ecf941391f9e9ffe75a090c84563b10ff729b86d1a33c5d12f7736633a8298"
+    },
+    {
+      "suite": "LuohanWholeHost",
+      "assertions": 643,
+      "report": "validation/ordinary-combat-final-regressions-r2/LuohanWholeHost/report.json",
+      "reportSha256": "4a0405fe17120a9a4148e2ae88028afe081da3384d95b2d59e86b1a189750372",
+      "buildWarnings": 0,
+      "buildErrors": 0,
+      "finalHostSha256": "c83999a5d4100d9191fc8250af38af95f8c18e9c56529c4c6a083d7f4c1d49ae",
+      "finalSharedSha256": "e7ecf941391f9e9ffe75a090c84563b10ff729b86d1a33c5d12f7736633a8298"
+    }
+  ],
+  "regressionTiming": "All five listed suites were rebuilt and rerun serially after the final r7 ordinary guards and optional request omission annotations. Exact final host and shared assembly hashes match the ordinary1062 run. Earlier r1 logs remain historical only.",
+  "limits": [
+    "Single finite NEW practice target, no reset/refill/reward/loot.",
+    "Male1 rendering scope only; female refuses cleanly.",
+    "No native35 acquisition/33 passive/34 assets/quest302/faction parity claim.",
+    "Native177/178 original client visual bridges remain unproved.",
+    "No original GS execution, stopped NPC16/Lua4 work or Git writes."
+  ],
+  "privateFixtureIncluded": false,
+  "witnessFilesIncluded": false,
+  "witnessNotes": "Referenced execution reports are retained validation receipts; only this sanitized summary is included."
+}

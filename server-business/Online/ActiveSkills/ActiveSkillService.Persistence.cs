@@ -8,7 +8,7 @@ internal sealed partial class ActiveSkillService
 {
     internal static void Validate(OnlineState state)
     {
-        if(state.ActiveSkills is null||state.ActiveSkills.Count>MaximumQaOwners)throw new InvalidDataException("active_owner_schema");
+        if(state.ActiveSkills is null||state.ActiveSkills.Count>AdventureInitialPolicy.MaximumPlayers||state.ActiveSkills.Values.Count(s=>s?.OrdinaryTraining is null)>MaximumQaOwners)throw new InvalidDataException("active_owner_schema");
         if(state.ActiveSkillWorld is not{ } world)
         {
             if(state.ActiveSkills.Count!=0||state.AdventurePlayers.Values.Any(p=>p.CombatResources is not null))throw new InvalidDataException("active_world_required");
@@ -150,7 +150,7 @@ internal sealed partial class ActiveSkillService
             !state.AdventurePlayers.TryGetValue(id,out var p)||p.Sect!=0||p.Route!=0||p.Experience!=0||p.CombatResources is not null||
             p.Inventory.Items.Count!=0||state.Gameplay.Actors[id].Level!=1)
             throw new InvalidDataException("active_qa_requires_fresh_isolated_character");
-        if(state.ActiveSkills.Count>=MaximumQaOwners)throw new InvalidDataException("active_qa_owner_capacity");
+        if(state.ActiveSkills.Values.Count(s=>s.OrdinaryTraining is null)>=MaximumQaOwners)throw new InvalidDataException("active_qa_owner_capacity");
         if(!OnlineSnapshotCapacity.CanAdmit(state,2*SnapshotReserveBytes)||!OnlineSnapshotCapacity.CanAdmitActiveSkill(state,2*SnapshotReserveBytes))throw new InvalidDataException("active_snapshot_capacity");
         var a=state.Gameplay.Actors[id];p.Sect=1;p.Route=4;a.Level=12;
         p.CombatResources=new(){Gas=initialGas,MaxGas=10,GasReductionSlot10e=0};p.Revision++;a.Revision++;

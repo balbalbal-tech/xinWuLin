@@ -18,6 +18,7 @@ internal sealed partial class ActiveSkillService
         var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];
         if(p.Hp<=0)return "active_caster_not_alive";
         if(p.CombatResources is null)return "active_resources_unknown";
+        if(s.OrdinaryTraining is not null)return OrdinaryProfileCode(state,id,s);
         if(p.Sect!=1||p.Route!=4||a.Level<12)return "active_school_profile_changed";
         if(s.Learned.GetValueOrDefault(35) is not{EffectiveLevel:>=1 and <=7}||s.Learned.GetValueOrDefault(34) is not{BaseLevel:1,EffectiveLevel:1})return "active_skill_profile_changed";
         if(a.Level<LuohanSource.LearningLevels[s.Learned[35].EffectiveLevel-1])return "active_learning_level_profile_changed";
@@ -98,13 +99,15 @@ internal sealed partial class ActiveSkillService
     {
         var t=s.Target;int stage=slot?.StageSkill??35;
         var e=new ActiveSkillEvent(++s.LastEventId,c.CastId,kind,35,stage,slot?.DispatchLevel??c.Intent.SkillLevel,stage==35?11069:0,
-            s.CharacterId,s.Generation,t.Id,t.Generation,s.Revision,lifecycle,now,damage,before,after,c.GasBefore,c.GasAfter,t.FetterCount,t.StateFlags,t.FetterDeadlineMs,LuohanWholePolicy.Id)
+            s.CharacterId,s.Generation,t.Id,t.Generation,s.Revision,lifecycle,now,damage,before,after,c.GasBefore,c.GasAfter,t.FetterCount,t.StateFlags,t.FetterDeadlineMs,s.Policy)
             {ImpactId=slot is null?"":$"{c.CastId}:{slot.Slot}",StageSlot=slot?.Slot??0,TerminalReason=reason};
         s.Events.Add(e);while(s.Events.Count>128)s.Events.RemoveAt(0);c.Events.Add(e);return e;
     }
     private void CompleteWhole(StoredActiveSkillOwner s,StoredLuohanCast cast,long now,string reason,bool interrupted)
     {
         if(cast.Status!="pending")return;
+        // A backward wall-clock adjustment must not corrupt accepted history.
+        now=Math.Max(now,cast.Events.Count==0?cast.AcceptedMs:cast.Events[^1].ServerTimeMs);
         foreach(var slot in cast.Slots.Where(x=>x.Status=="pending"))slot.Status="cancelled";
         if(interrupted)EmitWhole(s,cast,null,"Interrupted","interrupted",0,s.Target.Hp,s.Target.Hp,now,reason);
         cast.Status="completed";cast.TerminalReason=reason;cast.CompletedMs=now;s.PendingCastId="";

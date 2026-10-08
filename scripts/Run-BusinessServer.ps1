@@ -75,7 +75,7 @@ try {
         '--ordinary-growth-experience-data', (Join-Path $Root $Resources[6]),
         '--novice-hunting-data', (Join-Path $Root $Resources[7]),
         '--ordinary-crafting-data', (Join-Path $Root $Resources[8]),
-        '--enable-starter-story', '--enable-ordinary-storage', '--port', "$Port"
+        '--enable-starter-story', '--enable-ordinary-storage', '--enable-ordinary-combat', '--port', "$Port"
     )
     Write-Host "Local playtest save: $SaveDirectory"
     Write-Host "Wait for business-ui listening 127.0.0.1:$Port before starting the client. Ctrl+C stops the server."

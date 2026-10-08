@@ -1,0 +1,56 @@
+using System.Text.Json.Serialization;
+namespace Jianxia2.Shared;
+
+// NEW local practice lesson. Combat ownership is intentionally separate from
+// BusinessActorState.Skills, which is the original life-skill adapter.
+public static class OrdinaryCombatContract
+{
+    public const string Policy="new-ordinary-gs35-training-v1", Namespace="new-local-training/gs35-v1", Contact="martial-teacher";
+    public const int LearningTokenBytes=32, TokenHexLength=64, MovementSessionHexLength=32, SkillId=35, SkillLevel=1;
+}
+public static class OrdinaryCombatOp
+{
+    public const ushort StateRequest=2430,State=2431,Open=2432,Learn=2433,Reply=2434,Changed=2435;
+}
+public record OrdinaryCombatOpenRequest:Versioned
+{
+    [JsonRequired] public int Generation{get;init;}
+    [JsonRequired] public string MovementSession{get;init;}="";
+    [JsonRequired] public long PositionRevision{get;init;}
+}
+public sealed record OrdinaryCombatLearnRequest:OrdinaryCombatOpenRequest
+{
+    [JsonRequired] public string LearningToken{get;init;}="";
+    [JsonRequired] public long ExpectedActorRevision{get;init;}
+    [JsonRequired] public long ExpectedPlayerRevision{get;init;}
+}
+public sealed record OrdinaryCombatState:Versioned
+{
+    public uint CharacterId{get;init;}
+    public int Generation{get;init;}
+    public long ActorRevision{get;init;}
+    public long PlayerRevision{get;init;}
+    public bool Enabled{get;init;}
+    public bool Saved{get;init;}
+    public bool CanLearn{get;init;}
+    public string Code{get;init;}="";
+    public string PolicyId{get;init;}="";
+    public string CombatNamespace{get;init;}="";
+    public string Provenance{get;init;}="";
+    public string ContactKey{get;init;}="martial-teacher";
+    public string LearningToken{get;init;}="";
+    public long ContactExpiresUnixMs{get;init;}
+    public string MovementSession{get;init;}="";
+    public long PositionRevision{get;init;}
+    public IReadOnlyList<CombatLearnedSkill> Learned{get;init;}=[];
+    public ActiveSkillState? Combat{get;init;}
+}
+public sealed record OrdinaryCombatReply:Versioned
+{
+    public ushort RequestOpcode{get;init;}
+    public bool Accepted{get;init;}
+    public bool Saved{get;init;}
+    public bool WasReplay{get;init;}
+    public string Code{get;init;}="";
+    public OrdinaryCombatState? State{get;init;}
+}

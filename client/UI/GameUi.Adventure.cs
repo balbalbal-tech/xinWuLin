@@ -37,7 +37,7 @@ public partial class GameUi
         Bind("$moveBtn", () => AdventureStopRequested?.Invoke(), "AdventureStop", "停止行走 · 空格");
         _status = new Label { Name = "AdventureStatus", Visible = false }; _page.AddChild(_status);
         SetAdventureNotice("正在载入泉州…可按 Esc 返回角色列表");
-        BindStarterStoryHud(_adventureHud); BindCombatSkillsHud(); BindActiveSkillsHud(); BindOrdinaryGrowthHud(); BindOrdinaryCraftingHud();
+        BindStarterStoryHud(_adventureHud); BindCombatSkillsHud(); BindActiveSkillsHud(); BindOrdinaryGrowthHud(); BindOrdinaryCraftingHud(); BindOrdinaryCombatHud();
     }
     public void UpdateAdventureWorld(BusinessActorState actor, AdventureMovementState movement)
     {
@@ -119,7 +119,7 @@ public partial class GameUi
     }
     public void ResetAdventureWorld()
     {
-        ResetOrdinaryGrowthHud();
+        ResetOrdinaryCombatUi(); ResetOrdinaryGrowthHud();
         _adventureHud = null; AdventureNotice = ""; _noticeTime = 0;
         if (_sourceNotice is not null && GodotObject.IsInstanceValid(_sourceNotice))
         { _sourceNotice.Visible = false; _sourceNotice.SetLegacyLayerOffset(3500); }

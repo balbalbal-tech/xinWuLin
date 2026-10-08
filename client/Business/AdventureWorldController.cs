@@ -71,7 +71,7 @@ public partial class BusinessMain
         }
         _ui.UpdateAdventurePlayer(world.Self);
         StarterStoryMovementObserved();
-        StarterTrainingMovementObserved(); NoviceHuntingMovementObserved();
+        StarterTrainingMovementObserved(); NoviceHuntingMovementObserved(); OrdinaryCombatMovementObserved();
         if (!WantedEnvelopeProbeOnly) _adventure.ApplyWorld(world);
     }
     private void AdventureWorldActionFailure(ActionResult result)

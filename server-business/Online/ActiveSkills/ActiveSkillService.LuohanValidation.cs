@@ -7,7 +7,7 @@ internal sealed partial class ActiveSkillService
     private static void RequireWhole([System.Diagnostics.CodeAnalysis.DoesNotReturnIf(false)] bool condition,string code){if(!condition)throw new InvalidDataException("luohan_"+code);}
     private static void ValidateWholeProfile(LuohanQaProfile p)
     {
-        RequireWhole(p is not null&&p.Policy==LuohanWholePolicy.Id&&p.ProbabilityRngContract=="source-u32-lcg-3877-29573-v1"&&p.SubRngContract=="retained-three-byte-sub-rng-v1"&&p.LevelPolicy=="new-root-frozen-child-current-level-v1","profile");
+        RequireWhole(p is not null&&(p.Policy==LuohanWholePolicy.Id||OrdinaryCombat.OrdinaryCombatTrainingPolicy.IsProfileValid(p))&&p.ProbabilityRngContract=="source-u32-lcg-3877-29573-v1"&&p.SubRngContract=="retained-three-byte-sub-rng-v1"&&p.LevelPolicy=="new-root-frozen-child-current-level-v1","profile");
         RequireWhole(p!.Attack is >=1 and <=1000&&p.Hit is >=0 and <=10000&&p.Dodge is >=0 and <=10000&&
             p.FixedDefense is >=0 and <=10000&&p.PercentDefense is >=0 and <=100&&p.Penetration is >=0 and <=100&&
             p.EffectiveLevelDifference is >=-10 and <=10&&p.GasPercent is >=0 and <=100&&p.GasReduction is >=0 and <=100&&
@@ -22,17 +22,18 @@ internal sealed partial class ActiveSkillService
     }
     private static void ValidateWholeOwner(OnlineState state,uint id,StoredActiveSkillOwner s)
     {
-        var w=s.Whole!;ValidateWholeProfile(w.Profile);var q=w.Profile;
+        var w=s.Whole!;ValidateWholeProfile(w.Profile);var q=w.Profile;bool ordinary=s.OrdinaryTraining is not null;
+        if(ordinary)ValidateOrdinaryOwnerHeader(state,id,s);
         RequireWhole(w.InitialByteSeed<=0xffffff&&w.ByteSeed<=0xffffff,"byte_seed_domain");
-        RequireWhole(s.CharacterId==id&&s.Policy==LuohanWholePolicy.Id&&s.Provenance==LuohanWholePolicy.Provenance&&
-            state.Characters.TryGetValue(id,out var c)&&c.Account.StartsWith("qa35_",StringComparison.Ordinal)&&
+        RequireWhole(s.CharacterId==id&&(ordinary||s.Policy==LuohanWholePolicy.Id&&s.Provenance==LuohanWholePolicy.Provenance)&&
+            state.Characters.TryGetValue(id,out var c)&&(ordinary||c.Account.StartsWith("qa35_",StringComparison.Ordinal))&&
             state.AdventurePlayers.ContainsKey(id)&&state.Gameplay.Actors.ContainsKey(id)&&!state.CombatSkills.ContainsKey(id),"owner");
         var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];var t=s.Target;
         RequireWhole(s.Generation==p.CharacterGeneration&&s.Generation==a.Generation&&s.Revision is >=1 and <=1000000&&
             s.Revision<=3+16*s.LastCastSequence&&s.InitialGas is >=0 and <=10&&s.LastCastSequence is >=0 and <=32&&
-            s.Learned is{Count:2}&&s.Learned.GetValueOrDefault(34) is{Id:34,BaseLevel:1,EffectiveLevel:1}&&
+            (ordinary?s.Learned is{Count:1}:s.Learned is{Count:2}&&s.Learned.GetValueOrDefault(34) is{Id:34,BaseLevel:1,EffectiveLevel:1})&&
             s.Learned.GetValueOrDefault(35) is{Id:35,BaseLevel:>=1 and <=7,EffectiveLevel:>=1 and <=7}&&
-            p.CombatResources is{Policy:LuohanWholePolicy.Id,MaxGas:10}&&p.CombatResources.GasReductionSlot10e==q.GasReduction&&
+            p.CombatResources is{MaxGas:10}&&p.CombatResources.Policy==s.Policy&&p.CombatResources.GasReductionSlot10e==q.GasReduction&&
             s.Casts is{Count:0}&&w.Casts is not null&&w.Casts.Count==s.LastCastSequence&&s.Events is not null&&s.Events.Count<=128,"owner_schema");
         RequireWhole(t is not null&&t.Id==3_500_000_000L+id&&t.Generation==1&&t.Revision>=1&&t.Revision<=3+16*s.LastCastSequence&&
             t.ModelResource==10001&&t.MaxHp==q.TargetMaxHp&&t.Hp>=0&&t.Hp<=t.MaxHp&&AdventureInitialPolicy.PositionDomain(t.Position)&&
@@ -47,9 +48,10 @@ internal sealed partial class ActiveSkillService
         uint probability=w.InitialProbabilitySeed,bytes=w.InitialByteSeed;List<ActiveSkillEvent> all=[];
         foreach(var cast in w.Casts!)
         {
-            var i=cast.Intent;RequireWhole(i is not null&&i.CastSequence==++sequence&&i.SkillId==35&&i.SkillLevel is >=1 and <=7&&
+            var i=cast.Intent;RequireWhole(i is not null&&i.CastSequence==++sequence&&i.SkillId==35&&i.SkillLevel is >=1 and <=7&&(!ordinary||i.SkillLevel==1)&&
                 i.CasterGeneration==s.Generation&&i.TargetId==t!.Id&&i.TargetGeneration==t.Generation&&i.Version==1&&i.RequestId==""&&
-                i.ExpectedRevision>0&&i.TargetRevision>0&&cast.CastId==$"35-{id}-{s.Generation}-{sequence}"&&cast.IntentSha256==Fingerprint(i)&&
+                i.ExpectedRevision>0&&i.TargetRevision>0&&(!ordinary||i.MovementSession is{Length:OrdinaryCombatContract.MovementSessionHexLength}&&i.MovementSession.All(char.IsAsciiHexDigit)&&
+                i.PositionRevision>s.OrdinaryTraining!.ExpectedPlayerRevision&&i.PositionRevision<p.Revision)&&cast.CastId==$"35-{id}-{s.Generation}-{sequence}"&&cast.IntentSha256==Fingerprint(i)&&
                 cast.AcceptedMs>=0&&cast.AcceptedMs>=lastAccepted+q.Clock.CooldownMs&&AdventureInitialPolicy.PositionDomain(cast.CasterPosition)&&
                 cast.GasBefore==gas&&cast.GasCost==ActiveSkillArithmetic.GasCost(1,q.GasReduction,q.GasPercent,gas)&&cast.GasAfter==gas-cast.GasCost&&cast.GasAfter>=0&&
                 cast.Status is "pending" or "completed"&&cast.Slots is not null&&cast.Events is{Count:>=1 and <=32},"cast");
@@ -70,7 +72,7 @@ internal sealed partial class ActiveSkillService
                         (child?slot.StageSkill==0&&slot.DispatchLevel==0&&slot.Source is null:slot.StageSkill==35&&slot.DispatchLevel==i.SkillLevel&&slot.Source==root),"unresolved_slot");
                     continue;
                 }
-                RequireWhole(!foundPending&&slot.ResolvedMs>=slot.DueMs&&slot.DispatchLevel is >=1 and <=7&&slot.Source==LuohanSource.Row(slot.StageSkill,slot.DispatchLevel),"slot_dispatch");
+                RequireWhole(!foundPending&&slot.ResolvedMs>=slot.DueMs&&slot.DispatchLevel is >=1 and <=7&&(!ordinary||slot.DispatchLevel==1)&&slot.Source==LuohanSource.Row(slot.StageSkill,slot.DispatchLevel),"slot_dispatch");
                 if(child)
                 {
                     var sub=LuohanSubSelection.Resolve(LuohanSource.Row(177,slot.DispatchLevel),q,bytes);
@@ -107,7 +109,7 @@ internal sealed partial class ActiveSkillService
             {
                 RequireWhole(e.EventId>prev&&e.ServerTimeMs>=time&&e.EventId<=s.LastEventId&&e.CastId==cast.CastId&&e.CasterId==id&&e.CasterGeneration==s.Generation&&
                     e.TargetId==t!.Id&&e.TargetGeneration==t.Generation&&e.RootSkillId==35&&e.SkillLevel is >=1 and <=7&&e.StageSkillId is 35 or 177 or 178&&
-                    e.SourcePresentationId==(e.StageSkillId==35?11069:0)&&e.CompatibilityPolicy==LuohanWholePolicy.Id&&e.Revision>=1&&e.Revision<=s.Revision&&
+                    e.SourcePresentationId==(e.StageSkillId==35?11069:0)&&e.CompatibilityPolicy==s.Policy&&e.Revision>=1&&e.Revision<=s.Revision&&
                     e.GasBefore==cast.GasBefore&&e.GasAfter==cast.GasAfter&&e.HpBefore>=0&&e.HpBefore<=q.TargetMaxHp&&e.HpAfter>=0&&e.HpAfter<=e.HpBefore&&
                     e.ImpactId==(e.StageSlot==0?"":$"{cast.CastId}:{e.StageSlot}")&&e.StateFlags is 0 or 2&&e.FetterCount is >=0 and <=96,"event");
                 RequireWhole(e.Kind switch{

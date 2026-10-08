@@ -126,7 +126,7 @@ public sealed partial class BusinessServer
             {
                 State(peer, ""); PublishOrdinaryGrowthChanged(peer); PublishStarterStoryChanged(peer); PublishStarterTrainingChanged(peer); PublishNoviceHuntingChanged(peer);
                 if (_activeSkills is not null && _store.State.ActiveSkills.ContainsKey(id))
-                    Send(peer, ActiveSkillOp.Changed, _activeSkills.Snapshot(id) with { Saved = true });
+                    Send(peer, ActiveSkillOp.Changed, ActiveSkillView(peer,id));
                 if (_combatSkills is not null && _store.State.CombatSkills.ContainsKey(id))
                     Send(peer, CombatSkillOp.Changed, _combatSkills.Snapshot(id) with { Saved = true });
             }

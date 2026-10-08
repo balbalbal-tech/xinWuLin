@@ -20,7 +20,7 @@ namespace Jianxia2.BusinessHost;
 
 public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001,
     string? WantedSourceRoot=null,string? WantedCatalogRoot=null,string? WantedTurnInRoot=null,string? WantedLifecycleRoot=null,
-    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null,string? CombatSkillRoot=null,bool CombatIsolatedQaEnabled=false,uint? CombatQaInitialSeed=null,bool ActiveSkillQaEnabled=false,uint? ActiveSkillQaInitialSeed=null,string? StarterTrainingRoot=null,string? StarterTownRoot=null,string? StarterTownTeacherGuardPolicy=null,string? OrdinaryGrowthRoot=null,string? OrdinaryGrowthExperienceRoot=null,string? NoviceHuntingRoot=null,string? OrdinaryCraftingRoot=null,bool OrdinaryStorageEnabled=false);
+    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null,string? CombatSkillRoot=null,bool CombatIsolatedQaEnabled=false,uint? CombatQaInitialSeed=null,bool ActiveSkillQaEnabled=false,uint? ActiveSkillQaInitialSeed=null,string? StarterTrainingRoot=null,string? StarterTownRoot=null,string? StarterTownTeacherGuardPolicy=null,string? OrdinaryGrowthRoot=null,string? OrdinaryGrowthExperienceRoot=null,string? NoviceHuntingRoot=null,string? OrdinaryCraftingRoot=null,bool OrdinaryStorageEnabled=false,bool OrdinaryCombatEnabled=false);
 public sealed partial class BusinessServer:IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
@@ -38,7 +38,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     internal WantedDialogueService? Wanted=>_wanted;
     private readonly WantedTurnInService? _wantedTurnIn;
     internal WantedTurnInService? WantedTurnIn=>_wantedTurnIn;
-    private bool OtherNonMovementBusinessSaved=>_ordinaryStorage?.Faulted!=true&&_starterStory?.Faulted!=true&&_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true)&&(_combatSkills?.IsSaved??true)&&(_activeSkills?.IsSaved??true);
+    private bool OtherNonMovementBusinessSaved=>!_ordinaryCombatFaulted&&_ordinaryStorage?.Faulted!=true&&_starterStory?.Faulted!=true&&_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true)&&(_combatSkills?.IsSaved??true)&&(_activeSkills?.IsSaved??true);
     private bool NonMovementBusinessSaved=>OtherNonMovementBusinessSaved&&(_ordinaryGrowth?.IsSaved??true)&&(_ordinaryCrafting?.IsSaved??true);
     private bool OtherBusinessSaved=>OtherNonMovementBusinessSaved&&(_adventureMovement?.IsSaved??true);
     private bool AllBusinessSaved=>NonMovementBusinessSaved&&(_adventureMovement?.IsSaved??true);
@@ -53,6 +53,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
         if(options.StarterTownRoot is not null&&options.StarterTrainingRoot is null)throw new InvalidDataException("starter_town_requires_training_sources");
         if(options.StarterTownRoot is not null&&options.StarterTownTeacherGuardPolicy!=StarterTown.StarterTownPolicy.TeacherGuardId)throw new InvalidDataException("starter_town_explicit_teacher_policy_required");
         _starterStoryEnabled=options.StarterStoryEnabled;
+        _ordinaryCombatEnabled=options.OrdinaryCombatEnabled;
+        if(_ordinaryCombatEnabled&&options.StarterTrainingRoot is null)throw new InvalidDataException("ordinary_combat_training_sources_required");
         if(LuaVm.Version!="Lua 5.5.1")throw new InvalidOperationException("official_lua_version_mismatch");
         _worlds=TransferWorldCatalog.Load(options.MapsPackage,options.WantedLifecycleRoot is null?null:WantedLifecycleWorlds.Resolve(options.WantedLifecycleRoot));
         try{_store=new(options.SaveDirectory,_worlds.Snapshot().Select(w=>w.Map).ToHashSet());}catch{_worlds.Dispose();throw;}
@@ -127,10 +129,12 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 _store.HasIncompleteSourceSlice=()=>_combatSkills?.Faulted==true;
             }
             else if(_store.State.CombatSkillWorld is not null||_store.State.CombatSkills.Count!=0)throw new InvalidDataException("combat_sources_required_for_loaded_ownership");
-            if(options.ActiveSkillQaEnabled)
+            if(options.ActiveSkillQaEnabled||options.OrdinaryCombatEnabled)
             {
                 if(_adventureMovement is null)throw new InvalidDataException("active_adventure_navigation_required");
-                _activeSkills=new(_store.State,_store.Save,_time,options.ActiveSkillQaInitialSeed);
+                _activeSkills=new(_store.State,_store.Save,_time,options.ActiveSkillQaInitialSeed??(options.OrdinaryCombatEnabled?BitConverter.ToUInt32(RandomNumberGenerator.GetBytes(4)):null));
+                if(!options.OrdinaryCombatEnabled&&_store.State.ActiveSkills.Values.Any(s=>s.OrdinaryTraining is not null))throw new InvalidDataException("ordinary_combat_enabled_required_for_loaded_ownership");
+                if(!options.ActiveSkillQaEnabled&&_store.State.ActiveSkills.Values.Any(s=>s.OrdinaryTraining is null))throw new InvalidDataException("active_qa_enabled_required_for_loaded_ownership");
             }
             else if(_store.State.ActiveSkillWorld is not null||_store.State.ActiveSkills.Count!=0)throw new InvalidDataException("active_qa_required_for_loaded_ownership");
             if(options.OrdinaryGrowthRoot is not null || options.OrdinaryGrowthExperienceRoot is not null)
@@ -149,7 +153,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 _ordinaryCrafting=new(_store.State,options.OrdinaryCraftingRoot,CraftAdmission,()=>OtherCraftingSaved,_store.CommitStarterStory,_time);
             }
             else if(_store.State.AdventurePlayers.Values.Any(p=>p.OrdinaryCrafting is not null))throw new InvalidDataException("craft_sources_required_for_loaded_state");
-            _store.HasUnpublishedDurableSnapshot=()=>_ordinaryGrowth?.Faulted==true||_ordinaryCrafting?.Faulted==true||_starterStory?.Faulted==true||_ordinaryStorage?.Faulted==true;
+            _store.HasUnpublishedDurableSnapshot=()=>_ordinaryGrowth?.Faulted==true||_ordinaryCrafting?.Faulted==true||_starterStory?.Faulted==true||_ordinaryStorage?.Faulted==true||_ordinaryCombatFaulted;
             if(options.StarterStoryRoot is not null)
             {
                 var storyCatalog=StarterStory.StarterStoryCatalog.Load(options.StarterStoryRoot);
@@ -166,6 +170,10 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 _ordinaryStorage=new(_store.State,StorageAdmission,()=>AllBusinessSaved,_store.CommitStarterStory);
             }
             else if(_store.State.AdventurePlayers.Values.Any(p=>p.OrdinaryStorage is not null))throw new InvalidDataException("storage_enabled_required_for_loaded_state");
+            // Process restart ends every old ordinary execution session. Preserve
+            // accepted debit/history, but never execute a delayed offline impact.
+            if(_ordinaryCombatEnabled)foreach(var owner in _store.State.ActiveSkills.Where(x=>x.Value.OrdinaryTraining is not null&&x.Value.PendingCastId.Length>0).Select(x=>x.Key).ToArray())
+                _activeSkills!.InterruptWhole(owner,"logout");
         }
         catch{_wantedWarrant?.Dispose();_wantedLifecycle?.Dispose();_wantedTurnIn?.Dispose();_wanted?.Dispose();_npc.Dispose();_store.Dispose();_worlds.Dispose();throw;}
         _listener=new TcpListener(IPAddress.Loopback,options.Port);
@@ -243,7 +251,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 Unselect(p);p.Account=null;p.TokenHash=null;p.ClearReplies();
                 if(packet.Opcode is not(Op.AuthRegister or Op.AuthLogin or Op.AuthResume)){Result(p,packet.Opcode,id,false,"session_expired_or_revoked");return;}
             }
-            if(p.Replies.TryGetValue(id,out var prior)){if(prior.Op!=packet.Opcode||prior.Hash!=hash){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}if(!ReplayOrdinaryStorage(p,packet,id)&&!ReplayOrdinaryCrafting(p,packet,id,prior)&&!ReplayOrdinaryGrowth(p,packet,id,prior)&&!ReplayActiveSkill(p,packet,id,prior)&&!ReplayStarterStory(p,prior)&&!ReplayStarterTraining(p,prior)&&!ReplayNoviceHunting(p,prior))foreach(var f in prior.Frames)p.Enqueue(f);return;}
+            if(p.Replies.TryGetValue(id,out var prior)){if(prior.Op!=packet.Opcode||prior.Hash!=hash){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}if(!ReplayOrdinaryCombat(p,packet,id)&&!ReplayOrdinaryStorage(p,packet,id)&&!ReplayOrdinaryCrafting(p,packet,id,prior)&&!ReplayOrdinaryGrowth(p,packet,id,prior)&&!ReplayActiveSkill(p,packet,id,prior)&&!ReplayStarterStory(p,prior)&&!ReplayStarterTraining(p,prior)&&!ReplayNoviceHunting(p,prior))foreach(var f in prior.Frames)p.Enqueue(f);return;}
             p.Capture=[];
             switch(packet.Opcode)
             {
@@ -277,6 +285,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(StarterStoryOpcode(packet.Opcode)){HandleStarterStory(p,packet,id);return;}
             if(StarterTrainingOpcode(packet.Opcode)){HandleStarterTraining(p,packet,id);return;}
             if(NoviceHuntingOpcode(packet.Opcode)){HandleNoviceHunting(p,packet,id);return;}
+            if(OrdinaryCombatOpcode(packet.Opcode)){HandleOrdinaryCombat(p,packet,id);return;}
             if(ActiveSkillOpcode(packet.Opcode)){HandleActiveSkill(p,cid,packet,id);return;}
             if(_activeSkills is not null&&!_activeSkills.Checkpoint()&&!SnapshotReadOnlyOpcode(packet.Opcode))
             {Result(p,packet.Opcode,id,false,"active_save_pending");return;}
@@ -402,6 +411,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     private void Unselect(Peer p)
     {
         _ordinaryStorage?.Invalidate(p.Id);
+        _combatLessonContacts.Remove(p.Id);
         InvalidateStarterSessions(p);
         if(p.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==p.Id){var craftCaller=CraftCaller(p);if(craftCaller is not null)_ordinaryCrafting?.Interrupt(craftCaller);_npc.Detach(new(id,_store.State.Gameplay.Actors[id].Generation));_wanted?.Detach(id);_wantedTurnIn?.Detach(id);_wantedLifecycle?.Detach(id);_wantedWorld?.Detach(id);_wantedWarrant?.Detach(id);_activeSkills?.InterruptWhole(id,"logout");_adventureMovement?.Unbind(id,p.Id);_selected.Remove(id);}p.Character=null;PruneOrdinaryGrowthRetries();PublishAdventureWorlds();
     }

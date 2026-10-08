@@ -24,7 +24,7 @@ public partial class BusinessMain
             GetViewport().PushInput(new InputEventMouseButton{Position=point,GlobalPosition=point,ButtonIndex=MouseButton.Left,Pressed=false},true);await Frames();
         }
         async Task Capture(string name){await Frames();await ToSignal(RenderingServer.Singleton,RenderingServer.SignalName.FramePostDraw);using var image=GetViewport().GetTexture().GetImage();Check(image.SavePng(Path.Combine(output,name+".png"))==Error.Ok,name+"_captured");}
-        async Task Open(){KeyPress(Key.F5);await Until(()=>_ui.OrdinaryCraftingOpen&&CraftingFresh&&_pendingOrdinaryCrafting is null,"f5_synced");}
+        async Task Open(){KeyPress(Key.F5);await Until(()=>_ui.OrdinarySkillsOpen,"f5_original_basic");await Mouse("OrdinaryCombatLifeTab");await Until(()=>_ui.OrdinaryCraftingOpen&&CraftingFresh&&_pendingOrdinaryCrafting is null,"f5_synced");}
         Check(DisplayServer.GetName()!="headless","rendered_display");
         string account="craft"+Guid.NewGuid().ToString("N")[..12],password=Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(20));
         Press("RegisterButton");Find<LineEdit>("RegistrationUsername").Text=account;Find<LineEdit>("RegistrationPassword").Text=password;Press("RegisterConfirmButton");

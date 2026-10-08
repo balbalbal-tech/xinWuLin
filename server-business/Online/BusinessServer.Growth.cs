@@ -84,7 +84,7 @@ public sealed partial class BusinessServer
     private static bool SnapshotReadOnlyOpcode(ushort opcode) => opcode is BusinessOp.StateRequest or BusinessOp.EventsRequest or
         WantedOp.StateRequest or WantedTurnInOp.StateRequest or WantedLifecycleOp.StateRequest or WantedCombatOp.StateRequest or
         WantedWarrantOp.StateRequest or WantedRecoveryOp.StateRequest or PlayerGrowthOp.StateRequest or TrainingOp.StateRequest or
-        StarterStoryOp.StateRequest or StarterTrainingOp.StateRequest or NoviceHuntingOp.StateRequest or AdventureOp.WorldRequest or AdventureMovementOp.StateRequest or AdventureMovementOp.Stop or ActiveSkillOp.StateRequest;
+        StarterStoryOp.StateRequest or StarterTrainingOp.StateRequest or NoviceHuntingOp.StateRequest or AdventureOp.WorldRequest or AdventureMovementOp.StateRequest or AdventureMovementOp.Stop or ActiveSkillOp.StateRequest or OrdinaryCombatOp.StateRequest;
 
     private static bool GrowthReadOnlyOpcode(ushort opcode) => opcode is PlayerGrowthOp.StateRequest or PlayerGrowthOp.Upgrade or
         BusinessOp.StateRequest or BusinessOp.EventsRequest or WantedCombatOp.StateRequest or WantedLifecycleOp.StateRequest or

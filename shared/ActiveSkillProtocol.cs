@@ -9,6 +9,10 @@ public static class ActiveSkillOp
 }
 public sealed record ActiveSkillCastRequest:Versioned
 {
+    // Preserve historical QA intent hashes when these optional ordinary fences
+    // were absent. Real ordinary casts must provide both through host admission.
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingNull)] public string? MovementSession{get;init;}
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public long PositionRevision{get;init;}
     [JsonRequired] public long CastSequence{get;init;}
     [JsonRequired] public long ExpectedRevision{get;init;}
     [JsonRequired] public int CasterGeneration{get;init;}
@@ -39,6 +43,8 @@ public sealed record ActiveSkillEvent(long EventId,string CastId,string Kind,
 
 public sealed record ActiveSkillState:Versioned
 {
+    public string MovementSession{get;init;}="";
+    public long PositionRevision{get;init;}
     public uint CharacterId{get;init;}
     public int Generation{get;init;}
     public long Revision{get;init;}

@@ -169,7 +169,7 @@ internal sealed class OrdinaryCraftingService
     }
     private string Eligibility(StoredAdventurePlayer p, LearningActor a)
     {
-        if (!AdventureInitialPolicy.ProfileValid(p) || state.CombatSkills.ContainsKey(p.CharacterId) || state.ActiveSkills.ContainsKey(p.CharacterId) || p.CombatResources is not null ||
+        if (!AdventureInitialPolicy.ProfileValid(p) || state.CombatSkills.ContainsKey(p.CharacterId) || (state.ActiveSkills.ContainsKey(p.CharacterId)&&!ActiveSkills.ActiveSkillService.IsOrdinaryOwner(state,p.CharacterId)) || (p.CombatResources is not null&&!OrdinaryCombat.OrdinaryCombatTrainingPolicy.IsResourceShapeValid(p.CombatResources)) ||
             p.Sect != 0 || p.Route != 0 || p.MaxHp != AdventureInitialPolicy.InitialHp) return "craft_profile_unsupported";
         if (p.OrdinaryCrafting is null && a.Skills.ContainsKey(1)) return "craft_history_unknown";
         if (p.Hp <= 0 || a.Travel is not { FightState: 0 }) return "craft_actor_unavailable";
@@ -195,7 +195,7 @@ internal sealed class OrdinaryCraftingService
             var c = p.OrdinaryCrafting; var a = s.Gameplay.Actors[id];
             if (c is not null)
             {
-                if (!AdventureInitialPolicy.ProfileValid(p) || s.CombatSkills.ContainsKey(id) || s.ActiveSkills.ContainsKey(id) || p.CombatResources is not null ||
+                if (!AdventureInitialPolicy.ProfileValid(p) || s.CombatSkills.ContainsKey(id) || (s.ActiveSkills.ContainsKey(id)&&!ActiveSkills.ActiveSkillService.IsOrdinaryOwner(s,id)) || (p.CombatResources is not null&&!OrdinaryCombat.OrdinaryCombatTrainingPolicy.IsResourceShapeValid(p.CombatResources)) ||
                     c.Version != 1 || c.PolicyId != OrdinaryCraftingPolicy.Id || c.SourceSha256 != OrdinaryCraftingPolicy.SourceSha256 || c.OriginalCreationPolicySha256 != p.PolicySha256 ||
                     c.Generation != p.CharacterGeneration || c.AdoptionActorRevision < 1 || c.AdoptionActorRevision >= a.Revision || c.AdoptionPlayerRevision < 1 || c.AdoptionPlayerRevision >= p.Revision ||
                     c.Stamina is < 0 or > 100 || c.Receipts is not { Count: >= 1 and <= OrdinaryCraftingPolicy.MaximumReceipts } || c.Receipts.Any(r => r is null) ||

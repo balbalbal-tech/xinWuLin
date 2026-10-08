@@ -72,7 +72,7 @@ public sealed partial class BusinessServer
         if (request is StarterStoryCloseRequest close)
         {
             bool matches = _starterMenus.TryGetValue(peer.Id, out var held) && close.Session == held.Token;
-            if (matches) _starterMenus.Remove(peer.Id);
+            if (matches) { _starterMenus.Remove(peer.Id); _combatLessonContacts.Remove(peer.Id); }
             SendStarterReply(peer, packet.Opcode, requestId, matches, matches ? "" : "starter_session_stale", caller); return;
         }
         if (request is EmptyRequest)
@@ -83,7 +83,7 @@ public sealed partial class BusinessServer
         if (request is StarterStoryOpenRequest open)
         {
             // A new open invalidates the previous conversation even if it fails.
-            _starterMenus.Remove(peer.Id);
+            _starterMenus.Remove(peer.Id); _combatLessonContacts.Remove(peer.Id);
             var view = _starterStory!.View(caller!);
             var npc = _starterStory!.NpcBindingsFor(_store.State.AdventurePlayers[caller!.CharacterId].Gender).SingleOrDefault(n => n.Key == open.NpcKey && _starterStory.OffersNpc(n.Key));
             code = view is null ? "starter_actor_unavailable" : open.ExpectedRevision != view.Revision ? "starter_revision_stale" :
@@ -238,7 +238,7 @@ public sealed partial class BusinessServer
     }
     private void InvalidateStarterSessions(Peer peer)
     {
-        _starterMenus.Remove(peer.Id); _starterInventories.Remove(peer.Id); _starterTrainingSessions.Remove(peer.Id); _noviceHuntingSessions.Remove(peer.Id);
+        _starterMenus.Remove(peer.Id); _starterInventories.Remove(peer.Id); _starterTrainingSessions.Remove(peer.Id); _noviceHuntingSessions.Remove(peer.Id); _combatLessonContacts.Remove(peer.Id);
     }
     private void ExpireStarterSessions()
     {

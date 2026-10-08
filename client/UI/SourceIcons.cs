@@ -9,13 +9,17 @@ public static class SourceIcons
     private static readonly Dictionary<string,Texture2D> NativeIcons=[];
     private static void LoadNativeIcons()
     {
-        if(_nativeLoaded)return;_nativeLoaded=true;const string path="res://assets/ui/source/runtime-item-icons.json";if(!Godot.FileAccess.FileExists(path))return;
+        if(_nativeLoaded)return;_nativeLoaded=true;
+        foreach(string path in new[]{"res://assets/ui/source/runtime-item-icons.json","res://assets/ui/source/runtime-skill-ui.json"})
+        {
+        if(!Godot.FileAccess.FileExists(path))continue;
         using var data=System.Text.Json.JsonDocument.Parse(Godot.FileAccess.GetFileAsString(path));var textures=new Dictionary<string,Texture2D>();
         foreach(var icon in data.RootElement.GetProperty("icons").EnumerateObject())
         {
             string file=icon.Value.GetProperty("texture").GetString()!;if(!file.StartsWith("res://assets/ui/source/",StringComparison.Ordinal)||!file.EndsWith(".png",StringComparison.Ordinal))continue;
             if(!textures.TryGetValue(file,out var texture)){texture=ResourceLoader.Exists(file)?GD.Load<Texture2D>(file):ImageTexture.CreateFromImage(Image.LoadFromFile(ProjectSettings.GlobalizePath(file)));textures[file]=texture;}
             var r=icon.Value.GetProperty("rect");var p=icon.Value.GetProperty("padding");NativeIcons[icon.Name]=new AtlasTexture{Atlas=texture,Region=new Rect2(r[0].GetSingle(),r[1].GetSingle(),r[2].GetSingle(),r[3].GetSingle()),Margin=new Rect2(p[0].GetSingle(),p[1].GetSingle(),p[0].GetSingle()+p[2].GetSingle(),p[1].GetSingle()+p[3].GetSingle()),FilterClip=true};
+        }
         }
     }
     private static readonly Dictionary<string, Rect2> Regions=new()

@@ -1,0 +1,179 @@
+{
+  "passed": true,
+  "frozenClientBinaries": {
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "07cad6e7f16790a85a339041af8e2dce31419a56a061f8774ec67498504b421b",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "c83999a5d4100d9191fc8250af38af95f8c18e9c56529c4c6a083d7f4c1d49ae",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "e7ecf941391f9e9ffe75a090c84563b10ff729b86d1a33c5d12f7736633a8298",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.Shared.dll": "e7ecf941391f9e9ffe75a090c84563b10ff729b86d1a33c5d12f7736633a8298"
+  },
+  "assertions": {
+    "ordinaryNativeTcp": 49,
+    "originalUiSynthetic": 18,
+    "boundaryCooldownPure": 112,
+    "craftBoundary": 16,
+    "lifeJournal": 17,
+    "isolatedComponent": 479,
+    "lifeRenderedHarness": 32,
+    "lifeLearnClient": 53,
+    "lifeColdClient": 39,
+    "isolatedRenderedController": 24
+  },
+  "actualMouseProof": [
+    "武师 learning option",
+    "original LegacyMainWindow BaseSkill1 cast slot"
+  ],
+  "ordinaryChecks": [
+    "ordinary_service_enabled",
+    "before_lesson_no_combat_row_or_cast",
+    "control_enabled_OrdinaryCombatLessonOpen",
+    "source_control_in_viewport_OrdinaryCombatLessonOpen",
+    "control_enabled_OrdinaryCombatLearn",
+    "source_control_in_viewport_OrdinaryCombatLearn",
+    "only_GS35_L1_owned",
+    "new_training_namespace_explicit",
+    "original_basic_page_shows_saved_owned_skill",
+    "verified_original_male1_and_monster_assets",
+    "original_defender_hit_socket",
+    "target_required_before_cast",
+    "movement_clears_target_selection",
+    "original_world_target_click_selects",
+    "release_over_source_UI_retires_target_gesture",
+    "fresh_ground_click_after_UI_release_is_not_swallowed",
+    "original_world_target_click_selects",
+    "modal_open_close_between_target_down_up_retires_gesture",
+    "original_world_target_click_selects",
+    "interrupt_input_ready_all_non_cooldown_gates_current_with_skill_form_closed",
+    "interrupt_input_ready_visible_source_slot_reenabled_within_two_frames",
+    "movement_retires_inflight_cast_ack_and_selection",
+    "interruption_preserves_single_server_debit",
+    "server_confirms_movement_interruption",
+    "late_cast_and_snapshot_do_not_replay_retired_effects",
+    "original_world_target_click_selects",
+    "cast_control_ready_all_non_cooldown_gates_current_with_skill_form_closed",
+    "cast_control_ready_visible_source_slot_disabled_during_cooldown",
+    "cast_control_ready_visible_source_slot_reenabled_within_two_frames",
+    "control_enabled_OrdinaryCombatCast0",
+    "source_control_in_viewport_OrdinaryCombatCast0",
+    "accepted_current_cast_plays_once",
+    "server_resource_debit_once",
+    "source_skill_sl_3011_m1_started",
+    "server_outcome_received",
+    "hurt_receipts_match_damage_without_double_subtraction",
+    "original_world_target_click_selects",
+    "next_explicit_cooldown_ready_all_non_cooldown_gates_current_with_skill_form_closed",
+    "next_explicit_cooldown_ready_visible_source_slot_disabled_during_cooldown",
+    "next_explicit_cooldown_ready_visible_source_slot_reenabled_within_two_frames",
+    "control_enabled_OrdinaryCombatCast0",
+    "source_control_in_viewport_OrdinaryCombatCast0",
+    "server_death_disables_target_and_skill",
+    "original_target_death_reconciled",
+    "child_stage_has_actual_server_damage_or_miss_within_unchanged_range",
+    "ordinary_HP_EXperience_cash_and_life_skill_authorities_unchanged",
+    "logout_clears_ownership_and_presentation",
+    "relogin_preserves_gas_and_cast_sequence",
+    "relogin_history_does_not_replay_casts_or_VFX"
+  ],
+  "durableAudit": {
+    "ordinaryHpExperienceInventoryLifeSkillsEconomyPotentialUnchanged": true,
+    "savedPracticeGas": 7
+  },
+  "resources": {
+    "runtimeManagedHeap": "0x30000000",
+    "conserveMemory": 9,
+    "clientExit": 0,
+    "hostExit": 0,
+    "ownedProcessesTerminal": true,
+    "cgroupMemoryEventsBefore": "low 0\nhigh 0\nmax 4273743\noom 50\noom_kill 25\noom_group_kill 0\n",
+    "cgroupMemoryEventsAfter": "low 0\nhigh 0\nmax 4274737\noom 50\noom_kill 25\noom_group_kill 0\n"
+  },
+  "witnesses": {
+    "build": {
+      "path": "validation/ordinary-combat-client/client-build-r10.log",
+      "sha256": "a7a0a1314cd36704011120c83528e587bc4e5c1ec8cbabbaaf48383f6643174e"
+    },
+    "buildInputs": {
+      "path": "validation/ordinary-combat-client/client-build-inputs-final.json",
+      "sha256": "3ce10cc2589a5c5ec238ed36ea20f9449e034c2ee7abacc069d467cf913d90f7"
+    },
+    "clientSourceAllowlist": {
+      "path": "validation/ordinary-combat-client/client-source-allowlist.json",
+      "sha256": "209964652c572a59bdaca61d2f01e2e6534a078802d9893a4c03da1ebdcf52ab"
+    },
+    "assets": {
+      "path": "validation/ordinary-combat-client/client-assets-final.json",
+      "sha256": "404da63940afb0316b934b6d80759a8c5254ec429a76e6de2528ecaaec9bc99d"
+    },
+    "wireReport": {
+      "path": "validation/ordinary-combat-client/wire-report-frozen.json",
+      "sha256": "78a21ae762fd8468ee13b8a9466c89e5e8d2f4b32a9786f9374a5a05b75cbbd7"
+    },
+    "wireBuild": {
+      "path": "validation/ordinary-combat-client/wire-build-frozen.log",
+      "sha256": "aceec10645118c726c32f65c75f425c3e9ed45ac31e2a36570468fc67ae843af"
+    },
+    "wireLog": {
+      "path": "validation/ordinary-combat-client/wire-frozen.log",
+      "sha256": "27a56157a55fa0d211c7fe30669d27e5208810394f9c91b0cdc8af231bf4d04b"
+    },
+    "uiLog": {
+      "path": "validation/ordinary-combat-client/ui-headless-frozen.log",
+      "sha256": "c900a74ddd6c6b58983fcf462a4041dc9b04887fa3529c32d288d29810160f78"
+    },
+    "ordinaryNativeReport": {
+      "path": "validation/ordinary-combat-client/native-render-r4/report.json",
+      "sha256": "8586b7ff0436503d465dca9e883caa5e67a116ac63213fee579ff6756cb2d6db"
+    },
+    "ordinaryNativeRunner": {
+      "path": "validation/ordinary-combat-client/native-render-r4/runner-report.json",
+      "sha256": "d2ddd6b001770ee83bdf3c5443be6b12090d4a19dc6414af4a322f77be81f101"
+    },
+    "videoProof": {
+      "path": "validation/ordinary-combat-client/native-render-r4/video-proof.json",
+      "sha256": "4d85f6d8e8435f6abe393ecfe18164901ea1bfe599c93a65d060e9dedbe30be2"
+    },
+    "craftBoundary": {
+      "path": "validation/ordinary-combat-client/regress-final/crafting-boundary.log",
+      "sha256": "4864b14808882d9c0c0f8e0937d24008ce9bd1a640ccb84e420a6680533e6b7f"
+    },
+    "lifeJournal": {
+      "path": "validation/ordinary-combat-client/regress-final/life-journal-ui.log",
+      "sha256": "0453c8b9fb55186d12378142c4c7d696ac5948e10050264270a39f60b69a3bb1"
+    },
+    "isolatedComponent": {
+      "path": "validation/ordinary-combat-client/regress-final/isolated-visual-component/luohan-unity-visual-report.json",
+      "sha256": "bd0a551bc3ddd86e81268ac9dec280a6badfb4f0465d476ffad58d996fba7209"
+    },
+    "lifeRendered": {
+      "path": "validation/ordinary-combat-client/regress-final/life-learning-rendered/harness-report.json",
+      "sha256": "bc78548f79035b182a334d89db62a49d85cef00504bdac8e4695f9d2c4abdc52"
+    },
+    "regressionExit": {
+      "path": "validation/ordinary-combat-client/regress-final/exit-status.txt",
+      "sha256": "d518a9872bea6966922356a090c419680be70c3b2ebef9a4c640ea47e4361a60"
+    },
+    "isolatedRendered": {
+      "path": "client/QA/active-skill-results-20261007/ordinary-final-isolated-177/runner-report.json",
+      "sha256": "7322dfe8c930ddc59a92a2f054e988abb38cb258c20e56c4731932ef8253a66f"
+    }
+  },
+  "limits": [
+    "NEW local GS35L1 practice ownership/admission, not original sect acquisition",
+    "male1 only, finite practice target and finite separate gas",
+    "GS35 to original client11069 is a NEW cross-version bridge",
+    "child177/178 logic only; no source-closed child VFX",
+    "fixed1x source animation playback pending original stat feed",
+    "skill34 active deadbeef mesh still missing"
+  ],
+  "previousFailuresRetained": [
+    "initial unbounded client compile exit137",
+    "intermediate native-render-r2 relog exit-9, cgroup OOM50/kill25 reached; final runtime stable"
+  ],
+  "publicationExclusions": [
+    "private credentials and archives",
+    "player saves and QA account identities",
+    "generated DLLs and intermediate build caches",
+    "captured screenshots/videos/frame archives unless privately delivered separately"
+  ],
+  "witnessFilesIncluded": false,
+  "witnessNotes": "Raw logs, saved worlds, credentials, capture intermediates and videos are excluded. Witness paths identify retained validation receipts."
+}

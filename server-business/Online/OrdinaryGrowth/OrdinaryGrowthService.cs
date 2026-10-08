@@ -193,7 +193,7 @@ internal sealed class OrdinaryGrowthService
     private string Eligibility(StoredAdventurePlayer player, LearningActor actor)
     {
         if (!AdventureInitialPolicy.ProfileValid(player) || actor.Potential is null ||
-            state.CombatSkills.ContainsKey(player.CharacterId) || state.ActiveSkills.ContainsKey(player.CharacterId) ||
+            state.CombatSkills.ContainsKey(player.CharacterId) || (state.ActiveSkills.ContainsKey(player.CharacterId)&&!ActiveSkills.ActiveSkillService.IsOrdinaryOwner(state,player.CharacterId)) ||
             !OrdinaryProgression.OrdinaryProgressionPolicy.GrowthProfileValid(player))
             return "ordinary_growth_profile_unsupported";
         if (player.OrdinaryGrowth is null && (actor.Level != 1 || actor.Potential != 0)) return "ordinary_growth_history_unknown";
@@ -220,7 +220,7 @@ internal sealed class OrdinaryGrowthService
             var actor = state.Gameplay.Actors[id];
             if (growth.PolicyId != OrdinaryGrowthPolicy.Id || growth.Version != 1 || growth.SourceSha256 != OrdinaryGrowthPolicy.SourceSha256 ||
                 growth.ModuleSha256 != VerifiedPlayerGrowthEntry.ModuleSha256 || growth.Receipts is not { Count: >= 1 and <= 11 } || growth.Receipts.Any(r => r is null) ||
-                state.CombatSkills.ContainsKey(id) || state.ActiveSkills.ContainsKey(id) || !OrdinaryProgression.OrdinaryProgressionPolicy.GrowthProfileValid(player) ||
+                state.CombatSkills.ContainsKey(id) || (state.ActiveSkills.ContainsKey(id)&&!ActiveSkills.ActiveSkillService.IsOrdinaryOwner(state,id)) || !OrdinaryProgression.OrdinaryProgressionPolicy.GrowthProfileValid(player) ||
                 actor.Level != growth.Receipts.Count + 1 || actor.Potential != growth.Receipts.Sum(r => r.PotentialGain))
                 throw new InvalidDataException("ordinary_growth_schema");
             HashSet<string> operations = []; long priorActor = 0, priorPlayer = 0, priorTime = player.CreatedUtc.ToUnixTimeMilliseconds();

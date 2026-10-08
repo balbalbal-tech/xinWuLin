@@ -121,7 +121,7 @@ public partial class SourcePrefabView : Control
             if(I(e,"overflow")==0)
             {
                 int originalSize=I(e,"fontSize",30);Vector2 rect=legacyLabel.Size;bool fitting=false;
-                void Fit(){if(fitting||!GodotObject.IsInstanceValid(legacyLabel)||legacyLabel.IsQueuedForDeletion())return;fitting=true;var font=legacyLabel.GetThemeFont("font");int size=originalSize;while(size>1){var measured=legacyLabel.AutowrapMode==TextServer.AutowrapMode.Off?font.GetStringSize(legacyLabel.Text,HorizontalAlignment.Left,-1,size):font.GetMultilineStringSize(legacyLabel.Text,HorizontalAlignment.Left,rect.X,size);if(measured.X<=rect.X+.1f&&measured.Y<=rect.Y+.1f)break;size--;}if(legacyLabel.GetThemeFontSize("font_size")!=size)legacyLabel.AddThemeFontSizeOverride("font_size",size);if(legacyLabel.Size!=rect)legacyLabel.Size=rect;fitting=false;}
+                void Fit(){if(fitting||!GodotObject.IsInstanceValid(legacyLabel)||legacyLabel.IsQueuedForDeletion())return;fitting=true;if(legacyLabel.HasMeta("unity_bound_text_rect"))rect=legacyLabel.GetMeta("unity_bound_text_rect").AsVector2();var font=legacyLabel.GetThemeFont("font");int size=originalSize;while(size>1){var measured=legacyLabel.AutowrapMode==TextServer.AutowrapMode.Off?font.GetStringSize(legacyLabel.Text,HorizontalAlignment.Left,-1,size):font.GetMultilineStringSize(legacyLabel.Text,HorizontalAlignment.Left,rect.X,size);if(measured.X<=rect.X+.1f&&measured.Y<=rect.Y+.1f)break;size--;}if(legacyLabel.GetThemeFontSize("font_size")!=size)legacyLabel.AddThemeFontSizeOverride("font_size",size);if(legacyLabel.Size!=rect)legacyLabel.Size=rect;fitting=false;}
                 legacyLabel.MinimumSizeChanged+=Fit;Fit();
             }
         }
@@ -178,6 +178,14 @@ public partial class SourcePrefabView : Control
     public static Control? ChildNamed(Control root,string name)=>Descendants(root).FirstOrDefault(c=>c.HasMeta("unity_name")&&c.GetMeta("unity_name").AsString()==name);
     public static T? ChildComponent<T>(Control root,string name)where T:Control=>ChildNamed(root,name)?.GetChildren().OfType<T>().FirstOrDefault();
     public JsonElement SerializedNode(Control node)=>_data[node.GetMeta("unity_file_id").AsString()];
+    public void RetainOnlySubtree(string name)
+    {
+        var root=Object(name)??throw new InvalidDataException("source_subtree_missing:"+name);
+        var retained=Descendants(root).Append(root).ToHashSet();
+        for(Node? n=root.GetParent();n is Control c;n=n.GetParent())retained.Add(c);
+        foreach(var obj in _objects.Values)if(!retained.Contains(obj))obj.Visible=false;
+        for(Node? n=root;n is Control c&&n!=this;n=n.GetParent())c.Visible=true;
+    }
     public void ShowRoot(){foreach(var c in _objects.Values)if(c.GetParent()==_canvas)c.Visible=true;}
     public void SetVisible(string name,bool visible){if(Object(name)is {} c)c.Visible=visible;}
     public void SetText(string name,string value){if(Component<Label>(name)is {} label)SetSourceText(label,value);}

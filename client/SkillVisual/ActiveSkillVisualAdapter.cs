@@ -19,6 +19,8 @@ public partial class ActiveSkillVisualAdapter : Node
 {
     public const string Contract = "new-gs35-l1-primary-type1-fetter-host-v1";
     public const string WholeContract = "new-gs35-seven-whole-cast-v1";
+    public const string OrdinaryContract = Jianxia2.Shared.OrdinaryCombatContract.Policy;
+    private static bool Whole(string contract)=>contract is WholeContract or OrdinaryContract;
     private sealed record Cast(ActiveSkillVisualEvent Start, ActorView Caster, ActorView Target, long LocalOrdinal)
     {
         public bool Hit { get; set; }
@@ -114,7 +116,7 @@ public partial class ActiveSkillVisualAdapter : Node
         if (message.CompatibilityContract == Contract)
             return message.StageSkillId == 35 && message.UnityPresentationId == 11069 && message.ImpactId == "" && message.StageSlot == 0 &&
                 message.Phase is ActiveSkillVisualPhase.CastAccepted or ActiveSkillVisualPhase.DamageApplied or ActiveSkillVisualPhase.TargetHurt or ActiveSkillVisualPhase.TargetDied;
-        if (message.CompatibilityContract != WholeContract || message.ImpactId is null) return false;
+        if (!Whole(message.CompatibilityContract) || message.ImpactId is null) return false;
         if (message.Phase == ActiveSkillVisualPhase.CastAccepted)
             return message.StageSkillId == 35 && message.UnityPresentationId == 11069 && message.StageSlot == 0 && message.ImpactId == "";
         if (message.StageSkillId == 35 ? message.UnityPresentationId != 11069 || message.StageSlot is < 0 or > 2 :
@@ -164,7 +166,7 @@ public partial class ActiveSkillVisualAdapter : Node
     }
     private bool ApplyReceipt(Cast cast, ActiveSkillVisualEvent message, bool play)
     {
-        bool whole = message.CompatibilityContract == WholeContract;
+        bool whole = Whole(message.CompatibilityContract);
         string impact = whole ? message.ImpactId : message.CastId;
         if (cast.Completed) return Reject("event_after_cast_completed");
         if (message.Phase == ActiveSkillVisualPhase.CastCompleted)
