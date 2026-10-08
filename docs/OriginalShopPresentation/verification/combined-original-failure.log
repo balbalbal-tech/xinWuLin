@@ -1,0 +1,10 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+SHOP_POINTER OriginalShopRow_0 rect=(102.17175, 179.56201), (67.4325, 67.4325) point=(135.888, 213.27826) hovered=/root/OriginalShopPresentationProbe/OriginalShopPresentation/UnityLegacyNpcStoreForm/SourceCanvas/NpcStoreForm/$NpcSotreBagForm?/Center/panel/$bagGrid?/@Control@64/OriginalShopRow_0
+SHOP_POINTER OriginalShopQuantityAdd rect=(777, 289.05), (27, 25.5) point=(790.5, 301.8) hovered=/root/OriginalShopPresentationProbe/OriginalShopPresentation/UnityLegacyBuyCostForm/SourceCanvas/BuyCostForm/$closeBg/OriginalShopCancelBackground
+System.InvalidOperationException: pointer_add_quantity
+   at Jianxia2.Client.QA.OriginalShopPresentationProbe.Check(Boolean value, String label) in $PROJECT/client/QA/OriginalShopPresentationProbe.cs:line 14
+   at Jianxia2.Client.QA.OriginalShopPresentationProbe._Ready() in $PROJECT/client/QA/OriginalShopPresentationProbe.cs:line 47

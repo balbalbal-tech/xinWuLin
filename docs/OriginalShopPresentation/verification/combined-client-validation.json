@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "scope": "Full combined client compilation and same-binary synthetic presentation/controller regressions; QA-only coordinate forward fix",
+  "publicationBase": "f413dfc6",
+  "productionChanges": 0,
+  "qaChangedPaths": [
+    "client/QA/OriginalShopPresentationProbe.cs"
+  ],
+  "rootProjectSettingsUnchanged": true,
+  "rootAttributesUnchanged": true,
+  "defaultViewportAndWindowSettingsUnchanged": true,
+  "originalDefaultViewportFailure": {
+    "check": "pointer_add_quantity",
+    "cause": "The probe injected viewport-local points through Input.ParseInputEvent, which applies the window-to-viewport transform; a stretched window therefore targeted the cancellation background.",
+    "observedWindow": [
+      1180,
+      812
+    ],
+    "logicalViewport": [
+      1440,
+      900
+    ],
+    "observedScreenTransform": {
+      "scale": [
+        0.819444,
+        0.818889
+      ],
+      "offset": [
+        0,
+        38
+      ]
+    },
+    "identityTransformDiagnosticPass": 71,
+    "diagnosticOnly": true
+  },
+  "fix": "Route all nine synthetic key/mouse injections through GetViewport().PushInput(event, true). Keep the production root stretch and authored UI unchanged.",
+  "fullClientBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "compileInputs": 285,
+    "retryLimit": "First QA rebuild compiler terminated with exit 137, without C# diagnostics; the same source rebuilt successfully with a 768 MiB .NET heap limit and workstation GC."
+  },
+  "sameFinalBinary": {
+    "headlessScenes": {
+      "npc-approach": 56,
+      "npc-deadline": 32,
+      "task-journal": 18,
+      "life-journal-ui": 17,
+      "effects": 479,
+      "preview": 192,
+      "storage-boundary": 41,
+      "crafting-boundary": 16
+    },
+    "shopDefaultStretchedWindowChecks": 71,
+    "iconChecks": 96,
+    "modelShopChecks": 76,
+    "lifeJournalModelPassed": true,
+    "binarySha256": {
+      "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "1ac857b758fd09f4e85864bc9149f35cde0cf6ba390694a67b69595e53102ddc",
+      "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb": "6b3ac5f09701f3bda4dc870455e60c8b2ac72b79cf6ff2fcd1a1965b9fac2298",
+      "shared/bin/Debug/net8.0/Jianxia2.Shared.dll": "97c6c73f8aaf1c6a7d39ac8e2769102b730f34f85c8af4fcbf55b3d25c6024e9",
+      "shared/bin/Debug/net8.0/Jianxia2.Shared.pdb": "7d14cffb77b2342c24973816d05b4bce17cef7631e221ece112947549ae7a6b8"
+    }
+  },
+  "importQualification": {
+    "cleanImport": false,
+    "importProcessExit": 0,
+    "preexistingUnchangedUnityWitnesses": [
+      {
+        "path": "client/FemaleSource/Original/Assets/Resources/s_move_w1.anim",
+        "sha256": "0d7e2fa95231ba3c4faeba446d4b4da82dceb8b74877e6d9decb420d3a11902f",
+        "bytes": 229377,
+        "originalAcceptedBaselineUnchanged": true,
+        "occurrences": 2
+      },
+      {
+        "path": "client/FemaleSource/Original/Assets/Resources/s_stand1_w1.anim",
+        "sha256": "f40fc74bd3d44a30d9b603098389ea3043e1ae9fae7eef17f0a74ae54e9bce4b",
+        "bytes": 212883,
+        "originalAcceptedBaselineUnchanged": true,
+        "occurrences": 2
+      },
+      {
+        "path": "client/StarterTrainingSource/FemaleAttack/Original/Assets/Resources/act_j1_w1.anim",
+        "sha256": "c5ad3b8001117a217661900ea3d52f4d192662552892b9321dbfaae3ee991ac0",
+        "bytes": 398068,
+        "originalAcceptedBaselineUnchanged": true,
+        "occurrences": 2
+      }
+    ],
+    "sourceFilesChangedByImport": 0
+  },
+  "preservedAdditiveLanes": {
+    "lifeLearning": 7,
+    "detachedShaolinQuest": 17,
+    "teacherQuotes": 30,
+    "originalShop": 29,
+    "headgearIcons": 34
+  },
+  "limits": [
+    "No new real-server or complete quest journeys were replayed; accepted host/shared source was unchanged.",
+    "Shop data are explicitly synthetic UI fixtures. No original merchant, stock, currency rule, purchase, buyback or live inventory transaction is admitted.",
+    "Icons remain presentation-only; this gate does not enable equipment or item grants.",
+    "Fresh editor import is not clean: six diagnostics concern three byte-identical retained raw Unity .anim witnesses. All final runtime-scene logs are clean."
+  ],
+  "gitWrites": false
+}

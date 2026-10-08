@@ -100,22 +100,24 @@ public partial class OriginalShopPresentationProbe : Node
         catch (Exception e) { GD.PrintErr(e); GetTree().Quit(1); }
     }
     private async Task Frames() { for (int i = 0; i < 4; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); }
+    // All injected events use viewport-local coordinates, including under window stretch.
+    // ParseInputEvent would treat pointer positions as window coordinates and scale them twice.
     private async Task Type(LineEdit input, string value)
     {
         input.GrabFocus(); input.SelectAll();
-        Input.ParseInputEvent(new InputEventKey { Keycode = Key.Backspace, Pressed = true });
-        Input.ParseInputEvent(new InputEventKey { Keycode = Key.Backspace, Pressed = false });
+        GetViewport().PushInput(new InputEventKey { Keycode = Key.Backspace, Pressed = true }, true);
+        GetViewport().PushInput(new InputEventKey { Keycode = Key.Backspace, Pressed = false }, true);
         foreach (char c in value)
         {
-            Input.ParseInputEvent(new InputEventKey { Keycode = (Key)c, Unicode = c, Pressed = true });
-            Input.ParseInputEvent(new InputEventKey { Keycode = (Key)c, Unicode = c, Pressed = false });
+            GetViewport().PushInput(new InputEventKey { Keycode = (Key)c, Unicode = c, Pressed = true }, true);
+            GetViewport().PushInput(new InputEventKey { Keycode = (Key)c, Unicode = c, Pressed = false }, true);
         }
         await Frames(); Check(input.Text == value, "real_key_input:" + value);
     }
     private async Task Escape()
     {
-        Input.ParseInputEvent(new InputEventKey { Keycode = Key.Escape, Pressed = true });
-        Input.ParseInputEvent(new InputEventKey { Keycode = Key.Escape, Pressed = false });
+        GetViewport().PushInput(new InputEventKey { Keycode = Key.Escape, Pressed = true }, true);
+        GetViewport().PushInput(new InputEventKey { Keycode = Key.Escape, Pressed = false }, true);
         await Frames();
     }
     private async Task Click(Button button)
@@ -124,12 +126,12 @@ public partial class OriginalShopPresentationProbe : Node
         // Retained pagination arrows are rotated. GetGlobalRect().Center is
         // not a valid hit point for rotated Controls; use the full transform.
         Vector2 p = button.GetGlobalTransformWithCanvas() * (button.Size / 2);
-        Input.ParseInputEvent(new InputEventMouseMotion { Position = p, GlobalPosition = p });
+        GetViewport().PushInput(new InputEventMouseMotion { Position = p, GlobalPosition = p }, true);
         await Frames();
         GD.Print("SHOP_POINTER " + button.Name + " rect=" + button.GetGlobalRect() + " point=" + p + " hovered=" + GetViewport().GuiGetHoveredControl()?.GetPath());
-        Input.ParseInputEvent(new InputEventMouseButton { Position = p, GlobalPosition = p, ButtonIndex = MouseButton.Left, Pressed = true });
+        GetViewport().PushInput(new InputEventMouseButton { Position = p, GlobalPosition = p, ButtonIndex = MouseButton.Left, Pressed = true }, true);
         await Frames();
-        Input.ParseInputEvent(new InputEventMouseButton { Position = p, GlobalPosition = p, ButtonIndex = MouseButton.Left, Pressed = false });
+        GetViewport().PushInput(new InputEventMouseButton { Position = p, GlobalPosition = p, ButtonIndex = MouseButton.Left, Pressed = false }, true);
         await Frames();
     }
     private void Record(Control control)
