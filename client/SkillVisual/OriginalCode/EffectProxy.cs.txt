@@ -1,0 +1,271 @@
+using System.Collections;
+using UnityEngine;
+
+public class EffectProxy : AssetBundleRefHolder
+{
+	[HideInInspector]
+	public long sfxId;
+
+	public string fileName;
+
+	public string effectName;
+
+	public bool m_RemoveByDurationTime;
+
+	private Color m_color;
+
+	private bool m_bSetColor;
+
+	public bool m_bLoadFinish;
+
+	public float m_Scale;
+
+	public float m_WaitScale;
+
+	private EffectInstance effectInstance;
+
+	private Coroutine coroutine;
+
+	public void SetColor(Color color)
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0017: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0018: Unknown result type (might be due to invalid IL or missing references)
+		m_bSetColor = true;
+		if (!(m_color == color))
+		{
+			m_color = color;
+			RefreshColor();
+		}
+	}
+
+	public void Reset()
+	{
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		sfxId = -1L;
+		fileName = null;
+		effectName = null;
+		m_RemoveByDurationTime = true;
+		m_color = Color.white;
+		m_bSetColor = false;
+		m_bLoadFinish = false;
+		m_Scale = 1f;
+		m_WaitScale = 1f;
+		effectInstance = null;
+	}
+
+	public void SetScale(float scale)
+	{
+		ResetScale();
+		m_Scale = scale;
+	}
+
+	protected override void OnDestroy()
+	{
+		UnLoadAssetBundle();
+	}
+
+	public override void UnLoadAssetBundle()
+	{
+		//IL_0190: Unknown result type (might be due to invalid IL or missing references)
+		if (sfxId != -1)
+		{
+			sfxId = -1L;
+			EffectManager.Instance.RemoveEffectId(sfxId);
+		}
+		ResetScale();
+		if (assetBundleRef != null)
+		{
+			if ((Object)(object)AssetInsGameObject != (Object)null)
+			{
+				if ((Object)(object)effectInstance != (Object)null && effectInstance.particles != null)
+				{
+					for (int i = 0; i < effectInstance.particles.Length; i++)
+					{
+						if ((Object)(object)effectInstance.particles[i] != (Object)null)
+						{
+							effectInstance.particles[i].Clear();
+						}
+					}
+					for (int j = 0; j < effectInstance.trails.Length; j++)
+					{
+						if ((Object)(object)effectInstance.trails[j] != (Object)null)
+						{
+							effectInstance.trails[j].Clear();
+							((Renderer)effectInstance.trails[j]).enabled = false;
+						}
+					}
+					for (int k = 0; k < effectInstance.animtions.Length; k++)
+					{
+						if ((Object)(object)effectInstance.animtions[k] != (Object)null)
+						{
+							((Behaviour)effectInstance.animtions[k]).enabled = false;
+						}
+					}
+					for (int l = 0; l < effectInstance.animtors.Length; l++)
+					{
+						if ((Object)(object)effectInstance.animtors[l] != (Object)null)
+						{
+							((Behaviour)effectInstance.animtors[l]).enabled = false;
+						}
+					}
+				}
+				AssetInsGameObject.transform.position = new Vector3(1000f, 0f, 0f);
+				NGUITools.SetLayer(AssetInsGameObject, LayerMask.NameToLayer("UnActiveGUILayer"));
+				assetBundleRef.RemoveGameObject(AssetInsGameObject, assetName);
+			}
+			assetBundleRef.DelRef();
+		}
+		AssetInsGameObject = null;
+		effectInstance = null;
+		assetBundleRef = null;
+	}
+
+	public void ResetScale()
+	{
+		if (m_Scale != 1f && m_Scale > 0f)
+		{
+			_ = 1f / m_Scale;
+			m_Scale = 1f;
+		}
+	}
+
+	public void RefreshColor()
+	{
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		if (!m_bSetColor)
+		{
+			return;
+		}
+		MeshRenderer[] componentsInChildren = ((Component)this).GetComponentsInChildren<MeshRenderer>(true);
+		if (componentsInChildren == null)
+		{
+			return;
+		}
+		for (int i = 0; i < componentsInChildren.Length; i++)
+		{
+			Material[] materials = ((Renderer)componentsInChildren[i]).materials;
+			for (int j = 0; j < materials.Length; j++)
+			{
+				if (materials[j].HasProperty("_TintColor"))
+				{
+					materials[j].SetColor("_TintColor", m_color);
+				}
+			}
+		}
+	}
+
+	private void Start()
+	{
+		RefreshColor();
+	}
+
+	public void Play()
+	{
+		//IL_013f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0144: Unknown result type (might be due to invalid IL or missing references)
+		effectInstance = ((Component)this).GetComponentInChildren<EffectInstance>(true);
+		if ((Object)(object)effectInstance == (Object)null || effectInstance.m_Config)
+		{
+			return;
+		}
+		effectInstance.Config();
+		for (int i = 0; i < effectInstance.particles.Length; i++)
+		{
+			if ((Object)(object)effectInstance.particles[i] != (Object)null)
+			{
+				effectInstance.particles[i].Stop(true, (ParticleSystemStopBehavior)0);
+				effectInstance.particles[i].time = 0f;
+				effectInstance.particles[i].Play(true);
+			}
+		}
+		for (int j = 0; j < effectInstance.animtions.Length; j++)
+		{
+			if ((Object)(object)effectInstance.animtions[j] != (Object)null)
+			{
+				((Behaviour)effectInstance.animtions[j]).enabled = true;
+				effectInstance.animtions[j].Stop();
+				effectInstance.animtions[j].Play();
+			}
+		}
+		for (int k = 0; k < effectInstance.animtors.Length; k++)
+		{
+			if ((Object)(object)effectInstance.animtors[k] != (Object)null)
+			{
+				((Behaviour)effectInstance.animtors[k]).enabled = true;
+				AnimatorStateInfo currentAnimatorStateInfo = effectInstance.animtors[k].GetCurrentAnimatorStateInfo(0);
+				effectInstance.animtors[k].Play(((AnimatorStateInfo)(ref currentAnimatorStateInfo)).fullPathHash, 0, 0f);
+				effectInstance.animtors[k].Update(0f);
+			}
+		}
+		for (int l = 0; l < effectInstance.trails.Length; l++)
+		{
+			if ((Object)(object)effectInstance.trails[l] != (Object)null)
+			{
+				((Renderer)effectInstance.trails[l]).enabled = true;
+				effectInstance.trails[l].Clear();
+				effectInstance.trails[l].time = 0f;
+			}
+		}
+		if (!effectInstance.m_bLoop && m_RemoveByDurationTime)
+		{
+			if (coroutine != null)
+			{
+				((MonoBehaviour)this).StopCoroutine(coroutine);
+			}
+			coroutine = ((MonoBehaviour)this).StartCoroutine(StopPlays());
+		}
+	}
+
+	private IEnumerator StopPlays()
+	{
+		yield return (object)new WaitForSeconds(effectInstance.m_fDuration);
+		StopPlayer();
+	}
+
+	public void StopPlayer()
+	{
+		if (sfxId != 0L)
+		{
+			EffectManager.Instance.RemoveEffect(sfxId);
+			return;
+		}
+		sfxId = -1L;
+		UnLoadAssetBundle();
+		Reset();
+		EffectManager.Instance.FreeEffectProxy(this);
+	}
+
+	public void DestroySelf()
+	{
+		EffectManager.Instance.RemoveEffect(sfxId);
+	}
+
+	public void SetOffsetY(float y)
+	{
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		((Component)this).transform.localPosition = new Vector3(0f, y, 0f);
+	}
+
+	public void NotRemoveByDurationTime()
+	{
+		m_RemoveByDurationTime = false;
+		if (((MonoBehaviour)this).IsInvoking("StopPlayer"))
+		{
+			((MonoBehaviour)this).CancelInvoke("StopPlayer");
+		}
+	}
+
+	public EffectProxy()
+	{
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
+		m_RemoveByDurationTime = true;
+		m_color = Color.white;
+		m_Scale = 1f;
+		m_WaitScale = 1f;
+		base._002Ector();
+	}
+}

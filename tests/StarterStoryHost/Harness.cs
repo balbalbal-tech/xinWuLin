@@ -32,6 +32,15 @@ internal sealed class StarterHostWire : IAsyncDisposable
         if (request.RequestId.Length == 0) request = request with { RequestId = Guid.NewGuid().ToString("N") };
         return Send(opcode, WireJson.Encode((object)request), request.RequestId);
     }
+    internal async Task<Packet> DelayedRead(ushort opcode, Versioned request, TimeSpan delay)
+    {
+        if (request.RequestId.Length == 0) throw new ArgumentException("explicit_delayed_request_id");
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(12));
+        await FrameCodec.WriteAsync(_client.GetStream(), opcode, WireJson.Encode((object)request), timeout.Token);
+        // Delay delivery to the caller, not host execution: the real server commits normally.
+        await Task.Delay(delay, timeout.Token);
+        return await Receive(p => p.Opcode == StarterStoryOp.Reply && p.Json<StarterStoryReply>().RequestId == request.RequestId, timeout.Token);
+    }
     internal Task<Packet> Raw(ushort opcode, string json, string? expectedId = null)
     {
         using var document = JsonDocument.Parse(json);

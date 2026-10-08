@@ -1,0 +1,47 @@
+public class ResourcePath : ResPathBase
+{
+	public static readonly string m_GuiDir = "Gui/";
+
+	public static readonly string m_Atlas = "UIAtlas/";
+
+	private static string m_CSVDir = "CSV/";
+
+	private static string m_SFXDir = "SFX/";
+
+	private static string m_PlayerDir = "Player/";
+
+	private static string m_SceneDir = "Scene/";
+
+	private static string m_OtherAssetsDir = "Assets/OtherAssets/";
+
+	public static string CSVDir => m_CSVDir;
+
+	public static string SFXDir => m_SFXDir;
+
+	public static string PlayerDir => m_PlayerDir;
+
+	public static string SceneDir => m_SceneDir;
+
+	public static string OtherAssetsDir => m_OtherAssetsDir;
+
+	public static string GetResourceSubDir(uint resourceId)
+	{
+		if (resourceId >= 35000 && resourceId < 35099)
+		{
+			return PlayerDir;
+		}
+		return "";
+	}
+
+	public static string GetBundleDirById(uint resourceId)
+	{
+		foreach (BundleDir item in DBMgr.Instance.tblBundleDir.GetPlainTable())
+		{
+			if (resourceId >= item.minid && resourceId <= item.maxid)
+			{
+				return item.dir;
+			}
+		}
+		return "";
+	}
+}

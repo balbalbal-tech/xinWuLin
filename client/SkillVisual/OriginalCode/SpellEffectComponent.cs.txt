@@ -1,0 +1,418 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SpellEffectComponent
+{
+	private Dictionary<ulong, SpellEffect> spellEffects = new Dictionary<ulong, SpellEffect>();
+
+	private List<SpellEffect> m_loopSpellEffects = new List<SpellEffect>();
+
+	private List<SpellEffect> m_aurasEffect = new List<SpellEffect>();
+
+	private List<ulong> m_removeList = new List<ulong>();
+
+	private UnitController unitController;
+
+	private Dictionary<uint, long> mDicSprints = new Dictionary<uint, long>();
+
+	public void ConfigureComponent(UnitController unitController)
+	{
+		this.unitController = unitController;
+		ClearSpellEffect();
+		m_aurasEffect.Clear();
+		m_removeList.Clear();
+	}
+
+	public void Update()
+	{
+		m_removeList.Clear();
+		Dictionary<ulong, SpellEffect>.Enumerator enumerator = spellEffects.GetEnumerator();
+		while (enumerator.MoveNext())
+		{
+			ulong key = enumerator.Current.Key;
+			if (enumerator.Current.Value.m_curSpellState < 0)
+			{
+				enumerator.Current.Value.Destroy();
+				m_removeList.Add(key);
+			}
+			else
+			{
+				enumerator.Current.Value.Update();
+			}
+		}
+		enumerator.Dispose();
+		for (int i = 0; i < m_removeList.Count; i++)
+		{
+			spellEffects.Remove(m_removeList[i]);
+		}
+		for (int num = m_aurasEffect.Count - 1; num >= 0; num--)
+		{
+			if (m_aurasEffect[num].m_curSpellState < 0)
+			{
+				m_aurasEffect[num].Destroy();
+				m_aurasEffect.RemoveAt(num);
+			}
+			else
+			{
+				m_aurasEffect[num].Update();
+			}
+		}
+		for (int num2 = m_loopSpellEffects.Count - 1; num2 >= 0; num2--)
+		{
+			if (m_loopSpellEffects[num2].m_curSpellState < 0)
+			{
+				m_loopSpellEffects[num2].Destroy();
+				m_loopSpellEffects.RemoveAt(num2);
+			}
+			else
+			{
+				m_loopSpellEffects[num2].Update();
+			}
+		}
+	}
+
+	public void PlayFollowOneEffect(SpellMissileInfo.Missile missileProto, Vector3 startPos, Vector3 startDir, Vector3 targetPos, float addSpeed)
+	{
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		TextUnpacker textUnpacker = new TextUnpacker(missileProto.instArgs);
+		int life = textUnpacker.UnpackInt32();
+		float speed = textUnpacker.UnpackFloat() + addSpeed;
+		textUnpacker.UnpackFloat();
+		textUnpacker.UnpackFloat();
+		textUnpacker.UnpackFloat();
+		AttackPosition ap = default(AttackPosition);
+		ap.appearTime = textUnpacker.UnpackUInt32();
+		ap.workTime = textUnpacker.UnpackUInt32();
+		ap.offsetx = textUnpacker.UnpackFloat();
+		ap.offsetz = textUnpacker.UnpackFloat();
+		ap.startPos = startPos;
+		ap.startDir = startDir;
+		DelayRoutine.Instance.Add((float)ap.appearTime / 1000f, delegate
+		{
+			//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+			SpellEffect spellEffect = new SpellEffect();
+			spellEffect.PlayLineMissileSfx(missileProto, life, speed, ap, targetPos, isBackLine: false, Vector3.up);
+			m_loopSpellEffects.Add(spellEffect);
+		});
+	}
+
+	public void PlayMultiStageAttackEffect(SpellMissileInfo.Missile missileProto, Vector3 startPos, Vector3 startDir, ObjGUID targetGuid)
+	{
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		string instSfx = missileProto.instSfx;
+		if (instSfx == null)
+		{
+			return;
+		}
+		TextUnpacker textUnpacker = new TextUnpacker(missileProto.instArgs);
+		while (!textUnpacker.IsEmpty() && !textUnpacker.IsAnchor())
+		{
+			AttackPosition ap = default(AttackPosition);
+			ap.appearTime = textUnpacker.UnpackUInt32();
+			ap.dir = textUnpacker.UnpackFloat();
+			ap.offsetx = textUnpacker.UnpackFloat();
+			ap.offsetz = textUnpacker.UnpackFloat();
+			ap.startPos = startPos;
+			ap.startDir = startDir;
+			DelayRoutine.Instance.Add((float)ap.appearTime / 1000f, delegate
+			{
+				//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+				SpellEffect spellEffect = new SpellEffect();
+				spellEffect.PlayMultiStageAttackEffect(instSfx, ap, startPos);
+				m_loopSpellEffects.Add(spellEffect);
+			});
+		}
+	}
+
+	public void AddLineMissileSpellEffect(uint spellID, SpellMissileInfo.Missile missileProto, uint spellMissileGuid, Vector3 startPos, Vector3 startDir, bool isBackLine, float addSpeed, Vector3 worldUp, LocatableController lc = null)
+	{
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009c: Unknown result type (might be due to invalid IL or missing references)
+		TextUnpacker textUnpacker = new TextUnpacker(missileProto.instArgs);
+		int life = textUnpacker.UnpackInt32();
+		float speed = textUnpacker.UnpackFloat() + addSpeed;
+		textUnpacker.UnpackFloat();
+		textUnpacker.UnpackFloat();
+		textUnpacker.UnpackFloat();
+		AttackPosition ap = default(AttackPosition);
+		ap.startPos = startPos;
+		ap.startDir = startDir;
+		while (!textUnpacker.IsEmpty())
+		{
+			ap.TextUnpacker2Data(textUnpacker);
+		}
+		DelayRoutine.Instance.Add((float)ap.appearTime / 1000f, delegate
+		{
+			//IL_0135: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0141: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+			SpellEffect spellEffect = new SpellEffect();
+			if (spellID != 11020 && missileProto.instType == 0)
+			{
+				MapState.Instance.AddSpellMissileSfx(spellMissileGuid, 0u, spellEffect);
+			}
+			MissileDisSfx dis = DBMgr.Instance.tblMissileDisSfx.GetEntry(spellID * 10);
+			if (dis != null)
+			{
+				ap.scale = dis.zoom;
+				if (dis.sfx != null && dis.sfx != string.Empty)
+				{
+					spellEffect.PlayLineMissileSfx(missileProto, life, speed, ap, Vector3.zero, isBackLine, worldUp, lc, delegate(Transform go)
+					{
+						AddressableManager.Instance.Instantiate(dis.sfx, AppGame.Instance._UnitRoot, delegate(GameObject obj)
+						{
+							//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+							obj.transform.localPosition = go.localPosition;
+						});
+					});
+				}
+				else
+				{
+					spellEffect.PlayLineMissileSfx(missileProto, life, speed, ap, Vector3.zero, isBackLine, worldUp, lc);
+				}
+			}
+			else
+			{
+				spellEffect.PlayLineMissileSfx(missileProto, life, speed, ap, Vector3.zero, isBackLine, worldUp, lc);
+			}
+			m_loopSpellEffects.Add(spellEffect);
+			AudioController.Play(DBMgr.Instance.tblSpellCast.GetEntry(spellID).missileSoundGo);
+		});
+	}
+
+	public void AddDefaultMissileSpellEffect(SpellMissileInfo.Missile missileProto, Vector3 startPos, Vector3 startDir)
+	{
+		//IL_0020: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		int num = new TextUnpacker(missileProto.instArgs).UnpackInt32();
+		SpellEffect spellEffect = new SpellEffect();
+		spellEffect.PlayDefaultMissileSfx(missileProto.instSfx, num, startPos, startDir);
+		m_loopSpellEffects.Add(spellEffect);
+	}
+
+	public void AddSpellMissileRandLineSFX(NetPacket pck, SpellMissileInfo.Missile missileProto, uint spellMissileGuid, Vector3 startPos, Vector3 startDir)
+	{
+		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ba: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+		TextUnpacker textUnpacker = new TextUnpacker(missileProto.instArgs);
+		int life = textUnpacker.UnpackInt32();
+		float speed = textUnpacker.UnpackFloat();
+		textUnpacker.UnpackFloat();
+		textUnpacker.UnpackFloat();
+		pck.Read(out ushort value);
+		for (int i = 0; i < value; i++)
+		{
+			pck.Read(out uint _);
+			pck.Read(out float value3);
+			AttackPosition ap = default(AttackPosition);
+			ap.startPos = startPos;
+			ap.startDir = Vector4.op_Implicit(Matrix4x4.Rotate(Quaternion.Euler(0f, value3, 0f)) * Vector4.op_Implicit(startDir));
+			uint tempKey = (uint)i;
+			DelayRoutine.Instance.Add((float)ap.appearTime / 1000f, delegate
+			{
+				//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+				SpellEffect spellEffect = new SpellEffect();
+				spellEffect.PlayLineMissileSfx(missileProto, life, speed, ap, Vector3.zero, isBackLine: false, Vector3.up);
+				m_loopSpellEffects.Add(spellEffect);
+				MapState.Instance.AddSpellMissileSfx(spellMissileGuid, tempKey, spellEffect);
+			});
+		}
+	}
+
+	public void RemoveMissileSfx(uint spellMissileGuid, uint key)
+	{
+		SpellEffect spellMissileSfx = MapState.Instance.GetSpellMissileSfx(spellMissileGuid, key);
+		if (spellMissileSfx != null)
+		{
+			spellMissileSfx.RemoveMissileSfx();
+			MapState.Instance.RemoveSpellMissileSfx(spellMissileGuid, key);
+		}
+	}
+
+	public void AddMissileSpellEffect(SpellMissileInfo.Missile missileProto, ObjGUID targetGuid, int indx, float addSpeed, Vector3 startPos, Vector3 startDir)
+	{
+		//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		TextUnpacker textUnpacker = new TextUnpacker(missileProto.instArgs);
+		int life = textUnpacker.UnpackInt32();
+		float speed = textUnpacker.UnpackFloat() + addSpeed;
+		textUnpacker.UnpackFloat();
+		textUnpacker.UnpackFloat();
+		textUnpacker.UnpackFloat();
+		AttackPosition ap = default(AttackPosition);
+		ap.startPos = startPos;
+		ap.startDir = startDir;
+		ap.appearTime = textUnpacker.UnpackUInt32();
+		ap.workTime = textUnpacker.UnpackUInt32();
+		ap.offsetx = textUnpacker.UnpackFloat();
+		ap.offsetz = textUnpacker.UnpackFloat();
+		DelayRoutine.Instance.Add((float)ap.appearTime / 1000f, delegate
+		{
+			SpellEffect spellEffect = new SpellEffect();
+			spellEffect.PlayFollowMultiSfx(missileProto.instSfx, targetGuid, life, speed, ap);
+			m_loopSpellEffects.Add(spellEffect);
+		});
+	}
+
+	public void SetSpellBuffEffect(uint key, BuffDataInfo buffData)
+	{
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+		string spellEffectSfx = buffData.pLEProto.sleiInfo.spellEffectSfx;
+		if (string.IsNullOrEmpty(spellEffectSfx))
+		{
+			return;
+		}
+		string[] array = spellEffectSfx.Split('|');
+		if (array[0] == "self")
+		{
+			Unit locatable = unitController.GetLocatable<Unit>();
+			GameObject meshObject = unitController.m_MeshObject;
+			if (array.Length > 2 && array[2] == "NoRotation")
+			{
+				meshObject = unitController.mGoNoRotation;
+			}
+			else if (array.Length <= 3)
+			{
+				locatable.SetSfxHandle(key, EffectManager.Instance.PlayEffect(array[1], meshObject, follow: true));
+			}
+		}
+		else
+		{
+			Vector3 value = buffData.pos.Value;
+			Quaternion amendQuat = LocatableController.AmendQuat;
+			unitController.GetLocatable<Unit>().SetSfxHandle(key, EffectManager.Instance.PlayEffect(array[1], value, amendQuat));
+			if (array.Length > 2)
+			{
+				EffectManager.Instance.PlayEffect(array[2], value, amendQuat);
+			}
+		}
+	}
+
+	public void PlayNoTargetSpellEffect(string sfxId, Vector3 pos, Vector3 dir)
+	{
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		SpellEffect spellEffect = new SpellEffect();
+		string[] array = sfxId.Split('|');
+		spellEffect.PlayDefaultMissileSfx(array[0], float.Parse(array[3]), pos, dir);
+		m_loopSpellEffects.Add(spellEffect);
+	}
+
+	public void RmoveSprintEffect(uint spellId)
+	{
+		if (mDicSprints.TryGetValue(spellId, out var value))
+		{
+			EffectManager.Instance.RemoveEffect(value);
+			mDicSprints.Remove(spellId);
+		}
+	}
+
+	public int AddSpellEffect(uint spellId, uint effectIndex, uint sfxIdx, string animId, uint animTime, ParserCache.SfxCfg sfxCfg, int state, int comboIndex, ObjGUID targetGuid = default(ObjGUID), Vector3 effectpos = default(Vector3))
+	{
+		//IL_00cb: Unknown result type (might be due to invalid IL or missing references)
+		ulong key = BuffSfxID(spellId, effectIndex, sfxIdx);
+		if (spellEffects.TryGetValue(key, out var value))
+		{
+			value.Destroy();
+			spellEffects.Remove(key);
+		}
+		PlayerController playerController = unitController as PlayerController;
+		if (SpellMgr.Instance.GetSpellPrototype(spellId, out var _) && unitController != null && !(playerController != null) && unitController.GetLocatable<Unit>().GetEntry() != 3892)
+		{
+			unitController.GetLocatable<Unit>().SetIsCastSpell(enable: true, spellId);
+		}
+		int currentKey = SpellEffectMgr.Instance.GetCurrentKey();
+		value = new SpellEffect(unitController.Guid, sfxCfg, state, currentKey, comboIndex, targetGuid, effectpos);
+		if (unitController.Guid == Hero.Instance.Guid && SpellExhibitionMgr.IsSprintSpell(spellId))
+		{
+			value.CbPlaySuc = delegate(long id)
+			{
+				if (!mDicSprints.ContainsKey(spellId))
+				{
+					mDicSprints.Add(spellId, id);
+				}
+			};
+		}
+		value.Init();
+		if (state == 4)
+		{
+			m_loopSpellEffects.Add(value);
+		}
+		else
+		{
+			spellEffects.Add(key, value);
+		}
+		return currentKey;
+	}
+
+	public void ClearSpellEffect()
+	{
+		Dictionary<ulong, SpellEffect>.Enumerator enumerator = spellEffects.GetEnumerator();
+		while (enumerator.MoveNext())
+		{
+			enumerator.Current.Value.Destroy();
+		}
+		enumerator.Dispose();
+		spellEffects.Clear();
+		List<SpellEffect>.Enumerator enumerator2 = m_loopSpellEffects.GetEnumerator();
+		while (enumerator2.MoveNext())
+		{
+			enumerator2.Current.Destroy();
+		}
+		enumerator2.Dispose();
+		m_loopSpellEffects.Clear();
+	}
+
+	public void RemoveSpellEffectId(uint spellId, uint effectIndex)
+	{
+		for (int i = 0; i < 3; i++)
+		{
+			ulong key = BuffSfxID(spellId, effectIndex, (uint)i);
+			if (spellEffects.TryGetValue(key, out var value))
+			{
+				value.Destroy();
+				spellEffects.Remove(key);
+			}
+		}
+	}
+
+	private static ulong BuffSfxID(uint spellID, uint effectIndex, uint i)
+	{
+		return ((ulong)spellID << 32) + (effectIndex << 16) + i;
+	}
+}

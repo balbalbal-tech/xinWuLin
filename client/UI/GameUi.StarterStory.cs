@@ -4,7 +4,7 @@ namespace Jianxia2.Client.UI;
 
 public partial class GameUi
 {
-    public event Action? StarterStoryTalkRequested, StarterStoryInventoryRequested, StarterStoryCloseRequested;
+    public event Action? StarterStoryInventoryRequested, StarterStoryCloseRequested;
     public event Action<StarterStoryMenu, StarterStoryTaskState, bool>? StarterStoryTaskRequested;
     public event Action<StarterStoryMenu>? StarterTeacherOtherRequested;
     public event Action<StarterStoryMenu, bool>? StarterTeamRequested;
@@ -27,7 +27,7 @@ public partial class GameUi
         { if (hud.Bind(name, action, qa) is { } button) { button.Disabled = false; button.TooltipText = hint; } }
         Bind("$bagBtn", () => StarterStoryInventoryRequested?.Invoke(), "StarterOpenInventory", "背包 · F4 / I");
         Bind("$AttributeBtn", () => StarterStoryInventoryRequested?.Invoke(), "StarterOpenEquipment", "装备 · F3");
-        Bind("$taskBtn", () => StarterStoryTalkRequested?.Invoke(), "StarterTalkNearby", "与附近的任务人物交谈 · E");
+        Bind("$taskBtn", () => StarterJournalRequested?.Invoke(), "StarterOpenJournal", "任务日志 · F6（NEW快捷键）；附近交谈 · E");
     }
     public void SetStarterStoryBusy(bool busy)
     {
@@ -242,7 +242,7 @@ public partial class GameUi
     }
     private void StarterStoryModalClosing()
     {
-        if (_starterRendering || _section is not ("starter-npc" or "starter-inventory")) return;
+        if (_starterRendering || _section is not ("starter-npc" or "starter-inventory" or "starter-journal")) return;
         // Clear the local identity before notifying the controller; its local
         // close may reenter CloseModal without recursively requesting a close.
         _starterRendering = true;
@@ -254,10 +254,10 @@ public partial class GameUi
         bool wasRendering = _starterRendering; _starterRendering = true;
         try
         {
-            if (_section is "starter-npc" or "starter-inventory") CloseModal();
+            if (_section is "starter-npc" or "starter-inventory" or "starter-journal") CloseModal();
             _starterMenu = null; _starterTown = null; _starterInventory = null; _starterInventoryContext = null; _starterButtons.Clear(); StarterStoryText = ""; StarterStoryTaskId = 0; StarterStoryDialoguePage = -1;
         }
         finally { _starterRendering = wasRendering; }
     }
-    public void ResetStarterStoryUi() { CloseStarterStoryLocally(); _starterBusy = false; _starterActorName = ""; _starterBagPage = 0; }
+    public void ResetStarterStoryUi() { CloseStarterStoryLocally(); ResetTaskJournal(); _starterBusy = false; _starterActorName = ""; _starterBagPage = 0; }
 }

@@ -1,0 +1,310 @@
+using System.Collections.Generic;
+using System.Text;
+using CodeShare;
+using UnityEngine;
+
+public class QuestListForm : Form
+{
+	public UITreeTable m_questListTable;
+
+	public UIScrollView m_rightScrollView;
+
+	public UITable m_recommendQuest;
+
+	public UIItemGrid m_recommendQuestGrid;
+
+	public GameObject m_noneHint_1;
+
+	public UIItemGrid m_otherQuestGrid;
+
+	public GameObject m_noneHint_2;
+
+	public UITable m_questInfo;
+
+	public GameObject m_giveUpBtn;
+
+	public UILabel m_questName;
+
+	public UILabel m_questStatus;
+
+	public UILabel m_questDesc;
+
+	public UITable m_rewardTable;
+
+	public UILabel m_chequeReward;
+
+	public UIItemGrid m_questRewardGrid;
+
+	private QuestLog m_curQuest;
+
+	private Dictionary<uint, QuestLeft> m_defaultAddCfg = new Dictionary<uint, QuestLeft>();
+
+	protected override void OnInitialize()
+	{
+		base.OnInitialize();
+		m_questListTable._OnSelect = OnSelectItem;
+		m_questListTable._OnSelectTable = OnSelectTable;
+		UIItemTexture.CreateTexture(base.allGOs["$Texture1"], 1728, 69);
+	}
+
+	protected override void Awake()
+	{
+		base.Awake();
+		Dictionary<ulong, QuestLeft>.ValueCollection values = DBMgr.Instance.tblQuestLeft.GetHashTable().Values;
+		foreach (QuestLeft item in values)
+		{
+			if (item.Mother == 0)
+			{
+				m_defaultAddCfg.Add(item.ID, item);
+			}
+		}
+		foreach (QuestLeft item2 in values)
+		{
+			m_defaultAddCfg.Remove(item2.Mother);
+		}
+	}
+
+	protected override void OnOpen()
+	{
+		IsCloseAndCantMove = true;
+		base.OnOpen();
+		ResetQuestListTable();
+	}
+
+	protected override void OnClose()
+	{
+		base.OnClose();
+		m_curQuest = null;
+	}
+
+	protected override void OnMPEventHandler(MPEventArgs args)
+	{
+		base.OnMPEventHandler(args);
+		if (args.Type == MPETypes.QUEST_ADD || args.Type == MPETypes.QUEST_REMOVE)
+		{
+			ResetQuestListTable();
+		}
+	}
+
+	private void ResetQuestListTable()
+	{
+		List<UIItemData> list = m_questListTable.DataProvider;
+		if (list == null)
+		{
+			list = new List<UIItemData>();
+		}
+		list.Clear();
+		foreach (QuestLeft value in m_defaultAddCfg.Values)
+		{
+			if (value.Mother == 0)
+			{
+				list.Add(new QuestListTableData
+				{
+					m_CategoryName = TextMgr.GetQuestLeftId(value.ID),
+					m_CategoryOfTable = (int)value.ID,
+					m_cfgId = value.ID
+				});
+			}
+		}
+		foreach (QuestLog item in Hero.Instance.GetQuestStorage().GetAllQuestLog())
+		{
+			QuestLeft entry = DBMgr.Instance.tblQuestLeft.GetEntry(item.GetQuestProto().questLeftId);
+			if (entry != null && entry.Mother != 0)
+			{
+				QuestListTableData questListTableData = new QuestListTableData();
+				questListTableData.m_CategoryName = TextMgr.GetQuestLeftId(entry.Mother);
+				questListTableData.m_CategoryOfTable = (int)entry.Mother;
+				questListTableData.m_cfgId = entry.ID;
+				questListTableData.m_questLog = item;
+				list.Add(questListTableData);
+			}
+		}
+		list.Sort((UIItemData a, UIItemData b) => (int)((a as QuestListTableData).m_cfgId - (b as QuestListTableData).m_cfgId));
+		m_questListTable.DataProvider = list;
+		AppGame.SetActiveSafe(((Component)m_recommendQuest).gameObject, value: false);
+		AppGame.SetActiveSafe(((Component)m_questInfo).gameObject, value: false);
+		Tools.WaitOneFarmeDo(delegate
+		{
+			Tools.RefreshTableChildrenPosition(m_questListTable.mTable);
+			Tools.WaitOneFarmeDo(delegate
+			{
+				m_questListTable.ResetScrollViewPosition();
+			});
+		});
+	}
+
+	private void OnSelectTable(UITreeSlot slot)
+	{
+		if (!m_defaultAddCfg.ContainsKey((uint)slot.Category))
+		{
+			ResetQuestInfo(null);
+			return;
+		}
+		AppGame.SetActiveSafe(((Component)m_recommendQuest).gameObject, slot.Category == 1);
+		QuestLog questLog = null;
+		foreach (QuestLog item in Hero.Instance.GetQuestStorage().GetAllQuestLog())
+		{
+			if (item.GetQuestLeftId() == slot.Category)
+			{
+				questLog = item;
+				break;
+			}
+		}
+		ResetQuestInfo(questLog);
+		if (((Component)m_recommendQuest).gameObject.activeSelf)
+		{
+			ResetRecommendQuest();
+		}
+		Tools.WaitOneFarmeDo(delegate
+		{
+			m_rightScrollView.ResetPosition();
+		});
+	}
+
+	private void OnSelectItem(UIItemData data)
+	{
+		AppGame.SetActiveSafe(((Component)m_recommendQuest).gameObject, value: false);
+		ResetQuestInfo((data as QuestListTableData).m_questLog);
+		Tools.WaitOneFarmeDo(delegate
+		{
+			m_rightScrollView.ResetPosition();
+		});
+	}
+
+	private void ResetRecommendQuest()
+	{
+		QuestStorage questStorage = Hero.Instance.GetQuestStorage();
+		List<uint> list = new List<uint>();
+		foreach (KeyValuePair<uint, QUEST_STATUS> item in questStorage.GetAllQuestWatchStatus())
+		{
+			if (item.Value == QUEST_STATUS.QMGR_QUEST_AVAILABLE)
+			{
+				QuestPrototype entry = DBMgr.Instance.tblQuestPrototype.GetEntry(item.Key);
+				if (entry.questLeftId != 0 && entry.questLeftId != 3 && !entry.questFlags.isPrivate)
+				{
+					list.Add(item.Key);
+				}
+			}
+		}
+		list.Sort(delegate(uint a, uint b)
+		{
+			QuestPrototype entry3 = DBMgr.Instance.tblQuestPrototype.GetEntry(a);
+			QuestPrototype entry4 = DBMgr.Instance.tblQuestPrototype.GetEntry(b);
+			int num3 = (int)(0 - entry3.questReqMinLv);
+			int num4 = (int)(0 - entry4.questReqMinLv);
+			if (DataManager.GetGlobalValueU32Vals(global_value_Id.questdaily).Contains(entry3.questLeftId))
+			{
+				num3 -= 100000;
+			}
+			if (DataManager.GetGlobalValueU32Vals(global_value_Id.questdaily).Contains(entry4.questLeftId))
+			{
+				num4 -= 100000;
+			}
+			return num4 - num3;
+		});
+		List<UIItemData> initDataProvider = m_recommendQuestGrid.InitDataProvider;
+		for (int num = list.Count - 1; num >= 0; num--)
+		{
+			initDataProvider.Add(new QuestListRecommendData
+			{
+				m_questId = list[num]
+			});
+			list.RemoveAt(num);
+			if (initDataProvider.Count >= 3)
+			{
+				break;
+			}
+		}
+		m_recommendQuestGrid.DataProvider = initDataProvider;
+		m_noneHint_1.SetActive(initDataProvider.Count == 0);
+		initDataProvider = m_otherQuestGrid.InitDataProvider;
+		for (int num2 = list.Count - 1; num2 >= 0; num2--)
+		{
+			QuestPrototype entry2 = DBMgr.Instance.tblQuestPrototype.GetEntry(list[num2]);
+			if (!DataManager.GetGlobalValueU32Vals(global_value_Id.questdaily).Contains(entry2.questLeftId))
+			{
+				return;
+			}
+			initDataProvider.Add(new QuestListRecommendData
+			{
+				m_questId = list[num2]
+			});
+			list.RemoveAt(num2);
+			if (initDataProvider.Count >= 3)
+			{
+				break;
+			}
+		}
+		m_otherQuestGrid.DataProvider = initDataProvider;
+		m_noneHint_2.SetActive(initDataProvider.Count == 0);
+		m_recommendQuest.repositionNow = true;
+	}
+
+	private void ResetQuestInfo(QuestLog questLog)
+	{
+		m_curQuest = questLog;
+		if (m_curQuest == null)
+		{
+			AppGame.SetActiveSafe(((Component)m_questInfo).gameObject, value: false);
+			return;
+		}
+		AppGame.SetActiveSafe(((Component)m_questInfo).gameObject, value: true);
+		m_questName.text = questLog.QuestName;
+		m_questStatus.text = questLog.GetShowContent();
+		m_questDesc.text = questLog.QuestDesc;
+		m_giveUpBtn.SetActive(questLog.GetQuestProto().questCancelCost != 0);
+		m_questInfo.repositionNow = true;
+		StringBuilder builder = StringBuilderManager.Instance.GetBuilder();
+		if (questLog.GetQuestProto().questRewardCheques != null)
+		{
+			foreach (QuestChequeReward questRewardCheque in questLog.GetQuestProto().questRewardCheques)
+			{
+				builder.Append(TextMgr.GetChequeTypeName(questRewardCheque.chequeType)).Append(": ").Append(questRewardCheque.chequeValue)
+					.Append("  ");
+			}
+		}
+		m_chequeReward.text = StringBuilderManager.Instance.FreeBuilder(builder);
+		List<UIItemData> initDataProvider = m_questRewardGrid.InitDataProvider;
+		if (questLog.GetQuestProto().questRewardItems != null)
+		{
+			foreach (QuestItemReward questRewardItem in questLog.GetQuestProto().questRewardItems)
+			{
+				initDataProvider.Add(new QuestRewardItemData
+				{
+					m_itemId = questRewardItem.itemTypeID,
+					m_count = questRewardItem.itemCount
+				});
+			}
+		}
+		m_questRewardGrid.DataProvider = initDataProvider;
+	}
+
+	public void OnClick_giveUpBtn()
+	{
+		if (m_curQuest != null)
+		{
+			MessageManager.Instance.PopMsgBoxWithConfirmCancel(TextMgr.Format(Text4UI.QuestListForm_GiveUpHint, m_curQuest.QuestName), delegate
+			{
+				GameSession.Instance.SendCallScript("CancelQuest.lua", m_curQuest.GetQuestTypeID().ToString());
+			});
+		}
+	}
+
+	public void OnClick_questStatus()
+	{
+		if (m_curQuest != null)
+		{
+			Hero.Instance.GoToQuester(m_curQuest.GetQuestTypeID());
+		}
+	}
+
+	public void OnClick_closeBtn()
+	{
+		SafeClose();
+	}
+
+	public void OnClick_backcloseBtn()
+	{
+		SafeClose();
+	}
+}

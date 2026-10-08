@@ -1,0 +1,49 @@
+using System;
+using UnityEngine;
+
+public class SfxMgr
+{
+	public static void PlaySfx(string sfxName, GameObject parent, float time = 0f, AssetContextCancelable<GameObject> ctx = null, Action<GameObject> onLoadFinish = null, Action onLoadFailed = null)
+	{
+		AddressableManager.Instance.Instantiate(sfxName, parent, delegate(GameObject sfxObj)
+		{
+			if (ctx != null && ctx.canceled)
+			{
+				AddressableManager.Destroy(sfxObj);
+			}
+			else
+			{
+				if (time != 0f)
+				{
+					GoLifeTime.Enable(sfxObj, time);
+				}
+				ctx?.SetAsset(sfxObj);
+				onLoadFinish?.Invoke(sfxObj);
+			}
+		}, onLoadFailed);
+	}
+
+	public static void PlaySfx(string sfxName, Vector3 position, float time = 0f, AssetContextCancelable<GameObject> ctx = null, Action<GameObject> onLoadFinish = null, Action onLoadFailed = null)
+	{
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		AddressableManager.Instance.Instantiate(sfxName, null, delegate(GameObject sfxObj)
+		{
+			//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+			if (ctx != null && ctx.canceled)
+			{
+				AddressableManager.Destroy(sfxObj);
+			}
+			else
+			{
+				sfxObj.transform.position = position;
+				if (time != 0f)
+				{
+					GoLifeTime.Enable(sfxObj, time);
+				}
+				ctx?.SetAsset(sfxObj);
+				onLoadFinish?.Invoke(sfxObj);
+			}
+		}, onLoadFailed);
+	}
+}

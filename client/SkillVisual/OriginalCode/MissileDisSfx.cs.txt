@@ -1,0 +1,45 @@
+public class MissileDisSfx : BinaryHelper.ISerializable
+{
+	public uint id;
+
+	public uint spellID;
+
+	public uint index;
+
+	public uint zoom;
+
+	public string sfx;
+
+	public static TableDriverType GetTableDriverType()
+	{
+		return TableDriverType.Hash;
+	}
+
+	public static string GetTableName()
+	{
+		return "auto_missile_dis_sfx";
+	}
+
+	public ulong GetTableKeyValue()
+	{
+		return id;
+	}
+
+	public virtual void LoadFromBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.ReadFromBuffer(out id, buffer);
+		BinaryHelper.ReadFromBuffer(out spellID, buffer);
+		BinaryHelper.ReadFromBuffer(out index, buffer);
+		BinaryHelper.ReadFromBuffer(out zoom, buffer);
+		BinaryHelper.ReadFromBuffer(out sfx, buffer);
+	}
+
+	public virtual void SaveToBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.WriteToBuffer(id, buffer);
+		BinaryHelper.WriteToBuffer(spellID, buffer);
+		BinaryHelper.WriteToBuffer(index, buffer);
+		BinaryHelper.WriteToBuffer(zoom, buffer);
+		BinaryHelper.WriteToBuffer(sfx, buffer);
+	}
+}

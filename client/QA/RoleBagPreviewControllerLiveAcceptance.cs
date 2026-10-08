@@ -63,9 +63,34 @@ public partial class BusinessMain
                     await Capture(phase);
                 }
                 async Task CloseBag() {KeyPress(Key.Escape);await Until(()=>!_ui.ModalOpen&&_starterStoryView==""&&_pendingStarterStory is null,"bag_closed");Check(SourceRolePreview.LivePreviews==0&&SourceRolePreview.LiveCachedModels==0,gender+"_actual_close_releases_preview");}
+                async Task<Action> JournalOwnershipChecks()
+                {
+                    var before = WireJson.Encode(_cachedBusinessState!);
+                    var storyBefore = WireJson.Encode(_starterStoryReply!.State!);
+                    var worldNode = _adventure.Player!.GetInstanceId();
+                    // Actual StateRequest is sent, then presentation is cancelled
+                    // immediately before the receive loop can publish its reply.
+                    Press("StarterOpenJournal");
+                    Check(_starterStoryView == "journal" && _pendingStarterStory is not null, gender+"_journal_actual_pending_state_request");
+                    KeyPress(Key.Escape); await Frames();
+                    Check(_starterStoryView == "" && _pendingStarterStory is null && !_ui.ModalOpen, gender+"_journal_cancelled_reply_cannot_reopen");
+                    Check(SourceRolePreview.LivePreviews == 0, gender+"_journal_cancel_does_not_spawn_bag_preview");
+                    Press("StarterOpenJournal");
+                    await Until(()=>_starterStoryView=="journal" && _pendingStarterStory is null && _starterStoryReply?.State is not null && _ui.ModalOpen,"journal_actual_state_reply");
+                    await Frames();
+                    Check(_starterStoryReply!.State!.CharacterId==characterId && _ui.TaskJournalRowCount==_starterStoryReply.State.Tasks.Count,gender+"_journal_owned_authoritative_rows");
+                    Check(storyBefore.SequenceEqual(WireJson.Encode(_starterStoryReply.State)) && before.SequenceEqual(WireJson.Encode(_cachedBusinessState!)),gender+"_journal_read_only_preserves_all_authoritative_state");
+                    Check(_adventure.Player!.GetInstanceId()==worldNode && SourceRolePreview.LivePreviews==0,gender+"_journal_preserves_world_and_preview_ownership");
+                    var callbacks=Node<Button>("TaskJournalNavigate").GetSignalConnectionList(BaseButton.SignalName.Pressed).Select(c=>c["callable"].AsCallable()).ToArray();
+                    Check(callbacks.Length>0,gender+"_journal_original_status_has_real_callback");
+                    await Capture(gender+"-integrated-journal");
+                    KeyPress(Key.Escape); await Frames();
+                    Check(_starterStoryView==""&&!_ui.ModalOpen,gender+"_journal_actual_close_retires_ownership");
+                    return ()=> { foreach(var callback in callbacks)callback.Call(); };
+                }
                 await Frames();var originalWorldOffsets=Walk(_adventure).OfType<MeshInstance3D>().ToDictionary(m=>m,m=>m.SortingOffset);
                 void CheckWorldOffsets(string phase) => Check(originalWorldOffsets.All(pair=>GodotObject.IsInstanceValid(pair.Key)&&pair.Key.SortingOffset==pair.Value),gender+"_world_sorting_offsets_unchanged_"+phase);
-                await OpenBag(gender+"-fresh-world-bag");CheckWorldOffsets("open");await CloseBag();await Frames();CheckWorldOffsets("close");await OpenBag(gender+"-reopened-bag");CheckWorldOffsets("reopen");
+                await OpenBag(gender+"-fresh-world-bag");CheckWorldOffsets("open");await CloseBag();await Frames();CheckWorldOffsets("close");var staleJournalCallbacks=await JournalOwnershipChecks();await OpenBag(gender+"-reopened-bag");staleJournalCallbacks();await Frames();Check(_starterStoryView=="inventory"&&_pendingAdventureMovement is null&&_adventureMovement is {Moving:false},gender+"_retired_journal_callback_cannot_replace_bag_or_navigate");CheckWorldOffsets("reopen");
                 var worldActor=_adventure.Player!;var worldId=worldActor.GetInstanceId();var worldTransform=worldActor.Transform;
                 var worldFacing=worldActor.FindChild("Facing",true,false) as Node3D??throw new InvalidOperationException("world_facing_missing");
                 var facingTransform=worldFacing.Transform;var actorState=WireJson.Encode(_cachedBusinessState!);
@@ -89,7 +114,7 @@ public partial class BusinessMain
                 Node<LineEdit>("Username").Text=account;Node<LineEdit>("Password").Text=password;Press("LoginButton");
                 await Until(()=>_authenticated&&_ui.Page=="characters"&&_adventureCatalog is not null,"real_relogin");Press("EnterSelectedCharacter");
                 await Until(()=>_inAdventure&&_adventure.IsReady&&_adventureWorld is not null&&_adventureMovement is {Moving:false,Saved:true},"relogin_world");
-                Check(_selected==characterId&&_adventureMovement!.Session!=firstSession,gender+"_relogin_same_saved_character_new_session");await OpenBag(gender+"-relogin-bag");
+                Check(_selected==characterId&&_adventureMovement!.Session!=firstSession,gender+"_relogin_same_saved_character_new_session");staleJournalCallbacks();await Frames();Check(_starterStoryView==""&&_pendingAdventureMovement is null&&_adventureMovement is {Moving:false},gender+"_old_journal_callback_cannot_cross_relogin_owner");await OpenBag(gender+"-relogin-bag");
                 identities.Add(new{gender,appearance,characterId,authenticated=true,reselectedAfterLogout=true});await CloseBag();KeyPress(Key.Escape);await Until(()=>_ui.Page=="characters"&&!_leaving,"final_leave");Press("CharacterLogoutButton");await Until(()=>_ui.Page=="login"&&!_logoutPending&&!_authenticated,"final_logout");
             }
             Check(SourceRolePreview.LivePreviews==0&&SourceRolePreview.LiveCachedModels==0,"all_live_preview_resources_released");

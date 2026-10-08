@@ -40,6 +40,8 @@ internal static class ActiveSkillEnvelopeChecks
         Check(!ActiveSkillEnvelope.Follows(state with{Generation=2},state,1,1),"foreign_generation_follow_rejected");
         Check(!ActiveSkillEnvelope.Follows(state with{Revision=1},state,1,1),"stale_revision_follow_rejected");
         Check(!ActiveSkillEnvelope.Follows(state with{Gas=8},state,1,1),"same_revision_gas_rewrite_rejected");
+        Check(!ActiveSkillEnvelope.Follows(state with{CooldownUntilMs=1400},state,1,1),"same_revision_cooldown_rewrite_rejected");
+        Check(!ActiveSkillEnvelope.Follows(state with{Revision=3,CooldownUntilMs=1399},state with{CooldownUntilMs=1400},1,1),"new_revision_shortened_cooldown_rejected");
         string valid=Encoding.UTF8.GetString(WireJson.Encode(state));
         foreach(string bad in new[]{"null","[]","{}","{",valid.Replace("\"revision\":2","\"revision\":2,\"revision\":2"),valid.Replace("\"version\":1,", "\"unexpected\":true,\"version\":1,"),valid.Replace("\"stageSkillId\":35,", ""),valid.Replace("\"targetId\":3500000001","\"targetId\":9999999999999999999999999")})
             Check(!ActiveSkillEnvelope.TryRead(new(ActiveSkillOp.State,Encoding.UTF8.GetBytes(bad)),out _,out _),"malformed_exact_shape_"+cases.Count);

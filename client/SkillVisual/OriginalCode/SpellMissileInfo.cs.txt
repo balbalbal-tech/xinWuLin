@@ -1,0 +1,116 @@
+using System.Collections.Generic;
+
+public class SpellMissileInfo : BinaryHelper.ISerializable
+{
+	public enum GeometryType
+	{
+		ReferEffect,
+		ReferOwner,
+		FollowOwner
+	}
+
+	public class Missile : BinaryHelper.ISerializable
+	{
+		public uint instKey;
+
+		public uint instGroup;
+
+		public uint instType;
+
+		public string instArgs;
+
+		public string instSfx;
+
+		public string attachName;
+
+		public uint deferTime;
+
+		public uint delayTime;
+
+		public uint buffIndex;
+
+		public uint anchorType;
+
+		public bool isDirDisable;
+
+		public bool isSync;
+
+		public virtual void LoadFromBuffer(NetBuffer buffer)
+		{
+			BinaryHelper.ReadFromBuffer(out instKey, buffer);
+			BinaryHelper.ReadFromBuffer(out instGroup, buffer);
+			BinaryHelper.ReadFromBuffer(out instType, buffer);
+			BinaryHelper.ReadFromBuffer(out instArgs, buffer);
+			BinaryHelper.ReadFromBuffer(out instSfx, buffer);
+			BinaryHelper.ReadFromBuffer(out attachName, buffer);
+			BinaryHelper.ReadFromBuffer(out deferTime, buffer);
+			BinaryHelper.ReadFromBuffer(out delayTime, buffer);
+			BinaryHelper.ReadFromBuffer(out buffIndex, buffer);
+			BinaryHelper.ReadFromBuffer(out anchorType, buffer);
+			BinaryHelper.ReadFromBuffer(out isDirDisable, buffer);
+			BinaryHelper.ReadFromBuffer(out isSync, buffer);
+		}
+
+		public virtual void SaveToBuffer(NetBuffer buffer)
+		{
+			BinaryHelper.WriteToBuffer(instKey, buffer);
+			BinaryHelper.WriteToBuffer(instGroup, buffer);
+			BinaryHelper.WriteToBuffer(instType, buffer);
+			BinaryHelper.WriteToBuffer(instArgs, buffer);
+			BinaryHelper.WriteToBuffer(instSfx, buffer);
+			BinaryHelper.WriteToBuffer(attachName, buffer);
+			BinaryHelper.WriteToBuffer(deferTime, buffer);
+			BinaryHelper.WriteToBuffer(delayTime, buffer);
+			BinaryHelper.WriteToBuffer(buffIndex, buffer);
+			BinaryHelper.WriteToBuffer(anchorType, buffer);
+			BinaryHelper.WriteToBuffer(isDirDisable, buffer);
+			BinaryHelper.WriteToBuffer(isSync, buffer);
+		}
+	}
+
+	public class StageMissile : BinaryHelper.ISerializable
+	{
+		public List<Missile> instMissiles;
+
+		public virtual void LoadFromBuffer(NetBuffer buffer)
+		{
+			BinaryHelper.BlockSequenceReadFromBuffer(out instMissiles, buffer);
+		}
+
+		public virtual void SaveToBuffer(NetBuffer buffer)
+		{
+			BinaryHelper.BlockSequenceWriteToBuffer(instMissiles, buffer);
+		}
+	}
+
+	public uint spellCastID;
+
+	public List<StageMissile> spellMissiles;
+
+	public static TableDriverType GetTableDriverType()
+	{
+		return TableDriverType.Hash;
+	}
+
+	public static string GetTableName()
+	{
+		return "spell_missile_info";
+	}
+
+	public ulong GetTableKeyValue()
+	{
+		return spellCastID;
+	}
+
+	public virtual void LoadFromBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.ReadFromBuffer(out spellCastID, buffer);
+		BinaryHelper.BlockSequenceReadFromBuffer(out spellMissiles, buffer);
+	}
+
+	public virtual void SaveToBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.WriteToBuffer(spellCastID, buffer);
+		BinaryHelper.BlockSequenceWriteToBuffer(spellMissiles, buffer);
+	}
+}

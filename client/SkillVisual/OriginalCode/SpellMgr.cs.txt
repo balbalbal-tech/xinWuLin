@@ -1,0 +1,137 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SpellMgr
+{
+	private Dictionary<uint, SpellPrototype> m_spellList = new Dictionary<uint, SpellPrototype>();
+
+	public static SpellMgr Instance { get; } = new SpellMgr();
+
+	public SpellPrototype GetSpellPrototype(uint spellID)
+	{
+		if (!m_spellList.TryGetValue(spellID, out var value))
+		{
+			return null;
+		}
+		return value;
+	}
+
+	public bool GetSpellPrototype(uint spellID, out SpellPrototype pSpellProto)
+	{
+		return m_spellList.TryGetValue(spellID, out pSpellProto);
+	}
+
+	public bool LoadSpellRelation()
+	{
+		try
+		{
+			foreach (KeyValuePair<ulong, SpellInfo> item in DBMgr.Instance.tblSpellInfo.GetHashTable())
+			{
+				SpellInfo value = item.Value;
+				m_spellList.Add(value.spellID, new SpellPrototype
+				{
+					siInfo = value
+				});
+			}
+			foreach (KeyValuePair<ulong, SpellLevelInfo> item2 in DBMgr.Instance.tblSpellLevelInfo.GetHashTable())
+			{
+				SpellLevelInfo value2 = item2.Value;
+				if (m_spellList.TryGetValue(value2.spellID, out var value3))
+				{
+					value3.sliList.Add(new SpellLevelPrototype
+					{
+						sliInfo = value2
+					});
+				}
+			}
+			foreach (KeyValuePair<ulong, SpellLevelEffectInfo> item3 in DBMgr.Instance.tblSpellLevelEffectInfo.GetHashTable())
+			{
+				SpellLevelEffectInfo sleiInfo = item3.Value;
+				if (m_spellList.TryGetValue(sleiInfo.spellID, out var value4))
+				{
+					value4.sliList.Find((SpellLevelPrototype sliPt1) => sliPt1.sliInfo.spellLevelID == sleiInfo.spellLevelID)?.sleiList.Add(new SpellLevelEffectPrototype
+					{
+						sleiInfo = sleiInfo,
+						descArgs = GetSpellEffectDescArgs(sleiInfo),
+						isDeferSfx = IsSpellEffectDeferSfx(sleiInfo),
+						isOptimizeSfx = IsSpellEffectOptimizeSfx(sleiInfo)
+					});
+				}
+			}
+			foreach (KeyValuePair<uint, SpellPrototype> spell in m_spellList)
+			{
+				List<SpellLevelPrototype> sliList = spell.Value.sliList;
+				sliList.Sort((SpellLevelPrototype sliPt1, SpellLevelPrototype sliPt2) => (int)(sliPt1.sliInfo.spellLevelID - sliPt2.sliInfo.spellLevelID));
+				foreach (SpellLevelPrototype item4 in sliList)
+				{
+					item4.sleiList.Sort((SpellLevelEffectPrototype sleiPt1, SpellLevelEffectPrototype sleiPt2) => (int)(sleiPt1.sleiInfo.spellLevelEffectID - sleiPt2.sleiInfo.spellLevelEffectID));
+					item4.smiInfo = ((item4.sliInfo.spellCastID != 0) ? DBMgr.Instance.tblSpellMissileInfo.GetEntry(item4.sliInfo.spellCastID) : null);
+					item4.sciInfo = ((item4.sliInfo.spellCastID != 0) ? DBMgr.Instance.tblSpellCast.GetEntry(item4.sliInfo.spellCastID) : null);
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			Debug.LogErrorFormat("Load spell relation error!\n{1}", new object[1] { ex });
+			return false;
+		}
+		return true;
+	}
+
+	private static List<double> GetSpellEffectDescArgs(SpellLevelEffectInfo sleiInfo)
+	{
+		List<double> list = null;
+		if (!string.IsNullOrEmpty(sleiInfo.spellEffectDescArgs))
+		{
+			list = new List<double>();
+			TextUnpacker textUnpacker = new TextUnpacker(sleiInfo.spellEffectDescArgs);
+			while (!textUnpacker.IsEmpty())
+			{
+				list.Add(Math.Abs(textUnpacker.UnpackDouble()));
+			}
+		}
+		return list;
+	}
+
+	private static bool IsSpellEffectDeferSfx(SpellLevelEffectInfo sleiInfo)
+	{
+		if (!string.IsNullOrEmpty(sleiInfo.spellEffectSfx))
+		{
+			return new TextUnpacker(sleiInfo.spellEffectSfx).UnpackString('|') != "self";
+		}
+		return true;
+	}
+
+	private static bool IsSpellEffectOptimizeSfx(SpellLevelEffectInfo sleiInfo)
+	{
+		if (!string.IsNullOrEmpty(sleiInfo.spellEffectSfx))
+		{
+			return new TextUnpacker(sleiInfo.spellEffectSfx).UnpackString('|') == "self";
+		}
+		return false;
+	}
+
+	public void Clear()
+	{
+		m_spellList.Clear();
+	}
+
+	public bool ChekIsQingGong(uint SkillID)
+	{
+		uint num = 0u;
+		foreach (KeyValuePair<ulong, SpellName> item in DBMgr.Instance.tblSpellName.GetSortTable())
+		{
+			if (item.Value.spellId != 0)
+			{
+				num = item.Value.spellId;
+				break;
+			}
+		}
+		if (num == 0)
+		{
+			return false;
+		}
+		return num == SkillID;
+	}
+}

@@ -54,7 +54,7 @@ A verified still-pending snapshot can seed cast identity without replaying Chant
 
 - NEW GS35 first-stage ↔ Unity11069 mapping; no identical skill-number, child-stage, full GS combat or original-wire claim.
 - NEW clip endpoint is actual raw-key extent 0.4666667 seconds. Serialized stop1 is retained; native clip.length and original ending caller remain unresolved.
-- NEW node cleanup at source timer1.5 seconds; recovered GoLifeTime destroys nothing because its call is commented out. Visible original bursts already end at0.6 seconds.
+- Source-backed root expiry at1.5 seconds: preferred jian2Code@28a9d045 GoLifeTime actively invokes callback then AddressableManager.Destroy. The older extracted copy with commented-out destruction is superseded. Godot QueueFree instead of native pooling remains a port difference. Visible original bursts end at0.6 seconds.
 - Godot source curve evaluation, particle scheduling and floating-point results are not certified native Unity bit equality.
 - Only original male1 clip has an admitted binding. Unsupported bodies, absent target source anchors and absent original hurt/death clips fail closed. No source sound catalog playback is claimed.
 

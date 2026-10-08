@@ -1,0 +1,227 @@
+using System.Collections.Generic;
+
+namespace CodeShare
+{
+	public class AnimEffectEventDelegate
+	{
+		public delegate void EventHandler(EventDispatcher holder, string[] commands);
+
+		private static List<string> m_PlayerAudioLists = new List<string>();
+
+		public static bool IsSingleAudio = false;
+
+		public static bool IsRecordAudio = false;
+
+		public static Dictionary<string, EventHandler> EventHandlerMap = new Dictionary<string, EventHandler>();
+
+		public static string m_lastAudioId;
+
+		private static bool _initHandler = false;
+
+		private static bool CanPlayAudio(string playAudioStr)
+		{
+			if (IsSingleAudio)
+			{
+				m_PlayerAudioLists.Add(playAudioStr);
+			}
+			else if (IsRecordAudio)
+			{
+				m_PlayerAudioLists.Add(playAudioStr);
+			}
+			return true;
+		}
+
+		private static void ProcessRegister()
+		{
+			if (!_initHandler)
+			{
+				_initHandler = true;
+				EventHandlerMap.Add("PlayAnimSpeed", PrasePlayAnimSpeed);
+				EventHandlerMap.Add("PlayMusic", PrasePlayMusic);
+				EventHandlerMap.Add("PlaySound", PrasePlaySound);
+				EventHandlerMap.Add("PlaySceneBGM", PrasePlaySceneBGM);
+				EventHandlerMap.Add("SetFindPath", PraseSetFindPath);
+				EventHandlerMap.Add("SetMovePath", PraseSetMovePath);
+				EventHandlerMap.Add("SetMoveSpeed", PraseSetMoveSpeed);
+				EventHandlerMap.Add("PauseCinematic", PrasePauseCinematic);
+				EventHandlerMap.Add("CameraShake", PraseCameraShake);
+				EventHandlerMap.Add("DelayPauseCinematic", PraseDelayPauseCinematic);
+				EventHandlerMap.Add("SlowTime", PraseSlowTime);
+				EventHandlerMap.Add("LoadNpc", PraseLoadNpc);
+				EventHandlerMap.Add("DestroyNpc", PraseDestroyNpc);
+				EventHandlerMap.Add("PlaySFX", PrasePlaySFX);
+				EventHandlerMap.Add("SetPosition", PraseSetPosition);
+				EventHandlerMap.Add("SetPositionAndState", PraseSetPositionAndState);
+				EventHandlerMap.Add("PopDialog", ParsePopDialog);
+				EventHandlerMap.Add("SetNpcState", ParseSetNpcState);
+				EventHandlerMap.Add("SetNpcRotation", ParseSetNpcRotation);
+				EventHandlerMap.Add("SetNpcFindPathandAni", ParseSetNpcFindPathandAni);
+				EventHandlerMap.Add("SetMovePathandAni", PraseSetMovePathandAni);
+				EventHandlerMap.Add("SetBattleMap", PraseSetBattleMap);
+				EventHandlerMap.Add("PlayAudioBGS", PrasePlayAudioOneShot);
+				EventHandlerMap.Add("PlayAudioBGM", PrasePlayAudioBackAuidio);
+				EventHandlerMap.Add("AcceptQuestById", PraseAcceptQuestById);
+				EventHandlerMap.Add("FinishQuestById", PraseFinishQuestById);
+			}
+		}
+
+		public static void PraseLoadNpc(EventDispatcher holder, string[] param)
+		{
+			_ = param.Length;
+			_ = 2;
+		}
+
+		public static void PrasePlayAudioOneShot(EventDispatcher holder, string[] param)
+		{
+			if (param.Length >= 2)
+			{
+				AudioController.Play(param[1]);
+			}
+		}
+
+		public static void PrasePlayAudioBackAuidio(EventDispatcher holder, string[] param)
+		{
+			if (param.Length >= 2)
+			{
+				AudioController.PlayMusic(param[1]);
+			}
+		}
+
+		public static void PraseAcceptQuestById(EventDispatcher holder, string[] param)
+		{
+			_ = param.Length;
+			_ = 2;
+		}
+
+		public static void PraseFinishQuestById(EventDispatcher holder, string[] param)
+		{
+			_ = param.Length;
+			_ = 2;
+		}
+
+		public static void PraseDestroyNpc(EventDispatcher holder, string[] param)
+		{
+			_ = param.Length;
+			_ = 2;
+		}
+
+		public static void PrasePlaySFX(EventDispatcher holder, string[] param)
+		{
+			_ = param.Length;
+			_ = 5;
+		}
+
+		public static void PraseSetPosition(EventDispatcher holder, string[] param)
+		{
+			_ = param.Length;
+			_ = 5;
+		}
+
+		public static void PraseSetPositionAndState(EventDispatcher holder, string[] param)
+		{
+			_ = param.Length;
+			_ = 6;
+		}
+
+		public static void PrasePlayMusic(EventDispatcher holder, string[] param)
+		{
+			if (param.Length >= 2)
+			{
+				AudioController.PlayMusic(param[1]);
+			}
+		}
+
+		public static void PrasePlaySound(EventDispatcher holder, string[] param)
+		{
+			if (param.Length >= 2)
+			{
+				AudioController.Play(param[1]);
+			}
+		}
+
+		public static void PrasePlaySceneBGM(EventDispatcher holder, string[] param)
+		{
+		}
+
+		public static void PrasePlayAnimSpeed(EventDispatcher holder, string[] param)
+		{
+			_ = param.Length;
+			_ = 4;
+		}
+
+		public static void ParseSetNpcFindPathandAni(EventDispatcher holder, string[] param)
+		{
+		}
+
+		public static void PraseSetMoveSpeed(EventDispatcher holder, string[] param)
+		{
+			_ = param.Length;
+			_ = 3;
+		}
+
+		public static void PraseSetFindPath(EventDispatcher holder, string[] param)
+		{
+			_ = param.Length;
+			_ = 4;
+		}
+
+		public static void ParsePopDialog(EventDispatcher holder, string[] commands)
+		{
+		}
+
+		public static void ParseSetNpcRotation(EventDispatcher holder, string[] commands)
+		{
+		}
+
+		public static void ParseSetNpcState(EventDispatcher holder, string[] commands)
+		{
+		}
+
+		public static void PraseSetBattleMap(EventDispatcher holder, string[] commands)
+		{
+		}
+
+		public static void PraseSetMovePath(EventDispatcher holder, string[] param)
+		{
+			_ = param.Length;
+			_ = 3;
+		}
+
+		public static void PraseSetMovePathandAni(EventDispatcher holder, string[] param)
+		{
+		}
+
+		public static void PraseDelayPauseCinematic(EventDispatcher holder, string[] param)
+		{
+		}
+
+		public static void PrasePauseCinematic(EventDispatcher holder, string[] param)
+		{
+		}
+
+		public static void PraseCameraShake(EventDispatcher holder, string[] param)
+		{
+		}
+
+		public static void PraseSlowTime(EventDispatcher holder, string[] param)
+		{
+			if (param.Length >= 2)
+			{
+				float scale = float.Parse(param[1]);
+				AppGame.Instance.StartTimeSlow(10f, scale);
+			}
+		}
+
+		public static void ParseEvent(EventDispatcher gameObject, string eventName)
+		{
+			ProcessRegister();
+			string[] array = eventName.Split('|');
+			if (array.Length != 0)
+			{
+				EventHandler value = null;
+				EventHandlerMap.TryGetValue(array[0], out value);
+				value?.Invoke(gameObject, array);
+			}
+		}
+	}
+}

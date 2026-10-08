@@ -1,0 +1,618 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using CodeHotfix;
+using CodeShare;
+using UnityEngine;
+using UnityEngine.Networking;
+using UnityEngine.SceneManagement;
+
+public class ResourceManager : MonoSimpleAdapter
+{
+	private static ResourceManager mInstance;
+
+	private List<AssetBundleRef> m_waitDisposeAssetBundle = new List<AssetBundleRef>();
+
+	private Dictionary<string, AssetBundleRef> m_ObjectBundle = new Dictionary<string, AssetBundleRef>();
+
+	private ResourceMutex _resource_lock_ = new ResourceMutex();
+
+	private Dictionary<string, AssetBundle> m_SceneAssetBundleRef = new Dictionary<string, AssetBundle>();
+
+	public static ResourceManager Instance => mInstance;
+
+	private void Awake()
+	{
+		if (Instance != null)
+		{
+			Object.Destroy((Object)(object)base.gameObject);
+			return;
+		}
+		mInstance = this;
+		_resource_lock_ = new ResourceMutex();
+		m_waitDisposeAssetBundle = new List<AssetBundleRef>();
+		m_ObjectBundle = new Dictionary<string, AssetBundleRef>();
+		m_SceneAssetBundleRef = new Dictionary<string, AssetBundle>();
+	}
+
+	private void Start()
+	{
+		InvokeRepeating("CheckWaitDisposeAssetBundle", 1f);
+	}
+
+	private void OnDestroy()
+	{
+		StopCoroutine("CheckWaitDisposeAssetBundle");
+		mInstance = null;
+	}
+
+	public void ClearAllWaitAssetBundle()
+	{
+		CheckWaitDisposeAssetBundle(isFlush: true);
+	}
+
+	public void AddWaitDisposeAssetBundle(AssetBundleRef assetBundleRef)
+	{
+		m_waitDisposeAssetBundle.Add(assetBundleRef);
+	}
+
+	public void RemoveWaitDisposeAssetBundle(AssetBundleRef assetBundleRef)
+	{
+		m_waitDisposeAssetBundle.Remove(assetBundleRef);
+	}
+
+	private void CheckWaitDisposeAssetBundle()
+	{
+		CheckWaitDisposeAssetBundle(isFlush: false);
+	}
+
+	private void CheckWaitDisposeAssetBundle(bool isFlush)
+	{
+		if (m_waitDisposeAssetBundle.Count == 0)
+		{
+			return;
+		}
+		new List<AssetBundleRef>();
+		float realtimeSinceStartup = Time.realtimeSinceStartup;
+		int num = 0;
+		while (num < m_waitDisposeAssetBundle.Count)
+		{
+			if (isFlush || realtimeSinceStartup - m_waitDisposeAssetBundle[num].unUseTime > 180f)
+			{
+				UnLoadObjectBundle(m_waitDisposeAssetBundle[num].assetBundleFileName);
+				m_waitDisposeAssetBundle.RemoveAt(num);
+				if (!isFlush)
+				{
+					break;
+				}
+			}
+			else
+			{
+				num++;
+			}
+		}
+	}
+
+	public static string GetBundlePath(uint resId)
+	{
+		return StringBuilderManager.Concat(ResourcePath.GetBundleDirById(resId), DataManager.GetResourceDBPath(resId));
+	}
+
+	public int LoadCount()
+	{
+		return _resource_lock_.MutexCount;
+	}
+
+	public bool IsLoadFinish()
+	{
+		return _resource_lock_.MutexCount <= 0;
+	}
+
+	public GameObject GetPlayerGameObject(PlayerCareer playerCareer)
+	{
+		Object obj = Resources.Load("BuiltIn/Player/characterController");
+		return (GameObject)(object)((obj is GameObject) ? obj : null);
+	}
+
+	public Object GetLoadedObjectBundle(string assetBundleName, string assetPath)
+	{
+		if (m_ObjectBundle.ContainsKey(assetBundleName))
+		{
+			Debug.Log((object)("Load Asset:" + assetPath));
+			try
+			{
+				return m_ObjectBundle[assetBundleName].assetBundle.LoadAsset(assetPath);
+			}
+			catch (Exception ex)
+			{
+				Debug.LogFormat("Load Asset Bundle Error {0} : {1} {2}", new object[3]
+				{
+					assetBundleName,
+					assetPath,
+					ex.ToString()
+				});
+			}
+		}
+		return null;
+	}
+
+	public bool IsHasAssetbundle(string prefabPath)
+	{
+		if (m_ObjectBundle.ContainsKey(prefabPath))
+		{
+			return true;
+		}
+		return false;
+	}
+
+	protected void AddObjectBundle(string prefabPath, AssetBundle assetBundle)
+	{
+		if (m_ObjectBundle.ContainsKey(prefabPath))
+		{
+			MessageManager.Instance.ShowError("Same Bundle Added" + prefabPath);
+			return;
+		}
+		AssetBundleRef assetBundleRef = new AssetBundleRef();
+		assetBundleRef.assetBundle = assetBundle;
+		assetBundleRef.assetBundleFileName = prefabPath;
+		m_ObjectBundle[prefabPath] = assetBundleRef;
+		Debug.Log((object)("Load AssetBundle : " + prefabPath));
+	}
+
+	public void LoadObjectBundle(string prefabPath, string fileName, LoadFinishedProcessor _customParams)
+	{
+		if (string.IsNullOrEmpty(prefabPath))
+		{
+			Debug.Log((object)("there is not Resource Path : " + prefabPath));
+			_customParams?.OnLoadAssetFailed();
+			return;
+		}
+		if (!string.IsNullOrEmpty(fileName) && _customParams != null)
+		{
+			CheckAssetBundleRef(prefabPath, fileName, _customParams);
+			if (_customParams.IsFinished)
+			{
+				return;
+			}
+		}
+		StartCoroutine(LoadAsset(prefabPath, fileName, _customParams));
+	}
+
+	public void LoadObjectBundle(string prefabPath, LoadFinishedProcessor _customParams)
+	{
+		_customParams.assetBundleName = prefabPath;
+		_customParams.assetName = Path.GetFileNameWithoutExtension(prefabPath);
+		LoadObjectBundle(prefabPath, _customParams.assetName, _customParams);
+	}
+
+	private void CheckAssetBundleRef(string prefabPath, string fileName, LoadFinishedProcessor _customParams)
+	{
+		AssetBundleRef value = null;
+		if (!m_ObjectBundle.TryGetValue(prefabPath, out value))
+		{
+			_customParams.IsFinished = false;
+			return;
+		}
+		if (string.IsNullOrEmpty(fileName))
+		{
+			value.Ref = -1;
+			Debug.Log((object)("All In AssetBundle " + prefabPath));
+			_customParams.IsFinished = true;
+			_customParams.OnLoadAssetFinished(value, null);
+			return;
+		}
+		Object val = value.GetAssetBundleObject(fileName);
+		if (val == (Object)null)
+		{
+			value.AddRef();
+			Debug.Log((object)("Load Asset:" + fileName));
+			try
+			{
+				val = value.GetAssetBundleObject(fileName);
+				if (val == (Object)null)
+				{
+					val = value.assetBundle.LoadAsset(fileName);
+				}
+			}
+			catch (Exception ex)
+			{
+				MessageManager.Instance.ShowError("Load Asset Bundle Error :" + prefabPath + fileName + " : " + ex.ToString());
+			}
+			value.DelRef();
+		}
+		if (_customParams != null)
+		{
+			if (val == (Object)null)
+			{
+				_customParams.OnLoadAssetFailed();
+			}
+			else
+			{
+				_customParams.OnLoadAssetFinished(value, val);
+			}
+		}
+		_customParams.IsFinished = true;
+	}
+
+	private void LoadAssetCallBackFailed(LoadFinishedProcessor _customParams)
+	{
+		if (_customParams == null)
+		{
+			return;
+		}
+		try
+		{
+			_customParams.OnLoadAssetFailed();
+		}
+		catch (Exception ex)
+		{
+			MessageManager.Instance.ShowError(ex.ToString());
+		}
+	}
+
+	public IEnumerator LoadAsset(string prefabPath, string fileName, LoadFinishedProcessor _customParams)
+	{
+		if (string.IsNullOrEmpty(prefabPath))
+		{
+			yield break;
+		}
+		while (_resource_lock_.MutexCount > 5)
+		{
+			yield return WaitFunc.waitForEndFrame;
+		}
+		if (!_resource_lock_.try_lock(prefabPath))
+		{
+			yield return StartCoroutine(_resource_lock_.try_lock_croutine(prefabPath));
+		}
+		if (_customParams == null)
+		{
+			_customParams = new LoadFinishedProcessor();
+		}
+		CheckAssetBundleRef(prefabPath, fileName, _customParams);
+		if (_customParams.IsFinished)
+		{
+			_resource_lock_.unlock(prefabPath);
+			yield break;
+		}
+		bool isNotExists = false;
+		string assetResourcePath = GetAssetResourcePath(prefabPath, out isNotExists);
+		if (isNotExists)
+		{
+			_resource_lock_.unlock(prefabPath);
+			LoadAssetCallBackFailed(_customParams);
+			yield break;
+		}
+		Debug.Log((object)("Begin Load AssetBundle : " + prefabPath));
+		AssetBundleCreateRequest acr = AssetBundle.LoadFromFileAsync(assetResourcePath);
+		yield return acr;
+		AssetBundle assetBundle = acr.assetBundle;
+		_resource_lock_.unlock(prefabPath);
+		if ((Object)(object)assetBundle == (Object)null)
+		{
+			LoadAssetCallBackFailed(_customParams);
+			yield break;
+		}
+		AddObjectBundle(prefabPath, assetBundle);
+		CheckAssetBundleRef(prefabPath, fileName, _customParams);
+	}
+
+	public AssetBundle GetSceneAssetBundle(string sceneName)
+	{
+		AssetBundle value = null;
+		m_SceneAssetBundleRef.TryGetValue(sceneName, out value);
+		return value;
+	}
+
+	public void RemoveSceneAssetBundle(string sceneName, bool isUnload)
+	{
+		AssetBundle value = null;
+		if (m_SceneAssetBundleRef.TryGetValue(sceneName, out value))
+		{
+			try
+			{
+				value.Unload(isUnload);
+				m_SceneAssetBundleRef.Remove(sceneName);
+			}
+			catch (Exception ex)
+			{
+				MessageManager.Instance.ShowError("Unload scene asset error {0} : {1} " + sceneName + "error" + ex.ToString());
+			}
+		}
+	}
+
+	public void UnLoadScene(string sceneName, CommonEnumCallBackProcess loadSceneAssetProcessor = null)
+	{
+		StartCoroutine(UnLoadSceneItem(sceneName, loadSceneAssetProcessor));
+	}
+
+	public void LoadScene(string sceneName, LoadSceneProcessor loadSceneProcessor)
+	{
+		StartCoroutine(LoadSceneItem(sceneName, loadSceneProcessor));
+	}
+
+	public void LoadSceneAsset(string sceneName, CommonEnumCallBackProcess loadSceneAssetProcessor = null)
+	{
+		StartCoroutine(LoadSceneAssetItem(sceneName, loadSceneAssetProcessor));
+	}
+
+	public IEnumerator LoadSceneItemFromMemory(string sceneName, LoadSceneProcessor loadSceneProcessor)
+	{
+		AssetBundle val = GetSceneAssetBundle(sceneName);
+		if ((Object)(object)val == (Object)null)
+		{
+			string bundleFile = GetAssetResourcePath(ResourcePath.SceneDir + sceneName, out var isNotExists);
+			if (!isNotExists)
+			{
+				if (!_resource_lock_.try_lock(sceneName))
+				{
+					yield return StartCoroutine(_resource_lock_.try_lock_croutine(sceneName));
+				}
+				UnityWebRequest webRequest = UnityWebRequest.Get(bundleFile);
+				try
+				{
+					yield return webRequest.SendWebRequest();
+					if (webRequest.isNetworkError || webRequest.isHttpError)
+					{
+						yield break;
+					}
+					AssetBundleCreateRequest acr = AssetBundle.LoadFromStreamAsync((Stream)new MemoryStream(webRequest.downloadHandler.data));
+					yield return acr;
+					if ((Object)(object)acr.assetBundle == (Object)null)
+					{
+						yield break;
+					}
+					val = acr.assetBundle;
+					m_SceneAssetBundleRef[sceneName] = val;
+				}
+				finally
+				{
+					((IDisposable)webRequest)?.Dispose();
+				}
+				_resource_lock_.unlock(sceneName);
+			}
+		}
+		loadSceneProcessor.OnLoadAssetFinished(val);
+		yield return null;
+	}
+
+	public IEnumerator LoadSceneAssetItem(string sceneName, CommonEnumCallBackProcess loadSceneAssetProcessor)
+	{
+		AsyncOperation val = SceneManager.LoadSceneAsync(sceneName, (LoadSceneMode)1);
+		val.allowSceneActivation = true;
+		yield return val;
+		loadSceneAssetProcessor?.OnEnumFinished(null);
+	}
+
+	public IEnumerator UnLoadSceneItem(string sceneName, CommonEnumCallBackProcess loadSceneAssetProcessor)
+	{
+		yield return SceneManager.UnloadSceneAsync(sceneName);
+		loadSceneAssetProcessor?.OnEnumFinished(null);
+	}
+
+	public IEnumerator LoadSceneItem(string sceneName, LoadSceneProcessor loadSceneProcessor)
+	{
+		string bundleFile = GetAssetResourcePath(ResourcePath.SceneDir + sceneName, out var isNotExists);
+		AssetBundle sceneContext = null;
+		if (isNotExists)
+		{
+			MessageManager.Instance.ShowError("target bundlefile isNotExists :" + sceneName);
+			loadSceneProcessor.OnLoadAssetFinished(sceneContext);
+			yield break;
+		}
+		if (!_resource_lock_.try_lock(sceneName))
+		{
+			yield return StartCoroutine(_resource_lock_.try_lock_croutine(sceneName));
+		}
+		sceneContext = GetSceneAssetBundle(sceneName);
+		if ((Object)(object)sceneContext == (Object)null)
+		{
+			Debug.Log((object)("Begin Load AssetBundle : " + bundleFile));
+			AssetBundleCreateRequest acr = AssetBundle.LoadFromFileAsync(bundleFile);
+			yield return acr;
+			sceneContext = acr.assetBundle;
+			if ((Object)(object)sceneContext == (Object)null)
+			{
+				MessageManager.Instance.ShowError("target bundlefile load failed : " + bundleFile);
+			}
+			else
+			{
+				m_SceneAssetBundleRef[sceneName] = sceneContext;
+			}
+		}
+		_resource_lock_.unlock(sceneName);
+		loadSceneProcessor.OnLoadAssetFinished(sceneContext);
+	}
+
+	public void UnLoadObjectBundle(string prefabPath)
+	{
+		AssetBundleRef value = null;
+		if (m_ObjectBundle.TryGetValue(prefabPath, out value))
+		{
+			value.Clear();
+			m_ObjectBundle.Remove(prefabPath);
+		}
+	}
+
+	public static string GetAssetResourcePath(string prefabPath, out bool isNotExists)
+	{
+		string persistentFilePath = ResPathBase.GetPersistentFilePath(prefabPath, ".unity3d");
+		if (File.Exists(persistentFilePath))
+		{
+			isNotExists = false;
+			return persistentFilePath;
+		}
+		persistentFilePath = ResPathBase.GetRawFilePath(prefabPath, ".unity3d");
+		bool flag = false;
+		if (CodeHotfix.Instance.IsAndroidPlatform)
+		{
+			flag = true;
+			if (!flag)
+			{
+			}
+		}
+		else
+		{
+			flag = File.Exists(persistentFilePath);
+		}
+		if (flag)
+		{
+			isNotExists = false;
+			return persistentFilePath;
+		}
+		isNotExists = true;
+		return persistentFilePath;
+	}
+
+	public Object GetGui(string fileName)
+	{
+		Object val = null;
+		if ("ResUpdateForm" == fileName || "SplashForm" == fileName || "MessageBox" == fileName || "WaitingBox" == fileName || "CGForm" == fileName || "CharacterVideoForm" == fileName || "LoadingForm" == fileName)
+		{
+			val = Resources.Load("BuiltIn/Game/" + fileName, typeof(GameObject));
+		}
+		else
+		{
+			if (Instance.IsHasAssetbundle("Gui/gui"))
+			{
+				val = Instance.GetLoadedObjectBundle("Gui/gui", fileName);
+			}
+			if (val == (Object)null && CodeHotfix.Instance.IsEditorPlatform)
+			{
+				val = UnityEditorAssetDatabase.LoadAssetAtPath(ResourcePath.OtherAssetsDir + ResourcePath.m_GuiDir + fileName + ".prefab", typeof(GameObject));
+			}
+		}
+		return val;
+	}
+
+	public static void SetFaceExpression(out UIFaceExpression faceExpression)
+	{
+		faceExpression = FormManager.Instance.GetPrefabByName("Fs_FaceExpression").GetComponent<UIFaceExpression>();
+	}
+
+	public Object GetAltas(string fileName)
+	{
+		Object val = null;
+		if (Instance.IsHasAssetbundle("Gui/uiatlas"))
+		{
+			Object loadedObjectBundle = Instance.GetLoadedObjectBundle("Gui/uiatlas", Path.GetFileNameWithoutExtension(fileName));
+			GameObject val2 = (GameObject)(object)((loadedObjectBundle is GameObject) ? loadedObjectBundle : null);
+			if ((Object)(object)val2 != (Object)null)
+			{
+				val = (Object)(object)val2.GetComponent<UIAtlas>();
+				if (val == (Object)null)
+				{
+					return (Object)(object)val2;
+				}
+			}
+		}
+		else if (CodeHotfix.Instance.IsEditorPlatform)
+		{
+			string text = ResourcePath.OtherAssetsDir + fileName + ".prefab";
+			val = UnityEditorAssetDatabase.LoadAssetAtPath(text, typeof(UIAtlas));
+			if (val == (Object)null)
+			{
+				val = UnityEditorAssetDatabase.LoadAssetAtPath(text, typeof(Object));
+			}
+		}
+		else
+		{
+			val = Resources.Load(fileName, typeof(UIAtlas));
+		}
+		return val;
+	}
+
+	public void LoadUITexture(UITexture uiTexture, string assetName, LoadFinishedProcessor.LoadFinishedCallback _callBack)
+	{
+		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Expected O, but got Unknown
+		AssetBundleRefHolder component = ((Component)uiTexture).GetComponent<AssetBundleRefHolder>();
+		if ((Object)(object)component != (Object)null)
+		{
+			Object.Destroy((Object)(object)component);
+		}
+		LoadUITextureFinishedProcessor loadUITextureFinishedProcessor = new LoadUITextureFinishedProcessor();
+		loadUITextureFinishedProcessor._holder = uiTexture;
+		loadUITextureFinishedProcessor._callBack = _callBack;
+		loadUITextureFinishedProcessor._callBackFail = LoadUITextureFailed;
+		loadUITextureFinishedProcessor.assetName = Path.GetFileNameWithoutExtension(assetName);
+		loadUITextureFinishedProcessor.assetBundleName = "Texture/" + loadUITextureFinishedProcessor.assetName;
+		loadUITextureFinishedProcessor._resPath = assetName;
+		if (CodeHotfix.Instance.IsEditorPlatform)
+		{
+			Texture val = (Texture)UnityEditorAssetDatabase.LoadAssetAtPath(ResourcePath.OtherAssetsDir + assetName + ".png", typeof(Texture));
+			if ((Object)(object)val == (Object)null)
+			{
+				loadUITextureFinishedProcessor._callBackFail?.Invoke(loadUITextureFinishedProcessor);
+			}
+			else
+			{
+				loadUITextureFinishedProcessor._callBack?.Invoke((Object)(object)val, loadUITextureFinishedProcessor);
+			}
+		}
+		else
+		{
+			LoadObjectBundle(loadUITextureFinishedProcessor.assetBundleName, loadUITextureFinishedProcessor.assetName, loadUITextureFinishedProcessor);
+		}
+	}
+
+	private void LoadUITextureFailed(LoadFinishedProcessor _params)
+	{
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004a: Expected O, but got Unknown
+		if (CodeHotfix.Instance.IsEditorPlatform && !((Object)(object)(_params as LoadUITextureFinishedProcessor)._holder == (Object)null))
+		{
+			Texture val = (Texture)UnityEditorAssetDatabase.LoadAssetAtPath(ResourcePath.OtherAssetsDir + ((LoadUITextureFinishedProcessor)_params)._resPath + ".png", typeof(Texture));
+			if ((Object)(object)val != (Object)null)
+			{
+				_params._callBack((Object)(object)val, _params);
+			}
+		}
+	}
+
+	private void LoadLocalWebTexture(UITexture uiTexture, string assetName, LoadFinishedProcessor.LoadFinishedCallback _callBack)
+	{
+		AssetBundleRefHolder component = ((Component)uiTexture).GetComponent<AssetBundleRefHolder>();
+		if ((Object)(object)component != (Object)null)
+		{
+			Object.Destroy((Object)(object)component);
+		}
+		LoadUITextureFinishedProcessor loadUITextureFinishedProcessor = new LoadUITextureFinishedProcessor();
+		loadUITextureFinishedProcessor._holder = uiTexture;
+		loadUITextureFinishedProcessor._callBack = _callBack;
+		loadUITextureFinishedProcessor._callBackFail = LoadUITextureFailed;
+		loadUITextureFinishedProcessor.assetName = Path.GetFileNameWithoutExtension(assetName);
+		loadUITextureFinishedProcessor.assetBundleName = "WebTexture/" + loadUITextureFinishedProcessor.assetName;
+		loadUITextureFinishedProcessor._resPath = assetName;
+		LoadObjectBundle(loadUITextureFinishedProcessor.assetBundleName, loadUITextureFinishedProcessor.assetName, loadUITextureFinishedProcessor);
+	}
+
+	public void LoadWebTexture(UITexture uiTexture, string url, LoadFinishedProcessor.LoadFinishedCallback _callBack)
+	{
+		AssetBundleRefHolder component = ((Component)uiTexture).GetComponent<AssetBundleRefHolder>();
+		if ((Object)(object)component != (Object)null)
+		{
+			Object.Destroy((Object)(object)component);
+		}
+		LoadUITextureFinishedProcessor loadUITextureFinishedProcessor = new LoadUITextureFinishedProcessor();
+		loadUITextureFinishedProcessor._holder = uiTexture;
+		loadUITextureFinishedProcessor._callBack = _callBack;
+		loadUITextureFinishedProcessor._callBackFail = LoadUIWebTextureFailed;
+		int num = url.LastIndexOf('/') + 1;
+		string path = url.Substring(num, url.Length - num);
+		loadUITextureFinishedProcessor.assetName = Path.GetFileNameWithoutExtension(path);
+		loadUITextureFinishedProcessor.assetBundleName = "WebTexture/" + loadUITextureFinishedProcessor.assetName;
+		loadUITextureFinishedProcessor._resPath = url;
+		LoadObjectBundle(loadUITextureFinishedProcessor.assetBundleName, loadUITextureFinishedProcessor.assetName, loadUITextureFinishedProcessor);
+	}
+
+	private void LoadUIWebTextureFailed(LoadFinishedProcessor _params)
+	{
+		if (!((Object)(object)(_params as LoadUITextureFinishedProcessor)._holder == (Object)null) && CodeHotfix.Instance.IsEditorPlatform)
+		{
+			Object obj = Resources.Load(_params.assetBundleName);
+			Texture obj2 = (Texture)(object)((obj is Texture) ? obj : null);
+			_params._callBack((Object)(object)obj2, _params);
+		}
+	}
+}

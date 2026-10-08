@@ -1,0 +1,79 @@
+using System;
+using System.Collections;
+using UnityEngine;
+
+public class GoLifeTime : MonoBehaviour
+{
+	private Coroutine m_lifeTime;
+
+	private Action m_lifeCallback;
+
+	private IEnumerator WaitLifeTime(float lifeTime)
+	{
+		yield return (object)new WaitForSeconds(lifeTime);
+		m_lifeTime = null;
+		m_lifeCallback?.Invoke();
+		AddressableManager.Destroy(((Component)this).gameObject);
+	}
+
+	private void SetLifeTime(float lifeTime)
+	{
+		if (m_lifeTime != null)
+		{
+			((MonoBehaviour)this).StopCoroutine(m_lifeTime);
+		}
+		m_lifeTime = ((MonoBehaviour)this).StartCoroutine(WaitLifeTime(lifeTime));
+	}
+
+	private void CancelLifeTime()
+	{
+		if (m_lifeTime != null)
+		{
+			((MonoBehaviour)this).StopCoroutine(m_lifeTime);
+			m_lifeTime = null;
+		}
+	}
+
+	private void AddLifeCallback(Action cb)
+	{
+		m_lifeCallback = (Action)Delegate.Combine(m_lifeCallback, cb);
+	}
+
+	private void OnCached4Destroy()
+	{
+		m_lifeCallback = null;
+		if (m_lifeTime != null)
+		{
+			((MonoBehaviour)this).StopCoroutine(m_lifeTime);
+			m_lifeTime = null;
+		}
+	}
+
+	public static void Enable(GameObject go, float lifeTime)
+	{
+		GoLifeTime goLifeTime = default(GoLifeTime);
+		if (!go.TryGetComponent<GoLifeTime>(ref goLifeTime))
+		{
+			goLifeTime = go.AddComponent<GoLifeTime>();
+		}
+		goLifeTime.SetLifeTime(lifeTime);
+	}
+
+	public static void Disable(GameObject go)
+	{
+		GoLifeTime goLifeTime = default(GoLifeTime);
+		if (go.TryGetComponent<GoLifeTime>(ref goLifeTime))
+		{
+			goLifeTime.CancelLifeTime();
+		}
+	}
+
+	public static void AddCallback(GameObject go, Action cb)
+	{
+		GoLifeTime goLifeTime = default(GoLifeTime);
+		if (go.TryGetComponent<GoLifeTime>(ref goLifeTime))
+		{
+			goLifeTime.AddLifeCallback(cb);
+		}
+	}
+}

@@ -11,12 +11,13 @@ public partial class BusinessMain
     private string _starterStoryView = "", _starterNpcIntent = "", _starterPressedNpc = "";
     private readonly SourceClickGesture _starterNpcClick = new();
     private sealed record StarterStoryPending(string Id, ushort Opcode, long Epoch, uint Character, int Generation,
-        string MovementSession, long PositionRevision, long Revision, string Token, string NpcKey);
+        string MovementSession, long PositionRevision, long Revision, string Token, string NpcKey, ulong Sent = 0);
     internal Action<StarterStoryReply>? StarterStoryObservedForQa { get; set; }
     private static bool IsStarterStoryOpcode(ushort opcode) => opcode is >= StarterStoryOp.StateRequest and <= StarterStoryOp.Close or StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband;
     private void InitializeStarterStory()
     {
-        _ui.StarterStoryTalkRequested += TalkToNearestStarterNpc;
+        _ui.StarterJournalRequested += OpenTaskJournal;
+        _ui.StarterJournalNavigateRequested += NavigateTaskJournal;
         _ui.StarterStoryInventoryRequested += OpenStarterInventory;
         _ui.StarterStoryCloseRequested += () => CloseStarterStory();
         _ui.StarterStoryTaskRequested += CommitStarterTask;
@@ -51,7 +52,7 @@ public partial class BusinessMain
         var movement = _adventureMovement!;
         _pendingStarterStory = new(id, opcode, _starterStoryEpoch, _selected, _cachedBusinessState!.Generation, movement.Session,
             movement.PositionRevision, request is StarterStoryCommand command ? command.ExpectedRevision : request is StarterStoryOpenRequest open ? open.ExpectedRevision : request is StarterTownTeamRequest team ? team.ExpectedRevision : 0,
-            request is StarterStoryCommand commandToken ? commandToken.Session : "", request is StarterStoryOpenRequest npc ? npc.NpcKey : _starterStoryReply?.Menu?.NpcKey ?? "");
+            request is StarterStoryCommand commandToken ? commandToken.Session : "", request is StarterStoryOpenRequest npc ? npc.NpcKey : _starterStoryReply?.Menu?.NpcKey ?? "", Time.GetTicksMsec());
         _ui.SetStarterStoryBusy(true);
     }
     private void RequestStarterStoryState() { if (CanSendStarterStory(StarterStoryOp.StateRequest)) Send(StarterStoryOp.StateRequest, new EmptyRequest()); }
@@ -166,6 +167,8 @@ public partial class BusinessMain
             if (reply.Menu is { } shown) _ui.ShowStarterStoryMenu(shown, actor.Name, reply.State?.StarterTown);
             else { CloseStarterStory(false); _ui.SetAdventureNotice("交谈已结束，请重新与附近的人交谈"); }
         }
+        else if (_starterStoryView == "journal" && reply.State is { } journal)
+            _ui.ShowTaskJournal(journal, _adventureWorld?.Npcs ?? []);
         else if (_starterStoryView == "inventory" && reply.State is { } inventory && reply.InventoryContext is { } context)
             _ui.ShowStarterInventory(inventory, context);
         if (!changed && pending?.Opcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip or StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband)
@@ -186,6 +189,16 @@ public partial class BusinessMain
     private void ProcessStarterStory()
     {
         if (_starterStoryView == "") return;
+        // NpcMainWindow.RunFunc bounds its RPC at 5f. Retire presentation ownership,
+        // never infer failure or resend a possibly committed mutation with a new ID.
+        // A fresh reopen obtains server state; a late reply cannot own that window.
+        if (_pendingStarterStory is { } pending && unchecked(Time.GetTicksMsec() - pending.Sent) >= 5000)
+        {
+            bool readOnly = pending.Opcode is StarterStoryOp.StateRequest or StarterStoryOp.Open;
+            CloseStarterStory();
+            _ui.SetAdventureNotice(readOnly ? "交谈响应超时，请重新与对方交谈" : "尚未收到操作结果，请重新打开窗口核对服务器状态", true);
+            return;
+        }
         long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         if (_starterStoryReply?.Menu is { } menu && menu.ExpiresUnixMs <= now || _starterStoryView == "inventory" && _starterStoryReply?.InventoryContext is { } context && context.ExpiresUnixMs <= now)
         { CloseStarterStory(); _ui.SetAdventureNotice("窗口已过期，请重新打开", true); }
@@ -199,6 +212,7 @@ public partial class BusinessMain
         if (input is InputEventKey { Pressed: true, Echo: false } key && !_ui.TextFocused)
         {
             if (key.Keycode == Key.Escape && (_starterStoryView != "" || _ui.ModalOpen)) { CloseStarterStory(); GetViewport().SetInputAsHandled(); return true; }
+            if (key.Keycode == Key.F6) { OpenTaskJournal(); GetViewport().SetInputAsHandled(); return true; }
             if (key.Keycode is Key.I or Key.F4 or Key.F3) { OpenStarterInventory(); GetViewport().SetInputAsHandled(); return true; }
             if (key.Keycode == Key.E && !_ui.ModalOpen) { TalkToNearestStarterNpc(); GetViewport().SetInputAsHandled(); return true; }
         }

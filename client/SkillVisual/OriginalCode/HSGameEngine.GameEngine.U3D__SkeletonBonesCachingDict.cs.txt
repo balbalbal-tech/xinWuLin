@@ -1,0 +1,28 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace HSGameEngine.GameEngine.U3D
+{
+	public class SkeletonBonesCachingDict
+	{
+		private static Dictionary<string, Dictionary<string, int>> SkeletonBonesDict = new Dictionary<string, Dictionary<string, int>>();
+
+		public static Dictionary<string, int> CalcBonesDict(string skeletonName, GameObject skeletonObj)
+		{
+			Dictionary<string, int> value = new Dictionary<string, int>();
+			if (SkeletonBonesDict.TryGetValue(skeletonName, out value))
+			{
+				return value;
+			}
+			value = new Dictionary<string, int>();
+			Transform[] componentsInChildren = skeletonObj.GetComponentsInChildren<Transform>(true);
+			for (int i = 0; i < componentsInChildren.Length; i++)
+			{
+				Transform val = componentsInChildren[i];
+				value[((Object)val).name] = i;
+			}
+			SkeletonBonesDict[skeletonName] = value;
+			return value;
+		}
+	}
+}

@@ -1,0 +1,322 @@
+using UnityEngine;
+
+public class EffectEventDelegate
+{
+	public static bool s_bRainy;
+
+	public static void ParseRenderSfx(GameObject gameObject, string[] commands)
+	{
+	}
+
+	public static void ParseAttackSoundSfx(GameObject gameObject, string[] commands)
+	{
+		//IL_0093: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		if (commands.Length < 3)
+		{
+			return;
+		}
+		PlayerController component = ((Component)gameObject.transform.parent).gameObject.GetComponent<PlayerController>();
+		if (component != null && !((Object)(object)Hero.Instance.Controller.gameObject != (Object)(object)((Component)gameObject.transform.parent).gameObject) && component != null)
+		{
+			if (component.GetTargetNew() == ObjGUID.ObjGUID_NULL)
+			{
+				AppGame.Instance.PlayAudio(commands[1], bCutScene: false, gameObject.transform.position);
+			}
+			else
+			{
+				AppGame.Instance.PlayAudio(commands[2], bCutScene: false, gameObject.transform.position);
+			}
+		}
+	}
+
+	public static void ParseSoundSfx(GameObject gameObject, string[] commands)
+	{
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ca: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		if (commands.Length < 2)
+		{
+			return;
+		}
+		if ((Object)(object)gameObject.GetComponent<CutScene>() != (Object)null)
+		{
+			AppGame.Instance.PlayAudio(commands[1], bCutScene: true, gameObject.transform.position);
+			return;
+		}
+		PlayerController componentInParent = gameObject.GetComponentInParent<PlayerController>();
+		if (CutSceneManager.Instance.IsPlayCutScene() && CutSceneManager.Instance.IsHeroBody() && componentInParent != null && componentInParent == Hero.Instance.Controller)
+		{
+			AppGame.Instance.PlayAudio(commands[1], bCutScene: true, gameObject.transform.position);
+		}
+		else
+		{
+			if (componentInParent != null && componentInParent != Hero.Instance.Controller)
+			{
+				return;
+			}
+			if (commands[1].Contains("enemy_hurt"))
+			{
+				if (!AudioController.IsPlaying(commands[1]))
+				{
+					AppGame.Instance.PlayAudio(commands[1], bCutScene: false, gameObject.transform.position);
+				}
+			}
+			else
+			{
+				AppGame.Instance.PlayAudio(commands[1], bCutScene: false, gameObject.transform.position);
+			}
+		}
+	}
+
+	public static void ParseSoundMusic(GameObject gameObject, string[] commands)
+	{
+		if (commands.Length >= 4)
+		{
+			float result = 0f;
+			float.TryParse(commands[3], out result);
+			float result2 = 1f;
+			float.TryParse(commands[2], out result2);
+			AudioController.PlayMusic(DataManager.GetAudioClipById(uint.Parse(commands[1])), result2, 0f, result);
+		}
+		else if (commands.Length >= 3)
+		{
+			float result3 = 1f;
+			float.TryParse(commands[2], out result3);
+			AudioController.PlayMusic(DataManager.GetAudioClipById(uint.Parse(commands[1])), result3);
+		}
+		else if (commands.Length >= 2)
+		{
+			AudioController.PlayMusic(DataManager.GetAudioClipById(uint.Parse(commands[1])));
+		}
+	}
+
+	public static void ParsePreventMove(GameObject gameObject, string[] commands)
+	{
+		PlayerController component = ((Component)gameObject.transform.parent).gameObject.GetComponent<PlayerController>();
+		if (component != null && !((Object)(object)Hero.Instance.Controller.gameObject != (Object)(object)((Component)gameObject.transform.parent).gameObject) && commands.Length >= 2)
+		{
+			float num = float.Parse(commands[1]);
+			if (num != 0f)
+			{
+				component.PreventMove(num);
+			}
+		}
+	}
+
+	public static void ParseShake(GameObject go, string[] commands)
+	{
+		//IL_00d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0117: Unknown result type (might be due to invalid IL or missing references)
+		//IL_011c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+		if (commands.Length == 5 && !((Object)(object)go.transform.parent == (Object)null) && !((Object)(object)go.transform.parent.parent == (Object)null) && !((Object)(object)Hero.Instance.Controller.gameObject != (Object)(object)((Component)go.transform.parent.parent).gameObject))
+		{
+			float swing = float.Parse(commands[1]);
+			int count = int.Parse(commands[2]);
+			float time = float.Parse(commands[3]);
+			int num = int.Parse(commands[4]);
+			SShakeScreen prarm = new SShakeScreen
+			{
+				curIndex = 0,
+				curTime = 0f,
+				bOpened = true,
+				swing = swing,
+				count = count,
+				time = time
+			};
+			switch (num)
+			{
+			case 1:
+				prarm.vecDirection = new Vector3(0f, -1f, 0f);
+				break;
+			case 2:
+				prarm.vecDirection = Hero.Instance.Controller.transform.right;
+				break;
+			case 3:
+				prarm.vecDirection = -Hero.Instance.Controller.transform.forward;
+				break;
+			}
+			((Vector3)(ref prarm.vecDirection)).Normalize();
+			if ((Object)(object)CameraController.Instance != (Object)null)
+			{
+				CameraController.Instance.OpenSfxShakeScreen(prarm);
+			}
+		}
+	}
+
+	public static void ParseFightShake(GameObject go, string[] commands)
+	{
+		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0090: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+		if (commands.Length == 6 && !((Object)(object)go.transform.parent == (Object)null) && !((Object)(object)go.transform.parent.parent == (Object)null) && !((Object)(object)Hero.Instance.Controller.gameObject != (Object)(object)((Component)go.transform.parent.parent).gameObject))
+		{
+			int nPreSwing = int.Parse(commands[2]);
+			int nShakeSwing = int.Parse(commands[3]);
+			SShakeFightScreen prarm = new SShakeFightScreen
+			{
+				vecDirection = -Hero.Instance.Controller.transform.forward
+			};
+			((Vector3)(ref prarm.vecDirection)).Normalize();
+			prarm.nPreSwing = nPreSwing;
+			prarm.nShakeSwing = nShakeSwing;
+			prarm.nPreFrame = int.Parse(commands[1]);
+			prarm.nPreCurFrame = 0f;
+			prarm.nPostTime = 100;
+			prarm.bOpened = true;
+			prarm.nShakeState = 0;
+			if ((Object)(object)CameraController.Instance != (Object)null)
+			{
+				CameraController.Instance.OpenSfxShakeFightScreen(prarm);
+			}
+		}
+	}
+
+	public static void ParseApplyFlySpeed(GameObject gameObject, string[] param)
+	{
+		PlayerController componentInParent = gameObject.GetComponentInParent<PlayerController>();
+		if (!(componentInParent == null) && !(componentInParent.Guid != Hero.Instance.Guid) && param.Length > 1)
+		{
+			_ = param[1].Split('_').Length;
+			_ = 3;
+		}
+	}
+
+	public static void PraseSfx(GameObject gameObject, string[] param)
+	{
+		PlayerController componentInParent = gameObject.GetComponentInParent<PlayerController>();
+		if (GameSetting.Instance.m_bHideVFX && componentInParent != null && componentInParent.Guid != Hero.Instance.Guid)
+		{
+			return;
+		}
+		GameObject val = null;
+		if (param.Length > 1)
+		{
+			_ = param[1];
+			if (param.Length > 2)
+			{
+				_ = param[2] == "true";
+			}
+			if (param.Length > 3)
+			{
+				string text = param[3];
+				val = ((!(text == "self")) ? UnityUtils.GetGameObjectInDescendants(gameObject, text) : gameObject);
+			}
+			if ((Object)(object)val == (Object)null)
+			{
+				val = gameObject;
+				Debug.Log((object)"WARNING!!! dummy not found");
+			}
+		}
+	}
+
+	public static void FootStep(GameObject go, string[] param)
+	{
+		//IL_00b3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+		if (param.Length <= 1)
+		{
+			return;
+		}
+		string name = param[1];
+		if ((Object)(object)go.transform.parent == (Object)null || (Object)(object)go.transform.parent.parent == (Object)null || (Object)(object)Hero.Instance.Controller.gameObject != (Object)(object)((Component)go.transform.parent.parent).gameObject)
+		{
+			return;
+		}
+		PlayerController component = ((Component)go.transform.parent.parent).gameObject.GetComponent<PlayerController>();
+		if (component != null)
+		{
+			GameObject val = null;
+			if (component.IsInWater)
+			{
+				val = UnityUtils.GetGameObjectInDescendants(go, name);
+			}
+			if (component.IsInWater && (Object)(object)val != (Object)null)
+			{
+				Vector3 position = val.transform.position;
+				position.y = component.GetWaterHeight();
+				EffectManager.Instance.PlayEffect("sfx_youyong_caishui", null, follow: false, position, val.transform.rotation, Vector3.one);
+			}
+		}
+	}
+
+	public static void ParseAnimComponent(GameObject go, string[] param)
+	{
+		if (((Component)go.transform.parent.parent).gameObject.GetComponent<PlayerController>() != null && !((Object)(object)Hero.Instance.Controller.gameObject != (Object)(object)((Component)go.transform.parent.parent).gameObject))
+		{
+			Hero.Instance.Controller.m_AnimationComponent.OnAnimEvent(param);
+		}
+	}
+
+	public static void ParseStill(GameObject go, string[] param)
+	{
+		if (((Component)go.transform.parent.parent).gameObject.GetComponent<PlayerController>() != null && !((Object)(object)Hero.Instance.Controller.gameObject != (Object)(object)((Component)go.transform.parent.parent).gameObject))
+		{
+			AppGame.Instance.StartTimeSlow(float.Parse(param[1]), float.Parse(param[2]));
+		}
+	}
+
+	public static void ParseEvent(GameObject gameObject, string eventName)
+	{
+		string[] array = eventName.Split('|');
+		if (array.Length != 0)
+		{
+			if (array[0] == "playsfx")
+			{
+				PraseSfx(gameObject, array);
+			}
+			else if (array[0] == "footstep")
+			{
+				FootStep(gameObject, array);
+			}
+			else if (array[0] == "shakeFightScreen")
+			{
+				ParseFightShake(gameObject, array);
+			}
+			else if (array[0] == "musicsfx")
+			{
+				ParseSoundMusic(gameObject, array);
+			}
+			else if (array[0] == "shakeScreen")
+			{
+				ParseShake(gameObject, array);
+			}
+			else if (array[0] == "preventMove")
+			{
+				ParsePreventMove(gameObject, array);
+			}
+			else if (array[0] == "soundSfx")
+			{
+				ParseSoundSfx(gameObject, array);
+			}
+			else if (array[0] == "ParseAttackSoundSfx")
+			{
+				ParseAttackSoundSfx(gameObject, array);
+			}
+			else if (array[0] == "ParseRenderSfx")
+			{
+				ParseRenderSfx(gameObject, array);
+			}
+			else if (array[0] == "AnimationComponent")
+			{
+				ParseAnimComponent(gameObject, array);
+			}
+			else if (array[0] == "Still")
+			{
+				ParseStill(gameObject, array);
+			}
+			else if (array[0].Equals("applyflyspeed"))
+			{
+				ParseApplyFlySpeed(gameObject, array);
+			}
+		}
+	}
+}

@@ -1,0 +1,96 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SortingOrderCtrl : MonoBehaviour
+{
+	private class InAreaObjInfo
+	{
+		private Renderer[] m_rendererArr;
+
+		private List<string> m_oldLayerName;
+
+		private List<int> m_oldOrder;
+
+		public InAreaObjInfo(Renderer[] rendererArr)
+		{
+			m_rendererArr = rendererArr;
+			m_oldLayerName = new List<string>();
+			m_oldOrder = new List<int>();
+			if (m_rendererArr != null)
+			{
+				Renderer[] rendererArr2 = m_rendererArr;
+				foreach (Renderer val in rendererArr2)
+				{
+					m_oldLayerName.Add(val.sortingLayerName);
+					m_oldOrder.Add(val.sortingOrder);
+				}
+			}
+		}
+
+		public void SetSortingLayer(string layerName, int order)
+		{
+			if (m_rendererArr != null)
+			{
+				Renderer[] rendererArr = m_rendererArr;
+				foreach (Renderer obj in rendererArr)
+				{
+					obj.sortingLayerName = layerName;
+					obj.sortingOrder = order;
+				}
+			}
+		}
+
+		public void RevertSortingLayer()
+		{
+			if (m_rendererArr != null)
+			{
+				int num = 0;
+				Renderer[] rendererArr = m_rendererArr;
+				foreach (Renderer obj in rendererArr)
+				{
+					obj.sortingLayerName = m_oldLayerName[num];
+					obj.sortingOrder = m_oldOrder[num];
+					num++;
+				}
+			}
+		}
+	}
+
+	public string m_tgtLayerName = "modle";
+
+	private Dictionary<Collider, InAreaObjInfo> m_inAreaInfoDic = new Dictionary<Collider, InAreaObjInfo>();
+
+	private void OnDisable()
+	{
+		foreach (KeyValuePair<Collider, InAreaObjInfo> item in m_inAreaInfoDic)
+		{
+			item.Value.RevertSortingLayer();
+		}
+		m_inAreaInfoDic.Clear();
+	}
+
+	private void OnTriggerEnter(Collider other)
+	{
+		if (m_inAreaInfoDic.ContainsKey(other))
+		{
+			Debug.LogError((object)string.Concat("collider", other, " is already exist"));
+			return;
+		}
+		InAreaObjInfo inAreaObjInfo = new InAreaObjInfo(((Component)((Component)other).gameObject.transform.parent).GetComponentsInChildren<Renderer>());
+		inAreaObjInfo.SetSortingLayer(m_tgtLayerName, 32767);
+		m_inAreaInfoDic.Add(other, inAreaObjInfo);
+	}
+
+	private void OnTriggerExit(Collider other)
+	{
+		if (m_inAreaInfoDic.TryGetValue(other, out var value))
+		{
+			value.RevertSortingLayer();
+			m_inAreaInfoDic.Remove(other);
+		}
+	}
+
+	private void OnTriggerEnter2D(Collider2D collision)
+	{
+	}
+}

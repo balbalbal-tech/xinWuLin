@@ -1,0 +1,35 @@
+using System.Collections.Generic;
+
+public class Spell_Cast_Sub : BinaryHelper.ISerializable
+{
+	public uint spellId;
+
+	public List<uint> subskill;
+
+	public static TableDriverType GetTableDriverType()
+	{
+		return TableDriverType.Hash;
+	}
+
+	public static string GetTableName()
+	{
+		return "auto_spell_cast_sub";
+	}
+
+	public ulong GetTableKeyValue()
+	{
+		return spellId;
+	}
+
+	public virtual void LoadFromBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.ReadFromBuffer(out spellId, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out subskill, buffer);
+	}
+
+	public virtual void SaveToBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.WriteToBuffer(spellId, buffer);
+		BinaryHelper.SequenceWriteToBuffer(subskill, buffer);
+	}
+}

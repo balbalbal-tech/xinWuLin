@@ -1,0 +1,71 @@
+using System;
+using System.Collections;
+using UnityEngine;
+
+public class DelayRoutine : ComponentBase
+{
+	private class CoroutineHolder : MonoBehaviour
+	{
+	}
+
+	private static DelayRoutine m_instance;
+
+	private GameObject m_go;
+
+	private CoroutineHolder m_holder;
+
+	public static DelayRoutine Instance => m_instance ?? (m_instance = MapState.Instance.GetComponent<DelayRoutine>());
+
+	private IEnumerator Invoke_co(Action action, float time)
+	{
+		yield return (object)new WaitForSeconds(time);
+		action();
+	}
+
+	private IEnumerator InvokeLoop_co(Action action, float time)
+	{
+		while (true)
+		{
+			yield return (object)new WaitForSeconds(time);
+			action();
+		}
+	}
+
+	public Coroutine Add(float time, Action action)
+	{
+		CheckCoroutineHolder();
+		return ((MonoBehaviour)m_holder).StartCoroutine(Invoke_co(action, time));
+	}
+
+	public Coroutine AddLoop(float time, Action action)
+	{
+		CheckCoroutineHolder();
+		return ((MonoBehaviour)m_holder).StartCoroutine(InvokeLoop_co(action, time));
+	}
+
+	public void Stop(Coroutine routine)
+	{
+		((MonoBehaviour)m_holder).StopCoroutine(routine);
+	}
+
+	private void CheckCoroutineHolder()
+	{
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Expected O, but got Unknown
+		if ((Object)(object)m_go == (Object)null)
+		{
+			m_go = new GameObject("DelayRoutine");
+			m_holder = m_go.AddComponent<CoroutineHolder>();
+		}
+	}
+
+	public override bool Reset()
+	{
+		if ((Object)(object)m_go != (Object)null)
+		{
+			Object.Destroy((Object)(object)m_go);
+			m_go = null;
+		}
+		return true;
+	}
+}

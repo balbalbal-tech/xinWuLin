@@ -183,7 +183,7 @@ public partial class BusinessMain : Node
         var connection = _connection; long generation = _connectionGeneration;
         if (connection.Notices.TryDequeue(out _)) { ConnectionLost(); return; }
         while (ReferenceEquals(connection, _connection) && generation == _connectionGeneration && connection.Incoming.TryDequeue(out var packet)) Handle(packet);
-        ProcessAdventureWorld(delta); ProcessStarterStory(); ProcessStarterTraining(); ProcessNoviceHunting(); ProcessOrdinaryGrowth(); ProcessOrdinaryCrafting(); ProcessOrdinaryStorage();
+        ProcessActiveSkillCooldown(); ProcessAdventureWorld(delta); ProcessStarterStory(); ProcessStarterTraining(); ProcessNoviceHunting(); ProcessOrdinaryGrowth(); ProcessOrdinaryCrafting(); ProcessOrdinaryStorage();
         _adventure.SetStarterTrainingLabelsVisible(_inAdventure && _ui.Page=="adventure" && !_ui.ModalOpen);
         _adventure.SetNoviceHuntingLabelsVisible(_inAdventure && _ui.Page=="adventure" && !_ui.ModalOpen);
     }

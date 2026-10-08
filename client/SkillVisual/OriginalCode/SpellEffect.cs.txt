@@ -1,0 +1,572 @@
+using System;
+using CodeShare;
+using UnityEngine;
+using XftWeapon;
+
+public class SpellEffect
+{
+	public int m_curSpellState;
+
+	public int m_defaultSpellState;
+
+	public ObjGUID m_casterGuid;
+
+	public ObjGUID m_targetGuid;
+
+	public Vector3 m_targetPos;
+
+	public int m_keyValue;
+
+	public ParserCache.SfxCfg m_sfxCfg;
+
+	public long m_sfxHandle;
+
+	public int m_comboIndex;
+
+	public Action<long> CbPlaySuc;
+
+	public Action<Transform> m_DestroyCb;
+
+	private float mTimeToLife;
+
+	private Transform m_sfxGo;
+
+	private float mSpeed;
+
+	private bool m_isForceNoRotation;
+
+	private float mTempTime;
+
+	private Vector3 mInitPos;
+
+	private Vector3 mTargetPos;
+
+	public SpellEffect()
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		mInitPos = Vector3.zero;
+		mTargetPos = Vector3.zero;
+		base._002Ector();
+	}
+
+	public void PlayFollowMultiSfx(string sfxName, ObjGUID targetGuid, float time, float speed, AttackPosition ap)
+	{
+		//IL_0042: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0054: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ed: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+		GameObject gameObject = AppGame.Instance.GetGameObject(targetGuid);
+		if ((Object)(object)gameObject == (Object)null)
+		{
+			return;
+		}
+		m_curSpellState = 0;
+		m_sfxHandle = EffectManager.Instance.PlayEffect(sfxName, ap.startPos, Quaternion.LookRotation(gameObject.transform.position - ap.startPos));
+		if (!int.TryParse(sfxName, out var _))
+		{
+			return;
+		}
+		EffectProxy effectById = EffectManager.Instance.GetEffectById(m_sfxHandle);
+		if ((Object)(object)effectById != (Object)null)
+		{
+			effectById.NotRemoveByDurationTime();
+			mTimeToLife = 10f;
+			m_sfxGo = ((Component)effectById).transform;
+			m_sfxGo.Translate(new Vector3(ap.offsetx, 0f, ap.offsetz));
+			m_sfxGo.rotation = LocatableController.AmendQuat * m_sfxGo.rotation;
+			mTargetPos = gameObject.transform.position;
+			Tools.DelayToInvokeDo(delegate
+			{
+				mSpeed = speed;
+				mTimeToLife = time / 1000f;
+			}, (float)(ap.workTime - ap.appearTime) / 1000f);
+		}
+	}
+
+	public void PlayLineMissileSfx(SpellMissileInfo.Missile missileProto, float time, float speed, AttackPosition ap, Vector3 targetPos, bool isBackLine, Vector3 worldUp, LocatableController lc = null, Action<Transform> cb = null)
+	{
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		string instSfx = missileProto.instSfx;
+		m_curSpellState = 0;
+		mTimeToLife = 10f;
+		AddressableManager.Instance.Instantiate(instSfx, AppGame.Instance._UnitRoot, delegate(GameObject obj)
+		{
+			//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0043: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0118: Unknown result type (might be due to invalid IL or missing references)
+			//IL_019f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a4: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01a5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ab: Unknown result type (might be due to invalid IL or missing references)
+			//IL_021a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0234: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0239: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01ff: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0204: Unknown result type (might be due to invalid IL or missing references)
+			//IL_029b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0289: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02a0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ac: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0318: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02c8: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02ed: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f2: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02f7: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02fc: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0301: Unknown result type (might be due to invalid IL or missing references)
+			//IL_030b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0310: Unknown result type (might be due to invalid IL or missing references)
+			//IL_031d: Unknown result type (might be due to invalid IL or missing references)
+			m_DestroyCb = cb;
+			m_sfxGo = obj.transform;
+			if (m_curSpellState == -1)
+			{
+				Destroy();
+			}
+			else
+			{
+				GameObject val = null;
+				Vector3 zero = Vector3.zero;
+				if ((missileProto.attachName != null || missileProto.attachName != string.Empty) && lc != null && missileProto.attachName != null && lc is UnitController && (lc as UnitController).allGOs.TryGetValue(missileProto.attachName, out var value))
+				{
+					val = value;
+				}
+				if ((Object)(object)val != (Object)null)
+				{
+					zero.x = val.transform.position.x - ap.startPos.x;
+					zero.y = val.transform.position.y - ap.startPos.y;
+					zero.z = val.transform.position.z - ap.startPos.z;
+				}
+				Vector3 v = default(Vector3);
+				((Vector3)(ref v))._002Ector(ap.offsetx, 0f, ap.offsetz);
+				vector3f.rotateXZBy(ref v, in ap.startDir);
+				if ((Object)(object)val == (Object)null)
+				{
+					ap.startPos.z += 0.5f;
+				}
+				m_sfxGo.position = ap.startPos + v + zero;
+				bool flag = false;
+				if ((Object)(object)((Component)m_sfxGo).GetComponent<EffectInstance>() != (Object)null)
+				{
+					flag = ((Component)m_sfxGo).GetComponent<EffectInstance>().GetCanRotate();
+				}
+				if (!flag)
+				{
+					m_sfxGo.rotation = Quaternion.LookRotation(ap.startDir, worldUp);
+				}
+				Transform sfxGo = m_sfxGo;
+				sfxGo.eulerAngles += new Vector3(0f, ap.dir, 0f);
+				if (ap.scale != 0f)
+				{
+					((Component)m_sfxGo).GetComponent<EffectInstance>()?.SetScale(ap.scale);
+				}
+				mInitPos = (isBackLine ? m_sfxGo.position : Vector3.zero);
+				mTargetPos = ((targetPos != Vector3.zero) ? targetPos : (m_sfxGo.position + Quaternion.Euler(0f, ap.dir, 0f) * Quaternion.LookRotation(ap.startDir) * Vector3.forward * 10f));
+				Tools.DelayToInvokeDo(delegate
+				{
+					mSpeed = speed;
+					mTimeToLife = time / 1000f;
+				}, (float)(ap.workTime - ap.appearTime) / 1000f);
+			}
+		});
+	}
+
+	public void PlayDefaultMissileSfx(string sfxName, float time, Vector3 startPos, Vector3 startDir)
+	{
+		//IL_001b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0023: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		m_curSpellState = 0;
+		mTimeToLife = time / 1000f;
+		m_sfxHandle = EffectManager.Instance.PlayEffect(sfxName, startPos, LocatableController.AmendQuat * Quaternion.LookRotation(startDir));
+	}
+
+	public void RemoveMissileSfx()
+	{
+		m_curSpellState = -1;
+	}
+
+	public void PlayMultiStageAttackEffect(string sfx, AttackPosition ap, Vector3 targetPos)
+	{
+		string[] array = sfx.Split('|');
+		m_curSpellState = 0;
+		if (array.Length > 1)
+		{
+			mTimeToLife = (float)int.Parse(array[1]) / 1000f;
+		}
+		AddressableManager.Instance.Instantiate(array[0], AppGame.Instance._UnitRoot, delegate(GameObject go)
+		{
+			//IL_0040: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+			//IL_008a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0095: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+			Vector3 v = default(Vector3);
+			((Vector3)(ref v))._002Ector(ap.offsetx, 0f, ap.offsetz);
+			vector3f.rotateXZBy(ref v, in ap.startDir);
+			go.transform.position = ap.startPos + v;
+			bool flag = false;
+			if ((Object)(object)go.GetComponent<EffectInstance>() != (Object)null)
+			{
+				flag = go.GetComponent<EffectInstance>().GetCanRotate();
+			}
+			if (!flag)
+			{
+				go.transform.rotation = Quaternion.Euler(0f, ap.dir, 0f) * Quaternion.LookRotation(ap.startDir);
+			}
+		});
+	}
+
+	public SpellEffect(ObjGUID casterGuid, ParserCache.SfxCfg sfxCfg, int state, int key, int comboIndex, ObjGUID targetGuid = default(ObjGUID), Vector3 targepos = default(Vector3))
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		mInitPos = Vector3.zero;
+		mTargetPos = Vector3.zero;
+		base._002Ector();
+		m_sfxCfg = sfxCfg;
+		m_sfxHandle = -1L;
+		m_casterGuid = casterGuid;
+		m_targetGuid = targetGuid;
+		m_curSpellState = -1;
+		m_defaultSpellState = state;
+		m_comboIndex = comboIndex;
+		m_targetPos = targepos;
+		m_keyValue = key;
+	}
+
+	public void Init()
+	{
+		SetSpellState(m_defaultSpellState);
+	}
+
+	public void Destroy()
+	{
+		if ((Object)(object)m_sfxGo != (Object)null)
+		{
+			m_DestroyCb?.Invoke(m_sfxGo);
+			m_DestroyCb = null;
+			AddressableManager.Destroy(((Component)m_sfxGo).gameObject);
+		}
+		m_sfxGo = null;
+		CbPlaySuc = null;
+		m_curSpellState = -1;
+		m_isForceNoRotation = false;
+	}
+
+	public bool IsFinished()
+	{
+		return m_curSpellState < 0;
+	}
+
+	public void Update()
+	{
+		//IL_008d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0092: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0048: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0053: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0058: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010d: Unknown result type (might be due to invalid IL or missing references)
+		if (m_curSpellState == -1)
+		{
+			return;
+		}
+		if ((Object)(object)m_sfxGo != (Object)null && mSpeed > 0f)
+		{
+			m_sfxGo.position = Vector3.MoveTowards(m_sfxGo.position, mTargetPos, mSpeed * Time.deltaTime);
+			if (mInitPos == Vector3.zero && Vector3.Distance(m_sfxGo.position, mTargetPos) <= 0.001f)
+			{
+				mTimeToLife = 0f;
+			}
+		}
+		if (mInitPos == Vector3.zero)
+		{
+			mTimeToLife -= Time.deltaTime;
+		}
+		else if (mTempTime < mTimeToLife)
+		{
+			mTempTime += Time.deltaTime;
+		}
+		else
+		{
+			mTargetPos = mInitPos;
+			mInitPos = Vector3.zero;
+		}
+		if (mTimeToLife <= 0f)
+		{
+			m_curSpellState = -1;
+		}
+		if (m_isForceNoRotation)
+		{
+			m_sfxGo.rotation = Quaternion.identity;
+		}
+	}
+
+	public void SetSpellState(int state)
+	{
+		if (m_curSpellState != state)
+		{
+			mTimeToLife = float.MaxValue;
+			m_curSpellState = state;
+			if ((bool)AppGame.Instance.GetController<LocatableController>(m_casterGuid))
+			{
+				SetEffect(m_sfxCfg);
+			}
+		}
+	}
+
+	public void SetEffect(ParserCache.SfxCfg sfxCfg)
+	{
+		//IL_0104: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0224: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0229: Unknown result type (might be due to invalid IL or missing references)
+		LocatableController controller = AppGame.Instance.GetController<LocatableController>(m_casterGuid);
+		if (ObjectDef.IS_TYPE(m_casterGuid.TID, 11u) && GameSetting.Instance.m_bHideVFX && !(Hero.Instance.Guid == m_casterGuid))
+		{
+			return;
+		}
+		string sfxName = sfxCfg.sfxNames[m_comboIndex];
+		LocatableController target = null;
+		if (sfxCfg.targetName == "self")
+		{
+			target = controller;
+		}
+		else if (sfxCfg.targetName == "target" || sfxCfg.targetName == "targetpos")
+		{
+			target = AppGame.Instance.GetLocatableController(m_targetGuid);
+		}
+		if (target == null)
+		{
+			if (m_targetPos.x < 2.1474836E+09f && m_targetPos != default(Vector3))
+			{
+				AddressableManager.Instance.Instantiate(sfxName, AppGame.Instance._UnitRoot, delegate(GameObject sfxObj)
+				{
+					//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+					//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+					//IL_004a: Unknown result type (might be due to invalid IL or missing references)
+					OnSfxLoadFinish(sfxObj, sfxCfg.isNoRotation, target, m_targetPos, sfxCfg.offset, sfxCfg.scale, sfxCfg.duration, sfxCfg.rotation, sfxCfg.offsetDir, isFollow: false);
+				});
+			}
+			return;
+		}
+		GameObject sfxTarget = null;
+		if (sfxCfg.attachName != null && target is UnitController && (target as UnitController).allGOs.TryGetValue(sfxCfg.attachName, out var value))
+		{
+			sfxTarget = value;
+		}
+		else
+		{
+			if (sfxCfg.attachName != null && target is PlayerController && (target as PlayerController).allGOs.Count == 0)
+			{
+				Tools.DelayToInvokeDo(delegate
+				{
+					SetEffect(sfxCfg);
+				}, 0.75f);
+				return;
+			}
+			sfxTarget = (((Object)(object)target.m_MeshObject != (Object)null) ? target.m_MeshObject : target.gameObject);
+		}
+		if ((Object)(object)sfxTarget == (Object)null)
+		{
+			return;
+		}
+		Vector3 position = sfxTarget.transform.position;
+		Tools.DelayToInvokeDo(delegate
+		{
+			//IL_017d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0182: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00ab: Unknown result type (might be due to invalid IL or missing references)
+			if (sfxCfg.isFollow)
+			{
+				if (sfxCfg.delayTimeGetPos)
+				{
+					if (target is UnitController && (target as UnitController).allGOs.TryGetValue(sfxCfg.attachName, out var value2))
+					{
+						sfxTarget = value2;
+					}
+					else
+					{
+						sfxTarget = (((Object)(object)target.m_MeshObject == (Object)null) ? target.gameObject : target.m_MeshObject);
+					}
+					if ((Object)(object)sfxTarget == (Object)null)
+					{
+						return;
+					}
+					position = sfxTarget.transform.position;
+				}
+				AddressableManager.Instance.Instantiate(sfxName, sfxTarget, delegate(GameObject sfxObj)
+				{
+					//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+					//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+					//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+					OnSfxLoadFinish(sfxObj, sfxCfg.isNoRotation, target, position, sfxCfg.offset, sfxCfg.scale, sfxCfg.duration, sfxCfg.rotation, sfxCfg.offsetDir, isFollow: true);
+				});
+			}
+			else
+			{
+				if (sfxCfg.delayTimeGetPos)
+				{
+					if (target is UnitController && (target as UnitController).allGOs.TryGetValue(sfxCfg.attachName, out var value3))
+					{
+						sfxTarget = value3;
+					}
+					else
+					{
+						sfxTarget = (((Object)(object)target.m_MeshObject == (Object)null) ? target.gameObject : target.m_MeshObject);
+					}
+					if ((Object)(object)sfxTarget == (Object)null)
+					{
+						return;
+					}
+					position = sfxTarget.transform.position;
+				}
+				AddressableManager.Instance.Instantiate(sfxName, AppGame.Instance._UnitRoot, delegate(GameObject sfxObj)
+				{
+					//IL_0019: Unknown result type (might be due to invalid IL or missing references)
+					//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+					//IL_0045: Unknown result type (might be due to invalid IL or missing references)
+					OnSfxLoadFinish(sfxObj, sfxCfg.isNoRotation, target, position, sfxCfg.offset, sfxCfg.scale, sfxCfg.duration, sfxCfg.rotation, sfxCfg.offsetDir, isFollow: false);
+				});
+			}
+		}, (float)sfxCfg.delayTime / 1000f);
+	}
+
+	private void OnSfxLoadFinish(GameObject sfxObj, bool noRotation, LocatableController sfxTarget, Vector3 position, Vector3 offset, float scale, int sfxDuration, Vector3 Quat, float offsetvalue, bool isFollow)
+	{
+		//IL_001c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_001e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0059: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0072: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ac: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
+		m_isForceNoRotation = noRotation;
+		if (noRotation)
+		{
+			sfxObj.transform.rotation = Quaternion.identity;
+		}
+		else if (Quat != Vector3.zero)
+		{
+			float num = Quat.x;
+			if (sfxTarget.DirectionReal.x < 0f)
+			{
+				num = Quat.x * -1f;
+			}
+			sfxObj.transform.rotation = Quaternion.Euler(num, Quat.y, Quat.z) * sfxTarget.RotationReal;
+		}
+		else
+		{
+			sfxObj.transform.localRotation = Quaternion.identity;
+		}
+		if (offsetvalue != 0f)
+		{
+			Transform transform = sfxObj.transform;
+			Vector3 val = position + offset;
+			Vector3 directionReal = sfxTarget.DirectionReal;
+			transform.position = val + ((Vector3)(ref directionReal)).normalized * offsetvalue;
+		}
+		else
+		{
+			sfxObj.transform.position = position + offset;
+		}
+		if (isFollow)
+		{
+			sfxObj.transform.localPosition = Vector3.zero;
+		}
+		if (scale != 0f)
+		{
+			sfxObj.transform.localScale = Vector3.one * scale;
+		}
+		if (sfxDuration != 0)
+		{
+			Tools.DelayToInvokeDo(delegate
+			{
+				m_curSpellState = -1;
+			}, (float)sfxDuration / 1000f);
+		}
+		GoLifeTime.AddCallback(sfxObj, delegate
+		{
+			m_curSpellState = -1;
+		});
+		m_sfxGo = sfxObj.transform;
+		EffectInstance component = sfxObj.GetComponent<EffectInstance>();
+		if (Object.op_Implicit((Object)(object)component) && scale != 0f)
+		{
+			component.SetScale(scale);
+		}
+		ParticleSystem[] componentsInChildren = sfxObj.GetComponentsInChildren<ParticleSystem>(true);
+		for (int num2 = 0; num2 < componentsInChildren.Length; num2++)
+		{
+			ParticleSystemRenderer component2 = ((Component)componentsInChildren[num2]).GetComponent<ParticleSystemRenderer>();
+			if ((Object)(object)component2 != (Object)null)
+			{
+				((Renderer)component2).sortingLayerName = "modle";
+				((Renderer)component2).sortingOrder = 0;
+			}
+		}
+		XWeaponTrail componentInChildren = sfxObj.GetComponentInChildren<XWeaponTrail>(true);
+		if (Object.op_Implicit((Object)(object)componentInChildren))
+		{
+			((Component)componentInChildren).transform.localPosition = Vector3.zero;
+			componentInChildren.Activate();
+		}
+	}
+}

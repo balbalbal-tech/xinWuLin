@@ -1,0 +1,657 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class AnimationComponent : MonoSimpleAdapter
+{
+	public enum ANIM_TYPE
+	{
+		ANIM_BODY,
+		ANIM_MOUNT,
+		ANIM_COUNT
+	}
+
+	public enum WEAPON_TYPE
+	{
+		None,
+		Shuangdao,
+		Anqi,
+		Jian,
+		Qiang,
+		Lingji,
+		Count
+	}
+
+	public Animation[] m_animations;
+
+	public Animation[] m_animationParts = (Animation[])(object)new Animation[2];
+
+	private STATE_ID m_curState;
+
+	[HideInInspector]
+	public string m_curAnimString = "";
+
+	[HideInInspector]
+	public bool m_bOnlyPlayCutSceneAnim;
+
+	[HideInInspector]
+	public bool m_bCurStateCutScene;
+
+	private PlayerController m_PlayerController;
+
+	private UnitController m_UnitController;
+
+	private LocatableController m_LocatableController;
+
+	private GameObject m_mehsGo;
+
+	public bool m_bIsSwimming;
+
+	private Dictionary<STATE_ID, string> mBaseAnim = new Dictionary<STATE_ID, string>(14);
+
+	private Dictionary<STATE_ID, string> mMountAnim = new Dictionary<STATE_ID, string>(14);
+
+	public bool m_isLastAnimaIsSpell;
+
+	private List<string> mClipNameList = new List<string>();
+
+	public bool isPlayBreakspell;
+
+	private void Start()
+	{
+		if (m_UnitController != null && m_UnitController.IsDead())
+		{
+			EnterStateOneframet();
+		}
+	}
+
+	private void OnEnable()
+	{
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0045: Invalid comparison between Unknown and I4
+		if (m_curAnimString != "" && Object.op_Implicit((Object)(object)m_animationParts[0]))
+		{
+			AnimationClip clip = m_animationParts[0].GetClip(m_curAnimString);
+			if ((Object)(object)clip != (Object)null && (int)clip.wrapMode == 2)
+			{
+				m_curAnimString = "";
+			}
+		}
+	}
+
+	public void ConfigComponent(LocatableController locatableController, GameObject go = null)
+	{
+		m_LocatableController = locatableController;
+		m_PlayerController = m_LocatableController as PlayerController;
+		m_UnitController = m_LocatableController as UnitController;
+		m_mehsGo = go;
+	}
+
+	public void SetAlwaysAnimate()
+	{
+		if (m_animations != null)
+		{
+			for (int i = 0; i < m_animations.Length; i++)
+			{
+				m_animations[i].cullingType = (AnimationCullingType)0;
+			}
+		}
+	}
+
+	public void ReInit()
+	{
+		m_curState = STATE_ID.Normal_Stand;
+		m_animationParts[1] = null;
+		Animation[] animations;
+		if (m_PlayerController == null)
+		{
+			if (m_LocatableController != null)
+			{
+				m_mehsGo = m_LocatableController.m_MeshObject;
+			}
+			else
+			{
+				m_mehsGo = base.gameObject;
+			}
+			m_animations = m_mehsGo.GetComponentsInChildren<Animation>(true);
+			if (m_animations.Length == 1)
+			{
+				m_animationParts[0] = m_animations[0];
+			}
+			else
+			{
+				animations = m_animations;
+				foreach (Animation val in animations)
+				{
+					if (((Component)val).CompareTag("mount"))
+					{
+						m_animationParts[1] = val;
+					}
+					else if (((Component)val).CompareTag("skeleton"))
+					{
+						m_animationParts[0] = val;
+					}
+				}
+				if ((Object)(object)m_animationParts[0] == (Object)null && m_animations.Length >= 2)
+				{
+					m_animationParts[0] = m_animations[1];
+					m_animationParts[1] = m_animations[0];
+				}
+			}
+			bool flag = false;
+			animations = m_animations;
+			foreach (Animation val2 in animations)
+			{
+				if ((Object)(object)val2.clip != (Object)null && ((Object)val2.clip).name.Contains("bc"))
+				{
+					flag = true;
+					break;
+				}
+			}
+			if (flag)
+			{
+				mMountAnim[STATE_ID.Normal_Stand] = "ma_bc_stand";
+				mMountAnim[STATE_ID.Battle_Stand] = "ma_bc_stand";
+				mMountAnim[STATE_ID.Run] = "ma_bc_walk";
+				mMountAnim[STATE_ID.Walk] = "ma_bc_walk";
+			}
+			else
+			{
+				mMountAnim[STATE_ID.Normal_Stand] = "ma_stand";
+				mMountAnim[STATE_ID.Battle_Stand] = "ma_stand";
+				mMountAnim[STATE_ID.Run] = "ma_run";
+				mMountAnim[STATE_ID.Walk] = "ma_run";
+			}
+			return;
+		}
+		if (!m_PlayerController.IsShapeShift())
+		{
+			m_animationParts[0] = m_PlayerController.m_FashionComponet.SkeletonObj.GetComponent<Animation>();
+			GameObject mountGo = m_PlayerController.m_FashionComponet.GetMountGo();
+			if ((Object)(object)mountGo != (Object)null)
+			{
+				m_animationParts[1] = mountGo.GetComponent<Animation>();
+			}
+			mMountAnim[STATE_ID.Normal_Stand] = "ma_stand";
+			mMountAnim[STATE_ID.Battle_Stand] = "ma_stand";
+			mMountAnim[STATE_ID.Run] = "ma_run";
+			mMountAnim[STATE_ID.Walk] = "ma_run";
+			return;
+		}
+		if (m_LocatableController != null)
+		{
+			m_mehsGo = m_LocatableController.m_MeshObject;
+		}
+		else
+		{
+			m_mehsGo = base.gameObject;
+		}
+		m_animations = m_mehsGo.GetComponentsInChildren<Animation>(true);
+		animations = m_animations;
+		foreach (Animation val3 in animations)
+		{
+			if (!((Component)val3).CompareTag("skeleton"))
+			{
+				m_animationParts[0] = val3;
+				break;
+			}
+		}
+	}
+
+	public void CleanClipNameList()
+	{
+		mClipNameList.Clear();
+	}
+
+	public void InitAnimClips()
+	{
+		if (mClipNameList.Count > 0)
+		{
+			if (m_PlayerController != null)
+			{
+				AddClipMount("pet_skill_ym_2007");
+			}
+			return;
+		}
+		mBaseAnim.Clear();
+		if (m_PlayerController != null)
+		{
+			if (!m_PlayerController.IsShapeShift())
+			{
+				SortedList<ulong, basic_actions> sortTable = DBMgr.Instance.tblBasicActions.GetSortTable();
+				uint sizeId = m_PlayerController.player.RoleCreateData.sizeId;
+				int i = Utils.lower_bound(sortTable, sizeId * 10000);
+				IList<basic_actions> values = sortTable.Values;
+				Dictionary<ulong, ItemMountPrototype>.ValueCollection values2 = DBMgr.Instance.tblItemMountPrototype.GetHashTable().Values;
+				for (; i < values.Count && values[i].bodyType == sizeId; i++)
+				{
+					string text = values[i].name;
+					if (!string.IsNullOrEmpty(text) && !mClipNameList.Contains(text))
+					{
+						mClipNameList.Add(text);
+						AddClip(values[i].name);
+					}
+					string onMountName = values[i].onMountName;
+					if (string.IsNullOrEmpty(onMountName) || mClipNameList.Contains(onMountName))
+					{
+						continue;
+					}
+					mClipNameList.Add(onMountName);
+					foreach (ItemMountPrototype item in values2)
+					{
+						AddClip(item.text + onMountName);
+					}
+				}
+				string bdoySubName = AnimationClipManager.GetBdoySubName((BodyType)sizeId);
+				foreach (string item2 in GameConfig.Instance.m_spellActionName[(int)sizeId])
+				{
+					AddClip(item2 + bdoySubName);
+				}
+				foreach (InteractiveAction value2 in DBMgr.Instance.tblInteractiveAction.GetHashTable().Values)
+				{
+					if (value2.bodyType == sizeId)
+					{
+						AddClip(value2.actionId + AnimationClipManager.GetBdoySubName((BodyType)sizeId));
+						if (!string.IsNullOrEmpty(value2.moveId))
+						{
+							AddClip(value2.moveId + AnimationClipManager.GetBdoySubName((BodyType)sizeId));
+						}
+					}
+				}
+				AddClipMount("pet_skill_ym_2007");
+			}
+			else
+			{
+				string text2 = "stand";
+				m_animationParts[0].clip = m_animationParts[0].GetClip(text2);
+				mBaseAnim[STATE_ID.Normal_Stand] = text2;
+				mBaseAnim[STATE_ID.Walk] = "walk";
+				mBaseAnim[STATE_ID.Run] = "walk";
+				mBaseAnim[STATE_ID.Dead] = "die";
+			}
+			return;
+		}
+		string text3 = "stand";
+		if ((Object)(object)m_animationParts[0] == (Object)null)
+		{
+			Debug.LogError((object)((m_UnitController as CreatureController).GetLocatable<Creature>().Name + " is lose aniationParts ANIM_TYPE.ANIM_BODY"));
+			return;
+		}
+		m_animationParts[0].clip = m_animationParts[0].GetClip(text3);
+		mBaseAnim[STATE_ID.Normal_Stand] = text3;
+		mBaseAnim[STATE_ID.Walk] = "walk";
+		mBaseAnim[STATE_ID.Run] = "walk";
+		mBaseAnim[STATE_ID.Dead] = "die";
+		CreatureController creatureController = m_UnitController as CreatureController;
+		if (!(creatureController != null) || !GameConfig.Instance.m_npcBodyType.TryGetValue((int)creatureController.m_Creature.GetProto().charTypeId, out var value))
+		{
+			return;
+		}
+		string bdoySubName2 = AnimationClipManager.GetBdoySubName((BodyType)value);
+		foreach (string item3 in GameConfig.Instance.m_spellActionName[value])
+		{
+			AddClip(item3 + bdoySubName2);
+		}
+	}
+
+	public STATE_ID GetCurState()
+	{
+		return m_curState;
+	}
+
+	public bool IsMovingAnimState()
+	{
+		if (m_curState != STATE_ID.Run)
+		{
+			return m_curState == STATE_ID.Walk;
+		}
+		return true;
+	}
+
+	private bool IsLoopAnimState()
+	{
+		if (m_curState != STATE_ID.Battle_Stand && m_curState != STATE_ID.Run && m_curState != STATE_ID.Walk)
+		{
+			return m_curState == STATE_ID.Normal_Stand;
+		}
+		return true;
+	}
+
+	public bool isStandState()
+	{
+		if (m_curState != STATE_ID.Battle_Stand)
+		{
+			return m_curState == STATE_ID.Normal_Stand;
+		}
+		return true;
+	}
+
+	public bool isAllStandState()
+	{
+		if (m_curState != STATE_ID.Battle_Stand && m_curState != STATE_ID.Normal_Stand)
+		{
+			return m_curState == STATE_ID.Battle_Stand2;
+		}
+		return true;
+	}
+
+	public void EnterState(STATE_ID state, bool hideWeapon = false)
+	{
+		//IL_0157: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cd: Unknown result type (might be due to invalid IL or missing references)
+		if (m_LocatableController != null && !m_LocatableController.IsShow())
+		{
+			return;
+		}
+		m_curState = state;
+		if (m_PlayerController != null && !m_PlayerController.IsShapeShift())
+		{
+			int num = 0;
+			Item equipment = m_PlayerController.player.GetEquipment(ItemEquipAttachType.Weapon);
+			if (equipment != null)
+			{
+				num = (int)equipment.Get3rdClass();
+			}
+			if (GameState.Instance.MapInfo.type == 1 && GameState.Instance.MapInfo.subType == 1 && (state == STATE_ID.Normal_Stand || state == STATE_ID.Battle_Stand) && m_PlayerController.player.MountID != 0)
+			{
+				state = (m_isLastAnimaIsSpell ? STATE_ID.Battle_Stand : STATE_ID.Battle_Stand2);
+			}
+			if (state == STATE_ID.Battle_Stand2 && m_PlayerController.player.MountID != 0)
+			{
+				state = STATE_ID.Normal_Stand;
+			}
+			if (m_PlayerController.player.HasFlag(22u, 2048u) && (state == STATE_ID.Run || state == STATE_ID.Walk))
+			{
+				state = STATE_ID.Walk;
+			}
+			else if (!m_PlayerController.player.HasFlag(22u, 2048u) && (state == STATE_ID.Run || state == STATE_ID.Walk))
+			{
+				state = STATE_ID.Run;
+			}
+			if (m_PlayerController.player.HasAuraState(ObjectDef.AURA_STATE.AURA_STATE_ROOT))
+			{
+				state = STATE_ID.Normal_Stand;
+			}
+			m_curState = state;
+			Vector3 val = m_PlayerController.m_InteractiveComponent.GetOffset(state == STATE_ID.Normal_Stand || state == STATE_ID.Battle_Stand, m_PlayerController.player.Gender);
+			if (m_PlayerController.player.m_interactiveData.m_isInteracting && (Object)(object)m_PlayerController.m_FashionComponet.GetMountGo() != (Object)null)
+			{
+				GameObject val2 = UnityHelper.Find(m_PlayerController.m_FashionComponet.GetMountGo(), "$mount");
+				val -= m_PlayerController.m_MeshObject.transform.InverseTransformPoint(val2.transform.position);
+			}
+			if ((Object)(object)m_PlayerController.m_FashionComponet.SkeletonObj != (Object)null)
+			{
+				m_PlayerController.m_FashionComponet.SkeletonObj.transform.localPosition = val;
+			}
+			if (m_PlayerController.player.m_interactiveData.m_isInteracting)
+			{
+				PlayAnim(m_PlayerController.m_InteractiveComponent.GetAnimName(state, m_PlayerController.player.BodyType), (WrapMode)2, hideWeapon: true);
+				m_PlayerController.m_InteractiveComponent.PlayAnim(state);
+			}
+			else
+			{
+				basic_actions entry = DBMgr.Instance.tblBasicActions.GetEntry((ulong)(m_PlayerController.player.RoleCreateData.sizeId * 10000 + num * 100) + (ulong)state);
+				if (entry != null)
+				{
+					int mountID = m_PlayerController.player.MountID;
+					if (mountID != 0 && !m_PlayerController.IsDead())
+					{
+						ItemMountPrototype entry2 = DBMgr.Instance.tblItemMountPrototype.GetEntry((uint)mountID);
+						PlayAnim(entry2.text + entry.onMountName, (WrapMode)((!IsLoopAnimState()) ? 1 : 2));
+					}
+					else
+					{
+						PlayAnim(entry.name, (WrapMode)((!IsLoopAnimState()) ? 1 : 2));
+					}
+				}
+			}
+		}
+		else
+		{
+			if (state == STATE_ID.Run && m_PlayerController != null && !AudioController.IsPlaying("run"))
+			{
+				AudioController.Play("run");
+			}
+			if (mBaseAnim.TryGetValue(state, out var value))
+			{
+				PlayAnim(value, (WrapMode)((!IsLoopAnimState()) ? 1 : 2));
+			}
+		}
+		PlayMountAnim(state);
+	}
+
+	public void EnterStateOneframet(STATE_ID state = STATE_ID.Dead, float y = 1f)
+	{
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0037: Unknown result type (might be due to invalid IL or missing references)
+		Vector3 localPosition = m_UnitController.gameObject.transform.localPosition;
+		m_UnitController.gameObject.transform.localPosition = new Vector3(localPosition.x, 0f, localPosition.z);
+		if (mBaseAnim.TryGetValue(state, out var value))
+		{
+			PlayAnimOneframet(value, (WrapMode)((!IsLoopAnimState()) ? 1 : 2));
+		}
+	}
+
+	public void PlayAnimOneframet(string str, WrapMode wrapMode = (WrapMode)2, bool hideWeapon = false, float speed = 1f)
+	{
+		if (!((Object)(object)m_animationParts[0].GetClip(str) == (Object)null))
+		{
+			float time = 1f / m_animationParts[0][str].clip.frameRate * m_animationParts[0][str].clip.frameRate;
+			m_animationParts[0][str].speed = 0f;
+			m_animationParts[0][str].time = time;
+			m_animationParts[0].Play(str);
+			m_animationParts[0].Sample();
+			SetWeaponSkinnedMesh(hideWeapon);
+		}
+	}
+
+	public void PlaySpellAnim(string str, byte spellSpeedType, uint spellID)
+	{
+		float num = 1f;
+		if (m_PlayerController != null)
+		{
+			float num2 = 100f;
+			Unit unit = m_PlayerController.m_locatable as Unit;
+			SpellModifierInfo spellModifierInfo = unit.GetSpellModifierInfo(spellID);
+			switch (spellSpeedType)
+			{
+			case 1:
+				num = (unit.GetF32Value(11u) + spellModifierInfo.castSpeed + num2) / num2;
+				break;
+			case 2:
+			{
+				float f32Value = unit.GetF32Value(12u);
+				num += (f32Value + spellModifierInfo.castSpeed) / num2;
+				break;
+			}
+			}
+		}
+		if (spellID == 11524)
+		{
+			isPlayBreakspell = true;
+		}
+		else
+		{
+			isPlayBreakspell = false;
+		}
+		PlayAnim(str, (WrapMode)1, hideWeapon: false, num, isskill: true);
+	}
+
+	public float PlayAnim(string str, WrapMode wrapMode = (WrapMode)1, bool hideWeapon = false, float speed = 1f, bool isskill = false)
+	{
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		if (m_LocatableController != null && !m_LocatableController.IsShow())
+		{
+			return 0f;
+		}
+		Animation val = m_animationParts[0];
+		if ((Object)(object)val == (Object)null)
+		{
+			return 0f;
+		}
+		if ((Object)(object)val.GetClip(str) == (Object)null)
+		{
+			return 0f;
+		}
+		if (m_PlayerController != null && m_curState == STATE_ID.Run && !isskill)
+		{
+			Unit obj = m_PlayerController.m_locatable as Unit;
+			float speedWalk = obj.GetProto().speedWalk;
+			float f32Value = obj.GetF32Value(9u);
+			speed += f32Value - speedWalk;
+		}
+		val.wrapMode = wrapMode;
+		val[str].speed = speed;
+		val.Play(str);
+		SetWeaponSkinnedMesh(hideWeapon);
+		SetCurAnim(str);
+		m_isLastAnimaIsSpell = isskill;
+		return val[str].clip.length / speed;
+	}
+
+	public float GetAnimTime(string str, WrapMode wrapMode = (WrapMode)1, float speed = 1f)
+	{
+		if (m_LocatableController != null && !m_LocatableController.IsShow())
+		{
+			return 0f;
+		}
+		Animation val = m_animationParts[0];
+		if ((Object)(object)val == (Object)null)
+		{
+			return 0f;
+		}
+		if ((Object)(object)val.GetClip(str) == (Object)null)
+		{
+			return 0f;
+		}
+		if (m_PlayerController != null && m_curState == STATE_ID.Run)
+		{
+			Unit obj = m_PlayerController.m_locatable as Unit;
+			float speedWalk = obj.GetProto().speedWalk;
+			float f32Value = obj.GetF32Value(9u);
+			speed += f32Value - speedWalk;
+		}
+		return val[str].clip.length / speed;
+	}
+
+	public void PlayMountAnimStr(string anim)
+	{
+		if (!(m_LocatableController != null) || m_LocatableController.IsShow())
+		{
+			Animation val = m_animationParts[1];
+			if (!((Object)(object)val == (Object)null) && !((Object)(object)val.GetClip(anim) == (Object)null))
+			{
+				val.CrossFade(anim, 0.15f);
+			}
+		}
+	}
+
+	public void PlayMountAnim(STATE_ID state)
+	{
+		Animation val = m_animationParts[1];
+		if ((Object)(object)val != (Object)null)
+		{
+			switch (state)
+			{
+			case STATE_ID.Dead:
+				m_animationParts[1] = null;
+				break;
+			case STATE_ID.Battle_Stand:
+			case STATE_ID.Battle_Stand2:
+			{
+				STATE_ID key = STATE_ID.Normal_Stand;
+				val.CrossFade(mMountAnim[key], 0.15f);
+				break;
+			}
+			default:
+				val.CrossFade(mMountAnim[state], 0.15f);
+				break;
+			}
+		}
+	}
+
+	public Animation GetBodyPart()
+	{
+		return m_animationParts[0];
+	}
+
+	private void SetWeaponSkinnedMesh(bool hideWeapon = false)
+	{
+		if (!(m_PlayerController == null))
+		{
+			m_PlayerController.m_FashionComponet.SetWeaponSkinnedMesh(hideWeapon);
+		}
+	}
+
+	public void SetCurAnim(string anim)
+	{
+		m_curAnimString = anim;
+	}
+
+	public void BreakPrimAnm()
+	{
+		SetCurAnim("");
+	}
+
+	public void OnAnimEvent(string[] parameters)
+	{
+		if ((!(parameters[1] == "1") || AppGame.Instance.TimeScaling) && parameters[1] == "2")
+		{
+			SetCurAnim("");
+			m_PlayerController.m_SpellSync.ActiveSpellCombo();
+		}
+	}
+
+	public bool IsOutOfMove()
+	{
+		return false;
+	}
+
+	public AnimationClip AddClip(string str, bool play = false)
+	{
+		AnimationClip animationClip = AnimationClipManager.Instance.GetAnimationClip(str);
+		if ((Object)(object)animationClip == (Object)null)
+		{
+			Debug.LogError((object)("cant find animation clip : " + str));
+			return null;
+		}
+		if (play)
+		{
+			m_animationParts[0].clip = animationClip;
+		}
+		m_animationParts[0].AddClip(animationClip, str);
+		return animationClip;
+	}
+
+	public AnimationClip AddClipMount(string str, bool play = false)
+	{
+		if ((Object)(object)m_animationParts[1] == (Object)null)
+		{
+			return null;
+		}
+		AnimationClip animationClip = AnimationClipManager.Instance.GetAnimationClip(str);
+		if ((Object)(object)animationClip == (Object)null)
+		{
+			Debug.LogError((object)("cant find animation clip : " + str));
+			return null;
+		}
+		if ((Object)(object)animationClip == (Object)(object)m_animationParts[1].clip)
+		{
+			return null;
+		}
+		if (play)
+		{
+			m_animationParts[1].clip = animationClip;
+		}
+		m_animationParts[1].AddClip(animationClip, str);
+		return animationClip;
+	}
+}

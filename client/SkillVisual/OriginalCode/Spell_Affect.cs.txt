@@ -1,0 +1,51 @@
+using System.Collections.Generic;
+
+public class Spell_Affect : BinaryHelper.ISerializable
+{
+	public uint Id;
+
+	public uint SpellId;
+
+	public uint Lv;
+
+	public List<uint> AffectSpellIds;
+
+	public List<double> AffectSpellValues;
+
+	public List<uint> EAffectSpellIds;
+
+	public static TableDriverType GetTableDriverType()
+	{
+		return TableDriverType.Hash;
+	}
+
+	public static string GetTableName()
+	{
+		return "auto_spell_affect";
+	}
+
+	public ulong GetTableKeyValue()
+	{
+		return Id;
+	}
+
+	public virtual void LoadFromBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.ReadFromBuffer(out Id, buffer);
+		BinaryHelper.ReadFromBuffer(out SpellId, buffer);
+		BinaryHelper.ReadFromBuffer(out Lv, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out AffectSpellIds, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out AffectSpellValues, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out EAffectSpellIds, buffer);
+	}
+
+	public virtual void SaveToBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.WriteToBuffer(Id, buffer);
+		BinaryHelper.WriteToBuffer(SpellId, buffer);
+		BinaryHelper.WriteToBuffer(Lv, buffer);
+		BinaryHelper.SequenceWriteToBuffer(AffectSpellIds, buffer);
+		BinaryHelper.SequenceWriteToBuffer(AffectSpellValues, buffer);
+		BinaryHelper.SequenceWriteToBuffer(EAffectSpellIds, buffer);
+	}
+}

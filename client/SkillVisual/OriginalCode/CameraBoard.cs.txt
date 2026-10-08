@@ -1,0 +1,30 @@
+using UnityEngine;
+
+public class CameraBoard : MonoBehaviour
+{
+	private Transform m_mainTrans;
+
+	private Transform m_cameraTrans;
+
+	private int m_nFrame;
+
+	private void Start()
+	{
+		if ((Object)(object)m_mainTrans == (Object)null)
+		{
+			m_mainTrans = ((Component)this).transform;
+			m_cameraTrans = ((Component)Camera.main).transform;
+		}
+	}
+
+	private void Update()
+	{
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		m_nFrame++;
+		if (m_nFrame > 5)
+		{
+			m_nFrame = 0;
+			m_mainTrans.localRotation = m_cameraTrans.localRotation;
+		}
+	}
+}

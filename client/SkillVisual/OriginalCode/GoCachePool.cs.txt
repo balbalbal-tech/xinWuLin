@@ -1,0 +1,137 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class GoCachePool : ComponentBase
+{
+	private struct CacheObject
+	{
+		public GameObject go;
+
+		public float t;
+	}
+
+	private class CacheGroup
+	{
+		public List<CacheObject> cacheObjs;
+
+		public int cacheMax;
+
+		public int cacheInc;
+	}
+
+	private static GoCachePool m_instance;
+
+	private const int CacheMax = 30;
+
+	private readonly Dictionary<string, CacheGroup> m_allCacheGroups = new Dictionary<string, CacheGroup>();
+
+	private readonly GameObject m_go;
+
+	public static GoCachePool Instance => m_instance ?? (m_instance = MapState.Instance.GetComponent<GoCachePool>());
+
+	public GoCachePool()
+	{
+		m_go = AppGame.Instance._CacheRoot;
+		AppGame.Instance.InvokeRepeating(RunGC, 3f);
+	}
+
+	public void Destroy(string name, GameObject go)
+	{
+		if (m_allCacheGroups.TryGetValue(name, out var value))
+		{
+			if (value.cacheObjs.Count >= value.cacheMax)
+			{
+				Object.Destroy((Object)(object)go);
+				return;
+			}
+		}
+		else
+		{
+			value = new CacheGroup
+			{
+				cacheObjs = new List<CacheObject>(),
+				cacheMax = 1
+			};
+			m_allCacheGroups.Add(name, value);
+		}
+		CacheObject item = new CacheObject
+		{
+			go = go,
+			t = Time.realtimeSinceStartup
+		};
+		value.cacheObjs.Add(item);
+		go.SendMessage("OnCached4Destroy", (SendMessageOptions)1);
+		go.transform.parent = m_go.transform;
+		go.SetActive(false);
+	}
+
+	public bool TryGetCached(string name, out GameObject go, GameObject parent)
+	{
+		if (m_allCacheGroups.TryGetValue(name, out var value))
+		{
+			if (value.cacheObjs.Count > 0)
+			{
+				go = Utils.PopList(value.cacheObjs).go;
+				go.SetActive(true);
+				go.transform.parent = parent.transform;
+				go.SendMessage("OnStart4Cached", (SendMessageOptions)1);
+				return true;
+			}
+			if (value.cacheMax < 30 && ++value.cacheInc >= 2)
+			{
+				value.cacheInc = 0;
+				value.cacheMax++;
+			}
+		}
+		else
+		{
+			value = new CacheGroup
+			{
+				cacheObjs = new List<CacheObject>(),
+				cacheMax = 1
+			};
+			m_allCacheGroups.Add(name, value);
+		}
+		go = null;
+		return false;
+	}
+
+	private void RunGC()
+	{
+		float num = Time.realtimeSinceStartup - 60f;
+		foreach (KeyValuePair<string, CacheGroup> allCacheGroup in m_allCacheGroups)
+		{
+			CacheGroup value = allCacheGroup.Value;
+			int i;
+			for (i = 0; value.cacheObjs.Count > i; i++)
+			{
+				CacheObject cacheObject = value.cacheObjs[i];
+				if (!(cacheObject.t < num))
+				{
+					break;
+				}
+				Object.Destroy((Object)(object)cacheObject.go);
+			}
+			if (i > 0)
+			{
+				value.cacheObjs.RemoveRange(0, i);
+				value.cacheMax = Math.Max(value.cacheObjs.Count, 1);
+				value.cacheInc = 0;
+			}
+		}
+	}
+
+	public override bool Reset()
+	{
+		foreach (KeyValuePair<string, CacheGroup> allCacheGroup in m_allCacheGroups)
+		{
+			foreach (CacheObject cacheObj in allCacheGroup.Value.cacheObjs)
+			{
+				Object.Destroy((Object)(object)cacheObj.go);
+			}
+		}
+		m_allCacheGroups.Clear();
+		return true;
+	}
+}

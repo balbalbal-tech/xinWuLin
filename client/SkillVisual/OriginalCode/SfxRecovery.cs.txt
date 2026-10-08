@@ -1,0 +1,15 @@
+using UnityEngine;
+
+public class SfxRecovery : MonoBehaviour
+{
+	public float m_fDuration = 1.5f;
+
+	public bool m_bLoop;
+
+	private float m_fStartTime;
+
+	private void OnEnable()
+	{
+		m_fStartTime = Time.time;
+	}
+}

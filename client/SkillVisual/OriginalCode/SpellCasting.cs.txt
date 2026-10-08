@@ -1,0 +1,59 @@
+public class SpellCasting : ComponentBase
+{
+	private static SpellCasting m_instance;
+
+	private uint m_spellSN;
+
+	private ulong m_spellInstGuid;
+
+	private SpellPrototype m_spellProto;
+
+	private uint m_spellLevel;
+
+	private SpellStageType m_spellStage;
+
+	public static SpellCasting Instance => m_instance ?? (m_instance = MapState.Instance.GetComponent<SpellCasting>());
+
+	public void SetFgSpellSN(uint spellSN)
+	{
+		m_spellSN = spellSN;
+	}
+
+	public void SyncFgSpellCasting(ulong spellInstGuid, SpellPrototype pSpellProto, uint spellLevel, SpellStageType stageType)
+	{
+		m_spellInstGuid = spellInstGuid;
+		m_spellProto = pSpellProto;
+		m_spellLevel = spellLevel;
+		m_spellStage = stageType;
+	}
+
+	public bool IsFgSpellCasting()
+	{
+		if (m_spellSN != 0)
+		{
+			return true;
+		}
+		if (m_spellInstGuid != 0L)
+		{
+			return true;
+		}
+		return false;
+	}
+
+	public ulong getFgSpellSN()
+	{
+		return m_spellSN;
+	}
+
+	public SpellPrototype getFgSpellProto()
+	{
+		return m_spellProto;
+	}
+
+	public override bool Reset()
+	{
+		SyncFgSpellCasting(0uL, null, 0u, SpellStageType.Chant);
+		SetFgSpellSN(0u);
+		return true;
+	}
+}

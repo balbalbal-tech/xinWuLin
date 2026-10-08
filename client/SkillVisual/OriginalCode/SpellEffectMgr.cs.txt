@@ -1,0 +1,104 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SpellEffectMgr : MonoUniversalAdapter
+{
+	public const float DEFAULT_EFFECT_CASTER_SIZE = 2.33f;
+
+	public List<MissileEffect> m_missileList;
+
+	private int m_keyValue;
+
+	public static SpellEffectMgr m_Instance;
+
+	public static SpellEffectMgr Instance => m_Instance;
+
+	public SpellEffectMgr()
+	{
+		m_keyValue = 1;
+		m_missileList = new List<MissileEffect>();
+	}
+
+	private void Awake()
+	{
+		m_keyValue = 1;
+		m_missileList = new List<MissileEffect>();
+		m_Instance = this;
+	}
+
+	public void Init()
+	{
+	}
+
+	public void DeInit()
+	{
+		if (m_missileList != null)
+		{
+			for (int i = 0; i < m_missileList.Count; i++)
+			{
+				m_missileList[i].Destory();
+			}
+			m_missileList.Clear();
+		}
+	}
+
+	public void Update()
+	{
+		for (int num = m_missileList.Count - 1; num >= 0; num--)
+		{
+			if (m_missileList[num].IsHitTarget())
+			{
+				m_missileList[num].Destory();
+				m_missileList.RemoveAt(num);
+			}
+			else
+			{
+				m_missileList[num].Update();
+			}
+		}
+	}
+
+	public IEnumerator WaitAddMissileEffect(ObjGUID casterGuid, ObjGUID targetGuid, string sfxId, string hitsfxId, float speed, Vector3 startPos, Vector3 endPos, MissileEffect.MISSILE_TYPE missileType, float time)
+	{
+		//IL_0033: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+		yield return (object)new WaitForSeconds(time);
+		AddMissileEffect(casterGuid, targetGuid, sfxId, hitsfxId, speed, startPos, endPos, missileType);
+	}
+
+	public int AddMissileEffect(ObjGUID casterGuid, ObjGUID targetGuid, string sfxId, string hitsfxId, float speed, Vector3 startPos, Vector3 endPos, MissileEffect.MISSILE_TYPE missileType)
+	{
+		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		int currentKey = GetCurrentKey();
+		MissileEffect missileEffect = new MissileEffect(casterGuid, targetGuid, sfxId, hitsfxId, speed, startPos, endPos, currentKey, missileType);
+		missileEffect.Init();
+		m_missileList.Add(missileEffect);
+		return currentKey;
+	}
+
+	public MissileEffect GetMissileEffect(int key)
+	{
+		for (int i = 0; i < m_missileList.Count; i++)
+		{
+			if (m_missileList[i].GetHandleKeyValue() == key)
+			{
+				return m_missileList[i];
+			}
+		}
+		return null;
+	}
+
+	public int GetCurrentKey()
+	{
+		m_keyValue++;
+		if (m_keyValue >= 65535)
+		{
+			m_keyValue = 1;
+		}
+		return m_keyValue;
+	}
+}

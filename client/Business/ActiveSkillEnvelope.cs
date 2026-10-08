@@ -79,9 +79,9 @@ internal static class ActiveSkillEnvelope
     {
         if(!Valid(current)||current.CharacterId!=character||current.Generation!=generation)return false;
         if(previous is null)return true;
-        if(current.Revision<previous.Revision||current.PlayerRevision<previous.PlayerRevision||current.LastEventId<previous.LastEventId||current.ServerTimeMs<previous.ServerTimeMs)return false;
+        if(current.Revision<previous.Revision||current.PlayerRevision<previous.PlayerRevision||current.LastEventId<previous.LastEventId||current.ServerTimeMs<previous.ServerTimeMs||current.CooldownUntilMs<previous.CooldownUntilMs)return false;
         if(current.Target is{} t&&previous.Target is{} old&&(t.EntityId!=old.EntityId||t.Generation!=old.Generation||t.Revision<old.Revision||t.Hp>old.Hp))return false;
-        if(current.Revision==previous.Revision&&(current.LastEventId!=previous.LastEventId||current.PendingCastId!=previous.PendingCastId||current.NextCastSequence!=previous.NextCastSequence||current.Target!=previous.Target||current.Gas!=previous.Gas||current.PendingImpactAtMs!=previous.PendingImpactAtMs||current.SkillLevel!=previous.SkillLevel||current.CompatibilityPolicy!=previous.CompatibilityPolicy))return false;
+        if(current.Revision==previous.Revision&&(current.LastEventId!=previous.LastEventId||current.PendingCastId!=previous.PendingCastId||current.NextCastSequence!=previous.NextCastSequence||current.Target!=previous.Target||current.Gas!=previous.Gas||current.PendingImpactAtMs!=previous.PendingImpactAtMs||current.CooldownUntilMs!=previous.CooldownUntilMs||current.SkillLevel!=previous.SkillLevel||current.CompatibilityPolicy!=previous.CompatibilityPolicy))return false;
         return true;
     }
     internal static bool TryRead(Packet packet,out ActiveSkillState? state,out ActiveSkillReply? reply)

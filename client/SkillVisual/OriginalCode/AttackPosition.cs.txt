@@ -1,0 +1,33 @@
+using UnityEngine;
+
+public struct AttackPosition
+{
+	public uint appearTime;
+
+	public uint workTime;
+
+	public float dir;
+
+	public float offsetx;
+
+	public float offsetz;
+
+	public Vector3 startPos;
+
+	public Vector3 startDir;
+
+	public float scale;
+
+	public void TextUnpacker2Data(TextUnpacker unpacker)
+	{
+		appearTime = unpacker.UnpackUInt32();
+		workTime = unpacker.UnpackUInt32();
+		dir = unpacker.UnpackFloat();
+		offsetx = unpacker.UnpackFloat();
+		offsetz = unpacker.UnpackFloat();
+		if (!unpacker.IsEmpty())
+		{
+			scale = unpacker.UnpackFloat();
+		}
+	}
+}

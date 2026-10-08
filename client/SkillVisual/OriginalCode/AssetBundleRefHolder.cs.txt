@@ -1,0 +1,68 @@
+using UnityEngine;
+
+public class AssetBundleRefHolder : MonoBehaviour
+{
+	protected AssetBundleRef assetBundleRef;
+
+	protected string assetName;
+
+	public GameObject AssetInsGameObject;
+
+	public void HoldAssetBundleRef(AssetBundleRef abRef, Object assetPrefab, string assetName, Vector3 position, Quaternion rotation)
+	{
+		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		assetBundleRef = abRef;
+		assetBundleRef.AddRef();
+		if (assetPrefab is GameObject)
+		{
+			this.assetName = assetName;
+			AssetInsGameObject = abRef.GetGameObject((GameObject)(object)((assetPrefab is GameObject) ? assetPrefab : null), assetName, position, rotation);
+			Animation[] componentsInChildren = AssetInsGameObject.GetComponentsInChildren<Animation>();
+			for (int i = 0; i < componentsInChildren.Length; i++)
+			{
+				((Behaviour)componentsInChildren[i]).enabled = true;
+			}
+		}
+		else
+		{
+			abRef.AddAssetObject(assetName, assetPrefab);
+		}
+	}
+
+	public virtual void UnLoadAssetBundle()
+	{
+		//IL_007b: Unknown result type (might be due to invalid IL or missing references)
+		if (assetBundleRef != null)
+		{
+			if ((Object)(object)AssetInsGameObject != (Object)null)
+			{
+				Animation[] componentsInChildren = AssetInsGameObject.GetComponentsInChildren<Animation>();
+				foreach (Animation val in componentsInChildren)
+				{
+					if ((Object)(object)val.GetClip("idle") != (Object)null)
+					{
+						val.Play("idle", (PlayMode)4);
+					}
+					((Behaviour)val).enabled = false;
+				}
+				AssetInsGameObject.transform.position = new Vector3(1000f, 0f, 0f);
+				NGUITools.SetLayer(AssetInsGameObject, LayerMask.NameToLayer("UnActiveGUILayer"));
+				EffectProxy[] componentsInChildren2 = AssetInsGameObject.GetComponentsInChildren<EffectProxy>(true);
+				for (int j = 0; j < componentsInChildren2.Length; j++)
+				{
+					componentsInChildren2[j].DestroySelf();
+				}
+				assetBundleRef.RemoveGameObject(AssetInsGameObject, assetName);
+			}
+			assetBundleRef.DelRef();
+		}
+		assetBundleRef = null;
+		AssetInsGameObject = null;
+	}
+
+	protected virtual void OnDestroy()
+	{
+		UnLoadAssetBundle();
+	}
+}

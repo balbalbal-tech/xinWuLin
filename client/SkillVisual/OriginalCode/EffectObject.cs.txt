@@ -1,0 +1,15 @@
+public class EffectObject : Locatable
+{
+	public string effectArgs;
+
+	public EffectObject()
+		: base(ObjectDef.OBJECT_TYPE.TYPE_EFFECTOBJECT)
+	{
+	}
+
+	public override void ReadFromCreatePacket(NetPacket recvPacket)
+	{
+		base.ReadFromCreatePacket(recvPacket);
+		recvPacket.Read(out effectArgs);
+	}
+}

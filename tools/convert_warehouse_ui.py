@@ -59,7 +59,7 @@ def convert(source, target):
                 raise ValueError('Retained original PNG mismatch: ' + texture)
             dependencies[route] = {'source': 'Assets/Texture2D/' + name + '.png', 'sha256': sha}
         atlases[guid] = ({str(s['name']): s for s in data['mSprites']}, route)
-        atlas_receipts.append({'source': str(path.relative_to(source)), 'blob': expected_blob,
+        atlas_receipts.append({'source': path.relative_to(source).as_posix(), 'blob': expected_blob,
                                'sha256': digest(path), 'guid': guid, 'texture': route})
     font_meta = source / (FONT_SOURCE + '.meta')
     if not re.search(r'^guid: ' + FONT_GUID + r'$', font_meta.read_text(), re.M):

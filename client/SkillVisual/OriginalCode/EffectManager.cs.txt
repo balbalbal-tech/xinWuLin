@@ -1,0 +1,465 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class EffectManager : MonoSimpleAdapter
+{
+	public delegate void LoadFinishedCallback();
+
+	public class LoadEffectFinishedProcessor : LoadFinishedProcessor
+	{
+		public long sfxId;
+
+		public ulong parentId;
+
+		public float sfxScale = 1f;
+
+		public override void OnLoadAssetFailed()
+		{
+			base.OnLoadAssetFailed();
+			if (Instance.m_Effects.ContainsKey(sfxId))
+			{
+				Instance.RemoveEffect(sfxId);
+			}
+		}
+
+		public override void OnLoadAssetFinished(AssetBundleRef assetBundleRef, Object assetObj)
+		{
+			//IL_0074: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0084: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00b1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e0: Unknown result type (might be due to invalid IL or missing references)
+			if (!Instance.m_Effects.ContainsKey(sfxId))
+			{
+				return;
+			}
+			EffectProxy effectProxy = Instance.m_Effects[sfxId];
+			if ((Object)(object)effectProxy == (Object)null || effectProxy.fileName != assetBundleRef.assetBundleFileName)
+			{
+				Instance.RemoveEffect(sfxId);
+				return;
+			}
+			effectProxy.HoldAssetBundleRef(assetBundleRef, (assetObj is GameObject) ? assetObj : null, assetName, ((Component)effectProxy).gameObject.transform.position, ((Component)effectProxy).gameObject.transform.rotation);
+			GameObject assetInsGameObject = effectProxy.AssetInsGameObject;
+			assetInsGameObject.transform.parent = ((Component)effectProxy).gameObject.transform;
+			assetInsGameObject.transform.localPosition = Vector3.zero;
+			assetInsGameObject.transform.localRotation = Quaternion.identity;
+			assetInsGameObject.transform.localScale = new Vector3(1f, 1f, 1f);
+			SetRenderQueue componentInParent = assetInsGameObject.GetComponentInParent<SetRenderQueue>();
+			if ((Object)(object)componentInParent != (Object)null)
+			{
+				componentInParent.m_bResetScaleMode = true;
+				componentInParent.Refresh();
+			}
+			NGUITools.SetLayer(assetInsGameObject, ((Component)effectProxy).gameObject.layer);
+			if (((Component)effectProxy).gameObject.layer == LayerMask.NameToLayer("GUILayer") && assetInsGameObject.GetComponentInParent<UICharacter3DModel>() != null)
+			{
+				((Component)effectProxy).gameObject.SetActive(false);
+				effectProxy.SetScale(effectProxy.m_WaitScale);
+				effectProxy.m_WaitScale = 1f;
+				((Component)effectProxy).gameObject.SetActive(true);
+			}
+			effectProxy.m_bLoadFinish = true;
+			base.OnLoadAssetFinished(assetBundleRef, (Object)(object)((Component)effectProxy).gameObject);
+			if ((Object)(object)effectProxy != (Object)null)
+			{
+				effectProxy.Play();
+			}
+		}
+	}
+
+	private List<EffectProxy> m_CacheEffectProxy = new List<EffectProxy>();
+
+	private Dictionary<long, EffectProxy> m_Effects = new Dictionary<long, EffectProxy>();
+
+	private List<GameObject> m_Missiles;
+
+	private static EffectManager m_Instance;
+
+	[HideInInspector]
+	public long m_curSfxId;
+
+	public static EffectManager Instance => m_Instance;
+
+	public EffectManager()
+	{
+		m_curSfxId = 0L;
+		m_Effects.Clear();
+	}
+
+	private void Awake()
+	{
+		m_CacheEffectProxy = new List<EffectProxy>();
+		m_Effects = new Dictionary<long, EffectProxy>();
+		m_Missiles = new List<GameObject>();
+		m_Instance = this;
+	}
+
+	public void AddMissiles(Vector3 targetPos, uint resId, GameObject target, float speed, int dir = 0)
+	{
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0083: Expected O, but got Unknown
+		//IL_0094: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0050: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+		GameObject val;
+		if (m_Missiles.Count > 0)
+		{
+			val = m_Missiles[0];
+			val.transform.position = targetPos;
+			MonoPhysicsAdapter.Get<SpriteRendererEffect>(val).PlayEffect(resId, loot: false, dir);
+			Effectbullet2D strict = MonoPhysicsAdapter.GetStrict<Effectbullet2D>(val);
+			if ((Object)(object)target == (Object)null)
+			{
+				return;
+			}
+			strict.targetPos = target.transform.localPosition;
+			strict.speed = speed;
+			val.SetActive(true);
+			strict.StartMove();
+			m_Missiles.RemoveAt(0);
+		}
+		else
+		{
+			val = new GameObject();
+			((Object)val).name = "bullet";
+			val.transform.position = targetPos;
+			val.transform.parent = AppGame.Instance._UnitRoot.transform;
+			MonoPhysicsAdapter.New<SpriteRendererEffect>(val).PlayEffect(resId, loot: false, dir);
+			Effectbullet2D effectbullet2D = MonoPhysicsAdapter.New<Effectbullet2D>(val);
+			effectbullet2D.targetPos = target.transform.localPosition;
+			effectbullet2D.speed = speed;
+			effectbullet2D.StartMove();
+		}
+		val.transform.parent = AppGame.Instance._UnitRoot.transform;
+	}
+
+	public void RemoveMissiled(GameObject delObj)
+	{
+		if (m_Missiles.Count > 20)
+		{
+			Object.DestroyImmediate((Object)(object)delObj);
+			return;
+		}
+		m_Missiles.Add(delObj);
+		delObj.transform.parent = AppGame.Instance._CacheRoot.transform;
+		delObj.SetActive(false);
+	}
+
+	public void FreeEffectProxy(EffectProxy effectProxy)
+	{
+		if (m_CacheEffectProxy.Count > 20)
+		{
+			Object.Destroy((Object)(object)((Component)effectProxy).gameObject);
+		}
+		else
+		{
+			m_CacheEffectProxy.Add(effectProxy);
+		}
+	}
+
+	public EffectProxy GetEffectProxy()
+	{
+		//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+		EffectProxy effectProxy = null;
+		while (m_CacheEffectProxy.Count > 0)
+		{
+			effectProxy = m_CacheEffectProxy[m_CacheEffectProxy.Count - 1];
+			if ((Object)(object)effectProxy == (Object)null)
+			{
+				m_CacheEffectProxy.RemoveAt(m_CacheEffectProxy.Count - 1);
+				continue;
+			}
+			m_CacheEffectProxy.RemoveAt(m_CacheEffectProxy.Count - 1);
+			((Component)effectProxy).gameObject.SetActive(true);
+			break;
+		}
+		if ((Object)(object)effectProxy == (Object)null)
+		{
+			effectProxy = new GameObject().AddComponent<EffectProxy>();
+		}
+		return effectProxy;
+	}
+
+	public EffectProxy GetEffectById(long id)
+	{
+		if (m_Effects.ContainsKey(id) && (Object)(object)m_Effects[id] != (Object)null)
+		{
+			return m_Effects[id];
+		}
+		return null;
+	}
+
+	public bool HasEffect(long id)
+	{
+		return m_Effects.ContainsKey(id);
+	}
+
+	public bool SetPosition(long id, Vector3 position)
+	{
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		if (m_Effects.ContainsKey(id))
+		{
+			((Component)m_Effects[id]).gameObject.transform.position = position;
+			return true;
+		}
+		return false;
+	}
+
+	public bool SetRotation(long id, Quaternion q)
+	{
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		if (m_Effects.ContainsKey(id))
+		{
+			((Component)m_Effects[id]).gameObject.transform.rotation = q;
+			return true;
+		}
+		return false;
+	}
+
+	public bool SetlocalScale(long id, Vector3 scale)
+	{
+		//IL_0024: Unknown result type (might be due to invalid IL or missing references)
+		if (m_Effects.ContainsKey(id))
+		{
+			((Component)m_Effects[id]).gameObject.transform.localScale = scale;
+			return true;
+		}
+		return false;
+	}
+
+	public void RemoveEffectId(long id)
+	{
+		m_Effects.Remove(id);
+	}
+
+	public void RemoveEffect(long id)
+	{
+		if (m_Effects != null && m_Effects.ContainsKey(id))
+		{
+			EffectProxy effectProxy = m_Effects[id];
+			m_Effects.Remove(id);
+			if ((Object)(object)effectProxy != (Object)null)
+			{
+				effectProxy.sfxId = -1L;
+				effectProxy.UnLoadAssetBundle();
+				effectProxy.Reset();
+				FreeEffectProxy(effectProxy);
+			}
+		}
+	}
+
+	public void DeInit()
+	{
+		foreach (KeyValuePair<long, EffectProxy> effect in m_Effects)
+		{
+			if (effect.Key != 0L && (Object)(object)effect.Value != (Object)null)
+			{
+				effect.Value.sfxId = -1L;
+				Object.Destroy((Object)(object)((Component)effect.Value).gameObject);
+			}
+		}
+		m_Effects.Clear();
+	}
+
+	public void AddDefaultSfx(string defaultSfx, GameObject gameObject, LoadFinishedProcessor.LoadFinishedCallback loadFinishedCallback = null)
+	{
+		if (string.IsNullOrEmpty(defaultSfx))
+		{
+			return;
+		}
+		string[] array = defaultSfx.Split('|');
+		if (array.Length == 0)
+		{
+			return;
+		}
+		for (int i = 0; i < array.Length; i++)
+		{
+			string[] array2 = array[i].Split(':');
+			if (array2.Length == 2)
+			{
+				GameObject target = UnityHelper.Find(gameObject, array2[0]);
+				PlayEffect(array2[1], target, follow: true, isFlush: false, loadFinishedCallback);
+			}
+		}
+	}
+
+	public long PlayEffect(string effectName, Vector3 pos, int dir)
+	{
+		//IL_0004: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000a: Unknown result type (might be due to invalid IL or missing references)
+		return PlayEffect(effectName, null, follow: false, pos, Quaternion.identity, Vector3.one, isFlush: false, delegate
+		{
+		});
+	}
+
+	public long PlayEffect(string effectName, Vector3 pos, Quaternion quaternion)
+	{
+		//IL_0004: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		return PlayEffect(effectName, null, follow: false, pos, quaternion, Vector3.one);
+	}
+
+	public long PlayEffect2D(string effectName, Vector3 pos, Quaternion quaternion, GameObject targetPos, float speed, int playerDir)
+	{
+		//IL_0005: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		return PlayEffect(effectName, targetPos, follow: false, pos, quaternion, Vector3.one, isFlush: false, null, null, speed, playerDir);
+	}
+
+	public long PlayEffect(string effectName, GameObject target, bool follow, bool isFlush = false, LoadFinishedProcessor.LoadFinishedCallback loadFinishedCallback = null, LoadFinishedProcessor.LoadEventCallback loadFailedCallback = null)
+	{
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0011: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0060: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0070: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003f: Unknown result type (might be due to invalid IL or missing references)
+		if (follow)
+		{
+			return PlayEffect(effectName, target, follow, Vector3.zero, Quaternion.identity, Vector3.one, isFlush, loadFinishedCallback, loadFailedCallback);
+		}
+		if ((Object)(object)target == (Object)null)
+		{
+			return PlayEffect(effectName, target, follow, Vector3.zero, Quaternion.identity, Vector3.one, isFlush, loadFinishedCallback, loadFailedCallback);
+		}
+		return PlayEffect(effectName, target, follow, target.transform.position, target.transform.rotation, Vector3.one, isFlush, loadFinishedCallback, loadFailedCallback);
+	}
+
+	public long PlayEffect(string effectName, GameObject target, bool follow, Vector3 targetPos, Quaternion targetRot, Vector3 scale, bool isFlush = false, LoadFinishedProcessor.LoadFinishedCallback loadFinishedCallback = null, LoadFinishedProcessor.LoadEventCallback loadFailedCallback = null, float speed = 0f, int playerDir = 0)
+	{
+		//IL_0004: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0008: Unknown result type (might be due to invalid IL or missing references)
+		return PlayEffectFromAssert(effectName, target, follow, targetPos, targetRot, scale, isFlush, loadFinishedCallback, loadFailedCallback, speed, playerDir);
+	}
+
+	private bool CanPlayerEffect(string effectName, GameObject target, bool follow, long sfxId)
+	{
+		//IL_00a7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+		if (effectName == null)
+		{
+			return false;
+		}
+		if ((Object)(object)target == (Object)null)
+		{
+			return true;
+		}
+		if (!target.activeSelf)
+		{
+			return false;
+		}
+		if (Hero.Instance.Controller == null || (bool)Hero.Instance.Controller == Object.op_Implicit((Object)(object)target))
+		{
+			return true;
+		}
+		Dictionary<long, EffectProxy>.Enumerator enumerator = m_Effects.GetEnumerator();
+		while (enumerator.MoveNext())
+		{
+			if ((Object)(object)enumerator.Current.Value == (Object)null)
+			{
+				m_Effects.Remove(enumerator.Current.Key);
+				break;
+			}
+		}
+		if (m_Effects.Count > 100)
+		{
+			return false;
+		}
+		Vector3 val = target.transform.position - Hero.Instance.Controller.transform.position;
+		_ = ((Vector3)(ref val)).sqrMagnitude;
+		_ = 36f;
+		return true;
+	}
+
+	public long PlayEffectFromAssert(string effectName, GameObject target, bool follow, Vector3 targetPos, Quaternion targetRot, Vector3 scale, bool isFlush = false, LoadFinishedProcessor.LoadFinishedCallback loadFinishedCallback = null, LoadFinishedProcessor.LoadEventCallback loadFailedCallback = null, float speed = 0f, int playerDir = 0)
+	{
+		//IL_0032: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00da: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ec: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0079: Unknown result type (might be due to invalid IL or missing references)
+		//IL_008e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		if (!isFlush && !CanPlayerEffect(effectName, target, follow, m_curSfxId))
+		{
+			return -1L;
+		}
+		if (follow && (Object)(object)target == (Object)null)
+		{
+			return -1L;
+		}
+		if (uint.TryParse(effectName, out var result))
+		{
+			AddMissiles(targetPos, result, target, speed, playerDir);
+			return -1L;
+		}
+		EffectProxy effectProxy = GetEffectProxy();
+		((Object)((Component)effectProxy).gameObject).name = effectName;
+		if (follow)
+		{
+			((Component)effectProxy).gameObject.transform.parent = target.transform;
+			((Component)effectProxy).gameObject.transform.localPosition = Vector3.zero;
+			((Component)effectProxy).gameObject.transform.localRotation = Quaternion.identity;
+			((Component)effectProxy).gameObject.transform.localScale = scale;
+		}
+		else
+		{
+			((Component)effectProxy).gameObject.transform.parent = null;
+			((Component)effectProxy).gameObject.transform.position = targetPos;
+			((Component)effectProxy).gameObject.transform.rotation = targetRot;
+			((Component)effectProxy).gameObject.transform.localScale = scale;
+		}
+		((Component)effectProxy).gameObject.layer = 0;
+		string fileName = ResourcePath.SFXDir + effectName;
+		effectProxy.sfxId = m_curSfxId;
+		effectProxy.fileName = fileName;
+		effectProxy.effectName = effectName;
+		effectProxy.m_bLoadFinish = false;
+		if (!m_Effects.ContainsKey(m_curSfxId))
+		{
+			m_Effects.Add(m_curSfxId, effectProxy);
+		}
+		LoadEffectFinishedProcessor obj = new LoadEffectFinishedProcessor
+		{
+			_callBack = loadFinishedCallback,
+			_callBackFail = loadFailedCallback
+		};
+		if (CutSceneManager.Instance != null)
+		{
+			CutSceneManager.Instance.IsPlayCutScene();
+		}
+		obj.sfxId = m_curSfxId;
+		obj.sfxScale = 1f;
+		obj.parentId = 0uL;
+		AddressableManager.Instance.Instantiate(effectName.Split('|')[0], AppGame.Instance._UnitRoot, delegate
+		{
+		});
+		return m_curSfxId++;
+	}
+
+	public void SetEffectColor(long effectId, Color color)
+	{
+		//IL_0025: Unknown result type (might be due to invalid IL or missing references)
+		if (m_Effects.ContainsKey(effectId))
+		{
+			EffectProxy effectProxy = m_Effects[effectId];
+			if ((Object)(object)effectProxy != (Object)null)
+			{
+				effectProxy.SetColor(color);
+			}
+		}
+	}
+}

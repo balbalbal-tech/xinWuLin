@@ -8,6 +8,7 @@ public partial class BusinessMain
     private ActiveSkillPending? _pendingActiveSkill;
     private long _activeSkillEpoch,_activeSkillCursor;
     private bool _activeSkillOpen;
+    private readonly ActiveSkillCooldown _activeSkillCooldown=new(()=>checked((long)Time.GetTicksMsec()));
     private readonly ActiveSkillEventReceipts _activeSkillReceipts=new();
     private sealed record ActiveSkillPending(string Id,ushort Opcode,long Epoch,uint Character,int Generation,string MovementSession,long Revision,long Sequence,long Target,int TargetGeneration);
     internal Action<ActiveSkillState>? ActiveSkillObservedForQa {get;set;}
@@ -19,7 +20,7 @@ public partial class BusinessMain
     {
         _activeSkillEpoch++;_activeSkillOpen=false;
         if(_pendingActiveSkill is{} p)_pending.Remove(p.Id);
-        _pendingActiveSkill=null;_activeSkillState=null;_activeSkillCursor=0;_activeSkillReceipts.Clear();
+        _pendingActiveSkill=null;_activeSkillState=null;_activeSkillCursor=0;_activeSkillReceipts.Clear();_activeSkillCooldown.Clear();
         _adventure?.ClearActiveSkill();_ui?.CloseActiveSkills();
     }
     private bool ActiveSkillInput(InputEvent e)
@@ -30,7 +31,7 @@ public partial class BusinessMain
     private bool CanSendActiveSkill(ushort op)=>_activeSkillOpen&&_inAdventure&&_authenticated&&!_leaving&&_selected!=0&&_ui.Page=="adventure"&&
         _cachedBusinessState?.CharacterId==_selected&&_adventureMovement is{Moving:false,Saved:true} m&&m.CharacterGeneration==_cachedBusinessState.Generation&&
         _pendingAdventureMovement is null&&_pendingActiveSkill is null&&_adventure.IsReady&&
-        (op==ActiveSkillOp.StateRequest||_activeSkillState is{Enabled:true,IsolatedQaProfile:true,Saved:true,Target.Lifecycle:"alive"} s&&s.PendingCastId.Length==0&&_adventure.ActiveSkillReady);
+        (op==ActiveSkillOp.StateRequest||_activeSkillState is{Enabled:true,IsolatedQaProfile:true,Saved:true,Target.Lifecycle:"alive"} s&&s.PendingCastId.Length==0&&_adventure.ActiveSkillReady&&_activeSkillCooldown.Ready);
     private void OpenActiveSkills()
     {
         if(_activeSkillOpen){CloseActiveSkills();return;}
@@ -67,6 +68,7 @@ public partial class BusinessMain
             if(state is null||state.Target is not{} t||state.NextCastSequence<=pending!.Sequence||t.EntityId!=pending.Target||t.Generation!=pending.TargetGeneration||!reply.WasReplay&&state.Revision<=pending.Revision)return;
             if(!reply.WasReplay&&(reply.Events.Count!=1||reply.Events[0].Kind!="Cast"||reply.Events[0].CastId!=$"35-{_selected}-{actor.Generation}-{pending.Sequence}"||!state.Events.Contains(reply.Events[0])))return;
         }
+        if(state is not null&&!_activeSkillCooldown.Observe(state))return;
         if(!changed){_pending.Remove(pending!.Id);_pendingActiveSkill=null;}
         if(state is null){RefreshActiveSkillUi("服务器拒绝："+reply?.Code);return;}
         bool baseline=_activeSkillState is null;
@@ -109,7 +111,16 @@ public partial class BusinessMain
         RefreshActiveSkillUi(!state.Enabled?"当前账号没有成熟隔离验证配置":!prepared?"原动作暂不支持此角色："+_adventure.ActiveSkillDiagnostic:gap?"事件历史已更新，展示已同步服务器状态":reply is{Accepted:false}?"服务器拒绝："+reply.Code:state.Target?.Lifecycle=="despawned"?"目标已离场 · 服务端确认":state.Target?.Lifecycle=="dead"?"目标已击倒 · 服务端确认":state.PendingCastId.Length>0?"服务器已接受施法":"服务端气血与怒气已同步");
         ActiveSkillObservedForQa?.Invoke(state);
     }
-    private void RefreshActiveSkillUi(string message)=>_ui.ShowActiveSkills(_activeSkillState,_activeSkillState is{Saved:false}?"服务器状态尚未保存，等待恢复；暂不可继续施放":message,_pendingActiveSkill is not null,_adventure.ActiveSkillReady);
+    private void RefreshActiveSkillUi(string message)
+    {
+        _ui.ShowActiveSkills(_activeSkillState,_activeSkillState is{Saved:false}?"服务器状态尚未保存，等待恢复；暂不可继续施放":message,_pendingActiveSkill is not null,_adventure.ActiveSkillReady);
+        ProcessActiveSkillCooldown();
+    }
+    private void ProcessActiveSkillCooldown()
+    {
+        if(!_activeSkillOpen)return;
+        _ui.UpdateActiveSkillCooldown(_activeSkillCooldown.RemainingMs,CanSendActiveSkill(ActiveSkillOp.Cast));
+    }
     private bool ActiveSkillActionMatches(ActionResult result)=>_pendingActiveSkill is{} p&&p.Id==result.RequestId&&p.Opcode==result.RequestOpcode&&ActiveSkillOwnerCurrent(p);
     private void ActiveSkillActionFailure(ActionResult result)
     {if(!IsActiveSkillRequest(result.RequestOpcode)||!ActiveSkillActionMatches(result))return;_pendingActiveSkill=null;RefreshActiveSkillUi("服务器拒绝："+result.Error);}

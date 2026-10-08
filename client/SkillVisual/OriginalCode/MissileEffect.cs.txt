@@ -1,0 +1,534 @@
+using System;
+using UnityEngine;
+
+public class MissileEffect
+{
+	public enum MISSILE_TYPE
+	{
+		MISSILE_TYPE_LINE,
+		MISSILE_TYPE_MISSILE,
+		MISSILE_TYPE_PARABOLA
+	}
+
+	public int m_effect;
+
+	public ObjGUID m_casterGuid;
+
+	public ObjGUID m_targetGuid;
+
+	private string m_effectID;
+
+	private string m_hitSfxID;
+
+	private bool m_bHitTarget;
+
+	private int m_keyValue;
+
+	private float m_speed;
+
+	private Vector3 m_position;
+
+	public long m_sfxHandle;
+
+	private GameObject m_targetCenter;
+
+	private float m_Duration;
+
+	private float m_DurationPass;
+
+	private Vector3 m_startPos;
+
+	private Vector3 m_endPos;
+
+	private MISSILE_TYPE m_type;
+
+	private Vector3 m_DirSe;
+
+	private Vector3 m_initDir;
+
+	private Vector3 m_targetDir;
+
+	private float m_realSpeed;
+
+	private float m_maxHeight;
+
+	public MissileEffect(ObjGUID caster, ObjGUID target, string effectID, string hitSfxId, float speed, Vector3 startPos, Vector3 endPos, int keyValue, MISSILE_TYPE missileType)
+	{
+		//IL_0010: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0080: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ae: Unknown result type (might be due to invalid IL or missing references)
+		m_initDir = new Vector3(0f, 1f, 0f);
+		m_maxHeight = 1f;
+		base._002Ector();
+		m_effectID = effectID;
+		m_hitSfxID = hitSfxId;
+		m_casterGuid = caster;
+		m_targetGuid = target;
+		m_endPos = endPos;
+		m_bHitTarget = false;
+		m_effect = -1;
+		m_keyValue = keyValue;
+		m_type = missileType;
+		if (m_type == MISSILE_TYPE.MISSILE_TYPE_LINE || m_type == MISSILE_TYPE.MISSILE_TYPE_PARABOLA)
+		{
+			m_startPos = startPos;
+			SetSpeed(speed);
+		}
+		else if (m_type == MISSILE_TYPE.MISSILE_TYPE_MISSILE)
+		{
+			m_Duration = speed;
+			m_DurationPass = 0f;
+		}
+		SetPosition(startPos);
+	}
+
+	public void Init()
+	{
+		//IL_000f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0108: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0200: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0205: Unknown result type (might be due to invalid IL or missing references)
+		//IL_021a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0220: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0225: Unknown result type (might be due to invalid IL or missing references)
+		//IL_022a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0153: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0155: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_015f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_018f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0194: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00be: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0151: Unknown result type (might be due to invalid IL or missing references)
+		m_sfxHandle = EffectManager.Instance.PlayEffect(m_effectID, null, follow: false, m_position, Quaternion.identity, new Vector3(1f, 1f, 1f));
+		GameObject gameObject = AppGame.Instance.GetGameObject(m_targetGuid);
+		if ((Object)(object)gameObject == (Object)null && m_type != MISSILE_TYPE.MISSILE_TYPE_PARABOLA)
+		{
+			return;
+		}
+		Vector3 val;
+		if (m_type == MISSILE_TYPE.MISSILE_TYPE_LINE)
+		{
+			Vector3 position = gameObject.transform.position;
+			position.y++;
+			if ((Object)(object)gameObject != (Object)null)
+			{
+				m_targetCenter = UnityHelper.Find(gameObject, "Center");
+				if ((Object)(object)m_targetCenter != (Object)null)
+				{
+					position = m_targetCenter.transform.position;
+				}
+			}
+			val = position - m_position;
+			m_Duration = ((Vector3)(ref val)).magnitude / m_speed;
+			m_DurationPass = 0f;
+		}
+		else if (m_type == MISSILE_TYPE.MISSILE_TYPE_MISSILE)
+		{
+			Vector3 position2 = gameObject.transform.position;
+			position2.y++;
+			if ((Object)(object)gameObject != (Object)null)
+			{
+				m_targetCenter = UnityHelper.Find(gameObject, "Center");
+				if ((Object)(object)m_targetCenter != (Object)null)
+				{
+					position2 = m_targetCenter.transform.position;
+				}
+			}
+			m_DirSe = position2 - m_position;
+			m_DirSe.y = 0f;
+			((Vector3)(ref m_DirSe)).Normalize();
+			m_initDir = new Vector3(0f, 1f, 0f);
+			m_targetDir.x = Random.Range(-10, 10);
+			m_targetDir.z = Random.Range(-10, 10);
+			m_targetDir.y = 0f;
+			((Vector3)(ref m_targetDir)).Normalize();
+			m_realSpeed = 8f;
+		}
+		else if (m_type == MISSILE_TYPE.MISSILE_TYPE_PARABOLA)
+		{
+			val = m_endPos - m_position;
+			m_maxHeight = ((Vector3)(ref val)).magnitude / 2f;
+			val = m_endPos - m_position;
+			m_Duration = ((Vector3)(ref val)).magnitude / m_speed;
+			m_DurationPass = 0f;
+		}
+	}
+
+	public void SetSpeed(float speed)
+	{
+		m_speed = speed;
+	}
+
+	public void UpdateLine()
+	{
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_005f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0061: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0073: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0075: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_007f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0105: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0142: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0121: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0123: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0128: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bb: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0196: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f3: Unknown result type (might be due to invalid IL or missing references)
+		GameObject gameObject = AppGame.Instance.GetGameObject(m_targetGuid);
+		if ((Object)(object)gameObject == (Object)null)
+		{
+			m_bHitTarget = true;
+			return;
+		}
+		Vector3 position = gameObject.transform.position;
+		if ((Object)(object)m_targetCenter != (Object)null)
+		{
+			position = m_targetCenter.transform.position;
+		}
+		else
+		{
+			position.y++;
+		}
+		Vector3 val = position - m_position;
+		((Vector3)(ref val)).Normalize();
+		Vector3 val2 = position - m_position;
+		float num = ((Vector3)(ref val2)).magnitude / (m_Duration - m_DurationPass + 1E-05f);
+		if (num <= m_speed)
+		{
+			num = m_speed;
+		}
+		if (num >= m_speed * 3f)
+		{
+			num = m_speed * 3f;
+		}
+		float num2 = num * AppGame.Instance.RealDeltaTime();
+		m_DurationPass += AppGame.Instance.RealDeltaTime();
+		Vector3 val3 = m_position + val * num2;
+		val2 = position - m_position;
+		if (((Vector3)(ref val2)).magnitude < 0.3f || Vector3.Dot(position - m_position, position - val3) < 0f)
+		{
+			SetPosition(position);
+			m_bHitTarget = true;
+			if (m_hitSfxID.Length > 0)
+			{
+				EffectManager.Instance.PlayEffect(m_hitSfxID, null, follow: false, position, Quaternion.identity, new Vector3(1f, 1f, 1f));
+			}
+		}
+		else
+		{
+			SetPosition(val3);
+		}
+		EffectManager.Instance.SetPosition(m_sfxHandle, m_position);
+		val2 = position - m_position;
+		if ((double)((Vector3)(ref val2)).magnitude > 0.1)
+		{
+			Quaternion q = Quaternion.LookRotation(position - m_position);
+			EffectManager.Instance.SetRotation(m_sfxHandle, q);
+		}
+	}
+
+	public void Update()
+	{
+		if (m_type == MISSILE_TYPE.MISSILE_TYPE_LINE)
+		{
+			UpdateLine();
+		}
+		else if (m_type == MISSILE_TYPE.MISSILE_TYPE_MISSILE)
+		{
+			UpdateMissile();
+		}
+		else if (m_type == MISSILE_TYPE.MISSILE_TYPE_PARABOLA)
+		{
+			UpdateParabola();
+		}
+	}
+
+	public void UpdateParabola()
+	{
+		//IL_0021: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0027: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0031: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0046: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0051: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0056: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0136: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ce: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017a: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0193: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ee: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01fe: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0203: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0210: Unknown result type (might be due to invalid IL or missing references)
+		if ((Object)(object)AppGame.Instance.GetGameObject(m_casterGuid) == (Object)null)
+		{
+			m_bHitTarget = true;
+			return;
+		}
+		Vector3 val = m_endPos - m_position;
+		val.y = 0f;
+		((Vector3)(ref val)).Normalize();
+		Vector3 val2 = m_endPos - m_position;
+		float num = ((Vector3)(ref val2)).magnitude / (m_Duration - m_DurationPass + 1E-05f);
+		if (num <= m_speed)
+		{
+			num = m_speed;
+		}
+		if (num >= m_speed * 3f)
+		{
+			num = m_speed * 3f;
+		}
+		m_DurationPass += AppGame.Instance.RealDeltaTime();
+		Vector3 position = Vector3.Lerp(m_startPos, m_endPos, m_DurationPass / m_Duration);
+		float num2 = Mathf.Lerp(m_startPos.y, m_endPos.y, m_DurationPass / m_Duration);
+		num2 += Mathf.Sin(m_DurationPass / m_Duration * (float)Math.PI) * m_maxHeight;
+		position.y = num2;
+		Vector3 val3 = m_endPos - m_position;
+		if (((Vector3)(ref val3)).magnitude < 0.3f)
+		{
+			SetPosition(m_endPos);
+			m_bHitTarget = true;
+			if (m_hitSfxID.Length > 0)
+			{
+				EffectManager.Instance.PlayEffect(m_hitSfxID, null, follow: false, m_endPos, Quaternion.identity, new Vector3(1f, 1f, 1f));
+			}
+		}
+		else
+		{
+			SetPosition(position);
+		}
+		EffectManager.Instance.SetPosition(m_sfxHandle, m_position);
+		val2 = m_endPos - m_position;
+		if ((double)((Vector3)(ref val2)).magnitude > 0.1)
+		{
+			Quaternion q = Quaternion.LookRotation(m_endPos - m_position);
+			EffectManager.Instance.SetRotation(m_sfxHandle, q);
+		}
+	}
+
+	public void UpdateMissile()
+	{
+		//IL_0028: Unknown result type (might be due to invalid IL or missing references)
+		//IL_002d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00aa: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00af: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00dc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00e8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0130: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0131: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0136: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+		//IL_010c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0111: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0112: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0117: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0127: Unknown result type (might be due to invalid IL or missing references)
+		//IL_012c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0143: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0150: Unknown result type (might be due to invalid IL or missing references)
+		//IL_017e: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0183: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cc: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01cf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d4: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01dd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e2: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01e7: Unknown result type (might be due to invalid IL or missing references)
+		//IL_024c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01f8: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01bf: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01c1: Unknown result type (might be due to invalid IL or missing references)
+		//IL_025f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0275: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0277: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0220: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0221: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0235: Unknown result type (might be due to invalid IL or missing references)
+		GameObject gameObject = AppGame.Instance.GetGameObject(m_targetGuid);
+		if ((Object)(object)gameObject == (Object)null)
+		{
+			m_bHitTarget = true;
+			return;
+		}
+		Vector3 position = gameObject.transform.position;
+		if ((Object)(object)m_targetCenter != (Object)null)
+		{
+			position = m_targetCenter.transform.position;
+		}
+		else
+		{
+			position.y++;
+		}
+		m_realSpeed += 10f * AppGame.Instance.RealDeltaTime();
+		float num = m_realSpeed * AppGame.Instance.RealDeltaTime();
+		m_DurationPass += AppGame.Instance.RealDeltaTime();
+		Vector3 val = position - m_position;
+		((Vector3)(ref val)).Normalize();
+		Quaternion identity = Quaternion.identity;
+		if (m_DurationPass < 1f)
+		{
+			Quaternion val2 = Quaternion.LookRotation(m_initDir);
+			Quaternion val3 = Quaternion.LookRotation(m_targetDir);
+			identity = Quaternion.Slerp(val2, val3, m_DurationPass);
+		}
+		else if (m_DurationPass < 2f)
+		{
+			Quaternion val4 = Quaternion.LookRotation(m_targetDir);
+			Quaternion val5 = Quaternion.LookRotation(val);
+			identity = Quaternion.Slerp(val4, val5, m_DurationPass - 1f);
+		}
+		else
+		{
+			identity = Quaternion.LookRotation(val);
+		}
+		EffectManager.Instance.SetRotation(m_sfxHandle, identity);
+		Vector3 val6 = Vector3.zero;
+		if (EffectManager.Instance.HasEffect(m_sfxHandle))
+		{
+			val6 = ((Component)EffectManager.Instance.GetEffectById(m_sfxHandle)).gameObject.transform.forward;
+		}
+		else
+		{
+			((Vector3)(ref val6))._002Ector(1f, 0f, 0f);
+		}
+		((Vector3)(ref val6)).Normalize();
+		if (m_DurationPass > 1f && m_DurationPass < 2f)
+		{
+			m_targetDir = val6;
+		}
+		Vector3 position2 = m_position + val6 * num;
+		Vector3 val7 = position - m_position;
+		if (((Vector3)(ref val7)).magnitude < 0.3f)
+		{
+			SetPosition(position);
+			m_bHitTarget = true;
+			if (m_hitSfxID.Length > 0)
+			{
+				EffectManager.Instance.PlayEffect(m_hitSfxID, null, follow: false, position, Quaternion.identity, new Vector3(1f, 1f, 1f));
+			}
+		}
+		else
+		{
+			SetPosition(position2);
+		}
+		EffectManager.Instance.SetPosition(m_sfxHandle, m_position);
+		EffectManager.Instance.SetRotation(m_sfxHandle, Quaternion.LookRotation(val6));
+		Debug.Log((object)("pos x:" + val6.x + "y:" + val6.y + "z:" + val6.z));
+	}
+
+	public bool IsHitTarget()
+	{
+		return m_bHitTarget;
+	}
+
+	public void Destory()
+	{
+		if (m_sfxHandle != -1)
+		{
+			EffectManager.Instance.RemoveEffect(m_sfxHandle);
+		}
+	}
+
+	public ObjGUID GetTargetGuid()
+	{
+		return m_targetGuid;
+	}
+
+	public void Launch()
+	{
+	}
+
+	public void SetPosition(Vector3 pos)
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		m_position = pos;
+	}
+
+	public int GetHandleKeyValue()
+	{
+		return m_keyValue;
+	}
+}

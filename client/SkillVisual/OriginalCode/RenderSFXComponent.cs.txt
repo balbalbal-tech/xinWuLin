@@ -1,0 +1,148 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class RenderSFXComponent
+{
+	public MoveableController m_UnitController;
+
+	private bool m_isRevertMaterial = true;
+
+	public void UnLoadAssetBundle()
+	{
+		RevertMaterial();
+	}
+
+	private void RevertMaterial()
+	{
+		if (m_isRevertMaterial)
+		{
+			return;
+		}
+		m_isRevertMaterial = true;
+		Renderer[] componentsInChildren = m_UnitController.gameObject.GetComponentsInChildren<Renderer>();
+		for (int i = 0; i < componentsInChildren.Length; i++)
+		{
+			Material[] materials = componentsInChildren[i].materials;
+			foreach (Material obj in materials)
+			{
+				obj.DisableKeyword("ECM_RIM");
+				obj.DisableKeyword("ECM_DEAD");
+				obj.EnableKeyword("ECM_BASE");
+			}
+		}
+	}
+
+	public void ConfigComponent(LocatableController locatableController)
+	{
+		m_UnitController = locatableController as MoveableController;
+	}
+
+	private void OnDestroy()
+	{
+		UnLoadAssetBundle();
+	}
+
+	public void DissolveFade(float time)
+	{
+		m_UnitController.StartCoroutine(DissolveGameObject(time));
+	}
+
+	public void OutlineRed(float time)
+	{
+		m_UnitController.StartCoroutine(OutlineRedGameObject(time));
+	}
+
+	private IEnumerator OutlineRedGameObject(float time)
+	{
+		m_isRevertMaterial = false;
+		List<Material> baseMaterials = new List<Material>();
+		Renderer[] componentsInChildren = m_UnitController.gameObject.GetComponentsInChildren<Renderer>();
+		for (int i = 0; i < componentsInChildren.Length; i++)
+		{
+			Material[] materials = componentsInChildren[i].materials;
+			foreach (Material val in materials)
+			{
+				baseMaterials.Add(val);
+				val.DisableKeyword("ECM_BASE");
+				val.DisableKeyword("ECM_DEAD");
+				val.EnableKeyword("ECM_RIM");
+				val.SetColor("_RimLightColor", new Color(255f, 255f, 255f, 255f));
+				val.SetFloat("_RimPower", 16f);
+			}
+		}
+		float timeall = time;
+		while (time >= 0f)
+		{
+			float num = time / timeall;
+			if (num > 1f)
+			{
+				num = 1f;
+			}
+			for (int k = 0; k < baseMaterials.Count; k++)
+			{
+				baseMaterials[k].SetFloat("_RimIntensity", num);
+			}
+			time -= AppGame.Instance.RealDeltaTime();
+			yield return WaitFunc.waitForEndFrame;
+		}
+		for (int l = 0; l < baseMaterials.Count; l++)
+		{
+			baseMaterials[l].SetFloat("_RimIntensity", 0f);
+		}
+	}
+
+	private IEnumerator DissolveGameObject(float time)
+	{
+		m_isRevertMaterial = false;
+		Object obj = Resources.Load("BuiltIn/Texture/PerlinNoise");
+		Texture2D val = (Texture2D)(object)((obj is Texture2D) ? obj : null);
+		Renderer[] componentsInChildren = m_UnitController.gameObject.GetComponentsInChildren<Renderer>();
+		List<Material> baseMaterials = new List<Material>();
+		for (int i = 0; i < componentsInChildren.Length; i++)
+		{
+			Material[] materials = componentsInChildren[i].materials;
+			foreach (Material val2 in materials)
+			{
+				val2.DisableKeyword("ECM_BASE");
+				val2.DisableKeyword("ECM_RIM");
+				val2.EnableKeyword("ECM_DEAD");
+				val2.SetTexture("_DeadTex", (Texture)(object)val);
+				baseMaterials.Add(val2);
+			}
+		}
+		float timeall = time;
+		while (time > 0f)
+		{
+			float num = time / timeall;
+			if (num > 1f)
+			{
+				num = 1f;
+			}
+			for (int k = 0; k < baseMaterials.Count; k++)
+			{
+				baseMaterials[k].SetFloat("_Cutoff", num);
+			}
+			time -= AppGame.Instance.RealDeltaTime();
+			yield return WaitFunc.waitForEndFrame;
+		}
+		for (int l = 0; l < baseMaterials.Count; l++)
+		{
+			baseMaterials[l].SetFloat("_Cutoff", 0f);
+		}
+	}
+
+	public static void EnableShadow(GameObject go, bool isEnable)
+	{
+		SkinnedMeshRenderer[] componentsInChildren = go.GetComponentsInChildren<SkinnedMeshRenderer>();
+		for (int i = 0; i < componentsInChildren.Length; i++)
+		{
+			((Renderer)componentsInChildren[i]).receiveShadows = isEnable;
+		}
+		MeshRenderer[] componentsInChildren2 = go.GetComponentsInChildren<MeshRenderer>();
+		for (int j = 0; j < componentsInChildren2.Length; j++)
+		{
+			((Renderer)componentsInChildren2[j]).receiveShadows = isEnable;
+		}
+	}
+}

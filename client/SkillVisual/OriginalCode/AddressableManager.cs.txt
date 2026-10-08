@@ -1,0 +1,264 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
+using UnityEngine.ResourceManagement.ResourceProviders;
+using UnityEngine.SceneManagement;
+
+public class AddressableManager
+{
+	private AsyncOperationHandle<SceneInstance> handleScene;
+
+	public Dictionary<string, AddressablesInfo> resDic = new Dictionary<string, AddressablesInfo>();
+
+	public static AddressableManager Instance { get; } = new AddressableManager();
+
+	public void Instantiate(string assetName, GameObject parent, Action<GameObject> onLoadFinish = null, Action onLoadFailed = null)
+	{
+		if (parent == null)
+		{
+			parent = AppGame.Instance._UnitRoot;
+		}
+		else if ((Object)(object)parent == (Object)null)
+		{
+			return;
+		}
+		if (GoCachePool.Instance.TryGetCached(assetName, out var go, parent))
+		{
+			onLoadFinish?.Invoke(go);
+			return;
+		}
+		LoadAssetAsync(assetName, delegate(AsyncOperationHandle<GameObject> handle)
+		{
+			if ((Object)(object)parent == (Object)null)
+			{
+				Release<GameObject>(assetName);
+			}
+			else
+			{
+				GameObject val = NGUITools.AddChild(parent, handle.Result);
+				val.AddComponent<AddressableObject>().Init(assetName);
+				onLoadFinish?.Invoke(val);
+			}
+		}, onLoadFailed);
+	}
+
+	public string InstantiateById(string resId, GameObject parent, Action<GameObject> onLoadFinish = null)
+	{
+		string resourceDBPath = DataManager.GetResourceDBPath(uint.Parse(resId));
+		Instantiate(resourceDBPath, parent, onLoadFinish);
+		return resourceDBPath;
+	}
+
+	public void LoadSceneAsync(string sceneName, LoadSceneMode mode = (LoadSceneMode)0)
+	{
+		//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0006: Unknown result type (might be due to invalid IL or missing references)
+		//IL_000b: Unknown result type (might be due to invalid IL or missing references)
+		handleScene = Addressables.LoadSceneAsync((object)sceneName, mode, true, 100);
+	}
+
+	public float GetScenePercentComplete()
+	{
+		return handleScene.PercentComplete;
+	}
+
+	public void UnloadSceneAsync()
+	{
+		//IL_0001: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0007: Unknown result type (might be due to invalid IL or missing references)
+		Addressables.UnloadSceneAsync(handleScene, true);
+	}
+
+	public void LoadAssetAsync<T>(string name, Action<AsyncOperationHandle<T>> callBack, Action onLoadFailed = null)
+	{
+		//IL_00d6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00db: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ef: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0067: Unknown result type (might be due to invalid IL or missing references)
+		//IL_006c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0096: Unknown result type (might be due to invalid IL or missing references)
+		//IL_009c: Invalid comparison between Unknown and I4
+		//IL_00a9: Unknown result type (might be due to invalid IL or missing references)
+		string keyName = name + "_" + typeof(T).Name;
+		AsyncOperationHandle<T> obj;
+		if (resDic.ContainsKey(keyName))
+		{
+			obj = ((AsyncOperationHandle)(ref resDic[keyName].handle)).Convert<T>();
+			resDic[keyName].count++;
+			if (obj.IsDone)
+			{
+				if ((int)obj.Status == 1)
+				{
+					callBack?.Invoke(obj);
+				}
+				else
+				{
+					onLoadFailed?.Invoke();
+				}
+				return;
+			}
+			obj.Completed += delegate(AsyncOperationHandle<T> obj2)
+			{
+				//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0008: Invalid comparison between Unknown and I4
+				//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+				if ((int)obj2.Status == 1)
+				{
+					callBack?.Invoke(obj2);
+				}
+				else
+				{
+					onLoadFailed?.Invoke();
+				}
+			};
+			return;
+		}
+		obj = Addressables.LoadAssetAsync<T>((object)name);
+		obj.Completed += delegate(AsyncOperationHandle<T> obj2)
+		{
+			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0008: Invalid comparison between Unknown and I4
+			//IL_0015: Unknown result type (might be due to invalid IL or missing references)
+			if ((int)obj2.Status == 1)
+			{
+				callBack?.Invoke(obj2);
+			}
+			else
+			{
+				Debug.LogWarning((object)(keyName + "资源加载失败"));
+				if (resDic.ContainsKey(keyName))
+				{
+					resDic.Remove(keyName);
+				}
+				onLoadFailed?.Invoke();
+			}
+		};
+		AddressablesInfo value = new AddressablesInfo(AsyncOperationHandle<T>.op_Implicit(obj));
+		resDic.Add(keyName, value);
+	}
+
+	public static void Destroy(GameObject go)
+	{
+		AddressableObject[] componentsInChildren = go.GetComponentsInChildren<AddressableObject>(true);
+		if (componentsInChildren == null || componentsInChildren.Length == 0)
+		{
+			Debug.LogErrorFormat("gameObject: {0} is not addressable object.", new object[1] { X0.GetPathInHierarchy(go.transform) });
+			return;
+		}
+		AddressableObject[] array = componentsInChildren;
+		foreach (AddressableObject addressableObject in array)
+		{
+			if (!addressableObject.isCached)
+			{
+				GoCachePool.Instance.Destroy(addressableObject.assetName, ((Component)addressableObject).gameObject);
+			}
+		}
+	}
+
+	public void Release<T>(string name)
+	{
+		//IL_0066: Unknown result type (might be due to invalid IL or missing references)
+		string key = name + "_" + typeof(T).Name;
+		if (resDic.ContainsKey(key))
+		{
+			resDic[key].count--;
+			if (resDic[key].count == 0)
+			{
+				Addressables.Release<T>(((AsyncOperationHandle)(ref resDic[key].handle)).Convert<T>());
+				resDic.Remove(key);
+			}
+		}
+	}
+
+	public void LoadAssetAsync<T>(MergeMode mode, Action<T> callBack, params string[] keys)
+	{
+		//IL_014c: Unknown result type (might be due to invalid IL or missing references)
+		//IL_014d: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0152: Unknown result type (might be due to invalid IL or missing references)
+		//IL_016f: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0174: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00b6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00bb: Unknown result type (might be due to invalid IL or missing references)
+		List<string> list = new List<string>(keys);
+		string keyName = "";
+		foreach (string item in list)
+		{
+			keyName = keyName + item + "_";
+		}
+		keyName += typeof(T).Name;
+		AsyncOperationHandle<IList<T>> handle;
+		if (resDic.ContainsKey(keyName))
+		{
+			handle = ((AsyncOperationHandle)(ref resDic[keyName].handle)).Convert<IList<T>>();
+			resDic[keyName].count++;
+			if (handle.IsDone)
+			{
+				foreach (T item2 in handle.Result)
+				{
+					callBack(item2);
+				}
+				return;
+			}
+			handle.Completed += delegate(AsyncOperationHandle<IList<T>> obj)
+			{
+				//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+				//IL_0008: Invalid comparison between Unknown and I4
+				if ((int)obj.Status == 1)
+				{
+					foreach (T item3 in handle.Result)
+					{
+						callBack(item3);
+					}
+				}
+			};
+			return;
+		}
+		handle = Addressables.LoadAssetsAsync<T>((IEnumerable)list, callBack, mode);
+		handle.Completed += delegate(AsyncOperationHandle<IList<T>> obj)
+		{
+			//IL_0002: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0008: Invalid comparison between Unknown and I4
+			if ((int)obj.Status == 2)
+			{
+				Debug.LogError((object)("资源加载失败" + keyName));
+				if (resDic.ContainsKey(keyName))
+				{
+					resDic.Remove(keyName);
+				}
+			}
+		};
+		AddressablesInfo value = new AddressablesInfo(AsyncOperationHandle<IList<T>>.op_Implicit(handle));
+		resDic.Add(keyName, value);
+	}
+
+	public void Release<T>(params string[] keys)
+	{
+		//IL_00a3: Unknown result type (might be due to invalid IL or missing references)
+		List<string> list = new List<string>(keys);
+		string text = "";
+		foreach (string item in list)
+		{
+			text = text + item + "_";
+		}
+		text += typeof(T).Name;
+		if (resDic.ContainsKey(text))
+		{
+			resDic[text].count--;
+			if (resDic[text].count == 0)
+			{
+				Addressables.Release<IList<T>>(((AsyncOperationHandle)(ref resDic[text].handle)).Convert<IList<T>>());
+				resDic.Remove(text);
+			}
+		}
+	}
+
+	public void Clear()
+	{
+		Resources.UnloadUnusedAssets();
+		GC.Collect();
+	}
+}

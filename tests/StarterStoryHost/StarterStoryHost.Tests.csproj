@@ -6,4 +6,5 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
   </PropertyGroup>
   <ItemGroup><ProjectReference Include="../../server-business/Online/Jianxia2.BusinessHost.csproj" /></ItemGroup>
+  <ItemGroup><Compile Include="../../client/Business/TaskJournalModel.cs" Link="TaskJournalModel.cs" /></ItemGroup>
 </Project>

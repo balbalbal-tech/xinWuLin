@@ -1,0 +1,14 @@
+using UnityEngine;
+
+public class AnimEventDispatcher : MonoBehaviour
+{
+	private void Event(string eventName)
+	{
+		PraseEvent(eventName);
+	}
+
+	private void PraseEvent(string eventName)
+	{
+		EffectEventDelegate.ParseEvent(((Component)this).gameObject, eventName);
+	}
+}

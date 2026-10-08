@@ -1,0 +1,16 @@
+public class SpellVisual
+{
+	public enum SPELL_VISUAL_STATES
+	{
+		STATE_PRECAST,
+		STATE_GO,
+		STATE_CHANNELLING,
+		STATE_CHANT,
+		STATE_CHARGE,
+		STATE_HIT,
+		STATE_AURA,
+		STATE_AOE,
+		STATE_COMBO,
+		STATE_COUNT
+	}
+}

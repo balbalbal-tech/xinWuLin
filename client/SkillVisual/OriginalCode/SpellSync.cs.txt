@@ -1,0 +1,158 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SpellSync
+{
+	private Hero m_hero;
+
+	private float m_SpellProspectTime;
+
+	public uint m_SpellProspectId;
+
+	private List<int> m_SpellFreeze;
+
+	public bool m_bHasSpellCombo;
+
+	public bool m_bIsInComboSpell;
+
+	public int m_nComboIndex;
+
+	public List<float> m_ComboTimeList = new List<float>();
+
+	public float m_fComboStartTime;
+
+	public uint m_nSpellComboSpellId;
+
+	public PlayerController m_PlayerController;
+
+	public Hero MyHero
+	{
+		get
+		{
+			return m_hero;
+		}
+		set
+		{
+			m_hero = value;
+		}
+	}
+
+	public SpellSync()
+	{
+		m_SpellFreeze = new List<int>();
+	}
+
+	public void AddSpellFreeze(int spellId, float time)
+	{
+		m_SpellFreeze.Add(spellId);
+		AppGame.Instance.StartCoroutine(WaitRemoveSpellFreeze(spellId, time + 0.2f));
+	}
+
+	public void RemoveSpellFreeze(int spellId)
+	{
+		m_SpellFreeze.Remove(spellId);
+	}
+
+	private IEnumerator WaitRemoveSpellFreeze(int spellId, float time)
+	{
+		yield return (object)new WaitForSeconds(time);
+		RemoveSpellFreeze(spellId);
+	}
+
+	public void SetProspect(uint spellId)
+	{
+		m_SpellProspectTime = 0.02f;
+		m_SpellProspectId = spellId;
+	}
+
+	public bool HasProspectSpell()
+	{
+		if (m_SpellProspectId != 0)
+		{
+			return true;
+		}
+		return false;
+	}
+
+	public bool IsSpellFreezed(int spellId)
+	{
+		if (m_SpellFreeze.Contains(spellId))
+		{
+			return true;
+		}
+		return false;
+	}
+
+	public void Update(float updateTime)
+	{
+		if (m_SpellProspectId != 0)
+		{
+			m_SpellProspectTime -= updateTime;
+			if (m_SpellProspectTime > 0f)
+			{
+				if (null != null || IsSpellFreezed((int)m_SpellProspectId))
+				{
+					return;
+				}
+				m_SpellProspectId = 0u;
+			}
+			else
+			{
+				m_SpellProspectId = 0u;
+			}
+		}
+		UpdateComboTime();
+	}
+
+	public void ActiveSpellCombo()
+	{
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_003e: Unknown result type (might be due to invalid IL or missing references)
+		if (m_bHasSpellCombo && m_PlayerController.m_attack2DieNextSpellID == 0)
+		{
+			m_PlayerController.UpdateTargetForCommonAttack();
+			m_PlayerController.ChangeDirectionForCommonAttack();
+			Quaternion rotation = m_PlayerController.transform.rotation;
+			_ = ((Quaternion)(ref rotation)).eulerAngles;
+			m_bHasSpellCombo = false;
+		}
+		else if (!m_bHasSpellCombo)
+		{
+			_ = m_PlayerController.m_attack2DieNextSpellID;
+		}
+	}
+
+	public void SetHasSpellCombo(uint spellId)
+	{
+		m_bHasSpellCombo = true;
+		m_nSpellComboSpellId = spellId;
+	}
+
+	public bool PreCheckComboSpell(uint spellId)
+	{
+		if (!SpellMgr.Instance.GetSpellPrototype(spellId, out var _))
+		{
+			return false;
+		}
+		return true;
+	}
+
+	private void UpdateComboTime()
+	{
+		if (m_bIsInComboSpell)
+		{
+			if ((double)(Time.realtimeSinceStartup - m_fComboStartTime) > (double)m_ComboTimeList[m_ComboTimeList.Count - 1] + 0.2)
+			{
+				m_bIsInComboSpell = false;
+			}
+			float num = m_fComboStartTime + m_ComboTimeList[m_nComboIndex];
+			if ((double)(Time.realtimeSinceStartup - num) > 0.2)
+			{
+				m_bIsInComboSpell = false;
+				m_PlayerController.GetLocatable<Unit>().SetIsCastSpell(enable: false, 0u);
+			}
+		}
+	}
+}

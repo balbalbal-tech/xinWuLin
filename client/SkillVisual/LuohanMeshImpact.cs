@@ -97,7 +97,8 @@ public partial class LuohanMeshImpact : Node3D
             catch (InvalidDataException error) { PlacementDiagnostic = "retired:" + error.Message; Stop(); return; }
         }
         Age += delta;
-        // NEW bounded cleanup at the source timer value. Original GoLifeTime.cs has Destroy commented out.
+        // Pinned original jian2Code GoLifeTime invokes callback then destroys at this timer.
+        // Godot QueueFree replaces original Addressables pooling; duration remains source1.5s.
         if (Age >= LuohanSourceData.EffectDuration) { Stop(); return; }
         UpdateParticles();
     }

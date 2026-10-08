@@ -61,7 +61,7 @@ public partial class BusinessMain
         CastActiveSkill();await Until(()=>_pendingActiveSkill is null&&_activeSkillState!.PendingCastId.Length>0,"close_pending_cast_accepted");
         string closedCast=_activeSkillState!.PendingCastId;
         CloseActiveSkills();
-        Check(!_activeSkillOpen&&_activeSkillState is null&&!_adventure.ActiveSkillReady,"close_pending_retires_request_and_visual_owner");
+        Check(!_activeSkillOpen&&_activeSkillState is null&&!_adventure.ActiveSkillReady&&!_activeSkillCooldown.Ready,"close_pending_retires_request_and_visual_owner");
         await Pause(.025);
         Check(_activeSkillState is null&&!_adventure.ActiveSkillReady,"closed_page_does_not_reacquire_owner");
         OpenActiveSkills();await Until(()=>_activeSkillState is not null&&_pendingActiveSkill is null,"reopen_real_pending_cast");
@@ -71,8 +71,17 @@ public partial class BusinessMain
         var future=_activeLiveEvents.Where(e=>e.EventId>resumeCursor&&e.CastId==closedCast).ToArray();
         Check(_adventure.ActiveSkillVisual!.ImpactCount==future.Count(e=>e.Kind=="Hurt"&&e.StageSkillId==35)&&_adventure.ActiveSkillVisual.HurtCount==future.Count(e=>e.Kind=="Hurt")&&_adventure.ActiveSkillVisual.ChantCount==0,"pending_reopen_new_real_hurt_once_without_chant_replay");
         if(whole)Check(future.Count(e=>e.Kind=="Completed")==1,"whole_reopened_cast_single_live_completion");
+        if(!whole)
+        {
+            Check(_activeSkillCooldown.RemainingMs>0&&!CanSendActiveSkill(ActiveSkillOp.Cast),"resolved_cast_still_cooldown_gated");
+            Check(_ui.FindChild("ActiveSkillCast",true,false) is Button{Disabled:true} button&&button.Text.Contains("冷却"),"existing_skill_control_displays_cooldown_and_blocks_click");
+            long sequence=_activeSkillState!.NextCastSequence;int eventCount=_activeLiveEvents.Count;
+            for(int click=0;click<8;click++)CastActiveSkill();
+            Check(_pendingActiveSkill is null&&_activeSkillState.NextCastSequence==sequence&&_activeLiveEvents.Count==eventCount,"cooldown_repeated_clicks_send_no_request_and_no_effect");
+        }
         CloseActiveSkills();OpenActiveSkills();await Until(()=>_activeSkillState is not null&&_pendingActiveSkill is null,"reopen_resolved_pending_cast");
         Check(_adventure.ActiveSkillVisual!.AcceptedEventCount==0&&_adventure.ActiveSkillVisual.ImpactCount==0,"resolved_reopen_does_not_replay_cast_or_hurt");
+        if(!whole)Check(_activeSkillCooldown.HasSnapshot&&!_activeSkillCooldown.Ready,"reopen_does_not_clear_authoritative_cooldown");
         await Pause(.85);
         }
         Task? captureTask=null;
@@ -130,7 +139,7 @@ public partial class BusinessMain
         }
         await Pause(.8);_activeLiveCapture=false;
         if(captureTask is not null)await captureTask;
-        Check(!render||_activeLiveFrames.Count>=20,_activeLiveTimingOnly?"actual_rendered_frame_timing_recorded_without_image_readback":"actual_rendered_sequence_recorded");
+        Check(!render||_activeLiveFrames.Count>=20,!render?"headless_mode_no_render_assertion":_activeLiveTimingOnly?"actual_rendered_frame_timing_recorded_without_image_readback":"actual_rendered_sequence_recorded");
         Save("live-report.json",new{success=true,checks,renderingTested=render,frameCount=_activeLiveFrames.Count,timingOnly=_activeLiveTimingOnly,imagesCaptured=render&&!_activeLiveTimingOnly,imageCount=_activeLiveTimingOnly?0:_activeLiveFrames.Count,captureTimingMode="wall-clock",demoOnly,faults,unsavedStates,visibleUnsavedWarnings,recoveredSameEvent,casts=_activeLiveEvents.Count(e=>e.Kind=="Cast"),damage=_activeLiveEvents.Count(e=>e.Kind=="Damage"),hurt=_activeLiveEvents.Count(e=>e.Kind=="Hurt"),death=_activeLiveEvents.Count(e=>e.Kind=="Death"),scope=whole?"Real authenticated BusinessMain/GameConnection214x; NEW GS35 seven-level whole cast with logical177/178 stages; child original visuals and ordinary acquisition unbound":"Real authenticated BusinessMain/GameConnection214x in original adventure scene; NEW mature isolated GS35 L1 primary-only compatibility path, ordinary acquisition and GS177/178 incomplete",whole,impactPlacement=_adventure.ActiveSkillVisual?.ImpactPlacement.Id,logicalStages=_activeLiveEvents.Count(e=>e.Kind=="StageDispatched"),completed=_activeLiveEvents.Count(e=>e.Kind=="Completed"),completeOriginalActiveSkills=0,sourceProfile=LuohanSourceHashes.Profile});
         GD.Print("ACTIVE_SKILL_LIVE_COMPLETE "+checks.Count);
     }

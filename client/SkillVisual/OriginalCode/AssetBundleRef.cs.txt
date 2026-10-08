@@ -1,0 +1,119 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class AssetBundleRef
+{
+	public AssetBundle assetBundle;
+
+	public int Ref;
+
+	public float unUseTime;
+
+	public string assetBundleFileName;
+
+	private Dictionary<string, ObjectBundleRef> m_ObjectPools = new Dictionary<string, ObjectBundleRef>();
+
+	public void DelRef()
+	{
+		Ref = ((Ref == -1) ? (-1) : (Ref - 1));
+		if (Ref == 0)
+		{
+			unUseTime = Time.realtimeSinceStartup;
+			if (ResourceManager.Instance != null)
+			{
+				ResourceManager.Instance.AddWaitDisposeAssetBundle(this);
+			}
+		}
+	}
+
+	public Object GetAssetBundleObject(string assetName)
+	{
+		ObjectBundleRef value = null;
+		if (m_ObjectPools.TryGetValue(assetName, out value))
+		{
+			return value.m_asset;
+		}
+		return null;
+	}
+
+	public void AddAssetObject(string prefabName, Object assetObj)
+	{
+		ObjectBundleRef value = null;
+		if (m_ObjectPools.TryGetValue(prefabName, out value))
+		{
+			return;
+		}
+		value = new ObjectBundleRef();
+		value.m_isAssetBundle = true;
+		value.m_asset = assetObj;
+		m_ObjectPools[prefabName] = value;
+		if (assetBundle.GetAllAssetNames().Length == m_ObjectPools.Count)
+		{
+			try
+			{
+				assetBundle.Unload(false);
+				assetBundle = null;
+			}
+			catch (Exception ex)
+			{
+				Debug.LogFormat("Unload scene asset error {0} : {1} ", new object[2]
+				{
+					prefabName,
+					ex.ToString()
+				});
+			}
+		}
+	}
+
+	public GameObject GetGameObject(GameObject prefab, string prefabName, Vector3 position, Quaternion rotation)
+	{
+		//IL_0035: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0036: Unknown result type (might be due to invalid IL or missing references)
+		ObjectBundleRef value = null;
+		if (!m_ObjectPools.TryGetValue(prefabName, out value))
+		{
+			value = new ObjectBundleRef();
+			value.m_isAssetBundle = true;
+			value.m_asset = (Object)(object)prefab;
+			m_ObjectPools[prefabName] = value;
+		}
+		return value.GetGameObject(prefabName, position, rotation);
+	}
+
+	public void RemoveGameObject(GameObject gameObject, string assetName)
+	{
+		if (!((Object)(object)gameObject == (Object)null) && !(AppGame.Instance == null))
+		{
+			ObjectBundleRef value = null;
+			if (m_ObjectPools.TryGetValue(assetName, out value))
+			{
+				value.RemoveGameObject(gameObject);
+			}
+		}
+	}
+
+	public void Clear()
+	{
+		Dictionary<string, ObjectBundleRef>.Enumerator enumerator = m_ObjectPools.GetEnumerator();
+		while (enumerator.MoveNext())
+		{
+			enumerator.Current.Value.UnLoadAsset(isForce: true);
+		}
+		enumerator.Dispose();
+		m_ObjectPools.Clear();
+		if ((Object)(object)assetBundle != (Object)null)
+		{
+			assetBundle.Unload(true);
+		}
+	}
+
+	public void AddRef()
+	{
+		if (Ref == 0 && ResourceManager.Instance != null)
+		{
+			ResourceManager.Instance.RemoveWaitDisposeAssetBundle(this);
+		}
+		Ref = ((Ref == -1) ? (-1) : (Ref + 1));
+	}
+}

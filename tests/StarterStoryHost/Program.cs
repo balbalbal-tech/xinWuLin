@@ -1,3 +1,4 @@
+using Jianxia2.Client.Business;
 using System.Security.Cryptography;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -86,6 +87,7 @@ internal sealed class StarterStoryHostSuite
             await Test("explicit-new-switch-default-and-constructor-dependencies", Defaults);
             await Test("real-tcp-normal-creation-starter-chain-and-owned-equipment", FullChain);
             await Test("menu-expiry-close-leave-replacement-and-logout", SessionBoundaries);
+            await Test("npc-deadline-committed-reward-delayed-over-five-seconds-and-reopen", DelayedCommittedReward);
             await Test("strict-wire-authority-injection-and-host-live-gates", WireAndGates);
             Directory.Delete(temporary, true);
             File.WriteAllText(Path.Combine(report, "report.json"), JsonSerializer.Serialize(new
@@ -132,6 +134,30 @@ internal sealed class StarterStoryHostSuite
             Check(denied, "constructor rejects incomplete explicit dependencies");
         }
     }
+    private async Task DelayedCommittedReward()
+    {
+        await using var fixture = Fixture("npc-deadline"); await fixture.Host.StartAsync();
+        await using var client = await fixture.Register(StarterHostFixture.Credentials());
+        uint id = (await StarterHostFixture.Create(client, StarterHostFixture.Intent())).CharacterId;
+        await StarterHostFixture.Select(client,id); await Walk(fixture,client,"yesou");
+        var menu = await Open(client,"yesou");
+        var accepted = await Story(client,StarterStoryOp.Accept,TaskIntent(menu,261));
+        var finish = TaskIntent(accepted,261) with { RequestId = Guid.NewGuid().ToString("N") };
+        var started = System.Diagnostics.Stopwatch.StartNew();
+        var late = (await client.DelayedRead(StarterStoryOp.Finish,finish,TimeSpan.FromMilliseconds(5200))).Json<StoryReply>();
+        Check(started.ElapsedMilliseconds >= 5000 && late.Accepted && late.Saved && !late.WasReplay,"real committed finish delivered after client five-second deadline");
+        Check(late.State!.Tasks.Single(t=>t.TaskId==261).Completed && late.Effects.Count>0,"late reply represents actual durable source reward");
+        long experience=late.State.Experience,cash=late.State.Cash,revision=late.State.Revision;
+        await Story(client,StarterStoryOp.Close,new StarterStoryCloseRequest{Session=accepted.Menu!.Session});
+        var reopened=await Open(client,"yesou");
+        Check(reopened.State!.Experience==experience && reopened.State.Cash==cash && reopened.State.Revision==revision && reopened.State.Tasks.Single(t=>t.TaskId==261).Completed,"reopen refresh preserves committed reward without rollback");
+        Check(reopened.Menu!.Session!=accepted.Menu.Session,"reopen acquires fresh NPC serial");
+        string before=fixture.StateJson();
+        var replay=await Story(client,StarterStoryOp.Finish,finish);
+        Check(replay.WasReplay && replay.Effects.Count==0 && fixture.StateJson()==before,"same delayed intent replay cannot duplicate durable reward");
+        var duplicate=await Story(client,StarterStoryOp.Finish,TaskIntent(reopened,261));
+        Check(!duplicate.Accepted && duplicate.Code=="starter_task_completed" && fixture.StateJson()==before,"new click on already completed task cannot award again");
+    }
     private async Task FullChain()
     {
         var credentials = StarterHostFixture.Credentials();
@@ -147,6 +173,9 @@ internal sealed class StarterStoryHostSuite
             await StarterHostFixture.Select(client, actorId);
             var state = await State(client);
             Check(state.Accepted && state.Enabled && state.State is { Experience: 0, Cash: 0, Level: 1, Task3359: 0 }, "new actor retains actual fresh defaults");
+            byte[] beforeJournal = File.ReadAllBytes(fixture.StoreFile);
+            var journalRead = await State(client);
+            Check(journalRead.State!.Revision == state.State!.Revision && beforeJournal.SequenceEqual(File.ReadAllBytes(fixture.StoreFile)), "journal refresh is durable read-only");
             Check(state.State!.Tasks.All(t => !t.Accepted && !t.Completed) && state.State.Items.Count == 0 && state.Menu is null && state.InventoryContext is not null,
                 "state provides inventory context without implicit quest acceptance or dialogue");
             await Reject(fixture, client, StarterStoryOp.Open, new StarterStoryOpenRequest { NpcKey = "weapons", ExpectedRevision = state.State.Revision }, "starter_npc_contact_required");
@@ -169,9 +198,11 @@ internal sealed class StarterStoryHostSuite
             await Reject(fixture, client, StarterStoryOp.Accept, TaskIntent(state, 261) with { ExpectedRevision = state.State!.Revision - 1 }, "starter_revision_stale");
             state = await WriteFailureThenRetry(fixture, client, StarterStoryOp.Accept, TaskIntent(state, 261));
             Check(state.State!.Tasks.Single(t => t.TaskId == 261).Accepted && state.State.Experience == 0 && state.State.Task3359 == 1, "accept261 records source task without rewards");
+            Check(TaskJournalModel.Ordered(state.State!).First().TaskId == 261 && TaskJournalModel.Status(state.State!.Tasks.Single(t => t.TaskId == 261)) == "目标已达成 · 待交付", "journal projects live accepted objective without NPC CanFinish inference");
             var finish261 = TaskIntent(state, 261) with { RequestId = Guid.NewGuid().ToString("N") };
             state = await WriteFailureThenRetry(fixture, client, StarterStoryOp.Finish, finish261);
             Check(state.State!.Experience == 10 && state.State.MainTaskNew1B == 1 && state.State.Level == 1, "finish261 adds10 actual EXP and metric without level-up");
+            Check(TaskJournalModel.Status(state.State!.Tasks.Single(t => t.TaskId == 261)) == "已完成" && TaskJournalModel.ContactKey(state.State!.Tasks.Single(t => t.TaskId == 261)) == "", "journal completed source bit disables repeat navigation");
             var accept262 = TaskIntent(state, 262) with { RequestId = Guid.NewGuid().ToString("N") };
             state = await Story(client, StarterStoryOp.Accept, accept262);
             Check(state.Accepted && state.State!.Task3359 == 2, "explicit accept262 follows completed261");

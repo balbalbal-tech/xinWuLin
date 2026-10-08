@@ -1,0 +1,194 @@
+using System.Collections.Generic;
+using CodeMain;
+using UnityEngine;
+
+public class EffectInstance : MonoBehaviour
+{
+	public float m_fDuration = 1.5f;
+
+	public bool m_bLoop;
+
+	public bool m_CantRotate;
+
+	public bool m_UseSelfScale;
+
+	public List<EffectFlags> m_EffectFlags;
+
+	[HideInInspector]
+	public ParticleSystem[] particles;
+
+	[HideInInspector]
+	public Animation[] animtions;
+
+	[HideInInspector]
+	public Animator[] animtors;
+
+	[HideInInspector]
+	public TrailRenderer[] trails;
+
+	[HideInInspector]
+	public bool m_Config;
+
+	private void OnEnable()
+	{
+		if (!m_bLoop && m_fDuration > 0f)
+		{
+			GoLifeTime.Enable(((Component)this).gameObject, m_fDuration);
+		}
+	}
+
+	public ulong GetEffectFlags()
+	{
+		ulong value = 0uL;
+		if (m_EffectFlags != null)
+		{
+			foreach (EffectFlags effectFlag in m_EffectFlags)
+			{
+				Utils.BIT_SET(ref value, (int)effectFlag);
+			}
+		}
+		if (m_UseSelfScale)
+		{
+			Utils.BIT_SET(ref value, 3);
+		}
+		if (!Utils.BIT_ISSET(value, 0) && (Object)(object)((Component)this).GetComponentInParent<SfxUILoader>() != (Object)null)
+		{
+			Utils.BIT_SET(ref value, 0);
+		}
+		return value;
+	}
+
+	public void Config()
+	{
+		if (!m_Config)
+		{
+			m_Config = true;
+			particles = ((Component)this).gameObject.GetComponentsInChildren<ParticleSystem>(true);
+			animtions = ((Component)this).gameObject.GetComponentsInChildren<Animation>(true);
+			animtors = ((Component)this).gameObject.GetComponentsInChildren<Animator>(true);
+			trails = ((Component)this).gameObject.GetComponentsInChildren<TrailRenderer>();
+		}
+	}
+
+	public void SetScale(Vector3 scale)
+	{
+		//IL_0083: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00a6: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00ee: Unknown result type (might be due to invalid IL or missing references)
+		if (!m_UseSelfScale)
+		{
+			if (particles != null)
+			{
+				particles = ((Component)this).gameObject.GetComponentsInChildren<ParticleSystem>(true);
+			}
+			if (animtions != null)
+			{
+				animtions = ((Component)this).gameObject.GetComponentsInChildren<Animation>(true);
+			}
+			if (animtors != null)
+			{
+				animtors = ((Component)this).gameObject.GetComponentsInChildren<Animator>(true);
+			}
+			if (trails != null)
+			{
+				trails = ((Component)this).gameObject.GetComponentsInChildren<TrailRenderer>();
+			}
+			ParticleSystem[] array = particles;
+			for (int i = 0; i < array.Length; i++)
+			{
+				((Component)array[i]).transform.localScale = scale;
+			}
+			Animation[] array2 = animtions;
+			for (int i = 0; i < array2.Length; i++)
+			{
+				((Component)array2[i]).transform.localScale = scale;
+			}
+			Animator[] array3 = animtors;
+			for (int i = 0; i < array3.Length; i++)
+			{
+				((Component)array3[i]).transform.localScale = scale;
+			}
+			TrailRenderer[] array4 = trails;
+			for (int i = 0; i < array4.Length; i++)
+			{
+				((Component)array4[i]).transform.localScale = scale;
+			}
+		}
+	}
+
+	public void SetScale(float scale)
+	{
+		//IL_008b: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0091: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00c9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_00fd: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0103: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0138: Unknown result type (might be due to invalid IL or missing references)
+		//IL_013e: Unknown result type (might be due to invalid IL or missing references)
+		if (!m_UseSelfScale)
+		{
+			if (particles != null)
+			{
+				particles = ((Component)this).gameObject.GetComponentsInChildren<ParticleSystem>(true);
+			}
+			if (animtions != null)
+			{
+				animtions = ((Component)this).gameObject.GetComponentsInChildren<Animation>(true);
+			}
+			if (animtors != null)
+			{
+				animtors = ((Component)this).gameObject.GetComponentsInChildren<Animator>(true);
+			}
+			if (trails != null)
+			{
+				trails = ((Component)this).gameObject.GetComponentsInChildren<TrailRenderer>();
+			}
+			ParticleSystem[] array = particles;
+			foreach (ParticleSystem val in array)
+			{
+				((Component)val).transform.localScale = ((Component)val).transform.localScale * scale;
+			}
+			Animation[] array2 = animtions;
+			foreach (Animation val2 in array2)
+			{
+				((Component)val2).transform.localScale = ((Component)val2).transform.localScale * scale;
+			}
+			Animator[] array3 = animtors;
+			foreach (Animator val3 in array3)
+			{
+				((Component)val3).transform.localScale = ((Component)val3).transform.localScale * scale;
+			}
+			TrailRenderer[] array4 = trails;
+			foreach (TrailRenderer val4 in array4)
+			{
+				((Component)val4).transform.localScale = ((Component)val4).transform.localScale * scale;
+			}
+		}
+	}
+
+	public void RestOrder()
+	{
+		if (particles == null)
+		{
+			return;
+		}
+		particles = ((Component)this).gameObject.GetComponentsInChildren<ParticleSystem>(true);
+		ParticleSystem[] array = particles;
+		for (int i = 0; i < array.Length; i++)
+		{
+			ParticleSystemRenderer component = ((Component)array[i]).GetComponent<ParticleSystemRenderer>();
+			if ((Object)(object)component != (Object)null)
+			{
+				((Renderer)component).sortingLayerName = "modle";
+				((Renderer)component).sortingOrder = 32767;
+			}
+		}
+	}
+
+	public bool GetCanRotate()
+	{
+		return m_CantRotate;
+	}
+}

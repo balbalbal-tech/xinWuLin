@@ -20,6 +20,16 @@ public partial class GameUi
         if(_activeSkillPanel is not null&&GodotObject.IsInstanceValid(_activeSkillPanel)){_activeSkillPanel.GetParent()?.RemoveChild(_activeSkillPanel);_activeSkillPanel.QueueFree();}
         _activeSkillPanel=null;_activeSkillText=_activeSkillNotice=_activeSkillTitle=_activeSkillScope=null;_activeSkillCast=null;
     }
+    // Reuse the existing skill control. Expiry only enables another explicit
+    // click; it never repeats the previous input or touches presentation receipts.
+    public void UpdateActiveSkillCooldown(long remainingMs,bool canCast)
+    {
+        if(_activeSkillCast is null||!GodotObject.IsInstanceValid(_activeSkillCast))return;
+        string text=remainingMs>0?$"罗汉拳 · 冷却 {Math.Ceiling(remainingMs/100.0)/10:0.0}秒":"施放罗汉拳";
+        if(_activeSkillCast.Text!=text)_activeSkillCast.Text=text;
+        _activeSkillCast.Disabled=!canCast;
+        _activeSkillCast.TooltipText="依据服务器冷却状态显示；到时仍由服务器确认施放";
+    }
     public void ShowActiveSkills(ActiveSkillState? state,string notice,bool busy,bool ready)
     {
         if(Page!="adventure"||WantedEnvelopeProbeOnly)return;

@@ -76,6 +76,15 @@ public partial class BusinessMain
         {
             Check(DisplayServer.GetName()!="headless","rendered_display");
             Check(_starterStoryReply?.State is {NoviceHunting.Omitted7003:true} original&&original.Tasks.Any(t=>t.TaskId==279&&t.Completed)&&original.Tasks.Any(t=>t.TaskId==281&&t.Completed),"real279_and281_entitlement_without_claiming_original7003");
+            await Until(()=>TaskJournalReadAvailable&&CanSendStarterStory(StarterStoryOp.StateRequest),"earned_journal_ready");
+            var earnedBeforeJournal=WireJson.Encode(_starterStoryReply!.State!);
+            Find("StarterOpenJournal").EmitSignal(Button.SignalName.Pressed);
+            await Until(()=>_starterStoryView=="journal"&&_pendingStarterStory is null&&_ui.ModalOpen,"earned_journal_authoritative_reply");await Frames();
+            Check(_starterStoryReply!.State is {Level:10,Experience:358,Cash:900} earned&&earned.Tasks.Any(t=>t.TaskId==261&&t.Completed)&&earned.Tasks.Any(t=>t.TaskId==282&&t.Completed),"journal_shows_actual_earned261_282_manual10");
+            Check(earnedBeforeJournal.SequenceEqual(WireJson.Encode(_starterStoryReply.State)),"journal_preserves_entire_earned_authoritative_state");
+            Check(_ui.TaskJournalRowCount==_starterStoryReply.State!.Tasks.Count&&Find("TaskJournalNavigate").Disabled,"completed_history_cannot_trigger_more_rewards_or_navigation");
+            Check(SourceRolePreview.LivePreviews==0,"earned_journal_does_not_own_bag_preview");
+            await capture("storage00-earned-journal-history");await close();
             await Frames();CaptureWorldBaseline();await inventory(Key.I);await Frames();PreviewCount(1,"initial_ordinary_bag");
             await capture("storage00-original-bag-selected-preview");
             await Open();var before=_ordinaryStorageState!;

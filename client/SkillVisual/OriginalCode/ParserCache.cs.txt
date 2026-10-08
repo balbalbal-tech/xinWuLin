@@ -1,0 +1,167 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ParserCache : ComponentBase
+{
+	public class SpellCast_soundGo
+	{
+		public string soundName;
+
+		public float delayTime;
+	}
+
+	public class SfxCfg
+	{
+		public string[] sfxNames;
+
+		public bool isFollow;
+
+		public string targetName;
+
+		public string attachName;
+
+		public int duration;
+
+		public float scale;
+
+		public bool isNoRotation;
+
+		public int delayTime;
+
+		public Vector3 offset;
+
+		public Vector3 rotation;
+
+		public float offsetDir;
+
+		public bool delayTimeGetPos;
+	}
+
+	private static ParserCache m_instance;
+
+	private readonly Dictionary<string, SpellCast_soundGo[][]> m_allSoundGos = new Dictionary<string, SpellCast_soundGo[][]>();
+
+	private readonly Dictionary<string, SfxCfg[]> m_allSfxCfgs = new Dictionary<string, SfxCfg[]>();
+
+	public static ParserCache Instance => m_instance ?? (m_instance = GameState.Instance.GetComponent<ParserCache>());
+
+	public SpellCast_soundGo[][] Parse_SpellCast_soundGo(string soundGo)
+	{
+		if (m_allSoundGos.TryGetValue(soundGo, out var value))
+		{
+			return value;
+		}
+		string[] array = soundGo.Split(';');
+		value = new SpellCast_soundGo[array.Length][];
+		int i = 0;
+		for (int num = array.Length; i < num; i++)
+		{
+			string[] array2 = array[i].Split('|');
+			string[] array3 = array2[0].Split(',');
+			string[] array4 = array2[1].Split(',');
+			SpellCast_soundGo[] array5 = new SpellCast_soundGo[array3.Length];
+			int j = 0;
+			for (int num2 = array3.Length; j < num2; j++)
+			{
+				array5[j] = new SpellCast_soundGo
+				{
+					soundName = array3[j],
+					delayTime = float.Parse(array4[j])
+				};
+			}
+			value[i] = array5;
+		}
+		m_allSoundGos.Add(soundGo, value);
+		return value;
+	}
+
+	public SfxCfg[] Parse_SfxCfg(string sfxStr)
+	{
+		//IL_01a9: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01ae: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
+		//IL_01d8: Unknown result type (might be due to invalid IL or missing references)
+		if (m_allSfxCfgs.TryGetValue(sfxStr, out var value))
+		{
+			return value;
+		}
+		string[] array = sfxStr.Split(';');
+		value = new SfxCfg[array.Length];
+		int i = 0;
+		for (int num = array.Length; i < num; i++)
+		{
+			string[] array2 = array[i].Split('|');
+			SfxCfg sfxCfg = new SfxCfg();
+			sfxCfg.sfxNames = array2[0].Split('&');
+			sfxCfg.isNoRotation = true;
+			SfxCfg sfxCfg2 = sfxCfg;
+			if (array2.Length > 1 && array2[1] != "null")
+			{
+				sfxCfg2.isFollow = array2[1] == "true";
+			}
+			if (array2.Length > 2 && array2[2] != "null")
+			{
+				sfxCfg2.targetName = array2[2];
+			}
+			if (array2.Length > 3 && array2[3] != "null")
+			{
+				sfxCfg2.attachName = array2[3];
+			}
+			if (array2.Length > 4 && array2[4] != "null")
+			{
+				sfxCfg2.duration = int.Parse(array2[4]);
+			}
+			if (array2.Length > 5 && array2[5] != "null")
+			{
+				sfxCfg2.scale = float.Parse(array2[5]);
+			}
+			if (array2.Length > 6 && array2[6] != "null")
+			{
+				sfxCfg2.isNoRotation = array2[6] == "NoRotation";
+			}
+			if (array2.Length > 7 && array2[7] != "null")
+			{
+				sfxCfg2.delayTime = int.Parse(array2[7]);
+			}
+			if (array2.Length > 8 && array2[8] != "null")
+			{
+				sfxCfg2.offset = Parse_Vector3(array2[8]);
+			}
+			if (array2.Length > 9 && array2[9] != "null")
+			{
+				sfxCfg2.rotation = Parse_Vector3(array2[9]);
+			}
+			if (array2.Length > 10 && array2[10] != "null")
+			{
+				sfxCfg2.offsetDir = float.Parse(array2[10]);
+			}
+			if (array2.Length > 11 && array2[11] != "null")
+			{
+				sfxCfg2.delayTimeGetPos = array2[11] == "true";
+			}
+			value[i] = sfxCfg2;
+		}
+		m_allSfxCfgs.Add(sfxStr, value);
+		return value;
+	}
+
+	private static Vector3 Parse_Vector3(string str)
+	{
+		//IL_0014: Unknown result type (might be due to invalid IL or missing references)
+		//IL_0047: Unknown result type (might be due to invalid IL or missing references)
+		string[] array = str.Split(',');
+		return new Vector3
+		{
+			x = float.Parse(array[0]),
+			y = float.Parse(array[1]),
+			z = float.Parse(array[2])
+		};
+	}
+
+	public override bool Reset()
+	{
+		m_allSoundGos.Clear();
+		m_allSfxCfgs.Clear();
+		return true;
+	}
+}

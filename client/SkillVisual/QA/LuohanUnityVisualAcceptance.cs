@@ -167,6 +167,7 @@ public partial class LuohanUnityVisualAcceptance : Node3D
             await VerifyActiveAdapter(Actor, Check, Frame);
             caster.Visible = true; target.Visible = true;
             await VerifyLoadedAvatarProof(Actor, Check, Frame, data, output);
+            await VerifyCastContracts(Check, Frame, target, data, Capture);
             module.QueueFree(); caster.QueueFree(); target.QueueFree(); await Frame(); SourceModelLoader.Clear();
             File.WriteAllText(Path.Combine(output, "luohan-unity-visual-report.json"), JsonSerializer.Serialize(new
             {

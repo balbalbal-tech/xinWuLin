@@ -1,0 +1,404 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace HSGameEngine.GameEngine.U3D
+{
+	public static class MeshHelper
+	{
+		private static Dictionary<string, Mesh[]> CachedSubmeshes = new Dictionary<string, Mesh[]>();
+
+		public static Vector3[] newVerticles = (Vector3[])(object)new Vector3[4096];
+
+		public static Vector3[] newNormals = (Vector3[])(object)new Vector3[4096];
+
+		public static Vector2[] newUvs = (Vector2[])(object)new Vector2[4096];
+
+		private static List<Material> mMaterials = new List<Material>();
+
+		private static List<Transform> mBones = new List<Transform>();
+
+		private static List<CombineInstance> mCombine = new List<CombineInstance>();
+
+		private static Dictionary<string, int> mSkinnNum = new Dictionary<string, int>();
+
+		public static Mesh CreateMesh(Mesh oldMesh, int subIndex)
+		{
+			//IL_00de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f0: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00f5: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0102: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0114: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0119: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0171: Expected O, but got Unknown
+			int[] indices = oldMesh.GetIndices(subIndex);
+			Dictionary<int, int> dictionary = new Dictionary<int, int>(indices.Length / 3);
+			Dictionary<int, int> dictionary2 = new Dictionary<int, int>(indices.Length / 3);
+			int num = 0;
+			for (int i = 0; i < indices.Length; i++)
+			{
+				if (!dictionary.ContainsKey(indices[i]))
+				{
+					dictionary.Add(indices[i], num);
+					dictionary2.Add(num, indices[i]);
+					num++;
+				}
+			}
+			int[] array = new int[indices.Length];
+			for (int j = 0; j < array.Length; j++)
+			{
+				array[j] = dictionary[indices[j]];
+			}
+			Vector3[] vertices = oldMesh.vertices;
+			Vector3[] normals = oldMesh.normals;
+			Vector2[] uv = oldMesh.uv;
+			BoneWeight[] boneWeights = oldMesh.boneWeights;
+			Vector3[] array2 = (Vector3[])(object)new Vector3[num];
+			Vector3[] array3 = (Vector3[])(object)new Vector3[num];
+			Vector2[] array4 = (Vector2[])(object)new Vector2[num];
+			BoneWeight[] array5 = (BoneWeight[])(object)new BoneWeight[num];
+			for (int k = 0; k < num; k++)
+			{
+				int num2 = dictionary2[k];
+				array2[k] = vertices[num2];
+				array3[k] = normals[num2];
+				array4[k] = uv[num2];
+				array5[k] = boneWeights[num2];
+				if (subIndex > 0)
+				{
+					ref BoneWeight reference = ref array5[k];
+					((BoneWeight)(ref reference)).boneIndex0 = ((BoneWeight)(ref reference)).boneIndex0 - oldMesh.bindposes.Length;
+					ref BoneWeight reference2 = ref array5[k];
+					((BoneWeight)(ref reference2)).boneIndex1 = ((BoneWeight)(ref reference2)).boneIndex1 - oldMesh.bindposes.Length;
+				}
+			}
+			Mesh val = new Mesh();
+			val.vertices = array2;
+			val.uv = array4;
+			val.triangles = array;
+			val.normals = array3;
+			val.boneWeights = array5;
+			if (subIndex == 0)
+			{
+				val.bindposes = oldMesh.bindposes;
+			}
+			return val;
+		}
+
+		public static Vector3[] CopyVector3(Vector3[] newVectices, int length)
+		{
+			Vector3[] array = (Vector3[])(object)new Vector3[length];
+			Array.Copy(newVectices, array, length);
+			return array;
+		}
+
+		public static Vector2[] CopyVector2(Vector2[] newVectices, int length)
+		{
+			Vector2[] array = (Vector2[])(object)new Vector2[length];
+			Array.Copy(newVectices, array, length);
+			return array;
+		}
+
+		public static Mesh CreateMesh_(Mesh oldMesh, int subIndex)
+		{
+			//IL_0000: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0006: Expected O, but got Unknown
+			//IL_0055: Unknown result type (might be due to invalid IL or missing references)
+			//IL_005a: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0069: Unknown result type (might be due to invalid IL or missing references)
+			//IL_006e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_007d: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0082: Unknown result type (might be due to invalid IL or missing references)
+			Mesh val = new Mesh();
+			int[] triangles = oldMesh.GetTriangles(subIndex);
+			Dictionary<int, int> dictionary = new Dictionary<int, int>(oldMesh.vertices.Length);
+			int num = 0;
+			Vector3[] vertices = oldMesh.vertices;
+			Vector3[] normals = oldMesh.normals;
+			Vector2[] uv = oldMesh.uv;
+			foreach (int num2 in triangles)
+			{
+				if (!dictionary.ContainsKey(num2))
+				{
+					newVerticles[num] = vertices[num2];
+					newNormals[num] = normals[num2];
+					newUvs[num] = uv[num2];
+					dictionary.Add(num2, num);
+					num++;
+				}
+			}
+			int[] array = new int[triangles.Length];
+			for (int j = 0; j < array.Length; j++)
+			{
+				array[j] = dictionary[triangles[j]];
+			}
+			val.vertices = CopyVector3(newVerticles, num);
+			val.uv = CopyVector2(newUvs, num);
+			val.triangles = array;
+			val.normals = CopyVector3(newNormals, num);
+			return val;
+		}
+
+		public static void MergeMeshes_(string skeletonName, GameObject root, List<GameObject> objParts)
+		{
+			//IL_014e: Unknown result type (might be due to invalid IL or missing references)
+			//IL_016b: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f1: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01f8: Expected O, but got Unknown
+			//IL_01d3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01dd: Expected O, but got Unknown
+			//IL_0128: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0145: Unknown result type (might be due to invalid IL or missing references)
+			//IL_00e3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0107: Unknown result type (might be due to invalid IL or missing references)
+			List<SkinnedMeshRenderer> list = new List<SkinnedMeshRenderer>(20);
+			for (int i = 0; i < objParts.Count; i++)
+			{
+				list.AddRange(objParts[i].GetComponentsInChildren<SkinnedMeshRenderer>());
+			}
+			List<CombineInstance> list2 = null;
+			for (int j = 0; j < list.Count; j++)
+			{
+				if (list[j].sharedMesh.subMeshCount > 1)
+				{
+					list2 = new List<CombineInstance>(5);
+					break;
+				}
+			}
+			List<CombineInstance> list3 = new List<CombineInstance>(5);
+			List<Material> list4 = new List<Material>(20);
+			List<Transform> list5 = new List<Transform>(1000);
+			SkinnedMeshRenderer val = root.GetComponent<SkinnedMeshRenderer>();
+			if ((Object)null == (Object)(object)val)
+			{
+				val = root.AddComponent<SkinnedMeshRenderer>();
+			}
+			Transform[] componentsInChildren = root.GetComponentsInChildren<Transform>();
+			Dictionary<string, int> dictionary = SkeletonBonesCachingDict.CalcBonesDict(skeletonName, root);
+			for (int k = 0; k < list.Count; k++)
+			{
+				SkinnedMeshRenderer val2 = list[k];
+				list4.AddRange(((Renderer)val2).sharedMaterials);
+				if (list2 != null)
+				{
+					CombineInstance item;
+					if (val2.sharedMesh.subMeshCount > 1)
+					{
+						for (int l = 0; l < val2.sharedMesh.subMeshCount; l++)
+						{
+							item = default(CombineInstance);
+							((CombineInstance)(ref item)).mesh = CreateMesh(val2.sharedMesh, l);
+							((CombineInstance)(ref item)).subMeshIndex = 0;
+							list2.Add(item);
+						}
+					}
+					else
+					{
+						item = default(CombineInstance);
+						((CombineInstance)(ref item)).mesh = val2.sharedMesh;
+						((CombineInstance)(ref item)).subMeshIndex = 0;
+						list2.Add(item);
+					}
+				}
+				CombineInstance item2 = default(CombineInstance);
+				((CombineInstance)(ref item2)).mesh = val2.sharedMesh;
+				((CombineInstance)(ref item2)).subMeshIndex = 0;
+				list3.Add(item2);
+				for (int m = 0; m < val2.bones.Length; m++)
+				{
+					string name = ((Object)val2.bones[m]).name;
+					int value = -1;
+					if (dictionary.TryGetValue(name, out value))
+					{
+						Transform item3 = componentsInChildren[value];
+						list5.Add(item3);
+					}
+				}
+			}
+			if (list2 != null)
+			{
+				val.sharedMesh = new Mesh();
+				val.sharedMesh.CombineMeshes(list2.ToArray(), false, false);
+			}
+			Mesh val3 = new Mesh();
+			val3.CombineMeshes(list3.ToArray(), false, false);
+			if (list2 == null)
+			{
+				val.sharedMesh = val3;
+			}
+			else
+			{
+				val.sharedMesh.bindposes = val3.bindposes;
+				val.sharedMesh.boneWeights = val3.boneWeights;
+				val.sharedMesh.tangents = val3.tangents;
+				val.sharedMesh.uv2 = val3.uv2;
+			}
+			val.bones = list5.ToArray();
+			((Renderer)val).sharedMaterials = list4.ToArray();
+		}
+
+		public static bool HaveSpecialEquip(List<GameObject> objParts)
+		{
+			bool result = false;
+			for (int i = 0; i < objParts.Count; i++)
+			{
+				if ("ZS_foot_007(Clone)" == ((Object)objParts[i]).name || "GS_foot_005(Clone)" == ((Object)objParts[i]).name || "MJS_foot_006(Clone)" == ((Object)objParts[i]).name)
+				{
+					result = true;
+					break;
+				}
+			}
+			return result;
+		}
+
+		public static void MergeMeshes(string skeletonName, GameObject root, List<GameObject> objParts)
+		{
+			//IL_02de: Unknown result type (might be due to invalid IL or missing references)
+			//IL_02e5: Expected O, but got Unknown
+			//IL_0129: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0141: Unknown result type (might be due to invalid IL or missing references)
+			//IL_014f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0167: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0237: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0253: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01c3: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01db: Unknown result type (might be due to invalid IL or missing references)
+			//IL_01e9: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0201: Unknown result type (might be due to invalid IL or missing references)
+			//IL_020f: Unknown result type (might be due to invalid IL or missing references)
+			//IL_0227: Unknown result type (might be due to invalid IL or missing references)
+			mBones.Clear();
+			mCombine.Clear();
+			mSkinnNum.Clear();
+			mMaterials.Clear();
+			Transform[] componentsInChildren = root.GetComponentsInChildren<Transform>(true);
+			Dictionary<string, int> dictionary = SkeletonBonesCachingDict.CalcBonesDict(skeletonName, root);
+			Mesh[] array = null;
+			for (int i = 0; i < objParts.Count; i++)
+			{
+				SkinnedMeshRenderer[] componentsInChildren2 = objParts[i].GetComponentsInChildren<SkinnedMeshRenderer>(true);
+				if (componentsInChildren2 == null)
+				{
+					continue;
+				}
+				SkinnedMeshRenderer[] array2 = componentsInChildren2;
+				foreach (SkinnedMeshRenderer val in array2)
+				{
+					if (mSkinnNum.TryGetValue(((Object)objParts[i]).name, out var _))
+					{
+						mSkinnNum[((Object)objParts[i]).name] += ((Renderer)val).sharedMaterials.Length;
+					}
+					else
+					{
+						mSkinnNum.Add(((Object)objParts[i]).name, ((Renderer)val).sharedMaterials.Length);
+					}
+					mMaterials.AddRange(((Renderer)val).sharedMaterials);
+					CombineInstance item;
+					if (val.sharedMesh.subMeshCount == 2)
+					{
+						array = (Mesh[])(object)new Mesh[2]
+						{
+							CreateMesh(val.sharedMesh, 0),
+							CreateMesh(val.sharedMesh, 1)
+						};
+						List<CombineInstance> list = mCombine;
+						item = default(CombineInstance);
+						((CombineInstance)(ref item)).mesh = array[0];
+						((CombineInstance)(ref item)).subMeshIndex = 0;
+						list.Add(item);
+						List<CombineInstance> list2 = mCombine;
+						item = default(CombineInstance);
+						((CombineInstance)(ref item)).mesh = array[1];
+						((CombineInstance)(ref item)).subMeshIndex = 0;
+						list2.Add(item);
+					}
+					else if (val.sharedMesh.subMeshCount == 3)
+					{
+						array = (Mesh[])(object)new Mesh[3]
+						{
+							CreateMesh(val.sharedMesh, 0),
+							CreateMesh(val.sharedMesh, 1),
+							CreateMesh(val.sharedMesh, 2)
+						};
+						List<CombineInstance> list3 = mCombine;
+						item = default(CombineInstance);
+						((CombineInstance)(ref item)).mesh = array[0];
+						((CombineInstance)(ref item)).subMeshIndex = 0;
+						list3.Add(item);
+						List<CombineInstance> list4 = mCombine;
+						item = default(CombineInstance);
+						((CombineInstance)(ref item)).mesh = array[1];
+						((CombineInstance)(ref item)).subMeshIndex = 0;
+						list4.Add(item);
+						List<CombineInstance> list5 = mCombine;
+						item = default(CombineInstance);
+						((CombineInstance)(ref item)).mesh = array[2];
+						((CombineInstance)(ref item)).subMeshIndex = 0;
+						list5.Add(item);
+					}
+					else
+					{
+						List<CombineInstance> list6 = mCombine;
+						item = default(CombineInstance);
+						((CombineInstance)(ref item)).mesh = val.sharedMesh;
+						((CombineInstance)(ref item)).subMeshIndex = 0;
+						list6.Add(item);
+					}
+					for (int k = 0; k < val.bones.Length; k++)
+					{
+						string name = ((Object)val.bones[k]).name;
+						int value2 = -1;
+						if (dictionary.TryGetValue(name, out value2))
+						{
+							Transform item2 = componentsInChildren[value2];
+							mBones.Add(item2);
+						}
+					}
+				}
+			}
+			SkinnedMeshRenderer val2 = root.GetComponent<SkinnedMeshRenderer>();
+			if (!Object.op_Implicit((Object)(object)val2))
+			{
+				val2 = root.AddComponent<SkinnedMeshRenderer>();
+			}
+			Mesh val3 = new Mesh();
+			val3.CombineMeshes(mCombine.ToArray(), false, false);
+			val2.sharedMesh = val3;
+			val2.bones = mBones.ToArray();
+			((Renderer)val2).materials = mMaterials.ToArray();
+			int num = 0;
+			for (int l = 0; l < objParts.Count; l++)
+			{
+				if (mSkinnNum.TryGetValue(((Object)objParts[l]).name, out var value3))
+				{
+					num += value3;
+				}
+			}
+			for (int m = 0; m < objParts.Count; m++)
+			{
+				Object.Destroy((Object)(object)objParts[m]);
+			}
+			if (array != null)
+			{
+				for (int n = 0; n < array.Length; n++)
+				{
+					Object.Destroy((Object)(object)array[n]);
+				}
+			}
+		}
+
+		public static void ResetFashionMaterials(List<GameObject> objParts, SkinnedMeshRenderer r)
+		{
+			if (objParts.Count >= 5 && (((Object)objParts[0]).name.Contains("_1000") || ((Object)objParts[0]).name.Contains("_1001")))
+			{
+				for (int i = 0; i < ((Renderer)r).sharedMaterials.Length; i++)
+				{
+					((Renderer)r).sharedMaterials[i].shader = Shader.Find("Custom/Mobile/Diffuse");
+				}
+			}
+		}
+	}
+}
