@@ -1,0 +1,275 @@
+{
+  "formatVersion": 1,
+  "clientSourceCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "assetSourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "gsSourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "completeItemPrototypeRows": 14802,
+  "records": [
+    {
+      "gsGenreDetailParticular": [
+        0,
+        103,
+        2
+      ],
+      "gsName": "风雨巾",
+      "gsCatalogSha256": "d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439",
+      "gsPhysicalLine": 3,
+      "gsLargeIcon": "\\image\\item\\cap\\man1_cap_002a0.spr",
+      "gsSmallIcon": "\\image\\item\\cap\\man1_cap_002a1.spr",
+      "allMatchingItemTypeIDs": [
+        14026,
+        15619
+      ],
+      "prototypeIdentityUnique": false,
+      "selectedItemTypeID": null,
+      "iconResolution": "singleton icon set across ALL exact tuple matches",
+      "itemIconId": 30517,
+      "iconResource": {
+        "Id": 30517,
+        "strFile": "man1_cap_002a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item.prefab",
+          "guid": "148a32e1a2a1c014e842682d0cac9170",
+          "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+          "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item.mat",
+          "guid": "c0dd52073d56b004abbfce7860075b87",
+          "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+          "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item.png",
+          "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+          "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+          "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "man1_cap_002a0",
+          "x": 1882,
+          "y": 1553,
+          "width": 68,
+          "height": 48,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 27,
+          "paddingRight": 25,
+          "paddingTop": 33,
+          "paddingBottom": 39
+        },
+        "rect": [
+          1882,
+          1553,
+          68,
+          48
+        ],
+        "padding": {
+          "left": 27,
+          "top": 33,
+          "right": 25,
+          "bottom": 39
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      },
+      "clientDisplayOnly": true,
+      "modelEvidenceOnly": [
+        {
+          "itemTypeID": 14026,
+          "armor": {
+            "itemTypeID": 14026,
+            "fiveElements": 0,
+            "internalDamageMin": 12.0,
+            "internalDamageMax": 4.0,
+            "attBaseTypes": null,
+            "attBaseValues": null,
+            "attTypes": null,
+            "attValuesMin": null,
+            "attValuesMax": null,
+            "dropModel": 0,
+            "suitId": 0,
+            "durable": 25,
+            "repair": 2,
+            "itemModeId": 1151
+          },
+          "resourceModel": {
+            "Id": 1151,
+            "strFile": "mod_m1_1019_0",
+            "funcParam": 0,
+            "defaultSfx": null,
+            "defaultScale": 0.0,
+            "deviation": null,
+            "frames": null,
+            "combination": [
+              1,
+              1152
+            ],
+            "modelColour": 0
+          }
+        },
+        {
+          "itemTypeID": 15619,
+          "armor": {
+            "itemTypeID": 15619,
+            "fiveElements": 0,
+            "internalDamageMin": 12.0,
+            "internalDamageMax": 4.0,
+            "attBaseTypes": null,
+            "attBaseValues": null,
+            "attTypes": null,
+            "attValuesMin": null,
+            "attValuesMax": null,
+            "dropModel": 0,
+            "suitId": 0,
+            "durable": 25,
+            "repair": 2,
+            "itemModeId": 1151
+          },
+          "resourceModel": {
+            "Id": 1151,
+            "strFile": "mod_m1_1019_0",
+            "funcParam": 0,
+            "defaultSfx": null,
+            "defaultScale": 0.0,
+            "deviation": null,
+            "frames": null,
+            "combination": [
+              1,
+              1152
+            ],
+            "modelColour": 0
+          }
+        }
+      ],
+      "equipmentVisualEnabled": false,
+      "serverAuthorityFromWorlddb": false
+    },
+    {
+      "gsGenreDetailParticular": [
+        0,
+        103,
+        38
+      ],
+      "gsName": "彩木发簪",
+      "gsCatalogSha256": "d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439",
+      "gsPhysicalLine": 39,
+      "gsLargeIcon": "\\image\\item\\cap\\fm1_cap_002a0.spr",
+      "gsSmallIcon": "\\image\\item\\cap\\fm1_cap_002a1.spr",
+      "allMatchingItemTypeIDs": [
+        14038
+      ],
+      "prototypeIdentityUnique": true,
+      "selectedItemTypeID": null,
+      "iconResolution": "singleton icon set across ALL exact tuple matches",
+      "itemIconId": 30436,
+      "iconResource": {
+        "Id": 30436,
+        "strFile": "fm1_cap_002a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item.prefab",
+          "guid": "148a32e1a2a1c014e842682d0cac9170",
+          "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+          "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item.mat",
+          "guid": "c0dd52073d56b004abbfce7860075b87",
+          "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+          "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item.png",
+          "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+          "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+          "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "fm1_cap_002a0",
+          "x": 1496,
+          "y": 444,
+          "width": 104,
+          "height": 104,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 8,
+          "paddingRight": 8,
+          "paddingTop": 11,
+          "paddingBottom": 5
+        },
+        "rect": [
+          1496,
+          444,
+          104,
+          104
+        ],
+        "padding": {
+          "left": 8,
+          "top": 11,
+          "right": 8,
+          "bottom": 5
+        },
+        "logicalSize": {
+          "width": 120,
+          "height": 120
+        }
+      },
+      "clientDisplayOnly": true,
+      "modelEvidenceOnly": [
+        {
+          "itemTypeID": 14038,
+          "armor": {
+            "itemTypeID": 14038,
+            "fiveElements": 0,
+            "internalDamageMin": 12.0,
+            "internalDamageMax": 4.0,
+            "attBaseTypes": null,
+            "attBaseValues": null,
+            "attTypes": null,
+            "attValuesMin": null,
+            "attValuesMax": null,
+            "dropModel": 0,
+            "suitId": 0,
+            "durable": 25,
+            "repair": 2,
+            "itemModeId": 1287
+          },
+          "resourceModel": {
+            "Id": 1287,
+            "strFile": "mod_w1_1054_0",
+            "funcParam": 0,
+            "defaultSfx": null,
+            "defaultScale": 0.0,
+            "deviation": null,
+            "frames": null,
+            "combination": [
+              1,
+              1288
+            ],
+            "modelColour": 0
+          }
+        }
+      ],
+      "equipmentVisualEnabled": false,
+      "serverAuthorityFromWorlddb": false
+    }
+  ],
+  "boundary": "Exact source icon presentation only; male prototype remains ambiguous. No GS Body mapping, item grant, equipment, stats, preview replacement, or server data change."
+}

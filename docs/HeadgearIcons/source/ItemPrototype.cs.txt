@@ -1,0 +1,271 @@
+using System.Collections.Generic;
+
+public class ItemPrototype : BinaryHelper.ISerializable
+{
+	public class Flags : BinaryHelper.ISerializable
+	{
+		public bool canUse;
+
+		public bool canSell;
+
+		public bool canDestroy;
+
+		public bool canDiscard;
+
+		public bool isExpireDestroy;
+
+		public bool isAsyncDelayUse;
+
+		public bool isDestroyAfterUse;
+
+		public bool isShortcutField;
+
+		public bool isShortcutUse;
+
+		public bool isBatchUse;
+
+		public bool isSpecial;
+
+		public bool isCareOutOfUseItem;
+
+		public bool isMapLimitHave;
+
+		public bool isTransaction;
+
+		public bool isNotExtractStone;
+
+		public bool isRookieDisable;
+
+		public bool isPKStatusDisable;
+
+		public bool isSpecialTooltip;
+
+		public bool isBaGua;
+
+		public bool canUseWithoutMapLimit;
+
+		public virtual void LoadFromBuffer(NetBuffer buffer)
+		{
+			BinaryHelper.ReadFromBuffer(out canUse, buffer);
+			BinaryHelper.ReadFromBuffer(out canSell, buffer);
+			BinaryHelper.ReadFromBuffer(out canDestroy, buffer);
+			BinaryHelper.ReadFromBuffer(out canDiscard, buffer);
+			BinaryHelper.ReadFromBuffer(out isExpireDestroy, buffer);
+			BinaryHelper.ReadFromBuffer(out isAsyncDelayUse, buffer);
+			BinaryHelper.ReadFromBuffer(out isDestroyAfterUse, buffer);
+			BinaryHelper.ReadFromBuffer(out isShortcutField, buffer);
+			BinaryHelper.ReadFromBuffer(out isShortcutUse, buffer);
+			BinaryHelper.ReadFromBuffer(out isBatchUse, buffer);
+			BinaryHelper.ReadFromBuffer(out isSpecial, buffer);
+			BinaryHelper.ReadFromBuffer(out isCareOutOfUseItem, buffer);
+			BinaryHelper.ReadFromBuffer(out isMapLimitHave, buffer);
+			BinaryHelper.ReadFromBuffer(out isTransaction, buffer);
+			BinaryHelper.ReadFromBuffer(out isNotExtractStone, buffer);
+			BinaryHelper.ReadFromBuffer(out isRookieDisable, buffer);
+			BinaryHelper.ReadFromBuffer(out isPKStatusDisable, buffer);
+			BinaryHelper.ReadFromBuffer(out isSpecialTooltip, buffer);
+			BinaryHelper.ReadFromBuffer(out isBaGua, buffer);
+			BinaryHelper.ReadFromBuffer(out canUseWithoutMapLimit, buffer);
+		}
+
+		public virtual void SaveToBuffer(NetBuffer buffer)
+		{
+			BinaryHelper.WriteToBuffer(canUse, buffer);
+			BinaryHelper.WriteToBuffer(canSell, buffer);
+			BinaryHelper.WriteToBuffer(canDestroy, buffer);
+			BinaryHelper.WriteToBuffer(canDiscard, buffer);
+			BinaryHelper.WriteToBuffer(isExpireDestroy, buffer);
+			BinaryHelper.WriteToBuffer(isAsyncDelayUse, buffer);
+			BinaryHelper.WriteToBuffer(isDestroyAfterUse, buffer);
+			BinaryHelper.WriteToBuffer(isShortcutField, buffer);
+			BinaryHelper.WriteToBuffer(isShortcutUse, buffer);
+			BinaryHelper.WriteToBuffer(isBatchUse, buffer);
+			BinaryHelper.WriteToBuffer(isSpecial, buffer);
+			BinaryHelper.WriteToBuffer(isCareOutOfUseItem, buffer);
+			BinaryHelper.WriteToBuffer(isMapLimitHave, buffer);
+			BinaryHelper.WriteToBuffer(isTransaction, buffer);
+			BinaryHelper.WriteToBuffer(isNotExtractStone, buffer);
+			BinaryHelper.WriteToBuffer(isRookieDisable, buffer);
+			BinaryHelper.WriteToBuffer(isPKStatusDisable, buffer);
+			BinaryHelper.WriteToBuffer(isSpecialTooltip, buffer);
+			BinaryHelper.WriteToBuffer(isBaGua, buffer);
+			BinaryHelper.WriteToBuffer(canUseWithoutMapLimit, buffer);
+		}
+	}
+
+	public uint itemTypeID;
+
+	public Flags itemFlags;
+
+	public uint itemClass;
+
+	public uint itemSubClass;
+
+	public uint item3rdClass;
+
+	public uint itemQuality;
+
+	public uint itemLevel;
+
+	public uint itemStack;
+
+	public uint itemWeight;
+
+	public uint itemIconId;
+
+	public uint itemBindType;
+
+	public uint itemReqLevel;
+
+	public uint itemReqGender;
+
+	public uint itemReqSect;
+
+	public uint itemReqCareer;
+
+	public uint itemReqSizeID;
+
+	public uint itemReqQuestID;
+
+	public uint itemLimitMapType;
+
+	public uint itemLimitMapID;
+
+	public uint itemLootModelId;
+
+	public string itemEffectSfx;
+
+	public uint itemSellType;
+
+	public uint itemSellPrice;
+
+	public uint itemExpireTime;
+
+	public uint itemDuration;
+
+	public uint itemConsumable;
+
+	public uint itemLootId;
+
+	public uint itemSpellId;
+
+	public uint itemSpellLevel;
+
+	public uint itemSpellTime;
+
+	public uint itemScriptId;
+
+	public string itemScriptArgs;
+
+	public List<uint> itemParams;
+
+	public string itemRemark;
+
+	public readonly uint[] itemCatalog;
+
+	public uint itemDisplayType;
+
+	public uint worth;
+
+	public ItemPrototype()
+	{
+		itemCatalog = new uint[3];
+	}
+
+	public static TableDriverType GetTableDriverType()
+	{
+		return TableDriverType.Hash;
+	}
+
+	public static string GetTableName()
+	{
+		return "item_prototype";
+	}
+
+	public ulong GetTableKeyValue()
+	{
+		return itemTypeID;
+	}
+
+	public virtual void LoadFromBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.ReadFromBuffer(out itemTypeID, buffer);
+		BinaryHelper.LoadFromBuffer<Flags>(out itemFlags, buffer);
+		BinaryHelper.ReadFromBuffer(out itemClass, buffer);
+		BinaryHelper.ReadFromBuffer(out itemSubClass, buffer);
+		BinaryHelper.ReadFromBuffer(out item3rdClass, buffer);
+		BinaryHelper.ReadFromBuffer(out itemQuality, buffer);
+		BinaryHelper.ReadFromBuffer(out itemLevel, buffer);
+		BinaryHelper.ReadFromBuffer(out itemStack, buffer);
+		BinaryHelper.ReadFromBuffer(out itemWeight, buffer);
+		BinaryHelper.ReadFromBuffer(out itemIconId, buffer);
+		BinaryHelper.ReadFromBuffer(out itemBindType, buffer);
+		BinaryHelper.ReadFromBuffer(out itemReqLevel, buffer);
+		BinaryHelper.ReadFromBuffer(out itemReqGender, buffer);
+		BinaryHelper.ReadFromBuffer(out itemReqSect, buffer);
+		BinaryHelper.ReadFromBuffer(out itemReqCareer, buffer);
+		BinaryHelper.ReadFromBuffer(out itemReqSizeID, buffer);
+		BinaryHelper.ReadFromBuffer(out itemReqQuestID, buffer);
+		BinaryHelper.ReadFromBuffer(out itemLimitMapType, buffer);
+		BinaryHelper.ReadFromBuffer(out itemLimitMapID, buffer);
+		BinaryHelper.ReadFromBuffer(out itemLootModelId, buffer);
+		BinaryHelper.ReadFromBuffer(out itemEffectSfx, buffer);
+		BinaryHelper.ReadFromBuffer(out itemSellType, buffer);
+		BinaryHelper.ReadFromBuffer(out itemSellPrice, buffer);
+		BinaryHelper.ReadFromBuffer(out itemExpireTime, buffer);
+		BinaryHelper.ReadFromBuffer(out itemDuration, buffer);
+		BinaryHelper.ReadFromBuffer(out itemConsumable, buffer);
+		BinaryHelper.ReadFromBuffer(out itemLootId, buffer);
+		BinaryHelper.ReadFromBuffer(out itemSpellId, buffer);
+		BinaryHelper.ReadFromBuffer(out itemSpellLevel, buffer);
+		BinaryHelper.ReadFromBuffer(out itemSpellTime, buffer);
+		BinaryHelper.ReadFromBuffer(out itemScriptId, buffer);
+		BinaryHelper.ReadFromBuffer(out itemScriptArgs, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out itemParams, buffer);
+		BinaryHelper.ReadFromBuffer(out itemRemark, buffer);
+		BinaryHelper.ArrayReadFromBuffer(itemCatalog, buffer);
+		BinaryHelper.ReadFromBuffer(out itemDisplayType, buffer);
+		BinaryHelper.ReadFromBuffer(out worth, buffer);
+	}
+
+	public virtual void SaveToBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.WriteToBuffer(itemTypeID, buffer);
+		BinaryHelper.SaveToBuffer(itemFlags, buffer);
+		BinaryHelper.WriteToBuffer(itemClass, buffer);
+		BinaryHelper.WriteToBuffer(itemSubClass, buffer);
+		BinaryHelper.WriteToBuffer(item3rdClass, buffer);
+		BinaryHelper.WriteToBuffer(itemQuality, buffer);
+		BinaryHelper.WriteToBuffer(itemLevel, buffer);
+		BinaryHelper.WriteToBuffer(itemStack, buffer);
+		BinaryHelper.WriteToBuffer(itemWeight, buffer);
+		BinaryHelper.WriteToBuffer(itemIconId, buffer);
+		BinaryHelper.WriteToBuffer(itemBindType, buffer);
+		BinaryHelper.WriteToBuffer(itemReqLevel, buffer);
+		BinaryHelper.WriteToBuffer(itemReqGender, buffer);
+		BinaryHelper.WriteToBuffer(itemReqSect, buffer);
+		BinaryHelper.WriteToBuffer(itemReqCareer, buffer);
+		BinaryHelper.WriteToBuffer(itemReqSizeID, buffer);
+		BinaryHelper.WriteToBuffer(itemReqQuestID, buffer);
+		BinaryHelper.WriteToBuffer(itemLimitMapType, buffer);
+		BinaryHelper.WriteToBuffer(itemLimitMapID, buffer);
+		BinaryHelper.WriteToBuffer(itemLootModelId, buffer);
+		BinaryHelper.WriteToBuffer(itemEffectSfx, buffer);
+		BinaryHelper.WriteToBuffer(itemSellType, buffer);
+		BinaryHelper.WriteToBuffer(itemSellPrice, buffer);
+		BinaryHelper.WriteToBuffer(itemExpireTime, buffer);
+		BinaryHelper.WriteToBuffer(itemDuration, buffer);
+		BinaryHelper.WriteToBuffer(itemConsumable, buffer);
+		BinaryHelper.WriteToBuffer(itemLootId, buffer);
+		BinaryHelper.WriteToBuffer(itemSpellId, buffer);
+		BinaryHelper.WriteToBuffer(itemSpellLevel, buffer);
+		BinaryHelper.WriteToBuffer(itemSpellTime, buffer);
+		BinaryHelper.WriteToBuffer(itemScriptId, buffer);
+		BinaryHelper.WriteToBuffer(itemScriptArgs, buffer);
+		BinaryHelper.SequenceWriteToBuffer(itemParams, buffer);
+		BinaryHelper.WriteToBuffer(itemRemark, buffer);
+		BinaryHelper.ArrayWriteToBuffer(itemCatalog, buffer);
+		BinaryHelper.WriteToBuffer(itemDisplayType, buffer);
+		BinaryHelper.WriteToBuffer(worth, buffer);
+	}
+}

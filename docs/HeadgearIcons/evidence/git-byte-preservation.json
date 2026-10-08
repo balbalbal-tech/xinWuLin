@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "scope": "Isolated disposable Git fixtures only; real add, commit and checkout; no project or remote Git writes",
+  "rootGlobalAttributesUnchanged": true,
+  "exactNestedAttributeRules": [
+    "/ItemArmorPrototype.cs.txt -text",
+    "/ItemPrototype.cs.txt -text",
+    "/ResourceModel.cs.txt -text",
+    "/ResourceTexture.cs.txt -text"
+  ],
+  "runs": [
+    {
+      "autocrlf": "true",
+      "status": "PASS",
+      "protectedSources": [
+        {
+          "path": "docs/HeadgearIcons/source/ItemArmorPrototype.cs.txt",
+          "bytes": 2522,
+          "originalSha256": "158eb9efe1f70855bbd3e8ab09bcc476a461c81879157bd74ab70501a6f5edf7",
+          "originalGitBlob": "7ba745ca15f0f2f9111d783a58b270f7de5e4357",
+          "indexSha256": "158eb9efe1f70855bbd3e8ab09bcc476a461c81879157bd74ab70501a6f5edf7",
+          "effectiveTextAttribute": "unset",
+          "committedSha256": "158eb9efe1f70855bbd3e8ab09bcc476a461c81879157bd74ab70501a6f5edf7",
+          "checkoutSha256": "158eb9efe1f70855bbd3e8ab09bcc476a461c81879157bd74ab70501a6f5edf7"
+        },
+        {
+          "path": "docs/HeadgearIcons/source/ItemPrototype.cs.txt",
+          "bytes": 8923,
+          "originalSha256": "681357b114e0d01c9101887bdc91f840927003b0664e49b04e40d659d11fe605",
+          "originalGitBlob": "c069e020b73514e765d77552b95b8a9f912f8001",
+          "indexSha256": "681357b114e0d01c9101887bdc91f840927003b0664e49b04e40d659d11fe605",
+          "effectiveTextAttribute": "unset",
+          "committedSha256": "681357b114e0d01c9101887bdc91f840927003b0664e49b04e40d659d11fe605",
+          "checkoutSha256": "681357b114e0d01c9101887bdc91f840927003b0664e49b04e40d659d11fe605"
+        },
+        {
+          "path": "docs/HeadgearIcons/source/ResourceModel.cs.txt",
+          "bytes": 1706,
+          "originalSha256": "79362d068a563ca2851219d9cf942f8ffe64726a366cea601d959e29be0c5cdc",
+          "originalGitBlob": "965bb85e9bc5e90cf9d323685ecbf240d5620cd5",
+          "indexSha256": "79362d068a563ca2851219d9cf942f8ffe64726a366cea601d959e29be0c5cdc",
+          "effectiveTextAttribute": "unset",
+          "committedSha256": "79362d068a563ca2851219d9cf942f8ffe64726a366cea601d959e29be0c5cdc",
+          "checkoutSha256": "79362d068a563ca2851219d9cf942f8ffe64726a366cea601d959e29be0c5cdc"
+        },
+        {
+          "path": "docs/HeadgearIcons/source/ResourceTexture.cs.txt",
+          "bytes": 666,
+          "originalSha256": "185835f54321385a4741c07774d6bd4646ca0b2be8e28537db99999d433bd01d",
+          "originalGitBlob": "3e537c49c73017e537a37565e3330030aa416ba3",
+          "indexSha256": "185835f54321385a4741c07774d6bd4646ca0b2be8e28537db99999d433bd01d",
+          "effectiveTextAttribute": "unset",
+          "committedSha256": "185835f54321385a4741c07774d6bd4646ca0b2be8e28537db99999d433bd01d",
+          "checkoutSha256": "185835f54321385a4741c07774d6bd4646ca0b2be8e28537db99999d433bd01d"
+        }
+      ],
+      "forcedConversionControl": {
+        "input": "CRLF",
+        "index": "LF",
+        "commitCheckout": "LF",
+        "converted": true
+      },
+      "automaticControl": {
+        "input": "CRLF",
+        "index": "LF",
+        "checkout": "CRLF"
+      },
+      "cleanAfterCheckout": true
+    },
+    {
+      "autocrlf": "input",
+      "status": "PASS",
+      "protectedSources": [
+        {
+          "path": "docs/HeadgearIcons/source/ItemArmorPrototype.cs.txt",
+          "bytes": 2522,
+          "originalSha256": "158eb9efe1f70855bbd3e8ab09bcc476a461c81879157bd74ab70501a6f5edf7",
+          "originalGitBlob": "7ba745ca15f0f2f9111d783a58b270f7de5e4357",
+          "indexSha256": "158eb9efe1f70855bbd3e8ab09bcc476a461c81879157bd74ab70501a6f5edf7",
+          "effectiveTextAttribute": "unset",
+          "committedSha256": "158eb9efe1f70855bbd3e8ab09bcc476a461c81879157bd74ab70501a6f5edf7",
+          "checkoutSha256": "158eb9efe1f70855bbd3e8ab09bcc476a461c81879157bd74ab70501a6f5edf7"
+        },
+        {
+          "path": "docs/HeadgearIcons/source/ItemPrototype.cs.txt",
+          "bytes": 8923,
+          "originalSha256": "681357b114e0d01c9101887bdc91f840927003b0664e49b04e40d659d11fe605",
+          "originalGitBlob": "c069e020b73514e765d77552b95b8a9f912f8001",
+          "indexSha256": "681357b114e0d01c9101887bdc91f840927003b0664e49b04e40d659d11fe605",
+          "effectiveTextAttribute": "unset",
+          "committedSha256": "681357b114e0d01c9101887bdc91f840927003b0664e49b04e40d659d11fe605",
+          "checkoutSha256": "681357b114e0d01c9101887bdc91f840927003b0664e49b04e40d659d11fe605"
+        },
+        {
+          "path": "docs/HeadgearIcons/source/ResourceModel.cs.txt",
+          "bytes": 1706,
+          "originalSha256": "79362d068a563ca2851219d9cf942f8ffe64726a366cea601d959e29be0c5cdc",
+          "originalGitBlob": "965bb85e9bc5e90cf9d323685ecbf240d5620cd5",
+          "indexSha256": "79362d068a563ca2851219d9cf942f8ffe64726a366cea601d959e29be0c5cdc",
+          "effectiveTextAttribute": "unset",
+          "committedSha256": "79362d068a563ca2851219d9cf942f8ffe64726a366cea601d959e29be0c5cdc",
+          "checkoutSha256": "79362d068a563ca2851219d9cf942f8ffe64726a366cea601d959e29be0c5cdc"
+        },
+        {
+          "path": "docs/HeadgearIcons/source/ResourceTexture.cs.txt",
+          "bytes": 666,
+          "originalSha256": "185835f54321385a4741c07774d6bd4646ca0b2be8e28537db99999d433bd01d",
+          "originalGitBlob": "3e537c49c73017e537a37565e3330030aa416ba3",
+          "indexSha256": "185835f54321385a4741c07774d6bd4646ca0b2be8e28537db99999d433bd01d",
+          "effectiveTextAttribute": "unset",
+          "committedSha256": "185835f54321385a4741c07774d6bd4646ca0b2be8e28537db99999d433bd01d",
+          "checkoutSha256": "185835f54321385a4741c07774d6bd4646ca0b2be8e28537db99999d433bd01d"
+        }
+      ],
+      "forcedConversionControl": {
+        "input": "CRLF",
+        "index": "LF",
+        "commitCheckout": "LF",
+        "converted": true
+      },
+      "automaticControl": {
+        "input": "CRLF",
+        "index": "LF",
+        "checkout": "LF"
+      },
+      "cleanAfterCheckout": true
+    },
+    {
+      "autocrlf": "false",
+      "status": "PASS",
+      "protectedSources": [
+        {
+          "path": "docs/HeadgearIcons/source/ItemArmorPrototype.cs.txt",
+          "bytes": 2522,
+          "originalSha256": "158eb9efe1f70855bbd3e8ab09bcc476a461c81879157bd74ab70501a6f5edf7",
+          "originalGitBlob": "7ba745ca15f0f2f9111d783a58b270f7de5e4357",
+          "indexSha256": "158eb9efe1f70855bbd3e8ab09bcc476a461c81879157bd74ab70501a6f5edf7",
+          "effectiveTextAttribute": "unset",
+          "committedSha256": "158eb9efe1f70855bbd3e8ab09bcc476a461c81879157bd74ab70501a6f5edf7",
+          "checkoutSha256": "158eb9efe1f70855bbd3e8ab09bcc476a461c81879157bd74ab70501a6f5edf7"
+        },
+        {
+          "path": "docs/HeadgearIcons/source/ItemPrototype.cs.txt",
+          "bytes": 8923,
+          "originalSha256": "681357b114e0d01c9101887bdc91f840927003b0664e49b04e40d659d11fe605",
+          "originalGitBlob": "c069e020b73514e765d77552b95b8a9f912f8001",
+          "indexSha256": "681357b114e0d01c9101887bdc91f840927003b0664e49b04e40d659d11fe605",
+          "effectiveTextAttribute": "unset",
+          "committedSha256": "681357b114e0d01c9101887bdc91f840927003b0664e49b04e40d659d11fe605",
+          "checkoutSha256": "681357b114e0d01c9101887bdc91f840927003b0664e49b04e40d659d11fe605"
+        },
+        {
+          "path": "docs/HeadgearIcons/source/ResourceModel.cs.txt",
+          "bytes": 1706,
+          "originalSha256": "79362d068a563ca2851219d9cf942f8ffe64726a366cea601d959e29be0c5cdc",
+          "originalGitBlob": "965bb85e9bc5e90cf9d323685ecbf240d5620cd5",
+          "indexSha256": "79362d068a563ca2851219d9cf942f8ffe64726a366cea601d959e29be0c5cdc",
+          "effectiveTextAttribute": "unset",
+          "committedSha256": "79362d068a563ca2851219d9cf942f8ffe64726a366cea601d959e29be0c5cdc",
+          "checkoutSha256": "79362d068a563ca2851219d9cf942f8ffe64726a366cea601d959e29be0c5cdc"
+        },
+        {
+          "path": "docs/HeadgearIcons/source/ResourceTexture.cs.txt",
+          "bytes": 666,
+          "originalSha256": "185835f54321385a4741c07774d6bd4646ca0b2be8e28537db99999d433bd01d",
+          "originalGitBlob": "3e537c49c73017e537a37565e3330030aa416ba3",
+          "indexSha256": "185835f54321385a4741c07774d6bd4646ca0b2be8e28537db99999d433bd01d",
+          "effectiveTextAttribute": "unset",
+          "committedSha256": "185835f54321385a4741c07774d6bd4646ca0b2be8e28537db99999d433bd01d",
+          "checkoutSha256": "185835f54321385a4741c07774d6bd4646ca0b2be8e28537db99999d433bd01d"
+        }
+      ],
+      "forcedConversionControl": {
+        "input": "CRLF",
+        "index": "LF",
+        "commitCheckout": "LF",
+        "converted": true
+      },
+      "automaticControl": {
+        "input": "CRLF",
+        "index": "CRLF",
+        "checkout": "CRLF"
+      },
+      "cleanAfterCheckout": true
+    }
+  ]
+}

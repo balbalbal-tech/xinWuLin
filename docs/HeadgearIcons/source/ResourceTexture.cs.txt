@@ -1,0 +1,33 @@
+public class ResourceTexture : BinaryHelper.ISerializable
+{
+	public uint Id;
+
+	public string strFile;
+
+	public static TableDriverType GetTableDriverType()
+	{
+		return TableDriverType.Hash;
+	}
+
+	public static string GetTableName()
+	{
+		return "auto_resource_texture";
+	}
+
+	public ulong GetTableKeyValue()
+	{
+		return Id;
+	}
+
+	public virtual void LoadFromBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.ReadFromBuffer(out Id, buffer);
+		BinaryHelper.ReadFromBuffer(out strFile, buffer);
+	}
+
+	public virtual void SaveToBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.WriteToBuffer(Id, buffer);
+		BinaryHelper.WriteToBuffer(strFile, buffer);
+	}
+}

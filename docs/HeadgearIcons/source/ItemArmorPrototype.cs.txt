@@ -1,0 +1,83 @@
+using System.Collections.Generic;
+
+public class ItemArmorPrototype : BinaryHelper.ISerializable
+{
+	public uint itemTypeID;
+
+	public uint fiveElements;
+
+	public double internalDamageMin;
+
+	public double internalDamageMax;
+
+	public List<uint> attBaseTypes;
+
+	public List<double> attBaseValues;
+
+	public List<uint> attTypes;
+
+	public List<double> attValuesMin;
+
+	public List<double> attValuesMax;
+
+	public uint dropModel;
+
+	public uint suitId;
+
+	public uint durable;
+
+	public uint repair;
+
+	public uint itemModeId;
+
+	public static TableDriverType GetTableDriverType()
+	{
+		return TableDriverType.Hash;
+	}
+
+	public static string GetTableName()
+	{
+		return "auto_item_armor_prototype";
+	}
+
+	public ulong GetTableKeyValue()
+	{
+		return itemTypeID;
+	}
+
+	public virtual void LoadFromBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.ReadFromBuffer(out itemTypeID, buffer);
+		BinaryHelper.ReadFromBuffer(out fiveElements, buffer);
+		BinaryHelper.ReadFromBuffer(out internalDamageMin, buffer);
+		BinaryHelper.ReadFromBuffer(out internalDamageMax, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out attBaseTypes, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out attBaseValues, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out attTypes, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out attValuesMin, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out attValuesMax, buffer);
+		BinaryHelper.ReadFromBuffer(out dropModel, buffer);
+		BinaryHelper.ReadFromBuffer(out suitId, buffer);
+		BinaryHelper.ReadFromBuffer(out durable, buffer);
+		BinaryHelper.ReadFromBuffer(out repair, buffer);
+		BinaryHelper.ReadFromBuffer(out itemModeId, buffer);
+	}
+
+	public virtual void SaveToBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.WriteToBuffer(itemTypeID, buffer);
+		BinaryHelper.WriteToBuffer(fiveElements, buffer);
+		BinaryHelper.WriteToBuffer(internalDamageMin, buffer);
+		BinaryHelper.WriteToBuffer(internalDamageMax, buffer);
+		BinaryHelper.SequenceWriteToBuffer(attBaseTypes, buffer);
+		BinaryHelper.SequenceWriteToBuffer(attBaseValues, buffer);
+		BinaryHelper.SequenceWriteToBuffer(attTypes, buffer);
+		BinaryHelper.SequenceWriteToBuffer(attValuesMin, buffer);
+		BinaryHelper.SequenceWriteToBuffer(attValuesMax, buffer);
+		BinaryHelper.WriteToBuffer(dropModel, buffer);
+		BinaryHelper.WriteToBuffer(suitId, buffer);
+		BinaryHelper.WriteToBuffer(durable, buffer);
+		BinaryHelper.WriteToBuffer(repair, buffer);
+		BinaryHelper.WriteToBuffer(itemModeId, buffer);
+	}
+}

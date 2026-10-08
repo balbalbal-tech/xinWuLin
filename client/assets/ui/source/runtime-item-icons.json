@@ -609,6 +609,48 @@
       ],
       "sourceAtlas": "Assets/Resources/UI_Item.prefab",
       "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+    },
+    "UI_Item:man1_cap_002a0": {
+      "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+      "rect": [
+        1882,
+        1553,
+        68,
+        48
+      ],
+      "padding": [
+        27,
+        33,
+        25,
+        39
+      ],
+      "logicalSize": [
+        120,
+        120
+      ],
+      "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+      "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+    },
+    "UI_Item:fm1_cap_002a0": {
+      "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+      "rect": [
+        1496,
+        444,
+        104,
+        104
+      ],
+      "padding": [
+        8,
+        11,
+        8,
+        5
+      ],
+      "logicalSize": [
+        120,
+        120
+      ],
+      "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+      "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
     }
   },
   "dependencies": {
@@ -653,5 +695,16 @@
       "height": 2048
     }
   },
-  "coordinates": "original NGUI top-left pixel rectangle; logical dimensions retain all source padding"
+  "coordinates": "original NGUI top-left pixel rectangle; logical dimensions retain all source padding",
+  "presentationOnlyCatalogs": [
+    {
+      "path": "docs/HeadgearIcons/source-contract.json",
+      "sha256": "b2c63ed02f133115ea034446b110a3565395821a1c2c371b00989cf49251ef4c",
+      "keys": [
+        "UI_Item:man1_cap_002a0",
+        "UI_Item:fm1_cap_002a0"
+      ],
+      "scope": "all-exact-tuple-candidate icon consensus only; no itemTypeID, body, equipment, or stats authority"
+    }
+  ]
 }

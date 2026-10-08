@@ -1,0 +1,97 @@
+{
+  "status": "PASS",
+  "dateUtc": "2026-10-08",
+  "baselineCommit": "5f4c6bc",
+  "scope": "Synthetic client icon presentation only; unchanged existing headgear transaction acceptance is separate",
+  "completeSourceAudit": "PASS; four full original tables, all14802 item rows, no unread bytes or duplicate keys, all exact tuple candidates retained",
+  "negativeSourceChecks": [
+    "later_conflicting_icon_rejected",
+    "later_missing_icon_rejected",
+    "later_unresolved_resource_rejected",
+    "missing_exact_tuple_rejected",
+    "empty_resource_name_rejected",
+    "full_table_order_independent"
+  ],
+  "staticBaselineConservation": "PASS; symmetric server/server-business/shared source path sets and bytes unchanged; exact three-line icon UI delta",
+  "clientBuild": {
+    "status": "PASS",
+    "warnings": 0,
+    "errors": 0
+  },
+  "rendered": {
+    "passed": true,
+    "checks": 96,
+    "display": "X11",
+    "equipmentIntents": 0,
+    "useIntents": 0,
+    "sourcePixels": "Exact original PNG hash; all imported pixels match unchanged existing lossless alpha-edge-fix pipeline; source/imported/native120 crops retained",
+    "fixture": "Explicit synthetic presentation; no TCP, accounts, saves, fake earned state or gameplay mutations"
+  },
+  "visualInspection": {
+    "reviewed": [
+      "male-bag.png",
+      "male-tooltip.png",
+      "female-bag.png",
+      "female-tooltip.png",
+      "male-rendered120.png",
+      "female-rendered120.png"
+    ],
+    "result": "Both source sprites visibly correct; unequal original trims/padding retained; original inert selected-character previews unchanged"
+  },
+  "independentReview": "Source audit, full table/source candidate match and all four screenshots passed. Native120 alpha bytes exactly equal padded imported trims; RGB exactly equals framebuffer premultiplication, maximum error0.",
+  "retries": [
+    {
+      "iteration": "r1",
+      "result": "QA assertion corrected: AtlasTexture.GetImage returns original trim; AtlasTexture.GetSize and rendering include Margin."
+    },
+    {
+      "iteration": "r2",
+      "result": "QA raw-RGB expectation corrected to mirror pre-existing fix_alpha_border=true. Original/imported atlas unchanged; no tolerance relaxation."
+    },
+    {
+      "iteration": "r3",
+      "result": "PASS96; exact imported pixel comparison and native-display controls."
+    }
+  ],
+  "originalGsExecuted": false,
+  "worlddbAuthorityImported": false,
+  "equipmentEnabled": false,
+  "appearanceReplacementEnabled": false,
+  "windowsTested": false,
+  "allOwnedJobsStopped": true,
+  "testedInputSha256": {
+    "client/UI/GameUi.StarterStory.cs": "da4c263a4b4763baa0289780d451abfec185d27d373533d74a70594a3c0552c4",
+    "client/assets/ui/source/runtime-item-icons.json": "0863d0023ce6377bc00537c64c61265a92c310eea044510430b294f36b0a93bf",
+    "client/QA/HeadgearIconPresentationAcceptance.cs": "1d9ef0a9511bb7a31580914e2ba893d447f371e4e2c741f70facf226011fdc51",
+    "client/QA/HeadgearIconPresentationAcceptance.tscn": "f9ec033bb488f49e7a70881b44a0e05705de6ca8c06c6a5262f3203ee0411590",
+    "client/UI/SourceIcons.cs": "f60c15b958d072d41280d1a67559a73646a00d2e0857f6fd8b03f9d5a36b4035",
+    "client/UI/SourcePrefabView.cs": "f5fc196fe5058971e4e01553fe84a3c5cff1f9bbdebee0600f334875c95355e6",
+    "client/assets/ui/source/UI_Item_d6c2b728b1.png": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+    "client/assets/ui/source/UI_Item_d6c2b728b1.png.import": "4b8844fb298d0b3f90dc4fe4655cd8d9deb30785a9733fe790a00d7b65f76770",
+    "client/.godot/imported/UI_Item_d6c2b728b1.png-9e49de6012d23ecbff6dbdcdff7b6362.ctex": "3778d711657d842d8ce4608e4df38ec1e153e88d7ca0b5704f487d6c97c422e2",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "ecf3965cf84c7cf6dd45a4458fa1f8b63c8191d3f0642b856c5f681e00a243d2",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.pdb": "02eb0e86b5bc9c890873967543a1f03901f57b9906dfd23ad5b790be5d026848",
+    "shared/bin/Debug/net8.0/Jianxia2.Shared.dll": "6c7f3d4662edd92b61a38c430235958f563b9647af391a2eeb9a33d57324e873",
+    "shared/bin/Debug/net8.0/Jianxia2.Shared.pdb": "c41c41f93b5702f40317d58d7aaf88963af86ae36ea0d2dc183b3fb0e21a931e"
+  },
+  "gitBytePreservation": {
+    "status": "PASS",
+    "exactScopedNestedAttributes": "docs/HeadgearIcons/source/.gitattributes",
+    "protectedOriginalFiles": 4,
+    "autocrlfModes": [
+      "true",
+      "input",
+      "false"
+    ],
+    "realGitStages": [
+      "add/index",
+      "commit/blob",
+      "checkout/worktree"
+    ],
+    "protectedRoundTrips": 12,
+    "positiveConversionControlPassedEveryMode": true,
+    "rootGlobalAttributesUnchanged": true,
+    "projectAndRemoteGitWrites": false,
+    "runtimeCodeOrBinaryChanged": false
+  }
+}

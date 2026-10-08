@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "completeTableDecode": [
+    {
+      "name": "item_prototype",
+      "offset": 597266,
+      "storedBytes": 145233,
+      "storedSha256": "80b1017aa137a8deee7ee7358b22fc7bb49db7f4e0ef4e1c373aea243068d8fd",
+      "sourceSha256": "681357b114e0d01c9101887bdc91f840927003b0664e49b04e40d659d11fe605",
+      "compression": "deflate",
+      "decodedBytes": 2387266,
+      "decodedSha256": "e8eb6cc7363560d062fdef463dc07c5c998c532e1f5616038d220d9aeb08632b",
+      "declaredRows": 14802,
+      "decodedRows": 14802,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "name": "auto_resource_texture",
+      "offset": 787713,
+      "storedBytes": 17430,
+      "storedSha256": "f3ec8cba0c71e6d1c01eb8118c977ec1184c05fd4a82760899e214895f39b896",
+      "sourceSha256": "185835f54321385a4741c07774d6bd4646ca0b2be8e28537db99999d433bd01d",
+      "compression": "deflate",
+      "decodedBytes": 53912,
+      "decodedSha256": "141704fcc6e4abfffffd7c679dd1bbd3c41c732ac0041faff33bbd6904c7daf3",
+      "declaredRows": 3476,
+      "decodedRows": 3476,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "name": "auto_item_armor_prototype",
+      "offset": 3149866,
+      "storedBytes": 35895,
+      "storedSha256": "12c37f01c89508b4c7710f7768581200fbd94e911678239d140e0e5d9e9313e9",
+      "sourceSha256": "158eb9efe1f70855bbd3e8ab09bcc476a461c81879157bd74ab70501a6f5edf7",
+      "compression": "deflate",
+      "decodedBytes": 409164,
+      "decodedSha256": "2b729d2f98f934985f29b0f1f6efc8ae8956d6c7b0ff8c8fea43c04dc0bbab43",
+      "declaredRows": 5194,
+      "decodedRows": 5194,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "name": "auto_resource_model",
+      "offset": 773803,
+      "storedBytes": 10549,
+      "storedSha256": "092d16f1cd8cc275ac6ba9473e4020416335e37b992e749e73feff64870eeb7e",
+      "sourceSha256": "79362d068a563ca2851219d9cf942f8ffe64726a366cea601d959e29be0c5cdc",
+      "compression": "deflate",
+      "decodedBytes": 58645,
+      "decodedSha256": "ec7e6815c07839f1f761bd021b6960c693b61197bc486c3192ccea88b85c68ce",
+      "declaredRows": 1679,
+      "decodedRows": 1679,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    }
+  ],
+  "verifiedSources": [
+    {
+      "path": "analysis-inputs/shop-client-join-20261008/source/ItemPrototype.cs",
+      "originalPath": "ItemPrototype.cs",
+      "gitBlob": "c069e020b73514e765d77552b95b8a9f912f8001",
+      "sha256": "681357b114e0d01c9101887bdc91f840927003b0664e49b04e40d659d11fe605",
+      "bytes": 8923,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ItemPrototype.cs"
+    },
+    {
+      "path": "analysis-inputs/original-body-mapping-20261008/source/Item.cs",
+      "originalPath": "Item.cs",
+      "gitBlob": "8684113c38a8de4a10ddd9e62afb28f1f5705f49",
+      "sha256": "8cda615d48e9d1dd7f9dbe6a941bf804cd65a69f9a46be987f1aa43b2e1275ae",
+      "bytes": 19383,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/Item.cs"
+    },
+    {
+      "path": "analysis-inputs/headgear-visual-bindings-20261008/source/ResourceTexture.cs",
+      "originalPath": "ResourceTexture.cs",
+      "gitBlob": "3e537c49c73017e537a37565e3330030aa416ba3",
+      "sha256": "185835f54321385a4741c07774d6bd4646ca0b2be8e28537db99999d433bd01d",
+      "bytes": 666,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ResourceTexture.cs"
+    },
+    {
+      "path": "analysis-inputs/headgear-visual-bindings-20261008/source/ItemArmorPrototype.cs",
+      "originalPath": "ItemArmorPrototype.cs",
+      "gitBlob": "7ba745ca15f0f2f9111d783a58b270f7de5e4357",
+      "sha256": "158eb9efe1f70855bbd3e8ab09bcc476a461c81879157bd74ab70501a6f5edf7",
+      "bytes": 2522,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ItemArmorPrototype.cs"
+    },
+    {
+      "path": "analysis-inputs/headgear-visual-bindings-20261008/source/ResourceModel.cs",
+      "originalPath": "ResourceModel.cs",
+      "gitBlob": "965bb85e9bc5e90cf9d323685ecbf240d5620cd5",
+      "sha256": "79362d068a563ca2851219d9cf942f8ffe64726a366cea601d959e29be0c5cdc",
+      "bytes": 1706,
+      "url": "https://github.com/balbalbal-tech/jian2Code/blob/28a9d045635b830e32b03ef55364de13c1c4f6d8/ResourceModel.cs"
+    },
+    {
+      "path": "analysis-inputs/ordinary-item-icons-20261008/UI_Item.prefab",
+      "originalPath": "Assets/Resources/UI_Item.prefab",
+      "gitBlob": "58b2c69f57062b4e54a21c35d76ae95659783bff",
+      "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+      "bytes": 106212,
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/UI_Item.prefab"
+    },
+    {
+      "path": "analysis-inputs/ordinary-item-icons-20261008/source/Assets/Material/UI_Item.mat",
+      "originalPath": "Assets/Material/UI_Item.mat",
+      "gitBlob": "0bbbfea16965d969a86a0855b00f8b7e1e2a5d5b",
+      "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+      "bytes": 741,
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/UI_Item.mat"
+    },
+    {
+      "path": "analysis-inputs/ordinary-item-icons-20261008/source/Assets/Material/UI_Item.mat.meta",
+      "originalPath": "Assets/Material/UI_Item.mat.meta",
+      "gitBlob": "5803627469253e969377574eea88860338fd628d",
+      "sha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e",
+      "bytes": 227,
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Material/UI_Item.mat.meta"
+    },
+    {
+      "path": "analysis-inputs/ordinary-item-icons-20261008/source/Assets/Resources/UI_Item.prefab.meta",
+      "originalPath": "Assets/Resources/UI_Item.prefab.meta",
+      "gitBlob": "6b2b0e35b2d5d621124c19e6aa2c7138450b5a1b",
+      "sha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe",
+      "bytes": 321,
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Resources/UI_Item.prefab.meta"
+    },
+    {
+      "path": "analysis-inputs/ordinary-item-icons-20261008/source/Assets/Texture2D/UI_Item.png.meta",
+      "originalPath": "Assets/Texture2D/UI_Item.png.meta",
+      "gitBlob": "0d4285c15e8a0e2620f8be164d1229a581125a09",
+      "sha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+      "bytes": 2519,
+      "url": "https://github.com/balbalbal-tech/jianxia2/blob/10997606fbcb870f23762487239e6a5fa9f7db72/Assets/Texture2D/UI_Item.png.meta"
+    }
+  ],
+  "negativeChecks": [
+    "later_conflicting_icon_rejected",
+    "later_missing_icon_rejected",
+    "later_unresolved_resource_rejected",
+    "missing_exact_tuple_rejected",
+    "empty_resource_name_rejected",
+    "full_table_order_independent"
+  ],
+  "textureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+  "gsCapSha256": "d9269305cd623071ce0852f6140d8c703a05f1a49e1c582278a80dfbec8de439",
+  "serverAuthorityFromWorlddb": false,
+  "allExactTupleCandidatesPreserved": true,
+  "arbitraryPrototypeSelected": false,
+  "artSynthesized": false
+}
