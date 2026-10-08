@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "PASS_DETACHED_ONLY",
+  "scope": "Detached source rule projection; no actual reward issuance or production registration",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "verifiedFullOriginalFiles": 11,
+  "taskRows": 12,
+  "originalQuestBytes": 334979,
+  "build": {
+    "targetFramework": "net8.0",
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "heavyRebuildAfterBytePolicyChange": false,
+    "compilerAndTestSourceUnchanged": true
+  },
+  "unit": {
+    "status": "PASS_DETACHED_ONLY",
+    "assertions": 716,
+    "existingBinaryMergedLayoutRerun": true,
+    "exitCode": 0
+  },
+  "repositoryRootSourceCheck": {
+    "status": "PASS_SOURCE_ONLY",
+    "baselineArgument": ".",
+    "existingOnlineDirectoryPresent": true,
+    "noHostProjectRegistration": true,
+    "syntheticHostProjectReferenceRejected": true,
+    "reproducibleFixtureScript": "scripts/check-detached-shaolin-published-layout.py"
+  },
+  "bytePolicy": {
+    "status": "PASS_ACTUAL_ISOLATED_GIT_ROUNDTRIP",
+    "protectedFiles": 2,
+    "committedBlobChecks": 6,
+    "checkoutByteChecks": 18,
+    "modeCombinations": 9,
+    "rootAttributesChanged": false
+  },
+  "productionAdmission": false,
+  "actualRewardIssuance": false,
+  "hostTests": "NOT_RUN",
+  "coldSaveTests": "NOT_RUN",
+  "clientOrGuiTests": "NOT_RUN",
+  "windowsRuntime": "NOT_RUN",
+  "originalGsExecuted": false,
+  "remainingAdmissionBlockers": [
+    "Exact Shaolin map/rendering bytes and texture closure",
+    "Authenticated GS204 contact and pending-operation gates",
+    "Atomic full-state quest/profile/EXP/inventory persistence and cold-replay evidence",
+    "Real 297/298 item conservation and 299 outfit-bag handler",
+    "Complete 301/302/303 route,skills,passive/resource and ResetProperty owners"
+  ],
+  "excludedFromPublicPayload": [
+    "Raw build or execution logs",
+    "Private filesystem paths",
+    "Accounts,saves,receipts and runtime state",
+    "bin,obj and generated caches",
+    "Temporary local Git repositories",
+    "Candidate-only coordination manifests"
+  ]
+}

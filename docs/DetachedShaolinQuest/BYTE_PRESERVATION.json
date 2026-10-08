@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "status": "PASS_ACTUAL_ISOLATED_GIT_ROUNDTRIP",
+  "protectedFiles": 2,
+  "committedBlobChecks": 6,
+  "checkoutByteChecks": 18,
+  "autocrlfModes": [
+    "true",
+    "input",
+    "false"
+  ],
+  "productionRepositoryChanged": false,
+  "rootAttributesChanged": false,
+  "remoteConfigured": false,
+  "networkUsed": false,
+  "addCommitBlobResults": [
+    {
+      "addAutocrlf": "true",
+      "path": "server-business/DetachedShaolinQuest/Resources/sources.json",
+      "attributesText": "unset",
+      "status": "PASS",
+      "bytes": 2639,
+      "sha256": "666f7c731e91f95a441c31d1cc89590b854e1f4b095b5d584a83ded81bfad927",
+      "gitBlob": "96e353b8022b153660eefd3b5f158458597d0f4e"
+    },
+    {
+      "addAutocrlf": "true",
+      "path": "server-business/DetachedShaolinQuest/Resources/original/settings/item/quest.txt",
+      "attributesText": "unset",
+      "status": "PASS",
+      "bytes": 334979,
+      "sha256": "ac86bcdf2e2c5262da90306a66609b37b220cfab66901eaaf136e9c7fa8b78e5",
+      "gitBlob": "04ae9189bc726ac5a0d04ada3de9f90a7f1fa7db"
+    },
+    {
+      "addAutocrlf": "input",
+      "path": "server-business/DetachedShaolinQuest/Resources/sources.json",
+      "attributesText": "unset",
+      "status": "PASS",
+      "bytes": 2639,
+      "sha256": "666f7c731e91f95a441c31d1cc89590b854e1f4b095b5d584a83ded81bfad927",
+      "gitBlob": "96e353b8022b153660eefd3b5f158458597d0f4e"
+    },
+    {
+      "addAutocrlf": "input",
+      "path": "server-business/DetachedShaolinQuest/Resources/original/settings/item/quest.txt",
+      "attributesText": "unset",
+      "status": "PASS",
+      "bytes": 334979,
+      "sha256": "ac86bcdf2e2c5262da90306a66609b37b220cfab66901eaaf136e9c7fa8b78e5",
+      "gitBlob": "04ae9189bc726ac5a0d04ada3de9f90a7f1fa7db"
+    },
+    {
+      "addAutocrlf": "false",
+      "path": "server-business/DetachedShaolinQuest/Resources/sources.json",
+      "attributesText": "unset",
+      "status": "PASS",
+      "bytes": 2639,
+      "sha256": "666f7c731e91f95a441c31d1cc89590b854e1f4b095b5d584a83ded81bfad927",
+      "gitBlob": "96e353b8022b153660eefd3b5f158458597d0f4e"
+    },
+    {
+      "addAutocrlf": "false",
+      "path": "server-business/DetachedShaolinQuest/Resources/original/settings/item/quest.txt",
+      "attributesText": "unset",
+      "status": "PASS",
+      "bytes": 334979,
+      "sha256": "ac86bcdf2e2c5262da90306a66609b37b220cfab66901eaaf136e9c7fa8b78e5",
+      "gitBlob": "04ae9189bc726ac5a0d04ada3de9f90a7f1fa7db"
+    }
+  ],
+  "checkoutResults": [
+    {
+      "addAutocrlf": "true",
+      "checkoutAutocrlf": "true",
+      "path": "server-business/DetachedShaolinQuest/Resources/sources.json",
+      "status": "PASS",
+      "bytes": 2639,
+      "sha256": "666f7c731e91f95a441c31d1cc89590b854e1f4b095b5d584a83ded81bfad927",
+      "gitBlob": "96e353b8022b153660eefd3b5f158458597d0f4e"
+    },
+    {
+      "addAutocrlf": "true",
+      "checkoutAutocrlf": "true",
+      "path": "server-business/DetachedShaolinQuest/Resources/original/settings/item/quest.txt",
+      "status": "PASS",
+      "bytes": 334979,
+      "sha256": "ac86bcdf2e2c5262da90306a66609b37b220cfab66901eaaf136e9c7fa8b78e5",
+      "gitBlob": "04ae9189bc726ac5a0d04ada3de9f90a7f1fa7db"
+    },
+    {
+      "addAutocrlf": "true",
+      "checkoutAutocrlf": "input",
+      "path": "server-business/DetachedShaolinQuest/Resources/sources.json",
+      "status": "PASS",
+      "bytes": 2639,
+      "sha256": "666f7c731e91f95a441c31d1cc89590b854e1f4b095b5d584a83ded81bfad927",
+      "gitBlob": "96e353b8022b153660eefd3b5f158458597d0f4e"
+    },
+    {
+      "addAutocrlf": "true",
+      "checkoutAutocrlf": "input",
+      "path": "server-business/DetachedShaolinQuest/Resources/original/settings/item/quest.txt",
+      "status": "PASS",
+      "bytes": 334979,
+      "sha256": "ac86bcdf2e2c5262da90306a66609b37b220cfab66901eaaf136e9c7fa8b78e5",
+      "gitBlob": "04ae9189bc726ac5a0d04ada3de9f90a7f1fa7db"
+    },
+    {
+      "addAutocrlf": "true",
+      "checkoutAutocrlf": "false",
+      "path": "server-business/DetachedShaolinQuest/Resources/sources.json",
+      "status": "PASS",
+      "bytes": 2639,
+      "sha256": "666f7c731e91f95a441c31d1cc89590b854e1f4b095b5d584a83ded81bfad927",
+      "gitBlob": "96e353b8022b153660eefd3b5f158458597d0f4e"
+    },
+    {
+      "addAutocrlf": "true",
+      "checkoutAutocrlf": "false",
+      "path": "server-business/DetachedShaolinQuest/Resources/original/settings/item/quest.txt",
+      "status": "PASS",
+      "bytes": 334979,
+      "sha256": "ac86bcdf2e2c5262da90306a66609b37b220cfab66901eaaf136e9c7fa8b78e5",
+      "gitBlob": "04ae9189bc726ac5a0d04ada3de9f90a7f1fa7db"
+    },
+    {
+      "addAutocrlf": "input",
+      "checkoutAutocrlf": "true",
+      "path": "server-business/DetachedShaolinQuest/Resources/sources.json",
+      "status": "PASS",
+      "bytes": 2639,
+      "sha256": "666f7c731e91f95a441c31d1cc89590b854e1f4b095b5d584a83ded81bfad927",
+      "gitBlob": "96e353b8022b153660eefd3b5f158458597d0f4e"
+    },
+    {
+      "addAutocrlf": "input",
+      "checkoutAutocrlf": "true",
+      "path": "server-business/DetachedShaolinQuest/Resources/original/settings/item/quest.txt",
+      "status": "PASS",
+      "bytes": 334979,
+      "sha256": "ac86bcdf2e2c5262da90306a66609b37b220cfab66901eaaf136e9c7fa8b78e5",
+      "gitBlob": "04ae9189bc726ac5a0d04ada3de9f90a7f1fa7db"
+    },
+    {
+      "addAutocrlf": "input",
+      "checkoutAutocrlf": "input",
+      "path": "server-business/DetachedShaolinQuest/Resources/sources.json",
+      "status": "PASS",
+      "bytes": 2639,
+      "sha256": "666f7c731e91f95a441c31d1cc89590b854e1f4b095b5d584a83ded81bfad927",
+      "gitBlob": "96e353b8022b153660eefd3b5f158458597d0f4e"
+    },
+    {
+      "addAutocrlf": "input",
+      "checkoutAutocrlf": "input",
+      "path": "server-business/DetachedShaolinQuest/Resources/original/settings/item/quest.txt",
+      "status": "PASS",
+      "bytes": 334979,
+      "sha256": "ac86bcdf2e2c5262da90306a66609b37b220cfab66901eaaf136e9c7fa8b78e5",
+      "gitBlob": "04ae9189bc726ac5a0d04ada3de9f90a7f1fa7db"
+    },
+    {
+      "addAutocrlf": "input",
+      "checkoutAutocrlf": "false",
+      "path": "server-business/DetachedShaolinQuest/Resources/sources.json",
+      "status": "PASS",
+      "bytes": 2639,
+      "sha256": "666f7c731e91f95a441c31d1cc89590b854e1f4b095b5d584a83ded81bfad927",
+      "gitBlob": "96e353b8022b153660eefd3b5f158458597d0f4e"
+    },
+    {
+      "addAutocrlf": "input",
+      "checkoutAutocrlf": "false",
+      "path": "server-business/DetachedShaolinQuest/Resources/original/settings/item/quest.txt",
+      "status": "PASS",
+      "bytes": 334979,
+      "sha256": "ac86bcdf2e2c5262da90306a66609b37b220cfab66901eaaf136e9c7fa8b78e5",
+      "gitBlob": "04ae9189bc726ac5a0d04ada3de9f90a7f1fa7db"
+    },
+    {
+      "addAutocrlf": "false",
+      "checkoutAutocrlf": "true",
+      "path": "server-business/DetachedShaolinQuest/Resources/sources.json",
+      "status": "PASS",
+      "bytes": 2639,
+      "sha256": "666f7c731e91f95a441c31d1cc89590b854e1f4b095b5d584a83ded81bfad927",
+      "gitBlob": "96e353b8022b153660eefd3b5f158458597d0f4e"
+    },
+    {
+      "addAutocrlf": "false",
+      "checkoutAutocrlf": "true",
+      "path": "server-business/DetachedShaolinQuest/Resources/original/settings/item/quest.txt",
+      "status": "PASS",
+      "bytes": 334979,
+      "sha256": "ac86bcdf2e2c5262da90306a66609b37b220cfab66901eaaf136e9c7fa8b78e5",
+      "gitBlob": "04ae9189bc726ac5a0d04ada3de9f90a7f1fa7db"
+    },
+    {
+      "addAutocrlf": "false",
+      "checkoutAutocrlf": "input",
+      "path": "server-business/DetachedShaolinQuest/Resources/sources.json",
+      "status": "PASS",
+      "bytes": 2639,
+      "sha256": "666f7c731e91f95a441c31d1cc89590b854e1f4b095b5d584a83ded81bfad927",
+      "gitBlob": "96e353b8022b153660eefd3b5f158458597d0f4e"
+    },
+    {
+      "addAutocrlf": "false",
+      "checkoutAutocrlf": "input",
+      "path": "server-business/DetachedShaolinQuest/Resources/original/settings/item/quest.txt",
+      "status": "PASS",
+      "bytes": 334979,
+      "sha256": "ac86bcdf2e2c5262da90306a66609b37b220cfab66901eaaf136e9c7fa8b78e5",
+      "gitBlob": "04ae9189bc726ac5a0d04ada3de9f90a7f1fa7db"
+    },
+    {
+      "addAutocrlf": "false",
+      "checkoutAutocrlf": "false",
+      "path": "server-business/DetachedShaolinQuest/Resources/sources.json",
+      "status": "PASS",
+      "bytes": 2639,
+      "sha256": "666f7c731e91f95a441c31d1cc89590b854e1f4b095b5d584a83ded81bfad927",
+      "gitBlob": "96e353b8022b153660eefd3b5f158458597d0f4e"
+    },
+    {
+      "addAutocrlf": "false",
+      "checkoutAutocrlf": "false",
+      "path": "server-business/DetachedShaolinQuest/Resources/original/settings/item/quest.txt",
+      "status": "PASS",
+      "bytes": 334979,
+      "sha256": "ac86bcdf2e2c5262da90306a66609b37b220cfab66901eaaf136e9c7fa8b78e5",
+      "gitBlob": "04ae9189bc726ac5a0d04ada3de9f90a7f1fa7db"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Exact original and manifest bytes are SHA256/length/Git-blob pinned at load.
+# Keep this policy scoped; do not change the repository's root attributes.
+Resources/sources.json -text
+Resources/original/** -text
