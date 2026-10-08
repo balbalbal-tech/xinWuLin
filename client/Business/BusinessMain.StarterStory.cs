@@ -179,7 +179,7 @@ public partial class BusinessMain
             else { CloseStarterStory(false); _ui.SetAdventureNotice("交谈已结束，请重新与附近的人交谈"); }
         }
         else if (_starterStoryView == "journal" && reply.State is { } journal)
-            _ui.ShowTaskJournal(journal, _adventureWorld?.Npcs ?? []);
+            _ui.ShowTaskJournal(journal, _adventureWorld?.Npcs ?? [], actorName: actor.Name, gender: actor.Adventure?.Gender ?? "male");
         else if (_starterStoryView == "inventory" && reply.State is { } inventory && reply.InventoryContext is { } context)
             _ui.ShowStarterInventory(inventory, context);
         if (!changed && pending?.Opcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip or StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband or StarterStoryOp.UseHeadgear)

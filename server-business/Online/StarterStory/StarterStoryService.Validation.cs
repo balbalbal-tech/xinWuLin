@@ -94,7 +94,8 @@ internal sealed partial class StarterStoryService
             catalog.CityTour is null ? StarterStoryPolicy.Id : player.Gender == "female" ? CityTourPolicy.FemaleId : CityTourPolicy.Id,
             player.CityTour is not null && (Complete(player, 268) || ActiveSlot(player, 268) != 0) ? 1 : 0, player.Inventory.Version, catalog.Training is null ? null : new(StarterTrainingPolicy.Id, StarterTrainingCatalog.SourceSha256,
                 player.StarterTraining is not null, player.StarterTraining?.KillCount ?? 0, StarterTrainingPolicy.TargetCount,
-                player.StarterTraining?.TriggerCompleted ?? false, player.StarterTraining?.MainTaskNew11B ?? 0), ProjectTown(player), catalog.Novice is null ? null : new(NoviceHunting.NovicePolicy.Id,NoviceHunting.NoviceCatalog.Sha256,player.NoviceHunting is not null,player.NoviceHunting?.Completions.ContainsKey(279)==true));
+                player.StarterTraining?.TriggerCompleted ?? false, player.StarterTraining?.MainTaskNew11B ?? 0), ProjectTown(player), catalog.Novice is null ? null : new(NoviceHunting.NovicePolicy.Id,NoviceHunting.NoviceCatalog.Sha256,player.NoviceHunting is not null,player.NoviceHunting?.Completions.ContainsKey(279)==true))
+            { JournalRewards = ProjectJournalRewards(player) };
     }
 
     // Source gtask_head845–848 substitutes NpcName, GetSafeName and <sex>.

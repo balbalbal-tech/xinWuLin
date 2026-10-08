@@ -46,6 +46,7 @@ internal sealed partial class StarterTownSuite
             }
             await WalkNpc(f,c,"martial-teacher");story=await Open(c,"martial-teacher");story=await Story(c,StarterStoryOp.Finish,Intent(story,273));
             Check(story.Accepted&&story.State is {Experience:390,Cash:700,Task3359:11},"genuine273 prerequisite and balances");
+            await VerifyJournalRead(f,c,character,"through273");
             inventory=JsonSerializer.Serialize(f.Host.Store.State.AdventurePlayers[character].Inventory,BusinessStore.Json);
             Check(f.Host.Store.State.Gameplay.Actors[character].Skills.Count==0,"ordinary skill registry empty");
             if(detailed)await SaveFailure(f,c,StarterStoryOp.Accept,Intent(story,274));
@@ -119,13 +120,16 @@ internal sealed partial class StarterTownSuite
                     Check(rejected,"post-compaction historical team birth cannot share a known story/teacher revision");
                 }
             }
+            await VerifyJournalRead(f,c,character,"through278");
             await HuntAndQuest(f,c,character,gender);
+            await VerifyJournalRead(f,c,character,"after-growth10");
             File.WriteAllText(Path.Combine(report,gender+"-completed278.json"),JsonSerializer.Serialize(new{gender,state=story.State,town=f.Host.Store.State.AdventurePlayers[character].StarterTown},new JsonSerializerOptions{WriteIndented=true}));clock=f.Clock.GetTimestamp();
         }
         await using(var f=new TrainingHostFixture(root,maps,save,initialClockTicks:clock))
         {
             await f.Host.StartAsync();await using var c=await f.Login(credentials);await TrainingHostFixture.Select(c,character);
             var story=await StoryState(c);Check(story.State is {Experience:358,Cash:900,Task3359:20,Level:10}&&story.State.Tasks.Where(t=>t.TaskId<=282).All(t=>t.Completed),"cold restart after real281 and282 accepted");
+            await VerifyJournalRead(f,c,character,"cold-complete282");
             var hunt=await Hunting(c);Check(hunt.Targets.All(t=>t.Hp==0)&&hunt.Targets.Count(t=>t.PickedUp)==5,"cold rabbit deck no regeneration");
         }
         Console.WriteLine("PASS "+gender+" fresh ordinary261–278 and two cold restarts");

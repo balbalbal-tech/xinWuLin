@@ -14,6 +14,18 @@ public static class TaskJournalModel
         npcs.SingleOrDefault(n => n.Key == ContactKey(task) && n.InteractionImplemented && n.Position.IsFinite);
     public static int Select(StarterStoryState state, int previous) =>
         state.Tasks.Any(t => t.TaskId == previous) ? previous : Ordered(state).FirstOrDefault()?.TaskId ?? 0;
+    public static string EarnedRewards(StarterStoryState state, StarterStoryTaskState task)
+    {
+        if (!task.Completed) return "尚未完成，暂无实发奖励回执。";
+        if (!TaskJournalReceiptRules.Valid(state)) return "奖励回执校验失败，请重新打开任务日志。";
+        var receipt = state.JournalRewards?.Receipts.SingleOrDefault(r => r.TaskId == task.TaskId);
+        if (receipt is null) return "已完成；历史记录未保存实发奖励明细，数量无法核实。";
+        var lines = new List<string> { "完成时实发：", "经验 +" + receipt.Experience, "铜钱 +" + receipt.Cash };
+        lines.AddRange(receipt.Items.Select(item => item.Name + " ×" + item.Quantity));
+        if (task.TaskId == 279) lines.Add("7003原奖励待核实，未计入实发。");
+        lines.Add("历史所得；不代表当前余额或持有数量，不会重复发放。");
+        return string.Join("\n", lines);
+    }
     public static string Detail(StarterStoryTaskState task, IReadOnlyList<AdventureVisibleNpc> npcs)
     {
         string status = Status(task);

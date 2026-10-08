@@ -1,0 +1,163 @@
+{
+  "schema": "task-journal-public-files-v1",
+  "hashMode": "canonical-utf8-lf",
+  "scope": "Explicit flat public journal patch only. The manifest excludes itself and is not an authenticity signature. Unlisted repository files and raw original GS inputs are outside this check.",
+  "files": [
+    {
+      "path": "client/Business/BusinessMain.StarterStory.cs",
+      "bytes": 19998,
+      "sha256": "4315bf7a33920e54ab9e887f6162c8739a7d6fa7b9ccbf32b2cb0c6628ac8405",
+      "gitBlobSha1": "ac99f4a342c8e5c8b558c5f92635d83f4bd2776d"
+    },
+    {
+      "path": "client/Business/StarterStoryEnvelope.cs",
+      "bytes": 20142,
+      "sha256": "6e9ccd4fc678d399b7611294323e511413bb5af0241050ce6a2ea546585fb173",
+      "gitBlobSha1": "5306191e6ca74e5156a60ca3c3cf6be43b401ea4"
+    },
+    {
+      "path": "client/Business/TaskJournalModel.cs",
+      "bytes": 2811,
+      "sha256": "ddbb1183b7af572d3539b2b914f415f1373596d6e58cbd2695627a1fb61b2440",
+      "gitBlobSha1": "d560c1e505fabffd7e4c43a4888945d0f24f921d"
+    },
+    {
+      "path": "client/Business/TaskJournalSource.Generated.cs",
+      "bytes": 22372,
+      "sha256": "cf0b659ab48a4f8b539c5628ba42e4dd6a0b83c115edf15c66d1c6cd59746083",
+      "gitBlobSha1": "59a328a7d6a6e82a75c0c17178431259c0278a57"
+    },
+    {
+      "path": "client/Business/TaskJournalSource.cs",
+      "bytes": 3030,
+      "sha256": "d9236a3ac258cd7b3bff9a300f195796ef758e7f35801913afe092ba5cde83d1",
+      "gitBlobSha1": "67f369a127a615f9c454bbd49a983ed959ecc67f"
+    },
+    {
+      "path": "client/QA/TaskJournalAcceptance.cs",
+      "bytes": 12495,
+      "sha256": "32b838dc7e0c8020a7b4606ee9b0c34c363bcc10e9247656d0810b6e022cce17",
+      "gitBlobSha1": "dbe86d3e300e6ac0b2e5186b2a23aee1c988f73b"
+    },
+    {
+      "path": "client/UI/GameUi.TaskJournal.cs",
+      "bytes": 4622,
+      "sha256": "6bf22b6247b6106a70fe4ebe19feecb18de3b6867d19010b6e7f15593405618a",
+      "gitBlobSha1": "46ed5a0df5c2475f81ab14755c90c89edb63fac6"
+    },
+    {
+      "path": "docs/TaskJournalDetails/FINAL_VALIDATION.json",
+      "bytes": 9279,
+      "sha256": "ff4acacc4afa61b0968a29c5a8a3fcc8eac72a1c6d42387a43325fc7397f78cc",
+      "gitBlobSha1": "8a13c2514b1eafd034d8dbbd85524bf3092f2611"
+    },
+    {
+      "path": "docs/TaskJournalDetails/INTEGRATION.md",
+      "bytes": 4041,
+      "sha256": "f866547eee33fdbfee2bee95f04639a5f3a85f406afb2b5889f4cbb06fe9a0ea",
+      "gitBlobSha1": "56eb0053f2c9eddeddecd663e84f9e353029fb03"
+    },
+    {
+      "path": "docs/TaskJournalDetails/MAIN_PREIMAGES.json",
+      "bytes": 3911,
+      "sha256": "5e69d4fec2bd28e36770a1f9bf711fb2c22fc3a29345c50b7e735587611db311",
+      "gitBlobSha1": "abe9127ac16ccfa658f6294861e256cec1477ffc"
+    },
+    {
+      "path": "docs/TaskJournalDetails/NEW_PATH_PROOF.json",
+      "bytes": 4406,
+      "sha256": "a9ee455ed9d90daea8c54c3135e662ee21530137c0d99b38661a814f892cdb0b",
+      "gitBlobSha1": "d26491d8c9888dd9de2992390d909ef3977da9ce"
+    },
+    {
+      "path": "docs/TaskJournalDetails/README.md",
+      "bytes": 5801,
+      "sha256": "febcad0858587525562b9de4da9a79e69bab2b2f15749d027f0784f207551b34",
+      "gitBlobSha1": "7463a88accceb3cc96fc6d6568c6583987f7b559"
+    },
+    {
+      "path": "docs/TaskJournalDetails/SOURCE_MANIFEST.json",
+      "bytes": 7846,
+      "sha256": "1cf86d3fbb92ad53520f6a60ffb7bb86a97a82bef0d78141143b590f40facad9",
+      "gitBlobSha1": "9dfd8a239b72f7db6db48aa8d08a966e236bc048"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.StarterStory.cs",
+      "bytes": 22019,
+      "sha256": "6d9152f791f5cf06700c473399f9df118109345d22d1dd164737f92791964f04",
+      "gitBlobSha1": "23cfbe67b2583c5a089ed8ef1b22bd2f132b4680"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryModels.cs",
+      "bytes": 3435,
+      "sha256": "932814eb7e5a57d7a3709c1fb51956049528ded10aa5a267613feb7704014bf7",
+      "gitBlobSha1": "e69fdec20802dcea74746da8db2d7d2b1cc25ff0"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Journal.cs",
+      "bytes": 2674,
+      "sha256": "72521c0ab2831385456e69f7ef1aa75138720b9b9c7f025f57adc070c638dd0f",
+      "gitBlobSha1": "dada5a8a389232452fe1ab4de87adc379951d483"
+    },
+    {
+      "path": "server-business/Online/StarterStory/StarterStoryService.Validation.cs",
+      "bytes": 9068,
+      "sha256": "270af1fd98c88c89cc768aed455f8865b0b0ba37f0281f820aaf6a694a0528e8",
+      "gitBlobSha1": "3c7ef4c7eb63afa4b66413c161758eda3a4cab4d"
+    },
+    {
+      "path": "shared/StarterStoryProtocol.cs",
+      "bytes": 5394,
+      "sha256": "88a73bbe40dbe1d09deea26ce005c7533af72e4c2f82ed6094d45324f29212b6",
+      "gitBlobSha1": "7f0d30a6e8bf3a46d53178590b7273e86ab0c814"
+    },
+    {
+      "path": "shared/TaskJournalProtocol.cs",
+      "bytes": 3295,
+      "sha256": "d881d350a70cf0a3485337d2b7e8967f9997511447e40c3b26203a82641f779a",
+      "gitBlobSha1": "e1239213c68ecec58f7f80abda4341e91150695a"
+    },
+    {
+      "path": "tests/NoviceHuntingHost/Journal.cs",
+      "bytes": 4531,
+      "sha256": "8aaed3e3b1d2359ea8b6fcede1e1045ad68f3fcd9cf17bb080b188d912440601",
+      "gitBlobSha1": "f4fa9397505aeaf33a2581526d258757c0c1e964"
+    },
+    {
+      "path": "tests/NoviceHuntingHost/Journey.cs",
+      "bytes": 17053,
+      "sha256": "2dab800c74bb74beea654be01b014bc4f626846b12acdcc7368f6ef54d121d21",
+      "gitBlobSha1": "953adc4d8053e15bc130ec76433966f8f68e56c9"
+    },
+    {
+      "path": "tests/TaskJournalDetails/Program.cs",
+      "bytes": 8115,
+      "sha256": "a54f425105cb2045f7af94c60606ad838099348d756f883e0b2f6067fd828909",
+      "gitBlobSha1": "a6a24cc3b51a1d0b52ebf4081e8525364bb36198"
+    },
+    {
+      "path": "tests/TaskJournalDetails/TaskJournalDetails.Tests.csproj",
+      "bytes": 954,
+      "sha256": "61ea71e369cef712eaf0b2ac2ed5d6d0354b43e1b43538ece8fcc0931f1c88b2",
+      "gitBlobSha1": "204b38be8af0ff46a9fbb91b96ab5036eb0561c8"
+    },
+    {
+      "path": "tests/TaskJournalDetails/test_public_verifier.py",
+      "bytes": 4969,
+      "sha256": "8f38e7f28be28e5243b0c44510ee3a5bed62982e62cedaa0da4bfbecedd961ed",
+      "gitBlobSha1": "6e4e8d8c1bbc99a1635f2b431ecb3fe751acb98a"
+    },
+    {
+      "path": "tools/task_journal_details/generate_source.py",
+      "bytes": 3748,
+      "sha256": "38d04080d32c12742bd6d6e1967c8395f63c30bd264c16ce446cf97f75870432",
+      "gitBlobSha1": "832d20a0f8c708d5dbd7139208d17b854693f8a1"
+    },
+    {
+      "path": "tools/task_journal_details/verify_delta.py",
+      "bytes": 5327,
+      "sha256": "0c0ce1488692e9888e6f6d96c305a622c0ee72da0dd3133b46bc02a7133c6915",
+      "gitBlobSha1": "b3b06eb260383cd9bd15777c8c917e50f71fbf8d"
+    }
+  ]
+}

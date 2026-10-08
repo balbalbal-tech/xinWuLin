@@ -1,0 +1,279 @@
+{
+  "status": "passed-final-merged-client-native-journal-and-exact-source-bound-fresh-tcp",
+  "date": "2026-10-08",
+  "candidate": "candidate-task-journal-merged-20261008",
+  "baseCandidate": "candidate-shop-icons-integration-20261008",
+  "baseMainAtAssignment": "aa2f4409bb8e1a94ad18ffd6e8a0ffd40e1311de",
+  "source": {
+    "gsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+    "tasks": [
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282
+    ],
+    "dialogueRows": 44,
+    "allRowsComparedToFullHashVerifiedRawTable": true,
+    "unityQuestDescRecovered": false,
+    "fallbackLabel": "original GS accept/finish dialogue",
+    "descriptionsOnWire": false
+  },
+  "builds": {
+    "focused": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "client": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "host": {
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "tests": {
+    "focused": 63,
+    "existingStarterCityWire": 213,
+    "existingFemaleWire": 49,
+    "headlessComponent": 52,
+    "nativeComponent": 52,
+    "freshTcpAssertions": 5470,
+    "freshTcpMovements": 74,
+    "freshTcpMovementTicks": 3658
+  },
+  "nativeComponent": {
+    "display": "x11 existing own-cloud terminal; Mesa llvmpipe",
+    "realRetainedPointerRoutes": [
+      "original HUD",
+      "journal navigation",
+      "current/history row selection",
+      "original close",
+      "repeated selection"
+    ],
+    "longestCompleted280SourceHistoryAndBottomRewards": true,
+    "detailSelectionScrollReset": true,
+    "sameOwnerSelectionAndCrossOwnerReset": true,
+    "retiredCallbacksAndLogout": true,
+    "syntheticPresentationOnly": true,
+    "freshTcpRenderedFullJourney": false
+  },
+  "freshTcp": {
+    "genders": [
+      "male",
+      "female"
+    ],
+    "freshRegistrationCreation": true,
+    "actualEarnedTasksThrough282": true,
+    "actualMovementCombatLootCraftAndGrowth": true,
+    "coldReopenRelog": true,
+    "duplicateFinishAndFaultRetries": true,
+    "canonicalReceiptExactComparisons": true,
+    "repeatedReadDiskLiveRevisionUnchanged": true,
+    "temporaryCredentialSaveDirectoriesRemovedByFixture": true,
+    "originalGsExecuted": false
+  },
+  "receiptScope": {
+    "maleIds": [
+      264,
+      266,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282
+    ],
+    "femaleIds": [
+      265,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282
+    ],
+    "admittedCompletedTasksPerCharacter": 20,
+    "numericReceiptsPerCharacter": 17,
+    "completedWithoutHistoricNumericReceipts": [
+      261,
+      262,
+      263
+    ],
+    "oppositeGenderCityIds": "absent from that character admitted set, not missing receipts",
+    "unknown7003": "omitted component of279, known actual279 EXP remains receipted",
+    "historicalReceiptExperience": 2880,
+    "historicalReceiptCopper": 850,
+    "currentExperienceAfterGrowth": {
+      "male": 358,
+      "female": 358
+    },
+    "totalsExclude": "unreceipted261-263 and rabbit-death income; never current balances"
+  },
+  "wireBudget": {
+    "unchangedMaxPayload": 65531,
+    "maximumAddedDtoMemberBytes": 2086,
+    "actualFinalReplyBytes": {
+      "male": 10780,
+      "female": 10791
+    },
+    "synthetic120ItemReplyBytes": {
+      "male": 40787,
+      "female": 40798
+    },
+    "capacityFixture": "serialization-only boundary; no ordinary full-inventory journey or grants"
+  },
+  "compatibility": {
+    "persistedSchemaChanged": false,
+    "oldSavesUnchanged": true,
+    "newClientAcceptsMissingOldServerFieldAsUnknown": true,
+    "oldStrictClientAcceptsNewServerField": false,
+    "deployMatchingClientAndServer": true
+  },
+  "scopeProtection": {
+    "passed": true,
+    "baselineFiles": 4902,
+    "modifiedExistingPaths": [
+      "client/Business/BusinessMain.StarterStory.cs",
+      "client/Business/StarterStoryEnvelope.cs",
+      "client/Business/TaskJournalModel.cs",
+      "client/QA/TaskJournalAcceptance.cs",
+      "client/UI/GameUi.TaskJournal.cs",
+      "server-business/Online/BusinessServer.StarterStory.cs",
+      "server-business/Online/StarterStory/StarterStoryModels.cs",
+      "server-business/Online/StarterStory/StarterStoryService.Validation.cs",
+      "shared/StarterStoryProtocol.cs",
+      "tests/NoviceHuntingHost/Journey.cs"
+    ],
+    "unchangedExistingPaths": 4892,
+    "saveSchemaUnchanged": true,
+    "rewardMutationFilesUnchanged": true,
+    "originalPrefabAndAssetsUnchanged": true,
+    "sourceControllerUnchanged": true
+  },
+  "testedBinaries": {
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "e49a3407f74f19bec014e1994e338555597b86d5ca8276f4221a3efa8c22a1e2",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "16d741464663ea26549e3403f197dfc4c952598c38bb554fd73a42533716aaf1",
+    "shared/bin/Debug/net8.0/Jianxia2.Shared.dll": "a941ff60e8219b02bf53dc055b3dffacae46b5045fafbe37605c35db6a4f85e2"
+  },
+  "unchangedBoundaries": [
+    "No new admitted quests, mutations or rewards",
+    "No original GS execution",
+    "NPC16 and Lua4 remain stopped",
+    "No worlddb gameplay authority",
+    "No remote Git write",
+    "Original UI layout/assets and original controller bytes preserved"
+  ],
+  "remainingLimits": [
+    "Exact original Unity QuestDesc remains unrecovered; descriptions explicitly identified as pinned GS dialogue",
+    "Actual numeric rewards261-263 cannot be reconstructed from existing history",
+    "Actual opened281 bag-history integration is projection/model verified, not a new headgear-use TCP journey in this candidate",
+    "Native component and fresh TCP journeys are independent evidence; no full fresh TCP-rendered journey is claimed"
+  ],
+  "integrationMain": "4d71defe9ecefbc854eb802ec06baa3218cb8857",
+  "integrationMainTree": "2d7696b4bc3dd5326dd90b2310fdddd04109b01d",
+  "mergedIntegration": {
+    "fullClientBuild": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "headlessChecks": 52,
+    "nativeChecks": 52,
+    "nativeExitCode": 0,
+    "sameFinalClientAndSharedBinary": true,
+    "clientSha256": "803067f5bb5c2623556ad618105f477f27e528a2fec96b22597ece925b7aea1d",
+    "sharedSha256": "aca4ca6e7ecefa9ae8436298a08f086828ddf2ee6904477b51ce04a6577566c9",
+    "acceptedCompileInputsPreserved": 279,
+    "journalModifiedCompileInputs": 6,
+    "journalAddedCompileInputs": 3,
+    "totalCompileInputs": 288,
+    "earlierFreshTcpRetainedByExactHostSharedSourceIdentityFiles": 686,
+    "freshTcpRerunAfterMerge": false,
+    "exactMainRawPreimages": 10,
+    "newSourcePathsProvedAbsent": 11,
+    "gitTreesIndependentlyRehashed": 11,
+    "latestShopQaPayloadFilesPreserved": 8,
+    "unreviewedImportCleanupIncluded": false,
+    "freshFullImportClaim": false,
+    "scopedClientOnlyMerge": "only accepted shop/icon additions versus previously tested journal host; server/shared sources identical"
+  },
+  "evidenceBinding": {
+    "earlyComponentAndFreshTcp": "validation/task-journal-details-r1",
+    "finalMergedClientUi": "validation/task-journal-merged-r1",
+    "hostSourceIdentity": "TASK_JOURNAL_HOST_SOURCE_BINDING.json",
+    "compileInputFreeze": "TASK_JOURNAL_MERGED_COMPILE_INPUTS.json",
+    "mainPreimages": "TASK_JOURNAL_MAIN_PREIMAGES.json",
+    "newPathProof": "TASK_JOURNAL_NEW_PATH_PROOF.json"
+  },
+  "publicVerifierRemediation": {
+    "runtimeCppCsWireDialogueSourceChanged": false,
+    "runtimeBuildRerunRequired": false,
+    "frozenCompileInputsStillIdentical": 288,
+    "publicOnlyFileCount": 27,
+    "manifestChecksOtherFiles": 26,
+    "defaultMode": "canonical UTF-8 text; CRLF to LF only, in memory",
+    "rawModeAvailable": true,
+    "privateBaselineDependencyRemoved": true,
+    "baselineConservation": "only when --baseline explicitly supplied; exact raw bytes of its listed paths only",
+    "wholeRepositoryConservationClaimedByPublicMode": false,
+    "cleanPublishedLayoutTests": {
+      "passed": true,
+      "assertions": 14,
+      "checks": [
+        "clean published layout has no private baseline",
+        "public-only canonical LF verification passes",
+        "public mode makes no baseline claim and writes nothing",
+        "exact raw release bytes pass",
+        "private-name file and unrelated generated UID are ignored",
+        "modified public file rejected",
+        "missing public file rejected",
+        "explicit missing baseline fails instead of skipping",
+        "explicit complete raw baseline checks admitted ten modifications",
+        "explicit baseline catches unrelated covered change",
+        "public scope still does not claim unrelated conservation",
+        "simulated autocrlf CRLF public checkout passes canonical text mode",
+        "CRLF checkout fails explicitly requested raw-byte mode",
+        "malformed non-UTF8 public text rejected"
+      ],
+      "scope": "Temporary clean flat public layout only; no runtime or build rerun"
+    },
+    "publicationMode": "Apply only exact flat public allowlist; never copy whole candidate or old ZIP"
+  }
+}

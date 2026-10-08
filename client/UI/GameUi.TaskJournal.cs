@@ -13,7 +13,7 @@ public partial class GameUi
     public int TaskJournalSelection => _journalSelected;
     public int TaskJournalRowCount { get; private set; }
     private void ResetTaskJournal() { _journalOwner = 0; _journalGeneration = _journalSelected = TaskJournalRowCount = 0; ++_journalRenderEpoch; }
-    public void ShowTaskJournal(StarterStoryState state, IReadOnlyList<AdventureVisibleNpc> npcs, bool selectionChanged = false)
+    public void ShowTaskJournal(StarterStoryState state, IReadOnlyList<AdventureVisibleNpc> npcs, bool selectionChanged = false, string actorName = "", string gender = "male")
     {
         if (Page != "adventure") return;
         if (_journalOwner != state.CharacterId || _journalGeneration != state.Generation) ResetTaskJournal();
@@ -42,17 +42,15 @@ public partial class GameUi
                 if (FirstButton(slot) is { } button)
                 {
                     button.Name = "TaskJournalRow_" + task.TaskId; button.TooltipText = TaskJournalModel.Status(task);
-                    button.Pressed += () => { if (epoch != _journalRenderEpoch || _section != "starter-journal" || _starterBusy) return; _journalSelected = task.TaskId; ShowTaskJournal(state, npcs, true); };
+                    button.Pressed += () => { if (epoch != _journalRenderEpoch || _section != "starter-journal" || _starterBusy) return; _journalSelected = task.TaskId; ShowTaskJournal(state, npcs, true, actorName, gender); };
                 }
             }
             var selected = tasks.SingleOrDefault(t => t.TaskId == _journalSelected);
             if (selected is not null)
             {
                 p.SetText("$questName", selected.Name); p.SetText("$questStatus", TaskJournalModel.Detail(selected, npcs));
-                // Source GS dialogue is available; do not substitute a worlddb
-                // QuestDesc or invent unprovided reward quantities.
-                p.SetText("$questDesc", GsText(string.Join("\n\n", selected.AcceptDialogue)));
-                p.SetText("$chequeReward", "奖励以服务器完成回执为准");
+                p.SetText("$questDesc", TaskJournalSource.Description(selected, actorName, gender));
+                p.SetText("$chequeReward", TaskJournalModel.EarnedRewards(state, selected));
                 if (p.Bind("$questStatus", () => { if (epoch == _journalRenderEpoch && _section == "starter-journal" && !_starterBusy) StarterJournalNavigateRequested?.Invoke(state, selected.TaskId); }, "TaskJournalNavigate") is { } navigate)
                 { navigate.Disabled = TaskJournalModel.Contact(selected, npcs) is null; navigate.TooltipText = "前往当前泉州场景中的任务人物"; }
             }

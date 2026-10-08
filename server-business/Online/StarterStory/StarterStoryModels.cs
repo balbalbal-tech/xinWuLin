@@ -13,7 +13,10 @@ internal sealed record StarterStoryTaskView(int TaskId, string Name, string From
 internal sealed record StarterStoryView(uint CharacterId, int Generation, long Revision, int Level, long Experience,
     long Cash, int FreeCells, long CurrentWeight, int MaximumWeight, long Task3359, long Task3378,
     IReadOnlyList<StarterStoryTaskView> Tasks, IReadOnlyList<StarterStoryItemView> Items,
-    int MainTaskNew1B, string SourceCatalogSha256, string PolicyId, int MainTaskNew6B = 0, int InventoryVersion = 1, Jianxia2.Shared.StarterTrainingStoryState? StarterTraining = null, Jianxia2.Shared.StarterTownStoryState? StarterTown = null, Jianxia2.Shared.NoviceHuntingStoryState? NoviceHunting=null);
+    int MainTaskNew1B, string SourceCatalogSha256, string PolicyId, int MainTaskNew6B = 0, int InventoryVersion = 1, Jianxia2.Shared.StarterTrainingStoryState? StarterTraining = null, Jianxia2.Shared.StarterTownStoryState? StarterTown = null, Jianxia2.Shared.NoviceHuntingStoryState? NoviceHunting=null)
+{
+    internal Jianxia2.Shared.TaskJournalRewardSnapshot? JournalRewards { get; init; }
+}
 internal sealed record StarterStoryReply(bool Accepted, bool Saved, string Code, StarterStoryView? State,
     IReadOnlyList<StarterStoryEffect> Effects);
 

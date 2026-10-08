@@ -293,5 +293,5 @@ public sealed partial class BusinessServer
         view.Task3359, view.Task3378, view.Tasks.Select(task => view.StarterTown is null ? ProjectStarterTask(task) : ProjectStarterTask(task) with { AcceptDialogue = [], FinishDialogue = [] }).ToArray(), view.Items.Select(item =>
             new StarterStoryItemState(item.InstanceId, item.Generation, item.Genre, item.Detail, item.Particular, item.Name,
                 item.Quantity, item.BagCell, item.EquipmentSlot, item.Weight, item.RequiredLevel, item.SourceCatalogSha256)).ToArray(),
-        view.MainTaskNew1B, view.SourceCatalogSha256, view.PolicyId, view.MainTaskNew6B, view.InventoryVersion) { StarterTraining = view.StarterTraining, StarterTown = view.StarterTown, NoviceHunting = view.NoviceHunting };
+        view.MainTaskNew1B, view.SourceCatalogSha256, view.PolicyId, view.MainTaskNew6B, view.InventoryVersion) { StarterTraining = view.StarterTraining, StarterTown = view.StarterTown, NoviceHunting = view.NoviceHunting, JournalRewards = view.JournalRewards };
 }
