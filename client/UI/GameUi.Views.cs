@@ -101,7 +101,7 @@ public partial class GameUi
     private string ViewSignature()=>_self is null?"":$"{_self.MapId}:{_self.Gold}:{_self.Level}:{_self.Attack}:{_self.NativeExperience}:{_self.ProgressionStatus}:{(_section is "inventory" or "source-inventory"?_self.Hp:0)}:{_socialRevision}:"+string.Join('|',_self.Inventory.Select(i=>$"{i.InstanceId}:{i.Quantity}:{i.Equipped}:"+ItemSignature(i)))+QuestSignature()+SkillSignature();
     public void CloseModal()
     {
-        if(_modal is null)return;BusinessModalClosing();WantedModalClosing();StarterStoryModalClosing();ResetSourceQuestPanel();_sourcePanel=null;_sourceItemTip=null;_sourcePanelSignature="";_modal.Visible=false;_view=null;_modalStatus=null;_wallet=null;_lifecycleConfirm=null;_lifecycleName=null;_lifecycleExpectedName="";_section="";_viewSignature="";_tabs.Clear();Ui.Clear(_modal);
+        if(_modal is null)return;ClearRoleBagPreview();BusinessModalClosing();WantedModalClosing();StarterStoryModalClosing();OrdinaryStorageModalClosing();ResetSourceQuestPanel();_sourcePanel=null;_sourceItemTip=null;_sourcePanelSignature="";_modal.Visible=false;_view=null;_modalStatus=null;_wallet=null;_lifecycleConfirm=null;_lifecycleName=null;_lifecycleExpectedName="";_section="";_viewSignature="";_tabs.Clear();Ui.Clear(_modal);
     }
     private void RenderInventory()
     {

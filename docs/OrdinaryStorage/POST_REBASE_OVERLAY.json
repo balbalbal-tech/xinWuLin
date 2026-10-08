@@ -1,0 +1,20 @@
+{
+  "purpose": "Intentional post-rebase storage overlay; initial merge receipt remains historical proof, not final tree manifest",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "842b299e2ee98c8c5e264dc93e7ab027c3d9394462dd52a9a08ca7825a7baa6d",
+      "intent": "Adds NEXT-stage storage banner while preserving frozen release README below."
+    },
+    {
+      "path": "client/QA/StarterTownControllerLiveAcceptance.cs",
+      "sha256": "f1d11875d2625bbf4418f952140173b305f354ee8619fe0b9c6083a809e2131d",
+      "intent": "Adds gated ORDINARY_STORAGE_LIVE hook after actual final route and before final state/cold-restart capture."
+    },
+    {
+      "path": "client/Business/BusinessMain.StarterStory.cs",
+      "sha256": "ec458878bc11a50dfed91829880b40836c896d925b0a3d606ed59bc0fa023152",
+      "intent": "Reconciles original7003 warning with separately enabled NEW storage; originalsource dialogue and Omitted7003 remain unchanged."
+    }
+  ]
+}

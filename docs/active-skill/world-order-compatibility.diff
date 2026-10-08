@@ -1,0 +1,44 @@
+--- before/LuohanUnityVisuals.cs
++++ after/LuohanUnityVisuals.cs
+@@ -21,6 +21,8 @@
+     public const int MaximumEventsPerContext = 4096;
+     public const int MaximumActiveVisuals = 32;
+     public bool AutomaticAdvance { get; set; } = true;
++    // NEW world compositor dispatch of original EffectInstance.RestOrder values.
++    public bool ApplyWorldOrderCompatibility { get; set; }
+     public string Diagnostic { get; private set; } = "inactive";
+     public int ActiveCount { get { Prune(); return _active.Count; } }
+     public int AcceptedEventCount => _seen.Count;
+@@ -62,7 +64,7 @@
+         try
+         {
+             _data ??= LuohanSourceData.Load();
+-            impact = new LuohanMeshImpact { AutomaticAdvance = false }; AddChild(impact); impact.Initialize(_data, target);
++            impact = new LuohanMeshImpact { AutomaticAdvance = false }; AddChild(impact); impact.Initialize(_data, target, ApplyWorldOrderCompatibility);
+             _active.Add(new Active(castId, caster, target, impact));
+             _seen.Add((castId, eventId, target.EntityId, "Hurt")); Diagnostic = "original_unity_hurt_playing"; return true;
+         }
+--- before/LuohanMeshImpact.cs
++++ after/LuohanMeshImpact.cs
+@@ -22,7 +22,7 @@
+     public int AllocatedParticleCount => _particles.Count;
+     public int ZeroCapacityEmitterCount { get; private set; }
+     public bool AutomaticAdvance { get; set; } = true;
+-    public void Initialize(LuohanSourceData data, ActorView target)
++    public void Initialize(LuohanSourceData data, ActorView target, bool applyWorldOrderCompatibility = false)
+     {
+         if (_initialized || !IsInsideTree()) throw new InvalidOperationException("luohan_impact_initialize_once_in_tree");
+         _socket = target.ResolveSourceSocket(LuohanSourceData.HitSocket) ?? throw new InvalidDataException("luohan_original_hit_socket_missing");
+@@ -57,7 +57,11 @@
+                 var mesh = new MeshInstance3D { Name = "OriginalMeshParticle_" + i, Mesh = _mesh, MaterialOverride = material,
+                     CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, TopLevel = true };
+                 emitter.AddChild(mesh);
+-                SourceRenderOrder.Track(mesh, 0, 2, 3000, -emitter.GlobalPosition.Z, boundsCenter: true);
++                // Original EffectInstance.RestOrder sets sortingLayerName="modle", order32767.
++                // NEW: invoke those recovered values for the reconstructed world compositor.
++                // The recovered Addressable hurt path does not establish that original call.
++                SourceRenderOrder.Track(mesh, applyWorldOrderCompatibility ? 8 : 0,
++                    applyWorldOrderCompatibility ? 32767 : 2, 3000, -emitter.GlobalPosition.Z, boundsCenter: true);
+                 _particles.Add(new Particle(layer, i, emitter, mesh, material));
+             }
+         }

@@ -1,0 +1,183 @@
+{
+  "success": true,
+  "sourceIndex": {
+    "path": "tests/FemaleClientWire/results/final-source-index-r2.json",
+    "sha256": "7c389162f2aecbe10e680ce566a0d6f30a45725b8a34aa75ec72406f42eba3a4",
+    "changedFiles": 124
+  },
+  "build": {
+    "path": "tests/FemaleClientWire/results/client-build-review-r1.log",
+    "warnings": 0,
+    "errors": 0
+  },
+  "wire": {
+    "female": 49,
+    "starterCity": 213,
+    "adventure": 42,
+    "combatSkill": 86
+  },
+  "ui": {
+    "directory": "tests/FemaleClientWire/results/ui-r5",
+    "checks": 61,
+    "captures": 3,
+    "visuallyReviewed": true
+  },
+  "live": {
+    "directory": "tests/FemaleClientWire/results/live-r3",
+    "checks": 1891,
+    "movementRequests": 118,
+    "movementTicks": 695,
+    "acceptedMutations": 21,
+    "captures": 31,
+    "visuallyReviewed": true,
+    "clientExit": 0,
+    "firstHostExit": 0,
+    "secondHostExit": 0,
+    "stableSourceAndBinaries": true,
+    "durableSummary": {
+      "characterId": 1,
+      "gender": "female",
+      "appearanceId": 10212,
+      "policyId": "new-quanzhou-female-onboarding-v2",
+      "policyVersion": 2,
+      "experience": 310,
+      "cash": 200,
+      "revision": 747,
+      "inventoryVersion": 2,
+      "items": [
+        {
+          "instance": 1,
+          "gdp": [
+            0,
+            0,
+            10015
+          ],
+          "quantity": 1
+        },
+        {
+          "instance": 2,
+          "gdp": [
+            2,
+            96,
+            1
+          ],
+          "quantity": 1
+        },
+        {
+          "instance": 3,
+          "gdp": [
+            0,
+            102,
+            45
+          ],
+          "quantity": 1
+        },
+        {
+          "instance": 4,
+          "gdp": [
+            1,
+            0,
+            2
+          ],
+          "quantity": 20
+        }
+      ],
+      "equippedSourceSlot": 2,
+      "completedTasks": [
+        261,
+        262,
+        263,
+        265,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272
+      ],
+      "receipts": [
+        265,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272
+      ],
+      "saveSha256": "e129f199229b8afde0840c521e4d85eea81e68c85f1da2f72d6a97ea2d51f933"
+    }
+  },
+  "binaries": {
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "25cfdfdd1dc36429c97dc2cc004a39d2db510ea2e344640b67986f11ab2f0a72",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Shared.dll": "02c84b57245957304b6b4349ac03a1563e184632ad8513aa08bd39d3ab6e804f"
+  },
+  "legacyManifestUnchanged": true,
+  "revision": "post-review-r2",
+  "controller": {
+    "directory": "tests/FemaleClientWire/results/controller-r1",
+    "checks": 34,
+    "exitCode": 0,
+    "stableInputs": true,
+    "scope": "Actual Godot production controller and explicit scripted peer; both sexes reject coherent opposite branch before pending/UI publication; common261-263 accepted"
+  },
+  "reviewFix": {
+    "readerBranchBinding": "MatchesPlayerBranch validates current owned Adventure identity and the common/male/female catalog before HandleStarterStoryPacket publishes or retires pending state",
+    "legacyMaleSerialization": "Backend output-only modifier retains original three-field default male choice; separate compatibility33 real-host report under tests/FemaleCreationStory/compatibility-results-r2"
+  },
+  "reports": [
+    {
+      "path": "tests/FemaleClientWire/results/client-build-review-r1.log",
+      "sha256": "3b1b73fe5510c4b4f7b9ae63cf0cf37eb061cfc9f2db7bfab412598785633752"
+    },
+    {
+      "path": "tests/FemaleClientWire/results/female-wire-review-r1.json",
+      "sha256": "5d8c62dd3ea5c9f5f118e5aa018c92808fa4c6882fbd11638a3fc07b39f973d4"
+    },
+    {
+      "path": "tests/FemaleClientWire/results/story-wire-review-r1.json",
+      "sha256": "b441030dd80c28ceeab5ec2435be3b8e700c45aeef1aee470720d6df4d218f05"
+    },
+    {
+      "path": "tests/FemaleClientWire/results/adventure-wire-review-r1.log",
+      "sha256": "5d3299c15b08c66ed6a8e97a3109abd5efb37fbd2d54bf7919a90ea352094e02"
+    },
+    {
+      "path": "tests/FemaleClientWire/results/skill-wire-review-r1.log",
+      "sha256": "76a0335346c1d802a38316362f9db1628200e70abdec2c73129e6f23a01abfaf"
+    },
+    {
+      "path": "tests/FemaleClientWire/results/controller-r1/controller-report.json",
+      "sha256": "a25d749e5c3e20db3cfa59114cf2a091448c0a54e3b5b4bca93e496f8c305b9c"
+    },
+    {
+      "path": "tests/FemaleClientWire/results/controller-r1/runner-report.json",
+      "sha256": "b7c7d00968351ce5facff29b3ce55d8da6ae2bb64ba3d667e8c5427fe2fb6643"
+    },
+    {
+      "path": "tests/FemaleClientWire/results/ui-r5/report.json",
+      "sha256": "4e15e535ed63229358f36a3377dcf89e5bedc5a48215eb23d4d13f49ab4b4736"
+    },
+    {
+      "path": "tests/FemaleClientWire/results/ui-r5/visual-review.json",
+      "sha256": "1cb5b863b4bd371c06a14062f5b5590521a4788449134e0d5fda4d33ffd1db9b"
+    },
+    {
+      "path": "tests/FemaleClientWire/results/live-r3/runner-report.json",
+      "sha256": "cff980c6aeacbadb76d610264c9868e9d52e2e2538f66d511f4174fcff27d152"
+    },
+    {
+      "path": "tests/FemaleClientWire/results/live-r3/city-tour-live-report.json",
+      "sha256": "8980cbb3908de600a19048a4e4067082db7b14b4118ffad3a9bc04cb2509c4e4"
+    },
+    {
+      "path": "tests/FemaleClientWire/results/live-r3/reviewed-images.json",
+      "sha256": "f59d2a5ef65ac34e9c7d45783f1fe2809a9105a4caa1306049b7e0b39ce99720"
+    }
+  ],
+  "preReviewHistory": [
+    "tests/FemaleClientWire/results/final-source-index.json",
+    "tests/FemaleClientWire/results/final-manifest.json",
+    "tests/FemaleClientWire/results/ui-r4",
+    "tests/FemaleClientWire/results/live-r2"
+  ]
+}

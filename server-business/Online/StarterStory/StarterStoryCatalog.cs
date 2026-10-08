@@ -25,15 +25,44 @@ internal sealed class StarterStoryCatalog
     private readonly ReadOnlyDictionary<int, StarterStoryDefinition> definitions;
     internal IReadOnlyDictionary<int, StarterStoryDefinition> Definitions => definitions;
     internal Jianxia2.BusinessHost.CityTour.CityTourCatalog? CityTour { get; }
-    private StarterStoryCatalog(Dictionary<int, StarterStoryDefinition> values, Jianxia2.BusinessHost.CityTour.CityTourCatalog? cityTour = null)
-    { definitions = new(values); CityTour = cityTour; }
+    internal Jianxia2.BusinessHost.StarterTraining.StarterTrainingCatalog? Training { get; }
+    internal Jianxia2.BusinessHost.StarterTown.StarterTownCatalog? Town { get; }
+    internal Jianxia2.BusinessHost.NoviceHunting.NoviceCatalog? Novice { get; private set; }
+    internal StarterStoryCatalog WithNovice(string root)
+    {
+        if(Town is null || Novice is not null)throw new InvalidOperationException("novice_requires_town");
+        var novice=Jianxia2.BusinessHost.NoviceHunting.NoviceCatalog.Load(root);
+        var combined=definitions.ToDictionary(x=>x.Key,x=>x.Value);
+        foreach(var task in novice.Definitions.Values)combined.Add(task.Id,task);
+        return new(combined,CityTour,Training,Town){Novice=novice};
+    }
+    private StarterStoryCatalog(Dictionary<int, StarterStoryDefinition> values, Jianxia2.BusinessHost.CityTour.CityTourCatalog? cityTour = null, Jianxia2.BusinessHost.StarterTraining.StarterTrainingCatalog? training = null, Jianxia2.BusinessHost.StarterTown.StarterTownCatalog? town = null)
+    { definitions = new(values); CityTour = cityTour; Training = training; Town = town; }
     internal StarterStoryCatalog WithCityTour(string root)
     {
         if (CityTour is not null) throw new InvalidOperationException("city_catalog_already_enabled");
-        var city = Jianxia2.BusinessHost.CityTour.CityTourCatalog.Load(root);
+        var city = Jianxia2.BusinessHost.CityTour.CityTourCatalog.Load(root, includeFemale: true);
         var combined = definitions.ToDictionary(pair => pair.Key, pair => pair.Value);
         foreach (var task in city.Definitions.Values) combined.Add(task.Story.Id, task.Story);
         return new(combined, city);
+    }
+
+    internal StarterStoryCatalog WithStarterTraining(string root)
+    {
+        if (CityTour is null || Training is not null) throw new InvalidOperationException("starter_training_requires_city");
+        var training = Jianxia2.BusinessHost.StarterTraining.StarterTrainingCatalog.Load(root);
+        var combined = definitions.ToDictionary(pair => pair.Key, pair => pair.Value);
+        combined.Add(training.Definition.Id, training.Definition);
+        return new(combined, CityTour, training);
+    }
+
+    internal StarterStoryCatalog WithStarterTown(string root)
+    {
+        if (Training is null || Town is not null) throw new InvalidOperationException("starter_town_requires_training");
+        var town = Jianxia2.BusinessHost.StarterTown.StarterTownCatalog.Load(root);
+        var combined = definitions.ToDictionary(pair => pair.Key, pair => pair.Value);
+        foreach (var task in town.Definitions.Values) combined.Add(task.Id, task);
+        return new(combined, CityTour, Training, town);
     }
 
     internal static StarterStoryCatalog Load(string resourceRoot)

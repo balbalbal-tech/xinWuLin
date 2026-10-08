@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "scenarios": 20,
+  "assertions": 683,
+  "boundary": {
+    "passed": true,
+    "baselineCompileCount": 212,
+    "fixedCompileCount": 17,
+    "defaultSources": [
+      "CharacterLifecycle.cs",
+      "Commands.cs",
+      "Dungeons.cs",
+      "Economy.cs",
+      "GameServer.cs",
+      "NavigationSurface.cs",
+      "Program.cs",
+      "Progression.cs",
+      "Social.cs",
+      "Storage.cs",
+      "UnityCombat.cs",
+      "UnityConfiguration.cs",
+      "UnityNpcs.cs",
+      "UnityQuests.cs",
+      "UnityRuntime.cs",
+      "World.cs",
+      "WorldZones.cs"
+    ],
+    "excludedCount": 195,
+    "projectReferencesUnchanged": true,
+    "contentItemsUnchanged": true,
+    "negativeCompileProbes": [
+      "server/GS/DefaultServerBoundaryProbe/IndependentSource.cs",
+      "server/BoundaryProbe/obj/Debug/Probe.AssemblyInfo.cs",
+      "server/BoundaryProbe/bin/Debug/Probe.cs"
+    ],
+    "buildWithNegativeProbesPassed": true
+  },
+  "privateGeneratedAccountSavesRemoved": true,
+  "defaultServerProjectSha256": "9417d0b34fbdb7a11143bb6ceddad453ecb51601a3a9d14febafe0525fdba826"
+}

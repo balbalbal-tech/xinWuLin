@@ -1,0 +1,98 @@
+{
+  "status": "PASS: final cumulative backend, source, ownership-loss and male/female rendered acceptance",
+  "policy": "new-ordinary-manual1-12-one-shot1000ms-v1",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "native": {
+    "runtime": "Lua 5.5.1",
+    "sourceSha256": "1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce",
+    "growthBridgeSha256": "9df41d0c741b1059d4af302b7fc28c838bacd90b216f3d9bac05e3698b86e99f",
+    "librarySha256": "50a787f0c7d470028fcc31b5534c17ed3ba01ea3f11e88f96d075bd1af2eec4f",
+    "isolatedBuild": true
+  },
+  "checks": {
+    "domain": {
+      "status": "PASS",
+      "assertions": 302,
+      "includes": [
+        "source2\u201312 boundaries",
+        "previousLevel argument",
+        "Lua create/continue ordering",
+        "empty-book nil timer path",
+        "owner/revision/replay",
+        "save and callback rollback",
+        "offline overdue",
+        "2MiB actor capacity saturation",
+        "terminal actor/player revision",
+        "unpublished durable write guard"
+      ]
+    },
+    "normalTCPInitial": {
+      "status": "PASS",
+      "assertions": 3822,
+      "scope": "fresh male/female real261\u2013278\u2192manual8, before two reviewed edge-case fixes"
+    },
+    "normalTCPFixedSource": {
+      "status": "PASS",
+      "assertions": 3822,
+      "movements": 48,
+      "committedTrainingDeaths": 6,
+      "sourceAndBinaryStable": true,
+      "scope": "fresh male/female real261\u2013278\u2192manual8 with reviewed fixes; cold restart and durable replay"
+    },
+    "clientBuild": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "renderedManuallevelup": {
+      "status": "PASS",
+      "maleUiAssertions": 4704,
+      "femaleUiAssertions": 4570,
+      "growthUiAssertionsPerGender": 46,
+      "realAccountsAndEarnedQuestPrefix": true,
+      "originalButtonsClicked": true,
+      "coldRestartVerified": true,
+      "sourceAndBinaryStable": true,
+      "pixelInspection": "Visible level8/potential21/EXP146/cost643/copper850; no value/button overlap",
+      "clientSha256": "093be51689ce5e37b55550f0cc950c4da3cba849c9ddaf510de68f6e69e2670a",
+      "hostSha256": "497cc702f2f312c8797bf0edb0145739506ea53f74972379e5968b2499dd3e7e",
+      "nativeSha256": "50a787f0c7d470028fcc31b5534c17ed3ba01ea3f11e88f96d075bd1af2eec4f"
+    },
+    "legacy86to87Regression": {
+      "status": "PASS",
+      "sourceAssertions": 396,
+      "sourceGroups": 12,
+      "authorityAssertions": 162,
+      "usesSameIsolatedNativeLibrary": true,
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    "offlineOwnerRetry": {
+      "status": "PASS",
+      "assertions": 160,
+      "cases": [
+        "logout",
+        "disconnect",
+        "silent ticket expiry",
+        "character switch",
+        "old peer cleanup after replacement"
+      ],
+      "sameRevisionRecoveryNotice": true,
+      "offlineLuaExecution": false,
+      "durablePendingReceiptPreserved": true
+    }
+  },
+  "independentReview": {
+    "priorTargetedR2Review": "read-only pass for R2 fixes; does not cover the newly found offline crossover",
+    "offlineRetryFix": "read-only re-review pending for R3",
+    "cumulativeIntegration": "not yet re-run after R3 merge"
+  },
+  "originalGsExecuted": false,
+  "oldLuaVmExecuted": false,
+  "fullOriginalSkillCount": 0,
+  "limitations": [
+    "Level12 proof is a labelled domain fixture; current earned source journey reaches8",
+    "No stat allocation/autoheal, no skills33/34/35 or sect quests/worlds",
+    "Original trigger cadence/defaults remain unproved; finite own timer policy is explicit NEW"
+  ]
+}

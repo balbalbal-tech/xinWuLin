@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "assertions": 995,
+  "movementTicks": 857,
+  "movements": 16,
+  "scenarios": [
+    "old-default-five-NPC-and-three-task-mode",
+    "ordinary-account-real-TCP-production-movement-full-city-chain-cold-restart"
+  ],
+  "transport": "Real loopback TCP, random private accounts, normal AdventureOp.Create, actual production background movement scheduler",
+  "authority": "No happy-path actor import, teleport, direct position mutation, synthetic reply or direct movement tick",
+  "persistence": "Actual BeforeReplace failures; accepted268 and completed272 cold host restarts; disconnected peer replacement; source reward receipt replay rejection",
+  "scope": "Server/module/real TCP only; no Godot or visual acceptance",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "sourceCatalogSha256": "97f3b65ebf106d53e49a74495527fed4d8b5ffc8b1cfd733a6bf6b9b4ef07085",
+  "originalGsExecuted": false,
+  "godotExecuted": false,
+  "privateStateRemoved": true
+}

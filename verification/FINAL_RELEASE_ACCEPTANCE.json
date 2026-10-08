@@ -1,0 +1,73 @@
+{
+  "status": "VERIFIED_CUMULATIVE_SOURCE_RELEASE",
+  "recordedUtc": "2026-10-07T23:51:37.680695+00:00",
+  "renderedEvidence": "docs/ordinary-growth-20261007/final-public-evidence/FINAL_MANIFEST.json",
+  "renderedEvidenceSha256": "eef95bc8c4f8425037794e71c2621d6fe3660a67d9dc35ffeb5c24eb1dab4db8",
+  "backendAssertions": {
+    "wholeCast": 643,
+    "primaryActive": 106,
+    "ordinaryGrowth": 302,
+    "legacySource": 396,
+    "legacyAuthority": 162,
+    "combinedHost": 154
+  },
+  "renderedRuns": [
+    {
+      "gender": "male",
+      "uiAssertions": 4704,
+      "growthAssertions": 46,
+      "coldRestart": true,
+      "sourceAndBinaryIdentityStable": true,
+      "final": {
+        "level": 8,
+        "experience": 146,
+        "potential": 21,
+        "nextCost": 643,
+        "cash": 850,
+        "hp": 100,
+        "maxHp": 100
+      }
+    },
+    {
+      "gender": "female",
+      "uiAssertions": 4570,
+      "growthAssertions": 46,
+      "coldRestart": true,
+      "sourceAndBinaryIdentityStable": true,
+      "final": {
+        "level": 8,
+        "experience": 146,
+        "potential": 21,
+        "nextCost": 643,
+        "cash": 850,
+        "hp": 100,
+        "maxHp": 100
+      }
+    }
+  ],
+  "runtimeBinaryIdentitiesOnly": [
+    {
+      "file": "Jianxia2.BusinessHost.dll",
+      "sha256": "497cc702f2f312c8797bf0edb0145739506ea53f74972379e5968b2499dd3e7e"
+    },
+    {
+      "file": "Jianxia2.Client.dll",
+      "sha256": "093be51689ce5e37b55550f0cc950c4da3cba849c9ddaf510de68f6e69e2670a"
+    },
+    {
+      "file": "libbusiness_lua.so",
+      "sha256": "50a787f0c7d470028fcc31b5534c17ed3ba01ea3f11e88f96d075bd1af2eec4f"
+    }
+  ],
+  "binariesIncluded": false,
+  "originalFullSkillCount": 0,
+  "nextStageResearch": "SOURCE_ONLY_NOT_IMPLEMENTED",
+  "limits": [
+    "Life/crafting, later sect story and279+ remain future",
+    "Character bag preview remains a grey placeholder",
+    "Potential21 is unallocated",
+    "Whole35/177/178 timing and child presentation remain labelled compatibility",
+    "Level12 is domain coverage; current normal source-earned route reaches8"
+  ],
+  "installerReport": "Package root INSTALLER_VALIDATION.json, pinned to exact cumulative manifest"
+}

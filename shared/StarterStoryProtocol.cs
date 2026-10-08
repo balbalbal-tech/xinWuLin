@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 namespace Jianxia2.Shared;
 
 // Explicit NEW finite host protocol for the pinned original starter261..263.
@@ -5,7 +6,7 @@ namespace Jianxia2.Shared;
 public static class StarterStoryOp
 {
     public const ushort StateRequest = 2100, Open = 2101, Accept = 2102, Finish = 2103,
-        Equip = 2104, Unequip = 2105, Close = 2106, Reply = 2107, Changed = 2108;
+        Equip = 2104, Unequip = 2105, Close = 2106, Reply = 2107, Changed = 2108, TeacherOther = 2109, TeamCreate = 2110, TeamDisband = 2111;
 }
 public sealed record StarterStoryOpenRequest : Versioned
 {
@@ -20,6 +21,11 @@ public record StarterStoryCommand : Versioned
 public sealed record StarterStoryTaskRequest : StarterStoryCommand
 {
     public int TaskId { get; init; }
+}
+public sealed record StarterTownTeamRequest : Versioned
+{
+    public long ExpectedRevision { get; init; }
+    public string OperationId { get; init; } = "";
 }
 public sealed record StarterStoryEquipmentRequest : StarterStoryCommand
 {
@@ -40,7 +46,23 @@ public sealed record StarterStoryEffect(string Kind, int SourceId, long Before, 
 public sealed record StarterStoryState(uint CharacterId, int Generation, long Revision, int Level, long Experience,
     long Cash, int FreeCells, long CurrentWeight, int MaximumWeight, long Task3359, long Task3378,
     IReadOnlyList<StarterStoryTaskState> Tasks, IReadOnlyList<StarterStoryItemState> Items,
-    int MainTaskNew1B, string SourceCatalogSha256, string PolicyId, int MainTaskNew6B = 0, int InventoryVersion = 1);
+    int MainTaskNew1B, string SourceCatalogSha256, string PolicyId, int MainTaskNew6B = 0, int InventoryVersion = 1)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public StarterTrainingStoryState? StarterTraining { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public StarterTownStoryState? StarterTown { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public NoviceHuntingStoryState? NoviceHunting {get;init;}
+}
+public sealed record NoviceHuntingStoryState(string PolicyId,string SourceCatalogSha256,bool Adopted,bool Omitted7003);
+public sealed record StarterTownStoryState(string PolicyId, string SourceCatalogSha256, bool Adopted,
+    IReadOnlyList<int> OmittedUnknownActionIds, bool TeacherVisited, int MainTaskNew16B, StarterSoloTeamState? Team);
+public sealed record StarterSoloTeamState(string TeamId, string PolicyId, uint LeaderId, int LeaderGeneration,
+    long CreatedAtRevision, IReadOnlyList<StarterSoloTeamMember> Members);
+public sealed record StarterSoloTeamMember(uint CharacterId, int Generation);
+public sealed record StarterTrainingStoryState(string PolicyId, string SourceCatalogSha256, bool Adopted,
+    int KillCount, int RequiredKills, bool TriggerCompleted, int MainTaskNew11B);
 public sealed record StarterStoryMenu(string Session, uint CharacterId, int Generation, long Revision,
     string NpcKey, string NpcName, uint SourceSpawnId, uint SourceEntryId, long ExpiresUnixMs,
     IReadOnlyList<StarterStoryTaskState> Tasks);

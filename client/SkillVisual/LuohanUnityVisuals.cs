@@ -21,6 +21,9 @@ public partial class LuohanUnityVisuals : Node
     public const int MaximumEventsPerContext = 4096;
     public const int MaximumActiveVisuals = 32;
     public bool AutomaticAdvance { get; set; } = true;
+    // NEW world compositor dispatch of original EffectInstance.RestOrder values.
+    public bool ApplyWorldOrderCompatibility { get; set; }
+    public LuohanImpactPlacement ImpactPlacement { get; set; } = LuohanImpactPlacement.Raw;
     public string Diagnostic { get; private set; } = "inactive";
     public int ActiveCount { get { Prune(); return _active.Count; } }
     public int AcceptedEventCount => _seen.Count;
@@ -62,7 +65,7 @@ public partial class LuohanUnityVisuals : Node
         try
         {
             _data ??= LuohanSourceData.Load();
-            impact = new LuohanMeshImpact { AutomaticAdvance = false }; AddChild(impact); impact.Initialize(_data, target);
+            impact = new LuohanMeshImpact { AutomaticAdvance = false, Placement = ImpactPlacement }; AddChild(impact); impact.Initialize(_data, target, ApplyWorldOrderCompatibility);
             _active.Add(new Active(castId, caster, target, impact));
             _seen.Add((castId, eventId, target.EntityId, "Hurt")); Diagnostic = "original_unity_hurt_playing"; return true;
         }

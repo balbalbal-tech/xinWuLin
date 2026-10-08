@@ -45,14 +45,14 @@ internal static class AdventureEnvelope
             using var doc = JsonDocument.Parse(packet.Payload); var root = doc.RootElement;
             if (!Object(root, "version", "requestId", "enabled", "canCreate", "code", "policyId", "policyVersion", "policySha256", "maximumCharacters", "ownedCharacters", "choices")) return false;
             var choices = root.GetProperty("choices");
-            if (choices.ValueKind != JsonValueKind.Array || choices.EnumerateArray().Any(c => !Object(c, "appearanceId", "gender", "name"))) return false;
+            if (choices.ValueKind != JsonValueKind.Array || choices.EnumerateArray().Any(c => !Object(c, "appearanceId", "gender", "name") && !Object(c, "appearanceId", "gender", "name", "policyId", "policyVersion", "policySha256"))) return false;
             var parsed = packet.Json<AdventureCreationCatalog>();
             if (parsed.Version != 1 || parsed.RequestId is null || parsed.Code is null || parsed.Choices is null ||
                 parsed.MaximumCharacters != 4 || parsed.OwnedCharacters is < 0 or > 4 || parsed.CanCreate && (!parsed.Enabled || parsed.OwnedCharacters >= parsed.MaximumCharacters)) return false;
             if (parsed.Enabled)
             {
                 if (parsed.PolicyId != CreationPolicy || parsed.PolicyVersion != 1 || !Hash(parsed.PolicySha256) ||
-                    parsed.Choices.Count != 1 || parsed.Choices[0] is not { AppearanceId: 1011, Gender: "male" } || parsed.Choices[0].Name is null) return false;
+                    parsed.Choices.Count is < 1 or > 2 || parsed.Choices[0] is not { AppearanceId: 1011, Gender: "male" } || parsed.Choices.Any(c => !ChoiceValid(c)) || parsed.Choices.Select(c => c.AppearanceId).Distinct().Count() != parsed.Choices.Count) return false;
             }
             else if (parsed.CanCreate || parsed.PolicyId != "" || parsed.PolicyVersion != 0 || parsed.PolicySha256 != "" || parsed.Choices.Count != 0) return false;
             catalog = parsed; return true;
@@ -80,9 +80,22 @@ internal static class AdventureEnvelope
     private static bool PlayerShape(JsonElement value) => Object(value, "characterId", "characterGeneration", "revision", "appearanceId", "gender", "sect", "route", "hp", "maxHp", "experience", "policyId", "policyVersion", "policySha256");
     private static bool Hash(string? hash) => hash is { Length: 64 } && hash.All(c => char.IsAsciiHexDigit(c) && !char.IsAsciiLetterUpper(c));
     internal const string CreationPolicy = "new-quanzhou-player-onboarding-v1";
+    internal const string FemaleCreationPolicy = "new-quanzhou-female-onboarding-v2";
+    internal static bool AppearanceValid(uint appearance, string gender) => (appearance, gender) is (1011, "male") or (10212, "female");
+    internal static bool ChoiceValid(AdventureCreationChoice? choice) => choice is not null && choice.Name is { Length: > 0 and <= 128 } &&
+        ((choice.AppearanceId,choice.Gender) == (1011u,"male") && choice.PolicyId == "" && choice.PolicyVersion == 0 && choice.PolicySha256 == "" ||
+         (choice.AppearanceId,choice.Gender) == (10212u,"female") && choice.PolicyId == FemaleCreationPolicy && choice.PolicyVersion == 2 && Hash(choice.PolicySha256));
+    internal static (string Id, int Version) ChoicePolicy(AdventureCreationCatalog catalog, AdventureCreationChoice choice) =>
+        choice.PolicyId.Length == 0 ? (catalog.PolicyId,catalog.PolicyVersion) : (choice.PolicyId,choice.PolicyVersion);
+    private static bool PlayerPolicyValid(AdventurePlayerSummary player) =>
+        (player.AppearanceId,player.Gender,player.PolicyId,player.PolicyVersion) is (1011,"male",CreationPolicy,1) or (10212,"female",FemaleCreationPolicy,2);
+    internal static bool SamePlayerIdentity(AdventurePlayerSummary current, AdventurePlayerSummary? owner) => owner is not null &&
+        current.CharacterId == owner.CharacterId && current.CharacterGeneration == owner.CharacterGeneration &&
+        current.AppearanceId == owner.AppearanceId && current.Gender == owner.Gender && current.PolicyId == owner.PolicyId &&
+        current.PolicyVersion == owner.PolicyVersion && current.PolicySha256 == owner.PolicySha256;
     internal static bool PlayerValid(AdventurePlayerSummary? player) => player is not null && player.CharacterId != 0 && player.CharacterGeneration > 0 &&
-        player.Revision is >= 1 and <= 1_000_000_000 && player.AppearanceId == 1011 && player.Gender == "male" && player.Sect >= 0 && player.Route >= 0 &&
-        player.Hp >= 0 && player.MaxHp > 0 && player.Hp <= player.MaxHp && player.Experience >= 0 && player.PolicyId == CreationPolicy && player.PolicyVersion == 1 && Hash(player.PolicySha256);
+        player.Revision is >= 1 and <= 1_000_000_000 && AppearanceValid(player.AppearanceId,player.Gender) && player.Sect >= 0 && player.Route >= 0 &&
+        player.Hp >= 0 && player.MaxHp > 0 && player.Hp <= player.MaxHp && player.Experience >= 0 && PlayerPolicyValid(player) && Hash(player.PolicySha256);
     internal static bool TryWorld(Packet packet, out AdventureWorldState world)
     {
         world = null!;
@@ -103,10 +116,10 @@ internal static class AdventureEnvelope
             if (parsed.Version != 1 || parsed.RequestId is null || parsed.CharacterId == 0 || parsed.CharacterGeneration <= 0 || parsed.Sequence < 1 ||
                 parsed.PolicyId != MovementPolicy || parsed.PolicyVersion != 1 || parsed.NavigationSha256 != NavigationHash || parsed.GsMap != 100 || parsed.ClientMap != 10025 ||
                 parsed.MapName is null || !PlayerValid(parsed.Self) || parsed.Self.CharacterId != parsed.CharacterId || parsed.Self.CharacterGeneration != parsed.CharacterGeneration ||
-                parsed.Players is null || parsed.Npcs is null || parsed.Players.Count > 16 || parsed.Npcs.Count > 11 ||
-                parsed.Players.Any(p => p is null || p.CharacterId == 0 || p.CharacterGeneration <= 0 || p.Name is null || p.AppearanceId != 1011 || p.Gender != "male" || p.Level < 1 || p.MaxHp <= 0 || p.Hp < 0 || p.Hp > p.MaxHp || p.PositionRevision < 1 || !p.Position.IsFinite || !p.Destination.IsFinite) ||
+                parsed.Players is null || parsed.Npcs is null || parsed.Players.Count > 16 || parsed.Npcs.Count > 15 ||
+                parsed.Players.Any(p => p is null || p.CharacterId == 0 || p.CharacterGeneration <= 0 || p.Name is null || !AppearanceValid(p.AppearanceId,p.Gender) || p.Level < 1 || p.MaxHp <= 0 || p.Hp < 0 || p.Hp > p.MaxHp || p.PositionRevision < 1 || !p.Position.IsFinite || !p.Destination.IsFinite) ||
                 parsed.Players.Select(p => p.CharacterId).Distinct().Count() != parsed.Players.Count ||
-                parsed.Npcs.Any(n => n is null || string.IsNullOrEmpty(n.Key) || n.Name is null || !AdventureNpcAssets.NpcValid(n)) || parsed.Npcs.Select(n => n.Key).Distinct().Count() != parsed.Npcs.Count) return false;
+                parsed.Npcs.Any(n => n is null || n.Key == (parsed.Self.Gender == "female" ? "mens-clothing" : "womens-clothing") || string.IsNullOrEmpty(n.Key) || n.Name is null || !AdventureNpcAssets.NpcValid(n)) || parsed.Npcs.Select(n => n.Key).Distinct().Count() != parsed.Npcs.Count) return false;
             world = parsed; return true;
         }
         catch (Exception e) when (e is JsonException or InvalidOperationException or FormatException or OverflowException) { return false; }

@@ -1,0 +1,18 @@
+{
+  "label": "joint-run",
+  "command": [
+    "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+    "tests/TrainingSkillsIntegrationHost/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll",
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-training-skills-integration-20261007",
+    "/workspace/scratch/82170c2f696a/inputs/uploaded-gs-followups-20261004/extracted/maps_s.pak",
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-training-skills-integration-20261007/validation/training-skills-joint-r1/suite"
+  ],
+  "startedUtc": "2026-10-07T11:13:01.117384+00:00",
+  "elapsedSeconds": 87.149,
+  "exitCode": 0,
+  "sourceUnchanged": true,
+  "sourceFiles": 2193,
+  "originalGsExecuted": false,
+  "godotExecuted": false,
+  "nativeLibrarySha256": "90bdb6295f36c7107eaa3ef2bc1566df860bd815473f570cabfc70348dea91c0"
+}

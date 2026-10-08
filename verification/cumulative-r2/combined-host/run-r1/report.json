@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "assertions": 154,
+  "scenarios": [
+    "active-save-gates-ordinary-timer-and-two-real-cold-restarts",
+    "ordinary-save-gates-whole-cast-and-terminal-revision-reservation",
+    "pending-logout-defer-and-whole-logout-owner-death-cancellation",
+    "failed-ordinary-owner-logout-disconnect-releases-pending-whole-cast",
+    "failed-ordinary-owner-loss-pushes-idle-whole-same-revision-saved"
+  ],
+  "transport": "random temporary authenticated loopback TCP; production BusinessServer scheduler; one shared canonical store",
+  "ordinaryExperience": "explicit test-funded100EXP; not evidence of earned story journey or skill ownership acquisition",
+  "skillProfile": "isolated PrepareWholeQa L7 mature profile; original fully completed skills=0",
+  "timing": "explicit test TimeProvider, never a wall-clock performance claim",
+  "enabledTogether": [
+    "starter-story",
+    "city-tour",
+    "starter-training",
+    "starter-town274-278",
+    "ordinary-manual-growth",
+    "whole-Luohan35-QA"
+  ],
+  "additionalOwnerLossCoverage": "P1 addition after original74-assertion/3-scenario run: logout and real socket close, pending and fully idle whole owners, unsolicited same-revision Saved recovery, one durable callback on authenticated return",
+  "originalGsExecuted": false,
+  "acquisitionProven": false,
+  "privateFixturesRemoved": true
+}

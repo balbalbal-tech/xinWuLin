@@ -1,0 +1,21 @@
+{
+  "recordedUtc": "2026-10-07T23:03:43.671833+00:00",
+  "sourceMerge": "integration-preparation-20261007/revision-r2-merge/APPLIED_MERGE.json",
+  "components": [
+    {
+      "component": "host",
+      "dllPath": "server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+      "sha256": "497cc702f2f312c8797bf0edb0145739506ea53f74972379e5968b2499dd3e7e",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    },
+    {
+      "component": "client",
+      "dllPath": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "sha256": "86d377e4702323f08ee202855b00bde769882e0fb98c6728f0bb4c82e34ba81f",
+      "buildWarnings": 0,
+      "buildErrors": 0
+    }
+  ],
+  "runtimeTests": "pending following separate regression receipts"
+}

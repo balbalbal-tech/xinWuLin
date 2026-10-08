@@ -43,6 +43,14 @@ public sealed partial class BusinessServer
                     try
                     {
                         BeforeLifecycleTick?.Invoke();
+                        if(_starterStory?.Faulted==true)throw new InvalidOperationException("starter_commit_contract_failed");
+                        if(_ordinaryCrafting?.Faulted==true)throw new InvalidOperationException("craft_commit_contract_failed");
+                        if(_ordinaryGrowth?.Faulted==true)throw new InvalidOperationException("ordinary_growth_commit_contract_failed");
+                        PruneOrdinaryGrowthRetries();
+                        PublishActiveSkillMutations();
+                        if(_activeSkills is not null&&!_activeSkills.Checkpoint())continue;
+                        if(_combatSkills?.Faulted==true)throw new InvalidOperationException("combat_incomplete_source_slice");
+                        if(_combatSkills is not null&&!_combatSkills.Checkpoint())continue;
                         // Let the owning movement tick retain its dirty actor set
                         // until recovery is published; a separate pre-checkpoint
                         // would silently consume the Saved=false→true notification.
@@ -52,6 +60,11 @@ public sealed partial class BusinessServer
                         if(_wantedWarrant is not null&&!_wantedWarrant.Checkpoint())continue;
                         if(_wantedRecovery is not null&&!_wantedRecovery.Checkpoint())continue;
                         if(_playerGrowth is not null&&!_playerGrowth.Checkpoint())continue;
+                        TickOrdinaryCrafting();
+                        if(_ordinaryCrafting?.Faulted==true)throw new InvalidOperationException("craft_commit_contract_failed");
+                        TickOrdinaryGrowth();
+                        if(_ordinaryGrowth?.Faulted==true)throw new InvalidOperationException("ordinary_growth_commit_contract_failed");
+                        if(_ordinaryGrowth is not null&&!_ordinaryGrowth.IsSaved)continue;
                         var recovered=_wantedRecovery?.ResumePending()??[];
                         foreach(uint actor in recovered)PublishRecoveryChanged(actor);
                         foreach(uint actor in _playerGrowth?.ResumePending()??[])PublishGrowthResumeChanged(actor);
@@ -62,6 +75,10 @@ public sealed partial class BusinessServer
                         changed.UnionWith(ReplayWantedMapEntries());
                         changed.UnionWith(_wantedLifecycle?.TickDue()??[]);
                         var onlineOwners=AuthenticatedWorldOwners();
+                        TickActiveSkills();
+                        if(_activeSkills is not null&&!_activeSkills.IsSaved)continue;
+                        TickCombatSkills(onlineOwners);
+                        if(_combatSkills is not null&&!_combatSkills.IsSaved)continue;
                         foreach(uint actor in _playerGrowth?.Tick(onlineOwners)??[])PublishGrowthChanged(actor);
                         if(_playerGrowth is not null&&!AllBusinessSaved)continue;
                         var combatChanged=_wantedWorld?.Tick(onlineOwners).ToHashSet() ?? [];
@@ -70,6 +87,7 @@ public sealed partial class BusinessServer
                         foreach(uint actor in changed)PublishLifecycleChanged(actor);
                         foreach(uint actor in combatChanged)PublishCombatChanged(actor);
                         PublishStaleWarrantSessions();
+                        PublishOrdinaryGrowthRetryRecovery();
                     }
                     catch(Exception ex){fault=ExceptionDispatchInfo.Capture(ex);}
                 }

@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "count": 25,
+  "cases": [
+    "unknown id ignored",
+    "wrong actor ignored",
+    "wrong generation ignored",
+    "owned snapshot acquired",
+    "real changed accepted without pending",
+    "stale revision push ignored",
+    "same revision hp rewrite ignored",
+    "foreign changed owner ignored",
+    "close retires request and view",
+    "late prior view cannot unlock new request",
+    "walking and story revision accepted on reopen",
+    "malformed action cannot retire: null",
+    "malformed action cannot retire: []",
+    "malformed action cannot retire: {}",
+    "malformed action cannot retire: {",
+    "malformed action cannot retire: {\u0022requestId\u0022:\u0022learn\u0022,\u0022requestOpcode\u0022:2082}",
+    "malformed action cannot retire: {\u0022version\u0022:1,\u0022version\u0022:1,\u0022requestId\u0022:\u0022learn\u0022,\u0022requestOpcode\u0022:2082,\u0022success\u0022:false,\u0022error\u0022:\u0022x\u0022}",
+    "wrong action opcode ignored",
+    "owned action refusal clears only pending",
+    "terminal max reply clears pending",
+    "escape consumed by skill panel",
+    "escape closes panel without leaving character",
+    "changed cannot reopen closed panel",
+    "retired cache cannot acquire unsolicited owner",
+    "authentication generation rejects old pending"
+  ],
+  "scope": "Production controller with explicit synthetic envelope boundary fixtures; not visual or host evidence"
+}

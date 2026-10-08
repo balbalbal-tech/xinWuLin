@@ -2,6 +2,6 @@
 namespace Jianxia2.Client.SkillVisual;
 internal static class LuohanSourceHashes
 {
-    internal const string Profile="a3337c09ec8b72b93d8ded276588992c25d6a22ed5ef8496f543d12c6f4fc4df";
+    internal const string Profile="b0ac4c3b1d793bbc29447684b48870eabf932cd7605e944017c0b1a397f6ccf0";
     internal const string Texture="1e007527279f8f57460713e7c31b14d9b7fdd07806a52a8be45399535e1999c3";
 }

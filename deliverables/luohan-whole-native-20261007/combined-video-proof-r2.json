@@ -1,0 +1,81 @@
+{
+  "success": true,
+  "videoFile": "luohan-level7-whole-cast-realtime-r2.mp4",
+  "sha256": "ace7748fd3bfb73d4f1b3131f08302d1e3620b361b6b221467db050039ec3e53",
+  "frameCount": 453,
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 1180,
+        "height": 818,
+        "level": 41,
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "start_time": "0.000000",
+        "duration": "15.100000",
+        "nb_read_frames": "453"
+      }
+    ]
+  },
+  "segments": [
+    {
+      "branch": 177,
+      "rawSourceFile": "native-full-desktop.mp4",
+      "rawSourceSha256": "0e8bd4e6ae3e368ac60171f010c76c0ceb93badbac1dff254039343645647bc8",
+      "sourceNativeFrameRange": [
+        0,
+        226
+      ],
+      "outputFrameRange": [
+        0,
+        226
+      ],
+      "outputStartSeconds": 0.0,
+      "frameCount": 227,
+      "editorialTitle": "第1段：罗汉拳 7级　35 → 177\n真实墙钟录制｜NEW 时间/位置补偿｜子段原视觉未绑定｜原版完整技能：0",
+      "nativeProofSha256": "ea0d9194d8c471b3bf7d95b6c074f89f4b1bce0690a49a7f96a61bbca6cda349"
+    },
+    {
+      "branch": 178,
+      "rawSourceFile": "native-full-desktop.mp4",
+      "rawSourceSha256": "65f22f45f5415afa90a2feea158de7ce6dcab4787a176389b4a3d14e52c541be",
+      "sourceNativeFrameRange": [
+        0,
+        225
+      ],
+      "outputFrameRange": [
+        227,
+        452
+      ],
+      "outputStartSeconds": 7.566666666666666,
+      "frameCount": 226,
+      "editorialTitle": "第2段：罗汉拳 7级　35 → 178（替代177）\n真实墙钟录制｜NEW 时间/位置补偿｜子段原视觉未绑定｜原版完整技能：0",
+      "nativeProofSha256": "f418941e20ffd69809af2fd27759e4cf24006ab3738fca083a8e8af570c5f69d"
+    }
+  ],
+  "sourceViewportPixelsPlacement": {
+    "x": 0,
+    "y": 80,
+    "width": 1180,
+    "height": 738
+  },
+  "method": "Continuous decode of both native sources, one concat filter and one encoder; no concatenated encoded-stream parameter switch",
+  "encoder": {
+    "threads": 1,
+    "bFrames": 0,
+    "referenceFrames": 1,
+    "keyframeInterval": 30
+  },
+  "labelScope": "External editorial chapter labels; not original game UI or child skill visuals",
+  "sourceTiming": "Real wall-clock capture; each retained native sample mapped once in original order",
+  "addedFrames": 0,
+  "interpolatedFrames": 0,
+  "manufacturedHolds": 0,
+  "lossyEncoding": true,
+  "pixelIdentityClaim": false,
+  "originalFullyCompletedSkills": 0,
+  "pixelReview": "PENDING",
+  "supersedes": "15ec201ab32ac3ba36eddf0f2a26b6eff29fd606fa75b1ec865b3f6268a2aea7"
+}

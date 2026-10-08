@@ -1,0 +1,161 @@
+using Godot;
+using Jianxia2.Client.World;
+using Jianxia2.Shared;
+namespace Jianxia2.Client.Business;
+
+public partial class BusinessMain
+{
+    private NoviceHuntingState? _rabbitTrainingState;
+    private NoviceHuntingPending? _pendingNoviceHunting;
+    private NoviceHuntingCapability? _rabbitTrainingCapability;
+    private sealed record NoviceHuntingCapability(long Connection,long Authentication,uint Character,int Generation);
+    private long _rabbitTrainingEpoch;
+    private bool _rabbitTrainingNeedsRefresh;
+    private ulong _rabbitTrainingNextRefreshMs;
+    private int _rabbitPressedTarget;
+    private readonly SourceClickGesture _rabbitTrainingClick=new();
+    private sealed record NoviceHuntingPending(string Id,ushort Opcode,long Epoch,uint Character,int Generation,
+        string MovementSession,long PositionRevision,long Revision,int TargetId,int TargetGeneration,string Session);
+    internal Action<NoviceHuntingReply>? NoviceHuntingObservedForQa {get;set;}
+    private static bool IsNoviceHuntingOpcode(ushort op)=>op is NoviceHuntingOp.StateRequest or NoviceHuntingOp.Attack or NoviceHuntingOp.Pickup;
+    private bool HasNoviceHuntingCapability=>_rabbitTrainingCapability is {} capability && capability.Connection==_connectionGeneration &&
+        capability.Authentication==_authenticationGeneration && capability.Character==_selected && capability.Generation==_cachedBusinessState?.Generation;
+    private bool CanSendNoviceHunting(ushort op)=>_inAdventure && _authenticated && !_leaving && _selected!=0 && _ui.Page=="adventure" &&
+        _cachedBusinessState?.CharacterId==_selected && _adventureMovement is {Moving:false,Saved:true} movement &&
+        movement.CharacterGeneration==_cachedBusinessState.Generation && _pendingAdventureMovement is null && _pendingNoviceHunting is null &&
+        _pendingStarterStory is null && HasNoviceHuntingCapability &&
+        (op==NoviceHuntingOp.StateRequest || !_ui.ModalOpen && _adventure.IsReady && _rabbitTrainingState is {Adopted:true} s &&
+            s.MovementSession==movement.Session && s.PositionRevision==movement.PositionRevision && s.Session.Length==64 &&
+            s.SessionExpiresUnixMs>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+    private void TrackNoviceHuntingRequest(string id,ushort op,Versioned request)
+    {
+        if(!IsNoviceHuntingOpcode(op))return;
+        var m=_adventureMovement!;var attack=request as NoviceHuntingAttackRequest;
+        _pendingNoviceHunting=new(id,op,_rabbitTrainingEpoch,_selected,_cachedBusinessState!.Generation,m.Session,m.PositionRevision,
+            _rabbitTrainingState?.Revision??0,attack?.TargetId??0,attack?.TargetGeneration??0,attack?.Session??"");
+    }
+    private void RetireNoviceHunting()
+    {
+        InvalidateNoviceHunting();_rabbitTrainingState=null;_rabbitTrainingCapability=null;_rabbitTrainingNeedsRefresh=false;_rabbitTrainingNextRefreshMs=0;_adventure?.ClearNoviceHunting();
+    }
+    private void InvalidateNoviceHunting()
+    {
+        _rabbitTrainingEpoch++;
+        if(_pendingNoviceHunting is {} p)_pending.Remove(p.Id);
+        _pendingNoviceHunting=null;_rabbitPressedTarget=0;_rabbitTrainingClick.Cancel();
+        if(HasNoviceHuntingCapability)_rabbitTrainingNeedsRefresh=true;
+        if(_rabbitTrainingState is {} s)_rabbitTrainingState=s with {Session="",SessionExpiresUnixMs=0};
+        _adventure?.CancelNoviceHuntingAttack();
+    }
+    private void NoviceHuntingMovementObserved()
+    {
+        if(_adventureMovement is not {} movement)return;
+        if(movement.Moving || _pendingNoviceHunting is {} p && !NoviceHuntingOwnerCurrent(p))InvalidateNoviceHunting();
+        if(_rabbitTrainingState is {} s && (s.MovementSession!=movement.Session || s.PositionRevision<movement.PositionRevision))
+        {InvalidateNoviceHunting();_rabbitTrainingNeedsRefresh=true;}
+    }
+    private bool NoviceHuntingOwnerCurrent(NoviceHuntingPending p)=>p.Epoch==_rabbitTrainingEpoch && p.Character==_selected && p.Generation==_cachedBusinessState?.Generation &&
+        _adventureMovement is {Moving:false,Saved:true} m && m.Session==p.MovementSession && m.PositionRevision==p.PositionRevision;
+    private void RequestNoviceHuntingState()
+    {if(Time.GetTicksMsec()>=_rabbitTrainingNextRefreshMs && CanSendNoviceHunting(NoviceHuntingOp.StateRequest)){_rabbitTrainingNeedsRefresh=false;Send(NoviceHuntingOp.StateRequest,new EmptyRequest());}}
+    private void NoviceHuntingStoryObserved(StarterStoryReply story)
+    {
+        if(story.State is not {NoviceHunting.Adopted:true} state || !_authenticated || state.CharacterId!=_selected || state.Generation!=_cachedBusinessState?.Generation)return;
+        // Persist only the already validated capability to request a fresh
+        // snapshot. Movement invalidates every attack token independently.
+        _rabbitTrainingCapability=new(_connectionGeneration,_authenticationGeneration,state.CharacterId,state.Generation);
+        if(_rabbitTrainingState is null || story.State.Revision>_rabbitTrainingState.Revision)_rabbitTrainingNeedsRefresh=true;
+    }
+    private void AttackNoviceHuntingTarget(int id)
+    {
+        if(!CanSendNoviceHunting(NoviceHuntingOp.Attack) || _rabbitTrainingState is not {} s)
+        {_ui.SetAdventureNotice("请先停止行走，等待小白兔状态同步");return;}
+        var target=s.Targets.SingleOrDefault(t=>t.TargetId==id);
+        if(target is null || target.Hp==0&&!target.LootAvailable){_ui.SetAdventureNotice("这座小白兔已击倒");return;}
+        if(Vec3.Distance(_adventureMovement!.Position,target.Position)>s.AttackRange){_ui.SetAdventureNotice("请点击地面走近小白兔，再点击小白兔攻击");return;}
+        Send(target.LootAvailable?NoviceHuntingOp.Pickup:NoviceHuntingOp.Attack,new NoviceHuntingAttackRequest{Session=s.Session,ExpectedRevision=s.Revision,TargetId=id,TargetGeneration=target.Generation});
+    }
+    private void HandleNoviceHuntingPacket(Packet packet)
+    {
+        if(!NoviceHuntingEnvelope.TryReply(packet,out var reply) || !_inAdventure || !_authenticated || _leaving || _ui.Page!="adventure" ||
+            _cachedBusinessState is not {} actor || _adventureMovement is not {} movement)return;
+        bool changed=packet.Opcode==NoviceHuntingOp.Changed;var pending=_pendingNoviceHunting;
+        if(changed)
+        {
+            // Unsolicited snapshots can update held authority, never acquire it.
+            if(_rabbitTrainingState is null || pending is not null)return;
+        }
+        else if(pending is null || pending.Id!=reply.RequestId || pending.Opcode!=reply.RequestOpcode || !NoviceHuntingOwnerCurrent(pending) ||
+            !Match(reply.RequestId,reply.RequestOpcode,out var owner) || owner.Character!=_selected)return;
+        var state=reply.State;
+        if(state is not null)
+        {
+            bool ownAttackAdvance=!changed && reply.Accepted && !reply.WasReplay && pending is {Opcode:NoviceHuntingOp.Attack or NoviceHuntingOp.Pickup} &&
+                pending.Revision<long.MaxValue && state.Revision==pending.Revision+1 && state.PositionRevision==state.Revision;
+            if(!NoviceHuntingEnvelope.Follows(state,_rabbitTrainingState,_selected,actor.Generation) ||
+                state.MovementSession!=movement.Session || !ownAttackAdvance && state.PositionRevision!=movement.PositionRevision || state.Revision<(pending?.Revision??0))return;
+            if(!changed && reply.Accepted && !reply.WasReplay && pending!.Opcode==NoviceHuntingOp.Attack && state.Revision<=pending.Revision)return;
+        }
+        else if(reply.Accepted || changed)return;
+        int replayTarget=0;
+        if(!changed && reply.Accepted && !reply.WasReplay && pending!.Opcode==NoviceHuntingOp.Attack && state is not null &&
+            _rabbitTrainingState?.Targets.SingleOrDefault(t=>t.TargetId==pending.TargetId) is {} before &&
+            state.Targets.SingleOrDefault(t=>t.TargetId==pending.TargetId) is {} after && before.Generation==pending.TargetGeneration && after.Generation==before.Generation &&
+            before.Hp>0 && before.Hp-after.Hp==10)replayTarget=pending.TargetId;
+        if(!changed){_pending.Remove(reply.RequestId);_pendingNoviceHunting=null;}
+        if(state is null && !changed && !reply.Accepted)
+        {
+            // A matched save-barrier rejection retires any attack token. Keep
+            // only this identity's previously granted read capability and retry
+            // the snapshot after a monotonic delay; never replay attack intent.
+            InvalidateNoviceHunting();
+            _rabbitTrainingNeedsRefresh=reply.Enabled && HasNoviceHuntingCapability &&
+                (!reply.Saved || reply.Code is "starter_existing_save_pending" or "starter_movement_active" or "starter_movement_session_required");
+            _rabbitTrainingNextRefreshMs=Time.GetTicksMsec()+1000;
+        }
+        if(state is not null)
+        {
+            _rabbitTrainingNextRefreshMs=0;
+            _rabbitTrainingState=state;
+            if(!WantedEnvelopeProbeOnly)_adventure.ApplyNoviceHunting(state,replayTarget);
+            if(state.Adopted && !_ui.ModalOpen && _starterStoryReply?.State?.Tasks.Any(t=>t.TaskId==279&&t.Accepted&&!t.Completed)==true)_ui.SetAdventureNotice($"收集兔尾 · 已拾取 {state.Targets.Count(t=>t.PickedUp)}/5 · 临时规则：每击10，间隔0.7秒；倒地后点击拾取");
+        }
+        NoviceHuntingObservedForQa?.Invoke(reply);
+        if(!reply.Accepted&&!changed)_ui.SetAdventureNotice(NoviceHuntingNotice(reply.Code));
+    }
+    private void ProcessNoviceHunting()
+    {
+        if(_rabbitTrainingState is {Adopted:true} s && s.Session.Length>0 && s.SessionExpiresUnixMs<=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())_rabbitTrainingNeedsRefresh=true;
+        if(_rabbitTrainingNeedsRefresh && _pendingNoviceHunting is null)RequestNoviceHuntingState();
+    }
+    private bool NoviceHuntingActionMatches(ActionResult result)=>_pendingNoviceHunting is {} p && p.Id==result.RequestId && p.Opcode==result.RequestOpcode && NoviceHuntingOwnerCurrent(p);
+    private void NoviceHuntingActionFailure(ActionResult result)
+    {
+        if(IsNoviceHuntingOpcode(result.RequestOpcode)&&NoviceHuntingActionMatches(result))
+        {InvalidateNoviceHunting();_rabbitTrainingNeedsRefresh=true;_rabbitTrainingNextRefreshMs=Time.GetTicksMsec()+1000;_ui.SetAdventureNotice(NoviceHuntingNotice(result.Error));}
+    }
+    private static string NoviceHuntingNotice(string code)=>code switch
+    {
+        "rabbit_cooldown"=>"出招过快，请稍候再试",
+        "rabbit_out_of_range"=>"请点击地面再走近小白兔",
+        "rabbit_dead"=>"这座小白兔已击倒",
+        "novice_hunting_not_adopted"=>"请先到物品保管人处接受「开启储物箱」",
+        "starter_movement_active"=>"请先停止行走，再点击小白兔攻击",
+        "novice_hunting_session_stale" or "novice_hunting_session_expired" or "starter_revision_stale"=>"小白兔状态已变化，请稍候再试",
+        _=>"攻击尚未完成，请稍后重试"
+    };
+    private bool NoviceHuntingInput(InputEvent input)
+    {
+        if(!_inAdventure || _ui.Page!="adventure")return false;
+        if(input is not InputEventMouseButton{ButtonIndex:MouseButton.Left} mouse || !_adventure.IsReady || _ui.ModalOpen || SourceClickGesture.IsPointerOverGui(GetViewport(),mouse.Position))return false;
+        if(mouse.Pressed)
+        {
+            if(!_adventure.TryNoviceHuntingTarget(mouse.Position,out int target))return false;
+            _rabbitPressedTarget=target;_rabbitTrainingClick.Begin(mouse,GetViewport().GetScreenTransform());GetViewport().SetInputAsHandled();return true;
+        }
+        if(_rabbitPressedTarget==0)return false;
+        int pressed=_rabbitPressedTarget;_rabbitPressedTarget=0;
+        if(_rabbitTrainingClick.TryRelease(mouse)&&_adventure.TryNoviceHuntingTarget(mouse.Position,out int released)&&released==pressed)AttackNoviceHuntingTarget(pressed);
+        GetViewport().SetInputAsHandled();return true;
+    }
+}

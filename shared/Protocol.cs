@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 namespace Jianxia2.Shared;
 
 /// <summary>Version-1 reconstruction messages. These numbers are NEW extensions, not recovered legacy opcodes.</summary>
@@ -17,7 +18,24 @@ public static class Op
 }
 public static class WireJson
 {
-    public static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web) { WriteIndented=false };
+    public static readonly JsonSerializerOptions Options = CreateOptions();
+    private static JsonSerializerOptions CreateOptions()
+    {
+        var resolver = new DefaultJsonTypeInfoResolver();
+        resolver.Modifiers.Add(type =>
+        {
+            if (type.Type != typeof(AdventureCreationChoice)) return;
+            foreach (var property in type.Properties)
+                if (property.Name is "policyId" or "policyVersion" or "policySha256")
+                    // Output-only compatibility for the exact original choice.
+                    // Keep original three-field male wire shape; female and
+                    // malformed nondefault metadata stay explicit. Input parsing
+                    // and every other message/property are unchanged.
+                    property.ShouldSerialize = static (value, _) => value is not AdventureCreationChoice
+                        { AppearanceId: 1011, Gender: "male", PolicyId: "", PolicyVersion: 0, PolicySha256: "" };
+        });
+        return new(JsonSerializerDefaults.Web) { WriteIndented=false, TypeInfoResolver=resolver };
+    }
     public static byte[] Encode<T>(T value)=>JsonSerializer.SerializeToUtf8Bytes(value,Options);
     public static T Decode<T>(ReadOnlySpan<byte> bytes)=>JsonSerializer.Deserialize<T>(bytes,Options) ?? throw new InvalidDataException("null_json");
 }

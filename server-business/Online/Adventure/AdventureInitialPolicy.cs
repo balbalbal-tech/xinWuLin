@@ -9,6 +9,12 @@ internal static class AdventureInitialPolicy
 {
     internal const string Id = "new-quanzhou-player-onboarding-v1";
     internal const int Version = 1;
+    internal const string FemaleId = "new-quanzhou-female-onboarding-v2";
+    internal const int FemaleVersion = 2;
+    // Original auto_create_role10212 is a female size2 visual row; only its
+    // appearance is selected. Its sect/genre/equipment never become GS state.
+    internal const uint FemaleAppearanceId = 10212;
+    internal const string FemaleProvenance = "NEW authenticated fresh female-player policy v2: original Unity10212 cosmetic identity, GS Sex2; level1 EXP0 potential0 cash0 no sect/route, known HP100, empty owned inventory, explicit Q16.16 Quanzhou spawn; no GS Body inference; not original GS birth defaults.";
     internal const string ProvenanceKind = "new-player-onboarding";
     internal const string Provenance = "NEW authenticated fresh-player policy: level1 EXP0 potential0 cash0 no sect/route, known HP100, empty owned inventory, explicit Q16.16 Quanzhou navigation spawn; not original GS birth defaults.";
     internal const string MovementId = "new-quanzhou-gs100-unity10025-v1";
@@ -23,7 +29,17 @@ internal static class AdventureInitialPolicy
     internal static readonly string Sha256 = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Canonical))).ToLowerInvariant();
     internal static bool PositionDomain(AdventurePosition p) => p.Map == 100 && p.XQ16 is >= AdventurePosition.Scale and <= 100000 * AdventurePosition.Scale &&
         p.YQ16 is >= AdventurePosition.Scale and <= 100000 * AdventurePosition.Scale;
-    internal static bool GenderValid(string? gender) => gender == "male";
+    internal static readonly string FemaleSha256 = Digest("new-quanzhou-female-onboarding-v2|2|base-stat-policy:" + Sha256 + "|gender:female|gs-sex:2|appearance10212-cosmetic-only|unity-unequipped-parts1143,1144,1145,1146|no-gs-body|no-source-sect-genre-item-grant|no-existing-profile-rewrite|visual-source:" + CityTour.FemaleStoryCatalog.VisualSha256);
+    internal static bool GenderValid(string? gender) => gender is "male" or "female";
+    internal static bool PresentationValid(uint appearance, string? gender) =>
+        gender == "male" && appearance == AppearanceId || gender == "female" && appearance == FemaleAppearanceId;
+    internal static bool RequestPolicyValid(string policy, int version, string? gender) =>
+        gender == "male" && policy == Id && version == Version || gender == "female" && policy == FemaleId && version == FemaleVersion;
+    internal static bool ProfileValid(StoredAdventurePlayer player) =>
+        PresentationValid(player.AppearanceId, player.Gender) && RequestPolicyValid(player.PolicyId, player.PolicyVersion, player.Gender) &&
+        player.PolicySha256 == (player.Gender == "female" ? FemaleSha256 : Sha256);
+    internal static int SourceSex(string gender) => gender switch { "male" => 1, "female" => 2, _ => throw new InvalidDataException("adventure_gender_unsupported") };
+    internal static string ProvenanceFor(string gender) => gender == "female" ? FemaleProvenance : Provenance;
     internal static bool HashValid(string? hash) => hash is { Length: 64 } && hash.All(c => char.IsAsciiHexDigit(c) && !char.IsAsciiLetterUpper(c));
     internal static string Digest(string text) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text))).ToLowerInvariant();
     internal static string CreationKey(string account, string nonceSha256) => account + ":" + nonceSha256;
@@ -31,7 +47,8 @@ internal static class AdventureInitialPolicy
         Digest(System.Text.Json.JsonSerializer.Serialize(new { Name = name, AppearanceId = appearanceId, Gender = gender }));
     internal static StoredAdventurePlayer NewPlayer(uint id, DateTimeOffset now, uint appearanceId, string gender) => new()
     {
-        CharacterId = id, CharacterGeneration = 1, PolicyId = Id, PolicyVersion = Version, PolicySha256 = Sha256,
+        CharacterId = id, CharacterGeneration = 1, PolicyId = gender == "female" ? FemaleId : Id,
+        PolicyVersion = gender == "female" ? FemaleVersion : Version, PolicySha256 = gender == "female" ? FemaleSha256 : Sha256,
         CreatedUtc = now, AppearanceId = appearanceId, Gender = gender, Experience = 0, Sect = 0, Route = 0,
         Hp = InitialHp, MaxHp = InitialHp, Position = Spawn, MovementProfileId = MovementId, MovementProfileRevision = MovementRevision,
         Inventory = new() { Width = BagWidth, Height = BagHeight, MaximumWeight = MaximumWeight, BagSlots = Enumerable.Repeat(0L, BagWidth * BagHeight).ToList() },

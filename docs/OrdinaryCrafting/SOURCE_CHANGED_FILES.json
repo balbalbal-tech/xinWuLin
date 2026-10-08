@@ -1,0 +1,312 @@
+{
+  "status": "frozen tested source increment",
+  "baseline": "candidate-cumulative-20261007 delivered973-file overlay; initial source-only diff confirmed identical existing sources",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 9799,
+      "sha256": "9283a213effde57642d5da66fa30dc2f6f08a15e9678ca698586b11fddc08e83",
+      "baseSha256": "d912a7f7050aba660f88636564e99f655388d10283df0071c97a47d36ada9a73"
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinaryCrafting.cs",
+      "bytes": 9019,
+      "sha256": "1a16f9a1cf2eb38f97dbd0ce6e7f13828aee107245fc6b065e220a174b40ecca",
+      "baseSha256": null
+    },
+    {
+      "path": "client/Business/BusinessMain.OrdinaryGrowth.cs",
+      "bytes": 14451,
+      "sha256": "5db5b17b2bd2eef1412e06812e69ba323f5dba8dee0c95600bdde940a95aadf1",
+      "baseSha256": "62e144c0f1397a44a1f6dd78985b79a613c606deeabb18847fefa4826ed1c37d"
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "bytes": 25588,
+      "sha256": "6318b5a6ab9f42202c0f82429308bd49bcedb671312f80f19dc32d0f1c0c3f32",
+      "baseSha256": "c2d4639017b241ef196d5e585c76d54b3961ebaefd09357c8cb7880b07895c89"
+    },
+    {
+      "path": "client/Business/OrdinaryCraftingEnvelope.cs",
+      "bytes": 2648,
+      "sha256": "0953c99c612c4377e8902d76be1f0c01590c6886075c7bbb1064c968d29c4d4c",
+      "baseSha256": null
+    },
+    {
+      "path": "client/Business/StarterStoryEnvelope.cs",
+      "bytes": 17712,
+      "sha256": "89cfd79c08361bbe3d008be1e662a84125bc2256b8fa5b22b0067b54fd8d5d79",
+      "baseSha256": "90e9a46cb6a37eb3b91e127b87d3a9c583b7706b45bab0b3e15ae8642e237752"
+    },
+    {
+      "path": "client/QA/BusinessMain.OrdinaryCraftingLive.cs",
+      "bytes": 6704,
+      "sha256": "b6edaa5729b2abf2c7c27d5109eb08168cf3ec0ffdcd265c4146a5e5858fc47b",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/ORDINARY_CRAFTING_CLIENT.md",
+      "bytes": 3366,
+      "sha256": "374c2caf233d8685f5c4d3c77d20b6dc3e2b71205e61be81ba4a248f45ffab69",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/OrdinaryCraftingBoundaryProbe.cs",
+      "bytes": 361,
+      "sha256": "b7b4465ff59df16c7201d51f175528b066e55563f4a6e4ad544510b2d6ef934b",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/OrdinaryCraftingBoundaryProbe.tscn",
+      "bytes": 210,
+      "sha256": "cb10fb7f604647c2564d6f11e5ae8fdd597307500f08b5d971ef785eecda9d27",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/OrdinaryCraftingControllerAcceptance.cs",
+      "bytes": 4387,
+      "sha256": "c6f48dcf4716f41e20fed112e2615810dd0158b6c058879bb5ed893e194d4225",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/OrdinaryCraftingLayoutProbe.cs",
+      "bytes": 2610,
+      "sha256": "88234d5712bfedd1a2943452c751ae7acac071013b9521ac44768e3c9270f67d",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/OrdinaryCraftingLayoutProbe.tscn",
+      "bytes": 206,
+      "sha256": "18f6520ea1ac2bafd9ccda7e05739c58e3cb4093d51e03618ab5b1ccae5317a4",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/OrdinaryCraftingLiveAcceptance.cs",
+      "bytes": 407,
+      "sha256": "d4c9ca1b8a106a84895026527a01cc21a7351d19900d6600bb044330768e7b42",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/OrdinaryCraftingLiveAcceptance.tscn",
+      "bytes": 212,
+      "sha256": "ffee8e8d2b90360fc1af337b7f3d53a63d3318f38066d26d543b5e39125b8f0c",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/run_ordinary_crafting_live.py",
+      "bytes": 4144,
+      "sha256": "21971c61cc4cc75174106c9ecf32f736346a4e53e2a9359234512e0df416e706",
+      "baseSha256": null
+    },
+    {
+      "path": "client/UI/GameUi.Adventure.cs",
+      "bytes": 8709,
+      "sha256": "58832a6b52bfceb78f2c8f74ab15976e9696028204a0e50b050d8879126c814f",
+      "baseSha256": "ff3331eec39cc3d674e38d0245c38b2fdb640c4739302cbf06ae67a47800f9be"
+    },
+    {
+      "path": "client/UI/GameUi.OrdinaryCrafting.cs",
+      "bytes": 7664,
+      "sha256": "5eafda998670cf099776603c56090a4dc5faa3578b38738455b14e60cadd0f0b",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/OrdinaryCrafting/BASE_MANIFEST.json",
+      "bytes": 1107052,
+      "sha256": "354a0300e9578fd38abab83fba1e291fea3c10d61afdde3b5cafc992ca396254",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/OrdinaryCrafting/CORE_CHANGED_FILES.json",
+      "bytes": 3884,
+      "sha256": "f70e4633c92dbb2c1ecd4fe6fe3a59b73b90bcc02bfdfc2dc4a53e9799a18df1",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/OrdinaryCrafting/POLICY.json",
+      "bytes": 2181,
+      "sha256": "b1260d3eb9eeefd846b46a82abcc04d8c75ae128d383ad06f09fbac0aa0dd245",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/OrdinaryCrafting/README.md",
+      "bytes": 6193,
+      "sha256": "f3c0c5dd27b8c2e427d65ceb63b29c21aefbdb062f31a03386f5d985af1bebf4",
+      "baseSha256": null
+    },
+    {
+      "path": "docs/OrdinaryCrafting/VALIDATION.json",
+      "bytes": 2237,
+      "sha256": "374a497bc6a40279afe227bce57f251d16f51e4d22e82e35bfa55e104a780366",
+      "baseSha256": null
+    },
+    {
+      "path": "scripts/check-ordinary-crafting.sh",
+      "bytes": 1239,
+      "sha256": "3a7b3124e9744b29016421c18a2de28346273c74f2c06f7a720d4db1ba2128de",
+      "baseSha256": null
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventureCreationService.cs",
+      "bytes": 11346,
+      "sha256": "1992ca42a20a2b1db85f748d9cb259936e4f42f14639d0b22149c721c19d9625",
+      "baseSha256": "be58fd76b62cfaad36053f87544511e93794f44b5ed28fa2dca0c2c362a95360"
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventurePlayerState.cs",
+      "bytes": 5689,
+      "sha256": "abce35d6dd024c5105007597e07f1de864c4abfcd6248186f40aa652305e060b",
+      "baseSha256": "f5a6503dbf42e608440b34df464e0c69ee6e802d265ebe3adee14c39da7232c0"
+    },
+    {
+      "path": "server-business/Online/BusinessEntry.cs",
+      "bytes": 14408,
+      "sha256": "02c231d718eca387d61e55f653f258e5b58226d820a920c2d227e57d515b355d",
+      "baseSha256": "c79d645173c2f221675bbb757465ad0b791643322e074e0283b05934cb5cf9b1"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Lifecycle.cs",
+      "bytes": 10872,
+      "sha256": "a76458550c44e40a0cd497cd33006a6c8d5a97d090842890780922f0f4f12b8e",
+      "baseSha256": "71ad540f26d9127d5e5d12f169aadd0823f29af1ae3bb9545e15fd82d2b64aa0"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.OrdinaryCrafting.cs",
+      "bytes": 5778,
+      "sha256": "54a1d04c873371ed7903f56063fd96ba01d032629880b2e6b095771dc6a8d569",
+      "baseSha256": null
+    },
+    {
+      "path": "server-business/Online/BusinessServer.OrdinaryGrowth.cs",
+      "bytes": 9219,
+      "sha256": "dbf791acf37b3e4d7108e5dd90d187cbf570d1b62aa6ef04b82f927f76e345e5",
+      "baseSha256": "e5b4e2813b89735247ca73d2d345dab24b6ad9de264a43990d0ad67641a2209e"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "bytes": 46440,
+      "sha256": "9520bc460145640a679dafc263147b8c52b1d33fe97ea3e2b172255099bcabf2",
+      "baseSha256": "ad9fa9aa3eebd51ee75347f0197c2e16c6feb8df9ba6c194550d5e28916f205c"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.cs",
+      "bytes": 14278,
+      "sha256": "3630f67811cd120d607c5421eab7e131e0e262978c18f39d66d2e4aa922b5cf4",
+      "baseSha256": "f3847231b9fe2da6542430935b46995b941806ce032f55e8436d37b662d48cef"
+    },
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "bytes": 1674,
+      "sha256": "d090b73a8c5bb34ef18c08380e9b0040cbfeb42fa0e27b11ad83accfb6e1d99f",
+      "baseSha256": "2bddaebb39685c00500b24db97c7588641ae9da0c6433920639dc1fb12c8de8e"
+    },
+    {
+      "path": "server-business/Online/OnlineSnapshotCapacity.cs",
+      "bytes": 7290,
+      "sha256": "7b07f66b7b5925055a5e8317db3a6a4fc4bbc6fd5a212aa368eb1f8e4069536b",
+      "baseSha256": "f5ead9e5ff63015f887beff2fce5118b0556e899be678277678b14adfef1da7b"
+    },
+    {
+      "path": "server-business/Online/OrdinaryCrafting/OrdinaryCraftingCatalog.cs",
+      "bytes": 2420,
+      "sha256": "ec15e5bdba629f733573f85dbc15269588b3589dcb4c32d70c2bdc9bafa8b2fb",
+      "baseSha256": null
+    },
+    {
+      "path": "server-business/Online/OrdinaryCrafting/OrdinaryCraftingModels.cs",
+      "bytes": 3253,
+      "sha256": "9b66228c041e8610abb098c117d4d6a160747ca78d1cd4cbfd24a1e70911fc5d",
+      "baseSha256": null
+    },
+    {
+      "path": "server-business/Online/OrdinaryCrafting/OrdinaryCraftingService.cs",
+      "bytes": 20086,
+      "sha256": "8babc570ae7b1c11def9139fc5bc015d7eac6724f49f907a3ede5b336a8aeef0",
+      "baseSha256": null
+    },
+    {
+      "path": "server-business/Online/OrdinaryCrafting/Resources/recipe.txt",
+      "bytes": 84458,
+      "sha256": "fb57dbbf33fe4364a89ce5d1aafbe5b54b053436767a09b65c4a6b8904014812",
+      "baseSha256": null
+    },
+    {
+      "path": "server-business/Online/OrdinaryCrafting/Resources/skills_compose.txt",
+      "bytes": 1702,
+      "sha256": "9c846c5c9ba6836932f68b96fa81bd8a03a1444d874f92bbf1534bc77d56ea25",
+      "baseSha256": null
+    },
+    {
+      "path": "server-business/Online/OrdinaryCrafting/Resources/source-manifest.json",
+      "bytes": 1032,
+      "sha256": "f96490bc727879ad30f9fb152b275b426371ab4b9fc7d5c9d495a8ce515dfea6",
+      "baseSha256": null
+    },
+    {
+      "path": "server-business/Online/OrdinaryCrafting/Resources/usable.txt",
+      "bytes": 115583,
+      "sha256": "3e69e01a82a0970a4b54761a9fa887b1876885cf7a00fb17a19f351bb06ec6e7",
+      "baseSha256": null
+    },
+    {
+      "path": "shared/OrdinaryCraftingProtocol.cs",
+      "bytes": 2113,
+      "sha256": "d774a49122768ac231373f2fe9d02fc3e39a488f7080639452fbb36352e1c10a",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/OrdinaryCrafting/CraftFixture.cs",
+      "bytes": 4429,
+      "sha256": "84371e619eb6488734ccc97c629eb219f1019fbe88c360bee80ea0828a476236",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/OrdinaryCrafting/OrdinaryCrafting.Tests.csproj",
+      "bytes": 494,
+      "sha256": "30f4454d130948f4eaef8e4d751b69c2a7a6fe8378c6b5a5e5c5e14d95a172b9",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/OrdinaryCrafting/Program.cs",
+      "bytes": 12140,
+      "sha256": "c6f219525c850bbd0c02ed2a35750590f3a8d92ac698e6c6431fe7570bb4126d",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/OrdinaryCraftingHost/Harness.cs",
+      "bytes": 4680,
+      "sha256": "1e5f3dfa9f84761c24368870c895bbc2b533dc032d0f5a21c72d41e0c6cedd28",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/OrdinaryCraftingHost/OrdinaryCraftingHost.Tests.csproj",
+      "bytes": 610,
+      "sha256": "b6ca98b34e5fe5b176d3fcab169b5c662e1bb1f424d5d02c5ec60d38e8b5f4c4",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/OrdinaryCraftingHost/Program.cs",
+      "bytes": 8403,
+      "sha256": "04b455902d59e3a3ee864ddd73c34be438dc5d6e5196762b546547cfbf044b4d",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/OrdinaryGrowthHost/CraftingJourney.cs",
+      "bytes": 2493,
+      "sha256": "94616a5ccd4bb6915fb04f0f839bc23dee63a55352300b93dd0270efeba536a6",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/OrdinaryGrowthHost/Harness.cs",
+      "bytes": 11469,
+      "sha256": "7a5bc0364af2f560edaef759c2a5039c310d64e040651c17f2b8efb1ba3157bb",
+      "baseSha256": "5bbea49ba0a1c51b95a267eeb2054f99d0203a19780daf30433655a6255f0f22"
+    },
+    {
+      "path": "tests/OrdinaryGrowthHost/Journey.cs",
+      "bytes": 17405,
+      "sha256": "d0d2ab40480eb4592da3bdf7775884e36147015f759ea6611d8e4aebc90dc481",
+      "baseSha256": "6f6e93ce5cdb13fbe619e79268fe470db983705bf017f53c0a5ea4d86f39c970"
+    }
+  ]
+}

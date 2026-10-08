@@ -1,0 +1,170 @@
+{
+  "passed": true,
+  "verifiedUtc": "2026-10-07T10:10:49.793072+00:00",
+  "candidate": "candidate-merged-gameplay-regression-20261007",
+  "suiteChecks": {
+    "MergedGameplayHost": 1561,
+    "BusinessHostDefault": 683,
+    "ActiveSkillHost": 106,
+    "CombatSkillHost": 191,
+    "CityTourSource": 88,
+    "FemaleClientWire": 49,
+    "CombatSkillClientWire": 86,
+    "StarterStoryClientWire": 213,
+    "AdventureClientWire": 42
+  },
+  "totalChecks": 3019,
+  "suiteCount": 9,
+  "mergedMovementTicks": 758,
+  "allProducersSimultaneous": true,
+  "sourceFilesUnchanged": 2119,
+  "sourceSnapshot": {
+    "path": "tests/MergedGameplayHost/evidence/run-r3/merged-run-source-before.json",
+    "sha256": "0481c2621eb3b5576b0f3bd1bc3234495d93f701382aa0f6781af96420b9db67"
+  },
+  "commands": [
+    {
+      "path": "tests/MergedGameplayHost/evidence/regression-r1/ActiveSkillHost-build-result.json",
+      "sha256": "36680518ea339cff31d5b34a091d12f79a73faee00b7b9d67ebdabde77fc4251",
+      "sourceFiles": 2119
+    },
+    {
+      "path": "tests/MergedGameplayHost/evidence/regression-r1/ActiveSkillHost-run-result.json",
+      "sha256": "887f110889d1c2b68e41b0300a31acff654d0f965ab886c7095ac8ddf00bcb80",
+      "sourceFiles": 2119
+    },
+    {
+      "path": "tests/MergedGameplayHost/evidence/regression-r1/AdventureClientWire-build-result.json",
+      "sha256": "c78e324e3ce1a4bbe0727fff424f037b41a8c8570511e7564057a8b2ab5a1e4c",
+      "sourceFiles": 2119
+    },
+    {
+      "path": "tests/MergedGameplayHost/evidence/regression-r1/AdventureClientWire-run-result.json",
+      "sha256": "6c59f252e4489eefa7f1555ddc577d5d88934143e879ea500765dde2a00af210",
+      "sourceFiles": 2119
+    },
+    {
+      "path": "tests/MergedGameplayHost/evidence/regression-r1/CityTour-build-result.json",
+      "sha256": "050465db65dd6ed95a7f6475baee4466ffa354de1b9573c435a5ce4e66946180",
+      "sourceFiles": 2119
+    },
+    {
+      "path": "tests/MergedGameplayHost/evidence/regression-r1/CityTour-run-result.json",
+      "sha256": "88e3bbecd23238df59f8a7ea873317f47f8bd2d0f9028b60a88bfd4c19239ba5",
+      "sourceFiles": 2119
+    },
+    {
+      "path": "tests/MergedGameplayHost/evidence/regression-r1/CombatSkillClientWire-build-result.json",
+      "sha256": "dfdb0b1c8b84d1123357c30000cb8dd74c2218141446fb92f14b0bda2c145dec",
+      "sourceFiles": 2119
+    },
+    {
+      "path": "tests/MergedGameplayHost/evidence/regression-r1/CombatSkillClientWire-run-result.json",
+      "sha256": "6d0c44e687ee28a68e46f9c1fe57f48be33655ad21ac7d59724219733bc61eda",
+      "sourceFiles": 2119
+    },
+    {
+      "path": "tests/MergedGameplayHost/evidence/regression-r1/CombatSkillHost-build-result.json",
+      "sha256": "9e53c857ed433fa45322fb30628f2423293494ac39760d9eaeb871d88b347045",
+      "sourceFiles": 2119
+    },
+    {
+      "path": "tests/MergedGameplayHost/evidence/regression-r1/CombatSkillHost-run-result.json",
+      "sha256": "c7a7cd9f10fef6345468f126c01c1810eac79ad6639b6bc1b4c7377d1c197db9",
+      "sourceFiles": 2119
+    },
+    {
+      "path": "tests/MergedGameplayHost/evidence/regression-r1/FemaleClientWire-build-result.json",
+      "sha256": "f665388754704d0703f92ac45c404f64a7a0d65ecf947bc6e0a393c3bec7b211",
+      "sourceFiles": 2119
+    },
+    {
+      "path": "tests/MergedGameplayHost/evidence/regression-r1/FemaleClientWire-run-result.json",
+      "sha256": "88ea80a5c6c95f48a54ce343406d26dd1f5a293fe5981ad55084d508e0f2ef7d",
+      "sourceFiles": 2119
+    },
+    {
+      "path": "tests/MergedGameplayHost/evidence/regression-r1/StarterStoryClientWire-build-result.json",
+      "sha256": "dbd0fcb6b0d2fe50bcb232d991e09cb7771f08c7e68f6c009f71f81355887ef4",
+      "sourceFiles": 2119
+    },
+    {
+      "path": "tests/MergedGameplayHost/evidence/regression-r1/StarterStoryClientWire-run-result.json",
+      "sha256": "0339d4895d9110d91162c6c3e2a5e9aeb11bbce37a25721e2c5295fcca0a093e",
+      "sourceFiles": 2119
+    },
+    {
+      "path": "tests/MergedGameplayHost/evidence/regression-r1/default-entry-result.json",
+      "sha256": "e5c0ec63d5bae4aa3d37f94c720c821cf7f64aee2dab236d7c902920e8408d16",
+      "sourceFiles": 2119
+    }
+  ],
+  "defaultRootBuildBoundary": {
+    "passed": true,
+    "baselineCompileCount": 212,
+    "fixedCompileCount": 17,
+    "defaultSources": [
+      "CharacterLifecycle.cs",
+      "Commands.cs",
+      "Dungeons.cs",
+      "Economy.cs",
+      "GameServer.cs",
+      "NavigationSurface.cs",
+      "Program.cs",
+      "Progression.cs",
+      "Social.cs",
+      "Storage.cs",
+      "UnityCombat.cs",
+      "UnityConfiguration.cs",
+      "UnityNpcs.cs",
+      "UnityQuests.cs",
+      "UnityRuntime.cs",
+      "World.cs",
+      "WorldZones.cs"
+    ],
+    "excludedCount": 195,
+    "projectReferencesUnchanged": true,
+    "contentItemsUnchanged": true,
+    "negativeCompileProbes": [
+      "server/GS/DefaultServerBoundaryProbe/IndependentSource.cs",
+      "server/BoundaryProbe/obj/Debug/Probe.AssemblyInfo.cs",
+      "server/BoundaryProbe/bin/Debug/Probe.cs"
+    ],
+    "buildWithNegativeProbesPassed": true
+  },
+  "defaultEntry": {
+    "passed": true,
+    "demoHelpPassed": true,
+    "businessHelpMatchesDirectHost": true,
+    "demoStartedOnEphemeralLoopbackPort": true,
+    "gracefulSigtermSavedDemoState": true,
+    "defaultDllSha256": "c1af6f09d7395b5f32d0f8fe468b4f35233875fb508e14236a686cea67b44e7c"
+  },
+  "testedHostAssemblies": {
+    "server/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "245f58a520e69c9e8de838648b06b45206ff99293abe81ca352a398aaab50315",
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "245f58a520e69c9e8de838648b06b45206ff99293abe81ca352a398aaab50315",
+    "tests/MergedGameplayHost/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "245f58a520e69c9e8de838648b06b45206ff99293abe81ca352a398aaab50315",
+    "tests/ActiveSkillHost/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "245f58a520e69c9e8de838648b06b45206ff99293abe81ca352a398aaab50315",
+    "tests/CombatSkillHost/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "245f58a520e69c9e8de838648b06b45206ff99293abe81ca352a398aaab50315"
+  },
+  "sourceProductionChangesFromFrozenActive": [
+    "server/Jianxia2.Server.csproj"
+  ],
+  "qaOwnership": "Two ordinary male/female characters; separately named qa1228_ and qa35_ accounts prepared only through existing internal QA fixtures. No arbitrary acquisition or shared owner.",
+  "replayCoverage": "Actual TCP creation/cast/completion replays, delayed observation, pre-restart dialogue rejection, saved pending impact exactly once and selected-session replacement. Rendered client late-reply behavior belongs to separately reviewed visual evidence.",
+  "privateGeneratedStateRemoved": true,
+  "originalGsExecuted": false,
+  "originalFullSkillCount": 0,
+  "fullSkillParity": false,
+  "task273Implemented": false,
+  "godotExecuted": false,
+  "filterCandidateVisualVerification": "Final r2/r3 identity-separated source/manifest/report linkage passed. Independent final pixel acceptance remains the visual reviewer's responsibility.",
+  "productionSourceAndResourceFilesComparedWithFrozenActive": 1752,
+  "clientFilterCompatibility": {
+    "passed": true,
+    "report": "tests/MergedGameplayHost/evidence/filter-compatibility.json",
+    "sha256": "eb1cd8af7d97401ec6cca83696ef3f2ac26ae0a7a76cfdfbbbd88f6875588004",
+    "productionShaderOnly": true,
+    "r2R3QaOnly": true
+  }
+}

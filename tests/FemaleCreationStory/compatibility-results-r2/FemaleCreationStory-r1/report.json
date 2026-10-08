@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "assertions": 787,
+  "movementTicks": 665,
+  "movements": 14,
+  "scenarios": [
+    "pinned-female-source-closure-and-unchanged-male-catalog",
+    "legacy-default-catalog-and-female-policy-fence",
+    "normal-auth-female-creation-full-exact-source-branch-and-mixed-profile-reopen"
+  ],
+  "authority": "Real TCP normal auth/create/select, actual production movement scheduler and contact; no happy-path imported actor or direct position mutation",
+  "originalGsExecuted": false,
+  "godotExecuted": false,
+  "bodyInferred": false,
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "femaleSourceSha256": "d5db7cc602d0a8b32064a8cc3470ec65b14871fc20d444e177944f54bb776941",
+  "femalePolicySha256": "c663ee7a303c17a38e8de884a9daacfeb363bebfb03036ea0898e4684c9a090d",
+  "privateStateRemoved": true
+}

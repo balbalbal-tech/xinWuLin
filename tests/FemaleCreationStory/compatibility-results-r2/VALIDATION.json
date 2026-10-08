@@ -1,0 +1,55 @@
+{
+  "revision": "compatibility-r2",
+  "verifiedUtc": "2026-10-07T06:53:48.059541+00:00",
+  "passed": true,
+  "assertions": 2540,
+  "suites": [
+    {
+      "name": "PinnedBaselineCompatibility",
+      "assertions": 33,
+      "reportPath": "tests/FemaleCreationStory/compatibility-results-r2/compatibility-r1/report.json",
+      "reportSha256": "fbc1a1c89e688c24bb21d96759ec9a84e47765c4e114142c1658f5ee3bec7950"
+    },
+    {
+      "name": "FemaleCreationStory",
+      "assertions": 787,
+      "reportPath": "tests/FemaleCreationStory/compatibility-results-r2/FemaleCreationStory-r1/report.json",
+      "reportSha256": "30af71240c788a642d7d20e79b6c67d69aaac873274d7c9d7901321c881d3b99"
+    },
+    {
+      "name": "AdventureHost",
+      "assertions": 725,
+      "reportPath": "tests/FemaleCreationStory/compatibility-results-r2/AdventureHost-r1/report.json",
+      "reportSha256": "b30d9d102d67703c40e9efb94d653849c299cfe1fcf742e7cfecd7c746ec3ae0"
+    },
+    {
+      "name": "CityTourHost",
+      "assertions": 995,
+      "reportPath": "tests/FemaleCreationStory/compatibility-results-r2/CityTourHost-r1/report.json",
+      "reportSha256": "eaa749de957c074252e9e261e4c4290a1d5b01fb89d092af5584b9ae3a677823"
+    }
+  ],
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "hostDllSha256": "9b1c2573245d1d72c5727dabc468c8e09be447679731c28f270c68c603083773",
+  "sharedDllSha256": "02c84b57245957304b6b4349ac03a1563e184632ad8513aa08bd39d3ab6e804f",
+  "baselineReaderSourceSha256": "690c55829f49076f6144577000a2dae2ed9a3a03546b96162406f30aedf2ad3f",
+  "baselineReaderDllSha256": "1066006a1bde7695422b157d6c96624adcee6059c3304df550ff2cfd9fffcf5d",
+  "serializationChange": "Output-only WireJson type-info modifier; exact default male choice retains appearanceId/gender/name only; explicit female and nondefault choices retain policy fields",
+  "inputParsingRelaxed": false,
+  "malePolicyOrReceiptsChanged": false,
+  "sourceInputsUnchanged": true,
+  "sourceInputsSha256": "4af976de8b1a087f67a2d8397a32e3bdbfe0a7e2cff49fddf25bd4c5d63ff0cf",
+  "regressionInputsSha256": "63c5428ce6e6f9adce7142ca550f278e8ca032fae072a98916d6314d22d62181",
+  "preFixHistory": {
+    "assertions": 3030,
+    "filesPreservedExactly": 27,
+    "manifestPath": "tests/FemaleCreationStory/results/VALIDATION.json",
+    "manifestSha256": "d60be883523010880f4666fde8df912c3d2aa3599fd7d26f76965395a745d573",
+    "historyIndexSha256": "0301cc9e830ed8889c1627da84db99f60ef858d82dce8aeb9727cabd63f94fe5"
+  },
+  "scope": "Server/shared compatibility and real TCP host tests. Separate client correction and rendering not validated by these results.",
+  "externalWrites": false,
+  "originalGsExecuted": false,
+  "godotExecuted": false
+}

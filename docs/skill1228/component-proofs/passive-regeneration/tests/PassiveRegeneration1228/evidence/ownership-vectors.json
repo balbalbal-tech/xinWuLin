@@ -1,0 +1,1554 @@
+{
+  "kind": "derived finite ownership oracle, NOT original GS execution",
+  "skill_id": 1228,
+  "revision": "20261007 direct lower-level refresh correction",
+  "assumptions": [
+    "Every application was admitted by the original host gates.",
+    "Base level equals supplied effective level in these explicit no-modifier fixtures.",
+    "Maximum effective level is explicitly eight in these fixtures.",
+    "No source changes, no concurrency, no overlapping conflict effects, ordinary Type3 same-ID matching.",
+    "Normal cases remain within signed32 unsaturated aggregates; saturation is a separate diagnostic.",
+    "State snapshots contain exactly known point ID4 and percent ID6 values.",
+    "Rebuild is already requested by a valid host dirty hook; relogin scheduling is not inferred.",
+    "refresh_record diagnostics exercise the state-container boundary and do not mutate learned level or infer a native success return."
+  ],
+  "cases": [
+    {
+      "name": "learn_duplicate_upgrade_downgrade_forget",
+      "initial": {
+        "learned_level": null,
+        "record": null,
+        "enabled": true,
+        "aggregate": {
+          "point": 11,
+          "percent": 2
+        },
+        "other_sources": {
+          "point": 11,
+          "percent": 2
+        }
+      },
+      "steps": [
+        {
+          "request": [
+            "learn"
+          ],
+          "success": true,
+          "learned_level": 1,
+          "enabled": true,
+          "record": {
+            "level": 1,
+            "values": {
+              "point": 25,
+              "percent": 1
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 36,
+            "percent": 3
+          },
+          "raw_operations": [
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 25,
+                "percent": 1
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "learn"
+          ],
+          "success": true,
+          "learned_level": 1,
+          "enabled": true,
+          "record": {
+            "level": 1,
+            "values": {
+              "point": 25,
+              "percent": 1
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 36,
+            "percent": 3
+          },
+          "raw_operations": []
+        },
+        {
+          "request": [
+            "level_up"
+          ],
+          "success": true,
+          "learned_level": 2,
+          "enabled": true,
+          "record": {
+            "level": 2,
+            "values": {
+              "point": 50,
+              "percent": 1
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 61,
+            "percent": 3
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 25,
+                "percent": 1
+              }
+            },
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 50,
+                "percent": 1
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "set_level",
+            4
+          ],
+          "success": true,
+          "learned_level": 4,
+          "enabled": true,
+          "record": {
+            "level": 4,
+            "values": {
+              "point": 100,
+              "percent": 2
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 111,
+            "percent": 4
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 50,
+                "percent": 1
+              }
+            },
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 100,
+                "percent": 2
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "set_level",
+            4
+          ],
+          "success": true,
+          "learned_level": 4,
+          "enabled": true,
+          "record": {
+            "level": 4,
+            "values": {
+              "point": 100,
+              "percent": 2
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 111,
+            "percent": 4
+          },
+          "raw_operations": []
+        },
+        {
+          "request": [
+            "set_level",
+            8
+          ],
+          "success": true,
+          "learned_level": 8,
+          "enabled": true,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 211,
+            "percent": 5
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 100,
+                "percent": 2
+              }
+            },
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "learn"
+          ],
+          "success": true,
+          "learned_level": 1,
+          "enabled": true,
+          "record": {
+            "level": 1,
+            "values": {
+              "point": 25,
+              "percent": 1
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 36,
+            "percent": 3
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            },
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 25,
+                "percent": 1
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "forget"
+          ],
+          "success": true,
+          "learned_level": null,
+          "enabled": true,
+          "record": null,
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 25,
+                "percent": 1
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "forget"
+          ],
+          "success": false,
+          "learned_level": null,
+          "enabled": true,
+          "record": null,
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": []
+        }
+      ]
+    },
+    {
+      "name": "suspend_resume_idempotent_and_replace_while_suspended",
+      "initial": {
+        "learned_level": null,
+        "record": null,
+        "enabled": true,
+        "aggregate": {
+          "point": 11,
+          "percent": 2
+        },
+        "other_sources": {
+          "point": 11,
+          "percent": 2
+        }
+      },
+      "steps": [
+        {
+          "request": [
+            "set_level",
+            4
+          ],
+          "success": true,
+          "learned_level": 4,
+          "enabled": true,
+          "record": {
+            "level": 4,
+            "values": {
+              "point": 100,
+              "percent": 2
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 111,
+            "percent": 4
+          },
+          "raw_operations": [
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 100,
+                "percent": 2
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "suspend"
+          ],
+          "success": true,
+          "learned_level": 4,
+          "enabled": false,
+          "record": {
+            "level": 4,
+            "values": {
+              "point": 100,
+              "percent": 2
+            },
+            "active": false
+          },
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 100,
+                "percent": 2
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "suspend"
+          ],
+          "success": true,
+          "learned_level": 4,
+          "enabled": false,
+          "record": {
+            "level": 4,
+            "values": {
+              "point": 100,
+              "percent": 2
+            },
+            "active": false
+          },
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": []
+        },
+        {
+          "request": [
+            "set_level",
+            8
+          ],
+          "success": true,
+          "learned_level": 8,
+          "enabled": false,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": false
+          },
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": []
+        },
+        {
+          "request": [
+            "resume"
+          ],
+          "success": true,
+          "learned_level": 8,
+          "enabled": true,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 211,
+            "percent": 5
+          },
+          "raw_operations": [
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "resume"
+          ],
+          "success": true,
+          "learned_level": 8,
+          "enabled": true,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 211,
+            "percent": 5
+          },
+          "raw_operations": []
+        },
+        {
+          "request": [
+            "forget"
+          ],
+          "success": true,
+          "learned_level": null,
+          "enabled": true,
+          "record": null,
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "rebuild_preserves_one_record_and_other_contributions",
+      "initial": {
+        "learned_level": null,
+        "record": null,
+        "enabled": true,
+        "aggregate": {
+          "point": 11,
+          "percent": 2
+        },
+        "other_sources": {
+          "point": 11,
+          "percent": 2
+        }
+      },
+      "steps": [
+        {
+          "request": [
+            "set_level",
+            8
+          ],
+          "success": true,
+          "learned_level": 8,
+          "enabled": true,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 211,
+            "percent": 5
+          },
+          "raw_operations": [
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "rebuild"
+          ],
+          "success": true,
+          "learned_level": 8,
+          "enabled": true,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 211,
+            "percent": 5
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            },
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ],
+          "record_refresh_disposition": "existing_replaced"
+        },
+        {
+          "request": [
+            "rebuild"
+          ],
+          "success": true,
+          "learned_level": 8,
+          "enabled": true,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 211,
+            "percent": 5
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            },
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ],
+          "record_refresh_disposition": "existing_replaced"
+        },
+        {
+          "request": [
+            "suspend"
+          ],
+          "success": true,
+          "learned_level": 8,
+          "enabled": false,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": false
+          },
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "rebuild"
+          ],
+          "success": true,
+          "learned_level": 8,
+          "enabled": false,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": false
+          },
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [],
+          "record_refresh_disposition": "existing_replaced"
+        },
+        {
+          "request": [
+            "resume"
+          ],
+          "success": true,
+          "learned_level": 8,
+          "enabled": true,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 211,
+            "percent": 5
+          },
+          "raw_operations": [
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "forget"
+          ],
+          "success": true,
+          "learned_level": null,
+          "enabled": true,
+          "record": null,
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "level_1_paired_remove",
+      "initial": {
+        "learned_level": null,
+        "record": null,
+        "enabled": true,
+        "aggregate": {
+          "point": 11,
+          "percent": 2
+        },
+        "other_sources": {
+          "point": 11,
+          "percent": 2
+        }
+      },
+      "steps": [
+        {
+          "request": [
+            "set_level",
+            1
+          ],
+          "success": true,
+          "learned_level": 1,
+          "enabled": true,
+          "record": {
+            "level": 1,
+            "values": {
+              "point": 25,
+              "percent": 1
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 36,
+            "percent": 3
+          },
+          "raw_operations": [
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 25,
+                "percent": 1
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "forget"
+          ],
+          "success": true,
+          "learned_level": null,
+          "enabled": true,
+          "record": null,
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 25,
+                "percent": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "level_2_paired_remove",
+      "initial": {
+        "learned_level": null,
+        "record": null,
+        "enabled": true,
+        "aggregate": {
+          "point": 11,
+          "percent": 2
+        },
+        "other_sources": {
+          "point": 11,
+          "percent": 2
+        }
+      },
+      "steps": [
+        {
+          "request": [
+            "set_level",
+            2
+          ],
+          "success": true,
+          "learned_level": 2,
+          "enabled": true,
+          "record": {
+            "level": 2,
+            "values": {
+              "point": 50,
+              "percent": 1
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 61,
+            "percent": 3
+          },
+          "raw_operations": [
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 50,
+                "percent": 1
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "forget"
+          ],
+          "success": true,
+          "learned_level": null,
+          "enabled": true,
+          "record": null,
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 50,
+                "percent": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "level_3_paired_remove",
+      "initial": {
+        "learned_level": null,
+        "record": null,
+        "enabled": true,
+        "aggregate": {
+          "point": 11,
+          "percent": 2
+        },
+        "other_sources": {
+          "point": 11,
+          "percent": 2
+        }
+      },
+      "steps": [
+        {
+          "request": [
+            "set_level",
+            3
+          ],
+          "success": true,
+          "learned_level": 3,
+          "enabled": true,
+          "record": {
+            "level": 3,
+            "values": {
+              "point": 75,
+              "percent": 1
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 86,
+            "percent": 3
+          },
+          "raw_operations": [
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 75,
+                "percent": 1
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "forget"
+          ],
+          "success": true,
+          "learned_level": null,
+          "enabled": true,
+          "record": null,
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 75,
+                "percent": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "level_4_paired_remove",
+      "initial": {
+        "learned_level": null,
+        "record": null,
+        "enabled": true,
+        "aggregate": {
+          "point": 11,
+          "percent": 2
+        },
+        "other_sources": {
+          "point": 11,
+          "percent": 2
+        }
+      },
+      "steps": [
+        {
+          "request": [
+            "set_level",
+            4
+          ],
+          "success": true,
+          "learned_level": 4,
+          "enabled": true,
+          "record": {
+            "level": 4,
+            "values": {
+              "point": 100,
+              "percent": 2
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 111,
+            "percent": 4
+          },
+          "raw_operations": [
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 100,
+                "percent": 2
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "forget"
+          ],
+          "success": true,
+          "learned_level": null,
+          "enabled": true,
+          "record": null,
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 100,
+                "percent": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "level_5_paired_remove",
+      "initial": {
+        "learned_level": null,
+        "record": null,
+        "enabled": true,
+        "aggregate": {
+          "point": 11,
+          "percent": 2
+        },
+        "other_sources": {
+          "point": 11,
+          "percent": 2
+        }
+      },
+      "steps": [
+        {
+          "request": [
+            "set_level",
+            5
+          ],
+          "success": true,
+          "learned_level": 5,
+          "enabled": true,
+          "record": {
+            "level": 5,
+            "values": {
+              "point": 125,
+              "percent": 2
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 136,
+            "percent": 4
+          },
+          "raw_operations": [
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 125,
+                "percent": 2
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "forget"
+          ],
+          "success": true,
+          "learned_level": null,
+          "enabled": true,
+          "record": null,
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 125,
+                "percent": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "level_6_paired_remove",
+      "initial": {
+        "learned_level": null,
+        "record": null,
+        "enabled": true,
+        "aggregate": {
+          "point": 11,
+          "percent": 2
+        },
+        "other_sources": {
+          "point": 11,
+          "percent": 2
+        }
+      },
+      "steps": [
+        {
+          "request": [
+            "set_level",
+            6
+          ],
+          "success": true,
+          "learned_level": 6,
+          "enabled": true,
+          "record": {
+            "level": 6,
+            "values": {
+              "point": 150,
+              "percent": 2
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 161,
+            "percent": 4
+          },
+          "raw_operations": [
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 150,
+                "percent": 2
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "forget"
+          ],
+          "success": true,
+          "learned_level": null,
+          "enabled": true,
+          "record": null,
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 150,
+                "percent": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "level_7_paired_remove",
+      "initial": {
+        "learned_level": null,
+        "record": null,
+        "enabled": true,
+        "aggregate": {
+          "point": 11,
+          "percent": 2
+        },
+        "other_sources": {
+          "point": 11,
+          "percent": 2
+        }
+      },
+      "steps": [
+        {
+          "request": [
+            "set_level",
+            7
+          ],
+          "success": true,
+          "learned_level": 7,
+          "enabled": true,
+          "record": {
+            "level": 7,
+            "values": {
+              "point": 175,
+              "percent": 3
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 186,
+            "percent": 5
+          },
+          "raw_operations": [
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 175,
+                "percent": 3
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "forget"
+          ],
+          "success": true,
+          "learned_level": null,
+          "enabled": true,
+          "record": null,
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 175,
+                "percent": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "level_8_paired_remove",
+      "initial": {
+        "learned_level": null,
+        "record": null,
+        "enabled": true,
+        "aggregate": {
+          "point": 11,
+          "percent": 2
+        },
+        "other_sources": {
+          "point": 11,
+          "percent": 2
+        }
+      },
+      "steps": [
+        {
+          "request": [
+            "set_level",
+            8
+          ],
+          "success": true,
+          "learned_level": 8,
+          "enabled": true,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 211,
+            "percent": 5
+          },
+          "raw_operations": [
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "forget"
+          ],
+          "success": true,
+          "learned_level": null,
+          "enabled": true,
+          "record": null,
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "direct_lower_refresh_preserves_active_level8",
+      "initial": {
+        "learned_level": null,
+        "record": null,
+        "enabled": true,
+        "aggregate": {
+          "point": 11,
+          "percent": 2
+        },
+        "other_sources": {
+          "point": 11,
+          "percent": 2
+        }
+      },
+      "steps": [
+        {
+          "request": [
+            "set_level",
+            8
+          ],
+          "success": true,
+          "learned_level": 8,
+          "enabled": true,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 211,
+            "percent": 5
+          },
+          "raw_operations": [
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "refresh_record",
+            1
+          ],
+          "learned_level": 8,
+          "enabled": true,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 211,
+            "percent": 5
+          },
+          "raw_operations": [],
+          "record_refresh_disposition": "incoming_discarded_lower_level"
+        },
+        {
+          "request": [
+            "refresh_record",
+            8
+          ],
+          "learned_level": 8,
+          "enabled": true,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 211,
+            "percent": 5
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            },
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ],
+          "record_refresh_disposition": "existing_replaced"
+        },
+        {
+          "request": [
+            "forget"
+          ],
+          "success": true,
+          "learned_level": null,
+          "enabled": true,
+          "record": null,
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "direct_lower_refresh_preserves_suspended_level8",
+      "initial": {
+        "learned_level": null,
+        "record": null,
+        "enabled": true,
+        "aggregate": {
+          "point": 11,
+          "percent": 2
+        },
+        "other_sources": {
+          "point": 11,
+          "percent": 2
+        }
+      },
+      "steps": [
+        {
+          "request": [
+            "set_level",
+            8
+          ],
+          "success": true,
+          "learned_level": 8,
+          "enabled": true,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 211,
+            "percent": 5
+          },
+          "raw_operations": [
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "suspend"
+          ],
+          "success": true,
+          "learned_level": 8,
+          "enabled": false,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": false
+          },
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "refresh_record",
+            1
+          ],
+          "learned_level": 8,
+          "enabled": false,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": false
+          },
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [],
+          "record_refresh_disposition": "incoming_discarded_lower_level"
+        },
+        {
+          "request": [
+            "resume"
+          ],
+          "success": true,
+          "learned_level": 8,
+          "enabled": true,
+          "record": {
+            "level": 8,
+            "values": {
+              "point": 200,
+              "percent": 3
+            },
+            "active": true
+          },
+          "aggregate": {
+            "point": 211,
+            "percent": 5
+          },
+          "raw_operations": [
+            {
+              "operation": "apply",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ]
+        },
+        {
+          "request": [
+            "forget"
+          ],
+          "success": true,
+          "learned_level": null,
+          "enabled": true,
+          "record": null,
+          "aggregate": {
+            "point": 11,
+            "percent": 2
+          },
+          "raw_operations": [
+            {
+              "operation": "remove",
+              "snapshot": {
+                "point": 200,
+                "percent": 3
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "saturation_diagnostic": {
+    "name": "saturation_breaks_algebraic_inversion",
+    "initial_point": 2147483637,
+    "apply_point": 25,
+    "after_apply": 2147483647,
+    "remove_point": 25,
+    "after_remove": 2147483622,
+    "restores_original": false
+  },
+  "original_gs_executed": false
+}

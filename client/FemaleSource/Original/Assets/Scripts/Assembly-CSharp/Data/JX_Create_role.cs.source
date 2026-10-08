@@ -1,0 +1,111 @@
+using System.Collections.Generic;
+
+public class JX_Create_role : BinaryHelper.ISerializable
+{
+	public uint Id;
+
+	public uint sectId;
+
+	public uint genreId;
+
+	public uint sizeId;
+
+	public List<uint> modHr;
+
+	public List<uint> modHd;
+
+	public List<uint> modBd;
+
+	public List<uint> modLe;
+
+	public List<uint> modWeapon;
+
+	public uint birthMap;
+
+	public List<float> birthPos;
+
+	public List<string> actionId1;
+
+	public List<string> actionId2;
+
+	public List<uint> actionId4;
+
+	public List<uint> actionId5;
+
+	public List<uint> actionId6;
+
+	public List<uint> item;
+
+	public List<uint> itemNum;
+
+	public List<uint> InitialSkills;
+
+	public uint genreNum;
+
+	public uint genreOrder;
+
+	public static TableDriverType GetTableDriverType()
+	{
+		return TableDriverType.Hash;
+	}
+
+	public static string GetTableName()
+	{
+		return "auto_create_role";
+	}
+
+	public ulong GetTableKeyValue()
+	{
+		return Id;
+	}
+
+	public virtual void LoadFromBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.ReadFromBuffer(out Id, buffer);
+		BinaryHelper.ReadFromBuffer(out sectId, buffer);
+		BinaryHelper.ReadFromBuffer(out genreId, buffer);
+		BinaryHelper.ReadFromBuffer(out sizeId, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out modHr, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out modHd, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out modBd, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out modLe, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out modWeapon, buffer);
+		BinaryHelper.ReadFromBuffer(out birthMap, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out birthPos, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out actionId1, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out actionId2, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out actionId4, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out actionId5, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out actionId6, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out item, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out itemNum, buffer);
+		BinaryHelper.SequenceReadFromBuffer(out InitialSkills, buffer);
+		BinaryHelper.ReadFromBuffer(out genreNum, buffer);
+		BinaryHelper.ReadFromBuffer(out genreOrder, buffer);
+	}
+
+	public virtual void SaveToBuffer(NetBuffer buffer)
+	{
+		BinaryHelper.WriteToBuffer(Id, buffer);
+		BinaryHelper.WriteToBuffer(sectId, buffer);
+		BinaryHelper.WriteToBuffer(genreId, buffer);
+		BinaryHelper.WriteToBuffer(sizeId, buffer);
+		BinaryHelper.SequenceWriteToBuffer(modHr, buffer);
+		BinaryHelper.SequenceWriteToBuffer(modHd, buffer);
+		BinaryHelper.SequenceWriteToBuffer(modBd, buffer);
+		BinaryHelper.SequenceWriteToBuffer(modLe, buffer);
+		BinaryHelper.SequenceWriteToBuffer(modWeapon, buffer);
+		BinaryHelper.WriteToBuffer(birthMap, buffer);
+		BinaryHelper.SequenceWriteToBuffer(birthPos, buffer);
+		BinaryHelper.SequenceWriteToBuffer(actionId1, buffer);
+		BinaryHelper.SequenceWriteToBuffer(actionId2, buffer);
+		BinaryHelper.SequenceWriteToBuffer(actionId4, buffer);
+		BinaryHelper.SequenceWriteToBuffer(actionId5, buffer);
+		BinaryHelper.SequenceWriteToBuffer(actionId6, buffer);
+		BinaryHelper.SequenceWriteToBuffer(item, buffer);
+		BinaryHelper.SequenceWriteToBuffer(itemNum, buffer);
+		BinaryHelper.SequenceWriteToBuffer(InitialSkills, buffer);
+		BinaryHelper.WriteToBuffer(genreNum, buffer);
+		BinaryHelper.WriteToBuffer(genreOrder, buffer);
+	}
+}

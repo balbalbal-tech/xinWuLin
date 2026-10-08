@@ -1,0 +1,15 @@
+{
+  "status": "FAILED historical run; excluded from final acceptance",
+  "run": "ordinary-growth-male-cumulative-r1",
+  "clientExit": 1,
+  "hostExit": 0,
+  "failedCheck": "real278_reward_notice_active_before_cold_host_disconnect",
+  "runnerError": "client_validation_failed",
+  "observedBusinessResult": "Fresh source-earned1110EXP and actual seven purchases reached8/146/21; interrupted before cold host restart by town-only toast assertion. Potential existed only in tooltip because inactive parent rows remained hidden.",
+  "fix": "Moved original278 notice check before manual-growth section; checked its normal expiry without changing8second production lifetime. Enabled two inactive original display rows only for valid ordinary state; added actual label visibility/font/viewport tests and verified final pixels.",
+  "replacementRuns": [
+    "male cumulative r2",
+    "female cumulative r1"
+  ],
+  "layoutOnlyEarlyProbe": "Synthetic UI component fixture was labelled LAYOUT_ONLY and was not used as earned gameplay proof"
+}

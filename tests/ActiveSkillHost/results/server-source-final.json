@@ -1,0 +1,78 @@
+{
+  "scope": "GS35 L1 primary server/shared source, not full skill/native scheduler parity",
+  "files": [
+    {
+      "path": "shared/ActiveSkillProtocol.cs",
+      "sha256": "2bbd6d0360a81ae51fbee76c36d5a9e228d518c4b0e4ee939a68e8e19b08308d"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillModels.cs",
+      "sha256": "9a3f6aa165ba8034acc54639bfdf4b9d500a8f3fc95319f2925093ac4f633aa0"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.Persistence.cs",
+      "sha256": "dfc8e421f6459fe2b7cbbe72de13d800f113f79048bbe0690c7eeb3a1ef2bdd1"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillArithmetic.cs",
+      "sha256": "dc17e9ad00249119d5da7ef4db85f4b5e4b4e39c9d6287a47e07ff52732434b1"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.cs",
+      "sha256": "d42d785d848931c18fab812c6cf73b46a7afd777fa2fbd65b0092d1b0c6c5e3a"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/README.md",
+      "sha256": "6fbe782dd830398456b4dae6dd02efea3e02cbed3cac00014b255bbc6cf18b61"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.ActiveSkills.cs",
+      "sha256": "d878146e21df683b5465bde8102ee67c51e9871360c9f536acec7c3db8986db9"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "sha256": "ff8e24060bf6640acd984acad2bf65f2de4bca3fb4fd7d72f7dbc7462eb33827"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Lifecycle.cs",
+      "sha256": "17e0216a1b05a7e3028ca34c48e84d69ef7b3189876548489c27047d92d62301"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Adventure.cs",
+      "sha256": "097d7fc6fa33cc16bca528c3f5df4fe87790819df63aedb70cd6898128214ff7"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Growth.cs",
+      "sha256": "9651a9787eed6f533848167e09646587c5231cba7263b188c700c55fd08ac4a0"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.cs",
+      "sha256": "40f1302da490d38837c6d2eeea3ab0ec70d7d768cf546fa48efc45887253ebbb"
+    },
+    {
+      "path": "server-business/Online/Adventure/AdventurePlayerState.cs",
+      "sha256": "4de223234fd92d0cb39e4b30806438263212eca8362365b0fadd7a248510d95d"
+    },
+    {
+      "path": "server-business/Online/BusinessEntry.cs",
+      "sha256": "8578559299b902f94b45fdf100dd5b649de3bfe0f5013a8c1f9542c246987721"
+    },
+    {
+      "path": "server-business/Online/OnlineSnapshotCapacity.cs",
+      "sha256": "f9d6ccf134b2691a983fce94a5c81688d030a08b3ffb2ff0c137a620133dc6a7"
+    },
+    {
+      "path": "tests/ActiveSkillHost/Program.cs",
+      "sha256": "75ec93193285b8fac8da01df19ace53849869e703a2e056c1be4fadd5a2797fc"
+    },
+    {
+      "path": "tests/ActiveSkillHost/Harness.cs",
+      "sha256": "8c5fee62aa91066fb607478d9337f733026c1598a862a264e2163d52a5304d02"
+    }
+  ],
+  "hostReport": "tests/ActiveSkillHost/results/host-r3/report.json",
+  "hostAssertions": 106,
+  "passiveRegression": "tests/ActiveSkillHost/results/passive-regression-r1/report.json",
+  "passiveAssertions": 191,
+  "originalGsExecuted": false
+}

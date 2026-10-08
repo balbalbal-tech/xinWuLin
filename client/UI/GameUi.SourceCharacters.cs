@@ -19,7 +19,7 @@ public partial class GameUi
     }
     private SourcePrefabView OpenSourceCharacterPage(string form)
     {
-        CloseModal();if(_sourceNotice!=null&&GodotObject.IsInstanceValid(_sourceNotice))_sourceNotice.Visible=false;Ui.Clear(_page);_sourceHud=null;_sourceLogin=null;_sourceCreateName=null;_sourceRolePreview=null;_sourceCharacterSlots.Clear();
+        _roleBagIdentity=null;CloseModal();if(_sourceNotice!=null&&GodotObject.IsInstanceValid(_sourceNotice))_sourceNotice.Visible=false;Ui.Clear(_page);_sourceHud=null;_sourceLogin=null;_sourceCreateName=null;_sourceRolePreview=null;_sourceCharacterSlots.Clear();
         var view=SourcePrefabView.Create(_page,form);_sourceCharacterView=view;
         view.TreeExiting+=()=>{if(ReferenceEquals(_sourceCharacterView,view)){_sourceRolePreview=null;_sourceCharacterView=null;}};
         view.ShowRoot();_status=new Label{Name="ServerCharacterStatus",Visible=false};_page.AddChild(_status);return view;

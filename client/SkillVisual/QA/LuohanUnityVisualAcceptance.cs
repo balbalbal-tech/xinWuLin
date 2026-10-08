@@ -20,6 +20,7 @@ public partial class LuohanUnityVisualAcceptance : Node3D
         try
         {
             Check(output.Length > 0, "explicit_output_directory"); output = Path.GetFullPath(output); Directory.CreateDirectory(output);
+            Jianxia2.Client.QA.ActiveSkillEnvelopeChecks.Run(output);
             var linear = new UnitySourceCurve(new[] { new UnitySourceCurve.Key(0, 0, 0, 1), new UnitySourceCurve.Key(1, 1, 1, 0) });
             Near(linear.Sample(.25), .25, 1e-10, "hermite_linear_value"); Near(linear.Integral(.5), .125, 1e-10, "velocity_integral_is_angle");
             var weighted = new UnitySourceCurve(new[] { new UnitySourceCurve.Key(0, .4, 0, 2, 2, .333, .15), new UnitySourceCurve.Key(1, -.2, -1, 0, 1, .45, .333) }, 3);
@@ -94,6 +95,7 @@ public partial class LuohanUnityVisualAcceptance : Node3D
             effect.Advance(.2); Check(effect.VisibleCount == 2, "fourth_burst_at_point_four");
             effect.Advance(.2); Check(effect.VisibleCount == 0 && !effect.Finished, "source_particles_end_before_root_lifetime");
             effect.Advance(.9); Check(effect.Finished, "new_bounded_cleanup_at_source_timer_one_point_five"); await Frame();
+            if (render) await VerifyIsolatedBilinearFilter(data, caster, target, output, Check, Frame);
             var module = new LuohanUnityVisuals { AutomaticAdvance = false }; AddChild(module);
             var fence = new SkillVisualFence(100, 1, 10);
             Check(module.Activate(fence), "new_context_activates");
@@ -161,13 +163,16 @@ public partial class LuohanUnityVisualAcceptance : Node3D
                 Check(module.ActiveCount == 0 && !Descendants(caster).OfType<LuohanSourceAnimation>().Any()
                     && Descendants(caster).Count() == baselineNodes, "repeat_detach_resources_return_to_baseline_" + i);
             }
+            caster.Visible = false; target.Visible = false;
+            await VerifyActiveAdapter(Actor, Check, Frame);
+            caster.Visible = true; target.Visible = true;
             await VerifyLoadedAvatarProof(Actor, Check, Frame, data, output);
             module.QueueFree(); caster.QueueFree(); target.QueueFree(); await Frame(); SourceModelLoader.Clear();
             File.WriteAllText(Path.Combine(output, "luohan-unity-visual-report.json"), JsonSerializer.Serialize(new
             {
                 success = true, assertions, engine = Engine.GetVersionInfo()["string"].AsString(), display = DisplayServer.GetName(), renderingTested = render, captures,
                 profileSha256 = LuohanSourceHashes.Profile, textureSha256 = LuohanSourceHashes.Texture,
-                scope = "Original Unity11069 animation and mesh-particle module reproduction only. No GS35 binding, gameplay, real-server acceptance or complete skill claim."
+                scope = "Original Unity11069 animation/mesh-particle reproduction plus synthetic primary and whole-policy ingress/adapter checks. No real-server, native whole-skill or complete-original-skill claim."
             }, new JsonSerializerOptions { WriteIndented = true }) + "\n");
             GetTree().Quit(0);
         }

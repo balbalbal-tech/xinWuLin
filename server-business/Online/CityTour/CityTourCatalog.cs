@@ -29,7 +29,7 @@ internal sealed class CityTourCatalog
     internal IReadOnlyDictionary<int, CityTourDefinition> Definitions { get; }
     private CityTourCatalog(Dictionary<int, CityTourDefinition> definitions) => Definitions = new ReadOnlyDictionary<int, CityTourDefinition>(definitions);
 
-    internal static CityTourCatalog Load(string root)
+    internal static CityTourCatalog Load(string root, bool includeFemale = false)
     {
         byte[] manifest = ReadVerified(Path.Combine(root, "manifest.json"), 3163, ManifestSha256);
         byte[] contract = ReadVerified(Path.Combine(root, "city-source-contract.json"), 25121, SourceSha256);
@@ -101,23 +101,25 @@ internal sealed class CityTourCatalog
             result.Add(id, new(story, CityTourPolicy.PreviousTask(id), rewards.AsReadOnly(), id == 268 ? 965 : 0));
         }
         if (result.Count != 7) throw new InvalidDataException("city_source_task_count");
+        if (includeFemale)
+            foreach (var task in FemaleStoryCatalog.Load(root, sources)) result.Add(task.Story.Id, task);
         return new(result);
     }
 
-    private static IReadOnlyList<string> Dialogue(string[] cells) => Array.AsReadOnly(cells.Skip(2).Take(20).TakeWhile(s => s.Length != 0).ToArray());
-    private static string NpcKey(string name) => name switch
+    internal static IReadOnlyList<string> Dialogue(string[] cells) => Array.AsReadOnly(cells.Skip(2).Take(20).TakeWhile(s => s.Length != 0).ToArray());
+    internal static string NpcKey(string name) => name switch
     {
-        "武器店老板" => "weapons", "男装店老板" => "mens-clothing", "饰品店老板" => "accessories",
+        "武器店老板" => "weapons", "男装店老板" => "mens-clothing", "女装店老板" => "womens-clothing", "饰品店老板" => "accessories",
         "药店老板" => "medicine", "杂货店老板" => "general-store", "野叟" => "yesou",
         "城门卫兵" => "city-guard", "武师" => "martial-teacher", _ => throw new InvalidDataException("city_npc_domain")
     };
-    private static string[] Cells(JsonElement row) => row.GetProperty("cells").EnumerateArray().Select(x => x.GetString()!).ToArray();
-    private static void VerifyRow(JsonElement row, string[] lines)
+    internal static string[] Cells(JsonElement row) => row.GetProperty("cells").EnumerateArray().Select(x => x.GetString()!).ToArray();
+    internal static void VerifyRow(JsonElement row, string[] lines)
     {
         int index = row.GetProperty("line").GetInt32() - 1;
         if (index < 0 || index >= lines.Length || !lines[index].Split('\t').SequenceEqual(Cells(row))) throw new InvalidDataException("city_source_row");
     }
-    private static byte[] ReadVerified(string path, int length, string sha256, string? gitBlob = null)
+    internal static byte[] ReadVerified(string path, int length, string sha256, string? gitBlob = null)
     {
         if (length is < 1 or > 2 * 1024 * 1024) throw new InvalidDataException("city_source_budget");
         using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);

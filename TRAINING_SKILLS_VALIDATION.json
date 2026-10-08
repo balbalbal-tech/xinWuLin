@@ -1,0 +1,172 @@
+{
+  "verifiedUtc": "2026-10-07T11:44:00.097632+00:00",
+  "passed": true,
+  "candidate": "candidate-training-skills-integration-20261007",
+  "externalWrites": false,
+  "originalGsExecuted": false,
+  "originalCompleteSkills": 0,
+  "productionManifest": {
+    "path": "TRAINING_SKILLS_SOURCE_MANIFEST.json",
+    "entries": 2597,
+    "sha256": "e24dbb740d36a1a89a538095aafacf42d7edcb8bf5f8529b2a29451ed49ff011",
+    "allEntriesVerified": true
+  },
+  "binarySha256": {
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "36b3349967e21dca92a9c5a76ac3198801eb638088c47a864efd04aa54fdafdc",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "d70d4773f1db4620be416155cd1a6c37b9585650c04dc886607a78b56c37461e",
+    "server/bin/Debug/net8.0/Jianxia2.Server.dll": "fb3cd8a5245ae8f0c7af34fafd344a00a3b4b9748199e0f5f46ae448a383bee4"
+  },
+  "hostAndWire": {
+    "assertions": 7005,
+    "retainedOldRegressionAssertions": 3019,
+    "suites": [
+      {
+        "suite": "MergedGameplayHost",
+        "assertions": 1561,
+        "evidence": "validation/training-skills-regression-r1/MergedGameplayHost-report/report.json",
+        "sha256": "220738b8cb4062a6ff8936cf7106ca654e991f94f38e9e617e37b549fdc4737e"
+      },
+      {
+        "suite": "BusinessHost",
+        "assertions": 683,
+        "evidence": "validation/training-skills-regression-r2/default-business-report.json",
+        "sha256": "06606d4e12be035a5a3c821f67f058b4939e727d4a1cdcf42d5dd267fce5758e"
+      },
+      {
+        "suite": "ActiveSkillHost",
+        "assertions": 106,
+        "evidence": "validation/training-skills-regression-r1/ActiveSkillHost-report/report.json",
+        "sha256": "c4c15926b373618a395ec9a060a3ff7e11211cc2774c7c87c5bca59e066a3cfb"
+      },
+      {
+        "suite": "CombatSkillHost",
+        "assertions": 191,
+        "evidence": "validation/training-skills-regression-r1/CombatSkillHost-report/report.json",
+        "sha256": "da95a11ce8a5f92088077c387cacf8ab40c23c640636b3a9d1d92938b6c1c853"
+      },
+      {
+        "suite": "CityTour",
+        "assertions": 88,
+        "evidence": "validation/training-skills-regression-r2/CityTour-report.json",
+        "sha256": "6533f48a3d769290bf23529cc7c90ffe9e41547941e2751d37d5d7783c66504d"
+      },
+      {
+        "suite": "FemaleClientWire",
+        "assertions": 49,
+        "evidence": "validation/training-skills-regression-r2/FemaleClientWire-report.json",
+        "sha256": "5d8c62dd3ea5c9f5f118e5aa018c92808fa4c6882fbd11638a3fc07b39f973d4"
+      },
+      {
+        "suite": "CombatSkillClientWire",
+        "assertions": 86,
+        "evidence": "validation/training-skills-regression-r2/CombatSkillClientWire-report.json",
+        "sha256": "d8b3efaf70f546855c578f8a390c8efcd5a336d4e1a23d6ec2a0f7625bf0447f"
+      },
+      {
+        "suite": "StarterStoryClientWire",
+        "assertions": 213,
+        "evidence": "validation/training-skills-regression-r2/StarterStoryClientWire-report.json",
+        "sha256": "b441030dd80c28ceeab5ec2435be3b8e700c45aeef1aee470720d6df4d218f05"
+      },
+      {
+        "suite": "AdventureClientWire",
+        "assertions": 42,
+        "evidence": "validation/training-skills-regression-r2/AdventureClientWire-run.log",
+        "sha256": "5d3299c15b08c66ed6a8e97a3109abd5efb37fbd2d54bf7919a90ea352094e02"
+      },
+      {
+        "suite": "JointTrainingSkills",
+        "assertions": 1732,
+        "evidence": "validation/training-skills-joint-r1/suite/report.json",
+        "sha256": "502437d363e15be8a32adec9b3b1d9f6f49a0b8f6de5ee64b9cc0d5132b5f315"
+      },
+      {
+        "suite": "StarterTrainingHost",
+        "assertions": 2115,
+        "evidence": "validation/training-skills-regression-r2/StarterTrainingHost-report/report.json",
+        "sha256": "95f6be5c07c0af62a3ebcc4e561a75522bd71c05b0abf9fa72709320896daa4c"
+      },
+      {
+        "suite": "StarterTrainingClient",
+        "assertions": 139,
+        "evidence": "validation/training-skills-regression-r2/StarterTrainingClient-report.json",
+        "sha256": "c673ff5a60ca2d5ecf05f1520436c6d67ec64ef8c0640b2a992fd6a5195aa235"
+      }
+    ]
+  },
+  "clientController": {
+    "assertions": 36,
+    "evidence": "validation/training-skills-client-r1/training-controller-report.json",
+    "sha256": "83fb13b484ce31909acbc5e182c077e1ed34a63f1969284e2817296f35e13ba4"
+  },
+  "ordinaryRenderedRuns": [
+    {
+      "gender": "male",
+      "assertions": 2198,
+      "captures": 39,
+      "allProducersEnabled": true,
+      "ordinarySkillRegistriesEmpty": true,
+      "experience": 390,
+      "cash": 700,
+      "hits": 9,
+      "deaths": 3,
+      "coldRestart": true,
+      "evidence": "validation/training-skills-render-male-r2/runner-report.json",
+      "sha256": "750641abefba9252d7c606507c9307052267061c4fb46b8efb9332728a93bd3d"
+    },
+    {
+      "gender": "female",
+      "assertions": 2064,
+      "captures": 41,
+      "allProducersEnabled": true,
+      "ordinarySkillRegistriesEmpty": true,
+      "experience": 390,
+      "cash": 700,
+      "hits": 9,
+      "deaths": 3,
+      "coldRestart": true,
+      "evidence": "validation/training-skills-render-female-r1/runner-report.json",
+      "sha256": "0b1c8448d411fb1f7bdf0d90206acdba539c0ca7ebb83897b9650960b88f95f9"
+    }
+  ],
+  "activeRenderedRegression": {
+    "checks": 21,
+    "frames": 60,
+    "casts": 3,
+    "damage": [
+      49,
+      49,
+      22
+    ],
+    "hurt": 3,
+    "death": 1,
+    "gas": 7,
+    "evidence": "client/QA/active-skill-results-20261007/training-integration-r1/runner-report.json",
+    "sha256": "801074b552cd1983b8fd3ebdf68df05b1b6488ce880a5a780d174b5d8ee91dc2"
+  },
+  "visualInspection": [
+    "male training-target1-original-attack and training-target2-committed-death",
+    "female training-target2-original-attack, task273-finish and06-cold-relogin-persisted-city-chain",
+    "Original map/avatar/UI preserved; readable postHP; post labels hidden while modal dialogue shown; persisted390EXP/700cash visible"
+  ],
+  "review": "Independent read-only review accepted amended source and recovery fix; controller36 and all runtime reports subsequently passed.",
+  "historicalNonPassingAttempts": [
+    {
+      "evidence": "validation/training-skills-build-r1/joint-build-result.json",
+      "cause": "New test used reply.Saved instead of reply.State.Saved; test-only correction, production host compiled successfully"
+    },
+    {
+      "evidence": "validation/training-skills-regression-r1/CityTour-run-result.json",
+      "cause": "Launcher used default DLL name instead of declared AssemblyName; no test executed; corrected run passed"
+    },
+    {
+      "evidence": "validation/training-skills-render-male-r1/runner-report.json",
+      "cause": "exec sandbox lacks inherited graphical DISPLAY; launcher stopped before host/client; existing cloud CUA Terminal then ran successfully"
+    }
+  ],
+  "limitations": [
+    "Task273 combat timing, stationary HP30 posts, damage10,1.5 range, placement and fallen display are explicit NEW policy",
+    "Passive1228 and active35 remain explicit isolated QA profiles, not ordinary acquisition or complete original skills",
+    "Private saves, binaries, raw captures/videos and archives remain local and excluded from publication scope"
+  ]
+}

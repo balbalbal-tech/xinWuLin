@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "scope": "Unity display identity only; no source gameplay field is GS authority and no GS Body is inferred",
+  "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "appearanceId": 10212,
+  "gender": "female",
+  "unitySizeId": 2,
+  "unityBodyEnum": "Woman_1",
+  "sourceRow": {
+    "Id": 10212,
+    "sectId": 10,
+    "genreId": 21,
+    "sizeId": 2,
+    "modHr": [
+      1031,
+      1143
+    ],
+    "modHd": [
+      1063,
+      1144
+    ],
+    "modBd": [
+      1095,
+      1145
+    ],
+    "modLe": [
+      1127,
+      1146
+    ],
+    "modWeapon": [
+      0,
+      3007
+    ],
+    "birthMap": 1,
+    "birthPos": [
+      51.323219299316406,
+      0.0,
+      -4.1163330078125,
+      0.0
+    ],
+    "actionId1": [
+      "cc_cy1_w1",
+      "cj_stand_w1"
+    ],
+    "actionId2": [
+      "relax1_w1",
+      "stand_relax_w1"
+    ],
+    "actionId4": [
+      11001,
+      11002,
+      11003
+    ],
+    "actionId5": [
+      11014,
+      11015,
+      11016
+    ],
+    "actionId6": null,
+    "item": [
+      1004
+    ],
+    "itemNum": [
+      1
+    ],
+    "InitialSkills": [
+      1037,
+      11024,
+      11863
+    ],
+    "genreNum": 2,
+    "genreOrder": 1
+  },
+  "unequippedParts": [
+    {
+      "Id": 1143,
+      "strFile": "mod_w1_1010_0",
+      "funcParam": 0,
+      "defaultSfx": null,
+      "defaultScale": 0.0,
+      "deviation": null,
+      "frames": null,
+      "combination": [
+        1,
+        1144
+      ],
+      "modelColour": 0
+    },
+    {
+      "Id": 1144,
+      "strFile": "mod_w1_1010_1",
+      "funcParam": 0,
+      "defaultSfx": null,
+      "defaultScale": 0.0,
+      "deviation": null,
+      "frames": null,
+      "combination": null,
+      "modelColour": 0
+    },
+    {
+      "Id": 1145,
+      "strFile": "mod_w1_1010_2",
+      "funcParam": 0,
+      "defaultSfx": null,
+      "defaultScale": 0.0,
+      "deviation": null,
+      "frames": null,
+      "combination": null,
+      "modelColour": 0
+    },
+    {
+      "Id": 1146,
+      "strFile": "mod_w1_1010_3",
+      "funcParam": 0,
+      "defaultSfx": null,
+      "defaultScale": 0.0,
+      "deviation": null,
+      "frames": null,
+      "combination": null,
+      "modelColour": 0
+    }
+  ],
+  "rule": "PlayerController.ReloadPrototype uses modHr/modHd/modBd/modLe index1 without equipment",
+  "npc": {
+    "entry": 1442,
+    "sourceMap": 25,
+    "model": {
+      "Id": 4119,
+      "strFile": "npc_10073",
+      "funcParam": 0,
+      "defaultSfx": null,
+      "defaultScale": 1.0,
+      "deviation": null,
+      "frames": null,
+      "combination": null,
+      "modelColour": 0
+    },
+    "spawn": {
+      "spawnId": 24878,
+      "flags": {
+        "isRespawn": true,
+        "isPlaceholder": false
+      },
+      "entry": 1442,
+      "level": 0,
+      "round": 0,
+      "map_id": 25,
+      "map_type": 1,
+      "x": 82.06739807128906,
+      "y": 0.0,
+      "z": 52.75979995727539,
+      "o": 180.0,
+      "idleType": 0,
+      "wayPointId": 0,
+      "stageIndex": 0,
+      "trait": 0
+    }
+  },
+  "checks": [
+    {
+      "name": "auto_create_role",
+      "compression": "deflate",
+      "decodedBytes": 13407,
+      "decodedSha256": "2f74f620131fb7986a4cd715fb7a1297244c570a3400dab719690108b408f10d",
+      "declaredRows": 70,
+      "decodedRows": 70,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "name": "string_text_list",
+      "compression": "deflate",
+      "decodedBytes": 11525512,
+      "decodedSha256": "2ae7d9760e992e648c74c36bfca2302c826dea1e15c65e28906f3837086b7e2c",
+      "declaredRows": 130767,
+      "decodedRows": 130767,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "name": "char_prototype",
+      "compression": "deflate",
+      "decodedBytes": 647365,
+      "decodedSha256": "aa7a16f2ee64eb50c2ab9db6d2bf8dddeeecec0b323de32cba5638bdd816990b",
+      "declaredRows": 3376,
+      "decodedRows": 3376,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "name": "creature_spawn",
+      "compression": "deflate",
+      "decodedBytes": 1733971,
+      "decodedSha256": "a40bd6347bb036113e92377b51268529843d307500deda3921b65dd44a052b85",
+      "declaredRows": 29896,
+      "decodedRows": 29896,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    },
+    {
+      "name": "auto_resource_model",
+      "compression": "deflate",
+      "decodedBytes": 58645,
+      "decodedSha256": "ec7e6815c07839f1f761bd021b6960c693b61197bc486c3192ccea88b85c68ce",
+      "declaredRows": 1679,
+      "decodedRows": 1679,
+      "duplicateKeys": 0,
+      "unreadBytes": 0
+    }
+  ]
+}

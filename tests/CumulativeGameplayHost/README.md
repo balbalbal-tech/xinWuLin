@@ -1,0 +1,14 @@
+# Cumulative gameplay host regression
+
+This focused executable starts the actual loopback BusinessServer with ordinary manual growth, whole Luohan35 QA, story, city, training and town enabled together. It uses two separately authenticated temporary accounts and real character creation. The ordinary actor receives explicitly **test-funded 100 EXP**; the other actor uses the isolated mature `PrepareWholeQa` profile. Neither is proof of original skill acquisition. The full normal quest journey remains a separate suite.
+
+Entry: `tests/CumulativeGameplayHost/CumulativeGameplayHost.Tests.csproj`.
+Arguments: cumulative repository root, verified `maps_s.pak`, and a fresh report directory. Build and run with the existing reviewed .NET runtime and Lua5.5.1 library, under the coordinated compiler/runtime lease. Expected run time is approximately 10–25 seconds excluding compilation; it is an estimate, not a measured result.
+
+Coverage: jointly pending source2024 timer and three-slot whole cast; both directions of the shared save-failure gate; unchanged durable prefixes and exact RNG/gas/HP retention on retries; global protected-byte accounting and final player-revision reservation; actual logout and scheduler owner-death cancellation; deferred offline ordinary timer; pending and completed cold restart/relogin; durable replay with no duplicate awards, gas, timers or child selection.
+
+P1 additional coverage after the retained original74-assertion/3-scenario run: an ordinary timer-save failure followed by actual logout or TCP disconnect must release only its discarded-proposal save latch. A separate already-pending whole cast then completes while the ordinary owner remains offline; the ordinary receipt and its capacity reservation survive until authenticated return commits exactly one callback. Separate fully idle skill-owner cases require an unsolicited equal-revision `Saved=true` update without a new state query or skill action. All four owner-loss combinations check unchanged durable prefixes, RNG streams, resource costs, and later no-duplicate behavior. Earlier reports are historical evidence; they do not imply these added cases passed before their own run.
+
+All preparation, fault arming and test-clock changes dispatch via real Ping under the server gate. Production scheduling generates the responses and effects. The test never calls a service Tick/Fire, generates a fake client reply, executes original GS, or treats wall-clock test duration as recovered timing. The explicit clock/profile and no-award behavior are NEW local policies. Existing separate suites remain responsible for their broader source vectors and quest paths.
+
+Cleartext passwords, transport tokens and captured packets remain in memory. Only sanitized `report.json` is retained after all scenarios pass and self-created private fixtures have been removed. Failures do not produce a success report. No existing user saves are read, copied, or deleted.

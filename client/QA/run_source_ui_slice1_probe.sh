@@ -19,7 +19,7 @@ cp "$root"/client/UI/*.cs "$probe/UI/"
 for file in ActorView.cs ActorView.Training.cs SourceActorBindings.cs SourceModelLoader.cs SourceMaterials.cs SourceRenderOrder.cs; do
   cp "$root/client/World/$file" "$probe/World/"
 done
-cp "$root/client/Business/TrainingAssets.cs" "$probe/Business/"
+cp "$root/client/Business/TrainingAssets.cs" "$root/client/Business/AdventureAvatarAssets.cs" "$probe/Business/"
 for file in ActorView.SkillVisual.cs LuohanSourceAnimation.cs LuohanSourceData.cs LuohanSourceHashes.cs UnitySourceCurve.cs; do
   cp "$root/client/SkillVisual/$file" "$probe/SkillVisual/"
 done

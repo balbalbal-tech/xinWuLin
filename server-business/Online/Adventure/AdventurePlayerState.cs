@@ -33,6 +33,19 @@ internal sealed class StoredAdventurePlayer
     [JsonRequired] public int Route { get; set; }
     [JsonRequired] public int Hp { get; set; }
     [JsonRequired] public int MaxHp { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Jianxia2.BusinessHost.ActiveSkills.StoredActiveResources? CombatResources { get; set; }
+    // Optional operation history only; canonical current stats remain above and in Gameplay.Actor.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Jianxia2.BusinessHost.OrdinaryGrowth.StoredOrdinaryGrowth? OrdinaryGrowth { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Jianxia2.BusinessHost.NoviceHunting.StoredNoviceHunting? NoviceHunting { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Jianxia2.BusinessHost.OrdinaryCrafting.StoredOrdinaryCrafting? OrdinaryCrafting { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Jianxia2.BusinessHost.OrdinaryProgression.StoredOrdinaryProgression? OrdinaryProgression { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Jianxia2.BusinessHost.OrdinaryStorage.StoredOrdinaryStorage? OrdinaryStorage { get; set; }
     [JsonRequired] public AdventurePosition Position { get; set; }
     [JsonRequired] public string MovementProfileId { get; set; } = "";
     [JsonRequired] public int MovementProfileRevision { get; set; }
@@ -41,6 +54,10 @@ internal sealed class StoredAdventurePlayer
     // Absent means a fully validated legacy starter profile, never unknown state.
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public Jianxia2.BusinessHost.CityTour.StoredCityTourAdoption? CityTour { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Jianxia2.BusinessHost.StarterTraining.StoredStarterTraining? StarterTraining { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Jianxia2.BusinessHost.StarterTown.StoredStarterTown? StarterTown { get; set; }
 }
 
 // Instances have one actual location: one bag cell or one equipment slot. Slots,
@@ -56,8 +73,10 @@ internal sealed class StoredAdventureInventory
     [JsonRequired] public List<long> BagSlots { get; set; } = [];
     [JsonRequired] public Dictionary<int, long> Equipment { get; set; } = [];
     [JsonRequired] public Dictionary<long, StoredAdventureItem> Items { get; set; } = [];
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<long>? StorageSlots { get; set; }
     [JsonIgnore] public int FreeCells => BagSlots.Count(id => id == 0);
-    [JsonIgnore] public long CurrentWeight => Items.Values.Sum(item => checked((long)item.Weight * item.Quantity));
+    [JsonIgnore] public long CurrentWeight => BagSlots.Where(id=>id!=0).Concat(Equipment.Values).Sum(id => checked((long)Items[id].Weight * Items[id].Quantity));
 }
 internal sealed class StoredAdventureItem
 {

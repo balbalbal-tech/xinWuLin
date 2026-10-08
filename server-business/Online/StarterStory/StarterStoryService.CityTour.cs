@@ -12,7 +12,7 @@ internal sealed partial class StarterStoryService
             throw new InvalidDataException("city_reward_scope");
         if (player.CityTour.Completions.ContainsKey(taskId)) throw new InvalidDataException("city_reward_already_issued");
         var receipt = new StoredCityTourCompletion { TaskId = taskId, CharacterId = player.CharacterId, CharacterGeneration = player.CharacterGeneration,
-            SourceCatalogSha256 = CityTourCatalog.SourceSha256, CompletedAtPlayerRevision = checked(player.Revision + 1),
+            SourceCatalogSha256 = CityTourPolicy.SourceFor(player.Gender), CompletedAtPlayerRevision = checked(player.Revision + 1),
             ExperienceBefore = player.Experience, CashBefore = actor.Economy!.Cash!.Value };
         foreach (var reward in task.Rewards)
         {
@@ -41,7 +41,7 @@ internal sealed partial class StarterStoryService
                     long id = player.Inventory.NextInstanceId;
                     var item = new StoredAdventureItem { InstanceId = id, Generation = 1, Genre = definition.Genre, Detail = definition.Detail,
                         Particular = definition.Particular, Name = definition.Name, Quantity = definition.Quantity, Weight = definition.Weight,
-                        RequiredLevel = definition.RequiredLevel, EquipmentSlot = definition.EquipmentSlot, SourceCatalogSha256 = CityTourCatalog.SourceSha256 };
+                        RequiredLevel = definition.RequiredLevel, EquipmentSlot = definition.EquipmentSlot, SourceCatalogSha256 = CityTourPolicy.SourceFor(player.Gender) };
                     player.Inventory.Items.Add(id, item); player.Inventory.BagSlots[cell] = id; player.Inventory.NextInstanceId = checked(id + 1);
                     receipt.ItemInstanceId = id; receipt.ItemGeneration = item.Generation;
                     receipt.ItemPrizeId = definition.PrizeId; receipt.ItemQuantity = definition.Quantity;

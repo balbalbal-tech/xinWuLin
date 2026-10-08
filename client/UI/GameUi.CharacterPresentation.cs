@@ -118,23 +118,27 @@ public partial class GameUi
         if (p.Object("$miaosu") is { } text) text.Position = new Vector2(525, -80);
         if (p.Component<Label>("$miaosu") is { } label) label.VerticalAlignment = VerticalAlignment.Top;
     }
-    private bool ShowCharacterPreview(SourcePrefabView p, uint appearance, string gender, bool creator)
+    private void ClearCharacterPreview()
     {
         if (_sourceRolePreview is not null && GodotObject.IsInstanceValid(_sourceRolePreview))
         { _sourceRolePreview.GetParent()?.RemoveChild(_sourceRolePreview); _sourceRolePreview.QueueFree(); }
         _sourceRolePreview = null;
+    }
+    private bool ShowCharacterPreview(SourcePrefabView p, uint appearance, string gender, bool creator)
+    {
+        ClearCharacterPreview();
         if (p.Object("$RoleModel") is not { } model) return false;
         var button = p.Component<Button>("$RoleModel");
         if (button is not null) { button.Disabled = true; button.TooltipText = "此角色外观预览尚未开放"; }
-        if (appearance != 1011 || gender != "male") return false;
+        if (!AdventureAvatarAssets.Supports(appearance,gender)) return false;
         // Keep the original model interaction node. Its authored 3D quaternion
         // is not a 2D rotation: place the viewport in the same parent canvas.
         model.Rotation = 0; model.Scale = Vector2.One;
         model.Position = creator ? new Vector2(60, -210) : new Vector2(0, -426);
-        var preview = new SourceRolePreview { Name = "OriginalMale1011Preview", Position = model.Position, Size = creator ? new Vector2(450, 480) : new Vector2(420, 486) };
+        var preview = new SourceRolePreview { Name = gender == "female" ? "OriginalFemale10212Preview" : "OriginalMale1011Preview", Position = model.Position, Size = creator ? new Vector2(450, 480) : new Vector2(420, 486) };
         preview.Position -= new Vector2(preview.Size.X / 2, 0);
         model.GetParent().AddChild(preview); _sourceRolePreview = preview;
-        bool loaded = preview.LoadOriginal();
+        bool loaded = preview.LoadOriginal(appearance,gender);
         if (button is not null)
         {
             button.Position = new Vector2(-preview.Size.X / 2, 0); button.Size = preview.Size;
@@ -171,20 +175,30 @@ internal partial class SourceRolePreview : Control
     internal static int LiveCachedModels { get; private set; }
     internal float Heading => _heading;
     internal bool IsPreviewReady => _actor is not null;
+    internal Vector2I RenderSize => _viewport?.Size ?? Vector2I.Zero;
+    public override void _Process(double delta)
+    {
+        if (_released || _viewport is null) return;
+        var displayed = Size * GetGlobalTransform().Scale.Abs();
+        float scale = Math.Min(1, 1024 / Math.Max(1, Math.Max(displayed.X, displayed.Y)));
+        var pixels = new Vector2I(Math.Max(1, Mathf.RoundToInt(displayed.X * scale)), Math.Max(1, Mathf.RoundToInt(displayed.Y * scale)));
+        if (_viewport.Size != pixels) _viewport.Size = pixels;
+        _viewport.RenderTargetUpdateMode = IsVisibleInTree() ? SubViewport.UpdateMode.Always : SubViewport.UpdateMode.Disabled;
+    }
     private bool _counted, _released;
-    internal bool LoadOriginal()
+    internal bool LoadOriginal(uint appearance=1011, string gender="male")
     {
         MouseFilter = MouseFilterEnum.Ignore; ZIndex = 9; ZAsRelative = false;
         try
         {
-            TrainingAssets.Verify(ProjectSettings.GlobalizePath("res://"), CancellationToken.None);
+            AdventureAvatarAssets.Verify(ProjectSettings.GlobalizePath("res://"),appearance,gender,CancellationToken.None);
             _viewport = new SubViewport { Name = "OriginalRoleViewport", OwnWorld3D = true, TransparentBg = true, Size = new Vector2I(512, Mathf.CeilToInt(512 * Size.Y / Size.X)), RenderTargetUpdateMode = SubViewport.UpdateMode.Always, HandleInputLocally = false };
             AddChild(_viewport);
             _texture = new TextureRect { Name = "OriginalRoleTexture", MouseFilter = MouseFilterEnum.Ignore, Texture = _viewport.GetTexture(), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.Scale };
             AddChild(_texture); Ui.Fill(_texture);
             _actor = new ActorView(); _viewport.AddChild(_actor);
-            _actor.Initialize(0, "", TrainingAssets.Model, Colors.White, true, _loader);
-            if (!Descendants(_actor).OfType<Node3D>().Any(TrainingAssets.IsExactLoadedAvatar)) throw new InvalidDataException("preview_source_mismatch");
+            _actor.Initialize(0, "", AdventureAvatarAssets.Model(appearance,gender), Colors.White, true, _loader);
+            if (!Descendants(_actor).OfType<Node3D>().Any(model => AdventureAvatarAssets.IsExactLoadedAvatar(model,appearance,gender))) throw new InvalidDataException("preview_source_mismatch");
             _actor.SetSourceHeading(_heading);
             _camera = new Camera3D { Name = "OriginalRoleCamera", Projection = Camera3D.ProjectionType.Orthogonal, Near = .001f, Far = 30, RotationDegrees = new Vector3(-90, 0, 0), Position = new Vector3(0, 10, -.5f), Size = 1.7f, Current = true };
             _viewport.AddChild(_camera); _viewport.AddChild(new SourceRenderOrder());

@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "scope": "Independent final source, manifest, SHA256/gitBlob, and renderer evidence identity compatibility review; no new renderer execution or pixel acceptance by this lane.",
+  "verifiedUtc": "2026-10-07T10:46:25.727096+00:00",
+  "filterCandidate": "candidate-active-skill-filter-20261007",
+  "filterManifest": {
+    "path": "candidate-active-skill-filter-20261007/docs/active-skill/isolated-filter-file-allowlist.json",
+    "sha256": "100bc4abc2e7f1cec51bdd8984a84e22ef8e240603322a2c6a7c6f18d02a5499",
+    "files": 77,
+    "allFileBytesSha256AndGitBlobsVerified": true
+  },
+  "filterFreeze": {
+    "path": "candidate-active-skill-filter-20261007/docs/active-skill/filter-freeze.json",
+    "sha256": "5f9251e5b2f71929c17810e8013c80d7816bdba78318e7111f66664bfeac84a4"
+  },
+  "r2R3SourceFiles": 294,
+  "r2R3Changed": [
+    "client/QA/BusinessMain.ActiveSkillLive.cs"
+  ],
+  "r2R3ProductionChanges": 0,
+  "r3VsMergedTestedSourceDifferences": [
+    {
+      "path": "client/SkillVisual/LuohanMeshImpact.cs",
+      "kind": "production-source",
+      "newInFilter": false,
+      "r3Sha256": "eeac7ec9cfb3749cc61aacc0b373fd674b589be990c9e57b28be988a47e4ac23",
+      "mergedSha256": "c9f684b2937b59f766be46fa1aade6e5ab5e62ddef350ee5f2a69ff5fa76b4d6"
+    },
+    {
+      "path": "client/QA/BusinessMain.ActiveSkillLive.cs",
+      "kind": "test-source",
+      "newInFilter": false,
+      "r3Sha256": "f29482395664f49f8b90d386836fc12cd94a4226cc9fe17947d000acbf8b3592",
+      "mergedSha256": "a27a618a8876fa5d280b68b868da3b8eaf77c32d5eb831870d4e6dc7cf9a2b9a"
+    },
+    {
+      "path": "client/SkillVisual/QA/LuohanUnityVisualAcceptance.Filter.cs",
+      "kind": "test-source",
+      "newInFilter": true,
+      "r3Sha256": "f47fb2047665ea81034c9e9f3cd491d9f49865790ab65970eb2de0dd7b2bdd1c",
+      "mergedSha256": null
+    },
+    {
+      "path": "client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs",
+      "kind": "test-source",
+      "newInFilter": false,
+      "r3Sha256": "62da0a76a76e82dc7f65ebc4a07179f7af532759d4dbb72c03cbd971478b4a75",
+      "mergedSha256": "d93351e5e2bb262494f67b569b1c3ef6919466e0c63612bd57cfa041c5084478"
+    }
+  ],
+  "r2Evidence": {
+    "clientDllSha256": "39702a7e941ee375c3dbe7ca9f77e96862b6d6d63d9a166368f7c1378c53c1d9",
+    "componentAssertions": 322,
+    "normalChecks": 21,
+    "faultChecks": 21,
+    "filterAbEvidenceRemainsR2": true
+  },
+  "r3Evidence": {
+    "clientDllSha256": "b1e509ffe93de29203e93dce1de46b6ea94b092d81d8ae7cce1f39283a405ca2",
+    "componentAssertions": 322,
+    "cleanDemoChecks": 18,
+    "castDamageHurtDeath": [
+      3,
+      3,
+      3,
+      1
+    ],
+    "nativeCaptureSha256": "0ea2787dd9b722abdd8b92c1999ccc5dac77a727e212d3c2ace7a42fc573278a",
+    "finalVideoPath": "candidate-active-skill-filter-20261007/deliverables/filter-r3/luohan-three-clean-casts.mp4",
+    "finalVideoSha256": "b95974b6350c42bd94b59c1e972df25dcd1045fa8705f6459817784c5c61f9ef",
+    "videoFrames": 203,
+    "interpolationUsed": false,
+    "syntheticRepeatFramesAdded": false
+  },
+  "liveReportRenderingFlagInterpretation": "Live automation reports renderingTested=false/frameCount0 because native X11 capture is external. Actual rendering evidence is component reports plus native capture, sampling and the final clip; never relabel old r2 reports as r3.",
+  "independentFinalPixelReview": "Owned by the separate visual reviewer; not claimed by this static/host lane.",
+  "originalUnityLodSelectionRecovered": false,
+  "lodBoundary": "NEW explicit nearest-mip selection using isotropic derivatives. Original project-wide sampler untouched.",
+  "originalFullSkillCount": 0,
+  "privateFixtureOrCredentialFilesIncluded": false,
+  "hostRetestRequiredForTheseShaderAndQaOnlyChanges": false
+}

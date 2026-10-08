@@ -1,0 +1,19 @@
+{
+  "testOnly": true,
+  "castFailureTriggered": true,
+  "impactFailureTriggered": true,
+  "failureCount": 2,
+  "failures": [
+    "first-accepted-cast-checkpoint",
+    "first-nonzero-impact-checkpoint"
+  ],
+  "sourceHashes": {
+    "tests/ActiveSkillHost/Program.cs": "75ec93193285b8fac8da01df19ace53849869e703a2e056c1be4fadd5a2797fc",
+    "server-business/Online/BusinessServer.ActiveSkills.cs": "d878146e21df683b5465bde8102ee67c51e9871360c9f536acec7c3db8986db9",
+    "server-business/Online/ActiveSkills/ActiveSkillService.cs": "d42d785d848931c18fab812c6cf73b46a7afd777fa2fbd65b0092d1b0c6c5e3a",
+    "server-business/Online/ActiveSkills/ActiveSkillService.Persistence.cs": "dfc8e421f6459fe2b7cbbe72de13d800f113f79048bbe0690c7eeb3a1ef2bdd1"
+  },
+  "hostAssemblySha256": "24773e7f0109b490bfdecf3a67eac83390094628e6c69d4e07e424ff8f48c822",
+  "noProductionFaultOpcode": true,
+  "credentialsIncluded": false
+}

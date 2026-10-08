@@ -10,7 +10,7 @@ public partial class GameUi
     private bool _sourceAuto,_sourceTarget;
     private void BuildSourceLogin(string message)
     {
-        Page="login";CloseModal();HideSourceLoading();if(_sourceNotice!=null&&GodotObject.IsInstanceValid(_sourceNotice))_sourceNotice.Visible=false;
+        _roleBagIdentity=null;Page="login";CloseModal();HideSourceLoading();if(_sourceNotice!=null&&GodotObject.IsInstanceValid(_sourceNotice))_sourceNotice.Visible=false;
         _self=null;_snapshot=null;_knownMap=0;ResetCatalogs();Ui.Clear(_page);_sourceHud=null;_sourceLogin=SourcePrefabView.Create(_page,"LoginForm");_sourceLogin.ShowRoot();
         foreach(string name in new[]{"$temp2","$RegisterObj","$ChangePassWordObj","$OtherPanel","$Susccess","$LabOBJ","$Tips2"})_sourceLogin.SetVisible(name,false);
         _sourceLogin.SetVisible("$temp1",true);_sourceLogin.SetVisible("$Tips",true);_status=_sourceLogin.Component<Label>("$Tips")!;_status.Text=message;

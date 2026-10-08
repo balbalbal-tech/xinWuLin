@@ -1,0 +1,106 @@
+{
+  "cwd": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-skill1228-host-20261007",
+  "environment": {
+    "DOTNET_ROOT": "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet",
+    "DOTNET_CLI_HOME": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-skill1228-host-20261007/runtime/dotnet-home",
+    "NUGET_PACKAGES": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-skill1228-host-20261007/runtime/nuget",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "DOTNET_NOLOGO": "1",
+    "LD_LIBRARY_PATH": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/runtime/player-growth-native-api1-20261006/production-r1"
+  },
+  "commands": [
+    {
+      "name": "final-combat-build",
+      "argv": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+        "build",
+        "tests/CombatSkillHost/CombatSkillHost.Tests.csproj",
+        "--configuration",
+        "Release",
+        "--disable-build-servers",
+        "-m:1",
+        "/p:UseSharedCompilation=false"
+      ],
+      "log": "build-p2-r3.log",
+      "exitCode": 0
+    },
+    {
+      "name": "final-combat-host",
+      "argv": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+        "tests/CombatSkillHost/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-skill1228-host-20261007",
+        "/workspace/scratch/82170c2f696a/inputs/uploaded-gs-followups-20261004/extracted/maps_s.pak",
+        "verification/host-p2-r2"
+      ],
+      "log": "host-p2-r2.log",
+      "exitCode": 0,
+      "assertions": 191
+    },
+    {
+      "name": "creation-build-p2-final",
+      "argv": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+        "build",
+        "tests/AdventureCreation/AdventureCreation.Tests.csproj",
+        "--configuration",
+        "Release",
+        "--disable-build-servers",
+        "-m:1",
+        "/p:UseSharedCompilation=false"
+      ],
+      "exitCode": 0,
+      "log": "verification/creation-build-p2-final.log"
+    },
+    {
+      "name": "creation-p2-final",
+      "argv": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+        "tests/AdventureCreation/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-skill1228-host-20261007",
+        "/workspace/scratch/82170c2f696a/inputs/uploaded-gs-followups-20261004/extracted/maps_s.pak",
+        "verification/creation-p2-final.json"
+      ],
+      "exitCode": 0,
+      "log": "verification/creation-p2-final.log"
+    },
+    {
+      "name": "movement-build-p2-final",
+      "argv": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+        "build",
+        "tests/AdventureMovement/AdventureMovement.Tests.csproj",
+        "--configuration",
+        "Release",
+        "--disable-build-servers",
+        "-m:1",
+        "/p:UseSharedCompilation=false"
+      ],
+      "exitCode": 0,
+      "log": "verification/movement-build-p2-final.log"
+    },
+    {
+      "name": "movement-p2-final",
+      "argv": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+        "tests/AdventureMovement/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-skill1228-host-20261007"
+      ],
+      "exitCode": 0,
+      "log": "verification/movement-p2-final.log"
+    },
+    {
+      "name": "private-visual-p2-final",
+      "argv": [
+        "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+        "tests/CombatSkillHost/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+        "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-skill1228-host-20261007",
+        "/workspace/scratch/82170c2f696a/inputs/uploaded-gs-followups-20261004/extracted/maps_s.pak",
+        "verification/private-visual-p2-final",
+        "prepare-visual"
+      ],
+      "exitCode": 0,
+      "log": "verification/private-visual-p2-final.log"
+    }
+  ]
+}

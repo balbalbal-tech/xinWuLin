@@ -1,0 +1,23 @@
+{
+  "repository": "Unity-Technologies/UnityCsReference",
+  "commit": "b052b1fe38b45d5aefa609a115c626ed2e74f3a6",
+  "gitBlob": "b669c429f5291ec9c876b526ad127036eb628016",
+  "sha256": "389f76cf2d12857f77f855230c847a67e6c2faecc4514177f7bcc59de4b04c01",
+  "url": "https://github.com/Unity-Technologies/UnityCsReference/blob/b052b1fe38b45d5aefa609a115c626ed2e74f3a6/Modules/ParticleSystemEditor/ParticleSystemModules/RendererModuleUI.cs",
+  "lines": [
+    {
+      "line": 211,
+      "text": "m_Material = GetProperty0(\"m_Materials.Array.data[0]\");"
+    },
+    {
+      "line": 331,
+      "text": "var trailMaterial = serializedObject.FindProperty(\"m_Materials.Array.data[1]\"); // Optional - may fail"
+    },
+    {
+      "line": 333,
+      "text": "GUIObject(s_Texts.trailMaterial, trailMaterial);"
+    }
+  ],
+  "finding": "Slot0 is particle material, slot1 is Trail Material. Source LuoHan TrailModule disabled, so no duplicate mesh material draw required.",
+  "boundary": "Unity2021.3 family C# reference, not China2021.3.45f2c1 native execution"
+}

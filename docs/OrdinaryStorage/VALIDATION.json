@@ -1,0 +1,149 @@
+{
+  "passed": true,
+  "stage": "Separate NEXT ordinary-storage candidate, not current279-282 release",
+  "policyId": "new-ordinary-storage279-24-singleton-v1",
+  "sourceBoundary": {
+    "7003": "unresolved; historical Omitted7003 retained",
+    "805": "unchanged separate legacy task",
+    "nativeGsExecuted": false,
+    "originalWarehouseControllerRecovered": false,
+    "originalWarehousePrefab": "Assets/OtherAssets/Gui/WarehouseForm.prefab",
+    "prefabGitBlob": "3cb355de6296a299f24b359677fb5c67edf96faf",
+    "retainedNodes": 241,
+    "retainedComponents": 370
+  },
+  "storage": {
+    "capacity": 24,
+    "originalUiCells": 35,
+    "disabledUiCells": 11,
+    "historyLimit": 512,
+    "futureWithdrawalsReserved": true,
+    "currencyAndPasswordControls": "disabled; no fabricated balances",
+    "headgearUse": "not implemented; bag remains unopened"
+  },
+  "backend": {
+    "assertions": 10635,
+    "actualTransfers": 520,
+    "coldReplays": 4,
+    "genuineLegacyMigration": "female actual storage-disabled279 completion, enabled after cold load",
+    "capacityStress": "24 actually crafted items; deposit refused at cycle227 before244;512receipts retained; all24 returned",
+    "fullBagBoundary": "explicit reversible negative-only slot fault; not claimed legal full-bag progression"
+  },
+  "regressions": {
+    "crafting": 192,
+    "ordinaryGrowth": 302,
+    "craftingHost": 32,
+    "cumulative": 154,
+    "cumulativeScenarios": 5
+  },
+  "liveGui": {
+    "male": {
+      "passed": true,
+      "checks": 6469,
+      "storageChecks": 19,
+      "captures": 150,
+      "durable": {
+        "storageTransfers": 2,
+        "storageCapacity": 24,
+        "storedItems": 0,
+        "returnedHeadgearInstance": 10,
+        "characterId": 1,
+        "gender": "male",
+        "experience": 358,
+        "cash": 900,
+        "level": 10,
+        "rabbitDeaths": 10,
+        "tailPickups": 5,
+        "consumedTails": 5,
+        "completedNoviceTasks": [
+          279,
+          280,
+          281,
+          282
+        ],
+        "task282": "actual completed recipe1 loaf consumed",
+        "manualPurchases": 9,
+        "potential": 28,
+        "saveSha256": "712b170af43122e6935ffe8be0c3f99e74729074dcc51c64723bea9564a65eb5"
+      },
+      "sourceAndBinariesStableDuringRun": true,
+      "sourceAndBinariesStillMatch": true,
+      "originalRunnerReport": "validation/storage-live-male-r1/runner-report.json",
+      "runnerReportSha256": "b14b73ca866d3baaf6f07fc259fc00e62e5b21d695c01952f1c66b12255be5a2",
+      "screenshots": [
+        {
+          "path": "male-before.png",
+          "sha256": "6f70b3bd1af46431de1e301612b9b3885474c87a9e1e518c0e60852846d21778"
+        },
+        {
+          "path": "male-deposited.png",
+          "sha256": "513e46b0096981d825bcd367aeeebf7e7ab2dcfd4f1673d5646aad1bcc9be28c"
+        },
+        {
+          "path": "male-withdrawn.png",
+          "sha256": "408f6bd14d5e938dce02682ba5875e701172122bd937662784f00612dc0488ae"
+        },
+        {
+          "path": "male-ordinary-bag.png",
+          "sha256": "3d22ddfa2db36bcd2eb3dbde91f3a8fc9b92e252e74c6c58f35e4298f5784d36"
+        }
+      ]
+    },
+    "female": {
+      "passed": true,
+      "checks": 6336,
+      "storageChecks": 19,
+      "captures": 152,
+      "durable": {
+        "storageTransfers": 2,
+        "storageCapacity": 24,
+        "storedItems": 0,
+        "returnedHeadgearInstance": 10,
+        "characterId": 1,
+        "gender": "female",
+        "experience": 358,
+        "cash": 900,
+        "level": 10,
+        "rabbitDeaths": 10,
+        "tailPickups": 5,
+        "consumedTails": 5,
+        "completedNoviceTasks": [
+          279,
+          280,
+          281,
+          282
+        ],
+        "task282": "actual completed recipe1 loaf consumed",
+        "manualPurchases": 9,
+        "potential": 28,
+        "saveSha256": "998c608ff6bce644cd78b16202d3af2006ca023714995250b0962b460c367f50"
+      },
+      "sourceAndBinariesStableDuringRun": true,
+      "sourceAndBinariesStillMatch": true,
+      "originalRunnerReport": "validation/storage-live-female-r1/runner-report.json",
+      "runnerReportSha256": "679170698df235a4c8a68f2c8b92e1b175ace67e297e2f7c9b62e15ecc093811",
+      "screenshots": [
+        {
+          "path": "female-before.png",
+          "sha256": "e36d51d219844643e89903ea9f158991ff0ff43fcdf0a4821cc0938c9f0d518f"
+        },
+        {
+          "path": "female-deposited.png",
+          "sha256": "3033d5bc37bdd1712f5f1171e612abbd374d388694a39eedcb6659bbf91b76d6"
+        },
+        {
+          "path": "female-withdrawn.png",
+          "sha256": "74728d9cd5b34ac96070029cb6d58bd71f7be9435a3e04c203c350b6e2a03f28"
+        },
+        {
+          "path": "female-ordinary-bag.png",
+          "sha256": "af8b223f2ab359ddaaee87b72e1018c46449da00eb06ea3f0848790607ab93f3"
+        }
+      ]
+    }
+  },
+  "guiScope": "Two fresh ordinary accounts and real261-282/manual10 journeys; controller-driven pointer events through original rendered UI, no human input claim, no seeded/imported progression; actual storage transfers followed by cold host restart",
+  "knownUiSourceGaps": "23original null-atlas dynamic overlays and source-absent_fm10 not fabricated; verified icons used only when known, otherwise item names",
+  "testCredentialRetention": "Auth export was disabled in these immutable runs. Temporary fixtures were deleted by the launcher; no private credentials/checkpoints are included here.",
+  "display": "Released after both successful runs to original-character-preview worker"
+}

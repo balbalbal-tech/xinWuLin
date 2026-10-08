@@ -20,7 +20,7 @@ namespace Jianxia2.BusinessHost;
 
 public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001,
     string? WantedSourceRoot=null,string? WantedCatalogRoot=null,string? WantedTurnInRoot=null,string? WantedLifecycleRoot=null,
-    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null);
+    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null,string? CombatSkillRoot=null,bool CombatIsolatedQaEnabled=false,uint? CombatQaInitialSeed=null,bool ActiveSkillQaEnabled=false,uint? ActiveSkillQaInitialSeed=null,string? StarterTrainingRoot=null,string? StarterTownRoot=null,string? StarterTownTeacherGuardPolicy=null,string? OrdinaryGrowthRoot=null,string? OrdinaryGrowthExperienceRoot=null,string? NoviceHuntingRoot=null,string? OrdinaryCraftingRoot=null,bool OrdinaryStorageEnabled=false);
 public sealed partial class BusinessServer:IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
@@ -38,7 +38,9 @@ public sealed partial class BusinessServer:IAsyncDisposable
     internal WantedDialogueService? Wanted=>_wanted;
     private readonly WantedTurnInService? _wantedTurnIn;
     internal WantedTurnInService? WantedTurnIn=>_wantedTurnIn;
-    private bool NonMovementBusinessSaved=>_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true);
+    private bool OtherNonMovementBusinessSaved=>_ordinaryStorage?.Faulted!=true&&_starterStory?.Faulted!=true&&_npc.IsSaved&&(_wanted?.IsSaved??true)&&(_wantedTurnIn?.IsSaved??true)&&(_wantedLifecycle?.IsSaved??true)&&(_wantedWorld?.IsSaved??true)&&(_wantedWarrant?.IsSaved??true)&&(_wantedRecovery?.IsSaved??true)&&(_playerGrowth?.IsSaved??true)&&(_combatSkills?.IsSaved??true)&&(_activeSkills?.IsSaved??true);
+    private bool NonMovementBusinessSaved=>OtherNonMovementBusinessSaved&&(_ordinaryGrowth?.IsSaved??true)&&(_ordinaryCrafting?.IsSaved??true);
+    private bool OtherBusinessSaved=>OtherNonMovementBusinessSaved&&(_adventureMovement?.IsSaved??true);
     private bool AllBusinessSaved=>NonMovementBusinessSaved&&(_adventureMovement?.IsSaved??true);
     private readonly OrdinaryExperienceCatalog? _experienceCatalog;
     public BusinessServer(BusinessServerOptions options,TimeProvider? time=null)
@@ -47,6 +49,9 @@ public sealed partial class BusinessServer:IAsyncDisposable
         if(options.StarterStoryEnabled&&options.StarterStoryRoot is null)throw new InvalidDataException("starter_source_data_required");
         if(options.StarterStoryRoot is not null&&options.AdventureNavigationPath is null)throw new InvalidDataException("starter_requires_adventure_navigation");
         if(options.CityTourRoot is not null&&(!options.StarterStoryEnabled||options.StarterStoryRoot is null))throw new InvalidDataException("city_requires_enabled_starter_sources");
+        if(options.StarterTrainingRoot is not null&&options.CityTourRoot is null)throw new InvalidDataException("starter_training_requires_city_sources");
+        if(options.StarterTownRoot is not null&&options.StarterTrainingRoot is null)throw new InvalidDataException("starter_town_requires_training_sources");
+        if(options.StarterTownRoot is not null&&options.StarterTownTeacherGuardPolicy!=StarterTown.StarterTownPolicy.TeacherGuardId)throw new InvalidDataException("starter_town_explicit_teacher_policy_required");
         _starterStoryEnabled=options.StarterStoryEnabled;
         if(LuaVm.Version!="Lua 5.5.1")throw new InvalidOperationException("official_lua_version_mismatch");
         _worlds=TransferWorldCatalog.Load(options.MapsPackage,options.WantedLifecycleRoot is null?null:WantedLifecycleWorlds.Resolve(options.WantedLifecycleRoot));
@@ -56,6 +61,12 @@ public sealed partial class BusinessServer:IAsyncDisposable
         _training=new(_store,_npc);
         try
         {
+            if(options.StarterTownRoot is null&&_store.State.AdventurePlayers.Values.Any(p=>p.StarterTown is not null))
+                throw new InvalidDataException("starter_town_catalog_required_for_existing_state");
+            if(options.StarterTrainingRoot is null&&_store.State.AdventurePlayers.Values.Any(p=>p.StarterTraining is not null))
+                throw new InvalidDataException("starter_training_sources_required_for_loaded_state");
+            if(options.CityTourRoot is null&&_store.State.AdventurePlayers.Values.Any(p=>p.Gender=="female"))
+                throw new InvalidDataException("female_sources_required_for_loaded_state");
             if(options.CityTourRoot is null&&_store.State.AdventurePlayers.Values.Any(p=>p.CityTour is not null))
                 throw new InvalidDataException("city_sources_required_for_loaded_state");
             if(options.WantedSourceRoot is not null||options.WantedCatalogRoot is not null)
@@ -109,13 +120,52 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 _adventureMovement=new(_store.State,_adventureNavigation,_store.Save,AdventureMovementAdmission,_time);
             }
             else if(_store.State.AdventurePlayers.Count!=0)throw new InvalidDataException("adventure_navigation_required_for_loaded_players");
+            if(options.CombatSkillRoot is not null)
+            {
+                if(_adventureMovement is null)throw new InvalidDataException("combat_adventure_navigation_required");
+                _combatSkills=new(_store.State,options.CombatSkillRoot,_store.Save,_time,options.CombatIsolatedQaEnabled,options.CombatQaInitialSeed,ObserveCombatHpRevision);
+                _store.HasIncompleteSourceSlice=()=>_combatSkills?.Faulted==true;
+            }
+            else if(_store.State.CombatSkillWorld is not null||_store.State.CombatSkills.Count!=0)throw new InvalidDataException("combat_sources_required_for_loaded_ownership");
+            if(options.ActiveSkillQaEnabled)
+            {
+                if(_adventureMovement is null)throw new InvalidDataException("active_adventure_navigation_required");
+                _activeSkills=new(_store.State,_store.Save,_time,options.ActiveSkillQaInitialSeed);
+            }
+            else if(_store.State.ActiveSkillWorld is not null||_store.State.ActiveSkills.Count!=0)throw new InvalidDataException("active_qa_required_for_loaded_ownership");
+            if(options.OrdinaryGrowthRoot is not null || options.OrdinaryGrowthExperienceRoot is not null)
+            {
+                if(options.OrdinaryGrowthRoot is null || options.OrdinaryGrowthExperienceRoot is null || _adventureMovement is null)
+                    throw new InvalidDataException("ordinary_growth_sources_and_adventure_required");
+                _ordinaryGrowth=new(_store.State,options.OrdinaryGrowthRoot,options.OrdinaryGrowthExperienceRoot,
+                    OrdinaryGrowthAdmission,()=>OtherBusinessSaved,_store.CommitStarterStory,_time);
+                _store.HasUnpublishedDurableSnapshot=()=>_ordinaryGrowth.Faulted;
+            }
+            else if(_store.State.AdventurePlayers.Values.Any(p=>p.OrdinaryGrowth is not null))
+                throw new InvalidDataException("ordinary_growth_sources_required_for_loaded_state");
+            if(options.OrdinaryCraftingRoot is not null)
+            {
+                if(_adventureMovement is null)throw new InvalidDataException("craft_movement_required");
+                _ordinaryCrafting=new(_store.State,options.OrdinaryCraftingRoot,CraftAdmission,()=>OtherCraftingSaved,_store.CommitStarterStory,_time);
+            }
+            else if(_store.State.AdventurePlayers.Values.Any(p=>p.OrdinaryCrafting is not null))throw new InvalidDataException("craft_sources_required_for_loaded_state");
+            _store.HasUnpublishedDurableSnapshot=()=>_ordinaryGrowth?.Faulted==true||_ordinaryCrafting?.Faulted==true||_starterStory?.Faulted==true||_ordinaryStorage?.Faulted==true;
             if(options.StarterStoryRoot is not null)
             {
                 var storyCatalog=StarterStory.StarterStoryCatalog.Load(options.StarterStoryRoot);
                 if(options.CityTourRoot is not null)storyCatalog=storyCatalog.WithCityTour(options.CityTourRoot);
+                if(options.StarterTrainingRoot is not null)storyCatalog=storyCatalog.WithStarterTraining(options.StarterTrainingRoot);
+                if(options.StarterTownRoot is not null)storyCatalog=storyCatalog.WithStarterTown(options.StarterTownRoot);
+                if(options.NoviceHuntingRoot is not null)storyCatalog=storyCatalog.WithNovice(options.NoviceHuntingRoot);
                 _starterStory=new(_store.State,storyCatalog,_adventureNavigation!,
-                    StarterStoryAdmission,_store.CommitStarterStory,()=>AllBusinessSaved);
+                    StarterStoryAdmission,_store.CommitStarterStory,()=>AllBusinessSaved,time:_time,storageEnabled:options.OrdinaryStorageEnabled);
             }
+            if(options.OrdinaryStorageEnabled)
+            {
+                if(_starterStory?.NoviceHuntingEnabled!=true)throw new InvalidDataException("storage_novice_sources_required");
+                _ordinaryStorage=new(_store.State,StorageAdmission,()=>AllBusinessSaved,_store.CommitStarterStory);
+            }
+            else if(_store.State.AdventurePlayers.Values.Any(p=>p.OrdinaryStorage is not null))throw new InvalidDataException("storage_enabled_required_for_loaded_state");
         }
         catch{_wantedWarrant?.Dispose();_wantedLifecycle?.Dispose();_wantedTurnIn?.Dispose();_wanted?.Dispose();_npc.Dispose();_store.Dispose();_worlds.Dispose();throw;}
         _listener=new TcpListener(IPAddress.Loopback,options.Port);
@@ -181,6 +231,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     }
     private void Handle(Peer p,Packet packet)
     {
+        PruneOrdinaryGrowthRetries();
         string id="",hash=Convert.ToHexString(SHA256.HashData(packet.Payload));
         try
         {
@@ -192,7 +243,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 Unselect(p);p.Account=null;p.TokenHash=null;p.ClearReplies();
                 if(packet.Opcode is not(Op.AuthRegister or Op.AuthLogin or Op.AuthResume)){Result(p,packet.Opcode,id,false,"session_expired_or_revoked");return;}
             }
-            if(p.Replies.TryGetValue(id,out var prior)){if(prior.Op!=packet.Opcode||prior.Hash!=hash){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}if(!ReplayStarterStory(p,prior))foreach(var f in prior.Frames)p.Enqueue(f);return;}
+            if(p.Replies.TryGetValue(id,out var prior)){if(prior.Op!=packet.Opcode||prior.Hash!=hash){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}if(!ReplayOrdinaryStorage(p,packet,id)&&!ReplayOrdinaryCrafting(p,packet,id,prior)&&!ReplayOrdinaryGrowth(p,packet,id,prior)&&!ReplayActiveSkill(p,packet,id,prior)&&!ReplayStarterStory(p,prior)&&!ReplayStarterTraining(p,prior)&&!ReplayNoviceHunting(p,prior))foreach(var f in prior.Frames)p.Enqueue(f);return;}
             p.Capture=[];
             switch(packet.Opcode)
             {
@@ -214,7 +265,24 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(p.Character is not uint cid||!_selected.TryGetValue(cid,out long peer)||peer!=p.Id){Result(p,packet.Opcode,id,false,"character_required");return;}
             // Story has its own synchronous read-only admission for every shared
             // dirty producer and transition. It never checkpoints a denied request.
+            if(OrdinaryStorageOpcode(packet.Opcode)){HandleOrdinaryStorage(p,packet,id);return;}
+            if(OrdinaryCraftingOpcode(packet.Opcode)){HandleOrdinaryCrafting(p,packet,id);return;}
+            if((_ordinaryCrafting?.HasPending(cid)==true||_ordinaryCrafting?.Faulted==true)&&!SnapshotReadOnlyOpcode(packet.Opcode))
+            {Result(p,packet.Opcode,id,false,"craft_pending");return;}
+            if(OrdinaryGrowthOpcode(packet.Opcode)){HandleOrdinaryGrowth(p,packet,id);return;}
+            if(Jianxia2.BusinessHost.OrdinaryGrowth.OrdinaryGrowthService.TimerRevisionReserved(_store.State,cid)&&!SnapshotReadOnlyOpcode(packet.Opcode))
+            {Result(p,packet.Opcode,id,false,"ordinary_growth_timer_revision_reserved");return;}
+            if(_ordinaryGrowth is not null&&!_ordinaryGrowth.IsSaved&&!SnapshotReadOnlyOpcode(packet.Opcode))
+            {Result(p,packet.Opcode,id,false,"ordinary_growth_save_pending");return;}
             if(StarterStoryOpcode(packet.Opcode)){HandleStarterStory(p,packet,id);return;}
+            if(StarterTrainingOpcode(packet.Opcode)){HandleStarterTraining(p,packet,id);return;}
+            if(NoviceHuntingOpcode(packet.Opcode)){HandleNoviceHunting(p,packet,id);return;}
+            if(ActiveSkillOpcode(packet.Opcode)){HandleActiveSkill(p,cid,packet,id);return;}
+            if(_activeSkills is not null&&!_activeSkills.Checkpoint()&&!SnapshotReadOnlyOpcode(packet.Opcode))
+            {Result(p,packet.Opcode,id,false,"active_save_pending");return;}
+            if(CombatSkillOpcode(packet.Opcode)){HandleCombatSkill(p,cid,packet,id);return;}
+            if(_combatSkills is not null&&!_combatSkills.Checkpoint()&&!SnapshotReadOnlyOpcode(packet.Opcode))
+            {Result(p,packet.Opcode,id,false,"combat_save_pending");return;}
             if(_adventureMovement is not null&&!_adventureMovement.IsSaved&&packet.Opcode is not (AdventureMovementOp.StateRequest or AdventureMovementOp.Stop or AdventureOp.WorldRequest or BusinessOp.StateRequest or BusinessOp.EventsRequest))
             {Result(p,packet.Opcode,id,false,"movement_save_failed");return;}
             if((_wantedRecovery is not null||_playerGrowth is not null||_adventureMovement is not null)&&!RetryLegacySourceCheckpoints()&&!SnapshotReadOnlyOpcode(packet.Opcode))
@@ -329,12 +397,13 @@ public sealed partial class BusinessServer:IAsyncDisposable
         if(!_store.State.Characters.TryGetValue(request.CharacterId,out var c)||c.Account!=p.Account){Result(p,Op.CharacterSelect,id,false,"character_not_owned");return;}
         Unselect(p);p.ClearReplies();
         if(_selected.TryGetValue(c.Id,out long prior)&&_peers.TryGetValue(prior,out var old)){Unselect(old);old.ClearReplies();Result(old,Op.CharacterSelect,"",false,"session_replaced");}
-        p.Character=c.Id;_selected[c.Id]=p.Id;if(_store.State.AdventurePlayers.ContainsKey(c.Id))_adventureMovement!.Bind(c.Id,p.Id);Result(p,Op.CharacterSelect,id,true,"");State(p,"");PublishAdventureWorlds();
+        p.Character=c.Id;_selected[c.Id]=p.Id;if(_store.State.AdventurePlayers.ContainsKey(c.Id))_adventureMovement!.Bind(c.Id,p.Id);Result(p,Op.CharacterSelect,id,true,"");State(p,"");PublishOrdinaryGrowthChanged(p);PublishOrdinaryCraftingChanged(p);PublishAdventureWorlds();
     }
     private void Unselect(Peer p)
     {
+        _ordinaryStorage?.Invalidate(p.Id);
         InvalidateStarterSessions(p);
-        if(p.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==p.Id){_npc.Detach(new(id,_store.State.Gameplay.Actors[id].Generation));_wanted?.Detach(id);_wantedTurnIn?.Detach(id);_wantedLifecycle?.Detach(id);_wantedWorld?.Detach(id);_wantedWarrant?.Detach(id);_adventureMovement?.Unbind(id,p.Id);_selected.Remove(id);}p.Character=null;PublishAdventureWorlds();
+        if(p.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==p.Id){var craftCaller=CraftCaller(p);if(craftCaller is not null)_ordinaryCrafting?.Interrupt(craftCaller);_npc.Detach(new(id,_store.State.Gameplay.Actors[id].Generation));_wanted?.Detach(id);_wantedTurnIn?.Detach(id);_wantedLifecycle?.Detach(id);_wantedWorld?.Detach(id);_wantedWarrant?.Detach(id);_activeSkills?.InterruptWhole(id,"logout");_adventureMovement?.Unbind(id,p.Id);_selected.Remove(id);}p.Character=null;PruneOrdinaryGrowthRetries();PublishAdventureWorlds();
     }
     private bool HasContactGrant(uint id)=>_store.State.Characters[id].AuthorizedBusinessNpcs.Contains(NpcLearningService.LiFengShou.Token.Key);
     private void State(Peer p,string id)=>Send(p,BusinessOp.State,ActorState(p.Character!.Value) with{RequestId=id});
@@ -365,8 +434,22 @@ public sealed partial class BusinessServer:IAsyncDisposable
         private readonly TaskCompletionSource _close=new(TaskCreationOptions.RunContinuationsAsynchronously);
         private readonly Channel<byte[]> _out=Channel.CreateBounded<byte[]>(64);private int _queuedBytes,_cachedBytes;
         internal string? Account,TokenHash;internal uint? Character;internal long Window,AuthWindow;internal int Count,AuthAttempts;internal List<byte[]>? Capture;internal readonly Dictionary<string,Cached> Replies=[];
-        internal void ClearReplies(){Replies.Clear();_cachedBytes=0;}
-        internal void Cache(string id,ushort op,string hash,List<byte[]> frames){int bytes=frames.Sum(f=>f.Length);if(id.Length==0||bytes>2*1024*1024)return;while(Replies.Count>=128||_cachedBytes+bytes>2*1024*1024){var oldest=Replies.First();_cachedBytes-=oldest.Value.Bytes;Replies.Remove(oldest.Key);}Replies[id]=new(op,hash,frames.ToArray(),bytes);_cachedBytes+=bytes;}
+        // Dictionary enumeration is not FIFO after removals: a new entry can reuse
+        // the oldest entry's storage slot and be evicted by the next request. Long
+        // ordinary journeys saturate this cache, so keep explicit insertion order.
+        private readonly LinkedList<string> _replyOrder = new();
+        internal void ClearReplies(){Replies.Clear();_replyOrder.Clear();_cachedBytes=0;}
+        internal void Cache(string id,ushort op,string hash,List<byte[]> frames)
+        {
+            int bytes=frames.Sum(f=>f.Length);if(id.Length==0||bytes>2*1024*1024)return;
+            if(Replies.Remove(id,out var previous)){_cachedBytes-=previous.Bytes;_replyOrder.Remove(id);}
+            while(Replies.Count>=128||_cachedBytes+bytes>2*1024*1024)
+            {
+                string oldest=_replyOrder.First!.Value;_replyOrder.RemoveFirst();
+                _cachedBytes-=Replies[oldest].Bytes;Replies.Remove(oldest);
+            }
+            Replies.Add(id,new(op,hash,frames.ToArray(),bytes));_replyOrder.AddLast(id);_cachedBytes+=bytes;
+        }
         internal void Enqueue(byte[] frame){if(Stop.IsCancellationRequested)return;if(Interlocked.Add(ref _queuedBytes,frame.Length)>1024*1024||!_out.Writer.TryWrite(frame))Close();}
         internal async Task WriteLoop(CancellationToken ct){await foreach(var frame in _out.Reader.ReadAllAsync(ct)){await Stream.WriteAsync(frame,ct);Interlocked.Add(ref _queuedBytes,-frame.Length);}}
         // A capacity failure can be detected under the service mutex. Signal only;
@@ -398,7 +481,15 @@ public sealed partial class BusinessServer:IAsyncDisposable
         {
             lock(_gate)
             {
-                try{if(!_npc.Checkpoint())errors.Add(ExceptionDispatchInfo.Capture(new IOException("shutdown_snapshot_failed")));}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                // Never replace an already durable proposal with stale live state
+                // after a violated publication contract. Cold reload owns recovery.
+                if(_ordinaryGrowth?.Faulted==true||_ordinaryCrafting?.Faulted==true||_starterStory?.Faulted==true)errors.Add(ExceptionDispatchInfo.Capture(new InvalidOperationException("ordinary_unpublished_snapshot_shutdown")));
+                else
+                {
+                    try{if(_activeSkills is not null&&!_activeSkills.Checkpoint())errors.Add(ExceptionDispatchInfo.Capture(new IOException("active_shutdown_checkpoint_pending")));}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                    try{if(_combatSkills is not null&&!_combatSkills.Checkpoint())errors.Add(ExceptionDispatchInfo.Capture(new IOException("combat_shutdown_checkpoint_pending")));}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                    try{if(!_npc.Checkpoint())errors.Add(ExceptionDispatchInfo.Capture(new IOException("shutdown_snapshot_failed")));}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
+                }
                 try{_wanted?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_wantedTurnIn?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}
                 try{_wantedWarrant?.Dispose();}catch(Exception ex){errors.Add(ExceptionDispatchInfo.Capture(ex));}

@@ -1,0 +1,49 @@
+--- r2/client/QA/BusinessMain.ActiveSkillLive.cs
++++ r3/client/QA/BusinessMain.ActiveSkillLive.cs
+@@ -26,6 +26,8 @@
+         uint character=auth.RootElement.EnumerateObject().Single(p=>p.Name.Equals("characterId",StringComparison.OrdinalIgnoreCase)).Value.GetUInt32();
+         bool render=OS.GetEnvironment("ACTIVE_SKILL_RENDER")=="1";
+         bool faults=OS.GetEnvironment("ACTIVE_SKILL_FAULT_MODE")=="1";
++        bool demoOnly=OS.GetEnvironment("ACTIVE_SKILL_DEMO_ONLY")=="1";
++        if(demoOnly&&faults)throw new InvalidOperationException("clean_demo_cannot_enable_fault_mode");
+         int unsavedStates=0,visibleUnsavedWarnings=0,recoveredSameEvent=0;ActiveSkillState? priorObserved=null;
+         if(render&&DisplayServer.GetName()=="headless")throw new InvalidOperationException("actual_render_display_required");
+         var checks=new List<string>();
+@@ -49,7 +51,7 @@
+         ActiveSkillMonsterAssets.VerifyLoaded(_adventure.ActiveSkillMonster!);
+         Check(_adventure.ActiveSkillMonster!.ResolveSourceSocket("$hit/0") is not null,"real_monster_target_hit_anchor");
+         Check(_adventure.ActiveSkillVisual!.ChantCount==0&&_adventure.ActiveSkillVisual.ImpactCount==0,"initial_snapshot_has_no_invented_action");
+-        if(!faults)
++        if(!faults&&!demoOnly)
+         {
+         // Close during a real accepted, still-pending cast. Late server damage must
+         // reconcile only when reopened, without reviving the retired visual context.
+@@ -91,7 +93,15 @@
+             Check(recoveredSameEvent>=2,"real_save_recovery_preserves_event_cursor");
+             Check(_adventure.ActiveSkillVisual!.ChantCount==3&&_adventure.ActiveSkillVisual.ImpactCount==3,"unsaved_live_prefix_plays_once_recovery_never_replays");
+         }
++        if(demoOnly)
++        {
++            Check(_activeLiveEvents.Count(e=>e.Kind=="Cast")==3&&_activeLiveEvents.Count(e=>e.Kind=="Damage")==3&&_activeLiveEvents.Count(e=>e.Kind=="Hurt")==3&&_activeLiveEvents.Count(e=>e.Kind=="Death")==1,"clean_three_distinct_authoritative_casts_and_hits");
++            Check(_adventure.ActiveSkillVisual!.ChantCount==3&&_adventure.ActiveSkillVisual.ImpactCount==3&&_adventure.ActiveSkillVisual.HurtCount==3&&_adventure.ActiveSkillVisual.DeathCount==1,"clean_three_complete_visual_contexts_without_close");
++            Check(unsavedStates==0&&_activeSkillState.Saved,"clean_demo_has_no_save_fault_prefix");
++        }
+         await Pause(.8);
++        if(!demoOnly)
++        {
+         int observations=_activeLiveEvents.Count;
+         CloseActiveSkills();OpenActiveSkills();await Until(()=>_activeSkillState is not null&&_pendingActiveSkill is null,"reopen_dead_snapshot");
+         Check(_activeSkillState!.Target?.Hp==0&&_adventure.ActiveSkillVisual!.AcceptedEventCount==0&&_activeLiveEvents.Count==observations,"reopen_snapshot_no_historical_replay");
+@@ -99,10 +109,11 @@
+         await Pause(.4);
+         Logout();await Until(()=>!_authenticated&&!_logoutPending,"real_logout");await Login();
+         Check(_activeSkillState!.Target?.Hp==0&&_adventure.ActiveSkillVisual!.AcceptedEventCount==0&&_activeLiveEvents.Count==observations,"real_relogin_no_historical_action");
++        }
+         await Pause(.8);_activeLiveCapture=false;
+         if(captureTask is not null)await captureTask;
+         Check(!render||_activeLiveFrames.Count>=20,"actual_rendered_sequence_recorded");
+-        Save("live-report.json",new{success=true,checks,renderingTested=render,frameCount=_activeLiveFrames.Count,faults,unsavedStates,visibleUnsavedWarnings,recoveredSameEvent,casts=_activeLiveEvents.Count(e=>e.Kind=="Cast"),damage=_activeLiveEvents.Count(e=>e.Kind=="Damage"),hurt=_activeLiveEvents.Count(e=>e.Kind=="Hurt"),death=_activeLiveEvents.Count(e=>e.Kind=="Death"),scope="Real authenticated BusinessMain/GameConnection214x in original adventure scene; NEW mature isolated GS35 L1 primary-only compatibility path, ordinary acquisition and GS177/178 incomplete",completeOriginalActiveSkills=0,sourceProfile=LuohanSourceHashes.Profile});
++        Save("live-report.json",new{success=true,checks,renderingTested=render,frameCount=_activeLiveFrames.Count,demoOnly,faults,unsavedStates,visibleUnsavedWarnings,recoveredSameEvent,casts=_activeLiveEvents.Count(e=>e.Kind=="Cast"),damage=_activeLiveEvents.Count(e=>e.Kind=="Damage"),hurt=_activeLiveEvents.Count(e=>e.Kind=="Hurt"),death=_activeLiveEvents.Count(e=>e.Kind=="Death"),scope="Real authenticated BusinessMain/GameConnection214x in original adventure scene; NEW mature isolated GS35 L1 primary-only compatibility path, ordinary acquisition and GS177/178 incomplete",completeOriginalActiveSkills=0,sourceProfile=LuohanSourceHashes.Profile});
+         GD.Print("ACTIVE_SKILL_LIVE_COMPLETE "+checks.Count);
+     }
+     private async Task CaptureActiveSkillFrames()

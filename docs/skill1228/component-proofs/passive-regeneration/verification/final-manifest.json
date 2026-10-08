@@ -1,0 +1,85 @@
+{
+  "status": "PASS finite managed runtime candidate; not production skill acceptance",
+  "checks": 660,
+  "source": {
+    "server/GS/PassiveRegeneration1228/GsFoundation.PassiveRegeneration1228.csproj": "1df9c6f63dc2e55c34e25b50727707a70d6a73618ac513f0eded1c7247418d7c",
+    "server/GS/PassiveRegeneration1228/New_HpHostBoundary.cs": "7a7829e8994afebb4cdf53ded1069a910d25ebe399693d540c4673ca67d1c6f2",
+    "server/GS/PassiveRegeneration1228/New_KnownInputs.cs": "ccadb55106f2b8d195dbf6606530f3eaf430e3263bc312f2d1ddab4bd5d44d2e",
+    "server/GS/PassiveRegeneration1228/New_Passive1228Owner.cs": "2118abbf20d9742c0b228ec63fc9f0ae6d386670d689c0423e55333019bcf63c",
+    "server/GS/PassiveRegeneration1228/Recovered_RegenerationMath.cs": "828be659e8ec028a09c55d07e451ae8fff3757cfbfe0c2eaf8e517efc7c5ccd2",
+    "tests/PassiveRegeneration1228/PassiveRegeneration1228.Tests.csproj": "464456d69df7492fa5dbb340ac36e6a10e279e29ee6e832a4a15e3a5d28ce5ce",
+    "tests/PassiveRegeneration1228/Program.cs": "9384022cc5413ecd7a932be9f8685ea8a2d5dc140e4e72f9dba1209d46f453de",
+    "tests/PassiveRegeneration1228/evidence/golden-vectors.json": "3ff40cd3e18fd934113d869354d9c2d67c2f9e9582b4841718bf5b0897364d0b",
+    "tests/PassiveRegeneration1228/evidence/ownership-vectors.json": "8540b30bfc10871ede5b5976134174b8f11d51329ae617e937c816dea2ea238b"
+  },
+  "binaries_and_copied_inputs": {
+    "runtime/gs1228/bin/module/Release/net8.0/GsFoundation.PassiveRegeneration1228.deps.json": {
+      "sha256": "a1574f631b675fb3d36e58dfbd1d7fbed504e91d8b3ebd9c541efda638320213",
+      "bytes": 478
+    },
+    "runtime/gs1228/bin/module/Release/net8.0/GsFoundation.PassiveRegeneration1228.dll": {
+      "sha256": "a4f738a8654a9b2b1575d638ff0f475b3f510be5388c9636a8efb15d6edcd46e",
+      "bytes": 42496
+    },
+    "runtime/gs1228/bin/module/Release/net8.0/GsFoundation.PassiveRegeneration1228.pdb": {
+      "sha256": "0786baa0d8ae5b9897e1214bba134a333e5c1a014509997d7f8c4c00c837da96",
+      "bytes": 17308
+    },
+    "tests/PassiveRegeneration1228/bin/Release/net8.0/GsFoundation.PassiveRegeneration1228.dll": {
+      "sha256": "a4f738a8654a9b2b1575d638ff0f475b3f510be5388c9636a8efb15d6edcd46e",
+      "bytes": 42496
+    },
+    "tests/PassiveRegeneration1228/bin/Release/net8.0/GsFoundation.PassiveRegeneration1228.pdb": {
+      "sha256": "0786baa0d8ae5b9897e1214bba134a333e5c1a014509997d7f8c4c00c837da96",
+      "bytes": 17308
+    },
+    "tests/PassiveRegeneration1228/bin/Release/net8.0/PassiveRegeneration1228.Tests": {
+      "sha256": "378c3c49764d5269531c9b4c169d8573d6f9e78cc8c49566fa7b856e3a3edb58",
+      "bytes": 72568
+    },
+    "tests/PassiveRegeneration1228/bin/Release/net8.0/PassiveRegeneration1228.Tests.deps.json": {
+      "sha256": "7615fd2ef656b125802c210aae1fb788dc7a2001429579bb5324d5ceffe60e50",
+      "bytes": 922
+    },
+    "tests/PassiveRegeneration1228/bin/Release/net8.0/PassiveRegeneration1228.Tests.dll": {
+      "sha256": "7691a27d6f45997c61433aa5151d4bd2da6df5fdc8ab319b6fc7b7d6c853c02b",
+      "bytes": 29696
+    },
+    "tests/PassiveRegeneration1228/bin/Release/net8.0/PassiveRegeneration1228.Tests.pdb": {
+      "sha256": "3c68794c8ed6abe0f681b73af182969cb6ff188b37c48ff21528192180d6d593",
+      "bytes": 13924
+    },
+    "tests/PassiveRegeneration1228/bin/Release/net8.0/PassiveRegeneration1228.Tests.runtimeconfig.json": {
+      "sha256": "97c9700542b659150b230c3578b29530fd76ab01ec66a92cd16945e0245713df",
+      "bytes": 328
+    },
+    "tests/PassiveRegeneration1228/bin/Release/net8.0/evidence/golden-vectors.json": {
+      "sha256": "3ff40cd3e18fd934113d869354d9c2d67c2f9e9582b4841718bf5b0897364d0b",
+      "bytes": 20591
+    },
+    "tests/PassiveRegeneration1228/bin/Release/net8.0/evidence/ownership-vectors.json": {
+      "sha256": "8540b30bfc10871ede5b5976134174b8f11d51329ae617e937c816dea2ea238b",
+      "bytes": 34735
+    }
+  },
+  "reports": {
+    "verification/REVIEW_AND_RESULTS.md": "e11cd6ca02fb434f7112d116631343cae81e60617c494ee8f81f0168142c3136",
+    "verification/command-1.log": "d47aa904ce923b033eb21177a040af56032af9fe9d3cb79f0717d8a7ce26d1d7",
+    "verification/command-2.log": "9cbf0d658983e2c3a6132afd4cce73f24d0904c4c094a954bddae5ad4d57422c",
+    "verification/command-3.log": "1a8bac6ff3b460be11d0f53f148a0f791ab8e9d18671eb3564f6430cf29a06eb",
+    "verification/commands.json": "6e2bc1e5c93a483796486bf155ba209806573ae80846fd9302389203f2aeceec",
+    "verification/execution-results.json": "33261b66ab62729c884b62416c496704300d1c05ebe20e3cfef06b83ed8c5b81",
+    "verification/prepared-checkpoint.json": "6ae402b8283ab316b194e93b83891f5c0e98cec93b359074c7b58dec98b02af1",
+    "verification/review-correction-checkpoint.json": "a7896d42ed7033d5e1c49a6471e900ad91dcd163e069163d910fe83676cd5410",
+    "README.md": "32c1c21ff1c371d0977902068fd33629735b4b159dbc2a51a5790daafbab63db",
+    "HOST_INTEGRATION.md": "c70f1b6930313479224108ff0868cafd9688365dad969df8726116eb9eeeea51",
+    "input-sources.json": "93c5220159db771bb947b20ac1d185bd8be0b5fd9844eedecef60cefbc5430fa",
+    "tools/validate_inputs.py": "8f8cf840070edbb3c8b474d1b915856d25f468a3a8c28ed81402b2f70cf94f57"
+  },
+  "original_gs_executed": false,
+  "production_host_integrated": false,
+  "godot_run": false,
+  "video_created": false,
+  "project_commit_created": false,
+  "completed_skills": 0
+}

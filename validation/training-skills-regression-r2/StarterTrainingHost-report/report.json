@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "assertions": 2115,
+  "movements": 43,
+  "movementTicks": 1501,
+  "committedHits": 18,
+  "committedDeaths": 6,
+  "scenarios": [
+    "explicit-enable-and-authentication-fences",
+    "bounded-cache-over128-retains-recent-replays-and-clears-on-reselect",
+    "ordinary-male261-272-to-real273-three-deaths-restart-and-reward",
+    "ordinary-female261-272-to-real273-three-deaths-restart-and-reward"
+  ],
+  "authority": "Real production TCP registration/create/select; complete ordinary source261-272; actual movement scheduler and three owned target deaths; actual \u6B66\u5E08 turn-in",
+  "newPolicy": "starter-training-targets-v1: HP30, server10 damage,700ms cooldown, stationary owned targets, no incoming attack, no killEXP or drops",
+  "sourceRule": "task273; three committed \u65B0\u624B\u7EC3\u529F\u6728\u6869 deaths; trigger1806/custom6731; source80EXP then500\u94DC at \u6B66\u5E08",
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalGsExecuted": false,
+  "originalSkillCompleted": false,
+  "godotExecuted": false,
+  "importedCharacters": false,
+  "happyPathQuestBitInjection": false,
+  "privateStateRemoved": true
+}

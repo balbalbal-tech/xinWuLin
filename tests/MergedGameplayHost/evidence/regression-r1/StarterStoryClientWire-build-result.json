@@ -1,0 +1,20 @@
+{
+  "label": "StarterStoryClientWire-build",
+  "command": [
+    "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+    "build",
+    "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-merged-gameplay-regression-20261007/tests/StarterStoryClientWire/StarterStoryClientWire.Tests.csproj",
+    "-m:1",
+    "--disable-build-servers",
+    "-p:UseSharedCompilation=false",
+    "--nologo"
+  ],
+  "startedUtc": "2026-10-07T10:08:15.239849+00:00",
+  "elapsedSeconds": 3.237,
+  "exitCode": 0,
+  "sourceUnchanged": true,
+  "sourceFiles": 2119,
+  "originalGsExecuted": false,
+  "godotExecuted": false,
+  "nativeLibrarySha256": "90bdb6295f36c7107eaa3ef2bc1566df860bd815473f570cabfc70348dea91c0"
+}

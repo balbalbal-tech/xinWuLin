@@ -1,0 +1,20 @@
+{
+  "frames": 551,
+  "durationSeconds": 18.366,
+  "rawCaptureIntervalMs": {
+    "min": 26.161,
+    "median": 33.333,
+    "max": 40.135
+  },
+  "containerTimestampQuantizationMaxMs": 0.5,
+  "fullUniqueImages": 238,
+  "consecutiveSameImages": 309,
+  "sourceDllSha256": "39702a7e941ee375c3dbe7ca9f77e96862b6d6d63d9a166368f7c1378c53c1d9",
+  "captureSha256": "9fc9d0fa96d52eab1c5c6da34afaa66f38880200cc162a283fe98671eca13957",
+  "limits": [
+    "Raw X11 timestamps are capture times, not shader particle ages or GPU present fences.",
+    "Encoded Matroska PTS round to milliseconds; raw microsecond packet timestamps are retained one-to-one.",
+    "UI callback observations are separate from actual first changed pixels; use boundary-frames for visible onset intervals.",
+    "Full unique images can reflect unrelated movement; per-effect-region hashes and pixel inspection are recorded separately."
+  ]
+}

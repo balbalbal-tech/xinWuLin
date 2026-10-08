@@ -1,0 +1,22 @@
+{
+  "source_goldens_are_static_derived": true,
+  "original_gs_executed": false,
+  "sources": [
+    {
+      "path": "analysis-inputs/school-skills-20261006/runtime1228/golden-vectors.json",
+      "candidate_copy": "tests/PassiveRegeneration1228/evidence/golden-vectors.json",
+      "sha256": "3ff40cd3e18fd934113d869354d9c2d67c2f9e9582b4841718bf5b0897364d0b"
+    },
+    {
+      "path": "analysis-inputs/school-skills-20261006/passive-activation1228/ownership-vectors.json",
+      "candidate_copy": "tests/PassiveRegeneration1228/evidence/ownership-vectors.json",
+      "sha256": "8540b30bfc10871ede5b5976134174b8f11d51329ae617e937c816dea2ea238b"
+    },
+    {
+      "path": "analysis-inputs/school-skills-20261006/candidate-selection/original-bytes/gs/script/skill/翠烟灵女/蝶恋花.lua",
+      "bytes": 1064,
+      "git_blob": "3073d6b1f019774cfc445052a5db6bef591c472a",
+      "sha256": "42941014c7df51ea1dd876fae8cf114875cb291d5c618cf2c6ca45f5bfc6a621"
+    }
+  ]
+}

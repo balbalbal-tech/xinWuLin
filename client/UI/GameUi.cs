@@ -36,7 +36,7 @@ public partial class GameUi : Control
     public override void _Process(double delta)
     {
         _sinceSnapshot+=delta;
-        if(_noticeTime>0){_noticeTime-=delta;if(_noticeTime<=0&&Page=="world"){_status.Text="";if(_sourceNotice!=null&&GodotObject.IsInstanceValid(_sourceNotice))_sourceNotice.Visible=false;}}
+        if(_noticeTime>0){_noticeTime-=delta;if(_noticeTime<=0&&(Page is "world" or "adventure")){if(_status!=null&&GodotObject.IsInstanceValid(_status))_status.Text="";if(_sourceNotice!=null&&GodotObject.IsInstanceValid(_sourceNotice))_sourceNotice.Visible=false;}}
         if(Page=="world")UpdateSkillButtons();
     }
     private void Background(float darkness=.18f)

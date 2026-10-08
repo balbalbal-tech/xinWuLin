@@ -1,0 +1,105 @@
+{
+  "success": true,
+  "projects": [
+    {
+      "project": "tests/LuohanWholeHost/LuohanWholeHost.Tests.csproj",
+      "stages": [
+        {
+          "stage": "build",
+          "exitCode": 0,
+          "seconds": 3.981,
+          "log": "LuohanWholeHost-build.log",
+          "sha256": "effee04fb7de106d58bb2a1b3c06a959719d578b2649bd474a78901c356a9ea0"
+        },
+        {
+          "stage": "run",
+          "exitCode": 0,
+          "seconds": 15.433,
+          "log": "LuohanWholeHost-run.log",
+          "sha256": "d4dc5fada150aa28d381118cf9c0a08b2f93c4193f4e7ae55a1a28a11fa235c7"
+        }
+      ]
+    },
+    {
+      "project": "tests/ActiveSkillHost/ActiveSkillHost.Tests.csproj",
+      "stages": [
+        {
+          "stage": "build",
+          "exitCode": 0,
+          "seconds": 3.689,
+          "log": "ActiveSkillHost-build.log",
+          "sha256": "1fd15002bf68a6a70f3f9f4ac66ae59c5b1a9d36e6290d60184909df087b6bb3"
+        },
+        {
+          "stage": "run",
+          "exitCode": 0,
+          "seconds": 3.324,
+          "log": "ActiveSkillHost-run.log",
+          "sha256": "2def010591b5294708774771afe1d709d3f674c738fc5ce2a6f7f95f275be088"
+        }
+      ]
+    },
+    {
+      "project": "tests/OrdinaryGrowth/OrdinaryGrowth.Tests.csproj",
+      "stages": [
+        {
+          "stage": "build",
+          "exitCode": 0,
+          "seconds": 3.473,
+          "log": "OrdinaryGrowth-build.log",
+          "sha256": "cd1af9ff2db1d0b59c02fe2d03601946cfb6e3ae3cf248a3b828d7700fffc512"
+        },
+        {
+          "stage": "run",
+          "exitCode": 0,
+          "seconds": 2.722,
+          "log": "OrdinaryGrowth-run.log",
+          "sha256": "485f09224b36fa7489666c3bc459cfcbfaed1c127ed7d1fa4af4c01fd0524895"
+        }
+      ]
+    },
+    {
+      "project": "tests/PlayerGrowthSource/PlayerGrowthSource.Tests.csproj",
+      "stages": [
+        {
+          "stage": "build",
+          "exitCode": 0,
+          "seconds": 2.679,
+          "log": "PlayerGrowthSource-build.log",
+          "sha256": "f0cc17816870dc3a173b283e485c8b04af292a59131e010a75fab8180c3bba9a"
+        },
+        {
+          "stage": "run",
+          "exitCode": 0,
+          "seconds": 0.165,
+          "log": "PlayerGrowthSource-run.log",
+          "sha256": "98e6a562c16c6f3ad951da433b392f6a1e84041654a8b4390f69b4d41b25028d"
+        }
+      ]
+    },
+    {
+      "project": "tests/PlayerGrowthAuthority/PlayerGrowthAuthority.Tests.csproj",
+      "stages": [
+        {
+          "stage": "build",
+          "exitCode": 0,
+          "seconds": 3.428,
+          "log": "PlayerGrowthAuthority-build.log",
+          "sha256": "ced1f2e2e1c62513d23c26567f189a1280a286a3f9c8fe339180ccf20ddf883f"
+        },
+        {
+          "stage": "run",
+          "exitCode": 0,
+          "seconds": 5.429,
+          "log": "PlayerGrowthAuthority-run.log",
+          "sha256": "d501c7a154db9e1e8773a78c4cf0ca331314167626b52775270289dea9a1f20e"
+        }
+      ]
+    }
+  ],
+  "hostSha256": "497cc702f2f312c8797bf0edb0145739506ea53f74972379e5968b2499dd3e7e",
+  "clientSha256": "86d377e4702323f08ee202855b00bde769882e0fb98c6728f0bb4c82e34ba81f",
+  "nativeSha256": "50a787f0c7d470028fcc31b5534c17ed3ba01ea3f11e88f96d075bd1af2eec4f",
+  "serial": true,
+  "renderRun": false
+}

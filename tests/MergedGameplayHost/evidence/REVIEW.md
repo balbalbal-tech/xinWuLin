@@ -1,0 +1,13 @@
+# Merged staged gameplay verification
+
+The merged candidate applies the three reviewed publication manifests in city/passive → female → active order, then applies the reviewed root server compilation boundary. All628 manifest entries matched their pinned size and SHA256;14 changed-path overwrites are listed in overlay-compatibility.json. Final host/shared/client business source matches the frozen active candidate.
+
+Nine actual suites passed3019 checks, including the new simultaneous four-account host suite (1561 assertions,758 production movement ticks). Both male and female source story branches end at310EXP/200copper with source weapon, unopened clothing bag, jade and20 medicines. Passive1228 and active35 have separate explicit QA owners, actual source tuition, no ordinary automatic skill grant, and no cross-owner economy or HP leakage. A real store failure rolls back and retries a city reward while both skill services remain enabled. Pending active impact survives cold restart; damage49/49/22 and death stay exactly once with no invented awards. Late dialogue intents, cast replays, duplicate completions and superseded sessions are fenced.
+
+The default executable builds with independent GS/bin/obj error probes excluded, keeps its demo/business entry distinction, and passes20 legacy/auth/transport scenarios with683 assertions. All tested host DLL copies have the same SHA256.2119 source/resource files remain unchanged before, after and at final inspection.
+
+Only the final successful r3 run is claimed. Initial local test-harness trials corrected an account-prefix admission condition and advanced the fake clock enough for the real400ms impact deadline; no production code was changed for them. Earlier failures remain available locally but are not passing evidence.
+
+This is merged host, source and pure client-wire verification. Visual shader testing is a separate reviewed component; original GS was never executed and complete original skill count remains0. Active35 covers the explicitly labeled isolated primary-stage QA slice only. Task273 is not implemented. Private account stores and default-demo temporary saves were removed.
+
+Final isolated-filter manifest compatibility also passed: all 77 allowlisted files match size, SHA256 and git blob. The final shader is the only production difference from the merged test candidate; QA adds an isolated filter test and clean-demo switch. All 294 r2/r3 source hashes differ only in the clean-demo QA file. The r2 DLL owns its component/normal/fault/AB evidence; the distinct r3 DLL owns component 322 and clean-demo 18 plus the final 203-frame video. No old DLL report is presented as new-DLL evidence. Pixel acceptance is a separate visual review.

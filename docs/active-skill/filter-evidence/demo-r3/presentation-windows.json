@@ -1,0 +1,53 @@
+{
+  "windows": [
+    {
+      "lastPriorFrame": 250,
+      "firstObservedHpChangeAndWhiteEffectFrame": 251,
+      "priorPts": 8.333,
+      "firstObservedPts": 8.366,
+      "rawSamplingBracketMs": 33.324,
+      "next600msCaptureSamples": 19,
+      "distinctEffectRegionImages": 19,
+      "processFrames": 24,
+      "processRateFromMonotonicClock": 40.285713284827,
+      "processGapMinMs": 21.853,
+      "processGapMaxMs": 30.755,
+      "engineRollingFpsValues": [
+        33.0
+      ]
+    },
+    {
+      "lastPriorFrame": 296,
+      "firstObservedHpChangeAndWhiteEffectFrame": 297,
+      "priorPts": 9.866,
+      "firstObservedPts": 9.901,
+      "rawSamplingBracketMs": 34.505,
+      "next600msCaptureSamples": 19,
+      "distinctEffectRegionImages": 19,
+      "processFrames": 24,
+      "processRateFromMonotonicClock": 39.70494050300981,
+      "processGapMinMs": 20.752,
+      "processGapMaxMs": 32.331,
+      "engineRollingFpsValues": [
+        37.0
+      ]
+    },
+    {
+      "lastPriorFrame": 344,
+      "firstObservedHpChangeAndWhiteEffectFrame": 345,
+      "priorPts": 11.466,
+      "firstObservedPts": 11.504,
+      "rawSamplingBracketMs": 37.895,
+      "next600msCaptureSamples": 19,
+      "distinctEffectRegionImages": 19,
+      "processFrames": 24,
+      "processRateFromMonotonicClock": 40.25870594516064,
+      "processGapMinMs": 21.529,
+      "processGapMaxMs": 28.452,
+      "engineRollingFpsValues": [
+        40.0
+      ]
+    }
+  ],
+  "limitations": "Visual onset is bracketed by captures; not exact particle age0. X11 timestamps are readback times, not GPU present fences. Sample counts over600ms must not be interpreted as per-layer authored-age counts."
+}

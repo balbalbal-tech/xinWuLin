@@ -1,0 +1,20 @@
+--- a/client/SkillVisual/LuohanMeshImpact.cs
++++ b/client/SkillVisual/LuohanMeshImpact.cs
+@@ -39,7 +39,16 @@
+             uniform vec2 sheet_cell=vec2(0.0,2.0);
+             void fragment() {
+                 vec2 uv=(UV+sheet_cell)/vec2(4.0,3.0);
+-                vec4 c=texture(original_texture,vec2(uv.x,1.0-uv.y));
++                vec2 atlas_uv=vec2(uv.x,1.0-uv.y);
++                // Original Unity Bilinear + mipmaps: interpolate within the nearest mip only.
++                // Isolated explicit LOD keeps the rest of the project's sampler policy unchanged.
++                // NEW Compatibility fallback: isotropic derivative footprint, not Unity's native LOD calculation.
++                vec2 texel_uv=atlas_uv*vec2(textureSize(original_texture,0));
++                vec2 dx=dFdx(texel_uv),dy=dFdy(texel_uv);
++                float lambda=0.5*log2(max(max(dot(dx,dx),dot(dy,dy)),0.00000001));
++                float max_lod=floor(log2(float(max(textureSize(original_texture,0).x,textureSize(original_texture,0).y))));
++                float source_lod=clamp(floor(lambda+0.5),0.0,max_lod);
++                vec4 c=textureLod(original_texture,atlas_uv,source_lod);
+                 ALBEDO=c.rgb;
+                 ALPHA=c.a;
+             }

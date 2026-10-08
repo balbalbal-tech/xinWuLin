@@ -1,0 +1,130 @@
+{
+  "status": "MERGED_NOT_BUILT_NOT_RUN",
+  "conflicts": [],
+  "files": [
+    {
+      "path": "server-business/Online/OrdinaryGrowth/OrdinaryGrowthService.cs",
+      "kind": "ordinary-offline-fix",
+      "base": "730f6d292426e8995502049bef2ffa96a63afeb904641dd43ea77ce637280029",
+      "before": "730f6d292426e8995502049bef2ffa96a63afeb904641dd43ea77ce637280029",
+      "incoming": "67d269024ce3f1065e2a9adf13551685063b0d15a247725203eddb5da1f5c5d3",
+      "after": "67d269024ce3f1065e2a9adf13551685063b0d15a247725203eddb5da1f5c5d3",
+      "bytes": 19581,
+      "merge": "exact-preimage"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.OrdinaryGrowth.cs",
+      "kind": "ordinary-offline-fix",
+      "base": "4a7638e097adbb0e9e8eb6f531d9f143b34a51fdfb347e537748587370835bc9",
+      "before": "4a7638e097adbb0e9e8eb6f531d9f143b34a51fdfb347e537748587370835bc9",
+      "incoming": "e5b4e2813b89735247ca73d2d345dab24b6ad9de264a43990d0ad67641a2209e",
+      "after": "e5b4e2813b89735247ca73d2d345dab24b6ad9de264a43990d0ad67641a2209e",
+      "bytes": 9086,
+      "merge": "exact-preimage"
+    },
+    {
+      "path": "tests/OrdinaryGrowth/Program.cs",
+      "kind": "ordinary-offline-fix",
+      "base": "f2a86a093d30d43bc26646d9bf112d88fdf5442125fb17988e1c124d3491f77a",
+      "before": "f2a86a093d30d43bc26646d9bf112d88fdf5442125fb17988e1c124d3491f77a",
+      "incoming": "8cf5e318bd0ce4654f214c2c88ef6169a29cf10ca2c21edffc82829836c879f4",
+      "after": "8cf5e318bd0ce4654f214c2c88ef6169a29cf10ca2c21edffc82829836c879f4",
+      "bytes": 21957,
+      "merge": "exact-preimage"
+    },
+    {
+      "path": "tests/OrdinaryGrowthHost/Program.cs",
+      "kind": "ordinary-offline-fix",
+      "base": "7a7a9651580137a185c43badb60f0401647af70de5940d19503199f408d68798",
+      "before": "7a7a9651580137a185c43badb60f0401647af70de5940d19503199f408d68798",
+      "incoming": "b28ae6adcd02c6d4d156e1796572a7ade4ccd1855da86f2ac00e3be47fc9ce9a",
+      "after": "b28ae6adcd02c6d4d156e1796572a7ade4ccd1855da86f2ac00e3be47fc9ce9a",
+      "bytes": 8835,
+      "merge": "exact-preimage"
+    },
+    {
+      "path": "tests/OrdinaryGrowthHost/RetryOwnerLoss.cs",
+      "kind": "ordinary-offline-fix",
+      "base": null,
+      "before": null,
+      "incoming": "8f6b6b32b922751df775bbb4c1d9535dd49eebd84eece2c2e659c28a8f9e5071",
+      "after": "8f6b6b32b922751df775bbb4c1d9535dd49eebd84eece2c2e659c28a8f9e5071",
+      "bytes": 9388,
+      "merge": "exact-preimage"
+    },
+    {
+      "path": "docs/ordinary-growth-20261007/CONTRACT.md",
+      "kind": "ordinary-offline-fix",
+      "base": "08f6eeed7ca9b84744fdf96678b473f16b7ab6baa9f3643360914060f1e5f81e",
+      "before": "08f6eeed7ca9b84744fdf96678b473f16b7ab6baa9f3643360914060f1e5f81e",
+      "incoming": "cde1a692f0534cb8ddb74b16c753e0d335289d4639f1f8c5cbb2e1e448473a4b",
+      "after": "cde1a692f0534cb8ddb74b16c753e0d335289d4639f1f8c5cbb2e1e448473a4b",
+      "bytes": 7741,
+      "merge": "exact-preimage"
+    },
+    {
+      "path": "docs/ordinary-growth-20261007/evidence/domain-report.json",
+      "kind": "ordinary-offline-fix",
+      "base": "ef72a3f302d50702698f1922bf2c8d4c078207845ff97c7cba12a9cebe94c610",
+      "before": "ef72a3f302d50702698f1922bf2c8d4c078207845ff97c7cba12a9cebe94c610",
+      "incoming": "c8d8771ae6c900aa76951f6294ec2af2ea6b5297898836878cf753f7b94ced1b",
+      "after": "c8d8771ae6c900aa76951f6294ec2af2ea6b5297898836878cf753f7b94ced1b",
+      "bytes": 892,
+      "merge": "exact-preimage"
+    },
+    {
+      "path": "docs/ordinary-growth-20261007/evidence/offline-owner-retry-report.json",
+      "kind": "ordinary-offline-fix",
+      "base": null,
+      "before": null,
+      "incoming": "9847782d8d89e889d0492c73736c0eaefc9963ec912d5671d091d31dfe81c5ab",
+      "after": "9847782d8d89e889d0492c73736c0eaefc9963ec912d5671d091d31dfe81c5ab",
+      "bytes": 485,
+      "merge": "exact-preimage"
+    },
+    {
+      "path": "client/QA/StarterTownControllerLiveAcceptance.cs",
+      "kind": "town-qa-diagnostic-and-stability",
+      "base": "e2a0a81df7930b81723f04ea7e35d3f8d210e6e512253830c22379e0597e6222",
+      "before": "f51c74c3bb88edc64464332a97eb20b9988f080b4f30fa09f4a75d63ccd37124",
+      "incoming": "28ba8270eb6f3f0d3e78a4c0c10c1fcb8ec94e9250b906716f65a8a6a610e53a",
+      "after": "bbd863ed677a2df88bd125be2d0017db3a6a72b27f1acf1e3c1ed5dcd3d91efb",
+      "bytes": 78935,
+      "merge": "three-way-disjoint"
+    },
+    {
+      "path": "client/QA/StarterTownViewAcceptance.cs",
+      "kind": "town-qa-diagnostic-and-stability",
+      "base": "0e1b66fde1c97ddbde163aea0aefd173f689ac5d1e75038fea41a910b28eb5a5",
+      "before": "0e1b66fde1c97ddbde163aea0aefd173f689ac5d1e75038fea41a910b28eb5a5",
+      "incoming": "83c99a042f1ebc14ccffe9769fb76aa0d4e9be7c60ce36ecad7c18f90483c8f8",
+      "after": "83c99a042f1ebc14ccffe9769fb76aa0d4e9be7c60ce36ecad7c18f90483c8f8",
+      "bytes": 3440,
+      "merge": "exact-preimage"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "kind": "manual-combined-offline-fix",
+      "before": "818e3b952cba7b3145c463d6fb56b3f68cc40358946a74648995abb6514019d9",
+      "after": "ad9fa9aa3eebd51ee75347f0197c2e16c6feb8df9ba6c194550d5e28916f205c",
+      "bytes": 45257,
+      "merge": "manual-preserve-whole-plus-retry-cleanup"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Lifecycle.cs",
+      "kind": "manual-combined-offline-fix",
+      "before": "e587f7e4ff7aad26c8f73eb5595f277ffdfc73dda6dfb8420d3899903ed2df5c",
+      "after": "71ad540f26d9127d5e5d12f169aadd0823f29af1ae3bb9545e15fd82d2b64aa0",
+      "bytes": 10695,
+      "merge": "manual-preserve-whole-plus-retry-cleanup"
+    },
+    {
+      "path": "docs/ordinary-growth-20261007/VALIDATION.json",
+      "kind": "manual-combined-offline-fix",
+      "before": "ad6099a5b9e10512f015aa5e67ff46ffb26b286c81ca4b1a35df783d0b137575",
+      "after": "2877f96eeaf1faf85a8bb3520aa478c232b209aba971739675e72a0cd427a434",
+      "bytes": 2950,
+      "merge": "manual-preserve-whole-plus-retry-cleanup"
+    }
+  ]
+}

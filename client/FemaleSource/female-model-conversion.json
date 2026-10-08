@@ -1,0 +1,48 @@
+{
+  "id": "player_unity_10212",
+  "scene": "res://assets/characters/player_unity_10212.gltf",
+  "vertices": 746,
+  "triangles": 988,
+  "skin_count": 4,
+  "kind": "skinned_prefab",
+  "animations": {
+    "idle": {
+      "source": "Assets/Resources/s_stand1_w1.anim",
+      "duration": 1.0,
+      "tracks": 123,
+      "unmatched_paths": [],
+      "loop": true
+    },
+    "run": {
+      "source": "Assets/Resources/s_move_w1.anim",
+      "duration": 1.0,
+      "tracks": 123,
+      "unmatched_paths": [],
+      "loop": true
+    }
+  },
+  "warnings": [],
+  "source_files": [
+    "Assets/Material/mod_w1_1010_0.mat",
+    "Assets/Material/mod_w1_1010_1_7.mat",
+    "Assets/Material/mod_w1_1010_2.mat",
+    "Assets/Material/mod_w1_1010_3.mat",
+    "Assets/Mesh/mod_w1_1010_0.asset",
+    "Assets/Mesh/mod_w1_1010_1.asset",
+    "Assets/Mesh/mod_w1_1010_2.asset",
+    "Assets/Mesh/mod_w1_1010_3.asset",
+    "Assets/Resources/Model/mod_w1_1010_0.prefab",
+    "Assets/Resources/Model/mod_w1_1010_1.prefab",
+    "Assets/Resources/Model/mod_w1_1010_2.prefab",
+    "Assets/Resources/Model/mod_w1_1010_3.prefab",
+    "Assets/Resources/Model/skeleton_w1.prefab",
+    "Assets/Resources/s_move_w1.anim",
+    "Assets/Resources/s_stand1_w1.anim",
+    "Assets/Texture2D/mod_w1_1010_0.png",
+    "Assets/Texture2D/mod_w1_1010_1_7.png",
+    "Assets/Texture2D/mod_w1_1010_2.png",
+    "Assets/Texture2D/mod_w1_1010_3.png"
+  ],
+  "buffer_bytes": 292788,
+  "coordinates": "Unity left-handed converted to glTF/Godot by reflecting Z; transforms and inverse bind matrices preserved. Native model height approx 1.2m for players; caller owns world scale."
+}

@@ -56,9 +56,11 @@ public partial class BusinessMain
         name = name.Trim();
         if (!CanSendAdventureCreation(AdventureOp.Create) || _adventureCatalog is not { } catalog ||
             !catalog.Choices.Any(c => c.AppearanceId == appearance && c.Gender == gender) || name.Length is < 2 or > 16) return;
+        var choice = catalog.Choices.Single(c => c.AppearanceId == appearance && c.Gender == gender);
+        var policy = AdventureEnvelope.ChoicePolicy(catalog, choice);
         var old = _adventureCreationIntent;
-        if (old is null || old.Account != _adventureAccount || old.Name != name || old.Appearance != appearance || old.Gender != gender || old.Policy != catalog.PolicyId || old.Version != catalog.PolicyVersion)
-            _adventureCreationIntent = new(_adventureAccount, name, appearance, gender, catalog.PolicyId, catalog.PolicyVersion, Guid.NewGuid().ToString("N"));
+        if (old is null || old.Account != _adventureAccount || old.Name != name || old.Appearance != appearance || old.Gender != gender || old.Policy != policy.Id || old.Version != policy.Version)
+            _adventureCreationIntent = new(_adventureAccount, name, appearance, gender, policy.Id, policy.Version, Guid.NewGuid().ToString("N"));
         var intent = _adventureCreationIntent!;
         Send(AdventureOp.Create, new AdventureCreateRequest { CreationId = intent.Id, Name = intent.Name, AppearanceId = intent.Appearance,
             Gender = intent.Gender, PolicyId = intent.Policy, PolicyVersion = intent.Version });

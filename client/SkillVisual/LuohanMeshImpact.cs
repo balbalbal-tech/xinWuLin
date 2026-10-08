@@ -12,6 +12,7 @@ public partial class LuohanMeshImpact : Node3D
     private sealed record Particle(LuohanSourceData.Layer Layer, int Index, Node3D Emitter, MeshInstance3D Mesh, ShaderMaterial Material);
     private readonly List<Particle> _particles = new();
     private Node3D? _socket;
+    private ActorView? _placementTarget;
     private ArrayMesh? _mesh;
     private ImageTexture? _texture;
     private Shader? _shader;
@@ -22,14 +23,22 @@ public partial class LuohanMeshImpact : Node3D
     public int AllocatedParticleCount => _particles.Count;
     public int ZeroCapacityEmitterCount { get; private set; }
     public bool AutomaticAdvance { get; set; } = true;
-    public void Initialize(LuohanSourceData data, ActorView target)
+    public LuohanImpactPlacement Placement { get; init; } = LuohanImpactPlacement.Raw;
+    public string PlacementDiagnostic { get; private set; } = "not_initialized";
+    public void Initialize(LuohanSourceData data, ActorView target, bool applyWorldOrderCompatibility = false)
     {
         if (_initialized || !IsInsideTree()) throw new InvalidOperationException("luohan_impact_initialize_once_in_tree");
         _socket = target.ResolveSourceSocket(LuohanSourceData.HitSocket) ?? throw new InvalidDataException("luohan_original_hit_socket_missing");
+        Placement.ValidateTarget(target, _socket);
+        _placementTarget = target;
         // Source HealthComponent resets this exact child and the instantiated effect to world identity.
         _socket.GlobalBasis = Basis.Identity.Scaled(_socket.GlobalBasis.Scale);
         Reparent(_socket, false); Transform = Transform3D.Identity;
         GlobalBasis = Basis.Identity.Scaled(GlobalBasis.Scale);
+        // NEW fixed per-effect translation in the world-aligned, unit-scale root space.
+        // Only this root moves. Every original child position and authored curve is retained.
+        Position = Placement.Offset;
+        PlacementDiagnostic = Placement.Id;
         _initialized = true;
         _mesh = data.CreateMesh(); _texture = LuohanSourceData.LoadTexture();
         _shader = new Shader { Code = """
@@ -39,7 +48,16 @@ public partial class LuohanMeshImpact : Node3D
             uniform vec2 sheet_cell=vec2(0.0,2.0);
             void fragment() {
                 vec2 uv=(UV+sheet_cell)/vec2(4.0,3.0);
-                vec4 c=texture(original_texture,vec2(uv.x,1.0-uv.y));
+                vec2 atlas_uv=vec2(uv.x,1.0-uv.y);
+                // Original Unity Bilinear + mipmaps: interpolate within the nearest mip only.
+                // Isolated explicit LOD keeps the rest of the project's sampler policy unchanged.
+                // NEW Compatibility fallback: isotropic derivative footprint, not Unity's native LOD calculation.
+                vec2 texel_uv=atlas_uv*vec2(textureSize(original_texture,0));
+                vec2 dx=dFdx(texel_uv),dy=dFdy(texel_uv);
+                float lambda=0.5*log2(max(max(dot(dx,dx),dot(dy,dy)),0.00000001));
+                float max_lod=floor(log2(float(max(textureSize(original_texture,0).x,textureSize(original_texture,0).y))));
+                float source_lod=clamp(floor(lambda+0.5),0.0,max_lod);
+                vec4 c=textureLod(original_texture,atlas_uv,source_lod);
                 ALBEDO=c.rgb;
                 ALPHA=c.a;
             }
@@ -57,7 +75,11 @@ public partial class LuohanMeshImpact : Node3D
                 var mesh = new MeshInstance3D { Name = "OriginalMeshParticle_" + i, Mesh = _mesh, MaterialOverride = material,
                     CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, TopLevel = true };
                 emitter.AddChild(mesh);
-                SourceRenderOrder.Track(mesh, 0, 2, 3000, -emitter.GlobalPosition.Z, boundsCenter: true);
+                // Original EffectInstance.RestOrder sets sortingLayerName="modle", order32767.
+                // NEW: invoke those recovered values for the reconstructed world compositor.
+                // The recovered Addressable hurt path does not establish that original call.
+                SourceRenderOrder.Track(mesh, applyWorldOrderCompatibility ? 8 : 0,
+                    applyWorldOrderCompatibility ? 32767 : 2, 3000, -emitter.GlobalPosition.Z, boundsCenter: true);
                 _particles.Add(new Particle(layer, i, emitter, mesh, material));
             }
         }
@@ -69,6 +91,11 @@ public partial class LuohanMeshImpact : Node3D
         if (!double.IsFinite(delta) || delta < 0) throw new ArgumentOutOfRangeException(nameof(delta));
         if (Finished || !_initialized) return;
         if (_socket is null || !GodotObject.IsInstanceValid(_socket) || !_socket.IsInsideTree()) { Stop(); return; }
+        if (Placement.Id != LuohanImpactPlacement.RawId)
+        {
+            try { Placement.ValidateTarget(_placementTarget!, _socket); }
+            catch (InvalidDataException error) { PlacementDiagnostic = "retired:" + error.Message; Stop(); return; }
+        }
         Age += delta;
         // NEW bounded cleanup at the source timer value. Original GoLifeTime.cs has Destroy commented out.
         if (Age >= LuohanSourceData.EffectDuration) { Stop(); return; }

@@ -1,0 +1,219 @@
+{
+  "derivation": "Reconstructed arithmetic from static instructions and source, not original GS execution",
+  "teacher_rows": [
+    [
+      1,
+      40,
+      90000,
+      700
+    ],
+    [
+      2,
+      41,
+      24000,
+      700
+    ],
+    [
+      3,
+      43,
+      0,
+      700
+    ],
+    [
+      8,
+      53,
+      0,
+      700
+    ]
+  ],
+  "teacher_levels": [
+    {
+      "current_effective_level": 0,
+      "requested_effective_level": 1,
+      "player_level_threshold": 40.0,
+      "displayed_reputation": 700.0,
+      "xp": 90000,
+      "cash_check": 45000.0,
+      "cash_debit": 45000
+    },
+    {
+      "current_effective_level": 1,
+      "requested_effective_level": 2,
+      "player_level_threshold": 41.0,
+      "displayed_reputation": 700.0,
+      "xp": 90000,
+      "cash_check": 45000.0,
+      "cash_debit": 45000
+    },
+    {
+      "current_effective_level": 2,
+      "requested_effective_level": 3,
+      "player_level_threshold": 43.0,
+      "displayed_reputation": 700.0,
+      "xp": 114000,
+      "cash_check": 57000.0,
+      "cash_debit": 57000
+    },
+    {
+      "current_effective_level": 3,
+      "requested_effective_level": 4,
+      "player_level_threshold": 45.0,
+      "displayed_reputation": 700.0,
+      "xp": 162000,
+      "cash_check": 81000.0,
+      "cash_debit": 81000
+    },
+    {
+      "current_effective_level": 4,
+      "requested_effective_level": 5,
+      "player_level_threshold": 47.0,
+      "displayed_reputation": 700.0,
+      "xp": 234000,
+      "cash_check": 117000.0,
+      "cash_debit": 117000
+    },
+    {
+      "current_effective_level": 5,
+      "requested_effective_level": 6,
+      "player_level_threshold": 49.0,
+      "displayed_reputation": 700.0,
+      "xp": 330000,
+      "cash_check": 165000.0,
+      "cash_debit": 165000
+    },
+    {
+      "current_effective_level": 6,
+      "requested_effective_level": 7,
+      "player_level_threshold": 51.0,
+      "displayed_reputation": 700.0,
+      "xp": 450000,
+      "cash_check": 225000.0,
+      "cash_debit": 225000
+    },
+    {
+      "current_effective_level": 7,
+      "requested_effective_level": 8,
+      "player_level_threshold": 53.0,
+      "displayed_reputation": 700.0,
+      "xp": 594000,
+      "cash_check": 297000.0,
+      "cash_debit": 297000
+    }
+  ],
+  "linear_probes": [
+    {
+      "x": 0,
+      "column": 2,
+      "count": 4,
+      "output": null
+    },
+    {
+      "x": 1,
+      "column": 2,
+      "count": 4,
+      "output": 40.0
+    },
+    {
+      "x": 1.5,
+      "column": 2,
+      "count": 4,
+      "output": 40.5
+    },
+    {
+      "x": 2,
+      "column": 2,
+      "count": 4,
+      "output": 41.0
+    },
+    {
+      "x": 2.5,
+      "column": 2,
+      "count": 4,
+      "output": 42.0
+    },
+    {
+      "x": 3,
+      "column": 2,
+      "count": 4,
+      "output": 43.0
+    },
+    {
+      "x": 3.25,
+      "column": 2,
+      "count": 4,
+      "output": 43.5
+    },
+    {
+      "x": 4,
+      "column": 2,
+      "count": 4,
+      "output": 45.0
+    },
+    {
+      "x": 8,
+      "column": 2,
+      "count": 4,
+      "output": 53.0
+    },
+    {
+      "x": 9,
+      "column": 2,
+      "count": 4,
+      "output": null
+    },
+    {
+      "x": 4,
+      "column": 2.9,
+      "count": 4.9,
+      "output": 45.0
+    }
+  ],
+  "getter_probes": [
+    {
+      "skill_id": 1228,
+      "learned": false,
+      "entry_index": 0,
+      "returned_number": 0
+    },
+    {
+      "skill_id": 1228,
+      "learned": true,
+      "base": 1,
+      "effective": 2,
+      "get_skill_level": 2,
+      "get_skill_level_no_expend": 1,
+      "xp_from_teacher": 114000,
+      "player_level_threshold": 43
+    },
+    {
+      "skill_id": 1228,
+      "learned": true,
+      "base": 7,
+      "effective": 8,
+      "get_skill_level": 8,
+      "get_skill_level_no_expend": 7,
+      "learnskill_menu_returns_before_prompt": true
+    },
+    {
+      "skill_id": 0,
+      "returned": "nil; wrapper rejects range before native getter"
+    },
+    {
+      "skill_id": 65536,
+      "returned": "nil; wrapper rejects range before native getter"
+    },
+    {
+      "skill_id": 1228.75,
+      "integer_after_truncation": 1228
+    }
+  ],
+  "bounded_safety": {
+    "max_xp": 594000,
+    "max_cash_debit": 297000,
+    "max_pre_division_xp_product": 1008000,
+    "all_teacher_operations_exact_in_float64": true,
+    "all_linear_teacher_operations_exact_in_float32": true,
+    "no_int32_overflow_in_domain": true,
+    "assumptions": "Valid original numeric teacher rows; valid player context; effective level0..7 before learning"
+  }
+}

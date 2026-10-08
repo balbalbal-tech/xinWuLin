@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "domain": {
+    "passed": true,
+    "assertions": 192,
+    "report": "verification/ordinary-crafting/domain-report.json"
+  },
+  "tcpScheduler": {
+    "passed": true,
+    "assertions": 24,
+    "report": "verification/ordinary-crafting/host-report-r2.json",
+    "includes": "two authenticated owners sharing request ID; refund/reconnect/cold; durable output retry; growth producer dirty gate and shared reservations"
+  },
+  "earnedJourney": {
+    "passed": true,
+    "assertions": 3858,
+    "movements": 48,
+    "actual273Deaths": 6,
+    "report": "verification/ordinary-crafting/earned-journey-r1/report.json",
+    "perGenderReports": [
+      "male-earned-crafting.json",
+      "female-earned-crafting.json"
+    ],
+    "source": "fresh authenticated male and female261–278 then source manual1–8 then four owned loaves each;92 stamina; cold reload"
+  },
+  "cumulativeRegression": {
+    "passed": true,
+    "assertions": 154,
+    "scenarios": 5,
+    "report": "verification/ordinary-crafting/cumulative-regression-r1/report.json",
+    "scope": "existing cumulative source-growth and isolated whole-skill persistence regression; not a new skill acquisition proof"
+  },
+  "client": {
+    "passed": true,
+    "controllerChecks": 16,
+    "controllerReport": "validation/ordinary-crafting-client-boundary.log",
+    "maleReport": "validation/ordinary-crafting-live-male-r2/harness-report.json",
+    "femaleReport": "validation/ordinary-crafting-live-female-r2/harness-report.json",
+    "rendered": true,
+    "clientExit": 0,
+    "perGender": "real F5 mouse begin/cancel/refund/begin,close panel,pending server completion,one actual inventory item,relogin same receipt;durable98 stamina;cancelled+completed receipts",
+    "disabledControls": "ready Cancel dark;pending Make dark and Cancel active",
+    "binarySha256": "5f421754d2d8a1f6471a7026e4b5ef0e69ee9cf7ca1ee06202b7f73cb7866b3f"
+  },
+  "limits": [
+    "original GS never executed",
+    "recipe1-only",
+    "initial ownership/stamina/time bridge/singleton handling are explicit NEW policies",
+    "task282 turn-in is a separate integrated task implementation",
+    "no eating, regeneration or offline completion",
+    "not complete original life-skills parity"
+  ]
+}

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Frozen independently reviewed 660-assertion module; never rebuild or edit
+         its project from this candidate. The verification script pins this DLL. -->
+    <Reference Include="GsFoundation.PassiveRegeneration1228">
+      <HintPath>../../../candidate-gs1228-runtime-20261007/runtime/gs1228/bin/module/Release/net8.0/GsFoundation.PassiveRegeneration1228.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

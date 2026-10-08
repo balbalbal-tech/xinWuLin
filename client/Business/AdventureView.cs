@@ -10,7 +10,7 @@ internal partial class AdventureView : Node3D
     internal event Action<string, string>? Changed;
     internal Func<CancellationToken, Task>? BeforeBuild { get; set; }
     internal Func<CancellationToken, Task>? BeforePublish { get; set; }
-    private sealed record Binding(long Authentication, uint Character, int Generation, string Session);
+    private sealed record Binding(long Authentication, uint Character, int Generation, string Session, uint Appearance, string Gender);
     private Binding? _binding;
     private AdventureMovementState? _latest;
     private AdventureWorldState? _world;
@@ -26,6 +26,7 @@ internal partial class AdventureView : Node3D
     private MapLoader? _map;
     private ActorView? _player;
     private Camera3D? _camera;
+    private string _adventureDisplayName="";
     internal string Phase { get; private set; } = "hidden";
     internal bool IsReady => !_exiting && Phase == "ready" && _held is { Visible: true };
     internal uint Character => _binding?.Character ?? 0;
@@ -39,12 +40,12 @@ internal partial class AdventureView : Node3D
     internal void Apply(BusinessActorState actor, AdventureMovementState state, long authentication)
     {
         if (_exiting) return;
-        var key = new Binding(authentication, actor.CharacterId, actor.Generation, state.Session);
+        var key = new Binding(authentication, actor.CharacterId, actor.Generation, state.Session, actor.Adventure!.AppearanceId, actor.Adventure.Gender);
         if (_binding == key)
         {
             _latest = state; if (_world is null || actor.Adventure!.Revision >= _world.Self.Revision) _self = actor.Adventure; ApplyPosition(); return;
         }
-        Clear(false); _binding = key; _latest = state; _self = actor.Adventure;
+        Clear(false); _binding = key; _latest = state; _self = actor.Adventure; _adventureDisplayName=actor.Name;
         long epoch = _epoch;
         var cancellation = new CancellationTokenSource(); _loading = cancellation;
         Phase = "loading"; _activeLoads++;
@@ -60,7 +61,7 @@ internal partial class AdventureView : Node3D
         {
             var stop = cancellation.Token;
             await _serial.WaitAsync(stop); entered = true;
-            var assets = await Task.Run(() => { var map = StationAssets.Verify(project, stop); TrainingAssets.Verify(project, stop); AdventureNpcAssets.Verify(project, stop); return map; }, stop);
+            var assets = await Task.Run(() => { var map = StationAssets.Verify(project, stop); AdventureAvatarAssets.Verify(project,key.Appearance,key.Gender,stop); AdventureAvatarAssets.Verify(project,1011,"male",stop); AdventureAvatarAssets.Verify(project,10212,"female",stop); AdventureNpcAssets.Verify(project, stop); return map; }, stop);
             if (BeforeBuild is { } before) await before(stop);
             stop.ThrowIfCancellationRequested(); if (!Current(key, epoch)) return;
             candidate = new Node3D { Name = "AdventureCandidate", Visible = false }; AddChild(candidate); CreatedScenes++;
@@ -68,7 +69,8 @@ internal partial class AdventureView : Node3D
             var map = new MapLoader(); candidate.AddChild(map); map.LoadMap(assets.MapPath);
             if (map.MapId != 10025) throw new InvalidDataException("adventure_map_mismatch");
             var player = new ActorView(); candidate.AddChild(player);
-            player.Initialize(key.Character, name, TrainingAssets.Model, Colors.White, nativePresentation: true);
+            player.Initialize(key.Character, name, AdventureAvatarAssets.Model(key.Appearance,key.Gender), Colors.White, nativePresentation: true);
+            AdventureAvatarAssets.VerifyLoaded(player,key.Appearance,key.Gender);
             AddName(player, name, Colors.White);
             var camera = new Camera3D { Name = "AdventureCamera", Projection = Camera3D.ProjectionType.Orthogonal, Size = 7, Near = .001f, Far = 20.001f, RotationDegrees = new(-90, 0, 0), Current = false }; candidate.AddChild(camera);
             if (BeforePublish is { } pending) await pending(stop);
@@ -76,7 +78,7 @@ internal partial class AdventureView : Node3D
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             stop.ThrowIfCancellationRequested(); if (!Current(key, epoch)) return;
             _held = candidate; candidate = null; _map = map; _player = player; _camera = camera;
-            _held.Name = "AdventureQuanzhou"; ApplyPosition(snap: true); _held.Visible = true; camera.Current = true; Phase = "ready"; SyncWorldActors();
+            _held.Name = "AdventureQuanzhou"; ApplyPosition(snap: true); _held.Visible = true; camera.Current = true; Phase = "ready"; SyncWorldActors(); SyncStarterTraining(); SyncNoviceHunting();
             Changed?.Invoke(Phase, "泉州 · 点击地面寻路行走；Esc 返回角色列表");
         }
         catch (OperationCanceledException) { }
@@ -106,7 +108,8 @@ internal partial class AdventureView : Node3D
         if (_latest is not { } state || _player is null || _map is null || _camera is null) return;
         _player.UpdateState(_map.RenderActorPosition(state.Position), state.Moving, _self?.Hp <= 0, snap);
         if (state.Moving) _player.FacePoint(_map.RenderActorPosition(state.Destination));
-        if (snap) _camera.Position = new(_player.Position.X, _player.Position.Y + 14.001f, _player.Position.Z);
+        if (snap) { Vector3 focus=ActiveSkillCameraFocus(_player.Position);
+            _camera.Position = new(focus.X, focus.Y + 14.001f, focus.Z); }
     }
     internal void ApplyWorld(AdventureWorldState world)
     {
@@ -127,12 +130,13 @@ internal partial class AdventureView : Node3D
         { ReleaseScene(_others[id].Actor); _others.Remove(id); }
         foreach (var state in world.Players.Where(p => p.CharacterId != Character))
         {
-            if (_others.TryGetValue(state.CharacterId, out var old) && old.Generation != state.CharacterGeneration)
+            if (_others.TryGetValue(state.CharacterId, out var old) && (old.Generation != state.CharacterGeneration || old.Actor.ModelPath != AdventureAvatarAssets.Model(state.AppearanceId,state.Gender)))
             { ReleaseScene(old.Actor); _others.Remove(state.CharacterId); }
             if (!_others.TryGetValue(state.CharacterId, out var shown))
             {
                 var actor = new ActorView(); _held.AddChild(actor);
-                actor.Initialize(state.CharacterId, state.Name, TrainingAssets.Model, Colors.White, nativePresentation: true);
+                actor.Initialize(state.CharacterId, state.Name, AdventureAvatarAssets.Model(state.AppearanceId,state.Gender), Colors.White, nativePresentation: true);
+                AdventureAvatarAssets.VerifyLoaded(actor,state.AppearanceId,state.Gender);
                 AddName(actor, state.Name, Colors.White); shown = (state.CharacterGeneration, actor); _others.Add(state.CharacterId, shown);
             }
             shown.Actor.UpdateState(_map.RenderActorPosition(state.Position), state.Moving, state.Hp <= 0);
@@ -145,7 +149,7 @@ internal partial class AdventureView : Node3D
             if (!_npcs.TryGetValue(state.Key, out var npc))
             {
                 npc = new ActorView(); _held.AddChild(npc);
-                uint sourceId = state.ModelResource switch { "npc_10045" => 24849u, "npc_10069" => 24834u, "npc_10075" => 24859u, "npc_10124" => 24836u, "npc_10088" => 24860u, _ => CityTourNpcAssets.SourceSpawnId(state.ModelResource) };
+                uint sourceId = state.ModelResource switch { "npc_10045" => 24849u, "npc_10069" => 24834u, "npc_10075" => 24859u, "npc_10124" => 24836u, "npc_10088" => 24860u, _ => StarterTownNpcAssets.IsTownModel(state.ModelResource) ? StarterTownNpcAssets.SourceSpawnId(state.ModelResource) : CityTourNpcAssets.SourceSpawnId(state.ModelResource) };
                 npc.Initialize(sourceId, state.Name, "res://assets/characters/" + state.ModelResource + ".gltf", Colors.LightGreen, nativePresentation: true);
                 if (state.ModelResource == "npc_10045") npc.SetSourceProps(null, new NativeModelState { ModelId = 3035, ResourceName = "wea_npc_10040_spear", ModelPath = "res://assets/characters/wea_npc_10040_spear.gltf" });
                 if (state.ModelResource == "npc_10093") npc.SetSourceProps(null, new NativeModelState { ModelId = 3069, ResourceName = "wea_npc_10093_spear", ModelPath = "res://assets/characters/wea_npc_10093_spear.gltf" });
@@ -157,7 +161,10 @@ internal partial class AdventureView : Node3D
     public override void _Process(double delta)
     {
         if (!IsReady || _camera is null || _player is null) return;
-        _camera.Position = new(_player.Position.X, _player.Position.Y + 14.001f, _player.Position.Z);
+        Vector3 focus=ActiveSkillCameraFocus(_player.Position);
+        _camera.Position = new(focus.X, focus.Y + 14.001f, focus.Z);
+        UpdateActiveSkillLabelPosition();
+        ProcessStarterTrainingVisual(delta); ProcessNoviceHuntingVisual(delta);
     }
     internal Vector2? ScreenPoint(Vec3 position) => IsReady && _camera is not null && _map is not null ? _camera.UnprojectPosition(_map.RenderActorPosition(position)) : null;
     internal bool TryDestination(Vector2 screen, out Vec3 destination)
@@ -180,6 +187,8 @@ internal partial class AdventureView : Node3D
     }
     private void DropHeld()
     {
+        ClearActiveSkill();
+        ClearStarterTraining(); ClearNoviceHunting();
         _player = null; _map = null; _camera = null; _others.Clear(); _npcs.Clear();
         if (_held is not null) { ReleaseScene(_held); _held = null; ReleasedScenes++; }
     }

@@ -1,0 +1,41 @@
+{
+  "schema": "luohan-bounded-pixel-review-v1",
+  "checkedUtc": "2026-10-07T22:08:14.888169+00:00",
+  "video": {
+    "file": "luohan-level7-whole-cast-realtime-r2.mp4",
+    "bytes": 7520553,
+    "sha256": "ace7748fd3bfb73d4f1b3131f08302d1e3620b361b6b221467db050039ec3e53",
+    "frames": 453,
+    "fps": "30/1",
+    "durationSeconds": 15.1
+  },
+  "proofSha256": "ed1310b62e60d5373a39c16e37e0155b0da71cff2717b18912a83165961e69bc",
+  "frameMappingSha256": "65b8066a07ec925a4060ae3142aa543b17e83fd72fd312c66a09d2c693bdc3f7",
+  "inspectedNativeOutputFrames": [
+    0,
+    42,
+    226,
+    227,
+    269,
+    452
+  ],
+  "result": "PASS_FOR_LABELLED_COMPATIBILITY_DEMONSTRATION",
+  "observed": [
+    "Original scene and player/target meshes visible",
+    "Primary attack animation and impact visible in both chapters",
+    "Target damage and final corpse state visible",
+    "Chapter labels distinguish 177 and replacement 178",
+    "NEW timing and positional compensation and missing original child visuals are disclosed on video",
+    "No login form, terminal, password, ticket or fixture save is present in the reviewed delivery frames"
+  ],
+  "limits": [
+    "This is not full original skill fidelity acceptance",
+    "177/178 child stages are logical effects with generic target hurt/death; original child presentation is not proven",
+    "NEW timing and fixed presentation offset remain explicitly configurable compatibility policies",
+    "Original full-skill completion count remains zero",
+    "No claim of exact original Unity visual output or wall-clock performance equivalence",
+    "The earlier perceived text-loss defect was not supported by stable-region pixel metrics; no such repair is claimed"
+  ],
+  "unchangedSourceProof": true,
+  "externalWrites": false
+}

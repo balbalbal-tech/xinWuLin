@@ -7,7 +7,8 @@ public static class AdventureOp
     public const ushort CreationCatalogRequest=2000, CreationCatalog=2001, Create=2002,
         CreateResult=2003, WorldRequest=2004, World=2005;
 }
-public sealed record AdventureCreationChoice(uint AppearanceId,string Gender,string Name);
+public sealed record AdventureCreationChoice(uint AppearanceId,string Gender,string Name,
+    string PolicyId = "", int PolicyVersion = 0, string PolicySha256 = "");
 public sealed record AdventureCreationCatalog : Versioned
 {
     public bool Enabled{get;init;} public bool CanCreate{get;init;} public string Code{get;init;}="";

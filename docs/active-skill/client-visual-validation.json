@@ -1,0 +1,71 @@
+{
+  "status": "bounded-first-stage-real-server-original-asset-presentation-passed",
+  "completeOriginalActiveSkills": 0,
+  "sourceProfileSha256": "b0ac4c3b1d793bbc29447684b48870eabf932cd7605e944017c0b1a397f6ccf0",
+  "clientDllSha256": "8ef96e38a85b8246a680cdf0445b310422c69dda50d412bd2f4de35ada4111fb",
+  "hostDllSha256": "24773e7f0109b490bfdecf3a67eac83390094628e6c69d4e07e424ff8f48c822",
+  "tests": {
+    "sourceIndependentChecks": 93,
+    "sameFinalDllOriginalComponentRender": 183,
+    "pureEnvelopeChecks": 31,
+    "realProductionClientChecks": 21,
+    "realFaultClientChecks": 21
+  },
+  "normalEvidence": "client/QA/active-skill-results-20261007/live-r2",
+  "faultEvidence": "client/QA/active-skill-results-20261007/fault-r2",
+  "componentEvidence": "client/QA/active-skill-results-20261007/component-r3",
+  "durableAuthority": {
+    "characterId": 1,
+    "targetHp": 0,
+    "targetLifecycle": "dead",
+    "gas": 7,
+    "lastEventId": 14,
+    "saveSha256": "880b6d4175da33176f403dc6b043a05c9e80189132f616bc1457a45cb912a361"
+  },
+  "video": {
+    "file": "deliverables/罗汉拳一级主段·真实联机演示.mp4",
+    "bytes": 1594447,
+    "sha256": "2364b73b75d2d885c5cbd42138ff5de94fffa24506f36d09b332bc6120f0ca4c",
+    "seconds": 24.24,
+    "frames": 60,
+    "encoding": "H264 VFR using exact captured wall-clock frame intervals; one bottom pixel padded to even height; no synthetic interpolation"
+  },
+  "visualReview": {
+    "originalChantVisible": true,
+    "dedicatedOriginalMeshVfxVisible": true,
+    "originalMonsterHurtVisible": true,
+    "originalMonsterDeathAndTerminalPoseVisible": true,
+    "sampleFrames": [
+      "live-r2/frames/000007.png",
+      "live-r2/frames/000009.png",
+      "live-r2/frames/000031.png"
+    ],
+    "sourceOffsetWorldError": 0,
+    "worldCompositing": "NEW dispatch of recovered EffectInstance.RestOrder modle/order32767 using established Godot actor model-layer8; low-level source mode retains prefab0/2"
+  },
+  "fault": {
+    "realBeforeReplaceFailures": 2,
+    "unsavedStatePrefixes": 2,
+    "actualUiWarningBindings": 2,
+    "sameEventSaveRecoveries": 2,
+    "casts": 3,
+    "damage": 3,
+    "hurt": 3,
+    "death": 1,
+    "independentWarningRasterFrameCaptured": false,
+    "limitation": "Both unsaved prefixes recovered in the same client processing frame (approximately0.3–1.8ms); actual Control text/visibility/disabled-button bindings were verified, not a separate human-visible warning screenshot",
+    "faultFlagRemovedAndStopFileSignalled": true,
+    "noProductionFaultOpcode": true
+  },
+  "retainedFailures": {
+    "live-r1": "Gameplay/controller passed but original VFX occluded by world; explicitly NOT visual acceptance",
+    "fault-r1": "Runner failed to recognize test helper JSON ready message; no client connected, readiness/cleanup fixed before fault-r2"
+  },
+  "remainingBoundaries": [
+    "NEW GS35L1 primary-stage to Unity11069 compatibility; native177/178 stages not supplied",
+    "Explicit mature male isolated QA profile, ordinary acquisition and female binding not admitted",
+    "NEW world-order dispatch, raw-key .4666667 endpoint and1.5s cleanup policies",
+    "Native Unity scheduler/floating point and original full GS gameplay are not certified identical",
+    "Sound and all-level/full-skill acceptance remain incomplete"
+  ]
+}

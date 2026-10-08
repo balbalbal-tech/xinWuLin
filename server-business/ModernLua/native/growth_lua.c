@@ -104,15 +104,21 @@ static int invoke(lua_State *L){
     if(!r->timer)lua_pushnumber(L,(lua_Number)r->new_level);
     lua_call(L,r->timer?0:1,0);return 0;
 }
-static int run_entry(growth_lua *r,int64_t player,int32_t new_level,int timer){
+static int run_entry(growth_lua *r,int64_t player,int32_t new_level,int timer,int ordinary){
     if(!r||r->active||r->loaded!=1||player<=0||(!timer&&(new_level<2||new_level>99)))return -1;
-    r->active=1;r->player=player;r->entry=timer?"OnTimer":"OnLevelUp";r->new_level=new_level;r->timer=timer;r->remaining=r->budget;r->error[0]=0;
+    r->active=1;r->player=player;r->entry=timer?"OnTimer":"OnLevelUp";r->new_level=ordinary?new_level-1:new_level;r->timer=timer;r->remaining=r->budget;r->error[0]=0;
     lua_sethook(r->L,hook,LUA_MASKCOUNT,100);lua_pushcfunction(r->L,invoke);int status=lua_pcall(r->L,0,0,0);
     lua_sethook(r->L,NULL,0,0);if(status!=LUA_OK)capture(r,status);lua_settop(r->L,0);
     r->active=0;r->player=0;r->entry=NULL;r->new_level=0;r->timer=0;return status;
 }
-EXPORT int growth_lua_run_level_up(growth_lua *r,int64_t player,int32_t new_level){return run_entry(r,player,new_level,0);}
-EXPORT int growth_lua_run_timer(growth_lua *r,int64_t player){return run_entry(r,player,0,1);}
+EXPORT int growth_lua_run_level_up(growth_lua *r,int64_t player,int32_t new_level){return run_entry(r,player,new_level,0,0);}
+EXPORT int growth_lua_run_timer(growth_lua *r,int64_t player){return run_entry(r,player,0,1,0);}
+/* NEW ordinary entry preserves the source previousLevel argument. Legacy entry stays unchanged. */
+EXPORT int growth_lua_run_ordinary_level_up(growth_lua *r,int64_t player,int32_t target_level){
+    if(target_level<2||target_level>12)return -1;
+    return run_entry(r,player,target_level,0,1);
+}
+EXPORT int growth_lua_ordinary_api_version(void){return 1;}
 /* Pure startup probe: no VM, script or host operation. */
 EXPORT int growth_lua_api_version(void){return 1;}
 EXPORT const char *growth_lua_error(growth_lua *r){return r?r->error:"growth_invalid_runtime";}

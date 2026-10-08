@@ -22,7 +22,7 @@ public sealed partial class BusinessServer
     private sealed record StarterMenuSession(string Token, uint CharacterId, int Generation, long Revision,
         AdventurePosition Position, AdventureNavigationNpc Npc, long Started, long ExpiresUnixMs);
 
-    private static bool StarterStoryOpcode(ushort opcode) => opcode is >= StarterStoryOp.StateRequest and <= StarterStoryOp.Close;
+    private static bool StarterStoryOpcode(ushort opcode) => opcode is >= StarterStoryOp.StateRequest and <= StarterStoryOp.Close or StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband;
     private string? StarterStoryAdmission(StarterStoryCaller caller)
     {
         if (!_starterStoryEnabled || _starterStory is null) return "starter_not_enabled";
@@ -42,7 +42,7 @@ public sealed partial class BusinessServer
         var movement = _adventureMovement?.State(caller.CharacterId, caller.OwnerToken);
         if (movement is null) return "starter_movement_session_required";
         if (!movement.Saved) return "starter_existing_save_pending";
-        if (movement.Moving) return "starter_movement_active";
+        if (movement.Moving || _starterStory?.StarterTrainingEnabled == true && _adventureMovement?.IsFullyStopped(caller.CharacterId, caller.OwnerToken) != true) return "starter_movement_active";
         return null;
     }
     private StarterStoryCaller? StarterCaller(Peer peer)
@@ -61,6 +61,8 @@ public sealed partial class BusinessServer
             StarterStoryOp.Accept or StarterStoryOp.Finish => Read<StarterStoryTaskRequest>(packet),
             StarterStoryOp.Equip or StarterStoryOp.Unequip => Read<StarterStoryEquipmentRequest>(packet),
             StarterStoryOp.Close => Read<StarterStoryCloseRequest>(packet),
+            StarterStoryOp.TeacherOther => Read<StarterStoryCommand>(packet),
+            StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband => Read<StarterTownTeamRequest>(packet),
             _ => throw new InvalidOperationException("starter_opcode")
         };
         var caller = StarterCaller(peer);
@@ -82,12 +84,32 @@ public sealed partial class BusinessServer
             // A new open invalidates the previous conversation even if it fails.
             _starterMenus.Remove(peer.Id);
             var view = _starterStory!.View(caller!);
-            var npc = _starterStory!.NpcBindings.SingleOrDefault(n => n.Key == open.NpcKey && _starterStory.OffersNpc(n.Key));
+            var npc = _starterStory!.NpcBindingsFor(_store.State.AdventurePlayers[caller!.CharacterId].Gender).SingleOrDefault(n => n.Key == open.NpcKey && _starterStory.OffersNpc(n.Key));
             code = view is null ? "starter_actor_unavailable" : open.ExpectedRevision != view.Revision ? "starter_revision_stale" :
                 npc is null ? "starter_npc_unsupported" : !_starterStory!.CanContact(_store.State.AdventurePlayers[caller!.CharacterId].Position, npc.Key)
                 ? "starter_npc_contact_required" : null;
             if (code is null) CreateStarterMenu(peer, caller!, npc!);
             SendStarterReply(peer, packet.Opcode, requestId, code is null, code ?? "", caller); return;
+        }
+        if (request is StarterTownTeamRequest team)
+        {
+            var teamResult = _starterStory!.ChangeSoloTeam(caller!, packet.Opcode == StarterStoryOp.TeamCreate, team.OperationId, team.ExpectedRevision);
+            StarterMenuSession? held = null;
+            if (_starterMenus.TryGetValue(peer.Id, out var oldMenu)) held = oldMenu;
+            if (teamResult.Accepted)
+            {
+                InvalidateStarterSessions(peer);
+                if (held is not null && _starterStory.CanContact(_store.State.AdventurePlayers[caller!.CharacterId].Position, held.Npc.Key)) CreateStarterMenu(peer, caller!, held.Npc);
+            }
+            SendStarterReply(peer, packet.Opcode, requestId, teamResult.Accepted, teamResult.Code, caller, teamResult.Saved,
+                teamResult.Effects.Select(e => new StoryEffect(e.Kind, e.SourceId, e.Before, e.After, e.Detail)).ToArray());
+            if (teamResult.Accepted)
+            {
+                var capture = peer.Capture; peer.Capture = null;
+                try { PublishStarterStoryChanged(peer); PublishStarterTrainingChanged(peer); PublishNoviceHuntingChanged(peer); State(peer, ""); PublishAdventureWorlds(); }
+                finally { peer.Capture = capture; }
+            }
+            return;
         }
         var command = (StarterStoryCommand)request;
         StarterMenuSession? session = null;
@@ -105,12 +127,14 @@ public sealed partial class BusinessServer
             StarterStoryTaskRequest task => _starterStory!.Finish(caller!, session!.Npc.Key, task.TaskId, task.ExpectedRevision),
             StarterStoryEquipmentRequest item when packet.Opcode == StarterStoryOp.Equip => _starterStory!.Equip(caller!, item.InstanceId, item.ItemGeneration, item.EquipmentSlot, item.ExpectedRevision),
             StarterStoryEquipmentRequest item => _starterStory!.Unequip(caller!, item.InstanceId, item.ItemGeneration, item.EquipmentSlot, item.ExpectedRevision),
+            StarterStoryCommand other when packet.Opcode == StarterStoryOp.TeacherOther => _starterStory!.TeacherOther(caller!, session!.Npc.Key, other.ExpectedRevision),
             _ => throw new InvalidOperationException("starter_command")
         };
         if (result.Accepted)
         {
             _starterInventories.Remove(peer.Id);
             _starterMenus.Remove(peer.Id);
+            _starterTrainingSessions.Remove(peer.Id); _noviceHuntingSessions.Remove(peer.Id);
             if (session is not null) CreateStarterMenu(peer, caller!, session.Npc);
         }
         // The accepted result is enqueued before every changed/business/world snapshot.
@@ -119,7 +143,7 @@ public sealed partial class BusinessServer
         if (result.Accepted)
         {
             var capture = peer.Capture; peer.Capture = null;
-            try { PublishStarterStoryChanged(peer); State(peer, ""); PublishAdventureWorlds(); }
+            try { PublishStarterStoryChanged(peer); PublishStarterTrainingChanged(peer); PublishNoviceHuntingChanged(peer); State(peer, ""); PublishOrdinaryGrowthChanged(peer); PublishAdventureWorlds(); }
             finally { peer.Capture = capture; }
         }
     }
@@ -151,14 +175,15 @@ public sealed partial class BusinessServer
         if (!_starterMenus.TryGetValue(peer.Id, out var held) || StarterMenuCode(peer, caller, held.Token, held.Revision, out _) is not null) return null;
         var view = _starterStory?.View(caller, held.Npc.Key);
         return view is null ? null : new(held.Token, held.CharacterId, held.Generation, held.Revision, held.Npc.Key,
-            held.Npc.Name, held.Npc.UnitySpawnId, held.Npc.UnityEntryId, held.ExpiresUnixMs, view.Tasks.Select(ProjectStarterTask).ToArray());
+            held.Npc.Name, held.Npc.UnitySpawnId, held.Npc.UnityEntryId, held.ExpiresUnixMs, view.Tasks.Select(task => ProjectStarterMenuTask(task, held.Npc.Key, view.StarterTown is not null)).ToArray());
     }
+    private string StarterStorySwitchPolicy => !_starterStoryEnabled ? "original-switch-unknown" : _starterStory?.NoviceHuntingEnabled == true ? "new-explicit-starter261-282-enable-v1" : _starterStory?.StarterTownEnabled == true ? "new-explicit-starter261-278-enable-v1" : StarterTrainingEnabled ? "new-explicit-starter261-273-enable-v1" : _starterStory?.CityTourEnabled == true ? "new-explicit-starter261-272-enable-v1" : "new-explicit-starter261-263-enable-v1";
     private void SendStarterReply(Peer peer, ushort opcode, string requestId, bool accepted, string code,
         StarterStoryCaller? caller, bool saved = true, IReadOnlyList<StoryEffect>? effects = null)
     {
         var view = caller is null ? null : _starterStory?.View(caller);
         Send(peer, StarterStoryOp.Reply, new StoryReply { RequestId = requestId, RequestOpcode = opcode,
-            Enabled = _starterStoryEnabled, SwitchPolicy = _starterStoryEnabled ? _starterStory?.CityTourEnabled == true ? "new-explicit-starter261-272-enable-v1" : "new-explicit-starter261-263-enable-v1" : "original-switch-unknown",
+            Enabled = _starterStoryEnabled, SwitchPolicy = StarterStorySwitchPolicy,
             Accepted = accepted, Code = code, Saved = saved && AllBusinessSaved, State = view is null ? null : ProjectStarterState(view),
             Menu = caller is null ? null : CurrentStarterMenu(peer, caller),
             InventoryContext = caller is null || view is null ? null : CurrentStarterInventory(peer, caller), Effects = effects ?? [] });
@@ -170,7 +195,7 @@ public sealed partial class BusinessServer
         var view = _starterStory?.View(caller);
         var capture = peer.Capture; peer.Capture = null;
         try { Send(peer, StarterStoryOp.Changed, new StoryReply { RequestOpcode = StarterStoryOp.Changed,
-            Enabled = _starterStoryEnabled, SwitchPolicy = _starterStoryEnabled ? _starterStory?.CityTourEnabled == true ? "new-explicit-starter261-272-enable-v1" : "new-explicit-starter261-263-enable-v1" : "original-switch-unknown",
+            Enabled = _starterStoryEnabled, SwitchPolicy = StarterStorySwitchPolicy,
             Accepted = view is not null, Saved = AllBusinessSaved, State = view is null ? null : ProjectStarterState(view),
             Menu = CurrentStarterMenu(peer, caller),
             InventoryContext = view is null ? null : CurrentStarterInventory(peer, caller) }); }
@@ -196,7 +221,7 @@ public sealed partial class BusinessServer
     }
     private void InvalidateStarterSessions(Peer peer)
     {
-        _starterMenus.Remove(peer.Id); _starterInventories.Remove(peer.Id);
+        _starterMenus.Remove(peer.Id); _starterInventories.Remove(peer.Id); _starterTrainingSessions.Remove(peer.Id); _noviceHuntingSessions.Remove(peer.Id);
     }
     private void ExpireStarterSessions()
     {
@@ -242,10 +267,14 @@ public sealed partial class BusinessServer
     private static StarterStoryTaskState ProjectStarterTask(StarterStoryTaskView task) => new(task.TaskId, task.Name,
         task.FromNpcKey, task.ToNpcKey, task.Accepted, task.Completed, task.ObjectiveMet, task.CanAccept, task.CanFinish,
         task.AcceptCode, task.FinishCode, task.AcceptDialogue, task.FinishDialogue);
+    // NEW bounded projection keeps exact current-contact dialogue while avoiding
+    // two copies of every dialogue in the unchanged65531-byte framing budget.
+    private static StarterStoryTaskState ProjectStarterMenuTask(StarterStoryTaskView task, string npcKey, bool town) => !town ? ProjectStarterTask(task) :
+        ProjectStarterTask(task) with { AcceptDialogue = task.FromNpcKey == npcKey ? task.AcceptDialogue : [], FinishDialogue = task.ToNpcKey == npcKey ? task.FinishDialogue : [] };
     private static StarterStoryState ProjectStarterState(StarterStoryView view) => new(view.CharacterId, view.Generation,
         view.Revision, view.Level, view.Experience, view.Cash, view.FreeCells, view.CurrentWeight, view.MaximumWeight,
-        view.Task3359, view.Task3378, view.Tasks.Select(ProjectStarterTask).ToArray(), view.Items.Select(item =>
+        view.Task3359, view.Task3378, view.Tasks.Select(task => view.StarterTown is null ? ProjectStarterTask(task) : ProjectStarterTask(task) with { AcceptDialogue = [], FinishDialogue = [] }).ToArray(), view.Items.Select(item =>
             new StarterStoryItemState(item.InstanceId, item.Generation, item.Genre, item.Detail, item.Particular, item.Name,
                 item.Quantity, item.BagCell, item.EquipmentSlot, item.Weight, item.RequiredLevel, item.SourceCatalogSha256)).ToArray(),
-        view.MainTaskNew1B, view.SourceCatalogSha256, view.PolicyId, view.MainTaskNew6B, view.InventoryVersion);
+        view.MainTaskNew1B, view.SourceCatalogSha256, view.PolicyId, view.MainTaskNew6B, view.InventoryVersion) { StarterTraining = view.StarterTraining, StarterTown = view.StarterTown, NoviceHunting = view.NoviceHunting };
 }

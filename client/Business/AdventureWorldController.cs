@@ -49,7 +49,7 @@ public partial class BusinessMain
         if (!AdventureEnvelope.TryWorld(packet, out var world) || !_inAdventure || !_authenticated || _leaving || _selected == 0 ||
             _cachedBusinessState is not { } actor || _adventureMovement is not { } movement || world.CharacterId != _selected ||
             world.CharacterGeneration != actor.Generation || world.Movement is not { } ownMovement || ownMovement.CharacterId != _selected ||
-            ownMovement.CharacterGeneration != actor.Generation || ownMovement.Session != movement.Session || world.Self.PolicySha256 != actor.Adventure?.PolicySha256) return;
+            ownMovement.CharacterGeneration != actor.Generation || ownMovement.Session != movement.Session || !AdventureEnvelope.SamePlayerIdentity(world.Self,actor.Adventure)) return;
         if (world.RequestId.Length == 0)
         { if (_adventureWorld is null || world.Sequence <= _adventureWorld.Sequence) return; }
         else if (world.RequestId != _pendingAdventureWorld || _pendingAdventureWorldEpoch != _adventureEpoch ||
@@ -57,6 +57,7 @@ public partial class BusinessMain
             !Match(world.RequestId, AdventureOp.WorldRequest, out var pending) || pending.Character != _selected) return;
         if (_adventureWorld is { } prior && (world.Sequence < prior.Sequence || world.Self.Revision < prior.Self.Revision)) return;
         if (world.RequestId.Length > 0) { _pending.Remove(world.RequestId); _pendingAdventureWorld = null; }
+        world = OrdinaryGrowthWorldObserved(world);
         _adventureWorld = world;
         // World polling can establish a recovered persistence state even if no
         // position tick occurred. Keep command ownership and busy untouched.
@@ -70,6 +71,7 @@ public partial class BusinessMain
         }
         _ui.UpdateAdventurePlayer(world.Self);
         StarterStoryMovementObserved();
+        StarterTrainingMovementObserved(); NoviceHuntingMovementObserved();
         if (!WantedEnvelopeProbeOnly) _adventure.ApplyWorld(world);
     }
     private void AdventureWorldActionFailure(ActionResult result)

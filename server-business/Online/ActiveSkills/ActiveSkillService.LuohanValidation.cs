@@ -1,0 +1,147 @@
+using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.Shared;
+namespace Jianxia2.BusinessHost.ActiveSkills;
+
+internal sealed partial class ActiveSkillService
+{
+    private static void RequireWhole([System.Diagnostics.CodeAnalysis.DoesNotReturnIf(false)] bool condition,string code){if(!condition)throw new InvalidDataException("luohan_"+code);}
+    private static void ValidateWholeProfile(LuohanQaProfile p)
+    {
+        RequireWhole(p is not null&&p.Policy==LuohanWholePolicy.Id&&p.ProbabilityRngContract=="source-u32-lcg-3877-29573-v1"&&p.SubRngContract=="retained-three-byte-sub-rng-v1"&&p.LevelPolicy=="new-root-frozen-child-current-level-v1","profile");
+        RequireWhole(p!.Attack is >=1 and <=1000&&p.Hit is >=0 and <=10000&&p.Dodge is >=0 and <=10000&&
+            p.FixedDefense is >=0 and <=10000&&p.PercentDefense is >=0 and <=100&&p.Penetration is >=0 and <=100&&
+            p.EffectiveLevelDifference is >=-10 and <=10&&p.GasPercent is >=0 and <=100&&p.GasReduction is >=0 and <=100&&
+            p.SubAttribute9f is >=-1000 and <=1000&&p.SubAdd105 is >=-1000 and <=1000&&p.SubAddE3 is >=-1000 and <=1000&&
+            p.SubRecordSigned16 is >=short.MinValue and <=short.MaxValue&&p.SubByteBonus is >=0 and <=255&&
+            p.FetterImmunity is 0 or 1&&p.TargetMaxHp is >=1 and <=10000,"profile_domain");
+        var c=p.Clock;
+        RequireWhole(c is not null&&c.Version=="new-luohan-clock-cleanup-v1"&&c.FirstImpactMs is >=1 and <=10000&&c.MainSpacingMs is >=1 and <=10000&&
+            c.ChildOneMainMs>c.FirstImpactMs&&c.ChildTwoMainMs>c.FirstImpactMs+c.MainSpacingMs&&c.ChildTwoMainMs<=30000&&
+            c.ChildOneMainMs<=c.ChildTwoMainMs&&c.CooldownMs>=c.ChildTwoMainMs&&c.CooldownMs<=60000&&c.FetterMs is >=1 and <=60000,"new_clock_domain");
+        for(int l=1;l<=7;l++)foreach(int skill in new[]{35,177,178})_ = LuohanSource.Resolve(LuohanSource.Row(skill,l),p,p.TargetMaxHp,1);
+    }
+    private static void ValidateWholeOwner(OnlineState state,uint id,StoredActiveSkillOwner s)
+    {
+        var w=s.Whole!;ValidateWholeProfile(w.Profile);var q=w.Profile;
+        RequireWhole(w.InitialByteSeed<=0xffffff&&w.ByteSeed<=0xffffff,"byte_seed_domain");
+        RequireWhole(s.CharacterId==id&&s.Policy==LuohanWholePolicy.Id&&s.Provenance==LuohanWholePolicy.Provenance&&
+            state.Characters.TryGetValue(id,out var c)&&c.Account.StartsWith("qa35_",StringComparison.Ordinal)&&
+            state.AdventurePlayers.ContainsKey(id)&&state.Gameplay.Actors.ContainsKey(id)&&!state.CombatSkills.ContainsKey(id),"owner");
+        var p=state.AdventurePlayers[id];var a=state.Gameplay.Actors[id];var t=s.Target;
+        RequireWhole(s.Generation==p.CharacterGeneration&&s.Generation==a.Generation&&s.Revision is >=1 and <=1000000&&
+            s.Revision<=3+16*s.LastCastSequence&&s.InitialGas is >=0 and <=10&&s.LastCastSequence is >=0 and <=32&&
+            s.Learned is{Count:2}&&s.Learned.GetValueOrDefault(34) is{Id:34,BaseLevel:1,EffectiveLevel:1}&&
+            s.Learned.GetValueOrDefault(35) is{Id:35,BaseLevel:>=1 and <=7,EffectiveLevel:>=1 and <=7}&&
+            p.CombatResources is{Policy:LuohanWholePolicy.Id,MaxGas:10}&&p.CombatResources.GasReductionSlot10e==q.GasReduction&&
+            s.Casts is{Count:0}&&w.Casts is not null&&w.Casts.Count==s.LastCastSequence&&s.Events is not null&&s.Events.Count<=128,"owner_schema");
+        RequireWhole(t is not null&&t.Id==3_500_000_000L+id&&t.Generation==1&&t.Revision>=1&&t.Revision<=3+16*s.LastCastSequence&&
+            t.ModelResource==10001&&t.MaxHp==q.TargetMaxHp&&t.Hp>=0&&t.Hp<=t.MaxHp&&AdventureInitialPolicy.PositionDomain(t.Position)&&
+            t.Lifecycle==(!w.TargetPresent?"despawned":t.Hp==0?"dead":"alive")&&t.Fetters is not null&&t.Fetters.Count<=96&&
+            t.FetterCount==t.Fetters.Count&&t.StateFlags==(t.FetterCount==0?0:2)&&t.FetterDeadlineMs==(t.Fetters.Count==0?0:t.Fetters.Max(f=>f.DeadlineMs))&&
+            (t.Hp>0&&w.TargetPresent||t.Fetters.Count==0),"target");
+        RequireWhole(w.TargetLifecycle is not null&&w.TargetLifecycle.Count<=2&&w.TargetLifecycle.Select(x=>x.Reason).Distinct().Count()==w.TargetLifecycle.Count&&
+            w.ExternalTargetDeath==w.TargetLifecycle.Any(x=>x.Reason=="external_target_death")&&w.TargetPresent==!w.TargetLifecycle.Any(x=>x.Reason=="target_despawned")&&
+            w.TargetLifecycle.All(x=>x.ServerTimeMs>=0&&x.HpBefore>=0&&x.HpBefore<=q.TargetMaxHp&&x.HpAfter==(x.Reason=="external_target_death"?0:x.HpBefore)&&
+                x.Reason is "external_target_death" or "target_despawned"&&(x.PendingCastId==""||w.Casts!.Any(c=>c.CastId==x.PendingCastId&&c.TerminalReason==x.Reason))),"target_lifecycle_receipts");
+        int hp=q.TargetMaxHp,gas=s.InitialGas;long sequence=0,lastAccepted=-q.Clock.CooldownMs;
+        uint probability=w.InitialProbabilitySeed,bytes=w.InitialByteSeed;List<ActiveSkillEvent> all=[];
+        foreach(var cast in w.Casts!)
+        {
+            var i=cast.Intent;RequireWhole(i is not null&&i.CastSequence==++sequence&&i.SkillId==35&&i.SkillLevel is >=1 and <=7&&
+                i.CasterGeneration==s.Generation&&i.TargetId==t!.Id&&i.TargetGeneration==t.Generation&&i.Version==1&&i.RequestId==""&&
+                i.ExpectedRevision>0&&i.TargetRevision>0&&cast.CastId==$"35-{id}-{s.Generation}-{sequence}"&&cast.IntentSha256==Fingerprint(i)&&
+                cast.AcceptedMs>=0&&cast.AcceptedMs>=lastAccepted+q.Clock.CooldownMs&&AdventureInitialPolicy.PositionDomain(cast.CasterPosition)&&
+                cast.GasBefore==gas&&cast.GasCost==ActiveSkillArithmetic.GasCost(1,q.GasReduction,q.GasPercent,gas)&&cast.GasAfter==gas-cast.GasCost&&cast.GasAfter>=0&&
+                cast.Status is "pending" or "completed"&&cast.Slots is not null&&cast.Events is{Count:>=1 and <=32},"cast");
+            lastAccepted=cast.AcceptedMs;gas=cast.GasAfter;var root=LuohanSource.Row(35,i!.SkillLevel);
+            RequireWhole(cast.Slots!.Count==root.MissileCount+1&&cast.Events[0].Kind=="Cast"&&cast.Events[0].StageSlot==0&&
+                cast.Events[0].ServerTimeMs==cast.AcceptedMs&&cast.Events[0].HpBefore==hp&&cast.Events[0].HpAfter==hp,"root_admission");
+            int n=0;bool foundPending=false;
+            foreach(var slot in cast.Slots)
+            {
+                n++;bool child=n==cast.Slots.Count;int number=child?3:n;
+                RequireWhole(slot.Slot==number&&slot.RequestedSkill==(child?177:35)&&slot.DueMs==cast.AcceptedMs+(child?(root.MissileCount==1?q.Clock.ChildOneMainMs:q.Clock.ChildTwoMainMs):q.Clock.FirstImpactMs+(n-1)*q.Clock.MainSpacingMs)&&
+                    slot.Status is "pending" or "cancelled" or "resolved" or "rejected","slot");
+                var events=cast.Events.Where(e=>e.StageSlot==slot.Slot&&e.Kind!="FetterExpired").ToArray();List<string> kinds=[];
+                if(slot.Status is "pending" or "cancelled")
+                {
+                    if(slot.Status=="pending")foundPending=true;
+                    RequireWhole(slot.ResolvedMs==0&&slot.Sub is null&&slot.Impact is null&&events.Length==0&&
+                        (child?slot.StageSkill==0&&slot.DispatchLevel==0&&slot.Source is null:slot.StageSkill==35&&slot.DispatchLevel==i.SkillLevel&&slot.Source==root),"unresolved_slot");
+                    continue;
+                }
+                RequireWhole(!foundPending&&slot.ResolvedMs>=slot.DueMs&&slot.DispatchLevel is >=1 and <=7&&slot.Source==LuohanSource.Row(slot.StageSkill,slot.DispatchLevel),"slot_dispatch");
+                if(child)
+                {
+                    var sub=LuohanSubSelection.Resolve(LuohanSource.Row(177,slot.DispatchLevel),q,bytes);
+                    RequireWhole(slot.Sub==sub&&slot.StageSkill==sub.SelectedSkill,"sub_draw");bytes=sub.SeedAfter;kinds.Add("StageDispatched");
+                }
+                else RequireWhole(slot.StageSkill==35&&slot.DispatchLevel==i.SkillLevel&&slot.Source==root&&slot.Sub is null,"main_source");
+                if(slot.Status=="rejected")
+                {RequireWhole(slot.Impact is null&&cast.TerminalReason=="child_target_rejected","rejected_slot");kinds.Add("StageRejected");}
+                else
+                {
+                    var expected=LuohanSource.Resolve(slot.Source!,q,hp,probability);RequireWhole(slot.Impact==expected,"impact_arithmetic");probability=expected.SeedAfter;
+                    if(expected.Damage is{} d)
+                    {
+                        kinds.Add("Damage");kinds.Add("Hurt");
+                        RequireWhole(events.Where(e=>e.Kind is "Damage" or "Hurt").All(e=>e.HpBefore==hp&&e.HpAfter==d.HpAfter&&e.Damage==d.Damage),"hp_receipt");hp=d.HpAfter;
+                        if(expected.FetterDraw<slot.Source!.StateProbabilityX&&q.FetterImmunity==0&&hp>0)kinds.Add("FetterApplied");
+                        if(hp==0)kinds.Add("Death");
+                    }
+                    else kinds.Add("Miss");
+                }
+                RequireWhole(events.Select(e=>e.Kind).SequenceEqual(kinds)&&events.All(e=>e.ServerTimeMs==slot.ResolvedMs&&e.SkillLevel==slot.DispatchLevel&&e.StageSkillId==slot.StageSkill),"impact_event_order");
+            }
+            var terminal=cast.Events.Where(e=>e.Kind is "Interrupted" or "Completed").ToArray();
+            if(cast.Status=="pending")RequireWhole(foundPending&&cast.TerminalReason==""&&cast.CompletedMs==0&&terminal.Length==0,"pending_cast");
+            else
+            {
+                bool interrupt=cast.TerminalReason is "movement" or "logout" or "owner_dead" or "owner_changed" or "map_changed" or "target_despawned" or "target_changed" or "external_target_death" or "explicit_interrupt";
+                RequireWhole(cast.TerminalReason is "resolved" or "target_dead" or "child_target_rejected"||interrupt,"terminal_reason");
+                RequireWhole(!foundPending&&cast.CompletedMs>=cast.AcceptedMs&&terminal.Select(e=>e.Kind).SequenceEqual(interrupt?new[]{"Interrupted","Completed"}:new[]{"Completed"})&&
+                    terminal.All(e=>e.StageSlot==0&&e.StageSkillId==35&&e.SkillLevel==i.SkillLevel&&e.HpBefore==(cast.TerminalReason=="external_target_death"?0:hp)&&e.HpAfter==e.HpBefore&&e.TerminalReason==cast.TerminalReason&&e.ServerTimeMs==cast.CompletedMs),"exactly_once_completion");
+            }
+            long prev=0,time=cast.AcceptedMs;
+            foreach(var e in cast.Events)
+            {
+                RequireWhole(e.EventId>prev&&e.ServerTimeMs>=time&&e.EventId<=s.LastEventId&&e.CastId==cast.CastId&&e.CasterId==id&&e.CasterGeneration==s.Generation&&
+                    e.TargetId==t!.Id&&e.TargetGeneration==t.Generation&&e.RootSkillId==35&&e.SkillLevel is >=1 and <=7&&e.StageSkillId is 35 or 177 or 178&&
+                    e.SourcePresentationId==(e.StageSkillId==35?11069:0)&&e.CompatibilityPolicy==LuohanWholePolicy.Id&&e.Revision>=1&&e.Revision<=s.Revision&&
+                    e.GasBefore==cast.GasBefore&&e.GasAfter==cast.GasAfter&&e.HpBefore>=0&&e.HpBefore<=q.TargetMaxHp&&e.HpAfter>=0&&e.HpAfter<=e.HpBefore&&
+                    e.ImpactId==(e.StageSlot==0?"":$"{cast.CastId}:{e.StageSlot}")&&e.StateFlags is 0 or 2&&e.FetterCount is >=0 and <=96,"event");
+                RequireWhole(e.Kind switch{
+                    "Cast"=>e.StageSlot==0&&e.StageSkillId==35&&e.SkillLevel==i.SkillLevel&&e.Lifecycle=="casting"&&e.Damage==0&&e.HpBefore==e.HpAfter,
+                    "Damage" or "Hurt"=>e.StageSlot>0&&e.Damage>0&&e.HpAfter==e.HpBefore-e.Damage&&e.Lifecycle==(e.HpAfter==0?"hp-zero":"alive"),
+                    "Death"=>e.StageSlot>0&&e.Damage==0&&e.HpBefore==0&&e.HpAfter==0&&e.Lifecycle=="dead",
+                    "Completed"=>e.Lifecycle=="completed"&&e.Damage==0&&e.HpBefore==e.HpAfter,
+                    "Interrupted"=>e.Lifecycle=="interrupted"&&e.Damage==0&&e.HpBefore==e.HpAfter,
+                    "StageDispatched" or "StageRejected"=>e.StageSlot==3&&e.Lifecycle=="alive"&&e.Damage==0&&e.HpBefore==e.HpAfter,
+                    "Miss"=>e.StageSlot>0&&e.Lifecycle=="alive"&&e.Damage==0&&e.HpBefore==e.HpAfter,
+                    "FetterApplied" or "FetterExpired"=>e.StageSlot>0&&e.Lifecycle is "alive" or "dead" or "despawned"&&e.Damage==0&&e.HpBefore==e.HpAfter,
+                    _=>false},"event_shape");
+                if(e.Kind=="FetterApplied")RequireWhole(e.FetterDeadlineMs==e.ServerTimeMs+q.Clock.FetterMs&&e.FetterCount>0&&e.StateFlags==2,"fetter_application");
+                if(e.Kind=="FetterExpired")RequireWhole(cast.Events.Any(x=>x.Kind=="FetterApplied"&&x.ImpactId==e.ImpactId&&e.ServerTimeMs>=x.FetterDeadlineMs)&&
+                    cast.Events.Count(x=>x.Kind=="FetterExpired"&&x.ImpactId==e.ImpactId)==1,"fetter_expiry");
+                prev=e.EventId;time=e.ServerTimeMs;all.Add(e);
+            }
+        }
+        RequireWhole(t!.Hp==(w.ExternalTargetDeath?0:hp)&&p.CombatResources!.Gas==gas&&w.ProbabilitySeed==probability&&w.ByteSeed==bytes&&
+            s.LastEventId==all.Count&&all.Select(e=>e.EventId).Order().SequenceEqual(Enumerable.Range(1,all.Count).Select(x=>(long)x))&&
+            s.Events!.SequenceEqual(all.OrderBy(e=>e.EventId).TakeLast(128))&&s.CooldownUntilMs==(w.Casts!.Count==0?0:lastAccepted+q.Clock.CooldownMs)&&
+            w.Casts.Count(c=>c.Status=="pending")== (s.PendingCastId.Length==0?0:1)&&
+            (s.PendingCastId.Length==0||w.Casts.Any(c=>c.CastId==s.PendingCastId&&c.Status=="pending")),"authority_replay");
+        var liveFetters=new Dictionary<string,long>();
+        foreach(var e in all.OrderBy(e=>e.EventId))
+        {
+            if(e.Kind=="FetterApplied")RequireWhole(liveFetters.TryAdd(e.ImpactId,e.ServerTimeMs+q.Clock.FetterMs),"status_duplicate_application");
+            if(e.Kind=="FetterExpired")RequireWhole(liveFetters.Remove(e.ImpactId,out long deadline)&&e.ServerTimeMs>=deadline,"status_expiry_order");
+            if(e.Kind=="Death"||e.Kind=="Interrupted"&&e.TerminalReason is "external_target_death" or "target_despawned")liveFetters.Clear();
+            RequireWhole(e.FetterCount==liveFetters.Count&&e.StateFlags==(liveFetters.Count==0?0:2)&&e.FetterDeadlineMs==(liveFetters.Count==0?0:liveFetters.Values.Max()),"event_status_projection");
+        }
+        // A target can be retired after its cast completed, with a separate
+        // target-lifecycle receipt and no fabricated skill-impact event.
+        if(t.Hp==0||!w.TargetPresent)liveFetters.Clear();
+        RequireWhole(t.Fetters.OrderBy(f=>f.CastId).SequenceEqual(liveFetters.Select(f=>new StoredFetterApplication(f.Key,f.Value)).OrderBy(f=>f.CastId)),"fetter_authority");
+    }
+}

@@ -27,22 +27,28 @@ public sealed partial class BusinessServer
             CanCreate=code.Length==0,Code=code,PolicyId=_adventureCreation is null?"":AdventureInitialPolicy.Id,
             PolicyVersion=_adventureCreation is null?0:AdventureInitialPolicy.Version,PolicySha256=_adventureCreation is null?"":AdventureInitialPolicy.Sha256,
             MaximumCharacters=AdventureInitialPolicy.MaximumCharactersPerAccount,OwnedCharacters=count,
-            Choices=_adventureCreation is null?[]:[new(AdventureInitialPolicy.AppearanceId,"male","江湖新人")]});
+            Choices=_adventureCreation is null?[]:_starterStory?.CityTourEnabled==true?
+                [new(AdventureInitialPolicy.AppearanceId,"male","江湖新人"),
+                 new(AdventureInitialPolicy.FemaleAppearanceId,"female","江湖女侠",AdventureInitialPolicy.FemaleId,AdventureInitialPolicy.FemaleVersion,AdventureInitialPolicy.FemaleSha256)]:
+                [new(AdventureInitialPolicy.AppearanceId,"male","江湖新人")]});
     }
     private void CreateAdventure(Peer peer,AdventureCreateRequest request,string requestId)
     {
         string code=_adventureCreation is null?"adventure_not_enabled":peer.Character is not null?"leave_character_first":
-            request.PolicyId!=AdventureInitialPolicy.Id||request.PolicyVersion!=AdventureInitialPolicy.Version?"adventure_policy_mismatch":
+            (!AdventureInitialPolicy.RequestPolicyValid(request.PolicyId,request.PolicyVersion,request.Gender)||
+             request.Gender=="female"&&_starterStory?.CityTourEnabled!=true)?"adventure_policy_mismatch":
             !AllBusinessSaved?"world_save_pending":"";
         if(code.Length!=0)
         {Send(peer,AdventureOp.CreateResult,new AdventureCreateResult{RequestId=requestId,Code=code,Saved=AllBusinessSaved,Characters=Characters(peer.Account!)});return;}
-        var result=_adventureCreation!.Create(peer.Account!,request.CreationId,request.Name,request.AppearanceId,request.Gender);
+        var result=_adventureCreation!.Create(peer.Account!,request.CreationId,request.Name,request.AppearanceId,request.Gender,request.PolicyId,request.PolicyVersion);
         Send(peer,AdventureOp.CreateResult,new AdventureCreateResult{RequestId=requestId,Accepted=result.Accepted,Saved=result.Saved&&AllBusinessSaved,
             Code=result.Code,CharacterId=result.CharacterId,WasReplay=result.WasReplay,Characters=Characters(peer.Account!)});
     }
     private string? AdventureMovementAdmission(uint id)
     {
+        if(Jianxia2.BusinessHost.OrdinaryGrowth.OrdinaryGrowthService.TimerRevisionReserved(_store.State,id))return "ordinary_growth_timer_revision_reserved";
         if(!NonMovementBusinessSaved)return "world_save_pending";
+        if(_activeSkills?.HasPending(id)==true&&!_activeSkills.WholeMode(id))return "active_cast_pending";
         if(_npc.HasOwnedInteraction(new(id,_store.State.Gameplay.Actors[id].Generation)))return "interaction_active";
         return null;
     }
@@ -62,10 +68,10 @@ public sealed partial class BusinessServer
             default:throw new InvalidOperationException("adventure_movement_opcode");
         }
         bool invalidateStory=packet.Opcode==AdventureMovementOp.Move&&result.Accepted;
-        if(invalidateStory)InvalidateStarterSessions(peer);
+        if(invalidateStory){_activeSkills?.InterruptWhole(id,"movement");InvalidateStarterSessions(peer);}
         Send(peer,AdventureMovementOp.Reply,result with{RequestId=requestId,RequestOpcode=packet.Opcode});
-        if(invalidateStory&&_starterStoryEnabled)PublishStarterStoryChanged(peer);
-        if(packet.Opcode!=AdventureMovementOp.StateRequest)PublishAdventureWorlds();
+        if(invalidateStory&&_starterStoryEnabled){PublishStarterStoryChanged(peer);PublishStarterTrainingChanged(peer); PublishNoviceHuntingChanged(peer);}
+        if(packet.Opcode!=AdventureMovementOp.StateRequest){PublishOrdinaryGrowthChanged(peer);PublishAdventureWorlds();}
     }
     private void AdventureWorld(Peer peer,string requestId)
     {
@@ -87,7 +93,7 @@ public sealed partial class BusinessServer
             NavigationSha256=AdventureNavigation.NavigationSha256,GsMap=self.Position.Map,ClientMap=AdventureNavigation.ClientMap,MapName="泉州",
             Saved=AllBusinessSaved,Self=AdventureSummary(id)!,Movement=_adventureMovement.State(id,peer.Id),Players=players,
             // Only the explicitly enabled, source-pinned starter NPC callbacks are available.
-            Npcs=(_starterStory?.NpcBindings??AdventureNavigation.Npcs).Select(n=>new AdventureVisibleNpc(n.Key,n.Name,n.ModelResource,n.Position,n.Heading,
+            Npcs=(_starterStory?.NpcBindingsFor(self.Gender)??AdventureNavigation.Npcs).Select(n=>new AdventureVisibleNpc(n.Key,n.Name,n.ModelResource,n.Position,n.Heading,
                 _starterStory?.CanContact(self.Position,n.Key)??_adventureNavigation.CanContact(self.Position,n.Key),
                 _starterStoryEnabled&&_starterStory?.OffersNpc(n.Key)==true)).ToArray()};
         if(WireJson.Encode(response).Length>FrameCodec.MaxPayload)throw new InvalidDataException("adventure_world_wire_budget");
@@ -109,6 +115,7 @@ public sealed partial class BusinessServer
         if(_adventureMovement is null)return;
         var changed=_adventureMovement.Tick(owners);
         ExpireStarterSessions();
+        ExpireStarterTrainingSessions(); ExpireNoviceHuntingSessions();
         foreach(uint id in changed)
         {
             if(!_selected.TryGetValue(id,out long owner)||!_peers.TryGetValue(owner,out var peer)||!HasLiveIdentity(peer))continue;
@@ -118,6 +125,7 @@ public sealed partial class BusinessServer
             try{Send(peer,AdventureMovementOp.Changed,new AdventureMovementReply{RequestOpcode=AdventureMovementOp.Changed,
                 Accepted=true,State=state,Code=state.Code});}
             finally{peer.Capture=capture;}
+            PublishOrdinaryGrowthChanged(peer);
         }
         if(changed.Count>0)PublishAdventureWorlds();
     }

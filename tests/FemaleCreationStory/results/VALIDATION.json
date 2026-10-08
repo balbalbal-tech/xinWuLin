@@ -1,0 +1,67 @@
+{
+  "verifiedUtc": "2026-10-07T06:15:28.336145+00:00",
+  "candidate": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-female-story-20261007",
+  "passed": true,
+  "assertions": 3030,
+  "sourceChangedAfterBuild": false,
+  "sourceManifestSha256": "35a65d904c70d0d4278cb9554ec974c32b632219a065e0bb0b2ca5e71f5b088e",
+  "hostDllSha256": "c37be3856a53a248011997d88539e652d1baff254db025a8ffffcf64b0cb006f",
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "sourceCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "femaleSourceSha256": "d5db7cc602d0a8b32064a8cc3470ec65b14871fc20d444e177944f54bb776941",
+  "femaleVisualSha256": "b9a3440a07bde164424718784c1441ea7e74c4af951cfeec99828d7354d876dc",
+  "runtime": {
+    "nativeSha256": "90bdb6295f36c7107eaa3ef2bc1566df860bd815473f570cabfc70348dea91c0",
+    "mapsSha256": "97cc93524607372b46f6dfa5186ec38905714bb6a932f5e47864aeeeb87e3585",
+    "sdk": "8.0.425"
+  },
+  "suites": {
+    "FemaleCreationStory": {
+      "path": "tests/FemaleCreationStory/results/female-r1/report.json",
+      "sha256": "30af71240c788a642d7d20e79b6c67d69aaac873274d7c9d7901321c881d3b99",
+      "assertions": 787,
+      "passed": true
+    },
+    "AdventureCreation": {
+      "path": "tests/FemaleCreationStory/results/AdventureCreation-r1.json",
+      "sha256": "7124d687117d4ee508f16300ade8b2da6581da3e9578980130dd2566cdc62ee4",
+      "assertions": 46,
+      "passed": true
+    },
+    "StarterStory": {
+      "path": "tests/FemaleCreationStory/results/StarterStory-r1.json",
+      "sha256": "dd718967d3c5781fb357f87b73c7137e9f06147545dd4a1e07057dfd2d67c112",
+      "assertions": 99,
+      "passed": true
+    },
+    "CityTour": {
+      "path": "tests/FemaleCreationStory/results/CityTour-r1.json",
+      "sha256": "6533f48a3d769290bf23529cc7c90ffe9e41547941e2751d37d5d7783c66504d",
+      "assertions": 88,
+      "passed": true
+    },
+    "AdventureHost": {
+      "path": "tests/FemaleCreationStory/results/AdventureHost-r1/report.json",
+      "sha256": "b30d9d102d67703c40e9efb94d653849c299cfe1fcf742e7cfecd7c746ec3ae0",
+      "assertions": 725,
+      "passed": true
+    },
+    "StarterStoryHost": {
+      "path": "tests/FemaleCreationStory/results/StarterStoryHost-r1/report.json",
+      "sha256": "f09c358d33933f5233b4aee1ced64bd1ef3f7d9170ff07959efacfba6791cd58",
+      "assertions": 290,
+      "passed": true
+    },
+    "CityTourHost": {
+      "path": "tests/FemaleCreationStory/results/CityTourHost-r1/report.json",
+      "sha256": "eaa749de957c074252e9e261e4c4290a1d5b01fb89d092af5584b9ae3a677823",
+      "assertions": 995,
+      "passed": true
+    }
+  },
+  "scope": "server/shared and source tests; client/display belongs to separate lane",
+  "originalGsExecuted": false,
+  "godotExecuted": false,
+  "externalWrites": false
+}

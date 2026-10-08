@@ -1,0 +1,51 @@
+{
+  "windows": [
+    {
+      "firstObservedFrame": 257,
+      "firstObservedPts": 8.567,
+      "previousSamplePts": 8.533,
+      "visibleOnsetOnly": true,
+      "captureSamplesOverNext600Ms": 19,
+      "differentEffectRegionImages": 19,
+      "processFrames": 25,
+      "processRateFromMonotonicClock": 41.76869540700982,
+      "processGapMsMin": 20.547,
+      "processGapMsMax": 28.968,
+      "rollingEngineFpsValues": [
+        28.0
+      ]
+    },
+    {
+      "firstObservedFrame": 303,
+      "firstObservedPts": 10.1,
+      "previousSamplePts": 10.066,
+      "visibleOnsetOnly": true,
+      "captureSamplesOverNext600Ms": 18,
+      "differentEffectRegionImages": 18,
+      "processFrames": 24,
+      "processRateFromMonotonicClock": 39.72366148531952,
+      "processGapMsMin": 20.707,
+      "processGapMsMax": 31.201,
+      "rollingEngineFpsValues": [
+        37.0,
+        41.0
+      ]
+    },
+    {
+      "firstObservedFrame": 350,
+      "firstObservedPts": 11.666,
+      "previousSamplePts": 11.633,
+      "visibleOnsetOnly": true,
+      "captureSamplesOverNext600Ms": 18,
+      "differentEffectRegionImages": 18,
+      "processFrames": 24,
+      "processRateFromMonotonicClock": 39.248142112403265,
+      "processGapMsMin": 21.757,
+      "processGapMsMax": 32.507,
+      "rollingEngineFpsValues": [
+        40.0
+      ]
+    }
+  ],
+  "limitation": "Onset is bracketed by the prior and first observed samples; it is not particle age0. Captured geometry can already have advanced and GPU/X11 queues add latency. A600ms screen interval may include the end of a source burst or subsequent idle. No per-layer exact age count is claimed."
+}

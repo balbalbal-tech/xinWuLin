@@ -1,0 +1,129 @@
+{
+  "skill_id": 1228,
+  "source_row": {
+    "ID": "1228",
+    "Name": "蝶恋花",
+    "MaxLevel": "8",
+    "Faction": "28",
+    "Route": "30",
+    "Series": "0",
+    "ExtraSeries": "",
+    "Type": "3",
+    "Style1": "15",
+    "Style2": "1",
+    "DamageType": "",
+    "TargetType": "0",
+    "WeaponLimit": "4096",
+    "HorseLimit": "0",
+    "MoveType": "",
+    "CastInCity": "1",
+    "CastInLeftKey": "0",
+    "UseAR": "0",
+    "Retrusive": "0",
+    "FormerSkillID": "",
+    "FollowingSkillID": "",
+    "FollowingSkillBurstMode": "",
+    "FollowingSkillTargetType": "",
+    "NextSkillID": "",
+    "NextSkillWaitTime": "",
+    "MissleID": "",
+    "MissleWaitTime": "",
+    "SubSkill1ID": "",
+    "SubSkill2ID": "",
+    "PoisonFlag": "",
+    "PoisonSeries": "",
+    "MisslesForm": "",
+    "MissleReferenceFrame": "",
+    "MissleGenerateOrder": "",
+    "MissleRelativePosType": "",
+    "MissleGenerateData": "",
+    "MissleClientOnly": "",
+    "MissleStopWhenMove": "",
+    "ValidObject": "2",
+    "UseRange": "",
+    "EffectRadius": "",
+    "BurstTime": "",
+    "BurstSpeed": "",
+    "AnkyloseTime": "",
+    "AnkyloseSpeed": "",
+    "MissleNum": "",
+    "LvlSetScript": "\\script\\skill\\翠烟灵女\\蝶恋花.lua",
+    "LevelUpScript": "",
+    "DefaultAttrib1": "",
+    "DefaultValue1": "",
+    "DefaultAttrib2": "",
+    "DefaultValue2": "",
+    "DefaultAttrib3": "",
+    "DefaultValue3": "",
+    "DefaultAttrib4": "",
+    "DefaultValue4": "",
+    "PersistTimeEnhanceCoefficient": "",
+    "PersistTimeUpperLimitSec": "",
+    "SpecialStateLimit": "",
+    "": ""
+  },
+  "cap_for_every_reborn_selector": 8,
+  "cap_reason": "MaxLevel8 plus explicit native loader defaults for absent reborn columns; not guessed absent0",
+  "attenuation_name_ids": [
+    {
+      "name": "state_sleep",
+      "id": 100,
+      "address": "0x13dca00",
+      "sha256": "8aabe1b53ded3989af4baedf9d94a987e54e4a4ba2498b8d815f5aa770cb8cbf"
+    },
+    {
+      "name": "state_paralysis",
+      "id": 101,
+      "address": "0x13dca40",
+      "sha256": "f3c44daf3e864b5a38f632c3b8cde5e8e6b99c33cd640b941a627a74f7591449"
+    },
+    {
+      "name": "state_confusion",
+      "id": 102,
+      "address": "0x13dca80",
+      "sha256": "e015aa970e0d26fdb681d7fd2fae6ee71695da1ca11b69a0a2ac412a852fdc2b"
+    },
+    {
+      "name": "state_fetter",
+      "id": 103,
+      "address": "0x13dcac0",
+      "sha256": "99a8302a9d3f7fa949fb0c0eb27b18b6a7c5d2df8cd0e65c6093e5609da9b42a"
+    },
+    {
+      "name": "state_vertigo",
+      "id": 104,
+      "address": "0x13dcb00",
+      "sha256": "67ca3e2b06f21033d5f9b0846b9fbdba56321b34c5f1b7ccc8d4ddae563ca2b0"
+    },
+    {
+      "name": "state_slow",
+      "id": 68,
+      "address": "0x13dc200",
+      "sha256": "eed138e4e922017c2e6f6c9e7c606f0c3ee5c4dc25fd71182fb3fd99bab86f86"
+    },
+    {
+      "name": "state_attack_speed_dec",
+      "id": 75,
+      "address": "0x13dc3c0",
+      "sha256": "c0b57202b5d73dd4646a3fd99eca67a6cb00ca34c37b7c9287bc6b6f5b35790b"
+    },
+    {
+      "name": "state_life_per10s_anytime",
+      "id": 4,
+      "address": "0x13db200",
+      "sha256": "caa922f65e9e4fae504267b94350db2170f3af0d665c83fa9ae0c41343bdd788"
+    },
+    {
+      "name": "state_life_percent_per10s_anytime",
+      "id": 6,
+      "address": "0x13db280",
+      "sha256": "7049430d9c28ce05822c53378ef461abe4cad6ef6db8ea03778dbe6723fb21d2"
+    }
+  ],
+  "attenuation_affects4_or6": false,
+  "type3_effect_callback": "do_skill_effect, empty body",
+  "id1228_callback_registered": false,
+  "state_probability_default": 100,
+  "source_resources_git_blob_verified": true,
+  "original_gs_executed": false
+}

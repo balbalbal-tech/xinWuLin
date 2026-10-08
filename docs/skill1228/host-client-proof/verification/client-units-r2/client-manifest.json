@@ -1,0 +1,125 @@
+{
+  "status": "PASS corrected copper-unit client, actual rendered assertions, final frozen-host recording; original teacher world gate open",
+  "source": {
+    "client/Business/CombatSkillEnvelope.cs": {
+      "sha256": "c75a5e8827b1580db15ecea16174387ed753209ee82e57e532e75c59072937a4",
+      "bytes": 6062
+    },
+    "client/Business/BusinessMain.CombatSkills.cs": {
+      "sha256": "4838da04bdd6643e90d9d4406e6e73a367f7d1690b9f8e5b015bd8523acfdb5b",
+      "bytes": 5412
+    },
+    "client/UI/GameUi.CombatSkills.cs": {
+      "sha256": "b6a1b53c5caa9a800f2af1c7a173e3e4d41a90b174831f5b10bbbace12b51549",
+      "bytes": 4417
+    },
+    "client/Business/BusinessMain.cs": {
+      "sha256": "04dacb909e5a95b4b6afeef1219df4e9aca74784b45c24cf40b5ca8c601f62ac",
+      "bytes": 23171
+    },
+    "client/Business/AdventureMovementController.cs": {
+      "sha256": "dd555e603ab584af3bcf26e31ef8f98448e70b267248564f97ae82c931c4a1b9",
+      "bytes": 8962
+    },
+    "client/Business/BusinessMain.StarterStory.cs": {
+      "sha256": "4b3d3e622a5ea737ca6b257a116ec7ad51f2bc2cf5bb21240e1870884d0edd9a",
+      "bytes": 14381
+    },
+    "client/UI/GameUi.Adventure.cs": {
+      "sha256": "487d086bcf54973ec7d330cd7233834272f7130b3e16eb23edf44e5304c562c2",
+      "bytes": 5769
+    },
+    "client/QA/CombatSkillLiveAcceptance.cs": {
+      "sha256": "140205f83f69a08a360f7d95b0237d1fa393524cd8f6f838326c0bd93761edfd",
+      "bytes": 573
+    },
+    "client/QA/CombatSkillLiveAcceptance.tscn": {
+      "sha256": "769274b5d688db4e7dafeae1001cd4af3611e343d2130fea584f28d819948a00",
+      "bytes": 192
+    },
+    "client/QA/BusinessMain.CombatSkillVisual.cs": {
+      "sha256": "c0e2f104b56157131ef9413aba974a54e205d8de679b189f3e9db3a603099323",
+      "bytes": 6023
+    },
+    "client/QA/CombatSkillEnvelopeAcceptance.cs": {
+      "sha256": "ac8a230ca04f6830e7f2f99854c70361a1041db96aa524a81c6d136c732747e9",
+      "bytes": 357
+    },
+    "client/QA/CombatSkillEnvelopeAcceptance.tscn": {
+      "sha256": "a8da286e7a1060c3dbf61021ea3991b2db08032ffd920bdb4c6c7fdf05931e4f",
+      "bytes": 200
+    },
+    "client/QA/BusinessMain.CombatSkillAcceptance.cs": {
+      "sha256": "649e3d1b2fdd4e25e5d1e285e65df7d9af921f806fed969866ef24da021f898c",
+      "bytes": 5610
+    },
+    "client/QA/run_combat_skill_visual.py": {
+      "sha256": "9bc3c9bc8f35af71e5bca43770ddf5a130bb8239edac1acef9476d1fec5a10a5",
+      "bytes": 6063
+    },
+    "tests/CombatSkillClientWire/CombatSkillClientWire.Tests.csproj": {
+      "sha256": "8a614d73fc20350b1df652d924dc4108e667eb1321796cd6c2f47636e646f3ed",
+      "bytes": 580
+    },
+    "tests/CombatSkillClientWire/Program.cs": {
+      "sha256": "7e7bfb306d388897f8fa8fc8f0fadf506f2fdf26a7ce9d93af9485446a82154e",
+      "bytes": 4955
+    },
+    "docs/client-behavior/COMBAT1228_CLIENT_VALIDATION.md": {
+      "sha256": "f0b363083860b3981586510488770595052f2509c4c07f36f5484b8a378e6886",
+      "bytes": 6808
+    }
+  },
+  "clientBinary": {
+    "sha256": "2961a699155c12565839fd7ac6e21bfd82a494a9440cec4a22e3c270ece0c3e8",
+    "bytes": 2601984
+  },
+  "hostFrozenManifest": {
+    "sha256": "c4b322b69f2d5604cc05d99fe332bfc698533c36c725352929cb32929ebbcc80",
+    "bytes": 71227
+  },
+  "tests": {
+    "wire": 86,
+    "controller": 25,
+    "realFinalVisualEvidenceChecks": 17,
+    "backendHost": 191,
+    "creationRegression": 46,
+    "movementRegression": 1686,
+    "actualRenderedCurrencyAssertions": 5
+  },
+  "video": {
+    "sha256": "3999cf1f24400f8483913f0755213d45e86c88c14271ff0bc7b0ffff8dc48876",
+    "bytes": 3893780
+  },
+  "publishableEvidence": [
+    "verification/client-units-r2/wire-report.json",
+    "verification/client-units-r2/controller-report.json",
+    "verification/client-units-r2/build.log",
+    "verification/client-r1/frozen-backend-check.json",
+    "verification/visual-client-copper-r1/evidence-checks.json",
+    "verification/visual-client-copper-r1/runner-report.json",
+    "verification/visual-client-copper-r1/observations.json",
+    "verification/visual-client-copper-r1/chapters.json",
+    "verification/visual-client-copper-r1/video-probe.json",
+    "verification/visual-client-copper-r1/skill1228-real-host.mp4",
+    "verification/client-r1/independent-client-review.json",
+    "verification/visual-client-copper-r1/rendered-currency-assertions.json"
+  ],
+  "neverPublish": [
+    "runtime/private-combat-visual*",
+    "runtime/visual-fresh-*",
+    "verification/visual-r1/visual-profile.json",
+    "any credentials file or private account/world save",
+    "verification/private-visual-p2-final/",
+    "verification/delivery/library-identity.json",
+    "runtime/visual-copper-fresh/",
+    "verification/delivery-v1/library-identity.json"
+  ],
+  "completedSkills": 0,
+  "stableRuntimeIdentities": 497,
+  "priorManifestPreserved": {
+    "sha256": "5245238d7c71dfc755d67e7eac38a93a8559b07d695b927e1e8a712eefe7cc95",
+    "bytes": 4496
+  },
+  "unitCorrectionSource": "server-business/Online/CombatSkills/Resources/teacher/skill_tree.lua GB18030 lines96/98: floor(needExp/2) \u4e2a\u94dc\u94b1"
+}

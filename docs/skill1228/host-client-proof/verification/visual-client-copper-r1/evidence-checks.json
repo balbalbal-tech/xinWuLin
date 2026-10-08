@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "count": 17,
+  "scope": "Actual final-host CUA flow with source-correct copper labels",
+  "checks": {
+    "initial_unlearned_hp10": true,
+    "actual_90000xp_45000copper_debit": true,
+    "actual_hp10_to36": true,
+    "actual_hp36_to62": true,
+    "suspended_owner_retained_below_max": true,
+    "suspended_relogin_and_cold_restart_exact": true,
+    "resumed_actual_hp62_to88": true,
+    "removed_below_max_no_further_heal": true,
+    "no_refund_on_removal": true,
+    "ground_click_changed_player_revision_and_reopen": true,
+    "cold_restart_completed": true,
+    "no_engine_client_error": true,
+    "actualBalanceUsesCopper": true,
+    "actualLearningFeeUsesCopper": true,
+    "originalAmountsUnchanged": true,
+    "renderedLabelVisible": true,
+    "noIncorrectTaelLabel": true
+  },
+  "completedSkills": 0
+}

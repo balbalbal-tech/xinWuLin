@@ -44,6 +44,15 @@ internal static class OnlineSnapshotCapacity
 
     internal static long GrowthReserveBytes(OnlineState state) => checked((long)state.PlayerGrowth.Values.Count(PlayerGrowthService.Pending) * PlayerGrowthService.SnapshotGrowthReserveBytes);
 
+    internal static long ActiveSkillReserveBytes(OnlineState state) =>
+        state.ActiveSkills.Values.Sum(s => s.Whole is not null ? ActiveSkills.ActiveSkillService.RemainingWholeReserve(s) :
+            s.PendingCastId.Length != 0 || s.Target.FetterCount > 0 ? (long)ActiveSkills.ActiveSkillService.SnapshotReserveBytes : 0);
+
+    internal static long ActiveSkillSegmentProtectedBytes(OnlineState state) =>
+        JsonSerializer.SerializeToUtf8Bytes(new{state.ActiveSkillWorld,state.ActiveSkills},BusinessStore.Json).Length + ActiveSkillReserveBytes(state);
+    internal static bool CanAdmitActiveSkill(OnlineState state,int growthBytes,int additionalReserve=0) =>
+        ActiveSkillSegmentProtectedBytes(state)+growthBytes+additionalReserve<=2*1024*1024;
+
     internal static int Bytes(OnlineState state) => JsonSerializer.SerializeToUtf8Bytes(state, BusinessStore.Json).Length;
 
     internal static bool CanAdmit(OnlineState state, int growthBytes, int retiredBytes = 0,
@@ -52,14 +61,14 @@ internal static class OnlineSnapshotCapacity
         if (growthBytes < 0) throw new ArgumentOutOfRangeException(nameof(growthBytes));
         return (long)Bytes(state) - retiredBytes + growthBytes +
             LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes, spendingLifecycle, addsLifecycleReservation) +
-            WantedWorldService.SnapshotReserveBytes(state, spendingLifecycle) + WarrantReserveBytes(state) + RecoveryReserveBytes(state, spendingLifecycle) + GrowthReserveBytes(state) <= MaximumBytes;
+            WantedWorldService.SnapshotReserveBytes(state, spendingLifecycle) + WarrantReserveBytes(state) + RecoveryReserveBytes(state, spendingLifecycle) + GrowthReserveBytes(state) + ActiveSkillReserveBytes(state) + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state)) <= MaximumBytes;
     }
 
     internal static bool CanAdmitActor(OnlineState state, int growthBytes,
         uint? spendingLifecycle = null, bool addsLifecycleReservation = false) =>
         (long)NpcLearningService.ActorDataBytes(state.Gameplay) + growthBytes +
         LifecycleReserveBytes(state, WantedTurnInService.ActorGrowthReserveBytes, spendingLifecycle, addsLifecycleReservation) +
-        (long)state.WantedRecoveries.Values.Count(p => WantedRecoveryService.Pending(p.Receipt)) * 1024 + (long)state.PlayerGrowth.Values.Count(PlayerGrowthService.Pending) * 1024 <= NpcLearningService.MaximumActorDataBytes;
+        (long)state.WantedRecoveries.Values.Count(p => WantedRecoveryService.Pending(p.Receipt)) * 1024 + (long)state.PlayerGrowth.Values.Count(PlayerGrowthService.Pending) * 1024 + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state)) / 16 <= NpcLearningService.MaximumActorDataBytes;
 
     internal static string? NpcAdmission(OnlineState state, string entry)
     {
@@ -73,12 +82,12 @@ internal static class OnlineSnapshotCapacity
     internal static bool CanCommitStaged(OnlineState state, long previousProtectedBytes)
     {
         int bytes = Bytes(state);
-        long protectedBytes = bytes + LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes) + WantedWorldService.SnapshotReserveBytes(state) + WarrantReserveBytes(state) + RecoveryReserveBytes(state) + GrowthReserveBytes(state);
+        long protectedBytes = bytes + LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes) + WantedWorldService.SnapshotReserveBytes(state) + WarrantReserveBytes(state) + RecoveryReserveBytes(state) + GrowthReserveBytes(state) + ActiveSkillReserveBytes(state) + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state));
         return bytes <= MaximumBytes && (protectedBytes <= MaximumBytes || protectedBytes <= previousProtectedBytes);
     }
 
     internal static long ProtectedBytes(OnlineState state) => Bytes(state) +
-        LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes) + WantedWorldService.SnapshotReserveBytes(state) + WarrantReserveBytes(state) + RecoveryReserveBytes(state) + GrowthReserveBytes(state);
+        LifecycleReserveBytes(state, WantedLifecycleService.SnapshotGrowthReserveBytes) + WantedWorldService.SnapshotReserveBytes(state) + WarrantReserveBytes(state) + RecoveryReserveBytes(state) + GrowthReserveBytes(state) + ActiveSkillReserveBytes(state) + (OrdinaryGrowth.OrdinaryGrowthService.ReserveBytes(state) + OrdinaryCrafting.OrdinaryCraftingService.ReserveBytes(state) + OrdinaryStorage.OrdinaryStoragePolicy.ReserveBytes(state));
 
     internal static void RequireImportRoom(OnlineState state)
     {

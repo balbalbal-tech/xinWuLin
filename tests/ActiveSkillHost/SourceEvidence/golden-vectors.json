@@ -1,0 +1,262 @@
+{
+  "scope": "Independent local-block vectors, NOT whole-skill, whole-cast, HP, animation, timing, RNG, or legal-target golden vectors",
+  "defense_domain": [
+    "DamageType1",
+    "A[0x13a]<=0 branch inherited from accepted boundary",
+    "not both actor flags0x200",
+    "not both actor kind5",
+    "F already corrected and >=1",
+    "signed32 intermediates representable"
+  ],
+  "defense": [
+    {
+      "name": "type1_100",
+      "input": {
+        "F": 100,
+        "T_slot_0x1a": 20,
+        "T_slot_0x9d": 30,
+        "A_slot_0xd1": 10
+      },
+      "expected": {
+        "fixed_component": 18,
+        "percent_component": 30,
+        "total_defense": 48,
+        "applied_defense": 48,
+        "residual_before_later_modifiers": 52
+      }
+    },
+    {
+      "name": "type1_95",
+      "input": {
+        "F": 95,
+        "T_slot_0x1a": 20,
+        "T_slot_0x9d": 30,
+        "A_slot_0xd1": 10
+      },
+      "expected": {
+        "fixed_component": 18,
+        "percent_component": 28,
+        "total_defense": 46,
+        "applied_defense": 46,
+        "residual_before_later_modifiers": 49
+      }
+    },
+    {
+      "name": "type1_125",
+      "input": {
+        "F": 125,
+        "T_slot_0x1a": 20,
+        "T_slot_0x9d": 30,
+        "A_slot_0xd1": 10
+      },
+      "expected": {
+        "fixed_component": 18,
+        "percent_component": 37,
+        "total_defense": 55,
+        "applied_defense": 55,
+        "residual_before_later_modifiers": 70
+      }
+    },
+    {
+      "name": "floor_input_1",
+      "input": {
+        "F": 1,
+        "T_slot_0x1a": 0,
+        "T_slot_0x9d": 30,
+        "A_slot_0xd1": 0
+      },
+      "expected": {
+        "fixed_component": 0,
+        "percent_component": 0,
+        "total_defense": 0,
+        "applied_defense": 0,
+        "residual_before_later_modifiers": 1
+      }
+    },
+    {
+      "name": "defense_cap",
+      "input": {
+        "F": 100,
+        "T_slot_0x1a": 5000,
+        "T_slot_0x9d": 0,
+        "A_slot_0xd1": 0
+      },
+      "expected": {
+        "fixed_component": 5000,
+        "percent_component": 0,
+        "total_defense": 5000,
+        "applied_defense": 100,
+        "residual_before_later_modifiers": 0
+      }
+    },
+    {
+      "name": "penetration_above_100",
+      "input": {
+        "F": 100,
+        "T_slot_0x1a": 20,
+        "T_slot_0x9d": 30,
+        "A_slot_0xd1": 150
+      },
+      "expected": {
+        "fixed_component": -10,
+        "percent_component": 30,
+        "total_defense": 20,
+        "applied_defense": 20,
+        "residual_before_later_modifiers": 80
+      }
+    },
+    {
+      "name": "negative_round_toward_zero",
+      "input": {
+        "F": 99,
+        "T_slot_0x1a": -21,
+        "T_slot_0x9d": 10,
+        "A_slot_0xd1": 10
+      },
+      "expected": {
+        "fixed_component": -18,
+        "percent_component": 9,
+        "total_defense": -9,
+        "applied_defense": 0,
+        "residual_before_later_modifiers": 99
+      }
+    }
+  ],
+  "gas_domain": [
+    "already reached69f573",
+    "valid actor/skill objects",
+    "resolved getter supplied explicitly",
+    "signed32 intermediates representable",
+    "later callbacks excluded from after-value claim"
+  ],
+  "gas": [
+    {
+      "name": "one_gas_debit",
+      "input": {
+        "gas": 1,
+        "resolved_cost_index_36": 1,
+        "A_slot_0x10e": 0,
+        "raw_cost_index_37": 0,
+        "fourth_arg_check": false,
+        "fifth_arg_skip": false
+      },
+      "expected": {
+        "calculated_cost": 1,
+        "gas_after_local_write_only": 0,
+        "branch": "delta_minus_cost_then_two_calls"
+      }
+    },
+    {
+      "name": "one_gas_check",
+      "input": {
+        "gas": 1,
+        "resolved_cost_index_36": 1,
+        "A_slot_0x10e": 0,
+        "raw_cost_index_37": 0,
+        "fourth_arg_check": true,
+        "fifth_arg_skip": false
+      },
+      "expected": {
+        "calculated_cost": 1,
+        "gas_after_local_write_only": 1,
+        "branch": "continue_without_gas_write"
+      }
+    },
+    {
+      "name": "insufficient_check",
+      "input": {
+        "gas": 0,
+        "resolved_cost_index_36": 1,
+        "A_slot_0x10e": 0,
+        "raw_cost_index_37": 0,
+        "fourth_arg_check": true,
+        "fifth_arg_skip": false
+      },
+      "expected": {
+        "calculated_cost": 1,
+        "gas_after_local_write_only": 0,
+        "branch": "return_zero"
+      }
+    },
+    {
+      "name": "insufficient_debit",
+      "input": {
+        "gas": 0,
+        "resolved_cost_index_36": 1,
+        "A_slot_0x10e": 0,
+        "raw_cost_index_37": 0,
+        "fourth_arg_check": false,
+        "fifth_arg_skip": false
+      },
+      "expected": {
+        "calculated_cost": 1,
+        "gas_after_local_write_only": 0,
+        "branch": "set_gas_zero_mark_failure_continue"
+      }
+    },
+    {
+      "name": "reduction_clamp",
+      "input": {
+        "gas": 5,
+        "resolved_cost_index_36": 1,
+        "A_slot_0x10e": 2,
+        "raw_cost_index_37": 0,
+        "fourth_arg_check": false,
+        "fifth_arg_skip": false
+      },
+      "expected": {
+        "calculated_cost": 0,
+        "gas_after_local_write_only": 5,
+        "branch": "continue_without_gas_write"
+      }
+    },
+    {
+      "name": "percent_truncation",
+      "input": {
+        "gas": 5,
+        "resolved_cost_index_36": 5,
+        "A_slot_0x10e": 2,
+        "raw_cost_index_37": 10,
+        "fourth_arg_check": false,
+        "fifth_arg_skip": false
+      },
+      "expected": {
+        "calculated_cost": 3,
+        "gas_after_local_write_only": 2,
+        "branch": "delta_minus_cost_then_two_calls"
+      }
+    },
+    {
+      "name": "percent_cost",
+      "input": {
+        "gas": 10,
+        "resolved_cost_index_36": 1,
+        "A_slot_0x10e": 0,
+        "raw_cost_index_37": 20,
+        "fourth_arg_check": false,
+        "fifth_arg_skip": false
+      },
+      "expected": {
+        "calculated_cost": 3,
+        "gas_after_local_write_only": 7,
+        "branch": "delta_minus_cost_then_two_calls"
+      }
+    },
+    {
+      "name": "skip_flag",
+      "input": {
+        "gas": 5,
+        "resolved_cost_index_36": 1,
+        "A_slot_0x10e": 0,
+        "raw_cost_index_37": 0,
+        "fourth_arg_check": false,
+        "fifth_arg_skip": true
+      },
+      "expected": {
+        "calculated_cost": 0,
+        "gas_after_local_write_only": 5,
+        "branch": "continue_without_gas_write"
+      }
+    }
+  ]
+}

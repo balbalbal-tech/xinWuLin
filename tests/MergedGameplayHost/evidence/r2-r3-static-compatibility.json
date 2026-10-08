@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "r2SourceAnchor": "candidate-active-skill-filter-20261007/docs/active-skill/filter-evidence/normal-r1/native-capture-report.json",
+  "r2SourceAnchorSha256": "498b577b7a0f5f6659a64ae4ffab4185177b4502608b8063334cb7193e1669e3",
+  "sourceFiles": 294,
+  "changed": [
+    "client/QA/BusinessMain.ActiveSkillLive.cs"
+  ],
+  "productionSourceChanges": 0,
+  "r2DllSha256": "39702a7e941ee375c3dbe7ca9f77e96862b6d6d63d9a166368f7c1378c53c1d9",
+  "r3DllSha256": "b1e509ffe93de29203e93dce1de46b6ea94b092d81d8ae7cce1f39283a405ca2",
+  "r3DiskDllMatches": true,
+  "r2OldQaBytesVerified": true,
+  "r3DemoEngineEvidencePending": false,
+  "scope": "Independent static hash/diff review. r2 normal/fault/component and filter AB reports retain r2 identity; final r3 component/demo capture links are separately verified in filter-compatibility.json. No pixel acceptance by this lane.",
+  "r3DemoEvidenceLinkageVerified": "filter-compatibility.json"
+}

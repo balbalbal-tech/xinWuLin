@@ -1,0 +1,39 @@
+{
+  "utc": "2026-10-07T07:34:09.452892+00:00",
+  "scope": "Both optional city story and isolated passive skill services on one actual loopback BusinessServer; ordinary actor not imported",
+  "passed": true,
+  "assertions": 24,
+  "realTcp": true,
+  "originalGsExecuted": false,
+  "godotExecuted": false,
+  "gameSourcesUnchangedDuringRun": true,
+  "testSetupOnlyCorrection": "Second account must have qa1228_ prefix for actual explicit QA preparation guard. Prior failed run is retained under results/20261007-r2; no production guard weakened.",
+  "privateFixturesRemoved": true,
+  "files": [
+    {
+      "path": "tests/CitySkillIntegration/Program.cs",
+      "bytes": 8631,
+      "sha256": "fcfd1ed5ef985482f3593342f90ed20709830063a588611a55aded0e7e435665"
+    },
+    {
+      "path": "tests/CitySkillIntegration/Harness.cs",
+      "bytes": 10256,
+      "sha256": "e5783e8a2d7cdc8388cb267254442e9c7638e1e20badb4d39d4e20299dafe541"
+    },
+    {
+      "path": "tests/CitySkillIntegration/CitySkillIntegration.Tests.csproj",
+      "bytes": 517,
+      "sha256": "3d19408914411c5c2ee1ade633b08a82b19b76633dec81e5bdc61915e66c4315"
+    },
+    {
+      "path": "tests/CitySkillIntegration/run_checkpoint.py",
+      "bytes": 3920,
+      "sha256": "95c1f9a6c08194f6d4d7602ba86be18499cad26b156cb05777b0b730ba4875a0"
+    },
+    {
+      "path": "tests/CitySkillIntegration/results/20261007-r3/joint-report/report.json",
+      "bytes": 324,
+      "sha256": "56f7815d3c565e20babdee6e2a76bc771e90af1d15291ecfbecf23ee89453dfa"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ public partial class BusinessMain
     private sealed record StarterStoryPending(string Id, ushort Opcode, long Epoch, uint Character, int Generation,
         string MovementSession, long PositionRevision, long Revision, string Token, string NpcKey);
     internal Action<StarterStoryReply>? StarterStoryObservedForQa { get; set; }
-    private static bool IsStarterStoryOpcode(ushort opcode) => opcode is >= StarterStoryOp.StateRequest and <= StarterStoryOp.Close;
+    private static bool IsStarterStoryOpcode(ushort opcode) => opcode is >= StarterStoryOp.StateRequest and <= StarterStoryOp.Close or StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband;
     private void InitializeStarterStory()
     {
         _ui.StarterStoryTalkRequested += TalkToNearestStarterNpc;
@@ -21,6 +21,8 @@ public partial class BusinessMain
         _ui.StarterStoryCloseRequested += () => CloseStarterStory();
         _ui.StarterStoryTaskRequested += CommitStarterTask;
         _ui.StarterStoryEquipmentRequested += CommitStarterEquipment;
+        _ui.StarterTeacherOtherRequested += CommitStarterTeacher;
+        _ui.StarterTeamRequested += CommitStarterTeam;
     }
     private void RetireStarterStory()
     {
@@ -28,6 +30,7 @@ public partial class BusinessMain
     }
     private void CloseStarterStory(bool notify = true)
     {
+        if (_starterStoryView.Length > 0 || _pendingStarterStory is not null) InvalidateOrdinaryGrowthConditions();
         string token = _starterStoryReply?.Menu?.Session ?? "";
         _starterStoryEpoch++;
         if (_pendingStarterStory is { } pending) _pending.Remove(pending.Id);
@@ -41,13 +44,13 @@ public partial class BusinessMain
     }
     private bool CanSendStarterStory(ushort opcode) => _inAdventure && _authenticated && !_leaving && _selected != 0 && _ui.Page == "adventure" &&
         _cachedBusinessState?.CharacterId == _selected && _adventureMovement is { Moving: false, Saved: true } movement &&
-        movement.CharacterGeneration == _cachedBusinessState.Generation && _pendingAdventureMovement is null && _pendingStarterStory is null;
+        movement.CharacterGeneration == _cachedBusinessState.Generation && _pendingAdventureMovement is null && _pendingStarterStory is null && _pendingStarterTraining is null && _pendingNoviceHunting is null;
     private void TrackStarterStoryRequest(string id, ushort opcode, Versioned request)
     {
         if (!IsStarterStoryOpcode(opcode)) return;
         var movement = _adventureMovement!;
         _pendingStarterStory = new(id, opcode, _starterStoryEpoch, _selected, _cachedBusinessState!.Generation, movement.Session,
-            movement.PositionRevision, request is StarterStoryCommand command ? command.ExpectedRevision : request is StarterStoryOpenRequest open ? open.ExpectedRevision : 0,
+            movement.PositionRevision, request is StarterStoryCommand command ? command.ExpectedRevision : request is StarterStoryOpenRequest open ? open.ExpectedRevision : request is StarterTownTeamRequest team ? team.ExpectedRevision : 0,
             request is StarterStoryCommand commandToken ? commandToken.Session : "", request is StarterStoryOpenRequest npc ? npc.NpcKey : _starterStoryReply?.Menu?.NpcKey ?? "");
         _ui.SetStarterStoryBusy(true);
     }
@@ -61,12 +64,14 @@ public partial class BusinessMain
     }
     private void OpenStarterNpc(string key)
     {
+        CloseActiveSkills();CloseCombatSkills();
         if (!CanSendStarterStory(StarterStoryOp.StateRequest)) { _ui.SetAdventureNotice("请先停止行走，再与附近的人交谈"); return; }
         if (_adventureWorld?.Npcs.Any(n => n.Key == key && n.CanContact && n.InteractionImplemented) != true) { _ui.SetAdventureNotice("请先走到对方身旁"); return; }
         CloseStarterStory(); _starterStoryView = "npc"; _starterNpcIntent = key; RequestStarterStoryState();
     }
     private void OpenStarterInventory()
     {
+        CloseActiveSkills();CloseCombatSkills();
         if (_starterStoryView == "inventory") { CloseStarterStory(); return; }
         if (!CanSendStarterStory(StarterStoryOp.StateRequest)) { _ui.SetAdventureNotice("请先停止行走，再打开背包"); return; }
         CloseStarterStory(); _starterStoryView = "inventory"; RequestStarterStoryState();
@@ -87,6 +92,22 @@ public partial class BusinessMain
             _starterStoryReply?.State?.Items.Contains(item) != true || context.ExpiresUnixMs <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) return;
         Send(opcode, new StarterStoryEquipmentRequest { Session = context.Session, ExpectedRevision = context.Revision,
             InstanceId = item.InstanceId, ItemGeneration = item.Generation, EquipmentSlot = 2 });
+    }
+    private bool CurrentStarterMenuMatches(StarterStoryMenu menu) => _starterStoryReply?.Menu is { } current &&
+        current.Session == menu.Session && current.Revision == menu.Revision && current.CharacterId == menu.CharacterId && current.Generation == menu.Generation;
+    private void CommitStarterTeacher(StarterStoryMenu menu)
+    {
+        if (!CanSendStarterStory(StarterStoryOp.TeacherOther) || _starterStoryView != "npc" || !CurrentStarterMenuMatches(menu) ||
+            menu.NpcKey != "martial-teacher" || menu.ExpiresUnixMs <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) return;
+        Send(StarterStoryOp.TeacherOther, new StarterStoryCommand { Session = menu.Session, ExpectedRevision = menu.Revision });
+    }
+    private void CommitStarterTeam(StarterStoryMenu menu, bool create)
+    {
+        ushort opcode = create ? StarterStoryOp.TeamCreate : StarterStoryOp.TeamDisband;
+        if (!CanSendStarterStory(opcode) || _starterStoryView != "npc" || !CurrentStarterMenuMatches(menu) ||
+            _starterStoryReply?.State is not { StarterTown.Adopted: true } state || menu.ExpiresUnixMs <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()) return;
+        Send(opcode, new StarterTownTeamRequest { ExpectedRevision = state.Revision,
+            OperationId = state.Revision.ToString(System.Globalization.CultureInfo.InvariantCulture) + ":" + Guid.NewGuid().ToString("N") });
     }
     private bool StarterStoryOwnerCurrent(StarterStoryPending pending) => pending.Epoch == _starterStoryEpoch && pending.Character == _selected &&
         pending.Generation == _cachedBusinessState?.Generation && _adventureMovement is { Moving: false, Saved: true } movement &&
@@ -111,10 +132,12 @@ public partial class BusinessMain
         }
         if (reply.State is { } state)
         {
-            if (state.CharacterId != _selected || state.Generation != actor.Generation || state.Revision < (actor.Adventure?.Revision ?? 0) ||
+            if (!OrdinaryGrowthStoryCurrent(state))
+            { if (!changed) { CloseStarterStory(false); _ui.SetAdventureNotice("角色状态已更新，请重新打开窗口"); } return; }
+            if (!StarterStoryEnvelope.MatchesPlayerBranch(state,actor.Adventure) || state.CharacterId != _selected || state.Generation != actor.Generation || state.Revision < (actor.Adventure?.Revision ?? 0) ||
                 state.Revision < (_starterStoryReply?.State?.Revision ?? 0) || state.Revision < (pending?.Revision ?? 0)) return;
             if (_starterStoryReply?.State is { } previous && state.Revision == previous.Revision && !WireJson.Encode(state).SequenceEqual(WireJson.Encode(previous))) return;
-            if (pending is not null && reply.Accepted && !reply.WasReplay && pending.Opcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip && state.Revision <= pending.Revision) return;
+            if (pending is not null && reply.Accepted && !reply.WasReplay && pending.Opcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip or StarterStoryOp.TeacherOther && state.Revision <= pending.Revision) return;
         }
         else if (reply.Accepted) return;
         if (reply.Menu is { } menu)
@@ -127,10 +150,11 @@ public partial class BusinessMain
         // An unsolicited update may revoke existing ownership, never create it.
         if (changed && _starterStoryView == "" || movement.Moving)
             reply = reply with { Menu = null, InventoryContext = null };
-        _starterStoryReply = reply; StarterStoryObservedForQa?.Invoke(reply);
+        _starterStoryReply = reply; if (reply.State is { } growthPlayer) OrdinaryGrowthStoryObserved(growthPlayer);
+        StarterTrainingStoryObserved(reply); NoviceHuntingStoryObserved(reply); StarterStoryObservedForQa?.Invoke(reply);
         if (!reply.Accepted || !reply.Saved)
         {
-            CloseStarterStory(); if (!changed) _ui.SetAdventureNotice("操作尚未完成：" + reply.Code); return;
+            CloseStarterStory(); if (!changed) _ui.SetAdventureNotice("操作尚未完成：" + reply.Code, true); return;
         }
         if (pending?.Opcode == StarterStoryOp.StateRequest && _starterStoryView == "npc" && _starterNpcIntent.Length > 0 && reply.State is { } current)
         {
@@ -139,16 +163,17 @@ public partial class BusinessMain
         }
         if (_starterStoryView == "npc")
         {
-            if (reply.Menu is { } shown) _ui.ShowStarterStoryMenu(shown, actor.Name);
+            if (reply.Menu is { } shown) _ui.ShowStarterStoryMenu(shown, actor.Name, reply.State?.StarterTown);
             else { CloseStarterStory(false); _ui.SetAdventureNotice("交谈已结束，请重新与附近的人交谈"); }
         }
         else if (_starterStoryView == "inventory" && reply.State is { } inventory && reply.InventoryContext is { } context)
             _ui.ShowStarterInventory(inventory, context);
-        if (!changed && pending?.Opcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip)
+        if (!changed && pending?.Opcode is StarterStoryOp.Accept or StarterStoryOp.Finish or StarterStoryOp.Equip or StarterStoryOp.Unequip or StarterStoryOp.TeacherOther or StarterStoryOp.TeamCreate or StarterStoryOp.TeamDisband)
         {
-            string message = pending.Opcode switch { StarterStoryOp.Accept => "任务已接受", StarterStoryOp.Finish => "任务已完成", StarterStoryOp.Equip => "装备已穿戴", _ => "装备已卸下" };
-            var gains = reply.Effects.Where(e => e.Kind is "experience" or "cash").Select(e => (e.Kind == "experience" ? "经验 +" : "银两 +") + (e.After - e.Before));
-            _ui.SetAdventureNotice(message + " · 已保存" + (gains.Any() ? " · " + string.Join(" · ", gains) : ""));
+            string message = pending.Opcode switch { StarterStoryOp.Accept => "任务已接受", StarterStoryOp.Finish => "任务已完成", StarterStoryOp.Equip => "装备已穿戴", StarterStoryOp.TeacherOther => "已与武师交谈", StarterStoryOp.TeamCreate => "队伍已建立", StarterStoryOp.TeamDisband => "队伍已解散", _ => "装备已卸下" };
+            var gains = reply.Effects.Where(e => e.Kind is "experience" or "cash").Select(e => (e.Kind == "experience" ? "经验 +" : "铜钱 +") + (e.After - e.Before));
+            bool hasReward = reply.Effects.Any(e => (e.Kind is "experience" or "cash") && e.After > e.Before);
+            _ui.SetAdventureNotice(message + " · 已保存" + (gains.Any() ? " · " + string.Join(" · ", gains) : "") + (reply.Effects.Any(e=>e.SourceId==7003)?" · 原7003待证；独立NEW仓库资格请向保管人确认":"") + (reply.Effects.Any(e=>e.SourceId==1099)?" · 后续283待少林原场景，尚未开放":""), hasReward);
         }
     }
     private void StarterStoryMovementObserved()
@@ -163,11 +188,11 @@ public partial class BusinessMain
         if (_starterStoryView == "") return;
         long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         if (_starterStoryReply?.Menu is { } menu && menu.ExpiresUnixMs <= now || _starterStoryView == "inventory" && _starterStoryReply?.InventoryContext is { } context && context.ExpiresUnixMs <= now)
-        { CloseStarterStory(); _ui.SetAdventureNotice("窗口已过期，请重新打开"); }
+        { CloseStarterStory(); _ui.SetAdventureNotice("窗口已过期，请重新打开", true); }
     }
     private bool StarterStoryActionMatches(ActionResult result) => _pendingStarterStory is { } pending && pending.Id == result.RequestId && pending.Opcode == result.RequestOpcode && StarterStoryOwnerCurrent(pending);
     private void StarterStoryActionFailure(ActionResult result)
-    { if (IsStarterStoryOpcode(result.RequestOpcode) && StarterStoryActionMatches(result)) { CloseStarterStory(false); _ui.SetAdventureNotice("操作尚未完成：" + result.Error); } }
+    { if (IsStarterStoryOpcode(result.RequestOpcode) && StarterStoryActionMatches(result)) { CloseStarterStory(false); _ui.SetAdventureNotice("操作尚未完成：" + result.Error, true); } }
     private bool StarterStoryInput(InputEvent input)
     {
         if (!_inAdventure || _ui.Page != "adventure") return false;

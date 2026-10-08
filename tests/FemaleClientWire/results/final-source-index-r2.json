@@ -1,0 +1,751 @@
+{
+  "candidate": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-female-story-20261007",
+  "baseline": "/workspace/scratch/82170c2f696a/jianxia2-recovery-20261004/candidate-city-skill-integration-20261007",
+  "scope": "Client and female client tests; exact one authorized preexisting CombatSkillClientWire project include fix. Post-review branch ownership fix; earlier index remains history.",
+  "files": [
+    {
+      "path": "client/Business/AdventureAvatarAssets.cs",
+      "bytes": 3286,
+      "sha256": "68d1728eddbd3e22959bea64f70bf8a605b31f4083615da510a134ec395eeb29",
+      "baseSha256": null
+    },
+    {
+      "path": "client/Business/AdventureCreationController.cs",
+      "bytes": 6478,
+      "sha256": "84b7e45193c471e0941a44ad7466a117d1acc90148bcb87c71d68beadb64fced",
+      "baseSha256": "835895033aa36e9cc1e17954532c5db66355c69f9e3930f28a3bef17616533bf"
+    },
+    {
+      "path": "client/Business/AdventureEnvelope.cs",
+      "bytes": 13308,
+      "sha256": "a2b246d81ebc009dd57d4cdc57f1c022ce6a558ee9bf1ccbc61e48c090e06b7b",
+      "baseSha256": "690c55829f49076f6144577000a2dae2ed9a3a03546b96162406f30aedf2ad3f"
+    },
+    {
+      "path": "client/Business/AdventureView.cs",
+      "bytes": 12882,
+      "sha256": "d805feea0c214756d8a3132964adee12861068f2f86750467e4985f4b4b4eb74",
+      "baseSha256": "7b476f672ed19e717e89056519fd0f08edf84153bb984de10654235ded5a88e6"
+    },
+    {
+      "path": "client/Business/AdventureWorldController.cs",
+      "bytes": 5348,
+      "sha256": "11012a2d925dd057b15ba3b9a4dbbd14d532fcf73e33cacdf4139bb9e524fcec",
+      "baseSha256": "06bc33c49b1716fc413d3db71ce36dc5e7104922f4a158eb7134d7aced8f8a6c"
+    },
+    {
+      "path": "client/Business/BusinessMain.StarterStory.cs",
+      "bytes": 14549,
+      "sha256": "af34c3377399fdceb4f34465427920ac64d1d2b7a5aef67cb85e5e528e7a0943",
+      "baseSha256": "0d8ef3ab746fb85ff2c404bfaf5b644c05a5fcc00b671a4c9beb6959fd27f4a8"
+    },
+    {
+      "path": "client/Business/CityTourNpcAssets.cs",
+      "bytes": 6373,
+      "sha256": "7e5f05a44a3fa8f8c3d73bc3e8db3a987ce5aefc69ef4f6d50779c55cff7f7b6",
+      "baseSha256": "e751bdd14ca92a5be1ae151439283b40d90fbaa5ce2a2b4d8c9e9f28cac9e5cd"
+    },
+    {
+      "path": "client/Business/StarterStoryEnvelope.cs",
+      "bytes": 12676,
+      "sha256": "7d913dfd48a0342931f8d7ac35d8c84d1e5b80f24436cc7a031a1f8aec47bee2",
+      "baseSha256": "ea83f9c067ef28325606a63072bfca05b4e1b4255664d87682f2fd069548f646"
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Material/mod_w1_1010_0.mat",
+      "bytes": 1214,
+      "sha256": "54ed45c5d2e77958e4550f081b410a2427b2bed92c936553db40bc7182fb5a21",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Material/mod_w1_1010_0.mat.meta",
+      "bytes": 227,
+      "sha256": "f3d85c45f182b338fe069e4865d905b546a145e05b5319c1576235f3e32a2cca",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Material/mod_w1_1010_1.mat",
+      "bytes": 1214,
+      "sha256": "27bcb519b658c0f908a9908079cd8c7b8b8cdb3eff6bdd434c9d52f310f4667a",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Material/mod_w1_1010_1.mat.meta",
+      "bytes": 227,
+      "sha256": "1e698ce9fb4daac947512fc59d75ba320572e134da89e161436775e6c05e2e0f",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Material/mod_w1_1010_1_7.mat",
+      "bytes": 1244,
+      "sha256": "b059335174b7504c40852d51126bd3f3ef118980e3f60edd945317b70e24d0c1",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Material/mod_w1_1010_1_7.mat.meta",
+      "bytes": 227,
+      "sha256": "fed4b190d122f61eceb731d8a77f2b24cfc215d3901dae145a1b7e25c8a9157b",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Material/mod_w1_1010_2.mat",
+      "bytes": 1214,
+      "sha256": "3313ac013feb28690666916788f8ea7a4567807e15a0a67fc70b46d91ac18ef7",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Material/mod_w1_1010_2.mat.meta",
+      "bytes": 227,
+      "sha256": "ffbc7016a298b4cc6a9761b74c4100833bed14e9c9a64a144b19e7aaf4770f15",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Material/mod_w1_1010_3.mat",
+      "bytes": 1214,
+      "sha256": "fdc88b24a70400c4b54541cd09bc2c74796b615a925959d9dedd8ba3e7b8d6d4",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Material/mod_w1_1010_3.mat.meta",
+      "bytes": 227,
+      "sha256": "1730f52f3b8f0206c888d504efecec7b5f745f63e766a7d01d630cb5d6a1032b",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Mesh/mod_w1_1010_0.asset",
+      "bytes": 31461,
+      "sha256": "4cc78ccd852dae943fe5adf5c8e49d37ff8bf241dc5affe721812f958feb3f2a",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Mesh/mod_w1_1010_0.asset.meta",
+      "bytes": 227,
+      "sha256": "24ca5c0e5f9aa97c6518320ae2cc64c78c639b8e8ea9e6dfb2f34126744563d8",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Mesh/mod_w1_1010_1.asset",
+      "bytes": 17842,
+      "sha256": "64952c6970f170b0b523881c4aa5c5c6b51fb03b4c5e5a42b137b3b591c8aa92",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Mesh/mod_w1_1010_1.asset.meta",
+      "bytes": 227,
+      "sha256": "2166b429fb2762b30cc88b8093c017db2862d239ce8f882da3b52f32bca64239",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Mesh/mod_w1_1010_2.asset",
+      "bytes": 77009,
+      "sha256": "75eab4c204bf7ec6e5e0ab17348b697735320d158f89599a449326d38aec4772",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Mesh/mod_w1_1010_2.asset.meta",
+      "bytes": 227,
+      "sha256": "fca017dfb2027a90f7fa0d5d6d60738930121a2bc12887cfe4046d4a95564691",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Mesh/mod_w1_1010_3.asset",
+      "bytes": 52119,
+      "sha256": "15887b01b94ec33226606ddc2f6dad09085cf671af6e363876b0eedc45d98ce6",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Mesh/mod_w1_1010_3.asset.meta",
+      "bytes": 227,
+      "sha256": "181c5baedd6f65d44d3779b101944d117b24f5382fae50ba51abe0f732f1020d",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Resources/Model/mod_w1_1010_0.prefab",
+      "bytes": 98208,
+      "sha256": "e8cf5d6740e08eefae2b715ee43ac37612aeb5c81fec073d12bbff0c9ea5c6dc",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Resources/Model/mod_w1_1010_1.prefab",
+      "bytes": 90071,
+      "sha256": "93107af81b86ada90067180bef8a984a03ca0e4f470b425ea320e8a4a325dc77",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Resources/Model/mod_w1_1010_2.prefab",
+      "bytes": 90911,
+      "sha256": "bf8996d3a7716ef308a6b5e53cffbf6bc19c8c12350c2b9ae049181d8b6ede5b",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Resources/Model/mod_w1_1010_3.prefab",
+      "bytes": 98242,
+      "sha256": "c1616ab88a86ceb30e18e86518a3f18a5039f1d429f4d7e1ab8ec82e9c86e450",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Resources/Model/skeleton_w1.prefab",
+      "bytes": 116655,
+      "sha256": "fbc625f5686db6f8968ade076ec8c13ecb96b2d983f16b535fa808208df36bd1",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Resources/s_move_w1.anim",
+      "bytes": 229377,
+      "sha256": "0d7e2fa95231ba3c4faeba446d4b4da82dceb8b74877e6d9decb420d3a11902f",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Resources/s_stand1_w1.anim",
+      "bytes": 212883,
+      "sha256": "f40fc74bd3d44a30d9b603098389ea3043e1ae9fae7eef17f0a74ae54e9bce4b",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Scripts/Assembly-CSharp/Character/BodyType.cs.source",
+      "bytes": 73,
+      "sha256": "62c4fd610756802b9938a88c3bc2ec8e0a1670c066a30ca9c6217743dbf35215",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Scripts/Assembly-CSharp/Character/PlayerController.cs.source",
+      "bytes": 90950,
+      "sha256": "e0fea7aee430180aa25ad17203dec5e71457574816de129158a9ca1cb3a2ceca",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Scripts/Assembly-CSharp/Data/JX_Create_role.cs.source",
+      "bytes": 3324,
+      "sha256": "5b9f7454017515455a9f2bee955e7f99cf455be40617ad71f5add786521e15e7",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Shader/Unlit_AlphaShader.shader",
+      "bytes": 1365,
+      "sha256": "15c7c69e113d3f455840f47ffd6c3999ac341f7ca2a20b8dfec5b0dd97a4cc6b",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Shader/Unlit_AlphaShader.shader.meta",
+      "bytes": 227,
+      "sha256": "fcc8b96ed498e4abdd43311e691fa5eaf9a33e4c90812b5ed8465ad6dc64349b",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Texture2D/mod_w1_1010_0.png",
+      "bytes": 16782,
+      "sha256": "e7ce1807b611a0b2fe6db91adb889b7a8fa473568d62901404f0adcde95ffd5a",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Texture2D/mod_w1_1010_0.png.meta",
+      "bytes": 2519,
+      "sha256": "172ade8b236102018841bd6faeaccc85e6c0af9b5045e58264c8854c1b4c9413",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Texture2D/mod_w1_1010_1.png",
+      "bytes": 10200,
+      "sha256": "022b3cbe4b5220c17684f5c1ced2380c0d6c91ab154f7f3ecb167cf294a8f5ff",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Texture2D/mod_w1_1010_1.png.meta",
+      "bytes": 2519,
+      "sha256": "3840e1f471e4672cb44dfa686d6f29bc585d9e83846ef04fcd560355ae7b66f0",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Texture2D/mod_w1_1010_1_7.png",
+      "bytes": 10200,
+      "sha256": "022b3cbe4b5220c17684f5c1ced2380c0d6c91ab154f7f3ecb167cf294a8f5ff",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Texture2D/mod_w1_1010_1_7.png.meta",
+      "bytes": 2519,
+      "sha256": "6632aac4d080e271248e552d843f24dea65210f2dcab9f860a84198f4e7b4c27",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Texture2D/mod_w1_1010_2.png",
+      "bytes": 29760,
+      "sha256": "b9627b39f3407c4629f1d4d76197517fc92a875ce6e980a8b3f8f2bcd1464a6e",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Texture2D/mod_w1_1010_2.png.meta",
+      "bytes": 2519,
+      "sha256": "bee1c9ae210abbb3780d96630f5bd2477d4ab05418cc40cd446e435c0e42f6b6",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Texture2D/mod_w1_1010_3.png",
+      "bytes": 25270,
+      "sha256": "d0222b8ca8b37a1dd1e28daeb6a102e47b5df34ba18848b88f2d6386b4b1c4a7",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/Original/Assets/Texture2D/mod_w1_1010_3.png.meta",
+      "bytes": 2519,
+      "sha256": "5f1581cf60acf88e8795935ef462c892e95051152ba337e62f2a578162eaa2b1",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/README.md",
+      "bytes": 2711,
+      "sha256": "3aacefb4058a9b5f8eb41b94ede161a9304524af2aabbe0178d48f78fa0e23a2",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Material__mod_w1_1010_0.mat.json",
+      "bytes": 1976,
+      "sha256": "7bd1f884d687eb6a9578049d25cbf3a37a17b3d6aa474851d8f30a8f06b2b13f",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Material__mod_w1_1010_0.mat.meta.json",
+      "bytes": 633,
+      "sha256": "f084a09db83bf6a83e38001bbf4d1d28a540b42c515a2cb2c207bc8ae4024c4e",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Material__mod_w1_1010_1.mat.json",
+      "bytes": 1976,
+      "sha256": "31aafcf838fb74d7f56b1a742d50454d39f65d56c2fe5edbf8ed867de3ba594e",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Material__mod_w1_1010_1.mat.meta.json",
+      "bytes": 633,
+      "sha256": "b82ae672141b5ed5ba8bae6744fbcf8a784a7d1f0eca11d5f55de095c17f407c",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Material__mod_w1_1010_1_7.mat.json",
+      "bytes": 2024,
+      "sha256": "662243e656c6ea58995d81293fc50982917986cefe41de70774e59d2ea9160c0",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Material__mod_w1_1010_1_7.mat.meta.json",
+      "bytes": 559,
+      "sha256": "c9c7063677d8c35b6f4a170e449c63a1e22b1564c0f8a378c46e126bea41dfb9",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Material__mod_w1_1010_2.mat.json",
+      "bytes": 1976,
+      "sha256": "541652673eac4c6e039123d420b1cc9adbe9cbf61d1dbabedc059693f73b69ea",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Material__mod_w1_1010_2.mat.meta.json",
+      "bytes": 633,
+      "sha256": "d5bd9535e8dc6b8617937310a279c02ba99627a94a53f6d8d01a938698680d81",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Material__mod_w1_1010_3.mat.json",
+      "bytes": 1976,
+      "sha256": "7c53437261656dac284e6e8ec206ecc546471a43dcc3922b29e8b287e615b273",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Material__mod_w1_1010_3.mat.meta.json",
+      "bytes": 633,
+      "sha256": "10674dee134a315aa3a335c857f6b5171cf36343267fa3efab2f9f364e37ca66",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Mesh__mod_w1_1010_0.asset.json",
+      "bytes": 43648,
+      "sha256": "149d626c52ab4d2b60ae6fc2f9597936f824797b34c9a4c0c89a335e51b57ef3",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Mesh__mod_w1_1010_0.asset.meta.json",
+      "bytes": 631,
+      "sha256": "354627219f6c0491d1b66d3a4d2c8ee2e8d933a5a902d686c1879cd792789257",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Mesh__mod_w1_1010_1.asset.json",
+      "bytes": 24886,
+      "sha256": "1110923e917c4d2014038570f2514581b9f0026f9b01e2e344e943c08c2c45f7",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Mesh__mod_w1_1010_1.asset.meta.json",
+      "bytes": 631,
+      "sha256": "0bf51e55e701d2e7ac1a67febbd21064a1d945be8436409caae3af8129c0489e",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Mesh__mod_w1_1010_2.asset.json",
+      "bytes": 106404,
+      "sha256": "8b48a7bb0e3893926940cb102fd6788d0f1b763231d39eeb444ffb59dd95f96e",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Mesh__mod_w1_1010_2.asset.meta.json",
+      "bytes": 631,
+      "sha256": "5c74baa833dc5692650b69f9ea5299bb3584549ef2586c4fb009ddc1acb7e3df",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Mesh__mod_w1_1010_3.asset.json",
+      "bytes": 72110,
+      "sha256": "c013d393faff18c8bb6d4de9d781f9add13ac0dd390d96229dcbc5d1c80a52c1",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Mesh__mod_w1_1010_3.asset.meta.json",
+      "bytes": 631,
+      "sha256": "b72e7a4969a513b48b3aab9a4d6d56bf63a55e29daff15cea4fe608a900129bc",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Resources__Model__mod_w1_1010_0.prefab.json",
+      "bytes": 135635,
+      "sha256": "a4ce732ca5ece361e0946f3bb76469fbfb6d2c82eedb2548cb9af01bb5026015",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Resources__Model__mod_w1_1010_1.prefab.json",
+      "bytes": 124425,
+      "sha256": "054ad5d41f048625ae21f106cc8b0c3df0cf19cf34173363d5e5ed2d94d676db",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Resources__Model__mod_w1_1010_2.prefab.json",
+      "bytes": 125583,
+      "sha256": "6e6ef78c257257a7d3b18c39c529d8e2a902401c9c157c1489fa26ef757e734c",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Resources__Model__mod_w1_1010_3.prefab.json",
+      "bytes": 135685,
+      "sha256": "2783a72d0ae4fcc6623b1c08fa0951f20852b92a53f7155960f0b68d80b154ae",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Resources__Model__skeleton_w1.prefab.json",
+      "bytes": 161045,
+      "sha256": "0b49b0d23b57063d07fb9feb71a328e88e95785100089b6f8afc10724985d04f",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Resources__s_move_w1.anim.json",
+      "bytes": 316327,
+      "sha256": "15427d9faa556c8068e1420eb502c40696ea32a5c0a885f91906015dd4ca628d",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Resources__s_stand1_w1.anim.json",
+      "bytes": 293607,
+      "sha256": "6322e1b78f268b25be59a0f2c44c64446b6bff812730030542288e97a23d011e",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Shader__Unlit_AlphaShader.shader.json",
+      "bytes": 2201,
+      "sha256": "3d1fea9e0d46ec8cc391826a692512bb2d9867895f34ab593a9d840e8e2648dc",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Shader__Unlit_AlphaShader.shader.meta.json",
+      "bytes": 570,
+      "sha256": "84d9db761938486836f16e907a796261cfc95ac18d5102a052477cd5e5c4aef5",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Texture2D__mod_w1_1010_0.png.json",
+      "bytes": 23426,
+      "sha256": "314d30aaf0c14ed446e2f8ae13e95344c8cebf0d46e08b7dc9d5d133bd61bcea",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Texture2D__mod_w1_1010_0.png.meta.json",
+      "bytes": 3791,
+      "sha256": "5cf7788a9e3f552c0901fc7c47841a45576c54f54074f2c390605a4b46608f40",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Texture2D__mod_w1_1010_1.png.json",
+      "bytes": 14358,
+      "sha256": "a5126e4e042086cbbe59b0240db4e33144a09b31e905c94a35217fd02c26eaf2",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Texture2D__mod_w1_1010_1.png.meta.json",
+      "bytes": 3791,
+      "sha256": "0c42804d23d718b268411537a391602a42bd8ea84851c1579cb750e0149b12f5",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Texture2D__mod_w1_1010_1_7.png.json",
+      "bytes": 14364,
+      "sha256": "12fd85e7fcf56bd2c5784caa6a226ce5bddc8caeb4e0a6a1a172106eccae4d30",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Texture2D__mod_w1_1010_1_7.png.meta.json",
+      "bytes": 2955,
+      "sha256": "3c106b1dcf6fc2ba0a1c966bd1bcdc197562054997e77b7ee2ec5404c0afc92c",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Texture2D__mod_w1_1010_2.png.json",
+      "bytes": 41308,
+      "sha256": "2922d2b2399e4dff82bc95b6c2afc1e90b016b893aa8419fe251539e4b1ca2f5",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Texture2D__mod_w1_1010_2.png.meta.json",
+      "bytes": 3791,
+      "sha256": "c6edbdbe2ee6614f8b945913f583b7ff3ea365c38c5eddcf4c060bae28a839b7",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Texture2D__mod_w1_1010_3.png.json",
+      "bytes": 35124,
+      "sha256": "4042c34711b81c95c849fc742feda686b994b50a6ee8d80be34ceda637bafbdf",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/Assets__Texture2D__mod_w1_1010_3.png.meta.json",
+      "bytes": 3791,
+      "sha256": "1261e43c4e7deb4e9bbfbb4629324540969618b70b5a1724bed748635c0bdf22",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/client__assets__characters__npc_10073.bin.json",
+      "bytes": 181460,
+      "sha256": "caf991d198e82737ef038ddae1a0e6eae8744dc2c1226a48a4d602511d52c0eb",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/client__assets__characters__npc_10073.gltf.json",
+      "bytes": 75605,
+      "sha256": "d924a0c556e7c727d3b2aef822e77b5377ae266d1ce261989cd0f2844cbf87d1",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/connector/client__assets__characters__textures__897ddad79d923f36.png.json",
+      "bytes": 30373,
+      "sha256": "b0906ad927381f08fbfeda9bb896491523456f85fbeef80c5d1ecb8aeb4fb862",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/female-model-conversion.json",
+      "bytes": 1622,
+      "sha256": "a8f499760bd429df0a05d834955aab9d1aae6589aa8b498ac9efaa0e813d9489",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/resource-closure.json",
+      "bytes": 1694,
+      "sha256": "5f30af25ccc0c0976959034fcbdbcfa5eae2406a36df63d59cac7aa5889b6ec7",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/restored-source-manifest.json",
+      "bytes": 10100,
+      "sha256": "b592dc44639cabdba0fad8488ee43275f500e5f52119009f46c95eaa20055532",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/tools/convert_characters.py",
+      "bytes": 24313,
+      "sha256": "852c56d1e2b113e76cdebfe51fb9ab71f828c16033d19b95f28cf74d2e3eb82e",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/verify_and_rebuild.py",
+      "bytes": 2240,
+      "sha256": "8939ac4ce84b2d5704e9c40aa6efbd3d811e7112e21bb0f1ec6a3da4d1baee58",
+      "baseSha256": null
+    },
+    {
+      "path": "client/FemaleSource/visual-identity.json",
+      "bytes": 4617,
+      "sha256": "b9a3440a07bde164424718784c1441ea7e74c4af951cfeec99828d7354d876dc",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/CityTourControllerLiveAcceptance.cs",
+      "bytes": 37973,
+      "sha256": "ddd2cefb8764245446eb9adddc97104b2a852c550bb61e27574c58dfc9528245",
+      "baseSha256": "d651e304be51d58974d8da36f6bc5dfea46c919e755ec3843d7780cff4a046c2"
+    },
+    {
+      "path": "client/QA/FemaleCharacterUiProbe.cs",
+      "bytes": 7006,
+      "sha256": "7d56d6f66241223262b8b4e7745ca979a2dcd58a178d2eba8f4411b023400997",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/FemaleCharacterUiProbe.tscn",
+      "bytes": 188,
+      "sha256": "46f1c406ef75a1c4924e581cb94e92dfab37d56523500be8dc3ca5eb12d87f10",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/FemaleClientAcceptance.md",
+      "bytes": 4199,
+      "sha256": "8c3c6a6890c9b5043fc4b25704cfbfa13360c83933fc5bf5f062be4b94cd407d",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/FemaleStoryControllerAcceptance.cs",
+      "bytes": 10715,
+      "sha256": "19098bbf1f127a5c4fd3cbea4b336ea8c158382764a6bf9e81a67e66619c2d98",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/FemaleStoryControllerProbe.cs",
+      "bytes": 467,
+      "sha256": "d55fd62a1b06795771eaa2abd15371c5413a2da0a32fdbafabb9ac074fba8687",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/FemaleStoryControllerProbe.tscn",
+      "bytes": 204,
+      "sha256": "c295870b551a5430a534263d4a03f23cae542b15fc888abeaa19d3014cf84680",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/FemaleStoryLiveAcceptance.cs",
+      "bytes": 561,
+      "sha256": "0bc3b3b91bb734d444c49c2922866f072ed9856dcc4ebe4a1e42bb6c4a3fdb1b",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/FemaleStoryLiveAcceptance.tscn",
+      "bytes": 202,
+      "sha256": "fd877927122f893c217be32aece72862b9c0bab5b54a2032e1c94a77606d226a",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/femaleqa.py",
+      "bytes": 765,
+      "sha256": "e7fe60529a4813a77f72b6536629706ca1b4292cc9592ad288fd0ce144e630b5",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/run_city_tour_live.py",
+      "bytes": 14924,
+      "sha256": "7d31612ec7065d4f3a014a40e28ac1328f4371a1b75ac97abbc594520399cc1d",
+      "baseSha256": "b79aad4b4283b65a2d5718d88d8c99461cf08d854c17e147794c655cdb931510"
+    },
+    {
+      "path": "client/QA/run_female_ui_probe.py",
+      "bytes": 2164,
+      "sha256": "45ab26027d9e4c40c3a8d43f59b5de7ab8fcb8699f0718e456518f4127d7a635",
+      "baseSha256": null
+    },
+    {
+      "path": "client/QA/run_source_ui_slice1_probe.sh",
+      "bytes": 4487,
+      "sha256": "d381fff40eebcdea3aab580222bb9edf73bb10eb3a5d6a7e5b370cfe77575db2",
+      "baseSha256": "ef2eaf06930a88861c13a5cac012e02d72c7af61e74e22904c058908f19092e6"
+    },
+    {
+      "path": "client/UI/GameUi.AdventureCreation.cs",
+      "bytes": 7707,
+      "sha256": "d1d2f7301bd69192f402b4c85bd3e0aa61254807aeb56b4445667031aaade21f",
+      "baseSha256": "4cb3f1d056ae58fa5f0785470d3afc20fdca187812c9ee2a345ae6564bf396a3"
+    },
+    {
+      "path": "client/UI/GameUi.CharacterPresentation.cs",
+      "bytes": 14635,
+      "sha256": "152a31c59c0c54ce947365487dbac992473b54dc52435077bb611e0c19dbf0c3",
+      "baseSha256": "9ff2bbb5f430e95fb6f4aa51002cbafccaae18aa9166105957c457369ea87e5d"
+    },
+    {
+      "path": "client/World/SourceModelLoader.cs",
+      "bytes": 14123,
+      "sha256": "12d0cfd92e8367401272a77c703879c7fb50e795950ab2e8978231812d2f2996",
+      "baseSha256": "3fb7fed33cec0327a9e77feebd28bfa8f28cf8638aeb1026dcd53a30686c0a84"
+    },
+    {
+      "path": "client/assets/characters/female-characters-manifest.json",
+      "bytes": 1995,
+      "sha256": "e7e7c0ad6bf6f1ea14da4082e03b2dbe17db1357ab229dbd9baf36ed2812bb0d",
+      "baseSha256": null
+    },
+    {
+      "path": "client/assets/characters/npc_10073.bin",
+      "bytes": 131480,
+      "sha256": "a234b10a403a50081055583f59255586004200f9785e118ab90d039578e91135",
+      "baseSha256": null
+    },
+    {
+      "path": "client/assets/characters/npc_10073.gltf",
+      "bytes": 54648,
+      "sha256": "f8fabb3b3dd3e5ad31ca3aeaa44436cd92558d036d9c2c13d7b57b9295718339",
+      "baseSha256": null
+    },
+    {
+      "path": "client/assets/characters/player_unity_10212.bin",
+      "bytes": 292788,
+      "sha256": "902fc2c375a015c3cb87f8ae568bf918104bac150a25f316e573817fda5088d0",
+      "baseSha256": null
+    },
+    {
+      "path": "client/assets/characters/player_unity_10212.gltf",
+      "bytes": 122811,
+      "sha256": "d97fd625e03320d8897a3dd0f22fb8718bf02f4aff19c6034a4c6f6365274b29",
+      "baseSha256": null
+    },
+    {
+      "path": "client/assets/characters/textures/022b3cbe4b5220c1.png",
+      "bytes": 10200,
+      "sha256": "022b3cbe4b5220c17684f5c1ced2380c0d6c91ab154f7f3ecb167cf294a8f5ff",
+      "baseSha256": null
+    },
+    {
+      "path": "client/assets/characters/textures/897ddad79d923f36.png",
+      "bytes": 21792,
+      "sha256": "897ddad79d923f368166f201dd042c078cc3f8eb08745f272e27dcf95233f5e5",
+      "baseSha256": null
+    },
+    {
+      "path": "client/assets/characters/textures/b9627b39f3407c46.png",
+      "bytes": 29760,
+      "sha256": "b9627b39f3407c4629f1d4d76197517fc92a875ce6e980a8b3f8f2bcd1464a6e",
+      "baseSha256": null
+    },
+    {
+      "path": "client/assets/characters/textures/d0222b8ca8b37a1d.png",
+      "bytes": 25270,
+      "sha256": "d0222b8ca8b37a1dd1e28daeb6a102e47b5df34ba18848b88f2d6386b4b1c4a7",
+      "baseSha256": null
+    },
+    {
+      "path": "client/assets/characters/textures/e7ce1807b611a0b2.png",
+      "bytes": 16782,
+      "sha256": "e7ce1807b611a0b2fe6db91adb889b7a8fa473568d62901404f0adcde95ffd5a",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/FemaleClientWire/FemaleClientWire.Tests.csproj",
+      "bytes": 710,
+      "sha256": "4882886d5cff18db74e5872aef2a6bd4fe8e23dcffe3bca488abbfe08137bd88",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/FemaleClientWire/Program.cs",
+      "bytes": 8166,
+      "sha256": "d43e6472e2d2cf3154ffef76187d2d2c1f1dcef03261e7230fb5857849f05108",
+      "baseSha256": null
+    },
+    {
+      "path": "tests/FemaleClientWire/run_controller.py",
+      "bytes": 2113,
+      "sha256": "9ea35e24f14a827cee5fe5d71b3f82c0b1a379b958da40a3668dd7a8d0b07773",
+      "baseSha256": null
+    }
+  ]
+}

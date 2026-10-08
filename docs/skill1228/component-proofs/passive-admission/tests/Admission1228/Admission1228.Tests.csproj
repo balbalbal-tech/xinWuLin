@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors><CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Admission1228/Admission1228.csproj" />
+    <Reference Include="GsFoundation.PassiveRegeneration1228">
+      <HintPath>../../../candidate-gs1228-runtime-20261007/runtime/gs1228/bin/module/Release/net8.0/GsFoundation.PassiveRegeneration1228.dll</HintPath><Private>true</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,82 @@
+using System.Text.Json.Serialization;
+using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.BusinessHost.StarterStory;
+using Jianxia2.BusinessHost.CityTour;
+using Jianxia2.BusinessHost.NoviceHunting;
+using Jianxia2.BusinessHost.OrdinaryCrafting;
+namespace Jianxia2.BusinessHost.OrdinaryStorage;
+internal sealed class StoredOrdinaryStorage
+{
+    [JsonRequired] public int Version {get;set;}=1;
+    [JsonRequired] public string PolicyId {get;set;}=OrdinaryStoragePolicy.Id;
+    [JsonRequired] public uint CharacterId {get;set;}
+    [JsonRequired] public int Generation {get;set;}
+    [JsonRequired] public long Completion279Revision {get;set;}
+    [JsonRequired] public long AdoptionRevision {get;set;}
+    [JsonRequired] public List<StorageReceipt> Receipts {get;set;}=[];
+}
+internal sealed record StorageReceipt([property:JsonRequired]string RequestId,[property:JsonRequired]int Generation,
+    [property:JsonRequired]long ExpectedActorRevision,[property:JsonRequired]long ExpectedPlayerRevision,
+    [property:JsonRequired]long InstanceId,[property:JsonRequired]int ItemGeneration,[property:JsonRequired]bool Deposit,
+    [property:JsonRequired]int BagSlot,[property:JsonRequired]int StorageSlot);
+internal static class OrdinaryStoragePolicy
+{
+    internal const string Id="new-ordinary-storage279-24-singleton-v1";
+    internal const int Capacity=24, MaximumReceipts=512;
+    internal static bool Unlocked(StoredAdventurePlayer p)=>p.NoviceHunting?.Completions.ContainsKey(279)==true&&
+        (p.Tasks.GetValueOrDefault(StarterStoryPolicy.CompletionVariable(279))&StarterStoryPolicy.CompletionMask(279))!=0;
+    internal static bool Admitted(StoredAdventurePlayer p,StoredAdventureItem i)=>i.Quantity==1&&i.Generation==1&&
+        (i.SourceCatalogSha256==StarterStoryCatalog.SourceSha256 ||
+         CityTourPolicy.ItemDefinition(i) is { } d&&CityTourPolicy.IsPinnedItem(i,d)||
+         NovicePolicy.IsTail(i)||NovicePolicy.IsHeadgear(i)||OrdinaryCraftingService.IsOwnedProduct(p,i));
+    internal static void Adopt(StoredAdventurePlayer p,long revision)
+    {
+        if(p.OrdinaryStorage is not null)return;
+        if(!Unlocked(p))throw new InvalidDataException("storage_locked");
+        p.OrdinaryStorage=new(){CharacterId=p.CharacterId,Generation=p.CharacterGeneration,Completion279Revision=p.NoviceHunting!.Completions[279].Revision,AdoptionRevision=revision};
+        p.Inventory.StorageSlots=Enumerable.Repeat(0L,Capacity).ToList();
+    }
+    internal static int ReservedRevisions(StoredAdventurePlayer p)=>(p.Inventory.StorageSlots?.Count(id=>id!=0)??0)+(OrdinaryCraftingPolicy.Pending(p) is not null?1:0)+(p.OrdinaryGrowth?.Receipts.LastOrDefault()?.Timer is {Completed:false}?1:0);
+    internal static long ReserveBytes(OnlineState s)=>s.AdventurePlayers.Values.Sum(p=>(long)(p.Inventory.StorageSlots?.Count(id=>id!=0)??0)*1024);
+    private static void ValidateItemTimeline(StoredAdventurePlayer p,StorageReceipt r)
+    {
+        var consumed=p.NoviceHunting!.Completions.Values.SingleOrDefault(c=>c.Consumed.Any(i=>i.InstanceId==r.InstanceId));
+        var item=p.Inventory.Items.GetValueOrDefault(r.InstanceId)??consumed?.Consumed.Single(i=>i.InstanceId==r.InstanceId);
+        if(item is null||!Admitted(p,item)||item.Generation!=r.ItemGeneration)throw new InvalidDataException("storage_receipt_item_unowned");
+        long born=0;
+        if(NovicePolicy.IsTail(item))born=p.NoviceHunting.Rabbits.Single(x=>x.ItemInstance==r.InstanceId).PickupRevision;
+        else if(NovicePolicy.IsHeadgear(item))born=p.NoviceHunting.Completions[281].Revision;
+        else if(OrdinaryCraftingService.IsOwnedProduct(p,item))born=p.OrdinaryCrafting!.Receipts.Single(x=>x.ItemInstanceId==r.InstanceId).TerminalPlayerRevision;
+        else if(CityTourPolicy.ItemDefinition(item) is not null)born=p.CityTour!.Completions.Values.Single(x=>x.ItemInstanceId==r.InstanceId).CompletedAtPlayerRevision;
+        // The original starter weapon has no per-item issuance revision receipt.
+        // Its existing validated ownership/source and completed262 remain authoritative.
+        if(r.ExpectedPlayerRevision<born||consumed is not null&&r.ExpectedPlayerRevision+1>=consumed.Revision)throw new InvalidDataException("storage_item_timeline");
+    }
+    internal static void Validate(OnlineState s)
+    {
+        foreach(var p in s.AdventurePlayers.Values)
+        {
+            var b=p.OrdinaryStorage;
+            if(b is null){if(p.Inventory.StorageSlots is not null)throw new InvalidDataException("storage_entitlement_missing");continue;}
+            if(b.Version!=1||b.PolicyId!=Id||b.CharacterId!=p.CharacterId||b.Generation!=p.CharacterGeneration||!Unlocked(p)||
+                b.Completion279Revision!=p.NoviceHunting!.Completions[279].Revision||b.AdoptionRevision<b.Completion279Revision||b.AdoptionRevision>p.Revision||
+                p.Inventory.StorageSlots is not {Count:Capacity}||b.Receipts is null||b.Receipts.Count+p.Inventory.StorageSlots.Count(id=>id!=0)>MaximumReceipts)throw new InvalidDataException("storage_schema");
+            int reserve=ReservedRevisions(p);
+            if(p.Revision>AdventureInitialPolicy.MaximumRevision-reserve||s.Gameplay.Actors[p.CharacterId].Revision>long.MaxValue-reserve)throw new InvalidDataException("storage_withdrawal_revision_reserve");
+            HashSet<string> ids=[];long last=b.AdoptionRevision-1,lastActor=0;Dictionary<long,int> locations=[];
+            foreach(var r in b.Receipts)
+            {
+                if(r is null||!OrdinaryCraftingPolicy.RequestValid(r.RequestId)||!ids.Add(r.RequestId)||r.Generation!=p.CharacterGeneration||r.ExpectedPlayerRevision<last||r.ExpectedPlayerRevision>=p.Revision||
+                    r.ExpectedActorRevision<1||r.ExpectedActorRevision<=lastActor||r.ExpectedActorRevision>=s.Gameplay.Actors[p.CharacterId].Revision||r.InstanceId<1||r.InstanceId>=p.Inventory.NextInstanceId||r.ItemGeneration!=1||
+                    r.BagSlot<0||r.BagSlot>=p.Inventory.BagSlots.Count||r.StorageSlot<0||r.StorageSlot>=Capacity)throw new InvalidDataException("storage_receipt");
+                ValidateItemTimeline(p,r);
+                int old=locations.GetValueOrDefault(r.InstanceId,-1);
+                if(r.Deposit?old!=-1||locations.Values.Contains(r.StorageSlot):old!=r.StorageSlot)throw new InvalidDataException("storage_history_location");
+                locations[r.InstanceId]=r.Deposit?r.StorageSlot:-1;last=r.ExpectedPlayerRevision+1;lastActor=r.ExpectedActorRevision;
+            }
+            foreach(var (id,slot) in locations.Where(x=>x.Value>=0))if(p.Inventory.StorageSlots[slot]!=id)throw new InvalidDataException("storage_history_missing_item");
+            foreach(long id in p.Inventory.StorageSlots.Where(x=>x!=0))
+                if(!p.Inventory.Items.TryGetValue(id,out var item)||!Admitted(p,item)||!locations.TryGetValue(id,out int slot)||p.Inventory.StorageSlots[slot]!=id)throw new InvalidDataException("storage_unowned_item");
+        }
+    }
+}

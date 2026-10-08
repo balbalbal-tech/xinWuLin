@@ -29,6 +29,9 @@ internal static class CityTourNpcAssets
         ("assets/characters/wea_npc_10093_spear.gltf", 1831, "4f3a69d80bbdc3eab8106f6f9ba7519d308a0a13d3a69de850f8cc516e1fd1ca"),
         ("assets/characters/wea_npc_10093_spear.bin", 2068, "465e4aca9104f9249e23161c95c619fb165009aa38b078448e9d0da4cb1ebdea"),
         ("assets/characters/textures/16a7ac6d9e21a35d.png", 1150, "16a7ac6d9e21a35d4101d18dfd621bafafb6761133fa40c2074df1d254b0bd52"),
+        ("assets/characters/npc_10073.gltf", 54648, "f8fabb3b3dd3e5ad31ca3aeaa44436cd92558d036d9c2c13d7b57b9295718339"),
+        ("assets/characters/npc_10073.bin", 131480, "a234b10a403a50081055583f59255586004200f9785e118ab90d039578e91135"),
+        ("assets/characters/textures/897ddad79d923f36.png", 21792, "897ddad79d923f368166f201dd042c078cc3f8eb08745f272e27dcf95233f5e5"),
     ];
     internal static void Verify(string root, CancellationToken stop)
     {
@@ -46,16 +49,17 @@ internal static class CityTourNpcAssets
     internal static IReadOnlyList<(string Name, int Bytes, string Hash)> Closure(string model)
     {
         int offset = model switch { "npc_10070" => 0, "npc_10071" => 3, "npc_10072" => 6, "npc_10074" => 9,
-            "npc_10093" => 12, "npc_10094" => 15, "wea_npc_10093_spear" => 18, _ => throw new InvalidDataException("city_source_model_unknown") };
+            "npc_10093" => 12, "npc_10094" => 15, "wea_npc_10093_spear" => 18, "npc_10073" => 21, _ => throw new InvalidDataException("city_source_model_unknown") };
         return Files.Skip(offset).Take(3).Select(f => (f.Path["assets/characters/".Length..], f.Bytes, f.Sha256)).ToArray();
     }
-    internal static bool IsCityModel(string model) => model is "npc_10072" or "npc_10074" or "npc_10070" or "npc_10071" or "npc_10093" or "npc_10094";
+    internal static bool IsCityModel(string model) => model is "npc_10073" or "npc_10072" or "npc_10074" or "npc_10070" or "npc_10071" or "npc_10093" or "npc_10094";
     internal static uint SourceSpawnId(string model) => model switch
-    { "npc_10072" => 24831u, "npc_10074" => 24855u, "npc_10070" => 24884u, "npc_10071" => 24879u, "npc_10093" => 24854u, "npc_10094" => 24843u, _ => throw new InvalidDataException("city_npc_model") };
+    { "npc_10073" => 24878u, "npc_10072" => 24831u, "npc_10074" => 24855u, "npc_10070" => 24884u, "npc_10071" => 24879u, "npc_10093" => 24854u, "npc_10094" => 24843u, _ => throw new InvalidDataException("city_npc_model") };
     internal static bool NpcValid(AdventureVisibleNpc npc)
     {
         var expected = npc.ModelResource switch
         {
+            "npc_10073" => ("womens-clothing", "女装店老板", new Vec3(82.06739807128906f,0,52.75979995727539f)),
             "npc_10072" => ("mens-clothing", "男装店老板", new Vec3(40.494300842285156f,0,45.32830047607422f)),
             "npc_10074" => ("accessories", "饰品店老板", new Vec3(98.22570037841797f,0,60.675498962402344f)),
             "npc_10070" => ("medicine", "药店老板", new Vec3(71.91259765625f,0,58.49720001220703f)),

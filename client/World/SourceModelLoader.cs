@@ -76,6 +76,16 @@ public sealed class SourceModelLoader : IDisposable
         {
             string name=ValidateModelPath(exactResourcePath);
             LoadManifest();
+            // The optional training selection cannot block ordinary avatars.
+            if(name=="player_unity_10212_training.gltf" && _assetDirectory is null)
+            {
+                byte[] trainingJson=ReadRelative(name,MaximumGltfBytes);
+                byte[] trainingBuffer=ReadRelative("player_unity_10212_training.bin",MaximumBufferBytes);
+                if(trainingJson.Length!=167491 || Convert.ToHexString(SHA256.HashData(trainingJson)).ToLowerInvariant()!="4eb849b543762ff63106177d795a448c61a1fab680b82551310ea8c5842fe338" ||
+                    trainingBuffer.Length!=358880 || Convert.ToHexString(SHA256.HashData(trainingBuffer)).ToLowerInvariant()!="a8991bfa6157be88ffd1d14800d4aaa83d9cc9a667f331650a3a52cfab41a5aa")
+                    throw new InvalidDataException("starter-training-female-source-mismatch");
+                _allowed.Add(name);
+            }
             if(!_allowed.Contains(name))throw new InvalidDataException("model-not-in-source-manifest");
             if(_cache.TryGetValue(name,out var cached))
             {
@@ -164,6 +174,19 @@ public sealed class SourceModelLoader : IDisposable
         {
             string path=model?["scene"]?.GetValue<string>()??"";
             _allowed.Add(ValidateModelPath(path));
+        }
+        // The station contract hashes the unchanged legacy manifest. A finite,
+        // separately pinned display extension adds only the original female row.
+        string directory=Path.GetFullPath(_assetDirectory??ProjectSettings.GlobalizePath(AssetRoot));
+        if(File.Exists(Path.Combine(directory,"female-characters-manifest.json")))
+        {
+            byte[] extension=ReadRelative("female-characters-manifest.json",64*1024);
+            if(Convert.ToHexString(SHA256.HashData(extension)).ToLowerInvariant()!="e7e7c0ad6bf6f1ea14da4082e03b2dbe17db1357ab229dbd9baf36ed2812bb0d")
+                throw new InvalidDataException("female-source-manifest-mismatch");
+            var extra=JsonNode.Parse(extension)?["models"]?.AsArray()??throw new InvalidDataException("female-source-manifest-missing");
+            if(extra.Count!=1||extra[0]?["scene"]?.GetValue<string>()!=AssetRoot+"player_unity_10212.gltf")
+                throw new InvalidDataException("female-source-manifest-model");
+            _allowed.Add("player_unity_10212.gltf");
         }
         _manifestLoaded=true;
     }

@@ -15,7 +15,7 @@ internal sealed partial class BusinessStore
         Validate(State);
         var next = JsonSerializer.Deserialize<OnlineState>(JsonSerializer.SerializeToUtf8Bytes(State, Json), Json)!;
         uint id = next.NextCharacterId, nextId = checked(id + 1);
-        var owned = new OwnedCharacter(id, account, name, AdventureInitialPolicy.ProvenanceKind, AdventureInitialPolicy.Provenance, []);
+        var owned = new OwnedCharacter(id, account, name, AdventureInitialPolicy.ProvenanceKind, AdventureInitialPolicy.ProvenanceFor(gender), []);
         var actor = new LearningActor { Id = id, Generation = 1, Level = AdventureInitialPolicy.InitialLevel, Potential = 0,
             Map = AdventureInitialPolicy.Spawn.Map, X = AdventureInitialPolicy.Spawn.ScriptX, Y = AdventureInitialPolicy.Spawn.ScriptY,
             Economy = new() { Cash = 0, ForgetTask1941 = 0, Skill3Recipes = [] }, Travel = new() { FightState = 0, PartyId = null, InteractionDomain = "owned-npc-only" } };

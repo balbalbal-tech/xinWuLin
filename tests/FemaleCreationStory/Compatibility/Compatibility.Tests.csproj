@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><AssemblyName>Jianxia2.BusinessHost.Tests</AssemblyName><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../server-business/Online/Jianxia2.BusinessHost.csproj" />
+    <ProjectReference Include="BaselineReader/BaselineReader.csproj" />
+    <Compile Include="Program.cs" />
+    <Compile Include="../Harness.cs" Link="Harness.cs" />
+    <Compile Include="../../../client/Business/AdventureEnvelope.cs" Link="Current/AdventureEnvelope.cs" />
+    <Compile Include="../../../client/Business/AdventureNpcAssets.cs" Link="Current/AdventureNpcAssets.cs" />
+    <Compile Include="../../../client/Business/CityTourNpcAssets.cs" Link="Current/CityTourNpcAssets.cs" />
+  </ItemGroup>
+</Project>

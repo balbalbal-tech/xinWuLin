@@ -1,0 +1,27 @@
+{
+  "schema": "cumulative-first-build-v1",
+  "checkedUtc": "2026-10-07T22:20:13.358943+00:00",
+  "builds": [
+    {
+      "name": "host",
+      "dll": "server-business/Online/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+      "dllSha256": "172d9ddb38335fd3dc381a47a700c7a812ecbf2d648d454a73d26bc846dd41ff",
+      "log": "verification/cumulative-r1/host-build.log",
+      "logSha256": "ca57f2452f1ee3fd3771febc75c8c1ab28bdec0a260a1bd8c1fe4eea65611dc2",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "client",
+      "dll": "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll",
+      "dllSha256": "f56de1156c7a54a2605d3b1489c681045d588203bc5fbf7bad56ed58a7bc5dba",
+      "log": "verification/cumulative-r1/client-build.log",
+      "logSha256": "412af21637806535898da457f1f20f7614212d5700b34a0a2446daae9977a094",
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "runtimeAcceptance": "NOT_RUN_BY_THIS_BUILD",
+  "freshEnvironment": true,
+  "gitHubWrites": false
+}

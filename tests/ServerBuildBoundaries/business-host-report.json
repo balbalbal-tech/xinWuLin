@@ -1,0 +1,29 @@
+{
+  "scenarios": 20,
+  "assertions": 683,
+  "passed": [
+    "actual-authentication-with-no-default-character",
+    "trusted-offline-import-atomic-ownership-and-explicit-fields",
+    "real-session-ownership-and-hostile-wire-fields",
+    "source-learning-through-real-owned-tcp-and-reload",
+    "mastery-forgetting-idempotency-and-owned-state",
+    "source-transfer-state-without-fabricated-3D-snapshot",
+    "replacement-logout-disconnect-revoke-old-dialogues",
+    "unsaved-business-prefix-later-shared-checkpoint-is-explicit",
+    "source-failure-prefix-survives-network-host-exception",
+    "network-state-excludes-credentials-and-other-players",
+    "explicit-npc-grant-and-exact-test-station-required",
+    "null-and-quoted-number-requests-stay-malformed-and-owned",
+    "active-ticket-expiration-before-cache-and-shared-revocation",
+    "unexpected-peer-fault-shutdown-still-releases-all-owners",
+    "accept-fault-with-active-peer-still-joins-before-owner-release",
+    "legacy-default-authentication-and-save-mode-preserved",
+    "terminal-source-say-message-is-not-lost-at-protocol-boundary",
+    "training-arithmetic-source-vectors-and-new-domain",
+    "training-authority-snapshot-and-actual-tcp",
+    "training-active-reload-start-failure-and-near-budget"
+  ],
+  "transport": "actual loopback TCP",
+  "auth": "isolated actual local registration and PBKDF2 login",
+  "initialState": "explicit trusted offline NEW fixtures only"
+}

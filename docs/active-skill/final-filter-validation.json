@@ -1,0 +1,76 @@
+{
+  "scope": "NEW GS35 L1 primary-stage compatibility using recovered Unity11069 assets; no native Unity pixel/timing parity certification",
+  "clientDllSha256": "b1e509ffe93de29203e93dce1de46b6ea94b092d81d8ae7cce1f39283a405ca2",
+  "hostDllSha256": "24773e7f0109b490bfdecf3a67eac83390094628e6c69d4e07e424ff8f48c822",
+  "build": {
+    "warnings": 0,
+    "errors": 0,
+    "log": "filter-build-r3.log"
+  },
+  "r3": {
+    "componentChecks": 322,
+    "pureEnvelopeChecks": 31,
+    "cleanRealServerChecks": 18,
+    "demoOnly": true,
+    "faults": false,
+    "savedFalseStates": 0,
+    "events": {
+      "Cast": 3,
+      "Damage": 3,
+      "Hurt": 3,
+      "Death": 1
+    },
+    "durableAuthority": {
+      "targetHp": 0,
+      "targetLifecycle": "dead",
+      "gas": 7,
+      "lastEventId": 13
+    },
+    "sourceFilesUnchangedDuringRender": 294
+  },
+  "retainedR2": {
+    "clientDllSha256": "39702a7e941ee375c3dbe7ca9f77e96862b6d6d63d9a166368f7c1378c53c1d9",
+    "componentChecks": 322,
+    "nativeReferenceChecks": 322,
+    "normalRealServerChecks": 21,
+    "faultRealServerChecks": 21,
+    "explicitNote": "These results were run on r2. r3 changes only the QA clean-demo branch; production sources are identical."
+  },
+  "filterLimits": {
+    "nearestMipModeSupported": true,
+    "localLodSelection": "NEW isotropic UV derivative estimate; not native driver LOD equivalence",
+    "fixedAgeCases": 32,
+    "fixedAgeAtlasFrames": [
+      2,
+      5,
+      8
+    ],
+    "nativeReference": "Independent Godot Compatibility process with global nearest mip enabled and implicit texture; not Unity",
+    "maxObservedChannelError": 24,
+    "maxMeanAbsoluteByteErrorInFilterChangedMask": 0.011944444444444445,
+    "nativeImportedGpuTextureUnknown": true
+  },
+  "finalVideo": {
+    "sourceFile": "native-window.mkv",
+    "sourceSha256": "0ea2787dd9b722abdd8b92c1999ccc5dac77a727e212d3c2ace7a42fc573278a",
+    "sourceFirstFrameIndex": 216,
+    "sourceLastFrameIndex": 418,
+    "sourcePtsStartSeconds": 7.201,
+    "sourcePtsLastSeconds": 13.935,
+    "sourceFrameCount": 203,
+    "outputFile": "luohan-three-clean-casts.mp4",
+    "outputSha256": "b95974b6350c42bd94b59c1e972df25dcd1045fa8705f6459817784c5c61f9ef",
+    "outputBytes": 670262,
+    "outputFrameCount": 203,
+    "outputDurationSeconds": 6.767,
+    "timestampErrorMaxSeconds": 1.3322676295501878e-15,
+    "nativeSampleOrderingPreserved": true,
+    "interpolationUsed": false,
+    "syntheticRepeatFramesAdded": false,
+    "videoEncoding": "H264 CRF18 yuv420p; lossy encoding from native samples, not pixel-lossless",
+    "headTailPixelReview": "Required separately on emitted PNGs and actual output clip"
+  },
+  "headTailReview": "Actual final MP4 decoded: head120HP/gas10, three original cast clips and distinct white impacts, tail0HP/gas7/full death; no login, private credential, fixture, terminal or desktop shown.",
+  "libraryUpdated": false,
+  "completeOriginalActiveSkills": 0
+}

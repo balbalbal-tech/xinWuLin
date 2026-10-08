@@ -1,0 +1,170 @@
+{
+  "schema": "cumulative-combined-host-evidence-v1",
+  "recordedUtc": "2026-10-07T22:43:20.449188+00:00",
+  "result": {
+    "passed": true,
+    "assertions": 74,
+    "scenarios": 3,
+    "finalBuild": "build-r4.log",
+    "finalRun": "run-r3.log",
+    "report": "run-r3/report.json",
+    "warnings": 0,
+    "errors": 0,
+    "privateFixturesRemoved": true
+  },
+  "history": [
+    {
+      "run": "run-r1.log",
+      "build": "build-r1.log",
+      "status": "failed",
+      "cause": "fixture Unix0 timer context, followed by frozen-clock query rate limit"
+    },
+    {
+      "run": "run-r2.log",
+      "build": "build-r3.log",
+      "status": "failed",
+      "cause": "fixture assumed earned-journey cash850 for a fresh cash0 character"
+    },
+    {
+      "run": "run-r3.log",
+      "build": "build-r4.log",
+      "status": "passed",
+      "assertions": 74,
+      "scenarios": 3
+    }
+  ],
+  "closeoutOnly": true,
+  "rerunOrBuildAtCloseout": false,
+  "productionSourceEditedByTestWorker": false,
+  "ordinaryTestFunding": 100,
+  "acquisitionProven": false,
+  "originalGsExecuted": false,
+  "originalFullyCompletedSkills": 0,
+  "files": [
+    {
+      "path": "tests/CumulativeGameplayHost/CumulativeGameplayHost.Tests.csproj",
+      "bytes": 610,
+      "sha256": "b6ca98b34e5fe5b176d3fcab169b5c662e1bb1f424d5d02c5ec60d38e8b5f4c4"
+    },
+    {
+      "path": "tests/CumulativeGameplayHost/Harness.cs",
+      "bytes": 4473,
+      "sha256": "6afdb66ea01e1f956929e97c4faa582325ff75f635f774ac0bcbdf10e6a33cc8"
+    },
+    {
+      "path": "tests/CumulativeGameplayHost/Program.cs",
+      "bytes": 22499,
+      "sha256": "0bbbf033a1a06c3f7d6c02bbbc5290f9807ba4e0fc05af4d410b0a00287a95e2"
+    },
+    {
+      "path": "tests/CumulativeGameplayHost/README.md",
+      "bytes": 2163,
+      "sha256": "9b80fd8ee3c1cfd5095809a866631dbc593d856ee70a36804d5fc72bb29c674f"
+    },
+    {
+      "path": "tests/ActiveSkillHost/Harness.cs",
+      "bytes": 10045,
+      "sha256": "8c5fee62aa91066fb607478d9337f733026c1598a862a264e2163d52a5304d02"
+    },
+    {
+      "path": "tests/CumulativeGameplayHost/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "bytes": 89600,
+      "sha256": "3702f7a714c43e542b09f3800570ad68650855faf4f17cb83cb0e342cf8fb78a"
+    },
+    {
+      "path": "tests/CumulativeGameplayHost/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+      "bytes": 1071616,
+      "sha256": "172d9ddb38335fd3dc381a47a700c7a812ecbf2d648d454a73d26bc846dd41ff"
+    },
+    {
+      "path": "tests/CumulativeGameplayHost/bin/Release/net8.0/Jianxia2.BusinessScripts.dll",
+      "bytes": 156160,
+      "sha256": "b78e09f728633d6598cb556bff8ad06b998c6d42c861844b8ee03a2becdcdc94"
+    },
+    {
+      "path": "tests/CumulativeGameplayHost/bin/Release/net8.0/Jianxia2.Shared.dll",
+      "bytes": 510976,
+      "sha256": "ae0e2a0c7be2cb68d314ba525595b65081dce5846f08b59ac58cf7b7c4a799e9"
+    },
+    {
+      "path": "../runtime/ordinary-growth-20261007/native-r1/libbusiness_lua.so",
+      "bytes": 280520,
+      "sha256": "50a787f0c7d470028fcc31b5534c17ed3ba01ea3f11e88f96d075bd1af2eec4f"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "bytes": 45190,
+      "sha256": "818e3b952cba7b3145c463d6fb56b3f68cc40358946a74648995abb6514019d9"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Lifecycle.cs",
+      "bytes": 10579,
+      "sha256": "e587f7e4ff7aad26c8f73eb5595f277ffdfc73dda6dfb8420d3899903ed2df5c"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.OrdinaryGrowth.cs",
+      "bytes": 6926,
+      "sha256": "4a7638e097adbb0e9e8eb6f531d9f143b34a51fdfb347e537748587370835bc9"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.ActiveSkills.cs",
+      "bytes": 4410,
+      "sha256": "416e63b9da159d964c3f90132a813458d00282cf5da904b790a3600002cc1925"
+    },
+    {
+      "path": "server-business/Online/OnlineSnapshotCapacity.cs",
+      "bytes": 7030,
+      "sha256": "f5ead9e5ff63015f887beff2fce5118b0556e899be678277678b14adfef1da7b"
+    },
+    {
+      "path": "server-business/Online/OrdinaryGrowth/OrdinaryGrowthLua.cs",
+      "bytes": 4395,
+      "sha256": "b75c100dc124c478e5c5767cec49bba769674ae7b7d513722b2328128ec19668"
+    },
+    {
+      "path": "verification/cumulative-r1/combined-host/build-r1.log",
+      "bytes": 3232,
+      "sha256": "a51336856190150f51be58896cfc94fab237892b03f6f9cb0dec37b371584fc9"
+    },
+    {
+      "path": "verification/cumulative-r1/combined-host/build-r2.log",
+      "bytes": 2969,
+      "sha256": "937a76f0fc292053df28204cd4f44e5c7c504a0f0a37de0178697dffd6bb38f9"
+    },
+    {
+      "path": "verification/cumulative-r1/combined-host/build-r3.log",
+      "bytes": 2969,
+      "sha256": "e0358b18c2be195813926fa383279162b95610eff61abb3426cd0468035b77cb"
+    },
+    {
+      "path": "verification/cumulative-r1/combined-host/build-r4.log",
+      "bytes": 2969,
+      "sha256": "cd61baeb19d561a1c44ec8dd138ac3bfd2fe68a026d3082e211e012055afbfb7"
+    },
+    {
+      "path": "verification/cumulative-r1/combined-host/run-r1.log",
+      "bytes": 2401,
+      "sha256": "5f9633f4d5605226627c2718f16af76b5b6e0587a23a5d27571e014412c2dd95"
+    },
+    {
+      "path": "verification/cumulative-r1/combined-host/run-r2.log",
+      "bytes": 2815,
+      "sha256": "46eb9d6ef1a50c5bbd8ed33da30830eb6cdea83fd738e06d9c12bca4465dd5b9"
+    },
+    {
+      "path": "verification/cumulative-r1/combined-host/run-r3.log",
+      "bytes": 249,
+      "sha256": "4f8d2b9fe4cc7754405f0213a2de418438769866083c25c2b537861605503973"
+    },
+    {
+      "path": "verification/cumulative-r1/combined-host/run-r3/report.json",
+      "bytes": 964,
+      "sha256": "954dc9bbacea5c51d4362b1730a152d9f389de10817a40482ec3c1aaf3e7e876"
+    },
+    {
+      "path": "verification/cumulative-r1/combined-host/FIXTURE_CORRECTIONS.md",
+      "bytes": 3263,
+      "sha256": "4a18b3deef77fc8137c0d12072cf94cf5800317c44f0bb9fb0d4a5275ca57f5e"
+    }
+  ]
+}

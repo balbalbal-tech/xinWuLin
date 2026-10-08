@@ -1,0 +1,69 @@
+{
+  "schema": "luohan-native-wallclock-qa-increment-v2",
+  "base": "R11 seven-level compatible runtime; original/protocol core unchanged",
+  "files": [
+    {
+      "path": "client/QA/BusinessMain.ActiveSkillLive.cs",
+      "beforeSha256": "2ea69e38697ace1a19b011d13d4188beb82cae20ed5dd3a86df7f9c33bacf6b1",
+      "afterSha256": "e4a49e92be46ced47025ce63a78b8a149b740402d526b2c5dbaf478ffe27ab5e"
+    },
+    {
+      "path": "client/QA/run_active_skill_visual.py",
+      "beforeSha256": "46a629c2b9c406a107a9384dfd8b9c916150ff5924f4c8909e7112572c6b055b",
+      "afterSha256": "55d95d697b8687365679518e3d8a4210bc4313f46c0407a0881c79a5c49fc59d"
+    },
+    {
+      "path": "client/SkillVisual/QA/LuohanUnityVisualAcceptance.tscn",
+      "beforeSha256": null,
+      "afterSha256": "f278893b21fc6d15f104724d5ce8c69df386e3cdbd58c4a400707945db51c757"
+    },
+    {
+      "path": "tools/record_luohan_native.py",
+      "beforeSha256": null,
+      "afterSha256": "fc95c7ce8c91c42cd2e4a51229d885273361e3ea050e5526ba43dd7ec184464e"
+    },
+    {
+      "path": "tools/finalize_luohan_native.py",
+      "beforeSha256": null,
+      "afterSha256": "144a989c4097d2e1ee3fa6a36a76c3b68efffdede524a9bade460627dbb3b0a2"
+    },
+    {
+      "path": "tools/combine_luohan_videos.py",
+      "beforeSha256": null,
+      "afterSha256": "5226deae4d245ed9d504f856ee5989774fc615f106a7992c331e63a448f1b0e8"
+    },
+    {
+      "path": "docs/active-skill/whole-cast/RECORDING_METHOD.md",
+      "beforeSha256": null,
+      "afterSha256": "2ee246ef2b76da92895e847027db417e8876fd90748a0e2705d1010888a30fbf"
+    }
+  ],
+  "hostDllSha256": "33d6b3a9e8aa2e52500842bf81432e7943a1a96e35a8a5e5bb9b77cf9cc08040",
+  "testDllSha256": "3a1251c960fa8ac71f5f58c0b23de82651a756ee2bdbd5ee81d011e8820e3903",
+  "clientDllSha256": "4291c7310deeeae406499cd233190958e569029fe9aba79d444515ce7f47dd1e",
+  "validation": {
+    "hostCoreAssertions": 643,
+    "primaryRegressionAssertions": 106,
+    "componentRenderedAssertions": 358,
+    "parserChecks": 66,
+    "native177LiveChecks": 18,
+    "native178LiveChecks": 18,
+    "nativeFinalFrames": 453,
+    "nativeFinalDurationSeconds": 15.1,
+    "nativeCaptureAndFinalization": "actual execution, separately verified",
+    "sourceOrchestrationRefactor": "Python syntax/import verified; capture logic unchanged, finalizer run separately on both recorded sources",
+    "singleDecodeConcatEncode": "R2 executed; 453 decoded output frames and every PTS checked against n/30",
+    "visualAssessment": "Earlier text-loss impression was not supported by stable-region pixel metrics; no unverified visual-defect repair claim"
+  },
+  "unusedFixedClockExperiment": "excluded; NOT_RUN",
+  "originalFullyCompletedSkills": 0,
+  "video": {
+    "path": "luohan-level7-whole-cast-realtime-r2.mp4",
+    "sha256": "ace7748fd3bfb73d4f1b3131f08302d1e3620b361b6b221467db050039ec3e53",
+    "bytes": 7520553,
+    "proof": "combined-video-proof-r2.json",
+    "proofSha256": "ed1310b62e60d5373a39c16e37e0155b0da71cff2717b18912a83165961e69bc",
+    "pixelReview": "PENDING final lead audit"
+  },
+  "supersedesPackaging": "NATIVE_QA_INCREMENT_MANIFEST.json and luohan-native-wallclock-qa-evidence-20261007.zip refer to the earlier presentation and must not be used for final R2 identity"
+}

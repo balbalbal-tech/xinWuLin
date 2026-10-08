@@ -1,0 +1,9 @@
+{
+  "Id": "new-monster10001-body-anchor-v1",
+  "Effect": "sfx_sl_skr3003_hit",
+  "Model": "res://assets/characters/monster_10001.gltf",
+  "CoordinateSpace": "world-aligned-effect-root-local-unit-scale",
+  "RootTranslation": [-0.7100001, -0.042, -0.51811266],
+  "Derivation": "Original $hit/0 is -0.656 along source Y from $hit. Existing 60 degree source projection maps the parent delta to (0,0.328,-0.56811266). Subtract first emitter (0.7100001,0.37,-0.05). The initial geometry origin then reaches the source $hit parent body-height reference.",
+  "Limitations": "NEW presentation only. Parent $hit is not proven to be a chest point. No original Unity runtime parity claim. Fixed once at initialization; no per-frame centering. Only monster10001 with unit scale and current 60 degree projection is admitted. Other layers keep all authored relative transforms."
+}

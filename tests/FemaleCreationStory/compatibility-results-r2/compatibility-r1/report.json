@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "assertions": 33,
+  "checks": [
+    "actual-host-default-False-to-exact-pinned-original-reader",
+    "actual-host-default-True-to-exact-pinned-original-reader",
+    "actual-mixed-host-catalog-female-policy-and-strict-input-validation"
+  ],
+  "baselineReaderSha256": "690c55829f49076f6144577000a2dae2ed9a3a03546b96162406f30aedf2ad3f",
+  "scope": "actual real TCP host responses consumed by unchanged original reader and current reader; no input-parser relaxation"
+}

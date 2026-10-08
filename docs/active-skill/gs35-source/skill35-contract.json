@@ -1,0 +1,2567 @@
+{
+  "schema": "original-gs-skill-contract-v1",
+  "authority": {
+    "repository": "balbalbal-tech/gs",
+    "commit": "5988037fa7f800370581c30c23d3b12a37655a9c"
+  },
+  "identity": {
+    "skill_id": 35,
+    "name": "罗汉拳",
+    "school": "少林",
+    "route": "少林武僧",
+    "faction_id": 1,
+    "skill_table_faction_root": 1,
+    "route_id": 4,
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "ordinary_attack": false,
+    "client_same_name_candidate_id": 11069,
+    "client_id_equivalence": "requires visual/controller source proof; numeric namespaces remain distinct"
+  },
+  "learning": {
+    "teacher": "玄苦",
+    "teacher_source": {
+      "path": "script/中原一区/少林/npc/玄苦.lua",
+      "git_blob": "bb9a06191ce2131ccdeaadbd0004fd435ca76f04",
+      "sha256": "38a0a045df27eb274cf6e57a939667959aec76609efb0f99cbfe0cea857228d3",
+      "line": 25
+    },
+    "main_admission": {
+      "GetPlayerFaction": 1,
+      "GetPlayerRoute": 4
+    },
+    "prerequisite": {
+      "skill_id": 34,
+      "name": "七宝神照心法",
+      "minimum_level": 1,
+      "logical_relation_raw": 0,
+      "already_learned_bypass": "HaveLearnedSkill(id)==1 bypasses prerequisite check"
+    },
+    "raw_table": {
+      "levelless": {
+        "1": 3,
+        "2": 1,
+        "3": 0,
+        "4": 34,
+        "5": 1
+      },
+      "1": {
+        "1": 1,
+        "2": 12,
+        "3": 1500,
+        "4": 30
+      },
+      "2": {
+        "1": 2,
+        "2": 15,
+        "3": 1200,
+        "4": 30
+      },
+      "3": {
+        "1": 7,
+        "2": 30,
+        "3": 0,
+        "4": 30
+      }
+    },
+    "max_level": 7,
+    "cost_formula": "floor(1500+(currentLevel-1)*currentLevel*1200/2)",
+    "levels": [
+      {
+        "current_skill_level_input": 0,
+        "requested_next_level": 1,
+        "exp_cost_from_formula": 1500,
+        "cash_check_raw": "750",
+        "cash_debit_floor": 750,
+        "player_level_threshold": 12,
+        "player_level_threshold_status": "explicit_keypoint"
+      },
+      {
+        "current_skill_level_input": 1,
+        "requested_next_level": 2,
+        "exp_cost_from_formula": 1500,
+        "cash_check_raw": "750",
+        "cash_debit_floor": 750,
+        "player_level_threshold": 15,
+        "player_level_threshold_status": "explicit_keypoint"
+      },
+      {
+        "current_skill_level_input": 2,
+        "requested_next_level": 3,
+        "exp_cost_from_formula": 2700,
+        "cash_check_raw": "1350",
+        "cash_debit_floor": 1350,
+        "player_level_threshold": null,
+        "player_level_threshold_status": "LinearValue_native_interpolation_not_proved_here"
+      },
+      {
+        "current_skill_level_input": 3,
+        "requested_next_level": 4,
+        "exp_cost_from_formula": 5100,
+        "cash_check_raw": "2550",
+        "cash_debit_floor": 2550,
+        "player_level_threshold": null,
+        "player_level_threshold_status": "LinearValue_native_interpolation_not_proved_here"
+      },
+      {
+        "current_skill_level_input": 4,
+        "requested_next_level": 5,
+        "exp_cost_from_formula": 8700,
+        "cash_check_raw": "4350",
+        "cash_debit_floor": 4350,
+        "player_level_threshold": null,
+        "player_level_threshold_status": "LinearValue_native_interpolation_not_proved_here"
+      },
+      {
+        "current_skill_level_input": 5,
+        "requested_next_level": 6,
+        "exp_cost_from_formula": 13500,
+        "cash_check_raw": "6750",
+        "cash_debit_floor": 6750,
+        "player_level_threshold": null,
+        "player_level_threshold_status": "LinearValue_native_interpolation_not_proved_here"
+      },
+      {
+        "current_skill_level_input": 6,
+        "requested_next_level": 7,
+        "exp_cost_from_formula": 19500,
+        "cash_check_raw": "9750",
+        "cash_debit_floor": 9750,
+        "player_level_threshold": 30,
+        "player_level_threshold_status": "explicit_keypoint"
+      }
+    ],
+    "source": {
+      "path": "script/global/技能树操作.lua",
+      "git_blob": "f29dd8887093ed360db3112f39abd7e5b8ec1c94",
+      "sha256": "e00f08664e7e00b68f30326e767edbf6db5038b469599fc05ca36317847db361",
+      "line": 26
+    },
+    "reputation_or_contribution": {
+      "keypoint_raw": 30,
+      "displayed_requirement": "get_learn_need_exp uses field3; display uses field4 through LinearValue",
+      "enforced": false,
+      "reason": "GetReputation condition is commented out; no contribution debit is present in yeslearn"
+    },
+    "side_effect_order": [
+      "canlearnskill validates level/experience/prerequisite/cash",
+      "ModifyExp(-needExp)",
+      "Pay(floor(needExp/2))",
+      "LearnSkill(35) if HaveLearnedSkill==0, else LevelUpSkill(35)",
+      "afterlearnskill(35)"
+    ],
+    "unknowns": [
+      "Native LinearValue interpolation for intermediate player-level thresholds",
+      "Native HaveLearnedSkill/GetSkillLevel/LearnSkill return contract",
+      "Atomicity/failure handling of original ModifyExp/Pay/LearnSkill sequence"
+    ]
+  },
+  "stages": [
+    {
+      "skill_id": 35,
+      "name": "罗汉拳",
+      "raw_skill_row": {
+        "ID": "35",
+        "Name": "罗汉拳",
+        "MaxLevel": "7",
+        "Faction": "1",
+        "Route": "4",
+        "Series": "7",
+        "ExtraSeries": "",
+        "Type": "1",
+        "Style1": "4",
+        "Style2": "2",
+        "DamageType": "1",
+        "TargetType": "2",
+        "WeaponLimit": "1",
+        "HorseLimit": "1",
+        "MoveType": "",
+        "CastInCity": "0",
+        "CastInLeftKey": "1",
+        "UseAR": "1",
+        "Retrusive": "1",
+        "FormerSkillID": "",
+        "FollowingSkillID": "",
+        "FollowingSkillBurstMode": "",
+        "FollowingSkillTargetType": "",
+        "NextSkillID": "177",
+        "NextSkillWaitTime": "9",
+        "MissleID": "45",
+        "MissleWaitTime": "4",
+        "SubSkill1ID": "",
+        "SubSkill2ID": "",
+        "PoisonFlag": "",
+        "PoisonSeries": "",
+        "MisslesForm": "1",
+        "MissleReferenceFrame": "1",
+        "MissleGenerateOrder": "2",
+        "MissleRelativePosType": "",
+        "MissleGenerateData": "5",
+        "MissleClientOnly": "",
+        "MissleStopWhenMove": "",
+        "ValidObject": "456",
+        "UseRange": "144",
+        "EffectRadius": "1",
+        "BurstTime": "27",
+        "BurstSpeed": "150",
+        "AnkyloseTime": "",
+        "AnkyloseSpeed": "",
+        "MissleNum": "",
+        "LvlSetScript": "\\script\\skill\\少林武僧\\罗汉拳.lua",
+        "LevelUpScript": "",
+        "DefaultAttrib1": "cost_gas_point",
+        "DefaultValue1": "1",
+        "DefaultAttrib2": "skill_cast_effect_time",
+        "DefaultValue2": "3",
+        "DefaultAttrib3": "skill_interrupt_rate",
+        "DefaultValue3": "-55",
+        "DefaultAttrib4": "",
+        "DefaultValue4": "",
+        "PersistTimeEnhanceCoefficient": "",
+        "PersistTimeUpperLimitSec": "",
+        "SpecialStateLimit": ""
+      },
+      "raw_resource_row": {
+        "ID": "35",
+        "Name": "罗汉拳",
+        "Type": "<color=Green3>主动低级内功攻击",
+        "EffectDesc": "<color=White>消耗怒气 <color=Red1>1 <color=White>格<enter>对单一敌人连续挥拳<enter><color=Blue0>25% <color=White>概率使敌人定身 <color=Green1>2 <color=White>秒<enter>第一式攻击力 <color=Blue1>[=damage_0] <color=White>攻击 <color=Blue1>[=skill_missle_num] <color=White>次<enter>第二式攻击力 <color=Blue1>[=177=damage_0]<enter><color=White>在 <color=Green1>3 <color=White>秒内允许发动下级连招<enter><color=Gray>(效果关联 内功)",
+        "BGDesc": "",
+        "AniPlaySpeed": "100",
+        "AniBurstSkillOnHorse": "",
+        "AniEndSkillOnHorse": "",
+        "AniBurstSkillNotOnHorse": "罗汉拳",
+        "AniEndSkillNotOnHorse": "",
+        "LauncherBurstSFX_1": "",
+        "LauncherBurstSFXPos_1": "",
+        "LauncherBurstSFXWaittime_1": "",
+        "LauncherBurstSFX_2": "",
+        "LauncherBurstSFXPos_2": "",
+        "LauncherBurstSFXWaittime_2": "",
+        "LauncherEndSFX": "",
+        "LauncherEndSFXPos": "",
+        "LauncherEndSFXWaittime": "",
+        "TargetSFX": "",
+        "TargetSFXPos": "",
+        "PersistSFX_1": "",
+        "PersistSFXPos_1": "",
+        "PersistSFX_2": "",
+        "PersistSFXPos_2": "",
+        "LauncherBurstSound_1": "",
+        "LauncherBurstSoundWaittime_1": "",
+        "LauncherBurstSound_2": "",
+        "LauncherBurstSoundWaittime_2": "",
+        "TargetSound": "",
+        "PersistSound": "",
+        "Blade": "",
+        "BladeAni": "",
+        "BladeMtl": "",
+        "BlurNum": "",
+        "BlurInterval": "",
+        "Icon": "罗汉拳.spr",
+        "Desc": "少林基本拳法,用内气发动,连续攻击单一敌人",
+        "NameColor": "Gold",
+        "SubSkill1Name": "挟山超海",
+        "SubSkill1Desc": "<color=White>提高攻击力 <color=Blue1>50%<enter><color=White>定身 <color=Blue1>2 <color=White>秒",
+        "SubSkill2Name": "",
+        "SubSkill2Desc": "",
+        "SubSkillOwnerID": "177"
+      },
+      "resource_row_status": "present",
+      "source_script": {
+        "path": "script/skill/少林武僧/罗汉拳.lua",
+        "git_blob": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
+        "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734",
+        "line": null
+      },
+      "literal": {
+        "SKILL_LEVEL_BASE_ATTRIB": {
+          "1": {
+            "1": "skill_burst_time",
+            "2": {
+              "1": {
+                "1": 1,
+                "2": 12
+              },
+              "2": {
+                "1": 4,
+                "2": 12
+              },
+              "3": {
+                "1": 5,
+                "2": 19
+              },
+              "4": {
+                "1": 7,
+                "2": 19
+              }
+            }
+          },
+          "2": {
+            "1": "skill_effect_persist_time",
+            "2": {
+              "1": {
+                "1": 1,
+                "2": 2
+              },
+              "2": {
+                "1": 7,
+                "2": 2
+              }
+            }
+          },
+          "3": {
+            "1": "skill_nextskill_wait_time",
+            "2": {
+              "1": {
+                "1": 1,
+                "2": 9
+              },
+              "2": {
+                "1": 4,
+                "2": 9
+              },
+              "3": {
+                "1": 5,
+                "2": 14
+              },
+              "4": {
+                "1": 7,
+                "2": 14
+              }
+            }
+          }
+        },
+        "SKILL_LEVEL_COST_ATTRIB": {},
+        "SKILL_LEVEL_MISSLE_ATTRIB": {
+          "1": {
+            "1": "skill_missle_num",
+            "2": {
+              "1": {
+                "1": 1,
+                "2": 1
+              },
+              "2": {
+                "1": 5,
+                "2": 2
+              },
+              "3": {
+                "1": 7,
+                "2": 2
+              }
+            }
+          }
+        },
+        "SKILL_MAGIC_DAMAGE_ATTRIB": {
+          "1": {
+            "magic": "damage_life",
+            "damage_factor_x": {
+              "1": {
+                "1": 1,
+                "2": 95
+              },
+              "2": {
+                "1": 7,
+                "2": 125
+              }
+            },
+            "probability_factor_b": {
+              "1": {
+                "1": 1,
+                "2": 20
+              },
+              "2": {
+                "1": 7,
+                "2": 20
+              }
+            },
+            "probability_factor_x": {
+              "1": {
+                "1": 1,
+                "2": 100
+              },
+              "2": {
+                "1": 7,
+                "2": 100
+              }
+            }
+          }
+        },
+        "SKILL_MAGIC_STATE_ATTRIB": {
+          "1": {
+            "magic": "state_fetter",
+            "damage_factor_z": {
+              "1": {
+                "1": 1,
+                "2": 1
+              },
+              "2": {
+                "1": 7,
+                "2": 1
+              }
+            },
+            "probability_factor_x": {
+              "1": {
+                "1": 1,
+                "2": 25
+              },
+              "2": {
+                "1": 7,
+                "2": 25
+              }
+            }
+          }
+        },
+        "SKILL_MAGIC_IMME_ATTRIB": {}
+      },
+      "levels": [
+        {
+          "skill_id": 35,
+          "level": 1,
+          "base": {
+            "skill_burst_time": 12,
+            "skill_effect_persist_time": 2,
+            "skill_nextskill_wait_time": 9
+          },
+          "cost": {},
+          "missile": {
+            "skill_missle_num": 1
+          },
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 95,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 20,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,95,0,0,0,20,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 1,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 25
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 35,
+          "level": 2,
+          "base": {
+            "skill_burst_time": 12,
+            "skill_effect_persist_time": 2,
+            "skill_nextskill_wait_time": 9
+          },
+          "cost": {},
+          "missile": {
+            "skill_missle_num": 1
+          },
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 100,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 20,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,100,0,0,0,20,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 1,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 25
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 35,
+          "level": 3,
+          "base": {
+            "skill_burst_time": 12,
+            "skill_effect_persist_time": 2,
+            "skill_nextskill_wait_time": 9
+          },
+          "cost": {},
+          "missile": {
+            "skill_missle_num": 1
+          },
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 105,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 20,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,105,0,0,0,20,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 1,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 25
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 35,
+          "level": 4,
+          "base": {
+            "skill_burst_time": 12,
+            "skill_effect_persist_time": 2,
+            "skill_nextskill_wait_time": 9
+          },
+          "cost": {},
+          "missile": {
+            "skill_missle_num": 1
+          },
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 110,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 20,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,110,0,0,0,20,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 1,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 25
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 35,
+          "level": 5,
+          "base": {
+            "skill_burst_time": 19,
+            "skill_effect_persist_time": 2,
+            "skill_nextskill_wait_time": 14
+          },
+          "cost": {},
+          "missile": {
+            "skill_missle_num": 2
+          },
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 115,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 20,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,115,0,0,0,20,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 1,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 25
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 35,
+          "level": 6,
+          "base": {
+            "skill_burst_time": 19,
+            "skill_effect_persist_time": 2,
+            "skill_nextskill_wait_time": 14
+          },
+          "cost": {},
+          "missile": {
+            "skill_missle_num": 2
+          },
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 120,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 20,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,120,0,0,0,20,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 1,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 25
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 35,
+          "level": 7,
+          "base": {
+            "skill_burst_time": 19,
+            "skill_effect_persist_time": 2,
+            "skill_nextskill_wait_time": 14
+          },
+          "cost": {},
+          "missile": {
+            "skill_missle_num": 2
+          },
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 125,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 20,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,125,0,0,0,20,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 1,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 25
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25"
+            }
+          ],
+          "immediate": []
+        }
+      ]
+    },
+    {
+      "skill_id": 177,
+      "name": "罗汉拳(子)",
+      "raw_skill_row": {
+        "ID": "177",
+        "Name": "罗汉拳(子)",
+        "MaxLevel": "7",
+        "Faction": "1",
+        "Route": "4",
+        "Series": "7",
+        "ExtraSeries": "",
+        "Type": "1",
+        "Style1": "4",
+        "Style2": "2",
+        "DamageType": "1",
+        "TargetType": "2",
+        "WeaponLimit": "1",
+        "HorseLimit": "1",
+        "MoveType": "",
+        "CastInCity": "0",
+        "CastInLeftKey": "0",
+        "UseAR": "1",
+        "Retrusive": "1",
+        "FormerSkillID": "",
+        "FollowingSkillID": "",
+        "FollowingSkillBurstMode": "",
+        "FollowingSkillTargetType": "",
+        "NextSkillID": "",
+        "NextSkillWaitTime": "",
+        "MissleID": "45",
+        "MissleWaitTime": "0",
+        "SubSkill1ID": "178",
+        "SubSkill2ID": "",
+        "PoisonFlag": "",
+        "PoisonSeries": "",
+        "MisslesForm": "1",
+        "MissleReferenceFrame": "1",
+        "MissleGenerateOrder": "2",
+        "MissleRelativePosType": "",
+        "MissleGenerateData": "",
+        "MissleClientOnly": "",
+        "MissleStopWhenMove": "",
+        "ValidObject": "456",
+        "UseRange": "96",
+        "EffectRadius": "1",
+        "BurstTime": "",
+        "BurstSpeed": "100",
+        "AnkyloseTime": "",
+        "AnkyloseSpeed": "",
+        "MissleNum": "1",
+        "LvlSetScript": "\\script\\skill\\少林武僧\\罗汉拳(子).lua",
+        "LevelUpScript": "",
+        "DefaultAttrib1": "",
+        "DefaultValue1": "",
+        "DefaultAttrib2": "",
+        "DefaultValue2": "",
+        "DefaultAttrib3": "",
+        "DefaultValue3": "",
+        "DefaultAttrib4": "",
+        "DefaultValue4": "",
+        "PersistTimeEnhanceCoefficient": "",
+        "PersistTimeUpperLimitSec": "",
+        "SpecialStateLimit": ""
+      },
+      "raw_resource_row": {
+        "ID": "177",
+        "Name": "罗汉拳(子)",
+        "Type": "",
+        "EffectDesc": "",
+        "BGDesc": "",
+        "AniPlaySpeed": "100",
+        "AniBurstSkillOnHorse": "",
+        "AniEndSkillOnHorse": "",
+        "AniBurstSkillNotOnHorse": "",
+        "AniEndSkillNotOnHorse": "",
+        "LauncherBurstSFX_1": "",
+        "LauncherBurstSFXPos_1": "",
+        "LauncherBurstSFXWaittime_1": "",
+        "LauncherBurstSFX_2": "",
+        "LauncherBurstSFXPos_2": "",
+        "LauncherBurstSFXWaittime_2": "",
+        "LauncherEndSFX": "",
+        "LauncherEndSFXPos": "",
+        "LauncherEndSFXWaittime": "",
+        "TargetSFX": "",
+        "TargetSFXPos": "",
+        "PersistSFX_1": "",
+        "PersistSFXPos_1": "",
+        "PersistSFX_2": "",
+        "PersistSFXPos_2": "",
+        "LauncherBurstSound_1": "",
+        "LauncherBurstSoundWaittime_1": "",
+        "LauncherBurstSound_2": "",
+        "LauncherBurstSoundWaittime_2": "",
+        "TargetSound": "",
+        "PersistSound": "",
+        "Blade": "",
+        "BladeAni": "",
+        "BladeMtl": "",
+        "BlurNum": "",
+        "BlurInterval": "",
+        "Icon": "",
+        "Desc": "",
+        "NameColor": "",
+        "SubSkill1Name": "挟山超海",
+        "SubSkill1Desc": "",
+        "SubSkill2Name": "",
+        "SubSkill2Desc": "",
+        "SubSkillOwnerID": ""
+      },
+      "resource_row_status": "present",
+      "source_script": {
+        "path": "script/skill/少林武僧/罗汉拳(子).lua",
+        "git_blob": "7110747eeff492ee95bee1f97f88152a2911b892",
+        "sha256": "3246497cb994822365ec6268956c9d7584f5085f778fa80d029c30be75fc652e",
+        "line": null
+      },
+      "literal": {
+        "SKILL_LEVEL_BASE_ATTRIB": {
+          "1": {
+            "1": "skill_sub_skill1_probability",
+            "2": {
+              "1": {
+                "1": 1,
+                "2": 0
+              },
+              "2": {
+                "1": 2,
+                "2": 0
+              },
+              "3": {
+                "1": 3,
+                "2": 8
+              },
+              "4": {
+                "1": 4,
+                "2": 9
+              },
+              "5": {
+                "1": 5,
+                "2": 10
+              },
+              "6": {
+                "1": 6,
+                "2": 12
+              },
+              "7": {
+                "1": 7,
+                "2": 15
+              }
+            }
+          },
+          "2": {
+            "1": "skill_sub_skill1_factor",
+            "2": {
+              "1": {
+                "1": 1,
+                "2": 0
+              },
+              "2": {
+                "1": 2,
+                "2": 0
+              },
+              "3": {
+                "1": 3,
+                "2": 10
+              },
+              "4": {
+                "1": 4,
+                "2": 12
+              },
+              "5": {
+                "1": 5,
+                "2": 15
+              },
+              "6": {
+                "1": 6,
+                "2": 17
+              },
+              "7": {
+                "1": 7,
+                "2": 20
+              }
+            }
+          },
+          "3": {
+            "1": "skill_effect_persist_time",
+            "2": {
+              "1": {
+                "1": 1,
+                "2": 2
+              },
+              "2": {
+                "1": 7,
+                "2": 2
+              }
+            }
+          }
+        },
+        "SKILL_LEVEL_COST_ATTRIB": {},
+        "SKILL_LEVEL_MISSLE_ATTRIB": {},
+        "SKILL_MAGIC_DAMAGE_ATTRIB": {
+          "1": {
+            "magic": "damage_life",
+            "damage_factor_x": {
+              "1": {
+                "1": 1,
+                "2": 95
+              },
+              "2": {
+                "1": 4,
+                "2": 110
+              },
+              "3": {
+                "1": 5,
+                "2": 135
+              },
+              "4": {
+                "1": 7,
+                "2": 155
+              }
+            },
+            "probability_factor_b": {
+              "1": {
+                "1": 1,
+                "2": 20
+              },
+              "2": {
+                "1": 7,
+                "2": 20
+              }
+            },
+            "probability_factor_x": {
+              "1": {
+                "1": 1,
+                "2": 100
+              },
+              "2": {
+                "1": 7,
+                "2": 100
+              }
+            }
+          }
+        },
+        "SKILL_MAGIC_STATE_ATTRIB": {
+          "1": {
+            "magic": "state_fetter",
+            "damage_factor_z": {
+              "1": {
+                "1": 1,
+                "2": 1
+              },
+              "2": {
+                "1": 7,
+                "2": 1
+              }
+            },
+            "probability_factor_x": {
+              "1": {
+                "1": 1,
+                "2": 25
+              },
+              "2": {
+                "1": 7,
+                "2": 25
+              }
+            }
+          }
+        },
+        "SKILL_MAGIC_IMME_ATTRIB": {}
+      },
+      "levels": [
+        {
+          "skill_id": 177,
+          "level": 1,
+          "base": {
+            "skill_sub_skill1_probability": 0,
+            "skill_sub_skill1_factor": 0,
+            "skill_effect_persist_time": 2
+          },
+          "cost": {},
+          "missile": {},
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 95,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 20,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,95,0,0,0,20,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 1,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 25
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 177,
+          "level": 2,
+          "base": {
+            "skill_sub_skill1_probability": 0,
+            "skill_sub_skill1_factor": 0,
+            "skill_effect_persist_time": 2
+          },
+          "cost": {},
+          "missile": {},
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 100,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 20,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,100,0,0,0,20,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 1,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 25
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 177,
+          "level": 3,
+          "base": {
+            "skill_sub_skill1_probability": 8,
+            "skill_sub_skill1_factor": 10,
+            "skill_effect_persist_time": 2
+          },
+          "cost": {},
+          "missile": {},
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 105,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 20,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,105,0,0,0,20,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 1,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 25
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 177,
+          "level": 4,
+          "base": {
+            "skill_sub_skill1_probability": 9,
+            "skill_sub_skill1_factor": 12,
+            "skill_effect_persist_time": 2
+          },
+          "cost": {},
+          "missile": {},
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 110,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 20,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,110,0,0,0,20,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 1,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 25
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 177,
+          "level": 5,
+          "base": {
+            "skill_sub_skill1_probability": 10,
+            "skill_sub_skill1_factor": 15,
+            "skill_effect_persist_time": 2
+          },
+          "cost": {},
+          "missile": {},
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 135,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 20,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,135,0,0,0,20,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 1,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 25
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 177,
+          "level": 6,
+          "base": {
+            "skill_sub_skill1_probability": 12,
+            "skill_sub_skill1_factor": 17,
+            "skill_effect_persist_time": 2
+          },
+          "cost": {},
+          "missile": {},
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 145,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 20,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,145,0,0,0,20,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 1,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 25
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 177,
+          "level": 7,
+          "base": {
+            "skill_sub_skill1_probability": 15,
+            "skill_sub_skill1_factor": 20,
+            "skill_effect_persist_time": 2
+          },
+          "cost": {},
+          "missile": {},
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 155,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 20,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,155,0,0,0,20,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 1,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 25
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,1,0,0,0,100,25"
+            }
+          ],
+          "immediate": []
+        }
+      ]
+    },
+    {
+      "skill_id": 178,
+      "name": "罗汉拳(招)",
+      "raw_skill_row": {
+        "ID": "178",
+        "Name": "罗汉拳(招)",
+        "MaxLevel": "7",
+        "Faction": "1",
+        "Route": "4",
+        "Series": "7",
+        "ExtraSeries": "",
+        "Type": "1",
+        "Style1": "4",
+        "Style2": "2",
+        "DamageType": "1",
+        "TargetType": "2",
+        "WeaponLimit": "1",
+        "HorseLimit": "1",
+        "MoveType": "",
+        "CastInCity": "0",
+        "CastInLeftKey": "0",
+        "UseAR": "0",
+        "Retrusive": "1",
+        "FormerSkillID": "",
+        "FollowingSkillID": "",
+        "FollowingSkillBurstMode": "",
+        "FollowingSkillTargetType": "",
+        "NextSkillID": "",
+        "NextSkillWaitTime": "",
+        "MissleID": "45",
+        "MissleWaitTime": "0",
+        "SubSkill1ID": "",
+        "SubSkill2ID": "",
+        "PoisonFlag": "",
+        "PoisonSeries": "",
+        "MisslesForm": "1",
+        "MissleReferenceFrame": "1",
+        "MissleGenerateOrder": "2",
+        "MissleRelativePosType": "",
+        "MissleGenerateData": "",
+        "MissleClientOnly": "",
+        "MissleStopWhenMove": "",
+        "ValidObject": "456",
+        "UseRange": "96",
+        "EffectRadius": "1",
+        "BurstTime": "",
+        "BurstSpeed": "100",
+        "AnkyloseTime": "",
+        "AnkyloseSpeed": "",
+        "MissleNum": "1",
+        "LvlSetScript": "\\script\\skill\\少林武僧\\罗汉拳(招).lua",
+        "LevelUpScript": "",
+        "DefaultAttrib1": "",
+        "DefaultValue1": "",
+        "DefaultAttrib2": "",
+        "DefaultValue2": "",
+        "DefaultAttrib3": "",
+        "DefaultValue3": "",
+        "DefaultAttrib4": "",
+        "DefaultValue4": "",
+        "PersistTimeEnhanceCoefficient": "",
+        "PersistTimeUpperLimitSec": "",
+        "SpecialStateLimit": ""
+      },
+      "raw_resource_row": null,
+      "resource_row_status": "absent_in_original_skill_res",
+      "source_script": {
+        "path": "script/skill/少林武僧/罗汉拳(招).lua",
+        "git_blob": "49393adf726a7234863749ed19af367a9f80894c",
+        "sha256": "950318e396f5f1b0f7d77db7859cecfebeecf1d534c2422f191869e26d55e881",
+        "line": null
+      },
+      "literal": {
+        "SKILL_LEVEL_BASE_ATTRIB": {
+          "1": {
+            "1": "skill_effect_persist_time",
+            "2": {
+              "1": {
+                "1": 1,
+                "2": 2
+              },
+              "2": {
+                "1": 7,
+                "2": 2
+              }
+            }
+          }
+        },
+        "SKILL_LEVEL_COST_ATTRIB": {},
+        "SKILL_LEVEL_MISSLE_ATTRIB": {},
+        "SKILL_MAGIC_DAMAGE_ATTRIB": {
+          "1": {
+            "magic": "damage_life",
+            "damage_factor_x": {
+              "1": {
+                "1": 1,
+                "2": 145
+              },
+              "2": {
+                "1": 4,
+                "2": 160
+              },
+              "3": {
+                "1": 5,
+                "2": 185
+              },
+              "4": {
+                "1": 7,
+                "2": 205
+              }
+            }
+          }
+        },
+        "SKILL_MAGIC_STATE_ATTRIB": {
+          "1": {
+            "magic": "state_fetter"
+          }
+        },
+        "SKILL_MAGIC_IMME_ATTRIB": {}
+      },
+      "levels": [
+        {
+          "skill_id": 178,
+          "level": 1,
+          "base": {
+            "skill_effect_persist_time": 2
+          },
+          "cost": {},
+          "missile": {},
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 145,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,145,0,0,0,0,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,0,0,0,0,100,100"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 178,
+          "level": 2,
+          "base": {
+            "skill_effect_persist_time": 2
+          },
+          "cost": {},
+          "missile": {},
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 150,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,150,0,0,0,0,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,0,0,0,0,100,100"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 178,
+          "level": 3,
+          "base": {
+            "skill_effect_persist_time": 2
+          },
+          "cost": {},
+          "missile": {},
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 155,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,155,0,0,0,0,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,0,0,0,0,100,100"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 178,
+          "level": 4,
+          "base": {
+            "skill_effect_persist_time": 2
+          },
+          "cost": {},
+          "missile": {},
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 160,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,160,0,0,0,0,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,0,0,0,0,100,100"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 178,
+          "level": 5,
+          "base": {
+            "skill_effect_persist_time": 2
+          },
+          "cost": {},
+          "missile": {},
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 185,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,185,0,0,0,0,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,0,0,0,0,100,100"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 178,
+          "level": 6,
+          "base": {
+            "skill_effect_persist_time": 2
+          },
+          "cost": {},
+          "missile": {},
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 195,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,195,0,0,0,0,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,0,0,0,0,100,100"
+            }
+          ],
+          "immediate": []
+        },
+        {
+          "skill_id": 178,
+          "level": 7,
+          "base": {
+            "skill_effect_persist_time": 2
+          },
+          "cost": {},
+          "missile": {},
+          "damage": [
+            {
+              "source_index_1based": 1,
+              "symbol": "damage_life",
+              "numeric_id": 10,
+              "numeric_id_evidence": "reused COMBAT_HP_BOUNDARIES.md line7",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 205,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "damage_life,0,0,0,0,0,0,0,205,0,0,0,0,0,100,100"
+            }
+          ],
+          "state": [
+            {
+              "source_index_1based": 1,
+              "symbol": "state_fetter",
+              "numeric_id": null,
+              "numeric_id_evidence": "unknown",
+              "factors": {
+                "damage_factor_a": 0,
+                "damage_factor_b": 0,
+                "damage_factor_c": 0,
+                "damage_factor_d": 0,
+                "damage_factor_e": 0,
+                "damage_factor_f": 0,
+                "damage_factor_m": 0,
+                "damage_factor_x": 0,
+                "damage_factor_y": 0,
+                "damage_factor_z": 0,
+                "probability_factor_a": 0,
+                "probability_factor_b": 0,
+                "probability_factor_c": 0,
+                "probability_factor_d": 100,
+                "probability_factor_x": 100
+              },
+              "serialized_source_result": "state_fetter,0,0,0,0,0,0,0,0,0,0,0,0,0,100,100"
+            }
+          ],
+          "immediate": []
+        }
+      ]
+    }
+  ],
+  "magic_factor_order": [
+    "damage_factor_a",
+    "damage_factor_b",
+    "damage_factor_c",
+    "damage_factor_d",
+    "damage_factor_e",
+    "damage_factor_f",
+    "damage_factor_m",
+    "damage_factor_x",
+    "damage_factor_y",
+    "damage_factor_z",
+    "probability_factor_a",
+    "probability_factor_b",
+    "probability_factor_c",
+    "probability_factor_d",
+    "probability_factor_x"
+  ],
+  "magic_factor_defaults": {
+    "damage_factor_a": 0,
+    "damage_factor_b": 0,
+    "damage_factor_c": 0,
+    "damage_factor_d": 0,
+    "damage_factor_e": 0,
+    "damage_factor_f": 0,
+    "damage_factor_m": 0,
+    "damage_factor_x": 0,
+    "damage_factor_y": 0,
+    "damage_factor_z": 0,
+    "probability_factor_a": 0,
+    "probability_factor_b": 0,
+    "probability_factor_c": 0,
+    "probability_factor_d": 100,
+    "probability_factor_x": 100
+  },
+  "sequence": {
+    "declared_edges": [
+      {
+        "from": 35,
+        "kind": "NextSkillID",
+        "to": 177,
+        "base_wait_raw": 9,
+        "level_wait_raw": [
+          9,
+          9,
+          9,
+          9,
+          14,
+          14,
+          14
+        ]
+      },
+      {
+        "from": 177,
+        "kind": "SubSkill1ID",
+        "to": 178,
+        "level_probability_raw": [
+          0,
+          0,
+          8,
+          9,
+          10,
+          12,
+          15
+        ],
+        "level_factor_raw": [
+          0,
+          0,
+          10,
+          12,
+          15,
+          17,
+          20
+        ]
+      }
+    ],
+    "magic_symbol_lists": {
+      "35": {
+        "damage": [
+          "damage_life"
+        ],
+        "state": [
+          "state_fetter"
+        ],
+        "immediate": []
+      },
+      "177": {
+        "damage": [
+          "damage_life"
+        ],
+        "state": [
+          "state_fetter"
+        ],
+        "immediate": []
+      },
+      "178": {
+        "damage": [
+          "damage_life"
+        ],
+        "state": [
+          "state_fetter"
+        ],
+        "immediate": []
+      }
+    },
+    "engine_interleaving": "unknown; source table order alone does not prove RNG/magic/hit event interleaving",
+    "subskill_selection_semantics": "unknown whether178 replaces or augments177; do not apply both by assumption",
+    "hit_count": "parent emits1 missile throughlv4,2 fromlv5; next177 is separately declared, scheduling/hit count must be proven in runtime"
+  },
+  "cost": {
+    "parent_default_attribute": "cost_gas_point",
+    "raw_value": 1,
+    "source_description": "消耗怒气1格",
+    "mana": "no mana cost is declared in35/177/178, but runtime fallback is unverified",
+    "child_cost_attributes": {
+      "177": {},
+      "178": {}
+    },
+    "unknowns": [
+      "Actual actor gas resource slot/cap and units-to-display binding",
+      "Admission threshold and exact deduction time",
+      "Refund/cost behavior after miss/interrupt/rejected target",
+      "Whether child processing bypasses debit"
+    ]
+  },
+  "constraints": {
+    "raw": {
+      "Type": "1",
+      "Style1": "4",
+      "Style2": "2",
+      "DamageType": "1",
+      "TargetType": "2",
+      "WeaponLimit": "1",
+      "HorseLimit": "1",
+      "CastInCity": "0",
+      "CastInLeftKey": "1",
+      "UseAR": "1",
+      "Retrusive": "1",
+      "ValidObject": "456",
+      "UseRange": "144",
+      "EffectRadius": "1"
+    },
+    "direct_text": {
+      "attack_class": "<color=Green3>主动低级内功攻击",
+      "target": "对单一敌人连续挥拳",
+      "school_weapon": "route4 intro in faction_head.lua describes 护手"
+    },
+    "unknowns": [
+      "Complete weapon bitmask and horseback enumeration mappings",
+      "ValidObject456 target/camp eligibility bits",
+      "City/obstacle/line-of-sight native rejection semantics",
+      "Range144/child96 source-coordinate unit and Godot world transform"
+    ]
+  },
+  "timing": {
+    "parent_row": {
+      "BurstTime": "27",
+      "BurstSpeed": "150",
+      "MissleWaitTime": "4",
+      "NextSkillWaitTime": "9",
+      "MissleGenerateData": "5"
+    },
+    "level_overrides": {
+      "skill_burst_time": [
+        12,
+        12,
+        12,
+        12,
+        19,
+        19,
+        19
+      ],
+      "skill_nextskill_wait_time": [
+        9,
+        9,
+        9,
+        9,
+        14,
+        14,
+        14
+      ],
+      "skill_missle_num": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    "source_text_correlations": [
+      {
+        "raw_field": "skill_effect_persist_time",
+        "raw_value": 2,
+        "resource_text": "25%概率使敌人定身2秒",
+        "strength": "original display declaration; native conversion not verified"
+      },
+      {
+        "raw_field": "skill_cast_effect_time",
+        "raw_value": 3,
+        "resource_text": "在3秒内允许发动下级连招",
+        "strength": "original display declaration; native combo deadline semantics not verified"
+      }
+    ],
+    "cooldown": {
+      "skill_cast_interval": null,
+      "meaning": "not declared for35/177/178; absence is not proof of zero cooldown"
+    },
+    "interrupt": {
+      "skill_interrupt_rate": -55,
+      "meaning": "raw value; cannot clamp to0or treat as known percentage without native rule"
+    },
+    "unknowns": [
+      "Exact timebase for BurstTime/MissleWaitTime/NextSkillWaitTime",
+      "How BurstSpeed150 and AniPlaySpeed100 interact",
+      "Whether stat speed modifies wait/interval/animation",
+      "Cancellation/late-child cleanup and allowed combo timing"
+    ]
+  },
+  "projectile": {
+    "missile_id": 45,
+    "row": {
+      "ID": "45",
+      "Name": "罗汉拳",
+      "Type": "0",
+      "LifeTime": "2",
+      "Height": "60",
+      "Speed": "0",
+      "ZSpeed": "",
+      "ZAcceleration": "",
+      "CollidRangeW": "3",
+      "CollidRangeH": "3",
+      "DamageRangeW": "3",
+      "DamageRangeH": "3",
+      "Param1": "",
+      "Param2": "",
+      "AutoExplode": "",
+      "MoveKind": "0",
+      "DamageNumLimit": ""
+    },
+    "resource": {
+      "ID": "45",
+      "FlySFX": "",
+      "CollisionSFX": "少林\\009_c(罗汉拳).3e",
+      "VanishSFX": "",
+      "FlySound": "少林\\罗汉拳.wav",
+      "CollisionSound": "",
+      "VanishSound": "",
+      "BlurNum": "",
+      "BlurInterval": "",
+      "LightRadius": "100",
+      "LightColor": "4294967295"
+    },
+    "unknowns": [
+      "Original missile collision/attenuation per legal impact",
+      "Multiple parent missile scheduling",
+      "Center offset/reduction call arguments remain unproved"
+    ]
+  },
+  "status": {
+    "symbol": "state_fetter",
+    "numeric_magic_id": null,
+    "duration_raw": 2,
+    "duration_text_seconds": 2,
+    "parent_and_177": {
+      "damage_factor_z": 1,
+      "probability_factor_x": 25
+    },
+    "178": {
+      "damage_factor_z": 0,
+      "probability_factor_x": 100,
+      "reason": "both omitted in script; shared GetSkillLevelData defaults areZ0/PX100"
+    },
+    "unknowns": [
+      "Numeric state_fetter ID binding",
+      "Immunity/resistance and probability adjustments",
+      "Movement/cast blocking, refresh/stack, cure and expiry semantics",
+      "Per-stage RNG draw ordering",
+      "Death/despawn/interrupt state cleanup"
+    ]
+  },
+  "reuse_boundary": {
+    "factor": "TrainingArithmetic.Factor is generic coefficient arithmetic and may be reused only within its explicit no-proxy/int32 domain",
+    "probability": "TrainingArithmetic.Probability and DrawProbability are bounded pure functions, not proof of35event draw order",
+    "settlement": "TrainingArithmetic.ResolveSettlement only admitsDamageType0/X100; GS35/177/178 declareDamageType1 and varyingX, so this settlement cannot be inherited directly",
+    "hp": "COMBAT_HP_BOUNDARIES provides conditional magic10 HP arithmetic only; caller corrections, source effective attributes, type1 defenses and status handling must close separately"
+  },
+  "acceptance": {
+    "static_source_contract": "ready_for_review",
+    "gameplay_equivalence": "not_verified",
+    "cast_tests": "not_run",
+    "animation_vfx_tests": "not_run",
+    "real_video": null,
+    "accepted_commit": null
+  },
+  "source_files": [
+    {
+      "path": "script/skill/少林武僧/罗汉拳(招).lua",
+      "git_blob": "49393adf726a7234863749ed19af367a9f80894c",
+      "sha256": "950318e396f5f1b0f7d77db7859cecfebeecf1d534c2422f191869e26d55e881",
+      "bytes": 1026,
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E7%BD%97%E6%B1%89%E6%8B%B3(%E6%8B%9B).lua"
+    },
+    {
+      "path": "script/skill/少林武僧/罗汉拳(子).lua",
+      "git_blob": "7110747eeff492ee95bee1f97f88152a2911b892",
+      "sha256": "3246497cb994822365ec6268956c9d7584f5085f778fa80d029c30be75fc652e",
+      "bytes": 1343,
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E7%BD%97%E6%B1%89%E6%8B%B3(%E5%AD%90).lua"
+    },
+    {
+      "path": "script/global/技能树操作.lua",
+      "git_blob": "f29dd8887093ed360db3112f39abd7e5b8ec1c94",
+      "sha256": "e00f08664e7e00b68f30326e767edbf6db5038b469599fc05ca36317847db361",
+      "bytes": 3661,
+      "recovery": "reverse-utf8-to-gbk",
+      "text_decoding": "gb18030-strict",
+      "source_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/global/%E6%8A%80%E8%83%BD%E6%A0%91%E6%93%8D%E4%BD%9C.lua"
+    },
+    {
+      "path": "script/skill/skillfunctions.lua",
+      "git_blob": "2df0ce373692db6a3e2b807351070e50c304bce7",
+      "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+      "bytes": 7016,
+      "recovery": "reverse-utf8-to-gbk",
+      "text_decoding": "gb18030-strict",
+      "source_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/skillfunctions.lua"
+    },
+    {
+      "path": "script/skill/少林武僧/罗汉拳.lua",
+      "git_blob": "89b36bfea8d85595879d0c98f68e0df9b5d726eb",
+      "sha256": "43cf934188f3603fe8d9838f789fdb1d48466772c3b33ac7d168eda96c1ed734",
+      "bytes": 1319,
+      "recovery": "reverse-utf8-to-gbk",
+      "text_decoding": "gb18030-strict",
+      "source_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/skill/%E5%B0%91%E6%9E%97%E6%AD%A6%E5%83%A7/%E7%BD%97%E6%B1%89%E6%8B%B3.lua"
+    },
+    {
+      "path": "script/task/faction/faction_head.lua",
+      "git_blob": "41aaa67efcbdd2a1e4daff4051a553be533edc31",
+      "sha256": "5bedf6886a05fcad40f1014592d71fddad72dc245baa7060774d6361f3c66b41",
+      "bytes": 39510,
+      "recovery": "reverse-utf8-to-gbk",
+      "text_decoding": "gb18030-strict",
+      "source_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua"
+    },
+    {
+      "path": "script/中原一区/少林/npc/玄苦.lua",
+      "git_blob": "bb9a06191ce2131ccdeaadbd0004fd435ca76f04",
+      "sha256": "38a0a045df27eb274cf6e57a939667959aec76609efb0f99cbfe0cea857228d3",
+      "bytes": 2247,
+      "recovery": "reverse-utf8-to-gbk",
+      "text_decoding": "gb18030-strict",
+      "source_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/%E4%B8%AD%E5%8E%9F%E4%B8%80%E5%8C%BA/%E5%B0%91%E6%9E%97/npc/%E7%8E%84%E8%8B%A6.lua"
+    },
+    {
+      "path": "settings/skill/missle_res.txt",
+      "git_blob": "d79be4f6b14c2f03dd425cccf84de7df5d780d7e",
+      "sha256": "2b42010b2f69b7073bf993592d2ef79b0f4204ab4cabe93741f2a77b15529f73",
+      "bytes": 29479,
+      "recovery": "reverse-utf8-to-gbk",
+      "text_decoding": "gb18030-strict",
+      "source_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/missle_res.txt"
+    },
+    {
+      "path": "settings/skill/missles.txt",
+      "git_blob": "d25c89285a1a86bfbe222ca75333d10b6f28d59d",
+      "sha256": "1f0b77e29fbed3d69d36134eb90c0b4f8439f5de9f08f60a27b502702ecb2870",
+      "bytes": 23463,
+      "recovery": "reverse-utf8-to-gbk",
+      "text_decoding": "gb18030-strict",
+      "source_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/missles.txt"
+    },
+    {
+      "path": "settings/skill/skill_res.txt",
+      "git_blob": "e475dd83d0aba1d274b19311e7dc0452466cf50c",
+      "sha256": "f4ee62139d4f46fb3b0ebc05dd0289de72f89387a0df1d911854e8f206b1a8a7",
+      "bytes": 615264,
+      "recovery": "reverse-utf8-to-gbk",
+      "text_decoding": "gb18030-strict",
+      "source_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/skill_res.txt"
+    },
+    {
+      "path": "settings/skill/skills.txt",
+      "git_blob": "965d2b04a914b5aa486dfa7ddb920beb4487b56d",
+      "sha256": "6a1d93f19643f4f67956b0e5a94b7710e56919d8c3efa3478aa3060dcfbec6c5",
+      "bytes": 470245,
+      "recovery": "reverse-utf8-to-gbk",
+      "text_decoding": "gb18030-strict",
+      "source_url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/skill/skills.txt"
+    }
+  ],
+  "source_curve_function": {
+    "path": "script/skill/skillfunctions.lua",
+    "git_blob": "2df0ce373692db6a3e2b807351070e50c304bce7",
+    "sha256": "1b5be8b9f99494dbe1fbba469f5eee8f0773ab1202b855e78a767fdda82dc818",
+    "line": 187
+  }
+}

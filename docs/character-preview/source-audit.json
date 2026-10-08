@@ -1,0 +1,258 @@
+{
+  "verified": true,
+  "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "sourcePath": "Assets/Resources/RoleBagForm.prefab",
+  "sourceBlob": "d490f22b543f42a71bbdbb0eb91602410e9de4de",
+  "sourceSha256": "6f0f50557c1d592336e8f1d82942e260faf6a6a6baca62d234641083a75f49ee",
+  "sourceBytes": 700974,
+  "anchor": {
+    "id": "1974285216377724",
+    "name": "$RoleModel",
+    "line": 26807,
+    "active": true,
+    "transform": {
+      "m_ObjectHideFlags": 0,
+      "m_CorrespondingSourceObject": {
+        "fileID": 0
+      },
+      "m_PrefabInstance": {
+        "fileID": 0
+      },
+      "m_PrefabAsset": {
+        "fileID": 0
+      },
+      "m_GameObject": {
+        "fileID": 1974285216377724
+      },
+      "m_LocalRotation": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "w": -4.371139e-08
+      },
+      "m_LocalPosition": {
+        "x": 10,
+        "y": -210.03,
+        "z": 0
+      },
+      "m_LocalScale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "m_Children": [],
+      "m_Father": {
+        "fileID": 4009398839794236
+      },
+      "m_RootOrder": 3,
+      "m_LocalEulerAnglesHint": {
+        "x": 180,
+        "y": 5.008956e-06,
+        "z": 180
+      },
+      "_fileId": "4942644225749068"
+    },
+    "components": [
+      {
+        "id": "114726487091690983",
+        "class": 114,
+        "line": 26840,
+        "serialized": {
+          "m_ObjectHideFlags": 0,
+          "m_CorrespondingSourceObject": {
+            "fileID": 0
+          },
+          "m_PrefabInstance": {
+            "fileID": 0
+          },
+          "m_PrefabAsset": {
+            "fileID": 0
+          },
+          "m_GameObject": {
+            "fileID": 1974285216377724
+          },
+          "m_Enabled": 1,
+          "m_EditorHideFlags": 0,
+          "m_Script": {
+            "fileID": 11500000,
+            "guid": "0110146dbab87410eb62d6f3e8233d7d",
+            "type": 3
+          },
+          "m_Name": null,
+          "m_EditorClassIdentifier": null,
+          "leftAnchor": {
+            "target": {
+              "fileID": 0
+            },
+            "relative": 0,
+            "absolute": 0
+          },
+          "rightAnchor": {
+            "target": {
+              "fileID": 0
+            },
+            "relative": 1,
+            "absolute": 0
+          },
+          "bottomAnchor": {
+            "target": {
+              "fileID": 0
+            },
+            "relative": 0,
+            "absolute": 0
+          },
+          "topAnchor": {
+            "target": {
+              "fileID": 0
+            },
+            "relative": 1,
+            "absolute": 0
+          },
+          "updateAnchors": 1,
+          "mColor": {
+            "r": 1,
+            "g": 1,
+            "b": 1,
+            "a": 1
+          },
+          "mPivot": 4,
+          "mWidth": 174,
+          "mHeight": 574,
+          "mDepth": 10,
+          "autoResizeBoxCollider": 0,
+          "hideIfOffScreen": 0,
+          "keepAspectRatio": 0,
+          "aspectRatio": 0.3031359
+        },
+        "rect": [
+          -87.0,
+          -287.0,
+          174,
+          574
+        ],
+        "depth": 10,
+        "flip": 0
+      },
+      {
+        "id": "65203243197436434",
+        "class": 65,
+        "line": 26882,
+        "serialized": {
+          "serializedVersion": 2,
+          "m_ObjectHideFlags": 0,
+          "m_CorrespondingSourceObject": {
+            "fileID": 0
+          },
+          "m_PrefabInstance": {
+            "fileID": 0
+          },
+          "m_PrefabAsset": {
+            "fileID": 0
+          },
+          "m_GameObject": {
+            "fileID": 1974285216377724
+          },
+          "m_Material": {
+            "fileID": 0
+          },
+          "m_IsTrigger": 1,
+          "m_Enabled": 1,
+          "m_Size": {
+            "x": 174,
+            "y": 574,
+            "z": 0
+          },
+          "m_Center": {
+            "x": 0,
+            "y": 226.8,
+            "z": 0
+          }
+        }
+      },
+      {
+        "id": "114112133681951125",
+        "class": 114,
+        "line": 26895,
+        "serialized": {
+          "m_ObjectHideFlags": 0,
+          "m_CorrespondingSourceObject": {
+            "fileID": 0
+          },
+          "m_PrefabInstance": {
+            "fileID": 0
+          },
+          "m_PrefabAsset": {
+            "fileID": 0
+          },
+          "m_GameObject": {
+            "fileID": 1974285216377724
+          },
+          "m_Enabled": 1,
+          "m_EditorHideFlags": 0,
+          "m_Script": {
+            "fileID": 11500000,
+            "guid": "f301dc58c583f4f10f83432f5d383b9f",
+            "type": 3
+          },
+          "m_Name": null,
+          "m_EditorClassIdentifier": null,
+          "enableColor": 0,
+          "tweenTarget": {
+            "fileID": 1974285216377724
+          },
+          "hover": {
+            "r": 0.88235295,
+            "g": 0.78431374,
+            "b": 0.5882353,
+            "a": 1
+          },
+          "pressed": {
+            "r": 0.7176471,
+            "g": 0.6392157,
+            "b": 0.48235294,
+            "a": 1
+          },
+          "disabledColor": {
+            "r": 0.5,
+            "g": 0.5,
+            "b": 0.5,
+            "a": 1
+          },
+          "duration": 0.2,
+          "dragHighlight": 0,
+          "hoverSprite": null,
+          "pressedSprite": null,
+          "disabledSprite": null,
+          "originalObj": {
+            "fileID": 0
+          },
+          "changedObj": {
+            "fileID": 0
+          },
+          "pixelSnap": 0,
+          "onClick": [],
+          "onLongPress": [],
+          "on3DTouch": [],
+          "onContinue": [],
+          "autoAddScale": 0,
+          "intervalTime": 0
+        },
+        "kind": "button",
+        "target": "",
+        "transition": 0,
+        "interactable": true,
+        "rect": [
+          -87.0,
+          -513.8,
+          174,
+          574
+        ]
+      }
+    ]
+  },
+  "parentName": "$RoleAttributeForm?",
+  "parentId": "1964472410031644",
+  "cameraInPrefab": false,
+  "controllerGapEvidence": "analysis-inputs/ordinary-storage-ui-20261008/README.md and source-receipts.json",
+  "newAdapter": "Camera fit and click +30 degree rotation are NEW; collider geometry is not a renderer bound; equipment appearance unbound."
+}

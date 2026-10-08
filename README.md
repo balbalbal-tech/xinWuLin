@@ -1,4 +1,12 @@
+# NEXT普通仓库候选（独立于279–282已验发布）
+
+本目录在已冻结279–282源码上加入NEW24格真实物品仓库；[来源、安全测试及图形验收状态](docs/OrdinaryStorage/README.md)。原7003仍待证，旧805未改动。
+
 # 新武林 · GS 静态重建与 Godot 客户端
+
+## 普通角色生活制作增量（2026-10-08）
+
+原F5生活页的窝头制作、权威精力/真实背包、防重与中断退款见 [来源、NEW差异和验收入口](docs/OrdinaryCrafting/README.md)。本增量提供任务282的制作前置，不代表单独完成282任务链或全部原版技能。
 
 ## 当前方向（2026-10-05）
 
@@ -136,3 +144,9 @@ Windows 的准备脚本：
 ## 来源
 
 Unity 基线固定于 `balbalbal-tech/jianxia2` 提交 `10997606fbcb870f23762487239e6a5fa9f7db72`，原仓库保持不变。`balbalbal-tech/gs` 仅做静态资料参考，未运行其 Linux 可执行文件。此仓库不额外授予原始美术、字体、音频或第三方代码的开放许可；保留来源信息，供用户在其授权范围内使用。
+
+## 2026-10-08 ordinary novice hunting candidate
+
+This candidate extends the frozen cumulative baseline with ordinary story279–282, a finite ten-rabbit/five-tail NEW encounter, actual death→pickup→consumption receipts, original百晓生 contact resources and dialogue, and receipt-backed窝头 crafting integration. It preserves actual earned ordinary progression. Source283/faction travel, GS204 and302 remain disabled pending the original scene work. See `docs/NoviceHunting/POLICY.md` for source facts, explicit compatibility differences and the current validation record.
+
+Enable this slice alongside the existing261–278 options using `--novice-hunting-data server-business/Online/NoviceHunting/Resources`, `--ordinary-crafting-data server-business/Online/OrdinaryCrafting/Resources`, the existing ordinary-growth source options and the matching ordinary-growth native bridge. No player inventory, EXP or level is initialized for demonstration. The full earned endpoint is10/358EXP/28potential/900copper after actual manual upgrades, never an imported profile.

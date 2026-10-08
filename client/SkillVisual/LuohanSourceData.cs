@@ -23,7 +23,7 @@ public sealed class LuohanSourceData
     }
     public sealed record Layer(string Id, Vector3 Position, Quaternion Rotation, Vector3 Scale, double Delay,
         double Lifetime, int Capacity, double Rate, bool Loop, double Duration, double StartSize,
-        int Count, UnitySourceCurve? Size, UnitySourceCurve? AngularVelocity, UnitySourceCurve? Frame);
+        bool RendererEnabled, bool GameObjectActive, int MaterialSlots, int Count, UnitySourceCurve? Size, UnitySourceCurve? AngularVelocity, UnitySourceCurve? Frame);
     public IReadOnlyList<Layer> Layers { get; }
     public IReadOnlyList<Track> Tracks { get; }
     public Vector3[] Vertices { get; }
@@ -32,18 +32,20 @@ public sealed class LuohanSourceData
     public int[] Indices { get; }
     private LuohanSourceData(JsonElement root)
     {
-        if (root.GetProperty("Version").GetInt32() != 1 || root.GetProperty("UnitySpellId").GetInt32() != 11069
+        if (root.GetProperty("Version").GetInt32() != 2 || root.GetProperty("UnitySpellId").GetInt32() != 11069
             || root.GetProperty("Clip").GetString() != ClipName || root.GetProperty("Effect").GetString() != EffectName
             || root.GetProperty("ClipDuration").GetDouble() != ClipDuration || root.GetProperty("EffectDuration").GetDouble() != EffectDuration)
             throw new InvalidDataException("luohan_source_profile_identity");
         Layers = root.GetProperty("Particles").EnumerateArray().Select(p =>
         {
             int capacity = p.GetProperty("Capacity").GetInt32();
+            if (p.GetProperty("TrailsEnabled").GetBoolean()) throw new InvalidDataException("luohan_trails_not_supported");
             var q = p.GetProperty("Rotation");
             return new Layer(p.GetProperty("Id").GetString()!, Reflect(Vector(p.GetProperty("Position"))),
                 new Quaternion(-q[0].GetSingle(), -q[1].GetSingle(), q[2].GetSingle(), q[3].GetSingle()).Normalized(), Vector(p.GetProperty("Scale")),
                 p.GetProperty("Delay").GetDouble(), p.GetProperty("Lifetime").GetDouble(), capacity, p.GetProperty("Rate").GetDouble(), p.GetProperty("Loop").GetBoolean(),
-                p.GetProperty("Duration").GetDouble(), p.GetProperty("StartSize").GetDouble(), p.GetProperty("Bursts").EnumerateArray().Sum(b => b.GetProperty("Count").GetInt32()),
+                p.GetProperty("Duration").GetDouble(), p.GetProperty("StartSize").GetDouble(),
+                p.GetProperty("RendererEnabled").GetBoolean(), p.GetProperty("GameObjectActive").GetBoolean(), p.GetProperty("MaterialSlots").GetArrayLength(), p.GetProperty("Bursts").EnumerateArray().Sum(b => b.GetProperty("Count").GetInt32()),
                 capacity == 0 ? null : UnitySourceCurve.Read(p.GetProperty("Size")), capacity == 0 ? null : UnitySourceCurve.Read(p.GetProperty("RotationVelocity")),
                 capacity == 0 ? null : UnitySourceCurve.Read(p.GetProperty("Frame")));
         }).ToArray();
@@ -61,6 +63,8 @@ public sealed class LuohanSourceData
         Indices = root.GetProperty("MeshIndices").EnumerateArray().Select(v => v.GetInt32()).ToArray();
         // Unity's source is clockwise. Reflecting Z makes it CCW; Godot expects clockwise.
         for (int i = 0; i < Indices.Length; i += 3) (Indices[i + 1], Indices[i + 2]) = (Indices[i + 2], Indices[i + 1]);
+        if (Layers.Any(l => !l.RendererEnabled || !l.GameObjectActive || l.MaterialSlots != 2))
+            throw new InvalidDataException("luohan_source_renderer_visibility_contract");
         if (Layers.Count != 5 || Layers.Sum(l => l.Count) != 8 || Tracks.Count != 123 || Vertices.Length != 24 || Indices.Length != 36)
             throw new InvalidDataException("luohan_source_profile_shape");
     }

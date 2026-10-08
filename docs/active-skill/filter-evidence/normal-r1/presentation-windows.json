@@ -1,0 +1,36 @@
+{
+  "windows": [
+    {
+      "firstObservedFrame": 303,
+      "firstObservedPts": 10.1,
+      "previousSamplePts": 10.067,
+      "visibleOnsetOnly": true,
+      "captureSamplesOverNext600Ms": 19,
+      "differentEffectRegionImages": 19,
+      "processFrames": 25,
+      "processRateFromMonotonicClock": 40.96758610447759,
+      "processGapMsMin": 21.257,
+      "processGapMsMax": 28.36,
+      "rollingEngineFpsValues": [
+        37.0
+      ]
+    },
+    {
+      "firstObservedFrame": 351,
+      "firstObservedPts": 11.7,
+      "previousSamplePts": 11.667,
+      "visibleOnsetOnly": true,
+      "captureSamplesOverNext600Ms": 19,
+      "differentEffectRegionImages": 19,
+      "processFrames": 23,
+      "processRateFromMonotonicClock": 37.924103525907334,
+      "processGapMsMin": 22.928,
+      "processGapMsMax": 29.176,
+      "rollingEngineFpsValues": [
+        37.0,
+        39.0
+      ]
+    }
+  ],
+  "limitation": "Onset is bracketed by the prior and first observed samples; it is not particle age0. Captured geometry can already have advanced and GPU/X11 queues add latency. A600ms screen interval may include the end of a source burst or subsequent idle. No per-layer exact age count is claimed."
+}

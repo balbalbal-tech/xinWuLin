@@ -1,0 +1,46 @@
+using System.Security.Cryptography;
+using Godot;
+using Jianxia2.Client.World;
+namespace Jianxia2.Client.Business;
+
+// Exact original cosmetic closure. Unity's size/sect fields never become GS Body or route.
+internal static class AdventureAvatarAssets
+{
+    internal const string FemaleModel = "res://assets/characters/player_unity_10212.gltf";
+    private static readonly (string Name, int Bytes, string Hash)[] FemaleFiles =
+    [
+        ("player_unity_10212.gltf",122811,"d97fd625e03320d8897a3dd0f22fb8718bf02f4aff19c6034a4c6f6365274b29"),
+        ("player_unity_10212.bin",292788,"902fc2c375a015c3cb87f8ae568bf918104bac150a25f316e573817fda5088d0"),
+        ("textures/e7ce1807b611a0b2.png",16782,"e7ce1807b611a0b2fe6db91adb889b7a8fa473568d62901404f0adcde95ffd5a"),
+        ("textures/022b3cbe4b5220c1.png",10200,"022b3cbe4b5220c17684f5c1ced2380c0d6c91ab154f7f3ecb167cf294a8f5ff"),
+        ("textures/b9627b39f3407c46.png",29760,"b9627b39f3407c4629f1d4d76197517fc92a875ce6e980a8b3f8f2bcd1464a6e"),
+        ("textures/d0222b8ca8b37a1d.png",25270,"d0222b8ca8b37a1dd1e28daeb6a102e47b5df34ba18848b88f2d6386b4b1c4a7")
+    ];
+    internal static bool Supports(uint appearance,string gender) => (appearance,gender) is (1011,"male") or (10212,"female");
+    internal static string Model(uint appearance, string gender) => (appearance, gender) switch
+    { (1011,"male") => TrainingAssets.Model, (10212,"female") => FemaleModel, _ => throw new InvalidDataException("adventure_cosmetic_identity") };
+    internal static bool IsExactLoadedAvatar(Node3D model, uint appearance, string gender) =>
+        (appearance,gender) == (1011u,"male") ? TrainingAssets.IsExactLoadedAvatar(model) :
+        (appearance,gender) == (10212u,"female") && SourceModelLoader.HasExactLoadedSource(model,FemaleModel,FemaleFiles);
+    internal static void VerifyLoaded(Node root, uint appearance, string gender)
+    {
+        if (!Descendants(root).OfType<Node3D>().Any(model => IsExactLoadedAvatar(model,appearance,gender)))
+            throw new InvalidDataException("adventure_loaded_avatar_identity");
+    }
+    private static IEnumerable<Node> Descendants(Node node)
+    { foreach (var child in node.GetChildren()) { yield return child; foreach (var descendant in Descendants(child)) yield return descendant; } }
+    internal static void Verify(string project, uint appearance, string gender, CancellationToken stop)
+    {
+        _ = Model(appearance,gender);
+        if (appearance == 1011) { TrainingAssets.Verify(project,stop); return; }
+        string root=Path.GetFullPath(project).TrimEnd(Path.DirectorySeparatorChar);
+        foreach(var f in FemaleFiles)
+        {
+            stop.ThrowIfCancellationRequested();string path=Path.Combine(root,"assets","characters",f.Name);
+            for(string? at=path;at is not null && at.Length>=root.Length;at=Path.GetDirectoryName(at))
+                if((File.GetAttributes(at)&FileAttributes.ReparsePoint)!=0)throw new InvalidDataException("adventure_avatar_symlink");
+            using var input=new FileStream(path,FileMode.Open,System.IO.FileAccess.Read,FileShare.Read);
+            if(input.Length!=f.Bytes||Convert.ToHexString(SHA256.HashData(input)).ToLowerInvariant()!=f.Hash)throw new InvalidDataException("adventure_avatar_hash");
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+  "label": "city-wire-build",
+  "command": [
+    "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+    "build",
+    "tests/StarterStoryClientWire/StarterStoryClientWire.Tests.csproj",
+    "-c",
+    "Release",
+    "-m:1",
+    "--disable-build-servers",
+    "-p:UseSharedCompilation=false"
+  ],
+  "startedUtc": "2026-10-07T06:03:41.863336+00:00",
+  "elapsedSeconds": 3.46,
+  "exitCode": 0,
+  "sourceUnchanged": true,
+  "sourceFiles": 2708,
+  "originalGsExecuted": false,
+  "godotExecuted": false,
+  "nativeLibrarySha256": "90bdb6295f36c7107eaa3ef2bc1566df860bd815473f570cabfc70348dea91c0"
+}

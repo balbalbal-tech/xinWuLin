@@ -1,0 +1,5 @@
+# 图形验收已完成
+
+此前待办现已全部完成：最终上游全量重基、必要回归、原仓库真实男女指针存取、冷载、八张实际图片检查。详见README.md与VALIDATION.json。共享显示器已释放。
+
+最初三方合并的BusinessMain.cs基线已按SOURCE_BASE.json校验SHA256为c032d38dc19e6f0844597b973f866e0021917752febc9d1d4f68ec5a97aa755e，保留在上一层analysis-inputs/ordinary-storage-rebase-20261008/base/client/Business/BusinessMain.cs。该外部文件为内部工程追溯用，不是运行依赖。

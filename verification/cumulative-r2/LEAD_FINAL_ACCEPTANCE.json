@@ -1,0 +1,66 @@
+{
+  "schema": "lead-cumulative-end-to-end-review-v1",
+  "checkedUtc": "2026-10-07T23:49:59.950007+00:00",
+  "result": "PASS_FOR_DOCUMENTED_BOUNDED_SCOPE",
+  "reviews": [
+    "Read actual reports and verified both identity maps before/after equality",
+    "Viewed actual male and female final bag PNGs; level8/EXP146/potential21/850copper are visible without overlap",
+    "Reviewed production UI mapping diff independently; original combat-power/charm semantics remain explicit backlog",
+    "Reviewed later offline-save crossover result154 and independent source-fix summary; earlier74alone is not final coverage"
+  ],
+  "runs": [
+    {
+      "directory": "ordinary-growth-male-cumulative-r2",
+      "townUiChecks": 4704,
+      "growthUiChecks": 46,
+      "reportSha256": "09f3ae4644b78d4c4166fdc09eaa1f374c88a6b1216a2d117245d200c5130472",
+      "final": {
+        "Level": 8,
+        "Experience": 146,
+        "Potential": 21,
+        "NextCost": 643,
+        "CanUpgrade": false,
+        "PendingTimer": false
+      },
+      "privateFixtureRemoved": true,
+      "exitCodes": {
+        "client": 0,
+        "host": 0,
+        "firstHost": 0
+      }
+    },
+    {
+      "directory": "ordinary-growth-female-cumulative-r1",
+      "townUiChecks": 4570,
+      "growthUiChecks": 46,
+      "reportSha256": "bba098c10a0afde86dd6f613d3d0943f1e59c195cb45e4be802f10701aaa1ced",
+      "final": {
+        "Level": 8,
+        "Experience": 146,
+        "Potential": 21,
+        "NextCost": 643,
+        "CanUpgrade": false,
+        "PendingTimer": false
+      },
+      "privateFixtureRemoved": true,
+      "exitCodes": {
+        "client": 0,
+        "host": 0,
+        "firstHost": 0
+      }
+    }
+  ],
+  "frozenBinaries": {
+    "host": "497cc702f2f312c8797bf0edb0145739506ea53f74972379e5968b2499dd3e7e",
+    "client": "093be51689ce5e37b55550f0cc950c4da3cba849c9ddaf510de68f6e69e2670a",
+    "native": "50a787f0c7d470028fcc31b5534c17ed3ba01ea3f11e88f96d075bd1af2eec4f"
+  },
+  "remainingLimits": [
+    "Manual growth is bounded level1-12; currently earned story route reaches8",
+    "Potential allocation and original stat refresh are not implemented",
+    "Original equipment-preview model remains unavailable in the bag panel",
+    "Actual received skill ownership is not established by isolated LuohanQA",
+    "Original fully completed skill count remains0; NEW timing/position and missing childvisual evidence remain explicit",
+    "Loopback development acceptance, not public deployment"
+  ]
+}

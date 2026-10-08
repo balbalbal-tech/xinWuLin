@@ -49,7 +49,7 @@ def require_fresh(root, client_dll, host_dll):
             raise RuntimeError('source_newer_than_binary_' + str(relative))
 
 
-def durable_summary(save):
+def durable_summary(save, female=False):
     """Check the real saved result, then retain only non-secret finite evidence."""
     data = json.loads(save.read_text())
     players = data['AdventurePlayers']
@@ -57,6 +57,8 @@ def durable_summary(save):
         raise RuntimeError('durable_fresh_single_owner_expected')
     key, player = next(iter(players.items()))
     actor = data['Gameplay']['Actors'][key]
+    if female and (player['Gender'] != 'female' or player['AppearanceId'] != 10212 or player['PolicyId'] != 'new-quanzhou-female-onboarding-v2' or player['PolicyVersion'] != 2 or player['Sect'] != 0 or player['Route'] != 0):
+        raise RuntimeError('durable_ordinary_female_identity_mismatch')
     inventory = player['Inventory']
     items = list(inventory['Items'].values())
     if player['Experience'] != 310 or actor['Economy']['Cash'] != 200 or len(items) != 4 or inventory['Version'] != 2:
@@ -69,7 +71,7 @@ def durable_summary(save):
         raise RuntimeError('durable_source_weapon_location_mismatch')
     if any(i['InstanceId'] not in inventory['BagSlots'] for i in items if i != weapon):
         raise RuntimeError('durable_city_unopened_items_location_mismatch')
-    completed = [261, 262, 263, 264, 266, 268, 269, 270, 271, 272]
+    completed = [261, 262, 263, 265, 267, 268, 269, 270, 271, 272] if female else [261, 262, 263, 264, 266, 268, 269, 270, 271, 272]
     tasks = player['Tasks']
     # Pinned finite completion mapping from StarterStoryPolicy: taskID modulo31 minus1.
     mask = sum(1 << ((task_id % 31) - 1) for task_id in completed)
@@ -78,7 +80,7 @@ def durable_summary(save):
     adoption = player.get('CityTour')
     if not adoption or set(map(int, adoption['Completions'])) != set(completed[3:]):
         raise RuntimeError('durable_city_reward_receipts_missing')
-    return {'characterId': int(key), 'experience': player['Experience'], 'cash': actor['Economy']['Cash'],
+    return {'characterId': int(key), 'gender': player['Gender'], 'appearanceId': player['AppearanceId'], 'policyId': player['PolicyId'], 'policyVersion': player['PolicyVersion'], 'experience': player['Experience'], 'cash': actor['Economy']['Cash'],
             'revision': player['Revision'], 'inventoryVersion': inventory['Version'],
             'items': [{'instance': i['InstanceId'], 'gdp': [i['Genre'], i['Detail'], i['Particular']], 'quantity': i['Quantity']} for i in items],
             'equippedSourceSlot': 2, 'completedTasks': completed, 'receipts': sorted(map(int, adoption['Completions'])), 'saveSha256': digest(save)}
@@ -88,12 +90,14 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--tools', type=Path, required=True, help='Verified tools JSON with dotnet, godot, native, maps, environment')
     parser.add_argument('--output', type=Path, required=True, help='New result directory; existing evidence is never overwritten')
+    parser.add_argument("--female", action="store_true", help="Use the ordinary female creation controls and exact source265/267 route")
     args = parser.parse_args()
     os.umask(0o077)
     root = Path(__file__).resolve().parents[2]
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    report = {'success': False, 'stage': 'startup',
+    scene = 'FemaleStoryLiveAcceptance' if args.female else 'CityTourLiveAcceptance'
+    report = {'female': args.female, 'success': False, 'stage': 'startup',
               'runtime': 'production BusinessHost, fresh normal registration and creation',
               'display': 'inherited existing graphical desktop', 'originalGsExecuted': False,
               'importedPlayer': False, 'syntheticStoryReplies': False,
@@ -115,7 +119,7 @@ def main():
         binary_before = {str(path): digest(path) for path in binaries}
         report['sourceSha256Before'] = before
         report['binarySha256Before'] = binary_before
-        harness_files = [Path(__file__).resolve(), root / 'client/QA/CityTourLiveAcceptance.tscn']
+        harness_files = [Path(__file__).resolve(), root / ('client/QA/' + scene + '.tscn')]
         report['harnessSha256'] = {str(p.relative_to(root)): digest(p) for p in harness_files}
         resources = root / 'server-business/Online/StarterStory/Resources'
         city_resources = root / 'server-business/Online/CityTour/Resources'
@@ -150,7 +154,7 @@ def main():
                     raise RuntimeError('production_host_health_timeout')
                 report['stage'] = 'rendered_source_story_flow'
                 client = subprocess.Popen([tools['godot'], '--audio-driver', 'Dummy', '--path', str(root / 'client'),
-                    'res://QA/CityTourLiveAcceptance.tscn', '--', '--business-port', str(port)],
+                    'res://QA/' + scene + '.tscn', '--', '--business-port', str(port)],
                     cwd=root, env=env, stdout=client_log, stderr=subprocess.STDOUT)
                 try:
                     deadline = time.monotonic() + 1800
@@ -161,7 +165,7 @@ def main():
                         if not restarted and (output / 'restart-request.json').is_file():
                             stop(host)
                             report['firstHostExitCode'] = host.returncode
-                            report['beforeRestartDurableSummary'] = durable_summary(private / 'save/business-world.json')
+                            report['beforeRestartDurableSummary'] = durable_summary(private / 'save/business-world.json',args.female)
                             first_pid = host.pid
                             host_command[-1] = str(port)
                             host = subprocess.Popen(host_command, cwd=root, env=env, stdout=host_log, stderr=subprocess.STDOUT)
@@ -194,7 +198,7 @@ def main():
                     raise RuntimeError('client_validation_failed')
                 if not detail.get('captures') or detail.get('acceptedMutations') != 21 or detail.get('movementRequests', 0) < 23 or detail.get('movementTicks', 0) < 2:
                     raise RuntimeError('rendered_story_evidence_incomplete')
-                report['durableSummary'] = durable_summary(private / 'save/business-world.json')
+                report['durableSummary'] = durable_summary(private / 'save/business-world.json',args.female)
                 if {k:v for k,v in report['durableSummary'].items() if k != 'saveSha256'} != {k:v for k,v in report['beforeRestartDurableSummary'].items() if k != 'saveSha256'}:
                     raise RuntimeError('cold_relogin_changed_exact_saved_state')
                 after = {str(path.relative_to(root)): digest(path) for path in sorted(set(source_files(root)))}

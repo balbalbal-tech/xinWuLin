@@ -1,4 +1,6 @@
 [gd_scene load_steps=2 format=3]
-[ext_resource type="Script" path="res://SkillVisual/QA/LuohanUnityVisualAcceptance.cs" id="1_test"]
+
+[ext_resource type="Script" path="res://SkillVisual/QA/LuohanUnityVisualAcceptance.cs" id="1"]
+
 [node name="LuohanUnityVisualAcceptance" type="Node3D"]
-script = ExtResource("1_test")
+script = ExtResource("1")

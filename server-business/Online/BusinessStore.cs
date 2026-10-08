@@ -9,6 +9,8 @@ using Jianxia2.BusinessHost.WantedCombat;
 using Jianxia2.BusinessHost.WantedRecovery;
 using Jianxia2.BusinessHost.PlayerGrowth;
 using Jianxia2.BusinessHost.Adventure;
+using Jianxia2.BusinessHost.CombatSkills;
+using Jianxia2.BusinessHost.ActiveSkills;
 namespace Jianxia2.BusinessHost;
 
 internal sealed class LocalAccount
@@ -44,6 +46,11 @@ internal sealed class OnlineState
     // Explicit fresh-player policy; old imports receive no inferred actor values.
     public Dictionary<uint,StoredAdventurePlayer> AdventurePlayers{get;set;}=[];
     public Dictionary<string,StoredAdventureCreation> AdventureCreations{get;set;}=[];
+    // Optional combat ownership is separate from life skills. Missing means none.
+    public StoredCombatSkillWorld? CombatSkillWorld{get;set;}
+    public Dictionary<uint,StoredCombatSkills> CombatSkills{get;set;}=[];
+    public StoredActiveSkillWorld? ActiveSkillWorld{get;set;}
+    public Dictionary<uint,StoredActiveSkillOwner> ActiveSkills{get;set;}=[];
 }
 public sealed class ImportedEconomy
 {
@@ -62,9 +69,11 @@ public sealed class TrustedCharacterImport
 internal sealed partial class BusinessStore:IDisposable
 {
     internal const string Mode="gs-business-lua55-online-v1";internal const int MetadataLimit=512*1024;
-    internal static readonly JsonSerializerOptions Json=new(){WriteIndented=true,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow};
+    internal static readonly JsonSerializerOptions Json=new(){WriteIndented=true,UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,Converters={new CombatKnownJson()}};
     private readonly string _file;private readonly FileStream _lease;private readonly HashSet<int> _permittedWorlds;internal OnlineState State{get;private set;}
     internal Action? BeforeReplace{get;set;}
+    internal Func<bool>? HasIncompleteSourceSlice{get;set;}
+    internal Func<bool>? HasUnpublishedDurableSnapshot{get;set;}
     internal WantedMapEntryPersistence.Movement? PendingWantedMapEntry{get;set;}
     internal BusinessStore(string directory,IReadOnlySet<int>? permittedWorlds=null)
     {
@@ -98,11 +107,18 @@ internal sealed partial class BusinessStore:IDisposable
         WantedRecoveryService.Validate(s);
         PlayerGrowthService.Validate(s);
         AdventureCreationService.Validate(s);
+        OrdinaryGrowth.OrdinaryGrowthService.Validate(s);
+        OrdinaryCrafting.OrdinaryCraftingService.Validate(s);
         StarterStory.StarterStoryService.Validate(s);
+        OrdinaryStorage.OrdinaryStoragePolicy.Validate(s);
+        CombatSkillService.Validate(s);
+        ActiveSkillService.Validate(s);
     }
     internal void Save(){PendingWantedMapEntry?.Capture(State);Write(State);}
     private void Write(OnlineState state)
     {
+        if(HasUnpublishedDurableSnapshot?.Invoke()==true)throw new InvalidOperationException("ordinary_growth_unpublished_snapshot_write_forbidden");
+        if(HasIncompleteSourceSlice?.Invoke()==true)throw new InvalidOperationException("combat_incomplete_slice_checkpoint_forbidden");
         Validate(state);ValidateHeldDomain(state);
         var resolved=WantedMapEntryPersistence.RemoveResolved(state);
         try

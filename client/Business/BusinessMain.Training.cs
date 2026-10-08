@@ -107,12 +107,14 @@ public partial class BusinessMain
     }
     private void PresentBusinessState(BusinessActorState state)
     {
+        if (!OrdinaryGrowthActorObserved(state)) return;
         // Within one character generation, older snapshots cannot undo committed travel.
         if (_cachedBusinessState is { } newer && newer.CharacterId == state.CharacterId && newer.Generation == state.Generation &&
             state.Revision < newer.Revision) return;
         bool changed = _cachedBusinessState is { } old && (old.CharacterId != state.CharacterId || old.Generation != state.Generation);
         bool moved = _cachedBusinessState is { } prior && (prior.GsMap != state.GsMap || prior.X != state.X || prior.Y != state.Y);
         bool levelChanged = _cachedBusinessState is { } oldLevel && oldLevel.Level != state.Level;
+        if (state.Adventure is { } self) state = state with { Adventure = CurrentOrdinaryGrowthPlayer(self) };
         _cachedBusinessState = state;
         if (levelChanged && (_pendingDialogue is not null || _ui.BusinessDialogue is not null)) { CloseDialogue(); _ui.CloseBusinessLocally(); }
         if (_inTraining && (changed || levelChanged)) RetireTraining();

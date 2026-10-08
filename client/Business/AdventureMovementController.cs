@@ -22,7 +22,7 @@ public partial class BusinessMain
     }
     private void RetireAdventureMovement()
     {
-        RetireStarterStory();
+        RetireStarterStory(); RetireStarterTraining(); RetireNoviceHunting(); RetireCombatSkills(); CloseActiveSkills(); RetireOrdinaryGrowth();
         _adventureEpoch++; _inAdventure = false; RetireAdventureWorld();
         if (_pendingAdventureMovement is { } pending) _pending.Remove(pending.Id);
         _pendingAdventureMovement = null; _adventureMovement = null; _adventureSequence = 0;
@@ -36,7 +36,7 @@ public partial class BusinessMain
     private void TrackAdventureMovementRequest(string id, ushort opcode)
     {
         if (!IsAdventureMovementOpcode(opcode)) return;
-        if (opcode == AdventureMovementOp.Move) CloseStarterStory();
+        if (opcode == AdventureMovementOp.Move) { CloseStarterStory(); InvalidateStarterTraining(); InvalidateNoviceHunting(); CloseActiveSkills(); }
         _pendingAdventureMovement = new(id, opcode, _adventureEpoch, _selected, _cachedBusinessState!.Generation, _adventureMovement?.Session ?? "");
     }
     private void RequestAdventureMovementState()
@@ -101,11 +101,13 @@ public partial class BusinessMain
         if (!_inAdventure)
         {
             RetireWanted(); RetireTraining(); _station.Clear(false); _stationClick.Cancel();
+            OrdinaryGrowthActorObserved(actor);
             _inAdventure = true; _ui.ShowAdventureWorld(actor); RequestAdventureWorld();
-            RequestStarterStoryState();
+            RequestStarterStoryState(); RequestOrdinaryGrowthState();
         }
         _ui.UpdateAdventureWorld(actor, reply.State);
         StarterStoryMovementObserved();
+        StarterTrainingMovementObserved(); NoviceHuntingMovementObserved();
         if (!WantedEnvelopeProbeOnly) _adventure.Apply(actor, reply.State, _authenticationGeneration);
         if (!reply.Accepted) _ui.SetAdventureNotice("行走请求未完成：" + reply.Code);
         else if (reply.State.Code.Length > 0) _ui.SetAdventureNotice("行走已停止：" + reply.State.Code);

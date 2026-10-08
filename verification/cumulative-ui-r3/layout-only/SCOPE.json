@@ -1,0 +1,26 @@
+{
+  "status": "LAYOUT_ONLY_VISUAL_CHECKED_NOT_FULL_GAMEPLAY_ACCEPTANCE",
+  "sourcePostimages": "postimages.json",
+  "sourcePostimagesSha256": "5d5520c65530cd3df68ed894074b1d2826b06bc9a61ee7aed0528edd57fa8bc7",
+  "report": "report.json",
+  "reportSha256": "1897d3d166f64f2d590422d0be75c943da85f0dc29ea1d81bf72f1a1c6d9dec4",
+  "screenshot": "layout-only.png",
+  "screenshotSha256": "649eaa79fca50ef44ec31fd9aab082d136ced0b914be226f5be9b6a57f232ca9",
+  "observations": [
+    "Original property rows visibly show level8 and potential21",
+    "Experience146 and next-cost643 remain readable on distinct rows",
+    "No overlapping level/potential text",
+    "Image is explicitly labelled LAYOUT ONLY",
+    "No account, login, terminal or private save appears in this image"
+  ],
+  "clientDllIdentityOnlyNotPayload": "093be51689ce5e37b55550f0cc950c4da3cba849c9ddaf510de68f6e69e2670a",
+  "hostDllIdentityOnlyNotPayload": "497cc702f2f312c8797bf0edb0145739506ea53f74972379e5968b2499dd3e7e",
+  "doesNotProve": [
+    "authentication",
+    "network state",
+    "durable save",
+    "earned progression",
+    "complete male or female UI journey"
+  ],
+  "renderedMaleFemaleFullRun": "PENDING"
+}

@@ -1,0 +1,12 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using Jianxia2.BusinessHost;
+using Jianxia2.Shared;
+if(args.Length!=2)throw new ArgumentException("actual private checkpoint; new isolated private output");
+string input=Path.GetFullPath(args[0]),output=Path.GetFullPath(args[1]);if(Directory.Exists(output))throw new InvalidOperationException("fresh_private_output_required");Directory.CreateDirectory(output);if(!OperatingSystem.IsWindows())File.SetUnixFileMode(output,UnixFileMode.UserRead|UnixFileMode.UserWrite|UnixFileMode.UserExecute);
+File.Copy(input,Path.Combine(output,"business-world.json"));using var store=new BusinessStore(output);var state=store.State;
+if(state.Accounts.Count!=1||state.Characters.Count!=1||state.AdventurePlayers.Count!=1||!state.Accounts.Keys.Single().StartsWith("town",StringComparison.Ordinal)||!state.Characters.Values.Single().Name.StartsWith("城镇",StringComparison.Ordinal)||state.AdventurePlayers.Values.Single().NoviceHunting is null)throw new InvalidDataException("only_known_synthetic_GUI_fixture_allowed");
+byte[] Game()=>JsonSerializer.SerializeToUtf8Bytes(new{state.Gameplay,state.AdventurePlayers,state.Characters,state.AdventureCreations},BusinessStore.Json);
+byte[] before=Game();string password=Convert.ToHexString(RandomNumberGenerator.GetBytes(24));var credential=PasswordCredentials.Create(password);var account=state.Accounts.Values.Single();account.Salt=credential.Salt;account.PasswordHash=credential.Hash;store.Save();if(!before.SequenceEqual(Game()))throw new InvalidDataException("gameplay_or_ownership_changed");
+File.WriteAllText(Path.Combine(output,"auth.json"),JsonSerializer.Serialize(new{username=account.Username,password}));if(!OperatingSystem.IsWindows())File.SetUnixFileMode(Path.Combine(output,"auth.json"),UnixFileMode.UserRead|UnixFileMode.UserWrite);
+File.WriteAllText(Path.Combine(output,"provenance.json"),JsonSerializer.Serialize(new{diagnosticOnly=true,finalFreshAcceptance=false,originalCheckpointSha256=Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(input))).ToLowerInvariant(),gameplayAndOwnershipUnchanged=true,gameplaySha256=Convert.ToHexString(SHA256.HashData(before)).ToLowerInvariant(),onlySyntheticAuthenticationReinitialized=true}));Console.WriteLine("Prepared private diagnostic copy; gameplay and ownership bytes unchanged; no credential output.");

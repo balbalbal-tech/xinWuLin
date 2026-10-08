@@ -6,14 +6,18 @@ public partial class GameUi
 {
     public event Action? StarterStoryTalkRequested, StarterStoryInventoryRequested, StarterStoryCloseRequested;
     public event Action<StarterStoryMenu, StarterStoryTaskState, bool>? StarterStoryTaskRequested;
+    public event Action<StarterStoryMenu>? StarterTeacherOtherRequested;
+    public event Action<StarterStoryMenu, bool>? StarterTeamRequested;
     public event Action<StarterStoryInventoryContext, StarterStoryItemState, bool>? StarterStoryEquipmentRequested;
     private StarterStoryMenu? _starterMenu;
+    private StarterTownStoryState? _starterTown;
     private StarterStoryState? _starterInventory;
     private StarterStoryInventoryContext? _starterInventoryContext;
     private readonly List<Button> _starterButtons = [];
     private bool _starterRendering, _starterBusy;
     private string _starterActorName = "";
     private int _starterBagPage;
+    private long _starterDialogueEpoch;
     public string StarterStoryText { get; private set; } = "";
     public int StarterStoryTaskId { get; private set; }
     public int StarterStoryDialoguePage { get; private set; } = -1;
@@ -29,14 +33,15 @@ public partial class GameUi
     {
         _starterBusy = busy;
         foreach (var button in _starterButtons.Where(GodotObject.IsInstanceValid)) button.Disabled = busy || button.HasMeta("starter_unavailable");
+        RefreshOrdinaryGrowthHud();
     }
-    public void ShowStarterStoryMenu(StarterStoryMenu menu, string actor)
+    public void ShowStarterStoryMenu(StarterStoryMenu menu, string actor, StarterTownStoryState? town = null)
     {
         if (Page != "adventure") return;
         // Preserve an uncommitted page on identical server publication. A Changed
         // echo must not restart reading after every successful reply.
         if (ReferenceEquals(menu, _starterMenu) || _starterMenu?.Session == menu.Session && _section == "starter-npc") return;
-        _starterMenu = menu; _starterActorName = actor; StarterStoryTaskId = 0; StarterStoryDialoguePage = -1;
+        _starterMenu = menu; _starterTown = town; _starterActorName = actor; StarterStoryTaskId = 0; StarterStoryDialoguePage = -1;
         var options = new List<(string Text, string Name, Action Action, bool Available)>();
         foreach (var task in menu.Tasks)
         {
@@ -46,6 +51,13 @@ public partial class GameUi
             string text = task.Name + (finish ? task.CanFinish ? "（完成）" : "（进行中）" : "（接受）");
             options.Add((text, "StarterTask_" + task.TaskId, () => BeginStarterDialogue(menu, task, finish), finish ? task.CanFinish : task.CanAccept));
         }
+        if (town?.Adopted == true)
+        {
+            if (menu.NpcKey == "martial-teacher" && menu.Tasks.Any(t => t.TaskId == 274 && t.Accepted && !t.ObjectiveMet))
+                options.Add(("我要处理其他事", "StarterTeacherOther", () => StarterTeacherOtherRequested?.Invoke(menu), true));
+            options.Add((town.Team is null ? "建立队伍" : "解散队伍（1人）", "StarterTeamChange", () => StarterTeamRequested?.Invoke(menu, town.Team is null), true));
+        }
+        if(menu.NpcKey=="storage")options.Add(("打开储物箱（NEW物品存取）", "OrdinaryStorageNpcOpen", ()=>OrdinaryStorageOpenRequested?.Invoke(menu), true));
         options.Add(("离开", "StarterDialogueClose", CloseModal, true));
         RenderStarterDialogue(menu, "", options);
     }
@@ -71,12 +83,13 @@ public partial class GameUi
                     if (_starterBusy || !ReferenceEquals(menu, _starterMenu)) return;
                     if (last) StarterStoryTaskRequested?.Invoke(menu, task, finish); else ShowPage(index + 1);
                 }, true),
-                ("返回", "StarterDialogueBack", () => { _starterMenu = null; ShowStarterStoryMenu(menu, _starterActorName); }, true) };
+                ("返回", "StarterDialogueBack", () => { _starterMenu = null; ShowStarterStoryMenu(menu, _starterActorName, _starterTown); }, true) };
             RenderStarterDialogue(menu, pages[index], choices);
         }
     }
     private void RenderStarterDialogue(StarterStoryMenu menu, string sourceText, IReadOnlyList<(string Text, string Name, Action Action, bool Available)> options)
     {
+        long renderedEpoch = ++_starterDialogueEpoch;
         StarterStoryText = sourceText;
         if (WantedEnvelopeProbeOnly) return;
         _starterRendering = true;
@@ -107,7 +120,7 @@ public partial class GameUi
                 TextIn(slot, "$nameLbl", option.Text);
                 var button = FirstButton(slot) ?? throw new InvalidDataException("starter_source_npc_button"); button.Name = option.Name;
                 if (!option.Available) button.SetMeta("starter_unavailable", true);
-                button.TooltipText = option.Text; button.Pressed += () => { if (!_starterBusy && option.Available && ReferenceEquals(menu, _starterMenu)) option.Action(); };
+                button.TooltipText = option.Text; button.Pressed += () => { if (!_starterBusy && renderedEpoch == _starterDialogueEpoch && option.Available && ReferenceEquals(menu, _starterMenu)) option.Action(); };
                 _starterButtons.Add(button);
             }
             if (original is not null)
@@ -132,9 +145,17 @@ public partial class GameUi
             var panel = OpenRetainedPanel("LegacyRoleBagForm", "starter-inventory"); _starterButtons.Clear();
             foreach (var (_, button) in panel.Buttons()) { button.Disabled = true; button.TooltipText = "此入口尚未开放"; }
             foreach (string name in new[] { "$CloseBtn", "$closeBtn" }) foreach (var close in panel.Objects(name)) if (FirstButton(close) is { } button) { button.Disabled = false; button.Name = "StarterBagClose"; button.TooltipText = "关闭背包"; }
-            foreach (string name in new[] { "$MaIntensify", "$ma", "$hideFashion?", "$ManuallevelupBtn", "$RoleModel", "$sfx", "$moneyPageObj?", "$moneyPageTgt" }) panel.SetVisible(name, false);
+            foreach (string name in new[] { "$MaIntensify", "$ma", "$hideFashion?", "$RoleModel", "$sfx", "$moneyPageObj?", "$moneyPageTgt" }) panel.SetVisible(name, false);
             foreach (var label in SourcePrefabView.Descendants(panel).OfType<Label>())
                 if (label.GetParent() is Control owner && owner.HasMeta("unity_name") && owner.GetMeta("unity_name").AsString().StartsWith('$')) SourcePrefabView.SetSourceText(label, "—");
+            // Bind only the source dollar row that displays canonical GS Cash.
+            // Its original static 金币 label is not the GS copper unit.
+            var cashRow = panel.Object("$dollarTxt")?.GetParent() as Control ?? throw new InvalidDataException("starter_cash_source_row_missing");
+            var cashUnit = SourcePrefabView.ChildComponent<Label>(cashRow, "text") ?? throw new InvalidDataException("starter_cash_source_unit_missing");
+            if (!cashRow.HasMeta("unity_file_id") || cashRow.GetMeta("unity_file_id").AsString() != "1221704662047443" ||
+                cashUnit.GetParent() is not Control cashUnitOwner || !cashUnitOwner.HasMeta("unity_file_id") || cashUnitOwner.GetMeta("unity_file_id").AsString() != "1099811731364760")
+                throw new InvalidDataException("starter_cash_source_unit_binding");
+            cashUnit.Name = "StarterCashUnit"; SourcePrefabView.SetSourceText(cashUnit, "铜钱：");
             panel.SetText("$dollarTxt", state.Cash.ToString()); panel.SetText("$PresentExpLabel", state.Experience.ToString()); panel.SetText("$NeedExpLabel", "—");
             int capacity = state.FreeCells + state.Items.Count(i => i.BagCell >= 0);
             foreach (var grid in panel.Objects("$bagGrid?"))
@@ -151,6 +172,7 @@ public partial class GameUi
                     var button = FirstButton(slot); if (button is null) continue;
                     button.Disabled = item is null;
                     if (item is null) continue;
+                    if(StarterVerifiedIcon(item) is {} icon){VisibleIn(slot,"$icon",true);SpriteIn(slot,"$icon",SourceIcons.Get(icon));}
                     BindStarterItemButton(button, item, context, "StarterBagItem_"); TextIn(slot, "$num", item.Quantity.ToString());
                     VisibleIn(slot, "$num", item.Quantity > 1);
                 }
@@ -173,12 +195,18 @@ public partial class GameUi
                     if (slot.GetMeta("unity_name").AsString() != "wuqi" || state.Items.SingleOrDefault(i => i.EquipmentSlot == 2) is not { } item || FirstButton(slot) is not { } button) continue;
                     BindStarterItemButton(button, item, context, "StarterEquippedItem_");
                 }
-            SetStarterStoryBusy(_starterBusy);
+            SetStarterStoryBusy(_starterBusy); BindOrdinaryGrowthBag(panel, state); BindRoleBagPreview(panel);
         }
         finally { _starterRendering = false; }
     }
     private static bool StarterCanEquip(StarterStoryItemState item) => item.Genre == 0 && item.Detail == 0 && item.Particular == 10015 &&
         item.SourceCatalogSha256 == "a75fd44be6a86cf01f2ff8c41b9fa851c09b335d0d8d40411f11ae534dc19eec";
+    private static string? StarterVerifiedIcon(StarterStoryItemState item)=>(item.Genre,item.Detail,item.Particular,item.SourceCatalogSha256) switch
+    {
+        (1,1,1,"fb57dbbf33fe4364a89ce5d1aafbe5b54b053436767a09b65c4a6b8904014812")=>"UI_Item:food_001a0",
+        (2,1,2,"3862333bd45c21529acbd49ae43374566fee5c05f1d4409010484708798decc3")=>"UI_Item:coll_002a0",
+        _=>null
+    };
     private void BindStarterItemButton(Button button, StarterStoryItemState item, StarterStoryInventoryContext context, string prefix)
     {
         button.Name = prefix + item.InstanceId; button.Disabled = false; button.TooltipText = item.Name + (item.EquipmentSlot > 0 ? " · 已装备" : StarterCanEquip(item) ? " · 点击查看，右键装备" : " · 点击查看");
@@ -189,7 +217,7 @@ public partial class GameUi
             ZAsRelative = false, ZIndex = Math.Min(4000, slotDepth + 1) };
         label.AddThemeFontSizeOverride("font_size", 28); label.AddThemeColorOverride("font_color", Ui.Gold);
         label.AddThemeColorOverride("font_outline_color", Colors.Black); label.AddThemeConstantOverride("outline_size", 4);
-        button.AddChild(label); Ui.Fill(label);
+        button.AddChild(label); Ui.Fill(label); if(StarterVerifiedIcon(item) is not null)label.Visible=false;
         button.Pressed += () => { if (!_starterBusy && ReferenceEquals(context, _starterInventoryContext)) OpenStarterItem(item, context); };
         button.GuiInput += input => { if (StarterCanEquip(item) && input is InputEventMouseButton { ButtonIndex: MouseButton.Right, Pressed: true } && !_starterBusy && ReferenceEquals(context, _starterInventoryContext)) StarterStoryEquipmentRequested?.Invoke(context, item, item.EquipmentSlot == 0); };
         _starterButtons.Add(button);
@@ -202,6 +230,7 @@ public partial class GameUi
         tip.SetText("$itemStack", item.Quantity.ToString()); tip.SetText("$itemDes", item.Genre == 0 ? $"需要等级 {item.RequiredLevel}\n负重 {item.Weight}" : $"数量 {item.Quantity}\n负重 {item.Weight}"); tip.SetText("$itemFlagInfo", item.EquipmentSlot > 0 ? "已装备" : "在背包中");
         foreach (string name in new[] { "$gold", "$sliver", "$coin" }) tip.SetText(name, "—");
         foreach (string name in new[] { "$itemIcon", "$miJiAttr", "$LinshiEquipInfo" }) tip.SetVisible(name, false);
+        if(StarterVerifiedIcon(item) is {} verified){tip.SetVisible("$itemIcon",true);SpriteIn(tip,"$itemIcon",SourceIcons.Get(verified));}
         var grid = tip.Object("$btnGrid?") ?? throw new InvalidDataException("starter_source_item_actions");
         var template = tip.GridTemplate(grid) ?? grid.GetChildren().OfType<Control>().First(c => c.HasMeta("unity_name")); template.Visible = false;
         if (!StarterCanEquip(item))
@@ -217,7 +246,7 @@ public partial class GameUi
         // Clear the local identity before notifying the controller; its local
         // close may reenter CloseModal without recursively requesting a close.
         _starterRendering = true;
-        try { _starterMenu = null; _starterInventory = null; _starterInventoryContext = null; _starterButtons.Clear(); StarterStoryCloseRequested?.Invoke(); }
+        try { _starterMenu = null; _starterTown = null; _starterInventory = null; _starterInventoryContext = null; _starterButtons.Clear(); StarterStoryCloseRequested?.Invoke(); }
         finally { _starterRendering = false; }
     }
     public void CloseStarterStoryLocally()
@@ -226,7 +255,7 @@ public partial class GameUi
         try
         {
             if (_section is "starter-npc" or "starter-inventory") CloseModal();
-            _starterMenu = null; _starterInventory = null; _starterInventoryContext = null; _starterButtons.Clear(); StarterStoryText = ""; StarterStoryTaskId = 0; StarterStoryDialoguePage = -1;
+            _starterMenu = null; _starterTown = null; _starterInventory = null; _starterInventoryContext = null; _starterButtons.Clear(); StarterStoryText = ""; StarterStoryTaskId = 0; StarterStoryDialoguePage = -1;
         }
         finally { _starterRendering = wasRendering; }
     }

@@ -1,0 +1,140 @@
+{
+  "schema": "cumulative-combined-host-p1-r2-evidence-v1",
+  "recordedUtc": "2026-10-07T23:05:01.623411+00:00",
+  "result": {
+    "passed": true,
+    "assertions": 154,
+    "scenarios": 5,
+    "addedAssertions": 80,
+    "addedScenarios": 2,
+    "ownerLossCombinations": 4,
+    "exitCode": 0,
+    "warnings": 0,
+    "errors": 0,
+    "privateFixturesRemoved": true
+  },
+  "build": "build-r1.log",
+  "run": "run-r1.log",
+  "report": "run-r1/report.json",
+  "productionEditedByTestWorker": false,
+  "testSourcesChanged": [
+    "tests/CumulativeGameplayHost/Program.cs",
+    "tests/CumulativeGameplayHost/README.md"
+  ],
+  "historicalEvidencePreserved": "verification/cumulative-r1/combined-host",
+  "originalGsExecuted": false,
+  "acquisitionProven": false,
+  "originalFullyCompletedSkills": 0,
+  "files": [
+    {
+      "path": "tests/CumulativeGameplayHost/CumulativeGameplayHost.Tests.csproj",
+      "bytes": 610,
+      "sha256": "b6ca98b34e5fe5b176d3fcab169b5c662e1bb1f424d5d02c5ec60d38e8b5f4c4"
+    },
+    {
+      "path": "tests/CumulativeGameplayHost/Harness.cs",
+      "bytes": 4473,
+      "sha256": "6afdb66ea01e1f956929e97c4faa582325ff75f635f774ac0bcbdf10e6a33cc8"
+    },
+    {
+      "path": "tests/CumulativeGameplayHost/Program.cs",
+      "bytes": 31591,
+      "sha256": "6b1c603450efc60d41da017e2a2b7b0016b2822ae09f71338370647b10da7508"
+    },
+    {
+      "path": "tests/CumulativeGameplayHost/README.md",
+      "bytes": 2955,
+      "sha256": "38faf08c442c1623ab5cd2ad7c90ad6c1ecc0ff91d4725a1bc7201464b3b37e1"
+    },
+    {
+      "path": "tests/ActiveSkillHost/Harness.cs",
+      "bytes": 10045,
+      "sha256": "8c5fee62aa91066fb607478d9337f733026c1598a862a264e2163d52a5304d02"
+    },
+    {
+      "path": "tests/CumulativeGameplayHost/bin/Release/net8.0/Jianxia2.BusinessHost.Tests.dll",
+      "bytes": 104960,
+      "sha256": "9a8ac588d49b4798676e1d1930af2961123b7f33e508a4d101132f57043f758f"
+    },
+    {
+      "path": "tests/CumulativeGameplayHost/bin/Release/net8.0/Jianxia2.BusinessHost.dll",
+      "bytes": 1073152,
+      "sha256": "497cc702f2f312c8797bf0edb0145739506ea53f74972379e5968b2499dd3e7e"
+    },
+    {
+      "path": "tests/CumulativeGameplayHost/bin/Release/net8.0/Jianxia2.BusinessScripts.dll",
+      "bytes": 156160,
+      "sha256": "b78e09f728633d6598cb556bff8ad06b998c6d42c861844b8ee03a2becdcdc94"
+    },
+    {
+      "path": "tests/CumulativeGameplayHost/bin/Release/net8.0/Jianxia2.Shared.dll",
+      "bytes": 510976,
+      "sha256": "ae0e2a0c7be2cb68d314ba525595b65081dce5846f08b59ac58cf7b7c4a799e9"
+    },
+    {
+      "path": "../runtime/ordinary-growth-20261007/native-r1/libbusiness_lua.so",
+      "bytes": 280520,
+      "sha256": "50a787f0c7d470028fcc31b5534c17ed3ba01ea3f11e88f96d075bd1af2eec4f"
+    },
+    {
+      "path": "server-business/Online/OrdinaryGrowth/OrdinaryGrowthService.cs",
+      "bytes": 19581,
+      "sha256": "67d269024ce3f1065e2a9adf13551685063b0d15a247725203eddb5da1f5c5d3"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.OrdinaryGrowth.cs",
+      "bytes": 9086,
+      "sha256": "e5b4e2813b89735247ca73d2d345dab24b6ad9de264a43990d0ad67641a2209e"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "bytes": 45257,
+      "sha256": "ad9fa9aa3eebd51ee75347f0197c2e16c6feb8df9ba6c194550d5e28916f205c"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Lifecycle.cs",
+      "bytes": 10695,
+      "sha256": "71ad540f26d9127d5e5d12f169aadd0823f29af1ae3bb9545e15fd82d2b64aa0"
+    },
+    {
+      "path": "../integration-preparation-20261007/revision-r2-merge/APPLIED_MERGE.json",
+      "bytes": 6012,
+      "sha256": "f970c52b36a9ca74b8df8378abc9918247e6dc6cb16f80f58753a95408402165"
+    },
+    {
+      "path": "verification/cumulative-r2/combined-host/build-r1.log",
+      "bytes": 279,
+      "sha256": "6a0d84e686b9968f699ba2be5b409aecaf37ebeed9c598f5d998e1503658e6f5"
+    },
+    {
+      "path": "verification/cumulative-r2/combined-host/run-r1.log",
+      "bytes": 393,
+      "sha256": "c242d85dcae3b65cf6ab893c710b5e49ade24209fdab2c3f28a760269131a7d5"
+    },
+    {
+      "path": "verification/cumulative-r2/combined-host/run-r1/report.json",
+      "bytes": 1357,
+      "sha256": "2377de24ff5e8fa8d5a24f94fa3a6b82fd34046a1ce65b8afb97eeb853cf6e53"
+    },
+    {
+      "path": "verification/cumulative-r2/combined-host/ADDITIONAL_COVERAGE.md",
+      "bytes": 2541,
+      "sha256": "2e17406109f3a3bb9350a65b504962bd25ba8e7359b845ad6e700ae6060aa3e6"
+    },
+    {
+      "path": "verification/cumulative-r1/combined-host/EVIDENCE_MANIFEST.json",
+      "bytes": 5886,
+      "sha256": "36067c2c89ae1aa90965d776ed644f5787ac0dd076b66eb5fddc8a28104184aa"
+    },
+    {
+      "path": "verification/cumulative-r1/combined-host/FIXTURE_CORRECTIONS.md",
+      "bytes": 3263,
+      "sha256": "4a18b3deef77fc8137c0d12072cf94cf5800317c44f0bb9fb0d4a5275ca57f5e"
+    },
+    {
+      "path": "verification/cumulative-r1/combined-host/run-r3/report.json",
+      "bytes": 964,
+      "sha256": "954dc9bbacea5c51d4362b1730a152d9f389de10817a40482ec3c1aaf3e7e876"
+    }
+  ]
+}

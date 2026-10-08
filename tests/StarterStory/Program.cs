@@ -282,6 +282,18 @@ try
             "cold reload resolves already durable snapshot after deliberately broken live publish");
         Check(f.Finish(261, "yesou").Accepted && f.Player.Experience == 10, "recovered durable acceptance grants its finish once");
     }
+    foreach(string fault in new[]{"skip","double","throw-after-durable"})
+    {
+        using(var f=new StoryFixture(root,Dir("publication-"+fault)))
+        {
+            f.At("yesou");f.SkipPublish=fault=="skip";f.DoublePublish=fault=="double";f.ThrowAfterDurable=fault=="throw-after-durable";
+            var reply=f.Accept(261,"yesou");Check(!reply.Accepted&&!reply.Saved&&f.Service.Faulted,"publication fault globally latches:"+fault);
+            byte[] disk=File.ReadAllBytes(f.FilePath);bool blocked=false;try{f.Store.Save();}catch(InvalidOperationException){blocked=true;}
+            Check(blocked&&disk.SequenceEqual(File.ReadAllBytes(f.FilePath)),"unrelated full-snapshot writer cannot overwrite durable acceptance:"+fault);
+        }
+        using(var cold=new StoryFixture(root,Dir("publication-"+fault)))
+            Check(cold.Player.Tasks[2968]==261&&cold.Accept(261,"yesou").Code=="starter_task_already_accepted","cold durable acceptance after publication fault:"+fault);
+    }
     string sources = Path.Combine(root, "server-business/Online", StarterStoryCatalog.ResourceRelativePath), copied = Dir("mutated-sources");
     foreach (string path in Directory.EnumerateFiles(sources, "*", SearchOption.AllDirectories))
     { string target = Path.Combine(copied, Path.GetRelativePath(sources, path)); Directory.CreateDirectory(Path.GetDirectoryName(target)!); File.Copy(path, target); }

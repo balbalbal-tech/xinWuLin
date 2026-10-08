@@ -1,0 +1,99 @@
+{
+  "scope": "wrapper axis conversions and the selected native-distance comparison only; no target legitimacy or complete cast claim",
+  "CreateNpc_default_example": {
+    "script": [
+      1607,
+      2970
+    ],
+    "native": [
+      51424,
+      95040
+    ],
+    "eighth_argument": 0
+  },
+  "vectors": [
+    {
+      "kind": "GetWorldPos_axis",
+      "native": 51424,
+      "expected_script_coordinate": 1607
+    },
+    {
+      "kind": "GetWorldPos_axis",
+      "native": 95040,
+      "expected_script_coordinate": 2970
+    },
+    {
+      "kind": "GetWorldPos_axis",
+      "native": 31,
+      "expected_script_coordinate": 0
+    },
+    {
+      "kind": "GetWorldPos_axis",
+      "native": -31,
+      "expected_script_coordinate": 0
+    },
+    {
+      "kind": "GetWorldPos_axis",
+      "native": -33,
+      "expected_script_coordinate": -1
+    },
+    {
+      "kind": "GetWorldPos_axis",
+      "native": 144,
+      "expected_script_coordinate": 4
+    },
+    {
+      "kind": "GetWorldPos_axis",
+      "native": 145,
+      "expected_script_coordinate": 4
+    },
+    {
+      "kind": "native_distance_local_comparison",
+      "dx": 96,
+      "dy": 0,
+      "resolved_range": 96,
+      "expected_truncated_distance": 96,
+      "expected_local_range_pass": true
+    },
+    {
+      "kind": "native_distance_local_comparison",
+      "dx": 128,
+      "dy": 0,
+      "resolved_range": 144,
+      "expected_truncated_distance": 128,
+      "expected_local_range_pass": true
+    },
+    {
+      "kind": "native_distance_local_comparison",
+      "dx": 144,
+      "dy": 0,
+      "resolved_range": 144,
+      "expected_truncated_distance": 144,
+      "expected_local_range_pass": true
+    },
+    {
+      "kind": "native_distance_local_comparison",
+      "dx": 145,
+      "dy": 0,
+      "resolved_range": 144,
+      "expected_truncated_distance": 145,
+      "expected_local_range_pass": false
+    },
+    {
+      "kind": "native_distance_local_comparison",
+      "dx": 96,
+      "dy": 96,
+      "resolved_range": 144,
+      "expected_truncated_distance": 135,
+      "expected_local_range_pass": true
+    },
+    {
+      "kind": "native_distance_local_comparison",
+      "dx": 128,
+      "dy": 128,
+      "resolved_range": 144,
+      "expected_truncated_distance": 181,
+      "expected_local_range_pass": false
+    }
+  ]
+}

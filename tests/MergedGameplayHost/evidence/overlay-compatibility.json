@@ -1,0 +1,128 @@
+{
+  "passed": true,
+  "stages": [
+    {
+      "stage": "01-city-skill1228",
+      "manifestSha256": "886a19ee6efd56524f202723e59c7945ba7348acd83fc51c77fe6741b712363c",
+      "files": 286
+    },
+    {
+      "stage": "02-female-normal-creation-story",
+      "manifestSha256": "196be10227bcf5d0384d0edb9480b6292ed996f23557c5d4d7ba1b15c2a14d51",
+      "files": 185
+    },
+    {
+      "stage": "03-active-gs35-l1-primary",
+      "manifestSha256": "2151b160a3da4ca811a334fc8d3ca8e9b178ea6ea174d1a9f8fe5c85b691a058",
+      "files": 157
+    }
+  ],
+  "manifestIntegrityErrors": [],
+  "finalVsFrozenActiveMismatches": [],
+  "overwrites": [
+    {
+      "path": "client/Business/BusinessMain.StarterStory.cs",
+      "from": "01-city-skill1228",
+      "to": "02-female-normal-creation-story",
+      "oldSha256": "0d8ef3ab746fb85ff2c404bfaf5b644c05a5fcc00b671a4c9beb6959fd27f4a8",
+      "newSha256": "af34c3377399fdceb4f34465427920ac64d1d2b7a5aef67cb85e5e528e7a0943"
+    },
+    {
+      "path": "server-business/Online/BusinessEntry.cs",
+      "from": "01-city-skill1228",
+      "to": "02-female-normal-creation-story",
+      "oldSha256": "1d04c2bade74bd3816bbcf427588ed50f056677a71523d2ae09b9d401d65791d",
+      "newSha256": "4352be72e5a7708b82bb0aac71d9f8508b1372e10bff0b9ef451ae74281d6c71"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "from": "01-city-skill1228",
+      "to": "02-female-normal-creation-story",
+      "oldSha256": "9fc3f842b10ce1c83d807381524695e1419ff94dacb4fce5f97bcddb54cc8afc",
+      "newSha256": "8aabc021452c8707e1fd262b3fb5311ae771e6a063caf7e5dadfc05718509184"
+    },
+    {
+      "path": "client/Business/AdventureMovementController.cs",
+      "from": "01-city-skill1228",
+      "to": "03-active-gs35-l1-primary",
+      "oldSha256": "dd555e603ab584af3bcf26e31ef8f98448e70b267248564f97ae82c931c4a1b9",
+      "newSha256": "56522cf54db1d3ab153d257cb4f2e0e22727b17ca347422dced71d8f88df47a0"
+    },
+    {
+      "path": "client/Business/AdventureView.cs",
+      "from": "02-female-normal-creation-story",
+      "to": "03-active-gs35-l1-primary",
+      "oldSha256": "d805feea0c214756d8a3132964adee12861068f2f86750467e4985f4b4b4eb74",
+      "newSha256": "2ba5edb42b0c272e5875d76e6ce768461120ab3f036ec9f5fac2c2594bc06c57"
+    },
+    {
+      "path": "client/Business/BusinessMain.CombatSkills.cs",
+      "from": "01-city-skill1228",
+      "to": "03-active-gs35-l1-primary",
+      "oldSha256": "4838da04bdd6643e90d9d4406e6e73a367f7d1690b9f8e5b015bd8523acfdb5b",
+      "newSha256": "622df25fa496f7aaf06eb90545d4b954251c3111dbc9be3890fcd8d1c36a32ab"
+    },
+    {
+      "path": "client/Business/BusinessMain.StarterStory.cs",
+      "from": "02-female-normal-creation-story",
+      "to": "03-active-gs35-l1-primary",
+      "oldSha256": "af34c3377399fdceb4f34465427920ac64d1d2b7a5aef67cb85e5e528e7a0943",
+      "newSha256": "78b932ec480bab3289cbdd2c5fa7b96b76adce2f4f572ac7a292141b6e9190eb"
+    },
+    {
+      "path": "client/Business/BusinessMain.cs",
+      "from": "01-city-skill1228",
+      "to": "03-active-gs35-l1-primary",
+      "oldSha256": "04dacb909e5a95b4b6afeef1219df4e9aca74784b45c24cf40b5ca8c601f62ac",
+      "newSha256": "3142b02a5ccaef0db3dec783b474a1bfb4e3299c1429836ded92e3536212b01e"
+    },
+    {
+      "path": "client/UI/GameUi.Adventure.cs",
+      "from": "01-city-skill1228",
+      "to": "03-active-gs35-l1-primary",
+      "oldSha256": "487d086bcf54973ec7d330cd7233834272f7130b3e16eb23edf44e5304c562c2",
+      "newSha256": "2bb50dcd3333abc6ccc39d5244e44b5f120208af9e69465c1c0fde5be0d254ee"
+    },
+    {
+      "path": "server-business/Online/BusinessEntry.cs",
+      "from": "02-female-normal-creation-story",
+      "to": "03-active-gs35-l1-primary",
+      "oldSha256": "4352be72e5a7708b82bb0aac71d9f8508b1372e10bff0b9ef451ae74281d6c71",
+      "newSha256": "8578559299b902f94b45fdf100dd5b649de3bfe0f5013a8c1f9542c246987721"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Adventure.cs",
+      "from": "02-female-normal-creation-story",
+      "to": "03-active-gs35-l1-primary",
+      "oldSha256": "ecc6a2960f5b5069ae53d97d7ac3b1f25532305f305f565494995a1bcc7cfc30",
+      "newSha256": "097d7fc6fa33cc16bca528c3f5df4fe87790819df63aedb70cd6898128214ff7"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Lifecycle.cs",
+      "from": "01-city-skill1228",
+      "to": "03-active-gs35-l1-primary",
+      "oldSha256": "dee7cd32ef8f3a497196b48ac71524e64d319f474d2a884851bba40fb6b34fc9",
+      "newSha256": "17e0216a1b05a7e3028ca34c48e84d69ef7b3189876548489c27047d92d62301"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "from": "02-female-normal-creation-story",
+      "to": "03-active-gs35-l1-primary",
+      "oldSha256": "8aabc021452c8707e1fd262b3fb5311ae771e6a063caf7e5dadfc05718509184",
+      "newSha256": "ff8e24060bf6640acd984acad2bf65f2de4bca3fb4fd7d72f7dbc7462eb33827"
+    },
+    {
+      "path": "server-business/Online/BusinessStore.cs",
+      "from": "01-city-skill1228",
+      "to": "03-active-gs35-l1-primary",
+      "oldSha256": "ab945c1060ddb4a1ac2344d75ffd6b39368ef538e7e35cf8e78c0af9906b6a18",
+      "newSha256": "40f1302da490d38837c6d2eeea3ab0ec70d7d768cf546fa48efc45887253ebbb"
+    }
+  ],
+  "rootBuildProject": {
+    "source": "candidate-server-build-boundaries-20261007/server/Jianxia2.Server.csproj",
+    "sha256": "9417d0b34fbdb7a11143bb6ceddad453ecb51601a3a9d14febafe0525fdba826"
+  },
+  "originalGsExecuted": false,
+  "originalFullSkillCount": 0
+}

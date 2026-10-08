@@ -22,6 +22,7 @@ internal sealed class StoryFixture : IDisposable
     internal int Writes;
     internal Action<OnlineState>? BeforeWrite;
     internal bool SkipPublish;
+    internal bool DoublePublish, ThrowAfterDurable;
     internal Action? OnAuthorize;
     internal StoryFixture(string root, string directory, Func<long, int, long>? award = null)
     {
@@ -55,9 +56,10 @@ internal sealed class StoryFixture : IDisposable
             BeforeWrite?.Invoke(next); StarterStoryService.Validate(next);
             // Exercise the real production helper, including its preparation and
             // live synchronization of resolved receipts belonging to other actors.
-            Store.CommitStarterStory(next, () => { if (!SkipPublish) publish(); });
+            Store.CommitStarterStory(next, () => { if (ThrowAfterDurable) throw new InvalidOperationException("injected_after_durable"); if (!SkipPublish) {publish();if(DoublePublish)publish();} });
             Writes++;
         }, () => Denied is null, award);
+        Store.HasUnpublishedDurableSnapshot=()=>Service.Faulted;
     }
     internal StarterStoryReply Accept(int id, string npc) => Service.Accept(Caller, npc, id, Player.Revision);
     internal StarterStoryReply Finish(int id, string npc) => Service.Finish(Caller, npc, id, Player.Revision);

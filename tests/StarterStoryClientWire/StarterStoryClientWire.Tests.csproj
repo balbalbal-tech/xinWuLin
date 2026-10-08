@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
   <ItemGroup><ProjectReference Include="../../shared/Jianxia2.Shared.csproj"/><Compile Include="../../client/Business/StarterStoryEnvelope.cs" Link="StarterStoryEnvelope.cs"/><Compile Include="../../client/Business/AdventureEnvelope.cs" Link="AdventureEnvelope.cs"/><Compile Include="../../client/Business/AdventureNpcAssets.cs" Link="AdventureNpcAssets.cs"/><Compile Include="../../client/Business/CityTourNpcAssets.cs" Link="CityTourNpcAssets.cs"/></ItemGroup>
+  <ItemGroup><Compile Include="../../client/Business/StarterTownNpcAssets.cs" Link="StarterTownNpcAssets.cs" /></ItemGroup>
 </Project>

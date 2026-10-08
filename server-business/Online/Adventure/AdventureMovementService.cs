@@ -77,6 +77,32 @@ internal sealed class AdventureMovementService
             _sessions.Remove(characterId); // Last committed position remains; no latent route survives.
     }
 
+    // NEW narrow handoff after an authoritative positive HP-only change under
+    // the same host lock. Preserve a valid route's revision without accepting
+    // an unrelated revision, moved position, replacement owner or generation.
+    // No path, speed, sequence, destination or timing budget is rewritten.
+    internal bool ObserveHpRevision(uint characterId,long ownerToken,int generation,long beforeRevision,long afterRevision,
+        AdventurePosition position,int beforeHp,int afterHp)
+    {
+        if(!TryContext(characterId,ownerToken,out var player,out _,out var session,out _)||
+            generation!=player.CharacterGeneration||generation!=session.Generation||
+            beforeRevision<1||afterRevision!=beforeRevision+1||player.Revision!=afterRevision||
+            session.ExpectedRevision!=beforeRevision||session.ExpectedPosition!=position||player.Position!=position||
+            beforeHp<=0||afterHp<=beforeHp||player.Hp!=afterHp||afterHp>player.MaxHp)return false;
+        session.ExpectedRevision=afterRevision;return true;
+    }
+
+    // A snapshot can say Moving=false after an unrelated revision even while a
+    // stale route awaits Tick cleanup. Training requires an actually empty route.
+    internal bool IsFullyStopped(uint id, long owner) => TryContext(id, owner, out _, out _, out var session, out _) && session.Waypoints.Count == 0;
+    internal bool ObserveStoppedRevision(uint id, long owner, int generation, long beforeRevision, long afterRevision, AdventurePosition position)
+    {
+        if (!TryContext(id, owner, out var player, out _, out var session, out _) || session.Waypoints.Count != 0 ||
+            session.Generation != generation || player.CharacterGeneration != generation || player.Revision != afterRevision ||
+            afterRevision != beforeRevision + 1 || player.Position != position || session.ExpectedPosition != position) return false;
+        session.ExpectedRevision = afterRevision; return true;
+    }
+
     internal AdventureMovementReply Move(uint selectedCharacter, long ownerToken, AdventureMoveRequest request)
     {
         if (!TryCommand(selectedCharacter, ownerToken, request, out var player, out _, out var session, out string code))
@@ -170,7 +196,8 @@ internal sealed class AdventureMovementService
             }
             if (position != player.Position)
             {
-                if (player.Revision >= AdventureInitialPolicy.MaximumRevision || actor.Revision == long.MaxValue)
+                int reserved = OrdinaryStorage.OrdinaryStoragePolicy.ReservedRevisions(player);
+                if (player.Revision >= AdventureInitialPolicy.MaximumRevision-reserved || actor.Revision >= long.MaxValue-reserved)
                 { Halt(session, player, "movement_revision_exhausted"); changed.Add(id); continue; }
                 // Single same-map authority commit, never a NewWorld/arrival receipt.
                 // No source callback runs between these writes and the whole-state save.

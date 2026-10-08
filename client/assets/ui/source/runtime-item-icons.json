@@ -95,6 +95,14 @@
     "34925": {
       "iconId": 32588,
       "key": "UI_Item_4:wea_hugesword_01a0"
+    },
+    "34546": {
+      "iconId": 30405,
+      "key": "UI_Item:food_001a0"
+    },
+    "31509": {
+      "iconId": 30003,
+      "key": "UI_Item:coll_002a0"
     }
   },
   "icons": {
@@ -559,6 +567,48 @@
       ],
       "sourceAtlas": "Assets/Resources/UI_Item_4.prefab",
       "sourceTextureSha256": "cf87ba3a63d8603a47761dd7ccadf79639cef827ceca199489498216e746ec2e"
+    },
+    "UI_Item:food_001a0": {
+      "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+      "rect": [
+        1316,
+        1798,
+        70,
+        76
+      ],
+      "padding": [
+        0,
+        0,
+        10,
+        4
+      ],
+      "logicalSize": [
+        80,
+        80
+      ],
+      "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+      "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
+    },
+    "UI_Item:coll_002a0": {
+      "texture": "res://assets/ui/source/UI_Item_d6c2b728b1.png",
+      "rect": [
+        460,
+        1876,
+        76,
+        76
+      ],
+      "padding": [
+        0,
+        0,
+        4,
+        4
+      ],
+      "logicalSize": [
+        80,
+        80
+      ],
+      "sourceAtlas": "Assets/Resources/UI_Item.prefab",
+      "sourceTextureSha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3"
     }
   },
   "dependencies": {

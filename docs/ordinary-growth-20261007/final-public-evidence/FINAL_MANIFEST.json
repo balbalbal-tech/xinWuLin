@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "scope": "Fresh normal male/female complete261\u2013278 through original UI, seven real retained HUD/bag upgrade clicks, official Lua timer callbacks and cold reload. Natural earned level8; level1\u201312 boundaries only in explicitly labelled domain tests. Potential21 is displayed unallocated; allocation is not implemented.",
+  "newDisplayMapping": "Only valid ordinary views temporarily enable original inactive fighting/charm display rows as level/potential; original battle-power/charm features remain pending and original assets/geometry are unchanged.",
+  "fullOriginalSkillCount": 0,
+  "sourcePostimages": [
+    {
+      "path": "client/UI/GameUi.OrdinaryGrowth.cs",
+      "sha256": "df843fb15a1a17b5e86a1e7ee436d6c77c6bb9219deff73cbb672e5c71123482"
+    },
+    {
+      "path": "client/QA/OrdinaryGrowthControllerLiveAcceptance.cs",
+      "sha256": "4a8769b13215e6deda6ca0931c7b687a09abdfc82d12d201d8664ef9881c6300"
+    },
+    {
+      "path": "client/QA/StarterTownControllerLiveAcceptance.cs",
+      "sha256": "5de802d83202402731745ad2d3251eeb03db4dad0f2b1961e65b165b09eba14b"
+    },
+    {
+      "path": "client/QA/OrdinaryGrowthLayoutProbe.cs",
+      "sha256": "fa81df02446e7a0cd94d110b7b9586f432a10dfa90d3756cf7a61ec9134799b8"
+    },
+    {
+      "path": "client/QA/OrdinaryGrowthLayoutProbe.tscn",
+      "sha256": "95e8175e691395b26b1b773576d20d67613300d88e9ff8212064f7c222018015"
+    }
+  ],
+  "runs": [
+    {
+      "gender": "male",
+      "uiAssertions": 4704,
+      "growthAssertions": 46,
+      "sourceAndBinaryIdentityBeforeAfterEqual": true,
+      "clientExit": 0,
+      "hostExit": 0,
+      "temporarySaveDeleted": true,
+      "final": {
+        "level": 8,
+        "experience": 146,
+        "potential": 21,
+        "nextCost": 643,
+        "cash": 850,
+        "hp": 100,
+        "maxHp": 100
+      },
+      "files": [
+        {
+          "path": "male/runner-report.json",
+          "sha256": "09f3ae4644b78d4c4166fdc09eaa1f374c88a6b1216a2d117245d200c5130472",
+          "bytes": 105653
+        },
+        {
+          "path": "male/starter-town-live-report.json",
+          "sha256": "914ca72d05ff398ea82b16cb618c07f1cf4563e3a1d5b6a667c4f225be658e13",
+          "bytes": 234625
+        },
+        {
+          "path": "male/ordinary-growth-live-report.json",
+          "sha256": "dadea05176a9b65613fd02ec2ede8ebc937536e49a5aa2c8f92046099b368986",
+          "bytes": 3155
+        },
+        {
+          "path": "male/ordinary-growth-03-level8-potential21-bag.png",
+          "sha256": "6eafcfc2ec2a9afe907d62b2a824904fe55eb860eaf7b944357c632e50792277",
+          "bytes": 970198
+        }
+      ]
+    },
+    {
+      "gender": "female",
+      "uiAssertions": 4570,
+      "growthAssertions": 46,
+      "sourceAndBinaryIdentityBeforeAfterEqual": true,
+      "clientExit": 0,
+      "hostExit": 0,
+      "temporarySaveDeleted": true,
+      "final": {
+        "level": 8,
+        "experience": 146,
+        "potential": 21,
+        "nextCost": 643,
+        "cash": 850,
+        "hp": 100,
+        "maxHp": 100
+      },
+      "files": [
+        {
+          "path": "female/runner-report.json",
+          "sha256": "bba098c10a0afde86dd6f613d3d0943f1e59c195cb45e4be802f10701aaa1ced",
+          "bytes": 105658
+        },
+        {
+          "path": "female/starter-town-live-report.json",
+          "sha256": "a3d53a0d4b7999b67cad185ed92f21f4537dfe23626782641281672f12bf9f31",
+          "bytes": 229177
+        },
+        {
+          "path": "female/ordinary-growth-live-report.json",
+          "sha256": "84f05f0fea7a77a207589435e19c3dd289608616402888301ecba3238373f81c",
+          "bytes": 3155
+        },
+        {
+          "path": "female/ordinary-growth-03-level8-potential21-bag.png",
+          "sha256": "365e4a4020fcd20fc5d56cdffd2e0d5182ac2aabdaa2de55521224a2b8c8548c",
+          "bytes": 970177
+        }
+      ]
+    }
+  ],
+  "privateAccountsSavesOrTracesIncluded": false,
+  "runnerPostimage": {
+    "path": "tests/OrdinaryGrowthClient/run_live.py",
+    "sha256": "029ef87601d505eb1d11c08c62b8c9b4b22245958dcb29035a3cf7cc1c388216",
+    "hostConfiguration": "Release"
+  },
+  "binaries": [
+    {
+      "file": "Jianxia2.BusinessHost.dll",
+      "sha256": "497cc702f2f312c8797bf0edb0145739506ea53f74972379e5968b2499dd3e7e"
+    },
+    {
+      "file": "Jianxia2.Client.dll",
+      "sha256": "093be51689ce5e37b55550f0cc950c4da3cba849c9ddaf510de68f6e69e2670a"
+    },
+    {
+      "file": "libbusiness_lua.so",
+      "sha256": "50a787f0c7d470028fcc31b5534c17ed3ba01ea3f11e88f96d075bd1af2eec4f"
+    }
+  ],
+  "historicalFailureSummarySha256": "37cc17b0ae479432e0888dbfdc5f0a2fe53af4290ab598fbea382ede37de06b7"
+}

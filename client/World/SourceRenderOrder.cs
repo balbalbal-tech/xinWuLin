@@ -26,10 +26,14 @@ public partial class SourceRenderOrder : Node
     public override void _Process(double delta)
     {
         _sorted.Clear();
+        // A preview owns a separate rendering world. Its sorter must not rank
+        // or rewrite the live map's meshes (or vice versa).
+        var renderingWorld = GetViewport().FindWorld3D();
         foreach(var pair in Entries.ToArray())
         {
             var mesh=pair.Value.Mesh;
             if(!GodotObject.IsInstanceValid(mesh)||!mesh.IsInsideTree()){Entries.Remove(pair.Key);continue;}
+            if(mesh.GetWorld3D()!=renderingWorld)continue;
             var item=pair.Value;float z=Z(item);_sorted.Add((item,item.Feet is null?item.Order:DynamicOrder(z),z));
         }
         _sorted.Sort((a,b)=>

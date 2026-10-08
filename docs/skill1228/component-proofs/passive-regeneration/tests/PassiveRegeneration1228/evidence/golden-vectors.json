@@ -1,0 +1,844 @@
+{
+  "status": "finite_local_static_derived_goldens_not_full_heartbeat_or_skill_lifecycle",
+  "levels": [
+    {
+      "level": 1,
+      "point": 25,
+      "percent": 1
+    },
+    {
+      "level": 2,
+      "point": 50,
+      "percent": 1
+    },
+    {
+      "level": 3,
+      "point": 75,
+      "percent": 1
+    },
+    {
+      "level": 4,
+      "point": 100,
+      "percent": 2
+    },
+    {
+      "level": 5,
+      "point": 125,
+      "percent": 2
+    },
+    {
+      "level": 6,
+      "point": 150,
+      "percent": 2
+    },
+    {
+      "level": 7,
+      "point": 175,
+      "percent": 3
+    },
+    {
+      "level": 8,
+      "point": 200,
+      "percent": 3
+    }
+  ],
+  "cases": [
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 25,
+      "percent_delta": 10,
+      "hp_after": 535,
+      "name": "level_1_at_frame180_max1000"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 50,
+      "percent_slot_0x64": 1,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 50,
+      "percent_delta": 10,
+      "hp_after": 560,
+      "name": "level_2_at_frame180_max1000"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 75,
+      "percent_slot_0x64": 1,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 75,
+      "percent_delta": 10,
+      "hp_after": 585,
+      "name": "level_3_at_frame180_max1000"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 100,
+      "percent_slot_0x64": 2,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 100,
+      "percent_delta": 20,
+      "hp_after": 620,
+      "name": "level_4_at_frame180_max1000"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 125,
+      "percent_slot_0x64": 2,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 125,
+      "percent_delta": 20,
+      "hp_after": 645,
+      "name": "level_5_at_frame180_max1000"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 150,
+      "percent_slot_0x64": 2,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 150,
+      "percent_delta": 20,
+      "hp_after": 670,
+      "name": "level_6_at_frame180_max1000"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 175,
+      "percent_slot_0x64": 3,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 175,
+      "percent_delta": 30,
+      "hp_after": 705,
+      "name": "level_7_at_frame180_max1000"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 200,
+      "percent_slot_0x64": 3,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 200,
+      "percent_delta": 30,
+      "hp_after": 730,
+      "name": "level_8_at_frame180_max1000"
+    },
+    {
+      "hp_before": 1,
+      "max_hp": 33,
+      "point_slot_0x62": 200,
+      "percent_slot_0x64": 3,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 200,
+      "percent_delta": 0,
+      "hp_after": 33,
+      "name": "rounding_max_33_level8"
+    },
+    {
+      "hp_before": 1,
+      "max_hp": 34,
+      "point_slot_0x62": 200,
+      "percent_slot_0x64": 3,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 200,
+      "percent_delta": 1,
+      "hp_after": 34,
+      "name": "rounding_max_34_level8"
+    },
+    {
+      "hp_before": 1,
+      "max_hp": 99,
+      "point_slot_0x62": 200,
+      "percent_slot_0x64": 3,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 200,
+      "percent_delta": 2,
+      "hp_after": 99,
+      "name": "rounding_max_99_level8"
+    },
+    {
+      "hp_before": 1,
+      "max_hp": 100,
+      "point_slot_0x62": 200,
+      "percent_slot_0x64": 3,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 200,
+      "percent_delta": 3,
+      "hp_after": 100,
+      "name": "rounding_max_100_level8"
+    },
+    {
+      "hp_before": 1,
+      "max_hp": 101,
+      "point_slot_0x62": 200,
+      "percent_slot_0x64": 3,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 200,
+      "percent_delta": 3,
+      "hp_after": 101,
+      "name": "rounding_max_101_level8"
+    },
+    {
+      "hp_before": 1,
+      "max_hp": 9999,
+      "point_slot_0x62": 200,
+      "percent_slot_0x64": 3,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 200,
+      "percent_delta": 299,
+      "hp_after": 500,
+      "name": "rounding_max_9999_level8"
+    },
+    {
+      "hp_before": 1,
+      "max_hp": 10000,
+      "point_slot_0x62": 200,
+      "percent_slot_0x64": 3,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 200,
+      "percent_delta": 300,
+      "hp_after": 501,
+      "name": "rounding_max_10000_level8"
+    },
+    {
+      "hp_before": 1,
+      "max_hp": 10001,
+      "point_slot_0x62": 200,
+      "percent_slot_0x64": 3,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 200,
+      "percent_delta": 300,
+      "hp_after": 501,
+      "name": "rounding_max_10001_level8"
+    },
+    {
+      "hp_before": 1,
+      "max_hp": 10033,
+      "point_slot_0x62": 200,
+      "percent_slot_0x64": 3,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 200,
+      "percent_delta": 300,
+      "hp_after": 501,
+      "name": "rounding_max_10033_level8"
+    },
+    {
+      "hp_before": 1,
+      "max_hp": 10034,
+      "point_slot_0x62": 200,
+      "percent_slot_0x64": 3,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 200,
+      "percent_delta": 300,
+      "hp_after": 501,
+      "name": "rounding_max_10034_level8"
+    },
+    {
+      "hp_before": 1,
+      "max_hp": 10099,
+      "point_slot_0x62": 200,
+      "percent_slot_0x64": 3,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 200,
+      "percent_delta": 300,
+      "hp_after": 501,
+      "name": "rounding_max_10099_level8"
+    },
+    {
+      "hp_before": 1,
+      "max_hp": 10100,
+      "point_slot_0x62": 200,
+      "percent_slot_0x64": 3,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 200,
+      "percent_delta": 303,
+      "hp_after": 504,
+      "name": "rounding_max_10100_level8"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 0,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 25,
+      "percent_delta": 10,
+      "hp_after": 535,
+      "name": "global_phase_frame_0",
+      "classification": "local_arithmetic_only_normal_clock_increments_before_consumer"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 1,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 0,
+      "percent_delta": 0,
+      "hp_after": 500,
+      "name": "global_phase_frame_1"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 9,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 0,
+      "percent_delta": 0,
+      "hp_after": 500,
+      "name": "global_phase_frame_9"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 179,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 0,
+      "percent_delta": 0,
+      "hp_after": 500,
+      "name": "global_phase_frame_179"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 25,
+      "percent_delta": 10,
+      "hp_after": 535,
+      "name": "global_phase_frame_180"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 181,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 0,
+      "percent_delta": 0,
+      "hp_after": 500,
+      "name": "global_phase_frame_181"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 189,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 0,
+      "percent_delta": 0,
+      "hp_after": 500,
+      "name": "global_phase_frame_189"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 359,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 0,
+      "percent_delta": 0,
+      "hp_after": 500,
+      "name": "global_phase_frame_359"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 360,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 25,
+      "percent_delta": 10,
+      "hp_after": 535,
+      "name": "global_phase_frame_360"
+    },
+    {
+      "hp_before": 990,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 25,
+      "percent_delta": 10,
+      "hp_after": 1000,
+      "name": "near_full_clamps_after_both_adds"
+    },
+    {
+      "hp_before": 1000,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 25,
+      "percent_delta": 10,
+      "hp_after": 1000,
+      "name": "full_hp_remains_full"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 1,
+      "dead_flag_0x80": false,
+      "point_delta": 0,
+      "percent_delta": 0,
+      "hp_after": 500,
+      "name": "cant_restore_positive_blocks"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": -1,
+      "dead_flag_0x80": false,
+      "point_delta": 0,
+      "percent_delta": 0,
+      "hp_after": 500,
+      "name": "cant_restore_negative_also_blocks"
+    },
+    {
+      "hp_before": 0,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": true,
+      "point_delta": 0,
+      "percent_delta": 0,
+      "hp_after": 0,
+      "name": "death_flag_blocks_hp0"
+    },
+    {
+      "hp_before": 100,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": true,
+      "point_delta": 0,
+      "percent_delta": 0,
+      "hp_after": 100,
+      "name": "death_flag_blocks_even_positive_hp"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 0,
+      "percent_slot_0x64": 0,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 0,
+      "percent_delta": 0,
+      "hp_after": 500,
+      "name": "removed_contributions_no_regen"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 42,
+      "percent_slot_0x64": 3,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 42,
+      "percent_delta": 30,
+      "hp_after": 572,
+      "name": "shared_additive_contributions"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 0,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 25,
+      "percent_delta": 0,
+      "hp_after": 525,
+      "name": "fixed_only"
+    },
+    {
+      "hp_before": 500,
+      "max_hp": 1000,
+      "point_slot_0x62": 0,
+      "percent_slot_0x64": 1,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 0,
+      "percent_delta": 10,
+      "hp_after": 510,
+      "name": "percent_only"
+    },
+    {
+      "hp_before": 2147483646,
+      "max_hp": 2147483647,
+      "point_slot_0x62": 200,
+      "percent_slot_0x64": 3,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 200,
+      "percent_delta": 64424508,
+      "hp_after": 2147483647,
+      "name": "int32_positive_saturation_then_max_clamp"
+    },
+    {
+      "hp_before": 1010,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 189,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 0,
+      "percent_delta": 0,
+      "hp_after": 1000,
+      "name": "shared_clamp_on_non_regen_ninth_frame"
+    },
+    {
+      "hp_before": 1010,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 181,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 0,
+      "percent_delta": 0,
+      "hp_after": 1010,
+      "name": "no_shared_clamp_outside_ninth_frame"
+    }
+  ],
+  "diagnostic_cases": [
+    {
+      "hp_before": 0,
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 1,
+      "global_frame": 180,
+      "cant_restore_life_slot_0xc6": 0,
+      "dead_flag_0x80": false,
+      "point_delta": 25,
+      "percent_delta": 10,
+      "hp_after": 35,
+      "name": "raw_consumer_has_no_hp0_guard",
+      "classification": "diagnostic_only_not_admitted_alive_heartbeat",
+      "warning": "If called directly with HP0 and bit0x80 clear, this local consumer produces HP35. Do not use it as a revival feature or bypass the real death/action queue gates."
+    }
+  ],
+  "raw_handler_transitions": [
+    {
+      "name": "apply_l1_then_remove_l1",
+      "start": {
+        "point": 0,
+        "percent": 0
+      },
+      "events": [
+        {
+          "level": 1,
+          "remove": false,
+          "point": 25,
+          "percent": 1
+        },
+        {
+          "level": 1,
+          "remove": true,
+          "point": 0,
+          "percent": 0
+        }
+      ],
+      "final": {
+        "point": 0,
+        "percent": 0
+      }
+    },
+    {
+      "name": "raw_duplicate_apply_stacks_no_handler_dedup",
+      "start": {
+        "point": 0,
+        "percent": 0
+      },
+      "events": [
+        {
+          "level": 1,
+          "remove": false,
+          "point": 25,
+          "percent": 1
+        },
+        {
+          "level": 1,
+          "remove": false,
+          "point": 50,
+          "percent": 2
+        }
+      ],
+      "final": {
+        "point": 50,
+        "percent": 2
+      }
+    },
+    {
+      "name": "remove_once_after_two_adds_leaves_one",
+      "start": {
+        "point": 0,
+        "percent": 0
+      },
+      "events": [
+        {
+          "level": 1,
+          "remove": false,
+          "point": 25,
+          "percent": 1
+        },
+        {
+          "level": 1,
+          "remove": false,
+          "point": 50,
+          "percent": 2
+        },
+        {
+          "level": 1,
+          "remove": true,
+          "point": 25,
+          "percent": 1
+        }
+      ],
+      "final": {
+        "point": 25,
+        "percent": 1
+      }
+    },
+    {
+      "name": "upgrade_requires_removing_old_contribution",
+      "start": {
+        "point": 0,
+        "percent": 0
+      },
+      "events": [
+        {
+          "level": 1,
+          "remove": false,
+          "point": 25,
+          "percent": 1
+        },
+        {
+          "level": 1,
+          "remove": true,
+          "point": 0,
+          "percent": 0
+        },
+        {
+          "level": 8,
+          "remove": false,
+          "point": 200,
+          "percent": 3
+        }
+      ],
+      "final": {
+        "point": 200,
+        "percent": 3
+      }
+    },
+    {
+      "name": "wrong_upgrade_without_remove_accumulates",
+      "start": {
+        "point": 0,
+        "percent": 0
+      },
+      "events": [
+        {
+          "level": 1,
+          "remove": false,
+          "point": 25,
+          "percent": 1
+        },
+        {
+          "level": 8,
+          "remove": false,
+          "point": 225,
+          "percent": 4
+        }
+      ],
+      "final": {
+        "point": 225,
+        "percent": 4
+      }
+    },
+    {
+      "name": "balanced_remove_preserves_other_sources",
+      "start": {
+        "point": 17,
+        "percent": 2
+      },
+      "events": [
+        {
+          "level": 8,
+          "remove": false,
+          "point": 217,
+          "percent": 5
+        },
+        {
+          "level": 8,
+          "remove": true,
+          "point": 17,
+          "percent": 2
+        }
+      ],
+      "final": {
+        "point": 17,
+        "percent": 2
+      }
+    },
+    {
+      "name": "unmatched_raw_remove_becomes_negative",
+      "start": {
+        "point": 0,
+        "percent": 0
+      },
+      "events": [
+        {
+          "level": 1,
+          "remove": true,
+          "point": -25,
+          "percent": -1
+        }
+      ],
+      "final": {
+        "point": -25,
+        "percent": -1
+      }
+    }
+  ],
+  "finite_input_admission_diagnostics": [
+    {
+      "name": "low_hp_last_overflowfree_percent",
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 2147483,
+      "raw_signed32_percent_delta": 21474830,
+      "finite_model_admitted": true,
+      "original_consumer_rejects_input": false,
+      "hp_after": 1000,
+      "classification": "finite_supported_input_admission_not_original_rejection",
+      "reason": "computed delta is nonnegative"
+    },
+    {
+      "name": "low_hp_nonnegative_percent_wraps_negative",
+      "max_hp": 1000,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 2147483647,
+      "raw_signed32_percent_delta": -10,
+      "finite_model_admitted": false,
+      "original_consumer_rejects_input": false,
+      "hp_after": null,
+      "classification": "finite_supported_input_admission_not_original_rejection",
+      "reason": "negative-writer callbacks unclosed"
+    },
+    {
+      "name": "high_hp_last_overflowfree_percent",
+      "max_hp": 2147483647,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 100,
+      "raw_signed32_percent_delta": 2147483600,
+      "finite_model_admitted": true,
+      "original_consumer_rejects_input": false,
+      "hp_after": 2147483647,
+      "classification": "finite_supported_input_admission_not_original_rejection",
+      "reason": "computed delta is nonnegative"
+    },
+    {
+      "name": "high_hp_nonnegative_percent_wraps_negative",
+      "max_hp": 2147483647,
+      "point_slot_0x62": 25,
+      "percent_slot_0x64": 101,
+      "raw_signed32_percent_delta": -2126008860,
+      "finite_model_admitted": false,
+      "original_consumer_rejects_input": false,
+      "hp_after": null,
+      "classification": "finite_supported_input_admission_not_original_rejection",
+      "reason": "negative-writer callbacks unclosed"
+    }
+  ]
+}

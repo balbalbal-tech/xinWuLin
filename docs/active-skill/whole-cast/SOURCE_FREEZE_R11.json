@@ -1,0 +1,190 @@
+{
+  "schema": "luohan-whole-cast-source-freeze-v1",
+  "originalFullyCompletedSkills": 0,
+  "hostAssertions": 643,
+  "primaryRegressionAssertions": 106,
+  "clientBuild": "passed 0 warnings 0 errors",
+  "renderedQa": "NOT_RUN",
+  "sourceFiles": [
+    {
+      "path": "client/Business/ActiveSkillEnvelope.cs",
+      "sha256": "9ac35ec3c78d8b912d0d64882337ceaf7dc8312c44936a7269eafe77eee3ca92"
+    },
+    {
+      "path": "client/Business/ActiveSkillEventReceipts.cs",
+      "sha256": "1c11383374fe37b24c4bd0359852cf34b5ee284dfe5acf7e19738427fedf573c"
+    },
+    {
+      "path": "client/Business/AdventureView.ActiveSkill.cs",
+      "sha256": "b6b2faecedc633698a82a2f71f1f23838827e46c829077d3a0353a8d602c7623"
+    },
+    {
+      "path": "client/Business/BusinessMain.ActiveSkills.cs",
+      "sha256": "a4309c4cd46c8e7c27e1fe6b6efe9f9a1a2a67176d7a26bc7ebb3908f4aa3f94"
+    },
+    {
+      "path": "client/QA/ActiveSkillEnvelopeChecks.cs",
+      "sha256": "417039a451195f545da6272baca4bd6bd581d2e1b1ddc4fac93c176afc435984"
+    },
+    {
+      "path": "client/QA/BusinessMain.ActiveSkillLive.cs",
+      "sha256": "2ea69e38697ace1a19b011d13d4188beb82cae20ed5dd3a86df7f9c33bacf6b1"
+    },
+    {
+      "path": "client/QA/run_active_skill_visual.py",
+      "sha256": "46a629c2b9c406a107a9384dfd8b9c916150ff5924f4c8909e7112572c6b055b"
+    },
+    {
+      "path": "client/SkillVisual/ActiveSkillVisualAdapter.cs",
+      "sha256": "4bb49e8c80317a019761931bc2d51366f2e4d1414a25dd8054105ab0cc0b5830"
+    },
+    {
+      "path": "client/SkillVisual/LuohanImpactPlacement.cs",
+      "sha256": "311632235af2bc71518727f7c99a11339671124440c25ebc5617cd94ae045997"
+    },
+    {
+      "path": "client/SkillVisual/LuohanMeshImpact.cs",
+      "sha256": "e85b9f76baad7944aee7582cf65375327921890c1706fc2b0117201dfb648c0a"
+    },
+    {
+      "path": "client/SkillVisual/LuohanUnityVisuals.cs",
+      "sha256": "d0d1d4f9a286802af97c3b1e08c488115b8138c83887812c6e6325664d88a13c"
+    },
+    {
+      "path": "client/SkillVisual/Presentation/luohan-impact-placement-v1.json",
+      "sha256": "58c2c67bd7fb1d9c6e2b310600ec523345bea857c93326a340d003dda37f3eed"
+    },
+    {
+      "path": "client/SkillVisual/QA/LuohanUnityVisualAcceptance.Adapter.cs",
+      "sha256": "16c9e7bec7a32032efba7ce45203bcc183b562c4822de6a78d7e651705dfc129"
+    },
+    {
+      "path": "client/SkillVisual/QA/LuohanUnityVisualAcceptance.Placement.cs",
+      "sha256": "4d6b0e2626a4852f7c23afc87ccbfeb15dbe994562348d9547ee0e0aa1bbfd57"
+    },
+    {
+      "path": "client/SkillVisual/QA/LuohanUnityVisualAcceptance.WholeAdapter.cs",
+      "sha256": "9421e944a2ac7e4d554d09ad6e9600cc0acc6ddc65b43fed33e0b2dcc80d76e1"
+    },
+    {
+      "path": "client/SkillVisual/QA/LuohanUnityVisualAcceptance.cs",
+      "sha256": "801d78b930b50dd321b1b8d2ca91a61763146d7bbe3ae09a238bf2aa07d7f72d"
+    },
+    {
+      "path": "client/SkillVisual/README.md",
+      "sha256": "782312f293216097a932db484c22ad6c558d4dc1ad78dea46d7c493c91e45fdd"
+    },
+    {
+      "path": "client/UI/GameUi.ActiveSkills.cs",
+      "sha256": "be6cfa322ce54c4193a5b2dfb1d194d6d2b19474900b399da42e76ace7605318"
+    },
+    {
+      "path": "client/project.godot",
+      "sha256": "55ac9659b43822e3549e3541cddc255a67484655592e1229b2935b68bc3395d2"
+    },
+    {
+      "path": "docs/active-skill/whole-cast/IMPLEMENTATION_CONTRACT.md",
+      "sha256": "d818e7317897ca0c418f32e62de5994f922e3f00d966162453ea0bffa85fe25b"
+    },
+    {
+      "path": "docs/active-skill/whole-cast/RECOVERED_CONTRACT.md",
+      "sha256": "533933eb24ef3c2311ee1cbbfb587178bdb74b5da767c38a5261de46329371a8"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillArithmetic.cs",
+      "sha256": "dbb66b5fbaf38d78b7316e3d27affb0fe263e537066adeecfebc2392c10d86a6"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillModels.cs",
+      "sha256": "3b6b5e2c3a852fc478025547912cefd409beb4c53c835dcf05ddf49870d3ebb3"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.LuohanValidation.cs",
+      "sha256": "35886641663962401f0906e7afa82054cefd107dc197cc14e5202a9d47732956"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.LuohanWhole.cs",
+      "sha256": "c5926a489ceb914f0df1eb7a492407e23346d7d62c0291747a48c63246d040f0"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.Persistence.cs",
+      "sha256": "53a8fc7049d122a4871044840883c85c1bc75a7e532e4fa39895afff5b805ebd"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/ActiveSkillService.cs",
+      "sha256": "cdc662a446ada522f39cee5c261b394e49ffaaea2b4e6e4c062e4d6e69133d75"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LuohanSource.cs",
+      "sha256": "431bdf06b831ba3c5dc9275b1c37e803ca01b345e899efd69776eadb07118a69"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LuohanSubSelection.cs",
+      "sha256": "c3a6a905402fccfb4904380fc86a88a8c0a1057ad120c93e192b398529600e1b"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/LuohanWholeModels.cs",
+      "sha256": "ca4d3d7a007c0c8e645ba8b4251149665773f1d1dbd98a690c4896f37f33dac3"
+    },
+    {
+      "path": "server-business/Online/ActiveSkills/README.md",
+      "sha256": "efb0b04050d807c5c1ac603fad8042d64c47b53f5ef02f952dd1a123fe01ed1e"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.ActiveSkills.cs",
+      "sha256": "416e63b9da159d964c3f90132a813458d00282cf5da904b790a3600002cc1925"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Adventure.cs",
+      "sha256": "fc7b2ae0e69a5848c7992e9972d298f17f5f4c1b602f3623eb6438d6873527ed"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.Lifecycle.cs",
+      "sha256": "5e63d85f4398586697ee6bf126e6835f31f283468210dc3b9e0603fd389627f6"
+    },
+    {
+      "path": "server-business/Online/BusinessServer.cs",
+      "sha256": "3b68b78ca6df64a208b6ebc45f1a25233573af1b5ec0e9524d1242ffb0db5e65"
+    },
+    {
+      "path": "server-business/Online/OnlineSnapshotCapacity.cs",
+      "sha256": "60e75dbdc812e34aca2a13aabdde1710def033eb6143e4980038fe43581a1dc8"
+    },
+    {
+      "path": "shared/ActiveSkillProtocol.cs",
+      "sha256": "c30ce8180cea07ef73bce495cfbfe4a472c5282e74df95ecda66638c759171ec"
+    },
+    {
+      "path": "tests/LuohanWholeHost/LuohanWholeHost.Tests.csproj",
+      "sha256": "114a41609faf3635d908aed3932dbf2c25e6b9787057139fb3975e0352b8c578"
+    },
+    {
+      "path": "tests/LuohanWholeHost/Program.cs",
+      "sha256": "6641db3f7b6b603767c4205deda465df1d25d02f2274f00f7e948966c68c3812"
+    }
+  ],
+  "binaries": {
+    "server-business/Online/bin/Debug/net8.0/Jianxia2.BusinessHost.dll": "33d6b3a9e8aa2e52500842bf81432e7943a1a96e35a8a5e5bb9b77cf9cc08040",
+    "tests/LuohanWholeHost/bin/Debug/net8.0/Jianxia2.BusinessHost.Tests.dll": "3a1251c960fa8ac71f5f58c0b23de82651a756ee2bdbd5ee81d011e8820e3903",
+    "client/.godot/mono/temp/bin/Debug/Jianxia2.Client.dll": "43a668971e550da342246ec124f21e649aa41048dcb9bec3688ad9b6632e7e9f"
+  },
+  "packaging": {
+    "originalSourceFreezeSha256": "a9ffed1e2fcd3a7ceb7c429d724935d014e965a21c4e8a2ff6035ab30ab2e105",
+    "omitted": "local preparation metadata",
+    "documentationChanges": [
+      {
+        "path": "docs/active-skill/whole-cast/IMPLEMENTATION_CONTRACT.md",
+        "testedSha256": "05ec03810416c4cb57cfb37aecd6db3ed2ec6a9d64942eb74d348a1fc08c8850",
+        "packagedSha256": "d818e7317897ca0c418f32e62de5994f922e3f00d966162453ea0bffa85fe25b",
+        "change": "documentation wording only; executable code unchanged"
+      },
+      {
+        "path": "docs/active-skill/whole-cast/RECOVERED_CONTRACT.md",
+        "testedSha256": "25832641dbe76425b919355eb0944ecc4671d8bcf767eb140e08ef24c10fdc88",
+        "packagedSha256": "533933eb24ef3c2311ee1cbbfb587178bdb74b5da767c38a5261de46329371a8",
+        "change": "documentation wording only; executable code unchanged"
+      }
+    ],
+    "runtimeSourceAndBinariesUnchanged": true
+  }
+}

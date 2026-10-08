@@ -1,0 +1,32 @@
+{
+  "schema": "bounded-independent-source-review-v1",
+  "recordedUtc": "2026-10-07T22:54:22.220627+00:00",
+  "status": "BLOCKED_PENDING_OFFLINE_RETRY_FIX",
+  "readOnly": true,
+  "executionByReviewer": false,
+  "finding": {
+    "priority": "P1",
+    "summary": "Failed ordinary timer private proposal leaves volatile retry latch after owner goes offline, blocking unrelated world writes and whole effects",
+    "affected": [
+      "server-business/Online/OrdinaryGrowth/OrdinaryGrowthService.cs",
+      "server-business/Online/BusinessServer.OrdinaryGrowth.cs",
+      "server-business/Online/BusinessServer.Lifecycle.cs",
+      "server-business/Online/BusinessServer.cs"
+    ],
+    "requiredFix": "Release only retryable discarded private proposal latch for absent valid selected owner; retain durable pending timer and contractFailed stop",
+    "requiredRegression": "Save failure then logout/disconnect/ticket loss/replacement; unrelated owner continues after disk recovery, original callback executes once after relogin"
+  },
+  "otherReviewedAreas": [
+    "combined durable-fault gate and read-only broadcast order",
+    "ordinary timer plus whole remaining capacity reservations",
+    "UI generation, revision, pending and notice cleanup",
+    "installer preflight/path/symlink/backup/partial-failure static safety"
+  ],
+  "existingCombinedReport": {
+    "path": "verification/cumulative-r1/combined-host/run-r3/report.json",
+    "assertions": 74,
+    "scenarios": 3,
+    "qualification": "PASS for those covered scenarios; did not cover failure-plus-offline crossover"
+  },
+  "fullOriginalSkills": 0
+}

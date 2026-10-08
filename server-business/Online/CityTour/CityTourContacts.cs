@@ -20,6 +20,10 @@ internal static class CityTourContacts
         Npc("martial-teacher", "武师", 1424, 2801, 24843, 1152, "npc_10094", 66.97689819335938f, 79.5916976928711f)
     });
     internal static IReadOnlyList<AdventureNavigationNpc> AllNpcs { get; } = Array.AsReadOnly(AdventureNavigation.Npcs.Concat(Npcs).ToArray());
+    internal static AdventureNavigationNpc FemaleNpc { get; } = Npc("womens-clothing", "女装店老板", 1470, 2972,
+        24878, 1442, "npc_10073", 82.06739807128906f, 52.75979995727539f);
+    internal static IReadOnlyList<AdventureNavigationNpc> ExtendedNpcs { get; } = Array.AsReadOnly(AllNpcs.Append(FemaleNpc).ToArray());
+    internal static IReadOnlyList<AdventureNavigationNpc> FemaleNpcs { get; } = Array.AsReadOnly(AllNpcs.Where(n => n.Key != "mens-clothing").Append(FemaleNpc).ToArray());
     private static AdventureNavigationNpc Npc(string key, string name, int x, int y, uint spawn, uint entry, string model, float px, float pz)
     {
         var position = new Vec3(px, 0, pz);
@@ -29,14 +33,14 @@ internal static class CityTourContacts
     }
     internal static void Validate(AdventureNavigation navigation)
     {
-        foreach (var npc in Npcs)
+        foreach (var npc in Npcs.Append(FemaleNpc))
             if (!AdventureNavigation.TryQuantize(npc.Position.X, npc.Position.Z, out var position) || !navigation.Contains(position) ||
                 !navigation.TryPlan(AdventureNavigation.NewSpawn, npc.Position.X, npc.Position.Z, out _, out _))
                 throw new InvalidDataException("city_contact_anchor_unreachable");
     }
     internal static bool CanContact(AdventureNavigation navigation, AdventurePosition player, string key)
     {
-        var npc = Npcs.SingleOrDefault(n => n.Key == key);
+        var npc = Npcs.Append(FemaleNpc).SingleOrDefault(n => n.Key == key);
         return npc is not null && navigation.Contains(player) &&
             AdventureNavigation.TryQuantize(npc.Position.X, npc.Position.Z, out var target) &&
             AdventureNavigation.Distance(AdventureNavigation.Project(player), npc.Position) <= AdventureNavigation.InteractionRadius &&

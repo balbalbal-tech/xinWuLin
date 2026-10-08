@@ -1,0 +1,211 @@
+{
+  "formatVersion": 1,
+  "provenance": {
+    "sourceRepository": "balbalbal-tech/jianxia2",
+    "sourceCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+    "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+    "sourceTables": [
+      {
+        "name": "auto_create_role",
+        "source": "Assets/Scripts/Assembly-CSharp/Data/JX_Create_role.cs",
+        "sourceSha256": "5b9f7454017515455a9f2bee955e7f99cf455be40617ad71f5add786521e15e7",
+        "offset": 3106902,
+        "storedBytes": 2153,
+        "storedSha256": "9011e33438540200d1739aceb2bb6c96ffc27bfdba26ddff96ac0d9949c8d351",
+        "compression": "deflate",
+        "decodedBytes": 13407,
+        "decodedSha256": "2f74f620131fb7986a4cd715fb7a1297244c570a3400dab719690108b408f10d",
+        "declaredRows": 70,
+        "decodedRows": 70,
+        "duplicateKeys": 0,
+        "unreadBytes": 0
+      },
+      {
+        "name": "item_prototype",
+        "source": "Assets/Scripts/Assembly-CSharp/Data/ItemPrototype.cs",
+        "sourceSha256": "d2c66baea6dfec403bf75fe9d73dc786f821972f56952e685aabc70bc3639896",
+        "offset": 597266,
+        "storedBytes": 145233,
+        "storedSha256": "80b1017aa137a8deee7ee7358b22fc7bb49db7f4e0ef4e1c373aea243068d8fd",
+        "compression": "deflate",
+        "decodedBytes": 2387266,
+        "decodedSha256": "e8eb6cc7363560d062fdef463dc07c5c998c532e1f5616038d220d9aeb08632b",
+        "declaredRows": 14802,
+        "decodedRows": 14802,
+        "duplicateKeys": 0,
+        "unreadBytes": 0
+      },
+      {
+        "name": "auto_resource_texture",
+        "source": "Assets/Scripts/Assembly-CSharp/Data/ResourceTexture.cs",
+        "sourceSha256": "738782c45a7520fb508ea9d54c499ef24a517ff4d23c201ed587da7e82941964",
+        "offset": 787713,
+        "storedBytes": 17430,
+        "storedSha256": "f3ec8cba0c71e6d1c01eb8118c977ec1184c05fd4a82760899e214895f39b896",
+        "compression": "deflate",
+        "decodedBytes": 53912,
+        "decodedSha256": "141704fcc6e4abfffffd7c679dd1bbd3c41c732ac0041faff33bbd6904c7daf3",
+        "declaredRows": 3476,
+        "decodedRows": 3476,
+        "duplicateKeys": 0,
+        "unreadBytes": 0
+      }
+    ]
+  },
+  "scope": "Exact client display joins for GS GDP 1/1/1 and 2/1/2; never server authority",
+  "records": [
+    {
+      "gsGenreDetailParticular": [
+        1,
+        1,
+        1
+      ],
+      "gsName": "窝头",
+      "itemTypeID": 34546,
+      "itemIconId": 30405,
+      "iconResource": {
+        "Id": 30405,
+        "strFile": "food_001a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item.prefab",
+          "guid": "148a32e1a2a1c014e842682d0cac9170",
+          "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+          "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item.mat",
+          "guid": "c0dd52073d56b004abbfce7860075b87",
+          "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+          "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item.png",
+          "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+          "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+          "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "food_001a0",
+          "x": 1316,
+          "y": 1798,
+          "width": 70,
+          "height": 76,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 0,
+          "paddingRight": 10,
+          "paddingTop": 0,
+          "paddingBottom": 4
+        },
+        "rect": [
+          1316,
+          1798,
+          70,
+          76
+        ],
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 10,
+          "bottom": 4
+        },
+        "logicalSize": {
+          "width": 80,
+          "height": 80
+        }
+      },
+      "clientDisplayOnly": true
+    },
+    {
+      "gsGenreDetailParticular": [
+        2,
+        1,
+        2
+      ],
+      "gsName": "兔尾",
+      "itemTypeID": 31509,
+      "itemIconId": 30003,
+      "iconResource": {
+        "Id": 30003,
+        "strFile": "coll_002a0"
+      },
+      "iconAtlas": {
+        "name": "UI_Item",
+        "prefab": {
+          "source": "Assets/Resources/UI_Item.prefab",
+          "guid": "148a32e1a2a1c014e842682d0cac9170",
+          "sha256": "286ce287ecb0daaa8e08a2c332ddf021818ca0f7499eb5c52f619dec9e0f177d",
+          "metaSha256": "c43db251ae9346ab708858e54a1de29f6e5f3deb52023b95810173c67a7079fe"
+        },
+        "material": {
+          "source": "Assets/Material/UI_Item.mat",
+          "guid": "c0dd52073d56b004abbfce7860075b87",
+          "sha256": "896371e7ac4069d556e036167b43e44bc31d93c66b6456fddc2d52c4f2e53466",
+          "metaSha256": "596ff06c79b5498fa74f2f44060bf95889d7952ef2e749b1b0fc485e7f78242e"
+        },
+        "texture": {
+          "source": "Assets/Texture2D/UI_Item.png",
+          "guid": "fd8bc3c4cd6c80740b9947b560f468d5",
+          "sha256": "d6c2b728b17a1629169818215eefafa9b6da0f3677db6903ad9e142fd00da6e3",
+          "metaSha256": "122e1aa26b9ff35fb83ac613c99498af5fb4440f70655d3a55cd7da724efd71f",
+          "width": 2048,
+          "height": 2048
+        },
+        "sprite": {
+          "name": "coll_002a0",
+          "x": 460,
+          "y": 1876,
+          "width": 76,
+          "height": 76,
+          "borderLeft": 0,
+          "borderRight": 0,
+          "borderTop": 0,
+          "borderBottom": 0,
+          "paddingLeft": 0,
+          "paddingRight": 4,
+          "paddingTop": 0,
+          "paddingBottom": 4
+        },
+        "rect": [
+          460,
+          1876,
+          76,
+          76
+        ],
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 4,
+          "bottom": 4
+        },
+        "logicalSize": {
+          "width": 80,
+          "height": 80
+        }
+      },
+      "clientDisplayOnly": true
+    }
+  ],
+  "unresolved": [
+    {
+      "gsGenreDetailParticular": [
+        2,
+        96,
+        79
+      ],
+      "name": "新手头饰包",
+      "reason": "No matching itemCatalog in pinned Unity item_prototype"
+    },
+    {
+      "name": "food_001a1",
+      "reason": "No matching auto_resource_texture strFile; large food_001a0 is original Unity mapping"
+    }
+  ]
+}

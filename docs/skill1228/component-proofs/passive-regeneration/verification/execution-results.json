@@ -1,0 +1,31 @@
+[
+  {
+    "command": [
+      "python3",
+      "tools/validate_inputs.py"
+    ],
+    "exit_code": 0,
+    "log": "command-1.log"
+  },
+  {
+    "command": [
+      "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+      "build",
+      "tests/PassiveRegeneration1228/PassiveRegeneration1228.Tests.csproj",
+      "--configuration",
+      "Release",
+      "--disable-build-servers",
+      "-m:1"
+    ],
+    "exit_code": 0,
+    "log": "command-2.log"
+  },
+  {
+    "command": [
+      "/workspace/scratch/82170c2f696a/shared-game-dev-tools-20261004/dotnet/dotnet",
+      "tests/PassiveRegeneration1228/bin/Release/net8.0/PassiveRegeneration1228.Tests.dll"
+    ],
+    "exit_code": 0,
+    "log": "command-3.log"
+  }
+]
