@@ -191,7 +191,7 @@ internal partial class AdventureView : Node3D
     }
     private void DropHeld()
     {
-        _pathMovement?.Invalidate("view_retired");DetachPathMovement(); _pathResetCursor=null;_pathFatalPose=null;
+        _pathMovement?.Invalidate("view_retired");DetachPathMovement(); ClearPathAuthorityRecovery();_pathPresentationBinding=null;_pathResetCursor=null;_pathFatalPose=null;
         ClearActiveSkill();
         ClearStarterTraining(); ClearNoviceHunting();
         _player = null; _map = null; _camera = null; _others.Clear(); _npcs.Clear();

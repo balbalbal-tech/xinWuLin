@@ -50,15 +50,19 @@ public partial class BusinessMain
         _pathFaultedConnection=_connection;
         _adventure?.HoldPathConnectionRecovery();
     }
+    private void CapturePathAuthorityRecovery()
+    {if(!PathConnectionFaulted&&_pathClient is{Recovery:PathClientRecovery.FreshAuthority} session)_adventure?.HoldPathAuthorityRecovery(session);}
     private bool HandlePathMovement(Packet packet)
     {
         if(packet.Opcode==Op.Result&&PathMovementEnabledForQa&&_pathClient is not null&&_authenticated&&!_leaving&&
             TryDecodeWantedLifecycleAction(packet,out var failure)&&_pathClient.ReceiveFailure(failure))
-        {CapturePathConnectionFault();return true;}
+        {CapturePathConnectionFault();CapturePathAuthorityRecovery();return true;}
         if(packet.Opcode is <PathMovementOp.Negotiate or >PathMovementOp.HeartbeatAck)return false;
         if(!PathMovementEnabledForQa||_pathClient is null||!_authenticated||_leaving||!_inAdventure)return true;
         if(_pathClient.Receive(packet))
-        {CapturePathConnectionFault();if(_pathClient.OwnsPresentation)_adventure.AttachPathMovement(_pathClient);}
+        {CapturePathConnectionFault();CapturePathAuthorityRecovery();
+            if(_pathClient.OwnsPresentation&&!_adventure.AttachPathMovement(_pathClient))
+            {_pathClient.Invalidate("presentation_authority_mismatch");CapturePathAuthorityRecovery();}}
         return true;
     }
     private void ProcessPathMovement()
@@ -81,12 +85,13 @@ public partial class BusinessMain
             if(current.Phase==PathClientPhase.Active)
             {
                 if(!state.Saved)current.Invalidate("authority_not_saved");
-                else{_adventure.AttachPathMovement(current);return;}
+                else if(_adventure.AttachPathMovement(current))return;
+                else current.Invalidate("presentation_authority_mismatch");
             }
             if(current.Phase==PathClientPhase.Negotiating)return;
             if(current.Phase==PathClientPhase.NeedsAuthority&&!_pathAwaitingWorld)
             {
-                _adventure.DetachPathMovement();
+                CapturePathAuthorityRecovery();_adventure.DetachPathMovement();
                 if(current.Recovery==PathClientRecovery.ConnectionRequired)
                 {
                     if(!_pathRecoveryShown){_pathRecoveryShown=true;_ui.SetAdventureNotice("服务端权威状态恢复中，请等待服务端恢复后重新登录");}
@@ -95,7 +100,10 @@ public partial class BusinessMain
                 // A server which declined the feature remains on legacy for this
                 // character visit. Never auto-enable after a late negotiation.
                 if(current.Recovery==PathClientRecovery.Legacy)
-                {_pathUnavailable=true;_pathClient=null;return;}
+                {
+                    if(!_adventure.ReleasePathAuthorityToLegacy(current))return;
+                    _pathUnavailable=true;_pathClient=null;return;
+                }
                 _pathAwaitingWorld=true;_pathRetiredWorld=world;RequestAdventureWorld();return;
             }
         }

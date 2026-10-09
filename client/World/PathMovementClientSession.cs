@@ -34,6 +34,9 @@ public sealed class PathMovementClientSession
     public Vector3 Position=>_adapter?.Motion.Position??Vector3.Zero;
     public Vector3 Direction=>_adapter?.Motion.Direction??Vector3.Zero;
     public bool WantsLocomotion=>OwnsPresentation&&!PredictionFrozen&&_adapter is {} adapter&&(adapter.Motion.HasPath||adapter.Motion.CorrectingStop);
+    // Immutable saved idle snapshot actually used to create this prediction
+    // origin. A newer World cannot vouch for an older Begin's origin.
+    public AdventureMovementState? ActivationAuthority {get;private set;}
     public PathAuthorityCursor? Authority {get;private set;}
     public PathAuthorityCursor? ResetCursor {get;private set;}
     public PathBinding? Binding=>_fence?.Binding;
@@ -53,7 +56,7 @@ public sealed class PathMovementClientSession
                 GsMap=state.GsMap,ClientMap=state.ClientMap,Coordinates=PathMovementLimits.Coordinates,NavigationSemantics=_semantics}};
         PathMovementCodec.Validate(request);
         _fence=new(request);_adapter=new(_mesh,_fence,new(state.Position.X,0,state.Position.Z),state.Speed);_negotiation=request;
-        Authority=null;ResetCursor=null;_heartbeats.Clear();_commands.Clear();_acknowledgedInput=0;PredictionFrozen=false;Reason="";Recovery=PathClientRecovery.None;_lease=5000;
+        ActivationAuthority=state;Authority=null;ResetCursor=null;_heartbeats.Clear();_commands.Clear();_acknowledgedInput=0;PredictionFrozen=false;Reason="";Recovery=PathClientRecovery.None;_lease=5000;
         _began=_lastAlive=_lastAuthority=_lastHeartbeat=Now();Phase=PathClientPhase.Negotiating;
         Send(request);return Phase==PathClientPhase.Negotiating;
     }

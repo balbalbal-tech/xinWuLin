@@ -77,6 +77,10 @@ public partial class PathMovementTcpProbe:Node
             // Explicit client-only fault injection for the engine lifecycle seam.
             // These packets never enter TCP or mutate the real Host/store.
             var fresh=(await Request(AdventureMovementOp.StateRequest,new EmptyRequest(),AdventureMovementOp.Reply)).Json<AdventureMovementReply>().State!;
+            // A different fixture is a new owner: retire/rebuild the view rather
+            // than bypassing the recovery fence retained for the real session.
+            _view.Clear(false);_view.Apply(_actorState,fresh,1);_view.ApplyWorld(world);
+            await Until(()=>_view.IsReady,"new_view_for_separate_injected_owner",120);
             var fakeOut=new List<PathWireMessage>();
             var fake=new PathMovementClientSession(NavigationMesh.FromJson(document.RootElement.GetProperty("navigation")),NavigationSemantics.Describe(document.RootElement),fakeOut.Add,()=>_clock.ElapsedMilliseconds,true);
             Check(fake.Begin(fresh),"injected_session_begin");var fakeNegotiate=(PathNegotiate)fakeOut[^1];
@@ -86,21 +90,54 @@ public partial class PathMovementTcpProbe:Node
             var resetCursor=new PathAuthorityCursor{ServerSequence=1,ServerTimeMilliseconds=0,PositionRevision=fresh.PositionRevision+1,
                 XQ16=initial.XQ16,YQ16=initial.YQ16,Position=new(){X=initial.Position.X,Z=initial.Position.Z},PathIndex=0,SegmentDistance=0,SpeedEpoch=1,Speed=fresh.Speed,Moving=false,Saved=true};
             var reset=new PathReset{Version=1,RequestId=Guid.NewGuid().ToString("N"),Binding=fakeBinding,ServerSequence=1,CancelThroughInputSequence=fake.LastInputSequence,Code="qa_teleport",Cursor=resetCursor};
+            Vector3 recoveryHeld=_view.Player!.Position;
             Check(fake.Receive(PathMovementCodec.Encode(reset)),"injected_reset");_view.DetachPathMovement();
-            Vector3 relocated=_view.Map!.RenderActorPosition(initial.Position);
-            Check(_view.Player.Position.DistanceTo(relocated)<.001f,"reset_pose_survives_detach_before_world");
+            Vector3 relocated=recoveryHeld; // NEW recovery holds the last rendered pose until a new active epoch.
+            Check(_view.Player.Position.DistanceTo(relocated)<.001f,"ordinary_reset_holds_pose_before_world");
             var resetCamera=_view.Player.GetParent().GetChildren().OfType<Camera3D>().Single();
-            Check(resetCamera.Position.X==relocated.X&&resetCamera.Position.Z==relocated.Z,"reset_camera_same_frame");
-            _view.Apply(_actorState,fresh,1);Check(_view.Player.Position.DistanceTo(relocated)<.001f,"stale_snapshot_cannot_undo_reset");
+            Check(resetCamera.Position.X==relocated.X&&resetCamera.Position.Z==relocated.Z,"held_reset_camera_same_frame");
+            _view.Apply(_actorState,fresh,1);Check(_view.Player.Position.DistanceTo(relocated)<.001f,"stale_snapshot_cannot_release_recovery");
             var resetWorld=fresh with{PositionRevision=resetCursor.PositionRevision,Position=initial.Position,XQ16=initial.XQ16,YQ16=initial.YQ16,Moving=false};
             _view.Apply(_actorState,resetWorld,1);
+            Check(_view.Player.Position.DistanceTo(recoveryHeld)<.001f,"fresh_world_alone_does_not_release_hold");
+            var retiredEpoch=fakeBinding.WorldEpoch;
+            void InjectAck(PathMovementClientSession candidate,string epoch)
+            {
+                var request=(PathNegotiate)fakeOut[^1];
+                Check(candidate.Receive(PathMovementCodec.Encode(new PathNegotiated{Version=1,RequestId=request.RequestId,Binding=request.Binding with{WorldEpoch=epoch},Enabled=true,SelectedMode=PathMovementLimits.Mode,Code=""})),"boundary_negotiated_ack");
+            }
+            Check(fake.Begin(resetWorld),"same_epoch_fixture_begin");InjectAck(fake,retiredEpoch);
+            Check(!_view.AttachPathMovement(fake),"same_retired_epoch_cannot_release_hold");fake.Invalidate("qa_epoch_rejected");
+            Check(fake.Begin(resetWorld with{PositionRevision=fresh.PositionRevision}),"stale_revision_fixture_begin");InjectAck(fake,Guid.NewGuid().ToString("N"));
+            Check(!_view.AttachPathMovement(fake),"stale_saved_revision_cannot_release_hold");fake.Invalidate("qa_revision_rejected");
+            var foreign=new PathMovementClientSession(NavigationMesh.FromJson(document.RootElement.GetProperty("navigation")),NavigationSemantics.Describe(document.RootElement),fakeOut.Add,()=>_clock.ElapsedMilliseconds,true);
+            Check(foreign.Begin(resetWorld),"foreign_owner_fixture_begin");InjectAck(foreign,Guid.NewGuid().ToString("N"));
+            Check(!_view.AttachPathMovement(foreign),"foreign_session_cannot_release_hold");
+            Check(_view.Player.Position.DistanceTo(recoveryHeld)<.001f&&_view.Player.ResyncMotionOwnersForQa()==1,"rejected_owners_keep_single_pose");
             Check(fake.Begin(resetWorld),"injected_rebind");fakeNegotiate=(PathNegotiate)fakeOut[^1];fakeBinding=fakeNegotiate.Binding with{WorldEpoch=Guid.NewGuid().ToString("N")};
             Check(fake.Receive(PathMovementCodec.Encode(new PathNegotiated{Version=1,RequestId=fakeNegotiate.RequestId,Binding=fakeBinding,Enabled=true,SelectedMode=PathMovementLimits.Mode,Code=""})),"injected_rebind_ack");
             Check(_view.AttachPathMovement(fake)&&fake.Click(new(){X=target.X,Z=target.Z}),"active_before_view_exit");
+            // Explicit server handoff may resume the saved legacy owner. This is
+            // labeled client-only protocol injection, not the actual Main test.
+            var handoff=reset with{RequestId=Guid.NewGuid().ToString("N"),Binding=fakeBinding,Code="path_legacy_handoff",CancelThroughInputSequence=fake.LastInputSequence};
+            Check(fake.Receive(PathMovementCodec.Encode(handoff))&&fake.Recovery==PathClientRecovery.Legacy,"explicit_saved_legacy_handoff_received");
+            Check(_view.ReleasePathAuthorityToLegacy(fake),"explicit_legacy_handoff_releases");
+            Check(_view.Player.ResyncMotionOwnersForQa()==1,"legacy_handoff_one_owner");
+            Check(fake.Begin(resetWorld),"after_handoff_begin");fakeNegotiate=(PathNegotiate)fakeOut[^1];fakeBinding=fakeNegotiate.Binding with{WorldEpoch=Guid.NewGuid().ToString("N")};
+            InjectAck(fake,fakeBinding.WorldEpoch);Check(_view.AttachPathMovement(fake),"after_handoff_attach");
             _view.Clear(false);Check(fake.Phase==PathClientPhase.NeedsAuthority&&!fake.WantsLocomotion&&_view.Player is null,"view_exit_retires_owner");
             // Rebuild a real rendered actor owner for the connection-fault seam.
             _view.Apply(_actorState,resetWorld,1);_view.ApplyWorld(world);
             await Until(()=>_view.IsReady,"view_recreated_after_exit",120);
+            long firstClock=0;
+            var firstTimeout=new PathMovementClientSession(NavigationMesh.FromJson(document.RootElement.GetProperty("navigation")),NavigationSemantics.Describe(document.RootElement),fakeOut.Add,()=>firstClock,true);
+            Check(firstTimeout.Begin(resetWorld),"never_attached_negotiation_begin");firstClock=2001;firstTimeout.Poll();
+            _view.HoldPathAuthorityRecovery(firstTimeout);var firstHeld=_view.Player!.Position;
+            _view.Apply(_actorState,resetWorld with{Position=fresh.Position,Moving=true},1);await Seconds(.05);
+            Check(_view.Player.Position.DistanceTo(firstHeld)<1e-6,"never_attached_timeout_holds_legacy_snapshot");
+            _view.Apply(_actorState,resetWorld,1);Check(firstTimeout.Begin(resetWorld),"never_attached_retry_begin");InjectAck(firstTimeout,Guid.NewGuid().ToString("N"));
+            Check(_view.AttachPathMovement(firstTimeout),"first_valid_epoch_releases_initial_timeout");
+            _view.Clear(false);_view.Apply(_actorState,resetWorld,1);_view.ApplyWorld(world);await Until(()=>_view.IsReady,"view_after_initial_timeout_ready",120);
             Check(fake.Begin(resetWorld),"fatal_fixture_begin");fakeNegotiate=(PathNegotiate)fakeOut[^1];fakeBinding=fakeNegotiate.Binding with{WorldEpoch=Guid.NewGuid().ToString("N")};
             Check(fake.Receive(PathMovementCodec.Encode(new PathNegotiated{Version=1,RequestId=fakeNegotiate.RequestId,Binding=fakeBinding,Enabled=true,SelectedMode=PathMovementLimits.Mode,Code=""})),"fatal_fixture_ack");
             Check(_view.AttachPathMovement(fake)&&fake.Click(new(){X=target.X,Z=target.Z}),"fatal_fixture_predicting");await Seconds(.05);

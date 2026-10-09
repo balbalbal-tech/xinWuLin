@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "base_commit": "c40b4ce0e6948e762be90b0b0dc7d9996f0768ee",
+  "production_files": 4,
+  "production_default_enabled": false,
+  "full_client_warnings": 0,
+  "full_client_errors": 0,
+  "main_recovery_checks": 17,
+  "main_held_frames": 25,
+  "main_pose_violations": 0,
+  "main_owner_violations": 0,
+  "main_camera_violations": 0,
+  "red_held_frames": 23,
+  "red_pose_violations": 23,
+  "path_engine_tcp_and_injected_checks": 92,
+  "portable_checks": 9186,
+  "legacy_moving_frames": 432,
+  "legacy_zero_displacement": 0,
+  "legacy_wrong_idle": 0,
+  "main_fatal_checks": 51,
+  "main_fatal_frames": 456,
+  "main_fatal_mismatches": 0,
+  "source_inputs_sha256": "14d17033ffb1e3f2465e46c285d7d62f1e73eb5438c72b57f669d6da82b6fc2f",
+  "listeners_closed": true,
+  "process_groups_exited": true,
+  "scope": "Headless Quanzhou Main TCP ingress + labeled view/session boundary injections; actual indexed Shaolin-profile server bytes but no Shaolin travel, pointer UI or full visual acceptance",
+  "client_dll_sha256": "247394935975763666df6b2ef304dd85811f6c60efa4fcde1f2df04fa3b09441",
+  "host_dll_sha256": "4b0759eb28118a50e4fd337ebf797114b147273f7f71164d262f29e96b52ec4a",
+  "resync_test_host_dll_sha256": "95b51b0836d3edef62bf26a067e7f9ae7a1069abf079865c07ac8472511995dc",
+  "cold_test_host_dll_sha256": "7f80543938e6d586871231a4d58596553c0089e788aceaf3f7ec353140798727",
+  "raw_evidence": [
+    {
+      "path": "ADMISSION-RED-BINARY.json",
+      "sha256": "8fb77543061cbf299c38cd3ce772721fa9aea388a793e0e7232c1a8738f0affc"
+    },
+    {
+      "path": "ADMISSION-RED.log",
+      "sha256": "6b0613fea19ba3f0d372fc1f3c128fa76e66064637b5f519ffe0d6de1ba115d8"
+    },
+    {
+      "path": "BUILD-CLIENT.log",
+      "sha256": "6d26df527ce2e764dd7ee0126d705e3bba5474db7b20bb84e6ccd97802f3a459"
+    },
+    {
+      "path": "BUILD-COLD-HOST.log",
+      "sha256": "184bdb00a0ed3e5bc9beeb7244b6a99a580369eceb5a351a54e19fe0b6ae5c9c"
+    },
+    {
+      "path": "BUILD-PORTABLE.log",
+      "sha256": "256bc9235157814676abed06352f86938d761b00553e337e25a958d92aa7dd9d"
+    },
+    {
+      "path": "CLOSED-LISTENERS.json",
+      "sha256": "82ab45da74baa547a4e2e892483c13e158f1449b852c8cde050f416a35926f8f"
+    },
+    {
+      "path": "COLD-HOST.json",
+      "sha256": "cf806816653e6f7f6dcf9983fbffa23966fab4549a107fc8a3625e49cfd2b019"
+    },
+    {
+      "path": "COLD-STOPPED.json",
+      "sha256": "3609a98dfb6d9b252dc51daa35cda2414a04d3374db9f3ac9f7aeb36d3324ece"
+    },
+    {
+      "path": "COLD-frames.json",
+      "sha256": "c1d1a8b5e2a46c5a5112f8fdc16a9b4b4cc209eeb7bdf493eeae90737c889176"
+    },
+    {
+      "path": "COLD.log",
+      "sha256": "5665cd88fe3701bbc1a20be0574ad64797bcc948d070178e30f3dfbd548b84f8"
+    },
+    {
+      "path": "FIXTURE-REJECTION.log",
+      "sha256": "0285ab4c1f7a8d1207cf0792a5df0fdd2a6c18b941b6ce413ded422245565233"
+    },
+    {
+      "path": "GREEN-frames.json",
+      "sha256": "08fc81414d94b7c592ecd0384c94c4b71d948f4ed51d704c47df1badfea6907b"
+    },
+    {
+      "path": "GREEN.log",
+      "sha256": "6be171c36d5a79ce7c585fb418a9afbba672192ba9946ebbc5dc1a8b53c8f587"
+    },
+    {
+      "path": "INPUTS.json",
+      "sha256": "14d17033ffb1e3f2465e46c285d7d62f1e73eb5438c72b57f669d6da82b6fc2f"
+    },
+    {
+      "path": "LEGACY-frames.json",
+      "sha256": "70aa89f141abb83b6e5e2b096c614f632775efb8fc2dfcae4c50eb264dfac5da"
+    },
+    {
+      "path": "LEGACY.log",
+      "sha256": "47b416ad819dbe00d3afdfefc5954f25d7fe8e3ecf30b3bcddeac758c1a9d2fe"
+    },
+    {
+      "path": "PATH-frames.json",
+      "sha256": "e3d920781b9b827b49238b2c2bb353368d3608e0ede250a3c6ccd89230559e84"
+    },
+    {
+      "path": "PATH.log",
+      "sha256": "ac8ec14525689074646625543c5e5b6557ff68862de8b52cae36dddbd290c647"
+    },
+    {
+      "path": "PORTABLE.json",
+      "sha256": "be62a8837ef2df6dc601f0e2de15b24471368219ada35ec87d2dd59645f48407"
+    },
+    {
+      "path": "RED-frames.json",
+      "sha256": "257a9362e3bde7adc301907b0602531622dea0d2d1f07f4ab13b2ef28abd8882"
+    },
+    {
+      "path": "RED.log",
+      "sha256": "0e7167195199e616b5a76c3ffcddd57b715793a59de44bf8891a84eb86caae65"
+    },
+    {
+      "path": "RESYNC-HOST.json",
+      "sha256": "50eb6b017b548fad5a74f33b3b46820305595f8bf208535044b722f29e0b0c66"
+    },
+    {
+      "path": "SETUP-BACKPRESSURE.log",
+      "sha256": "b5148328d4f7b827085533bb4c49b49cc937448618b1aac6c1866d298e613c11"
+    }
+  ]
+}

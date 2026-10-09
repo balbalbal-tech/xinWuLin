@@ -1,0 +1,339 @@
+{
+  "passed": true,
+  "checks": 17,
+  "labels": [
+    "registered",
+    "created",
+    "main_active",
+    "path_and_legacy_authority_are_moving",
+    "control_connected",
+    "control_a908c5ffa67647e7bc05ecc9c5591872",
+    "control_pose_expire_lease",
+    "actual_post_reset_world_write_paused",
+    "real_server_lease_reset_enters_fresh_authority",
+    "ordinary_resync_does_not_require_new_socket",
+    "recovery_keeps_presented_pose_no_stale_snapshot_jump",
+    "fresh_saved_world_and_new_epoch_release_hold",
+    "all_recovery_frames_single_owner_and_same_frame_camera",
+    "same_socket_normal_recovery_is_live",
+    "new_user_route_moves_after_recovery",
+    "normal_stop_after_recovery",
+    "normal_logout_after_resync"
+  ],
+  "violations": 0,
+  "ownerViolations": 0,
+  "cameraViolations": 0,
+  "heldFrames": 25,
+  "frames": [
+    {
+      "frame": 52,
+      "phase": "Active",
+      "recovery": "None",
+      "epoch": "5487c7c4ac4a4eb3aa84ae6993d49534",
+      "x": 74.60184,
+      "z": -78.46228,
+      "clip": "run",
+      "recoveryHeld": false
+    },
+    {
+      "frame": 53,
+      "phase": "Active",
+      "recovery": "None",
+      "epoch": "5487c7c4ac4a4eb3aa84ae6993d49534",
+      "x": 74.545815,
+      "z": -78.43574,
+      "clip": "run",
+      "recoveryHeld": false
+    },
+    {
+      "frame": 54,
+      "phase": "Active",
+      "recovery": "None",
+      "epoch": "5487c7c4ac4a4eb3aa84ae6993d49534",
+      "x": 74.48979,
+      "z": -78.409195,
+      "clip": "run",
+      "recoveryHeld": false
+    },
+    {
+      "frame": 55,
+      "phase": "Active",
+      "recovery": "None",
+      "epoch": "5487c7c4ac4a4eb3aa84ae6993d49534",
+      "x": 74.434006,
+      "z": -78.38277,
+      "clip": "run",
+      "recoveryHeld": false
+    },
+    {
+      "frame": 56,
+      "phase": "Active",
+      "recovery": "None",
+      "epoch": "5487c7c4ac4a4eb3aa84ae6993d49534",
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "run",
+      "recoveryHeld": false
+    },
+    {
+      "frame": 57,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 58,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 59,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 60,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 61,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 62,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 63,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 64,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 65,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 66,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 67,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 68,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 69,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 70,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 71,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 72,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 73,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 74,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 75,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 76,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 77,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 78,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 79,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 80,
+      "phase": "NeedsAuthority",
+      "recovery": "FreshAuthority",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 81,
+      "phase": "Negotiating",
+      "recovery": "None",
+      "epoch": null,
+      "x": 74.37798,
+      "z": -78.356224,
+      "clip": "idle",
+      "recoveryHeld": true
+    },
+    {
+      "frame": 82,
+      "phase": "Active",
+      "recovery": "None",
+      "epoch": "735cbe3fdea04e39b5d4e35a33882517",
+      "x": 74.9112,
+      "z": -78.60882,
+      "clip": "idle",
+      "recoveryHeld": false
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+Godot Engine v4.6.3.stable.mono.official.7d41c59c4 - https://godotengine.org
+
+PASS PATH_RESYNC registered
+PASS PATH_RESYNC created
+MAP_SOURCE_RENDERERS draws=6965 tiles=1490 frames=2322 materials=887 animations=160 instance_uniforms=0
+MAP_LOADED id=10025 sprites=5475 batches=6965 textures=887 native_polygons=1806 exact_source_geometry=true
+PASS PATH_RESYNC main_active
+PASS PATH_RESYNC path_and_legacy_authority_are_moving
+PASS PATH_RESYNC control_connected
+PASS PATH_RESYNC control_04752e44bf3743dc9a32696f10caafa3
+PASS PATH_RESYNC control_pose_expire_lease
+PASS PATH_RESYNC actual_post_reset_world_write_paused
+PASS PATH_RESYNC real_server_lease_reset_enters_fresh_authority
+PASS PATH_RESYNC ordinary_resync_does_not_require_new_socket
+ERROR: System.Exception: recovery_keeps_presented_pose_no_stale_snapshot_jump
+   at Jianxia2.Client.Business.BusinessMain.<>c__DisplayClass757_0.<RunPathResyncPoseAcceptance>g__Check|0(Boolean value, String label) in /workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/BusinessMain.PathResyncLive.cs:line 13
+   at Jianxia2.Client.Business.BusinessMain.RunPathResyncPoseAcceptance() in /workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/BusinessMain.PathResyncLive.cs:line 52
+   at Jianxia2.Client.QA.PathResyncPoseProbe._Ready() in /workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/PathResyncPoseProbe.cs:line 8
+   at: void Jianxia2.Client.QA.PathResyncPoseProbe+<_Ready>d__0.MoveNext() (res://QA/PathResyncPoseProbe.cs:8)
+   C# backtrace (most recent call first):
+       [0] void Godot.GD.PushError(string) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/GD.cs:366)
+       [1] void Jianxia2.Client.QA.PathResyncPoseProbe+<_Ready>d__0.MoveNext() (/workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/PathResyncPoseProbe.cs:8)
+       [2] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [3] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [4] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [5] void System.Threading.Tasks.Task.RunContinuations(object)
+       [6] void System.Threading.Tasks.Task.FinishSlow(bool)
+       [7] bool System.Threading.Tasks.Task.TrySetException(object)
+       [8] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1.SetException(System.Exception, System.Threading.Tasks.Task`1[TResult]&)
+       [9] void Jianxia2.Client.Business.BusinessMain+<RunPathResyncPoseAcceptance>d__757.MoveNext() (/workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/BusinessMain.PathResyncLive.cs:52)
+       [10] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [11] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [12] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [13] void System.Threading.Tasks.Task.RunContinuations(object)
+       [14] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
+       [15] void Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass757_0+<<RunPathResyncPoseAcceptance>g__Seconds|3>d.MoveNext() (/workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/BusinessMain.PathResyncLive.cs:17)
+       [16] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [17] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [18] void System.Threading.Tasks.AwaitTaskContinuation.RunCallback(System.Threading.ContextCallback, object, System.Threading.Tasks.Task&)
+       [19] void System.Threading.Tasks.Task.RunContinuations(object)
+       [20] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult()
+       [21] void Jianxia2.Client.Business.BusinessMain+<>c__DisplayClass757_0+<<RunPathResyncPoseAcceptance>g__Frame|1>d.MoveNext() (/workspace/scratch/82170c2f696a/path-resync-pose-candidate-20261009/tree/client/QA/BusinessMain.PathResyncLive.cs:14)
+       [22] void System.Threading.ExecutionContext.RunInternal(System.Threading.ExecutionContext, System.Threading.ContextCallback, object)
+       [23] void System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1.MoveNext(System.Threading.Thread)
+       [24] void Godot.SignalAwaiter.SignalCallback(nint, Godot.NativeInterop.godot_variant**, int, Godot.NativeInterop.godot_bool*) (/root/godot/modules/mono/glue/GodotSharp/GodotSharp/Core/SignalAwaiter.cs:65)
