@@ -39,7 +39,7 @@ def main():
     if sys.version_info < (3, 12):
         p.error('requires Python 3.12+ for safe source extraction')
     if os.environ.get('VSCMD_ARG_TGT_ARCH', '').lower() != 'x64' or not shutil.which('cl.exe'):
-        p.error('open the x64 Native Tools prompt for Visual Studio 2022 first')
+        p.error('open the x64 Native Tools Command Prompt for your installed Visual Studio; requires VSCMD_ARG_TGT_ARCH=x64 and cl.exe on PATH')
     if os.environ.get('CL') or os.environ.get('_CL_'):
         p.error('clear CL and _CL_ compiler override variables for a reproducible build')
     archive = args.archive.resolve(strict=True)
