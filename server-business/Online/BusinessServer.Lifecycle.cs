@@ -43,6 +43,7 @@ public sealed partial class BusinessServer
                     try
                     {
                         BeforeLifecycleTick?.Invoke();
+                        SweepAdventurePaths();
                         if(_starterStory?.Faulted==true)throw new InvalidOperationException("starter_commit_contract_failed");
                         if(_ordinaryCrafting?.Faulted==true)throw new InvalidOperationException("craft_commit_contract_failed");
                         if(_ordinaryGrowth?.Faulted==true)throw new InvalidOperationException("ordinary_growth_commit_contract_failed");
@@ -56,6 +57,7 @@ public sealed partial class BusinessServer
                         // until recovery is published; a separate pre-checkpoint
                         // would silently consume the Saved=false→true notification.
                         TickAdventure(AuthenticatedWorldOwners());
+                        PublishAdventurePaths();
                         if(_adventureMovement is not null&&!_adventureMovement.IsSaved)continue;
                         if((_wantedRecovery is not null||_playerGrowth is not null||_adventureMovement is not null)&&!RetryLegacySourceCheckpoints())continue;
                         if(_wantedWarrant is not null&&!_wantedWarrant.Checkpoint())continue;

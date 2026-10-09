@@ -31,6 +31,7 @@ internal sealed class AdventureMovementService
         internal int Generation = generation;
         internal string Token = Guid.NewGuid().ToString("N");
         internal long LastSequence;
+        internal long RouteGeneration;
         internal long LastTick = now, RateStarted = now;
         internal double PendingMoveSeconds;
         internal int RateCount;
@@ -81,6 +82,24 @@ internal sealed class AdventureMovementService
     {
         if (_sessions.TryGetValue(characterId, out var session) && session.Owner == ownerToken)
             _sessions.Remove(characterId); // Last committed position remains; no latent route survives.
+    }
+
+    // NEW read-only protocol seam. Caller MUST hold the host gameplay gate.
+    // Copies are read-only and never expose the live session queue.
+    internal AdventureRouteSnapshot? ReadRoute(uint id, long owner)
+    {
+        if (!TryContext(id, owner, out var player, out _, out var session, out _)) return null;
+        return new(Snapshot(id, player, session), player.Hp > 0, session.ExpectedRevision == player.Revision && session.ExpectedPosition == player.Position, session.RouteGeneration,
+            Array.AsReadOnly(session.Waypoints.ToArray()));
+    }
+
+    // NEW trusted lifecycle cancellation. Used only if a synthesized ordinary
+    // Stop cannot consume another client sequence (e.g. legacy sequence exhaustion).
+    // Never writes player position or asserts a failed checkpoint was saved.
+    internal bool RevokeOwnedRoute(uint id,long owner)
+    {
+        if(!TryContext(id,owner,out var player,out _,out var session,out _))return false;
+        Halt(session,player,_dirty?"movement_save_failed":"movement_session_retired");return true;
     }
 
     // NEW narrow handoff after an authoritative positive HP-only change under
@@ -140,6 +159,7 @@ internal sealed class AdventureMovementService
         if (!_navigation.TryPlan(player.Position, request.TargetX, request.TargetZ, out var plan, out code))
             return Reply(selectedCharacter, ownerToken, request, AdventureMovementOp.Move, false, code);
         // Admission never changes canonical position; only Tick() can advance it.
+        session.RouteGeneration = checked(session.RouteGeneration + 1);
         session.LastSequence = request.Sequence;
         session.ExpectedRevision = player.Revision; session.ExpectedPosition = player.Position;
         session.Waypoints = new(plan!.Waypoints); session.Destination = plan.Destination;
@@ -236,7 +256,7 @@ internal sealed class AdventureMovementService
             }
             if (stopped) { Halt(session, player, code); changed.Add(id); }
             else if (session.Waypoints.Count == 0)
-            { Halt(session, player, ""); changed.Add(id); }
+            { Halt(session, player, "", retireRoute: false); changed.Add(id); }
         }
         // The complete movement batch shares ONE whole-state save, regardless of
         // actor count. Nominal 10Hz fixed-phase batches (1ms tolerance), 32 concurrently
@@ -311,8 +331,9 @@ internal sealed class AdventureMovementService
         { code = "movement_sequence_stale"; return false; }
         code = ""; return true;
     }
-    private void Halt(Session session, StoredAdventurePlayer player, string code)
+    private void Halt(Session session, StoredAdventurePlayer player, string code, bool retireRoute = true)
     {
+        if (retireRoute) session.RouteGeneration = checked(session.RouteGeneration + 1);
         session.Waypoints.Clear(); session.Destination = AdventureNavigation.Project(player.Position);
         session.ExpectedRevision = player.Revision; session.ExpectedPosition = player.Position;
         session.LastTick = _time.GetTimestamp(); session.PendingMoveSeconds = 0; session.Code = code;
@@ -336,3 +357,5 @@ internal sealed class AdventureMovementService
     private AdventureMovementReply Reply(uint id, long owner, AdventureMovementCommand request, ushort op, bool accepted, string code) =>
         new() { RequestId = request.RequestId, RequestOpcode = op, Accepted = accepted, Code = code, State = State(id, owner) };
 }
+
+internal sealed record AdventureRouteSnapshot(AdventureMovementState State, bool Alive, bool AuthorityMatches, long RouteGeneration, IReadOnlyList<Vec3> RemainingWaypoints);

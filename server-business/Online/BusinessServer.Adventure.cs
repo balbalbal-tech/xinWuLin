@@ -63,22 +63,38 @@ public sealed partial class BusinessServer
                 Read<EmptyRequest>(packet);
                 var state=_adventureMovement.State(id,peer.Id);
                 result=new(){RequestOpcode=packet.Opcode,Accepted=state is not null,Code=state is null?"movement_session_required":"",State=state};break;
-            case AdventureMovementOp.Move:
-                var moveRequest=Read<AdventureMoveRequest>(packet);
-                string moveCode=_adventureMovement.PrepareMoveCode(id,peer.Id,moveRequest,
-                    _activeSkills?.OwnsWholeHold(id)==true&&CaptureWholeProposalSourcesSaved());
-                bool staged=_activeSkills?.HasWholeProposalContext(id)==true;
-                if(moveCode.Length==0&&staged&&!StageHostWholeLifecycle(id,Jianxia2.BusinessHost.ActiveSkills.WholeLifecycleChange.Movement))moveCode="whole_proposal_save_pending";
-                result=moveCode.Length>0?new AdventureMovementReply{RequestOpcode=packet.Opcode,Accepted=false,Code=moveCode,State=_adventureMovement.State(id,peer.Id)}:
-                    _adventureMovement.Move(id,peer.Id,moveRequest);break;
-            case AdventureMovementOp.Stop:result=_adventureMovement.Stop(id,peer.Id,Read<AdventureStopRequest>(packet));break;
+            case AdventureMovementOp.Move:result=ExecuteAdventureMovement(peer,id,Read<AdventureMoveRequest>(packet),AdventureMovementOp.Move);ReleasePathForLegacy(peer,id);break;
+            case AdventureMovementOp.Stop:result=ExecuteAdventureMovement(peer,id,Read<AdventureStopRequest>(packet),AdventureMovementOp.Stop);ReleasePathForLegacy(peer,id);break;
             default:throw new InvalidOperationException("adventure_movement_opcode");
         }
-        bool invalidateStory=packet.Opcode==AdventureMovementOp.Move&&result.Accepted;
-        if(invalidateStory){if(_activeSkills?.HasWholeProposalContext(id)!=true)_activeSkills?.InterruptWhole(id,"movement");InvalidateStarterSessions(peer);}
         Send(peer,AdventureMovementOp.Reply,result with{RequestId=requestId,RequestOpcode=packet.Opcode});
-        if(invalidateStory&&_starterStoryEnabled){PublishStarterStoryChanged(peer);PublishStarterTrainingChanged(peer); PublishNoviceHuntingChanged(peer);}
-        if(packet.Opcode!=AdventureMovementOp.StateRequest){PublishOrdinaryGrowthChanged(peer);PublishAdventureWorlds();}
+        PublishAdventureMovementEffects(peer,packet.Opcode,result.Accepted);
+    }
+    // Both legacy and negotiated-path commands use this exact Host orchestration.
+    // Caller holds _gate. No protocol adapter may call Move around staged skills.
+    private AdventureMovementReply ExecuteAdventureMovement(Peer peer,uint id,AdventureMovementCommand request,ushort op)
+    {
+        AdventureMovementReply result;
+        if(op==AdventureMovementOp.Move)
+        {
+            var moveRequest=(AdventureMoveRequest)request;
+            string moveCode=_adventureMovement!.PrepareMoveCode(id,peer.Id,moveRequest,
+                _activeSkills?.OwnsWholeHold(id)==true&&CaptureWholeProposalSourcesSaved());
+            bool staged=_activeSkills?.HasWholeProposalContext(id)==true;
+            if(moveCode.Length==0&&staged&&!StageHostWholeLifecycle(id,Jianxia2.BusinessHost.ActiveSkills.WholeLifecycleChange.Movement))moveCode="whole_proposal_save_pending";
+            result=moveCode.Length>0?new AdventureMovementReply{RequestOpcode=op,Accepted=false,Code=moveCode,State=_adventureMovement.State(id,peer.Id)}:
+                _adventureMovement.Move(id,peer.Id,moveRequest);
+        }
+        else result=_adventureMovement!.Stop(id,peer.Id,(AdventureStopRequest)request);
+        if(op==AdventureMovementOp.Move&&result.Accepted)
+        {if(_activeSkills?.HasWholeProposalContext(id)!=true)_activeSkills?.InterruptWhole(id,"movement");InvalidateStarterSessions(peer);}
+        return result;
+    }
+    private void PublishAdventureMovementEffects(Peer peer,ushort op,bool accepted)
+    {
+        if(op==AdventureMovementOp.Move&&accepted&&_starterStoryEnabled)
+        {PublishStarterStoryChanged(peer);PublishStarterTrainingChanged(peer);PublishNoviceHuntingChanged(peer);}
+        if(op!=AdventureMovementOp.StateRequest){PublishOrdinaryGrowthChanged(peer);PublishAdventureWorlds();}
     }
     private void AdventureWorld(Peer peer,string requestId)
     {

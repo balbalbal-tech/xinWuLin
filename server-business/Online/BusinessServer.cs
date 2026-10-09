@@ -20,7 +20,7 @@ namespace Jianxia2.BusinessHost;
 
 public sealed record BusinessServerOptions(string ScriptData,string SaveDirectory,string MapsPackage,int Port=9001,
     string? WantedSourceRoot=null,string? WantedCatalogRoot=null,string? WantedTurnInRoot=null,string? WantedLifecycleRoot=null,
-    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null,string? CombatSkillRoot=null,bool CombatIsolatedQaEnabled=false,uint? CombatQaInitialSeed=null,bool ActiveSkillQaEnabled=false,uint? ActiveSkillQaInitialSeed=null,string? StarterTrainingRoot=null,string? StarterTownRoot=null,string? StarterTownTeacherGuardPolicy=null,string? OrdinaryGrowthRoot=null,string? OrdinaryGrowthExperienceRoot=null,string? NoviceHuntingRoot=null,string? OrdinaryCraftingRoot=null,bool OrdinaryStorageEnabled=false,bool OrdinaryCombatEnabled=false);
+    string? WantedCombatConfig=null,string? WantedDeathSourceRoot=null,string? WantedExperienceRoot=null,string? WantedWarrantRoot=null,bool WantedRecoveryEnabled=false,string? PlayerGrowthRoot=null,string? AdventureNavigationPath=null,string? StarterStoryRoot=null,bool StarterStoryEnabled=false,string? CityTourRoot=null,string? CombatSkillRoot=null,bool CombatIsolatedQaEnabled=false,uint? CombatQaInitialSeed=null,bool ActiveSkillQaEnabled=false,uint? ActiveSkillQaInitialSeed=null,string? StarterTrainingRoot=null,string? StarterTownRoot=null,string? StarterTownTeacherGuardPolicy=null,string? OrdinaryGrowthRoot=null,string? OrdinaryGrowthExperienceRoot=null,string? NoviceHuntingRoot=null,string? OrdinaryCraftingRoot=null,bool OrdinaryStorageEnabled=false,bool OrdinaryCombatEnabled=false,bool AdventurePathEnabled=false);
 public sealed partial class BusinessServer:IAsyncDisposable
 {
     private static readonly JsonSerializerOptions Strict=new(JsonSerializerDefaults.Web){UnmappedMemberHandling=JsonUnmappedMemberHandling.Disallow,NumberHandling=JsonNumberHandling.Strict,MaxDepth=16};
@@ -45,6 +45,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
     private readonly OrdinaryExperienceCatalog? _experienceCatalog;
     public BusinessServer(BusinessServerOptions options,TimeProvider? time=null)
     {
+        if(options.AdventurePathEnabled&&options.AdventureNavigationPath is null)throw new InvalidDataException("path_navigation_required");
         if(options.Port is <0 or >65535)throw new ArgumentOutOfRangeException(nameof(options));_time=time??TimeProvider.System;
         if(options.StarterStoryEnabled&&options.StarterStoryRoot is null)throw new InvalidDataException("starter_source_data_required");
         if(options.StarterStoryRoot is not null&&options.AdventureNavigationPath is null)throw new InvalidDataException("starter_requires_adventure_navigation");
@@ -120,6 +121,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 _adventureNavigation=AdventureNavigation.Load(options.AdventureNavigationPath);
                 _adventureCreation=new(_store,_npc,_time,_adventureNavigation.Contains);
                 _adventureMovement=new(_store.State,_adventureNavigation,_store.Save,AdventureMovementAdmission,_time);
+                InitializeAdventurePath(options.AdventureNavigationPath!,options.AdventurePathEnabled);
             }
             else if(_store.State.AdventurePlayers.Count!=0)throw new InvalidDataException("adventure_navigation_required_for_loaded_players");
             if(options.CombatSkillRoot is not null)
@@ -253,6 +255,10 @@ public sealed partial class BusinessServer:IAsyncDisposable
                 Unselect(p);p.Account=null;p.TokenHash=null;p.ClearReplies();
                 if(packet.Opcode is not(Op.AuthRegister or Op.AuthLogin or Op.AuthResume)){Result(p,packet.Opcode,id,false,"session_expired_or_revoked");return;}
             }
+            // Path authority must fail closed BEFORE cached replies can replay.
+            if(PathClientOpcode(packet.Opcode)&&PathAuthorityFaulted)
+            {if(p.Character is uint faulted&&TryResetAdventurePath(p,faulted,"path_authority_unpublished",id))return;
+                Result(p,packet.Opcode,id,false,"path_authority_unpublished");return;}
             if(p.Replies.TryGetValue(id,out var prior)){if(prior.Op!=packet.Opcode||prior.Hash!=hash){Result(p,packet.Opcode,id,false,"request_id_payload_conflict");return;}if(!ReplayOrdinaryCombat(p,packet,id)&&!ReplayOrdinaryStorage(p,packet,id)&&!ReplayOrdinaryCrafting(p,packet,id,prior)&&!ReplayOrdinaryGrowth(p,packet,id,prior)&&!ReplayActiveSkill(p,packet,id,prior)&&!ReplayStarterStory(p,prior)&&!ReplayStarterTraining(p,prior)&&!ReplayNoviceHunting(p,prior))foreach(var f in prior.Frames)p.Enqueue(f);return;}
             p.Capture=[];
             switch(packet.Opcode)
@@ -275,6 +281,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(p.Character is not uint cid||!_selected.TryGetValue(cid,out long peer)||peer!=p.Id){Result(p,packet.Opcode,id,false,"character_required");return;}
             // Story has its own synchronous read-only admission for every shared
             // dirty producer and transition. It never checkpoints a denied request.
+            if(packet.Opcode is PathMovementOp.Negotiate or PathMovementOp.Heartbeat){HandleAdventurePath(p,cid,packet);return;}
             if(OrdinaryStorageOpcode(packet.Opcode)){HandleOrdinaryStorage(p,packet,id);return;}
             if(OrdinaryCraftingOpcode(packet.Opcode)){HandleOrdinaryCrafting(p,packet,id);return;}
             if((_ordinaryCrafting?.HasPending(cid)==true||_ordinaryCrafting?.Faulted==true)&&!SnapshotReadOnlyOpcode(packet.Opcode))
@@ -289,6 +296,8 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(NoviceHuntingOpcode(packet.Opcode)){HandleNoviceHunting(p,packet,id);return;}
             if(OrdinaryCombatOpcode(packet.Opcode)){HandleOrdinaryCombat(p,packet,id);return;}
             if(ActiveSkillOpcode(packet.Opcode)){HandleActiveSkill(p,cid,packet,id);return;}
+            if(packet.Opcode is PathMovementOp.Intent or PathMovementOp.Stop&&_activeSkills?.HasWholeProposalContext(cid)==true)
+            {HandleAdventurePath(p,cid,packet);return;}
             if(packet.Opcode is AdventureMovementOp.Move or AdventureMovementOp.Stop&&_activeSkills?.HasWholeProposalContext(cid)==true)
             {HandleAdventureMovement(p,cid,packet,id);return;}
             if(!RetryHostWholeProposals()&&!SnapshotReadOnlyOpcode(packet.Opcode))
@@ -298,7 +307,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             if(CombatSkillOpcode(packet.Opcode)){HandleCombatSkill(p,cid,packet,id);return;}
             if(_combatSkills is not null&&!_combatSkills.Checkpoint()&&!SnapshotReadOnlyOpcode(packet.Opcode))
             {Result(p,packet.Opcode,id,false,"combat_save_pending");return;}
-            if(_adventureMovement is not null&&!_adventureMovement.IsSaved&&packet.Opcode is not (AdventureMovementOp.StateRequest or AdventureMovementOp.Stop or AdventureOp.WorldRequest or BusinessOp.StateRequest or BusinessOp.EventsRequest))
+            if(_adventureMovement is not null&&!_adventureMovement.IsSaved&&packet.Opcode is not (AdventureMovementOp.StateRequest or AdventureMovementOp.Stop or PathMovementOp.Stop or AdventureOp.WorldRequest or BusinessOp.StateRequest or BusinessOp.EventsRequest))
             {Result(p,packet.Opcode,id,false,"movement_save_failed");return;}
             if((_wantedRecovery is not null||_playerGrowth is not null||_adventureMovement is not null)&&!RetryLegacySourceCheckpoints()&&!SnapshotReadOnlyOpcode(packet.Opcode))
             {Result(p,packet.Opcode,id,false,"business_source_save_failed");return;}
@@ -321,6 +330,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
             var actor=new ActorToken(cid,_store.State.Gameplay.Actors[cid].Generation);
             switch(packet.Opcode)
             {
+                case PathMovementOp.Intent:case PathMovementOp.Stop:HandleAdventurePath(p,cid,packet);break;
                 case AdventureOp.WorldRequest:Read<EmptyRequest>(packet);AdventureWorld(p,id);break;
                 case AdventureMovementOp.StateRequest:case AdventureMovementOp.Move:case AdventureMovementOp.Stop:HandleAdventureMovement(p,cid,packet,id);break;
                 case PlayerGrowthOp.StateRequest:case PlayerGrowthOp.Upgrade:
@@ -422,7 +432,7 @@ public sealed partial class BusinessServer:IAsyncDisposable
         _ordinaryStorage?.Invalidate(p.Id);
         _combatLessonContacts.Remove(p.Id);
         InvalidateStarterSessions(p);
-        if(p.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==p.Id){var craftCaller=CraftCaller(p);if(craftCaller is not null)_ordinaryCrafting?.Interrupt(craftCaller);_selected.Remove(id);p.Character=null;_ = StageHostWholeLifecycle(id,Jianxia2.BusinessHost.ActiveSkills.WholeLifecycleChange.Logout);_npc.Detach(new(id,_store.State.Gameplay.Actors[id].Generation));_wanted?.Detach(id);_wantedTurnIn?.Detach(id);_wantedLifecycle?.Detach(id);_wantedWorld?.Detach(id);_wantedWarrant?.Detach(id);_adventureMovement?.Unbind(id,p.Id);}p.Character=null;PruneOrdinaryGrowthRetries();PublishAdventureWorlds();
+        if(p.Character is uint id&&_selected.TryGetValue(id,out long owner)&&owner==p.Id){var craftCaller=CraftCaller(p);if(craftCaller is not null)_ordinaryCrafting?.Interrupt(craftCaller);_selected.Remove(id);p.Character=null;_ = StageHostWholeLifecycle(id,Jianxia2.BusinessHost.ActiveSkills.WholeLifecycleChange.Logout);_npc.Detach(new(id,_store.State.Gameplay.Actors[id].Generation));_wanted?.Detach(id);_wantedTurnIn?.Detach(id);_wantedLifecycle?.Detach(id);_wantedWorld?.Detach(id);_wantedWarrant?.Detach(id);_adventurePath?.Forget(id,p.Id);_adventureMovement?.Unbind(id,p.Id);}p.Character=null;PruneOrdinaryGrowthRetries();PublishAdventureWorlds();
     }
     private bool HasContactGrant(uint id)=>_store.State.Characters[id].AuthorizedBusinessNpcs.Contains(NpcLearningService.LiFengShou.Token.Key);
     private void State(Peer p,string id)=>Send(p,BusinessOp.State,ActorState(p.Character!.Value) with{RequestId=id});
@@ -444,7 +454,11 @@ public sealed partial class BusinessServer:IAsyncDisposable
         BusinessDialogue? d=result.Dialogue is not{ } view?null:new(view.Session,view.Revision,NpcLearningService.Decode(view.TitleBase64),view.Options.Select(o=>new BusinessOption(o.Token,NpcLearningService.Decode(o.LabelBase64),o.Available,o.UnavailableReason)).ToArray());
         Send(p,BusinessOp.Result,new BusinessResult{CharacterId=p.Character!.Value,RequestId=id,RequestOpcode=op,ScriptSucceeded=result.ScriptSucceeded,Saved=result.Saved&&AllBusinessSaved,Code=result.Code,Dialogue=d});State(p,"");
     }
-    private void Result(Peer p,ushort op,string id,bool success,string code)=>Send(p,Op.Result,new ActionResult{RequestId=id,RequestOpcode=op,Success=success,Error=code});
+    private void Result(Peer p,ushort op,string id,bool success,string code)
+    {
+        if(!success&&code is not ("path_not_negotiated" or "path_context_mismatch" or "request_id_payload_conflict")&&PathClientOpcode(op)&&p.Character is uint character&&TryResetAdventurePath(p,character,code=="path_lease_expired"?code:"path_command_denied",id))return;
+        Send(p,Op.Result,new ActionResult{RequestId=id,RequestOpcode=op,Success=success,Error=code});
+    }
     private static void Send<T>(Peer p,ushort op,T value)where T:Versioned{byte[] frame=FrameCodec.EncodeJson(op,value);p.Enqueue(frame);p.Capture?.Add(frame);}
     private sealed record Cached(ushort Op,string Hash,byte[][] Frames,int Bytes);
     private sealed class Peer(long id,TcpClient client)

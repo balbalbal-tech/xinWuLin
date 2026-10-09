@@ -1,0 +1,44 @@
+{
+  "baseCommit": "843de3480d680d6bb43dc695ebf826ef19538777",
+  "frozenUtc": "2026-10-09T10:34:00Z",
+  "passed": true,
+  "pathHostTcpChecks": 40,
+  "pathLeaseChecks": 28,
+  "legacyHost": {
+    "scenarios": 10,
+    "assertions": 725
+  },
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "defaultAnalyzers": true,
+  "buildInParallel": false,
+  "defaultEnabled": false,
+  "runtimeOptIn": "--enable-path-movement-qa",
+  "originalGsExecuted": false,
+  "godotTested": false,
+  "newPathOrdinaryEarnedBusinessCombinationTested": false,
+  "hostDllSha256": "512e32d6624a51884c3c0e0ce2ca894b7cf10414aafffe5d1a751d99fdd96a6f",
+  "sources": {
+    "server-business/Online/Adventure/AdventureMovementService.cs": "a149c881e2e8521e13a413ccb72d1679fafdc5b54c89df5ecdd043cd2ed03049",
+    "server-business/Online/Adventure/AdventurePathHandler.cs": "518c88d33eb96cbbe329fb33a3258a33a95195a38ed833927cee0ce38a57c71b",
+    "server-business/Online/BusinessEntry.cs": "f7e3dca706a7e3dff0b1c29f0054960ae6904a69497edd90fadd1a24eef598e8",
+    "server-business/Online/BusinessServer.Adventure.cs": "eda37b74b283e623b1f7f7226f2f20eeb1446b9376a076f475dba826834562d4",
+    "server-business/Online/BusinessServer.AdventurePath.cs": "9c4a3888c57f898c3bcc79369891db9301c68348d4c160f193b0ce60cb17bc6a",
+    "server-business/Online/BusinessServer.Growth.cs": "f159c9f0c3e56e9e41e2a3e1bab2398dae99b28c782c6f0251f5f10d98fa9132",
+    "server-business/Online/BusinessServer.Lifecycle.cs": "88adfc96975ae083ec00a601747201b74cf664ad4451e44fbfd87411ec0ef265",
+    "server-business/Online/BusinessServer.cs": "309272700f749427cf66b7eadfceca7db89977293dd692f8530df01a4ecdc117",
+    "shared/NavigationSemantics.cs": "cdedde3cbd4bdfee3d1a298dd464709fa0c68e3e978ae8fc9507e37fc1cf240a",
+    "shared/PathMovementCodec.cs": "64dfa383387f355e9e55729ec4947f4186d662467112205ff30d03e74de54ddb",
+    "shared/PathMovementProtocol.cs": "e52ba9956427f4b624f2744029fbba6ae72b0a8f1c84ba8ab3612f245b723636",
+    "shared/PathMovementSessionFence.cs": "7893fd4b23d31e9443a2a7a13280599512401fa7593d18e0f5d21a60afac59dc",
+    "tests/AdventurePathHost/Harness.cs": "68d0db28736182042582891d1c8af909899a28f5e246bc0da905f1ca04ca64de",
+    "tests/AdventurePathHost/Program.cs": "b6812570a8713df3ae278afb8ff3e43d10ac246ebc2872049a2389a56ca4bbdb",
+    "tests/PathLease/Program.cs": "c1a6a926feb31029d7b72fc9d18d53e86b0ef915f4045916fd63091f4658e58b"
+  },
+  "knownEnablementBlockers": [
+    "new path + ordinary-earned skill/story transaction and store-failure combinations",
+    "final original client/Godot integration",
+    "separate all-Host legacy unpublished-state gate repair"
+  ],
+  "baselineFixtureGitBlob": "03048a603ae19959addadc14581b4c096dd493d4"
+}

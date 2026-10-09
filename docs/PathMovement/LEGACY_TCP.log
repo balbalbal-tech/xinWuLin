@@ -1,0 +1,11 @@
+PASS registration-create-policy-wire-validation
+PASS owned-creation-four-slots-global-name-and-logout-replay
+PASS creation-save-failure-has-no-half-actor-and-retry-is-durable
+PASS failed-registration-shared-npc-save-recovers-existing-adventure
+PASS mixed-legacy-lifecycle-combat-dirty-checkpoints-recover-adventure
+PASS disabled-existing-profile-remains-unmodified
+PASS movement-wire-context-rate-sequence-and-cancel
+PASS actual-original-navigation-obstruction-route-and-server-speed
+PASS movement-save-fault-freezes-and-checkpoints-exact-prefix
+PASS disconnect-replacement-expiry-and-fresh-os-restart
+{"success":true,"scenarios":10,"assertions":725}
