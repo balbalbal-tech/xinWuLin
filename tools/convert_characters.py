@@ -200,10 +200,13 @@ class Export:
                 nodeidx=len(self.g['nodes']);node={'name':prefab.stem+'_mesh','mesh':mi}
                 if si is not None:node['skin']=si
                 self.g['nodes'].append(node);self.g['nodes'][0]['children'].append(nodeidx)
-    def add_animation(self,path,alias):
+    def add_animation(self,path,alias,duration_override=None):
         d=next(iter(self.load(path).values()))[1]
         if d.get('m_CompressedRotationCurves'):raise ValueError(f'Compressed animation not supported: {path}')
         settings=d.get('m_AnimationClipSettings',{});duration=float(settings.get('m_StopTime',1));rate=float(d.get('m_SampleRate',30))
+        if duration_override is not None:
+            duration=float(duration_override)
+            if not math.isfinite(duration) or duration<=0:raise ValueError('invalid explicit animation duration')
         anim={'name':alias,'samplers':[],'channels':[],'extras':{'source':str(path.relative_to(self.source)),'loop':alias in ['idle','run','ride_idle','ride_run'],'duration':duration}}
         unmatched=[];weighted=0
         for key,target,n in [('m_RotationCurves','rotation',4),('m_PositionCurves','translation',3),('m_ScaleCurves','scale',3)]:
@@ -217,7 +220,7 @@ class Export:
                 keys=c['curve']['m_Curve']
                 if not keys:continue
                 weighted+=sum(bool(k.get('weightedMode',0)) for k in keys)
-                times=[float(k['time']) for k in keys];end=max(duration,times[-1]);st=min(0.,times[0]);samples=np.linspace(st,end,max(2,int(math.ceil((end-st)*rate))+1))
+                times=[float(k['time']) for k in keys];end=max(duration,times[-1]);st=min(0.,times[0]);samples=np.linspace(st,end,max(2,int(math.ceil((end-st)*rate-1e-5))+1)) if duration_override is not None else np.linspace(st,end,max(2,int(math.ceil((end-st)*rate))+1))
                 vals=[]
                 for t in samples:
                     j=max(0,min(len(keys)-2,bisect.bisect_right(times,t)-1))

@@ -2,53 +2,39 @@
   {
     "model": "player_unity_1011",
     "animations": {
-      "locomotion_idle": {
-        "source": "Assets/Resources/k_stand2_m1.anim",
-        "duration": 1.0,
-        "tracks": 123,
-        "unmatched_paths": [],
-        "loop": true,
-        "basicActionIndex": 10000
-      },
       "locomotion_run": {
         "source": "Assets/Resources/k_walk_m1.anim",
-        "duration": 1.0,
+        "duration": 0.6333334,
         "tracks": 123,
         "unmatched_paths": [],
         "loop": true,
+        "durationSource": "maximum actual legacy transform-curve key; no synthetic tail",
         "basicActionIndex": 10003
       }
     },
     "warnings": [],
     "originalAnimationsPreserved": true,
     "originalBufferPrefixPreserved": true,
-    "baseGltfSha256": "83b854c03cba4b11e1e87908edd08f7736432c6a9dc1d34adf99692b82883142",
-    "baseBinSha256": "f4cfe1535bde6e00518996f3a0779096e93a70991a5f09ea3dee02fa315bbced"
+    "baseGltfSha256": "6ec03e4589f954217bad55ed4a154f0712ba3b76ffab0d8468f30e4c85d2b121",
+    "baseBinSha256": "04f836e66d0d80492229d11f44dd4e0c9ec0f4740510cfcd15c0f30943d2e9c9"
   },
   {
     "model": "player_unity_10212",
     "animations": {
-      "locomotion_idle": {
-        "source": "Assets/Resources/k_stand2_w1.anim",
-        "duration": 1.0,
-        "tracks": 123,
-        "unmatched_paths": [],
-        "loop": true,
-        "basicActionIndex": 20000
-      },
       "locomotion_run": {
         "source": "Assets/Resources/k_walk_w1.anim",
-        "duration": 1.0,
+        "duration": 0.6333334,
         "tracks": 123,
         "unmatched_paths": [],
         "loop": true,
+        "durationSource": "maximum actual legacy transform-curve key; no synthetic tail",
         "basicActionIndex": 20003
       }
     },
     "warnings": [],
     "originalAnimationsPreserved": true,
     "originalBufferPrefixPreserved": true,
-    "baseGltfSha256": "0c551356655803164ce3cc4591bc013b438572b2dfc68a0d59f056b1338d5b5d",
-    "baseBinSha256": "5b079ce661a5cd1f32dad68aa6b1fc7e09e36f55b399cc0ae00370b1d83682d9"
+    "baseGltfSha256": "6eb9983b6f1b977d6440ed313df2646d9fb93b0dd26108f98e54acdf23b6b852",
+    "baseBinSha256": "39a7b4ad1519d63333e266b45ec862c710e245ab0006cc13064ab9c45bbbc4c5"
   }
 ]
