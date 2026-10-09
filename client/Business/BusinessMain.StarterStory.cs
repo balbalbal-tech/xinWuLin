@@ -162,6 +162,7 @@ public partial class BusinessMain
             reply = reply with { Menu = null, InventoryContext = null };
         _starterStoryReply = reply; if (reply.State is { } growthPlayer) OrdinaryGrowthStoryObserved(growthPlayer);
         StarterTrainingStoryObserved(reply); NoviceHuntingStoryObserved(reply); StarterStoryObservedForQa?.Invoke(reply);
+        _ui.ObserveAdventureHudTasks(reply, _adventureWorld?.Npcs ?? []);
         if (!reply.Accepted || !reply.Saved)
         {
             // Background Changed while walking may revoke an already-closed story view.

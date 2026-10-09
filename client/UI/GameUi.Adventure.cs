@@ -31,21 +31,23 @@ public partial class GameUi
         {
             if (_adventureHud.Bind(name, action, qa) is { } button) { button.Disabled = false; button.TooltipText = hint; }
         }
-        Bind("$menuBtn", () => _adventureHud?.SetVisible("$btnMenuTweener", !(_adventureHud.Object("$btnMenuTweener")?.Visible ?? false)), "AdventureMenu", "菜单");
+        Bind("$menuBtn", ToggleAdventureHudMenu, "AdventureMenu", "系统菜单");
         Bind("$Setting", () => AdventureLeaveRequested?.Invoke(), "AdventureReturn", "返回角色列表 · Esc");
         Bind("$Setting1", () => Logout?.Invoke(), "AdventureLogout", "退出登录");
         Bind("$moveBtn", () => AdventureStopRequested?.Invoke(), "AdventureStop", "停止行走 · 空格");
         _status = new Label { Name = "AdventureStatus", Visible = false }; _page.AddChild(_status);
         SetAdventureNotice("正在载入泉州…可按 Esc 返回角色列表");
         BindStarterStoryHud(_adventureHud); BindCombatSkillsHud(); BindActiveSkillsHud(); BindOrdinaryGrowthHud(); BindOrdinaryCraftingHud(); BindOrdinaryCombatHud();
+        ArrangeAdventureHud(actor);
     }
     public void UpdateAdventureWorld(BusinessActorState actor, AdventureMovementState movement)
     {
         if (Page != "adventure" || WantedEnvelopeProbeOnly) return;
         _adventureHud?.SetText("$playerName", actor.Name); _adventureHud?.SetText("$HeroLevel", OrdinaryGrowthDisplayedLevel(actor).ToString());
-        _adventureHud?.SetText("$timeLabel", "泉州");
+        UpdateAdventureHudLocation(actor, movement);
+        _adventureHud?.SetText("$timeLabel", $"泉州\n世界坐标 {Math.Round(movement.Position.X)}/{Math.Round(movement.Position.Z)}");
         if (_adventureHud?.Object("$timeLabel") is { } location)
-            location.TooltipText = $"服务器位置 ({movement.XQ16 / 65536d:F2}, {movement.YQ16 / 65536d:F2})\n" + (movement.Saved ? "已保存" : "尚未确认保存");
+            location.TooltipText = $"GS服务器坐标 ({movement.XQ16 / 65536d:F2}, {movement.YQ16 / 65536d:F2})\n原场景世界 X/Z ({movement.Position.X:F2}, {movement.Position.Z:F2})\n" + (movement.Saved ? "已保存" : "尚未确认保存");
     }
     public void UpdateAdventurePlayer(AdventurePlayerSummary self)
     {
@@ -60,6 +62,7 @@ public partial class GameUi
         AdventureNotice = message;
         if (Page != "adventure" || WantedEnvelopeProbeOnly) return;
         _adventureHud?.SetText("$chatLabel", message);
+        if (_adventureHud?.Object("$chatLabel") is { } notice) notice.TooltipText = message;
         if (_status is not null && GodotObject.IsInstanceValid(_status)) _status.Text = message;
         if (prominent) ShowAdventureShortNotice(message);
     }
@@ -119,8 +122,8 @@ public partial class GameUi
     }
     public void ResetAdventureWorld()
     {
-        ResetOrdinaryCombatUi(); ResetOrdinaryGrowthHud();
-        _adventureHud = null; AdventureNotice = ""; _noticeTime = 0;
+        ResetOrdinaryCombatUi(); ResetOrdinaryGrowthHud(); ResetAdventureHudData();
+        _adventureHud = null; _adventureHudMenu = null; AdventureNotice = ""; _noticeTime = 0;
         if (_sourceNotice is not null && GodotObject.IsInstanceValid(_sourceNotice))
         { _sourceNotice.Visible = false; _sourceNotice.SetLegacyLayerOffset(3500); }
     }

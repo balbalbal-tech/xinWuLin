@@ -60,7 +60,8 @@ public partial class OriginalPlayerUiProbe : Node
                     _ui.ShowAdventureWorld(new BusinessActorState { CharacterId = 7, Name = _character.Name, Level = 1, Adventure = new() { CharacterId = 7, AppearanceId = 1011, Gender = "male", Hp = 73, MaxHp = 100, Experience = 4 } }); await Frames();
                     Check(SourceRolePreview.LivePreviews == 0 && SourceRolePreview.LiveCachedModels == 0 && RenderEntries() == baseline, "world entry retires all preview resources");
                     var hud = View("UnityMainWindow");
-                    foreach (var name in new[] { "$ptotoBtn", "$taskBtn", "$ActivityShowBtn" }) Check(hud.Component<SourcePrefabImage>(name)?.Visible == false, "unbound placeholder hidden: " + name);
+                    foreach (var name in new[] { "$ActivityShowBtn" }) Check(hud.Component<SourcePrefabImage>(name)?.Visible == false, "unbound placeholder hidden: " + name);
+                    Check(hud.Component<SourcePrefabImage>("$taskBtn")?.IsVisibleInTree() == true, "journal uses visible retained quest artwork");
                     Check(hud.At<SourcePrefabImage>("$HongQi/bg")?.Visible == false && hud.Component<SourcePrefabImage>("$HongQi")?.Visible == true, "HongQi placeholder is hidden while original feature artwork remains");
                     Check(hud.Component<Label>("$hpLbl")!.Text == "73/100" && Math.Abs(hud.At<SourcePrefabImage>("$myHpSlider/fg")!.Fill - .73f) < .001, "HP remains server bound");
                     Check(hud.At<SourcePrefabImage>("$myHpSlider/bg")!.Modulate == new Color(.18f, .18f, .18f, 1), "NEW HP backdrop adapter is dimmed independently of the server fill");

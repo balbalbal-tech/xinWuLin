@@ -64,6 +64,8 @@ public partial class GameUi
         {
             _ordinaryGrowthUpgrade.Disabled = !OrdinaryGrowthCanUpgrade;
             _ordinaryGrowthUpgrade.TooltipText = OrdinaryGrowthText;
+            if (_adventureHud?.Component<SourcePrefabImage>("$Manuallevelup") is { } upgradeArt)
+                upgradeArt.Modulate = OrdinaryGrowthCanUpgrade ? Colors.White : new Color(.45f, .45f, .45f, .85f);
         }
         if (_section == "starter-inventory" && _ordinaryGrowthBag is { } bag && GodotObject.IsInstanceValid(bag))
         {

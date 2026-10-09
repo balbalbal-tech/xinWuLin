@@ -113,7 +113,7 @@ public partial class SourcePrefabView : Control
             if(I(e,"overflow")==2)
             {
                 int pivot=I(J(e,"serialized"),"mPivot",4);var fraction=new Vector2(pivot%3*.5f,pivot/3*.5f);var anchor=legacyLabel.Position+legacyLabel.Size*fraction;bool resizing=false;
-                void ResizeText(){if(resizing||!GodotObject.IsInstanceValid(legacyLabel)||legacyLabel.IsQueuedForDeletion())return;resizing=true;var font=legacyLabel.GetThemeFont("font");var size=font.GetMultilineStringSize(legacyLabel.Text,HorizontalAlignment.Left,-1,legacyLabel.GetThemeFontSize("font_size"));size=new Vector2(Math.Max(1,size.X),Math.Max(1,size.Y));if(legacyLabel.Size!=size)legacyLabel.Size=size;legacyLabel.Position=anchor-size*fraction;resizing=false;}
+                void ResizeText(){if(resizing||!GodotObject.IsInstanceValid(legacyLabel)||legacyLabel.IsQueuedForDeletion()||legacyLabel.HasMeta("unity_fixed_layout"))return;resizing=true;var font=legacyLabel.GetThemeFont("font");var size=font.GetMultilineStringSize(legacyLabel.Text,HorizontalAlignment.Left,-1,legacyLabel.GetThemeFontSize("font_size"));size=new Vector2(Math.Max(1,size.X),Math.Max(1,size.Y));if(legacyLabel.Size!=size)legacyLabel.Size=size;legacyLabel.Position=anchor-size*fraction;resizing=false;}
                 legacyLabel.MinimumSizeChanged+=ResizeText;ResizeText();
             }
             if(I(e,"overflow")==3){legacyLabel.SetMeta("unity_resize_height",true);legacyLabel.SetMeta("unity_minimum_source_height",legacyLabel.Size.Y);legacyLabel.VerticalAlignment=VerticalAlignment.Top;}

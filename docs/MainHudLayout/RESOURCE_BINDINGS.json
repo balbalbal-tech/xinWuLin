@@ -1,0 +1,90 @@
+{
+  "sourceClientCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "sourceAssetsCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "portraits": {
+    "formula": "MainWindow.GetPlayerHead: CfgId % 10",
+    "auto_resource_texture": [
+      {
+        "Id": 1,
+        "strFile": "icon_0014"
+      },
+      {
+        "Id": 2,
+        "strFile": "icon_0011"
+      },
+      {
+        "Id": 3,
+        "strFile": "icon_0013"
+      },
+      {
+        "Id": 4,
+        "strFile": "icon_0012"
+      }
+    ],
+    "atlasSha256": "0329f7e3ca3e45a7586e6105ede2308e1d1627cad6df9e97ae6bad7db72c26aa"
+  },
+  "minimap": {
+    "source": "Assets/OtherAssets/Texture/mapbound/25.png",
+    "gitBlob": "2374cf385e6ea537a44fd5485cc70da918b1485a",
+    "sha256": "8450c9d8badc586abca5cf5994d91f98ba957c8e9d71ca8228b30894003e477e",
+    "mapInfoAndSceneInfo": {
+      "map": {
+        "Id": 25,
+        "type": 1,
+        "subType": 2,
+        "pkFlags": 0,
+        "flags": {
+          "isDungeon": false,
+          "isMainCity": true,
+          "isFastTeleport": false,
+          "isCampHostileMap": false,
+          "cantUseItemExceptMedicine": false,
+          "cantShiTuChuanSong": false,
+          "cantFuQiChuanSong": false,
+          "cantUseJiNengShi": false,
+          "cantUseZhuXieSkill": false,
+          "cantUseZhenPaiSkill": false
+        },
+        "strName": "泉州",
+        "sceneId": 25,
+        "viewing_distance": 8,
+        "line_init_num": 1,
+        "min_level": 0,
+        "max_level": 0,
+        "min_player": 0,
+        "max_player": 999,
+        "pop_map_type": 1,
+        "pop_map_id": 25,
+        "pop_pos_x": 76,
+        "pop_pos_y": 0,
+        "pop_pos_z": 73,
+        "pop_o": 0,
+        "pop_r": 0
+      },
+      "scene": {
+        "sceneId": 25,
+        "strSceneFile": "worlds/maincity/10025_quanzhou",
+        "world_min_x": 0.2599950134754181,
+        "world_min_y": 16.323200225830078,
+        "world_min_z": 0.7300029993057251,
+        "world_max_x": 153.86000061035156,
+        "world_max_y": 17.323200225830078,
+        "world_max_z": 92.93000030517578,
+        "minimap_min_x": 0.25587499141693115,
+        "minimap_min_y": 0,
+        "minimap_min_z": 0.7290459871292114,
+        "minimap_max_x": 153.86099243164062,
+        "minimap_max_y": 0,
+        "minimap_max_z": 92.9281997680664
+      },
+      "clientMapId": 10025
+    },
+    "auto_map_setting": {
+      "id": 25,
+      "width": 1440,
+      "height": 864
+    },
+    "display": "Source RefreshHeroPos local-following crop; ShowRoleMap246x206; MapSetting doubled2880x1728; source X/Z bounds with inverted Godot Y; source edge clamp; read-only server-position self dot; no path/NPC invention"
+  }
+}
