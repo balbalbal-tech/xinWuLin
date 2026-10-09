@@ -1,0 +1,23 @@
+{
+  "baseCommit": "449d0fea7514b53de08d8546026c188625fe3614",
+  "baseTree": "73274a7832e90bf75e3119c306362bb2393fb03d",
+  "buildTreeOnly": true,
+  "notFullAssetCheckout": true,
+  "source": "host-only-ec0-v2-20261009/tree plus exact 21 already-published Atomic rows",
+  "hostOnlyInputProof": "host-only-ec0-v2-20261009/INPUT_PROOF.json",
+  "publisherFinal": "quest283-atomic-v2-20261009/publisher/FINAL_RESULT.json",
+  "atomicApplied": 21,
+  "baseline365Rehashed": true,
+  "baselineChanges": [
+    {
+      "path": "server-business/Online/Jianxia2.BusinessHost.csproj",
+      "beforeSha256": "1767e14ece0efc52a579cb748e7ce28a02ad4f5c832dbc64fb0a005dcb295cf9",
+      "afterSha256": "f8969262233518fe7b1611ceb15297fbe0bf7e2d8028b45cc670ed49b15acddc"
+    }
+  ],
+  "unchanged365Inputs": 364,
+  "hostAtomicFrozenManifestsUnchanged": {
+    "host": "37d6315ea75d87739da6b40ddcf19b70924d0c356b8498a7abf1777feb8f7cab",
+    "atomic": "56a1a607bc35a0a304ae18865ad043cc5edece78a8ce10c195bb994b6f129f22"
+  }
+}

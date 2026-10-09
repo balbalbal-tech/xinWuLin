@@ -1,0 +1,66 @@
+{
+  "gsCommit": "5988037fa7f800370581c30c23d3b12a37655a9c",
+  "originalGsFiles": [
+    {
+      "path": "maps/map_list.ini",
+      "bytes": 44072,
+      "sha256": "495d259e88e587948297674aaa9bb00052351a06458aafaf5d7b57cd07148afb",
+      "gitBlob": "b612c51096205c04cbd99cb9f3e9b87c0335b0cb",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/maps/map_list.ini"
+    },
+    {
+      "path": "script/task/faction/faction_head.lua",
+      "bytes": 39510,
+      "sha256": "5bedf6886a05fcad40f1014592d71fddad72dc245baa7060774d6361f3c66b41",
+      "gitBlob": "41aaa67efcbdd2a1e4daff4051a553be533edc31",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/task/faction/faction_head.lua"
+    },
+    {
+      "path": "script/中原一区/少林/npc/少林方丈.lua",
+      "bytes": 2183,
+      "sha256": "69a239d8ed1d4c355b90e14ad2f856129ddab6612aa4d99283e3a37726d523f5",
+      "gitBlob": "26cbffc85921341f7530d7e2f870eab88bc56de3",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/中原一区/少林/npc/少林方丈.lua"
+    },
+    {
+      "path": "script/江南区/泉州/npc/门派接引人.lua",
+      "bytes": 434,
+      "sha256": "364362d2c6e6dd1f401a72c90a0ce6f42641f5161cbf7924c2b0dc749065c2aa",
+      "gitBlob": "cc79b2fa91dde7cd2db084ceb440b7c39a3573a0",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/script/江南区/泉州/npc/门派接引人.lua"
+    },
+    {
+      "path": "settings/npc_search.ini",
+      "bytes": 29141,
+      "sha256": "5312e90d6b72a6fd95f975cb5e8f55c33ad625461f1ee2fc78b001fca034998a",
+      "gitBlob": "17049117a036d1fd7d686cd187606fb9cffac2dd",
+      "url": "https://github.com/balbalbal-tech/gs/blob/5988037fa7f800370581c30c23d3b12a37655a9c/settings/npc_search.ini"
+    }
+  ],
+  "clientCodeCommit": "28a9d045635b830e32b03ef55364de13c1c4f6d8",
+  "clientAssetsCommit": "10997606fbcb870f23762487239e6a5fa9f7db72",
+  "worlddbSha256": "53a80b382ae11147130cb787240edfa9523c657e5130a0c4285ec6edb10c4bb7",
+  "worlddbSelection": "Source-schema-decoded map_info7, scene_info7, creature_spawn15280/22611, char_prototype1252/1138 and resource_model4023/4071; source raw rows preserved in this directory.",
+  "newCoordinatePolicy": "GS204-to-client10007 semantic map pairing; GS npc_search locator1599,3182 for 少林方丈 explicitly called 玄慈 by its GS script; bind it to original Unity spawn15280. Existing Quanzhou scale0.32,-0.16 reused as NEW finite policy, not original recovered transform.",
+  "originalArrival": [
+    204,
+    1501,
+    3328
+  ],
+  "sourceFightState": 1,
+  "sourcePrice": "faction_head.lua moneygo currently returns1; commented500-cost branch is not active. No account/payment rule changed.",
+  "notArrival": [
+    "client teleport207=(76.059998,53.529999)",
+    "converted camp=(78.6,54.9)"
+  ],
+  "anchorComparison": "13 semantically matched npc_search hints vs original Unity points; errors0..1.7269767559537879; exact Unity points govern presentation/contact.",
+  "runtimeTextHashing": false,
+  "runtimeBinaryNavigationExactHash": "f55e803a812f1482dfdb624461bbac72542724b37661b5af85592751c5a5a0be",
+  "limitations": [
+    "Not a GS original affine conversion proof",
+    "GS locator hints are not exact live spawn coordinates",
+    "Full scene22MB and full rendering resource set not fetched in this audit",
+    "No host transfer registration or current BusinessStore map204 migration",
+    "No 283 opcode, contact registration or enabled production travel"
+  ]
+}

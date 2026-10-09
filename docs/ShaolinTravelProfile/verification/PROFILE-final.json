@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "checks": 356,
+  "originalGsExecuted": false,
+  "runtimeHostTransfer": false,
+  "quest283Registered": false,
+  "coldStoreMigrationImplemented": false,
+  "semanticProfile": "new-shaolin-gs204-unity10007-v1",
+  "semanticSha256": "86ef6329196653fcd6d0c3afd48cd9f66ee40e5582564b6b59b75433f861d18a",
+  "binaryNavSha256": "f55e803a812f1482dfdb624461bbac72542724b37661b5af85592751c5a5a0be",
+  "arrivalGs": [
+    204,
+    1501,
+    3328
+  ],
+  "arrivalUnity": [
+    71.528,
+    47.5347
+  ],
+  "nativeRouteWaypoints": 3,
+  "nativeRouteLength": 39.67569699510811,
+  "sourceGsWorld": {
+    "Map": 204,
+    "Stem": "\u4E2D\u539F\u4E00\u533A\\\u5C11\u6797",
+    "Status": "held",
+    "MapAssignments": 1,
+    "WorldsetAssignments": 1,
+    "WorldsetValue": "1",
+    "Resource": {
+      "Map": 204,
+      "Stem": "\u4E2D\u539F\u4E00\u533A\\\u5C11\u6797",
+      "WorSha256": "d1be2ec12c320f6aeb3bf3d3063d42978597a50b2c582c1e94982067030f1efe",
+      "PresentRegions": 467,
+      "MissingRegions": 315,
+      "RegionBytes": 983846,
+      "CoordinateSpace": "GS script coordinates retained; region conversion/collision unproven"
+    }
+  },
+  "assertionsScope": "Actual native navigation and value-only recovery contract; no owner/session authority, persistence or live travel"
+}
